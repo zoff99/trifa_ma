@@ -31,7 +31,6 @@ import android.widget.TextView;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.zoffcc.applications.sorm.GroupPeerDB;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -47,15 +46,14 @@ import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_get_conn
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_get_name;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_get_public_key;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_self_get_public_key;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
  * Concept A: bottom sheet that picks the recipient for a private message
- * inside an NGC group chat. Online peers come from the live tox peer list;
- * offline peers are filled in from the local peer DB and shown disabled,
- * because a private message needs a connected peer. Every row carries the
- * peer color from the chat bubble master palette (ChatUI.senderColor),
- * the peer name, its short id and an online/offline status.
+ * inside an NGC group chat. Only currently online peers from the live tox
+ * peer list are offered (a private message needs a connected peer); no
+ * database is read here. Every row carries the peer color from the chat
+ * bubble master palette (ChatUI.senderColor), the peer name, its short id
+ * and an online status.
  */
 final class GroupPrivatePeerPicker
 {
@@ -70,7 +68,6 @@ final class GroupPrivatePeerPicker
     {
         String pubkey;
         String name;
-        boolean online;
     }
 
     private GroupPrivatePeerPicker()
@@ -110,9 +107,8 @@ final class GroupPrivatePeerPicker
     }
 
     /**
-     * Snapshot of the group roster for the picker: currently connected peers
-     * from the tox peer list first, then offline peers known from the local
-     * peer DB. Self is never offered as a private recipient.
+     * Snapshot of the online group roster for the picker, straight from the
+     * live tox peer list. Self is never offered as a private recipient.
      */
     private static List<peer_entry> snapshot(String groupid_local)
     {
@@ -142,6 +138,11 @@ final class GroupPrivatePeerPicker
                 {
                     try
                     {
+                        // only online peers can receive a private message
+                        if (tox_group_peer_get_connection_status(group_num, peer_id) == 0)
+                        {
+                            continue;
+                        }
                         String pk = tox_group_peer_get_public_key(group_num, peer_id);
                         if ((pk == null) || (pk.length() < 10))
                         {
@@ -154,7 +155,6 @@ final class GroupPrivatePeerPicker
                         }
                         final peer_entry e = new peer_entry();
                         e.pubkey = pk;
-                        e.online = tox_group_peer_get_connection_status(group_num, peer_id) != 0;
                         e.name = clean_name(tox_group_peer_get_name(group_num, peer_id));
                         res.add(e);
                     }
@@ -168,48 +168,7 @@ final class GroupPrivatePeerPicker
         {
         }
 
-        // offline peers: everyone the group ever saw, minus the live roster
-        try
-        {
-            @SuppressWarnings("unchecked")
-            final List<GroupPeerDB> db_peers = orma.selectFromGroupPeerDB().group_identifierEq(groupid_local).toList();
-            for (GroupPeerDB p : db_peers)
-            {
-                try
-                {
-                    String pk = p.tox_group_peer_pubkey;
-                    if ((pk == null) || (pk.length() < 10))
-                    {
-                        continue;
-                    }
-                    pk = pk.toUpperCase();
-                    if (pk.equalsIgnoreCase(self_pubkey) || (!seen.add(pk)))
-                    {
-                        continue;
-                    }
-                    final peer_entry e = new peer_entry();
-                    e.pubkey = pk;
-                    e.online = false;
-                    e.name = clean_name(p.peer_name);
-                    res.add(e);
-                }
-                catch (Exception ignored)
-                {
-                }
-            }
-        }
-        catch (Exception ignored)
-        {
-        }
-
-        // online peers first, then alphabetical by name
-        Collections.sort(res, (p1, p2) -> {
-            if (p1.online != p2.online)
-            {
-                return p1.online ? -1 : 1;
-            }
-            return p1.name.compareToIgnoreCase(p2.name);
-        });
+        Collections.sort(res, (p1, p2) -> p1.name.compareToIgnoreCase(p2.name));
         return res;
     }
 
@@ -233,21 +192,10 @@ final class GroupPrivatePeerPicker
         {
             final View row = inflater.inflate(R.layout.group_private_peer_row, list, false);
             bind_row(a, row, e);
-            if (e.online)
-            {
-                row.setOnClickListener(v -> {
-                    dialog.dismiss();
-                    cb.on_peer_picked(e.pubkey, e.name);
-                });
-            }
-            else
-            {
-                // offline peers can't receive private messages: grey out
-                // and make the row unselectable, the hint line explains why
-                row.setAlpha(0.45f);
-                row.setEnabled(false);
-                row.setClickable(false);
-            }
+            row.setOnClickListener(v -> {
+                dialog.dismiss();
+                cb.on_peer_picked(e.pubkey, e.name);
+            });
             list.addView(row);
         }
 
@@ -309,10 +257,10 @@ final class GroupPrivatePeerPicker
         final View dot = row.findViewById(R.id.gpp_status_dot);
         final GradientDrawable dot_bg = new GradientDrawable();
         dot_bg.setShape(GradientDrawable.OVAL);
-        dot_bg.setColor(e.online ? ChatUI.color(a, R.color.chat_accent) : ChatUI.metadataColor(a));
+        dot_bg.setColor(ChatUI.color(a, R.color.chat_accent));
         dot.setBackground(dot_bg);
 
         final TextView status = row.findViewById(R.id.gpp_status);
-        status.setText(e.online ? R.string.chat_online : R.string.chat_offline);
+        status.setText(R.string.chat_online);
     }
 }

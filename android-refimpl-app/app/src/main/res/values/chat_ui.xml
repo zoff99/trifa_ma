@@ -73,7 +73,7 @@
     <string name="chat_private_send_failed">Private message not sent: peer is offline</string>
     <string name="chat_private_pick_peer">Send a private message</string>
     <string name="chat_private_pick_title">Send private message to\u2026</string>
-    <string name="chat_private_pick_hint">Only the peer you pick will see the message. Offline peers can\'t receive private messages right now.</string>
+    <string name="chat_private_pick_hint">Only the peer you pick will see the message. Only online peers are listed.</string>
     <string name="chat_private_no_peers">No other peers in this group</string>
     <string name="chat_private_banner">Private to %1$s / %2$s</string>
     <string name="chat_private_exit">Back to group message</string>
