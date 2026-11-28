@@ -21,14 +21,24 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.SWIPE_REPLY_THRESHOLD;
  * the commit threshold the arrow lights up in bright amber and grows to
  * 150% ("release to quote").
  * releasing then quotes the message into the input box and the row snaps
- * back into place. the row is NEVER removed, so unlike the friendlist
- * pin/unpin swipe there is no remove/reinsert here: ItemTouchHelper animates
- * the row back and clearView() resets all visuals, which is what prevents
- * any swipe background from getting stuck.
+ * back into place. the row is NEVER removed.
+ *
+ * IMPORTANT: ItemTouchHelper is designed for swipe-to-DISMISS. if we let it
+ * "commit" a swipe (its own threshold / escape velocity), it animates the
+ * whole itemView off-screen and then waits for the adapter to remove the
+ * item; clearView() only runs once that view is detached/recycled. since we
+ * never remove the row, a committed swipe would leave the bubble stuck
+ * off-screen with the reveal + arrow still visible and clearView() never
+ * called. to avoid that we tell ItemTouchHelper the swipe can NEVER be
+ * dismissed (threshold > 1, max escape/velocity thresholds). it then always
+ * runs the snap-back recover animation and always calls clearView(). the
+ * actual "reply" commit is decided by us from the armed state at the moment
+ * the finger lifts, and performed in clearView().
  *
  * the same reveal-layer pattern as the friendlist swipe is used: only the
- * row content (msg_swipe_surface) is translated, the reveal layer behind it
- * stays in place. all visuals are view properties, nothing is canvas-painted.
+ * row content (msg_swipe_surface) is translated while the finger is down,
+ * the reveal layer behind it stays in place. all visuals are view
+ * properties, nothing is canvas-painted.
  */
 public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
 {
@@ -60,6 +70,14 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
     // so the color/scale animation triggers only on the crossing, not every frame.
     private boolean swipe_armed = false;
 
+    // true while the finger is down and actively swiping. used to detect the
+    // first recover-animation frame after the finger lifts, so the commit
+    // decision is locked in exactly once at release time.
+    private boolean swipe_was_active = false;
+
+    // locked-in at finger-lift: quote the message when the swipe ends.
+    private boolean commit_pending = false;
+
     public MessageListSwipeCallback(SwipeQuoteHandler handler)
     {
         super(0, ItemTouchHelper.RIGHT); // no drag-move, swipe right only
@@ -86,7 +104,24 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
     @Override
     public float getSwipeThreshold(@NonNull RecyclerView.ViewHolder viewHolder)
     {
-        return SWIPE_REPLY_THRESHOLD;
+        // > 1 means the swipe distance can never reach the dismiss threshold,
+        // so ItemTouchHelper never commits/dismisses the row. it always snaps
+        // back and calls clearView(). the real commit threshold for the reply
+        // gesture is SWIPE_REPLY_THRESHOLD, applied by us in apply_swipe_visuals().
+        return 2f;
+    }
+
+    @Override
+    public float getSwipeEscapeVelocity(float defaultValue)
+    {
+        // a fast fling must not dismiss the row either.
+        return Float.MAX_VALUE;
+    }
+
+    @Override
+    public float getSwipeVelocityThreshold(float defaultValue)
+    {
+        return Float.MAX_VALUE;
     }
 
     @Override
@@ -118,8 +153,11 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
         super.onSelectedChanged(viewHolder, actionState);
         if ((actionState == ItemTouchHelper.ACTION_STATE_SWIPE) && (viewHolder != null))
         {
-            int position = viewHolder.getBindingAdapterPosition();
+            swipe_armed = false;
+            swipe_was_active = false;
+            commit_pending = false;
             swipe_started_id = -1;
+            int position = viewHolder.getBindingAdapterPosition();
             if (position != RecyclerView.NO_POSITION)
             {
                 try
@@ -137,25 +175,12 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
     @Override
     public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int swipeDir)
     {
-        int position = viewHolder.getBindingAdapterPosition();
-        if (position != RecyclerView.NO_POSITION)
-        {
-            try
-            {
-                // only quote if this row still shows the message the user
-                // started swiping (a rebuild may have moved things around)
-                if (handler.item_id(position) == swipe_started_id)
-                {
-                    handler.quote_message(position);
-                }
-            }
-            catch (Exception e)
-            {
-                Log.i(TAG, "onSwiped:" + e.getMessage());
-            }
-        }
-        // the row is NOT removed: ItemTouchHelper animates it back into place
-        // and then calls clearView(), which resets all reveal visuals.
+        // Not reached in normal operation: getSwipeThreshold() > 1 and the max
+        // escape/velocity thresholds prevent ItemTouchHelper from ever
+        // committing a swipe. the reply is triggered in clearView() instead.
+        // kept as a defensive reset so nothing can get stuck if it ever fires.
+        commit_pending = false;
+        reset_swipe_visuals(viewHolder.itemView);
     }
 
     @Override
@@ -164,9 +189,29 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
     {
         if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE)
         {
-            // move only the row content; the reveal layer behind it stays in place.
-            // do NOT call super here: it would move the whole row, reveal included.
-            apply_swipe_visuals(viewHolder.itemView, dX);
+            if (isCurrentlyActive)
+            {
+                // finger is down: move the row content with the finger and
+                // track the armed state. do NOT call super here: it would move
+                // the whole row, reveal included.
+                swipe_was_active = true;
+                apply_swipe_visuals(viewHolder.itemView, dX, true);
+            }
+            else
+            {
+                // recover (snap-back) animation after the finger lifted.
+                if (swipe_was_active)
+                {
+                    // first frame after release: lock in the commit decision
+                    // from the armed state at the moment the finger lifted.
+                    commit_pending = swipe_armed;
+                    swipe_was_active = false;
+                }
+                // ItemTouchHelper interpolates dX from the release offset back
+                // to 0 and feeds it to us here. slide the surface back over the
+                // stationary reveal; clearView() hides the reveal at the end.
+                apply_swipe_visuals(viewHolder.itemView, dX, false);
+            }
         }
         else
         {
@@ -177,16 +222,48 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
     @Override
     public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder)
     {
+        // super resets the itemView translation that the recover animation used.
         super.clearView(recyclerView, viewHolder);
+
+        boolean do_quote = commit_pending;
+        commit_pending = false;
+
         // always leave the row in its normal look when the swipe is over
         reset_swipe_visuals(viewHolder.itemView);
+
+        if (do_quote)
+        {
+            int position = viewHolder.getBindingAdapterPosition();
+            if (position != RecyclerView.NO_POSITION)
+            {
+                try
+                {
+                    // only quote if this row still shows the message the user
+                    // started swiping (a rebuild may have moved things around)
+                    if (handler.item_id(position) == swipe_started_id)
+                    {
+                        handler.quote_message(position);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Log.i(TAG, "clearView:" + e.getMessage());
+                }
+            }
+        }
     }
 
     // move the row content with the finger and show the reply reveal behind it.
     // once the swipe passes the commit threshold the icon "arms": bright amber
     // highlight + big grow to 150% ("release to quote"). going back under the
     // threshold calms it down again.
-    private void apply_swipe_visuals(View row, float dX)
+    //
+    // active = true while the finger is down (we translate the surface).
+    // active = false during the snap-back recover animation: ItemTouchHelper
+    // feeds us the interpolated dX (release offset -> 0); we slide the surface
+    // back over the stationary reveal and keep the reveal visible until
+    // clearView() hides it.
+    private void apply_swipe_visuals(View row, float dX, boolean active)
     {
         View surface = row.findViewById(R.id.msg_swipe_surface);
         View reveal = row.findViewById(R.id.swipe_reveal);
@@ -195,9 +272,17 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
             return;
         }
 
-        surface.setTranslationX(dX);
-
         ImageView reply_icon = (ImageView) row.findViewById(R.id.swipe_reveal_reply_icon);
+
+        if (!active)
+        {
+            // recover animation: slide the content back to place. the reveal
+            // stays put (and visible) underneath until clearView() resets it.
+            surface.setTranslationX(dX);
+            return;
+        }
+
+        surface.setTranslationX(dX);
 
         if (dX <= 0)
         {
@@ -263,7 +348,7 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
         {
             reveal.setBackground(null);
         }
-        ImageView reply_icon = (ImageView) row.findViewById(R.id.swipe_reveal_reply_icon);
+        ImageView reply_icon = row.findViewById(R.id.swipe_reveal_reply_icon);
         set_icon_idle(reply_icon);
         if (reply_icon != null)
         {
