@@ -232,8 +232,9 @@ public class GroupMessageListActivity extends AppCompatActivity
     String group_id_prev = "-1";
 
     // Concept A: recipient for a private message sent from the NGC composer.
-    // null = normal group send. Set by the private peer picker, cleared when
-    // the private note was sent or the user exits private mode.
+    // null = normal group send. Set by the private peer picker and kept
+    // across sends (private conversation); cleared by the banner X or when
+    // leaving the chat.
     String private_target_pubkey = null;
     String private_target_name = null;
     // refresh hook for the composer styling (set by ChatUI.setupComposer)
@@ -2648,12 +2649,9 @@ public class GroupMessageListActivity extends AppCompatActivity
                         // TODO: m.msg_id_hash = hex(peerpubkey + message_id)
                         insert_into_group_message_db(m, true);
                         ml_new_group_message.setText("");
-                        if (private_send)
-                        {
-                            // one private note per recipient selection:
-                            // return the composer to normal group mode
-                            exit_private_mode();
-                        }
+                        // keep the private recipient selected after sending,
+                        // so several private notes can be sent back and forth
+                        // without re-picking the peer; the banner X exits
                     }
                     else if (private_send)
                     {
