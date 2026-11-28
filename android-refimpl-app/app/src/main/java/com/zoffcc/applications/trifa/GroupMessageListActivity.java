@@ -187,6 +187,7 @@ import static com.zoffcc.applications.trifa.MainActivity.tox_group_self_get_publ
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_self_get_role;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_send_custom_packet;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_send_message;
+import static com.zoffcc.applications.trifa.MainActivity.tox_group_send_private_message_by_peerpubkey;
 import static com.zoffcc.applications.trifa.MainActivity.tox_max_message_length;
 import static com.zoffcc.applications.trifa.MainActivity.toxav_ngc_audio_decode;
 import static com.zoffcc.applications.trifa.MainActivity.toxav_ngc_audio_encode;
@@ -229,6 +230,12 @@ public class GroupMessageListActivity extends AppCompatActivity
     private static final String TAG = "trifa.GrpMsgLstActivity";
     static String group_id = "-1";
     String group_id_prev = "-1";
+
+    // Concept A: recipient for a private message sent from the NGC composer.
+    // null = normal group send. Set by the private peer picker, cleared when
+    // the private note was sent or the user exits private mode.
+    String private_target_pubkey = null;
+    String private_target_name = null;
     //
     static com.vanniktech.emoji.EmojiEditText ml_new_group_message = null;
     EmojiPopup emojiPopup = null;
@@ -2526,7 +2533,11 @@ public class GroupMessageListActivity extends AppCompatActivity
                 m.TOX_MESSAGE_TYPE = 0;
                 m.read = true; // !!!! there is not "read status" with conferences in Tox !!!!
                 m.tox_group_peername = null;
-                m.private_message = 0;
+                // Concept A: with a private recipient selected the note goes
+                // only to that peer, never to the whole group.
+                final boolean private_send = (private_target_pubkey != null);
+                m.private_message = private_send ? 1 : 0;
+                m.sent_privately_to_tox_group_peer_pubkey = private_send ? private_target_pubkey : null;
                 m.group_identifier = group_id;
                 m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
                 m.sent_timestamp = System.currentTimeMillis();
@@ -2552,7 +2563,16 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                 if ((msg != null) && (!msg.equalsIgnoreCase("")))
                 {
-                    long message_id = tox_group_send_message(tox_group_by_groupid__wrapper(group_id), 0, msg);
+                    final long message_id;
+                    if (private_send)
+                    {
+                        message_id = tox_group_send_private_message_by_peerpubkey(
+                                tox_group_by_groupid__wrapper(group_id), private_target_pubkey, 0, msg);
+                    }
+                    else
+                    {
+                        message_id = tox_group_send_message(tox_group_by_groupid__wrapper(group_id), 0, msg);
+                    }
                     // Log.i(TAG, "tox_group_send_message:result=" + message_id + " m=" + m);
                     if (PREF__X_battery_saving_mode)
                     {
@@ -2570,6 +2590,19 @@ public class GroupMessageListActivity extends AppCompatActivity
                         // TODO: m.msg_id_hash = hex(peerpubkey + message_id)
                         insert_into_group_message_db(m, true);
                         ml_new_group_message.setText("");
+                        if (private_send)
+                        {
+                            // one private note per recipient selection:
+                            // return the composer to normal group mode
+                            private_target_pubkey = null;
+                            private_target_name = null;
+                        }
+                    }
+                    else if (private_send)
+                    {
+                        // most likely the recipient went offline; keep the
+                        // text and the private mode so the user can retry
+                        display_toast(getString(R.string.chat_private_send_failed), false, 0);
                     }
                 }
             }
