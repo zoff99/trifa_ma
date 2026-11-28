@@ -2101,6 +2101,11 @@ public class GroupMessageListActivity extends AppCompatActivity
         ml_is_recording = false;
         ml_is_rec_ok = false;
 
+        // Concept A: private mode is per visit. group_id is reset below,
+        // so never carry a private recipient (and its composer styling)
+        // over into the next chat shown by this activity instance.
+        exit_private_mode();
+
         // HINT: here we leave the GroupMessageListActivity
         //       but it could be that we are starting the CallingActivity because there is an icoming call
         //       then this would reset the values for the incoming call :-(
@@ -2531,6 +2536,11 @@ public class GroupMessageListActivity extends AppCompatActivity
     {
         if ((peer_pubkey == null) || (peer_pubkey.length() < 10))
         {
+            return;
+        }
+        if ("-1".equals(group_id))
+        {
+            // chat already left (onPause): no private recipient without a group
             return;
         }
         private_target_pubkey = peer_pubkey;
