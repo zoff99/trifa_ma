@@ -284,6 +284,17 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
             }
 
             layout_peer_name_container.setVisibility(View.VISIBLE);
+            peer_name_text.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(final View v)
+                {
+                    if (!is_selected)
+                    {
+                        ChatUI.openGroupPeerInfo(v.getContext(), m.group_identifier, m.tox_group_peer_pubkey);
+                    }
+                }
+            });
             try
             {
                 if (message__tox_peerpubkey.compareTo("-1") == 0)

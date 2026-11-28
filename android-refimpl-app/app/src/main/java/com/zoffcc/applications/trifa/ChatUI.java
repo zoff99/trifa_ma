@@ -301,6 +301,22 @@ final class ChatUI
         return Math.round(c.getResources().getDisplayMetrics().density * value);
     }
 
+    /** Open the group peer info screen for a peer label click. */
+    static void openGroupPeerInfo(Context c, String groupId, String peerPubkey)
+    {
+        try
+        {
+            if (c == null || groupId == null || peerPubkey == null || peerPubkey.length() < 10) return;
+            final Intent intent = new Intent(c, GroupPeerInfoActivity.class);
+            intent.putExtra("peer_pubkey", peerPubkey);
+            intent.putExtra("group_id", groupId);
+            c.startActivity(intent);
+        }
+        catch (Exception ignored)
+        {
+        }
+    }
+
     /**
      * Concept B styling for private messages inside group chats: a slim
      * peer-colored accent bar on the bubble edge plus a lock + peer name +
@@ -413,6 +429,15 @@ final class ChatUI
         final TextView nameView = (TextView) chip.findViewWithTag("pm_name");
         nameView.setText(name + " / " + shortId);
         nameView.setTextColor(peerColor);
+        final String clickPubkey = pubkey;
+        final String clickGroupId = m.group_identifier;
+        final long clickMsgId = m.id;
+        nameView.setOnClickListener(v -> {
+            if (!MainActivity.selected_group_messages.contains(clickMsgId))
+            {
+                openGroupPeerInfo(v.getContext(), clickGroupId, clickPubkey);
+            }
+        });
 
         if (bar == null)
         {
