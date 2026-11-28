@@ -671,9 +671,31 @@ final class ChatUI
     static void select(View container, boolean selected)
     {
         if (container == null) return;
+        // Click-time path: the container is attached, so the item root can be
+        // found by climbing parents.
+        select(messageRow(container), container, selected);
+    }
+
+    /**
+     * Bind-time path: the adapter already knows the RecyclerView item root
+     * (holder.itemView), so pass it in directly instead of climbing parents.
+     *
+     * During onBindViewHolder after notifyDataSetChanged() the holder is
+     * typically a detached recycled view (parent == null), so messageRow()
+     * cannot find the RecyclerView and would fall back to the container.
+     * The row itself would then keep its previous background:
+     * - a recycled row that was selected stays tinted and shows the highlight
+     *   on a DIFFERENT message for a moment (e.g. when the action mode finishes
+     *   and redraws the list right before opening the fullscreen reader), and
+     * - the tint is never cleared when the selection is dropped, so a message
+     *   stays highlighted after returning from the fullscreen reader even
+     *   though nothing is selected anymore.
+     * Painting the known row directly fixes both, independent of attach state.
+     */
+    static void select(View row, View container, boolean selected)
+    {
         // Clear any legacy selection tint on the clicked/bound container itself.
-        container.setBackgroundColor(Color.TRANSPARENT);
-        final View row = messageRow(container);
+        if (container != null) container.setBackgroundColor(Color.TRANSPARENT);
         if (row == null) return;
         row.setBackgroundColor(selected ? color(row, R.color.chat_selection) : Color.TRANSPARENT);
     }
@@ -805,7 +827,10 @@ final class ChatUI
         final boolean system = type == Message_model.PAGING_OLDER || type == Message_model.PAGING_NEWER;
         final View container = row.findViewById(R.id.layout_message_container);
         if (container == null) return;
-        select(container, selected);
+        // "row" is holder.itemView: the actual RecyclerView item root. Use it
+        // directly so the selection tint is always painted/cleared on the right
+        // view, even while the holder is detached during a rebind.
+        select(row, container, selected);
         final TextView body = row.findViewById(R.id.m_text);
         if (system)
         {
