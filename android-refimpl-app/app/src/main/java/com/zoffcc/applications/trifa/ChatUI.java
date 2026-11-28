@@ -444,6 +444,7 @@ final class ChatUI
         {
             if (header != null) header.setVisibility(View.GONE);
             if (bar != null) bar.setVisibility(View.GONE);
+            bubble.setMinimumWidth(0);
             return;
         }
         String pubkey = outgoing ? m.sent_privately_to_tox_group_peer_pubkey : m.tox_group_peer_pubkey;
@@ -546,6 +547,23 @@ final class ChatUI
                 openGroupPeerInfo(v.getContext(), clickGroupId, clickPubkey);
             }
         });
+
+        // A short message like "hello" must not shrink the bubble below the
+        // width the recipient chip needs: pin a minimum bubble width derived
+        // from the actual chip content (lock + "To " + name / shortid).
+        if (outgoing)
+        {
+            final float labelW = Math.min(nameView.getPaint().measureText(name + " / " + shortId), dp(c, 220));
+            float minW = dp(c, 17) + labelW; // lock 12dp + 5dp margin
+            minW += toView.getPaint().measureText(c.getString(R.string.chat_private_to)) + dp(c, 4);
+            if (!night(c))
+            {
+                minW += dp(c, 14); // chip horizontal padding (day)
+            }
+            minW += dp(c, 18); // bubble horizontal padding
+            final int screenCap = c.getResources().getDisplayMetrics().widthPixels - dp(c, 64);
+            bubble.setMinimumWidth(Math.min((int) Math.ceil(minW), screenCap));
+        }
 
         if (bar == null)
         {
