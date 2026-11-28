@@ -19,7 +19,9 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -261,6 +263,21 @@ final class ChatUI
         final ImageButton record = a.findViewById(R.id.ml_button_recaudio);
         record.setImageResource(R.drawable.chat_ic_mic);
         record.setColorFilter(Color.WHITE);
+        final ImageButton lock = a.findViewById(R.id.ml_button_private);
+        if (kind == GROUP)
+        {
+            // Concept A: NGC-only lock button opens the private peer picker
+            lock.setVisibility(View.VISIBLE);
+            lock.setOnClickListener(v -> {
+                final GroupMessageListActivity ga = (GroupMessageListActivity) a;
+                if (GroupMessageListActivity.ml_is_recording || GroupMessageListActivity.ml_is_rec_ok)
+                {
+                    // never switch modes while an audio message is recording
+                    return;
+                }
+                GroupPrivatePeerPicker.show(ga, ga::enter_private_mode);
+            });
+        }
         final ViewGroup outer = (ViewGroup) action.getParent().getParent();
         final ViewGroup inputRow = (ViewGroup) action.getParent();
         final int actionIndex = inputRow.indexOfChild(action);
@@ -288,12 +305,123 @@ final class ChatUI
             action.setBackgroundResource(empty ? android.R.color.transparent : R.drawable.chat_send_bg);
             action.setColorFilter(empty ? metadataColor(a) : Color.WHITE);
             action.setPadding(dp(a, empty ? 10 : 13), dp(a, empty ? 12 : 13), dp(a, empty ? 10 : 13), dp(a, empty ? 12 : 13));
+            if (kind == GROUP)
+            {
+                applyGroupPrivateComposer(a, input, action, record, lock, empty);
+            }
         };
         input.addTextChangedListener(new SimpleWatcher()
         {
             @Override public void afterTextChanged(Editable s) { update.run(); }
         });
         update.run();
+        if (kind == GROUP)
+        {
+            // let enter/exit_private_mode refresh the composer styling
+            ((GroupMessageListActivity) a).composer_update = update;
+        }
+    }
+
+    /**
+     * Concept A: private composer mode for NGC group chats. With a recipient
+     * selected the composer shows a peer-colored banner ("Private to name /
+     * shortid" plus an exit button), a peer-colored input border, the
+     * "Private message…" hint and a peer-colored send button with a lock
+     * badge. Group file attach and audio recording are hidden while private:
+     * private notes are text only. Called from the composer update loop, so
+     * it is safe on every text change and on enter/exit of private mode.
+     */
+    static void applyGroupPrivateComposer(AppCompatActivity a, EditText input, ImageButton action,
+                                          ImageButton record, ImageButton lock, boolean empty)
+    {
+        final GroupMessageListActivity ga = (GroupMessageListActivity) a;
+        final String pubkey = ga.private_target_pubkey;
+        final View bar = a.findViewById(R.id.group_private_bar);
+        final ViewGroup inputRow = (ViewGroup) input.getParent();
+        if (pubkey == null)
+        {
+            bar.setVisibility(View.GONE);
+            lock.setColorFilter(metadataColor(a));
+            input.setHint(R.string.chat_input_hint);
+            inputRow.setBackgroundResource(R.drawable.chat_input_bg);
+            action.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        final int peerColor = senderColor(a, pubkey);
+        // banner tinted with the recipient's peer color
+        bar.setVisibility(View.VISIBLE);
+        final GradientDrawable barBg = new GradientDrawable();
+        barBg.setColor((peerColor & 0x00FFFFFF) | (night(a) ? 0x33000000 : 0x1F000000));
+        bar.setBackground(barBg);
+        ((ImageView) a.findViewById(R.id.group_private_bar_lock)).setColorFilter(peerColor);
+        final TextView barText = a.findViewById(R.id.group_private_bar_text);
+        String name = ga.private_target_name;
+        if (name == null || name.length() == 0)
+        {
+            name = "*unknown*";
+        }
+        barText.setText(a.getString(R.string.chat_private_banner, name, shortPeerId(pubkey)));
+        barText.setTextColor(peerColor);
+
+        // peer-colored input border + private hint
+        input.setHint(R.string.chat_private_input_hint);
+        final GradientDrawable inputBg = new GradientDrawable();
+        inputBg.setCornerRadius(dp(a, 22));
+        inputBg.setColor(color(a, R.color.chat_input));
+        inputBg.setStroke(Math.max(1, Math.round(a.getResources().getDisplayMetrics().density * 1.5f)), peerColor);
+        inputRow.setBackground(inputBg);
+
+        // the lock button carries the active recipient's color
+        lock.setColorFilter(peerColor);
+
+        if (empty)
+        {
+            // private notes are text only: no group file attach, no audio msg
+            action.setVisibility(View.GONE);
+            record.setVisibility(View.GONE);
+        }
+        else
+        {
+            action.setVisibility(View.VISIBLE);
+            final GradientDrawable sendBg = new GradientDrawable();
+            sendBg.setShape(GradientDrawable.OVAL);
+            sendBg.setColor(peerColor);
+            action.setBackground(sendBg);
+            action.setImageDrawable(privateSendIcon(a, peerColor));
+            action.clearColorFilter();
+            action.setContentDescription(a.getString(R.string.chat_private_send));
+        }
+    }
+
+    /** Send glyph with a small lock badge (white circle, peer-colored lock). */
+    static Drawable privateSendIcon(Context c, int peerColor)
+    {
+        final Drawable send = ContextCompat.getDrawable(c, R.drawable.chat_ic_send).mutate();
+        send.setTint(Color.WHITE);
+        final GradientDrawable badgeBg = new GradientDrawable();
+        badgeBg.setShape(GradientDrawable.OVAL);
+        badgeBg.setColor(Color.WHITE);
+        final Drawable lock = ContextCompat.getDrawable(c, R.drawable.chat_ic_private_lock).mutate();
+        lock.setTint(peerColor);
+        final LayerDrawable icon = new LayerDrawable(new Drawable[]{send, badgeBg, lock});
+        // the send action button is 50dp with 13dp padding -> 24dp content
+        final int size = dp(c, 24);
+        final int badge = dp(c, 14);
+        icon.setLayerInset(1, size - badge, size - badge, 0, 0);
+        final int lockInset = dp(c, 3);
+        icon.setLayerInset(2, size - badge + lockInset, size - badge + lockInset, lockInset, lockInset);
+        return icon;
+    }
+
+    /** Last 6 hex chars of a peer pubkey, as used by the private msg chip. */
+    static String shortPeerId(String pubkey)
+    {
+        if (pubkey == null)
+        {
+            return "";
+        }
+        return pubkey.length() >= 6 ? pubkey.substring(pubkey.length() - 6) : pubkey;
     }
 
     static int dp(Context c, int value)

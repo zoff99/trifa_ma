@@ -236,6 +236,8 @@ public class GroupMessageListActivity extends AppCompatActivity
     // the private note was sent or the user exits private mode.
     String private_target_pubkey = null;
     String private_target_name = null;
+    // refresh hook for the composer styling (set by ChatUI.setupComposer)
+    Runnable composer_update = null;
     //
     static com.vanniktech.emoji.EmojiEditText ml_new_group_message = null;
     EmojiPopup emojiPopup = null;
@@ -528,6 +530,16 @@ public class GroupMessageListActivity extends AppCompatActivity
             @Override
             public void onClick(View v) {
                 open_group_media_gallery(v);
+            }
+        });
+
+        // Concept A: X on the private banner returns to normal group sending
+        findViewById(R.id.group_private_bar_exit).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                exit_private_mode();
             }
         });
 
@@ -2512,6 +2524,42 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
+    // Concept A: enter private composer mode for the picked peer. The
+    // composer styling (banner, border, hint, send button) is applied by
+    // ChatUI.applyGroupPrivateComposer via the composer update hook.
+    void enter_private_mode(String peer_pubkey, String peer_name)
+    {
+        if ((peer_pubkey == null) || (peer_pubkey.length() < 10))
+        {
+            return;
+        }
+        private_target_pubkey = peer_pubkey;
+        private_target_name = peer_name;
+        if (composer_update != null)
+        {
+            composer_update.run();
+        }
+        try
+        {
+            ml_new_group_message.requestFocus();
+        }
+        catch (Exception ignored)
+        {
+        }
+    }
+
+    // Concept A: back to normal group sending (banner X, or after a
+    // private note was sent successfully).
+    void exit_private_mode()
+    {
+        private_target_pubkey = null;
+        private_target_name = null;
+        if (composer_update != null)
+        {
+            composer_update.run();
+        }
+    }
+
     synchronized public void send_message_onclick(View view)
     {
         // Log.i(TAG,"send_message_onclick:---start");
@@ -2594,8 +2642,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                         {
                             // one private note per recipient selection:
                             // return the composer to normal group mode
-                            private_target_pubkey = null;
-                            private_target_name = null;
+                            exit_private_mode();
                         }
                     }
                     else if (private_send)

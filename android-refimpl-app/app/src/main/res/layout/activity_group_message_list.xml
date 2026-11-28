@@ -31,6 +31,11 @@
    <TextView android:id="@+id/ml_maintext" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
    <ImageView android:id="@+id/ml_icon" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
    <ImageView android:id="@+id/ml_status_icon" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+   <LinearLayout android:id="@+id/group_private_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="4dp" android:visibility="gone">
+    <ImageView android:id="@+id/group_private_bar_lock" android:layout_width="16dp" android:layout_height="16dp" app:srcCompat="@drawable/chat_ic_private_lock" android:importantForAccessibility="no"/>
+    <TextView android:id="@+id/group_private_bar_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:textSize="13sp" android:maxLines="1" android:ellipsize="end"/>
+    <ImageButton android:id="@+id/group_private_bar_exit" android:layout_width="44dp" android:layout_height="44dp" android:padding="12dp" android:background="?attr/selectableItemBackgroundBorderless" app:srcCompat="@drawable/chat_ic_close" app:tint="@color/chat_metadata" android:contentDescription="@string/chat_private_exit"/>
+   </LinearLayout>
    <include layout="@layout/chat_composer"/>
   </LinearLayout>
  </FrameLayout>
