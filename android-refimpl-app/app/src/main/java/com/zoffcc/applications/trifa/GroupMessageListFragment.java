@@ -320,6 +320,13 @@ public class GroupMessageListFragment extends Fragment
                     {
                         return false; // selection mode active: no swiping
                     }
+                    // safety: private notes (incoming and outgoing) must never
+                    // be quoted into the composer, which may be in group mode
+                    GroupMessage pm = adapter.get_message_item(position);
+                    if ((pm != null) && (pm.private_message == 1))
+                    {
+                        return false;
+                    }
                     return MessageListSwipeCallback.is_swipeable_text_type(adapter.getItemViewType(position));
                 }
                 catch (Exception e)
@@ -343,7 +350,8 @@ public class GroupMessageListFragment extends Fragment
             public void quote_message(int position)
             {
                 GroupMessage m = adapter.get_message_item(position);
-                if (m != null)
+                // safety net: never quote a private note into the composer
+                if ((m != null) && (m.private_message != 1))
                 {
                     GroupMessageListActivity.add_quote_group_message_text(m.text);
                 }
