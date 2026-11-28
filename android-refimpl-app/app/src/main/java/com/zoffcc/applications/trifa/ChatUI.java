@@ -348,7 +348,7 @@ final class ChatUI
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(android.view.Gravity.CENTER_VERTICAL);
             header.setPadding(0, 0, 0, dp(c, 3));
-            // Lock + "To" + peer name + short id share the same rounded
+            // Lock + "To" + "name / shortid" share the same rounded
             // chip that regular group messages use for the peer name.
             final LinearLayout chip = new LinearLayout(c);
             chip.setTag("pm_chip");
@@ -370,26 +370,24 @@ final class ChatUI
                     ViewGroup.LayoutParams.WRAP_CONTENT);
             toLp.rightMargin = dp(c, 4);
             chip.addView(toView, toLp);
+            // One combined "name / shortid" label, styled exactly like
+            // the peer name label of regular group messages.
             final TextView nameView = new TextView(c);
             nameView.setTag("pm_name");
-            nameView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-            nameView.setTypeface(Typeface.DEFAULT_BOLD);
+            nameView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            Typeface peerTypeface = Typeface.create("sans-serif-medium", Typeface.NORMAL);
+            if (peerTypeface == Typeface.DEFAULT)
+            {
+                peerTypeface = Typeface.DEFAULT_BOLD;
+            }
+            nameView.setTypeface(peerTypeface);
             nameView.setMaxLines(1);
             nameView.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            nameView.setMaxWidth(dp(c, 170));
+            nameView.setMaxWidth(dp(c, 220));
             chip.addView(nameView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                              ViewGroup.LayoutParams.WRAP_CONTENT));
             header.addView(chip, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                              ViewGroup.LayoutParams.WRAP_CONTENT));
-            final TextView idView = new TextView(c);
-            idView.setTag("pm_id");
-            idView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f);
-            idView.setTypeface(Typeface.MONOSPACE);
-            idView.setMaxLines(1);
-            final LinearLayout.LayoutParams idLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
-            idLp.leftMargin = dp(c, 6);
-            chip.addView(idView, idLp);
             bubble.addView(header, 0);
         }
         header.setVisibility(View.VISIBLE);
@@ -413,11 +411,8 @@ final class ChatUI
         toView.setVisibility(outgoing ? View.VISIBLE : View.GONE);
         toView.setTextColor(meta);
         final TextView nameView = (TextView) chip.findViewWithTag("pm_name");
-        nameView.setText(name);
+        nameView.setText(name + " / " + shortId);
         nameView.setTextColor(peerColor);
-        final TextView idView = (TextView) chip.findViewWithTag("pm_id");
-        idView.setText("\u00b7 " + shortId.toUpperCase(Locale.ROOT));
-        idView.setTextColor(peerColor);
 
         if (bar == null)
         {
