@@ -273,6 +273,13 @@ final class ChatUI
                     // never switch modes while an audio message is recording
                     return;
                 }
+                // safety: changing the private recipient must never carry a
+                // draft over to another peer -- clear the input immediately
+                // when the lock is pressed to re-pick the recipient
+                if (ga.private_target_pubkey != null)
+                {
+                    input.setText("");
+                }
                 GroupPrivatePeerPicker.show(ga, ga::enter_private_mode);
             });
         }
