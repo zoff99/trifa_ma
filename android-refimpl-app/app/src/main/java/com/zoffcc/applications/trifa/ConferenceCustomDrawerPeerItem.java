@@ -41,7 +41,6 @@ import static com.zoffcc.applications.trifa.HelperGeneric.StringSignature2;
 import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
 import static com.zoffcc.applications.trifa.MainActivity.context_s;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
-import static com.zoffcc.applications.trifa.HelperGeneric.hash_to_bucket;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
@@ -136,12 +135,11 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
         {
             try
             {
-                int peer_color_fg = c.getResources().getColor(R.color.colorPrimaryDark);
-                int peer_color_bg = c.getResources().getColor(R.color.material_drawer_background);
-                int alpha_value = 160;
-
-                peer_color_bg = ChatColors.get_shade(
-                    ChatColors.PeerAvatarColors[hash_to_bucket(peer_pubkey, ChatColors.get_size())], peer_pubkey);
+                // Match the chat bubble peer color (ChatUI.senderColor is
+                // the master palette); pick a contrasting smiley foreground.
+                int peer_color_bg = ChatUI.senderColor(c, peer_pubkey);
+                int peer_color_fg = HelperGeneric.isColorDarkBrightness(peer_color_bg) ?
+                    Color.WHITE : Color.parseColor("#DE000000");
 
                 final Drawable smiley_face = new IconicsDrawable(context_s).
                     icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).

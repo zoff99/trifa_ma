@@ -45,7 +45,6 @@ import androidx.appcompat.widget.Toolbar;
 
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 import static com.zoffcc.applications.trifa.HelperGeneric.fourbytes_of_long_to_hex;
-import static com.zoffcc.applications.trifa.HelperGeneric.hash_to_bucket;
 import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
 import static com.zoffcc.applications.trifa.HelperGeneric.update_savedata_file_wrapper;
 import static com.zoffcc.applications.trifa.HelperGroup.get_group_peernum_from_peer_pubkey;
@@ -292,9 +291,11 @@ public class GroupPeerInfoActivity extends AppCompatActivity
 
         try
         {
-            int peer_color_fg = getResources().getColor(R.color.colorPrimaryDark);
-            int peer_color_bg = ChatColors.get_shade(
-                    ChatColors.PeerAvatarColors[hash_to_bucket(peer_pubkey, ChatColors.get_size())], peer_pubkey);
+            // Match the chat bubble peer color (ChatUI.senderColor is the
+            // master palette); pick a contrasting smiley foreground.
+            int peer_color_bg = ChatUI.senderColor(this, peer_pubkey);
+            int peer_color_fg = HelperGeneric.isColorDarkBrightness(peer_color_bg) ?
+                    Color.WHITE : Color.parseColor("#DE000000");
 
             final Drawable smiley_face = new IconicsDrawable(context_s).icon(
                     GoogleMaterial.Icon.gmd_sentiment_satisfied).backgroundColor(Color.TRANSPARENT).color(
