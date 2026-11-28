@@ -19,9 +19,7 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -388,30 +386,12 @@ final class ChatUI
             sendBg.setShape(GradientDrawable.OVAL);
             sendBg.setColor(peerColor);
             action.setBackground(sendBg);
-            action.setImageDrawable(privateSendIcon(a, peerColor));
-            action.clearColorFilter();
+            // single white-tinted vector (plane + lock badge cutout), the
+            // same rendering path as the regular send button
+            action.setImageResource(R.drawable.chat_ic_send_private);
+            action.setColorFilter(Color.WHITE);
             action.setContentDescription(a.getString(R.string.chat_private_send));
         }
-    }
-
-    /** Send glyph with a small lock badge (white circle, peer-colored lock). */
-    static Drawable privateSendIcon(Context c, int peerColor)
-    {
-        final Drawable send = ContextCompat.getDrawable(c, R.drawable.chat_ic_send).mutate();
-        send.setTint(Color.WHITE);
-        final GradientDrawable badgeBg = new GradientDrawable();
-        badgeBg.setShape(GradientDrawable.OVAL);
-        badgeBg.setColor(Color.WHITE);
-        final Drawable lock = ContextCompat.getDrawable(c, R.drawable.chat_ic_private_lock).mutate();
-        lock.setTint(peerColor);
-        final LayerDrawable icon = new LayerDrawable(new Drawable[]{send, badgeBg, lock});
-        // the send action button is 50dp with 13dp padding -> 24dp content
-        final int size = dp(c, 24);
-        final int badge = dp(c, 14);
-        icon.setLayerInset(1, size - badge, size - badge, 0, 0);
-        final int lockInset = dp(c, 3);
-        icon.setLayerInset(2, size - badge + lockInset, size - badge + lockInset, lockInset, lockInset);
-        return icon;
     }
 
     /** Last 6 hex chars of a peer pubkey, as used by the private msg chip. */
