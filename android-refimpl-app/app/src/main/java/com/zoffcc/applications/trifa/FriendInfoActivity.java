@@ -130,10 +130,8 @@ public class FriendInfoActivity extends AppCompatActivity
 
         // copy-to-clipboard helpers for the long monospace values
         ImageView copy_pubkey = (ImageView) findViewById(R.id.fi_copy_pubkey);
-        ImageView copy_relay = (ImageView) findViewById(R.id.fi_copy_relay);
         ImageView copy_push = (ImageView) findViewById(R.id.fi_copy_push);
         copy_pubkey.setOnClickListener(v -> copy_to_clipboard(friend_pubkey));
-        copy_relay.setOnClickListener(v -> copy_to_clipboard(get_relay_for_friend(friend_pubkey)));
         copy_push.setOnClickListener(v -> copy_to_clipboard(get_pushurl_for_friend(friend_pubkey)));
 
         mytoxid.setText("*error*");

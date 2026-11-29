@@ -23,7 +23,7 @@
     <dimen name="info_card_radius">16dp</dimen>
     <dimen name="info_block_radius">10dp</dimen>
     <dimen name="info_btn_radius">12dp</dimen>
-    <dimen name="info_avatar">96dp</dimen>
+    <dimen name="info_avatar">144dp</dimen>
 
     <!-- Section / field labels -->
     <string name="info_friend_title">Friend Info</string>
@@ -44,8 +44,6 @@
     <string name="info_apply_role">Apply</string>
     <string name="info_notifications">Notifications</string>
     <string name="info_peer_notifications">Peer notifications</string>
-    <string name="info_private_message">Private message</string>
-    <string name="info_private_hint">Only this peer will see this…</string>
     <string name="info_kick_peer">Kick peer from group</string>
     <string name="info_copy">Copy</string>
     <string name="info_copied">Copied to clipboard</string>

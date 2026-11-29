@@ -32,14 +32,12 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.IconicsDrawable;
-import com.zoffcc.applications.sorm.GroupMessage;
 import com.zoffcc.applications.sorm.GroupPeerDB;
 
 import java.util.Random;
@@ -50,13 +48,11 @@ import androidx.appcompat.widget.AppCompatSpinner;
 import androidx.appcompat.widget.Toolbar;
 
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
-import static com.zoffcc.applications.trifa.HelperGeneric.fourbytes_of_long_to_hex;
 import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
 import static com.zoffcc.applications.trifa.HelperGeneric.update_savedata_file_wrapper;
 import static com.zoffcc.applications.trifa.HelperGroup.get_group_peernum_from_peer_pubkey;
 import static com.zoffcc.applications.trifa.HelperGroup.group_notification_silent_peer_get;
 import static com.zoffcc.applications.trifa.HelperGroup.group_notification_silent_peer_set;
-import static com.zoffcc.applications.trifa.HelperGroup.insert_into_group_message_db;
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_by_groupid__wrapper;
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_peer_get_name__wrapper;
 import static com.zoffcc.applications.trifa.HelperGroup.update_group_in_groupmessagelist;
@@ -67,10 +63,7 @@ import static com.zoffcc.applications.trifa.MainActivity.tox_group_mod_kick_peer
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_get_connection_status;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mod_set_role;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_get_role;
-import static com.zoffcc.applications.trifa.MainActivity.tox_group_self_get_public_key;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_send_custom_private_packet;
-import static com.zoffcc.applications.trifa.MainActivity.tox_group_send_private_message_by_peerpubkey;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_TYPE_TEXT;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class GroupPeerInfoActivity extends AppCompatActivity
@@ -79,7 +72,6 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     de.hdodenhof.circleimageview.CircleImageView profile_icon = null;
     TextView peer_toxid = null;
     TextView peer_name = null;
-    EditText group_send_private_message = null;
     String peer_pubkey = null;
     TextView group_peerrole_text = null;
     TextView peer_first_join_text = null;
@@ -107,7 +99,6 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         peer_toxid = (TextView) findViewById(R.id.pi_toxprvkey_textview);
         peer_name = (TextView) findViewById(R.id.pi_nick_text);
         group_peerrole_text = (TextView) findViewById(R.id.group_peerrole_text);
-        group_send_private_message = (EditText) findViewById(R.id.group_send_private_message);
         group_kickpeer_button = findViewById(R.id.group_kickpeer_button);
         group_notification_silent_button = findViewById(R.id.group_notification_silent_button);
         group_peerrole_select = findViewById(R.id.group_peerrole_select);
@@ -115,9 +106,9 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         peer_first_join_text = findViewById(R.id.peer_first_join_text);
 
         this.tox_ngc_group_role_items = new String[]{"---", "MODERATOR", "USER", "OBSERVER"};
-        ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item,
+        ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(this, R.layout.info_spinner_item,
                                                                 tox_ngc_group_role_items);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        adapter.setDropDownViewResource(R.layout.info_spinner_dropdown_item);
         group_peerrole_select.setAdapter(adapter);
 
         group_peerrole_select.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener()
@@ -250,9 +241,6 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         ImageView copy_pubkey = (ImageView) findViewById(R.id.pi_copy_pubkey);
         copy_pubkey.setOnClickListener(v -> copy_to_clipboard(peer_pubkey));
 
-        ImageView send_private = (ImageView) findViewById(R.id.pi_send_private);
-        send_private.setOnClickListener(v -> send_private_message_now());
-
         update_presence();
 
         final Drawable d1 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
@@ -340,63 +328,6 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         catch (Exception e2)
         {
             e2.printStackTrace();
-        }
-    }
-
-    @Override
-    protected void onPause()
-    {
-        super.onPause();
-        // leaving the screen also sends a pending private message (legacy UX).
-        // after a successful send the field is cleared, so this is a no-op if
-        // the user already tapped the send button.
-        send_private_message_now();
-    }
-
-    // send the private message currently in the input box (used by the send
-    // button and by onPause). clears the field on success so it is not sent twice.
-    private void send_private_message_now()
-    {
-        try
-        {
-            String private_message_text = group_send_private_message.getText().toString();
-            if (private_message_text != null)
-            {
-                if (private_message_text.length() > 0)
-                {
-                    long res = tox_group_send_private_message_by_peerpubkey(tox_group_by_groupid__wrapper(group_id),
-                                                                           peer_pubkey, 0, private_message_text);
-                    Log.i(TAG, "send_private_message_now:res=" + res);
-
-                    if (res >= 0)
-                    {
-                        GroupMessage m = new GroupMessage();
-                        m.is_new = false; // own messages are always "not new"
-                        m.tox_group_peer_pubkey = tox_group_self_get_public_key(
-                                tox_group_by_groupid__wrapper(group_id)).toUpperCase();
-                        m.direction = 1; // msg sent
-                        m.TOX_MESSAGE_TYPE = 0;
-                        m.read = true; // !!!! there is not "read status" with conferences in Tox !!!!
-                        m.tox_group_peername = null;
-                        m.sent_privately_to_tox_group_peer_pubkey = peer_pubkey;
-                        m.private_message = 1;
-                        m.group_identifier = group_id;
-                        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
-                        m.sent_timestamp = System.currentTimeMillis();
-                        m.rcvd_timestamp = System.currentTimeMillis(); // since we do not have anything better assume "now"
-                        m.text = private_message_text;
-                        m.was_synced = false;
-                        m.message_id_tox = fourbytes_of_long_to_hex(res);
-                        m.TRIFA_SYNC_TYPE = TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NONE.value;
-
-                        insert_into_group_message_db(m, true);
-                        group_send_private_message.setText("");
-                    }
-                }
-            }
-        }
-        catch (Exception ignored)
-        {
         }
     }
 

@@ -38,7 +38,7 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">@color/info_accent</item>
-        <item name="android:textSize">11sp</item>
+        <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:letterSpacing">0.08</item>
@@ -49,7 +49,7 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">@color/info_meta</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">15sp</item>
     </style>
 
     <style name="InfoMono">
@@ -61,15 +61,15 @@
         <item name="android:padding">10dp</item>
         <item name="android:textColor">@color/info_text</item>
         <item name="android:textIsSelectable">true</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:lineSpacingExtra">2dp</item>
         <item name="android:breakStrategy">simple</item>
     </style>
 
     <style name="InfoCopyBtn">
-        <item name="android:layout_width">32dp</item>
-        <item name="android:layout_height">32dp</item>
-        <item name="android:padding">6dp</item>
+        <item name="android:layout_width">36dp</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:padding">7dp</item>
         <item name="android:src">@drawable/info_ic_copy</item>
         <item name="android:tint">@color/info_accent</item>
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
