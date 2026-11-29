@@ -33,6 +33,50 @@
         <item name="color">@android:color/white</item>
     </style>
 
+    <!-- Design A info-screen shared styles -->
+    <style name="InfoSection">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/info_accent</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:layout_marginBottom">9dp</item>
+    </style>
+
+    <style name="InfoLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/info_meta</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="InfoMono">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:background">@drawable/info_mono_bg</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:textColor">@color/info_text</item>
+        <item name="android:textIsSelectable">true</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+        <item name="android:breakStrategy">simple</item>
+    </style>
+
+    <style name="InfoCopyBtn">
+        <item name="android:layout_width">32dp</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:padding">6dp</item>
+        <item name="android:src">@drawable/info_ic_copy</item>
+        <item name="android:tint">@color/info_accent</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
 
     <!--<style name="MainActyActionBar" parent="ThemeOverlay.AppCompat.Dark.ActionBar">-->
     <!--<item name="contentInsetStart">0dp</item>-->

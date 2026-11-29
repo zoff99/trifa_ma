@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night-mode overrides for the Design A info screens. Same resource names
+         as values/info_ui.xml so @color/info_* and the drawables that reference
+         them resolve to the dark palette automatically. -->
+    <color name="info_canvas">#0B141A</color>
+    <color name="info_surface">#172725</color>
+    <color name="info_text">#EDF5F2</color>
+    <color name="info_meta">#B1C7BE</color>
+    <color name="info_accent">#3FBFA8</color>
+    <color name="info_accent_soft">#22403A</color>
+    <color name="info_chip">#2B3A38</color>
+    <color name="info_line">#2C3B39</color>
+    <color name="info_input">#243A34</color>
+    <color name="info_mono_bg">#20302C</color>
+    <color name="info_danger">#FF8A80</color>
+    <color name="info_danger_soft">#3A2624</color>
+    <color name="info_header">#172725</color>
+    <color name="info_on_header">#EDF5F2</color>
+    <color name="info_on_header2">#B1C7BE</color>
+    <color name="info_online">#5BD08A</color>
+</resources>

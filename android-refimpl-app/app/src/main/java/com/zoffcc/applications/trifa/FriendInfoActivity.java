@@ -20,7 +20,10 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Intent;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.Html;
@@ -28,10 +31,13 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
 import android.util.Log;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.IconicsDrawable;
@@ -81,6 +87,8 @@ public class FriendInfoActivity extends AppCompatActivity
     TextView fi_pushurl_text = null;
     Button remove_friend_pushurl_button = null;
     String friend_pubkey = null;
+    View fi_presence_dot = null;
+    TextView fi_presence_text = null;
 
     long friendnum = -1;
 
@@ -111,6 +119,22 @@ public class FriendInfoActivity extends AppCompatActivity
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null)
+        {
+            getSupportActionBar().setTitle(R.string.info_friend_title);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
+        fi_presence_dot = findViewById(R.id.fi_presence_dot);
+        fi_presence_text = (TextView) findViewById(R.id.fi_presence_text);
+
+        // copy-to-clipboard helpers for the long monospace values
+        ImageView copy_pubkey = (ImageView) findViewById(R.id.fi_copy_pubkey);
+        ImageView copy_relay = (ImageView) findViewById(R.id.fi_copy_relay);
+        ImageView copy_push = (ImageView) findViewById(R.id.fi_copy_push);
+        copy_pubkey.setOnClickListener(v -> copy_to_clipboard(friend_pubkey));
+        copy_relay.setOnClickListener(v -> copy_to_clipboard(get_relay_for_friend(friend_pubkey)));
+        copy_push.setOnClickListener(v -> copy_to_clipboard(get_pushurl_for_friend(friend_pubkey)));
 
         mytoxid.setText("*error*");
         mynick.setText("*error*");
@@ -324,6 +348,7 @@ public class FriendInfoActivity extends AppCompatActivity
 
                                     mynick.setText(f.name);
                                     mystatus_message.setText(f.status_message);
+                                    update_presence(f);
                                 }
                                 catch (Exception e)
                                 {
@@ -380,6 +405,73 @@ public class FriendInfoActivity extends AppCompatActivity
             Log.i(TAG, "EE2:" + e.getMessage());
         }
 
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item)
+    {
+        if (item.getItemId() == android.R.id.home)
+        {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void copy_to_clipboard(String text)
+    {
+        try
+        {
+            if (text == null)
+            {
+                return;
+            }
+            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("tox", text));
+            Toast.makeText(this, R.string.info_copied, Toast.LENGTH_SHORT).show();
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "copy_to_clipboard:" + e.getMessage());
+        }
+    }
+
+    // reflect the friend's real connection / user status in the hero
+    private void update_presence(FriendList f)
+    {
+        try
+        {
+            boolean online = (f != null) && (f.TOX_CONNECTION_real != 0);
+            int status = (f == null) ? 0 : f.TOX_USER_STATUS;
+            int label;
+            if (!online)
+            {
+                label = R.string.chat_offline;
+            }
+            else if (status == 1)
+            {
+                label = R.string.chat_away;
+            }
+            else if (status == 2)
+            {
+                label = R.string.chat_busy;
+            }
+            else
+            {
+                label = R.string.chat_online;
+            }
+            int color = getResources().getColor(online ? R.color.info_online : R.color.info_meta);
+            fi_presence_text.setText(label);
+            fi_presence_text.setTextColor(color);
+            if (fi_presence_dot.getBackground() != null)
+            {
+                fi_presence_dot.getBackground().mutate().setColorFilter(color, PorterDuff.Mode.SRC_IN);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "update_presence:" + e.getMessage());
+        }
     }
 
     @Override

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Design A ("Profile Card") palette for the FriendInfo / GroupPeerInfo
+         redesign. Day values here; night overrides in values-night/info_ui.xml.
+         Derived from the existing conversation palette (chat_ui.xml). -->
+    <color name="info_canvas">#ECE5DD</color>
+    <color name="info_surface">#FFFFFF</color>
+    <color name="info_text">#17231F</color>
+    <color name="info_meta">#586B63</color>
+    <color name="info_accent">#168574</color>
+    <color name="info_accent_soft">#E2EEEA</color>
+    <color name="info_chip">#E9ECEF</color>
+    <color name="info_line">#E3DED6</color>
+    <color name="info_input">#FBFAF7</color>
+    <color name="info_mono_bg">#F1EEE8</color>
+    <color name="info_danger">#C62828</color>
+    <color name="info_danger_soft">#FBE9E7</color>
+    <color name="info_header">#125C56</color>
+    <color name="info_on_header">#FFFFFF</color>
+    <color name="info_on_header2">#D0E5E1</color>
+    <color name="info_online">#2E9E5B</color>
+
+    <dimen name="info_card_radius">16dp</dimen>
+    <dimen name="info_block_radius">10dp</dimen>
+    <dimen name="info_btn_radius">12dp</dimen>
+    <dimen name="info_avatar">96dp</dimen>
+
+    <!-- Section / field labels -->
+    <string name="info_friend_title">Friend Info</string>
+    <string name="info_peer_title">Peer Info</string>
+    <string name="info_identity">Identity</string>
+    <string name="info_connection">Connection</string>
+    <string name="info_preferences">Preferences</string>
+    <string name="info_manage">Manage</string>
+    <string name="info_tox_pubkey">Tox Pubkey</string>
+    <string name="info_ip_address">IP address</string>
+    <string name="info_relay_pubkey">Relay pubkey</string>
+    <string name="info_push_url">Push URL</string>
+    <string name="info_capabilities">Capabilities</string>
+    <string name="info_first_joined">First joined</string>
+    <string name="info_group_role">Group role</string>
+    <string name="info_current_role">Current role</string>
+    <string name="info_set_new_role">Set new role</string>
+    <string name="info_apply_role">Apply</string>
+    <string name="info_notifications">Notifications</string>
+    <string name="info_peer_notifications">Peer notifications</string>
+    <string name="info_private_message">Private message</string>
+    <string name="info_private_hint">Only this peer will see this…</string>
+    <string name="info_kick_peer">Kick peer from group</string>
+    <string name="info_copy">Copy</string>
+    <string name="info_copied">Copied to clipboard</string>
+</resources>

@@ -20,16 +20,22 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Intent;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.IconicsDrawable;
@@ -58,6 +64,7 @@ import static com.zoffcc.applications.trifa.HelperGroup.update_group_peer_in_db;
 import static com.zoffcc.applications.trifa.MainActivity.context_s;
 import static com.zoffcc.applications.trifa.MainActivity.group_message_list_activity;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mod_kick_peer;
+import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_get_connection_status;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mod_set_role;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_get_role;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_self_get_public_key;
@@ -82,6 +89,8 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     String group_id = null;
     private String[] tox_ngc_group_role_items;
     private AppCompatButton group_peerrole_set_button = null;
+    View pi_presence_dot = null;
+    TextView pi_presence_text = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
@@ -229,6 +238,22 @@ public class GroupPeerInfoActivity extends AppCompatActivity
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null)
+        {
+            getSupportActionBar().setTitle(R.string.info_peer_title);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
+        pi_presence_dot = findViewById(R.id.pi_presence_dot);
+        pi_presence_text = (TextView) findViewById(R.id.pi_presence_text);
+
+        ImageView copy_pubkey = (ImageView) findViewById(R.id.pi_copy_pubkey);
+        copy_pubkey.setOnClickListener(v -> copy_to_clipboard(peer_pubkey));
+
+        ImageView send_private = (ImageView) findViewById(R.id.pi_send_private);
+        send_private.setOnClickListener(v -> send_private_message_now());
+
+        update_presence();
 
         final Drawable d1 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
                 getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
@@ -322,7 +347,16 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     protected void onPause()
     {
         super.onPause();
+        // leaving the screen also sends a pending private message (legacy UX).
+        // after a successful send the field is cleared, so this is a no-op if
+        // the user already tapped the send button.
+        send_private_message_now();
+    }
 
+    // send the private message currently in the input box (used by the send
+    // button and by onPause). clears the field on success so it is not sent twice.
+    private void send_private_message_now()
+    {
         try
         {
             String private_message_text = group_send_private_message.getText().toString();
@@ -332,7 +366,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
                 {
                     long res = tox_group_send_private_message_by_peerpubkey(tox_group_by_groupid__wrapper(group_id),
                                                                            peer_pubkey, 0, private_message_text);
-                    Log.i(TAG, "onPause:tox_group_send_private_message_by_peerpubkey:res=" + res);
+                    Log.i(TAG, "send_private_message_now:res=" + res);
 
                     if (res >= 0)
                     {
@@ -356,12 +390,65 @@ public class GroupPeerInfoActivity extends AppCompatActivity
                         m.TRIFA_SYNC_TYPE = TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NONE.value;
 
                         insert_into_group_message_db(m, true);
+                        group_send_private_message.setText("");
                     }
                 }
             }
         }
         catch (Exception ignored)
         {
+        }
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item)
+    {
+        if (item.getItemId() == android.R.id.home)
+        {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void copy_to_clipboard(String text)
+    {
+        try
+        {
+            if (text == null)
+            {
+                return;
+            }
+            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("tox", text));
+            Toast.makeText(this, R.string.info_copied, Toast.LENGTH_SHORT).show();
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "copy_to_clipboard:" + e.getMessage());
+        }
+    }
+
+    // reflect the peer's real connection status in the hero
+    private void update_presence()
+    {
+        try
+        {
+            long group_num = tox_group_by_groupid__wrapper(group_id);
+            long peer_num = get_group_peernum_from_peer_pubkey(group_id, peer_pubkey);
+            int connection = tox_group_peer_get_connection_status(group_num, peer_num);
+            boolean online = connection != ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value;
+            int color = getResources().getColor(online ? R.color.info_online : R.color.info_meta);
+            pi_presence_text.setText(online ? R.string.chat_online : R.string.chat_offline);
+            pi_presence_text.setTextColor(color);
+            if (pi_presence_dot.getBackground() != null)
+            {
+                pi_presence_dot.getBackground().mutate().setColorFilter(color, PorterDuff.Mode.SRC_IN);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "update_presence:" + e.getMessage());
         }
     }
 
