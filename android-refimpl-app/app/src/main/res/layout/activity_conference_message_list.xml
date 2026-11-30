@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:fitsSystemWindows="true" android:background="@drawable/chat_canvas">
+ <!-- Hidden button that opens the "add friend to this conference" picker.
+      It is triggered from the 3-dot menu, exactly like in the group chat. -->
+ <ImageButton android:id="@+id/add_friend_conference" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" android:onClick="show_add_friend_conference"/>
  <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:background="@drawable/chat_header_bg" app:contentInsetStart="0dp" app:contentInsetStartWithNavigation="0dp" app:contentInsetEnd="0dp" app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
   <include layout="@layout/chat_header"/>
  </androidx.appcompat.widget.Toolbar>

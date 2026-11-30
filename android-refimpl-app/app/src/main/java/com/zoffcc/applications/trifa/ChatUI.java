@@ -140,6 +140,11 @@ final class ChatUI
                     menu.getMenu().add(0, 2, 2, R.string.chat_media_gallery);
                     menu.getMenu().add(0, 6, 3, a.getString(R.string.add_friend_activity_name));
                 }
+                else if (kind == CONFERENCE)
+                {
+                    // old PGC conferences can invite friends too
+                    menu.getMenu().add(0, 6, 2, a.getString(R.string.add_friend_activity_name));
+                }
             }
             menu.setOnMenuItemClickListener(item -> {
                 switch (item.getItemId())
