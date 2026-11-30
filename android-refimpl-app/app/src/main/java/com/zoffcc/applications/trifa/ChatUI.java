@@ -166,7 +166,12 @@ final class ChatUI
                 i.putExtra("friendnum", ((MessageListActivity) a).get_current_friendnum());
                 a.startActivity(i);
             }
-            else more.performClick();
+            else
+            {
+                // Group name / active users opens the info page of the chat,
+                // not the 3-dot menu. The menu is still on the 3-dot button.
+                openChatInfo(a, kind);
+            }
         });
         final TextView oldTitle = a.findViewById(R.id.ml_maintext);
         oldTitle.addTextChangedListener(new SimpleWatcher()
@@ -214,6 +219,35 @@ final class ChatUI
         if (kind == FRIEND)
         {
             ((MessageListActivity) a).refresh_friend_presence();
+        }
+    }
+
+    /**
+     * Open the info page that belongs to this chat:
+     *   group      -> GroupInfoActivity
+     *   conference -> ConferenceInfoActivity
+     * Called when the user taps the chat name in the top bar.
+     */
+    static void openChatInfo(AppCompatActivity a, int kind)
+    {
+        try
+        {
+            if (kind == GROUP)
+            {
+                Intent i = new Intent(a, GroupInfoActivity.class);
+                i.putExtra("group_id", ((GroupMessageListActivity) a).get_current_group_id());
+                a.startActivity(i);
+            }
+            else if (kind == CONFERENCE)
+            {
+                Intent i = new Intent(a, ConferenceInfoActivity.class);
+                i.putExtra("conf_id", ((ConferenceMessageListActivity) a).conf_id);
+                a.startActivity(i);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
