@@ -22,6 +22,7 @@ package com.zoffcc.applications.trifa;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -39,6 +40,7 @@ import java.util.List;
 import java.util.Set;
 
 import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
 
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_by_groupid__wrapper;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_get_peerlist;
@@ -219,8 +221,28 @@ final class GroupPrivatePeerPicker
             behavior.setSkipCollapsed(true);
         }
 
+        // Only the header may move the sheet. When a gesture starts inside
+        // the peer list we tell the surrounding CoordinatorLayout to keep
+        // its hands off, so the list scrolls instead of the whole sheet
+        // sliding down. Returning false lets the ScrollView handle the
+        // gesture normally.
+        final ScrollView peer_scroll = content.findViewById(R.id.group_private_peer_scroll);
+        // A ScrollView is a nested scrolling child: without this it would
+        // hand its scroll to the bottom sheet, which again moves the sheet
+        // instead of the list.
+        ViewCompat.setNestedScrollingEnabled(peer_scroll, false);
+        peer_scroll.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                v.getParent().requestDisallowInterceptTouchEvent(true);
+                return false;
+            }
+        });
+
         // keep the sheet a sheet: cap the peer list at ~55% of the screen
-        final ScrollView scroll = content.findViewById(R.id.group_private_peer_scroll);
+        final ScrollView scroll = peer_scroll;
         final int max_height = (int) (a.getResources().getDisplayMetrics().heightPixels * 0.55f);
         scroll.post(() -> {
             if (list.getHeight() > max_height)
