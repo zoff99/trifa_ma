@@ -3795,25 +3795,38 @@ public class HelperGeneric
             // Everything is drawn into a fixed size working bitmap, so the
             // glow and the dot always have the same proportions, no matter
             // how big the source image is.
+            //
+            // Sizes are in "working pixels" of that 256x256 bitmap:
+            //   canvas_size  whole bitmap
+            //   icon_size    the app icon, centered, with a margin left for
+            //                the glow so the glow is not cut off
+            //   dot_radius   the status dot in the lower right corner
             final int canvas_size = 256;
-            final int icon_size = 216;
-            final int icon_left = 6;
-            final int icon_top = 6;
-            final int dot_radius = 42;
-            final int dot_center_x = canvas_size - dot_radius - 12;
-            final int dot_center_y = canvas_size - dot_radius - 12;
+            final int icon_size = 208;
+            final int icon_left = (canvas_size - icon_size) / 2;
+            final int icon_top = (canvas_size - icon_size) / 2;
+            final int dot_radius = 26;
+            final int dot_center_x = canvas_size - dot_radius - 14;
+            final int dot_center_y = canvas_size - dot_radius - 14;
 
             Bitmap result = Bitmap.createBitmap(canvas_size, canvas_size, Bitmap.Config.ARGB_8888);
+
+            // DENSITY_NONE means "these are plain pixels, do not scale them
+            // for the screen density". Without it Android may scale the
+            // bitmap again when it is put into the ImageView, which made the
+            // icon far too big for the top bar.
+            result.setDensity(Bitmap.DENSITY_NONE);
+
             Canvas canvas = new Canvas(result);
 
             // --- 1. soft glow around the icon -------------------------------
             Bitmap alpha = Bitmap.createScaledBitmap(source.extractAlpha(), icon_size, icon_size, true);
             Paint glow_paint = new Paint();
-            float glow_radius = 14f;
+            float glow_radius = 12f;
             if (is_nightmode_active(c))
             {
                 // on a dark background the glow has to be a bit wider
-                glow_radius = 20f;
+                glow_radius = 16f;
             }
             glow_paint.setMaskFilter(new BlurMaskFilter(glow_radius, BlurMaskFilter.Blur.OUTER));
             glow_paint.setColor(blur_color);
@@ -3826,13 +3839,13 @@ public class HelperGeneric
             Bitmap icon = Bitmap.createScaledBitmap(source, icon_size, icon_size, true);
             canvas.drawBitmap(icon, icon_left, icon_top, null);
 
-            // --- 3. status dot in the corner --------------------------------
+            // --- 3. small status dot in the corner --------------------------
             // The outline uses the header color, so the dot is separated
             // from the icon on the light and on the dark theme.
             Paint dot_outline = new Paint(Paint.ANTI_ALIAS_FLAG);
             dot_outline.setStyle(Paint.Style.FILL);
             dot_outline.setColor(ContextCompat.getColor(c, R.color.main_list_header));
-            canvas.drawCircle(dot_center_x, dot_center_y, dot_radius + 9, dot_outline);
+            canvas.drawCircle(dot_center_x, dot_center_y, dot_radius + 7, dot_outline);
 
             Paint dot_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
             dot_paint.setStyle(Paint.Style.FILL);

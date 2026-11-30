@@ -120,16 +120,19 @@
                             android:textSize="12sp"
                             android:visibility="visible" />
 
+                        <!-- The toxproxy status icon. A fixed square size
+                             plus fitCenter keeps it fully visible: the old
+                             70dp x match_parent with fitStart let the icon
+                             overflow the 55dp high top bar. -->
                         <ImageView
                             android:id="@+id/main_maintopimage"
-                            android:layout_width="70dp"
-                            android:layout_height="match_parent"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_gravity="center_vertical"
                             android:layout_margin="0dp"
-                            android:paddingLeft="5dp"
-                            android:paddingTop="0dp"
-                            android:paddingRight="5dp"
-                            android:paddingBottom="0dp"
-                            android:scaleType="fitStart"
+                            android:layout_marginLeft="3dp"
+                            android:padding="0dp"
+                            android:scaleType="fitCenter"
                             android:src="@null"
                             android:visibility="gone" />
 
