@@ -195,7 +195,7 @@
                     android:id="@+id/group_notification_silent_button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/info_btn_outline"
+                    android:background="@drawable/info_btn_outline_ripple"
                     android:drawableStart="@drawable/info_ic_bell_off"
                     android:drawablePadding="8dp"
                     android:drawableTint="@color/info_accent"

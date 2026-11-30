@@ -145,34 +145,16 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             }
         });
 
-        boolean notification_silent = group_notification_silent_peer_get(group_id, peer_pubkey);
-        if (notification_silent) {
-            group_notification_silent_button.setText("activate Notifications for Peer");
-        } else {
-            group_notification_silent_button.setText("mute Notifications for Peer");
-        }
+        // Show the current state on the button, and ask before changing it.
+        update_notification_button();
         group_notification_silent_button.setOnClickListener(new View.OnClickListener()
         {
             @Override
             public void onClick(View view)
             {
-                try
-                {
-                    boolean notification_silent1 = group_notification_silent_peer_get(group_id, peer_pubkey);
-                    group_notification_silent_peer_set(group_id, peer_pubkey, !notification_silent1);
-                    if (!notification_silent1) {
-                        group_notification_silent_button.setText("activate Notifications for Peer");
-                    } else {
-                        group_notification_silent_button.setText("mute Notifications for Peer");
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
+                confirm_toggle_notifications();
             }
         });
-
 
         // Kicking is destructive, so the button only opens a confirmation
         // dialog; the real work happens in kick_peer_now().
@@ -381,6 +363,94 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         {
             e.printStackTrace();
             show_toast(getString(R.string.info_role_change_failed));
+        }
+    }
+
+    /**
+     * Write the current notification state on the button. The labels are
+     * deliberately short ("Mute peer" / "Unmute peer") so the button never
+     * becomes wider than the screen.
+     */
+    private void update_notification_button()
+    {
+        boolean muted = group_notification_silent_peer_get(group_id, peer_pubkey);
+
+        if (muted)
+        {
+            group_notification_silent_button.setText(R.string.info_unmute_peer);
+        }
+        else
+        {
+            group_notification_silent_button.setText(R.string.info_mute_peer);
+        }
+    }
+
+    /**
+     * Step 1 of the notification toggle: ask the user to confirm. The dialog
+     * text depends on the current state, so it always says what will happen.
+     */
+    private void confirm_toggle_notifications()
+    {
+        boolean muted = group_notification_silent_peer_get(group_id, peer_pubkey);
+        String name = peer_name.getText().toString();
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setNegativeButton(R.string.info_cancel, null);
+
+        if (muted)
+        {
+            builder.setTitle(R.string.info_unmute_confirm_title);
+            builder.setMessage(getString(R.string.info_unmute_confirm_text, name));
+            builder.setPositiveButton(R.string.info_unmute, new DialogInterface.OnClickListener()
+            {
+                @Override
+                public void onClick(DialogInterface dialog, int which)
+                {
+                    toggle_notifications_now();
+                }
+            });
+        }
+        else
+        {
+            builder.setTitle(R.string.info_mute_confirm_title);
+            builder.setMessage(getString(R.string.info_mute_confirm_text, name));
+            builder.setPositiveButton(R.string.info_mute, new DialogInterface.OnClickListener()
+            {
+                @Override
+                public void onClick(DialogInterface dialog, int which)
+                {
+                    toggle_notifications_now();
+                }
+            });
+        }
+
+        builder.show();
+    }
+
+    /**
+     * Step 2 of the notification toggle: store the new state and refresh the
+     * button label.
+     */
+    private void toggle_notifications_now()
+    {
+        try
+        {
+            boolean muted = group_notification_silent_peer_get(group_id, peer_pubkey);
+            group_notification_silent_peer_set(group_id, peer_pubkey, !muted);
+            update_notification_button();
+
+            if (muted)
+            {
+                show_toast(getString(R.string.info_notifications_on));
+            }
+            else
+            {
+                show_toast(getString(R.string.info_notifications_muted));
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 

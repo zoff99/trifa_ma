@@ -74,6 +74,16 @@
     <string name="info_kick_confirm_text">%1$s will be removed from this group.</string>
     <string name="info_peer_kicked">Peer kicked</string>
     <string name="info_kick_failed">Could not kick the peer</string>
+    <string name="info_mute_peer">Mute peer</string>
+    <string name="info_unmute_peer">Unmute peer</string>
+    <string name="info_mute">Mute</string>
+    <string name="info_unmute">Unmute</string>
+    <string name="info_mute_confirm_title">Mute peer?</string>
+    <string name="info_mute_confirm_text">You will no longer be notified about messages from %1$s.</string>
+    <string name="info_unmute_confirm_title">Unmute peer?</string>
+    <string name="info_unmute_confirm_text">You will get notifications for messages from %1$s again.</string>
+    <string name="info_notifications_muted">Notifications muted</string>
+    <string name="info_notifications_on">Notifications enabled</string>
     <string name="info_copy">Copy</string>
     <string name="info_copied">Copied to clipboard</string>
 </resources>
