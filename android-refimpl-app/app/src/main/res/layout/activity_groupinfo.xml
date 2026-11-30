@@ -1,384 +1,314 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Group info, built with the same "Profile Card" design as the friend info
+     page: a centered hero, then rounded cards. All original view IDs are
+     kept so GroupInfoActivity keeps working. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/info_canvas"
     android:orientation="vertical">
 
-    <androidx.appcompat.widget.Toolbar xmlns:app="http://schemas.android.com/apk/res-auto"
+    <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/colorPrimary"
+        android:background="@color/info_header"
         android:minHeight="?attr/actionBarSize"
-        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
+        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:titleTextColor="@color/info_on_header" />
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingLeft="14dp"
+            android:paddingTop="16dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="24dp">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
-            <TextView
-                android:id="@+id/group_id_text_header"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start"
-                android:layout_marginLeft="20dp"
-                android:layout_weight="0"
-                android:paddingLeft="4dp"
-                android:paddingRight="2dp"
-                android:paddingBottom="15dp"
-                android:text="@string/layout___group_id2"
-                android:textAlignment="textStart"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/group_id_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="center_horizontal"
-                android:paddingTop="12dp"
-                android:paddingBottom="15dp"
-                android:text="TOXID94583458340958309458093850934805830583085389053095DUMMY"
-                android:textIsSelectable="true"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:typeface="monospace" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
-            <TextView
-                android:id="@+id/group_privacy_status_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="center_horizontal"
-                android:text="\?\? Unknown Group Privacy State \?\?"
-                android:textIsSelectable="false"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
-            <TextView
-                android:id="@+id/group_myrole_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="center_horizontal"
-                android:text="\?\? Unknown Group Role \?\?"
-                android:textIsSelectable="false"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
-            <TextView
-                android:id="@+id/group_connection_status_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="center_horizontal"
-                android:text="\?\? Unknown Group Connection State \?\?"
-                android:textIsSelectable="false"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
+            <!-- ===== centered hero ===== -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:orientation="horizontal"
-                android:visibility="visible">
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-                <androidx.appcompat.widget.AppCompatSpinner
-                    android:id="@+id/group_voicestate_select"
+                <ImageView
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:background="@drawable/info_avatar_circle"
+                    android:contentDescription="@string/chat_participants"
+                    android:padding="24dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/chat_ic_group"
+                    app:tint="@color/info_accent" />
+
+                <TextView
+                    android:id="@+id/group_title_hero"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:textColor="@color/info_text"
+                    android:textIsSelectable="true"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/group_privacy_status_text"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="left"
-                    android:layout_weight="80"
-                    android:textSize="13sp" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/info_chip_accent_bg"
+                    android:paddingLeft="12dp"
+                    android:paddingTop="5dp"
+                    android:paddingRight="12dp"
+                    android:paddingBottom="5dp"
+                    android:textColor="@color/info_accent"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- ===== Identity card ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/info_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView style="@style/InfoSection" android:text="@string/info_identity" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView style="@style/InfoLabel" android:layout_weight="1" android:text="@string/info_group_id" />
+                    <ImageView android:id="@+id/group_copy_id" style="@style/InfoCopyBtn" android:contentDescription="@string/info_copy" />
+                </LinearLayout>
+                <TextView android:id="@+id/group_id_text" style="@style/InfoMono" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView style="@style/InfoLabel" android:layout_weight="1" android:text="@string/info_my_peer_pubkey" />
+                    <ImageView android:id="@+id/group_copy_mypubkey" style="@style/InfoCopyBtn" android:contentDescription="@string/info_copy" />
+                </LinearLayout>
+                <TextView android:id="@+id/group_mypubkey_text" style="@style/InfoMono" />
+
+                <!-- legacy headers kept (hidden) for ID compatibility -->
+                <TextView android:id="@+id/group_id_text_header" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+                <TextView android:id="@+id/group_mypubkey_text_header" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- ===== Status card ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/info_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView style="@style/InfoSection" android:text="@string/info_status" />
+
+                <TextView style="@style/InfoLabel" android:text="@string/info_my_role" />
+                <TextView
+                    android:id="@+id/group_myrole_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/info_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView style="@style/InfoLabel" android:layout_marginTop="12dp" android:text="@string/info_connection_state" />
+                <TextView
+                    android:id="@+id/group_connection_status_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/info_text"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/group_reconnect_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/info_btn_outline_ripple"
+                    android:padding="11dp"
+                    android:text="@string/info_reconnect"
+                    android:textAllCaps="false"
+                    android:textColor="@color/info_accent"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- ===== Settings card ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/info_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView style="@style/InfoSection" android:text="@string/info_group_settings" />
+
+                <TextView style="@style/InfoLabel" android:text="@string/info_group_name" />
+                <EditText
+                    android:id="@+id/group_name_text"
+                    style="@style/InfoField"
+                    android:hint="@string/info_group_name"
+                    android:imeOptions="flagNoPersonalizedLearning"
+                    android:inputType="text"
+                    android:maxLines="1" />
+
+                <TextView style="@style/InfoLabel" android:layout_marginTop="12dp" android:text="@string/info_my_name_in_group" />
+                <EditText
+                    android:id="@+id/group_myname_text"
+                    style="@style/InfoField"
+                    android:hint="@string/info_my_name_in_group"
+                    android:imeOptions="flagNoPersonalizedLearning"
+                    android:inputType="text"
+                    android:maxLines="1" />
+
+                <TextView style="@style/InfoLabel" android:layout_marginTop="12dp" android:text="@string/info_peer_limit" />
+                <EditText
+                    android:id="@+id/peer_limit_text"
+                    style="@style/InfoField"
+                    android:hint="@string/info_peer_limit"
+                    android:imeOptions="flagNoPersonalizedLearning"
+                    android:inputType="number"
+                    android:maxLines="1" />
+            </LinearLayout>
+
+            <!-- ===== Voice card ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/info_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView style="@style/InfoSection" android:text="@string/info_voice" />
+
+                <TextView style="@style/InfoLabel" android:text="@string/info_voice_state" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.AppCompatSpinner
+                        android:id="@+id/group_voicestate_select"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/info_field_bg"
+                        android:padding="6dp" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/group_voicestate_set_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="9dp"
+                        android:background="@drawable/info_btn_tonal_ripple"
+                        android:minWidth="0dp"
+                        android:paddingLeft="18dp"
+                        android:paddingTop="11dp"
+                        android:paddingRight="18dp"
+                        android:paddingBottom="11dp"
+                        android:text="@string/info_apply_role"
+                        android:textAllCaps="false"
+                        android:textColor="@color/info_on_header"
+                        android:textSize="16sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== Statistics card ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/info_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView style="@style/InfoSection" android:text="@string/info_statistics" />
+
+                <TextView
+                    android:id="@+id/group_num_msgs_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/info_ic_chart"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/info_meta"
+                    android:textColor="@color/info_text"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/group_num_system_msgs_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:drawableStart="@drawable/info_ic_chart"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/info_meta"
+                    android:textColor="@color/info_text"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- ===== Manage / danger zone ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/group_dumpofflinepeers_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/info_btn_outline_ripple"
+                    android:padding="11dp"
+                    android:text="@string/info_dump_offline_peers"
+                    android:textAllCaps="false"
+                    android:textColor="@color/info_accent"
+                    android:textSize="15sp" />
 
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/group_voicestate_set_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="right"
-                    android:layout_weight="10"
-                    android:gravity="center"
-                    android:text="Set new Voice State"
+                    android:id="@+id/group_del_sysmsgs_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:background="@drawable/info_btn_danger_ripple"
+                    android:drawableStart="@drawable/info_ic_trash"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/info_danger"
+                    android:padding="12dp"
+                    android:text="@string/layout___delete_group_system_msgs"
                     android:textAllCaps="false"
-                    android:textSize="13sp" />
-
+                    android:textColor="@color/info_danger"
+                    android:textSize="16sp" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
-            <Button
-                android:id="@+id/group_reconnect_button"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="reconnect" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
-            <Button
-                android:id="@+id/group_dumpofflinepeers_button"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="DEBUG: dump saved offline peers" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start"
-                android:layout_marginLeft="20dp"
-                android:layout_weight="0"
-                android:paddingLeft="4dp"
-                android:paddingRight="2dp"
-                android:paddingBottom="15dp"
-                android:text="@string/layout___group_peerlimit2"
-                android:textAlignment="textStart"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="20dp">
-
-                    <EditText
-                        android:id="@+id/peer_limit_text"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="20dp"
-                        android:layout_marginRight="20dp"
-                        android:hint="@string/layout___group_peerlimit"
-                        android:imeOptions="flagNoPersonalizedLearning"
-                        android:inputType="text"
-                        android:maxLines="1"
-                        android:singleLine="true" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-            </LinearLayout>
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="20dp">
-
-                    <EditText
-                        android:id="@+id/group_name_text"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="20dp"
-                        android:layout_marginRight="20dp"
-                        android:hint="@string/layout___group_name2"
-                        android:imeOptions="flagNoPersonalizedLearning"
-                        android:inputType="text"
-                        android:maxLines="1"
-                        android:singleLine="true" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-            </LinearLayout>
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
-            <TextView
-                android:id="@+id/group_mypubkey_text_header"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start"
-                android:layout_marginLeft="20dp"
-                android:layout_weight="0"
-                android:paddingLeft="4dp"
-                android:paddingRight="2dp"
-                android:paddingBottom="15dp"
-                android:text="@string/layout___group_mypubjkey2"
-                android:textAlignment="textStart"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/group_mypubkey_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="center_horizontal"
-                android:paddingTop="12dp"
-                android:paddingBottom="15dp"
-                android:text="TOXID94583458340958309458093850934805830583085389053095DUMMY"
-                android:textIsSelectable="true"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:typeface="monospace" />
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="20dp">
-
-                    <EditText
-                        android:id="@+id/group_myname_text"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="20dp"
-                        android:layout_marginRight="20dp"
-                        android:hint="@string/layout___group_myname2"
-                        android:imeOptions="flagNoPersonalizedLearning"
-                        android:inputType="text"
-                        android:maxLines="1"
-                        android:singleLine="true" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-            </LinearLayout>
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start"
-                android:layout_marginLeft="20dp"
-                android:layout_weight="0"
-                android:paddingLeft="4dp"
-                android:paddingRight="2dp"
-                android:paddingBottom="15dp"
-                android:text="@string/layout___group_message_stats"
-                android:textAlignment="textStart"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/group_num_msgs_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="center_horizontal"
-                android:paddingTop="12dp"
-                android:paddingBottom="15dp"
-                android:text="Non System Messages: ..."
-                android:textIsSelectable="true"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:typeface="monospace" />
-
-            <TextView
-                android:id="@+id/group_num_system_msgs_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="center_horizontal"
-                android:paddingTop="12dp"
-                android:paddingBottom="15dp"
-                android:text="System Messages: ..."
-                android:textIsSelectable="true"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:typeface="monospace" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/group_del_sysmsgs_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:background="@drawable/rounded_red_dark_bg"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:textColor="@android:color/white"
-                android:textAllCaps="false"
-                android:text="@string/layout___delete_group_system_msgs"
-                android:textSize="16sp"/>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="20dp" />
-
         </LinearLayout>
-
     </ScrollView>
-
 </LinearLayout>

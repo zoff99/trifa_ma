@@ -66,6 +66,18 @@
         <item name="android:breakStrategy">simple</item>
     </style>
 
+    <!-- Single line text field used on all info pages. -->
+    <style name="InfoField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:background">@drawable/info_field_bg</item>
+        <item name="android:padding">11dp</item>
+        <item name="android:textColor">@color/info_text</item>
+        <item name="android:textColorHint">@color/info_meta</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
     <style name="InfoCopyBtn">
         <item name="android:layout_width">36dp</item>
         <item name="android:layout_height">36dp</item>

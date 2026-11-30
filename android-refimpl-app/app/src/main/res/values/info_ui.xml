@@ -84,6 +84,24 @@
     <string name="info_unmute_confirm_text">You will get notifications for messages from %1$s again.</string>
     <string name="info_notifications_muted">Notifications muted</string>
     <string name="info_notifications_on">Notifications enabled</string>
+    <string name="info_group_title">Group Info</string>
+    <string name="info_conference_title">Conference Info</string>
+    <string name="info_conference_kind">Conference</string>
+    <string name="info_group_id">Group ID</string>
+    <string name="info_conference_id">Conference ID</string>
+    <string name="info_my_peer_pubkey">My peer pubkey</string>
+    <string name="info_status">Status</string>
+    <string name="info_my_role">My role</string>
+    <string name="info_connection_state">Connection</string>
+    <string name="info_reconnect">Reconnect</string>
+    <string name="info_group_settings">Group settings</string>
+    <string name="info_group_name">Group name</string>
+    <string name="info_my_name_in_group">My name in this group</string>
+    <string name="info_peer_limit">Peer limit</string>
+    <string name="info_voice">Voice</string>
+    <string name="info_voice_state">Who can send audio</string>
+    <string name="info_statistics">Statistics</string>
+    <string name="info_dump_offline_peers">Debug: dump saved offline peers</string>
     <string name="info_copy">Copy</string>
     <string name="info_copied">Copied to clipboard</string>
 </resources>

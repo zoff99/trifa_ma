@@ -19,10 +19,15 @@
 
 package com.zoffcc.applications.trifa;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.MenuItem;
+import android.widget.ImageView;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -42,6 +47,7 @@ public class ConferenceInfoActivity extends AppCompatActivity
     String conf_id = "-1";
     TextView conf_num_msgs_text = null;
     TextView conf_num_system_msgs_text = null;
+    TextView conf_title_hero = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
@@ -57,8 +63,19 @@ public class ConferenceInfoActivity extends AppCompatActivity
         conf_num_msgs_text = (TextView) findViewById(R.id.conf_num_msgs_text);
         conf_num_system_msgs_text = (TextView) findViewById(R.id.conf_num_system_msgs_text);
 
+        conf_title_hero = (TextView) findViewById(R.id.conf_title_hero);
+
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null)
+        {
+            getSupportActionBar().setTitle(R.string.info_conference_title);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
+        // copy the conference id to the clipboard
+        ImageView copy_id = (ImageView) findViewById(R.id.conf_copy_id);
+        copy_id.setOnClickListener(v -> copy_to_clipboard(conf_id));
 
         if ((conf_id == null) || (conf_id.equals("-1")))
         {
@@ -72,15 +89,41 @@ public class ConferenceInfoActivity extends AppCompatActivity
 
         try
         {
-            this_title.setText(orma.selectFromConferenceDB().
+            String conference_name = orma.selectFromConferenceDB().
                     conference_identifierEq(conf_id.toLowerCase()).
-                    toList().get(0).name);
+                    toList().get(0).name;
+            this_title.setText(conference_name);
+            conf_title_hero.setText(conference_name);
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
 
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item)
+    {
+        if (item.getItemId() == android.R.id.home)
+        {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    /** Copy a value to the clipboard and tell the user about it. */
+    private void copy_to_clipboard(String text)
+    {
+        if (text == null)
+        {
+            return;
+        }
+
+        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        cm.setPrimaryClip(ClipData.newPlainText("tox", text));
+        Toast.makeText(this, R.string.info_copied, Toast.LENGTH_SHORT).show();
     }
 
     @Override

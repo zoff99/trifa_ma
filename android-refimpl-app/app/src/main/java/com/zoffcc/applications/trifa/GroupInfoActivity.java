@@ -20,16 +20,21 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.DialogInterface;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.database.Cursor;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.zoffcc.applications.sorm.GroupPeerDB;
 
@@ -125,9 +130,9 @@ public class GroupInfoActivity extends AppCompatActivity
         group_voicestate_set_button = findViewById(R.id.group_voicestate_set_button);
 
         this.tox_ngc_group_voicestate_items = new String[]{"---", "FOUNDER", "MODERATOR", "ALL"};
-        ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item,
+        ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(this, R.layout.info_spinner_item,
                                                                 tox_ngc_group_voicestate_items);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        adapter.setDropDownViewResource(R.layout.info_spinner_dropdown_item);
         group_voicestate_select.setAdapter(adapter);
 
         int current_voicestate = 0;
@@ -219,6 +224,17 @@ public class GroupInfoActivity extends AppCompatActivity
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null)
+        {
+            getSupportActionBar().setTitle(R.string.info_group_title);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
+        // copy the long identifiers to the clipboard
+        ImageView copy_id = (ImageView) findViewById(R.id.group_copy_id);
+        copy_id.setOnClickListener(v -> copy_to_clipboard(group_id));
+        ImageView copy_mypubkey = (ImageView) findViewById(R.id.group_copy_mypubkey);
+        copy_mypubkey.setOnClickListener(v -> copy_to_clipboard(group_mypubkey_text.getText().toString()));
 
         if ((group_id == null) || (group_id.equals("-1")))
         {
@@ -270,9 +286,11 @@ public class GroupInfoActivity extends AppCompatActivity
 
         try
         {
-            this_title.setText(orma.selectFromGroupDB().
+            String group_name = orma.selectFromGroupDB().
                     group_identifierEq(group_id.toLowerCase()).
-                    toList().get(0).name);
+                    toList().get(0).name;
+            this_title.setText(group_name);
+            ((TextView) findViewById(R.id.group_title_hero)).setText(group_name);
         }
         catch (Exception e)
         {
@@ -486,12 +504,65 @@ public class GroupInfoActivity extends AppCompatActivity
         try
         {
             final int myrole = tox_group_self_get_role(group_num);
-            group_myrole_text.setText(ToxVars.Tox_Group_Role.value_str(myrole));
+            group_myrole_text.setText(short_role_name(myrole));
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item)
+    {
+        if (item.getItemId() == android.R.id.home)
+        {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    /** Copy a value to the clipboard and tell the user about it. */
+    private void copy_to_clipboard(String text)
+    {
+        if ((text == null) || (text.length() == 0))
+        {
+            return;
+        }
+
+        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        cm.setPrimaryClip(ClipData.newPlainText("tox", text));
+        Toast.makeText(this, R.string.info_copied, Toast.LENGTH_SHORT).show();
+    }
+
+    /**
+     * Short, readable role name instead of the raw tox constant
+     * "TOX_GROUP_ROLE_...".
+     */
+    private String short_role_name(int role)
+    {
+        if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_FOUNDER.value)
+        {
+            return getString(R.string.info_role_founder);
+        }
+
+        if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_MODERATOR.value)
+        {
+            return getString(R.string.info_role_moderator);
+        }
+
+        if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_USER.value)
+        {
+            return getString(R.string.info_role_user);
+        }
+
+        if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value)
+        {
+            return getString(R.string.info_role_observer);
+        }
+
+        return getString(R.string.info_role_unknown);
     }
 
     private void group_update_connected_status_on_groupinfo(final long group_num)
