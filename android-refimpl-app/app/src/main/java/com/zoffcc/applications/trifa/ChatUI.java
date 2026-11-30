@@ -349,14 +349,49 @@ final class ChatUI
         }
     }
 
+    /**
+     * Remember whether the emoji picker is open and refresh the button icon.
+     * The state is stored on the button itself (as its tag), so every chat
+     * screen keeps its own state without extra fields.
+     */
+    static void setEmojiPickerOpen(ImageView emoji_button, boolean open)
+    {
+        emoji_button.setTag(Boolean.valueOf(open));
+        updateEmojiButtonIcon(emoji_button);
+    }
+
+    /**
+     * The button left of the message input toggles between the text keyboard
+     * and the emoji picker, so it must show what the NEXT tap will open:
+     *   text keyboard active -> smiley  (tap opens the emoji picker)
+     *   emoji picker open    -> keyboard (tap opens the text keyboard)
+     */
+    static void updateEmojiButtonIcon(ImageView emoji_button)
+    {
+        Object tag = emoji_button.getTag();
+        boolean emoji_open = (tag instanceof Boolean) && ((Boolean) tag).booleanValue();
+
+        if (emoji_open)
+        {
+            emoji_button.setImageResource(R.drawable.chat_ic_keyboard);
+            emoji_button.setContentDescription(emoji_button.getContext().getString(R.string.chat_keyboard));
+        }
+        else
+        {
+            emoji_button.setImageResource(R.drawable.chat_ic_smile);
+            emoji_button.setContentDescription(emoji_button.getContext().getString(R.string.chat_emoji));
+        }
+
+        emoji_button.setColorFilter(metadataColor(emoji_button.getContext()));
+    }
+
     static void setupComposer(final AppCompatActivity a, int kind)
     {
         final EditText input = a.findViewById(R.id.ml_new_message);
         applyComposerFontSize(a);
         final ImageButton action = a.findViewById(R.id.ml_button_01);
         final ImageButton emoji = a.findViewById(R.id.insert_emoji);
-        emoji.setImageResource(R.drawable.chat_ic_smile);
-        emoji.setColorFilter(metadataColor(a));
+        updateEmojiButtonIcon(emoji);
         if (kind == CONFERENCE)
         {
             action.setImageResource(R.drawable.chat_ic_send);
@@ -393,8 +428,8 @@ final class ChatUI
         final int actionIndex = inputRow.indexOfChild(action);
         final Runnable update = () -> {
             boolean empty = input.getText().toString().trim().isEmpty();
-            emoji.setImageResource(R.drawable.chat_ic_smile);
-            emoji.setColorFilter(metadataColor(a));
+            // keep the keyboard icon while the emoji picker is open
+            updateEmojiButtonIcon(emoji);
             record.setVisibility(empty ? View.VISIBLE : View.GONE);
             action.setImageResource(empty ? R.drawable.chat_ic_attach : R.drawable.chat_ic_send);
             action.setContentDescription(a.getString(empty ? R.string.chat_attach : R.string.chat_send));

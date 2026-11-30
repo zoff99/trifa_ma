@@ -59,6 +59,7 @@
     <string name="chat_push_requested">Push notification requested</string>
     <string name="chat_read">Read receipt received</string>
     <string name="chat_sync_confirmations">Sync confirmations: %1$d</string>
+    <string name="chat_keyboard">Text keyboard</string>
     <string name="chat_emoji">Emoji</string>
     <string name="chat_attach">Attach a file</string>
     <string name="chat_send">Send message</string>

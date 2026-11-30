@@ -397,8 +397,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
                         getColor(R.color.icon_colors)).
                 sizeDp(80);
 
-        insert_emoji.setImageResource(R.drawable.chat_ic_smile);
-                insert_emoji.setColorFilter(ChatUI.metadataColor(insert_emoji.getContext()));
+        ChatUI.updateEmojiButtonIcon(insert_emoji);
 
         insert_emoji.setOnClickListener(new View.OnClickListener()
         {
@@ -669,37 +668,24 @@ public class ConferenceMessageListActivity extends AppCompatActivity
             @Override
             public void onEmojiPopupShown()
             {
-                final Drawable d1 = new IconicsDrawable(getBaseContext()).
-                        icon(FontAwesome.Icon.faw_keyboard).
-                        color(getResources().
-                                getColor(R.color.icon_colors)).
-                        sizeDp(80);
-
-                insert_emoji.setImageResource(R.drawable.chat_ic_smile);
-                insert_emoji.setColorFilter(ChatUI.metadataColor(insert_emoji.getContext()));
-                // insert_emoji.setImageResource(R.drawable.about_icon_email);
+                // emoji picker is open -> the button now opens the text keyboard
+                ChatUI.setEmojiPickerOpen(insert_emoji, true);
             }
         }).setOnSoftKeyboardOpenListener(new OnSoftKeyboardOpenListener()
         {
             @Override
             public void onKeyboardOpen(@Px final int keyBoardHeight)
             {
-                // Log.d(TAG, "Opened soft keyboard");
+                // text keyboard is back -> show the smiley again
+                ChatUI.setEmojiPickerOpen(insert_emoji, false);
             }
         }).setOnEmojiPopupDismissListener(new OnEmojiPopupDismissListener()
         {
             @Override
             public void onEmojiPopupDismiss()
             {
-                final Drawable d1 = new IconicsDrawable(getBaseContext()).
-                        icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
-                        color(getResources().
-                                getColor(R.color.icon_colors)).
-                        sizeDp(80);
-
-                insert_emoji.setImageResource(R.drawable.chat_ic_smile);
-                insert_emoji.setColorFilter(ChatUI.metadataColor(insert_emoji.getContext()));
-                // insert_emoji.setImageResource(R.drawable.emoji_ios_category_people);
+                // back to the text keyboard -> the button opens the emoji picker
+                ChatUI.setEmojiPickerOpen(insert_emoji, false);
             }
         }).setOnSoftKeyboardCloseListener(new OnSoftKeyboardCloseListener()
         {
