@@ -1056,6 +1056,8 @@ public class MessageListActivity extends AppCompatActivity
     {
         Log.i(TAG, "onResume");
         super.onResume();
+        // the font size setting may have changed while we were away
+        ChatUI.applyComposerFontSize(this);
         final long perf_t0 = SystemClock.elapsedRealtime();
         long perf_t = perf_t0;
 

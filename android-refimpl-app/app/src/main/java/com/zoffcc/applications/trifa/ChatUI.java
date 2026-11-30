@@ -301,9 +301,58 @@ final class ChatUI
         subtitle.setVisibility(View.VISIBLE);
     }
 
+    // The message input grows with the "font size" setting, but only within
+    // these limits: below 16sp it would be hard to read, above 22sp it would
+    // eat the whole screen while typing.
+    static final int COMPOSER_TEXT_SIZE_MIN_SP = 16;
+    static final int COMPOSER_TEXT_SIZE_MAX_SP = 22;
+
+    /**
+     * Text size for the message input box, following the app setting
+     * "font size" (the same setting the message bubbles use).
+     */
+    static int composerTextSize()
+    {
+        int index = MainActivity.PREF__global_font_size;
+        if (index < 0)
+        {
+            index = 0;
+        }
+        if (index >= TRIFAGlobals.MESSAGE_TEXT_SIZE.length)
+        {
+            index = TRIFAGlobals.MESSAGE_TEXT_SIZE.length - 1;
+        }
+
+        int size = TRIFAGlobals.MESSAGE_TEXT_SIZE[index];
+        if (size < COMPOSER_TEXT_SIZE_MIN_SP)
+        {
+            size = COMPOSER_TEXT_SIZE_MIN_SP;
+        }
+        if (size > COMPOSER_TEXT_SIZE_MAX_SP)
+        {
+            size = COMPOSER_TEXT_SIZE_MAX_SP;
+        }
+        return size;
+    }
+
+    /**
+     * Apply the text size to the message input. Used by all three chat
+     * screens; in the group chat this is also the private message input,
+     * because private messages are typed in the same box.
+     */
+    static void applyComposerFontSize(Activity a)
+    {
+        final EditText input = a.findViewById(R.id.ml_new_message);
+        if (input != null)
+        {
+            input.setTextSize(TypedValue.COMPLEX_UNIT_SP, composerTextSize());
+        }
+    }
+
     static void setupComposer(final AppCompatActivity a, int kind)
     {
         final EditText input = a.findViewById(R.id.ml_new_message);
+        applyComposerFontSize(a);
         final ImageButton action = a.findViewById(R.id.ml_button_01);
         final ImageButton emoji = a.findViewById(R.id.insert_emoji);
         emoji.setImageResource(R.drawable.chat_ic_smile);
