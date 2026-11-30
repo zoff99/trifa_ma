@@ -53,6 +53,8 @@
     <string name="info_remove_relay_confirm_text">This friend will no longer use this relay to reach you while you are offline.</string>
     <string name="info_last_online">Last online: %1$s</string>
     <string name="info_last_online_never">never</string>
+    <string name="info_remove_pushurl_confirm_title">Remove push URL?</string>
+    <string name="info_remove_pushurl_confirm_text">This friend can no longer wake up your device with push notifications.</string>
     <string name="info_copy">Copy</string>
     <string name="info_copied">Copied to clipboard</string>
 </resources>

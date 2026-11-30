@@ -284,23 +284,14 @@ public class FriendInfoActivity extends AppCompatActivity
                 }
 
                 remove_friend_pushurl_button.setText("remove Friend Push URL");
+                // Removing the push URL stops push wake-ups for this friend,
+                // so ask the user before doing it.
                 remove_friend_pushurl_button.setOnClickListener(new View.OnClickListener()
                 {
                     @Override
                     public void onClick(View v)
                     {
-                        try
-                        {
-                            remove_friend_pushurl_in_db(friend_pubkey);
-                            remove_friend_pushurl_button.setVisibility(View.GONE);
-                            fi_pushurl_text.setVisibility(View.GONE);
-                            fi_pushurl_textview.setVisibility(View.GONE);
-                            copy_push.setVisibility(View.GONE);
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
+                        confirm_remove_pushurl();
                     }
                 });
                 remove_friend_pushurl_button.setVisibility(View.VISIBLE);
@@ -462,6 +453,47 @@ public class FriendInfoActivity extends AppCompatActivity
         try
         {
             friend_list_fragment.add_all_friends_clear(0);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Step 1 of "remove Friend Push URL": show a yes/no dialog.
+     * Nothing is deleted until the user taps the positive button.
+     */
+    private void confirm_remove_pushurl()
+    {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(R.string.info_remove_pushurl_confirm_title);
+        builder.setMessage(R.string.info_remove_pushurl_confirm_text);
+        builder.setNegativeButton(R.string.info_cancel, null);
+        builder.setPositiveButton(R.string.info_remove, new DialogInterface.OnClickListener()
+        {
+            @Override
+            public void onClick(DialogInterface dialog, int which)
+            {
+                remove_pushurl_now();
+            }
+        });
+        builder.show();
+    }
+
+    /**
+     * Step 2 of "remove Friend Push URL": really delete the push URL from
+     * the database and hide the push URL row on this screen.
+     */
+    private void remove_pushurl_now()
+    {
+        try
+        {
+            remove_friend_pushurl_in_db(friend_pubkey);
+            remove_friend_pushurl_button.setVisibility(View.GONE);
+            fi_pushurl_text.setVisibility(View.GONE);
+            fi_pushurl_textview.setVisibility(View.GONE);
+            findViewById(R.id.fi_copy_push).setVisibility(View.GONE);
         }
         catch (Exception e)
         {
