@@ -352,15 +352,40 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         }
     }
 
+    /**
+     * Is this peer reachable right now?
+     *
+     * A peer that has left the group is not in the live tox peer list at all.
+     * In that case get_group_peernum_from_peer_pubkey() returns a negative
+     * number, and asking tox for the connection status of that invalid peer
+     * number returns an error value. The old code treated every value that
+     * was not 0 as "online", so an offline peer was shown as online.
+     *
+     * Now we only say "online" when we really found the peer AND tox reports
+     * a TCP (1) or UDP (2) connection.
+     */
+    private boolean is_peer_online()
+    {
+        long group_num = tox_group_by_groupid__wrapper(group_id);
+        long peer_num = get_group_peernum_from_peer_pubkey(group_id, peer_pubkey);
+
+        if (peer_num < 0)
+        {
+            // peer is not in the live peer list -> offline
+            return false;
+        }
+
+        int connection = tox_group_peer_get_connection_status(group_num, peer_num);
+        return (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP.value) ||
+               (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value);
+    }
+
     // reflect the peer's real connection status in the hero
     private void update_presence()
     {
         try
         {
-            long group_num = tox_group_by_groupid__wrapper(group_id);
-            long peer_num = get_group_peernum_from_peer_pubkey(group_id, peer_pubkey);
-            int connection = tox_group_peer_get_connection_status(group_num, peer_num);
-            boolean online = connection != ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value;
+            boolean online = is_peer_online();
             int color = getResources().getColor(online ? R.color.info_online : R.color.info_meta);
             pi_presence_text.setText(online ? R.string.chat_online : R.string.chat_offline);
             pi_presence_text.setTextColor(color);
@@ -379,5 +404,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     protected void onResume()
     {
         super.onResume();
+        // the peer may have gone offline (or come back) while we were away
+        update_presence();
     }
 }
