@@ -89,6 +89,7 @@ import java.util.regex.Pattern;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.exifinterface.media.ExifInterface;
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -3761,6 +3762,21 @@ public class HelperGeneric
         }
     }
 
+    /**
+     * Draw the TRIfA app icon for the main list top bar, including the state
+     * of our own toxproxy.
+     *
+     * The old version only blurred the silhouette of the icon, which was
+     * very hard to see. The icon now gets two clear signals:
+     *   1. a soft glow around the whole icon
+     *   2. a solid status dot in the lower right corner, separated from the
+     *      icon by a ring in the header color
+     * Both use the same status color:
+     *   green = proxy connected, yellow = connecting, red = offline,
+     *   grey  = no own proxy configured.
+     *
+     * @param blur_color the status color to use
+     */
     static void draw_main_top_icon__real(ImageView view, Context c, int blur_color, boolean is_fg)
     {
         try
@@ -3769,30 +3785,61 @@ public class HelperGeneric
 
             Drawable d = c.getResources().getDrawable(R.drawable.web_hi_res_512);
             Drawable currentState = d.getCurrent();
-            if (currentState instanceof BitmapDrawable)
+            if (!(currentState instanceof BitmapDrawable))
             {
-                Bitmap bm1 = ((BitmapDrawable) currentState).getBitmap();
-                Bitmap bm = bm1.copy(bm1.getConfig(), true);
-
-                Bitmap alpha = bm.extractAlpha();
-
-                int radius = 40;
-                if (is_nightmode_active(c))
-                {
-                    radius = 80;
-                }
-
-                BlurMaskFilter blurMaskFilter = new BlurMaskFilter(radius, BlurMaskFilter.Blur.OUTER);
-
-                Paint paint = new Paint();
-                paint.setMaskFilter(blurMaskFilter);
-                paint.setColor(blur_color);
-
-                Canvas canvas = new Canvas(bm);
-                canvas.drawBitmap(alpha, 0, 0, paint);
-
-                view.setImageBitmap(bm);
+                return;
             }
+
+            Bitmap source = ((BitmapDrawable) currentState).getBitmap();
+
+            // Everything is drawn into a fixed size working bitmap, so the
+            // glow and the dot always have the same proportions, no matter
+            // how big the source image is.
+            final int canvas_size = 256;
+            final int icon_size = 216;
+            final int icon_left = 6;
+            final int icon_top = 6;
+            final int dot_radius = 42;
+            final int dot_center_x = canvas_size - dot_radius - 12;
+            final int dot_center_y = canvas_size - dot_radius - 12;
+
+            Bitmap result = Bitmap.createBitmap(canvas_size, canvas_size, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(result);
+
+            // --- 1. soft glow around the icon -------------------------------
+            Bitmap alpha = Bitmap.createScaledBitmap(source.extractAlpha(), icon_size, icon_size, true);
+            Paint glow_paint = new Paint();
+            float glow_radius = 14f;
+            if (is_nightmode_active(c))
+            {
+                // on a dark background the glow has to be a bit wider
+                glow_radius = 20f;
+            }
+            glow_paint.setMaskFilter(new BlurMaskFilter(glow_radius, BlurMaskFilter.Blur.OUTER));
+            glow_paint.setColor(blur_color);
+            // drawing it twice makes the glow clearly visible without
+            // turning it into a hard outline
+            canvas.drawBitmap(alpha, icon_left, icon_top, glow_paint);
+            canvas.drawBitmap(alpha, icon_left, icon_top, glow_paint);
+
+            // --- 2. the app icon itself -------------------------------------
+            Bitmap icon = Bitmap.createScaledBitmap(source, icon_size, icon_size, true);
+            canvas.drawBitmap(icon, icon_left, icon_top, null);
+
+            // --- 3. status dot in the corner --------------------------------
+            // The outline uses the header color, so the dot is separated
+            // from the icon on the light and on the dark theme.
+            Paint dot_outline = new Paint(Paint.ANTI_ALIAS_FLAG);
+            dot_outline.setStyle(Paint.Style.FILL);
+            dot_outline.setColor(ContextCompat.getColor(c, R.color.main_list_header));
+            canvas.drawCircle(dot_center_x, dot_center_y, dot_radius + 9, dot_outline);
+
+            Paint dot_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            dot_paint.setStyle(Paint.Style.FILL);
+            dot_paint.setColor(blur_color);
+            canvas.drawCircle(dot_center_x, dot_center_y, dot_radius, dot_paint);
+
+            view.setImageBitmap(result);
         }
         catch (Exception e)
         {
