@@ -138,10 +138,14 @@
 
         </LinearLayout>
 
+        <!-- The bell keeps its small 16dp icon, but the view around it is
+             40x36dp so it is easy to hit. The 10dp padding is what turns the
+             large view back into a small picture; centerInside never scales
+             the icon up. -->
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="40dp"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
+            android:layout_marginLeft="6dp"
             android:gravity="end|center_vertical"
             android:orientation="vertical">
 
@@ -158,9 +162,11 @@
 
             <ImageView
                 android:id="@+id/f_notification"
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:layout_marginTop="4dp"
+                android:layout_width="40dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/main_list_toggle_notification_title"
+                android:padding="10dp"
                 android:scaleType="centerInside"
                 android:src="@drawable/circle_red" />
         </LinearLayout>
