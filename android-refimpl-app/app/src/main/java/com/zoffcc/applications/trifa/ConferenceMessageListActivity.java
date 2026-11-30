@@ -286,6 +286,9 @@ public class ConferenceMessageListActivity extends AppCompatActivity
         ml_button_01 = (ImageButton) findViewById(R.id.ml_button_01);
 
         ml_phone_icon.setVisibility(View.GONE);
+        // Conferences have no calls at all, so the video (camera) button in
+        // the top bar must not be shown either.
+        findViewById(R.id.ml_video_icon).setVisibility(View.GONE);
         ml_status_icon.setVisibility(View.INVISIBLE);
 
         ml_icon.setImageResource(R.drawable.circle_red);
