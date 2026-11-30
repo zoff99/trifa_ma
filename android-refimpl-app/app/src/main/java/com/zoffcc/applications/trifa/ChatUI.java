@@ -215,6 +215,23 @@ final class ChatUI
         {
             avatar.setColorFilter(Color.WHITE);
         }
+        // The round avatar is part of the header, so it does the same as
+        // tapping the name next to it: open the info page of this chat.
+        avatar.setClickable(true);
+        avatar.setFocusable(true);
+        avatar.setOnClickListener(v -> {
+            if (kind == FRIEND)
+            {
+                Intent i = new Intent(a, FriendInfoActivity.class);
+                i.putExtra("friendnum", ((MessageListActivity) a).get_current_friendnum());
+                a.startActivity(i);
+            }
+            else
+            {
+                openChatInfo(a, kind);
+            }
+        });
+
         setupComposer(a, kind);
         if (kind == FRIEND)
         {
