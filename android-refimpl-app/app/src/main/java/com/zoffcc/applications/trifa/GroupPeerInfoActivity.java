@@ -19,6 +19,7 @@
 
 package com.zoffcc.applications.trifa;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -43,6 +44,7 @@ import com.zoffcc.applications.sorm.GroupPeerDB;
 
 import java.util.Random;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.AppCompatSpinner;
@@ -172,28 +174,14 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         });
 
 
+        // Kicking is destructive, so the button only opens a confirmation
+        // dialog; the real work happens in kick_peer_now().
         group_kickpeer_button.setOnClickListener(new View.OnClickListener()
         {
             @Override
             public void onClick(View view)
             {
-                try
-                {
-                    int result = tox_group_mod_kick_peer(group_num,
-                                                         get_group_peernum_from_peer_pubkey(group_id, peer_pubkey));
-                    Log.i(TAG, "kicking peer. result=" + result);
-                    update_savedata_file_wrapper();
-                    if (result == 1)
-                    {
-                        update_group_peer_in_db(group_num, group_id,
-                                                get_group_peernum_from_peer_pubkey(group_id, peer_pubkey),
-                                                peer_pubkey, ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value);
-                        update_group_in_groupmessagelist(group_id);
-                    }
-                }
-                catch (Exception ignored)
-                {
-                }
+                confirm_kick_peer(group_num);
             }
         });
 
@@ -393,6 +381,66 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         {
             e.printStackTrace();
             show_toast(getString(R.string.info_role_change_failed));
+        }
+    }
+
+    /**
+     * Step 1 of "kick peer": ask the user to confirm.
+     */
+    private void confirm_kick_peer(final long group_num)
+    {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(R.string.info_kick_confirm_title);
+        builder.setMessage(getString(R.string.info_kick_confirm_text, peer_name.getText().toString()));
+        builder.setNegativeButton(R.string.info_cancel, null);
+        builder.setPositiveButton(R.string.info_kick, new DialogInterface.OnClickListener()
+        {
+            @Override
+            public void onClick(DialogInterface dialog, int which)
+            {
+                kick_peer_now(group_num);
+            }
+        });
+        builder.show();
+    }
+
+    /**
+     * Step 2 of "kick peer": really remove the peer from the group and tell
+     * the user whether it worked.
+     */
+    private void kick_peer_now(long group_num)
+    {
+        if (!is_peer_online())
+        {
+            show_toast(getString(R.string.info_peer_offline));
+            return;
+        }
+
+        try
+        {
+            long peer_num = get_group_peernum_from_peer_pubkey(group_id, peer_pubkey);
+            int result = tox_group_mod_kick_peer(group_num, peer_num);
+            Log.i(TAG, "kicking peer. result=" + result);
+
+            if (result != 1)
+            {
+                show_toast(getString(R.string.info_kick_failed));
+                return;
+            }
+
+            update_savedata_file_wrapper();
+            update_group_peer_in_db(group_num, group_id, peer_num, peer_pubkey,
+                                    ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value);
+            update_group_in_groupmessagelist(group_id);
+            show_toast(getString(R.string.info_peer_kicked));
+
+            // the peer is gone, so this page has nothing left to show
+            finish();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            show_toast(getString(R.string.info_kick_failed));
         }
     }
 

@@ -20,6 +20,7 @@
     <color name="info_on_header2">#D0E5E1</color>
     <!-- touch ripple drawn on top of the info buttons -->
     <color name="info_ripple_on_accent">#55FFFFFF</color>
+    <color name="info_ripple_danger">#33C62828</color>
     <color name="info_ripple">#33168574</color>
     <!-- one color per group role -->
     <color name="info_role_founder">#B26A00</color>
@@ -68,6 +69,11 @@
     <string name="info_role_change_failed">Could not change the role</string>
     <string name="info_role_select_first">Please select a role first</string>
     <string name="info_peer_offline">This peer is offline right now</string>
+    <string name="info_kick">Kick</string>
+    <string name="info_kick_confirm_title">Kick peer?</string>
+    <string name="info_kick_confirm_text">%1$s will be removed from this group.</string>
+    <string name="info_peer_kicked">Peer kicked</string>
+    <string name="info_kick_failed">Could not kick the peer</string>
     <string name="info_copy">Copy</string>
     <string name="info_copied">Copied to clipboard</string>
 </resources>

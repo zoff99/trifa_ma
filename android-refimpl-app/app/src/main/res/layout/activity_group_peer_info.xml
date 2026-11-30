@@ -211,7 +211,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/info_btn_danger"
+                android:background="@drawable/info_btn_danger_ripple"
                 android:drawableStart="@drawable/info_ic_kick"
                 android:drawablePadding="8dp"
                 android:drawableTint="@color/info_danger"
