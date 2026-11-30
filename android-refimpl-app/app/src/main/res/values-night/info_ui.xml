@@ -20,5 +20,8 @@
     <color name="info_on_header2">#B1C7BE</color>
     <!-- touch ripple drawn on top of the info buttons -->
     <color name="info_ripple">#4D3FBFA8</color>
+    <!-- one color per group role -->
+    <color name="info_role_founder">#E3B341</color>
+    <color name="info_role_moderator">#7FB3FF</color>
     <color name="info_online">#5BD08A</color>
 </resources>

@@ -20,6 +20,9 @@
     <color name="info_on_header2">#D0E5E1</color>
     <!-- touch ripple drawn on top of the info buttons -->
     <color name="info_ripple">#33168574</color>
+    <!-- one color per group role -->
+    <color name="info_role_founder">#B26A00</color>
+    <color name="info_role_moderator">#1565C0</color>
     <color name="info_online">#2E9E5B</color>
 
     <dimen name="info_card_radius">16dp</dimen>
@@ -55,6 +58,11 @@
     <string name="info_last_online_never">never</string>
     <string name="info_remove_pushurl_confirm_title">Remove push URL?</string>
     <string name="info_remove_pushurl_confirm_text">This friend can no longer wake up your device with push notifications.</string>
+    <string name="info_role_founder">Founder</string>
+    <string name="info_role_moderator">Moderator</string>
+    <string name="info_role_user">User</string>
+    <string name="info_role_observer">Observer</string>
+    <string name="info_role_unknown">Unknown role</string>
     <string name="info_copy">Copy</string>
     <string name="info_copied">Copied to clipboard</string>
 </resources>
