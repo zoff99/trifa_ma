@@ -18,5 +18,7 @@
     <color name="info_header">#172725</color>
     <color name="info_on_header">#EDF5F2</color>
     <color name="info_on_header2">#B1C7BE</color>
+    <!-- touch ripple drawn on top of the info buttons -->
+    <color name="info_ripple">#4D3FBFA8</color>
     <color name="info_online">#5BD08A</color>
 </resources>

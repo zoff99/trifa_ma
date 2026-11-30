@@ -201,7 +201,7 @@
                     android:id="@+id/remove_friend_relay_button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/info_btn_outline"
+                    android:background="@drawable/info_btn_outline_ripple"
                     android:drawableStart="@drawable/info_ic_trash"
                     android:drawablePadding="8dp"
                     android:drawableTint="@color/info_accent"

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same outlined button as info_btn_outline, but with a touch ripple so the
+     user can see that the tap was registered. The "mask" item keeps the
+     ripple inside the rounded corners of the button. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/info_ripple">
+
+    <item android:drawable="@drawable/info_btn_outline" />
+
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFFFF" />
+            <corners android:radius="@dimen/info_btn_radius" />
+        </shape>
+    </item>
+</ripple>

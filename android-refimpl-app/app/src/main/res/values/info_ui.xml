@@ -18,6 +18,8 @@
     <color name="info_header">#125C56</color>
     <color name="info_on_header">#FFFFFF</color>
     <color name="info_on_header2">#D0E5E1</color>
+    <!-- touch ripple drawn on top of the info buttons -->
+    <color name="info_ripple">#33168574</color>
     <color name="info_online">#2E9E5B</color>
 
     <dimen name="info_card_radius">16dp</dimen>
