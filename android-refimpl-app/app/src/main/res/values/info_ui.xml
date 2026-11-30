@@ -45,6 +45,10 @@
     <string name="info_notifications">Notifications</string>
     <string name="info_peer_notifications">Peer notifications</string>
     <string name="info_kick_peer">Kick peer from group</string>
+    <string name="info_cancel">Cancel</string>
+    <string name="info_remove">Remove</string>
+    <string name="info_remove_relay_confirm_title">Remove relay?</string>
+    <string name="info_remove_relay_confirm_text">This friend will no longer use this relay to reach you while you are offline.</string>
     <string name="info_copy">Copy</string>
     <string name="info_copied">Copied to clipboard</string>
 </resources>

@@ -19,6 +19,7 @@
 
 package com.zoffcc.applications.trifa;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -44,6 +45,7 @@ import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.IconicsDrawable;
 import com.zoffcc.applications.sorm.FriendList;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
@@ -213,34 +215,13 @@ public class FriendInfoActivity extends AppCompatActivity
                 fi_relay_pubkey_textview.setText(friend_relay_pubkey);
 
                 remove_friend_relay_button.setText("remove Friends Relay");
+                // Removing a relay cannot be undone here, so ask first.
                 remove_friend_relay_button.setOnClickListener(new View.OnClickListener()
                 {
                     @Override
                     public void onClick(View v)
                     {
-                        try
-                        {
-                            remove_friend_relay_in_db(friend_pubkey);
-                            remove_friend_relay_button.setVisibility(View.GONE);
-                            fi_relay_text.setVisibility(View.GONE);
-                            fi_relay_pubkey_textview.setVisibility(View.GONE);
-                            copy_relay.setVisibility(View.GONE);
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-
-                        // update friendlist on screen
-                        try
-                        {
-                            friend_list_fragment.add_all_friends_clear(0);
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-
+                        confirm_remove_relay();
                     }
                 });
                 remove_friend_relay_button.setVisibility(View.VISIBLE);
@@ -430,6 +411,57 @@ public class FriendInfoActivity extends AppCompatActivity
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    /**
+     * Step 1 of "remove Friends Relay": show a yes/no dialog.
+     * Nothing is deleted until the user taps the positive button.
+     */
+    private void confirm_remove_relay()
+    {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(R.string.info_remove_relay_confirm_title);
+        builder.setMessage(R.string.info_remove_relay_confirm_text);
+        builder.setNegativeButton(R.string.info_cancel, null);
+        builder.setPositiveButton(R.string.info_remove, new DialogInterface.OnClickListener()
+        {
+            @Override
+            public void onClick(DialogInterface dialog, int which)
+            {
+                remove_relay_now();
+            }
+        });
+        builder.show();
+    }
+
+    /**
+     * Step 2 of "remove Friends Relay": really delete the relay from the
+     * database and hide the relay row on this screen.
+     */
+    private void remove_relay_now()
+    {
+        try
+        {
+            remove_friend_relay_in_db(friend_pubkey);
+            remove_friend_relay_button.setVisibility(View.GONE);
+            fi_relay_text.setVisibility(View.GONE);
+            fi_relay_pubkey_textview.setVisibility(View.GONE);
+            findViewById(R.id.fi_copy_relay).setVisibility(View.GONE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        // update friendlist on screen
+        try
+        {
+            friend_list_fragment.add_all_friends_clear(0);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private void copy_to_clipboard(String text)
