@@ -265,7 +265,9 @@ final class GroupPrivatePeerPicker
         avatar_bg.setShape(GradientDrawable.OVAL);
         avatar_bg.setColor(peer_color);
         avatar.setBackground(avatar_bg);
-        avatar.setImageResource(R.drawable.chat_ic_smile);
+        // chat_ic_face has no outer ring of its own, so the face fills the
+        // round peer-colored background instead of floating inside it.
+        avatar.setImageResource(R.drawable.chat_ic_face);
         avatar.setColorFilter(HelperGeneric.isColorDarkBrightness(peer_color) ?
                               Color.WHITE : Color.parseColor("#DE000000"));
 
