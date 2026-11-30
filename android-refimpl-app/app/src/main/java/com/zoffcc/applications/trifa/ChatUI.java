@@ -278,13 +278,13 @@ final class ChatUI
                     // never switch modes while an audio message is recording
                     return;
                 }
-                // safety: changing the private recipient must never carry a
-                // draft over to another peer -- clear the input immediately
-                // when the lock is pressed to re-pick the recipient
-                if (ga.private_target_pubkey != null)
-                {
-                    input.setText("");
-                }
+                // The private recipient stays locked until the user leaves
+                // the chat or presses the X on the banner. Opening the
+                // picker must therefore NOT change anything on its own: if
+                // the picker is cancelled (or no peer is online any more)
+                // the old recipient and the current draft stay as they are.
+                // The draft is only cleared when a different peer is really
+                // picked, see enter_private_mode().
                 GroupPrivatePeerPicker.show(ga, ga::enter_private_mode);
             });
         }

@@ -2544,6 +2544,14 @@ public class GroupMessageListActivity extends AppCompatActivity
             // chat already left (onPause): no private recipient without a group
             return;
         }
+        // safety: a draft written for one peer must never be sent to a
+        // different peer, so clear the input only when the recipient really
+        // changes. Picking the same peer again keeps the draft.
+        if ((private_target_pubkey != null) && (!private_target_pubkey.equals(peer_pubkey)))
+        {
+            ml_new_group_message.setText("");
+        }
+
         private_target_pubkey = peer_pubkey;
         private_target_name = peer_name;
         if (composer_update != null)
@@ -2559,8 +2567,15 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    // Concept A: back to normal group sending (banner X, or after a
-    // private note was sent successfully).
+    /**
+     * Back to normal group sending.
+     *
+     * This is called from exactly two places:
+     *   1. the X on the "Private to ..." banner
+     *   2. onPause(), when the user leaves this chat
+     * In particular it is NOT called when the recipient goes offline: the
+     * selection stays locked so the user can keep writing and retry.
+     */
     void exit_private_mode()
     {
         private_target_pubkey = null;
