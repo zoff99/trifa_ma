@@ -57,6 +57,7 @@ import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_get_public_k
 import static com.zoffcc.applications.trifa.HelperGeneric.darkenColor;
 import static com.zoffcc.applications.trifa.HelperGeneric.get_vfs_image_filename_friend_avatar;
 import static com.zoffcc.applications.trifa.HelperGeneric.is_nightmode_active;
+import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
 import static com.zoffcc.applications.trifa.HelperGeneric.put_vfs_image_on_imageview_real;
 import static com.zoffcc.applications.trifa.HelperRelay.get_pushurl_for_friend;
 import static com.zoffcc.applications.trifa.HelperRelay.get_relay_for_friend;
@@ -67,6 +68,8 @@ import static com.zoffcc.applications.trifa.Identicon.create_avatar_identicon_fo
 import static com.zoffcc.applications.trifa.MainActivity.friend_list_fragment;
 import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
 import static com.zoffcc.applications.trifa.MainActivity.tox_friend_get_connection_ip;
+import static com.zoffcc.applications.trifa.TRIFAGlobals.LAST_ONLINE_TIMSTAMP_ONLINE_NOW;
+import static com.zoffcc.applications.trifa.TRIFAGlobals.LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CAPABILITY_DECODE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CAPABILITY_DECODE_TO_STRING;
@@ -92,6 +95,7 @@ public class FriendInfoActivity extends AppCompatActivity
     String friend_pubkey = null;
     View fi_presence_dot = null;
     TextView fi_presence_text = null;
+    TextView fi_last_seen_text = null;
 
     long friendnum = -1;
 
@@ -137,6 +141,7 @@ public class FriendInfoActivity extends AppCompatActivity
 
         fi_presence_dot = findViewById(R.id.fi_presence_dot);
         fi_presence_text = (TextView) findViewById(R.id.fi_presence_text);
+        fi_last_seen_text = (TextView) findViewById(R.id.fi_last_seen_text);
 
         // copy-to-clipboard helpers for the long monospace values
         ImageView copy_pubkey = (ImageView) findViewById(R.id.fi_copy_pubkey);
@@ -513,11 +518,46 @@ public class FriendInfoActivity extends AppCompatActivity
             {
                 fi_presence_dot.getBackground().mutate().setColorFilter(color, PorterDuff.Mode.SRC_IN);
             }
+
+            update_last_seen(f, online);
         }
         catch (Exception e)
         {
             Log.i(TAG, "update_presence:" + e.getMessage());
         }
+    }
+
+    /**
+     * Show "Last online: ..." under the presence text, but only while the
+     * friend is offline. While the friend is online the line is hidden,
+     * because "last online" would always be "now" and says nothing new.
+     */
+    private void update_last_seen(FriendList f, boolean online)
+    {
+        if (online || (f == null))
+        {
+            fi_last_seen_text.setVisibility(View.GONE);
+            return;
+        }
+
+        String when;
+        if (f.last_online_timestamp_real == LAST_ONLINE_TIMSTAMP_ONLINE_NOW)
+        {
+            // the database still says "online now", but tox says offline
+            when = getString(R.string.info_last_online_never);
+        }
+        else if (f.last_online_timestamp_real > LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
+        {
+            when = long_date_time_format(f.last_online_timestamp_real);
+        }
+        else
+        {
+            // -1 means we have never seen this friend online
+            when = getString(R.string.info_last_online_never);
+        }
+
+        fi_last_seen_text.setText(getString(R.string.info_last_online, when));
+        fi_last_seen_text.setVisibility(View.VISIBLE);
     }
 
     @Override
