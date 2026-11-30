@@ -39,11 +39,17 @@
                 android:gravity="center_horizontal"
                 android:orientation="vertical">
 
-                <de.hdodenhof.circleimageview.CircleImageView
+                <!-- Peers have no avatar picture: show a big filled smiley
+                     in the peer color, without any circle behind it.
+                     The real size (70% of the view width) is set in
+                     GroupPeerInfoActivity.onCreate(). -->
+                <ImageView
                     android:id="@+id/pi_profile_icon"
                     android:layout_width="@dimen/info_avatar"
                     android:layout_height="@dimen/info_avatar"
-                    android:src="@mipmap/ic_launcher_round" />
+                    android:contentDescription="@string/chat_avatar"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/info_ic_smiley_filled" />
 
                 <TextView
                     android:id="@+id/pi_nick_text"

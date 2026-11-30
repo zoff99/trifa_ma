@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A solid smiley: one filled disc with the eyes and the mouth cut out.
+     "evenOdd" makes the inner shapes transparent, so whatever is behind
+     (the page background) shows through. Tint it with the peer color. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,2A10,10 0 1,0 12,22A10,10 0 1,0 12,2Z
+                          M8.5,8A1.6,1.6 0 1,0 8.5,11.2A1.6,1.6 0 1,0 8.5,8Z
+                          M15.5,8A1.6,1.6 0 1,0 15.5,11.2A1.6,1.6 0 1,0 15.5,8Z
+                          M7,13.2C7.6,16.6 9.6,18.4 12,18.4C14.4,18.4 16.4,16.6 17,13.2
+                          L15.1,13.2C14.6,15.4 13.4,16.5 12,16.5C10.6,16.5 9.4,15.4 8.9,13.2Z" />
+</vector>

@@ -25,7 +25,6 @@ import android.content.ClipboardManager;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
@@ -48,7 +47,6 @@ import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.AppCompatSpinner;
 import androidx.appcompat.widget.Toolbar;
 
-import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
 import static com.zoffcc.applications.trifa.HelperGeneric.update_savedata_file_wrapper;
 import static com.zoffcc.applications.trifa.HelperGroup.get_group_peernum_from_peer_pubkey;
@@ -58,7 +56,6 @@ import static com.zoffcc.applications.trifa.HelperGroup.tox_group_by_groupid__wr
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_peer_get_name__wrapper;
 import static com.zoffcc.applications.trifa.HelperGroup.update_group_in_groupmessagelist;
 import static com.zoffcc.applications.trifa.HelperGroup.update_group_peer_in_db;
-import static com.zoffcc.applications.trifa.MainActivity.context_s;
 import static com.zoffcc.applications.trifa.MainActivity.group_message_list_activity;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mod_kick_peer;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_get_connection_status;
@@ -70,7 +67,7 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 public class GroupPeerInfoActivity extends AppCompatActivity
 {
     static final String TAG = "trifa.GrpPeerInfoActy";
-    de.hdodenhof.circleimageview.CircleImageView profile_icon = null;
+    ImageView profile_icon = null;
     TextView peer_toxid = null;
     TextView peer_name = null;
     String peer_pubkey = null;
@@ -96,7 +93,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         group_id = intent.getStringExtra("group_id");
         final long group_num = tox_group_by_groupid__wrapper(group_id);
 
-        profile_icon = (de.hdodenhof.circleimageview.CircleImageView) findViewById(R.id.pi_profile_icon);
+        profile_icon = (ImageView) findViewById(R.id.pi_profile_icon);
 
         // size the avatar circle to about 70% of the view width
         int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * 0.70f);
@@ -312,26 +309,13 @@ public class GroupPeerInfoActivity extends AppCompatActivity
 
         try
         {
-            // Match the chat bubble peer color (ChatUI.senderColor is the
-            // master palette); pick a contrasting smiley foreground.
-            int peer_color_bg = ChatUI.senderColor(this, peer_pubkey);
-            int peer_color_fg = HelperGeneric.isColorDarkBrightness(peer_color_bg) ?
-                    Color.WHITE : Color.parseColor("#DE000000");
-
-            final Drawable smiley_face = new IconicsDrawable(context_s).icon(
-                    GoogleMaterial.Icon.gmd_sentiment_satisfied).backgroundColor(Color.TRANSPARENT).color(
-                    peer_color_fg).sizeDp(70);
-
-            profile_icon.setPadding((int) dp2px(0), (int) dp2px(0), (int) dp2px(0), (int) dp2px(0));
-            profile_icon.setImageDrawable(smiley_face);
-
-            // we need to do the rounded corner background manually here, to change the color ---------------
-            GradientDrawable shape = new GradientDrawable();
-            shape.setShape(GradientDrawable.OVAL);
-            shape.setColor(peer_color_bg);
-            profile_icon.setBackground(shape);
-            // we need to do the rounded corner background manually here, to change the color ---------------
-
+            // Same peer color as the chat bubbles (ChatUI.senderColor is the
+            // master palette). The smiley itself is filled with that color,
+            // there is no extra circle drawn behind it.
+            int peer_color = ChatUI.senderColor(this, peer_pubkey);
+            profile_icon.setBackground(null);
+            profile_icon.setImageResource(R.drawable.info_ic_smiley_filled);
+            profile_icon.setColorFilter(peer_color);
         }
         catch (Exception e2)
         {
