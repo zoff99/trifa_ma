@@ -30,6 +30,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
@@ -96,6 +97,13 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         final long group_num = tox_group_by_groupid__wrapper(group_id);
 
         profile_icon = (de.hdodenhof.circleimageview.CircleImageView) findViewById(R.id.pi_profile_icon);
+
+        // size the avatar circle to about 70% of the view width
+        int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * 0.70f);
+        ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
+        avatar_lp.width = avatar_size;
+        avatar_lp.height = avatar_size;
+        profile_icon.setLayoutParams(avatar_lp);
         peer_toxid = (TextView) findViewById(R.id.pi_toxprvkey_textview);
         peer_name = (TextView) findViewById(R.id.pi_nick_text);
         group_peerrole_text = (TextView) findViewById(R.id.group_peerrole_text);

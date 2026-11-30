@@ -33,6 +33,7 @@ import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -103,6 +104,13 @@ public class FriendInfoActivity extends AppCompatActivity
         friend_pubkey = tox_friend_get_public_key__wrapper(friendnum);
 
         profile_icon = (de.hdodenhof.circleimageview.CircleImageView) findViewById(R.id.fi_profile_icon);
+
+        // size the avatar circle to about 70% of the view width
+        int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * 0.70f);
+        ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
+        avatar_lp.width = avatar_size;
+        avatar_lp.height = avatar_size;
+        profile_icon.setLayoutParams(avatar_lp);
         mytoxid = (TextView) findViewById(R.id.fi_toxprvkey_textview);
         mynick = (TextView) findViewById(R.id.fi_nick_text);
         mystatus_message = (TextView) findViewById(R.id.fi_status_message_text);
@@ -130,8 +138,10 @@ public class FriendInfoActivity extends AppCompatActivity
 
         // copy-to-clipboard helpers for the long monospace values
         ImageView copy_pubkey = (ImageView) findViewById(R.id.fi_copy_pubkey);
+        ImageView copy_relay = (ImageView) findViewById(R.id.fi_copy_relay);
         ImageView copy_push = (ImageView) findViewById(R.id.fi_copy_push);
         copy_pubkey.setOnClickListener(v -> copy_to_clipboard(friend_pubkey));
+        copy_relay.setOnClickListener(v -> copy_to_clipboard(get_relay_for_friend(friend_pubkey)));
         copy_push.setOnClickListener(v -> copy_to_clipboard(get_pushurl_for_friend(friend_pubkey)));
 
         mytoxid.setText("*error*");
@@ -192,12 +202,14 @@ public class FriendInfoActivity extends AppCompatActivity
             {
                 fi_relay_text.setVisibility(View.GONE);
                 fi_relay_pubkey_textview.setVisibility(View.GONE);
+                copy_relay.setVisibility(View.GONE);
                 remove_friend_relay_button.setVisibility(View.GONE);
             }
             else
             {
                 fi_relay_text.setVisibility(View.VISIBLE);
                 fi_relay_pubkey_textview.setVisibility(View.VISIBLE);
+                copy_relay.setVisibility(View.VISIBLE);
                 fi_relay_pubkey_textview.setText(friend_relay_pubkey);
 
                 remove_friend_relay_button.setText("remove Friends Relay");
@@ -212,6 +224,7 @@ public class FriendInfoActivity extends AppCompatActivity
                             remove_friend_relay_button.setVisibility(View.GONE);
                             fi_relay_text.setVisibility(View.GONE);
                             fi_relay_pubkey_textview.setVisibility(View.GONE);
+                            copy_relay.setVisibility(View.GONE);
                         }
                         catch (Exception e)
                         {
@@ -248,12 +261,14 @@ public class FriendInfoActivity extends AppCompatActivity
             {
                 fi_pushurl_text.setVisibility(View.GONE);
                 fi_pushurl_textview.setVisibility(View.GONE);
+                copy_push.setVisibility(View.GONE);
                 remove_friend_pushurl_button.setVisibility(View.GONE);
             }
             else
             {
                 fi_pushurl_text.setVisibility(View.VISIBLE);
                 fi_pushurl_textview.setVisibility(View.VISIBLE);
+                copy_push.setVisibility(View.VISIBLE);
                 fi_pushurl_textview.setText(pushurl_for_friend);
 
                 boolean is_valid = false;
@@ -294,6 +309,7 @@ public class FriendInfoActivity extends AppCompatActivity
                             remove_friend_pushurl_button.setVisibility(View.GONE);
                             fi_pushurl_text.setVisibility(View.GONE);
                             fi_pushurl_textview.setVisibility(View.GONE);
+                            copy_push.setVisibility(View.GONE);
                         }
                         catch (Exception e)
                         {
