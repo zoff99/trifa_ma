@@ -232,7 +232,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="9dp"
-                    android:background="@drawable/info_btn_outline"
+                    android:background="@drawable/info_btn_outline_ripple"
                     android:drawableStart="@drawable/info_ic_trash"
                     android:drawablePadding="8dp"
                     android:drawableTint="@color/info_accent"
