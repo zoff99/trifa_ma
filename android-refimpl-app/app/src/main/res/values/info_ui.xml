@@ -99,7 +99,7 @@
     <string name="info_my_name_in_group">My name in this group</string>
     <string name="info_peer_limit">Peer limit</string>
     <string name="info_voice">Voice</string>
-    <string name="info_voice_state">Who can send audio</string>
+    <string name="info_voice_state">Who can post to the Group</string>
     <string name="info_statistics">Statistics</string>
     <string name="info_dump_offline_peers">Debug: dump saved offline peers</string>
     <string name="info_close">Close</string>
