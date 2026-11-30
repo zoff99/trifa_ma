@@ -40,6 +40,18 @@
         android:paddingRight="20dp"
         android:paddingBottom="8dp">
 
+        <!-- ===== left part of the row =====
+             Avatar plus the texts. It is not clickable itself: taps here
+             fall through to the row, which opens the chat as before. Only
+             the right part below intercepts its own taps. -->
+        <LinearLayout
+            android:id="@+id/f_main_area"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
         <FrameLayout
             android:layout_width="48dp"
             android:layout_height="48dp">
@@ -115,15 +127,22 @@
 
         </LinearLayout>
 
-        <!-- The bell keeps its small 16dp icon, but the view around it is
-             40x36dp so it is easy to hit. The 10dp padding is what turns the
-             large view back into a small picture; centerInside never scales
-             the icon up. -->
+        </LinearLayout>
+
+        <!-- ===== right part of the row =====
+             Contains ONLY the unread badge and the bell. The whole 56dp
+             square is clickable and counts as a click on the bell, so the
+             bell picture itself can stay at its normal 16dp size. -->
         <LinearLayout
-            android:layout_width="40dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="6dp"
-            android:gravity="end|center_vertical"
+            android:id="@+id/f_notification_area"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_marginLeft="4dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:contentDescription="@string/main_list_toggle_notification_title"
+            android:focusable="true"
+            android:gravity="center"
             android:orientation="vertical">
 
             <TextView
@@ -139,11 +158,9 @@
 
             <ImageView
                 android:id="@+id/f_notification"
-                android:layout_width="40dp"
-                android:layout_height="36dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/main_list_toggle_notification_title"
-                android:padding="10dp"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginTop="4dp"
                 android:scaleType="centerInside"
                 android:src="@drawable/circle_red" />
         </LinearLayout>

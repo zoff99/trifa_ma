@@ -116,6 +116,8 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     private ImageView f_status_icon;
     private ImageView f_user_status_icon;
     private ImageView f_notification;
+    // the whole right part of the row acts as the bell button
+    View f_notification_area = null;
     private ImageView f_relay_icon;
     private TextView f_last_online_timestamp;
     private ViewGroup friend_line_container;
@@ -150,6 +152,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         f_user_status_icon = (ImageView) itemView.findViewById(R.id.f_user_status_icon);
         f_relay_icon = (ImageView) itemView.findViewById(R.id.f_relay_icon);
         f_notification = (ImageView) itemView.findViewById(R.id.f_notification);
+        f_notification_area = itemView.findViewById(R.id.f_notification_area);
         f_last_online_timestamp = (TextView) itemView.findViewById(R.id.f_last_online_timestamp);
 
         friend_line_container = (ViewGroup) itemView.findViewById(R.id.friend_line_container);
@@ -170,6 +173,21 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         itemView.setOnClickListener(this);
         itemView.setOnLongClickListener(this);
+
+        try
+        {
+            // Tapping anywhere in the right part of the row toggles the
+            // notifications, so the small bell does not have to be hit
+            // exactly. The left part still opens the chat.
+            if (f_notification_area != null)
+            {
+                f_notification_area.setOnClickListener(this);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
 
         try
         {
@@ -706,7 +724,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         Log.i(TAG, "onClick");
         try
         {
-            if (v.equals(f_notification))
+            if (v.equals(f_notification) || v.equals(f_notification_area))
             {
                 AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
                 builder.setTitle(v.getContext().getString(R.string.FriendListHolder_toggle_notification_silent_title));

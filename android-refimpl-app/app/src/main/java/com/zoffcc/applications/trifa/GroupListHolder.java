@@ -89,6 +89,8 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
     private ImageView imageView;
     private ImageView imageView2;
     private ImageView f_notification;
+    // the whole right part of the row acts as the bell button
+    View f_notification_area = null;
     private ViewGroup f_conf_container_parent;
 
     synchronized static void remove_progress_dialog()
@@ -120,6 +122,7 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         imageView = (ImageView) itemView.findViewById(R.id.f_status_icon);
         imageView2 = (ImageView) itemView.findViewById(R.id.f_user_status_icon);
         f_notification = (ImageView) itemView.findViewById(R.id.f_notification);
+        f_notification_area = itemView.findViewById(R.id.f_notification_area);
     }
 
     public void bindFriendList(GroupDB fl)
@@ -139,6 +142,21 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
 
         itemView.setOnClickListener(this);
         itemView.setOnLongClickListener(this);
+
+        try
+        {
+            // Tapping anywhere in the right part of the row toggles the
+            // notifications, so the small bell does not have to be hit
+            // exactly. The left part still opens the chat.
+            if (f_notification_area != null)
+            {
+                f_notification_area.setOnClickListener(this);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
 
         if (fl.notification_silent)
         {
@@ -353,7 +371,7 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         Log.i(TAG, "onClick");
         try
         {
-            if (v.equals(f_notification))
+            if (v.equals(f_notification) || v.equals(f_notification_area))
             {
                 // Ask first, exactly like the bell on a friend entry.
                 show_toggle_notification_confirm_dialog(v);
