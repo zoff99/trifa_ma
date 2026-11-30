@@ -209,8 +209,12 @@ final class ChatUI
             // A group or conference is many people, not one person. Show the
             // group symbol on its own, big enough to read inside the round
             // avatar, instead of a single person with a tiny badge on top.
+            // chat_avatar is a CircleImageView. That view only accepts
+            // CENTER_CROP and throws IllegalArgumentException for every
+            // other scale type, so we must not call setScaleType() here.
+            // The padding is what sizes the symbol: the square icon is
+            // scaled into the square area left inside the padding.
             avatar.setImageResource(R.drawable.chat_ic_group);
-            avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
             avatar.setPadding(dp(a, 9), dp(a, 9), dp(a, 9), dp(a, 9));
             avatar.setColorFilter(color(a, R.color.chat_on_header));
             avatar.setContentDescription(a.getString(R.string.chat_participants));
