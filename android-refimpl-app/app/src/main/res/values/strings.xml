@@ -436,6 +436,9 @@
     <string name="MainActivity_available">Available</string>
     <string name="MainActivity_away">Away</string>
     <string name="MainActivity_busy">Busy</string>
+    <string name="main_list_toggle_notification_title">Toggle notifications</string>
+    <string name="main_list_toggle_notification_conference">Do you want to toggle notification silence for this conference?</string>
+    <string name="main_list_toggle_notification_group">Do you want to toggle notification silence for this group?</string>
     <string name="MainActivity_no_button">no</string>
     <string name="MainActivity_yes_button">yes</string>
     <string name="MainActivity_ok_take_me_there_button">OK, take me there</string>

@@ -254,6 +254,62 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
         }
     }
 
+    /**
+     * Ask the user to confirm before the notifications of this conference
+     * are muted or unmuted.
+     */
+    private void show_toggle_notification_confirm_dialog(View v)
+    {
+        AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
+        builder.setTitle(v.getContext().getString(R.string.main_list_toggle_notification_title));
+        builder.setMessage(v.getContext().getString(R.string.main_list_toggle_notification_conference));
+        builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
+        builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button), new DialogInterface.OnClickListener()
+        {
+            @Override
+            public void onClick(DialogInterface dialog, int which)
+            {
+                conference_toggle_notification_silent();
+            }
+        });
+        builder.create().show();
+    }
+
+    /**
+     * Really flip the "notifications silent" flag of this conference and
+     * update the bell icon.
+     */
+    private void conference_toggle_notification_silent()
+    {
+        if (!this.conference.notification_silent)
+        {
+            this.conference.notification_silent = true;
+            orma.updateConferenceDB().conference_identifierEq(this.conference.conference_identifier).
+                    notification_silent(this.conference.notification_silent).execute();
+
+            final Drawable d_notification = new IconicsDrawable(context).
+                    icon(GoogleMaterial.Icon.gmd_notifications_off).
+                    color(context.getResources().
+                            getColor(R.color.icon_colors)).
+                    alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(
+                    FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
+            f_notification.setImageDrawable(d_notification);
+        }
+        else
+        {
+            this.conference.notification_silent = false;
+            orma.updateConferenceDB().conference_identifierEq(this.conference.conference_identifier).
+                    notification_silent(this.conference.notification_silent).execute();
+
+            final Drawable d_notification = new IconicsDrawable(context).
+                    icon(GoogleMaterial.Icon.gmd_notifications_active).
+                    color(context.getResources().
+                            getColor(R.color.icon_colors)).
+                    alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
+            f_notification.setImageDrawable(d_notification);
+        }
+    }
+
     @Override
     public void onClick(View v)
     {
@@ -262,33 +318,8 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
         {
             if (v.equals(f_notification))
             {
-                if (!this.conference.notification_silent)
-                {
-                    this.conference.notification_silent = true;
-                    orma.updateConferenceDB().conference_identifierEq(this.conference.conference_identifier).
-                            notification_silent(this.conference.notification_silent).execute();
-
-                    final Drawable d_notification = new IconicsDrawable(context).
-                            icon(GoogleMaterial.Icon.gmd_notifications_off).
-                            color(context.getResources().
-                                    getColor(R.color.icon_colors)).
-                            alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(
-                            FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
-                    f_notification.setImageDrawable(d_notification);
-                }
-                else
-                {
-                    this.conference.notification_silent = false;
-                    orma.updateConferenceDB().conference_identifierEq(this.conference.conference_identifier).
-                            notification_silent(this.conference.notification_silent).execute();
-
-                    final Drawable d_notification = new IconicsDrawable(context).
-                            icon(GoogleMaterial.Icon.gmd_notifications_active).
-                            color(context.getResources().
-                                    getColor(R.color.icon_colors)).
-                            alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
-                    f_notification.setImageDrawable(d_notification);
-                }
+                // Ask first, exactly like the bell on a friend entry.
+                show_toggle_notification_confirm_dialog(v);
             }
             else
             {
