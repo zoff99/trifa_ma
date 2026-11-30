@@ -70,7 +70,7 @@
     <string name="chat_ft_preview">File preview</string>
     <string name="chat_private_to">To </string>
     <string name="chat_private_message">Private message</string>
-    <string name="chat_private_send_failed">Private message not sent: peer is offline</string>
+    <string name="chat_private_send_failed">Private message could not be sent</string>
     <string name="chat_private_pick_peer">Send a private message</string>
     <string name="chat_private_pick_title">Send private message to\u2026</string>
     <string name="chat_private_pick_hint">Only the peer you pick will see the message. Only online peers are listed.</string>

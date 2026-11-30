@@ -2637,15 +2637,27 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                 if ((msg != null) && (!msg.equalsIgnoreCase("")))
                 {
-                    final long message_id;
-                    if (private_send)
+                    // -1 means "not sent". The tox call can also throw (for
+                    // example when the recipient disappeared between the
+                    // check and the send), so both cases end up here as -1
+                    // and are reported to the user below.
+                    long message_id = -1;
+                    try
                     {
-                        message_id = tox_group_send_private_message_by_peerpubkey(
-                                tox_group_by_groupid__wrapper(group_id), private_target_pubkey, 0, msg);
+                        if (private_send)
+                        {
+                            message_id = tox_group_send_private_message_by_peerpubkey(
+                                    tox_group_by_groupid__wrapper(group_id), private_target_pubkey, 0, msg);
+                        }
+                        else
+                        {
+                            message_id = tox_group_send_message(tox_group_by_groupid__wrapper(group_id), 0, msg);
+                        }
                     }
-                    else
+                    catch (Exception send_error)
                     {
-                        message_id = tox_group_send_message(tox_group_by_groupid__wrapper(group_id), 0, msg);
+                        send_error.printStackTrace();
+                        message_id = -1;
                     }
                     // Log.i(TAG, "tox_group_send_message:result=" + message_id + " m=" + m);
                     if (PREF__X_battery_saving_mode)
@@ -2670,8 +2682,9 @@ public class GroupMessageListActivity extends AppCompatActivity
                     }
                     else if (private_send)
                     {
-                        // most likely the recipient went offline; keep the
-                        // text and the private mode so the user can retry
+                        // Most likely the recipient went offline. Keep the
+                        // text and the locked recipient so the user can
+                        // retry, and say clearly that it did not work.
                         display_toast(getString(R.string.chat_private_send_failed), false, 0);
                     }
                 }
