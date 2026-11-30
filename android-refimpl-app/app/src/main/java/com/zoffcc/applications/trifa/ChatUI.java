@@ -196,10 +196,15 @@ final class ChatUI
         final ImageView avatar = a.findViewById(R.id.chat_avatar);
         if (kind != FRIEND)
         {
-            avatar.setImageResource(R.drawable.chat_ic_person);
-            avatar.setColorFilter(Color.WHITE);
-            a.findViewById(R.id.chat_avatar_badge).setVisibility(View.VISIBLE);
-            a.findViewById(R.id.chat_avatar_badge).setContentDescription(a.getString(R.string.chat_participants));
+            // A group or conference is many people, not one person. Show the
+            // group symbol on its own, big enough to read inside the round
+            // avatar, instead of a single person with a tiny badge on top.
+            avatar.setImageResource(R.drawable.chat_ic_group);
+            avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            avatar.setPadding(dp(a, 9), dp(a, 9), dp(a, 9), dp(a, 9));
+            avatar.setColorFilter(color(a, R.color.chat_on_header));
+            avatar.setContentDescription(a.getString(R.string.chat_participants));
+            a.findViewById(R.id.chat_avatar_badge).setVisibility(View.GONE);
         }
         else
         {
