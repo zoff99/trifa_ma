@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Popup shown when the app icon in the main list top bar is tapped.
+     It uses the same cards, colors and fonts as the info pages. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/info_dialog_bg"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <TextView
+        android:id="@+id/relay_dialog_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/info_text"
+        android:textSize="21sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/relay_dialog_status_row"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/relay_dialog_status_dot"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_marginEnd="7dp"
+            android:background="@drawable/info_presence_dot" />
+
+        <TextView
+            android:id="@+id/relay_dialog_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/relay_dialog_pubkey_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/info_card_bg"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView style="@style/InfoLabel" android:layout_weight="1" android:text="@string/info_relay_pubkey" />
+            <ImageView android:id="@+id/relay_dialog_copy" style="@style/InfoCopyBtn" android:contentDescription="@string/info_copy" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/relay_dialog_pubkey" style="@style/InfoMono" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/relay_dialog_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:lineSpacingExtra="2dp"
+        android:textColor="@color/info_meta"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/relay_dialog_close"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/info_btn_outline_ripple"
+        android:padding="11dp"
+        android:text="@string/info_close"
+        android:textAllCaps="false"
+        android:textColor="@color/info_accent"
+        android:textSize="16sp" />
+</LinearLayout>

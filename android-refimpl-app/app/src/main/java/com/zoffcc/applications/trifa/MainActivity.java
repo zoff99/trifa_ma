@@ -1700,6 +1700,18 @@ public class MainActivity extends AppCompatActivity
         // TODO: remake this into something nicer ----------
         top_imageview = (ImageView) this.findViewById(R.id.main_maintopimage);
         top_imageview.setVisibility(View.GONE);
+        // tapping the app icon explains the toxproxy state that the icon shows
+        top_imageview.setClickable(true);
+        top_imageview.setFocusable(true);
+        top_imageview.setContentDescription(getString(R.string.info_proxy_title));
+        top_imageview.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                OwnRelayInfoDialog.show(MainActivity.this);
+            }
+        });
 
         top_imageview2 = (ImageView) this.findViewById(R.id.main_maintopimage2);
         top_imageview2.setVisibility(View.GONE);
