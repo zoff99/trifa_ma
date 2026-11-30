@@ -167,7 +167,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="9dp"
-                        android:background="@drawable/info_btn_tonal"
+                        android:background="@drawable/info_btn_tonal_ripple"
                         android:minWidth="0dp"
                         android:paddingLeft="18dp"
                         android:paddingTop="11dp"

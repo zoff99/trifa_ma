@@ -19,6 +19,7 @@
     <color name="info_on_header">#FFFFFF</color>
     <color name="info_on_header2">#D0E5E1</color>
     <!-- touch ripple drawn on top of the info buttons -->
+    <color name="info_ripple_on_accent">#55FFFFFF</color>
     <color name="info_ripple">#33168574</color>
     <!-- one color per group role -->
     <color name="info_role_founder">#B26A00</color>
@@ -63,6 +64,10 @@
     <string name="info_role_user">User</string>
     <string name="info_role_observer">Observer</string>
     <string name="info_role_unknown">Unknown role</string>
+    <string name="info_role_changed">Role changed to %1$s</string>
+    <string name="info_role_change_failed">Could not change the role</string>
+    <string name="info_role_select_first">Please select a role first</string>
+    <string name="info_peer_offline">This peer is offline right now</string>
     <string name="info_copy">Copy</string>
     <string name="info_copied">Copied to clipboard</string>
 </resources>

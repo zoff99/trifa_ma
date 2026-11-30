@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filled accent button (info_btn_tonal) plus a touch ripple. The mask keeps
+     the ripple inside the rounded corners. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/info_ripple_on_accent">
+
+    <item android:drawable="@drawable/info_btn_tonal" />
+
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFFFF" />
+            <corners android:radius="@dimen/info_btn_radius" />
+        </shape>
+    </item>
+</ripple>

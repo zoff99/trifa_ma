@@ -133,50 +133,13 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             }
         });
 
+        // "Apply" sends the role that is currently selected in the spinner.
         group_peerrole_set_button.setOnClickListener(new View.OnClickListener()
         {
             @Override
             public void onClick(View view)
             {
-                try
-                {
-                    String role_str = (String) group_peerrole_select.getSelectedItem();
-                    int new_role = ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_USER.value;
-                    if (role_str.equals("MODERATOR"))
-                    {
-                        new_role = ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_MODERATOR.value;
-                    }
-                    else if (role_str.equals("USER"))
-                    {
-                        new_role = ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_USER.value;
-                    }
-                    else if (role_str.equals("OBSERVER"))
-                    {
-                        new_role = ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value;
-                    }
-                    else
-                    {
-                        // nothing valid selected
-                        return;
-                    }
-
-                    int result = tox_group_mod_set_role(group_num,
-                                                        get_group_peernum_from_peer_pubkey(group_id, peer_pubkey),
-                                                        new_role);
-                    Log.i(TAG, "setting new role to: " + new_role + " result=" + result);
-                    update_savedata_file_wrapper();
-
-                    if (result == 1)
-                    {
-                        update_group_peer_in_db(group_num, group_id,
-                                                get_group_peernum_from_peer_pubkey(group_id, peer_pubkey),
-                                                peer_pubkey, new_role);
-                        update_group_in_groupmessagelist(group_id);
-                    }
-                }
-                catch (Exception ignored)
-                {
-                }
+                apply_selected_role(group_num);
             }
         });
 
@@ -352,6 +315,91 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         {
             Log.i(TAG, "copy_to_clipboard:" + e.getMessage());
         }
+    }
+
+    /**
+     * Turn the spinner text into a tox role number.
+     * Returns -1 when nothing useful is selected (the "---" entry).
+     */
+    private int role_from_spinner()
+    {
+        String role_str = (String) group_peerrole_select.getSelectedItem();
+
+        if (role_str == null)
+        {
+            return -1;
+        }
+
+        if (role_str.equals("MODERATOR"))
+        {
+            return ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_MODERATOR.value;
+        }
+
+        if (role_str.equals("USER"))
+        {
+            return ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_USER.value;
+        }
+
+        if (role_str.equals("OBSERVER"))
+        {
+            return ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value;
+        }
+
+        return -1;
+    }
+
+    /**
+     * Apply the role picked in the spinner to this peer.
+     * Every outcome is reported with a short toast, so the user always knows
+     * whether the change worked.
+     */
+    private void apply_selected_role(long group_num)
+    {
+        int new_role = role_from_spinner();
+        if (new_role == -1)
+        {
+            show_toast(getString(R.string.info_role_select_first));
+            return;
+        }
+
+        if (!is_peer_online())
+        {
+            // tox can only change the role of a peer that is connected
+            show_toast(getString(R.string.info_peer_offline));
+            return;
+        }
+
+        try
+        {
+            long peer_num = get_group_peernum_from_peer_pubkey(group_id, peer_pubkey);
+            int result = tox_group_mod_set_role(group_num, peer_num, new_role);
+            Log.i(TAG, "setting new role to: " + new_role + " result=" + result);
+
+            if (result != 1)
+            {
+                show_toast(getString(R.string.info_role_change_failed));
+                return;
+            }
+
+            update_savedata_file_wrapper();
+            update_group_peer_in_db(group_num, group_id, peer_num, peer_pubkey, new_role);
+            update_group_in_groupmessagelist(group_id);
+
+            // show the new role in the chip right away
+            show_role(new_role);
+            show_toast(getString(R.string.info_role_changed, group_peerrole_text.getText().toString()));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            show_toast(getString(R.string.info_role_change_failed));
+        }
+    }
+
+    /** Small helper so all toasts on this page look and behave the same. */
+    private void show_toast(String message)
+    {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
     /**
