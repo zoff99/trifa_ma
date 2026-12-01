@@ -157,10 +157,11 @@ public class ChatVoiceWaveformView extends View
             bar_w = bar_w * scale;
             total = w;
         }
-        final float x = (w - total) / 2f;
-        last_x = x;
+        final float start_x = (w - total) / 2f;
+        float x = start_x;
+        last_x = start_x;
         last_total = total;
-        final float played_x = x + played * total;
+        final float played_x = start_x + played * total;
         final float max_h = h - dp(6);
         final float mid = h / 2f;
         final float radius = Math.min(dp(1.5f), bar_w / 2f);
