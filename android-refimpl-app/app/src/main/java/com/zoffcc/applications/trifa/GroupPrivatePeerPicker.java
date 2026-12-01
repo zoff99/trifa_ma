@@ -189,6 +189,7 @@ final class GroupPrivatePeerPicker
         final LayoutInflater inflater = LayoutInflater.from(a);
         final View content = inflater.inflate(R.layout.group_private_peer_sheet, null);
         final LinearLayout list = content.findViewById(R.id.group_private_peer_list);
+        final ScrollView peer_scroll = content.findViewById(R.id.group_private_peer_scroll);
 
         for (final peer_entry e : peers)
         {
@@ -197,6 +198,21 @@ final class GroupPrivatePeerPicker
             row.setOnClickListener(v -> {
                 dialog.dismiss();
                 cb.on_peer_picked(e.pubkey, e.name);
+            });
+            // The rows are clickable, so they consume ACTION_DOWN themselves.
+            // That means the ScrollView's own OnTouchListener may never see
+            // the gesture, and the surrounding BottomSheetBehavior can start
+            // dragging the whole sheet. Block interception only ABOVE the
+            // ScrollView, so the ScrollView can still intercept the move and
+            // scroll the list. Returning false keeps the row click intact.
+            row.setOnTouchListener(new View.OnTouchListener()
+            {
+                @Override
+                public boolean onTouch(View v, MotionEvent event)
+                {
+                    peer_scroll.getParent().requestDisallowInterceptTouchEvent(true);
+                    return false;
+                }
             });
             list.addView(row);
         }
@@ -226,7 +242,6 @@ final class GroupPrivatePeerPicker
         // its hands off, so the list scrolls instead of the whole sheet
         // sliding down. Returning false lets the ScrollView handle the
         // gesture normally.
-        final ScrollView peer_scroll = content.findViewById(R.id.group_private_peer_scroll);
         // A ScrollView is a nested scrolling child: without this it would
         // hand its scroll to the bottom sheet, which again moves the sheet
         // instead of the list.
@@ -241,7 +256,10 @@ final class GroupPrivatePeerPicker
             }
         });
 
-        // keep the sheet a sheet: cap the peer list at ~55% of the screen
+        dialog.show();
+
+        // keep the sheet a sheet: cap the peer list at ~55% of the screen.
+        // Run after show() so the views are attached and measured.
         final ScrollView scroll = peer_scroll;
         final int max_height = (int) (a.getResources().getDisplayMetrics().heightPixels * 0.55f);
         scroll.post(() -> {
@@ -252,8 +270,6 @@ final class GroupPrivatePeerPicker
                 scroll.setLayoutParams(lp);
             }
         });
-
-        dialog.show();
     }
 
     private static void bind_row(GroupMessageListActivity a, View row, peer_entry e)
