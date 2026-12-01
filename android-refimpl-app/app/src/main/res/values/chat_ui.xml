@@ -35,6 +35,10 @@
     <color name="chat_ft_cancel_bg">#14000000</color>
     <color name="chat_ft_track">#1A000000</color>
     <color name="chat_ft_fill">#168574</color>
+    <!-- Outgoing file-transfer card: send button + queued chip (day palette). -->
+    <color name="chat_ft_send_bg">#168574</color>
+    <color name="chat_ft_send_text">#FFFFFF</color>
+    <color name="chat_ft_chip">#14000000</color>
     <dimen name="chat_bubble_radius">14dp</dimen>
     <dimen name="chat_action_size">44dp</dimen>
     <string name="chat_input_hint">Message</string>
@@ -67,6 +71,13 @@
     <string name="chat_attachment_state">File transfer state</string>
     <string name="chat_ft_sending">Sending\u2026</string>
     <string name="chat_ft_receiving">Receiving\u2026</string>
+    <string name="chat_ft_send_this_file">Send this file?</string>
+    <string name="chat_ft_send">Send</string>
+    <string name="chat_ft_queued">Queued</string>
+    <string name="chat_ft_canceled">Canceled</string>
+    <string name="chat_ft_paused">Paused</string>
+    <string name="chat_ft_waiting_accept">Waiting for friend to accept\u2026</string>
+    <string name="chat_ft_sent">Sent</string>
     <string name="chat_ft_cancel_transfer">Cancel file transfer</string>
     <string name="chat_ft_preview">File preview</string>
     <string name="chat_private_to">To </string>

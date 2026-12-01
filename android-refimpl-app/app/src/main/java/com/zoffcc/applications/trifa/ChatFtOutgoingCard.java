@@ -1,0 +1,398 @@
+/*
+ * Original conversation UI for TRIfA.
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * This program is free software; you may redistribute it and/or modify it
+ * under the terms of the GNU General Public License, version 2 or (at your
+ * option) any later version. Distributed without ANY WARRANTY.
+ */
+package com.zoffcc.applications.trifa;
+
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Paint;
+import android.net.Uri;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+
+import com.bumptech.glide.Priority;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
+
+import java.net.URLConnection;
+
+import androidx.documentfile.provider.DocumentFile;
+import androidx.recyclerview.widget.RecyclerView;
+
+import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
+import static com.zoffcc.applications.trifa.TrifaToxService.orma;
+
+/**
+ * Shared binding helpers for the outgoing file-transfer card
+ * (message_list_ft_outgoing_compact.xml).
+ *
+ * The card has one file row (icon tile + name + size) and a status area
+ * below it. Which parts of the status area are visible depends on the
+ * transfer state:
+ *
+ *   STATE_ASK      -> "Send this file?" hint + Cancel/Send pill buttons
+ *   STATE_QUEUED   -> clock chip "Queued" + small round cancel button
+ *   STATE_WAITING  -> "Waiting for friend to accept" + small cancel button
+ *   STATE_PAUSED   -> "Paused" + progress track + small cancel button
+ *   STATE_CANCELED -> dimmed file row, struck name, red "Canceled" label
+ *   STATE_SENT     -> green check + "Sent" label
+ *
+ * All methods are static and only touch views, so they are safe to call
+ * from any of the outgoing file-transfer holders.
+ */
+final class ChatFtOutgoingCard
+{
+    static final int STATE_ASK = 0;
+    static final int STATE_QUEUED = 1;
+    static final int STATE_WAITING = 2;
+    static final int STATE_PAUSED = 3;
+    static final int STATE_CANCELED = 4;
+    static final int STATE_SENT = 5;
+
+    private ChatFtOutgoingCard()
+    {
+    }
+
+    /**
+     * Reads the display name of an attachment. For Storage-Access-Framework
+     * files the real name is asked from the DocumentFile, otherwise the
+     * name is taken from the full path. Falls back to the message text.
+     */
+    static String filename_of(Context context, String fullpath, boolean storage_frame_work, String fallback)
+    {
+        try
+        {
+            if (storage_frame_work)
+            {
+                Uri uri = Uri.parse(fullpath);
+                DocumentFile documentFile = DocumentFile.fromSingleUri(context, uri);
+                if (documentFile != null)
+                {
+                    String name = documentFile.getName();
+                    if (name != null && name.length() > 0)
+                    {
+                        return name;
+                    }
+                }
+            }
+            else if (fullpath != null && fullpath.length() > 0)
+            {
+                String name = new java.io.File(fullpath).getName();
+                if (name.length() > 0)
+                {
+                    return name;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return "" + fallback;
+    }
+
+    /** Guesses the MIME type of an attachment, never throws. */
+    static String mime_of(Context context, String fullpath, boolean storage_frame_work, String filename)
+    {
+        try
+        {
+            if (storage_frame_work)
+            {
+                Uri uri = Uri.parse(fullpath);
+                DocumentFile documentFile = DocumentFile.fromSingleUri(context, uri);
+                if (documentFile != null && documentFile.getName() != null)
+                {
+                    return URLConnection.guessContentTypeFromName(documentFile.getName().toLowerCase());
+                }
+            }
+            if (fullpath != null)
+            {
+                return URLConnection.guessContentTypeFromName(fullpath.toLowerCase());
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    /**
+     * File size for the meta line. Prefers the size stored in the
+     * Filetransfer table, then the size passed in (group messages store
+     * it on the message itself), then the real file length on disk.
+     */
+    static long filesize_of(long filetransfer_id, long known_size, String fullpath, boolean storage_frame_work)
+    {
+        if (filetransfer_id != -1)
+        {
+            try
+            {
+                final Filetransfer ft = (Filetransfer) orma.selectFromFiletransfer().idEq(filetransfer_id).get(0);
+                if (ft != null && ft.filesize > 0)
+                {
+                    return ft.filesize;
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+        if (known_size > 0)
+        {
+            return known_size;
+        }
+        try
+        {
+            if (!storage_frame_work && fullpath != null)
+            {
+                java.io.File file = new java.io.File(fullpath);
+                if (file.exists())
+                {
+                    return file.length();
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    /** Fills the file row: name, "TYPE • size" meta line and type icon. */
+    static void bind_file_row(TextView name_view, TextView meta_view, ImageView icon_view,
+                              String filename, String mime, long filesize)
+    {
+        try
+        {
+            name_view.setText(filename);
+            icon_view.setImageResource(ChatUI.ftTypeIcon(mime, filename));
+            String meta = ChatUI.ftTypeLabel(mime, filename);
+            if (filesize > 0)
+            {
+                meta = meta + " \u2022 " + ChatUI.ftSize(filesize);
+            }
+            meta_view.setText(meta);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Shows exactly the widgets that belong to the given state and hides
+     * everything else. Also applies the dimmed/struck look for canceled
+     * transfers and restores the normal look for all other states.
+     */
+    static void show_state(View itemView, int state)
+    {
+        try
+        {
+            TextView name = itemView.findViewById(R.id.m_text);
+            TextView meta = itemView.findViewById(R.id.ft_file_meta);
+            View ask_hint = itemView.findViewById(R.id.ft_ask_hint);
+            ViewGroup buttons = itemView.findViewById(R.id.ft_buttons_container);
+            View queued_chip = itemView.findViewById(R.id.ft_queued_chip);
+            ImageView status_icon = itemView.findViewById(R.id.ft_status_icon);
+            TextView status = itemView.findViewById(R.id.ft_status);
+            ProgressBar progress = itemView.findViewById(R.id.ft_progressbar);
+            ImageButton cancel_small = itemView.findViewById(R.id.ft_button_cancel);
+            ImageView file_icon = itemView.findViewById(R.id.ft_file_icon);
+
+            // start from a clean slate
+            ask_hint.setVisibility(View.GONE);
+            buttons.setVisibility(View.GONE);
+            queued_chip.setVisibility(View.GONE);
+            status_icon.setVisibility(View.GONE);
+            status.setVisibility(View.GONE);
+            progress.setVisibility(View.GONE);
+            cancel_small.setVisibility(View.GONE);
+
+            // normal (not canceled) look
+            name.setPaintFlags(name.getPaintFlags() & (~Paint.STRIKE_THRU_TEXT_FLAG));
+            name.setAlpha(1f);
+            meta.setAlpha(1f);
+            file_icon.setAlpha(1f);
+            status.setTextColor(ChatUI.metadataColor(itemView.getContext()));
+
+            if (state == STATE_ASK)
+            {
+                ask_hint.setVisibility(View.VISIBLE);
+                buttons.setVisibility(View.VISIBLE);
+            }
+            else if (state == STATE_QUEUED)
+            {
+                queued_chip.setVisibility(View.VISIBLE);
+                cancel_small.setVisibility(View.VISIBLE);
+            }
+            else if (state == STATE_WAITING)
+            {
+                status_icon.setVisibility(View.VISIBLE);
+                status_icon.setImageResource(R.drawable.chat_ic_ft_clock);
+                status_icon.setColorFilter(ChatUI.metadataColor(itemView.getContext()));
+                status.setVisibility(View.VISIBLE);
+                status.setText(R.string.chat_ft_waiting_accept);
+                cancel_small.setVisibility(View.VISIBLE);
+            }
+            else if (state == STATE_PAUSED)
+            {
+                status_icon.setVisibility(View.VISIBLE);
+                status_icon.setImageResource(R.drawable.chat_ic_ft_clock);
+                status_icon.setColorFilter(ChatUI.metadataColor(itemView.getContext()));
+                status.setVisibility(View.VISIBLE);
+                status.setText(R.string.chat_ft_paused);
+                progress.setVisibility(View.VISIBLE);
+                cancel_small.setVisibility(View.VISIBLE);
+            }
+            else if (state == STATE_CANCELED)
+            {
+                status_icon.setVisibility(View.VISIBLE);
+                status_icon.setImageResource(R.drawable.chat_ic_ft_ban);
+                status_icon.setColorFilter(ChatUI.color(itemView.getContext(), R.color.chat_ft_cancel));
+                status.setVisibility(View.VISIBLE);
+                status.setText(R.string.chat_ft_canceled);
+                status.setTextColor(ChatUI.color(itemView.getContext(), R.color.chat_ft_cancel));
+
+                // dim the file row and strike through the file name
+                name.setPaintFlags(name.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                name.setAlpha(0.55f);
+                meta.setAlpha(0.55f);
+                file_icon.setAlpha(0.55f);
+            }
+            else if (state == STATE_SENT)
+            {
+                status_icon.setVisibility(View.VISIBLE);
+                status_icon.setImageResource(R.drawable.chat_ic_check);
+                status_icon.setColorFilter(ChatUI.color(itemView.getContext(), R.color.chat_ft_icon));
+                status.setVisibility(View.VISIBLE);
+                status.setText(R.string.chat_ft_sent);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Loads an image thumbnail into the small icon tile and opens the
+     * image viewer when it is tapped. For non-images the tile keeps the
+     * type icon and the thumbnail view is hidden.
+     *
+     * The caller builds the viewer intent because friend chats and group
+     * chats need different extras.
+     */
+    static void bind_thumbnail(Context context, ImageButton preview, ImageView file_icon,
+                               String mime, String fullpath, boolean storage_frame_work,
+                               final Intent viewer_intent)
+    {
+        try
+        {
+            boolean is_image = mime != null && mime.startsWith("image/");
+            if (!is_image)
+            {
+                preview.setVisibility(View.GONE);
+                preview.setOnTouchListener(null);
+                file_icon.setVisibility(View.VISIBLE);
+                return;
+            }
+
+            preview.setVisibility(View.VISIBLE);
+            file_icon.setVisibility(View.GONE);
+
+            preview.setOnTouchListener(new View.OnTouchListener()
+            {
+                @Override
+                public boolean onTouch(View v, android.view.MotionEvent event)
+                {
+                    if (event.getAction() == android.view.MotionEvent.ACTION_UP)
+                    {
+                        try
+                        {
+                            v.getContext().startActivity(viewer_intent);
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                    return true;
+                }
+            });
+
+            final RequestOptions glide_options = new RequestOptions().centerCrop().optionalTransform(
+                    new RoundedCorners((int) dp2px(12)));
+
+            GlideApp.
+                    with(context).
+                    load(storage_frame_work ? Uri.parse(fullpath) : new java.io.File(fullpath)).
+                    apply(glide_options).
+                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                    skipMemoryCache(false).
+                    priority(Priority.LOW).
+                    into(preview);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Shows the centered date pill above the bubble when this message is
+     * the first one of its day. Same rule the text message holders use.
+     */
+    static void bind_date_header(RecyclerView.ViewHolder holder, ViewGroup date_container, TextView date_text)
+    {
+        try
+        {
+            date_container.setVisibility(View.GONE);
+            int my_position = holder.getAdapterPosition();
+            if (my_position == RecyclerView.NO_POSITION)
+            {
+                return;
+            }
+            if (MainActivity.message_list_fragment == null)
+            {
+                return;
+            }
+            if (MainActivity.message_list_fragment.adapter == null)
+            {
+                return;
+            }
+
+            if (my_position < 1)
+            {
+                date_text.setText(MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position));
+                date_container.setVisibility(View.VISIBLE);
+            }
+            else
+            {
+                String here = MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position);
+                String before = MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position - 1);
+                if (!here.equals(before))
+                {
+                    date_text.setText(here);
+                    date_container.setVisibility(View.VISIBLE);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+}
