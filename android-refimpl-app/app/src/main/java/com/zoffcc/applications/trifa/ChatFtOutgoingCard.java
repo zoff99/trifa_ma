@@ -23,6 +23,7 @@ import com.bumptech.glide.Priority;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
+import com.zoffcc.applications.sorm.Filetransfer;
 
 import java.net.URLConnection;
 
