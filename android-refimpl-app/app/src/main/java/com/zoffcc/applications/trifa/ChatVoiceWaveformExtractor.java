@@ -81,6 +81,13 @@ final class ChatVoiceWaveformExtractor
     private static final String LP = "AUDIOBUBBLE: ";
     private static final boolean VERBOSE_BUCKET_LOGS = true;
     private static final int BARS = 40;
+    // AAC (and some other codecs) need several compressed frames after a
+    // seek/flush before the first PCM buffer appears. Feed/drain interleaved
+    // until one non-empty PCM buffer is produced, with hard bounds so a bad
+    // file can never stall the shared extractor thread.
+    private static final int MAX_INPUT_PER_BUCKET = 16;
+    private static final int MAX_DECODE_STEPS = 32;
+    private static final int DEQUEUE_TIMEOUT_US = 2000;
     static final int SOURCE_FILE = 0;
     static final int SOURCE_SAF = 1;
     static final int SOURCE_VFS = 2;
@@ -120,6 +127,22 @@ final class ChatVoiceWaveformExtractor
             return "VFS";
         }
         return "FILE";
+    }
+
+    static boolean hasNonZeroPeak(float[] peaks)
+    {
+        if (peaks == null)
+        {
+            return false;
+        }
+        for (float p : peaks)
+        {
+            if (p > 0f)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     static String peaksStats(float[] peaks)
@@ -202,7 +225,16 @@ final class ChatVoiceWaveformExtractor
             final WaveformData result = data;
             if (result != null)
             {
-                CACHE.put(path, result);
+                // Do not cache an all-zero waveform: it is almost always a
+                // decoder/seek problem, and caching it would hide the file forever.
+                if (hasNonZeroPeak(result.peaks))
+                {
+                    CACHE.put(path, result);
+                }
+                else
+                {
+                    log("extract result all-zero, not caching path=" + path);
+                }
                 log("extract done path=" + path + " duration_ms=" + result.duration_ms
                         + " " + peaksStats(result.peaks));
             }
@@ -387,45 +419,54 @@ final class ChatVoiceWaveformExtractor
                     sample_us = extractor.getSampleTime();
                 }
 
-                // Feed a few compressed samples for this bucket.
-                boolean fed = false;
-                for (int guard = 0; (guard < 4) && (!fed); guard++)
+                // Interleave feeding compressed samples and draining PCM until
+                // the decoder emits one non-empty output buffer for this bucket.
+                float peak = 0f;
+                int fed_count = 0;
+                int steps = 0;
+                boolean got_output = false;
+                boolean input_done = false;
+                while ((!got_output) && (steps < MAX_DECODE_STEPS))
                 {
-                    final int in_idx = codec.dequeueInputBuffer(10000);
-                    if (in_idx >= 0)
+                    steps++;
+
+                    if ((!input_done) && (fed_count < MAX_INPUT_PER_BUCKET))
                     {
-                        final ByteBuffer in_buf = codec.getInputBuffer(in_idx);
-                        if (in_buf == null)
+                        final int in_idx = codec.dequeueInputBuffer(DEQUEUE_TIMEOUT_US);
+                        if (in_idx >= 0)
                         {
-                            log("extract bucket=" + b + " input buffer null in_idx=" + in_idx);
-                            break;
-                        }
-                        final int sample_size = extractor.readSampleData(in_buf, 0);
-                        in_size = sample_size;
-                        if (sample_size < 0)
-                        {
-                            if (b == (BARS - 1))
+                            final ByteBuffer in_buf = codec.getInputBuffer(in_idx);
+                            if (in_buf == null)
                             {
-                                codec.queueInputBuffer(in_idx, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
-                                log("extract bucket=" + b + " queued EOS");
+                                log("extract bucket=" + b + " input buffer null in_idx=" + in_idx);
+                                input_done = true;
                             }
-                            fed = true;
-                        }
-                        else
-                        {
-                            sample_us = extractor.getSampleTime();
-                            codec.queueInputBuffer(in_idx, 0, sample_size, sample_us, 0);
-                            extractor.advance();
-                            fed = true;
+                            else
+                            {
+                                final int sample_size = extractor.readSampleData(in_buf, 0);
+                                in_size = sample_size;
+                                if (sample_size < 0)
+                                {
+                                    if (b == (BARS - 1))
+                                    {
+                                        codec.queueInputBuffer(in_idx, 0, 0, 0,
+                                                               MediaCodec.BUFFER_FLAG_END_OF_STREAM);
+                                        log("extract bucket=" + b + " queued EOS");
+                                    }
+                                    input_done = true;
+                                }
+                                else
+                                {
+                                    sample_us = extractor.getSampleTime();
+                                    codec.queueInputBuffer(in_idx, 0, sample_size, sample_us, 0);
+                                    extractor.advance();
+                                    fed_count++;
+                                }
+                            }
                         }
                     }
-                }
 
-                // Drain until we get one non-empty PCM buffer, then measure its peak.
-                float peak = 0f;
-                for (int guard = 0; guard < 8; guard++)
-                {
-                    final int out_idx = codec.dequeueOutputBuffer(info, 10000);
+                    final int out_idx = codec.dequeueOutputBuffer(info, DEQUEUE_TIMEOUT_US);
                     out_idx_last = out_idx;
                     if (out_idx >= 0)
                     {
@@ -434,12 +475,9 @@ final class ChatVoiceWaveformExtractor
                         if ((out_buf != null) && (info.size > 0))
                         {
                             peak = Math.max(peak, peakOf(out_buf, info, pcm_encoding));
+                            got_output = true;
                         }
                         codec.releaseOutputBuffer(out_idx, false);
-                        if (info.size > 0)
-                        {
-                            break;
-                        }
                     }
                     else if (out_idx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED)
                     {
@@ -454,16 +492,13 @@ final class ChatVoiceWaveformExtractor
                                     + " format=" + out_format);
                         }
                     }
-                    else if (out_idx == MediaCodec.INFO_TRY_AGAIN_LATER)
-                    {
-                        break;
-                    }
                 }
                 peaks[b] = peak;
 
                 if (VERBOSE_BUCKET_LOGS)
                 {
                     log("extract bucket=" + b + " target_us=" + target_us + " sample_us=" + sample_us
+                            + " fed=" + fed_count + " steps=" + steps + " got_output=" + got_output
                             + " in_size=" + in_size + " out_idx=" + out_idx_last + " out_size=" + out_size_last
                             + " pcm_encoding=" + pcm_encoding + " peak=" + peak);
                 }
