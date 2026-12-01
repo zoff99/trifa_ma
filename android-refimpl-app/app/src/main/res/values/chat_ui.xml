@@ -78,6 +78,14 @@
     <string name="chat_ft_paused">Paused</string>
     <string name="chat_ft_waiting_accept">Waiting for friend to accept\u2026</string>
     <string name="chat_ft_sent">Sent</string>
+    <string name="chat_ft_accept_this_file">Accept this file?</string>
+    <string name="chat_ft_accept">Accept</string>
+    <string name="chat_ft_decline">Decline</string>
+    <string name="chat_ft_received">Received</string>
+    <string name="chat_ft_export">Export file to unencrypted storage</string>
+    <string name="chat_ft_export_action">Export</string>
+    <string name="chat_ft_exporting">Exporting file\u2026</string>
+    <string name="chat_ft_share">Share file</string>
     <string name="chat_ft_cancel_transfer">Cancel file transfer</string>
     <string name="chat_ft_preview">File preview</string>
     <string name="chat_private_to">To </string>

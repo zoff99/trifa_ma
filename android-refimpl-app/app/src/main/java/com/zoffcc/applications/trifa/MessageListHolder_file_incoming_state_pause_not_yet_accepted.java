@@ -21,24 +21,15 @@ package com.zoffcc.applications.trifa;
 
 import android.content.Context;
 import android.content.DialogInterface;
-import android.graphics.Color;
-import android.graphics.drawable.Drawable;
 import android.util.Log;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
-import com.bumptech.glide.request.RequestOptions;
-import com.mikepenz.fontawesome_typeface_library.FontAwesome;
-import com.mikepenz.google_material_typeface_library.GoogleMaterial;
-import com.mikepenz.iconics.IconicsDrawable;
 import com.zoffcc.applications.sorm.Message;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.HelperFiletransfer.get_filetransfer_filenum_from_id;
@@ -46,294 +37,158 @@ import static com.zoffcc.applications.trifa.HelperFiletransfer.remove_vfs_ft_fro
 import static com.zoffcc.applications.trifa.HelperFiletransfer.set_filetransfer_accepted_from_id;
 import static com.zoffcc.applications.trifa.HelperFiletransfer.set_filetransfer_state_from_id;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
-import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
 import static com.zoffcc.applications.trifa.HelperGeneric.set_message_accepted_from_id;
 import static com.zoffcc.applications.trifa.HelperMessage.set_message_state_from_id;
 import static com.zoffcc.applications.trifa.HelperMessage.update_single_message_from_messge_id;
-import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
 import static com.zoffcc.applications.trifa.MainActivity.tox_file_control;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_CONTROL.TOX_FILE_CONTROL_CANCEL;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_CONTROL.TOX_FILE_CONTROL_RESUME;
-import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_FTV2;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
-public class MessageListHolder_file_incoming_state_pause_not_yet_accepted extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
+/**
+ * Incoming file transfer that has not been accepted yet ("Accept this file?").
+ *
+ * Renders the shared incoming card (Design A): a file row with the name and
+ * size, a hint line and full-width Decline / Accept pill buttons. Accepting
+ * resumes the transfer, declining asks for confirmation and then cancels it.
+ */
+public class MessageListHolder_file_incoming_state_pause_not_yet_accepted extends RecyclerView.ViewHolder
 {
     private static final String TAG = "trifa.MessageListHolder";
 
-    private Context context;
+    private final Context context;
 
-    ImageButton button_ok;
-    ImageButton button_cancel;
-    com.daimajia.numberprogressbar.NumberProgressBar ft_progressbar;
-    ViewGroup ft_preview_container;
-    ViewGroup ft_buttons_container;
-    ImageButton ft_preview_image;
-    TextView textView;
-    de.hdodenhof.circleimageview.CircleImageView img_avatar;
-    TextView date_time;
-    TextView message_text_date_string;
-    ViewGroup message_text_date;
-    ViewGroup rounded_bg_container;
+    private final TextView textView;
+    private final TextView ft_file_meta;
+    private final ImageView ft_file_icon;
+    private final TextView button_ok;
+    private final TextView button_decline;
+    private final TextView message_text_date_string;
+    private final ViewGroup message_text_date;
 
     public MessageListHolder_file_incoming_state_pause_not_yet_accepted(View itemView, Context c)
     {
         super(itemView);
 
-        Log.i(TAG, "MessageListHolder");
-
         this.context = c;
 
-        button_ok = (ImageButton) itemView.findViewById(R.id.ft_button_ok);
-        button_cancel = (ImageButton) itemView.findViewById(R.id.ft_button_cancel);
-        ft_progressbar = (com.daimajia.numberprogressbar.NumberProgressBar) itemView.findViewById(R.id.ft_progressbar);
-        ft_preview_container = (ViewGroup) itemView.findViewById(R.id.ft_preview_container);
-        ft_buttons_container = (ViewGroup) itemView.findViewById(R.id.ft_buttons_container);
-        ft_preview_image = (ImageButton) itemView.findViewById(R.id.ft_preview_image);
-        rounded_bg_container = (ViewGroup) itemView.findViewById(R.id.ft_incoming_rounded_bg);
         textView = (TextView) itemView.findViewById(R.id.m_text);
-        img_avatar = (de.hdodenhof.circleimageview.CircleImageView) itemView.findViewById(R.id.img_avatar);
-        date_time = (TextView) itemView.findViewById(R.id.date_time);
+        ft_file_meta = (TextView) itemView.findViewById(R.id.ft_file_meta);
+        ft_file_icon = (ImageView) itemView.findViewById(R.id.ft_file_icon);
+        button_ok = (TextView) itemView.findViewById(R.id.ft_button_ok);
+        button_decline = (TextView) itemView.findViewById(R.id.ft_button_cancel_pill);
         message_text_date_string = (TextView) itemView.findViewById(R.id.message_text_date_string);
         message_text_date = (ViewGroup) itemView.findViewById(R.id.message_text_date);
     }
 
     public void bindMessageList(Message m)
     {
-        // Log.i(TAG, "bindMessageList");
-
         if (m == null)
         {
-            // TODO: should never be null!!
-            // only afer a crash
+            // should never be null, only after a crash
             m = new Message();
-        }
-
-        date_time.setText(long_date_time_format(m.rcvd_timestamp));
-
-        try
-        {
-            ft_preview_container.setVisibility(View.GONE);
-        }
-        catch (Exception e)
-        {
         }
 
         final Message message = m;
 
-        int drawable_id = R.drawable.rounded_orange_bg_with_border;
+        // file row: name + "TYPE • size" + type icon
+        final String filename = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath, false, message.text);
+        final String mime = ChatFtOutgoingCard.mime_of(context, message.filename_fullpath, false, filename);
+        final long filesize = ChatFtOutgoingCard.filesize_of(message.filetransfer_id, 0, message.filename_fullpath, false);
+        ChatFtOutgoingCard.bind_file_row(textView, ft_file_meta, ft_file_icon, filename, mime, filesize);
+
+        // "Accept this file?" hint + Decline/Accept pills
+        ChatFtIncomingCard.show_state(itemView, ChatFtIncomingCard.STATE_ACCEPT);
+
+        // centered date pill above the bubble (first message of its day)
+        ChatFtOutgoingCard.bind_date_header(this, message_text_date, message_text_date_string);
+
+        button_ok.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                accept_incoming_filetransfer(message);
+            }
+        });
+
+        button_decline.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                confirm_decline_incoming_filetransfer(v, message);
+            }
+        });
+    }
+
+    /** Accepts the offer and resumes the incoming transfer. */
+    private void accept_incoming_filetransfer(final Message message)
+    {
         try
         {
-            if (m.filetransfer_kind == TOX_FILE_KIND_FTV2.value)
-            {
-                drawable_id = R.drawable.rounded_orange_bg;
-            }
+            set_filetransfer_accepted_from_id(message.filetransfer_id);
+            set_filetransfer_state_from_id(message.filetransfer_id, TOX_FILE_CONTROL_RESUME.value);
+            set_message_accepted_from_id(message.id);
+            set_message_state_from_id(message.id, TOX_FILE_CONTROL_RESUME.value);
+            tox_file_control(tox_friend_by_public_key__wrapper(message.tox_friendpubkey),
+                             get_filetransfer_filenum_from_id(message.filetransfer_id),
+                             TOX_FILE_CONTROL_RESUME.value);
 
-            final int sdk = android.os.Build.VERSION.SDK_INT;
-            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
-            {
-                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
-            }
-            else
-            {
-                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
-            }
+            // update message view (switches to the "receiving" holder)
+            update_single_message_from_messge_id(message.id, true);
+
+            Log.i(TAG, "accept_incoming_filetransfer:ok");
         }
         catch (Exception e)
         {
-            final int sdk = android.os.Build.VERSION.SDK_INT;
-            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
-            {
-                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
-            }
-            else
-            {
-                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
-            }
+            e.printStackTrace();
         }
+    }
 
-        // --------- message date header (show only if different from previous message) ---------
-        // --------- message date header (show only if different from previous message) ---------
-        // --------- message date header (show only if different from previous message) ---------
-        message_text_date.setVisibility(View.GONE);
-        int my_position = this.getAdapterPosition();
-        if (my_position != RecyclerView.NO_POSITION)
+    /** Asks for confirmation before declining (canceling) the offer. */
+    private void confirm_decline_incoming_filetransfer(View v, final Message message)
+    {
+        try
         {
-            if (MainActivity.message_list_fragment != null)
-            {
-                if (MainActivity.message_list_fragment.adapter != null)
-                {
-                    if (my_position < 1)
-                    {
-                        message_text_date_string.setText(
-                                MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position));
-                        message_text_date.setVisibility(View.VISIBLE);
-                    }
-                    else
-                    {
-                        if (!MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position).equals(
-                                MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position - 1)))
-                        {
-                            message_text_date_string.setText(
-                                    MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position));
-                            message_text_date.setVisibility(View.VISIBLE);
-                        }
-                    }
-                }
-            }
+            AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
+            builder.setTitle(v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_title));
+            builder.setMessage(v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_message));
+            builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
+            builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button),
+                                      new DialogInterface.OnClickListener()
+                                      {
+                                          @Override
+                                          public void onClick(DialogInterface dialog, int which)
+                                          {
+                                              cancel_incoming_filetransfer(message);
+                                          }
+                                      });
+            builder.create().show();
         }
-        // --------- message date header (show only if different from previous message) ---------
-        // --------- message date header (show only if different from previous message) ---------
-        // --------- message date header (show only if different from previous message) ---------
-
-
-        final Drawable d1 = new IconicsDrawable(context).
-                icon(GoogleMaterial.Icon.gmd_check_circle).
-                backgroundColor(Color.TRANSPARENT).
-                color(Color.parseColor("#EF088A29")).sizeDp(50);
-        button_ok.setImageDrawable(d1);
-        final Drawable d2 = new IconicsDrawable(context).
-                icon(GoogleMaterial.Icon.gmd_highlight_off).
-                backgroundColor(Color.TRANSPARENT).
-                color(Color.parseColor("#A0FF0000")).sizeDp(50);
-        button_cancel.setImageDrawable(d2);
-        ft_buttons_container.setVisibility(View.VISIBLE);
-
-        button_ok.setVisibility(View.VISIBLE);
-        button_cancel.setVisibility(View.VISIBLE);
-
-        // TODO: make text better
-        textView.setText("" + message.text + "\n Accept File?");
-
-        // ft_progressbar.setIndeterminate(true);
-        ft_progressbar.setVisibility(View.VISIBLE);
-
-        button_ok.setOnTouchListener(new View.OnTouchListener()
+        catch (Exception e)
         {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() == MotionEvent.ACTION_DOWN)
-                {
-                    try
-                    {
-                        // accept FT
-                        set_filetransfer_accepted_from_id(message.filetransfer_id);
-                        set_filetransfer_state_from_id(message.filetransfer_id, TOX_FILE_CONTROL_RESUME.value);
-                        set_message_accepted_from_id(message.id);
-                        set_message_state_from_id(message.id, TOX_FILE_CONTROL_RESUME.value);
-                        tox_file_control(tox_friend_by_public_key__wrapper(message.tox_friendpubkey),
-                                         get_filetransfer_filenum_from_id(message.filetransfer_id),
-                                         TOX_FILE_CONTROL_RESUME.value);
-
-                        ft_progressbar.setProgress(0);
-                        ft_progressbar.setMax(100);
-                        // ft_progressbar.setIndeterminate(true);
-                        ft_progressbar.setVisibility(View.VISIBLE);
-                        button_ok.setVisibility(View.GONE);
-
-                        // update message view
-                        update_single_message_from_messge_id(message.id, true);
-
-                        Log.i(TAG, "button_ok:OnTouch:009");
-                    }
-                    catch (Exception e)
-                    {
-                    }
-                }
-                else
-                {
-                }
-                return true;
-            }
-        });
-
-
-        button_cancel.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() == MotionEvent.ACTION_DOWN)
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-                    builder.setTitle(
-                            v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_title));
-                    builder.setMessage(
-                            v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_message));
-
-                    builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
-                    builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button),
-                                              new DialogInterface.OnClickListener()
-                                              {
-                                                  @Override
-                                                  public void onClick(DialogInterface dialog, int which)
-                                                  {
-                                                      cancel_incoming_filetransfer(message);
-                                                  }
-                                              });
-
-                    AlertDialog dialog = builder.create();
-                    dialog.show();
-                }
-                else
-                {
-                }
-                return true;
-            }
-        });
-
-        HelperGeneric.fill_friend_avatar_icon(m, context, img_avatar);
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+            e.printStackTrace();
+        }
     }
 
     private void cancel_incoming_filetransfer(final Message message)
     {
         try
         {
-            // cancel FT
-            Log.i(TAG, "button_cancel:OnTouch:001");
-            // values.get(position).state = TOX_FILE_CONTROL_CANCEL.value;
             tox_file_control(tox_friend_by_public_key__wrapper(message.tox_friendpubkey),
-                             get_filetransfer_filenum_from_id(message.filetransfer_id), TOX_FILE_CONTROL_CANCEL.value);
+                             get_filetransfer_filenum_from_id(message.filetransfer_id),
+                             TOX_FILE_CONTROL_CANCEL.value);
             set_filetransfer_state_from_id(message.filetransfer_id, TOX_FILE_CONTROL_CANCEL.value);
             set_message_state_from_id(message.id, TOX_FILE_CONTROL_CANCEL.value);
 
             remove_vfs_ft_from_cache(message);
 
-            button_ok.setVisibility(View.GONE);
-            button_cancel.setVisibility(View.GONE);
-            ft_progressbar.setVisibility(View.GONE);
-
-            // update message view
+            // update message view (switches to the "canceled" holder)
             update_single_message_from_messge_id(message.id, true);
         }
         catch (Exception e)
         {
-        }
-    }
-
-    @Override
-    public void onClick(View v)
-    {
-        Log.i(TAG, "onClick");
-        try
-        {
-        }
-        catch (Exception e)
-        {
             e.printStackTrace();
-            Log.i(TAG, "onClick:EE:" + e.getMessage());
         }
-    }
-
-    @Override
-    public boolean onLongClick(final View v)
-    {
-        Log.i(TAG, "onLongClick");
-
-        // final Message m2 = this.message;
-
-        return true;
     }
 }
