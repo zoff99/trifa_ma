@@ -487,6 +487,10 @@ public class ProfileActivity extends AppCompatActivity
             e.printStackTrace();
         }
 
+        // Keep the OS status bar the same color as the info screen header,
+        // instead of the old blue theme colorPrimaryDark.
+        HelperStatusBar.set_status_bar_color(this, R.color.info_header);
+
         // don't show keyboard when activity starts
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
 

@@ -139,6 +139,10 @@ public class FriendInfoActivity extends AppCompatActivity
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
+        // Keep the OS status bar the same color as the info screen header,
+        // instead of the old blue theme colorPrimaryDark.
+        HelperStatusBar.set_status_bar_color(this, R.color.info_header);
+
         fi_presence_dot = findViewById(R.id.fi_presence_dot);
         fi_presence_text = (TextView) findViewById(R.id.fi_presence_text);
         fi_last_seen_text = (TextView) findViewById(R.id.fi_last_seen_text);

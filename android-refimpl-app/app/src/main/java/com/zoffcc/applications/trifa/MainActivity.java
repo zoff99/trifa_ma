@@ -1039,6 +1039,10 @@ public class MainActivity extends AppCompatActivity
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
 
+        // Keep the OS status bar the same color as the main list header,
+        // instead of the old blue theme colorPrimaryDark.
+        HelperStatusBar.set_status_bar_color(this, R.color.main_list_header);
+
         Log.i(TAG, "M:STARTUP:EmojiManager install");
         // EmojiManager.install(new IosEmojiProvider());
         EmojiManager.install(new com.vanniktech.emoji.google.GoogleEmojiProvider());
