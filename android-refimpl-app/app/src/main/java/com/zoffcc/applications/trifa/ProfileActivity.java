@@ -31,7 +31,6 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.provider.DocumentsContract;
@@ -503,16 +502,7 @@ public class ProfileActivity extends AppCompatActivity
         mystatus_message_edittext.setText(global_my_status_message);
 
         profile_icon_edit.setOnClickListener(v -> {
-            // select new avatar image
-            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-            intent.setType("image/*");
-            intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT)
-            {
-                intent.putExtra(Intent.EXTRA_MIME_TYPES, "image/*");
-            }
-            startActivityForResult(intent, MEDIAPICK_ID_002);
+            pick_own_avatar_image();
         });
 
         profile_icon_remove.setOnClickListener(v -> {
@@ -569,6 +559,60 @@ public class ProfileActivity extends AppCompatActivity
             }
         });
         profile_handler_s = profile_handler;
+    }
+
+    /**
+     * Open the system image picker for the own avatar.
+     *
+     * ACTION_OPEN_DOCUMENT is preferred because it returns a content Uri
+     * that can be read with DocumentFile / ContentResolver. The MIME type
+     * filter is set with setType(). If EXTRA_MIME_TYPES is used, it MUST be
+     * a String array; a plain String can make the system picker fail on
+     * some Android versions.
+     *
+     * If the document picker cannot be started, fall back to the older
+     * ACTION_GET_CONTENT image picker. If neither works, show a toast
+     * instead of crashing.
+     */
+    private void pick_own_avatar_image()
+    {
+        try
+        {
+            final Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("image/*");
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[] { "image/*" });
+
+            startActivityForResult(intent, MEDIAPICK_ID_002);
+            return;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        try
+        {
+            final Intent fallback = new Intent(Intent.ACTION_GET_CONTENT);
+            fallback.addCategory(Intent.CATEGORY_OPENABLE);
+            fallback.setType("image/*");
+            fallback.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+            startActivityForResult(fallback, MEDIAPICK_ID_002);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+
+            try
+            {
+                Toast.makeText(this, R.string.profile_avatar_picker_failed, Toast.LENGTH_SHORT).show();
+            }
+            catch (Exception ignored)
+            {
+            }
+        }
     }
 
     @Override

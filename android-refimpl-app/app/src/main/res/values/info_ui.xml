@@ -128,4 +128,5 @@
     <string name="info_active_connections">Active connections</string>
     <string name="info_qr_code">ToxID QR code</string>
     <string name="info_toxid_copied">ToxID copied to clipboard</string>
+    <string name="profile_avatar_picker_failed">Could not open the image picker</string>
 </resources>
