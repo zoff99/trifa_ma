@@ -204,47 +204,6 @@
                 android:layout_height="0dp" />
         </FrameLayout>
 
-        <LinearLayout
-            android:id="@+id/quality_slider_container"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:id="@+id/text_container"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/text_vq_low"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp" />
-
-                <TextView
-                    android:id="@+id/text_vq_med"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp" />
-
-                <TextView
-                    android:id="@+id/text_vq_high"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp" />
-            </LinearLayout>
-
-            <com.etiennelawlor.discreteslider.library.ui.DiscreteSlider
-                android:id="@+id/quality_slider"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:backdropFillColor="#2FBF71"
-                app:backdropStrokeColor="#0F1418"
-                app:backdropStrokeWidth="2dp"
-                app:horizontalBarThickness="4dp"
-                app:position="0"
-                app:tickMarkCount="3"
-                app:tickMarkRadius="8dp" />
-        </LinearLayout>
-
     </LinearLayout>
 
     <LinearLayout
@@ -439,21 +398,22 @@
         </FrameLayout>
 
         <FrameLayout
-            android:id="@+id/video_speaker_aec"
+            android:id="@+id/call_action_quality"
             android:layout_width="0dp"
             android:layout_height="64dp"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:visibility="gone">
 
             <ImageButton
-                android:id="@+id/video_box_speaker_button"
+                android:id="@+id/quality_toggle_button"
                 android:layout_width="52dp"
                 android:layout_height="52dp"
                 android:layout_gravity="center"
                 android:background="@drawable/call_btn_neutral"
-                android:contentDescription="@string/call_speaker_off"
+                android:contentDescription="@string/call_quality_low"
                 android:padding="13dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/call_ic_speaker" />
+                android:src="@drawable/call_ic_quality_low" />
         </FrameLayout>
 
         <FrameLayout

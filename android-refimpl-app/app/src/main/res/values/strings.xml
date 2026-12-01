@@ -654,8 +654,10 @@
         <item quantity="other">Delete %d selected messages? This cannot be undone.</item>
     </plurals>
 
-    <string name="call_speaker_on">Speaker on</string>
-    <string name="call_speaker_off">Speaker off</string>
+    <string name="call_quality_low">Video quality: low</string>
+    <string name="call_quality_medium">Video quality: medium</string>
+    <string name="call_quality_high">Video quality: high</string>
+    <string name="call_quality_change_failed">Could not change video quality</string>
     <string name="call_mute">Mute microphone</string>
     <string name="call_unmute">Unmute microphone</string>
     <string name="call_switch_camera">Switch camera</string>

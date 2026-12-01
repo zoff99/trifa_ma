@@ -58,8 +58,8 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
-import com.etiennelawlor.discreteslider.library.ui.DiscreteSlider;
 import com.google.speech.levelmeter.BarLevelDrawable;
 
 import java.io.IOException;
@@ -140,9 +140,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     ImageButton decline_button = null;
     static ImageButton camera_toggle_button = null;
     static ImageButton mute_button = null;
-    static ImageButton video_box_speaker_button = null;
+    static ImageButton quality_toggle_button = null;
     static Button video_box_aec_button = null;
-    static View video_speaker_aec = null;
     static View video_box_aec = null;
     ImageButton misc_button = null;
     TextView misc_button_pad = null;
@@ -191,10 +190,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     BarLevelDrawable audio_bar_in_v = null;
     BarLevelDrawable audio_bar_out_v = null;
     static int activity_state = 0;
-    com.etiennelawlor.discreteslider.library.ui.DiscreteSlider quality_slider = null;
-    TextView text_vq_low = null;
-    TextView text_vq_med = null;
-    TextView text_vq_high = null;
     static View video_box_self_preview_01 = null;
     static boolean self_preview_hidden_by_user = false;
     static View video_box_left_top_01 = null;
@@ -287,9 +282,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         camera_toggle_button = (ImageButton) findViewById(R.id.camera_toggle_button);
         mute_button = (ImageButton) findViewById(R.id.mute_button);
         video_box_aec_button = findViewById(R.id.video_box_aec_button);
-        video_box_speaker_button = findViewById(R.id.video_box_speaker_button);
+        quality_toggle_button = findViewById(R.id.quality_toggle_button);
         video_box_aec = findViewById(R.id.video_box_aec);
-        video_speaker_aec = findViewById(R.id.video_speaker_aec);
         audio_device_icon = (ImageView) findViewById(R.id.audio_device_icon);
         misc_button = (ImageButton) findViewById(R.id.misc_button);
         misc_button_pad = (TextView) findViewById(R.id.misc_button_pad);
@@ -618,10 +612,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
         });
         right_left_text_1 = (TextView) findViewById(R.id.right_left_text_1);
-        quality_slider = (DiscreteSlider) findViewById(R.id.quality_slider);
-        text_vq_low = (TextView) findViewById(R.id.text_vq_low);
-        text_vq_med = (TextView) findViewById(R.id.text_vq_med);
-        text_vq_high = (TextView) findViewById(R.id.text_vq_high);
 
         debug001_text = (TextView) findViewById(R.id.debug001_text);
         debug001_text.setText("VIDEO");
@@ -634,166 +624,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         debug001_text.setVisibility(View.INVISIBLE);
         // ------ only for debugging ------
 
-        text_vq_low.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        int max_video_bitrate_ = VIDEO_ENCODER_MAX_BITRATE_LOW;
-
-                        if (PREF__video_cam_resolution == 2)
-                        {
-                            max_video_bitrate_ = VIDEO_ENCODER_MAX_BITRATE_LOW * 2;
-                        }
-                        else if (PREF__video_cam_resolution == 1)
-                        {
-                            max_video_bitrate_ = (int) (VIDEO_ENCODER_MAX_BITRATE_LOW * 1.5);
-                        }
-
-                        int res1 = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                                    ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MAX_BITRATE.value,
-                                                    max_video_bitrate_);
-
-                        int res2 = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                                    ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MIN_BITRATE.value,
-                                                    VIDEO_ENCODER_MIN_BITRATE_LOW);
-
-                        int res = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                                   ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_RC_MAX_QUANTIZER.value,
-                                                   VIDEO_ENCODER_MAX_QUANTIZER_LOW);
-                        if (res != 0)
-                        {
-                            PREF__video_call_quality = 0;
-                            quality_slider.setPosition(PREF__video_call_quality);
-
-                            SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(
-                                    getApplicationContext());
-                            settings_cs1.edit().putString("video_call_quality", "" + PREF__video_call_quality).apply();
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                        Log.i(TAG, "text_vq_low:touch:001:EE:" + e.getMessage());
-                    }
-                }
-                return true;
-            }
-        });
-
-        text_vq_med.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        int max_video_bitrate_ = VIDEO_ENCODER_MAX_BITRATE_MED;
-
-                        if (PREF__video_cam_resolution == 2)
-                        {
-                            max_video_bitrate_ = VIDEO_ENCODER_MAX_BITRATE_MED * 2;
-                        }
-                        else if (PREF__video_cam_resolution == 1)
-                        {
-                            max_video_bitrate_ = (int) (VIDEO_ENCODER_MAX_BITRATE_MED * 1.5);
-                        }
-
-                        int res1 = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                                    ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MAX_BITRATE.value,
-                                                    max_video_bitrate_);
-
-                        int res2 = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                                    ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MIN_BITRATE.value,
-                                                    VIDEO_ENCODER_MIN_BITRATE_MED);
-
-                        int res = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                                   ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_RC_MAX_QUANTIZER.value,
-                                                   VIDEO_ENCODER_MAX_QUANTIZER_MED);
-                        if (res != 0)
-                        {
-                            PREF__video_call_quality = 1;
-                            quality_slider.setPosition(PREF__video_call_quality);
-
-                            SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(
-                                    getApplicationContext());
-                            settings_cs1.edit().putString("video_call_quality", "" + PREF__video_call_quality).apply();
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                        Log.i(TAG, "text_vq_low:touch:001:EE:" + e.getMessage());
-                    }
-                }
-                return true;
-            }
-        });
-
-        text_vq_high.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        int max_video_bitrate_ = VIDEO_ENCODER_MAX_BITRATE_HIGH;
-
-                        if (PREF__video_cam_resolution == 2)
-                        {
-                            max_video_bitrate_ = VIDEO_ENCODER_MAX_BITRATE_HIGH * 2;
-                        }
-                        else if (PREF__video_cam_resolution == 1)
-                        {
-                            max_video_bitrate_ = (int) (VIDEO_ENCODER_MAX_BITRATE_HIGH * 1.5);
-                        }
-
-                        int res1 = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                                    ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MAX_BITRATE.value,
-                                                    max_video_bitrate_);
-
-                        int res2 = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                                    ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MIN_BITRATE.value,
-                                                    VIDEO_ENCODER_MIN_BITRATE_HIGH);
-
-                        int res = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                                   ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_RC_MAX_QUANTIZER.value,
-                                                   VIDEO_ENCODER_MAX_QUANTIZER_HIGH);
-                        if (res != 0)
-                        {
-                            PREF__video_call_quality = 2;
-                            quality_slider.setPosition(PREF__video_call_quality);
-
-                            SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(
-                                    getApplicationContext());
-                            settings_cs1.edit().putString("video_call_quality", "" + PREF__video_call_quality).apply();
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                        Log.i(TAG, "text_vq_low:touch:001:EE:" + e.getMessage());
-                    }
-                }
-                return true;
-            }
-        });
-
         update_bitrates();
         update_fps();
         update_call_time();
         set_video_delay_ms();
         set_audio_play_volume();
 
-        quality_slider.setPosition(PREF__video_call_quality);
+        update_quality_button();
 
         try
         {
@@ -806,50 +643,25 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         catch (Exception ignored)
         {
         }
-        update_speaker_button();
+        update_quality_button();
 
-        video_box_speaker_button.setOnTouchListener(new View.OnTouchListener()
+        quality_toggle_button.setOnClickListener(new View.OnClickListener()
         {
             @Override
-            public boolean onTouch(View v, MotionEvent event)
+            public void onClick(View v)
             {
-                if (event.getAction() != MotionEvent.ACTION_UP)
+                try
                 {
-                    try
-                    {
-                        update_speaker_button();
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
+                    // Cycle low -> medium -> high -> low.
+                    int next_quality = (PREF__video_call_quality + 1) % 3;
+                    change_video_quality(next_quality);
                 }
-                else if (event.getAction() == MotionEvent.ACTION_UP)
+                catch (Exception e)
                 {
-                    try
-                    {
-                        if (Callstate.audio_speaker == false)
-                        {
-                            set_audio_to_loudspeaker(audio_manager_s);
-                        }
-                        else
-                        {
-                            set_audio_to_ear(audio_manager_s);
-                        }
-                        update_speaker_button();
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
+                    Log.e(TAG, "quality toggle click failed", e);
                 }
-                else
-                {
-                }
-                return true;
             }
         });
-
 
         try
         {
@@ -893,91 +705,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
         });
 
-
-        // Detect when slider position changes
-        quality_slider.setOnDiscreteSliderChangeListener(new DiscreteSlider.OnDiscreteSliderChangeListener()
-        {
-            @Override
-            public void onPositionChanged(int position)
-            {
-                Log.i(TAG, "setOnDiscreteSliderChangeListener:pos=" + position);
-                final int prev_position = PREF__video_call_quality;
-
-                if (prev_position != position)
-                {
-                    int value = VIDEO_ENCODER_MAX_QUANTIZER_LOW;
-                    int value1 = VIDEO_ENCODER_MAX_BITRATE_LOW;
-                    int value2 = VIDEO_ENCODER_MIN_BITRATE_LOW;
-                    if (position == 1)
-                    {
-                        value = VIDEO_ENCODER_MAX_QUANTIZER_MED;
-                        value1 = VIDEO_ENCODER_MAX_BITRATE_MED;
-                        value2 = VIDEO_ENCODER_MIN_BITRATE_MED;
-                    }
-                    else if (position == 2)
-                    {
-                        value = VIDEO_ENCODER_MAX_QUANTIZER_HIGH;
-                        value1 = VIDEO_ENCODER_MAX_BITRATE_HIGH;
-                        value2 = VIDEO_ENCODER_MIN_BITRATE_HIGH;
-                    }
-
-                    if (PREF__video_cam_resolution == 2)
-                    {
-                        value1 = value1 * 2;
-                    }
-                    else if (PREF__video_cam_resolution == 1)
-                    {
-                        value1 = (int) (value1 * 1.5);
-                    }
-
-                    int res1 = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                                ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MAX_BITRATE.value,
-                                                value1);
-
-                    int res2 = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                                ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MIN_BITRATE.value,
-                                                value2);
-
-                    int res = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-                                               ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_RC_MAX_QUANTIZER.value,
-                                               value);
-                    Log.i(TAG, "setOnDiscreteSliderChangeListener:res:" + res);
-
-                    if (res != 0)
-                    {
-                        PREF__video_call_quality = position;
-                        Log.i(TAG, "setOnDiscreteSliderChangeListener:pos_NEW:" + quality_slider.getPosition());
-
-                        SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(
-                                getApplicationContext());
-                        settings_cs1.edit().putString("video_call_quality", "" + PREF__video_call_quality).apply();
-                    }
-                    else
-                    {
-                        Thread t = new Thread()
-                        {
-                            @Override
-                            public void run()
-                            {
-                                try
-                                {
-                                    Thread.sleep(100);
-                                    // set slide back to prev. position
-                                    quality_slider.setPosition(prev_position);
-                                    Log.i(TAG, "setOnDiscreteSliderChangeListener:pos_revert:" +
-                                               quality_slider.getPosition());
-                                }
-                                catch (Exception e)
-                                {
-                                    Log.i(TAG, "setOnDiscreteSliderChangeListener:001:EE:" + e.getMessage());
-                                }
-                            }
-                        };
-                        t.start();
-                    }
-                }
-            }
-        });
 
         if (PREF__X_misc_button_enabled)
         {
@@ -1110,8 +837,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             set_call_action_visible(accept_button, false);
             set_call_action_visible(camera_toggle_button, !Callstate.audio_call);
             set_call_action_visible(mute_button, true);
-            video_speaker_aec.setVisibility(View.VISIBLE);
-            update_speaker_button();
+            update_quality_button_visibility();
+            update_quality_button();
             update_mute_button();
             update_camera_button();
 
@@ -1124,7 +851,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             set_call_action_visible(accept_button, true);
             set_call_action_visible(camera_toggle_button, false);
             set_call_action_visible(mute_button, false);
-            video_speaker_aec.setVisibility(View.GONE);
+            set_call_action_visible(quality_toggle_button, false);
             update_mute_button();
             update_camera_button();
 
@@ -1264,8 +991,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                             set_call_action_visible(accept_button, false);
                             set_call_action_visible(camera_toggle_button, !Callstate.audio_call);
                             set_call_action_visible(mute_button, true);
-                            video_speaker_aec.setVisibility(View.VISIBLE);
-                            update_speaker_button();
+                            update_quality_button_visibility();
+                            update_quality_button();
                             update_mute_button();
                             update_camera_button();
 
@@ -1449,20 +1176,165 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    static void update_speaker_button()
+    /**
+     * Shows the quality button only for an accepted video call.
+     * Audio-only calls do not need a video quality setting.
+     */
+    static void update_quality_button_visibility()
     {
-        if (video_box_speaker_button == null)
+        boolean visible = Callstate.accepted_call == 1 && !Callstate.audio_call;
+        set_call_action_visible(quality_toggle_button, visible);
+    }
+
+    /**
+     * Updates the quality button icon, color and accessibility text.
+     * Low = amber, medium = blue, high = green. The button background
+     * stays neutral so it does not dominate the call controls.
+     */
+    static void update_quality_button()
+    {
+        if (quality_toggle_button == null)
         {
             return;
         }
-        boolean on = Callstate.audio_speaker;
-        video_box_speaker_button.setImageResource(R.drawable.call_ic_speaker);
-        video_box_speaker_button.setBackgroundResource(on ? R.drawable.call_btn_active : R.drawable.call_btn_neutral);
-        video_box_speaker_button.setColorFilter(on ? Color.parseColor("#171E24") : Color.WHITE);
+
+        int icon = R.drawable.call_ic_quality_low;
+        int color = Color.parseColor("#FFB300");
+        int description = R.string.call_quality_low;
+
+        if (PREF__video_call_quality == 1)
+        {
+            icon = R.drawable.call_ic_quality_med;
+            color = Color.parseColor("#4FC3F7");
+            description = R.string.call_quality_medium;
+        }
+        else if (PREF__video_call_quality == 2)
+        {
+            icon = R.drawable.call_ic_quality_high;
+            color = Color.parseColor("#2FBF71");
+            description = R.string.call_quality_high;
+        }
+
+        quality_toggle_button.setImageResource(icon);
+        quality_toggle_button.setBackgroundResource(R.drawable.call_btn_neutral);
+        quality_toggle_button.setColorFilter(color);
         if (ca != null)
         {
-            video_box_speaker_button.setContentDescription(
-                    ca.getString(on ? R.string.call_speaker_on : R.string.call_speaker_off));
+            quality_toggle_button.setContentDescription(ca.getString(description));
+        }
+    }
+
+    /**
+     * Tries to switch the video encoder to the requested quality.
+     * On success the preference is saved and the button is updated.
+     * On failure the old quality is kept and a short toast is shown.
+     */
+    static void change_video_quality(int new_quality)
+    {
+        try
+        {
+            if (new_quality < 0 || new_quality > 2)
+            {
+                return;
+            }
+
+            boolean ok = apply_video_quality_to_call(new_quality);
+            if (ok)
+            {
+                PREF__video_call_quality = new_quality;
+
+                SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(
+                        context_s);
+                settings_cs1.edit().putString("video_call_quality", "" + PREF__video_call_quality).apply();
+
+                update_quality_button();
+
+                if (ca != null)
+                {
+                    int text = R.string.call_quality_low;
+                    if (new_quality == 1)
+                    {
+                        text = R.string.call_quality_medium;
+                    }
+                    else if (new_quality == 2)
+                    {
+                        text = R.string.call_quality_high;
+                    }
+                    Toast.makeText(ca, ca.getString(text), Toast.LENGTH_SHORT).show();
+                }
+            }
+            else
+            {
+                update_quality_button();
+                if (ca != null)
+                {
+                    Toast.makeText(ca, R.string.call_quality_change_failed, Toast.LENGTH_SHORT).show();
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log.e(TAG, "change_video_quality failed", e);
+            update_quality_button();
+        }
+    }
+
+    /**
+     * Sends the encoder settings for low (0), medium (1) or high (2).
+     * This is the same logic the old quality slider used.
+     */
+    static boolean apply_video_quality_to_call(int quality)
+    {
+        try
+        {
+            int max_quantizer = VIDEO_ENCODER_MAX_QUANTIZER_LOW;
+            int max_bitrate = VIDEO_ENCODER_MAX_BITRATE_LOW;
+            int min_bitrate = VIDEO_ENCODER_MIN_BITRATE_LOW;
+
+            if (quality == 1)
+            {
+                max_quantizer = VIDEO_ENCODER_MAX_QUANTIZER_MED;
+                max_bitrate = VIDEO_ENCODER_MAX_BITRATE_MED;
+                min_bitrate = VIDEO_ENCODER_MIN_BITRATE_MED;
+            }
+            else if (quality == 2)
+            {
+                max_quantizer = VIDEO_ENCODER_MAX_QUANTIZER_HIGH;
+                max_bitrate = VIDEO_ENCODER_MAX_BITRATE_HIGH;
+                min_bitrate = VIDEO_ENCODER_MIN_BITRATE_HIGH;
+            }
+
+            if (PREF__video_cam_resolution == 2)
+            {
+                max_bitrate = max_bitrate * 2;
+            }
+            else if (PREF__video_cam_resolution == 1)
+            {
+                max_bitrate = (int) (max_bitrate * 1.5);
+            }
+
+            long friendnum = tox_friend_by_public_key__wrapper(Callstate.friend_pubkey);
+
+            int res1 = toxav_option_set(friendnum,
+                                        ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MAX_BITRATE.value,
+                                        max_bitrate);
+            int res2 = toxav_option_set(friendnum,
+                                        ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MIN_BITRATE.value,
+                                        min_bitrate);
+            int res = toxav_option_set(friendnum,
+                                       ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_RC_MAX_QUANTIZER.value,
+                                       max_quantizer);
+
+            Log.i(TAG, "apply_video_quality_to_call:quality=" + quality +
+                       " res1=" + res1 + " res2=" + res2 + " res=" + res);
+
+            // The old slider treated a non-zero quantizer result as success.
+            return res != 0;
+        }
+        catch (Exception e)
+        {
+            Log.e(TAG, "apply_video_quality_to_call failed", e);
+            return false;
         }
     }
 
@@ -2557,8 +2429,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     CallingActivity.video_box_right_top_01.setVisibility(View.GONE);
                     CallingActivity.box_right_volumeslider_01.setVisibility(View.GONE);
                     CallingActivity.video_box_aec.setVisibility(View.GONE);
-                    CallingActivity.video_speaker_aec.setVisibility(
-                            Callstate.accepted_call == 1 ? View.VISIBLE : View.GONE);
+                    CallingActivity.update_quality_button_visibility();
                 }
                 catch (Exception e)
                 {
@@ -2759,13 +2630,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     CallingActivity.video_box_self_preview_01.setVisibility(
                             Callstate.audio_call ? View.GONE : View.VISIBLE);
                     apply_self_preview_visibility();
-                    CallingActivity.video_speaker_aec.setVisibility(View.VISIBLE);
+                    CallingActivity.update_quality_button_visibility();
                     CallingActivity.caller_avatar_view.setVisibility(
                             Callstate.audio_call ? View.VISIBLE : View.GONE);
                     set_call_action_visible(accept_button, false);
                     set_call_action_visible(camera_toggle_button, !Callstate.audio_call);
                     set_call_action_visible(mute_button, true);
-                    update_speaker_button();
+                    update_quality_button();
                     update_mute_button();
                     update_camera_button();
                     update_call_subtitle();
