@@ -461,6 +461,7 @@ final class ChatUI
             action.setPadding(dp(a, empty ? 10 : 13), dp(a, empty ? 12 : 13), dp(a, empty ? 10 : 13), dp(a, empty ? 12 : 13));
             if (kind == GROUP)
             {
+                ((GroupMessageListActivity) a).attachemnt_instead_of_send = empty;
                 applyGroupPrivateComposer(a, input, action, record, lock, empty);
             }
         };

@@ -2583,6 +2583,14 @@ public class GroupMessageListActivity extends AppCompatActivity
     {
         // Log.i(TAG,"send_message_onclick:---start");
 
+        // Empty composer + attach icon: open the image picker. The picked
+        // images are confirmed in GroupImageSendConfirm before any send.
+        if ((attachemnt_instead_of_send) && (private_target_pubkey == null) && (view != null))
+        {
+            send_attatchment(view);
+            return;
+        }
+
         String msg = "";
         try
         {
@@ -2693,7 +2701,27 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
+    /**
+     * Single-image entry point: ask before sending. Batch callers (ShareActivity
+     * and the in-group picker) show one GroupImageSendConfirm sheet for the whole
+     * selection and then call add_attachment_ngc_unchecked directly.
+     */
     static void add_attachment_ngc(Context c, Intent data, Intent orig_intent, String groupid_local, boolean activity_group_num)
+    {
+        if ((c instanceof AppCompatActivity) && (data != null) && (data.getData() != null))
+        {
+            final List<Uri> uris = Collections.singletonList(data.getData());
+            GroupImageSendConfirm.show((AppCompatActivity) c, groupid_local, uris,
+                                       () -> add_attachment_ngc_unchecked(c, data, orig_intent, groupid_local,
+                                               activity_group_num),
+                                       null);
+            return;
+        }
+
+        add_attachment_ngc_unchecked(c, data, orig_intent, groupid_local, activity_group_num);
+    }
+
+    static void add_attachment_ngc_unchecked(Context c, Intent data, Intent orig_intent, String groupid_local, boolean activity_group_num)
     {
         Log.i(TAG, "add_attachment:001");
 
@@ -4539,6 +4567,48 @@ public class GroupMessageListActivity extends AppCompatActivity
         super.onActivityResult(requestCode, resultCode, data);
 
         Log.i(TAG, "onActivityResult:tox_group_invite_friend:start");
+        if ((requestCode == MessageListActivity.MEDIAPICK_ID_001) && (resultCode == RESULT_OK) && (data != null))
+        {
+            try
+            {
+                final List<Uri> uris = new ArrayList<>();
+                if (data.getClipData() != null)
+                {
+                    for (int i = 0; i < data.getClipData().getItemCount(); i++)
+                    {
+                        final Uri uri = data.getClipData().getItemAt(i).getUri();
+                        if (uri != null)
+                        {
+                            uris.add(uri);
+                        }
+                    }
+                }
+                else if (data.getData() != null)
+                {
+                    uris.add(data.getData());
+                }
+
+                if (!uris.isEmpty())
+                {
+                    GroupImageSendConfirm.show(this, group_id, uris,
+                                               () -> {
+                                                   for (Uri uri : uris)
+                                                   {
+                                                       final Intent fixup = new Intent();
+                                                       fixup.setData(uri);
+                                                       add_attachment_ngc_unchecked(this, fixup, data, group_id, false);
+                                                   }
+                                               },
+                                               null);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            return;
+        }
+
         if (requestCode == SelectFriendSingleActivity_ID)
         {
             Log.i(TAG, "onActivityResult:tox_group_invite_friend:001");
@@ -4819,6 +4889,25 @@ public class GroupMessageListActivity extends AppCompatActivity
             e.printStackTrace();
         }
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING) { com.zoffcc.applications.trifa.HelperGeneric.log_source_line(); }
+    }
+
+    public void send_attatchment(View view)
+    {
+        Log.i(TAG, "send_attatchment:---start");
+        try
+        {
+            final Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("image/*");
+            intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+            intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[] { "image/*" });
+            intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+            startActivityForResult(intent, MessageListActivity.MEDIAPICK_ID_001);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     public void open_group_media_gallery(View v) {

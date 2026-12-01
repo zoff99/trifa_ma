@@ -102,6 +102,14 @@
     <string name="chat_private_exit">Back to group message</string>
     <string name="chat_private_input_hint">Private message\u2026</string>
     <string name="chat_private_send">Send private message</string>
+    <string name="chat_group_send_title">Send images to group?</string>
+    <string name="chat_group_send_hint_single">Send this image to %1$s?</string>
+    <string name="chat_group_send_hint_multi">Send %1$d images (%2$s) to %3$s?</string>
+    <string name="chat_group_send_send_one">Send image</string>
+    <string name="chat_group_send_send_all">Send all %1$d</string>
+    <string name="chat_group_send_cancel">Cancel</string>
+    <string name="chat_group_send_unknown_name">Unnamed image</string>
+    <string name="chat_group_send_unknown_size">Unknown size</string>
     <string name="chat_quote_hint">Replying to message</string>
     <string name="chat_audio_permission_needed">Microphone permission is needed to record audio messages</string>
     <string name="chat_audio_temp_dir_failed">Could not create the audio recording folder</string>

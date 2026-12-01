@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
-import static com.zoffcc.applications.trifa.GroupMessageListActivity.add_attachment_ngc;
+import static com.zoffcc.applications.trifa.GroupMessageListActivity.add_attachment_ngc_unchecked;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
 import static com.zoffcc.applications.trifa.HelperGeneric.filter_out_non_hex_chars;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__allow_file_sharing_to_trifa_via_intent;
@@ -338,14 +338,22 @@ public class ShareActivity extends AppCompatActivity
                 // Intent { dat=content://com.android.providers.media.documents/document/image:12345 flg=0x43 }
                 add_attachment(this, intent_fixup, intent, tox_friend_by_public_key__wrapper(id), false);
                 MessageListActivity.show_messagelist_for_friend(this, id, null);
+                // close this share activity
+                this.finish();
             }
             else if (type == 2)
             {
-                add_attachment_ngc(this, intent_fixup, intent, id, false);
-                GroupMessageListActivity.show_messagelist_for_id(this, id, null);
+                // One confirmation for the shared image before any send.
+                final ArrayList<Uri> uris = new ArrayList<>();
+                uris.add(imageUri);
+                GroupImageSendConfirm.show(this, id, uris,
+                                           () -> {
+                                               add_attachment_ngc_unchecked(this, intent_fixup, intent, id, false);
+                                               GroupMessageListActivity.show_messagelist_for_id(this, id, null);
+                                               this.finish();
+                                           },
+                                           () -> this.finish());
             }
-            // close this share activity
-            this.finish();
         }
     }
 
@@ -354,30 +362,34 @@ public class ShareActivity extends AppCompatActivity
         ArrayList<Uri> imageUris = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
         if (imageUris != null)
         {
-            for (Uri imageUri : imageUris)
-            {
-                Intent intent_fixup = new Intent();
-                intent_fixup.setData(imageUri);
-                if (type == 0)
-                {
-                    add_attachment(this, intent_fixup, intent, tox_friend_by_public_key__wrapper(id), false);
-                }
-                else if (type == 2)
-                {
-                    add_attachment_ngc(this, intent_fixup, intent, id, false);
-                }
-            }
-
             if (type == 0)
             {
+                for (Uri imageUri : imageUris)
+                {
+                    Intent intent_fixup = new Intent();
+                    intent_fixup.setData(imageUri);
+                    add_attachment(this, intent_fixup, intent, tox_friend_by_public_key__wrapper(id), false);
+                }
                 MessageListActivity.show_messagelist_for_friend(this, id, null);
+                // close this share activity
+                this.finish();
             }
             else if (type == 2)
             {
-                GroupMessageListActivity.show_messagelist_for_id(this, id, null);
+                // One confirmation for the whole batch; Cancel sends none.
+                GroupImageSendConfirm.show(this, id, imageUris,
+                                           () -> {
+                                               for (Uri imageUri : imageUris)
+                                               {
+                                                   Intent intent_fixup = new Intent();
+                                                   intent_fixup.setData(imageUri);
+                                                   add_attachment_ngc_unchecked(this, intent_fixup, intent, id, false);
+                                               }
+                                               GroupMessageListActivity.show_messagelist_for_id(this, id, null);
+                                               this.finish();
+                                           },
+                                           () -> this.finish());
             }
-            // close this share activity
-            this.finish();
         }
     }
 }
