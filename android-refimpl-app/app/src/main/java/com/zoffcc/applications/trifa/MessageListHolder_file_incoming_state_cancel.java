@@ -27,7 +27,6 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Build;
 import android.util.Log;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
@@ -234,35 +233,27 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
             ft_share_button.setVisibility(View.GONE);
         }
 
-        ft_export_button.setOnTouchListener(new View.OnTouchListener()
+        ft_export_button.setOnClickListener(new View.OnClickListener()
         {
             @Override
-            public boolean onTouch(View v, MotionEvent event)
+            public void onClick(View v)
             {
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    confirm_export(v, message);
-                }
-                return true;
+                confirm_export(v, message);
             }
         });
 
-        ft_share_button.setOnTouchListener(new View.OnTouchListener()
+        ft_share_button.setOnClickListener(new View.OnClickListener()
         {
             @Override
-            public boolean onTouch(View v, MotionEvent event)
+            public void onClick(View v)
             {
-                if (event.getAction() == MotionEvent.ACTION_UP)
+                try
                 {
-                    try
-                    {
-                        try_to_share_incoming_encrypted_file(message, v.getContext());
-                    }
-                    catch (Exception ignored)
-                    {
-                    }
+                    try_to_share_incoming_encrypted_file(message, v.getContext());
                 }
-                return true;
+                catch (Exception ignored)
+                {
+                }
             }
         });
     }

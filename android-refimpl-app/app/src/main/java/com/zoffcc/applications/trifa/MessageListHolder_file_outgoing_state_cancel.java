@@ -147,10 +147,32 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
             // --------- transfer was canceled somewhere ---------
             ChatFtOutgoingCard.show_state(itemView, ChatFtOutgoingCard.STATE_CANCELED);
 
-            // canceled files keep the plain type icon, no thumbnail
-            ft_preview_image.setVisibility(View.GONE);
-            ft_preview_image.setOnTouchListener(null);
-            ft_file_icon.setVisibility(View.VISIBLE);
+            // the local file still exists, so canceled images keep their
+            // (dimmed) thumbnail instead of falling back to the type icon
+            View tile = itemView.findViewById(R.id.ft_preview_container);
+            tile.setOnClickListener(null);
+            tile.setOnTouchListener(null);
+
+            if (is_image)
+            {
+                Intent viewer_intent = new Intent(context, ImageviewerActivity.class);
+                viewer_intent.putExtra("image_filename", message.storage_frame_work ?
+                        Uri.parse(message.filename_fullpath).toString() : message.filename_fullpath);
+                viewer_intent.putExtra("friend_pubkey", message.tox_friendpubkey);
+                if (message.storage_frame_work)
+                {
+                    viewer_intent.putExtra("storage_frame_work", "1");
+                }
+                ChatFtOutgoingCard.bind_thumbnail(context, ft_preview_image, ft_file_icon, mime,
+                                                  message.filename_fullpath, message.storage_frame_work,
+                                                  viewer_intent);
+            }
+            else
+            {
+                ft_preview_image.setVisibility(View.GONE);
+                ft_preview_image.setOnTouchListener(null);
+                ft_file_icon.setVisibility(View.VISIBLE);
+            }
         }
         else
         {

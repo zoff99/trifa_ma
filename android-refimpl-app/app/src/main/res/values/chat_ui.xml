@@ -39,6 +39,9 @@
     <color name="chat_ft_send_bg">#168574</color>
     <color name="chat_ft_send_text">#FFFFFF</color>
     <color name="chat_ft_chip">#14000000</color>
+    <!-- Touch ripple overlays for the file-transfer action buttons. -->
+    <color name="chat_ft_ripple">#33168574</color>
+    <color name="chat_ft_ripple_on_filled">#40FFFFFF</color>
     <dimen name="chat_bubble_radius">14dp</dimen>
     <dimen name="chat_action_size">44dp</dimen>
     <string name="chat_input_hint">Message</string>

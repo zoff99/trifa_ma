@@ -126,41 +126,37 @@ public class MessageListHolder_file_outgoing_state_pause_not_yet_accepted extend
         // --------- waiting state ---------
         ChatFtOutgoingCard.show_state(itemView, ChatFtOutgoingCard.STATE_WAITING);
 
-        button_cancel.setOnTouchListener(new View.OnTouchListener()
+        button_cancel.setOnClickListener(new View.OnClickListener()
         {
             @Override
-            public boolean onTouch(View v, android.view.MotionEvent event)
+            public void onClick(View v)
             {
-                if (event.getAction() == android.view.MotionEvent.ACTION_DOWN)
+                try
                 {
-                    try
-                    {
-                        AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-                        builder.setTitle(
-                                v.getContext().getString(R.string.MessageListHolder_file_outgoing_cancel_ft_title));
-                        builder.setMessage(
-                                v.getContext().getString(R.string.MessageListHolder_file_outgoing_cancel_ft_message));
+                    AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
+                    builder.setTitle(
+                            v.getContext().getString(R.string.MessageListHolder_file_outgoing_cancel_ft_title));
+                    builder.setMessage(
+                            v.getContext().getString(R.string.MessageListHolder_file_outgoing_cancel_ft_message));
 
-                        builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
-                        builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button),
-                                                  new DialogInterface.OnClickListener()
+                    builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
+                    builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button),
+                                              new DialogInterface.OnClickListener()
+                                              {
+                                                  @Override
+                                                  public void onClick(DialogInterface dialog, int which)
                                                   {
-                                                      @Override
-                                                      public void onClick(DialogInterface dialog, int which)
-                                                      {
-                                                          cancel_outgoing_filetransfer(message);
-                                                      }
-                                                  });
+                                                      cancel_outgoing_filetransfer(message);
+                                                  }
+                                              });
 
-                        AlertDialog dialog = builder.create();
-                        dialog.show();
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
+                    AlertDialog dialog = builder.create();
+                    dialog.show();
                 }
-                return true;
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
         });
 

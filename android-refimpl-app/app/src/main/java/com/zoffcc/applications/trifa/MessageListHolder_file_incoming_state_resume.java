@@ -22,7 +22,6 @@ package com.zoffcc.applications.trifa;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.util.Log;
-import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -150,34 +149,30 @@ public class MessageListHolder_file_incoming_state_resume extends RecyclerView.V
 
         button_cancel.setVisibility(View.VISIBLE);
 
-        button_cancel.setOnTouchListener(new View.OnTouchListener()
+        button_cancel.setOnClickListener(new View.OnClickListener()
         {
             @Override
-            public boolean onTouch(View v, MotionEvent event)
+            public void onClick(View v)
             {
-                if (event.getAction() == MotionEvent.ACTION_DOWN)
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-                    builder.setTitle(
-                            v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_title));
-                    builder.setMessage(
-                            v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_message));
+                AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
+                builder.setTitle(
+                        v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_title));
+                builder.setMessage(
+                        v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_message));
 
-                    builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
-                    builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button),
-                                              new DialogInterface.OnClickListener()
+                builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
+                builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button),
+                                          new DialogInterface.OnClickListener()
+                                          {
+                                              @Override
+                                              public void onClick(DialogInterface dialog, int which)
                                               {
-                                                  @Override
-                                                  public void onClick(DialogInterface dialog, int which)
-                                                  {
-                                                      cancel_incoming_filetransfer(message);
-                                                  }
-                                              });
+                                                  cancel_incoming_filetransfer(message);
+                                              }
+                                          });
 
-                    AlertDialog dialog = builder.create();
-                    dialog.show();
-                }
-                return true;
+                AlertDialog dialog = builder.create();
+                dialog.show();
             }
         });
 

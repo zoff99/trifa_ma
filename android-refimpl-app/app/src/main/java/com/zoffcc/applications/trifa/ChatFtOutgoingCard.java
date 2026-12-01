@@ -212,6 +212,7 @@ final class ChatFtOutgoingCard
             ProgressBar progress = itemView.findViewById(R.id.ft_progressbar);
             ImageButton cancel_small = itemView.findViewById(R.id.ft_button_cancel);
             ImageView file_icon = itemView.findViewById(R.id.ft_file_icon);
+            ImageButton preview = itemView.findViewById(R.id.ft_preview_image);
 
             // start from a clean slate
             ask_hint.setVisibility(View.GONE);
@@ -227,6 +228,10 @@ final class ChatFtOutgoingCard
             name.setAlpha(1f);
             meta.setAlpha(1f);
             file_icon.setAlpha(1f);
+            if (preview != null)
+            {
+                preview.setAlpha(1f);
+            }
             status.setTextColor(ChatUI.metadataColor(itemView.getContext()));
 
             if (state == STATE_ASK)
@@ -272,6 +277,10 @@ final class ChatFtOutgoingCard
                 name.setAlpha(0.55f);
                 meta.setAlpha(0.55f);
                 file_icon.setAlpha(0.55f);
+                if (preview != null)
+                {
+                    preview.setAlpha(0.55f);
+                }
             }
             else if (state == STATE_SENT)
             {

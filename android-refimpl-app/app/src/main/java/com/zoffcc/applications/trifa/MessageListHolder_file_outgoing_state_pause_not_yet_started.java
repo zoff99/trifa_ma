@@ -164,20 +164,18 @@ public class MessageListHolder_file_outgoing_state_pause_not_yet_started extends
 
         // Both cancel controls (pill in the ask state, small round button in
         // the queued state) ask for confirmation and then cancel the transfer.
-        View.OnTouchListener cancel_touch = new View.OnTouchListener()
+        // A click listener (not a touch listener) is used so the button's
+        // ripple pressed-state is shown while it is tapped.
+        View.OnClickListener cancel_click = new View.OnClickListener()
         {
             @Override
-            public boolean onTouch(View v, android.view.MotionEvent event)
+            public void onClick(View v)
             {
-                if (event.getAction() == android.view.MotionEvent.ACTION_DOWN)
-                {
-                    confirm_cancel(v.getContext(), message);
-                }
-                return true;
+                confirm_cancel(v.getContext(), message);
             }
         };
-        button_cancel_pill.setOnTouchListener(cancel_touch);
-        button_cancel.setOnTouchListener(cancel_touch);
+        button_cancel_pill.setOnClickListener(cancel_click);
+        button_cancel.setOnClickListener(cancel_click);
 
         HelperGeneric.fill_own_avatar_icon(context, img_avatar);
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);

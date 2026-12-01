@@ -233,34 +233,30 @@ public class MessageListHolder_file_outgoing_state_resume extends RecyclerView.V
             ft_preview_image.setOnTouchListener(null);
         }
 
-        button_cancel.setOnTouchListener(new View.OnTouchListener()
+        button_cancel.setOnClickListener(new View.OnClickListener()
         {
             @Override
-            public boolean onTouch(View v, MotionEvent event)
+            public void onClick(View v)
             {
-                if (event.getAction() == MotionEvent.ACTION_DOWN)
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-                    builder.setTitle(
-                            v.getContext().getString(R.string.MessageListHolder_file_outgoing_cancel_ft_title));
-                    builder.setMessage(
-                            v.getContext().getString(R.string.MessageListHolder_file_outgoing_cancel_ft_message));
+                AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
+                builder.setTitle(
+                        v.getContext().getString(R.string.MessageListHolder_file_outgoing_cancel_ft_title));
+                builder.setMessage(
+                        v.getContext().getString(R.string.MessageListHolder_file_outgoing_cancel_ft_message));
 
-                    builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
-                    builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button),
-                                              new DialogInterface.OnClickListener()
+                builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
+                builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button),
+                                          new DialogInterface.OnClickListener()
+                                          {
+                                              @Override
+                                              public void onClick(DialogInterface dialog, int which)
                                               {
-                                                  @Override
-                                                  public void onClick(DialogInterface dialog, int which)
-                                                  {
-                                                      cancel_outgoing_filetransfer(message);
-                                                  }
-                                              });
+                                                  cancel_outgoing_filetransfer(message);
+                                              }
+                                          });
 
-                    AlertDialog dialog = builder.create();
-                    dialog.show();
-                }
-                return true;
+                AlertDialog dialog = builder.create();
+                dialog.show();
             }
         });
 
