@@ -355,6 +355,7 @@ fn=1 res=1 msg=🍔👍😜👍😜 @%\4äö ubnc Ovid n JB von in BK ni ubvzv8 
 
  */
 
+/** @noinspection JavaJniMissingFunction*/
 @SuppressWarnings({"UnusedReturnValue", "deprecation", "JniMissingFunction", "unused", "RedundantSuppression", "unchecked", "ConstantConditions", "RedundantCast", "Convert2Lambda", "EmptyCatchBlock", "PointlessBooleanExpression", "SimplifiableIfStatement", "ResultOfMethodCallIgnored"})
 @SuppressLint({"StaticFieldLeak", "SimpleDateFormat", "SetTextI18n"})
 @RuntimePermissions
