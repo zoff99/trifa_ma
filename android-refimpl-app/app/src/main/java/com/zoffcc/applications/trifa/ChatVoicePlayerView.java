@@ -28,7 +28,6 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ImageButton;
@@ -61,8 +60,6 @@ import androidx.core.content.ContextCompat;
  */
 public class ChatVoicePlayerView extends LinearLayout
 {
-    private static final String TAG = "trifa.ChatVoicePlayer";
-    private static final String LP = "AUDIOBUBBLE: ";
     private static final float[] SPEEDS = {1f, 1.5f, 2f};
     private static final long TICK_MS = 200;
 
@@ -170,7 +167,6 @@ public class ChatVoicePlayerView extends LinearLayout
     /** Bind a new audio path. Safe to call from a background thread. */
     public void refreshPlayer(final String new_path)
     {
-        Log.i(TAG, LP + "refreshPlayer path=" + new_path);
         post(() -> bind_path(new_path));
     }
 
@@ -244,7 +240,6 @@ public class ChatVoicePlayerView extends LinearLayout
 
     private void bind_path(String new_path)
     {
-        Log.i(TAG, LP + "bind_path path=" + new_path);
         release_player();
         path = new_path;
         setTag(new_path);
@@ -268,8 +263,6 @@ public class ChatVoicePlayerView extends LinearLayout
         if (path != null)
         {
             final int source = ChatVoiceWaveformExtractor.sourceOf(path);
-            Log.i(TAG, LP + "bind_path source=" + ChatVoiceWaveformExtractor.sourceName(source)
-                    + " api=" + Build.VERSION.SDK_INT);
             if ((source == ChatVoiceWaveformExtractor.SOURCE_VFS)
                     && (Build.VERSION.SDK_INT < Build.VERSION_CODES.M))
             {
@@ -296,20 +289,15 @@ public class ChatVoicePlayerView extends LinearLayout
         {
             return;
         }
-        Log.i(TAG, LP + "load_waveform request path=" + load_path);
         ChatVoiceWaveformExtractor.loadAsync(getContext(), load_path, data -> {
             if (data == null)
             {
-                Log.i(TAG, LP + "load_waveform callback data=null path=" + load_path);
                 return;
             }
             if (!load_path.equals(path))
             {
-                Log.i(TAG, LP + "load_waveform callback stale path=" + load_path + " current=" + path);
                 return;
             }
-            Log.i(TAG, LP + "load_waveform callback path=" + load_path + " duration_ms=" + data.duration_ms
-                    + " " + ChatVoiceWaveformExtractor.peaksStats(data.peaks));
             waveform.setPeaks(data.peaks);
             if (data.duration_ms > 0)
             {
@@ -372,8 +360,6 @@ public class ChatVoicePlayerView extends LinearLayout
                     .build());
 
             final int source = ChatVoiceWaveformExtractor.sourceOf(path);
-            Log.i(TAG, LP + "prepare_player source=" + ChatVoiceWaveformExtractor.sourceName(source)
-                    + " path=" + path);
             if (source == ChatVoiceWaveformExtractor.SOURCE_SAF)
             {
                 media_player.setDataSource(getContext(), Uri.parse(path));
@@ -402,7 +388,6 @@ public class ChatVoicePlayerView extends LinearLayout
                 catch (Exception ignored)
                 {
                 }
-                Log.i(TAG, LP + "prepare_player onPrepared duration_ms=" + duration_ms);
                 apply_speed();
                 if (pending_seek_fraction >= 0f)
                 {
@@ -443,7 +428,6 @@ public class ChatVoicePlayerView extends LinearLayout
                 {
                     return true;
                 }
-                Log.e(TAG, LP + "prepare_player onError what=" + what + " extra=" + extra);
                 release_player();
                 prepared = false;
                 preparing = false;
@@ -457,7 +441,6 @@ public class ChatVoicePlayerView extends LinearLayout
         }
         catch (Exception e)
         {
-            Log.e(TAG, LP + "prepare_player failed path=" + path, e);
             release_player();
             preparing = false;
             prepared = false;
