@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Design A "Profile Card" redesign of the own profile page.
+     All original view IDs are preserved so ProfileActivity keeps working.
+     Own profile shows the full ToxID (not just a pubkey) and keeps the QR code. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/info_canvas"
     android:orientation="vertical"
     tools:context="com.zoffcc.applications.trifa.ProfileActivity">
 
@@ -11,364 +15,336 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/colorPrimary"
+        android:background="@color/info_header"
         android:minHeight="?attr/actionBarSize"
-        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
-
+        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:titleTextColor="@color/info_on_header" />
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingLeft="14dp"
+            android:paddingTop="16dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="24dp">
 
-            <RelativeLayout
+            <!-- ===== centered avatar hero ===== -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_gravity="center"
-                android:layout_marginLeft="15dp"
-                android:layout_marginTop="0dp"
-                android:layout_marginRight="15dp"
-                android:layout_marginBottom="8dp"
-                android:paddingTop="0dp"
-                android:paddingBottom="2dp">
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/profile_icon"
-                    android:layout_width="match_parent"
-                    android:layout_height="350dp"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="25dp"
-                    app:civ_border_color="#40000000"
-                    app:civ_border_width="2dp"
+                    android:layout_width="220dp"
+                    android:layout_height="220dp"
+                    android:contentDescription="@string/chat_avatar"
+                    app:civ_border_width="0dp"
                     tools:src="@mipmap/ic_launcher_round" />
 
-                <com.google.android.material.floatingactionbutton.FloatingActionButton
-                    android:id="@+id/profile_icon_edit"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignEnd="@id/profile_icon"
-                    android:layout_alignBottom="@id/profile_icon"
-                    android:layout_marginEnd="30dp"
-                    android:layout_marginBottom="10dp"
-                    android:tint="@color/design_default_color_on_primary"
-                    app:srcCompat="@drawable/ic_baseline_edit_24" />
-
-                <com.google.android.material.floatingactionbutton.FloatingActionButton
-                    android:id="@+id/profile_icon_remove"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignStart="@id/profile_icon"
-                    android:layout_alignBottom="@id/profile_icon"
-                    android:layout_marginStart="30dp"
-                    android:layout_marginBottom="10dp"
-                    android:tint="@color/design_default_color_on_primary"
-                    app:srcCompat="@drawable/ic_baseline_clear_24" />
-            </RelativeLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="20dp"
-                android:hint="Nick">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/mynick_edittext"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:imeOptions="flagNoPersonalizedLearning"
-                    android:inputType="text"
-                    android:maxLines="1"
-                    android:singleLine="true"
-                    tools:text="@tools:sample/first_names" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
 
-            <com.google.android.material.textfield.TextInputLayout
+                    <Button
+                        android:id="@+id/profile_icon_edit"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/info_btn_outline_ripple"
+                        android:padding="11dp"
+                        android:text="@string/info_change_avatar"
+                        android:textAllCaps="false"
+                        android:textColor="@color/info_accent"
+                        android:textSize="15sp" />
+
+                    <Button
+                        android:id="@+id/profile_icon_remove"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/info_btn_outline_ripple"
+                        android:padding="11dp"
+                        android:text="@string/info_remove_avatar"
+                        android:textAllCaps="false"
+                        android:textColor="@color/info_danger"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== editable nick / status ===== -->
+            <TextView
+                style="@style/InfoLabel"
+                android:layout_marginTop="16dp"
+                android:text="@string/info_nick" />
+
+            <EditText
+                android:id="@+id/mynick_edittext"
+                style="@style/InfoField"
+                android:hint="@string/info_nick"
+                android:imeOptions="flagNoPersonalizedLearning"
+                android:inputType="text"
+                android:maxLines="1"
+                android:singleLine="true" />
+
+            <TextView
+                style="@style/InfoLabel"
+                android:layout_marginTop="12dp"
+                android:text="@string/info_status" />
+
+            <EditText
+                android:id="@+id/mystatus_message_edittext"
+                style="@style/InfoField"
+                android:hint="@string/info_status"
+                android:imeOptions="flagNoPersonalizedLearning"
+                android:inputType="text"
+                android:maxLines="1"
+                android:singleLine="true" />
+
+            <!-- ===== Identity card ===== -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="20dp"
-                android:hint="Status">
+                android:layout_marginTop="16dp"
+                android:background="@drawable/info_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/mystatus_message_edittext"
+                <TextView style="@style/InfoSection" android:text="@string/info_identity" />
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:imeOptions="flagNoPersonalizedLearning"
-                    android:inputType="text"
-                    android:maxLines="1"
-                    android:singleLine="true"
-                    tools:text="@tools:sample/lorem" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/remove_relay_button"
+                    <TextView
+                        style="@style/InfoLabel"
+                        android:layout_weight="1"
+                        android:text="@string/info_tox_id" />
+
+                    <ImageView
+                        android:id="@+id/copy_toxid_button"
+                        style="@style/InfoCopyBtn"
+                        android:contentDescription="@string/info_copy" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/mytoxid_textview"
+                    style="@style/InfoMono" />
+
+                <!-- The own profile page keeps a scannable QR code of the
+                     full ToxID. White background so it stays scannable in
+                     dark mode too. The real size (75% of the view width)
+                     is set in ProfileActivity.onCreate(). -->
+                <ImageView
+                    android:id="@+id/mytoxid_imageview"
+                    android:layout_width="220dp"
+                    android:layout_height="220dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="12dp"
+                    android:background="#FFFFFFFF"
+                    android:contentDescription="@string/info_qr_code"
+                    android:padding="8dp"
+                    android:scaleType="fitCenter" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/InfoLabel"
+                        android:layout_weight="1"
+                        android:text="@string/info_nospam" />
+
+                    <TextView
+                        android:id="@+id/mynospam_textview"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/info_mono_bg"
+                        android:fontFamily="monospace"
+                        android:paddingLeft="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingRight="8dp"
+                        android:paddingBottom="4dp"
+                        android:textColor="@color/info_text"
+                        android:textIsSelectable="true"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/new_nospam_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/info_btn_outline_ripple"
+                    android:padding="11dp"
+                    android:text="@string/info_new_nospam"
+                    android:textAllCaps="false"
+                    android:textColor="@color/info_accent"
+                    android:textSize="15sp" />
+
+                <TextView
+                    style="@style/InfoLabel"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/info_capabilities" />
+
+                <TextView
+                    android:id="@+id/my_toxcapabilities_textview"
+                    style="@style/InfoMono"
+                    android:textSize="13sp" />
+
+                <!-- legacy identicon view kept (hidden) for ID compatibility -->
+                <ImageView
+                    android:id="@+id/my_identicon_imageview"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- ===== Relay & push card ===== -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="5dp"
-                android:text="@string/layout___remove_own_relay" />
+                android:layout_marginTop="12dp"
+                android:background="@drawable/info_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
 
-            <TextView
-                android:id="@+id/my_relay_toxid_text"
+                <TextView style="@style/InfoSection" android:text="@string/info_relay_push" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/my_relay_toxid_text"
+                        style="@style/InfoLabel"
+                        android:layout_weight="1"
+                        android:text="@string/info_relay_pubkey"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/copy_relay_button"
+                        style="@style/InfoCopyBtn"
+                        android:contentDescription="@string/info_copy"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/my_relay_toxid_textview"
+                    style="@style/InfoMono"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/remove_relay_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/info_btn_outline_ripple"
+                    android:drawableStart="@drawable/info_ic_trash"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/info_accent"
+                    android:padding="11dp"
+                    android:text="@string/layout___remove_own_relay"
+                    android:textAllCaps="false"
+                    android:textColor="@color/info_accent"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/my_pushurl_text"
+                        style="@style/InfoLabel"
+                        android:layout_weight="1"
+                        android:text="@string/info_push_url"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/copy_pushurl_button"
+                        style="@style/InfoCopyBtn"
+                        android:contentDescription="@string/info_copy"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/my_pushurl_textview"
+                    style="@style/InfoMono"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/remove_own_pushurl_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/info_btn_outline_ripple"
+                    android:drawableStart="@drawable/info_ic_trash"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/info_accent"
+                    android:padding="11dp"
+                    android:text="@string/layout___remove_own_pushurl"
+                    android:textAllCaps="false"
+                    android:textColor="@color/info_accent"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- ===== Network card ===== -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="start"
-                android:layout_marginLeft="20dp"
-                android:layout_weight="0"
-                android:paddingLeft="4dp"
-                android:paddingRight="2dp"
-                android:paddingBottom="15dp"
-                android:text="@string/layout___relay_pubkey"
-                android:textAlignment="textStart"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="12dp"
+                android:background="@drawable/info_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
 
-            <TextView
-                android:id="@+id/my_relay_toxid_textview"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="fill_horizontal"
-                android:paddingTop="12dp"
-                android:paddingBottom="15dp"
-                android:textAlignment="gravity"
-                android:textIsSelectable="true"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:typeface="monospace"
-                tools:text="TOXID94583458340958309458093850934805830583085389053095DUMMY" />
+                <TextView style="@style/InfoSection" android:text="@string/info_network" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start"
-                android:layout_marginLeft="20dp"
-                android:layout_weight="0"
-                android:paddingLeft="4dp"
-                android:paddingRight="2dp"
-                android:paddingBottom="15dp"
-                android:text="@string/layout___capabilities"
-                android:textAlignment="textStart"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                <Button
+                    android:id="@+id/load_network_connections_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/info_btn_tonal_ripple"
+                    android:padding="11dp"
+                    android:text="@string/layout___load_network_connections"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="15sp" />
 
-            <TextView
-                android:id="@+id/my_toxcapabilities_textview"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="center_horizontal"
-                android:paddingTop="12dp"
-                android:paddingBottom="15dp"
-                android:text="__"
-                android:textIsSelectable="true"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:typeface="monospace" />
+                <TextView
+                    style="@style/InfoLabel"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/info_active_connections" />
 
-
-            <Button
-                android:id="@+id/remove_own_pushurl_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="5dp"
-                android:text="@string/layout___remove_own_pushurl" />
-
-            <TextView
-                android:id="@+id/my_pushurl_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start"
-                android:layout_marginLeft="20dp"
-                android:layout_weight="0"
-                android:paddingLeft="4dp"
-                android:paddingRight="2dp"
-                android:paddingBottom="15dp"
-                android:text="@string/layout___own_pushurl"
-                android:textAlignment="textStart"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/my_pushurl_textview"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="fill_horizontal"
-                android:paddingTop="12dp"
-                android:paddingBottom="15dp"
-                android:textAlignment="gravity"
-                android:textIsSelectable="true"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:typeface="monospace"
-                tools:text="https://" />
-
-
-            <Button
-                android:id="@+id/new_nospam_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="5dp"
-                android:text="@string/layout___new_random_nospam" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start"
-                android:layout_marginLeft="20dp"
-                android:layout_weight="0"
-                android:paddingLeft="4dp"
-                android:paddingRight="2dp"
-                android:paddingBottom="15dp"
-                android:text="@string/layout___own_pubkey"
-                android:textAlignment="textStart"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/mytoxid_textview"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="fill_horizontal"
-                android:paddingTop="12dp"
-                android:paddingBottom="15dp"
-                android:textAlignment="gravity"
-                android:textIsSelectable="true"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:typeface="monospace"
-                tools:text="TOXID94583458340958309458093850934805830583085389053095DUMMY" />
-
-            <Button
-                android:id="@+id/copy_toxid_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="5dp"
-                android:text="@string/layout___copy_toxid" />
-
-            <ImageView
-                android:id="@+id/mytoxid_imageview"
-                android:layout_width="match_parent"
-                android:layout_height="400dp"
-                android:layout_gravity="center"
-                android:layout_marginLeft="5dp"
-                android:layout_marginRight="5dp"
-                android:paddingTop="15dp"
-                android:paddingBottom="15dp"
-                android:scaleType="fitCenter"
-                android:src="@mipmap/ic_launcher_round" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="7dp"
-                android:layout_marginRight="7dp"
-                android:layout_marginBottom="0dp"
-                android:gravity="center_horizontal"
-                android:paddingTop="14dp"
-                android:paddingBottom="0dp"
-                android:text="@string/layout___your_toxidenticon"
-                android:textColor="@color/md_black_1000"
-                android:textSize="18sp"
-                android:textStyle="normal" />
-
-
-            <ImageView
-                android:id="@+id/my_identicon_imageview"
-                android:layout_width="match_parent"
-                android:layout_height="300dp"
-                android:layout_gravity="center"
-                android:paddingTop="15dp"
-                android:paddingBottom="15dp"
-                android:scaleType="fitCenter"
-                android:src="@mipmap/ic_launcher_round" />
-
-            <Button
-                android:id="@+id/load_network_connections_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginTop="25dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="5dp"
-                android:text="@string/layout___load_network_connections" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start"
-                android:layout_marginLeft="20dp"
-                android:layout_marginTop="10dp"
-                android:layout_weight="0"
-                android:paddingLeft="4dp"
-                android:paddingRight="2dp"
-                android:paddingBottom="15dp"
-                android:text="@string/layout___active_network_connections"
-                android:textAlignment="textStart"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/mytox_network_connections"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:fontFamily="monospace"
-                android:gravity="fill_horizontal"
-                android:paddingBottom="15dp"
-                android:text=""
-                android:textAlignment="gravity"
-                android:hyphenationFrequency="none"
-                android:ellipsize="none"
-                android:textIsSelectable="true"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:typeface="monospace" />
-
-            <TextView
-                android:id="@+id/dummy_0004"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_gravity="start"
-                android:layout_marginLeft="20dp"
-                android:layout_weight="0"
-                android:paddingLeft="4dp"
-                android:paddingRight="2dp"
-                android:paddingBottom="15dp"
-                android:text=""
-                android:textAlignment="textStart"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
+                <TextView
+                    android:id="@+id/mytox_network_connections"
+                    style="@style/InfoMono"
+                    android:ellipsize="none"
+                    android:hyphenationFrequency="none"
+                    android:textSize="12sp" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -38,6 +38,7 @@ import android.provider.DocumentsContract;
 import android.text.Html;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
@@ -45,7 +46,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.WriterException;
@@ -109,15 +109,18 @@ public class ProfileActivity extends AppCompatActivity
 {
     static final String TAG = "trifa.ProfileActy";
     CircleImageView profile_icon = null;
-    FloatingActionButton profile_icon_edit = null;
-    FloatingActionButton profile_icon_remove = null;
+    Button profile_icon_edit = null;
+    Button profile_icon_remove = null;
     ImageView mytoxid_imageview = null;
     TextView mytoxid_textview = null;
+    TextView mynospam_textview = null;
     TextView my_toxcapabilities_textview = null;
     EditText mynick_edittext = null;
     EditText mystatus_message_edittext = null;
     Button new_nospam_button = null;
-    Button copy_toxid_button = null;
+    ImageView copy_toxid_button = null;
+    ImageView copy_relay_button = null;
+    ImageView copy_pushurl_button = null;
     Button remove_own_relay_button = null;
     Button remove_own_pushurl_button = null;
     Button load_network_connections_button = null;
@@ -140,10 +143,42 @@ public class ProfileActivity extends AppCompatActivity
         setContentView(R.layout.activity_profile);
 
         profile_icon = findViewById(R.id.profile_icon);
+
+        // Design A: size the avatar circle to about 70% of the view width,
+        // just like the friend / peer info screens.
+        try
+        {
+            int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * 0.70f);
+            ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
+            avatar_lp.width = avatar_size;
+            avatar_lp.height = avatar_size;
+            profile_icon.setLayoutParams(avatar_lp);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
         profile_icon_edit = findViewById(R.id.profile_icon_edit);
         profile_icon_remove = findViewById(R.id.profile_icon_remove);
         mytoxid_imageview = findViewById(R.id.mytoxid_imageview);
+
+        // Design A: size the ToxID QR code to 75% of the view width.
+        try
+        {
+            int qr_size = (int) (getResources().getDisplayMetrics().widthPixels * 0.75f);
+            ViewGroup.LayoutParams qr_lp = mytoxid_imageview.getLayoutParams();
+            qr_lp.width = qr_size;
+            qr_lp.height = qr_size;
+            mytoxid_imageview.setLayoutParams(qr_lp);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
         mytoxid_textview = findViewById(R.id.mytoxid_textview);
+        mynospam_textview = findViewById(R.id.mynospam_textview);
         mynick_edittext = findViewById(R.id.mynick_edittext);
         mystatus_message_edittext = findViewById(R.id.mystatus_message_edittext);
         my_identicon_imageview = findViewById(R.id.my_identicon_imageview);
@@ -157,6 +192,8 @@ public class ProfileActivity extends AppCompatActivity
         my_pushurl_textview = findViewById(R.id.my_pushurl_textview);
         my_pushurl_text = findViewById(R.id.my_pushurl_text);
         copy_toxid_button = findViewById(R.id.copy_toxid_button);
+        copy_relay_button = findViewById(R.id.copy_relay_button);
+        copy_pushurl_button = findViewById(R.id.copy_pushurl_button);
 
         mytox_network_connections = findViewById(R.id.mytox_network_connections);
         load_network_connections_button = findViewById(R.id.load_network_connections_button);
@@ -241,10 +278,12 @@ public class ProfileActivity extends AppCompatActivity
         });
 
         my_relay_toxid_text.setVisibility(View.GONE);
+        copy_relay_button.setVisibility(View.GONE);
 
         if (have_own_relay())
         {
             my_relay_toxid_text.setVisibility(View.VISIBLE);
+            copy_relay_button.setVisibility(View.VISIBLE);
 
             remove_own_relay_button.setOnClickListener(new View.OnClickListener()
             {
@@ -272,6 +311,8 @@ public class ProfileActivity extends AppCompatActivity
 
                         my_relay_toxid_textview.setVisibility(View.INVISIBLE);
                         remove_own_relay_button.setVisibility(View.INVISIBLE);
+                        copy_relay_button.setVisibility(View.GONE);
+                        my_relay_toxid_text.setVisibility(View.GONE);
 
                         try
                         {
@@ -298,6 +339,7 @@ public class ProfileActivity extends AppCompatActivity
             });
             my_relay_toxid_textview.setText(get_own_relay_pubkey());
             my_relay_toxid_textview.setVisibility(View.VISIBLE);
+            copy_relay_button.setVisibility(View.VISIBLE);
         }
         else
         {
@@ -312,6 +354,7 @@ public class ProfileActivity extends AppCompatActivity
 
             my_relay_toxid_textview.setText("--");
             my_relay_toxid_textview.setVisibility(View.INVISIBLE);
+            copy_relay_button.setVisibility(View.GONE);
             try
             {
                 my_relay_toxid_textview.setVisibility(View.GONE);
@@ -324,6 +367,7 @@ public class ProfileActivity extends AppCompatActivity
         remove_own_pushurl_button.setVisibility(View.GONE);
         my_pushurl_textview.setVisibility(View.GONE);
         my_pushurl_text.setVisibility(View.GONE);
+        copy_pushurl_button.setVisibility(View.GONE);
 
         if (have_own_pushurl())
         {
@@ -341,6 +385,8 @@ public class ProfileActivity extends AppCompatActivity
 
                         my_pushurl_textview.setVisibility(View.INVISIBLE);
                         remove_own_pushurl_button.setVisibility(View.INVISIBLE);
+                        copy_pushurl_button.setVisibility(View.GONE);
+                        my_pushurl_text.setVisibility(View.GONE);
 
                         try
                         {
@@ -372,6 +418,7 @@ public class ProfileActivity extends AppCompatActivity
                 my_pushurl_textview.setText(push_url_temp);
                 my_pushurl_textview.setVisibility(View.VISIBLE);
                 my_pushurl_text.setVisibility(View.VISIBLE);
+                copy_pushurl_button.setVisibility(View.VISIBLE);
             }
         }
 
@@ -383,7 +430,41 @@ public class ProfileActivity extends AppCompatActivity
                 try
                 {
                     clipboard.setPrimaryClip(ClipData.newPlainText("", "tox:" + MainActivity.get_my_toxid()));
-                    Toast.makeText(v.getContext(), "ToxID copied to Clipboard", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(v.getContext(), R.string.info_toxid_copied, Toast.LENGTH_SHORT).show();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+
+        copy_relay_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    clipboard.setPrimaryClip(ClipData.newPlainText("", get_own_relay_pubkey()));
+                    Toast.makeText(v.getContext(), R.string.info_copied, Toast.LENGTH_SHORT).show();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+
+        copy_pushurl_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    clipboard.setPrimaryClip(ClipData.newPlainText("", my_pushurl_textview.getText().toString()));
+                    Toast.makeText(v.getContext(), R.string.info_copied, Toast.LENGTH_SHORT).show();
                 }
                 catch (Exception e)
                 {
@@ -394,6 +475,17 @@ public class ProfileActivity extends AppCompatActivity
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        try
+        {
+            if (getSupportActionBar() != null)
+            {
+                getSupportActionBar().setTitle(R.string.info_profile_title);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
 
         // don't show keyboard when activity starts
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
@@ -423,7 +515,7 @@ public class ProfileActivity extends AppCompatActivity
             try
             {
                 AlertDialog ad = new AlertDialog.Builder(v.getContext()).
-                        setNegativeButton(R.string.MainActivity_no_button, new DialogInterface.OnClickListener()
+                        setNegativeButton(R.string.info_cancel, new DialogInterface.OnClickListener()
                         {
                             public void onClick(DialogInterface dialog, int id)
                             {
@@ -722,6 +814,15 @@ public class ProfileActivity extends AppCompatActivity
             String my_pk_key_temp = my_tox_id_temp.substring(0, 64);
             String my_nospam_temp = my_tox_id_temp.substring(64, 72);
             String my_chksum_temp = my_tox_id_temp.substring(72, my_tox_id_temp.length());
+
+            try
+            {
+                mynospam_textview.setText(my_nospam_temp);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
             String color_pkey = "<font color=\"#331bc5\">";
             String color_nospam = "<font color=\"#990d45\">";
             String color_chksum = "<font color=\"#006600\">";

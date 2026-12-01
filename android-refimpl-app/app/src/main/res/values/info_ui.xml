@@ -112,4 +112,20 @@
     <string name="info_proxy_none_hint">You have not set up your own toxproxy yet. Without it, messages that arrive while you are offline will get lost. To set one up, open the right click on the toxproxy you setup and choose Add as toxproxy. Do not chose a regular friend as toxproxy!</string>
     <string name="info_copy">Copy</string>
     <string name="info_copied">Copied to clipboard</string>
+
+    <!-- Own profile page (ProfileActivity), Design A. The own identity is a
+         full ToxID (pubkey + nospam + checksum), not just a pubkey, and the
+         own profile page keeps a scannable QR code. -->
+    <string name="info_profile_title">My Profile</string>
+    <string name="info_tox_id">ToxID</string>
+    <string name="info_nick">Nick</string>
+    <string name="info_change_avatar">Change avatar</string>
+    <string name="info_remove_avatar">Remove avatar</string>
+    <string name="info_nospam">NoSpam</string>
+    <string name="info_new_nospam">New NoSpam</string>
+    <string name="info_relay_push">Relay &amp; push</string>
+    <string name="info_network">Network</string>
+    <string name="info_active_connections">Active connections</string>
+    <string name="info_qr_code">ToxID QR code</string>
+    <string name="info_toxid_copied">ToxID copied to clipboard</string>
 </resources>
