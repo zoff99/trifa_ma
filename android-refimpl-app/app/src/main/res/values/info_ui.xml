@@ -109,10 +109,10 @@
     <string name="info_close">Close</string>
     <string name="info_proxy_title">Your Toxproxy</string>
     <string name="info_proxy_none_title">No Toxproxy set up</string>
-    <string name="info_proxy_connected">Connected</string>
-    <string name="info_proxy_connecting">Connecting</string>
+    <string name="info_proxy_udp">Connected UDP</string>
+    <string name="info_proxy_tcp">Connected TCP</string>
     <string name="info_proxy_offline">Offline</string>
-    <string name="info_proxy_hint">Your own toxproxy keeps messages for your friends while you are offline and delivers them when you come back online.</string>
+    <string name="info_proxy_hint">Your own toxproxy keeps messages from your friends and groups while you are offline and delivers them when you come back online.</string>
     <string name="info_proxy_none_hint">You have not set up your own toxproxy yet. Without it, messages that arrive while you are offline will get lost. To set one up, open the right click on the toxproxy you setup and choose Add as toxproxy. Do not chose a regular friend as toxproxy!</string>
     <string name="info_copy">Copy</string>
     <string name="info_copied">Copied to clipboard</string>
