@@ -58,7 +58,7 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
     boolean is_selected = false;
     TextView message_text_date_string;
     ViewGroup message_text_date;
-    me.jagar.chatvoiceplayerlibrary.VoicePlayerView ft_audio_player;
+    ChatVoicePlayerView ft_audio_player;
 
     public GroupMessageListHolder_file_outgoing_state_finished(View itemView, Context c)
     {

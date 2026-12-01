@@ -122,7 +122,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
     ViewGroup ft_export_button_container;
     ImageButton ft_export_button;
     ImageButton ft_share_button;
-    me.jagar.chatvoiceplayerlibrary.vVoicePlayerView ft_audio_player;
+    ChatVoicePlayerView ft_audio_player;
 
     public GroupMessageListHolder_file_incoming_state_cancel(View itemView, Context c)
     {
@@ -788,7 +788,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
 
             // Defer heavy audio init to background thread
             final String audioPath = message_.filename_fullpath;
-            final me.jagar.chatvoiceplayerlibrary.vVoicePlayerView playerRef = ft_audio_player;
+            final ChatVoicePlayerView playerRef = ft_audio_player;
 
             // Tag prevents stale updates when ViewHolder is recycled
             playerRef.setTag(audioPath);

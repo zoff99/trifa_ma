@@ -130,27 +130,10 @@
                         android:layout_weight="1"
                         android:visibility="gone" />
 
-                    <me.jagar.chatvoiceplayerlibrary.vVoicePlayerView
+                    <com.zoffcc.applications.trifa.ChatVoicePlayerView
                         android:id="@+id/ft_audio_player"
                         android:layout_width="fill_parent"
                         android:layout_height="wrap_content"
-                        app:enableVisualizer="true"
-                        app:visualizationPlayedColor="#ff7700"
-                        app:visualizationNotPlayedColor="#000"
-                        app:playPauseBackgroundColor="#ff7700"
-                        app:seekBarProgressColor="#000000"
-                        app:showShareButton="false"
-                        app:shareCornerRadius="100"
-                        app:playPauseCornerRadius="100"
-                        app:showTiming="true"
-                        app:viewCornerRadius="10"
-                        app:viewBackground="@android:color/holo_orange_light"
-                        app:progressTimeColor="#000000"
-                        app:timingBackgroundColor="#b0b0b0"
-                        app:seekBarThumbColor="#FFC107"
-                        app:shareBackgroundColor="#ff7700"
-                        app:playProgressbarColor="#ff7700"
-                        app:shareText="SHARE ME"
                         android:visibility="gone" />
 
                     <ImageButton

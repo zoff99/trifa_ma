@@ -39,7 +39,6 @@ import com.zoffcc.applications.sorm.Message;
 import java.net.URLConnection;
 
 import androidx.recyclerview.widget.RecyclerView;
-import me.jagar.chatvoiceplayerlibrary.vVoicePlayerView;
 
 import static com.zoffcc.applications.trifa.HelperFiletransfer.check_if_incoming_file_was_exported;
 import static com.zoffcc.applications.trifa.HelperFiletransfer.try_to_open_incoming_encrypted_file;
@@ -76,7 +75,7 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
     private final ImageButton ft_preview_image;
     private final ImageButton ft_export_button;
     private final ImageButton ft_share_button;
-    private final vVoicePlayerView ft_audio_player;
+    private final ChatVoicePlayerView ft_audio_player;
     private final ViewGroup layout_message_container;
     private final TextView message_text_date_string;
     private final ViewGroup message_text_date;
@@ -95,7 +94,7 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
         ft_preview_image = (ImageButton) itemView.findViewById(R.id.ft_preview_image);
         ft_export_button = (ImageButton) itemView.findViewById(R.id.ft_export_button);
         ft_share_button = (ImageButton) itemView.findViewById(R.id.ft_share_button);
-        ft_audio_player = (vVoicePlayerView) itemView.findViewById(R.id.ft_audio_player);
+        ft_audio_player = (ChatVoicePlayerView) itemView.findViewById(R.id.ft_audio_player);
         layout_message_container = (ViewGroup) itemView.findViewById(R.id.layout_message_container);
         message_text_date_string = (TextView) itemView.findViewById(R.id.message_text_date_string);
         message_text_date = (ViewGroup) itemView.findViewById(R.id.message_text_date);
@@ -178,7 +177,7 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
             ft_audio_player.setVisibility(View.VISIBLE);
 
             final String audioPath = message.filename_fullpath;
-            final vVoicePlayerView playerRef = ft_audio_player;
+            final ChatVoicePlayerView playerRef = ft_audio_player;
 
             // tag prevents stale updates when the ViewHolder is recycled
             playerRef.setTag(audioPath);

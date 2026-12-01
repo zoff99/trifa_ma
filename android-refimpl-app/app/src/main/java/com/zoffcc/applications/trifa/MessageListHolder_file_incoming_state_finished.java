@@ -53,7 +53,6 @@ import java.net.URLConnection;
 
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
-import me.jagar.chatvoiceplayerlibrary.vVoicePlayerView;
 
 import static com.zoffcc.applications.trifa.HelperFiletransfer.check_if_incoming_file_was_exported;
 import static com.zoffcc.applications.trifa.HelperFiletransfer.try_to_open_incoming_encrypted_file;
@@ -98,7 +97,7 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
     boolean is_selected = false;
     TextView message_text_date_string;
     ViewGroup message_text_date;
-    me.jagar.chatvoiceplayerlibrary.vVoicePlayerView ft_audio_player;
+    ChatVoicePlayerView ft_audio_player;
 
     public MessageListHolder_file_incoming_state_finished(View itemView, Context c)
     {
@@ -463,12 +462,23 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
 
                 ft_audio_player.setVisibility(View.VISIBLE);
 
-                resize_viewgroup(ft_preview_container, 55);
+                // The Design A voice player is taller than the old amber strip;
+                // let the preview container wrap it instead of clipping at 55dp.
+                try
+                {
+                    final ViewGroup.LayoutParams audio_params = ft_preview_container.getLayoutParams();
+                    audio_params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                    ft_preview_container.setLayoutParams(audio_params);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
                 resize_view(ft_preview_image, 1);
 
                 // Defer heavy init to background, only update UI reference
                 final String audioPath = message2.filename_fullpath;
-                final vVoicePlayerView playerRef = ft_audio_player;
+                final ChatVoicePlayerView playerRef = ft_audio_player;
 
                 // Tag prevents stale updates when ViewHolder is recycled
                 playerRef.setTag(audioPath);
