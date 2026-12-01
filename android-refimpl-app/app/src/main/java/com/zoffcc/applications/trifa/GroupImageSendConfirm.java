@@ -24,6 +24,7 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -301,20 +302,6 @@ final class GroupImageSendConfirm
             }
         });
 
-        dialog.setOnDismissListener(d -> {
-            try
-            {
-                for (View row : rows)
-                {
-                    final ImageView image = row.findViewById(R.id.gis_image);
-                    Glide.with(a).clear(image);
-                }
-            }
-            catch (Exception ignored)
-            {
-            }
-        });
-
         // Load the original image URIs through Glide only when the row is visible.
         final Runnable load_visible = new Runnable()
         {
@@ -354,7 +341,32 @@ final class GroupImageSendConfirm
 
         // API 21-safe scroll listener: ViewTreeObserver works on all supported
         // Android versions, unlike ScrollView.setOnScrollChangeListener (API 23).
-        scroll.getViewTreeObserver().addOnScrollChangedListener(load_visible);
+        // addOnScrollChangedListener needs its own listener type, not Runnable.
+        final ViewTreeObserver.OnScrollChangedListener scroll_listener =
+                new ViewTreeObserver.OnScrollChangedListener()
+                {
+                    @Override
+                    public void onScrollChanged()
+                    {
+                        load_visible.run();
+                    }
+                };
+        scroll.getViewTreeObserver().addOnScrollChangedListener(scroll_listener);
+
+        dialog.setOnDismissListener(d -> {
+            try
+            {
+                scroll.getViewTreeObserver().removeOnScrollChangedListener(scroll_listener);
+                for (View row : rows)
+                {
+                    final ImageView image = row.findViewById(R.id.gis_image);
+                    Glide.with(a).clear(image);
+                }
+            }
+            catch (Exception ignored)
+            {
+            }
+        });
 
         dialog.show();
 
