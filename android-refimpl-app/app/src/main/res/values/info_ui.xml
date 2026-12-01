@@ -60,6 +60,10 @@
     <string name="info_last_online_never">never</string>
     <string name="info_remove_pushurl_confirm_title">Remove push URL?</string>
     <string name="info_remove_pushurl_confirm_text">This friend can no longer wake up your device with push notifications.</string>
+    <string name="info_remove_own_relay_confirm_title">Remove own relay?</string>
+    <string name="info_remove_own_relay_confirm_text">Your friends will no longer use this relay to reach you while you are offline.</string>
+    <string name="info_remove_own_pushurl_confirm_title">Remove push URL?</string>
+    <string name="info_remove_own_pushurl_confirm_text">Your device can no longer be woken up with push notifications.</string>
     <string name="info_role_founder">Founder</string>
     <string name="info_role_moderator">Moderator</string>
     <string name="info_role_user">User</string>

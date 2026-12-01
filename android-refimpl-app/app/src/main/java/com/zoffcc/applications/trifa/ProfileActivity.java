@@ -283,6 +283,7 @@ public class ProfileActivity extends AppCompatActivity
         {
             my_relay_toxid_text.setVisibility(View.VISIBLE);
             copy_relay_button.setVisibility(View.VISIBLE);
+            remove_own_relay_button.setVisibility(View.VISIBLE);
 
             remove_own_relay_button.setOnClickListener(new View.OnClickListener()
             {
@@ -291,44 +292,26 @@ public class ProfileActivity extends AppCompatActivity
                 {
                     try
                     {
-                        remove_own_relay_in_db();
-
-                        // load all friends into data list ---
-                        Log.i(TAG, "onMenuItemClick:6");
-                        try
-                        {
-                            if (friend_list_fragment != null)
-                            {
-                                // reload friendlist
-                                friend_list_fragment.add_all_friends_clear(0);
-                            }
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-
-                        my_relay_toxid_textview.setVisibility(View.INVISIBLE);
-                        remove_own_relay_button.setVisibility(View.INVISIBLE);
-                        copy_relay_button.setVisibility(View.GONE);
-                        my_relay_toxid_text.setVisibility(View.GONE);
-
-                        try
-                        {
-                            remove_own_relay_button.setVisibility(View.GONE);
-                        }
-                        catch (Exception e1)
-                        {
-                        }
-
-                        try
-                        {
-                            my_relay_toxid_textview.setVisibility(View.GONE);
-                        }
-                        catch (Exception e1)
-                        {
-                        }
-
+                        AlertDialog ad = new AlertDialog.Builder(v.getContext())
+                                .setTitle(R.string.info_remove_own_relay_confirm_title)
+                                .setMessage(R.string.info_remove_own_relay_confirm_text)
+                                .setPositiveButton(R.string.MainActivity_button_ok,
+                                        new DialogInterface.OnClickListener()
+                                        {
+                                            public void onClick(DialogInterface dialog, int id)
+                                            {
+                                                remove_own_relay_now();
+                                            }
+                                        })
+                                .setNegativeButton(R.string.info_cancel,
+                                        new DialogInterface.OnClickListener()
+                                        {
+                                            public void onClick(DialogInterface dialog, int id)
+                                            {
+                                            }
+                                        })
+                                .create();
+                        ad.show();
                     }
                     catch (Exception e)
                     {
@@ -380,29 +363,26 @@ public class ProfileActivity extends AppCompatActivity
                 {
                     try
                     {
-                        remove_own_pushurl_in_db();
-
-                        my_pushurl_textview.setVisibility(View.INVISIBLE);
-                        remove_own_pushurl_button.setVisibility(View.INVISIBLE);
-                        copy_pushurl_button.setVisibility(View.GONE);
-                        my_pushurl_text.setVisibility(View.GONE);
-
-                        try
-                        {
-                            remove_own_pushurl_button.setVisibility(View.GONE);
-                        }
-                        catch (Exception e1)
-                        {
-                        }
-
-                        try
-                        {
-                            my_pushurl_textview.setVisibility(View.GONE);
-                        }
-                        catch (Exception e1)
-                        {
-                        }
-
+                        AlertDialog ad = new AlertDialog.Builder(v.getContext())
+                                .setTitle(R.string.info_remove_own_pushurl_confirm_title)
+                                .setMessage(R.string.info_remove_own_pushurl_confirm_text)
+                                .setPositiveButton(R.string.MainActivity_button_ok,
+                                        new DialogInterface.OnClickListener()
+                                        {
+                                            public void onClick(DialogInterface dialog, int id)
+                                            {
+                                                remove_own_pushurl_now();
+                                            }
+                                        })
+                                .setNegativeButton(R.string.info_cancel,
+                                        new DialogInterface.OnClickListener()
+                                        {
+                                            public void onClick(DialogInterface dialog, int id)
+                                            {
+                                            }
+                                        })
+                                .create();
+                        ad.show();
                     }
                     catch (Exception e)
                     {
@@ -612,6 +592,62 @@ public class ProfileActivity extends AppCompatActivity
             catch (Exception ignored)
             {
             }
+        }
+    }
+
+    /**
+     * Actually remove the own relay after the user confirmed the dialog.
+     * This hides the relay row and reloads the friend list, because friends
+     * may have been using this relay to reach us while we are offline.
+     */
+    private void remove_own_relay_now()
+    {
+        try
+        {
+            remove_own_relay_in_db();
+
+            try
+            {
+                if (friend_list_fragment != null)
+                {
+                    friend_list_fragment.add_all_friends_clear(0);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            my_relay_toxid_textview.setVisibility(View.GONE);
+            remove_own_relay_button.setVisibility(View.GONE);
+            copy_relay_button.setVisibility(View.GONE);
+            my_relay_toxid_text.setVisibility(View.GONE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Actually remove the own push URL after the user confirmed the dialog.
+     * This hides the push URL row. Without a push URL, push notifications
+     * can no longer wake up this device.
+     */
+    private void remove_own_pushurl_now()
+    {
+        try
+        {
+            remove_own_pushurl_in_db();
+
+            my_pushurl_textview.setVisibility(View.GONE);
+            remove_own_pushurl_button.setVisibility(View.GONE);
+            copy_pushurl_button.setVisibility(View.GONE);
+            my_pushurl_text.setVisibility(View.GONE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
