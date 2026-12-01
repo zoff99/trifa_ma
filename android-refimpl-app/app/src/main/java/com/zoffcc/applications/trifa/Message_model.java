@@ -32,12 +32,14 @@ public class Message_model
     public static final int FILE_INCOMING_STATE_PAUSE_NOT_YET_ACCEPTED = 3002;
     public static final int FILE_INCOMING_STATE_PAUSE_HAS_ACCEPTED = 3003;
     public static final int FILE_INCOMING_STATE_RESUME = 3004;
+    public static final int FILE_INCOMING_STATE_FINISHED = 3005;
 
     public static final int FILE_OUTGOING_STATE_CANCEL = 4001;
     public static final int FILE_OUTGOING_STATE_PAUSE_NOT_YET_STARTED = 4002;
     public static final int FILE_OUTGOING_STATE_PAUSE_NOT_YET_ACCEPTED = 4003;
     public static final int FILE_OUTGOING_STATE_PAUSE_HAS_ACCEPTED = 4004;
     public static final int FILE_OUTGOING_STATE_RESUME = 4005;
+    public static final int FILE_OUTGOING_STATE_FINISHED = 4006;
 
     public static final int PAGING_OLDER = 8001;
     public static final int PAGING_NEWER = 8002;

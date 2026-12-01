@@ -69,7 +69,7 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
     public void onViewDetachedFromWindow(@NonNull RecyclerView.ViewHolder holder) {
         try
         {
-            ((GroupMessageListHolder_file_outgoing_state_cancel) holder).DetachedFromWindow(false);
+            ((GroupMessageListHolder_file_outgoing_state_finished) holder).DetachedFromWindow(false);
         }
         catch(Exception e)
         {
@@ -129,9 +129,9 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
                 return new GroupMessageListHolder_file_incoming_state_cancel(view, this.context);
 
             case Message_model.FILE_OUTGOING_STATE_CANCEL:
-                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_outgoing_compact,
+                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_outgoing_finished,
                                                                         parent, false);
-                return new GroupMessageListHolder_file_outgoing_state_cancel(view, this.context);
+                return new GroupMessageListHolder_file_outgoing_state_finished(view, this.context);
 
             case Message_model.PAGING_OLDER:
                 view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_paging_older, parent,
@@ -276,7 +276,7 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
                     break;
 
                 case Message_model.FILE_OUTGOING_STATE_CANCEL:
-                    ((GroupMessageListHolder_file_outgoing_state_cancel) holder).bindMessageList(m2);
+                    ((GroupMessageListHolder_file_outgoing_state_finished) holder).bindMessageList(m2);
                     break;
 
                 case Message_model.PAGING_OLDER:

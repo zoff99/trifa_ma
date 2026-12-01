@@ -114,6 +114,10 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
                 view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_incoming_compact,
                                                                         parent, false);
                 return new MessageListHolder_file_incoming_state_cancel(view, this.context);
+            case Message_model.FILE_INCOMING_STATE_FINISHED:
+                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_incoming_finished,
+                                                                        parent, false);
+                return new MessageListHolder_file_incoming_state_finished(view, this.context);
             case Message_model.FILE_INCOMING_STATE_PAUSE_HAS_ACCEPTED:
                 view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_incoming_compact, parent,
                                                                         false);
@@ -131,6 +135,10 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
                 view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_outgoing_compact,
                                                                         parent, false);
                 return new MessageListHolder_file_outgoing_state_cancel(view, this.context);
+            case Message_model.FILE_OUTGOING_STATE_FINISHED:
+                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_outgoing_finished,
+                                                                        parent, false);
+                return new MessageListHolder_file_outgoing_state_finished(view, this.context);
             case Message_model.FILE_OUTGOING_STATE_PAUSE_HAS_ACCEPTED:
                 view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_outgoing_compact, parent,
                                                                         false);
@@ -183,9 +191,15 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
                 // incoming file -----------
                 if (my_msg.state == TOX_FILE_CONTROL_CANCEL.value)
                 {
-                    // ------- STATE: CANCEL -------------
+                    // ------- STATE: CANCEL / FINISHED -------------
+                    // A finished incoming file (filedb_id != -1) uses the
+                    // original 1.0.3 bubble; a canceled one keeps the new card.
+                    if (my_msg.filedb_id != -1)
+                    {
+                        return Message_model.FILE_INCOMING_STATE_FINISHED;
+                    }
                     return Message_model.FILE_INCOMING_STATE_CANCEL;
-                    // ------- STATE: CANCEL -------------
+                    // ------- STATE: CANCEL / FINISHED -------------
                 }
                 else if (my_msg.state == TOX_FILE_CONTROL_PAUSE.value)
                 {
@@ -216,9 +230,15 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
                 // outgoing file -----------
                 if (my_msg.state == TOX_FILE_CONTROL_CANCEL.value)
                 {
-                    // ------- STATE: CANCEL -------------
+                    // ------- STATE: CANCEL / FINISHED -------------
+                    // A finished outgoing file (filedb_id != -1) uses the
+                    // original 1.0.3 bubble; a canceled one keeps the new card.
+                    if (my_msg.filedb_id != -1)
+                    {
+                        return Message_model.FILE_OUTGOING_STATE_FINISHED;
+                    }
                     return Message_model.FILE_OUTGOING_STATE_CANCEL;
-                    // ------- STATE: CANCEL -------------
+                    // ------- STATE: CANCEL / FINISHED -------------
                 }
                 else if (my_msg.state == TOX_FILE_CONTROL_PAUSE.value)
                 {
@@ -329,6 +349,22 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
         {
         }
 
+        try
+        {
+            ((MessageListHolder_file_outgoing_state_finished) holder).DetachedFromWindow(false);
+        }
+        catch(Exception e2)
+        {
+        }
+
+        try
+        {
+            ((MessageListHolder_file_incoming_state_finished) holder).DetachedFromWindow(false);
+        }
+        catch(Exception e3)
+        {
+        }
+
         /*
         try
         {
@@ -374,6 +410,9 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
                 case Message_model.FILE_INCOMING_STATE_CANCEL:
                     ((MessageListHolder_file_incoming_state_cancel) holder).bindMessageList(m2);
                     break;
+                case Message_model.FILE_INCOMING_STATE_FINISHED:
+                    ((MessageListHolder_file_incoming_state_finished) holder).bindMessageList(m2);
+                    break;
                 case Message_model.FILE_INCOMING_STATE_PAUSE_HAS_ACCEPTED:
                     ((MessageListHolder_file_incoming_state_pause_has_accepted) holder).bindMessageList(m2);
                     break;
@@ -386,6 +425,9 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
 
                 case Message_model.FILE_OUTGOING_STATE_CANCEL:
                     ((MessageListHolder_file_outgoing_state_cancel) holder).bindMessageList(m2);
+                    break;
+                case Message_model.FILE_OUTGOING_STATE_FINISHED:
+                    ((MessageListHolder_file_outgoing_state_finished) holder).bindMessageList(m2);
                     break;
                 case Message_model.FILE_OUTGOING_STATE_PAUSE_HAS_ACCEPTED:
                     ((MessageListHolder_file_outgoing_state_pause_has_accepted) holder).bindMessageList(m2);

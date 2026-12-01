@@ -599,6 +599,22 @@ public class MessageListFragment extends Fragment
                 catch(Exception e1)
                 {
                 }
+                try
+                {
+                    RecyclerView.ViewHolder vh = listingsView.getChildViewHolder(child);
+                    ((MessageListHolder_file_outgoing_state_finished) vh).DetachedFromWindow(true);
+                }
+                catch(Exception e1)
+                {
+                }
+                try
+                {
+                    RecyclerView.ViewHolder vh = listingsView.getChildViewHolder(child);
+                    ((MessageListHolder_file_incoming_state_finished) vh).DetachedFromWindow(true);
+                }
+                catch(Exception e1)
+                {
+                }
             }
         }
         catch(Exception e2)
