@@ -658,7 +658,7 @@ public class TrifaToxService extends Service
                         }
                         catch (Exception e)
                         {
-                            e.printStackTrace();
+                            // e.printStackTrace();
                         }
 
                         try
@@ -667,7 +667,7 @@ public class TrifaToxService extends Service
                         }
                         catch (Exception e)
                         {
-                            e.printStackTrace();
+                            // e.printStackTrace();
                         }
 
                         try
@@ -676,7 +676,7 @@ public class TrifaToxService extends Service
                         }
                         catch (Exception e)
                         {
-                            e.printStackTrace();
+                            // e.printStackTrace();
                         }
 
                         try
@@ -685,7 +685,7 @@ public class TrifaToxService extends Service
                         }
                         catch (Exception e)
                         {
-                            e.printStackTrace();
+                            // e.printStackTrace();
                         }
 
                         Log.i(TAG, "stop_me:008");
@@ -704,7 +704,7 @@ public class TrifaToxService extends Service
                         }
                         catch (Exception e)
                         {
-                            e.printStackTrace();
+                            // e.printStackTrace();
                         }
 
                         Log.i(TAG, "stop_me:014");

@@ -2275,12 +2275,12 @@ public class GroupMessageListActivity extends AppCompatActivity
                         }
                         catch (Exception e)
                         {
-                            e.printStackTrace();
+                            // e.printStackTrace();
                         }
                     }
                     catch (Exception e)
                     {
-                        e.printStackTrace();
+                        // e.printStackTrace();
                     }
                 }
                 Log.i(TAG, "NGC_Group_video_check_incoming_thread:finished");

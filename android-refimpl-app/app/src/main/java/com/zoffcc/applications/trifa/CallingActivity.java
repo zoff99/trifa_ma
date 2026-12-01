@@ -1425,7 +1425,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         Log.i(TAG, "reset_values:001");
         Callstate.reset_values();
         // close calling activity --------
-        ca.finish();
+        try
+        {
+            ca.finish();
+        }
+        catch(Exception ignored)
+        {
+        }
         // close calling activity --------
     }
 
@@ -1977,7 +1983,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
         catch (Exception ee)
         {
-            ee.printStackTrace();
+            // ee.printStackTrace();
         }
         // ------ shutdown audio device ------
         // ------ shutdown audio device ------
