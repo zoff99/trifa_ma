@@ -24,6 +24,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 
@@ -48,6 +49,8 @@ public class ChatVoiceWaveformView extends View
         void onScrub(float fraction, boolean commit);
     }
 
+    private static final String TAG = "trifa.ChatVoiceWaveView";
+    private static final String LP = "AUDIOBUBBLE: ";
     private static final int DEFAULT_BARS = 40;
 
     private float[] peaks = null;
@@ -102,6 +105,7 @@ public class ChatVoiceWaveformView extends View
 
     void setPeaks(float[] peaks)
     {
+        Log.i(TAG, LP + "setPeaks " + ChatVoiceWaveformExtractor.peaksStats(peaks));
         this.peaks = peaks;
         invalidate();
     }

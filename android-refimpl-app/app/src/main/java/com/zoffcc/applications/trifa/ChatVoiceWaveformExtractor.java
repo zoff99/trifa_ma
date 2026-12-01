@@ -27,6 +27,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.util.LruCache;
 
 import java.nio.ByteBuffer;
@@ -53,6 +54,9 @@ import java.util.concurrent.Executors;
  * Many audio messages in a row: extraction runs on a single shared background
  * thread, results are kept in a small LRU cache, and callers guard with the
  * ViewHolder tag so recycled rows never receive stale waveforms.
+ *
+ * Temporary diagnostics: every log line is prefixed with "AUDIOBUBBLE: " so
+ * the flat-waveform issue can be traced with: adb logcat | grep AUDIOBUBBLE
  */
 final class ChatVoiceWaveformExtractor
 {
@@ -74,6 +78,8 @@ final class ChatVoiceWaveformExtractor
     }
 
     private static final String TAG = "trifa.ChatVoiceWave";
+    private static final String LP = "AUDIOBUBBLE: ";
+    private static final boolean VERBOSE_BUCKET_LOGS = true;
     private static final int BARS = 40;
     static final int SOURCE_FILE = 0;
     static final int SOURCE_SAF = 1;
@@ -88,16 +94,78 @@ final class ChatVoiceWaveformExtractor
     {
     }
 
+    private static void log(String message)
+    {
+        Log.i(TAG, LP + message);
+    }
+
+    private static void logd(String message)
+    {
+        Log.d(TAG, LP + message);
+    }
+
+    private static void loge(String message, Throwable t)
+    {
+        Log.e(TAG, LP + message, t);
+    }
+
+    static String sourceName(int source)
+    {
+        if (source == SOURCE_SAF)
+        {
+            return "SAF";
+        }
+        if (source == SOURCE_VFS)
+        {
+            return "VFS";
+        }
+        return "FILE";
+    }
+
+    static String peaksStats(float[] peaks)
+    {
+        if (peaks == null)
+        {
+            return "peaks=null";
+        }
+        float min = Float.MAX_VALUE;
+        float max = 0f;
+        int non_zero = 0;
+        for (float p : peaks)
+        {
+            if (p < min)
+            {
+                min = p;
+            }
+            if (p > max)
+            {
+                max = p;
+            }
+            if (p > 0f)
+            {
+                non_zero++;
+            }
+        }
+        if (peaks.length == 0)
+        {
+            min = 0f;
+        }
+        return "peaks.len=" + peaks.length + " min=" + min + " max=" + max + " non_zero=" + non_zero;
+    }
+
     static void loadAsync(final Context context, final String path, final Callback callback)
     {
         if ((path == null) || (callback == null))
         {
+            log("loadAsync skipped path=" + path + " callback_null=" + (callback == null));
             return;
         }
 
         final WaveformData cached = CACHE.get(path);
         if (cached != null)
         {
+            log("loadAsync cache hit path=" + path + " duration_ms=" + cached.duration_ms
+                    + " " + peaksStats(cached.peaks));
             MAIN.post(() -> callback.onReady(cached));
             return;
         }
@@ -110,6 +178,7 @@ final class ChatVoiceWaveformExtractor
             if (waiters != null)
             {
                 waiters.add(callback);
+                log("loadAsync joined pending path=" + path + " waiters=" + waiters.size());
                 return;
             }
             waiters = new ArrayList<>();
@@ -117,20 +186,29 @@ final class ChatVoiceWaveformExtractor
             PENDING.put(path, waiters);
         }
 
+        log("loadAsync scheduled path=" + path);
         final Context app = context.getApplicationContext();
         EXEC.execute(() -> {
+            log("extract start path=" + path);
             WaveformData data = null;
             try
             {
                 data = extract(app, path);
             }
-            catch (Exception ignored)
+            catch (Exception e)
             {
+                loge("extract threw path=" + path, e);
             }
             final WaveformData result = data;
             if (result != null)
             {
                 CACHE.put(path, result);
+                log("extract done path=" + path + " duration_ms=" + result.duration_ms
+                        + " " + peaksStats(result.peaks));
+            }
+            else
+            {
+                log("extract done path=" + path + " result=null");
             }
             final List<Callback> waiters;
             synchronized (PENDING)
@@ -139,6 +217,7 @@ final class ChatVoiceWaveformExtractor
             }
             if (waiters != null)
             {
+                log("extract notifying waiters path=" + path + " count=" + waiters.size());
                 MAIN.post(() -> {
                     for (Callback waiter : waiters)
                     {
@@ -146,8 +225,9 @@ final class ChatVoiceWaveformExtractor
                         {
                             waiter.onReady(result);
                         }
-                        catch (Exception ignored)
+                        catch (Exception e)
                         {
+                            loge("waveform callback threw path=" + path, e);
                         }
                     }
                 });
@@ -159,37 +239,52 @@ final class ChatVoiceWaveformExtractor
     {
         if (path.startsWith("content://"))
         {
+            logd("sourceOf SAF path=" + path);
             return SOURCE_SAF;
         }
         try
         {
-            if (new java.io.File(path).exists())
+            final java.io.File real = new java.io.File(path);
+            if (real.exists())
             {
+                logd("sourceOf FILE path=" + path + " length=" + real.length());
                 return SOURCE_FILE;
             }
+            logd("sourceOf real file missing path=" + path);
         }
-        catch (Exception ignored)
+        catch (Exception e)
         {
+            loge("sourceOf real file check failed path=" + path, e);
         }
         if (MainActivity.VFS_ENCRYPT)
         {
             try
             {
-                if (new info.guardianproject.iocipher.File(path).exists())
+                final info.guardianproject.iocipher.File vfs = new info.guardianproject.iocipher.File(path);
+                if (vfs.exists())
                 {
+                    logd("sourceOf VFS path=" + path + " length=" + vfs.length());
                     return SOURCE_VFS;
                 }
+                logd("sourceOf VFS file missing path=" + path);
             }
-            catch (Exception ignored)
+            catch (Exception e)
             {
+                loge("sourceOf VFS check failed path=" + path, e);
             }
         }
+        else
+        {
+            logd("sourceOf VFS_ENCRYPT=false path=" + path);
+        }
+        logd("sourceOf fallback FILE path=" + path);
         return SOURCE_FILE;
     }
 
     private static WaveformData extract(Context context, String path)
     {
         final int source = sourceOf(path);
+        log("extract source=" + sourceName(source) + " path=" + path);
         MediaExtractor extractor = null;
         MediaCodec codec = null;
         info.guardianproject.iocipher.RandomAccessFile vfs_file = null;
@@ -199,30 +294,38 @@ final class ChatVoiceWaveformExtractor
             if (source == SOURCE_SAF)
             {
                 extractor.setDataSource(context, Uri.parse(path), null);
+                log("extract setDataSource SAF ok");
             }
             else if (source == SOURCE_VFS)
             {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
                 {
                     vfs_file = new info.guardianproject.iocipher.RandomAccessFile(path, "r");
+                    log("extract VFS opened length=" + vfs_file.length());
                     extractor.setDataSource(new VFileMediaDataSource(vfs_file));
+                    log("extract setDataSource VFS ok");
                 }
                 else
                 {
+                    log("extract VFS unsupported API=" + Build.VERSION.SDK_INT);
                     return null;
                 }
             }
             else
             {
                 extractor.setDataSource(path);
+                log("extract setDataSource FILE ok");
             }
 
             int audio_track = -1;
             MediaFormat format = null;
-            for (int i = 0; i < extractor.getTrackCount(); i++)
+            final int track_count = extractor.getTrackCount();
+            log("extract track_count=" + track_count);
+            for (int i = 0; i < track_count; i++)
             {
                 final MediaFormat f = extractor.getTrackFormat(i);
                 final String mime = f.getString(MediaFormat.KEY_MIME);
+                log("extract track[" + i + "] mime=" + mime);
                 if ((mime != null) && mime.startsWith("audio/"))
                 {
                     audio_track = i;
@@ -232,6 +335,7 @@ final class ChatVoiceWaveformExtractor
             }
             if ((audio_track < 0) || (format == null))
             {
+                log("extract no audio track");
                 return null;
             }
 
@@ -242,6 +346,11 @@ final class ChatVoiceWaveformExtractor
                 duration_us = format.getLong(MediaFormat.KEY_DURATION);
             }
             final String mime = format.getString(MediaFormat.KEY_MIME);
+            log("extract selected track=" + audio_track + " mime=" + mime + " duration_us=" + duration_us
+                    + " sample_rate=" + (format.containsKey(MediaFormat.KEY_SAMPLE_RATE)
+                            ? format.getInteger(MediaFormat.KEY_SAMPLE_RATE) : -1)
+                    + " channels=" + (format.containsKey(MediaFormat.KEY_CHANNEL_COUNT)
+                            ? format.getInteger(MediaFormat.KEY_CHANNEL_COUNT) : -1));
 
             int pcm_encoding = 2; // 16-bit signed PCM default
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
@@ -251,20 +360,31 @@ final class ChatVoiceWaveformExtractor
                     pcm_encoding = format.getInteger(MediaFormat.KEY_PCM_ENCODING);
                 }
             }
+            log("extract input pcm_encoding=" + pcm_encoding);
+
             codec = MediaCodec.createDecoderByType(mime);
+            log("extract codec created name=" + codec.getName());
             codec.configure(format, null, null, 0);
             codec.start();
+            log("extract codec started");
 
             final float[] peaks = new float[BARS];
             final MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
 
             for (int b = 0; b < BARS; b++)
             {
+                long target_us = -1;
+                long sample_us = -1;
+                int in_size = -1;
+                int out_idx_last = -999;
+                int out_size_last = -1;
+
                 if (duration_us > 0)
                 {
-                    final long target = (duration_us * b) / BARS;
-                    extractor.seekTo(target, MediaExtractor.SEEK_TO_PREVIOUS_SYNC);
+                    target_us = (duration_us * b) / BARS;
+                    extractor.seekTo(target_us, MediaExtractor.SEEK_TO_PREVIOUS_SYNC);
                     codec.flush();
+                    sample_us = extractor.getSampleTime();
                 }
 
                 // Feed a few compressed samples for this bucket.
@@ -277,20 +397,24 @@ final class ChatVoiceWaveformExtractor
                         final ByteBuffer in_buf = codec.getInputBuffer(in_idx);
                         if (in_buf == null)
                         {
+                            log("extract bucket=" + b + " input buffer null in_idx=" + in_idx);
                             break;
                         }
                         final int sample_size = extractor.readSampleData(in_buf, 0);
+                        in_size = sample_size;
                         if (sample_size < 0)
                         {
                             if (b == (BARS - 1))
                             {
                                 codec.queueInputBuffer(in_idx, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
+                                log("extract bucket=" + b + " queued EOS");
                             }
                             fed = true;
                         }
                         else
                         {
-                            codec.queueInputBuffer(in_idx, 0, sample_size, extractor.getSampleTime(), 0);
+                            sample_us = extractor.getSampleTime();
+                            codec.queueInputBuffer(in_idx, 0, sample_size, sample_us, 0);
                             extractor.advance();
                             fed = true;
                         }
@@ -302,8 +426,10 @@ final class ChatVoiceWaveformExtractor
                 for (int guard = 0; guard < 8; guard++)
                 {
                     final int out_idx = codec.dequeueOutputBuffer(info, 10000);
+                    out_idx_last = out_idx;
                     if (out_idx >= 0)
                     {
+                        out_size_last = info.size;
                         final ByteBuffer out_buf = codec.getOutputBuffer(out_idx);
                         if ((out_buf != null) && (info.size > 0))
                         {
@@ -324,6 +450,8 @@ final class ChatVoiceWaveformExtractor
                             {
                                 pcm_encoding = out_format.getInteger(MediaFormat.KEY_PCM_ENCODING);
                             }
+                            log("extract bucket=" + b + " output format changed pcm_encoding=" + pcm_encoding
+                                    + " format=" + out_format);
                         }
                     }
                     else if (out_idx == MediaCodec.INFO_TRY_AGAIN_LATER)
@@ -333,19 +461,30 @@ final class ChatVoiceWaveformExtractor
                 }
                 peaks[b] = peak;
 
+                if (VERBOSE_BUCKET_LOGS)
+                {
+                    log("extract bucket=" + b + " target_us=" + target_us + " sample_us=" + sample_us
+                            + " in_size=" + in_size + " out_idx=" + out_idx_last + " out_size=" + out_size_last
+                            + " pcm_encoding=" + pcm_encoding + " peak=" + peak);
+                }
+
                 if (duration_us <= 0)
                 {
                     // Without a duration we can only decode sequentially; stop
                     // after the first bucket to keep work bounded.
+                    log("extract duration unknown, stopping after first bucket");
                     break;
                 }
             }
 
+            log("extract raw " + peaksStats(peaks));
             normalize(peaks);
+            log("extract normalized " + peaksStats(peaks));
             return new WaveformData(peaks, duration_us / 1000);
         }
         catch (Exception e)
         {
+            loge("extract failed path=" + path, e);
             return null;
         }
         finally
@@ -356,15 +495,17 @@ final class ChatVoiceWaveformExtractor
                 {
                     codec.stop();
                 }
-                catch (Exception ignored)
+                catch (Exception e)
                 {
+                    logd("extract codec.stop failed: " + e);
                 }
                 try
                 {
                     codec.release();
                 }
-                catch (Exception ignored)
+                catch (Exception e)
                 {
+                    logd("extract codec.release failed: " + e);
                 }
             }
             if (extractor != null)
@@ -373,8 +514,9 @@ final class ChatVoiceWaveformExtractor
                 {
                     extractor.release();
                 }
-                catch (Exception ignored)
+                catch (Exception e)
                 {
+                    logd("extract extractor.release failed: " + e);
                 }
             }
             if (vfs_file != null)
@@ -383,10 +525,12 @@ final class ChatVoiceWaveformExtractor
                 {
                     vfs_file.close();
                 }
-                catch (Exception ignored)
+                catch (Exception e)
                 {
+                    logd("extract vfs_file.close failed: " + e);
                 }
             }
+            log("extract resources released path=" + path);
         }
     }
 
@@ -434,6 +578,7 @@ final class ChatVoiceWaveformExtractor
         }
         if (max <= 0f)
         {
+            log("normalize max=0, leaving peaks unchanged");
             return;
         }
         for (int i = 0; i < peaks.length; i++)
