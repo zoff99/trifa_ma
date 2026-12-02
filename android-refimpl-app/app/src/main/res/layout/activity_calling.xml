@@ -388,7 +388,7 @@
         android:padding="9dp"
         android:scaleType="fitCenter"
         android:src="@drawable/call_ic_speaker"
-        android:tint="#9AA7B0"
+        android:tint="@color/call_volume_handle_icon"
         android:visibility="gone" />
 
     <FrameLayout
