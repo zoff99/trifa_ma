@@ -4768,6 +4768,9 @@ public class MainActivity extends AppCompatActivity
     static native void yv12Rotate90_native(byte[] srcData, byte[] dstData, int imageWidth, int imageHeight, int yStride, int uStride, int vStride);
     static native void yv12Rotate180_native(byte[] srcData, byte[] dstData, int imageWidth, int imageHeight, int yStride, int uStride, int vStride);
     static native void yv12Rotate270_native(byte[] srcData, byte[] dstData, int imageWidth, int imageHeight, int yStride, int uStride, int vStride);
+
+    static native void yv12ToNV12_native(byte[] input, byte[] output, int width, int height, int yStride, int uStride, int vStride, int outputPaddedWidth);
+    static native void nv21ToNV12_native(byte[] input, byte[] output, int width, int height, int yStride, int outputPaddedWidth);
     // -------- yuv_converter native methods --------
 
 

@@ -2,6 +2,7 @@
 #include <android/log.h>
 #include <stdint.h>
 #include <limits.h>
+#include <string.h>
 
 #define LOG_TAG "YUV_Converter"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
@@ -938,6 +939,240 @@ Java_com_zoffcc_applications_trifa_MainActivity_yv12Rotate270_1native(
 
     env->ReleaseByteArrayElements(srcData, src, JNI_ABORT);
     env->ReleaseByteArrayElements(dstData, dst, 0);
+}
+
+
+// ============================================================================
+// A3: NV12 conversion helpers (moved out of slow per-byte Java loops)
+//
+// The H264 hardware encoder wants NV12 (interleaved U,V) with rows padded to a
+// 64-byte boundary. The camera delivers either YV12 (separate Y, V, U planes)
+// or NV21 (interleaved V,U). These helpers do the same rearrangement the Java
+// code used to do, but the heavy chroma interleave runs 16 bytes at a time with
+// NEON on ARM. A plain scalar path is kept for other CPUs (e.g. the emulator).
+//
+// Output layout is identical to the old Java methods:
+//   - Y plane: 'width' valid bytes per row, then zero padding up to
+//     outputPaddedWidth.
+//   - UV plane: 2*(width/2) interleaved bytes per row, then zero padding up to
+//     outputPaddedWidth.
+// ============================================================================
+
+// Scalar fallback: interleave separate U and V rows into NV12 (U,V,U,V,...).
+static inline void interleaveUVRow_scalar(const uint8_t *u, const uint8_t *v, uint8_t *out, int halfW) {
+    for (int i = 0; i < halfW; i++) {
+        out[i * 2]     = u[i];
+        out[i * 2 + 1] = v[i];
+    }
+}
+
+// Scalar fallback: NV21 stores (V,U) pairs; NV12 wants (U,V) -> swap each pair.
+static inline void swapVURow_scalar(const uint8_t *vu, uint8_t *out, int halfW) {
+    for (int i = 0; i < halfW; i++) {
+        out[i * 2]     = vu[i * 2 + 1]; // U (was odd byte in NV21)
+        out[i * 2 + 1] = vu[i * 2];     // V (was even byte in NV21)
+    }
+}
+
+#if ARCH_ARM_NEON
+// NEON: interleave 16 U + 16 V bytes into 32 interleaved NV12 bytes per step.
+static inline void interleaveUVRow_NEON(const uint8_t *u, const uint8_t *v, uint8_t *out, int halfW) {
+    int i = 0;
+    for (; i <= halfW - 16; i += 16) {
+        uint8x16x2_t p;
+        p.val[0] = vld1q_u8(u + i);
+        p.val[1] = vld1q_u8(v + i);
+        vst2q_u8(out + (i * 2), p);
+    }
+    for (; i <= halfW - 8; i += 8) {
+        uint8x8x2_t p;
+        p.val[0] = vld1_u8(u + i);
+        p.val[1] = vld1_u8(v + i);
+        vst2_u8(out + (i * 2), p);
+    }
+    for (; i < halfW; i++) {
+        out[i * 2]     = u[i];
+        out[i * 2 + 1] = v[i];
+    }
+}
+
+// NEON: deinterleave NV21 (V,U) and re-interleave as NV12 (U,V), 16 pairs/step.
+static inline void swapVURow_NEON(const uint8_t *vu, uint8_t *out, int halfW) {
+    int i = 0;
+    for (; i <= halfW - 16; i += 16) {
+        uint8x16x2_t p = vld2q_u8(vu + (i * 2)); // p.val[0]=V, p.val[1]=U
+        uint8x16x2_t o;
+        o.val[0] = p.val[1]; // U first
+        o.val[1] = p.val[0]; // V second
+        vst2q_u8(out + (i * 2), o);
+    }
+    for (; i <= halfW - 8; i += 8) {
+        uint8x8x2_t p = vld2_u8(vu + (i * 2));
+        uint8x8x2_t o;
+        o.val[0] = p.val[1];
+        o.val[1] = p.val[0];
+        vst2_u8(out + (i * 2), o);
+    }
+    for (; i < halfW; i++) {
+        out[i * 2]     = vu[i * 2 + 1];
+        out[i * 2 + 1] = vu[i * 2];
+    }
+}
+#endif
+
+// ============================================================================
+// JNI: YV12 -> padded NV12 (replaces HelperGeneric.YV12totoNV12 Java loop)
+// YV12 plane order is Y, then V, then U. NV12 output is Y, then interleaved U,V.
+// ============================================================================
+JNIEXPORT void JNICALL
+Java_com_zoffcc_applications_trifa_MainActivity_yv12ToNV12_1native(
+    JNIEnv *env, jobject thiz, jbyteArray input, jbyteArray output,
+    jint width, jint height, jint yStride, jint uStride, jint vStride, jint outputPaddedWidth) {
+
+    if (input == nullptr || output == nullptr) return;
+    if (width <= 0 || height <= 0) return;
+    if (width > MAX_WIDTH || height > MAX_HEIGHT) return;
+    if (yStride < width) return;
+    if (uStride < (width + 1) / 2 || vStride < (width + 1) / 2) return;
+    if (outputPaddedWidth < width) return;
+
+    int64_t w = width;
+    int64_t h = height;
+    int64_t halfW = w / 2;
+    int64_t halfH = h / 2;
+    int64_t ys = yStride;
+    int64_t us = uStride;
+    int64_t vs = vStride;
+    int64_t opw = outputPaddedWidth;
+
+    // Input: Y plane, then V plane, then U plane (YV12 order).
+    int64_t inYSize = ys * h;
+    int64_t inVSize = vs * halfH;
+    int64_t inUSize = us * halfH;
+    int64_t inTotal = inYSize + inVSize + inUSize;
+
+    // Output: padded Y rows + padded interleaved UV rows.
+    int64_t outYSize = opw * h;
+    int64_t outUVSize = opw * halfH;
+    int64_t outTotal = outYSize + outUVSize;
+
+    if (inTotal > INT_MAX || outTotal > INT_MAX) return;
+
+    jsize inLen = env->GetArrayLength(input);
+    jsize outLen = env->GetArrayLength(output);
+    if (inLen < (jsize)inTotal || outLen < (jsize)outTotal) return;
+
+    jbyte *in = env->GetByteArrayElements(input, nullptr);
+    if (!in) return;
+    jbyte *out = env->GetByteArrayElements(output, nullptr);
+    if (!out) { env->ReleaseByteArrayElements(input, in, JNI_ABORT); return; }
+
+    const uint8_t *src = (const uint8_t *)in;
+    uint8_t *dst = (uint8_t *)out;
+
+    // Y plane: copy the valid pixels, zero the row padding.
+    for (int64_t row = 0; row < h; row++) {
+        memcpy(dst + row * opw, src + row * ys, (size_t)w);
+        if (opw > w) {
+            memset(dst + row * opw + w, 0, (size_t)(opw - w));
+        }
+    }
+
+    // Chroma: V plane comes first, U plane second in YV12.
+    const uint8_t *vIn = src + inYSize;
+    const uint8_t *uIn = src + inYSize + inVSize;
+    uint8_t *uvOut = dst + outYSize;
+    int64_t validUV = halfW * 2;
+    for (int64_t row = 0; row < halfH; row++) {
+        const uint8_t *uRow = uIn + row * us;
+        const uint8_t *vRow = vIn + row * vs;
+        uint8_t *outRow = uvOut + row * opw;
+#if ARCH_ARM_NEON
+        interleaveUVRow_NEON(uRow, vRow, outRow, (int)halfW);
+#else
+        interleaveUVRow_scalar(uRow, vRow, outRow, (int)halfW);
+#endif
+        if (opw > validUV) {
+            memset(outRow + validUV, 0, (size_t)(opw - validUV));
+        }
+    }
+
+    env->ReleaseByteArrayElements(input, in, JNI_ABORT);
+    env->ReleaseByteArrayElements(output, out, 0);
+}
+
+// ============================================================================
+// JNI: NV21 -> padded NV12 (replaces HelperGeneric.NV21toNV12 Java loop)
+// NV21 chroma is interleaved (V,U) and uses the same row stride as Y.
+// ============================================================================
+JNIEXPORT void JNICALL
+Java_com_zoffcc_applications_trifa_MainActivity_nv21ToNV12_1native(
+    JNIEnv *env, jobject thiz, jbyteArray input, jbyteArray output,
+    jint width, jint height, jint yStride, jint outputPaddedWidth) {
+
+    if (input == nullptr || output == nullptr) return;
+    if (width <= 0 || height <= 0) return;
+    if (width > MAX_WIDTH || height > MAX_HEIGHT) return;
+    if (yStride < width) return;
+    if (outputPaddedWidth < width) return;
+
+    int64_t w = width;
+    int64_t h = height;
+    int64_t halfW = w / 2;
+    int64_t halfH = h / 2;
+    int64_t ys = yStride;
+    int64_t opw = outputPaddedWidth;
+
+    // Input: Y plane, then interleaved V,U chroma (same stride as Y).
+    int64_t inYSize = ys * h;
+    int64_t inUVSize = ys * halfH;
+    int64_t inTotal = inYSize + inUVSize;
+
+    int64_t outYSize = opw * h;
+    int64_t outUVSize = opw * halfH;
+    int64_t outTotal = outYSize + outUVSize;
+
+    if (inTotal > INT_MAX || outTotal > INT_MAX) return;
+
+    jsize inLen = env->GetArrayLength(input);
+    jsize outLen = env->GetArrayLength(output);
+    if (inLen < (jsize)inTotal || outLen < (jsize)outTotal) return;
+
+    jbyte *in = env->GetByteArrayElements(input, nullptr);
+    if (!in) return;
+    jbyte *out = env->GetByteArrayElements(output, nullptr);
+    if (!out) { env->ReleaseByteArrayElements(input, in, JNI_ABORT); return; }
+
+    const uint8_t *src = (const uint8_t *)in;
+    uint8_t *dst = (uint8_t *)out;
+
+    // Y plane: copy the valid pixels, zero the row padding.
+    for (int64_t row = 0; row < h; row++) {
+        memcpy(dst + row * opw, src + row * ys, (size_t)w);
+        if (opw > w) {
+            memset(dst + row * opw + w, 0, (size_t)(opw - w));
+        }
+    }
+
+    // Chroma: swap each (V,U) pair into (U,V).
+    const uint8_t *vuIn = src + inYSize;
+    uint8_t *uvOut = dst + outYSize;
+    int64_t validUV = halfW * 2;
+    for (int64_t row = 0; row < halfH; row++) {
+        const uint8_t *vuRow = vuIn + row * ys;
+        uint8_t *outRow = uvOut + row * opw;
+#if ARCH_ARM_NEON
+        swapVURow_NEON(vuRow, outRow, (int)halfW);
+#else
+        swapVURow_scalar(vuRow, outRow, (int)halfW);
+#endif
+        if (opw > validUV) {
+            memset(outRow + validUV, 0, (size_t)(opw - validUV));
+        }
+    }
+
+    env->ReleaseByteArrayElements(input, in, JNI_ABORT);
+    env->ReleaseByteArrayElements(output, out, 0);
 }
 
 } // extern "C"

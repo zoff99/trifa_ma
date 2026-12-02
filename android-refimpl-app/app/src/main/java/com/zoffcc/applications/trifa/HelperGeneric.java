@@ -5463,10 +5463,28 @@ public class HelperGeneric
 
     // FIX: Added outputPaddedWidth parameter for H264 encoder stride alignment (64-byte boundary).
     // Output Y and UV rows are written with outputPaddedWidth stride, padding bytes zeroed.
+    // A3: the heavy conversion now runs in native code (NEON on ARM). The original Java
+    // implementation is kept as a fallback so functionality is never broken if the native
+    // call is unavailable.
     public static byte[] YV12totoNV12(byte[] input, byte[] output, int width, int height,
                                       int yStride, int uStride, int vStride, int outputPaddedWidth)
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "YV12totoNV12:width=" + width + " height=" + height + " yStride=" + yStride + " uStride=" + uStride + " vStride=" + vStride + " outputPaddedWidth=" + outputPaddedWidth + " input.length=" + (input != null ? input.length : 0) + " output.length=" + (output != null ? output.length : 0)); }
+        try
+        {
+            MainActivity.yv12ToNV12_native(input, output, width, height, yStride, uStride, vStride, outputPaddedWidth);
+            return output;
+        }
+        catch (Throwable t)
+        {
+            return YV12totoNV12_java(input, output, width, height, yStride, uStride, vStride, outputPaddedWidth);
+        }
+    }
+
+    // Original Java fallback for YV12totoNV12 (used only if the native call fails).
+    private static byte[] YV12totoNV12_java(byte[] input, byte[] output, int width, int height,
+                                            int yStride, int uStride, int vStride, int outputPaddedWidth)
+    {
         final int halfW = width / 2;
         final int halfH = height / 2;
         final int yInSize = yStride * height;
@@ -5511,9 +5529,26 @@ public class HelperGeneric
     // FIX: Added outputPaddedWidth parameter for H264 encoder stride alignment (64-byte boundary).
     // Input is stride-padded NV21. Output rows use outputPaddedWidth stride, padding bytes zeroed.
     // Reads interleaved VU from stride-padded input rows, writes interleaved UV contiguously.
+    // A3: the heavy conversion now runs in native code (NEON on ARM). The original Java
+    // implementation is kept as a fallback so functionality is never broken if the native
+    // call is unavailable.
     public static byte[] NV21toNV12(byte[] input, byte[] output, int width, int height, int yStride, int outputPaddedWidth)
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "NV21toNV12:width=" + width + " height=" + height + " yStride=" + yStride + " outputPaddedWidth=" + outputPaddedWidth + " input.length=" + (input != null ? input.length : 0) + " output.length=" + (output != null ? output.length : 0)); }
+        try
+        {
+            MainActivity.nv21ToNV12_native(input, output, width, height, yStride, outputPaddedWidth);
+            return output;
+        }
+        catch (Throwable t)
+        {
+            return NV21toNV12_java(input, output, width, height, yStride, outputPaddedWidth);
+        }
+    }
+
+    // Original Java fallback for NV21toNV12 (used only if the native call fails).
+    private static byte[] NV21toNV12_java(byte[] input, byte[] output, int width, int height, int yStride, int outputPaddedWidth)
+    {
         final int halfW = width / 2;
         final int halfH = height / 2;
         final int yInSize = yStride * height;
