@@ -334,6 +334,14 @@
             android:key="use_surface_incoming_video"
             android:summary="@string/pref_description_use_surface_incoming_video"
             android:title="@string/pref_title_use_surface_incoming_video" />
+        <ListPreference
+            android:defaultValue="current"
+            android:entries="@array/pref_incoming_video_aspect_mode_titles"
+            android:entryValues="@array/pref_incoming_video_aspect_mode_values"
+            android:key="incoming_video_aspect_mode"
+            android:summary="@string/pref_description_incoming_video_aspect_mode"
+            android:title="@string/pref_title_incoming_video_aspect_mode"
+            app:useSimpleSummaryProvider="true" />
         <SwitchPreference
             android:defaultValue="false"
             android:key="X_zoom_incoming_video"

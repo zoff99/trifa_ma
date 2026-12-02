@@ -1097,6 +1097,19 @@ public class HelperFullImport
                     return false;
                 }
 
+                // the incoming video aspect mode has only two possible values
+                if ("incoming_video_aspect_mode".equals(key))
+                {
+                    boolean sane = ("current".equals(string_value)) || ("correct".equals(string_value));
+                    if (!sane)
+                    {
+                        FullImportLog.warn("setting check rejected: key=" + safe_key +
+                                           " reason=invalid_incoming_video_aspect_mode" +
+                                           " allowed=current,correct");
+                    }
+                    return sane;
+                }
+
                 // the camera preview format has only two possible values
                 if ("camera_get_preview_format".equals(key))
                 {

@@ -201,46 +201,62 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
                                     rot_needed = 0;
                                 }
 
-                                float scale_up = 1.0f;
-
-                                int img_w = bitmap.getWidth();
-                                int img_h = bitmap.getHeight();
-
-                                if ((rot_needed == 0) || (rot_needed == 180))
+                                // (6) Opt-in correct-aspect mode: the call
+                                // activity already sized/centered this view to
+                                // the video aspect. Do not apply the legacy
+                                // rotation scale hack here. Default "current"
+                                // mode keeps the old code path below unchanged.
+                                if (MainActivity.incoming_video_correct_aspect())
                                 {
-                                    Log.i(TAG, "scale:1=1.0 " + img_w + " " + img_h + " " + mViewHeight + " " + mViewWidth);
+                                    this.setScaleType(ScaleType.FIT_CENTER);
                                     this.setScaleX(1.0f);
                                     this.setScaleY(1.0f);
+                                    this.setRotation(rot_needed);
+                                    matrix_was_reset = false;
                                 }
                                 else
                                 {
-                                    int tmp = img_w;
-                                    img_w = img_h;
-                                    img_h = tmp;
+                                    float scale_up = 1.0f;
 
-                                    // if (img_w < img_h)
-                                    if (1+1==2)
+                                    int img_w = bitmap.getWidth();
+                                    int img_h = bitmap.getHeight();
+
+                                    if ((rot_needed == 0) || (rot_needed == 180))
                                     {
-                                        // TODO: this is NOT correct yet!!
-                                        scale_up = (float) (mViewHeight / 2) / (float) (mViewWidth / 2);
-                                        Log.i(TAG,
-                                              "scale:2=" + scale_up + " " + img_w + " " + img_h + " " + mViewHeight +
-                                              " " + mViewWidth);
-                                        this.setScaleX(scale_up);
-                                        this.setScaleY(scale_up);
-                                    }
-                                    else
-                                    {
-                                        Log.i(TAG, "scale:3=1.0 " + img_w + " " + img_h + " " + mViewHeight + " " +
-                                                   mViewWidth);
+                                        Log.i(TAG, "scale:1=1.0 " + img_w + " " + img_h + " " + mViewHeight + " " + mViewWidth);
                                         this.setScaleX(1.0f);
                                         this.setScaleY(1.0f);
                                     }
+                                    else
+                                    {
+                                        int tmp = img_w;
+                                        img_w = img_h;
+                                        img_h = tmp;
+
+                                        // if (img_w < img_h)
+                                        if (1+1==2)
+                                        {
+                                            // TODO: this is NOT correct yet!!
+                                            scale_up = (float) (mViewHeight / 2) / (float) (mViewWidth / 2);
+                                            Log.i(TAG,
+                                                  "scale:2=" + scale_up + " " + img_w + " " + img_h + " " + mViewHeight +
+                                                  " " + mViewWidth);
+                                            this.setScaleX(scale_up);
+                                            this.setScaleY(scale_up);
+                                        }
+                                        else
+                                        {
+                                            Log.i(TAG, "scale:3=1.0 " + img_w + " " + img_h + " " + mViewHeight + " " +
+                                                       mViewWidth);
+                                            this.setScaleX(1.0f);
+                                            this.setScaleY(1.0f);
+                                        }
+                                    }
+
+                                    this.setRotation(rot_needed);
+
+                                    matrix_was_reset = false;
                                 }
-
-                                this.setRotation(rot_needed);
-
-                                matrix_was_reset = false;
                             }
                             catch (Exception e)
                             {

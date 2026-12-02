@@ -112,6 +112,7 @@ public class HelperSettingsBackup
         m.put("dark_mode_pref", "0");
         m.put("global_font_size", "2");
         m.put("higher_audio_quality", "1");
+        m.put("incoming_video_aspect_mode", "current");
         m.put("message_paging_num_msgs_per_page", "2000");
         m.put("min_audio_samplingrate_out", "8000");
         m.put("notifications_new_message_ringtone", "content://settings/system/notification_sound");

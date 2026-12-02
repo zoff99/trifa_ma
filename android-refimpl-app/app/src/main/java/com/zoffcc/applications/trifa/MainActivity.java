@@ -497,6 +497,9 @@ public class MainActivity extends AppCompatActivity
     // (5) optional SurfaceView rendering of incoming video (default on, user can disable)
     static volatile android.view.Surface video_in_surface = null;
     static volatile boolean PREF__use_surface_incoming_video = true;
+    // (6) incoming video aspect: "current" keeps today's full-screen mix of
+    // stretch/crop unchanged; "correct" fits the whole picture with bars.
+    static volatile String PREF__incoming_video_aspect_mode = "current";
     static ByteBuffer video_buffer_2 = null;
     final static int audio_in_buffer_max_count = 2; // how many out play buffers? [we are now only using buffer "0" !!]
     public final static int audio_out_buffer_mult = 1;
@@ -3951,6 +3954,33 @@ public class MainActivity extends AppCompatActivity
             e.printStackTrace();
             PREF__use_surface_incoming_video = false;
         }
+
+        try
+        {
+            String aspect_mode = settings.getString("incoming_video_aspect_mode", "current");
+            if ("correct".equals(aspect_mode))
+            {
+                PREF__incoming_video_aspect_mode = "correct";
+            }
+            else
+            {
+                PREF__incoming_video_aspect_mode = "current";
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            PREF__incoming_video_aspect_mode = "current";
+        }
+    }
+
+    /**
+     * True only for the opt-in correct-aspect mode. Pinch-zoom keeps its
+     * own matrix behavior, so this mode does not fight the zoom gesture.
+     */
+    static boolean incoming_video_correct_aspect()
+    {
+        return "correct".equals(PREF__incoming_video_aspect_mode) && !PREF__X_zoom_incoming_video;
     }
 
     @Override
@@ -3959,7 +3989,7 @@ public class MainActivity extends AppCompatActivity
         Log.i(TAG, "onResume");
         super.onResume();
 
-        // Refresh both renderer choices before the next call starts.
+        // Refresh the incoming-video renderer choices before the next call starts.
         // A bad value in one preference must not reset the other one.
         reload_incoming_video_preferences(PreferenceManager.getDefaultSharedPreferences(this));
 
@@ -4968,6 +4998,21 @@ public class MainActivity extends AppCompatActivity
         else
         {
             video_frame_image_valid = true;
+        }
+
+        // The incoming picture size may have changed. Refresh the optional
+        // correct-aspect layout on the UI thread. In the default "current"
+        // mode this is a no-op and today's rendering path is untouched.
+        if (main_handler_s != null)
+        {
+            main_handler_s.post(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    CallingActivity.update_incoming_video_aspect_layout();
+                }
+            });
         }
 
         //Log.i("semaphore_01","release:02");

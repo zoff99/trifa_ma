@@ -305,6 +305,17 @@
     <string name="pref_title_speakerphone_tweak">Speakerphone fix</string>
     <string name="pref_description_speakerphone_tweak">Workaround for phones that do not switch to the speaker during a call. Enable only if you have that problem.</string>
 
+    <string-array name="pref_incoming_video_aspect_mode_titles">
+        <item>Current full-screen (may stretch/crop)</item>
+        <item>Correct aspect ratio (letterbox)</item>
+    </string-array>
+    <string-array name="pref_incoming_video_aspect_mode_values">
+        <item>current</item>
+        <item>correct</item>
+    </string-array>
+    <string name="pref_title_incoming_video_aspect_mode">Incoming video aspect ratio</string>
+    <string name="pref_description_incoming_video_aspect_mode">Current full-screen keeps the existing behavior, which may stretch or crop the picture. Correct aspect ratio fits the whole video and adds black bars when needed.</string>
+
     <string name="pref_title_use_surface_incoming_video">Native incoming video rendering (experimental)</string>
     <string name="pref_description_use_surface_incoming_video">Try rendering received video directly to a surface instead of using bitmaps. Applies to the next call. Pinch-zoom uses the standard renderer. Turn this off if incoming video does not display correctly.</string>
 

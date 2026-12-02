@@ -52,6 +52,7 @@ import android.os.PowerManager;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
@@ -62,6 +63,7 @@ import android.view.WindowManager;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.SeekBar;
@@ -146,6 +148,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     // (5) optional SurfaceView for native incoming-video rendering
     static SurfaceView incoming_video_surface_view = null;
     static boolean incoming_surface_active = false;
+    // (6) opt-in correct-aspect layout. Default "current" mode must not
+    // change the existing full-screen rendering path at all.
+    static boolean incoming_aspect_layout_applied = false;
+    static Drawable incoming_video_original_background = null;
     private Thread Videocall_audio_play_thread = null;
     private boolean Videocall_audio_play_thread_running = false;
     static ViewGroup calling_activity_top_viewgroup_vg;
@@ -285,6 +291,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         super.onCreate(savedInstanceState);
 
+        incoming_aspect_layout_applied = false;
+        incoming_video_original_background = null;
+
         calling_activity_start_ms = System.currentTimeMillis();
 
         Log.i(TAG, "onCreate:02");
@@ -389,12 +398,14 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     MainActivity.video_in_surface = holder.getSurface();
                     update_incoming_video_surface_rotation();
                     update_incoming_video_surface_visibility();
+                    update_incoming_video_aspect_layout();
                 }
 
                 @Override
                 public void surfaceChanged(SurfaceHolder holder, int format, int width, int height)
                 {
                     update_incoming_video_surface_rotation();
+                    update_incoming_video_aspect_layout();
                 }
 
                 @Override
@@ -409,6 +420,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         update_incoming_video_surface_visibility();
 
         calling_activity_top_viewgroup_vg = (ViewGroup) findViewById(R.id.calling_activity_top_viewgroup);
+        update_incoming_video_aspect_layout();
 
         caller_avatar_view = (ImageView) findViewById(R.id.caller_avatar_view);
         call_contact_avatar = (ImageView) findViewById(R.id.call_contact_avatar);
@@ -1662,6 +1674,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
         activity_state = 1;
         MainActivity.video_render_visible = true;
+        update_incoming_video_aspect_layout();
 
         // ------ set audio device ------
         // ------ set audio device ------
@@ -2127,6 +2140,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 mContentView.setVisibility(use_surface ? View.INVISIBLE : View.VISIBLE);
             }
+            update_incoming_video_aspect_layout();
         }
         catch (Exception e)
         {
@@ -2157,6 +2171,144 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 rot_needed = 180;
             }
             incoming_video_surface_view.setRotation(rot_needed);
+            update_incoming_video_aspect_layout();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // (6) Opt-in correct-aspect layout for incoming video.
+    //
+    // Default mode "current" is intentionally a no-op unless we previously
+    // applied the correct-aspect layout in this call; then it restores the
+    // original full-screen layout. This keeps today's mixed stretch/crop
+    // behavior as the default.
+    //
+    // In "correct" mode the incoming view is sized to the video aspect ratio
+    // and centered. The view is still rotated the same way as before, so for
+    // 90/270 degree rotation we fit into the swapped screen dimensions.
+    static void update_incoming_video_aspect_layout()
+    {
+        try
+        {
+            if ((calling_activity_top_viewgroup_vg == null) || (mContentView == null))
+            {
+                return;
+            }
+
+            boolean correct = MainActivity.incoming_video_correct_aspect();
+            if (!correct)
+            {
+                if (incoming_aspect_layout_applied)
+                {
+                    FrameLayout.LayoutParams full =
+                            new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
+                                                         FrameLayout.LayoutParams.MATCH_PARENT);
+                    mContentView.setLayoutParams(full);
+                    if (incoming_video_surface_view != null)
+                    {
+                        incoming_video_surface_view.setLayoutParams(full);
+                    }
+                    if (incoming_video_original_background != null)
+                    {
+                        calling_activity_top_viewgroup_vg.setBackground(incoming_video_original_background);
+                        incoming_video_original_background = null;
+                    }
+                    incoming_aspect_layout_applied = false;
+                    CustomVideoImageView.video_output_orentation_update();
+                }
+                return;
+            }
+
+            int screen_w = calling_activity_top_viewgroup_vg.getWidth();
+            int screen_h = calling_activity_top_viewgroup_vg.getHeight();
+            if ((screen_w <= 0) || (screen_h <= 0))
+            {
+                // Not laid out yet; try again after the next layout pass.
+                calling_activity_top_viewgroup_vg.post(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        update_incoming_video_aspect_layout();
+                    }
+                });
+                return;
+            }
+
+            int video_w = MainActivity.current_logical_width;
+            int video_h = MainActivity.current_logical_height;
+            if ((video_w <= 0) || (video_h <= 0))
+            {
+                // No incoming frame size known yet. Wait for the first frame.
+                return;
+            }
+
+            int rot_needed = 0;
+            if (device_orientation == 90)
+            {
+                rot_needed = 270;
+            }
+            else if (device_orientation == 270)
+            {
+                rot_needed = 90;
+            }
+            else if (device_orientation == 180)
+            {
+                rot_needed = 180;
+            }
+
+            boolean rotated_90_or_270 = (rot_needed == 90) || (rot_needed == 270);
+            float avail_w = rotated_90_or_270 ? screen_h : screen_w;
+            float avail_h = rotated_90_or_270 ? screen_w : screen_h;
+            float video_aspect = (float) video_w / (float) video_h;
+
+            int fit_w;
+            int fit_h;
+            if ((avail_w / avail_h) > video_aspect)
+            {
+                fit_h = Math.round(avail_h);
+                fit_w = Math.round(avail_h * video_aspect);
+            }
+            else
+            {
+                fit_w = Math.round(avail_w);
+                fit_h = Math.round(avail_w / video_aspect);
+            }
+            if (fit_w < 1)
+            {
+                fit_w = 1;
+            }
+            if (fit_h < 1)
+            {
+                fit_h = 1;
+            }
+
+            if (!incoming_aspect_layout_applied)
+            {
+                incoming_video_original_background = calling_activity_top_viewgroup_vg.getBackground();
+                calling_activity_top_viewgroup_vg.setBackgroundColor(Color.BLACK);
+            }
+
+            FrameLayout.LayoutParams image_fit =
+                    new FrameLayout.LayoutParams(fit_w, fit_h, Gravity.CENTER);
+            mContentView.setLayoutParams(image_fit);
+            mContentView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            mContentView.setScaleX(1.0f);
+            mContentView.setScaleY(1.0f);
+            mContentView.setRotation(rot_needed);
+
+            if (incoming_video_surface_view != null)
+            {
+                FrameLayout.LayoutParams surface_fit =
+                        new FrameLayout.LayoutParams(fit_w, fit_h, Gravity.CENTER);
+                incoming_video_surface_view.setLayoutParams(surface_fit);
+                incoming_video_surface_view.setRotation(rot_needed);
+            }
+
+            incoming_aspect_layout_applied = true;
         }
         catch (Exception e)
         {
