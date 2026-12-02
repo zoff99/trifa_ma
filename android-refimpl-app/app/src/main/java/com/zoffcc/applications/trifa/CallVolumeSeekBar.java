@@ -21,26 +21,30 @@ package com.zoffcc.applications.trifa;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.MotionEvent;
 import android.widget.SeekBar;
 
-import androidx.core.content.ContextCompat;
-
 /**
- * Vertical SeekBar used by the call-screen volume rail (Design C).
+ * Vertical volume slider for the call-screen edge rail (Design C).
  *
- * It is a normal horizontal SeekBar internally: the canvas is rotated for
- * drawing, while touches are handled directly in vertical coordinates.
- * (Calling super.onTouchEvent with remapped coordinates does not work here
- * because the internal horizontal geometry is swapped for drawing.)
- * The existing SeekBar listener / preference / native volume code keeps
- * working unchanged. Minimum is at the bottom, maximum at the top.
+ * The framework SeekBar thumb/track positioning does not survive the
+ * horizontal->vertical geometry swap, so this view draws the track, fill and
+ * thumb itself in vertical coordinates. Touches are also handled directly:
+ * bottom = 0, top = max. setProgress() still drives the normal SeekBar
+ * listener, so the existing preference / native volume path is unchanged.
  */
 public class CallVolumeSeekBar extends SeekBar
 {
     private boolean tracking = false;
+
+    private final Paint track_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint fill_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint thumb_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint thumb_stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+
     public CallVolumeSeekBar(Context context)
     {
         super(context);
@@ -64,11 +68,18 @@ public class CallVolumeSeekBar extends SeekBar
         try
         {
             setMax(100);
-            setProgressDrawable(ContextCompat.getDrawable(context, R.drawable.call_volume_progress));
-            setThumb(ContextCompat.getDrawable(context, R.drawable.call_volume_thumb));
-            setSplitTrack(false);
             final int pad = dp(10);
             setPadding(pad, 0, pad, 0);
+
+            track_paint.setStyle(Paint.Style.FILL);
+            track_paint.setColor(0x29FFFFFF);
+            fill_paint.setStyle(Paint.Style.FILL);
+            fill_paint.setColor(0xFF3FBFA8);
+            thumb_paint.setStyle(Paint.Style.FILL);
+            thumb_paint.setColor(0xFFFFFFFF);
+            thumb_stroke.setStyle(Paint.Style.STROKE);
+            thumb_stroke.setStrokeWidth(dp(1));
+            thumb_stroke.setColor(0x22000000);
         }
         catch (Exception e)
         {
@@ -77,28 +88,63 @@ public class CallVolumeSeekBar extends SeekBar
     }
 
     @Override
-    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec)
+    public void setProgress(int progress)
     {
-        super.onMeasure(heightMeasureSpec, widthMeasureSpec);
-        setMeasuredDimension(getMeasuredHeight(), getMeasuredWidth());
-    }
-
-    @Override
-    protected void onSizeChanged(int w, int h, int oldw, int oldh)
-    {
-        // Keep the internal horizontal ProgressBar geometry swapped as well,
-        // so the progress drawable gets the long dimension as its width.
-        super.onSizeChanged(h, w, oldh, oldw);
+        super.setProgress(progress);
+        invalidate();
     }
 
     @Override
     protected void onDraw(Canvas canvas)
     {
-        canvas.save();
-        canvas.rotate(-90);
-        canvas.translate(-getHeight(), 0);
-        super.onDraw(canvas);
-        canvas.restore();
+        // Draw vertically ourselves; do not call super, whose thumb/track
+        // geometry is still horizontal.
+        final float w = getWidth();
+        final float h = getHeight();
+        if ((w <= 0f) || (h <= 0f))
+        {
+            return;
+        }
+
+        final float pad = dp(10);
+        final float top = pad;
+        final float bottom = h - pad;
+        if (bottom <= top)
+        {
+            return;
+        }
+
+        final float cx = w / 2f;
+        final float track_w = dp(6);
+        final float radius = dp(3);
+        final float left = cx - track_w / 2f;
+        final float right = cx + track_w / 2f;
+
+        canvas.drawRoundRect(left, top, right, bottom, radius, radius, track_paint);
+
+        float fraction = 0f;
+        if (getMax() > 0)
+        {
+            fraction = getProgress() / (float) getMax();
+        }
+        if (fraction < 0f)
+        {
+            fraction = 0f;
+        }
+        if (fraction > 1f)
+        {
+            fraction = 1f;
+        }
+        final float thumb_y = bottom - fraction * (bottom - top);
+
+        if (fraction > 0f)
+        {
+            canvas.drawRoundRect(left, thumb_y, right, bottom, radius, radius, fill_paint);
+        }
+
+        final float thumb_radius = dp(9);
+        canvas.drawCircle(cx, thumb_y, thumb_radius, thumb_paint);
+        canvas.drawCircle(cx, thumb_y, thumb_radius, thumb_stroke);
     }
 
     @Override
@@ -170,11 +216,7 @@ public class CallVolumeSeekBar extends SeekBar
     private void update_from_touch(float y)
     {
         final int height = getHeight();
-        int pad = getPaddingLeft();
-        if (pad <= 0)
-        {
-            pad = dp(10);
-        }
+        final float pad = dp(10);
         final float usable = height - 2f * pad;
         if (usable <= 0f)
         {

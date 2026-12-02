@@ -2825,6 +2825,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 preview_visible = true;
             }
+            // Only the opened rail moves left to clear the self-preview.
+            // The closed handle always stays on the right screen edge; moving
+            // it with the preview pushed it into the middle of the screen.
             final int margin = preview_visible ? dp(148) : dp(12);
             final ViewGroup.LayoutParams lp = box_right_volumeslider_01.getLayoutParams();
             if (lp instanceof ViewGroup.MarginLayoutParams)
@@ -2837,7 +2840,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 final ViewGroup.LayoutParams hlp = call_volume_handle.getLayoutParams();
                 if (hlp instanceof ViewGroup.MarginLayoutParams)
                 {
-                    ((ViewGroup.MarginLayoutParams) hlp).rightMargin = preview_visible ? dp(136) : 0;
+                    ((ViewGroup.MarginLayoutParams) hlp).rightMargin = 0;
                     call_volume_handle.setLayoutParams(hlp);
                 }
             }
