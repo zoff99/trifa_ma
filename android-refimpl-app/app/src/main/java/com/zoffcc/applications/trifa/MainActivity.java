@@ -492,6 +492,8 @@ public class MainActivity extends AppCompatActivity
     static int video_snap_len = 0;
     static long video_snap_ts = 0;
     static Runnable video_worker_runnable = null;
+    // (3) only render incoming video while the call screen is visible
+    static volatile boolean video_render_visible = false;
     static ByteBuffer video_buffer_2 = null;
     final static int audio_in_buffer_max_count = 2; // how many out play buffers? [we are now only using buffer "0" !!]
     public final static int audio_out_buffer_mult = 1;
@@ -4733,6 +4735,12 @@ public class MainActivity extends AppCompatActivity
                         video_latest_ready = false;
                     }
 
+                    // (3) skip all rendering work while the call screen is not visible
+                    if (!video_render_visible)
+                    {
+                        return;
+                    }
+
                     try
                     {
                         semaphore_videoout_bitmap.acquire();
@@ -4782,7 +4790,7 @@ public class MainActivity extends AppCompatActivity
 
                                 try
                                 {
-                                    if (video_frame_image_valid == true)
+                                    if ((video_frame_image_valid == true) && video_render_visible)
                                     {
                                         CallingActivity.mContentView.setBitmap(video_frame_image);
                                         Callstate.java_video_play_delay = System.currentTimeMillis() - frame_ts;

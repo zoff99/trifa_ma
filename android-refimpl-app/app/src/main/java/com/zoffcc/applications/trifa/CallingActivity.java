@@ -1620,6 +1620,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
         }
         activity_state = 1;
+        MainActivity.video_render_visible = true;
 
         // ------ set audio device ------
         // ------ set audio device ------
@@ -1822,6 +1823,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     protected void onPause()
     {
         super.onPause();
+        MainActivity.video_render_visible = false;
 
         try
         {
@@ -2102,6 +2104,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         Log.i(TAG, "turn*ON*Screen");
         Callstate.other_video_enabled = 1;
         Callstate.my_video_enabled = 1;
+        MainActivity.video_render_visible = true;
     }
 
     public void turnOffScreen__new()
@@ -2119,6 +2122,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         Log.i(TAG, "turnOffScreen");
         Callstate.other_video_enabled = 0;
         Callstate.my_video_enabled = 0;
+        MainActivity.video_render_visible = false;
     }
 
     public void turnOnScreen__old()
@@ -2144,6 +2148,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         Log.i(TAG, "turn*ON*Screen");
         Callstate.other_video_enabled = 1;
         Callstate.my_video_enabled = 1;
+        MainActivity.video_render_visible = true;
 
         if (wl1 == null)
         {
@@ -2189,6 +2194,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         Log.i(TAG, "turnOffScreen");
         Callstate.other_video_enabled = 0;
         Callstate.my_video_enabled = 0;
+        MainActivity.video_render_visible = false;
 
         // turn off screen
         if (wl2 == null)
