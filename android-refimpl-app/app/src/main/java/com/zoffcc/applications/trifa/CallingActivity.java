@@ -377,7 +377,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         boolean mVisible = true;
         mContentView = (CustomVideoImageView) findViewById(R.id.video_view);
 
-        // (5) optional SurfaceView for native incoming-video rendering (opt-in)
+        // (5) optional SurfaceView for native incoming-video rendering (default on)
         incoming_video_surface_view = (SurfaceView) findViewById(R.id.incoming_video_surface);
         if (incoming_video_surface_view != null)
         {
@@ -2107,7 +2107,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // (5) Show the SurfaceView only when the opt-in native path is enabled,
+    // (5) Show the SurfaceView only when the native path is enabled,
     // zoom mode is off (zoom uses the ImageView), and a surface is available.
     // Otherwise fall back to the existing ImageView (Bitmap) path.
     static void update_incoming_video_surface_visibility()

@@ -93,7 +93,7 @@ public class HelperSettingsBackup
         m.put("use_H264_hw_encoding", true);
         m.put("use_incognito_keyboard", true);
         m.put("use_push_service", true);
-        m.put("use_surface_incoming_video", false);
+        m.put("use_surface_incoming_video", true);
         m.put("video_uv_reversed", true);
         m.put("window_security", true);
 

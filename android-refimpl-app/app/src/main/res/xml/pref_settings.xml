@@ -330,7 +330,7 @@
             android:summary="@string/pref_description_video_uv_reversed"
             android:title="@string/pref_title_video_uv_reversed" />
         <SwitchPreference
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:key="use_surface_incoming_video"
             android:summary="@string/pref_description_use_surface_incoming_video"
             android:title="@string/pref_title_use_surface_incoming_video" />

@@ -494,9 +494,9 @@ public class MainActivity extends AppCompatActivity
     static Runnable video_worker_runnable = null;
     // (3) only render incoming video while the call screen is visible
     static volatile boolean video_render_visible = false;
-    // (5) optional SurfaceView rendering of incoming video (opt-in, default off)
+    // (5) optional SurfaceView rendering of incoming video (default on, user can disable)
     static volatile android.view.Surface video_in_surface = null;
-    static volatile boolean PREF__use_surface_incoming_video = false;
+    static volatile boolean PREF__use_surface_incoming_video = true;
     static ByteBuffer video_buffer_2 = null;
     final static int audio_in_buffer_max_count = 2; // how many out play buffers? [we are now only using buffer "0" !!]
     public final static int audio_out_buffer_mult = 1;
@@ -3944,7 +3944,7 @@ public class MainActivity extends AppCompatActivity
 
         try
         {
-            PREF__use_surface_incoming_video = settings.getBoolean("use_surface_incoming_video", false);
+            PREF__use_surface_incoming_video = settings.getBoolean("use_surface_incoming_video", true);
         }
         catch (Exception e)
         {
