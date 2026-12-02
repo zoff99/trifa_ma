@@ -43,6 +43,12 @@ public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.C
     static Camera.Size mPreviewSize = null;
     private float my_alpha = 1.0f;
 
+    // Portrait width/height ratio of the camera preview (after the 90 deg
+    // display rotation). Used to center-crop the preview into its box so the
+    // video fills the box without distortion. Default 480x640 = 3:4.
+    private static volatile float s_preview_aspect = 0.75f;
+    private static CameraSurfacePreview s_instance = null;
+
     CameraWrapper mCameraWrapper;
 
     @SuppressWarnings("deprecation")
@@ -52,9 +58,43 @@ public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.C
         this.my_alpha = 1.0f;
         this.mSurfaceHolder = getHolder();
         this.mContext = getContext();
+        s_instance = this;
         this.mSurfaceHolder.setFormat(PixelFormat.TRANSPARENT);
         this.mSurfaceHolder.setType(SurfaceHolder.SURFACE_TYPE_PUSH_BUFFERS);
         this.mSurfaceHolder.addCallback(this);
+    }
+
+    /**
+     * Sets the portrait preview aspect (width/height) and re-lays-out so the
+     * preview center-crops to fill its box while keeping the correct ratio.
+     */
+    public static void setPreviewAspectRatio(float width, float height)
+    {
+        try
+        {
+            if (height > 0f && width > 0f)
+            {
+                s_preview_aspect = width / height;
+            }
+            if (s_instance != null)
+            {
+                s_instance.post(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        if (s_instance != null)
+                        {
+                            s_instance.requestLayout();
+                        }
+                    }
+                });
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private Camera.Size getOptimalPreviewSize_2(List<Camera.Size> sizes, int w, int h)
@@ -207,11 +247,36 @@ public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.C
             Log.i(TAG, "mOptimalPreviewSize(2)=" + mPreviewSize.width + "," + mPreviewSize.height);
         }
 
-        // HINT: TODO: 120x160 has to match up with camera resolution and
-        //       camera_surfaceview in acticty_calling.xml
-        //       !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
-        width = convertDpToPixels(120, getContext());
-        height = convertDpToPixels(160, getContext());
+        // Fill the surrounding box and center-crop, keeping the camera's
+        // aspect ratio. The parent box clips the overflow, so the video always
+        // covers the whole tile instead of leaving an empty letterbox gap.
+        final int boxW = MeasureSpec.getSize(widthMeasureSpec);
+        final int boxH = MeasureSpec.getSize(heightMeasureSpec);
+        if (boxW > 0 && boxH > 0)
+        {
+            float aspect = s_preview_aspect;
+            if (aspect <= 0f)
+            {
+                aspect = 0.75f;
+            }
+            final float boxAspect = (float) boxW / (float) boxH;
+            int coverW;
+            int coverH;
+            if (boxAspect < aspect)
+            {
+                coverH = boxH;
+                coverW = Math.round(boxH * aspect);
+            }
+            else
+            {
+                coverW = boxW;
+                coverH = Math.round(boxW / aspect);
+            }
+            setMeasuredDimension(coverW, coverH);
+            return;
+        }
+        width = convertDpToPixels(168, getContext());
+        height = convertDpToPixels(224, getContext());
         setMeasuredDimension(width, height);
         if (2 == 1 + 1)
         {

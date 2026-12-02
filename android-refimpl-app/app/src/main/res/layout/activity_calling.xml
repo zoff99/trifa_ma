@@ -44,6 +44,43 @@
         android:elevation="6dp"
         android:orientation="vertical" />
 
+    <!-- Design B: custom minimal status row (24h time left, battery right).
+         The OS status bar is hidden; only these two values are shown. -->
+    <LinearLayout
+        android:id="@+id/call_custom_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:elevation="6dp"
+        android:orientation="horizontal"
+        android:paddingStart="22dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="22dp">
+
+        <TextView
+            android:id="@+id/call_status_time"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:alpha="0.85"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/call_text_primary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="13:25" />
+
+        <TextView
+            android:id="@+id/call_status_battery"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.85"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/call_text_primary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="56%" />
+    </LinearLayout>
+
     <!-- Design B: slightly translucent contact pill, top-left. -->
     <LinearLayout
         android:id="@+id/call_contact_pill"
@@ -140,8 +177,10 @@
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="150dp"
-        android:background="@null"
+        android:background="@drawable/call_self_preview_bg"
         android:clickable="true"
+        android:clipChildren="true"
+        android:clipToPadding="true"
         android:contentDescription="@string/call_toggle_self_preview"
         android:elevation="8dp"
         android:focusable="true"
@@ -150,13 +189,20 @@
         <com.zoffcc.applications.trifa.CameraSurfacePreview
             android:id="@+id/camera_surfaceview"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:layout_gravity="center" />
 
         <com.zoffcc.applications.trifa.CameraDrawingOverlay
             android:id="@+id/camera_drawing_overlay"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:elevation="1dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/call_self_preview_border"
+            android:elevation="2dp" />
     </FrameLayout>
 
     <!-- Legacy/debug controls remain available to the existing code but are not
@@ -395,8 +441,7 @@
         android:id="@+id/video_box_right_volumeslider_01"
         android:layout_width="64dp"
         android:layout_height="300dp"
-        android:layout_gravity="end|top"
-        android:layout_marginTop="60dp"
+        android:layout_gravity="end|center_vertical"
         android:layout_marginEnd="12dp"
         android:background="@drawable/call_volume_rail_bg"
         android:clipChildren="false"

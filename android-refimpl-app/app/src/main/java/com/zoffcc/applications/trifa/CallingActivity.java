@@ -27,6 +27,7 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.graphics.Color;
@@ -43,6 +44,7 @@ import android.media.MediaFormat;
 import android.media.MediaPlayer;
 import android.media.RingtoneManager;
 import android.net.Uri;
+import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -67,6 +69,9 @@ import com.google.speech.levelmeter.BarLevelDrawable;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
@@ -154,6 +159,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static ImageView audio_device_icon = null;
     static TextView top_text_line = null;
     static TextView call_subtitle = null;
+    static TextView call_status_time = null;
+    static TextView call_status_battery = null;
     static CallingActivity ca = null;
     static String top_text_line_str1 = "";
     static String top_text_line_str2 = "";
@@ -287,6 +294,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         top_text_line = (TextView) findViewById(R.id.top_text_line);
         call_subtitle = (TextView) findViewById(R.id.call_subtitle);
+        call_status_time = (TextView) findViewById(R.id.call_status_time);
+        call_status_battery = (TextView) findViewById(R.id.call_status_battery);
+        update_custom_status();
         accept_button = (ImageButton) findViewById(R.id.accept_button);
         decline_button = (ImageButton) findViewById(R.id.decline_button);
         camera_toggle_button = (ImageButton) findViewById(R.id.camera_toggle_button);
@@ -2458,8 +2468,43 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         CallingActivity.callactivity_handler_s.post(myRunnable);
     }
 
+    /**
+     * Minimal custom status row: 24h clock on the left, battery percent on the
+     * right. The OS status bar is hidden, so only these two values are shown.
+     */
+    static void update_custom_status()
+    {
+        try
+        {
+            if (call_status_time != null)
+            {
+                SimpleDateFormat fmt = new SimpleDateFormat("HH:mm", Locale.getDefault());
+                call_status_time.setText(fmt.format(new Date()));
+            }
+            if (call_status_battery != null && ca != null)
+            {
+                Intent battery = ca.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+                if (battery != null)
+                {
+                    int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+                    int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+                    if (level >= 0 && scale > 0)
+                    {
+                        int pct = Math.round(level * 100f / scale);
+                        call_status_battery.setText(pct + "%");
+                    }
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     void update_call_time()
     {
+        update_custom_status();
         if (Callstate.accepted_call == 1)
         {
             if (Callstate.call_start_timestamp != -1)
@@ -2859,10 +2904,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 preview_visible = true;
             }
-            // Only the opened rail moves left to clear the self-preview.
-            // The closed handle always stays on the right screen edge; moving
-            // it with the preview pushed it into the middle of the screen.
-            final int margin = preview_visible ? dp(200) : dp(12);
+            // The opened rail stays fairly close to the right edge and is
+            // vertically centered; it must not be pushed into the horizontal
+            // middle of the screen. The closed handle stays on the right edge.
+            final int margin = dp(12);
             final ViewGroup.LayoutParams lp = box_right_volumeslider_01.getLayoutParams();
             if (lp instanceof ViewGroup.MarginLayoutParams)
             {

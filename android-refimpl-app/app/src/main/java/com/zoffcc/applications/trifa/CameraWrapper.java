@@ -513,6 +513,8 @@ public class CameraWrapper
             Log.i(TAG, "initCamera:preview size after 1=" + mCameraParamters.getPreviewSize().width + "," +
                        mCameraParamters.getPreviewSize().height);
             mCamera.setDisplayOrientation(90); // always 90 ??
+            // After the 90 deg rotation the portrait preview is HEIGHT x WIDTH.
+            CameraSurfacePreview.setPreviewAspectRatio(IMAGE_HEIGHT, IMAGE_WIDTH);
             Log.i(TAG, "initCamera:preview size after 2=" + mCameraParamters.getPreviewSize().width + "," +
                        mCameraParamters.getPreviewSize().height);
 
