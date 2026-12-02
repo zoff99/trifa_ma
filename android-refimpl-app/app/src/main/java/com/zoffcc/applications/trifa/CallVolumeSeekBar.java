@@ -32,12 +32,15 @@ import androidx.core.content.ContextCompat;
  * Vertical SeekBar used by the call-screen volume rail (Design C).
  *
  * It is a normal horizontal SeekBar internally: the canvas is rotated for
- * drawing and touch coordinates are mapped back, so the existing SeekBar
- * listener / preference / native volume code keeps working unchanged.
- * Minimum is at the bottom, maximum at the top.
+ * drawing, while touches are handled directly in vertical coordinates.
+ * (Calling super.onTouchEvent with remapped coordinates does not work here
+ * because the internal horizontal geometry is swapped for drawing.)
+ * The existing SeekBar listener / preference / native volume code keeps
+ * working unchanged. Minimum is at the bottom, maximum at the top.
  */
 public class CallVolumeSeekBar extends SeekBar
 {
+    private boolean tracking = false;
     public CallVolumeSeekBar(Context context)
     {
         super(context);
@@ -112,40 +115,84 @@ public class CallVolumeSeekBar extends SeekBar
 
         try
         {
-            if (event.getActionMasked() == MotionEvent.ACTION_DOWN)
+            final int action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN)
             {
+                tracking = true;
                 if (getParent() != null)
                 {
                     getParent().requestDisallowInterceptTouchEvent(true);
                 }
+                update_from_touch(event.getY());
+                return true;
             }
-
-            // Map vertical touch back into the horizontal SeekBar space:
-            // bottom -> 0, top -> max.
-            event.setLocation(getHeight() - event.getY(), event.getX());
-            final boolean handled = super.onTouchEvent(event);
-
-            if (event.getActionMasked() == MotionEvent.ACTION_UP)
+            else if (action == MotionEvent.ACTION_MOVE)
             {
+                if (tracking)
+                {
+                    update_from_touch(event.getY());
+                }
+                return true;
+            }
+            else if (action == MotionEvent.ACTION_UP)
+            {
+                if (tracking)
+                {
+                    update_from_touch(event.getY());
+                }
+                tracking = false;
                 performClick();
                 if (getParent() != null)
                 {
                     getParent().requestDisallowInterceptTouchEvent(false);
                 }
+                return true;
             }
-            else if (event.getActionMasked() == MotionEvent.ACTION_CANCEL)
+            else if (action == MotionEvent.ACTION_CANCEL)
             {
+                tracking = false;
                 if (getParent() != null)
                 {
                     getParent().requestDisallowInterceptTouchEvent(false);
                 }
+                return true;
             }
-            return handled;
+            return super.onTouchEvent(event);
         }
         catch (Exception e)
         {
             e.printStackTrace();
             return false;
+        }
+    }
+
+    /** Map a vertical touch position to 0..max (bottom = 0, top = max). */
+    private void update_from_touch(float y)
+    {
+        final int height = getHeight();
+        int pad = getPaddingLeft();
+        if (pad <= 0)
+        {
+            pad = dp(10);
+        }
+        final float usable = height - 2f * pad;
+        if (usable <= 0f)
+        {
+            return;
+        }
+        float fraction = (height - pad - y) / usable;
+        if (fraction < 0f)
+        {
+            fraction = 0f;
+        }
+        if (fraction > 1f)
+        {
+            fraction = 1f;
+        }
+        final int progress = Math.round(fraction * getMax());
+        if (progress != getProgress())
+        {
+            setProgress(progress);
         }
     }
 
