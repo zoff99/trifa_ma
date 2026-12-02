@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design B call-screen palette (light). SPDX-License-Identifier: GPL-2.0-or-later -->
+<resources>
+    <color name="call_glass_bg">#BFFFFFFF</color>
+    <color name="call_glass_border">#14101820</color>
+    <color name="call_contact_bg">#BDFFFFFF</color>
+    <color name="call_debug_bg">#57FFFFFF</color>
+    <color name="call_debug_border">#0F101820</color>
+    <color name="call_debug_icon">#B3101820</color>
+    <color name="call_text_primary">#101820</color>
+    <color name="call_text_meta">#5B6B76</color>
+    <color name="call_btn_neutral_bg">#F1F4F7</color>
+    <color name="call_btn_neutral_border">#14101820</color>
+    <color name="call_btn_neutral_icon">#168574</color>
+    <color name="call_btn_active_bg">#168574</color>
+    <color name="call_btn_active_icon">#FFFFFF</color>
+    <color name="call_label">#5B6B76</color>
+    <color name="call_label_active">#168574</color>
+    <color name="call_label_end">#E5484D</color>
+    <color name="call_label_accept">#2FBF71</color>
+    <color name="call_bottom_scrim_start">#B8F5F7FA</color>
+    <color name="call_bottom_scrim_end">#00F5F7FA</color>
+    <color name="call_bg_start">#F5F7FA</color>
+    <color name="call_bg_end">#EEF1F5</color>
+    <color name="call_top_scrim_start">#B8FFFFFF</color>
+    <color name="call_top_scrim_center">#66FFFFFF</color>
+    <color name="call_top_scrim_end">#00FFFFFF</color>
+    <color name="call_avatar_bg_solid">#168574</color>
+    <color name="call_avatar_bg_border">#14101820</color>
+    <color name="call_meter_bg_solid">#14101820</color>
+    <color name="call_meter_bg_border">#14101820</color>
+    <color name="call_debug_panel_solid">#E6FFFFFF</color>
+    <color name="call_debug_panel_border">#14101820</color>
+    <color name="call_volume_track">#29101820</color>
+    <color name="call_volume_fill">#168574</color>
+    <color name="call_volume_thumb">#101820</color>
+    <color name="call_volume_thumb_stroke">#22FFFFFF</color>
+    <color name="call_contact_avatar_bg">#168574</color>
+</resources>
+

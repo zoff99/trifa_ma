@@ -139,10 +139,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     private boolean Videocall_audio_play_thread_running = false;
     static ViewGroup calling_activity_top_viewgroup_vg;
     static ImageView caller_avatar_view;
+    static ImageView call_contact_avatar;
     static ImageButton accept_button = null;
     ImageButton decline_button = null;
     static ImageButton camera_toggle_button = null;
     static ImageButton mute_button = null;
+    static TextView mute_button_label = null;
     static ImageButton quality_toggle_button = null;
     static Button video_box_aec_button = null;
     static View video_box_aec = null;
@@ -289,6 +291,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         decline_button = (ImageButton) findViewById(R.id.decline_button);
         camera_toggle_button = (ImageButton) findViewById(R.id.camera_toggle_button);
         mute_button = (ImageButton) findViewById(R.id.mute_button);
+        mute_button_label = (TextView) findViewById(R.id.mute_button_label);
         video_box_aec_button = findViewById(R.id.video_box_aec_button);
         quality_toggle_button = findViewById(R.id.quality_toggle_button);
         video_box_aec = findViewById(R.id.video_box_aec);
@@ -353,6 +356,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         calling_activity_top_viewgroup_vg = (ViewGroup) findViewById(R.id.calling_activity_top_viewgroup);
 
         caller_avatar_view = (ImageView) findViewById(R.id.caller_avatar_view);
+        call_contact_avatar = (ImageView) findViewById(R.id.call_contact_avatar);
 
         video_box_self_preview_01 = findViewById(R.id.video_box_self_preview_01);
         video_box_left_top_01 = findViewById(R.id.video_box_left_top_01);
@@ -560,6 +564,11 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 put_vfs_image_on_imageview_real(this, caller_avatar_view, d1, fname, false, true, main_get_friend(
                         tox_friend_by_public_key__wrapper(Callstate.friend_pubkey)));
+                if (call_contact_avatar != null)
+                {
+                    put_vfs_image_on_imageview_real(this, call_contact_avatar, d1, fname, false, true, main_get_friend(
+                            tox_friend_by_public_key__wrapper(Callstate.friend_pubkey)));
+                }
             }
         }
         catch (Exception e1)
@@ -691,7 +700,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
             misc_button.setImageResource(R.drawable.chat_ic_more);
             misc_button.setBackgroundResource(R.drawable.call_btn_neutral);
-            misc_button.setColorFilter(Color.WHITE);
+            misc_button.setColorFilter(call_color(R.color.call_btn_neutral_icon));
 
             misc_button.setOnTouchListener(new View.OnTouchListener()
             {
@@ -703,7 +712,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                         try
                         {
                             misc_button.setBackgroundResource(R.drawable.call_btn_active);
-                            misc_button.setColorFilter(Color.parseColor("#171E24"));
+                            misc_button.setColorFilter(call_color(R.color.call_btn_active_icon));
                         }
                         catch (Exception e)
                         {
@@ -715,7 +724,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                         try
                         {
                             misc_button.setBackgroundResource(R.drawable.call_btn_neutral);
-                            misc_button.setColorFilter(Color.WHITE);
+                            misc_button.setColorFilter(call_color(R.color.call_btn_neutral_icon));
 
                             // send misc. message to friend, and do NOT save to DB
                             // TODO: use new functions to send the message
@@ -1318,6 +1327,26 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
+    /**
+     * Reads a call-screen color from the current light/dark resources.
+     * Falls back to white if the activity is not available yet.
+     */
+    static int call_color(int color_res)
+    {
+        try
+        {
+            if (ca != null)
+            {
+                return ca.getResources().getColor(color_res);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return Color.WHITE;
+    }
+
     static void update_mute_button()
     {
         if (mute_button == null)
@@ -1327,7 +1356,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         boolean muted = trifa_is_MicrophoneMute;
         mute_button.setImageResource(muted ? R.drawable.call_ic_mic_off : R.drawable.call_ic_mic);
         mute_button.setBackgroundResource(muted ? R.drawable.call_btn_active : R.drawable.call_btn_neutral);
-        mute_button.setColorFilter(muted ? Color.parseColor("#171E24") : Color.WHITE);
+        mute_button.setColorFilter(call_color(muted ? R.color.call_btn_active_icon : R.color.call_btn_neutral_icon));
+        if (mute_button_label != null)
+        {
+            mute_button_label.setText(muted ? R.string.call_label_muted : R.string.call_label_mute);
+            mute_button_label.setTextColor(call_color(muted ? R.color.call_label_active : R.color.call_label));
+        }
         if (ca != null)
         {
             mute_button.setContentDescription(ca.getString(muted ? R.string.call_unmute : R.string.call_mute));
@@ -2470,13 +2504,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     {
                         Log.i(TAG, "update_audio_device_icon:headset");
                         audio_device_icon.setImageResource(R.drawable.call_ic_headset);
-                        audio_device_icon.setColorFilter(Color.WHITE);
+                        audio_device_icon.setColorFilter(call_color(R.color.call_text_primary));
                     }
                     else if (Callstate.audio_device == 2)
                     {
                         Log.i(TAG, "update_audio_device_icon:bluetooth");
                         audio_device_icon.setImageResource(R.drawable.call_ic_bluetooth);
-                        audio_device_icon.setColorFilter(Color.WHITE);
+                        audio_device_icon.setColorFilter(call_color(R.color.call_text_primary));
                     }
                     else // audio_device == ??
                     {
@@ -2828,7 +2862,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             // Only the opened rail moves left to clear the self-preview.
             // The closed handle always stays on the right screen edge; moving
             // it with the preview pushed it into the middle of the screen.
-            final int margin = preview_visible ? dp(148) : dp(12);
+            final int margin = preview_visible ? dp(200) : dp(12);
             final ViewGroup.LayoutParams lp = box_right_volumeslider_01.getLayoutParams();
             if (lp instanceof ViewGroup.MarginLayoutParams)
             {

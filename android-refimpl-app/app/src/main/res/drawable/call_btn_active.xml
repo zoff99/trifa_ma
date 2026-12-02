@@ -1,4 +1,5 @@
-<!-- Original TRIfAma call artwork. SPDX-License-Identifier: GPL-2.0-or-later -->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design B call artwork. SPDX-License-Identifier: GPL-2.0-or-later -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <solid android:color="#E6EDF3" />
+    <solid android:color="@color/call_btn_active_bg" />
 </shape>

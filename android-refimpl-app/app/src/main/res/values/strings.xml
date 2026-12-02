@@ -675,4 +675,10 @@
     <string name="call_debug_toggle">Show or hide call statistics</string>
     <string name="call_volume_open">Open incoming audio volume</string>
     <string name="call_volume_slider">Incoming audio volume percent</string>
+    <string name="call_label_camera">Camera</string>
+    <string name="call_label_quality">Quality</string>
+    <string name="call_label_mute">Mute</string>
+    <string name="call_label_muted">Muted</string>
+    <string name="call_label_end">End</string>
+    <string name="call_label_accept">Accept</string>
 </resources>

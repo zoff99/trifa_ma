@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Original TRIfAma call artwork. SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- Design B call artwork. SPDX-License-Identifier: GPL-2.0-or-later -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
         <shape android:shape="rectangle">
             <size android:height="6dp" />
             <corners android:radius="3dp" />
-            <solid android:color="#29FFFFFF" />
+            <solid android:color="@color/call_volume_track" />
         </shape>
     </item>
     <item android:id="@android:id/progress">
@@ -13,7 +13,7 @@
             <shape android:shape="rectangle">
                 <size android:height="6dp" />
                 <corners android:radius="3dp" />
-                <solid android:color="#3FBFA8" />
+                <solid android:color="@color/call_volume_fill" />
             </shape>
         </clip>
     </item>

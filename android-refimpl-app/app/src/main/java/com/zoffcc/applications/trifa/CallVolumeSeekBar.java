@@ -72,14 +72,14 @@ public class CallVolumeSeekBar extends SeekBar
             setPadding(pad, 0, pad, 0);
 
             track_paint.setStyle(Paint.Style.FILL);
-            track_paint.setColor(0x29FFFFFF);
+            track_paint.setColor(context.getResources().getColor(R.color.call_volume_track));
             fill_paint.setStyle(Paint.Style.FILL);
-            fill_paint.setColor(0xFF3FBFA8);
+            fill_paint.setColor(context.getResources().getColor(R.color.call_volume_fill));
             thumb_paint.setStyle(Paint.Style.FILL);
-            thumb_paint.setColor(0xFFFFFFFF);
+            thumb_paint.setColor(context.getResources().getColor(R.color.call_volume_thumb));
             thumb_stroke.setStyle(Paint.Style.STROKE);
             thumb_stroke.setStrokeWidth(dp(1));
-            thumb_stroke.setColor(0x22000000);
+            thumb_stroke.setColor(context.getResources().getColor(R.color.call_volume_thumb_stroke));
         }
         catch (Exception e)
         {
