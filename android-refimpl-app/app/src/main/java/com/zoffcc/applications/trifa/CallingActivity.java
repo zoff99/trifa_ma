@@ -28,7 +28,9 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
@@ -47,6 +49,7 @@ import android.os.Handler;
 import android.os.PowerManager;
 import android.preference.PreferenceManager;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
@@ -184,6 +187,11 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static TextView debug001_text = null;
     static View box_right_volumeslider_01 = null;
     static SeekBar volume_slider_seekbar_01 = null;
+    static View call_volume_handle = null;
+    static TextView call_volume_percent = null;
+    static boolean volume_rail_open = false;
+    static Runnable volume_rail_hide_runnable = null;
+    private static final long VOLUME_RAIL_TIMEOUT_MS = 4000;
     View box_right_video_add_delay_slider_01 = null;
     // static SeekBar video_add_delay_slider_seekbar_01 = null;
     // static TextView video_add_delay_slider_infotext_01 = null;
@@ -364,49 +372,15 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         video_box_right_top_01.setVisibility(View.INVISIBLE);
 
         volume_slider_seekbar_01 = (SeekBar) findViewById(R.id.volume_slider_seekbar);
-//        video_add_delay_slider_seekbar_01 = (SeekBar) findViewById(R.id.video_add_delay_slider_seekbar);
-//        video_add_delay_slider_infotext_01 = (TextView) findViewById(R.id.video_add_delay_slider_infotext);
-
         box_right_volumeslider_01 = (View) findViewById(R.id.video_box_right_volumeslider_01);
-        box_right_volumeslider_01.setVisibility(View.VISIBLE);
-        box_right_volumeslider_01.setAlpha(slider_alpha);
+        call_volume_handle = findViewById(R.id.call_volume_handle);
+        call_volume_percent = (TextView) findViewById(R.id.call_volume_percent);
 
-
-        volume_slider_seekbar_01.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                // Log.i(TAG, "volume_slider_seekbar_01.setOnTouchListener:touch:action:" + event.getAction());
-
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        box_right_volumeslider_01.setAlpha(slider_alpha);
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                        Log.i(TAG, "volume_slider_seekbar_01.setOnTouchListener:touch:001:EE:" + e.getMessage());
-                    }
-                }
-                else if ((event.getAction() == MotionEvent.ACTION_DOWN) ||
-                         (event.getAction() == MotionEvent.ACTION_CANCEL))
-                {
-                    try
-                    {
-                        box_right_volumeslider_01.setAlpha(1.0f);
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                        Log.i(TAG, "volume_slider_seekbar_01.setOnTouchListener:touch:001:EE:" + e.getMessage());
-                    }
-                }
-                return false;
-            }
-        });
+        // Design C volume rail: closed by default, opened only by the edge handle.
+        box_right_volumeslider_01.setVisibility(View.GONE);
+        box_right_volumeslider_01.setAlpha(1.0f);
+        setup_volume_rail();
+        update_volume_percent_ui(PREF__audio_play_volume_percent);
 
         volume_slider_seekbar_01.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
         {
@@ -437,17 +411,21 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                         ee.printStackTrace();
                         Log.i(TAG, "pref:set:PREF__audio_play_volume_percent:EE:" + ee.getMessage());
                     }
+                    update_volume_percent_ui(progress_value);
+                    schedule_volume_rail_hide();
                 }
             }
 
             @Override
             public void onStartTrackingTouch(SeekBar seekBar)
             {
+                schedule_volume_rail_hide();
             }
 
             @Override
             public void onStopTrackingTouch(SeekBar seekBar)
             {
+                schedule_volume_rail_hide();
             }
         });
 
@@ -841,6 +819,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             update_quality_button();
             update_mute_button();
             update_camera_button();
+            set_volume_handle_visible(true);
 
             stop_ringtone();
             set_calling_audio_mode();
@@ -854,6 +833,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             set_call_action_visible(quality_toggle_button, false);
             update_mute_button();
             update_camera_button();
+            set_volume_handle_visible(false);
 
             start_ringtone();
         }
@@ -1458,6 +1438,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
                     top_text_line.setText(top_text_line_str1);
                     update_call_subtitle();
+                    set_volume_handle_visible(true);
                 }
                 catch (Exception e)
                 {
@@ -2316,6 +2297,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         {
             drawingOverlay.setVisibility(visibility);
         }
+        position_volume_rail_for_preview();
     }
 
     static void toggle_cam_preview(boolean visible, boolean alpha_only)
@@ -2428,6 +2410,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     CallingActivity.video_box_left_top_01.setVisibility(View.GONE);
                     CallingActivity.video_box_right_top_01.setVisibility(View.GONE);
                     CallingActivity.box_right_volumeslider_01.setVisibility(View.GONE);
+                    CallingActivity.volume_rail_open = false;
+                    CallingActivity.set_volume_handle_visible(Callstate.accepted_call == 1);
                     CallingActivity.video_box_aec.setVisibility(View.GONE);
                     CallingActivity.update_quality_button_visibility();
                 }
@@ -2573,6 +2557,322 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         CallingActivity.callactivity_handler_s.post(myRunnable);
     }
 
+    // ------------------------------------------------------------------
+    // Design C incoming-audio volume rail (edge handle, no bar button).
+    // ------------------------------------------------------------------
+
+    private void setup_volume_rail()
+    {
+        try
+        {
+            if (call_volume_handle != null)
+            {
+                call_volume_handle.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        if (volume_rail_open)
+                        {
+                            close_volume_rail();
+                        }
+                        else
+                        {
+                            open_volume_rail();
+                        }
+                    }
+                });
+            }
+
+            if (volume_slider_seekbar_01 != null)
+            {
+                volume_slider_seekbar_01.setOnTouchListener(new View.OnTouchListener()
+                {
+                    @Override
+                    public boolean onTouch(View v, MotionEvent event)
+                    {
+                        schedule_volume_rail_hide();
+                        return false;
+                    }
+                });
+            }
+
+            // Tapping outside the rail closes it without stealing touches from
+            // the normal call controls.
+            if (calling_activity_top_viewgroup_vg != null)
+            {
+                calling_activity_top_viewgroup_vg.setOnTouchListener(new View.OnTouchListener()
+                {
+                    @Override
+                    public boolean onTouch(View v, MotionEvent event)
+                    {
+                        if (volume_rail_open && (event.getActionMasked() == MotionEvent.ACTION_DOWN))
+                        {
+                            if ((!is_touch_inside_view(box_right_volumeslider_01, event))
+                                    && (!is_touch_inside_view(call_volume_handle, event)))
+                            {
+                                close_volume_rail();
+                            }
+                        }
+                        return false;
+                    }
+                });
+            }
+
+            volume_rail_hide_runnable = new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    close_volume_rail();
+                }
+            };
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    static void open_volume_rail()
+    {
+        try
+        {
+            if ((box_right_volumeslider_01 == null) || (callactivity_handler_s == null))
+            {
+                return;
+            }
+            volume_rail_open = true;
+            position_volume_rail_for_preview();
+            update_volume_percent_ui(PREF__audio_play_volume_percent);
+            box_right_volumeslider_01.setVisibility(View.VISIBLE);
+            box_right_volumeslider_01.setAlpha(0f);
+            box_right_volumeslider_01.setTranslationX(dp(24));
+            box_right_volumeslider_01.animate().alpha(1f).translationX(0f).setDuration(160).start();
+
+            if (call_volume_handle != null)
+            {
+                call_volume_handle.animate().alpha(0f).setDuration(120).withEndAction(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        if (volume_rail_open && (call_volume_handle != null))
+                        {
+                            call_volume_handle.setVisibility(View.GONE);
+                        }
+                    }
+                }).start();
+            }
+            schedule_volume_rail_hide();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    static void close_volume_rail()
+    {
+        try
+        {
+            volume_rail_open = false;
+            if ((callactivity_handler_s != null) && (volume_rail_hide_runnable != null))
+            {
+                callactivity_handler_s.removeCallbacks(volume_rail_hide_runnable);
+            }
+            if (box_right_volumeslider_01 != null)
+            {
+                box_right_volumeslider_01.animate().alpha(0f).translationX(dp(24)).setDuration(140)
+                        .withEndAction(new Runnable()
+                        {
+                            @Override
+                            public void run()
+                            {
+                                if ((!volume_rail_open) && (box_right_volumeslider_01 != null))
+                                {
+                                    box_right_volumeslider_01.setVisibility(View.GONE);
+                                }
+                            }
+                        }).start();
+            }
+            if (call_volume_handle != null)
+            {
+                call_volume_handle.setVisibility(View.VISIBLE);
+                call_volume_handle.setAlpha(0f);
+                call_volume_handle.animate().alpha(0.9f).setDuration(140).start();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    static void schedule_volume_rail_hide()
+    {
+        try
+        {
+            if ((callactivity_handler_s == null) || (volume_rail_hide_runnable == null) || (!volume_rail_open))
+            {
+                return;
+            }
+            callactivity_handler_s.removeCallbacks(volume_rail_hide_runnable);
+            callactivity_handler_s.postDelayed(volume_rail_hide_runnable, VOLUME_RAIL_TIMEOUT_MS);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    static void set_volume_handle_visible(boolean visible)
+    {
+        try
+        {
+            if (call_volume_handle == null)
+            {
+                return;
+            }
+            if (visible)
+            {
+                position_volume_rail_for_preview();
+                call_volume_handle.setVisibility(View.VISIBLE);
+                call_volume_handle.setAlpha(0.9f);
+            }
+            else
+            {
+                close_volume_rail();
+                call_volume_handle.setVisibility(View.GONE);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    static void update_volume_percent_ui(int percent)
+    {
+        try
+        {
+            if (call_volume_percent == null)
+            {
+                return;
+            }
+            if (percent < 0)
+            {
+                percent = 0;
+            }
+            if (percent > 100)
+            {
+                percent = 100;
+            }
+            call_volume_percent.setText("" + percent + "%");
+            position_volume_percent_bubble();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    static void position_volume_percent_bubble()
+    {
+        try
+        {
+            if ((call_volume_percent == null) || (volume_slider_seekbar_01 == null))
+            {
+                return;
+            }
+            if ((volume_slider_seekbar_01.getHeight() <= 0) || (call_volume_percent.getHeight() <= 0))
+            {
+                call_volume_percent.post(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        position_volume_percent_bubble();
+                    }
+                });
+                return;
+            }
+            final float track_top = volume_slider_seekbar_01.getTop() + dp(10);
+            final float track_bottom = volume_slider_seekbar_01.getTop() + volume_slider_seekbar_01.getHeight() - dp(10);
+            final float fraction = volume_slider_seekbar_01.getProgress() / 100f;
+            final float y = track_bottom - fraction * (track_bottom - track_top);
+            call_volume_percent.setTranslationX(-dp(58));
+            call_volume_percent.setTranslationY(y - call_volume_percent.getHeight() / 2f);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    static void position_volume_rail_for_preview()
+    {
+        try
+        {
+            if (box_right_volumeslider_01 == null)
+            {
+                return;
+            }
+            boolean preview_visible = false;
+            if ((video_box_self_preview_01 != null) && (!Callstate.audio_call)
+                    && (!self_preview_hidden_by_user)
+                    && (video_box_self_preview_01.getVisibility() == View.VISIBLE))
+            {
+                preview_visible = true;
+            }
+            final int margin = preview_visible ? dp(148) : dp(12);
+            final ViewGroup.LayoutParams lp = box_right_volumeslider_01.getLayoutParams();
+            if (lp instanceof ViewGroup.MarginLayoutParams)
+            {
+                ((ViewGroup.MarginLayoutParams) lp).rightMargin = margin;
+                box_right_volumeslider_01.setLayoutParams(lp);
+            }
+            if (call_volume_handle != null)
+            {
+                final ViewGroup.LayoutParams hlp = call_volume_handle.getLayoutParams();
+                if (hlp instanceof ViewGroup.MarginLayoutParams)
+                {
+                    ((ViewGroup.MarginLayoutParams) hlp).rightMargin = preview_visible ? dp(136) : 0;
+                    call_volume_handle.setLayoutParams(hlp);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    static boolean is_touch_inside_view(View view, MotionEvent event)
+    {
+        try
+        {
+            if ((view == null) || (view.getVisibility() != View.VISIBLE))
+            {
+                return false;
+            }
+            final int[] loc = new int[2];
+            view.getLocationOnScreen(loc);
+            final Rect rect = new Rect(loc[0], loc[1], loc[0] + view.getWidth(), loc[1] + view.getHeight());
+            return rect.contains((int) event.getRawX(), (int) event.getRawY());
+        }
+        catch (Exception e)
+        {
+            return false;
+        }
+    }
+
+    static int dp(float value)
+    {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
+                                               Resources.getSystem().getDisplayMetrics());
+    }
+
     static void set_audio_play_volume()
     {
         Runnable myRunnable = new Runnable()
@@ -2604,6 +2904,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 {
                     ee.printStackTrace();
                 }
+                update_volume_percent_ui(PREF__audio_play_volume_percent);
             }
         };
         CallingActivity.callactivity_handler_s.post(myRunnable);

@@ -7,6 +7,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/call_bg"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     tools:context="com.zoffcc.applications.trifa.CallingActivity">
 
     <com.zoffcc.applications.trifa.CustomVideoImageView
@@ -161,19 +163,6 @@
             android:id="@+id/video_box_right_top_01"
             android:layout_width="0dp"
             android:layout_height="0dp" />
-
-        <FrameLayout
-            android:id="@+id/video_box_right_volumeslider_01"
-            android:layout_width="0dp"
-            android:layout_height="0dp">
-
-            <SeekBar
-                android:id="@+id/volume_slider_seekbar"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:max="100"
-                android:progress="5" />
-        </FrameLayout>
 
         <FrameLayout
             android:id="@+id/video_box_right_video_add_delay_slider_01"
@@ -366,6 +355,78 @@
                 android:tint="#9AA7B0" />
         </LinearLayout>
     </LinearLayout>
+
+    <!-- Design C: incoming-audio volume. A slim edge handle opens a vertical
+         glass rail; no extra button is added to the bottom control bar. -->
+    <ImageButton
+        android:id="@+id/call_volume_handle"
+        android:layout_width="36dp"
+        android:layout_height="68dp"
+        android:layout_gravity="end|center_vertical"
+        android:alpha="0.9"
+        android:background="@drawable/call_volume_handle_bg"
+        android:contentDescription="@string/call_volume_open"
+        android:elevation="13dp"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/call_ic_speaker"
+        android:tint="#9AA7B0"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/video_box_right_volumeslider_01"
+        android:layout_width="64dp"
+        android:layout_height="300dp"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/call_volume_rail_bg"
+        android:clipChildren="false"
+        android:elevation="14dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="14dp"
+            android:contentDescription="@null"
+            android:src="@drawable/call_ic_speaker"
+            android:tint="#E6EDF3" />
+
+        <com.zoffcc.applications.trifa.CallVolumeSeekBar
+            android:id="@+id/volume_slider_seekbar"
+            android:layout_width="40dp"
+            android:layout_height="210dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="44dp"
+            android:contentDescription="@string/call_volume_slider"
+            android:max="100"
+            android:progress="100" />
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="14dp"
+            android:contentDescription="@null"
+            android:src="@drawable/call_ic_speaker_low"
+            android:tint="#9AA7B0" />
+
+        <TextView
+            android:id="@+id/call_volume_percent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:background="@drawable/call_volume_percent_bg"
+            android:paddingLeft="8dp"
+            android:paddingTop="4dp"
+            android:paddingRight="8dp"
+            android:paddingBottom="4dp"
+            android:textColor="#E6EDF3"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="100%" />
+    </FrameLayout>
 
     <LinearLayout
         android:id="@+id/bottom"
