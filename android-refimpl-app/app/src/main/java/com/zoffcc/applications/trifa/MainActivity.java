@@ -51,6 +51,7 @@ import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.HandlerThread;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
 import android.text.Editable;
@@ -475,6 +476,9 @@ public class MainActivity extends AppCompatActivity
     final static long UPDATE_MESSAGES_NORMAL_MILLIS = 500; // ~0.5 seconds
     static String temp_string_a = "";
     static ByteBuffer video_buffer_1 = null;
+    // (1) dedicated worker thread for incoming video conversion + upload
+    static HandlerThread video_in_thread = null;
+    static Handler video_in_handler = null;
     static ByteBuffer video_buffer_2 = null;
     final static int audio_in_buffer_max_count = 2; // how many out play buffers? [we are now only using buffer "0" !!]
     public final static int audio_out_buffer_mult = 1;
@@ -4662,6 +4666,26 @@ public class MainActivity extends AppCompatActivity
 
     // -- this is for incoming video --
     // -- this is for incoming video --
+    // (1) Lazily start the single incoming-video worker thread. Keeping the
+    // conversion + Bitmap upload here means the toxcore callback thread only
+    // performs a fast memory copy and returns immediately.
+    static synchronized void ensure_video_in_worker()
+    {
+        if (video_in_handler == null)
+        {
+            try
+            {
+                video_in_thread = new HandlerThread("trifa-video-in");
+                video_in_thread.start();
+                video_in_handler = new Handler(video_in_thread.getLooper());
+            }
+            catch (Exception e)
+            {
+                video_in_handler = null;
+            }
+        }
+    }
+
     static void allocate_video_buffer_1(int frame_width_px1, int frame_height_px1, long ystride, long ustride, long vstride)
     {
         try
@@ -5531,102 +5555,113 @@ public class MainActivity extends AppCompatActivity
             count_video_frame_received++;
         }
 
+        // (1) Move the heavy YUV->RGB conversion and Bitmap upload OFF the
+        // toxcore thread. Only a fast snapshot of the decoded frame is taken
+        // here; a dedicated video worker thread does the conversion + upload,
+        // so audio and networking on the toxcore thread never wait on video.
+        final int snap_w = current_logical_width;
+        final int snap_h = current_logical_height;
+        final int snap_ys = current_yStride;
+        final int snap_us = current_uStride;
+        final int snap_vs = current_vStride;
+        final int snap_len = buffer_size_in_bytes;
+
+        if ((snap_w <= 0) || (snap_h <= 0) || (snap_len <= 0) || (video_buffer_1 == null))
+        {
+            return;
+        }
+
+        final byte[] snapshot = new byte[snap_len];
         try
         {
-            try
-            {
-                //Log.i("semaphore_01","acquire:05");
-                semaphore_videoout_bitmap.acquire();
-                //Log.i("semaphore_01","acquire:05:OK");
-            }
-            catch (InterruptedException e)
-            {
-                //Log.i("semaphore_01","release:05");
-                semaphore_videoout_bitmap.release();
-                //Log.i("semaphore_01","release:05:OK");
-                return;
-            }
-
-            if (video_frame_image_valid && video_frame_image != null && !video_frame_image.isRecycled()) {
-                byte[] data = video_buffer_1.array();
-
-                int width = current_logical_width;
-                int height = current_logical_height;
-                int yStride = current_yStride;
-                int uStride = current_uStride;
-                int vStride = current_vStride;
-
-                // Call the native C++ function (blazing fast with NEON SIMD)
-                convertYUVtoRGB_native(data, rgbPixels, width, height, yStride, uStride, vStride);
-
-                // Push to Bitmap
-                video_frame_image.setPixels(rgbPixels, 0, width, 0, 0, width, height);
-            }
-
-            //Log.i("semaphore_01","release:06");
-            semaphore_videoout_bitmap.release();
-            //Log.i("semaphore_01","release:06:OK");
+            video_buffer_1.position(0);
+            video_buffer_1.get(snapshot, 0, snap_len);
         }
         catch (Exception e)
         {
-            e.printStackTrace();
-
-            try
-            {
-                //Log.i("semaphore_01","release:07");
-                semaphore_videoout_bitmap.release();
-                //Log.i("semaphore_01","release:07:OK");
-            }
-            catch (Exception e2)
-            {
-            }
+            return;
         }
 
-        Runnable myRunnable = new Runnable()
+        ensure_video_in_worker();
+        if (video_in_handler == null)
+        {
+            return;
+        }
+
+        final long frame_ts = incoming_video_frame_ts;
+        video_in_handler.post(new Runnable()
         {
             @Override
             public void run()
             {
                 try
                 {
-                    try
-                    {
-                        //Log.i("semaphore_01","acquire:08");
-                        semaphore_videoout_bitmap.acquire();
-                        //Log.i("semaphore_01","acquire:08:OK");
-                    }
-                    catch (InterruptedException e)
-                    {
-                        //Log.i("semaphore_01","release:08");
-                        semaphore_videoout_bitmap.release();
-                        //Log.i("semaphore_01","release:08:OK");
-                        return;
-                    }
-
-                    if (video_frame_image_valid == true)
-                    {
-                        CallingActivity.mContentView.setBitmap(video_frame_image);
-                        Callstate.java_video_play_delay = System.currentTimeMillis() - incoming_video_frame_ts;
-                    }
-
-                    //Log.i("semaphore_01","release:09");
+                    semaphore_videoout_bitmap.acquire();
+                }
+                catch (InterruptedException e)
+                {
                     semaphore_videoout_bitmap.release();
-                    //Log.i("semaphore_01","release:09:OK");
+                    return;
+                }
+
+                try
+                {
+                    // Skip if the frame size changed since the snapshot was taken.
+                    if ((current_logical_width == snap_w) && (current_logical_height == snap_h) &&
+                        video_frame_image_valid && (video_frame_image != null) && !video_frame_image.isRecycled() &&
+                        (rgbPixels != null))
+                    {
+                        convertYUVtoRGB_native(snapshot, rgbPixels, snap_w, snap_h, snap_ys, snap_us, snap_vs);
+                        video_frame_image.setPixels(rgbPixels, 0, snap_w, 0, 0, snap_w, snap_h);
+                    }
                 }
                 catch (Exception e)
                 {
                     e.printStackTrace();
-                    //Log.i("semaphore_01","release:10");
+                }
+                finally
+                {
                     semaphore_videoout_bitmap.release();
-                    //Log.i("semaphore_01","release:10:OK");
+                }
+
+                if (main_handler_s != null)
+                {
+                    main_handler_s.post(new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            try
+                            {
+                                semaphore_videoout_bitmap.acquire();
+                            }
+                            catch (InterruptedException e)
+                            {
+                                semaphore_videoout_bitmap.release();
+                                return;
+                            }
+
+                            try
+                            {
+                                if (video_frame_image_valid == true)
+                                {
+                                    CallingActivity.mContentView.setBitmap(video_frame_image);
+                                    Callstate.java_video_play_delay = System.currentTimeMillis() - frame_ts;
+                                }
+                            }
+                            catch (Exception e)
+                            {
+                                e.printStackTrace();
+                            }
+                            finally
+                            {
+                                semaphore_videoout_bitmap.release();
+                            }
+                        }
+                    });
                 }
             }
-        };
-
-        if (main_handler_s != null)
-        {
-            main_handler_s.post(myRunnable);
-        }
+        });
     }
 
     static void android_toxav_callback_video_receive_frame_h264_cb_method(long friend_number, long buf_size)
