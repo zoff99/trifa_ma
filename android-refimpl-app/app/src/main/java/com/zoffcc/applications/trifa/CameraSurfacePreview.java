@@ -20,11 +20,7 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
-import android.graphics.Path;
 import android.graphics.PixelFormat;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Region;
 import android.hardware.Camera;
 import android.util.AttributeSet;
 import android.util.Log;
@@ -189,40 +185,6 @@ public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.C
             }
         }
         return optimalSize;
-    }
-
-    /**
-     * Punches a ROUNDED transparent hole in the app window instead of the
-     * default rectangular one. The preview surface stays rectangular behind
-     * the window, but only the rounded region is revealed, so the tile corners
-     * show whatever is behind (the incoming video) instead of a solid mask.
-     * No TextureView is used.
-     */
-    @Override
-    public boolean gatherTransparentRegion(Region region)
-    {
-        try
-        {
-            if (region == null || getVisibility() != VISIBLE || getWidth() <= 0 || getHeight() <= 0)
-            {
-                return false;
-            }
-            int[] loc = new int[2];
-            getLocationInWindow(loc);
-            Rect bounds = new Rect(loc[0], loc[1], loc[0] + getWidth(), loc[1] + getHeight());
-            float radius = convertDpToPixels(20, getContext());
-            Path path = new Path();
-            path.addRoundRect(new RectF(bounds), radius, radius, Path.Direction.CW);
-            Region rounded = new Region();
-            rounded.setPath(path, new Region(bounds));
-            region.op(rounded, Region.Op.UNION);
-            return true;
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            return super.gatherTransparentRegion(region);
-        }
     }
 
     @Override
