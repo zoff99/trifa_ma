@@ -191,7 +191,7 @@
             android:id="@+id/call_self_preview_content"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/call_self_preview_bg"
+            android:background="@null"
             android:clipChildren="true"
             android:clipToPadding="true">
 
@@ -206,13 +206,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:elevation="1dp" />
-
-            <View
-                android:id="@+id/call_self_preview_corner_mask"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/call_self_preview_corner_mask"
-                android:elevation="2dp" />
 
             <View
                 android:id="@+id/call_self_preview_border_view"

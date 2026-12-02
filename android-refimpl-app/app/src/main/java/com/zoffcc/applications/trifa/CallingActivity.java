@@ -58,6 +58,8 @@ import android.view.SurfaceHolder;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -286,6 +288,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         dh = new DetectHeadset(this);
 
         setContentView(R.layout.activity_calling);
+        apply_fullscreen();
 
         SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
         PREF__video_play_delay_ms = settings_cs1.getInt(GLOBAL_PLAY_DELAY_SETTING_NAME, GLOBAL_INIT_PLAY_DELAY);
@@ -1061,7 +1064,49 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus)
         {
-            hideSystemUI();
+            apply_fullscreen();
+        }
+    }
+
+    /**
+     * Makes the call activity totally fullscreen: content draws under the
+     * (hidden) system bars and into the display cutout, so there is no black
+     * OS status bar band above the call surface.
+     */
+    private void apply_fullscreen()
+    {
+        try
+        {
+            getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
+                                 WindowManager.LayoutParams.FLAG_FULLSCREEN);
+            getWindow().setStatusBarColor(Color.TRANSPARENT);
+            getWindow().setNavigationBarColor(Color.TRANSPARENT);
+            if (Build.VERSION.SDK_INT >= 28)
+            {
+                WindowManager.LayoutParams lp = getWindow().getAttributes();
+                lp.layoutInDisplayCutoutMode =
+                        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                getWindow().setAttributes(lp);
+            }
+            if (Build.VERSION.SDK_INT >= 30)
+            {
+                getWindow().setDecorFitsSystemWindows(false);
+                WindowInsetsController controller = getWindow().getInsetsController();
+                if (controller != null)
+                {
+                    controller.hide(WindowInsets.Type.systemBars());
+                    controller.setSystemBarsBehavior(
+                            WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                }
+            }
+            else
+            {
+                hideSystemUI();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
