@@ -55,6 +55,7 @@ import android.util.TypedValue;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
+import android.view.SurfaceView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -142,6 +143,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static final int BACK_CAMERA_USED = 2;
     static int active_camera_type = FRONT_CAMERA_USED;
     static CustomVideoImageView mContentView;
+    // (5) optional SurfaceView for native incoming-video rendering
+    static SurfaceView incoming_video_surface_view = null;
+    static boolean incoming_surface_active = false;
     private Thread Videocall_audio_play_thread = null;
     private boolean Videocall_audio_play_thread_running = false;
     static ViewGroup calling_activity_top_viewgroup_vg;
@@ -366,6 +370,37 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         boolean mVisible = true;
         mContentView = (CustomVideoImageView) findViewById(R.id.video_view);
+
+        // (5) optional SurfaceView for native incoming-video rendering (opt-in)
+        incoming_video_surface_view = (SurfaceView) findViewById(R.id.incoming_video_surface);
+        if (incoming_video_surface_view != null)
+        {
+            incoming_video_surface_view.getHolder().addCallback(new SurfaceHolder.Callback()
+            {
+                @Override
+                public void surfaceCreated(SurfaceHolder holder)
+                {
+                    MainActivity.video_in_surface = holder.getSurface();
+                    update_incoming_video_surface_rotation();
+                    update_incoming_video_surface_visibility();
+                }
+
+                @Override
+                public void surfaceChanged(SurfaceHolder holder, int format, int width, int height)
+                {
+                    update_incoming_video_surface_rotation();
+                }
+
+                @Override
+                public void surfaceDestroyed(SurfaceHolder holder)
+                {
+                    MainActivity.video_in_surface = null;
+                    incoming_surface_active = false;
+                    update_incoming_video_surface_visibility();
+                }
+            });
+        }
+        update_incoming_video_surface_visibility();
 
         calling_activity_top_viewgroup_vg = (ViewGroup) findViewById(R.id.calling_activity_top_viewgroup);
 
@@ -2066,6 +2101,63 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
+    // (5) Show the SurfaceView only when the opt-in native path is enabled,
+    // zoom mode is off (zoom uses the ImageView), and a surface is available.
+    // Otherwise fall back to the existing ImageView (Bitmap) path.
+    static void update_incoming_video_surface_visibility()
+    {
+        try
+        {
+            boolean use_surface = MainActivity.PREF__use_surface_incoming_video
+                                  && !MainActivity.PREF__X_zoom_incoming_video
+                                  && (MainActivity.video_in_surface != null);
+            incoming_surface_active = use_surface;
+
+            if (incoming_video_surface_view != null)
+            {
+                incoming_video_surface_view.setVisibility(use_surface ? View.VISIBLE : View.GONE);
+            }
+            if (mContentView != null)
+            {
+                mContentView.setVisibility(use_surface ? View.INVISIBLE : View.VISIBLE);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // (5) Mirror the ImageView rotation logic onto the SurfaceView.
+    static void update_incoming_video_surface_rotation()
+    {
+        try
+        {
+            if (incoming_video_surface_view == null)
+            {
+                return;
+            }
+            int rot_needed = 0;
+            if (device_orientation == 90)
+            {
+                rot_needed = 270;
+            }
+            else if (device_orientation == 270)
+            {
+                rot_needed = 90;
+            }
+            else if (device_orientation == 180)
+            {
+                rot_needed = 180;
+            }
+            incoming_video_surface_view.setRotation(rot_needed);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     public void turnOnScreen()
     {
         if (PREF__allow_screen_off_in_audio_call)
@@ -2334,6 +2426,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                                 //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
                                 CameraWrapper.camera_video_rotate_angle = getRotation();
                                 video_output_orentation_update();
+                                update_incoming_video_surface_rotation();
                             }
                         }
                         else if (x < -5 && y < 5 && y > -5)
@@ -2344,6 +2437,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                                 //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
                                 CameraWrapper.camera_video_rotate_angle = getRotation();
                                 video_output_orentation_update();
+                                update_incoming_video_surface_rotation();
                             }
                         }
                         else if (x < 5 && x > -5 && y < -5)
@@ -2354,6 +2448,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                                 //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
                                 CameraWrapper.camera_video_rotate_angle = getRotation();
                                 video_output_orentation_update();
+                                update_incoming_video_surface_rotation();
                             }
                         }
                         else if (x > 5 && y < 5 && y > -5)
@@ -2364,6 +2459,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                                 //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
                                 CameraWrapper.camera_video_rotate_angle = getRotation();
                                 video_output_orentation_update();
+                                update_incoming_video_surface_rotation();
                             }
                         }
                     }

@@ -17,6 +17,13 @@
         android:layout_height="match_parent"
         android:background="@android:color/black" />
 
+    <!-- (5) optional SurfaceView for native incoming-video rendering (opt-in) -->
+    <SurfaceView
+        android:id="@+id/incoming_video_surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
     <ImageView
         android:id="@+id/caller_avatar_view"
         android:layout_width="176dp"

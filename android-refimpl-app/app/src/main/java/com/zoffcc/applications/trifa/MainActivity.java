@@ -494,6 +494,9 @@ public class MainActivity extends AppCompatActivity
     static Runnable video_worker_runnable = null;
     // (3) only render incoming video while the call screen is visible
     static volatile boolean video_render_visible = false;
+    // (5) optional SurfaceView rendering of incoming video (opt-in, default off)
+    static volatile android.view.Surface video_in_surface = null;
+    static boolean PREF__use_surface_incoming_video = false;
     static ByteBuffer video_buffer_2 = null;
     final static int audio_in_buffer_max_count = 2; // how many out play buffers? [we are now only using buffer "0" !!]
     public final static int audio_out_buffer_mult = 1;
@@ -1592,6 +1595,7 @@ public class MainActivity extends AppCompatActivity
         try
         {
             PREF__X_zoom_incoming_video = settings.getBoolean("X_zoom_incoming_video", false);
+            PREF__use_surface_incoming_video = settings.getBoolean("use_surface_incoming_video", false);
         }
         catch (Exception e)
         {
@@ -4303,6 +4307,7 @@ public class MainActivity extends AppCompatActivity
         try
         {
             PREF__X_zoom_incoming_video = settings.getBoolean("X_zoom_incoming_video", false);
+            PREF__use_surface_incoming_video = settings.getBoolean("use_surface_incoming_video", false);
         }
         catch (Exception e)
         {
@@ -4741,6 +4746,44 @@ public class MainActivity extends AppCompatActivity
                         return;
                     }
 
+                    // (5) Optional zero-bitmap path: render straight into the
+                    // SurfaceView from native code. If it succeeds we skip the
+                    // Bitmap conversion/upload entirely. If anything is unavailable
+                    // or fails, we fall through to the Bitmap path below.
+                    if (PREF__use_surface_incoming_video && !PREF__X_zoom_incoming_video)
+                    {
+                        android.view.Surface surf = video_in_surface;
+                        if ((surf != null) && (rgbPixels != null) && (rgbPixels.length >= (w * h)))
+                        {
+                            boolean rendered = false;
+                            try
+                            {
+                                rendered = renderYUVtoSurface_native(video_worker_buf, rgbPixels, surf, w, h, ys, us, vs);
+                            }
+                            catch (Throwable t)
+                            {
+                                rendered = false;
+                            }
+
+                            if (rendered)
+                            {
+                                final long frame_ts_surface = ts;
+                                if (main_handler_s != null)
+                                {
+                                    main_handler_s.post(new Runnable()
+                                    {
+                                        @Override
+                                        public void run()
+                                        {
+                                            Callstate.java_video_play_delay = System.currentTimeMillis() - frame_ts_surface;
+                                        }
+                                    });
+                                }
+                                return;
+                            }
+                        }
+                    }
+
                     try
                     {
                         semaphore_videoout_bitmap.acquire();
@@ -4934,6 +4977,7 @@ public class MainActivity extends AppCompatActivity
 
     static native void yv12ToNV12_native(byte[] input, byte[] output, int width, int height, int yStride, int uStride, int vStride, int outputPaddedWidth);
     static native void nv21ToNV12_native(byte[] input, byte[] output, int width, int height, int yStride, int outputPaddedWidth);
+    static native boolean renderYUVtoSurface_native(byte[] yuvData, int[] rgbScratch, android.view.Surface surface, int width, int height, int yStride, int uStride, int vStride);
     // -------- yuv_converter native methods --------
 
 

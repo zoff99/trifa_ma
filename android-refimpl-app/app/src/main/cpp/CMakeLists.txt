@@ -29,7 +29,13 @@ find_library(
         log
 )
 
+find_library(
+        android-lib
+        android
+)
+
 target_link_libraries(
         yuv_converter
         ${log-lib}
+        ${android-lib}
 )
