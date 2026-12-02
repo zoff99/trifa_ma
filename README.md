@@ -12,7 +12,7 @@ The codebase demonstrates advanced Android development
 techniques including JNI integration, battery optimization, and secure
 storage implementation.
 
-<a href="https://f-droid.org/app/com.zoffcc.applications.trifama"><img src="https://raw.githubusercontent.com/zoff99/trifa_ma/zoff99/dev003/images/f-droid.png" width="200"></a>
+<a href="https://f-droid.org/app/com.zoffcc.applications.trifama"><img src="https://raw.githubusercontent.com/zoff99/trifa_ma/master/images/f-droid.png" width="200"></a>
 
 Status
 =
