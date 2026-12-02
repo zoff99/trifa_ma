@@ -305,6 +305,9 @@
     <string name="pref_title_speakerphone_tweak">Speakerphone fix</string>
     <string name="pref_description_speakerphone_tweak">Workaround for phones that do not switch to the speaker during a call. Enable only if you have that problem.</string>
 
+    <string name="pref_title_use_surface_incoming_video">Native incoming video rendering (experimental)</string>
+    <string name="pref_description_use_surface_incoming_video">Try rendering received video directly to a surface instead of using bitmaps. Applies to the next call. Pinch-zoom uses the standard renderer. Turn this off if incoming video does not display correctly.</string>
+
     <string name="pref_title_X_zoom_incoming_video">Pinch-zoom incoming video (experimental)</string>
     <string name="pref_description_X_zoom_incoming_video">Allow pinch-to-zoom on the incoming video window. Experimental and not fully working yet.</string>
 

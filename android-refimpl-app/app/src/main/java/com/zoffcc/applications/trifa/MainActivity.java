@@ -496,7 +496,7 @@ public class MainActivity extends AppCompatActivity
     static volatile boolean video_render_visible = false;
     // (5) optional SurfaceView rendering of incoming video (opt-in, default off)
     static volatile android.view.Surface video_in_surface = null;
-    static boolean PREF__use_surface_incoming_video = false;
+    static volatile boolean PREF__use_surface_incoming_video = false;
     static ByteBuffer video_buffer_2 = null;
     final static int audio_in_buffer_max_count = 2; // how many out play buffers? [we are now only using buffer "0" !!]
     public final static int audio_out_buffer_mult = 1;
@@ -574,7 +574,7 @@ public class MainActivity extends AppCompatActivity
     // 120 is also valid!!
     static int FRAME_SIZE_FIXED = 40; // this is only for recording audio!
     static int PREF__X_audio_recording_frame_size = FRAME_SIZE_FIXED; // !! 120 seems to work also !!
-    static boolean PREF__X_zoom_incoming_video = false;
+    static volatile boolean PREF__X_zoom_incoming_video = false;
     static boolean PREF__use_software_aec = true;
     static boolean PREF__allow_screen_off_in_audio_call = true;
     static boolean PREF__use_H264_hw_encoding = true;
@@ -1592,16 +1592,7 @@ public class MainActivity extends AppCompatActivity
             PREF__auto_accept_all_upto = false;
         }
 
-        try
-        {
-            PREF__X_zoom_incoming_video = settings.getBoolean("X_zoom_incoming_video", false);
-            PREF__use_surface_incoming_video = settings.getBoolean("use_surface_incoming_video", false);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            PREF__X_zoom_incoming_video = false;
-        }
+        reload_incoming_video_preferences(settings);
 
         try
         {
@@ -3933,11 +3924,44 @@ public class MainActivity extends AppCompatActivity
         MainActivity.friend_list_fragment = null;
     }
 
+    /**
+     * Load the incoming-video renderer settings independently, so a
+     * malformed preference cannot leave the experimental renderer on.
+     * The settings screen persists the switch; returning to the main
+     * screen refreshes it before the next call is opened.
+     */
+    static void reload_incoming_video_preferences(SharedPreferences settings)
+    {
+        try
+        {
+            PREF__X_zoom_incoming_video = settings.getBoolean("X_zoom_incoming_video", false);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            PREF__X_zoom_incoming_video = false;
+        }
+
+        try
+        {
+            PREF__use_surface_incoming_video = settings.getBoolean("use_surface_incoming_video", false);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            PREF__use_surface_incoming_video = false;
+        }
+    }
+
     @Override
     protected void onResume()
     {
         Log.i(TAG, "onResume");
         super.onResume();
+
+        // Refresh both renderer choices before the next call starts.
+        // A bad value in one preference must not reset the other one.
+        reload_incoming_video_preferences(PreferenceManager.getDefaultSharedPreferences(this));
 
         // Repopulate the views after rotation / returning to this screen.
         ConnectionManager.refreshConnectivityUI();
@@ -4304,16 +4328,7 @@ public class MainActivity extends AppCompatActivity
             PREF__auto_accept_all_upto = false;
         }
 
-        try
-        {
-            PREF__X_zoom_incoming_video = settings.getBoolean("X_zoom_incoming_video", false);
-            PREF__use_surface_incoming_video = settings.getBoolean("use_surface_incoming_video", false);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            PREF__X_zoom_incoming_video = false;
-        }
+        reload_incoming_video_preferences(settings);
 
         try
         {

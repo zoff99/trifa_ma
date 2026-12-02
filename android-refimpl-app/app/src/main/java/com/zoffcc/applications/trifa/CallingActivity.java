@@ -291,6 +291,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         dh = new DetectHeadset(this);
 
+        // Read the renderer choices before inflating the call layout, so
+        // every new call uses the current settings even when it is started
+        // directly from the background service.
+        MainActivity.reload_incoming_video_preferences(
+                PreferenceManager.getDefaultSharedPreferences(getApplicationContext()));
+
         setContentView(R.layout.activity_calling);
         apply_fullscreen();
 
