@@ -208,6 +208,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     BarLevelDrawable audio_bar_out_v = null;
     static int activity_state = 0;
     static View video_box_self_preview_01 = null;
+    static View self_preview_content = null;
     static boolean self_preview_hidden_by_user = false;
     static View video_box_left_top_01 = null;
     static View video_box_right_top_01 = null;
@@ -369,6 +370,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         call_contact_avatar = (ImageView) findViewById(R.id.call_contact_avatar);
 
         video_box_self_preview_01 = findViewById(R.id.video_box_self_preview_01);
+        self_preview_content = findViewById(R.id.call_self_preview_content);
         video_box_left_top_01 = findViewById(R.id.video_box_left_top_01);
         video_box_right_top_01 = findViewById(R.id.video_box_right_top_01);
 
@@ -2336,6 +2338,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             return;
         }
         int visibility = self_preview_hidden_by_user ? View.INVISIBLE : View.VISIBLE;
+        // Hide the whole inner container (video + background + mask + border)
+        // so toggling the preview away leaves nothing on screen.
+        if (self_preview_content != null)
+        {
+            self_preview_content.setVisibility(visibility);
+        }
         cameraSurfacePreview.setVisibility(visibility);
         if (drawingOverlay != null)
         {
@@ -2357,6 +2365,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     {
                         try
                         {
+                            if (self_preview_content != null)
+                            {
+                                self_preview_content.setAlpha(1.0f);
+                            }
                             cameraSurfacePreview.setAlpha(1.0f);
                         }
                         catch (Exception e)
@@ -2377,6 +2389,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     {
                         try
                         {
+                            if (self_preview_content != null)
+                            {
+                                self_preview_content.setAlpha(0.0f);
+                            }
                             cameraSurfacePreview.setAlpha(0.0f);
                         }
                         catch (Exception e)
@@ -2400,6 +2416,11 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     {
                         try
                         {
+                            if (self_preview_content != null)
+                            {
+                                self_preview_content.setVisibility(
+                                        self_preview_hidden_by_user ? View.INVISIBLE : View.VISIBLE);
+                            }
                             cameraSurfacePreview.setVisibility(
                                     self_preview_hidden_by_user ? View.INVISIBLE : View.VISIBLE);
                         }
@@ -2421,6 +2442,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     {
                         try
                         {
+                            if (self_preview_content != null)
+                            {
+                                self_preview_content.setVisibility(View.INVISIBLE);
+                            }
                             cameraSurfacePreview.setVisibility(View.INVISIBLE);
                         }
                         catch (Exception e)

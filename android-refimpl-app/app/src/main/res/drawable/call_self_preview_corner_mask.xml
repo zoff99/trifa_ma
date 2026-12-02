@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design B call artwork. SPDX-License-Identifier: GPL-2.0-or-later
+     Opaque corner slivers (even-odd between the square box and the rounded
+     rect) drawn ABOVE the preview surface so the square video corners are
+     masked and the tile silhouette matches the rounded border. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="168dp" android:height="224dp"
+    android:viewportWidth="168" android:viewportHeight="224">
+    <path android:fillColor="#1B242B" android:fillType="evenOdd"
+        android:pathData="M0,0 h168 v224 h-168 z M20,0 h128 a20,20 0 0 1 20,20 v184 a20,20 0 0 1 -20,20 h-128 a20,20 0 0 1 -20,-20 v-184 a20,20 0 0 1 20,-20 z" />
+</vector>
