@@ -215,6 +215,24 @@ public class JavaFriendTester
         wait_(1);
         Espresso.closeSoftKeyboard();
 
+
+        long loops2 = 0;
+        final long max_loops2 = 120;
+        int count_fts = orma.selectFromFileDB().path_nameLike("mp3").count();
+        while (count_fts < 1)
+        {
+            wait_(2);
+            loops2++;
+            if (loops2 > max_loops2)
+            {
+                Log.i(TAG, "ERROR: waiting too long Filetransfers");
+                break;
+            }
+            count_fts = orma.selectFromFriendList().count();
+        }
+        Log.i(TAG, "FT(S) FOUND: num fts=" + count_fts);
+
+
         wait_(3);
         screenshot("005");
 
