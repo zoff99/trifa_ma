@@ -119,7 +119,7 @@ jobs:
           ndk: 21.0.6113669
           cmake: 3.10.2.4988404
           force-avd-creation: false
-          emulator-options: -no-snapshot-save -skin 1080x2220 -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front webcam0
+          emulator-options: -no-snapshot-save -skin 1080x2220 -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back virtualscene -camera-front webcam0
           disable-animations: true
           disable-spellchecker: true
           pre-emulator-launch-script: |
@@ -213,6 +213,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           artifacts: "promo_${{ matrix.api-level }}_02.png,promo_${{ matrix.api-level }}_03.png,promo_${{ matrix.api-level }}_101.png,promo_${{ matrix.api-level }}_102.png"
 
+
       - name: put datetime on screenshots
         run:  |
               cd /home/runner/work/trifa_ma/trifa_ma/
@@ -280,3 +281,4 @@ jobs:
           replacesArtifacts: true
           token: ${{ secrets.GITHUB_TOKEN }}
           artifacts: "screen_shot_android_${{ matrix.api-level }}_02.png,screen_shot_android_${{ matrix.api-level }}_03.png,screen_shot_android_${{ matrix.api-level }}_11.png"
+
