@@ -4896,8 +4896,11 @@ public class MainActivity extends AppCompatActivity
             rgbPixels = new int[logicalPixelCount];
         }
 
-        // Create Bitmap with LOGICAL dimensions for clean UI rendering
-        video_frame_image = Bitmap.createBitmap(frame_width_px1, frame_height_px1, Bitmap.Config.ARGB_8888);
+        // (4) Create the Bitmap as RGB_565 (2 bytes/pixel) instead of ARGB_8888
+        // (4 bytes/pixel). Incoming video is opaque, so the alpha channel is not
+        // needed; this halves the Bitmap memory and the per-frame draw/composite
+        // bandwidth. setPixels converts the ARGB ints from the converter to 565.
+        video_frame_image = Bitmap.createBitmap(frame_width_px1, frame_height_px1, Bitmap.Config.RGB_565);
 
         if (video_frame_image == null)
         {
