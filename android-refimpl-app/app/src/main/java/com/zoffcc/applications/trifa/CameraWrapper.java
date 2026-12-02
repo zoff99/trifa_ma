@@ -580,6 +580,18 @@ public class CameraWrapper
         }
     }
 
+    // A4: On the hardware H264 path the raw frame copy into video_buffer_2 is
+    // unused (that buffer is overwritten with the encoded H264 data before it is
+    // sent), so we skip the copy there. On the VP8 path the raw copy IS required
+    // because JNI reads video_buffer_2 directly. This mirrors the exact condition
+    // used by the send wrappers in HelperGeneric.
+    private static boolean is_h264_hw_encode_path()
+    {
+        return (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP)
+               && MainActivity.PREF__use_H264_hw_encoding
+               && (Callstate.video_out_codec == TRIFAGlobals.VIDEO_CODEC_H264);
+    }
+
     private void setupCallback(int bufferSize)
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "setupCallback:bufferSize=" + bufferSize + " CAMPREVIEW_NUM_BUFFERS=" + CAMPREVIEW_NUM_BUFFERS); }
@@ -680,8 +692,12 @@ public class CameraWrapper
                                                             camera_preview_size2.height, ys);
                                 }
 
-                                MainActivity.video_buffer_2.rewind();
-                                MainActivity.video_buffer_2.put(data_new);
+                                // A4: skip the raw copy on the H264 HW path (unused there).
+                                if (!is_h264_hw_encode_path())
+                                {
+                                    MainActivity.video_buffer_2.rewind();
+                                    MainActivity.video_buffer_2.put(data_new);
+                                }
 
                                 if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling toxav_video_send_frame_uv_reversed_wrapper w=" + camera_preview_size2.height + " h=" + camera_preview_size2.width); }
                                 if (PREF__UV_reversed)
@@ -744,8 +760,12 @@ public class CameraWrapper
                                                              camera_preview_size2.height, ys);
                                 }
 
-                                MainActivity.video_buffer_2.rewind();
-                                MainActivity.video_buffer_2.put(data_new);
+                                // A4: skip the raw copy on the H264 HW path (unused there).
+                                if (!is_h264_hw_encode_path())
+                                {
+                                    MainActivity.video_buffer_2.rewind();
+                                    MainActivity.video_buffer_2.put(data_new);
+                                }
 
                                 if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling toxav_video_send_frame_uv_reversed_wrapper w=" + camera_preview_size2.height + " h=" + camera_preview_size2.width); }
                                 if (PREF__UV_reversed)
@@ -807,8 +827,12 @@ public class CameraWrapper
                                 }
 
 
-                                MainActivity.video_buffer_2.rewind();
-                                MainActivity.video_buffer_2.put(data_new);
+                                // A4: skip the raw copy on the H264 HW path (unused there).
+                                if (!is_h264_hw_encode_path())
+                                {
+                                    MainActivity.video_buffer_2.rewind();
+                                    MainActivity.video_buffer_2.put(data_new);
+                                }
 
                                 // -------------------------------------------------
                                 // android has the order YVU (instead of YUV) !!
@@ -842,8 +866,12 @@ public class CameraWrapper
                             }
                             else
                             {
-                                MainActivity.video_buffer_2.rewind();
-                                MainActivity.video_buffer_2.put(data);
+                                // A4: skip the raw copy on the H264 HW path (unused there).
+                                if (!is_h264_hw_encode_path())
+                                {
+                                    MainActivity.video_buffer_2.rewind();
+                                    MainActivity.video_buffer_2.put(data);
+                                }
 
                                 // -------------------------------------------------
                                 // android has the order YVU (instead of YUV) !!
