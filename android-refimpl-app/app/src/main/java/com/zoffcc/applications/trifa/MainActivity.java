@@ -497,6 +497,7 @@ public class MainActivity extends AppCompatActivity
     // Incoming render path visibility: 0 unknown, 1 direct SurfaceView
     // RGB565, 2 Bitmap fallback. Used by logs and the call debug panel.
     static volatile int video_in_render_path = 0;
+    static volatile String video_in_render_reason = "";
     // (5) optional SurfaceView rendering of incoming video (default on, user can disable)
     static volatile android.view.Surface video_in_surface = null;
     static volatile boolean PREF__use_surface_incoming_video = true;
@@ -4800,24 +4801,29 @@ public class MainActivity extends AppCompatActivity
                     // image, no Bitmap.setPixels, no UI-thread bitmap upload.
                     // If anything is unavailable or fails, fall through to
                     // the Bitmap path below and make that visible in logs.
+                    String fallback_reason = "surface pref off";
                     if (PREF__use_surface_incoming_video && !PREF__X_zoom_incoming_video)
                     {
                         android.view.Surface surf = video_in_surface;
-                        if (surf != null)
+                        if (surf == null)
                         {
-                            boolean rendered = false;
+                            fallback_reason = "no surface";
+                        }
+                        else
+                        {
+                            int rc = 0;
                             try
                             {
-                                rendered = renderYUVtoSurface565_native(video_worker_buf, surf, w, h, ys, us, vs);
+                                rc = renderYUVtoSurface565_native(video_worker_buf, surf, w, h, ys, us, vs);
                             }
                             catch (Throwable t)
                             {
-                                rendered = false;
+                                rc = -100;
                             }
 
-                            if (rendered)
+                            if (rc == 1)
                             {
-                                set_video_in_render_path(1);
+                                set_video_in_render_path(1, "ok");
                                 final long frame_ts_surface = ts;
                                 if (main_handler_s != null)
                                 {
@@ -4832,10 +4838,16 @@ public class MainActivity extends AppCompatActivity
                                 }
                                 return;
                             }
+
+                            fallback_reason = "native rc=" + rc;
                         }
                     }
+                    else if (PREF__X_zoom_incoming_video)
+                    {
+                        fallback_reason = "zoom mode";
+                    }
 
-                    set_video_in_render_path(2);
+                    set_video_in_render_path(2, fallback_reason);
 
                     try
                     {
@@ -5045,15 +5057,16 @@ public class MainActivity extends AppCompatActivity
 
     static native void yv12ToNV12_native(byte[] input, byte[] output, int width, int height, int yStride, int uStride, int vStride, int outputPaddedWidth);
     static native void nv21ToNV12_native(byte[] input, byte[] output, int width, int height, int yStride, int outputPaddedWidth);
-    static native boolean renderYUVtoSurface565_native(byte[] yuvData, android.view.Surface surface, int width, int height, int yStride, int uStride, int vStride);
+    static native int renderYUVtoSurface565_native(byte[] yuvData, android.view.Surface surface, int width, int height, int yStride, int uStride, int vStride);
     static native void releaseYUVSurfaceCache_native();
 
-    static void set_video_in_render_path(int path)
+    static void set_video_in_render_path(int path, String reason)
     {
-        if (video_in_render_path != path)
+        if ((video_in_render_path != path) || (!reason.equals(video_in_render_reason)))
         {
             video_in_render_path = path;
-            Log.i(TAG, "incoming video render path=" + (path == 1 ? "surface565" : "bitmap"));
+            video_in_render_reason = reason;
+            Log.i(TAG, "incoming video render path=" + (path == 1 ? "surface565" : "bitmap") + " reason=" + reason);
         }
     }
 
@@ -5065,7 +5078,7 @@ public class MainActivity extends AppCompatActivity
         }
         if (video_in_render_path == 2)
         {
-            return "bitmap";
+            return "bitmap (" + video_in_render_reason + ")";
         }
         return "unknown";
     }

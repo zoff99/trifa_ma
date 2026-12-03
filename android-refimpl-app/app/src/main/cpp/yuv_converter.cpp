@@ -1400,19 +1400,30 @@ static void convertYUVtoRGB565_Scalar(const uint8_t *yuv, uint16_t *dst, int wid
     }
 }
 
-JNIEXPORT jboolean JNICALL
+// Return codes for the direct surface renderer. Java shows the code in
+// the debug panel when it falls back to the Bitmap path.
+#define SURFACE565_OK 1
+#define SURFACE565_ERR_ARGS -1
+#define SURFACE565_ERR_DIMS -2
+#define SURFACE565_ERR_YUV_SMALL -3
+#define SURFACE565_ERR_SURFACE -4
+#define SURFACE565_ERR_LOCK -5
+#define SURFACE565_ERR_BUFFER -6
+#define SURFACE565_ERR_CRITICAL -7
+
+JNIEXPORT jint JNICALL
 Java_com_zoffcc_applications_trifa_MainActivity_renderYUVtoSurface565_1native(
     JNIEnv *env, jobject thiz, jbyteArray yuvData, jobject surface,
     jint width, jint height, jint yStride, jint uStride, jint vStride) {
 
     if ((yuvData == nullptr) || (surface == nullptr)) {
-        return JNI_FALSE;
+        return SURFACE565_ERR_ARGS;
     }
     if ((width <= 0) || (height <= 0) || (width > MAX_WIDTH) || (height > MAX_HEIGHT)) {
-        return JNI_FALSE;
+        return SURFACE565_ERR_DIMS;
     }
     if ((yStride < width) || (uStride < (width + 1) / 2) || (vStride < (width + 1) / 2)) {
-        return JNI_FALSE;
+        return SURFACE565_ERR_DIMS;
     }
 
     int64_t ySize64 = (int64_t)yStride * (int64_t)height;
@@ -1420,11 +1431,11 @@ Java_com_zoffcc_applications_trifa_MainActivity_renderYUVtoSurface565_1native(
     int64_t vSize64 = (int64_t)vStride * (int64_t)((height + 1) / 2);
     int64_t totalYuv64 = ySize64 + uSize64 + vSize64;
     if (totalYuv64 > INT_MAX) {
-        return JNI_FALSE;
+        return SURFACE565_ERR_DIMS;
     }
     int totalYuvSize = (int)totalYuv64;
     if (env->GetArrayLength(yuvData) < (jsize)totalYuvSize) {
-        return JNI_FALSE;
+        return SURFACE565_ERR_YUV_SMALL;
     }
 
     pthread_mutex_lock(&g_surface_cache_mutex);
@@ -1432,11 +1443,11 @@ Java_com_zoffcc_applications_trifa_MainActivity_renderYUVtoSurface565_1native(
     ANativeWindow *win = acquire_surface_locked(env, surface, width, height);
     if (win == nullptr) {
         pthread_mutex_unlock(&g_surface_cache_mutex);
-        return JNI_FALSE;
+        return SURFACE565_ERR_SURFACE;
     }
 
     ANativeWindow_Buffer buf;
-    jboolean posted = JNI_FALSE;
+    jint result = SURFACE565_ERR_LOCK;
     if (ANativeWindow_lock(win, &buf, nullptr) == 0) {
         if ((buf.bits != nullptr) && (buf.width >= width) && (buf.height >= height) &&
             (buf.format == WINDOW_FORMAT_RGB_565)) {
@@ -1452,14 +1463,18 @@ Java_com_zoffcc_applications_trifa_MainActivity_renderYUVtoSurface565_1native(
                                           totalYuvSize);
 #endif
                 env->ReleasePrimitiveArrayCritical(yuvData, yuv, JNI_ABORT);
-                posted = JNI_TRUE;
+                result = SURFACE565_OK;
+            } else {
+                result = SURFACE565_ERR_CRITICAL;
             }
+        } else {
+            result = SURFACE565_ERR_BUFFER;
         }
         ANativeWindow_unlockAndPost(win);
     }
 
     pthread_mutex_unlock(&g_surface_cache_mutex);
-    return posted;
+    return result;
 }
 
 } // extern "C"
