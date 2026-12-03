@@ -6940,9 +6940,13 @@ public class MainActivity extends AppCompatActivity
                         // Log.i(TAG, "friend_connection_status:friend:" + friend_number + ":stop any calls");
                         toxav_call_control(friend_number, ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
 
-                        if (Callstate.get().friend_number == friend_number)
+                        // Only end the call of the friend who went offline.
+                        // A second call with somebody else keeps running.
+                        final Callstate offline_call = Callstate.get_by_friend_number(friend_number);
+
+                        if (offline_call != null)
                         {
-                            CallAudioService.stop_me(false);
+                            HelperCall.end_call_slot(offline_call.slot_index, false);
                         }
                     }
                     catch (Exception e2)
