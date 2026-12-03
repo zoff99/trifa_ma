@@ -136,6 +136,70 @@ public class HelperCall
     }
 
     /**
+     * Does ANY running call want our camera right now?
+     *
+     * The camera is shared, so the capture callback must not ask only
+     * slot 0. While the first call was still ringing (tox_call_state NONE)
+     * it blocked the camera for a second call that was already running,
+     * and after a promotion a stale slot 0 state could block it too.
+     */
+    static boolean outgoing_video_wanted()
+    {
+        try
+        {
+            for (int i = 0; i < Callstate.SLOT.length; i++)
+            {
+                final Callstate call = Callstate.SLOT[i];
+
+                if ((call.state != 0) && (call.friend_number >= 0) && (call.accepted_call == 1) &&
+                    (call.my_video_enabled == 1))
+                {
+                    return true;
+                }
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    /** Same, but the call must also be past the "not started yet" state. */
+    static boolean outgoing_video_active()
+    {
+        try
+        {
+            for (int i = 0; i < Callstate.SLOT.length; i++)
+            {
+                final Callstate call = Callstate.SLOT[i];
+
+                if ((call.state == 0) || (call.friend_number < 0) || (call.accepted_call != 1) ||
+                    (call.my_video_enabled != 1))
+                {
+                    continue;
+                }
+
+                if ((call.tox_call_state == ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value) ||
+                    (call.tox_call_state == ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_ERROR.value) ||
+                    (call.tox_call_state == ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_FINISHED.value))
+                {
+                    continue;
+                }
+
+                return true;
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    /**
      * Does the outgoing video of the running calls use H264?
      *
      * There is only ONE camera and ONE hardware encoder, shared by both

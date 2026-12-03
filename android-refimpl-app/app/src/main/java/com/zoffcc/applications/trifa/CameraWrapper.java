@@ -641,12 +641,13 @@ public class CameraWrapper
             try
             {
                 // Log.i(TAG, "Callstate.tox_call_state=" + Callstate.tox_call_state + " my_video_enabled=" + Callstate.my_video_enabled);
-                if (Callstate.get().my_video_enabled == 1)
+                // The camera is shared by both calls, so ask all slots and
+                // not only slot 0: a ringing or already ended call in slot 0
+                // must not stop the camera for a call that is running.
+                if (HelperCall.outgoing_video_wanted())
                 {
-                    // only send video frame if call has started
-                    if (!((Callstate.get().tox_call_state == TOXAV_FRIEND_CALL_STATE_NONE.value) ||
-                          (Callstate.get().tox_call_state == TOXAV_FRIEND_CALL_STATE_ERROR.value) ||
-                          (Callstate.get().tox_call_state == TOXAV_FRIEND_CALL_STATE_FINISHED.value)))
+                    // only send video frame if a call has started
+                    if (HelperCall.outgoing_video_active())
                     {
                         if ((PREF__fps_half) && (!use_frame))
                         {
