@@ -359,7 +359,13 @@ public class HelperCall
                     set_call_play_gain(Callstate.get(), Callstate.get().play_gain_percent);
                     CallingActivity.refresh_after_call_promotion();
                     CallingActivity.update_second_call_tile();
-                    Log.i(TAG, "end_call_slot:promoted friend " + remaining_friend + " to slot 0");
+                    Log.i(TAG, "end_call_slot:promoted friend " + remaining_friend + " to slot 0" +
+                          " accepted=" + Callstate.get().accepted_call +
+                          " my_video=" + Callstate.get().my_video_enabled +
+                          " out_codec=" + Callstate.get().video_out_codec +
+                          " tox_state=" + Callstate.get().tox_call_state +
+                          " h264=" + outgoing_uses_h264() +
+                          " cam=" + outgoing_video_active());
                 }
             }
         }
