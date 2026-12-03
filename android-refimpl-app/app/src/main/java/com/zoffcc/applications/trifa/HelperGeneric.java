@@ -5183,6 +5183,117 @@ public class HelperGeneric
         }
     }
 
+    // ---------------------------------------------------------------------
+    // Two simultaneous calls: the camera and the encoder stay single
+    // instances, the produced frame is simply sent to every active call.
+    // When no call is marked active we still send to the friend number we
+    // were given, which is exactly the old single call behavior.
+    // ---------------------------------------------------------------------
+
+    private static int send_video_h264_age_to_all_calls(long friendnum, int w, int h, int len, int age)
+    {
+        int res = 0;
+        boolean sent = false;
+
+        for (int i = 0; i < Callstate.SLOT.length; i++)
+        {
+            final Callstate call = Callstate.SLOT[i];
+
+            if ((call.state == 0) || (call.friend_number < 0))
+            {
+                continue;
+            }
+
+            res = MainActivity.toxav_video_send_frame_h264_age(call.friend_number, w, h, len, age);
+            sent = true;
+        }
+
+        if (!sent)
+        {
+            res = MainActivity.toxav_video_send_frame_h264_age(friendnum, w, h, len, age);
+        }
+
+        return res;
+    }
+
+    private static int send_video_h264_to_all_calls(long friendnum, int w, int h, int len)
+    {
+        int res = 0;
+        boolean sent = false;
+
+        for (int i = 0; i < Callstate.SLOT.length; i++)
+        {
+            final Callstate call = Callstate.SLOT[i];
+
+            if ((call.state == 0) || (call.friend_number < 0))
+            {
+                continue;
+            }
+
+            res = MainActivity.toxav_video_send_frame_h264(call.friend_number, w, h, len);
+            sent = true;
+        }
+
+        if (!sent)
+        {
+            res = MainActivity.toxav_video_send_frame_h264(friendnum, w, h, len);
+        }
+
+        return res;
+    }
+
+    private static int send_video_uv_reversed_to_all_calls(long friendnum, int w, int h)
+    {
+        int res = 0;
+        boolean sent = false;
+
+        for (int i = 0; i < Callstate.SLOT.length; i++)
+        {
+            final Callstate call = Callstate.SLOT[i];
+
+            if ((call.state == 0) || (call.friend_number < 0))
+            {
+                continue;
+            }
+
+            res = MainActivity.toxav_video_send_frame_uv_reversed(call.friend_number, w, h);
+            sent = true;
+        }
+
+        if (!sent)
+        {
+            res = MainActivity.toxav_video_send_frame_uv_reversed(friendnum, w, h);
+        }
+
+        return res;
+    }
+
+    private static int send_video_to_all_calls(long friendnum, int w, int h)
+    {
+        int res = 0;
+        boolean sent = false;
+
+        for (int i = 0; i < Callstate.SLOT.length; i++)
+        {
+            final Callstate call = Callstate.SLOT[i];
+
+            if ((call.state == 0) || (call.friend_number < 0))
+            {
+                continue;
+            }
+
+            res = MainActivity.toxav_video_send_frame(call.friend_number, w, h);
+            sent = true;
+        }
+
+        if (!sent)
+        {
+            res = MainActivity.toxav_video_send_frame(friendnum, w, h);
+        }
+
+        return res;
+    }
+
     static int toxav_video_send_frame_uv_reversed_wrapper(final byte[] buf2, final long friendnum, final int frame_width_px, final int frame_height_px, long capture_ts)
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:buf2.length=" + (buf2 != null ? buf2.length : 0) + " frame_width_px=" + frame_width_px + " frame_height_px=" + frame_height_px + " capture_ts=" + capture_ts); }
@@ -5410,11 +5521,10 @@ public class HelperGeneric
                                     if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread2:calling toxav_video_send_frame_h264_age w=" + frame_width_px + " h=" + frame_height_px + " data_length=" + data_length + " age=" + ((int) (System.currentTimeMillis() - video_frame_age) + Callstate.get().delay_add)); }
                                     // Log.i(TAG, "toxav_video_send_frame_h264_age:--START--");
                                     // long s_time_send = System.currentTimeMillis();
-                                    MainActivity.toxav_video_send_frame_h264_age(friendnum, frame_width_px,
-                                                                                 frame_height_px, data_length,
-                                                                                 (int) (System.currentTimeMillis() -
-                                                                                        video_frame_age) +
-                                                                                 Callstate.get().delay_add);
+                                    send_video_h264_age_to_all_calls(friendnum, frame_width_px,
+                                            frame_height_px, data_length,
+                                            (int) (System.currentTimeMillis() - video_frame_age) +
+                                            Callstate.get().delay_add);
 
                                     // Log.i(TAG, "toxav_video_send_frame_h264_age:--END--:" + (System.currentTimeMillis() - s_time_send) + "ms");
                                 }
@@ -5463,7 +5573,7 @@ public class HelperGeneric
         }
         else
         {
-            return MainActivity.toxav_video_send_frame_uv_reversed(friendnum, frame_width_px, frame_height_px);
+            return send_video_uv_reversed_to_all_calls(friendnum, frame_width_px, frame_height_px);
         }
     }
 
@@ -5620,8 +5730,8 @@ public class HelperGeneric
                             // Log.i(TAG, "video_send_frame_uv_reversed_wrapper:send_sps_pps:2");
                             MainActivity.video_buffer_2.rewind();
                             MainActivity.video_buffer_2.put(global_sps_pps_nal_unit_bytes);
-                            MainActivity.toxav_video_send_frame_h264(friendnum, frame_width_px, frame_height_px,
-                                                                     global_sps_pps_nal_unit_bytes.length);
+                            send_video_h264_to_all_calls(friendnum, frame_width_px, frame_height_px,
+                                                         global_sps_pps_nal_unit_bytes.length);
                             send_sps_pps_every_x_frames_current = 0;
                         }
 
@@ -5630,8 +5740,8 @@ public class HelperGeneric
 
                     MainActivity.video_buffer_2.rewind();
                     MainActivity.video_buffer_2.put(buf_out, 0, h264_out_data.data_len);
-                    MainActivity.toxav_video_send_frame_h264(friendnum, frame_width_px, frame_height_px,
-                                                             h264_out_data.data_len);
+                    send_video_h264_to_all_calls(friendnum, frame_width_px, frame_height_px,
+                                                 h264_out_data.data_len);
                 }
                 else
                 {
@@ -5643,7 +5753,7 @@ public class HelperGeneric
         }
         else
         {
-            return MainActivity.toxav_video_send_frame(friendnum, frame_width_px, frame_height_px);
+            return send_video_to_all_calls(friendnum, frame_width_px, frame_height_px);
         }
     }
     // VIDEO SENDING - ENCODING -------------------------------------------------------
