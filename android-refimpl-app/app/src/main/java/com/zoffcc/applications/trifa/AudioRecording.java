@@ -395,9 +395,22 @@ public class AudioRecording extends Thread
                         // Log.i(TAG,
                         //       "toxav_audio_send_frame:002:native:Callstate.friend_pubkey=" + Callstate.friend_pubkey +
                         //       " fnum=" + tox_friend_by_public_key__wrapper(Callstate.friend_pubkey));
-                        audio_send_res = toxav_audio_send_frame(
-                                tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
-                                ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);
+                        // One microphone, but every active call gets the same
+                        // PCM frame. With a single call this is exactly the
+                        // one send that was here before.
+                        for (int call_slot = 0; call_slot < Callstate.SLOT.length; call_slot++)
+                        {
+                            final Callstate audio_call = Callstate.SLOT[call_slot];
+
+                            if ((audio_call.state == 0) || (audio_call.friend_number < 0))
+                            {
+                                continue;
+                            }
+
+                            audio_send_res = toxav_audio_send_frame(
+                                    audio_call.friend_number,
+                                    ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);
+                        }
 
                         // if (audio_send_res != 0)
                         // {
