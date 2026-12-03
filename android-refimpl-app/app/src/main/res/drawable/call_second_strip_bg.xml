@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slim gradient strip behind the second-call controls. It fades from
+     transparent at the top to a dark translucent base at the bottom so
+     the buttons stay readable without hiding much of the video. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#000A0E12"
+        android:endColor="#D20A0E12" />
+</shape>

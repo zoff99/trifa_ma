@@ -688,6 +688,7 @@
     <string name="call_second_muted">muted</string>
     <string name="call_swap_calls">Swap the two calls</string>
     <string name="call_swap_calls_short">Swap</string>
+    <string name="call_second_controls_label">Second call controls</string>
     <string name="call_accept">Accept call</string>
     <string name="call_audio">Audio call</string>
     <string name="call_video">Video call</string>

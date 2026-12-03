@@ -161,7 +161,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static TextView second_call_banner_name = null;
     static View call_split_swap_button = null;
     static View call_split_divider = null;
+    static View call_contact_pill = null;
     // True while the accepted second call makes the screen a 50/50 split.
+    // Main-bottom variant: slot 0 (main) owns the BOTTOM half, slot 1 owns
+    // the TOP half. The normal bottom buttons belong to the bottom call.
     static boolean two_call_split_active = false;
     static boolean incoming_surface_active = false;
     // (6) opt-in correct-aspect layout. Default "current" mode must not
@@ -450,6 +453,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         caller_avatar_view = (ImageView) findViewById(R.id.caller_avatar_view);
         call_contact_avatar = (ImageView) findViewById(R.id.call_contact_avatar);
+        call_contact_pill = findViewById(R.id.call_contact_pill);
 
         video_box_self_preview_01 = findViewById(R.id.video_box_self_preview_01);
         self_preview_content = findViewById(R.id.call_self_preview_content);
@@ -2169,10 +2173,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     }
 
     /**
-     * Two-call Design C: vertical 50/50 split. The main video becomes the
-     * top half, the second call tile becomes the bottom half, and a small
-     * swap pill sits on the divider. With one call everything is restored
-     * to the old full-screen layout.
+     * Two-call Design C (main-bottom variant): vertical 50/50 split. The
+     * main video becomes the BOTTOM half so the normal bottom buttons sit
+     * with the call they control. The second call tile becomes the TOP
+     * half and carries its own slim control strip just above the divider.
+     * A small swap pill sits on the divider. With one call everything is
+     * restored to the old full-screen layout.
      */
     static void apply_two_call_split_layout(final boolean enable)
     {
@@ -2202,12 +2208,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
             if (enable)
             {
-                set_main_video_bounds(half_h, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+                set_main_video_bounds(half_h, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
 
                 if (second_call_tile != null)
                 {
                     final FrameLayout.LayoutParams lp =
-                            new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, half_h, Gravity.BOTTOM);
+                            new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, half_h, Gravity.TOP);
                     second_call_tile.setLayoutParams(lp);
                 }
 
@@ -2222,6 +2228,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 }
 
                 set_self_preview_split(true);
+                set_main_contact_pill_split(true, half_h);
+                set_volume_handle_split(true, half_h);
+                set_volume_rail_split(true, half_h);
             }
             else
             {
@@ -2238,6 +2247,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 }
 
                 set_self_preview_split(false);
+                set_main_contact_pill_split(false, half_h);
+                set_volume_handle_split(false, half_h);
+                set_volume_rail_split(false, half_h);
             }
 
             update_incoming_video_aspect_layout();
@@ -2284,10 +2296,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             final FrameLayout.LayoutParams lp;
             if (split)
             {
-                lp = new FrameLayout.LayoutParams(dp(64), dp(90), Gravity.TOP | Gravity.END);
-                lp.topMargin = dp(84);
+                // Main-bottom split: the self preview belongs to the bottom
+                // (main) half, just above the normal bottom buttons.
+                lp = new FrameLayout.LayoutParams(dp(64), dp(90), Gravity.BOTTOM | Gravity.END);
+                lp.topMargin = 0;
                 lp.rightMargin = dp(12);
-                lp.bottomMargin = 0;
+                lp.bottomMargin = dp(104);
             }
             else
             {
@@ -2298,6 +2312,100 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
 
             video_box_self_preview_01.setLayoutParams(lp);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * In the main-bottom split the main contact pill moves from the top of
+     * the screen to the top-left of the bottom (main) half, so each name
+     * pill sits inside its own video box.
+     */
+    private static void set_main_contact_pill_split(boolean split, int half_h)
+    {
+        try
+        {
+            if (call_contact_pill == null)
+            {
+                return;
+            }
+
+            final FrameLayout.LayoutParams lp =
+                    new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
+                                                 FrameLayout.LayoutParams.WRAP_CONTENT,
+                                                 Gravity.TOP | Gravity.START);
+            lp.leftMargin = dp(16);
+            lp.topMargin = split ? (half_h + dp(10)) : dp(44);
+            call_contact_pill.setLayoutParams(lp);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * The volume edge handle belongs to the main (bottom) call in split
+     * mode, so it moves into the bottom half instead of staying near the
+     * top of the screen where the second call now lives.
+     */
+    private static void set_volume_handle_split(boolean split, int half_h)
+    {
+        try
+        {
+            if (call_volume_handle == null)
+            {
+                return;
+            }
+
+            final ViewGroup.LayoutParams vlp = call_volume_handle.getLayoutParams();
+            if (vlp instanceof ViewGroup.MarginLayoutParams)
+            {
+                final ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) vlp;
+                lp.topMargin = split ? (half_h + dp(70)) : dp(180);
+                call_volume_handle.setLayoutParams(lp);
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * The opened volume rail also belongs to the main (bottom) call in
+     * split mode. Keep it inside the bottom half and shrink it if that
+     * half is shorter than the normal rail.
+     */
+    private static void set_volume_rail_split(boolean split, int half_h)
+    {
+        try
+        {
+            if (box_right_volumeslider_01 == null)
+            {
+                return;
+            }
+
+            final ViewGroup.LayoutParams vlp = box_right_volumeslider_01.getLayoutParams();
+            if (vlp instanceof ViewGroup.MarginLayoutParams)
+            {
+                final ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) vlp;
+                if (split)
+                {
+                    int rail_h = Math.min(dp(300), Math.max(dp(180), half_h - dp(40)));
+                    lp.height = rail_h;
+                    lp.topMargin = half_h + Math.max(dp(12), (half_h - rail_h) / 2);
+                }
+                else
+                {
+                    lp.height = dp(300);
+                    lp.topMargin = dp(120);
+                }
+                box_right_volumeslider_01.setLayoutParams(lp);
+            }
         }
         catch (Throwable e)
         {
@@ -2718,7 +2826,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     if ((two_call_split_active) && (calling_activity_top_viewgroup_vg.getHeight() > 0))
                     {
                         restore_h = calling_activity_top_viewgroup_vg.getHeight() / 2;
-                        restore_gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+                        restore_gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
                     }
                     FrameLayout.LayoutParams full =
                             new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
@@ -2755,9 +2863,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 return;
             }
 
-            // In split mode the main video only owns the top half.
+            // In split mode the main video only owns the bottom half.
             final int box_h = two_call_split_active ? (screen_h / 2) : screen_h;
-            final int box_gravity = two_call_split_active ? (Gravity.TOP | Gravity.CENTER_HORIZONTAL) : Gravity.CENTER;
+            final int box_gravity = two_call_split_active ? (Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL) : Gravity.CENTER;
 
             int video_w = MainActivity.current_logical_width;
             int video_h = MainActivity.current_logical_height;

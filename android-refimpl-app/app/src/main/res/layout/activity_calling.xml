@@ -27,15 +27,18 @@
     <!-- ===== second call (slot 1) =====
          Both views are gone until a second call exists, so a single call
          looks exactly like before. -->
-    <!-- Two-call Design C: when the second call is accepted, this becomes
-         the bottom half of a vertical 50/50 split. The name pill sits at
-         the top-left of the box, the per-call controls at the top-right.
-         It is gone for a single call, so the old screen is unchanged. -->
+    <!-- Two-call Design C (main-bottom variant): when the second call is
+         accepted, this becomes the TOP half of a vertical 50/50 split.
+         The main call owns the bottom half together with the normal bottom
+         buttons. The second-call name pill sits at the top-left of this
+         box, and its mute/end controls sit in a slim strip at the bottom
+         of this box, just above the divider. It is gone for a single call,
+         so the old screen is unchanged. -->
     <FrameLayout
         android:id="@+id/second_call_tile"
         android:layout_width="match_parent"
         android:layout_height="240dp"
-        android:layout_gravity="bottom"
+        android:layout_gravity="top"
         android:background="#FF000000"
         android:visibility="gone">
 
@@ -51,8 +54,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|start"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="44dp"
             android:alpha="0.92"
             android:background="@drawable/call_contact_pill_bg"
             android:elevation="6dp"
@@ -77,15 +80,30 @@
                 tools:text="Friend name" />
         </LinearLayout>
 
+        <!-- Slim control strip at the bottom of the second-call pane.
+             It stays inside the top half so the screen-bottom buttons are
+             never mistaken for the second call's controls. -->
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top|end"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/call_second_strip_bg"
             android:elevation="6dp"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="@string/call_second_controls_label"
+                android:textColor="@color/call_text_meta"
+                android:textSize="11sp" />
 
             <ImageButton
                 android:id="@+id/second_call_mute_button"
