@@ -27,69 +27,131 @@
     <!-- ===== second call (slot 1) =====
          Both views are gone until a second call exists, so a single call
          looks exactly like before. -->
-    <LinearLayout
+    <!-- Two-call Design C: when the second call is accepted, this becomes
+         the bottom half of a vertical 50/50 split. The name pill sits at
+         the top-left of the box, the per-call controls at the top-right.
+         It is gone for a single call, so the old screen is unchanged. -->
+    <FrameLayout
         android:id="@+id/second_call_tile"
-        android:layout_width="168dp"
+        android:layout_width="match_parent"
         android:layout_height="240dp"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="104dp"
-        android:layout_marginEnd="10dp"
-        android:background="@drawable/call_second_tile_bg"
-        android:orientation="vertical"
-        android:padding="4dp"
+        android:layout_gravity="bottom"
+        android:background="#FF000000"
         android:visibility="gone">
 
         <ImageView
             android:id="@+id/second_call_video_view"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="match_parent"
             android:background="#FF000000"
             android:contentDescription="@string/call_second_title"
             android:scaleType="fitCenter" />
 
-        <TextView
-            android:id="@+id/second_call_name"
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:paddingLeft="4dp"
-            android:paddingTop="4dp"
-            android:paddingRight="4dp"
-            android:textColor="#FFFFFFFF"
-            android:textSize="13sp"
-            tools:text="Friend name" />
+            android:layout_gravity="top|start"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:alpha="0.92"
+            android:background="@drawable/call_contact_pill_bg"
+            android:elevation="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="7dp">
+
+            <TextView
+                android:id="@+id/second_call_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:maxWidth="180dp"
+                android:textColor="@color/call_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="Friend name" />
+        </LinearLayout>
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:paddingTop="4dp"
-            android:paddingBottom="2dp">
+            android:layout_gravity="top|end"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:elevation="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <ImageButton
                 android:id="@+id/second_call_mute_button"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:layout_marginEnd="14dp"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
                 android:background="@drawable/call_btn_neutral"
                 android:contentDescription="@string/call_second_mute"
-                android:padding="9dp"
+                android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/call_ic_speaker" />
 
             <ImageButton
                 android:id="@+id/second_call_end_button"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="8dp"
                 android:background="@drawable/call_btn_end"
                 android:contentDescription="@string/call_second_end"
-                android:padding="9dp"
+                android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/call_ic_end" />
         </LinearLayout>
+    </FrameLayout>
+
+    <!-- Thin divider between the two halves. Only visible in split mode. -->
+    <View
+        android:id="@+id/call_split_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="center"
+        android:background="#22FFFFFF"
+        android:elevation="19dp"
+        android:visibility="gone" />
+
+    <!-- Small, translucent swap pill on the divider. Less intrusive than
+         a full-width button, but still easy to tap. -->
+    <LinearLayout
+        android:id="@+id/call_split_swap_button"
+        android:layout_width="wrap_content"
+        android:layout_height="28dp"
+        android:layout_gravity="center"
+        android:background="@drawable/call_split_swap_bg"
+        android:clickable="true"
+        android:contentDescription="@string/call_swap_calls"
+        android:elevation="20dp"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingEnd="12dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:contentDescription="@null"
+            android:src="@drawable/call_ic_swap" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/call_swap_calls_short"
+            android:textColor="#DCEBFF"
+            android:textSize="11sp" />
     </LinearLayout>
 
     <!-- Design C: the second call is ringing. Sits below the contact pill

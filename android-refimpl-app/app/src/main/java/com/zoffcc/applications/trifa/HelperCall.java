@@ -521,6 +521,74 @@ public class HelperCall
         }
     }
 
+    /**
+     * Swap the two running calls: the bottom call becomes the top/main
+     * call (slot 0), the old top call becomes the bottom call (slot 1).
+     * This reuses the promotion idea, but no call is ended and the shared
+     * camera/encoder is not restarted.
+     */
+    static void swap_call_slots()
+    {
+        try
+        {
+            if (Callstate.count_active() < 2)
+            {
+                return;
+            }
+
+            final Callstate top = Callstate.get_slot(0);
+            final Callstate bottom = Callstate.get_slot(1);
+
+            if ((top == null) || (bottom == null) || (top.state == 0) || (bottom.state == 0))
+            {
+                return;
+            }
+
+            if ((top.accepted_call != 1) || (bottom.accepted_call != 1))
+            {
+                return;
+            }
+
+            final long top_friend = top.friend_number;
+            final long bottom_friend = bottom.friend_number;
+            final int top_gain = top.play_gain_percent;
+            final int bottom_gain = bottom.play_gain_percent;
+
+            // The tile renderer is about to show a different call.
+            SecondCallVideo.release();
+
+            Callstate.promote_to_primary(1);
+            native_set_call_slot(bottom_friend, 0);
+            native_set_call_slot(top_friend, 1);
+
+            // Playback gain is per native slot, so re-apply it after the
+            // swap or the two calls would inherit each other's volume.
+            set_call_play_gain(Callstate.get_slot(0), bottom_gain);
+            set_call_play_gain(Callstate.get_slot(1), top_gain);
+
+            // The main video pipeline still holds the old top call's
+            // buffer/resolution. Forget it so the next frame of the new
+            // top call allocates cleanly.
+            final Callstate new_top = Callstate.get();
+            new_top.call_first_video_frame_received = -1;
+            new_top.frame_width_px = -1;
+            new_top.frame_height_px = -1;
+            new_top.ystride = -1;
+            new_top.ustride = -1;
+            new_top.vstride = -1;
+
+            CallAudioService.update_call_names();
+            CallingActivity.refresh_after_call_promotion();
+            CallingActivity.update_second_call_tile();
+
+            Log.i(TAG, "swap_call_slots:top friend=" + bottom_friend + " bottom friend=" + top_friend);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** Decline the ringing second call, the first call is not affected. */
     static void decline_second_call(int slot)
     {

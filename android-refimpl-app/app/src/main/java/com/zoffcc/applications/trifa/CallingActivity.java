@@ -159,6 +159,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static View second_call_banner = null;
     static TextView second_call_banner_text = null;
     static TextView second_call_banner_name = null;
+    static View call_split_swap_button = null;
+    static View call_split_divider = null;
+    // True while the accepted second call makes the screen a 50/50 split.
+    static boolean two_call_split_active = false;
     static boolean incoming_surface_active = false;
     // (6) opt-in correct-aspect layout. Default "current" mode must not
     // change the existing full-screen rendering path at all.
@@ -2127,12 +2131,14 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                         second_call_tile.setVisibility(View.GONE);
                         SecondCallVideo.set_render_visible(false);
                         SecondCallVideo.set_target_view(null);
+                        apply_two_call_split_layout(false);
                         return;
                     }
 
                     second_call_tile.setVisibility(View.VISIBLE);
                     SecondCallVideo.set_target_view(second_call_video_view);
                     SecondCallVideo.set_render_visible(true);
+                    apply_two_call_split_layout(true);
 
                     if (second_call_name != null)
                     {
@@ -2160,6 +2166,143 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 }
             }
         });
+    }
+
+    /**
+     * Two-call Design C: vertical 50/50 split. The main video becomes the
+     * top half, the second call tile becomes the bottom half, and a small
+     * swap pill sits on the divider. With one call everything is restored
+     * to the old full-screen layout.
+     */
+    static void apply_two_call_split_layout(final boolean enable)
+    {
+        try
+        {
+            if (calling_activity_top_viewgroup_vg == null)
+            {
+                return;
+            }
+
+            final int root_h = calling_activity_top_viewgroup_vg.getHeight();
+            if (root_h <= 0)
+            {
+                calling_activity_top_viewgroup_vg.post(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        apply_two_call_split_layout(enable);
+                    }
+                });
+                return;
+            }
+
+            two_call_split_active = enable;
+            final int half_h = root_h / 2;
+
+            if (enable)
+            {
+                set_main_video_bounds(half_h, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+
+                if (second_call_tile != null)
+                {
+                    final FrameLayout.LayoutParams lp =
+                            new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, half_h, Gravity.BOTTOM);
+                    second_call_tile.setLayoutParams(lp);
+                }
+
+                if (call_split_divider != null)
+                {
+                    call_split_divider.setVisibility(View.VISIBLE);
+                }
+
+                if (call_split_swap_button != null)
+                {
+                    call_split_swap_button.setVisibility(View.VISIBLE);
+                }
+
+                set_self_preview_split(true);
+            }
+            else
+            {
+                set_main_video_bounds(FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER);
+
+                if (call_split_divider != null)
+                {
+                    call_split_divider.setVisibility(View.GONE);
+                }
+
+                if (call_split_swap_button != null)
+                {
+                    call_split_swap_button.setVisibility(View.GONE);
+                }
+
+                set_self_preview_split(false);
+            }
+
+            update_incoming_video_aspect_layout();
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    private static void set_main_video_bounds(int height, int gravity)
+    {
+        try
+        {
+            if (mContentView != null)
+            {
+                final FrameLayout.LayoutParams lp =
+                        new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, height, gravity);
+                mContentView.setLayoutParams(lp);
+            }
+
+            if (incoming_video_surface_view != null)
+            {
+                final FrameLayout.LayoutParams lp =
+                        new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, height, gravity);
+                incoming_video_surface_view.setLayoutParams(lp);
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    private static void set_self_preview_split(boolean split)
+    {
+        try
+        {
+            if (video_box_self_preview_01 == null)
+            {
+                return;
+            }
+
+            final FrameLayout.LayoutParams lp;
+            if (split)
+            {
+                lp = new FrameLayout.LayoutParams(dp(64), dp(90), Gravity.TOP | Gravity.END);
+                lp.topMargin = dp(84);
+                lp.rightMargin = dp(12);
+                lp.bottomMargin = 0;
+            }
+            else
+            {
+                lp = new FrameLayout.LayoutParams(dp(168), dp(224), Gravity.BOTTOM | Gravity.END);
+                lp.topMargin = 0;
+                lp.rightMargin = dp(16);
+                lp.bottomMargin = dp(150);
+            }
+
+            video_box_self_preview_01.setLayoutParams(lp);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -2230,6 +2373,21 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             second_call_banner = findViewById(R.id.second_call_banner);
             second_call_banner_text = (TextView) findViewById(R.id.second_call_banner_text);
             second_call_banner_name = (TextView) findViewById(R.id.second_call_banner_name);
+            call_split_swap_button = findViewById(R.id.call_split_swap_button);
+            call_split_divider = findViewById(R.id.call_split_divider);
+
+            if (call_split_swap_button != null)
+            {
+                call_split_swap_button.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        HelperCall.swap_call_slots();
+                        update_second_call_tile();
+                    }
+                });
+            }
 
             if (second_call_end_button != null)
             {
@@ -2555,9 +2713,16 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 if (incoming_aspect_layout_applied)
                 {
+                    int restore_h = FrameLayout.LayoutParams.MATCH_PARENT;
+                    int restore_gravity = Gravity.CENTER;
+                    if ((two_call_split_active) && (calling_activity_top_viewgroup_vg.getHeight() > 0))
+                    {
+                        restore_h = calling_activity_top_viewgroup_vg.getHeight() / 2;
+                        restore_gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+                    }
                     FrameLayout.LayoutParams full =
                             new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
-                                                         FrameLayout.LayoutParams.MATCH_PARENT);
+                                                         restore_h, restore_gravity);
                     mContentView.setLayoutParams(full);
                     if (incoming_video_surface_view != null)
                     {
@@ -2590,6 +2755,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 return;
             }
 
+            // In split mode the main video only owns the top half.
+            final int box_h = two_call_split_active ? (screen_h / 2) : screen_h;
+            final int box_gravity = two_call_split_active ? (Gravity.TOP | Gravity.CENTER_HORIZONTAL) : Gravity.CENTER;
+
             int video_w = MainActivity.current_logical_width;
             int video_h = MainActivity.current_logical_height;
             if ((video_w <= 0) || (video_h <= 0))
@@ -2613,8 +2782,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
 
             boolean rotated_90_or_270 = (rot_needed == 90) || (rot_needed == 270);
-            float avail_w = rotated_90_or_270 ? screen_h : screen_w;
-            float avail_h = rotated_90_or_270 ? screen_w : screen_h;
+            float avail_w = rotated_90_or_270 ? box_h : screen_w;
+            float avail_h = rotated_90_or_270 ? screen_w : box_h;
             float video_aspect = (float) video_w / (float) video_h;
 
             int fit_w;
@@ -2645,7 +2814,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
 
             FrameLayout.LayoutParams image_fit =
-                    new FrameLayout.LayoutParams(fit_w, fit_h, Gravity.CENTER);
+                    new FrameLayout.LayoutParams(fit_w, fit_h, box_gravity);
             mContentView.setLayoutParams(image_fit);
             mContentView.setScaleType(ImageView.ScaleType.FIT_CENTER);
             mContentView.setScaleX(1.0f);
@@ -2655,7 +2824,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             if (incoming_video_surface_view != null)
             {
                 FrameLayout.LayoutParams surface_fit =
-                        new FrameLayout.LayoutParams(fit_w, fit_h, Gravity.CENTER);
+                        new FrameLayout.LayoutParams(fit_w, fit_h, box_gravity);
                 incoming_video_surface_view.setLayoutParams(surface_fit);
                 incoming_video_surface_view.setRotation(rot_needed);
             }
