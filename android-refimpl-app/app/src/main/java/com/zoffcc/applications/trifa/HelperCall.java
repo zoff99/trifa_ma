@@ -136,6 +136,40 @@ public class HelperCall
     }
 
     /**
+     * Does the outgoing video of the running calls use H264?
+     *
+     * There is only ONE camera and ONE hardware encoder, shared by both
+     * calls, so "which format do we feed the encoder with?" is a property
+     * of the encoder and not of a single call. Asking only slot 0 broke
+     * whenever slot 0 had not received its ENCODER_IN_USE message yet, or
+     * right after a promotion: the encoder stopped being fed and the
+     * remaining call sent no video.
+     *
+     * If any running call reports H264 we use the H264 path.
+     */
+    static boolean outgoing_uses_h264()
+    {
+        try
+        {
+            for (int i = 0; i < Callstate.SLOT.length; i++)
+            {
+                final Callstate call = Callstate.SLOT[i];
+
+                if ((call.state != 0) && (call.video_out_codec == TRIFAGlobals.VIDEO_CODEC_H264))
+                {
+                    return true;
+                }
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    /**
      * Names of all running calls for the ongoing call notification,
      * for example "Anna" or "Anna + Ben".
      */

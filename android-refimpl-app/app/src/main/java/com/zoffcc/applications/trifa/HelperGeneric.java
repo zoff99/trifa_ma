@@ -5314,7 +5314,7 @@ public class HelperGeneric
 */
 
         if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) && (MainActivity.PREF__use_H264_hw_encoding) &&
-            (Callstate.get().video_out_codec == VIDEO_CODEC_H264))
+            HelperCall.outgoing_uses_h264())
         {
             final long video_frame_age = capture_ts;
 
@@ -5706,7 +5706,7 @@ public class HelperGeneric
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_wrapper:buf.length=" + (buf != null ? buf.length : 0) + " frame_width_px=" + frame_width_px + " frame_height_px=" + frame_height_px + " capture_ts=" + capture_ts); }
         if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) && (MainActivity.PREF__use_H264_hw_encoding) &&
-            (Callstate.get().video_out_codec == VIDEO_CODEC_H264))
+            HelperCall.outgoing_uses_h264())
         {
             feed_h264_encoder(buf, frame_width_px, frame_height_px, capture_ts);
 

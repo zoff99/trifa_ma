@@ -589,7 +589,7 @@ public class CameraWrapper
     {
         return (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP)
                && MainActivity.PREF__use_H264_hw_encoding
-               && (Callstate.get().video_out_codec == TRIFAGlobals.VIDEO_CODEC_H264);
+               && HelperCall.outgoing_uses_h264();
     }
 
     private void setupCallback(int bufferSize)
