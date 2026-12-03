@@ -242,6 +242,19 @@ public class HelperCall
                     SecondCallVideo.release();
                     Callstate.promote_to_primary(1);
                     native_set_call_slot(remaining_friend, 0);
+
+                    // The main video pipeline still holds the buffer and
+                    // the resolution of the call that just ended. Forget
+                    // them, so the next frame of the promoted call goes
+                    // through allocate_video_buffer_1() again. Without
+                    // this the main view kept the old buffer and stayed
+                    // black (or showed a wrongly sized frame).
+                    Callstate.get().call_first_video_frame_received = -1;
+                    Callstate.get().frame_width_px = -1;
+                    Callstate.get().frame_height_px = -1;
+                    Callstate.get().ystride = -1;
+                    Callstate.get().ustride = -1;
+                    Callstate.get().vstride = -1;
                     set_call_play_gain(Callstate.get(), Callstate.get().play_gain_percent);
                     CallingActivity.refresh_after_call_promotion();
                     CallingActivity.update_second_call_tile();
