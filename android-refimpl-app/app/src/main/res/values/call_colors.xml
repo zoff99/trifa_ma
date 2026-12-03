@@ -40,4 +40,9 @@
     <color name="call_contact_avatar_bg">#168574</color>
     <color name="call_volume_handle_bg">#E60F1418</color>
     <color name="call_volume_handle_icon">#C7D2DA</color>
+    <!-- AEC / NS rail toggles: green dot = on, gray dot = off -->
+    <color name="call_audio_on_bg">#1F2FBF71</color>
+    <color name="call_audio_on_border">#732FBF71</color>
+    <color name="call_audio_dot_on">#2FBF71</color>
+    <color name="call_audio_dot_off">#6B7780</color>
 </resources>

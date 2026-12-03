@@ -461,17 +461,128 @@
         android:tint="@color/call_volume_handle_icon"
         android:visibility="gone" />
 
-    <FrameLayout
+    <!-- Design C volume rail plus the AEC/NS toggles (approved Design A1:
+         both circles stacked to the LEFT of the rail, AEC above NS).
+         The outer row is the show/hide and animation target, so the toggles
+         always move with the rail and one bounds check covers them. -->
+    <LinearLayout
         android:id="@+id/video_box_right_volumeslider_01"
-        android:layout_width="64dp"
+        android:layout_width="wrap_content"
         android:layout_height="300dp"
         android:layout_gravity="end|top"
         android:layout_marginTop="120dp"
         android:layout_marginEnd="12dp"
-        android:background="@drawable/call_volume_rail_bg"
         android:clipChildren="false"
         android:elevation="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/call_audio_toggle_column"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/call_toggle_aec"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:id="@+id/call_toggle_aec_button"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/call_audio_toggle_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/call_aec_toggle"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/call_toggle_aec_icon"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/call_ic_aec" />
+
+                    <View
+                        android:id="@+id/call_toggle_aec_dot"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="@drawable/call_audio_dot_off" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/call_toggle_aec_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="@string/call_aec_label"
+                    android:textColor="@color/call_text_meta"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/call_toggle_ns"
+                android:layout_marginTop="12dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:id="@+id/call_toggle_ns_button"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/call_audio_toggle_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/call_ns_toggle"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/call_toggle_ns_icon"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/call_ic_ns" />
+
+                    <View
+                        android:id="@+id/call_toggle_ns_dot"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="@drawable/call_audio_dot_off" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/call_toggle_ns_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="@string/call_ns_label"
+                    android:textColor="@color/call_text_meta"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/call_volume_rail"
+            android:layout_width="64dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/call_volume_rail_bg"
+            android:clipChildren="false">
 
         <ImageView
             android:layout_width="18dp"
@@ -515,7 +626,8 @@
             android:textSize="12sp"
             android:textStyle="bold"
             tools:text="100%" />
-    </FrameLayout>
+        </FrameLayout>
+    </LinearLayout>
 
     <!-- Design B: bottom gradient so labeled glass controls stay readable. -->
     <View

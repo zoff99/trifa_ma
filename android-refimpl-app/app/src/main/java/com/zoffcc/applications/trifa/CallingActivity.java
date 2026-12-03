@@ -80,12 +80,14 @@ import java.util.Locale;
 
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import static android.media.MediaCodec.BUFFER_FLAG_END_OF_STREAM;
 import static com.zoffcc.applications.nativeaudio.NativeAudio.get_aec_active;
 import static com.zoffcc.applications.nativeaudio.NativeAudio.get_vu_in;
 import static com.zoffcc.applications.nativeaudio.NativeAudio.get_vu_out;
 import static com.zoffcc.applications.nativeaudio.NativeAudio.set_aec_active;
+import static com.zoffcc.applications.nativeaudio.NativeAudio.set_rnnoise_active;
 import static com.zoffcc.applications.nativeaudio.NativeAudio.set_rec_preset;
 import static com.zoffcc.applications.trifa.CameraWrapper.camera_preview_call_back_ts_first_frame;
 import static com.zoffcc.applications.trifa.CameraWrapper.getRotation;
@@ -210,6 +212,16 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static SeekBar volume_slider_seekbar_01 = null;
     static View call_volume_handle = null;
     static TextView call_volume_percent = null;
+    static View call_volume_rail = null;
+    // AEC / NS toggles shown to the LEFT of the volume rail (Design A1).
+    static View call_toggle_aec_button = null;
+    static View call_toggle_ns_button = null;
+    static ImageView call_toggle_aec_icon = null;
+    static ImageView call_toggle_ns_icon = null;
+    static View call_toggle_aec_dot = null;
+    static View call_toggle_ns_dot = null;
+    static TextView call_toggle_aec_label = null;
+    static TextView call_toggle_ns_label = null;
     static boolean volume_rail_open = false;
     static Runnable volume_rail_hide_runnable = null;
     private static final long VOLUME_RAIL_TIMEOUT_MS = 4000;
@@ -447,6 +459,15 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         box_right_volumeslider_01 = (View) findViewById(R.id.video_box_right_volumeslider_01);
         call_volume_handle = findViewById(R.id.call_volume_handle);
         call_volume_percent = (TextView) findViewById(R.id.call_volume_percent);
+        call_volume_rail = findViewById(R.id.call_volume_rail);
+        call_toggle_aec_button = findViewById(R.id.call_toggle_aec_button);
+        call_toggle_ns_button = findViewById(R.id.call_toggle_ns_button);
+        call_toggle_aec_icon = (ImageView) findViewById(R.id.call_toggle_aec_icon);
+        call_toggle_ns_icon = (ImageView) findViewById(R.id.call_toggle_ns_icon);
+        call_toggle_aec_dot = findViewById(R.id.call_toggle_aec_dot);
+        call_toggle_ns_dot = findViewById(R.id.call_toggle_ns_dot);
+        call_toggle_aec_label = (TextView) findViewById(R.id.call_toggle_aec_label);
+        call_toggle_ns_label = (TextView) findViewById(R.id.call_toggle_ns_label);
 
         // Design C volume rail: closed by default, opened only by the edge handle.
         box_right_volumeslider_01.setVisibility(View.GONE);
@@ -3028,6 +3049,56 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 });
             }
 
+            // AEC / NS toggles beside the rail. Tapping one changes the
+            // audio setting and keeps the rail open (the auto-hide timer
+            // is restarted, exactly like dragging the slider does).
+            if (call_toggle_aec_button != null)
+            {
+                call_toggle_aec_button.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        toggle_aec_from_rail();
+                    }
+                });
+            }
+            if (call_toggle_aec_label != null)
+            {
+                call_toggle_aec_label.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        toggle_aec_from_rail();
+                    }
+                });
+            }
+            if (call_toggle_ns_button != null)
+            {
+                call_toggle_ns_button.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        toggle_ns_from_rail();
+                    }
+                });
+            }
+            if (call_toggle_ns_label != null)
+            {
+                call_toggle_ns_label.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        toggle_ns_from_rail();
+                    }
+                });
+            }
+
+            update_audio_toggle_ui();
+
             volume_rail_hide_runnable = new Runnable()
             {
                 @Override
@@ -3054,6 +3125,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             volume_rail_open = true;
             position_volume_rail_for_preview();
             update_volume_percent_ui(PREF__audio_play_volume_percent);
+            update_audio_toggle_ui();
             box_right_volumeslider_01.setVisibility(View.VISIBLE);
             box_right_volumeslider_01.setAlpha(0f);
             box_right_volumeslider_01.setTranslationX(dp(24));
@@ -3116,6 +3188,136 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         {
             e.printStackTrace();
         }
+    }
+
+    /**
+     * Refresh the AEC / NS toggle buttons next to the volume rail.
+     *
+     * AEC state comes from the native audio layer, NS state comes from the
+     * same rnnoise preference the settings screen uses, so both places
+     * always agree.
+     */
+    static void update_audio_toggle_ui()
+    {
+        try
+        {
+            boolean aec_on = false;
+            try
+            {
+                aec_on = (get_aec_active() == 1);
+            }
+            catch (Throwable t)
+            {
+                // Native audio may not be ready yet; show OFF instead of crashing.
+                aec_on = false;
+            }
+
+            boolean ns_on = MainActivity.PREF__rnnoise_active;
+
+            apply_audio_toggle_state(call_toggle_aec_button, call_toggle_aec_icon, call_toggle_aec_dot,
+                                     call_toggle_aec_label, aec_on);
+            apply_audio_toggle_state(call_toggle_ns_button, call_toggle_ns_icon, call_toggle_ns_dot,
+                                     call_toggle_ns_label, ns_on);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Paint one toggle: green dot + green tint + bright icon when ON,
+     * gray dot + neutral tile + dimmed icon when OFF. State is never
+     * shown by color alone.
+     */
+    static void apply_audio_toggle_state(View button, ImageView icon, View dot, TextView label, boolean on)
+    {
+        try
+        {
+            if (button != null)
+            {
+                button.setBackgroundResource(on ? R.drawable.call_audio_toggle_bg_on : R.drawable.call_audio_toggle_bg);
+            }
+            if (dot != null)
+            {
+                dot.setBackgroundResource(on ? R.drawable.call_audio_dot_on : R.drawable.call_audio_dot_off);
+            }
+            if (icon != null)
+            {
+                int icon_color = ContextCompat.getColor(icon.getContext(),
+                                                        on ? R.color.call_text_primary : R.color.call_text_meta);
+                icon.setColorFilter(icon_color);
+            }
+            if (label != null)
+            {
+                int label_color = ContextCompat.getColor(label.getContext(),
+                                                         on ? R.color.call_text_primary : R.color.call_text_meta);
+                label.setTextColor(label_color);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * AEC toggle: flips the native echo canceller, same hook the old
+     * hidden AEC button used. It is a runtime audio setting, so it is not
+     * written to the preferences.
+     */
+    static void toggle_aec_from_rail()
+    {
+        try
+        {
+            int current = get_aec_active();
+            set_aec_active(1 - current);
+        }
+        catch (Throwable t)
+        {
+            t.printStackTrace();
+        }
+        update_audio_toggle_ui();
+        schedule_volume_rail_hide();
+    }
+
+    /**
+     * NS toggle: flips rnnoise and stores it in the same preference the
+     * settings screen uses, so the choice survives restarts and is already
+     * part of the full settings backup/restore.
+     */
+    static void toggle_ns_from_rail()
+    {
+        try
+        {
+            boolean ns_on = !MainActivity.PREF__rnnoise_active;
+            MainActivity.PREF__rnnoise_active = ns_on;
+
+            try
+            {
+                set_rnnoise_active(ns_on ? 1 : 0);
+            }
+            catch (Throwable t)
+            {
+                t.printStackTrace();
+            }
+
+            try
+            {
+                SharedPreferences audio_settings = PreferenceManager.getDefaultSharedPreferences(context_s);
+                audio_settings.edit().putBoolean("rnnoise_active", ns_on).apply();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        update_audio_toggle_ui();
+        schedule_volume_rail_hide();
     }
 
     static void schedule_volume_rail_hide()
@@ -3206,12 +3408,24 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 });
                 return;
             }
-            final float track_top = volume_slider_seekbar_01.getTop() + dp(10);
-            final float track_bottom = volume_slider_seekbar_01.getTop() + volume_slider_seekbar_01.getHeight() - dp(10);
-            final float fraction = volume_slider_seekbar_01.getProgress() / 100f;
-            final float y = track_bottom - fraction * (track_bottom - track_top);
-            call_volume_percent.setTranslationX(-dp(58));
-            call_volume_percent.setTranslationY(y - call_volume_percent.getHeight() / 2f);
+            // The bubble used to sit 58dp to the LEFT of the rail, which is
+            // exactly where the AEC/NS toggles live now. Move it above the
+            // rail, centered, so the two never overlap.
+            if ((call_volume_rail == null) || (call_volume_rail.getWidth() <= 0))
+            {
+                call_volume_percent.post(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        position_volume_percent_bubble();
+                    }
+                });
+                return;
+            }
+            final float center_x = (call_volume_rail.getWidth() - call_volume_percent.getWidth()) / 2f;
+            call_volume_percent.setTranslationX(center_x);
+            call_volume_percent.setTranslationY(-(call_volume_percent.getHeight() + dp(6)));
         }
         catch (Exception e)
         {
