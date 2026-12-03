@@ -1590,9 +1590,16 @@ public class HelperGeneric
                                 CallingActivity.ca.right_top_text_1.setText(
                                         "Out " + Callstate.codec_to_str(Callstate.video_out_codec) + " · " +
                                         Callstate.video_bitrate + " kbit/s");
-                                CallingActivity.ca.right_top_text_1b.setText(
-                                        "In " + Callstate.codec_to_str(Callstate.video_in_codec) + " · " +
-                                        Callstate.video_in_bitrate + " kbit/s");
+                                String incoming_line = "In " + Callstate.codec_to_str(Callstate.video_in_codec) +
+                                                       " · " + Callstate.video_in_bitrate + " kbit/s";
+                                // Incoming resolution is only known once a
+                                // frame was decoded, so append it only then.
+                                String incoming_size = CallingActivity.get_incoming_video_size();
+                                if (incoming_size != null)
+                                {
+                                    incoming_line = incoming_line + " · " + incoming_size;
+                                }
+                                CallingActivity.ca.right_top_text_1b.setText(incoming_line);
                                 CallingActivity.ca.right_top_text_2.setText(
                                         "Audio " + Callstate.audio_bitrate + " kbit/s · delay " +
                                         Callstate.play_delay + " ms");

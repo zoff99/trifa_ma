@@ -5782,6 +5782,19 @@ public class MainActivity extends AppCompatActivity
             Callstate.ystride = ystride;
             Callstate.ustride = ustride;
             Callstate.vstride = vstride;
+
+            // The incoming resolution changed (or this is the first frame).
+            // Refresh the call-stats popup so it shows the new size right
+            // away instead of waiting for the next bitrate/comm callback.
+            // update_bitrates() posts to the UI thread itself.
+            try
+            {
+                HelperGeneric.update_bitrates();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
         }
         else
         {

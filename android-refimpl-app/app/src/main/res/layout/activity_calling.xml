@@ -335,7 +335,7 @@
             android:layout_marginTop="4dp"
             android:textColor="@color/call_text_primary"
             android:textSize="13sp"
-            tools:text="In H264 · 1200 kbit/s" />
+            tools:text="In H264 · 1200 kbit/s · 1280×720" />
 
         <TextView
             android:id="@+id/right_top_text_2"

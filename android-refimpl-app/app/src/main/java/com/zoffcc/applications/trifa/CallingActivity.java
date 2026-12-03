@@ -1504,6 +1504,30 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         return video_encoder_width + "×" + video_encoder_height;
     }
 
+    /**
+     * Incoming video resolution for the call-stats popup, for example
+     * "1280×720". The size comes from the decoded incoming frames, not from
+     * the call-comm callback. Returns null while no frame has arrived yet
+     * (audio call, or video not started), so the caller can leave it out.
+     */
+    static String get_incoming_video_size()
+    {
+        try
+        {
+            final long width = Callstate.frame_width_px;
+            final long height = Callstate.frame_height_px;
+            if ((width > 0) && (height > 0))
+            {
+                return width + "×" + height;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     static void update_camera_button()
     {
         if (camera_toggle_button == null)

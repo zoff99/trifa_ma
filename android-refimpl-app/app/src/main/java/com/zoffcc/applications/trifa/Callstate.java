@@ -44,8 +44,10 @@ public class Callstate
     static int other_video_enabled = 1;
     static int my_audio_enabled = 1;
     static int my_video_enabled = 1;
-    static long frame_width_px = -1;
-    static long frame_height_px = -1;
+    // Incoming video resolution. Written by the toxav callback thread and
+    // read by the UI thread for the call-stats popup, so keep it volatile.
+    static volatile long frame_width_px = -1;
+    static volatile long frame_height_px = -1;
     static long ystride = -1;
     static long ustride = -1;
     static long vstride = -1;
@@ -94,6 +96,10 @@ public class Callstate
         Callstate.audio_bitrate = GLOBAL_AUDIO_BITRATE;
         Callstate.video_bitrate = GLOBAL_VIDEO_BITRATE;
         Callstate.video_in_bitrate = 0;
+        // Forget the previous call's incoming resolution, otherwise the
+        // stats popup would show it before the first frame arrives.
+        Callstate.frame_width_px = -1;
+        Callstate.frame_height_px = -1;
         Callstate.video_out_codec = VIDEO_CODEC_VP8;
         Callstate.video_in_codec = VIDEO_CODEC_VP8;
         Callstate.accepted_call = 0;
