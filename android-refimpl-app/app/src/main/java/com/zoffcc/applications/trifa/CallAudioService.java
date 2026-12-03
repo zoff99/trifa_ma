@@ -576,6 +576,32 @@ public class CallAudioService extends Service
         }
     }
 
+    /**
+     * Refresh the names in the ongoing call notification. Called whenever
+     * a call starts, ends or is promoted, so the notification never shows
+     * a friend we are no longer talking to.
+     */
+    static void update_call_names()
+    {
+        try
+        {
+            if ((!running) || (nm3 == null) || (views == null) || (bigViews == null) || (noti_and_builder == null))
+            {
+                return;
+            }
+
+            final String call_names = HelperCall.active_call_names();
+            views.setTextViewText(R.id.status_bar_artist_name, "" + call_names);
+            bigViews.setTextViewText(R.id.status_bar_artist_name, "" + call_names);
+            noti_and_builder.n = noti_and_builder.b.build();
+            nm3.notify(ONGOING_CALL_AUDIO_NOTIFICATION_ID, noti_and_builder.n);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     static void do_mute()
     {
         try

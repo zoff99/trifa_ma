@@ -218,6 +218,9 @@ public class HelperCall
             call.reset_values();
             update_av_active_flag();
 
+            // The notification must not keep showing the ended call.
+            CallAudioService.update_call_names();
+
             // The second call tile and the ringing banner must always be
             // refreshed, no matter which slot ended and who ended it.
             // Without this the tile stayed on screen when the peer hung
@@ -357,6 +360,7 @@ public class HelperCall
             update_av_active_flag();
 
             Log.i(TAG, "second incoming call: ringing in slot " + slot + " name=" + call.friend_alias_name);
+            CallAudioService.update_call_names();
             CallingActivity.show_second_call_banner();
         }
         catch (Throwable e)
@@ -424,6 +428,7 @@ public class HelperCall
                 return;
             }
 
+            CallAudioService.update_call_names();
             CallingActivity.update_second_call_tile();
         }
         catch (Throwable e)
