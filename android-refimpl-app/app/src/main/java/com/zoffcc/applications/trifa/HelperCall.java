@@ -237,8 +237,106 @@ public class HelperCall
      * but we log it so the situation is visible in logcat. Later patches
      * put the second call into a free call slot here.
      */
-    static void on_second_incoming_call(long friend_number)
+    static void on_second_incoming_call(final long friend_number, final int audio_enabled, final int video_enabled)
     {
-        Log.i(TAG, "second incoming call from friend " + friend_number + " ignored, MAX_CALLS=" + MAX_CALLS);
+        Log.i(TAG, "second incoming call from friend " + friend_number + " MAX_CALLS=" + MAX_CALLS);
+
+        if (MAX_CALLS < 2)
+        {
+            // still disabled, exactly the old behavior
+            return;
+        }
+
+        try
+        {
+            final int slot = Callstate.first_free_slot();
+
+            if (slot < 0)
+            {
+                Log.i(TAG, "second incoming call: no free slot, ignored");
+                return;
+            }
+
+            final Callstate call = Callstate.get_slot(slot);
+
+            if (call == null)
+            {
+                return;
+            }
+
+            call.reset_values();
+            call.state = 1;
+            call.incoming_one_on_one_call = true;
+            call.accepted_call = 0;
+            call.audio_call = (video_enabled == 0);
+            call.friend_number = friend_number;
+            call.friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
+            call.friend_alias_name = HelperFriend.get_friend_name_from_pubkey(call.friend_pubkey);
+            call.other_audio_enabled = audio_enabled;
+            call.other_video_enabled = video_enabled;
+            call.my_audio_enabled = 1;
+            call.my_video_enabled = 1;
+            call.audio_speaker = true;
+            call.call_init_timestamp = System.currentTimeMillis();
+
+            native_set_call_slot(friend_number, slot);
+            set_call_play_gain(call, 100);
+            update_av_active_flag();
+
+            Log.i(TAG, "second incoming call: ringing in slot " + slot + " name=" + call.friend_alias_name);
+            CallingActivity.show_second_call_banner();
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Accept the ringing second call. */
+    static void answer_second_call(int slot)
+    {
+        try
+        {
+            final Callstate call = Callstate.get_slot(slot);
+
+            if ((call == null) || (call.state == 0) || (call.accepted_call == 1))
+            {
+                return;
+            }
+
+            int res;
+
+            if (call.audio_call)
+            {
+                res = MainActivity.toxav_answer(call.friend_number, TRIFAGlobals.GLOBAL_AUDIO_BITRATE, 0);
+            }
+            else
+            {
+                res = MainActivity.toxav_answer(call.friend_number, TRIFAGlobals.GLOBAL_AUDIO_BITRATE,
+                                                TRIFAGlobals.GLOBAL_VIDEO_BITRATE);
+            }
+
+            Log.i(TAG, "answer_second_call:slot=" + slot + " res=" + res);
+
+            if (res != 1)
+            {
+                return;
+            }
+
+            call.accepted_call = 1;
+            call.call_start_timestamp = System.currentTimeMillis();
+            CallingActivity.update_second_call_tile();
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Decline the ringing second call, the first call is not affected. */
+    static void decline_second_call(int slot)
+    {
+        end_call_slot(slot, true);
+        CallingActivity.update_second_call_tile();
     }
 }

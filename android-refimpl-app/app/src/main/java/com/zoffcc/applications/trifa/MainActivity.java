@@ -5630,7 +5630,7 @@ public class MainActivity extends AppCompatActivity
         if (Callstate.get().state != 0)
         {
             // we are already in a call, let the helper decide what to do
-            HelperCall.on_second_incoming_call(friend_number);
+            HelperCall.on_second_incoming_call(friend_number, audio_enabled, video_enabled);
             return;
         }
 

@@ -1993,6 +1993,23 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
+    /**
+     * Second call UI. The tile and the banner are added by the next patch,
+     * these two methods are the only entry points the call logic uses, so
+     * the logic and the UI stay separated.
+     */
+    static void show_second_call_banner()
+    {
+        // filled in by the second call UI patch
+        Log.i(TAG, "show_second_call_banner");
+    }
+
+    static void update_second_call_tile()
+    {
+        // filled in by the second call UI patch
+        Log.i(TAG, "update_second_call_tile");
+    }
+
     static void stop_active_call()
     {
         activity_state = 0;
