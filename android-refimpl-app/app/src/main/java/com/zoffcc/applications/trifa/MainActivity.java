@@ -5907,6 +5907,31 @@ public class MainActivity extends AppCompatActivity
         // HINT: Disabled. this is now handled by c-toxcore. how nice.
     }
 
+    /**
+     * The call in slot 0 ended (peer hung up, or an error). When a second
+     * call is still running we must NOT tear down the audio system and
+     * close the call screen: end only slot 0 and let the survivor become
+     * the main call. With a single call this is the old behavior.
+     */
+    static void end_primary_call_or_stop_all()
+    {
+        try
+        {
+            if (Callstate.count_active() > 1)
+            {
+                Log.i(TAG, "end_primary_call_or_stop_all:keeping the other call");
+                HelperCall.end_call_slot(0, false);
+                return;
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+
+        CallAudioService.stop_me(false);
+    }
+
     static void android_toxav_callback_call_state_cb_method(long friend_number, int a_TOXAV_FRIEND_CALL_STATE)
     {
         final Callstate state_call = Callstate.get_by_friend_number(friend_number);
@@ -5980,18 +6005,18 @@ public class MainActivity extends AppCompatActivity
             else if ((a_TOXAV_FRIEND_CALL_STATE & (TOXAV_FRIEND_CALL_STATE_FINISHED.value)) > 0)
             {
                 Log.i(TAG, "toxav_call_state:from=" + friend_number + " call ending(1)");
-                CallAudioService.stop_me(false);
+                end_primary_call_or_stop_all();
             }
             else if ((old_value > TOXAV_FRIEND_CALL_STATE_NONE.value) &&
                      (a_TOXAV_FRIEND_CALL_STATE == TOXAV_FRIEND_CALL_STATE_NONE.value))
             {
                 Log.i(TAG, "toxav_call_state:from=" + friend_number + " call ending(2)");
-                CallAudioService.stop_me(false);
+                end_primary_call_or_stop_all();
             }
             else if ((a_TOXAV_FRIEND_CALL_STATE & (TOXAV_FRIEND_CALL_STATE_ERROR.value)) > 0)
             {
                 Log.i(TAG, "toxav_call_state:from=" + friend_number + " call ERROR(3)");
-                CallAudioService.stop_me(false);
+                end_primary_call_or_stop_all();
             }
         }
     }
