@@ -1358,7 +1358,7 @@ static void convertYUVtoRGB565_NEON(const uint8_t *yuv, uint16_t *dst, int width
 
             uint16x8_t rgb565 = vcombine_u16(packRgb565x4_NEON(r_lo, g_lo, b_lo),
                                              packRgb565x4_NEON(r_hi, g_hi, b_hi));
-            vst1_u16(dstRow + col, rgb565);
+            vst1q_u16(dstRow + col, rgb565);
         }
 
         for (; col < width; col++) {
