@@ -5751,7 +5751,7 @@ public class MainActivity extends AppCompatActivity
             return;
         }
 
-        if (tox_friend_by_public_key__wrapper(Callstate.friend_pubkey) != friend_number)
+        if (Callstate.friend_number != friend_number)
         {
             // not the friend we are in call with now
             return;
@@ -5869,7 +5869,7 @@ public class MainActivity extends AppCompatActivity
 
     static void android_toxav_callback_call_state_cb_method(long friend_number, int a_TOXAV_FRIEND_CALL_STATE)
     {
-        if (tox_friend_by_public_key__wrapper(Callstate.friend_pubkey) != friend_number)
+        if (Callstate.friend_number != friend_number)
         {
             // not the friend we are in call with now
             return;
@@ -5949,7 +5949,7 @@ public class MainActivity extends AppCompatActivity
 
     static void android_toxav_callback_bit_rate_status_cb_method(long friend_number, long audio_bit_rate, long video_bit_rate)
     {
-        if (tox_friend_by_public_key__wrapper(Callstate.friend_pubkey) != friend_number)
+        if (Callstate.friend_number != friend_number)
         {
             // not the friend we are in call with now
             return;
@@ -6158,7 +6158,7 @@ public class MainActivity extends AppCompatActivity
         //      "audio_play:android_toxav_callback_audio_receive_frame_cb_method:" + friend_number + " " + sample_count +
         //      " " + channels + " " + sampling_rate);
 
-        if (tox_friend_by_public_key__wrapper(Callstate.friend_pubkey) != friend_number)
+        if (Callstate.friend_number != friend_number)
         {
             // not the friend we are in call with now
             return;
@@ -6853,7 +6853,7 @@ public class MainActivity extends AppCompatActivity
                         // Log.i(TAG, "friend_connection_status:friend:" + friend_number + ":stop any calls");
                         toxav_call_control(friend_number, ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
 
-                        if (tox_friend_by_public_key__wrapper(Callstate.friend_pubkey) == friend_number)
+                        if (Callstate.friend_number == friend_number)
                         {
                             CallAudioService.stop_me(false);
                         }
@@ -6913,7 +6913,7 @@ public class MainActivity extends AppCompatActivity
             HelperGeneric.update_friend_connection_status_helper(a_TOX_CONNECTION, f, false);
 
             // update connection status bar color on calling activity
-            if (friend_number == tox_friend_by_public_key__wrapper(Callstate.friend_pubkey))
+            if (friend_number == Callstate.friend_number)
             {
                 try
                 {
