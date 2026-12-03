@@ -50,6 +50,79 @@ public class Callstate
         return SLOT[0];
     }
 
+    /** Which entry of SLOT this object is. */
+    int slot_index = 0;
+
+    static
+    {
+        SLOT[0].slot_index = 0;
+        SLOT[1].slot_index = 1;
+    }
+
+    /** The call of one slot, or null when the index is out of range. */
+    static Callstate get_slot(int slot)
+    {
+        if ((slot < 0) || (slot >= SLOT.length))
+        {
+            return null;
+        }
+
+        return SLOT[slot];
+    }
+
+    /**
+     * The call that belongs to this tox friend number, or null when we are
+     * not in a call with that friend. This is what the AV callbacks use to
+     * find out which call an incoming frame belongs to.
+     */
+    static Callstate get_by_friend_number(long friend_number)
+    {
+        if (friend_number < 0)
+        {
+            return null;
+        }
+
+        for (int i = 0; i < SLOT.length; i++)
+        {
+            if ((SLOT[i].state != 0) && (SLOT[i].friend_number == friend_number))
+            {
+                return SLOT[i];
+            }
+        }
+
+        return null;
+    }
+
+    /** How many calls are running right now (0, 1 or 2). */
+    static int count_active()
+    {
+        int n = 0;
+
+        for (int i = 0; i < SLOT.length; i++)
+        {
+            if (SLOT[i].state != 0)
+            {
+                n++;
+            }
+        }
+
+        return n;
+    }
+
+    /** First slot without a call, or -1 when all slots are busy. */
+    static int first_free_slot()
+    {
+        for (int i = 0; i < SLOT.length; i++)
+        {
+            if (SLOT[i].state == 0)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
     int state = 0; // 0 -> not in a call, 1 -> ringing/calling
     int tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value;
     boolean audio_call = false;
