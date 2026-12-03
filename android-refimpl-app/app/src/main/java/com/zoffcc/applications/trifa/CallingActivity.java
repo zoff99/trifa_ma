@@ -2078,6 +2078,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 {
                     final Callstate call = Callstate.get_slot(1);
                     final boolean active = (call != null) && (call.state != 0);
+                    // A ringing call is not a running call: it gets the
+                    // banner, not the video tile. Showing both at the same
+                    // time was the "empty black tile while ringing" glitch.
+                    final boolean running = active && (call.accepted_call == 1);
 
                     if (second_call_banner != null)
                     {
@@ -2092,7 +2096,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                         return;
                     }
 
-                    if (!active)
+                    if (!running)
                     {
                         second_call_tile.setVisibility(View.GONE);
                         SecondCallVideo.set_render_visible(false);
