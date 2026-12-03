@@ -4967,7 +4967,7 @@ public class MainActivity extends AppCompatActivity
         Log.i(TAG, "YUV420 frame ystride=" + ystride + " ustride=" + ustride + " vstride=" + vstride);
 
         video_buffer_1 = ByteBuffer.allocateDirect(buffer_size_in_bytes);
-        set_JNI_video_buffer(video_buffer_1, frame_width_px, frame_height_px);
+        set_JNI_video_buffer_slot(video_buffer_1, frame_width_px, frame_height_px, 0);
 
         // (2) reusable snapshot buffer for frame conflation
         synchronized (video_snapshot_lock)
@@ -5571,6 +5571,15 @@ public class MainActivity extends AppCompatActivity
     // buffer is for incoming video (call)
     public static native long set_JNI_video_buffer(ByteBuffer buffer, int frame_width_px, int frame_height_px);
 
+    // Two simultaneous calls: register the incoming video buffer of one call
+    // slot (0 or 1). Passing null clears the slot again.
+    public static native long set_JNI_video_buffer_slot(ByteBuffer buffer, int frame_width_px, int frame_height_px,
+            int slot);
+
+    // Two simultaneous calls: tell native code which call slot a friend uses.
+    // slot -1 removes the friend from the table when the call ends.
+    public static native void set_call_slot(long friend_number, int slot);
+
     // buffer2 is for sending video (call)
     public static native void set_JNI_video_buffer2(ByteBuffer buffer2, int frame_width_px, int frame_height_px);
 
@@ -5690,6 +5699,7 @@ public class MainActivity extends AppCompatActivity
                         Log.i(TAG, "friend_pubkey:set:003");
                         Callstate.get().friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(fn);
                         Callstate.get().friend_number = fn;
+                        HelperCall.native_set_call_slot(fn, Callstate.get().slot_index);
                         Callstate.get().friend_alias_name = get_friend_name_from_pubkey(Callstate.get().friend_pubkey);
                         Callstate.get().other_audio_enabled = f_audio_enabled;
                         Callstate.get().other_video_enabled = f_video_enabled;

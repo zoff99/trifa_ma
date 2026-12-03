@@ -61,6 +61,48 @@ public class HelperCall
     }
 
     /**
+     * Tell the native layer which call slot this friend belongs to, so
+     * incoming audio and video land in the right buffers.
+     * Needs the jni-c-toxcore patches 0002 and 0003.
+     */
+    static void native_set_call_slot(long friend_number, int slot)
+    {
+        try
+        {
+            if (friend_number < 0)
+            {
+                return;
+            }
+
+            Log.i(TAG, "native_set_call_slot:friend=" + friend_number + " slot=" + slot);
+            MainActivity.set_call_slot(friend_number, slot);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Remove a friend from the native call slot table (call ended). */
+    static void native_clear_call_slot(long friend_number)
+    {
+        try
+        {
+            if (friend_number < 0)
+            {
+                return;
+            }
+
+            Log.i(TAG, "native_clear_call_slot:friend=" + friend_number);
+            MainActivity.set_call_slot(friend_number, -1);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
      * A call arrived while we are already in a call. Today we ignore it,
      * but we log it so the situation is visible in logcat. Later patches
      * put the second call into a free call slot here.

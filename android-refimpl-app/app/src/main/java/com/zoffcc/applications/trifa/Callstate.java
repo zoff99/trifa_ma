@@ -180,6 +180,7 @@ public class Callstate
         call_init_timestamp = -1;
         Log.i(TAG, "friend_pubkey:set:001");
         friend_pubkey = "-1";
+        HelperCall.native_clear_call_slot(friend_number);
         friend_number = -1;
         incoming_one_on_one_call = false;
         friend_alias_name = "";
