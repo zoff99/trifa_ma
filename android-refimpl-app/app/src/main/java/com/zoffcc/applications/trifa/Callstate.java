@@ -38,6 +38,10 @@ public class Callstate
     static int tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value;
     static boolean audio_call = false;
     static String friend_pubkey = "-1";
+    // Tox friend number of this call. -1 when no call is active.
+    // Kept next to friend_pubkey so the AV callbacks do not have to do a
+    // pubkey -> number lookup on every frame.
+    static volatile long friend_number = -1;
     static boolean incoming_one_on_one_call = false;
     static String friend_alias_name = "";
     static int other_audio_enabled = 1;
@@ -87,6 +91,7 @@ public class Callstate
         Callstate.call_init_timestamp = -1;
         Log.i(TAG, "friend_pubkey:set:001");
         Callstate.friend_pubkey = "-1";
+        Callstate.friend_number = -1;
         Callstate.incoming_one_on_one_call = false;
         Callstate.friend_alias_name = "";
         Callstate.other_audio_enabled = 1;

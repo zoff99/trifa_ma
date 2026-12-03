@@ -2077,6 +2077,7 @@ public class MainActivity extends AppCompatActivity
         count_video_frame_sent = 0;
         Log.i(TAG, "friend_pubkey:set:002");
         Callstate.friend_pubkey = "-1";
+        Callstate.friend_number = -1;
         Callstate.audio_speaker = true;
         Callstate.other_audio_enabled = 1;
         Callstate.other_video_enabled = 1;
@@ -5687,6 +5688,7 @@ public class MainActivity extends AppCompatActivity
                         Intent intent = new Intent(context_s.getApplicationContext(), CallingActivity.class);
                         Log.i(TAG, "friend_pubkey:set:003");
                         Callstate.friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(fn);
+                        Callstate.friend_number = fn;
                         Callstate.friend_alias_name = get_friend_name_from_pubkey(Callstate.friend_pubkey);
                         Callstate.other_audio_enabled = f_audio_enabled;
                         Callstate.other_video_enabled = f_video_enabled;

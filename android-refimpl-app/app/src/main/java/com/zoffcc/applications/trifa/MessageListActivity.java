@@ -2145,6 +2145,7 @@ public class MessageListActivity extends AppCompatActivity
                         Callstate.call_start_timestamp = -1;
                         Log.i(TAG, "friend_pubkey:set:004");
                         Callstate.friend_pubkey = tox_friend_get_public_key__wrapper(fn);
+                        Callstate.friend_number = fn;
                         Callstate.camera_opened = false;
                         Callstate.audio_speaker = true;
                         Callstate.other_audio_enabled = 1;
