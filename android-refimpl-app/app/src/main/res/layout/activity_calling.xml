@@ -92,64 +92,134 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Design C: the second call is ringing. Sits below the contact pill
+         (92dp) so it never covers it, and uses rounded rectangle buttons
+         with ripple instead of the oval call_btn_* drawables, which
+         stretched into ellipses on a wrap_content button. -->
     <LinearLayout
         android:id="@+id/second_call_banner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top|center_horizontal"
         android:layout_marginLeft="14dp"
-        android:layout_marginTop="56dp"
+        android:layout_marginTop="92dp"
         android:layout_marginRight="14dp"
         android:background="@drawable/call_second_banner_bg"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="12dp"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="14dp"
         android:visibility="gone">
 
-        <TextView
-            android:id="@+id/second_call_banner_text"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textColor="#FFFFFFFF"
-            android:textSize="15sp"
-            tools:text="Incoming call from Friend" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/second_call_decline_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/call_btn_neutral"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:paddingLeft="14dp"
-            android:paddingTop="9dp"
-            android:paddingRight="14dp"
-            android:paddingBottom="9dp"
-            android:text="@string/call_second_decline"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFFFF"
-            android:textSize="14sp" />
+            <ImageView
+                android:id="@+id/second_call_banner_avatar"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/call_second_avatar_bg"
+                android:contentDescription="@null"
+                android:padding="9dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/chat_ic_person" />
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/second_call_accept_button"
-            android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/second_call_banner_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="15sp"
+                    tools:text="Ben" />
+
+                <TextView
+                    android:id="@+id/second_call_banner_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#3FBFA8"
+                    android:textSize="12sp"
+                    tools:text="Incoming video call" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/call_btn_accept"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:paddingLeft="14dp"
-            android:paddingTop="9dp"
-            android:paddingRight="14dp"
-            android:paddingBottom="9dp"
-            android:text="@string/call_second_accept"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFFFF"
-            android:textSize="14sp" />
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/second_call_decline_button"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="@drawable/call_btn_pill_decline"
+                android:clickable="true"
+                android:contentDescription="@string/call_second_decline"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/call_ic_decline" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/call_second_decline"
+                    android:textColor="#FF9B9B"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/second_call_accept_button"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/call_btn_pill_accept"
+                android:clickable="true"
+                android:contentDescription="@string/call_second_accept"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/call_ic_accept_dark" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/call_second_accept"
+                    android:textColor="#06210F"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 
     <ImageView

@@ -678,6 +678,8 @@
     <string name="call_end">End call</string>
     <string name="call_second_title">Second call</string>
     <string name="call_second_incoming">Incoming call from %1$s</string>
+    <string name="call_second_incoming_video">Incoming video call</string>
+    <string name="call_second_incoming_audio">Incoming audio call</string>
     <string name="call_second_accept">Accept</string>
     <string name="call_second_decline">Decline</string>
     <string name="call_second_end">End this call</string>

@@ -158,6 +158,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static ImageButton second_call_end_button = null;
     static View second_call_banner = null;
     static TextView second_call_banner_text = null;
+    static TextView second_call_banner_name = null;
     static boolean incoming_surface_active = false;
     // (6) opt-in correct-aspect layout. Default "current" mode must not
     // change the existing full-screen rendering path at all.
@@ -2066,7 +2067,17 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                         return;
                     }
 
-                    second_call_banner_text.setText(context_s.getString(R.string.call_second_incoming, call.friend_alias_name));
+                    // Design C: the name goes on its own line, the line
+                    // below says which kind of call is ringing. Both are
+                    // single line and ellipsize, so a long name can never
+                    // push the buttons out of the banner.
+                    if (second_call_banner_name != null)
+                    {
+                        second_call_banner_name.setText(call.friend_alias_name);
+                    }
+
+                    second_call_banner_text.setText(context_s.getString(
+                        call.audio_call ? R.string.call_second_incoming_audio : R.string.call_second_incoming_video));
                     second_call_banner.setVisibility(View.VISIBLE);
                 }
                 catch (Throwable e)
@@ -2218,6 +2229,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             second_call_end_button = (ImageButton) findViewById(R.id.second_call_end_button);
             second_call_banner = findViewById(R.id.second_call_banner);
             second_call_banner_text = (TextView) findViewById(R.id.second_call_banner_text);
+            second_call_banner_name = (TextView) findViewById(R.id.second_call_banner_name);
 
             if (second_call_end_button != null)
             {
