@@ -2109,7 +2109,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         // HINT: here we leave the GroupMessageListActivity
         //       but it could be that we are starting the CallingActivity because there is an icoming call
         //       then this would reset the values for the incoming call :-(
-        stop_group_video(this, !Callstate.incoming_one_on_one_call);
+        stop_group_video(this, !Callstate.get().incoming_one_on_one_call);
         closeCamera();
         MainActivity.group_message_list_fragment = null;
         MainActivity.group_message_list_activity = null;
@@ -4821,9 +4821,9 @@ public class GroupMessageListActivity extends AppCompatActivity
         final int channels = 1;
         final int sample_count = NGC_AUDIO_PCM_BUFFER_SAMPLES; // bytes = sample_count * 2
 
-        if (Callstate.call_first_audio_frame_received == -1)
+        if (Callstate.get().call_first_audio_frame_received == -1)
         {
-            Callstate.call_first_audio_frame_received = System.currentTimeMillis();
+            Callstate.get().call_first_audio_frame_received = System.currentTimeMillis();
             // HINT: PCM_16 needs 2 bytes per sample per channel
             AudioReceiver.buffer_size = ((int) ((48000 * 2) * 2)) * audio_out_buffer_mult; // TODO: this is really bad
             AudioReceiver.sleep_millis = (int) (((float) sample_count / (float) sampling_rate) * 1000.0f *

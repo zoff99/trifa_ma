@@ -287,7 +287,7 @@ public class AudioRecording extends Thread
             {
                 if (native_audio_engine_down == false)
                 {
-                    if (Callstate.audio_group_active)
+                    if (Callstate.get().audio_group_active)
                     {
                         if (push_to_talk_active)
                         {
@@ -344,7 +344,7 @@ public class AudioRecording extends Thread
                             }
                         }
                     }
-                    else if (Callstate.audio_ngc_group_active)
+                    else if (Callstate.get().audio_ngc_group_active)
                     {
                         if ((CHANNELS_TOX == 1) && (SMAPLINGRATE_TOX == 48000))
                         {
@@ -396,7 +396,7 @@ public class AudioRecording extends Thread
                         //       "toxav_audio_send_frame:002:native:Callstate.friend_pubkey=" + Callstate.friend_pubkey +
                         //       " fnum=" + tox_friend_by_public_key__wrapper(Callstate.friend_pubkey));
                         audio_send_res = toxav_audio_send_frame(
-                                tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
+                                tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
                                 ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);
 
                         // if (audio_send_res != 0)

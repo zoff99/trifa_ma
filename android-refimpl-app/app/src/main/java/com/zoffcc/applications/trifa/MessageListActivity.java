@@ -2053,7 +2053,7 @@ public class MessageListActivity extends AppCompatActivity
     public void start_audio_call_to_friend(View view)
     {
         Log.i(TAG, "start_call_to_friend_real:audio_only");
-        Callstate.audio_call = true;
+        Callstate.get().audio_call = true;
         set_debug_text("_AUDIO_");
 
         Log.i(TAG, "toxav_call:Callstate.audio_call = true");
@@ -2063,7 +2063,7 @@ public class MessageListActivity extends AppCompatActivity
     public void start_video_call_to_friend(View view)
     {
         Log.i(TAG, "start_call_to_friend_real:audio_video");
-        Callstate.audio_call = false;
+        Callstate.get().audio_call = false;
         set_debug_text("_VIDEO_");
 
         Log.i(TAG, "toxav_call:Callstate.audio_call = false");
@@ -2125,9 +2125,9 @@ public class MessageListActivity extends AppCompatActivity
             {
                 try
                 {
-                    Log.i(TAG, "CALL:start:(2.0):Callstate.state=" + Callstate.state);
+                    Log.i(TAG, "CALL:start:(2.0):Callstate.state=" + Callstate.get().state);
 
-                    if (Callstate.state == 0)
+                    if (Callstate.get().state == 0)
                     {
                         Log.i(TAG, "CALL:start:(2.1):show activity");
                         if (PREF__use_software_aec)
@@ -2139,19 +2139,19 @@ public class MessageListActivity extends AppCompatActivity
                             set_aec_active(0);
                         }
 
-                        Callstate.state = 1;
-                        Callstate.accepted_call = 1; // we started the call, so it's already accepted on our side
-                        Callstate.call_first_video_frame_received = -1;
-                        Callstate.call_start_timestamp = -1;
+                        Callstate.get().state = 1;
+                        Callstate.get().accepted_call = 1; // we started the call, so it's already accepted on our side
+                        Callstate.get().call_first_video_frame_received = -1;
+                        Callstate.get().call_start_timestamp = -1;
                         Log.i(TAG, "friend_pubkey:set:004");
-                        Callstate.friend_pubkey = tox_friend_get_public_key__wrapper(fn);
-                        Callstate.friend_number = fn;
-                        Callstate.camera_opened = false;
-                        Callstate.audio_speaker = true;
-                        Callstate.other_audio_enabled = 1;
-                        Callstate.other_video_enabled = 1;
-                        Callstate.my_audio_enabled = 1;
-                        Callstate.my_video_enabled = 1;
+                        Callstate.get().friend_pubkey = tox_friend_get_public_key__wrapper(fn);
+                        Callstate.get().friend_number = fn;
+                        Callstate.get().camera_opened = false;
+                        Callstate.get().audio_speaker = true;
+                        Callstate.get().other_audio_enabled = 1;
+                        Callstate.get().other_video_enabled = 1;
+                        Callstate.get().my_audio_enabled = 1;
+                        Callstate.get().my_video_enabled = 1;
                         HelperCall.update_av_active_flag();
                         clear_audio_play_buffers();
                         try
@@ -2162,7 +2162,7 @@ public class MessageListActivity extends AppCompatActivity
                         {
                         }
                         Intent intent = new Intent(context_s, CallingActivity.class);
-                        Callstate.friend_alias_name = get_friend_name_from_pubkey(Callstate.friend_pubkey);
+                        Callstate.get().friend_alias_name = get_friend_name_from_pubkey(Callstate.get().friend_pubkey);
 
                         Thread t = new Thread()
                         {
@@ -2185,9 +2185,9 @@ public class MessageListActivity extends AppCompatActivity
                                 while (waiting)
                                 {
                                     i++;
-                                    if (Callstate.camera_opened)
+                                    if (Callstate.get().camera_opened)
                                     {
-                                        Log.i(TAG, "Callstate.camera_opened" + Callstate.camera_opened);
+                                        Log.i(TAG, "Callstate.camera_opened" + Callstate.get().camera_opened);
                                         waiting = false;
                                     }
 
@@ -2212,8 +2212,8 @@ public class MessageListActivity extends AppCompatActivity
                                     Log.i(TAG, "CALL_OUT:001:friendnum=" + fn + " f_audio_enabled=" + f_audio_enabled +
                                                " f_video_enabled=" + f_video_enabled);
 
-                                    Callstate.audio_bitrate = GLOBAL_AUDIO_BITRATE;
-                                    Callstate.video_bitrate = GLOBAL_VIDEO_BITRATE;
+                                    Callstate.get().audio_bitrate = GLOBAL_AUDIO_BITRATE;
+                                    Callstate.get().video_bitrate = GLOBAL_VIDEO_BITRATE;
                                     VIDEO_FRAME_RATE_OUTGOING = 0;
                                     last_video_frame_sent = -1;
                                     VIDEO_FRAME_RATE_INCOMING = 0;
@@ -2221,7 +2221,7 @@ public class MessageListActivity extends AppCompatActivity
                                     count_video_frame_received = 0;
                                     count_video_frame_sent = 0;
 
-                                    if (Callstate.audio_call)
+                                    if (Callstate.get().audio_call)
                                     {
                                         int res1 = MainActivity.toxav_call(fn, GLOBAL_AUDIO_BITRATE, 0);
                                         if (res1 != 1)
@@ -2263,9 +2263,9 @@ public class MessageListActivity extends AppCompatActivity
                         };
                         t.start();
 
-                        Callstate.other_audio_enabled = f_audio_enabled;
-                        Callstate.other_video_enabled = f_video_enabled;
-                        Callstate.call_init_timestamp = System.currentTimeMillis();
+                        Callstate.get().other_audio_enabled = f_audio_enabled;
+                        Callstate.get().other_video_enabled = f_video_enabled;
+                        Callstate.get().call_init_timestamp = System.currentTimeMillis();
                         main_activity_s.startActivityForResult(intent, CallingActivity_ID);
                     }
                 }

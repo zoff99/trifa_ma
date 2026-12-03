@@ -512,14 +512,14 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 {
                     Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
                     manager.startBluetoothSco();
-                    Callstate.audio_device = 2;
+                    Callstate.get().audio_device = 2;
                     update_group_audio_device_icon();
                 }
                 else
                 {
                     // headset plugged in
                     Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
-                    Callstate.audio_device = 1;
+                    Callstate.get().audio_device = 1;
                     set_audio_to_headset(manager);
                     update_group_audio_device_icon();
                 }
@@ -543,7 +543,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
         Log.i(TAG, "LC:onResume:2");
 
         do_not_close_on_pause = false;
-        Callstate.audio_group_active = true;
+        Callstate.get().audio_group_active = true;
 
         if (conf_id.equals("-1"))
         {
@@ -710,7 +710,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
         // Log.i(TAG, "toxav_groupchat_disable_av:A:gid=" + conf_id);
         toxav_groupchat_disable_av(tox_conference_by_confid__wrapper(conf_id));
 
-        Callstate.audio_group_active = false;
+        Callstate.get().audio_group_active = false;
 
         conf_id = "-1";
 
@@ -829,12 +829,12 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 {
                     Log.i(TAG, "update_group_audio_device_icon:enter");
 
-                    if (Callstate.audio_device == 0)
+                    if (Callstate.get().audio_device == 0)
                     {
                         Log.i(TAG, "update_group_audio_device_icon:clear");
                         group_audio_device_icon.setImageDrawable(null);
                     }
-                    else if (Callstate.audio_device == 1)
+                    else if (Callstate.get().audio_device == 1)
                     {
                         Log.i(TAG, "update_group_audio_device_icon:headset");
                         Drawable d4 = new IconicsDrawable(caa).icon(GoogleMaterial.Icon.gmd_headset).backgroundColor(
@@ -842,7 +842,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                                 80);
                         group_audio_device_icon.setImageDrawable(d4);
                     }
-                    else if (Callstate.audio_device == 2)
+                    else if (Callstate.get().audio_device == 2)
                     {
                         Log.i(TAG, "update_group_audio_device_icon:bluetooth");
                         Drawable d4 = new IconicsDrawable(caa).icon(
@@ -1444,7 +1444,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
     public static void close_conference_audio_activity()
     {
         Log.i(TAG, "reset_values:002");
-        Callstate.reset_values();
+        Callstate.get().reset_values();
         conf_id = "-1";
         conf_id_prev = "-1";
 

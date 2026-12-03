@@ -345,7 +345,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         misc_button_pad = (TextView) findViewById(R.id.misc_button_pad);
         calling_friend_online_status = (View) findViewById(R.id.calling_friend_online_status);
 
-        int conn_status = tox_friend_get_connection_status(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey));
+        int conn_status = tox_friend_get_connection_status(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey));
         if (conn_status == ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value)
         {
             calling_friend_online_status.setBackgroundColor(Color.parseColor("#04b431"));
@@ -647,16 +647,16 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             final Drawable d1 = caller_avatar_view.getDrawable();
 
             String fname = get_vfs_image_filename_friend_avatar(
-                    tox_friend_by_public_key__wrapper(Callstate.friend_pubkey));
+                    tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey));
 
             if (fname != null)
             {
                 put_vfs_image_on_imageview_real(this, caller_avatar_view, d1, fname, false, true, main_get_friend(
-                        tox_friend_by_public_key__wrapper(Callstate.friend_pubkey)));
+                        tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey)));
                 if (call_contact_avatar != null)
                 {
                     put_vfs_image_on_imageview_real(this, call_contact_avatar, d1, fname, false, true, main_get_friend(
-                            tox_friend_by_public_key__wrapper(Callstate.friend_pubkey)));
+                            tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey)));
                 }
             }
         }
@@ -691,7 +691,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         debug001_text = (TextView) findViewById(R.id.debug001_text);
         debug001_text.setText("VIDEO");
-        if (Callstate.audio_call)
+        if (Callstate.get().audio_call)
         {
             debug001_text.setText("*AUDIO*");
         }
@@ -906,12 +906,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         accept_button.setBackgroundResource(R.drawable.call_btn_accept);
         accept_button.setColorFilter(Color.WHITE);
 
-        if (Callstate.accepted_call == 1)
+        if (Callstate.get().accepted_call == 1)
         {
             // HINT: also when starting a call ourselves!!
-            caller_avatar_view.setVisibility(Callstate.audio_call ? View.VISIBLE : View.GONE);
+            caller_avatar_view.setVisibility(Callstate.get().audio_call ? View.VISIBLE : View.GONE);
             set_call_action_visible(accept_button, false);
-            set_call_action_visible(camera_toggle_button, !Callstate.audio_call);
+            set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
             set_call_action_visible(mute_button, true);
             update_quality_button_visibility();
             update_quality_button();
@@ -1005,7 +1005,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         initViewParams();
         Log.i(TAG, "start:0003");
 
-        top_text_line_str1 = Callstate.friend_alias_name;
+        top_text_line_str1 = Callstate.get().friend_alias_name;
         top_text_line_str2 = "";
         top_text_line_str3 = "";
         top_text_line_str4 = "";
@@ -1026,15 +1026,15 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     else
                     {
                         Log.i(TAG,
-                              "accept_button:onTouch:003 " + Callstate.accepted_call + " " + Callstate.friend_pubkey);
-                        if (Callstate.accepted_call != 1)
+                              "accept_button:onTouch:003 " + Callstate.get().accepted_call + " " + Callstate.get().friend_pubkey);
+                        if (Callstate.get().accepted_call != 1)
                         {
                             Log.i(TAG, "answer button pressed");
-                            Log.i(TAG, "accept_button:onTouch:004 " + Callstate.audio_call);
+                            Log.i(TAG, "accept_button:onTouch:004 " + Callstate.get().audio_call);
 
-                            if (Callstate.audio_call)
+                            if (Callstate.get().audio_call)
                             {
-                                int res1 = toxav_answer(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
+                                int res1 = toxav_answer(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
                                                         GLOBAL_AUDIO_BITRATE, 0);
 
                                 Log.i(TAG, "accept_button:onTouch:004:001" + res1);
@@ -1043,12 +1043,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                                     Log.i(TAG, "accept_button:onTouch:004:002");
                                     return true;
                                 }
-                                Callstate.tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_SENDING_V.value;
+                                Callstate.get().tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_SENDING_V.value;
                                 Log.i(TAG, "accept_button:onTouch:004:003");
                             }
                             else
                             {
-                                int res2 = toxav_answer(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
+                                int res2 = toxav_answer(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
                                                         GLOBAL_AUDIO_BITRATE, GLOBAL_VIDEO_BITRATE);
                                 Log.i(TAG, "accept_button:onTouch:004:011: " + res2);
 
@@ -1058,25 +1058,25 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                                     return true;
                                 }
 
-                                Callstate.tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_SENDING_V.value;
+                                Callstate.get().tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_SENDING_V.value;
                                 Log.i(TAG, "accept_button:onTouch:004:014");
                             }
 
-                            Callstate.accepted_call = 1;
+                            Callstate.get().accepted_call = 1;
                             Log.i(TAG, "accept_button:onTouch:005");
 
-                            caller_avatar_view.setVisibility(Callstate.audio_call ? View.VISIBLE : View.GONE);
+                            caller_avatar_view.setVisibility(Callstate.get().audio_call ? View.VISIBLE : View.GONE);
                             set_call_action_visible(accept_button, false);
-                            set_call_action_visible(camera_toggle_button, !Callstate.audio_call);
+                            set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
                             set_call_action_visible(mute_button, true);
                             update_quality_button_visibility();
                             update_quality_button();
                             update_mute_button();
                             update_camera_button();
 
-                            Callstate.call_start_timestamp = System.currentTimeMillis();
+                            Callstate.get().call_start_timestamp = System.currentTimeMillis();
                             String a = "" +
-                                       (int) ((Callstate.call_start_timestamp - Callstate.call_init_timestamp) / 1000) +
+                                       (int) ((Callstate.get().call_start_timestamp - Callstate.get().call_init_timestamp) / 1000) +
                                        "s";
                             top_text_line_str2 = a;
                             update_top_text_line();
@@ -1085,11 +1085,11 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                             on_call_started_actions();
                             Log.i(TAG, "accept_button:onTouch:006");
 
-                            if (Callstate.audio_call)
+                            if (Callstate.get().audio_call)
                             {
-                                Log.i(TAG, "accept_button:onTouch:006 " + Callstate.audio_call);
+                                Log.i(TAG, "accept_button:onTouch:006 " + Callstate.get().audio_call);
 
-                                toggle_osd_view_including_cam_preview(!Callstate.audio_call);
+                                toggle_osd_view_including_cam_preview(!Callstate.get().audio_call);
                             }
 
                         }
@@ -1252,11 +1252,11 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 value1 = (int) (value1 * 1.5);
             }
 
-            int res = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
+            int res = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
                                        ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MAX_BITRATE.value, value1);
             Log.i(TAG, "max_v_birate_set:res=" + res);
 
-            int res2 = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
+            int res2 = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
                                         ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MIN_BITRATE.value, value2);
             Log.i(TAG, "min_v_birate_set:res=" + res2);
         }
@@ -1270,7 +1270,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     public static void close_calling_activity()
     {
         Log.i(TAG, "reset_values:001");
-        Callstate.reset_values();
+        Callstate.get().reset_values();
         // close calling activity --------
         try
         {
@@ -1302,7 +1302,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
      */
     static void update_quality_button_visibility()
     {
-        boolean visible = Callstate.accepted_call == 1 && !Callstate.audio_call;
+        boolean visible = Callstate.get().accepted_call == 1 && !Callstate.get().audio_call;
         set_call_action_visible(quality_toggle_button, visible);
     }
 
@@ -1433,7 +1433,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 max_bitrate = (int) (max_bitrate * 1.5);
             }
 
-            long friendnum = tox_friend_by_public_key__wrapper(Callstate.friend_pubkey);
+            long friendnum = tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey);
 
             int res1 = toxav_option_set(friendnum,
                                         ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_ENCODER_VIDEO_MAX_BITRATE.value,
@@ -1514,8 +1514,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     {
         try
         {
-            final long width = Callstate.frame_width_px;
-            final long height = Callstate.frame_height_px;
+            final long width = Callstate.get().frame_width_px;
+            final long height = Callstate.get().frame_height_px;
             if ((width > 0) && (height > 0))
             {
                 return width + "\u00D7" + height;
@@ -1557,7 +1557,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
         else
         {
-            call_subtitle.setText(ca.getString(Callstate.audio_call ? R.string.call_audio : R.string.call_video));
+            call_subtitle.setText(ca.getString(Callstate.get().audio_call ? R.string.call_audio : R.string.call_video));
         }
     }
 
@@ -1697,7 +1697,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         super.onResume();
 
         tox_set_onion_active(0);
-        Callstate.incoming_one_on_one_call = false;
+        Callstate.get().incoming_one_on_one_call = false;
 
         try
         {
@@ -1736,14 +1736,14 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
                     manager.startBluetoothSco();
                     // manager.setBluetoothScoOn(true);
-                    Callstate.audio_device = 2;
+                    Callstate.get().audio_device = 2;
                     update_audio_device_icon();
                 }
                 else
                 {
                     // headset plugged in
                     Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
-                    Callstate.audio_device = 1;
+                    Callstate.get().audio_device = 1;
                     set_audio_to_headset(manager);
                     update_audio_device_icon();
                     // manager.setBluetoothScoOn(false);
@@ -1808,9 +1808,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }, 1000 / update_per_sec);
         // update every x times per second -----------
 
-        if (Callstate.audio_call)
+        if (Callstate.get().audio_call)
         {
-            toggle_osd_view_including_cam_preview(!Callstate.audio_call);
+            toggle_osd_view_including_cam_preview(!Callstate.get().audio_call);
         }
 
         // ------- start audio calling service and notification -------
@@ -1932,13 +1932,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         {
         }
 
-        if ((Callstate.state != 0) || (Callstate.audio_group_active) || (Callstate.audio_ngc_group_active))
+        if ((Callstate.get().state != 0) || (Callstate.get().audio_group_active) || (Callstate.get().audio_ngc_group_active))
         {
-            if (Callstate.audio_group_active)
+            if (Callstate.get().audio_group_active)
             {
 
             }
-            else if (Callstate.audio_ngc_group_active)
+            else if (Callstate.get().audio_ngc_group_active)
             {
 
             }
@@ -2020,7 +2020,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 if (isBluetoothConnected())
                 {
                     Log.i(TAG, "AUDIOROUTE:stopBluetoothSco:2");
-                    Callstate.audio_device = 0;
+                    Callstate.get().audio_device = 0;
                     manager.stopBluetoothSco();
                     set_audio_to_loudspeaker(manager);
                 }
@@ -2151,7 +2151,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         Log.i(TAG, "cameraHasOpened:**************** CAMERA OPEN ****************");
         Log.i(TAG, "cameraHasOpened:**************** CAMERA OPEN ****************");
         Log.i(TAG, "cameraHasOpened:**************** CAMERA OPEN ****************");
-        Callstate.camera_opened = true;
+        Callstate.get().camera_opened = true;
         try
         {
             SurfaceHolder holder = cameraSurfacePreview.getSurfaceHolder();
@@ -2397,8 +2397,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
 
         Log.i(TAG, "turn*ON*Screen");
-        Callstate.other_video_enabled = 1;
-        Callstate.my_video_enabled = 1;
+        Callstate.get().other_video_enabled = 1;
+        Callstate.get().my_video_enabled = 1;
         MainActivity.video_render_visible = true;
     }
 
@@ -2415,8 +2415,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
 
         Log.i(TAG, "turnOffScreen");
-        Callstate.other_video_enabled = 0;
-        Callstate.my_video_enabled = 0;
+        Callstate.get().other_video_enabled = 0;
+        Callstate.get().my_video_enabled = 0;
         MainActivity.video_render_visible = false;
     }
 
@@ -2441,8 +2441,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
 
         Log.i(TAG, "turn*ON*Screen");
-        Callstate.other_video_enabled = 1;
-        Callstate.my_video_enabled = 1;
+        Callstate.get().other_video_enabled = 1;
+        Callstate.get().my_video_enabled = 1;
         MainActivity.video_render_visible = true;
 
         if (wl1 == null)
@@ -2487,8 +2487,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
 
         Log.i(TAG, "turnOffScreen");
-        Callstate.other_video_enabled = 0;
-        Callstate.my_video_enabled = 0;
+        Callstate.get().other_video_enabled = 0;
+        Callstate.get().my_video_enabled = 0;
         MainActivity.video_render_visible = false;
 
         // turn off screen
@@ -2555,7 +2555,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             if (event.values[0] < proximity_sensor.getMaximumRange())
             {
                 // close to ear
-                if (Callstate.audio_speaker == true)
+                if (Callstate.get().audio_speaker == true)
                 {
                     Log.i(TAG, "AUDIOROUTE:onSensorChanged:--> EAR");
 
@@ -2579,7 +2579,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             else
             {
                 // away from ear
-                if (Callstate.audio_speaker == false)
+                if (Callstate.get().audio_speaker == false)
                 {
                     Log.i(TAG, "AUDIOROUTE:onSensorChanged:--> speaker");
 
@@ -2830,7 +2830,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     CallingActivity.video_box_right_top_01.setVisibility(View.GONE);
                     CallingActivity.box_right_volumeslider_01.setVisibility(View.GONE);
                     CallingActivity.volume_rail_open = false;
-                    CallingActivity.set_volume_handle_visible(Callstate.accepted_call == 1);
+                    CallingActivity.set_volume_handle_visible(Callstate.get().accepted_call == 1);
                     CallingActivity.video_box_aec.setVisibility(View.GONE);
                     CallingActivity.update_quality_button_visibility();
                 }
@@ -2880,13 +2880,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     void update_call_time()
     {
         update_custom_status();
-        if (Callstate.accepted_call == 1)
+        if (Callstate.get().accepted_call == 1)
         {
-            if (Callstate.call_start_timestamp != -1)
+            if (Callstate.get().call_start_timestamp != -1)
             {
 
                 String duration = format_timeduration_from_seconds(
-                        (System.currentTimeMillis() - Callstate.call_start_timestamp) / 1000);
+                        (System.currentTimeMillis() - Callstate.get().call_start_timestamp) / 1000);
                 right_left_text_1.setText(duration);
                 if (call_subtitle != null)
                 {
@@ -2915,18 +2915,18 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 {
                     Log.i(TAG, "update_audio_device_icon:enter");
 
-                    if (Callstate.audio_device == 0)
+                    if (Callstate.get().audio_device == 0)
                     {
                         Log.i(TAG, "update_audio_device_icon:clear");
                         audio_device_icon.setImageDrawable(null);
                     }
-                    else if (Callstate.audio_device == 1)
+                    else if (Callstate.get().audio_device == 1)
                     {
                         Log.i(TAG, "update_audio_device_icon:headset");
                         audio_device_icon.setImageResource(R.drawable.call_ic_headset);
                         audio_device_icon.setColorFilter(call_color(R.color.call_text_primary));
                     }
-                    else if (Callstate.audio_device == 2)
+                    else if (Callstate.get().audio_device == 2)
                     {
                         Log.i(TAG, "update_audio_device_icon:bluetooth");
                         audio_device_icon.setImageResource(R.drawable.call_ic_bluetooth);
@@ -2958,7 +2958,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 {
                     try
                     {
-                        toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
+                        toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
                                          ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_DECODER_VIDEO_ADD_DELAY_MS.value,
                                          -PREF__video_play_delay_ms);
                     }
@@ -2970,7 +2970,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
                     try
                     {
-                        int res = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
+                        int res = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
                                                    ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_DECODER_VIDEO_BUFFER_MS.value,
                                                    GLOBAL_AV_BUFFER_MS);
                         Log.i(TAG,
@@ -3466,7 +3466,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 return;
             }
             boolean preview_visible = false;
-            if ((video_box_self_preview_01 != null) && (!Callstate.audio_call)
+            if ((video_box_self_preview_01 != null) && (!Callstate.get().audio_call)
                     && (!self_preview_hidden_by_user)
                     && (video_box_self_preview_01.getVisibility() == View.VISIBLE))
             {
@@ -3579,13 +3579,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 try
                 {
                     CallingActivity.video_box_self_preview_01.setVisibility(
-                            Callstate.audio_call ? View.GONE : View.VISIBLE);
+                            Callstate.get().audio_call ? View.GONE : View.VISIBLE);
                     apply_self_preview_visibility();
                     CallingActivity.update_quality_button_visibility();
                     CallingActivity.caller_avatar_view.setVisibility(
-                            Callstate.audio_call ? View.VISIBLE : View.GONE);
+                            Callstate.get().audio_call ? View.VISIBLE : View.GONE);
                     set_call_action_visible(accept_button, false);
-                    set_call_action_visible(camera_toggle_button, !Callstate.audio_call);
+                    set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
                     set_call_action_visible(mute_button, true);
                     update_quality_button();
                     update_mute_button();
@@ -3651,7 +3651,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
 
 */
-            final int v_bitrate_bps = (int) Callstate.video_bitrate * 1000;
+            final int v_bitrate_bps = (int) Callstate.get().video_bitrate * 1000;
 
             reconfigure_h264_encoder(v_bitrate_bps, frame_width_px, frame_height_px);
 

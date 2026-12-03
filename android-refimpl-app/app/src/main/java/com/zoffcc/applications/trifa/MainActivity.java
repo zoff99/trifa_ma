@@ -1900,7 +1900,7 @@ public class MainActivity extends AppCompatActivity
                             // profile
                             try
                             {
-                                if (Callstate.state == 0)
+                                if (Callstate.get().state == 0)
                                 {
                                     Log.i(TAG, "start profile activity");
                                     Intent intent = new Intent(context_s, ProfileActivity.class);
@@ -1917,7 +1917,7 @@ public class MainActivity extends AppCompatActivity
                             // settings
                             try
                             {
-                                if (Callstate.state == 0)
+                                if (Callstate.get().state == 0)
                                 {
                                     Log.i(TAG, "start settings activity");
                                     Intent intent = new Intent(context_s, SettingsActivity.class);
@@ -2065,10 +2065,10 @@ public class MainActivity extends AppCompatActivity
         // -------- drawer ------------
         // -------- drawer ------------
         // reset calling state
-        Callstate.state = 0;
-        Callstate.tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value;
-        Callstate.call_first_video_frame_received = -1;
-        Callstate.call_first_audio_frame_received = -1;
+        Callstate.get().state = 0;
+        Callstate.get().tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value;
+        Callstate.get().call_first_video_frame_received = -1;
+        Callstate.get().call_first_audio_frame_received = -1;
         VIDEO_FRAME_RATE_OUTGOING = 0;
         last_video_frame_sent = -1;
         VIDEO_FRAME_RATE_INCOMING = 0;
@@ -2076,13 +2076,13 @@ public class MainActivity extends AppCompatActivity
         count_video_frame_received = 0;
         count_video_frame_sent = 0;
         Log.i(TAG, "friend_pubkey:set:002");
-        Callstate.friend_pubkey = "-1";
-        Callstate.friend_number = -1;
-        Callstate.audio_speaker = true;
-        Callstate.other_audio_enabled = 1;
-        Callstate.other_video_enabled = 1;
-        Callstate.my_audio_enabled = 1;
-        Callstate.my_video_enabled = 1;
+        Callstate.get().friend_pubkey = "-1";
+        Callstate.get().friend_number = -1;
+        Callstate.get().audio_speaker = true;
+        Callstate.get().other_audio_enabled = 1;
+        Callstate.get().other_video_enabled = 1;
+        Callstate.get().my_audio_enabled = 1;
+        Callstate.get().my_video_enabled = 1;
 
         String native_api = getNativeLibAPI();
         mt.setText(mt.getText() + "\n" + native_api);
@@ -4821,7 +4821,7 @@ public class MainActivity extends AppCompatActivity
                                         @Override
                                         public void run()
                                         {
-                                            Callstate.java_video_play_delay = System.currentTimeMillis() - frame_ts_surface;
+                                            Callstate.get().java_video_play_delay = System.currentTimeMillis() - frame_ts_surface;
                                         }
                                     });
                                 }
@@ -4882,7 +4882,7 @@ public class MainActivity extends AppCompatActivity
                                     if ((video_frame_image_valid == true) && video_render_visible)
                                     {
                                         CallingActivity.mContentView.setBitmap(video_frame_image);
-                                        Callstate.java_video_play_delay = System.currentTimeMillis() - frame_ts;
+                                        Callstate.get().java_video_play_delay = System.currentTimeMillis() - frame_ts;
                                     }
                                 }
                                 catch (Exception e)
@@ -5614,7 +5614,7 @@ public class MainActivity extends AppCompatActivity
 
     static void android_toxav_callback_call_cb_method(long friend_number, int audio_enabled, int video_enabled)
     {
-        if (Callstate.state != 0)
+        if (Callstate.get().state != 0)
         {
             // we are already in a call, let the helper decide what to do
             HelperCall.on_second_incoming_call(friend_number);
@@ -5632,7 +5632,7 @@ public class MainActivity extends AppCompatActivity
             {
                 try
                 {
-                    if (Callstate.state == 0)
+                    if (Callstate.get().state == 0)
                     {
                         Log.i(TAG, "CALL:start:show activity");
 
@@ -5647,30 +5647,30 @@ public class MainActivity extends AppCompatActivity
 
                         if (f_video_enabled == 0)
                         {
-                            Callstate.audio_call = true;
+                            Callstate.get().audio_call = true;
                             set_debug_text("_AUDIO_");
 
                             Log.i(TAG, "toxav_call:Callstate.audio_call = true");
                         }
                         else
                         {
-                            Callstate.audio_call = false;
+                            Callstate.get().audio_call = false;
                             set_debug_text("VIDEO");
 
                             Log.i(TAG, "toxav_call:Callstate.audio_call = false");
                         }
 
-                        Callstate.state = 1;
-                        Callstate.incoming_one_on_one_call = true;
-                        Callstate.accepted_call = 0;
-                        Callstate.call_first_video_frame_received = -1;
-                        Callstate.call_first_audio_frame_received = -1;
-                        Callstate.call_start_timestamp = -1;
-                        Callstate.audio_speaker = true;
-                        Callstate.other_audio_enabled = 1;
-                        Callstate.other_video_enabled = 1;
-                        Callstate.my_audio_enabled = 1;
-                        Callstate.my_video_enabled = 1;
+                        Callstate.get().state = 1;
+                        Callstate.get().incoming_one_on_one_call = true;
+                        Callstate.get().accepted_call = 0;
+                        Callstate.get().call_first_video_frame_received = -1;
+                        Callstate.get().call_first_audio_frame_received = -1;
+                        Callstate.get().call_start_timestamp = -1;
+                        Callstate.get().audio_speaker = true;
+                        Callstate.get().other_audio_enabled = 1;
+                        Callstate.get().other_video_enabled = 1;
+                        Callstate.get().my_audio_enabled = 1;
+                        Callstate.get().my_video_enabled = 1;
                         VIDEO_FRAME_RATE_OUTGOING = 0;
                         last_video_frame_sent = -1;
                         count_video_frame_received = 0;
@@ -5688,12 +5688,12 @@ public class MainActivity extends AppCompatActivity
                         }
                         Intent intent = new Intent(context_s.getApplicationContext(), CallingActivity.class);
                         Log.i(TAG, "friend_pubkey:set:003");
-                        Callstate.friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(fn);
-                        Callstate.friend_number = fn;
-                        Callstate.friend_alias_name = get_friend_name_from_pubkey(Callstate.friend_pubkey);
-                        Callstate.other_audio_enabled = f_audio_enabled;
-                        Callstate.other_video_enabled = f_video_enabled;
-                        Callstate.call_init_timestamp = System.currentTimeMillis();
+                        Callstate.get().friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(fn);
+                        Callstate.get().friend_number = fn;
+                        Callstate.get().friend_alias_name = get_friend_name_from_pubkey(Callstate.get().friend_pubkey);
+                        Callstate.get().other_audio_enabled = f_audio_enabled;
+                        Callstate.get().other_video_enabled = f_video_enabled;
+                        Callstate.get().call_init_timestamp = System.currentTimeMillis();
                         main_activity_s.startActivityForResult(intent, CallingActivity_ID);
                     }
                 }
@@ -5742,17 +5742,17 @@ public class MainActivity extends AppCompatActivity
     {
         final long incoming_video_frame_ts = System.currentTimeMillis();
 
-        if (Callstate.other_video_enabled == 0)
+        if (Callstate.get().other_video_enabled == 0)
         {
             return;
         }
 
-        if (Callstate.audio_call)
+        if (Callstate.get().audio_call)
         {
             return;
         }
 
-        if (Callstate.friend_number != friend_number)
+        if (Callstate.get().friend_number != friend_number)
         {
             // not the friend we are in call with now
             return;
@@ -5765,26 +5765,26 @@ public class MainActivity extends AppCompatActivity
         //              "toxav_video_receive_frame:from=" + friend_number + " video width=" + frame_width_px + " video height=" +
         //              frame_height_px + " call_first_video_frame_received=" + Callstate.call_first_video_frame_received);
 
-        if ((Callstate.call_first_video_frame_received == -1) || (Callstate.frame_width_px != frame_width_px) ||
-            (Callstate.frame_height_px != frame_height_px) || (Callstate.ystride != ystride) ||
-            (Callstate.ustride != ustride) || (Callstate.vstride != vstride))
+        if ((Callstate.get().call_first_video_frame_received == -1) || (Callstate.get().frame_width_px != frame_width_px) ||
+            (Callstate.get().frame_height_px != frame_height_px) || (Callstate.get().ystride != ystride) ||
+            (Callstate.get().ustride != ustride) || (Callstate.get().vstride != vstride))
         {
             //            Log.i(TAG, "toxav_video_receive_frame:from=" + friend_number + " video width=" + frame_width_px +
             //                       " video height=" + frame_height_px);
-            Callstate.call_first_video_frame_received = System.currentTimeMillis();
+            Callstate.get().call_first_video_frame_received = System.currentTimeMillis();
             last_video_frame_received = System.currentTimeMillis();
             count_video_frame_received++;
             // allocate new video buffer on 1 frame
             allocate_video_buffer_1((int) frame_width_px, (int) frame_height_px, ystride, ustride, vstride);
             temp_string_a =
-                    "" + (int) ((Callstate.call_first_video_frame_received - Callstate.call_start_timestamp) / 1000) +
+                    "" + (int) ((Callstate.get().call_first_video_frame_received - Callstate.get().call_start_timestamp) / 1000) +
                     "s";
             CallingActivity.update_top_text_line(temp_string_a, 3);
-            Callstate.frame_width_px = frame_width_px;
-            Callstate.frame_height_px = frame_height_px;
-            Callstate.ystride = ystride;
-            Callstate.ustride = ustride;
-            Callstate.vstride = vstride;
+            Callstate.get().frame_width_px = frame_width_px;
+            Callstate.get().frame_height_px = frame_height_px;
+            Callstate.get().ystride = ystride;
+            Callstate.get().ustride = ustride;
+            Callstate.get().vstride = vstride;
 
             // The incoming resolution changed (or this is the first frame).
             // Refresh the call-stats popup so it shows the new size right
@@ -5870,7 +5870,7 @@ public class MainActivity extends AppCompatActivity
 
     static void android_toxav_callback_call_state_cb_method(long friend_number, int a_TOXAV_FRIEND_CALL_STATE)
     {
-        if (Callstate.friend_number != friend_number)
+        if (Callstate.get().friend_number != friend_number)
         {
             // not the friend we are in call with now
             return;
@@ -5878,19 +5878,19 @@ public class MainActivity extends AppCompatActivity
 
         Log.i(TAG, "toxav_call_state:INCOMING_CALL:from=" + friend_number + " state=" + a_TOXAV_FRIEND_CALL_STATE);
         Log.i(TAG, "Callstate.tox_call_state:INCOMING_CALL=" + a_TOXAV_FRIEND_CALL_STATE + " old=" +
-                   Callstate.tox_call_state);
+                   Callstate.get().tox_call_state);
 
-        if (Callstate.state == 1)
+        if (Callstate.get().state == 1)
         {
-            int old_value = Callstate.tox_call_state;
-            Callstate.tox_call_state = a_TOXAV_FRIEND_CALL_STATE;
+            int old_value = Callstate.get().tox_call_state;
+            Callstate.get().tox_call_state = a_TOXAV_FRIEND_CALL_STATE;
 
             if ((a_TOXAV_FRIEND_CALL_STATE &
                  (TOXAV_FRIEND_CALL_STATE_SENDING_A.value + TOXAV_FRIEND_CALL_STATE_SENDING_V.value +
                   TOXAV_FRIEND_CALL_STATE_ACCEPTING_A.value + TOXAV_FRIEND_CALL_STATE_ACCEPTING_V.value)) > 0)
             {
                 Log.i(TAG, "toxav_call_state:from=" + friend_number + " call starting");
-                Callstate.call_start_timestamp = System.currentTimeMillis();
+                Callstate.get().call_start_timestamp = System.currentTimeMillis();
                 Runnable myRunnable = new Runnable()
                 {
                     @Override
@@ -5914,9 +5914,9 @@ public class MainActivity extends AppCompatActivity
                             e.printStackTrace();
                         }
 
-                        if (Callstate.audio_call)
+                        if (Callstate.get().audio_call)
                         {
-                            toggle_osd_view_including_cam_preview(!Callstate.audio_call);
+                            toggle_osd_view_including_cam_preview(!Callstate.get().audio_call);
                         }
                     }
                 };
@@ -5924,9 +5924,9 @@ public class MainActivity extends AppCompatActivity
                 Log.i(TAG, "on_call_started_actions:02");
                 on_call_started_actions();
 
-                if (Callstate.audio_call)
+                if (Callstate.get().audio_call)
                 {
-                    toggle_osd_view_including_cam_preview(!Callstate.audio_call);
+                    toggle_osd_view_including_cam_preview(!Callstate.get().audio_call);
                 }
             }
             else if ((a_TOXAV_FRIEND_CALL_STATE & (TOXAV_FRIEND_CALL_STATE_FINISHED.value)) > 0)
@@ -5950,7 +5950,7 @@ public class MainActivity extends AppCompatActivity
 
     static void android_toxav_callback_bit_rate_status_cb_method(long friend_number, long audio_bit_rate, long video_bit_rate)
     {
-        if (Callstate.friend_number != friend_number)
+        if (Callstate.get().friend_number != friend_number)
         {
             // not the friend we are in call with now
             return;
@@ -5961,7 +5961,7 @@ public class MainActivity extends AppCompatActivity
         //      video_bit_rate);
 
         // TODO: suggested bitrates!!!! ---------------
-        if (Callstate.state == 1)
+        if (Callstate.get().state == 1)
         {
             final long friend_number_ = friend_number;
             long audio_bit_rate2 = audio_bit_rate;
@@ -6016,37 +6016,37 @@ public class MainActivity extends AppCompatActivity
         if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_DECODER_IN_USE_VP8.value)
         {
             // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:3:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
-            Callstate.video_in_codec = VIDEO_CODEC_VP8;
+            Callstate.get().video_in_codec = VIDEO_CODEC_VP8;
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_DECODER_IN_USE_H264.value)
         {
             // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:4:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
-            Callstate.video_in_codec = VIDEO_CODEC_H264;
+            Callstate.get().video_in_codec = VIDEO_CODEC_H264;
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_DECODER_IN_USE_H265.value)
         {
             // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:4:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
-            Callstate.video_in_codec = VIDEO_CODEC_H265;
+            Callstate.get().video_in_codec = VIDEO_CODEC_H265;
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_ENCODER_IN_USE_VP8.value)
         {
-            Callstate.video_out_codec = VIDEO_CODEC_VP8;
+            Callstate.get().video_out_codec = VIDEO_CODEC_VP8;
             // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:1:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_ENCODER_IN_USE_H264.value)
         {
-            Callstate.video_out_codec = VIDEO_CODEC_H264;
+            Callstate.get().video_out_codec = VIDEO_CODEC_H264;
             // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:2:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_DECODER_CURRENT_BITRATE.value)
         {
-            Callstate.video_in_bitrate = comm_number;
+            Callstate.get().video_in_bitrate = comm_number;
             // Log.i(TAG,
             //      "android_toxav_callback_call_comm_cb_method:TOXAV_CALL_COMM_DECODER_CURRENT_BITRATE:" + comm_number);
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_ENCODER_CURRENT_BITRATE.value)
         {
-            Callstate.video_bitrate = comm_number;
+            Callstate.get().video_bitrate = comm_number;
             // Log.i(TAG,
             //      "android_toxav_callback_call_comm_cb_method:TOXAV_CALL_COMM_ENCODER_CURRENT_BITRATE:" + comm_number);
         }
@@ -6054,15 +6054,15 @@ public class MainActivity extends AppCompatActivity
         {
             if (comm_number < 0)
             {
-                Callstate.play_buffer_entries = 0;
+                Callstate.get().play_buffer_entries = 0;
             }
             else if (comm_number > 9900)
             {
-                Callstate.play_buffer_entries = 99;
+                Callstate.get().play_buffer_entries = 99;
             }
             else
             {
-                Callstate.play_buffer_entries = (int) comm_number;
+                Callstate.get().play_buffer_entries = (int) comm_number;
                 // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:play_buffer_entries=:" + comm_number);
             }
         }
@@ -6070,15 +6070,15 @@ public class MainActivity extends AppCompatActivity
         {
             if (comm_number < 0)
             {
-                Callstate.round_trip_time = 0;
+                Callstate.get().round_trip_time = 0;
             }
             else if (comm_number > 9900)
             {
-                Callstate.round_trip_time = 9900;
+                Callstate.get().round_trip_time = 9900;
             }
             else
             {
-                Callstate.round_trip_time = comm_number;
+                Callstate.get().round_trip_time = comm_number;
                 // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:round_trip_time=:" + Callstate.round_trip_time);
             }
         }
@@ -6086,15 +6086,15 @@ public class MainActivity extends AppCompatActivity
         {
             if (comm_number < 0)
             {
-                Callstate.play_delay = 0;
+                Callstate.get().play_delay = 0;
             }
             else if (comm_number > 9900)
             {
-                Callstate.play_delay = 9900;
+                Callstate.get().play_delay = 9900;
             }
             else
             {
-                Callstate.play_delay = comm_number;
+                Callstate.get().play_delay = comm_number;
                 // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:play_delay=:" + Callstate.play_delay);
             }
         }
@@ -6159,15 +6159,15 @@ public class MainActivity extends AppCompatActivity
         //      "audio_play:android_toxav_callback_audio_receive_frame_cb_method:" + friend_number + " " + sample_count +
         //      " " + channels + " " + sampling_rate);
 
-        if (Callstate.friend_number != friend_number)
+        if (Callstate.get().friend_number != friend_number)
         {
             // not the friend we are in call with now
             return;
         }
 
-        if (Callstate.other_audio_enabled == 0)
+        if (Callstate.get().other_audio_enabled == 0)
         {
-            if (Callstate.call_first_audio_frame_received == -1)
+            if (Callstate.get().call_first_audio_frame_received == -1)
             {
                 sampling_rate_ = sampling_rate;
                 Log.i(TAG, "audio_play:read:incoming sampling_rate[0]=" + sampling_rate + " kHz");
@@ -6177,9 +6177,9 @@ public class MainActivity extends AppCompatActivity
             return;
         }
 
-        if (Callstate.call_first_audio_frame_received == -1)
+        if (Callstate.get().call_first_audio_frame_received == -1)
         {
-            Callstate.call_first_audio_frame_received = System.currentTimeMillis();
+            Callstate.get().call_first_audio_frame_received = System.currentTimeMillis();
             sampling_rate_ = sampling_rate;
             Log.i(TAG, "audio_play:read:incoming sampling_rate[1]=" + sampling_rate + " Hz");
             channels_ = channels;
@@ -6187,7 +6187,7 @@ public class MainActivity extends AppCompatActivity
                   "audio_play:read:init sample_count=" + sample_count + " channels=" + channels + " sampling_rate=" +
                   sampling_rate);
             temp_string_a =
-                    "" + (int) ((Callstate.call_first_audio_frame_received - Callstate.call_start_timestamp) / 1000) +
+                    "" + (int) ((Callstate.get().call_first_audio_frame_received - Callstate.get().call_start_timestamp) / 1000) +
                     "s";
             CallingActivity.update_top_text_line(temp_string_a, 4);
             // HINT: PCM_16 needs 2 bytes per sample per channel
@@ -6371,7 +6371,7 @@ public class MainActivity extends AppCompatActivity
 
     static void android_toxav_callback_group_audio_receive_frame_cb_method(long conference_number, long peer_number, long sample_count, int channels, long sampling_rate)
     {
-        if (!Callstate.audio_ngc_group_active)
+        if (!Callstate.get().audio_ngc_group_active)
         {
             return;
         }
@@ -6382,16 +6382,16 @@ public class MainActivity extends AppCompatActivity
             return;
         }
 
-        if (Callstate.call_first_audio_frame_received == -1)
+        if (Callstate.get().call_first_audio_frame_received == -1)
         {
-            Callstate.call_first_audio_frame_received = System.currentTimeMillis();
+            Callstate.get().call_first_audio_frame_received = System.currentTimeMillis();
             sampling_rate_ = sampling_rate;
             Log.i(TAG, "group_audio_receive_frame:read:incoming sampling_rate[1]=" + sampling_rate + " Hz");
             channels_ = channels;
             Log.i(TAG, "group_audio_receive_frame:read:init sample_count=" + sample_count + " channels=" + channels +
                        " sampling_rate=" + sampling_rate);
             temp_string_a =
-                    "" + (int) ((Callstate.call_first_audio_frame_received - Callstate.call_start_timestamp) / 1000) +
+                    "" + (int) ((Callstate.get().call_first_audio_frame_received - Callstate.get().call_start_timestamp) / 1000) +
                     "s";
             // HINT: PCM_16 needs 2 bytes per sample per channel
             AudioReceiver.buffer_size = ((int) ((48000 * 2) * 2)) * audio_out_buffer_mult; // TODO: this is really bad
@@ -6854,7 +6854,7 @@ public class MainActivity extends AppCompatActivity
                         // Log.i(TAG, "friend_connection_status:friend:" + friend_number + ":stop any calls");
                         toxav_call_control(friend_number, ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
 
-                        if (Callstate.friend_number == friend_number)
+                        if (Callstate.get().friend_number == friend_number)
                         {
                             CallAudioService.stop_me(false);
                         }
@@ -6914,7 +6914,7 @@ public class MainActivity extends AppCompatActivity
             HelperGeneric.update_friend_connection_status_helper(a_TOX_CONNECTION, f, false);
 
             // update connection status bar color on calling activity
-            if (friend_number == Callstate.friend_number)
+            if (friend_number == Callstate.get().friend_number)
             {
                 try
                 {

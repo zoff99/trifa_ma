@@ -47,7 +47,7 @@ public class HelperCall
         {
             int active = 0;
 
-            if (Callstate.state != 0)
+            if (Callstate.get().state != 0)
             {
                 active = 1;
             }

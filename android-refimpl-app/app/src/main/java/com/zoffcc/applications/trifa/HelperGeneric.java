@@ -104,7 +104,6 @@ import static com.zoffcc.applications.trifa.CallingActivity.send_sps_pps_every_x
 import static com.zoffcc.applications.trifa.CallingActivity.send_sps_pps_every_x_frames_current;
 import static com.zoffcc.applications.trifa.CallingActivity.set_vdelay_every_x_frames;
 import static com.zoffcc.applications.trifa.CallingActivity.set_vdelay_every_x_frames_current;
-import static com.zoffcc.applications.trifa.Callstate.java_video_encoder_first_frame_in;
 import static com.zoffcc.applications.trifa.HelperFriend.friend_call_push_url;
 import static com.zoffcc.applications.trifa.HelperFriend.main_get_friend;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
@@ -1588,10 +1587,10 @@ public class HelperGeneric
                             try
                             {
                                 CallingActivity.ca.right_top_text_1.setText(
-                                        "Out " + Callstate.codec_to_str(Callstate.video_out_codec) + " \u00B7 " +
-                                        Callstate.video_bitrate + " kbit/s");
-                                String incoming_line = "In " + Callstate.codec_to_str(Callstate.video_in_codec) +
-                                                       " \u00B7 " + Callstate.video_in_bitrate + " kbit/s";
+                                        "Out " + Callstate.codec_to_str(Callstate.get().video_out_codec) + " \u00B7 " +
+                                        Callstate.get().video_bitrate + " kbit/s");
+                                String incoming_line = "In " + Callstate.codec_to_str(Callstate.get().video_in_codec) +
+                                                       " \u00B7 " + Callstate.get().video_in_bitrate + " kbit/s";
                                 // Incoming resolution is only known once a
                                 // frame was decoded, so append it only then.
                                 String incoming_size = CallingActivity.get_incoming_video_size();
@@ -1601,8 +1600,8 @@ public class HelperGeneric
                                 }
                                 CallingActivity.ca.right_top_text_1b.setText(incoming_line);
                                 CallingActivity.ca.right_top_text_2.setText(
-                                        "Audio " + Callstate.audio_bitrate + " kbit/s \u00B7 delay " +
-                                        Callstate.play_delay + " ms");
+                                        "Audio " + Callstate.get().audio_bitrate + " kbit/s \u00B7 delay " +
+                                        Callstate.get().play_delay + " ms");
                             }
                             catch (Exception e)
                             {
@@ -1615,8 +1614,8 @@ public class HelperGeneric
                                 {
                                     String mode = MainActivity.PREF__use_H264_hw_encoding ? "H264 HW" : "H264 SW";
                                     CallingActivity.ca.call_debug_extra.setText(
-                                            "RTT " + Callstate.round_trip_time + " ms \u00B7 buffer " +
-                                            Callstate.play_buffer_entries + "\nEncoder " +
+                                            "RTT " + Callstate.get().round_trip_time + " ms \u00B7 buffer " +
+                                            Callstate.get().play_buffer_entries + "\nEncoder " +
                                             CallingActivity.get_video_encoder_size() + " \u00B7 " + mode);
                                 }
                             }
@@ -3410,9 +3409,9 @@ public class HelperGeneric
     {
         if (global_showing_messageview) return "UI_MSGVIEW";
         if (global_showing_anygroupview) return "UI_GROUPVIEW";
-        if (Callstate.state != 0) return "CALL_ACTIVE";
-        if (Callstate.audio_group_active) return "AUDIO_GROUP";
-        if (Callstate.audio_ngc_group_active) return "NGC_AUDIO_GROUP";
+        if (Callstate.get().state != 0) return "CALL_ACTIVE";
+        if (Callstate.get().audio_group_active) return "AUDIO_GROUP";
+        if (Callstate.get().audio_ngc_group_active) return "NGC_AUDIO_GROUP";
 
         if (need_wakeup_now)
         {
@@ -3441,8 +3440,8 @@ public class HelperGeneric
             last_log_battery_savings_criteria_ts = System.currentTimeMillis();
             Log.i(TAG, "battery_saving_can_sleep:global_self_connection_status:" + global_self_connection_status +
                        " global_showing_messageview=" + global_showing_messageview + " global_showing_anygroupview=" +
-                       global_showing_anygroupview + " Callstate.state=" + Callstate.state +
-                       " Callstate.audio_group_active=" + Callstate.audio_group_active +
+                       global_showing_anygroupview + " Callstate.state=" + Callstate.get().state +
+                       " Callstate.audio_group_active=" + Callstate.get().audio_group_active +
                        " global_self_last_went_online_timestamp=" + global_self_last_went_online_timestamp +
                        " global_self_last_went_online_timestamp2=" +
                        (System.currentTimeMillis() - global_self_last_went_online_timestamp) +
@@ -3454,8 +3453,8 @@ public class HelperGeneric
                        System.currentTimeMillis());
         }
 
-        if ((!global_showing_messageview) && (!global_showing_anygroupview) && (Callstate.state == 0) &&
-            (!Callstate.audio_group_active))
+        if ((!global_showing_messageview) && (!global_showing_anygroupview) && (Callstate.get().state == 0) &&
+            (!Callstate.get().audio_group_active))
         {
             if (global_self_last_went_online_timestamp != -1)
             {
@@ -3502,16 +3501,16 @@ public class HelperGeneric
         {
             cat = "UI_GROUPVIEW_OPEN";
         }
-        else if (Callstate.state != 0)
+        else if (Callstate.get().state != 0)
         {
             cat = "CALL_ACTIVE";
-            fields = "state=" + Callstate.state;
+            fields = "state=" + Callstate.get().state;
         }
-        else if (Callstate.audio_group_active)
+        else if (Callstate.get().audio_group_active)
         {
             cat = "AUDIO_GROUP_ACTIVE";
         }
-        else if (Callstate.audio_ngc_group_active)
+        else if (Callstate.get().audio_ngc_group_active)
         {
             cat = "NGC_AUDIO_GROUP_ACTIVE";
         }
@@ -3551,9 +3550,9 @@ public class HelperGeneric
                                     (fields != null ? "|" + fields : "") +
                                     "|msg=" + (global_showing_messageview ? "T" : "F") +
                                     "|grp=" + (global_showing_anygroupview ? "T" : "F") +
-                                    "|call=" + Callstate.state +
-                                    "|agrp=" + (Callstate.audio_group_active ? "T" : "F") +
-                                    "|ngc=" + (Callstate.audio_ngc_group_active ? "T" : "F") +
+                                    "|call=" + Callstate.get().state +
+                                    "|agrp=" + (Callstate.get().audio_group_active ? "T" : "F") +
+                                    "|ngc=" + (Callstate.get().audio_ngc_group_active ? "T" : "F") +
                                     "|conn=" + global_self_connection_status +
                                     "|online_ago=" + (global_self_last_went_online_timestamp == -1 ? "n/a"
                         : ((now - global_self_last_went_online_timestamp) / 1000) + "s") +
@@ -4607,7 +4606,7 @@ public class HelperGeneric
         {
         }
 
-        if ((Callstate.state != 0) || (Callstate.audio_group_active) || (Callstate.audio_ngc_group_active))
+        if ((Callstate.get().state != 0) || (Callstate.get().audio_group_active) || (Callstate.get().audio_ngc_group_active))
         {
             Log.i(TAG,"stop_audio_system:001:preset_TRUE");
             stop_audio_system();
@@ -4624,7 +4623,7 @@ public class HelperGeneric
         {
         }
 
-        if ((Callstate.state != 0) || (Callstate.audio_group_active) || (Callstate.audio_ngc_group_active))
+        if ((Callstate.get().state != 0) || (Callstate.get().audio_group_active) || (Callstate.get().audio_ngc_group_active))
         {
             Log.i(TAG,"restart_audio_system__normal_call:002:preset_TRUE");
             restart_audio_system();
@@ -4650,7 +4649,7 @@ public class HelperGeneric
                             Log.i(TAG, "AUDIOROUTE:setCommunicationDevice type:" + targetType + " result:" + result);
                             if (result)
                             {
-                                Callstate.audio_speaker = true;
+                                Callstate.get().audio_speaker = true;
                             }
                         }
                     }
@@ -4663,7 +4662,7 @@ public class HelperGeneric
                 manager.setWiredHeadsetOn(false);
                 manager.setBluetoothScoOn(false);
                 manager.setSpeakerphoneOn(true);
-                Callstate.audio_speaker = true;
+                Callstate.get().audio_speaker = true;
             }
         }
         catch (Exception e)
@@ -4696,7 +4695,7 @@ public class HelperGeneric
                             Log.i(TAG, "AUDIOROUTE:setCommunicationDevice type:" + targetType + " result:" + result);
                             if (result)
                             {
-                                Callstate.audio_speaker = false;
+                                Callstate.get().audio_speaker = false;
                             }
                         }
                     }
@@ -4709,7 +4708,7 @@ public class HelperGeneric
                 manager.setWiredHeadsetOn(false);
                 manager.setBluetoothScoOn(false);
                 manager.setSpeakerphoneOn(false);
-                Callstate.audio_speaker = false;
+                Callstate.get().audio_speaker = false;
             }
 
             try
@@ -4720,7 +4719,7 @@ public class HelperGeneric
             {
             }
 
-            if ((Callstate.state != 0) || (Callstate.audio_group_active) || (Callstate.audio_ngc_group_active))
+            if ((Callstate.get().state != 0) || (Callstate.get().audio_group_active) || (Callstate.get().audio_ngc_group_active))
             {
                 Log.i(TAG,"restart_audio_system__normal_call:003:preset_false");
                 restart_audio_system();
@@ -4780,7 +4779,7 @@ public class HelperGeneric
             {
             }
 
-            if ((Callstate.state != 0) || (Callstate.audio_group_active) || (Callstate.audio_ngc_group_active))
+            if ((Callstate.get().state != 0) || (Callstate.get().audio_group_active) || (Callstate.get().audio_ngc_group_active))
             {
                 Log.i(TAG,"restart_audio_system__normal_call:004:preset_false");
                 restart_audio_system();
@@ -5204,14 +5203,14 @@ public class HelperGeneric
 */
 
         if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) && (MainActivity.PREF__use_H264_hw_encoding) &&
-            (Callstate.video_out_codec == VIDEO_CODEC_H264))
+            (Callstate.get().video_out_codec == VIDEO_CODEC_H264))
         {
             final long video_frame_age = capture_ts;
 
-            if (java_video_encoder_first_frame_in == 1)
+            if (Callstate.get().java_video_encoder_first_frame_in == 1)
             {
-                Callstate.java_video_encoder_first_frame_in = 0;
-                Callstate.java_video_encoder_delay_start_ts = System.currentTimeMillis();
+                Callstate.get().java_video_encoder_first_frame_in = 0;
+                Callstate.get().java_video_encoder_delay_start_ts = System.currentTimeMillis();
             }
 
             // FIX: Hardware H264 encoders require stride aligned to 64 bytes.
@@ -5352,13 +5351,13 @@ public class HelperGeneric
                                                 {
                                                     toxav_option_set(friendnum,
                                                                      TOXAV_CLIENT_VIDEO_CAPTURE_DELAY_MS.value,
-                                                                     video_frame_age_mean + Callstate.delay_add);
+                                                                     video_frame_age_mean + Callstate.get().delay_add);
                                                 }
                                                 else
                                                 {
                                                     toxav_option_set(friendnum,
                                                                      TOXAV_CLIENT_VIDEO_CAPTURE_DELAY_MS.value,
-                                                                     Callstate.java_video_encoder_delay);
+                                                                     Callstate.get().java_video_encoder_delay);
                                                 }
                                             }
 
@@ -5375,19 +5374,19 @@ public class HelperGeneric
                                     // Log.i(TAG,
                                     //      "H264:video_frame_age=" + (System.currentTimeMillis() - video_frame_age));
 
-                                    if (Callstate.java_video_encoder_delay_set == 0)
+                                    if (Callstate.get().java_video_encoder_delay_set == 0)
                                     {
-                                        Callstate.java_video_encoder_delay = (System.currentTimeMillis() -
-                                                                              Callstate.java_video_encoder_delay_start_ts);
+                                        Callstate.get().java_video_encoder_delay = (System.currentTimeMillis() -
+                                                                              Callstate.get().java_video_encoder_delay_start_ts);
 
 
-                                        if ((Callstate.java_video_encoder_delay < 3) ||
-                                            (Callstate.java_video_encoder_delay > 300))
+                                        if ((Callstate.get().java_video_encoder_delay < 3) ||
+                                            (Callstate.get().java_video_encoder_delay > 300))
                                         {
-                                            Callstate.java_video_encoder_delay = 120;
+                                            Callstate.get().java_video_encoder_delay = 120;
                                         }
 
-                                        Callstate.java_video_encoder_delay_set = 1;
+                                        Callstate.get().java_video_encoder_delay_set = 1;
                                         //Log.i(TAG,
                                         //      "java_video_encoder_delay=" + Callstate.java_video_encoder_delay + " ms");
                                     }
@@ -5400,22 +5399,22 @@ public class HelperGeneric
                                     //           (int) (System.currentTimeMillis() - video_frame_age) + " ms");
 
 
-                                    Callstate.delay_add = (int) (System.currentTimeMillis() - h264_out_data.pts);
-                                    if ((Callstate.delay_add < 1) || (Callstate.delay_add > 25))
+                                    Callstate.get().delay_add = (int) (System.currentTimeMillis() - h264_out_data.pts);
+                                    if ((Callstate.get().delay_add < 1) || (Callstate.get().delay_add > 25))
                                     {
-                                        Callstate.delay_add = 10;
+                                        Callstate.get().delay_add = 10;
                                     }
 
                                     //Log.i(TAG, "V:AGE:" + Callstate.delay_add + " : " + video_frame_age + " : " +
                                     //           ((int) (System.currentTimeMillis() - video_frame_age)));
-                                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread2:calling toxav_video_send_frame_h264_age w=" + frame_width_px + " h=" + frame_height_px + " data_length=" + data_length + " age=" + ((int) (System.currentTimeMillis() - video_frame_age) + Callstate.delay_add)); }
+                                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread2:calling toxav_video_send_frame_h264_age w=" + frame_width_px + " h=" + frame_height_px + " data_length=" + data_length + " age=" + ((int) (System.currentTimeMillis() - video_frame_age) + Callstate.get().delay_add)); }
                                     // Log.i(TAG, "toxav_video_send_frame_h264_age:--START--");
                                     // long s_time_send = System.currentTimeMillis();
                                     MainActivity.toxav_video_send_frame_h264_age(friendnum, frame_width_px,
                                                                                  frame_height_px, data_length,
                                                                                  (int) (System.currentTimeMillis() -
                                                                                         video_frame_age) +
-                                                                                 Callstate.delay_add);
+                                                                                 Callstate.get().delay_add);
 
                                     // Log.i(TAG, "toxav_video_send_frame_h264_age:--END--:" + (System.currentTimeMillis() - s_time_send) + "ms");
                                 }
@@ -5597,7 +5596,7 @@ public class HelperGeneric
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_wrapper:buf.length=" + (buf != null ? buf.length : 0) + " frame_width_px=" + frame_width_px + " frame_height_px=" + frame_height_px + " capture_ts=" + capture_ts); }
         if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) && (MainActivity.PREF__use_H264_hw_encoding) &&
-            (Callstate.video_out_codec == VIDEO_CODEC_H264))
+            (Callstate.get().video_out_codec == VIDEO_CODEC_H264))
         {
             feed_h264_encoder(buf, frame_width_px, frame_height_px, capture_ts);
 

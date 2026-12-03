@@ -34,93 +34,109 @@ public class Callstate
 {
     private static final String TAG = "trifa.Callstate";
 
-    static int state = 0; // 0 -> not in a call, 1 -> ringing/calling
-    static int tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value;
-    static boolean audio_call = false;
-    static String friend_pubkey = "-1";
+    /**
+     * One Callstate object per call slot. Slot 0 is the call that the app
+     * has always had, slot 1 is the optional second call.
+     *
+     * All code that used to write "Callstate.<field>" now writes
+     * "Callstate.get().<field>", which is exactly slot 0. Nothing else
+     * changed, so a single call behaves exactly as before.
+     */
+    static final Callstate[] SLOT = new Callstate[] { new Callstate(), new Callstate() };
+
+    /** The call the UI is currently showing: always slot 0 for now. */
+    static Callstate get()
+    {
+        return SLOT[0];
+    }
+
+    int state = 0; // 0 -> not in a call, 1 -> ringing/calling
+    int tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value;
+    boolean audio_call = false;
+    String friend_pubkey = "-1";
     // Tox friend number of this call. -1 when no call is active.
     // Kept next to friend_pubkey so the AV callbacks do not have to do a
     // pubkey -> number lookup on every frame.
-    static volatile long friend_number = -1;
-    static boolean incoming_one_on_one_call = false;
-    static String friend_alias_name = "";
-    static int other_audio_enabled = 1;
-    static int other_video_enabled = 1;
-    static int my_audio_enabled = 1;
-    static int my_video_enabled = 1;
+    volatile long friend_number = -1;
+    boolean incoming_one_on_one_call = false;
+    String friend_alias_name = "";
+    int other_audio_enabled = 1;
+    int other_video_enabled = 1;
+    int my_audio_enabled = 1;
+    int my_video_enabled = 1;
     // Incoming video resolution. Written by the toxav callback thread and
     // read by the UI thread for the call-stats popup, so keep it volatile.
-    static volatile long frame_width_px = -1;
-    static volatile long frame_height_px = -1;
-    static long ystride = -1;
-    static long ustride = -1;
-    static long vstride = -1;
-    static long audio_bitrate = GLOBAL_AUDIO_BITRATE;
-    static long video_bitrate = GLOBAL_VIDEO_BITRATE;
-    static long video_in_bitrate = 0;
-    static long video_out_codec = VIDEO_CODEC_VP8;
-    static long video_in_codec = VIDEO_CODEC_VP8;
-    static int accepted_call = 0;
-    static long call_init_timestamp = -1L; // when it starts ringing (someone calls us)
-    static long call_start_timestamp = -1L; // when we actually start the call (someone calls us)
-    static long call_first_video_frame_received = -1L; // when we receive the first video frame (someone calls us)
-    static long call_first_audio_frame_received = -1L; // when we receive the first audio frame (someone calls us)
-    static boolean camera_opened = false;
-    static boolean audio_speaker = true; // true -> loudspeaker, false -> for your ear-speaker
-    static int audio_device = 0; // 0 -> phone, 1 -> headset, 2 -> bluetoothdevice
-    static long play_delay = 0;
-    static long java_video_play_delay = 0;
-    static long java_video_encoder_delay = 0;
-    static int java_video_encoder_first_frame_in = 1;
-    static long java_video_encoder_delay_start_ts = 0;
-    static int java_video_encoder_delay_set = 0;
-    static int delay_add = 0;
-    static long round_trip_time = 0;
-    static int play_buffer_entries = 0;
-    static boolean audio_group_active = false;
-    static boolean audio_ngc_group_active = false;
+    volatile long frame_width_px = -1;
+    volatile long frame_height_px = -1;
+    long ystride = -1;
+    long ustride = -1;
+    long vstride = -1;
+    long audio_bitrate = GLOBAL_AUDIO_BITRATE;
+    long video_bitrate = GLOBAL_VIDEO_BITRATE;
+    long video_in_bitrate = 0;
+    long video_out_codec = VIDEO_CODEC_VP8;
+    long video_in_codec = VIDEO_CODEC_VP8;
+    int accepted_call = 0;
+    long call_init_timestamp = -1L; // when it starts ringing (someone calls us)
+    long call_start_timestamp = -1L; // when we actually start the call (someone calls us)
+    long call_first_video_frame_received = -1L; // when we receive the first video frame (someone calls us)
+    long call_first_audio_frame_received = -1L; // when we receive the first audio frame (someone calls us)
+    boolean camera_opened = false;
+    boolean audio_speaker = true; // true -> loudspeaker, false -> for your ear-speaker
+    int audio_device = 0; // 0 -> phone, 1 -> headset, 2 -> bluetoothdevice
+    long play_delay = 0;
+    long java_video_play_delay = 0;
+    long java_video_encoder_delay = 0;
+    int java_video_encoder_first_frame_in = 1;
+    long java_video_encoder_delay_start_ts = 0;
+    int java_video_encoder_delay_set = 0;
+    int delay_add = 0;
+    long round_trip_time = 0;
+    int play_buffer_entries = 0;
+    boolean audio_group_active = false;
+    boolean audio_ngc_group_active = false;
 
-    static void reset_values()
+    void reset_values()
     {
-        Callstate.state = 0;
+        state = 0;
         audio_call = false;
         set_debug_text("VIDEO");
-        Callstate.call_first_video_frame_received = -1;
-        Callstate.call_first_audio_frame_received = -1;
-        Callstate.call_start_timestamp = -1;
-        Callstate.call_init_timestamp = -1;
+        call_first_video_frame_received = -1;
+        call_first_audio_frame_received = -1;
+        call_start_timestamp = -1;
+        call_init_timestamp = -1;
         Log.i(TAG, "friend_pubkey:set:001");
-        Callstate.friend_pubkey = "-1";
-        Callstate.friend_number = -1;
-        Callstate.incoming_one_on_one_call = false;
-        Callstate.friend_alias_name = "";
-        Callstate.other_audio_enabled = 1;
-        Callstate.other_video_enabled = 1;
-        Callstate.my_audio_enabled = 1;
-        Callstate.my_video_enabled = 1;
-        Callstate.audio_bitrate = GLOBAL_AUDIO_BITRATE;
-        Callstate.video_bitrate = GLOBAL_VIDEO_BITRATE;
-        Callstate.video_in_bitrate = 0;
+        friend_pubkey = "-1";
+        friend_number = -1;
+        incoming_one_on_one_call = false;
+        friend_alias_name = "";
+        other_audio_enabled = 1;
+        other_video_enabled = 1;
+        my_audio_enabled = 1;
+        my_video_enabled = 1;
+        audio_bitrate = GLOBAL_AUDIO_BITRATE;
+        video_bitrate = GLOBAL_VIDEO_BITRATE;
+        video_in_bitrate = 0;
         // Forget the previous call's incoming resolution, otherwise the
         // stats popup would show it before the first frame arrives.
-        Callstate.frame_width_px = -1;
-        Callstate.frame_height_px = -1;
-        Callstate.video_out_codec = VIDEO_CODEC_VP8;
-        Callstate.video_in_codec = VIDEO_CODEC_VP8;
-        Callstate.accepted_call = 0;
-        Callstate.audio_speaker = true;
-        Callstate.audio_device = 0;
-        Callstate.play_delay = 0;
-        Callstate.java_video_play_delay = 0;
-        Callstate.java_video_encoder_delay = 0;
-        Callstate.java_video_encoder_first_frame_in = 1;
-        Callstate.java_video_encoder_delay_set = 0;
-        Callstate.java_video_encoder_delay_start_ts = 0;
-        Callstate.delay_add = 0;
-        Callstate.round_trip_time = 0;
-        Callstate.play_buffer_entries = 0;
-        Callstate.audio_group_active = false;
-        Callstate.audio_ngc_group_active = false;
+        frame_width_px = -1;
+        frame_height_px = -1;
+        video_out_codec = VIDEO_CODEC_VP8;
+        video_in_codec = VIDEO_CODEC_VP8;
+        accepted_call = 0;
+        audio_speaker = true;
+        audio_device = 0;
+        play_delay = 0;
+        java_video_play_delay = 0;
+        java_video_encoder_delay = 0;
+        java_video_encoder_first_frame_in = 1;
+        java_video_encoder_delay_set = 0;
+        java_video_encoder_delay_start_ts = 0;
+        delay_add = 0;
+        round_trip_time = 0;
+        play_buffer_entries = 0;
+        audio_group_active = false;
+        audio_ngc_group_active = false;
         HelperCall.update_av_active_flag();
     }
 

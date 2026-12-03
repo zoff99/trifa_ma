@@ -2054,11 +2054,11 @@ public class TrifaToxService extends Service
                         app_state_histories[TRIFAGlobals.APP_STATE.STATE_ITERATE_FAST.value][app_state_history_index] = true;
                     }
 
-                    if (Callstate.state != 0) {
+                    if (Callstate.get().state != 0) {
                         app_state_histories[TRIFAGlobals.APP_STATE.STATE_CALL_1ON1.value][app_state_history_index] = true;
                     }
 
-                    if (Callstate.audio_group_active || Callstate.audio_ngc_group_active) {
+                    if (Callstate.get().audio_group_active || Callstate.get().audio_ngc_group_active) {
                         app_state_histories[TRIFAGlobals.APP_STATE.STATE_CALL_GROUP.value][app_state_history_index] = true;
                     }
 
@@ -2221,9 +2221,9 @@ public class TrifaToxService extends Service
                 if ((t_hc_end - t_hc) > 10000) HelperGeneric.battery_sleep_log_add("SLOW_LOOP:part=health_check|dur=" + (t_hc_end - t_hc) + "ms");
             }
 
-            if ((Callstate.state != 0) || (Callstate.audio_group_active) || (Callstate.audio_ngc_group_active))
+            if ((Callstate.get().state != 0) || (Callstate.get().audio_group_active) || (Callstate.get().audio_ngc_group_active))
             {
-                if ((Callstate.audio_group_active) || (Callstate.audio_ngc_group_active))
+                if ((Callstate.get().audio_group_active) || (Callstate.get().audio_ngc_group_active))
                 {
                     tox_iteration_interval_ms = 5; // if we are in a group audio call iterate more often
                 }

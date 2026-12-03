@@ -156,7 +156,7 @@ public class ConfGroupAudioService extends Service
                 // ------------- START Audio playing -------------
                 // ------------- START Audio playing -------------
                 // ------------- START Audio playing -------------
-                Callstate.audio_group_active = true;
+                Callstate.get().audio_group_active = true;
 
                 try
                 {
@@ -243,14 +243,14 @@ public class ConfGroupAudioService extends Service
                         {
                             Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
                             manager.startBluetoothSco();
-                            Callstate.audio_device = 2;
+                            Callstate.get().audio_device = 2;
                             // manager.setBluetoothScoOn(true);
                         }
                         else
                         {
                             // headset plugged in
                             Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
-                            Callstate.audio_device = 1;
+                            Callstate.get().audio_device = 1;
                             set_audio_to_headset(manager);
                         }
                     }
@@ -535,11 +535,11 @@ public class ConfGroupAudioService extends Service
             e.printStackTrace();
         }
 
-        Callstate.audio_group_active = false;
+        Callstate.get().audio_group_active = false;
         if (stop_full)
         {
             Log.i(TAG, "reset_values:003");
-            Callstate.reset_values();
+            Callstate.get().reset_values();
         }
         ConferenceAudioActivity.conf_id = "-1";
         ConfGroupAudioService.conf_id = "-1";

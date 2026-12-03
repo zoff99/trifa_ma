@@ -55,7 +55,7 @@ class HeadsetStateReceiver extends BroadcastReceiver
                         // headset plugged in
                         Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
                         set_audio_to_headset(audio_manager_s);
-                        Callstate.audio_device = 1;
+                        Callstate.get().audio_device = 1;
                         try
                         {
                             update_audio_device_icon();
@@ -75,7 +75,7 @@ class HeadsetStateReceiver extends BroadcastReceiver
                     {
                         // headset unplugged
                         Log.i(TAG, "AUDIOROUTE:onReceive:headset:unplugged");
-                        Callstate.audio_device = 0;
+                        Callstate.get().audio_device = 0;
                         try
                         {
                             update_audio_device_icon();
@@ -98,7 +98,7 @@ class HeadsetStateReceiver extends BroadcastReceiver
                         }
                         else
                         {
-                            if (Callstate.audio_speaker)
+                            if (Callstate.get().audio_speaker)
                             {
                                 set_audio_to_loudspeaker(audio_manager_s);
                             }

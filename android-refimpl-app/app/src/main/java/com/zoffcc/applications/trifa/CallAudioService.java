@@ -99,8 +99,8 @@ public class CallAudioService extends Service
         try
         {
             // update the notification text
-            views.setTextViewText(R.id.status_bar_artist_name, "" + Callstate.friend_alias_name); // bold
-            bigViews.setTextViewText(R.id.status_bar_artist_name, "" + Callstate.friend_alias_name); // bold
+            views.setTextViewText(R.id.status_bar_artist_name, "" + Callstate.get().friend_alias_name); // bold
+            bigViews.setTextViewText(R.id.status_bar_artist_name, "" + Callstate.get().friend_alias_name); // bold
             noti_and_builder.n = noti_and_builder.b.build();
             nm3.notify(ONGOING_CALL_AUDIO_NOTIFICATION_ID, noti_and_builder.n);
         }
@@ -453,18 +453,18 @@ public class CallAudioService extends Service
             bigViews.setImageViewBitmap(R.id.status_bar_album_art, drawableToBitmap(d1));
 
             String fname = get_vfs_image_filename_friend_avatar(
-                    tox_friend_by_public_key__wrapper(Callstate.friend_pubkey));
+                    tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey));
 
             if (fname != null)
             {
                 put_vfs_image_on_imageview_real_remoteviews(this, n, ONGOING_CALL_AUDIO_NOTIFICATION_ID,
                                                             R.id.status_bar_album_art, views, d1, fname, false, true,
                                                             main_get_friend(tox_friend_by_public_key__wrapper(
-                                                                    Callstate.friend_pubkey)));
+                                                                    Callstate.get().friend_pubkey)));
                 put_vfs_image_on_imageview_real_remoteviews(this, n, ONGOING_CALL_AUDIO_NOTIFICATION_ID,
                                                             R.id.status_bar_album_art, bigViews, d1, fname, false, true,
                                                             main_get_friend(tox_friend_by_public_key__wrapper(
-                                                                    Callstate.friend_pubkey)));
+                                                                    Callstate.get().friend_pubkey)));
             }
         }
         catch (Exception e)
@@ -544,7 +544,7 @@ public class CallAudioService extends Service
         {
             try
             {
-                toxav_call_control(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
+                toxav_call_control(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
                                    ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
             }
             catch (Exception e2)

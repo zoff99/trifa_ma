@@ -589,7 +589,7 @@ public class CameraWrapper
     {
         return (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP)
                && MainActivity.PREF__use_H264_hw_encoding
-               && (Callstate.video_out_codec == TRIFAGlobals.VIDEO_CODEC_H264);
+               && (Callstate.get().video_out_codec == TRIFAGlobals.VIDEO_CODEC_H264);
     }
 
     private void setupCallback(int bufferSize)
@@ -626,7 +626,7 @@ public class CameraWrapper
         @Override
         protected Void doInBackground(Void... voids)
         {
-            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:my_video_enabled=" + Callstate.my_video_enabled + " tox_call_state=" + Callstate.tox_call_state + " rotate_angle=" + CameraWrapper.camera_video_rotate_angle + " format=" + PREF__camera_get_preview_format + " data.length=" + (data != null ? data.length : 0)); }
+            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:my_video_enabled=" + Callstate.get().my_video_enabled + " tox_call_state=" + Callstate.get().tox_call_state + " rotate_angle=" + CameraWrapper.camera_video_rotate_angle + " format=" + PREF__camera_get_preview_format + " data.length=" + (data != null ? data.length : 0)); }
 /*
             try
             {
@@ -641,12 +641,12 @@ public class CameraWrapper
             try
             {
                 // Log.i(TAG, "Callstate.tox_call_state=" + Callstate.tox_call_state + " my_video_enabled=" + Callstate.my_video_enabled);
-                if (Callstate.my_video_enabled == 1)
+                if (Callstate.get().my_video_enabled == 1)
                 {
                     // only send video frame if call has started
-                    if (!((Callstate.tox_call_state == TOXAV_FRIEND_CALL_STATE_NONE.value) ||
-                          (Callstate.tox_call_state == TOXAV_FRIEND_CALL_STATE_ERROR.value) ||
-                          (Callstate.tox_call_state == TOXAV_FRIEND_CALL_STATE_FINISHED.value)))
+                    if (!((Callstate.get().tox_call_state == TOXAV_FRIEND_CALL_STATE_NONE.value) ||
+                          (Callstate.get().tox_call_state == TOXAV_FRIEND_CALL_STATE_ERROR.value) ||
+                          (Callstate.get().tox_call_state == TOXAV_FRIEND_CALL_STATE_FINISHED.value)))
                     {
                         if ((PREF__fps_half) && (!use_frame))
                         {
@@ -704,7 +704,7 @@ public class CameraWrapper
                                 {
                                     video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
                                                                                                               tox_friend_by_public_key__wrapper(
-                                                                                                                      Callstate.friend_pubkey),
+                                                                                                                      Callstate.get().friend_pubkey),
                                                                                                               camera_preview_size2.height,
                                                                                                               camera_preview_size2.width,
                                                                                                               capture_ts);
@@ -719,7 +719,7 @@ public class CameraWrapper
                                 {
                                     HelperGeneric.toxav_video_send_frame_wrapper(data_new,
                                                                                  tox_friend_by_public_key__wrapper(
-                                                                                         Callstate.friend_pubkey),
+                                                                                         Callstate.get().friend_pubkey),
                                                                                  camera_preview_size2.height,
                                                                                  camera_preview_size2.width,
                                                                                  capture_ts);
@@ -772,7 +772,7 @@ public class CameraWrapper
                                 {
                                     video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
                                                                                                               tox_friend_by_public_key__wrapper(
-                                                                                                                      Callstate.friend_pubkey),
+                                                                                                                      Callstate.get().friend_pubkey),
                                                                                                               camera_preview_size2.height,
                                                                                                               camera_preview_size2.width,
                                                                                                               capture_ts);
@@ -787,7 +787,7 @@ public class CameraWrapper
                                 {
                                     HelperGeneric.toxav_video_send_frame_wrapper(data_new,
                                                                                  tox_friend_by_public_key__wrapper(
-                                                                                         Callstate.friend_pubkey),
+                                                                                         Callstate.get().friend_pubkey),
                                                                                  camera_preview_size2.height,
                                                                                  camera_preview_size2.width,
                                                                                  capture_ts);
@@ -843,7 +843,7 @@ public class CameraWrapper
                                 {
                                     video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
                                                                                                               tox_friend_by_public_key__wrapper(
-                                                                                                                      Callstate.friend_pubkey),
+                                                                                                                      Callstate.get().friend_pubkey),
                                                                                                               camera_preview_size2.width,
                                                                                                               camera_preview_size2.height,
                                                                                                               capture_ts);
@@ -858,7 +858,7 @@ public class CameraWrapper
                                 {
                                     HelperGeneric.toxav_video_send_frame_wrapper(data_new,
                                                                                  tox_friend_by_public_key__wrapper(
-                                                                                         Callstate.friend_pubkey),
+                                                                                         Callstate.get().friend_pubkey),
                                                                                  camera_preview_size2.width,
                                                                                  camera_preview_size2.height,
                                                                                  capture_ts);
@@ -882,7 +882,7 @@ public class CameraWrapper
                                 {
                                     video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data,
                                                                                                               tox_friend_by_public_key__wrapper(
-                                                                                                                      Callstate.friend_pubkey),
+                                                                                                                      Callstate.get().friend_pubkey),
                                                                                                               camera_preview_size2.width,
                                                                                                               camera_preview_size2.height,
                                                                                                               capture_ts);
@@ -897,7 +897,7 @@ public class CameraWrapper
                                 {
                                     HelperGeneric.toxav_video_send_frame_wrapper(data,
                                                                                  tox_friend_by_public_key__wrapper(
-                                                                                         Callstate.friend_pubkey),
+                                                                                         Callstate.get().friend_pubkey),
                                                                                  camera_preview_size2.width,
                                                                                  camera_preview_size2.height,
                                                                                  capture_ts);
@@ -1109,7 +1109,7 @@ public class CameraWrapper
 
                 try
                 {
-                    if (!Callstate.audio_call)
+                    if (!Callstate.get().audio_call)
                     {
                         myProccesImageOnBackground = (proccesImageOnBackground) new proccesImageOnBackground(data,
                                                                                                              this).execute();
