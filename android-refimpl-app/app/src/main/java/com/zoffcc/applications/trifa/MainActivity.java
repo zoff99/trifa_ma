@@ -5752,6 +5752,30 @@ public class MainActivity extends AppCompatActivity
     {
         final long incoming_video_frame_ts = System.currentTimeMillis();
 
+        // Which of our calls does this frame belong to?
+        final Callstate frame_call = Callstate.get_by_friend_number(friend_number);
+
+        if (frame_call == null)
+        {
+            // not a friend we are in a call with
+            return;
+        }
+
+        if (frame_call.slot_index != 0)
+        {
+            // second call: it has its own buffer, worker and view
+            if (!SecondCallVideo.matches((int) frame_width_px, (int) frame_height_px, ystride, ustride, vstride))
+            {
+                SecondCallVideo.allocate((int) frame_width_px, (int) frame_height_px, ystride, ustride, vstride);
+                frame_call.frame_width_px = frame_width_px;
+                frame_call.frame_height_px = frame_height_px;
+                frame_call.call_first_video_frame_received = System.currentTimeMillis();
+            }
+
+            SecondCallVideo.on_frame();
+            return;
+        }
+
         if (Callstate.get().other_video_enabled == 0)
         {
             return;
@@ -6169,9 +6193,11 @@ public class MainActivity extends AppCompatActivity
         //      "audio_play:android_toxav_callback_audio_receive_frame_cb_method:" + friend_number + " " + sample_count +
         //      " " + channels + " " + sampling_rate);
 
-        if (Callstate.get().friend_number != friend_number)
+        // Native code mixes both calls into the single playback buffer and
+        // reports the friend of the first active call, so accept any call.
+        if (Callstate.get_by_friend_number(friend_number) == null)
         {
-            // not the friend we are in call with now
+            // not a friend we are in a call with
             return;
         }
 
