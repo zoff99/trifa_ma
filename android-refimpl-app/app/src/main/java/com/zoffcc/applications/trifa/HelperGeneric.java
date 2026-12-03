@@ -5190,7 +5190,7 @@ public class HelperGeneric
     // were given, which is exactly the old single call behavior.
     // ---------------------------------------------------------------------
 
-    private static int send_video_h264_age_to_all_calls(long friendnum, int w, int h, int len, int age)
+    private static int send_video_h264_age_to_all_calls(long friendnum, int w, int h, long len, int age)
     {
         int res = 0;
         boolean sent = false;
@@ -5216,7 +5216,7 @@ public class HelperGeneric
         return res;
     }
 
-    private static int send_video_h264_to_all_calls(long friendnum, int w, int h, int len)
+    private static int send_video_h264_to_all_calls(long friendnum, int w, int h, long len)
     {
         int res = 0;
         boolean sent = false;
