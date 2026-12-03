@@ -425,6 +425,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 public void surfaceCreated(SurfaceHolder holder)
                 {
                     MainActivity.video_in_surface = holder.getSurface();
+                    Log.i(TAG, "incoming video surface created");
                     update_incoming_video_surface_rotation();
                     update_incoming_video_surface_visibility();
                     update_incoming_video_aspect_layout();
@@ -442,6 +443,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 {
                     MainActivity.video_in_surface = null;
                     incoming_surface_active = false;
+                    Log.i(TAG, "incoming video surface destroyed");
                     try
                     {
                         MainActivity.releaseYUVSurfaceCache_native();
@@ -2831,25 +2833,29 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // (5) Show the SurfaceView only when the native path is enabled,
-    // zoom mode is off (zoom uses the ImageView), and a surface is available.
-    // Otherwise fall back to the existing ImageView (Bitmap) path.
+    // (5) Show the SurfaceView when the native path is enabled and zoom
+    // mode is off. The SurfaceView must be visible BEFORE its surface can
+    // be created; waiting for video_in_surface != null here kept it GONE
+    // forever, so the direct renderer always fell back to "no surface".
+    //
+    // The ImageView stays visible until the surface actually exists, then
+    // it is hidden so the direct SurfaceView path owns the picture.
     static void update_incoming_video_surface_visibility()
     {
         try
         {
-            boolean use_surface = MainActivity.PREF__use_surface_incoming_video
-                                  && !MainActivity.PREF__X_zoom_incoming_video
-                                  && (MainActivity.video_in_surface != null);
-            incoming_surface_active = use_surface;
+            boolean want_surface = MainActivity.PREF__use_surface_incoming_video
+                                   && !MainActivity.PREF__X_zoom_incoming_video;
+            boolean surface_ready = want_surface && (MainActivity.video_in_surface != null);
+            incoming_surface_active = surface_ready;
 
             if (incoming_video_surface_view != null)
             {
-                incoming_video_surface_view.setVisibility(use_surface ? View.VISIBLE : View.GONE);
+                incoming_video_surface_view.setVisibility(want_surface ? View.VISIBLE : View.GONE);
             }
             if (mContentView != null)
             {
-                mContentView.setVisibility(use_surface ? View.INVISIBLE : View.VISIBLE);
+                mContentView.setVisibility(surface_ready ? View.INVISIBLE : View.VISIBLE);
             }
             update_incoming_video_aspect_layout();
         }
