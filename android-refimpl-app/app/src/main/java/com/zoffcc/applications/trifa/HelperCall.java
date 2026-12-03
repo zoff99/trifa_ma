@@ -35,7 +35,7 @@ public class HelperCall
     private static final String TAG = "trifa.HelperCall";
 
     /** Hard upper limit of simultaneous one-on-one calls. */
-    static final int MAX_CALLS = 1;
+    static final int MAX_CALLS = 2;
 
     /**
      * Tell the native layer whether a call is running. It only uses this
@@ -222,6 +222,25 @@ public class HelperCall
             {
                 // last call is gone, do the full teardown as before
                 CallingActivity.stop_active_call();
+            }
+            else if (slot == 0)
+            {
+                // The first call ended but the second one is still running.
+                // Move it into slot 0 so the normal call screen, the normal
+                // video pipeline and the notification keep working for it.
+                final Callstate remaining = Callstate.get_slot(1);
+
+                if ((remaining != null) && (remaining.state != 0))
+                {
+                    final long remaining_friend = remaining.friend_number;
+                    SecondCallVideo.release();
+                    Callstate.promote_to_primary(1);
+                    native_set_call_slot(remaining_friend, 0);
+                    set_call_play_gain(Callstate.get(), Callstate.get().play_gain_percent);
+                    CallingActivity.refresh_after_call_promotion();
+                    CallingActivity.update_second_call_tile();
+                    Log.i(TAG, "end_call_slot:promoted friend " + remaining_friend + " to slot 0");
+                }
             }
         }
         catch (Throwable e)

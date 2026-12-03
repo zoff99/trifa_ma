@@ -109,6 +109,28 @@ public class Callstate
         return n;
     }
 
+    /**
+     * Make the call in "slot" the primary call (slot 0). Used when the
+     * first call ends but the second one continues: the remaining call
+     * simply moves into slot 0, so the whole existing single call UI and
+     * pipeline keep working for it.
+     *
+     * Only the two array entries are exchanged, no field is copied.
+     */
+    static void promote_to_primary(int slot)
+    {
+        if ((slot <= 0) || (slot >= SLOT.length))
+        {
+            return;
+        }
+
+        final Callstate tmp = SLOT[0];
+        SLOT[0] = SLOT[slot];
+        SLOT[slot] = tmp;
+        SLOT[0].slot_index = 0;
+        SLOT[slot].slot_index = slot;
+    }
+
     /** First slot without a call, or -1 when all slots are busy. */
     static int first_free_slot()
     {

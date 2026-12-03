@@ -2118,6 +2118,40 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
     }
 
+    /**
+     * The first call ended and the second one was moved into slot 0.
+     * Refresh the parts of the screen that show who we are talking to.
+     */
+    static void refresh_after_call_promotion()
+    {
+        if (callactivity_handler_s == null)
+        {
+            return;
+        }
+
+        callactivity_handler_s.post(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                try
+                {
+                    top_text_line_str1 = Callstate.get().friend_alias_name;
+                    top_text_line_str2 = "";
+                    top_text_line_str3 = "";
+                    top_text_line_str4 = "";
+                    update_top_text_line();
+                    update_call_subtitle();
+                    HelperGeneric.update_bitrates();
+                }
+                catch (Throwable e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
     /** Find the second call views and wire their buttons. */
     private void init_second_call_ui()
     {
