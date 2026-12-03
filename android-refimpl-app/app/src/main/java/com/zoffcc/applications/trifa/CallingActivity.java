@@ -96,8 +96,6 @@ import static com.zoffcc.applications.trifa.HeadsetStateReceiver.isBluetoothConn
 import static com.zoffcc.applications.trifa.HelperFriend.main_get_friend;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
 import static com.zoffcc.applications.trifa.HelperGeneric.format_timeduration_from_seconds;
-import static com.zoffcc.applications.trifa.HelperGeneric.get_vfs_image_filename_friend_avatar;
-import static com.zoffcc.applications.trifa.HelperGeneric.put_vfs_image_on_imageview_real;
 import static com.zoffcc.applications.trifa.HelperGeneric.reset_audio_mode;
 import static com.zoffcc.applications.trifa.HelperGeneric.set_audio_to_ear;
 import static com.zoffcc.applications.trifa.HelperGeneric.set_audio_to_headset;
@@ -154,11 +152,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static View second_call_tile = null;
     static ImageView second_call_video_view = null;
     static TextView second_call_name = null;
+    static ImageView second_call_avatar = null;
     static ImageButton second_call_mute_button = null;
     static ImageButton second_call_end_button = null;
     static View second_call_banner = null;
     static TextView second_call_banner_text = null;
     static TextView second_call_banner_name = null;
+    static ImageView second_call_banner_avatar = null;
     static View call_split_swap_button = null;
     static View call_split_divider = null;
     static View call_contact_pill = null;
@@ -661,29 +661,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 //        });
 
 
-        try
-        {
-            caller_avatar_view.setImageResource(R.drawable.chat_ic_person);
-            final Drawable d1 = caller_avatar_view.getDrawable();
-
-            String fname = get_vfs_image_filename_friend_avatar(
-                    tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey));
-
-            if (fname != null)
-            {
-                put_vfs_image_on_imageview_real(this, caller_avatar_view, d1, fname, false, true, main_get_friend(
-                        tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey)));
-                if (call_contact_avatar != null)
-                {
-                    put_vfs_image_on_imageview_real(this, call_contact_avatar, d1, fname, false, true, main_get_friend(
-                            tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey)));
-                }
-            }
-        }
-        catch (Exception e1)
-        {
-            e1.printStackTrace();
-        }
+        refresh_call_avatars();
 
         right_top_text_1 = (TextView) findViewById(R.id.right_top_text_1);
         right_top_text_1b = (TextView) findViewById(R.id.right_top_text_1b);
@@ -2084,6 +2062,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                         second_call_banner_name.setText(call.friend_alias_name);
                     }
 
+                    load_call_avatar(call, second_call_banner_avatar);
+
                     second_call_banner_text.setText(context_s.getString(
                         call.audio_call ? R.string.call_second_incoming_audio : R.string.call_second_incoming_video));
                     second_call_banner.setVisibility(View.VISIBLE);
@@ -2143,6 +2123,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     SecondCallVideo.set_target_view(second_call_video_view);
                     SecondCallVideo.set_render_visible(true);
                     apply_two_call_split_layout(true);
+
+                    refresh_call_avatars();
 
                     if (second_call_name != null)
                     {
@@ -2297,11 +2279,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             if (split)
             {
                 // Main-bottom split: the self preview belongs to the bottom
-                // (main) half, just above the normal bottom buttons.
+                // (main) half. Keep a clear gap above the bottom end-call
+                // button so the two never touch or overlap.
                 lp = new FrameLayout.LayoutParams(dp(64), dp(90), Gravity.BOTTOM | Gravity.END);
                 lp.topMargin = 0;
                 lp.rightMargin = dp(12);
-                lp.bottomMargin = dp(104);
+                lp.bottomMargin = dp(150);
             }
             else
             {
@@ -2377,8 +2360,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
     /**
      * The opened volume rail also belongs to the main (bottom) call in
-     * split mode. Keep it inside the bottom half and shrink it if that
-     * half is shorter than the normal rail.
+     * split mode. Place it between the second call's end button (just
+     * above the divider) and the main end-call button at the bottom, so
+     * it never overlaps either one.
      */
     private static void set_volume_rail_split(boolean split, int half_h)
     {
@@ -2395,9 +2379,21 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 final ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) vlp;
                 if (split)
                 {
-                    int rail_h = Math.min(dp(300), Math.max(dp(180), half_h - dp(40)));
+                    int root_h = half_h * 2;
+                    if ((calling_activity_top_viewgroup_vg != null)
+                            && (calling_activity_top_viewgroup_vg.getHeight() > 0))
+                    {
+                        root_h = calling_activity_top_viewgroup_vg.getHeight();
+                    }
+
+                    // Top limit: just below the divider / second-call strip.
+                    // Bottom limit: just above the normal bottom button bar.
+                    final int top = half_h + dp(6);
+                    final int bottom_limit = root_h - dp(112);
+                    int rail_h = bottom_limit - top - dp(6);
+                    rail_h = Math.min(dp(300), Math.max(dp(160), rail_h));
                     lp.height = rail_h;
-                    lp.topMargin = half_h + Math.max(dp(12), (half_h - rail_h) / 2);
+                    lp.topMargin = top;
                 }
                 else
                 {
@@ -2406,6 +2402,92 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 }
                 box_right_volumeslider_01.setLayoutParams(lp);
             }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Load the avatars for the calls that are currently in slot 0 and
+     * slot 1. This must run after a swap or promotion, otherwise the
+     * name pills can keep showing the previous friend's picture.
+     */
+    static void refresh_call_avatars()
+    {
+        try
+        {
+            load_call_avatar(Callstate.get_slot(0), caller_avatar_view);
+            load_call_avatar(Callstate.get_slot(0), call_contact_avatar);
+            load_call_avatar(Callstate.get_slot(1), second_call_avatar);
+            load_call_avatar(Callstate.get_slot(1), second_call_banner_avatar);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    private static void load_call_avatar(Callstate call, ImageView target)
+    {
+        try
+        {
+            if ((target == null) || (context_s == null))
+            {
+                return;
+            }
+
+            // Always start from the neutral placeholder. If the new call
+            // has no avatar, an old Glide image must not remain visible.
+            target.setImageResource(R.drawable.chat_ic_person);
+
+            if ((call == null) || (call.state == 0))
+            {
+                return;
+            }
+
+            long friendnum = call.friend_number;
+            if ((friendnum < 0) && (call.friend_pubkey != null))
+            {
+                friendnum = tox_friend_by_public_key__wrapper(call.friend_pubkey);
+            }
+
+            if (friendnum < 0)
+            {
+                return;
+            }
+
+            final com.zoffcc.applications.sorm.FriendList fl = main_get_friend(friendnum);
+            if ((fl == null) || (fl.avatar_pathname == null) || (fl.avatar_filename == null))
+            {
+                return;
+            }
+
+            final String fname = fl.avatar_pathname + "/" + fl.avatar_filename;
+            final Drawable placeholder = target.getDrawable();
+            final Object source;
+            if (MainActivity.VFS_ENCRYPT)
+            {
+                source = new info.guardianproject.iocipher.File(fname);
+            }
+            else
+            {
+                source = new java.io.File(fname);
+            }
+
+            // The call pills use small round avatars. Load the avatar of
+            // the friend that is actually in this slot, and circle-crop it
+            // so a square source image cannot leak outside the pill.
+            GlideApp.with(context_s)
+                    .load(source)
+                    .placeholder(placeholder)
+                    .apply(new com.bumptech.glide.request.RequestOptions().circleCrop())
+                    .diskCacheStrategy(com.bumptech.glide.load.engine.DiskCacheStrategy.RESOURCE)
+                    .signature(new com.bumptech.glide.signature.StringSignatureZ(
+                        "_call_avatar_" + friendnum + "_" + fname + "_" + fl.avatar_update_timestamp))
+                    .skipMemoryCache(true)
+                    .into(target);
         }
         catch (Throwable e)
         {
@@ -2455,6 +2537,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     update_quality_button();
                     update_mute_button();
                     update_camera_button();
+                    refresh_call_avatars();
 
                     // The main view now shows the promoted call, the tile
                     // and the banner must be gone.
@@ -2476,11 +2559,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             second_call_tile = findViewById(R.id.second_call_tile);
             second_call_video_view = (ImageView) findViewById(R.id.second_call_video_view);
             second_call_name = (TextView) findViewById(R.id.second_call_name);
+            second_call_avatar = (ImageView) findViewById(R.id.second_call_avatar);
             second_call_mute_button = (ImageButton) findViewById(R.id.second_call_mute_button);
             second_call_end_button = (ImageButton) findViewById(R.id.second_call_end_button);
             second_call_banner = findViewById(R.id.second_call_banner);
             second_call_banner_text = (TextView) findViewById(R.id.second_call_banner_text);
             second_call_banner_name = (TextView) findViewById(R.id.second_call_banner_name);
+            second_call_banner_avatar = (ImageView) findViewById(R.id.second_call_banner_avatar);
             call_split_swap_button = findViewById(R.id.call_split_swap_button);
             call_split_divider = findViewById(R.id.call_split_divider);
 

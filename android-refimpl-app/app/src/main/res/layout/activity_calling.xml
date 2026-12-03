@@ -66,8 +66,19 @@
             android:paddingEnd="12dp"
             android:paddingBottom="7dp">
 
+            <ImageView
+                android:id="@+id/second_call_avatar"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="@drawable/call_contact_avatar_bg"
+                android:contentDescription="@null"
+                android:padding="6dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/chat_ic_person" />
+
             <TextView
                 android:id="@+id/second_call_name"
+                android:layout_marginStart="10dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
@@ -89,21 +100,10 @@
             android:layout_gravity="bottom"
             android:background="@drawable/call_second_strip_bg"
             android:elevation="6dp"
-            android:gravity="center_vertical"
+            android:gravity="center_vertical|end"
             android:orientation="horizontal"
             android:paddingStart="12dp"
             android:paddingEnd="12dp">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:ellipsize="end"
-                android:fontFamily="sans-serif-medium"
-                android:maxLines="1"
-                android:text="@string/call_second_controls_label"
-                android:textColor="@color/call_text_meta"
-                android:textSize="11sp" />
 
             <ImageButton
                 android:id="@+id/second_call_mute_button"
