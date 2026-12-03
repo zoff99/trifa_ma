@@ -172,7 +172,7 @@ final class ChatFtOutgoingCard
         return 0;
     }
 
-    /** Fills the file row: name, "TYPE • size" meta line and type icon. */
+    /** Fills the file row: name, "TYPE - size" meta line and type icon. */
     static void bind_file_row(TextView name_view, TextView meta_view, ImageView icon_view,
                               String filename, String mime, long filesize)
     {

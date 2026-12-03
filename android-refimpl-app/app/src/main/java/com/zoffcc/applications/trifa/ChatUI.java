@@ -481,7 +481,7 @@ final class ChatUI
      * Concept A: private composer mode for NGC group chats. With a recipient
      * selected the composer shows a peer-colored banner ("Private to name /
      * shortid" plus an exit button), a peer-colored input border, the
-     * "Private message…" hint and a peer-colored send button with a lock
+     * "Private message..." hint and a peer-colored send button with a lock
      * badge. Group file attach and audio recording are hidden while private:
      * private notes are text only. Called from the composer update loop, so
      * it is safe on every text change and on enter/exit of private mode.

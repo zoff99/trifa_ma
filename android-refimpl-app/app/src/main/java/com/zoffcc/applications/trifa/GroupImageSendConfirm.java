@@ -225,7 +225,7 @@ final class GroupImageSendConfirm
             String meta_text = human_size(a, e.size);
             if ((e.mime != null) && (e.mime.length() > 0))
             {
-                meta_text = meta_text + " · " + e.mime;
+                meta_text = meta_text + " \u00B7 " + e.mime;
             }
             meta.setText(meta_text);
             meta.setTextColor(ChatUI.metadataColor(a));

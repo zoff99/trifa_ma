@@ -1610,7 +1610,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                             if (peer_count > -1)
                             {
                                 ChatUI.setHeader(GroupMessageListActivity.this, f_name, getString(R.string.GroupActivityActive) + " " + peer_count +
-                                        " · " + getString(R.string.GroupActivityOffline) + " " + frozen_peer_count);
+                                        " \u00B7 " + getString(R.string.GroupActivityOffline) + " " + frozen_peer_count);
                             }
                             else
                             {
