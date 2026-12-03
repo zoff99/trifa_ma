@@ -498,7 +498,12 @@ public class MainActivity extends AppCompatActivity
     // RGB565, 2 Bitmap fallback. Used by logs and the call debug panel.
     static volatile int video_in_render_path = 0;
     static volatile String video_in_render_reason = "";
-    // (5) optional SurfaceView rendering of incoming video (default on, user can disable)
+    // (5) optional SurfaceView rendering of incoming video.
+    // The direct SurfaceView path is currently disabled: on device it did
+    // not reduce CPU compared with the optimized Bitmap path, and it
+    // bypassed the CustomVideoImageView rotation/zoom/touch handling.
+    // Keep the Bitmap path as the stable default.
+    static final boolean DIRECT_SURFACE_INCOMING_ENABLED = false;
     static volatile android.view.Surface video_in_surface = null;
     static volatile boolean PREF__use_surface_incoming_video = true;
     // (6) incoming video aspect: "current" keeps today's full-screen mix of
@@ -4801,8 +4806,8 @@ public class MainActivity extends AppCompatActivity
                     // image, no Bitmap.setPixels, no UI-thread bitmap upload.
                     // If anything is unavailable or fails, fall through to
                     // the Bitmap path below and make that visible in logs.
-                    String fallback_reason = "surface pref off";
-                    if (PREF__use_surface_incoming_video && !PREF__X_zoom_incoming_video)
+                    String fallback_reason = "surface disabled";
+                    if (DIRECT_SURFACE_INCOMING_ENABLED && PREF__use_surface_incoming_video && !PREF__X_zoom_incoming_video)
                     {
                         android.view.Surface surf = video_in_surface;
                         if (surf == null)
@@ -4842,9 +4847,13 @@ public class MainActivity extends AppCompatActivity
                             fallback_reason = "native rc=" + rc;
                         }
                     }
-                    else if (PREF__X_zoom_incoming_video)
+                    else if (DIRECT_SURFACE_INCOMING_ENABLED && PREF__X_zoom_incoming_video)
                     {
                         fallback_reason = "zoom mode";
+                    }
+                    else if (DIRECT_SURFACE_INCOMING_ENABLED && !PREF__use_surface_incoming_video)
+                    {
+                        fallback_reason = "surface pref off";
                     }
 
                     set_video_in_render_path(2, fallback_reason);

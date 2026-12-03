@@ -2844,7 +2844,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     {
         try
         {
-            boolean want_surface = MainActivity.PREF__use_surface_incoming_video
+            boolean want_surface = MainActivity.DIRECT_SURFACE_INCOMING_ENABLED
+                                   && MainActivity.PREF__use_surface_incoming_video
                                    && !MainActivity.PREF__X_zoom_incoming_video;
             boolean surface_ready = want_surface && (MainActivity.video_in_surface != null);
             incoming_surface_active = surface_ready;
