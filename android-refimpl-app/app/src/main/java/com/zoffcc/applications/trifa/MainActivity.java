@@ -5909,9 +5909,18 @@ public class MainActivity extends AppCompatActivity
 
     static void android_toxav_callback_call_state_cb_method(long friend_number, int a_TOXAV_FRIEND_CALL_STATE)
     {
-        if (Callstate.get().friend_number != friend_number)
+        final Callstate state_call = Callstate.get_by_friend_number(friend_number);
+
+        if (state_call == null)
         {
-            // not the friend we are in call with now
+            // not a friend we are in a call with
+            return;
+        }
+
+        if (state_call.slot_index != 0)
+        {
+            // the second call ends on its own, the first one keeps running
+            HelperCall.on_second_call_state(friend_number, a_TOXAV_FRIEND_CALL_STATE);
             return;
         }
 
@@ -5989,9 +5998,20 @@ public class MainActivity extends AppCompatActivity
 
     static void android_toxav_callback_bit_rate_status_cb_method(long friend_number, long audio_bit_rate, long video_bit_rate)
     {
-        if (Callstate.get().friend_number != friend_number)
+        final Callstate rate_call = Callstate.get_by_friend_number(friend_number);
+
+        if (rate_call == null)
         {
-            // not the friend we are in call with now
+            // not a friend we are in a call with
+            return;
+        }
+
+        if (rate_call.slot_index != 0)
+        {
+            // only remember the values of the second call, the shared
+            // encoder is configured from the first call
+            rate_call.audio_bitrate = audio_bit_rate;
+            rate_call.video_in_bitrate = video_bit_rate;
             return;
         }
 

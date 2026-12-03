@@ -136,6 +136,103 @@ public class HelperCall
     }
 
     /**
+     * End ONE call. The other call keeps running: the audio system, the
+     * camera and the encoder are only torn down when the last call ends.
+     *
+     * @param slot        which call slot to end
+     * @param send_cancel true when we hang up, false when the peer already
+     *                    ended the call
+     */
+    static void end_call_slot(int slot, boolean send_cancel)
+    {
+        try
+        {
+            final Callstate call = Callstate.get_slot(slot);
+
+            if (call == null)
+            {
+                return;
+            }
+
+            if (call.state == 0)
+            {
+                return;
+            }
+
+            final long fn = call.friend_number;
+            Log.i(TAG, "end_call_slot:slot=" + slot + " friend=" + fn + " cancel=" + send_cancel);
+
+            if ((send_cancel) && (fn >= 0))
+            {
+                try
+                {
+                    MainActivity.toxav_call_control(fn, ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
+                }
+                catch (Throwable e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            if (slot != 0)
+            {
+                SecondCallVideo.release();
+            }
+
+            // clears the state and the native slot mapping
+            call.reset_values();
+            update_av_active_flag();
+
+            if (Callstate.count_active() == 0)
+            {
+                // last call is gone, do the full teardown as before
+                CallingActivity.stop_active_call();
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Call state changes of the second call. Only that call is affected,
+     * the first call and the shared audio system are left alone.
+     */
+    static void on_second_call_state(long friend_number, int new_state)
+    {
+        try
+        {
+            final Callstate call = Callstate.get_by_friend_number(friend_number);
+
+            if (call == null)
+            {
+                return;
+            }
+
+            final int old_state = call.tox_call_state;
+            call.tox_call_state = new_state;
+
+            final boolean finished =
+                (new_state & ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_FINISHED.value) > 0;
+            final boolean error =
+                (new_state & ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_ERROR.value) > 0;
+            final boolean gone = (old_state > ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value) &&
+                                 (new_state == ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value);
+
+            if ((finished) || (error) || (gone))
+            {
+                Log.i(TAG, "on_second_call_state:ending slot=" + call.slot_index + " state=" + new_state);
+                end_call_slot(call.slot_index, false);
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
      * A call arrived while we are already in a call. Today we ignore it,
      * but we log it so the situation is visible in logcat. Later patches
      * put the second call into a free call slot here.
