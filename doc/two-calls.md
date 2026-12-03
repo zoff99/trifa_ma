@@ -76,7 +76,29 @@ jni-c-toxcore-0005-audio-pipe-per-slot.patch
 jni-c-toxcore-0006-audio-receive-per-slot.patch
 jni-c-toxcore-0007-audio-mix-two-calls.patch
 jni-c-toxcore-0008-incoming-call-keeps-audio.patch
+jni-c-toxcore-0009-video-buffer-lifetime-safety.patch
+jni-c-toxcore-0010-audio-pipe-null-and-bounds-checks.patch
+jni-c-toxcore-0011-playback-divzero-and-overflow-guards.patch
+jni-c-toxcore-0012-video-frame-size-overflow-guards.patch
+jni-c-toxcore-0013-call-slot-table-consistency.patch
+jni-c-toxcore-0014-clear-pending-java-exceptions.patch
+jni-c-toxcore-0015-null-jni-environment-guards.patch
+jni-c-toxcore-0016-recursive-audio-mutex.patch
 ```
+
+Patches 0009 to 0016 are the stability pass. They fix the places where
+bad input or a race would kill the process instead of dropping a frame:
+
+| patch | what it prevents |
+| --- | --- |
+| 0009 | Java frees a direct video buffer while native copies into it (SIGSEGV). A JNI global reference per slot plus a mutex around swap and copy |
+| 0010 | NULL or too small audio pipes, which group audio can free or shrink while a call runs |
+| 0011 | division by zero on channels/rate, and writing past the Java playback buffer |
+| 0012 | int overflow in the YUV plane sizes from network strides, which became a huge memcpy |
+| 0013 | a friend in two slots, and audio of an ended call still being mixed in |
+| 0014 | a pending Java exception aborting the next JNI call (`-Xcheck:jni`) |
+| 0015 | calling Java through an uninitialized/NULL JNIEnv on an unattached thread |
+| 0016 | deadlock when Java calls back into JNI on a thread that already holds the audio mutex |
 
 Without them the new native methods are missing. The Java wrappers catch
 `Throwable`, so the app keeps working with one call, but the second call
@@ -97,3 +119,19 @@ will not receive video or audio.
 10. Mute the second call: the first one stays audible.
 11. Background the app: notification shows both names, audio continues.
 12. Ten minute soak with two calls: no buffer growth, no ANR.
+13. Change the incoming resolution of the second call several times
+    (the peer moves between camera and screen share): no
+    "Canvas: trying to use a recycled bitmap", no native crash.
+14. Hang up the second call while its tile is still rendering: the tile
+    disappears, the first call keeps playing.
+15. Start and end a group audio call while a 1:1 call is running: the
+    1:1 audio must survive (patch 0010).
+
+## Bitmap rule for the second call tile
+
+A Bitmap that was handed to an `ImageView` must never be recycled by
+us: the view and the render thread may still draw it, and recycling it
+crashes with "Canvas: trying to use a recycled bitmap". `SecondCallVideo`
+therefore keeps two Bitmaps, never fills the one that is on screen or on
+its way to the screen, and only drops references. The garbage collector
+frees the memory. Patch 0179.
