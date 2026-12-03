@@ -36,8 +36,23 @@ import java.nio.ByteBuffer;
  *   native code writes into our own direct ByteBuffer (slot 1)
  *   -> on_frame() copies the newest frame into a snapshot (conflation,
  *      older pending frames are dropped)
- *   -> one worker thread converts YUV to RGB and fills one Bitmap
+ *   -> one worker thread converts YUV to RGB and fills a Bitmap
  *   -> the Bitmap is shown in the second video tile.
+ *
+ * Bitmap lifetime rules (this is what keeps the UI from crashing):
+ *
+ *   1. a Bitmap is NEVER recycled here. Once a Bitmap has been handed to
+ *      an ImageView, the view (and the render thread) may still draw it
+ *      at any time. Recycling it produces
+ *      "Canvas: trying to use a recycled bitmap". We only drop our own
+ *      references and let the garbage collector free the memory.
+ *   2. the worker never fills the Bitmap that is on screen right now,
+ *      and not the one that is already on its way to the screen. Two
+ *      Bitmaps are enough: worker and view take turns. If both are busy
+ *      the frame is dropped (conflation).
+ *   3. every release() bumps a generation counter. Work that was already
+ *      queued for the UI thread checks the counter and does nothing if
+ *      the call is gone.
  *
  * Nothing here is used until a second call is accepted, so a single call
  * is completely unaffected.
@@ -68,24 +83,79 @@ public class SecondCallVideo
 
     private static byte[] worker_buf = null;
     private static int[] rgb_pixels = null;
-    private static Bitmap bitmap = null;
 
+    /** Guards the two render Bitmaps and the "who owns what" state. */
+    private static final Object bitmap_lock = new Object();
+    private static Bitmap bitmap_a = null;
+    private static Bitmap bitmap_b = null;
+    /** Set by the UI thread only, the Bitmap the view shows right now. */
+    private static Bitmap bitmap_displayed = null;
+    /** The Bitmap that is on its way to the view (worker wrote it). */
+    private static Bitmap bitmap_pending = null;
+    private static long bitmap_pending_since = 0;
+    /** If the view never picks a frame up, do not block forever. */
+    private static final long PENDING_TIMEOUT_MS = 500;
+
+    /** Bumped on every release, so old queued UI work is ignored. */
+    private static volatile int generation = 0;
+
+    private static final Object worker_lock = new Object();
     private static HandlerThread worker_thread = null;
     private static Handler worker_handler = null;
     private static Runnable worker_runnable = null;
 
     /** The tile that shows the second call, set by CallingActivity. */
-    private static ImageView target_view = null;
+    private static volatile ImageView target_view = null;
     private static volatile boolean render_visible = false;
 
     static void set_target_view(ImageView view)
     {
+        final ImageView old = target_view;
         target_view = view;
+
+        if ((old != null) && (old != view))
+        {
+            // the old tile must not keep showing a frame of a call that
+            // is gone. Clear it on the UI thread, never recycle anything.
+            clear_view(old);
+        }
     }
 
     static void set_render_visible(boolean visible)
     {
         render_visible = visible;
+    }
+
+    /** Remove the picture from a tile, always on the UI thread. */
+    private static void clear_view(final ImageView view)
+    {
+        if (view == null)
+        {
+            return;
+        }
+
+        try
+        {
+            view.post(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    try
+                    {
+                        view.setImageDrawable(null);
+                    }
+                    catch (Throwable e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+            });
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -105,12 +175,15 @@ public class SecondCallVideo
             int us = (int) Math.max((width / 2), Math.abs(ustride));
             int vs = (int) Math.max((width / 2), Math.abs(vstride));
 
-            int size = (ys * height) + (us * (height / 2)) + (vs * (height / 2));
+            long size_long = ((long) ys * height) + ((long) us * (height / 2)) + ((long) vs * (height / 2));
 
-            if (size <= 0)
+            if ((size_long <= 0) || (size_long > (32L * 1024L * 1024L)))
             {
+                Log.w(TAG, "allocate:implausible frame size w=" + width + " h=" + height);
                 return;
             }
+
+            int size = (int) size_long;
 
             synchronized (snap_lock)
             {
@@ -134,9 +207,14 @@ public class SecondCallVideo
         }
     }
 
-    /** Give the buffer back and forget the frame size. */
+    /**
+     * Give the buffer back and forget the frame size. The Bitmaps are only
+     * dropped, never recycled: the view may still be drawing them.
+     */
     static void release()
     {
+        generation++;
+
         try
         {
             MainActivity.set_JNI_video_buffer_slot(null, 0, 0, 1);
@@ -156,22 +234,18 @@ public class SecondCallVideo
             snap_ready = false;
         }
 
-        if (bitmap != null)
-        {
-            try
-            {
-                if (!bitmap.isRecycled())
-                {
-                    bitmap.recycle();
-                }
-            }
-            catch (Throwable e)
-            {
-                e.printStackTrace();
-            }
+        final ImageView view = target_view;
 
-            bitmap = null;
+        synchronized (bitmap_lock)
+        {
+            bitmap_a = null;
+            bitmap_b = null;
+            bitmap_displayed = null;
+            bitmap_pending = null;
+            bitmap_pending_since = 0;
         }
+
+        clear_view(view);
     }
 
     /** Do we already have a buffer that fits this frame? */
@@ -224,9 +298,15 @@ public class SecondCallVideo
                 snap_ready = true;
             }
 
-            ensure_worker();
-            worker_handler.removeCallbacks(worker_runnable);
-            worker_handler.post(worker_runnable);
+            final Handler handler = ensure_worker();
+
+            if ((handler == null) || (worker_runnable == null))
+            {
+                return;
+            }
+
+            handler.removeCallbacks(worker_runnable);
+            handler.post(worker_runnable);
         }
         catch (Throwable e)
         {
@@ -234,28 +314,94 @@ public class SecondCallVideo
         }
     }
 
-    private static void ensure_worker()
+    private static Handler ensure_worker()
     {
-        if (worker_thread != null)
+        synchronized (worker_lock)
         {
-            return;
-        }
-
-        worker_thread = new HandlerThread("call2-video");
-        worker_thread.start();
-        worker_handler = new Handler(worker_thread.getLooper());
-        worker_runnable = new Runnable()
-        {
-            @Override
-            public void run()
+            if (worker_handler != null)
             {
-                render_one_frame();
+                return worker_handler;
             }
-        };
+
+            worker_thread = new HandlerThread("call2-video");
+            worker_thread.start();
+            worker_runnable = new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    render_one_frame();
+                }
+            };
+            worker_handler = new Handler(worker_thread.getLooper());
+
+            return worker_handler;
+        }
+    }
+
+    /**
+     * Pick the Bitmap the worker may fill: neither the one on screen nor
+     * the one already queued for the screen. Returns null if both are
+     * busy, the caller then drops the frame.
+     */
+    private static Bitmap acquire_render_bitmap(int w, int h)
+    {
+        synchronized (bitmap_lock)
+        {
+            final long now = System.currentTimeMillis();
+
+            if ((bitmap_pending != null) && ((now - bitmap_pending_since) > PENDING_TIMEOUT_MS))
+            {
+                // the view never showed this frame (tile hidden or gone),
+                // the Bitmap is free again. It is NOT recycled.
+                bitmap_pending = null;
+            }
+
+            Bitmap candidate;
+            boolean use_a;
+
+            if ((bitmap_a != bitmap_displayed) && (bitmap_a != bitmap_pending))
+            {
+                candidate = bitmap_a;
+                use_a = true;
+            }
+            else if ((bitmap_b != bitmap_displayed) && (bitmap_b != bitmap_pending))
+            {
+                candidate = bitmap_b;
+                use_a = false;
+            }
+            else
+            {
+                return null;
+            }
+
+            if ((candidate == null) || (candidate.getWidth() != w) || (candidate.getHeight() != h) ||
+                candidate.isRecycled())
+            {
+                // the old Bitmap is NOT recycled, the view may still draw it
+                candidate = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
+
+                if (use_a)
+                {
+                    bitmap_a = candidate;
+                }
+                else
+                {
+                    bitmap_b = candidate;
+                }
+            }
+
+            bitmap_pending = candidate;
+            bitmap_pending_since = now;
+
+            return candidate;
+        }
     }
 
     private static void render_one_frame()
     {
+        final int my_generation = generation;
+
         try
         {
             int w;
@@ -288,7 +434,7 @@ public class SecondCallVideo
                 snap_ready = false;
             }
 
-            if (!render_visible)
+            if ((!render_visible) || (my_generation != generation))
             {
                 return;
             }
@@ -300,7 +446,7 @@ public class SecondCallVideo
                 return;
             }
 
-            if ((w <= 0) || (h <= 0))
+            if ((w <= 0) || (h <= 0) || (((long) w * h) > (16L * 1024L * 1024L)))
             {
                 return;
             }
@@ -312,48 +458,87 @@ public class SecondCallVideo
 
             MainActivity.convertYUVtoRGB_native(worker_buf, rgb_pixels, w, h, ys, us, vs);
 
-            if ((bitmap == null) || (bitmap.getWidth() != w) || (bitmap.getHeight() != h) || bitmap.isRecycled())
+            if (my_generation != generation)
             {
-                if (bitmap != null)
-                {
-                    try
-                    {
-                        if (!bitmap.isRecycled())
-                        {
-                            bitmap.recycle();
-                        }
-                    }
-                    catch (Throwable e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-
-                bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
+                return;
             }
 
-            bitmap.setPixels(rgb_pixels, 0, w, 0, 0, w, h);
+            final Bitmap shown = acquire_render_bitmap(w, h);
 
-            final Bitmap shown = bitmap;
-            view.post(new Runnable()
+            if (shown == null)
+            {
+                // both Bitmaps are with the UI right now, drop this frame
+                return;
+            }
+
+            shown.setPixels(rgb_pixels, 0, w, 0, 0, w, h);
+
+            final boolean posted = view.post(new Runnable()
             {
                 @Override
                 public void run()
                 {
                     try
                     {
+                        if (my_generation != generation)
+                        {
+                            return;
+                        }
+
+                        if (shown.isRecycled())
+                        {
+                            return;
+                        }
+
+                        if (target_view != view)
+                        {
+                            return;
+                        }
+
                         view.setImageBitmap(shown);
+
+                        synchronized (bitmap_lock)
+                        {
+                            bitmap_displayed = shown;
+                        }
                     }
                     catch (Throwable e)
                     {
                         e.printStackTrace();
                     }
+                    finally
+                    {
+                        synchronized (bitmap_lock)
+                        {
+                            if (bitmap_pending == shown)
+                            {
+                                bitmap_pending = null;
+                            }
+                        }
+                    }
                 }
             });
+
+            if (!posted)
+            {
+                // the view is gone, nobody will ever show this frame
+                synchronized (bitmap_lock)
+                {
+                    if (bitmap_pending == shown)
+                    {
+                        bitmap_pending = null;
+                    }
+                }
+            }
         }
         catch (Throwable e)
         {
             e.printStackTrace();
+
+            synchronized (bitmap_lock)
+            {
+                bitmap_pending = null;
+            }
         }
     }
 
@@ -362,20 +547,23 @@ public class SecondCallVideo
     {
         release();
 
-        try
+        synchronized (worker_lock)
         {
-            if (worker_thread != null)
+            try
             {
-                worker_thread.quitSafely();
+                if (worker_thread != null)
+                {
+                    worker_thread.quitSafely();
+                }
             }
-        }
-        catch (Throwable e)
-        {
-            e.printStackTrace();
-        }
+            catch (Throwable e)
+            {
+                e.printStackTrace();
+            }
 
-        worker_thread = null;
-        worker_handler = null;
-        worker_runnable = null;
+            worker_thread = null;
+            worker_handler = null;
+            worker_runnable = null;
+        }
     }
 }
