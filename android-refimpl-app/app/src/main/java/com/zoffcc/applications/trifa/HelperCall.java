@@ -354,7 +354,20 @@ public class HelperCall
 
             if (slot < 0)
             {
-                Log.i(TAG, "second incoming call: no free slot, ignored");
+                // Both slots are busy. Tell the caller instead of letting
+                // him ring forever against a phone that never answers.
+                Log.i(TAG, "second incoming call: no free slot, rejecting friend " + friend_number);
+
+                try
+                {
+                    MainActivity.toxav_call_control(friend_number,
+                                                    ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
+                }
+                catch (Throwable e)
+                {
+                    e.printStackTrace();
+                }
+
                 return;
             }
 
