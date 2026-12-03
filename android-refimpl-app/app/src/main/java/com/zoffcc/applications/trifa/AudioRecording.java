@@ -407,6 +407,12 @@ public class AudioRecording extends Thread
                                 continue;
                             }
 
+                            if (audio_call.accepted_call != 1)
+                            {
+                                // still ringing, no microphone for it yet
+                                continue;
+                            }
+
                             audio_send_res = toxav_audio_send_frame(
                                     audio_call.friend_number,
                                     ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);
