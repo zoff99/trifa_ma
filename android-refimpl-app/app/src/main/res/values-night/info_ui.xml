@@ -25,4 +25,10 @@
     <color name="info_role_founder">#E3B341</color>
     <color name="info_role_moderator">#7FB3FF</color>
     <color name="info_online">#5BD08A</color>
+
+    <!-- Peer notification toggle: brighter amber for the dark card, and dark
+         text on the filled teal button (white on that teal would fail AA). -->
+    <color name="info_muted">#F0B45F</color>
+    <color name="info_muted_soft">#3A2E1C</color>
+    <color name="info_on_accent">#0B141A</color>
 </resources>

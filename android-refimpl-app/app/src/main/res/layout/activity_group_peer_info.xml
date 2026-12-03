@@ -3,6 +3,7 @@
      view IDs are preserved so GroupPeerInfoActivity keeps working. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/info_canvas"
@@ -191,18 +192,72 @@
 
                 <TextView style="@style/InfoSection" android:text="@string/info_notifications" />
 
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/group_notification_silent_button"
+                <!-- Design B: the row states the CURRENT situation (icon
+                     circle + title + one line of explanation) and the small
+                     button on the right is the ACTION. Colors, icon, title,
+                     hint and button style are all set per state in
+                     GroupPeerInfoActivity.update_notification_button(), so
+                     muted and unmuted can never look alike. The tools:
+                     attributes below only paint the unmuted state in the
+                     layout preview. -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/info_btn_outline_ripple"
-                    android:drawableStart="@drawable/info_ic_bell_off"
-                    android:drawablePadding="8dp"
-                    android:drawableTint="@color/info_accent"
-                    android:padding="11dp"
-                    android:textAllCaps="false"
-                    android:textColor="@color/info_accent"
-                    android:textSize="16sp" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/group_notification_state_icon"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/info_notify_circle_on"
+                        android:contentDescription="@null"
+                        android:padding="9dp"
+                        android:src="@drawable/info_ic_bell" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/group_notification_state_text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/info_text"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            tools:text="@string/info_notify_state_on" />
+
+                        <TextView
+                            android:id="@+id/group_notification_state_hint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/info_meta"
+                            android:textSize="13sp"
+                            tools:text="@string/info_notify_hint_on" />
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/group_notification_silent_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/info_btn_outline_ripple"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingLeft="17dp"
+                        android:paddingTop="10dp"
+                        android:paddingRight="17dp"
+                        android:paddingBottom="10dp"
+                        android:textAllCaps="false"
+                        android:textColor="@color/info_accent"
+                        android:textSize="15sp"
+                        tools:text="@string/info_mute" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- ===== Moderation / danger zone ===== -->

@@ -27,6 +27,14 @@
     <color name="info_role_moderator">#1565C0</color>
     <color name="info_online">#2E9E5B</color>
 
+    <!-- Peer notification toggle (Design B): the muted state uses amber so it
+         can never be confused with the teal "notifications on" state, and red
+         stays reserved for the destructive "Kick peer" button. -->
+    <color name="info_muted">#A85B00</color>
+    <color name="info_muted_soft">#FBF0DE</color>
+    <!-- text/icon color on a filled accent button -->
+    <color name="info_on_accent">#FFFFFF</color>
+
     <dimen name="info_card_radius">16dp</dimen>
     <dimen name="info_block_radius">10dp</dimen>
     <dimen name="info_btn_radius">12dp</dimen>
@@ -79,6 +87,10 @@
     <string name="info_peer_kicked">Peer kicked</string>
     <string name="info_kick_failed">Could not kick the peer</string>
     <string name="info_mute_peer">Mute peer</string>
+    <string name="info_notify_state_on">Notifications on</string>
+    <string name="info_notify_state_muted">Muted</string>
+    <string name="info_notify_hint_on">You get notified about this peer</string>
+    <string name="info_notify_hint_muted">No notifications from this peer</string>
     <string name="info_unmute_peer">Unmute peer</string>
     <string name="info_mute">Mute</string>
     <string name="info_unmute">Unmute</string>

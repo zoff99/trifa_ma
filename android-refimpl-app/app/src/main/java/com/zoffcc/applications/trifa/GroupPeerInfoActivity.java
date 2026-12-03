@@ -79,6 +79,9 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     TextView peer_first_join_text = null;
     AppCompatButton group_kickpeer_button = null;
     AppCompatButton group_notification_silent_button = null;
+    ImageView group_notification_state_icon = null;
+    TextView group_notification_state_text = null;
+    TextView group_notification_state_hint = null;
     AppCompatSpinner group_peerrole_select = null;
     String group_id = null;
     private String[] tox_ngc_group_role_items;
@@ -110,6 +113,9 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         group_peerrole_text = (TextView) findViewById(R.id.group_peerrole_text);
         group_kickpeer_button = findViewById(R.id.group_kickpeer_button);
         group_notification_silent_button = findViewById(R.id.group_notification_silent_button);
+        group_notification_state_icon = findViewById(R.id.group_notification_state_icon);
+        group_notification_state_text = (TextView) findViewById(R.id.group_notification_state_text);
+        group_notification_state_hint = (TextView) findViewById(R.id.group_notification_state_hint);
         group_peerrole_select = findViewById(R.id.group_peerrole_select);
         group_peerrole_set_button = findViewById(R.id.group_peerrole_set_button);
         peer_first_join_text = findViewById(R.id.peer_first_join_text);
@@ -367,21 +373,61 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     }
 
     /**
-     * Write the current notification state on the button. The labels are
-     * deliberately short ("Mute peer" / "Unmute peer") so the button never
-     * becomes wider than the screen.
+     * Write the current notification state into the whole row (Design B).
+     * The two states differ in icon, icon circle, title, hint, button label
+     * and button style, so they are easy to tell apart even without color:
+     *
+     * not muted -> ringing bell in a teal circle, "Notifications on",
+     * outlined "Mute" button
+     * muted     -> crossed bell in an amber circle, amber "Muted" title,
+     * filled "Unmute" button
+     *
+     * All colors come from the info palette, which has day and night
+     * values, so both themes stay readable.
      */
     private void update_notification_button()
     {
-        boolean muted = group_notification_silent_peer_get(group_id, peer_pubkey);
+        try
+        {
+            boolean muted = group_notification_silent_peer_get(group_id, peer_pubkey);
 
-        if (muted)
-        {
-            group_notification_silent_button.setText(R.string.info_unmute_peer);
+            if (muted)
+            {
+                group_notification_state_icon.setImageResource(R.drawable.info_ic_bell_off);
+                group_notification_state_icon.setBackgroundResource(R.drawable.info_notify_circle_muted);
+                group_notification_state_icon.setColorFilter(ChatUI.color(this, R.color.info_muted));
+
+                group_notification_state_text.setText(R.string.info_notify_state_muted);
+                group_notification_state_text.setTextColor(ChatUI.color(this, R.color.info_muted));
+                group_notification_state_hint.setText(R.string.info_notify_hint_muted);
+
+                group_notification_silent_button.setText(R.string.info_unmute);
+                group_notification_silent_button.setBackgroundResource(R.drawable.info_btn_tonal_ripple);
+                group_notification_silent_button.setTextColor(ChatUI.color(this, R.color.info_on_accent));
+                group_notification_silent_button.setContentDescription(getString(R.string.info_unmute_peer));
+            }
+            else
+            {
+                group_notification_state_icon.setImageResource(R.drawable.info_ic_bell);
+                group_notification_state_icon.setBackgroundResource(R.drawable.info_notify_circle_on);
+                group_notification_state_icon.setColorFilter(ChatUI.color(this, R.color.info_accent));
+
+                group_notification_state_text.setText(R.string.info_notify_state_on);
+                group_notification_state_text.setTextColor(ChatUI.color(this, R.color.info_text));
+                group_notification_state_hint.setText(R.string.info_notify_hint_on);
+
+                group_notification_silent_button.setText(R.string.info_mute);
+                group_notification_silent_button.setBackgroundResource(R.drawable.info_btn_outline_ripple);
+                group_notification_silent_button.setTextColor(ChatUI.color(this, R.color.info_accent));
+                group_notification_silent_button.setContentDescription(getString(R.string.info_mute_peer));
+            }
+
+            // the hint always stays the secondary text color
+            group_notification_state_hint.setTextColor(ChatUI.color(this, R.color.info_meta));
         }
-        else
+        catch (Exception e)
         {
-            group_notification_silent_button.setText(R.string.info_mute_peer);
+            e.printStackTrace();
         }
     }
 
@@ -629,5 +675,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         super.onResume();
         // the peer may have gone offline (or come back) while we were away
         update_presence();
+        // and the notification state may have been changed elsewhere
+        update_notification_button();
     }
 }
