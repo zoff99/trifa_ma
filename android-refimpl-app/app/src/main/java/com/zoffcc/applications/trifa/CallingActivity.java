@@ -1127,8 +1127,22 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     if (event.getAction() == MotionEvent.ACTION_DOWN)
                     {
                         Log.i(TAG, "decline_button_pressed:DOWN");
-                        Log.i(TAG, "decline_button_pressed:on_call_ended_actions");
-                        CallAudioService.stop_me(true);
+
+                        if (Callstate.count_active() > 1)
+                        {
+                            // Another call is still running. The big red
+                            // button ends only the call we are looking at,
+                            // the survivor is promoted to the main view by
+                            // end_call_slot(). Tearing down the whole audio
+                            // system here would kill the other call too.
+                            Log.i(TAG, "decline_button_pressed:end primary call only");
+                            HelperCall.end_call_slot(0, true);
+                        }
+                        else
+                        {
+                            Log.i(TAG, "decline_button_pressed:on_call_ended_actions");
+                            CallAudioService.stop_me(true);
+                        }
                     }
                 }
                 catch (Exception e)
