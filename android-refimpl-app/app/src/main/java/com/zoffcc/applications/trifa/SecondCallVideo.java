@@ -99,6 +99,10 @@ public class SecondCallVideo
     /** Bumped on every release, so old queued UI work is ignored. */
     private static volatile int generation = 0;
 
+    /** Diagnostics: how many frames we rendered and how many we dropped. */
+    private static long frames_shown = 0;
+    private static long frames_dropped = 0;
+
     private static final Object worker_lock = new Object();
     private static HandlerThread worker_thread = null;
     private static Handler worker_handler = null;
@@ -243,6 +247,8 @@ public class SecondCallVideo
             bitmap_displayed = null;
             bitmap_pending = null;
             bitmap_pending_since = 0;
+            frames_shown = 0;
+            frames_dropped = 0;
         }
 
         clear_view(view);
@@ -360,7 +366,22 @@ public class SecondCallVideo
             Bitmap candidate;
             boolean use_a;
 
-            if ((bitmap_a != bitmap_displayed) && (bitmap_a != bitmap_pending))
+            /* An EMPTY slot is free. This test must come first: at the
+             * very first frame bitmap_a, bitmap_b and bitmap_displayed
+             * are all null, and "null != null" is false, so without this
+             * check both slots looked busy and every frame was dropped
+             * (the tile stayed black). */
+            if (bitmap_a == null)
+            {
+                candidate = null;
+                use_a = true;
+            }
+            else if (bitmap_b == null)
+            {
+                candidate = null;
+                use_a = false;
+            }
+            else if ((bitmap_a != bitmap_displayed) && (bitmap_a != bitmap_pending))
             {
                 candidate = bitmap_a;
                 use_a = true;
@@ -372,6 +393,8 @@ public class SecondCallVideo
             }
             else
             {
+                /* both Bitmaps really are with the UI right now */
+                frames_dropped++;
                 return null;
             }
 
@@ -500,6 +523,17 @@ public class SecondCallVideo
                         synchronized (bitmap_lock)
                         {
                             bitmap_displayed = shown;
+                        }
+
+                        frames_shown++;
+
+                        if (frames_shown == 1)
+                        {
+                            Log.i(TAG, "first frame shown w=" + shown.getWidth() + " h=" + shown.getHeight());
+                        }
+                        else if ((frames_shown % 300) == 0)
+                        {
+                            Log.i(TAG, "frames shown=" + frames_shown + " dropped=" + frames_dropped);
                         }
                     }
                     catch (Throwable e)
