@@ -494,6 +494,9 @@ public class MainActivity extends AppCompatActivity
     static Runnable video_worker_runnable = null;
     // (3) only render incoming video while the call screen is visible
     static volatile boolean video_render_visible = false;
+    // Incoming render path visibility: 0 unknown, 1 direct SurfaceView
+    // RGB565, 2 Bitmap fallback. Used by logs and the call debug panel.
+    static volatile int video_in_render_path = 0;
     // (5) optional SurfaceView rendering of incoming video (default on, user can disable)
     static volatile android.view.Surface video_in_surface = null;
     static volatile boolean PREF__use_surface_incoming_video = true;
@@ -4792,19 +4795,20 @@ public class MainActivity extends AppCompatActivity
                         return;
                     }
 
-                    // (5) Optional zero-bitmap path: render straight into the
-                    // SurfaceView from native code. If it succeeds we skip the
-                    // Bitmap conversion/upload entirely. If anything is unavailable
-                    // or fails, we fall through to the Bitmap path below.
+                    // (5) Low-power path: convert YUV directly to RGB565
+                    // into the locked SurfaceView buffer. No ARGB scratch
+                    // image, no Bitmap.setPixels, no UI-thread bitmap upload.
+                    // If anything is unavailable or fails, fall through to
+                    // the Bitmap path below and make that visible in logs.
                     if (PREF__use_surface_incoming_video && !PREF__X_zoom_incoming_video)
                     {
                         android.view.Surface surf = video_in_surface;
-                        if ((surf != null) && (rgbPixels != null) && (rgbPixels.length >= (w * h)))
+                        if (surf != null)
                         {
                             boolean rendered = false;
                             try
                             {
-                                rendered = renderYUVtoSurface_native(video_worker_buf, rgbPixels, surf, w, h, ys, us, vs);
+                                rendered = renderYUVtoSurface565_native(video_worker_buf, surf, w, h, ys, us, vs);
                             }
                             catch (Throwable t)
                             {
@@ -4813,6 +4817,7 @@ public class MainActivity extends AppCompatActivity
 
                             if (rendered)
                             {
+                                set_video_in_render_path(1);
                                 final long frame_ts_surface = ts;
                                 if (main_handler_s != null)
                                 {
@@ -4829,6 +4834,8 @@ public class MainActivity extends AppCompatActivity
                             }
                         }
                     }
+
+                    set_video_in_render_path(2);
 
                     try
                     {
@@ -5038,7 +5045,30 @@ public class MainActivity extends AppCompatActivity
 
     static native void yv12ToNV12_native(byte[] input, byte[] output, int width, int height, int yStride, int uStride, int vStride, int outputPaddedWidth);
     static native void nv21ToNV12_native(byte[] input, byte[] output, int width, int height, int yStride, int outputPaddedWidth);
-    static native boolean renderYUVtoSurface_native(byte[] yuvData, int[] rgbScratch, android.view.Surface surface, int width, int height, int yStride, int uStride, int vStride);
+    static native boolean renderYUVtoSurface565_native(byte[] yuvData, android.view.Surface surface, int width, int height, int yStride, int uStride, int vStride);
+    static native void releaseYUVSurfaceCache_native();
+
+    static void set_video_in_render_path(int path)
+    {
+        if (video_in_render_path != path)
+        {
+            video_in_render_path = path;
+            Log.i(TAG, "incoming video render path=" + (path == 1 ? "surface565" : "bitmap"));
+        }
+    }
+
+    static String get_video_in_render_path_name()
+    {
+        if (video_in_render_path == 1)
+        {
+            return "surface565";
+        }
+        if (video_in_render_path == 2)
+        {
+            return "bitmap";
+        }
+        return "unknown";
+    }
     // -------- yuv_converter native methods --------
 
 

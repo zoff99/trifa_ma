@@ -442,6 +442,14 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 {
                     MainActivity.video_in_surface = null;
                     incoming_surface_active = false;
+                    try
+                    {
+                        MainActivity.releaseYUVSurfaceCache_native();
+                    }
+                    catch (Throwable t)
+                    {
+                        t.printStackTrace();
+                    }
                     update_incoming_video_surface_visibility();
                 }
             });

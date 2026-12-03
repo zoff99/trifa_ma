@@ -1616,7 +1616,8 @@ public class HelperGeneric
                                     CallingActivity.ca.call_debug_extra.setText(
                                             "RTT " + Callstate.get().round_trip_time + " ms \u00B7 buffer " +
                                             Callstate.get().play_buffer_entries + "\nEncoder " +
-                                            CallingActivity.get_video_encoder_size() + " \u00B7 " + mode);
+                                            CallingActivity.get_video_encoder_size() + " \u00B7 " + mode +
+                                            "\nIn render " + MainActivity.get_video_in_render_path_name());
                                 }
                             }
                             catch (Exception e)

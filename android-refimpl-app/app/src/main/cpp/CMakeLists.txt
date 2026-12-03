@@ -14,6 +14,10 @@ add_library(
 # Enable optimizations
 set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O3 -ffast-math -Wl,-z,max-page-size=16384")
 
+# The YUV converter is a per-frame hot path. Keep it optimized even in
+# debug builds, otherwise software color conversion can dominate CPU.
+target_compile_options(yuv_converter PRIVATE -O3)
+
 # Architecture-specific flags
 if(${ANDROID_ABI} STREQUAL "armeabi-v7a")
     target_compile_options(yuv_converter PRIVATE -mfpu=neon)

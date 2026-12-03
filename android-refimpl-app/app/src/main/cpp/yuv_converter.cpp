@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <limits.h>
 #include <string.h>
+#include <pthread.h>
 
 #define LOG_TAG "YUV_Converter"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
@@ -1179,82 +1180,285 @@ Java_com_zoffcc_applications_trifa_MainActivity_nv21ToNV12_1native(
 
 
 // ============================================================================
-// (5) Render an incoming YUV frame directly into a SurfaceView's ANativeWindow.
-// This bypasses the Java Bitmap entirely: no setPixels, no setImageBitmap, no
-// ImageView redraw. The fast YUV->RGB converter fills a scratch int[] buffer,
-// then each pixel is packed to RGB_565 and written into the locked window
-// buffer (respecting the window's row stride). RGB_565 is used because it is
-// supported on all API levels and matches the opaque video bitmap format.
+// (5) Direct YUV -> RGB565 rendering into a SurfaceView ANativeWindow.
 //
-// Returns JNI_TRUE if a frame was posted, JNI_FALSE otherwise (so Java can
-// fall back to the Bitmap path).
+// The old path converted YUV to ARGB8888 into a Java int[] scratch buffer,
+// then packed that scratch buffer to RGB565 into the window. This path
+// converts straight into the locked window buffer, so there is no
+// per-frame ARGB scratch image and no second full-frame pack pass.
+//
+// The ANativeWindow is cached. It is only recreated when the Java Surface
+// object changes, and the buffer geometry is only set when the video size
+// changes. Java calls releaseYUVSurfaceCache_native() when the surface is
+// destroyed.
 // ============================================================================
+
+static pthread_mutex_t g_surface_cache_mutex = PTHREAD_MUTEX_INITIALIZER;
+static ANativeWindow *g_cached_win = nullptr;
+static jobject g_cached_surface = nullptr;
+static int g_cached_width = 0;
+static int g_cached_height = 0;
+
+static void release_surface_cache_locked(JNIEnv *env) {
+    if (g_cached_win != nullptr) {
+        ANativeWindow_release(g_cached_win);
+        g_cached_win = nullptr;
+    }
+    if (g_cached_surface != nullptr) {
+        env->DeleteGlobalRef(g_cached_surface);
+        g_cached_surface = nullptr;
+    }
+    g_cached_width = 0;
+    g_cached_height = 0;
+}
+
+static ANativeWindow *acquire_surface_locked(JNIEnv *env, jobject surface, int width, int height) {
+    if ((g_cached_win != nullptr) && (g_cached_surface != nullptr) &&
+        env->IsSameObject(surface, g_cached_surface)) {
+        if ((g_cached_width != width) || (g_cached_height != height)) {
+            if (ANativeWindow_setBuffersGeometry(g_cached_win, width, height, WINDOW_FORMAT_RGB_565) != 0) {
+                release_surface_cache_locked(env);
+                return nullptr;
+            }
+            g_cached_width = width;
+            g_cached_height = height;
+        }
+        return g_cached_win;
+    }
+
+    release_surface_cache_locked(env);
+
+    ANativeWindow *win = ANativeWindow_fromSurface(env, surface);
+    if (win == nullptr) {
+        return nullptr;
+    }
+    if (ANativeWindow_setBuffersGeometry(win, width, height, WINDOW_FORMAT_RGB_565) != 0) {
+        ANativeWindow_release(win);
+        return nullptr;
+    }
+    jobject ref = env->NewGlobalRef(surface);
+    if (ref == nullptr) {
+        ANativeWindow_release(win);
+        return nullptr;
+    }
+
+    g_cached_win = win;
+    g_cached_surface = ref;
+    g_cached_width = width;
+    g_cached_height = height;
+    return win;
+}
+
+JNIEXPORT void JNICALL
+Java_com_zoffcc_applications_trifa_MainActivity_releaseYUVSurfaceCache_1native(
+    JNIEnv *env, jobject thiz) {
+    pthread_mutex_lock(&g_surface_cache_mutex);
+    release_surface_cache_locked(env);
+    pthread_mutex_unlock(&g_surface_cache_mutex);
+}
+
+static inline uint16_t yuvPixelToRgb565(uint8_t y, uint8_t u, uint8_t v) {
+    int c = y - 16;
+    int d = u - 128;
+    int e = v - 128;
+
+    int r = (298 * c + 409 * e + 128) >> 8;
+    int g = (298 * c - 208 * e - 100 * d + 128) >> 8;
+    int b = (298 * c + 516 * d + 128) >> 8;
+
+    r = r < 0 ? 0 : (r > 255 ? 255 : r);
+    g = g < 0 ? 0 : (g > 255 ? 255 : g);
+    b = b < 0 ? 0 : (b > 255 ? 255 : b);
+
+    return (uint16_t)(((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3));
+}
+
+#if ARCH_ARM_NEON
+static inline uint16x4_t packRgb565x4_NEON(int32x4_t r, int32x4_t g, int32x4_t b) {
+    r = vmaxq_s32(vdupq_n_s32(0), vminq_s32(vdupq_n_s32(255), r));
+    g = vmaxq_s32(vdupq_n_s32(0), vminq_s32(vdupq_n_s32(255), g));
+    b = vmaxq_s32(vdupq_n_s32(0), vminq_s32(vdupq_n_s32(255), b));
+
+    uint16x4_t r16 = vqmovun_s32(r);
+    uint16x4_t g16 = vqmovun_s32(g);
+    uint16x4_t b16 = vqmovun_s32(b);
+
+    uint16x4_t r5 = vshr_n_u16(r16, 3);
+    uint16x4_t g6 = vshr_n_u16(g16, 2);
+    uint16x4_t b5 = vshr_n_u16(b16, 3);
+
+    return vorr_u16(vshl_n_u16(r5, 11), vorr_u16(vshl_n_u16(g6, 5), b5));
+}
+
+static void convertYUVtoRGB565_NEON(const uint8_t *yuv, uint16_t *dst, int width, int height,
+                                    int dstStride, int yStride, int uStride, int vStride,
+                                    int yuvBufferSize) {
+    int ySize = yStride * height;
+    int chromaRows = height / 2;
+    int vStart = ySize + (uStride * chromaRows);
+    int chromaWidth = (width + 1) / 2;
+
+    for (int row = 0; row < height; row++) {
+        int yRowOffset = row * yStride;
+        int uRowOffset = ySize + ((row / 2) * uStride);
+        int vRowOffset = vStart + ((row / 2) * vStride);
+
+        if ((yRowOffset + width > yuvBufferSize) ||
+            (uRowOffset + chromaWidth > yuvBufferSize) ||
+            (vRowOffset + chromaWidth > yuvBufferSize)) {
+            break;
+        }
+
+        const uint8_t *yRow = yuv + yRowOffset;
+        const uint8_t *uRow = yuv + uRowOffset;
+        const uint8_t *vRow = yuv + vRowOffset;
+        uint16_t *dstRow = dst + (size_t)row * dstStride;
+
+        int col = 0;
+        int simdLimit = (width / 8) * 8;
+        for (; col < simdLimit; col += 8) {
+            int cCol = col / 2;
+
+            uint32_t u32 = 0;
+            uint32_t v32 = 0;
+            memcpy(&u32, uRow + cCol, 4);
+            memcpy(&v32, vRow + cCol, 4);
+            uint8x8_t u4 = vreinterpret_u8_u32(vdup_n_u32(u32));
+            uint8x8_t v4 = vreinterpret_u8_u32(vdup_n_u32(v32));
+            uint8x8_t u8 = vzip_u8(u4, u4).val[0];
+            uint8x8_t v8 = vzip_u8(v4, v4).val[0];
+
+            uint8x8_t y8 = vld1_u8(yRow + col);
+            int16x8_t c16 = vsubq_s16(vreinterpretq_s16_u16(vmovl_u8(y8)), vdupq_n_s16(16));
+            int16x8_t d16 = vsubq_s16(vreinterpretq_s16_u16(vmovl_u8(u8)), vdupq_n_s16(128));
+            int16x8_t e16 = vsubq_s16(vreinterpretq_s16_u16(vmovl_u8(v8)), vdupq_n_s16(128));
+
+            int32x4_t r_lo = vmull_n_s16(vget_low_s16(c16), 298);
+            int32x4_t r_hi = vmull_n_s16(vget_high_s16(c16), 298);
+            r_lo = vmlal_n_s16(r_lo, vget_low_s16(e16), 409);
+            r_hi = vmlal_n_s16(r_hi, vget_high_s16(e16), 409);
+            r_lo = vshrq_n_s32(vaddq_s32(r_lo, vdupq_n_s32(128)), 8);
+            r_hi = vshrq_n_s32(vaddq_s32(r_hi, vdupq_n_s32(128)), 8);
+
+            int32x4_t g_lo = vmull_n_s16(vget_low_s16(c16), 298);
+            int32x4_t g_hi = vmull_n_s16(vget_high_s16(c16), 298);
+            g_lo = vmlsl_n_s16(g_lo, vget_low_s16(e16), 208);
+            g_hi = vmlsl_n_s16(g_hi, vget_high_s16(e16), 208);
+            g_lo = vmlsl_n_s16(g_lo, vget_low_s16(d16), 100);
+            g_hi = vmlsl_n_s16(g_hi, vget_high_s16(d16), 100);
+            g_lo = vshrq_n_s32(vaddq_s32(g_lo, vdupq_n_s32(128)), 8);
+            g_hi = vshrq_n_s32(vaddq_s32(g_hi, vdupq_n_s32(128)), 8);
+
+            int32x4_t b_lo = vmull_n_s16(vget_low_s16(c16), 298);
+            int32x4_t b_hi = vmull_n_s16(vget_high_s16(c16), 298);
+            b_lo = vmlal_n_s16(b_lo, vget_low_s16(d16), 516);
+            b_hi = vmlal_n_s16(b_hi, vget_high_s16(d16), 516);
+            b_lo = vshrq_n_s32(vaddq_s32(b_lo, vdupq_n_s32(128)), 8);
+            b_hi = vshrq_n_s32(vaddq_s32(b_hi, vdupq_n_s32(128)), 8);
+
+            uint16x8_t rgb565 = vcombine_u16(packRgb565x4_NEON(r_lo, g_lo, b_lo),
+                                             packRgb565x4_NEON(r_hi, g_hi, b_hi));
+            vst1_u16(dstRow + col, rgb565);
+        }
+
+        for (; col < width; col++) {
+            int cCol = col / 2;
+            dstRow[col] = yuvPixelToRgb565(yRow[col], uRow[cCol], vRow[cCol]);
+        }
+    }
+}
+#endif
+
+static void convertYUVtoRGB565_Scalar(const uint8_t *yuv, uint16_t *dst, int width, int height,
+                                      int dstStride, int yStride, int uStride, int vStride,
+                                      int yuvBufferSize) {
+    int ySize = yStride * height;
+    int chromaRows = height / 2;
+    int vStart = ySize + (uStride * chromaRows);
+    int chromaWidth = (width + 1) / 2;
+
+    for (int row = 0; row < height; row++) {
+        int yRowOffset = row * yStride;
+        int uRowOffset = ySize + ((row / 2) * uStride);
+        int vRowOffset = vStart + ((row / 2) * vStride);
+
+        if ((yRowOffset + width > yuvBufferSize) ||
+            (uRowOffset + chromaWidth > yuvBufferSize) ||
+            (vRowOffset + chromaWidth > yuvBufferSize)) {
+            break;
+        }
+
+        const uint8_t *yRow = yuv + yRowOffset;
+        const uint8_t *uRow = yuv + uRowOffset;
+        const uint8_t *vRow = yuv + vRowOffset;
+        uint16_t *dstRow = dst + (size_t)row * dstStride;
+
+        for (int col = 0; col < width; col++) {
+            int cCol = col / 2;
+            dstRow[col] = yuvPixelToRgb565(yRow[col], uRow[cCol], vRow[cCol]);
+        }
+    }
+}
+
 JNIEXPORT jboolean JNICALL
-Java_com_zoffcc_applications_trifa_MainActivity_renderYUVtoSurface_1native(
-    JNIEnv *env, jobject thiz, jbyteArray yuvData, jintArray rgbScratch, jobject surface,
+Java_com_zoffcc_applications_trifa_MainActivity_renderYUVtoSurface565_1native(
+    JNIEnv *env, jobject thiz, jbyteArray yuvData, jobject surface,
     jint width, jint height, jint yStride, jint uStride, jint vStride) {
 
-    if (yuvData == nullptr || rgbScratch == nullptr || surface == nullptr) return JNI_FALSE;
-    if (width <= 0 || height <= 0) return JNI_FALSE;
-    if (width > MAX_WIDTH || height > MAX_HEIGHT) return JNI_FALSE;
-    if (yStride < width) return JNI_FALSE;
-    if (uStride < (width + 1) / 2 || vStride < (width + 1) / 2) return JNI_FALSE;
+    if ((yuvData == nullptr) || (surface == nullptr)) {
+        return JNI_FALSE;
+    }
+    if ((width <= 0) || (height <= 0) || (width > MAX_WIDTH) || (height > MAX_HEIGHT)) {
+        return JNI_FALSE;
+    }
+    if ((yStride < width) || (uStride < (width + 1) / 2) || (vStride < (width + 1) / 2)) {
+        return JNI_FALSE;
+    }
 
     int64_t ySize64 = (int64_t)yStride * (int64_t)height;
     int64_t uSize64 = (int64_t)uStride * (int64_t)((height + 1) / 2);
     int64_t vSize64 = (int64_t)vStride * (int64_t)((height + 1) / 2);
     int64_t totalYuv64 = ySize64 + uSize64 + vSize64;
-    int64_t rgbSize64 = (int64_t)width * (int64_t)height;
-    if (totalYuv64 > INT_MAX || rgbSize64 > INT_MAX) return JNI_FALSE;
+    if (totalYuv64 > INT_MAX) {
+        return JNI_FALSE;
+    }
     int totalYuvSize = (int)totalYuv64;
-    int rgbSize = (int)rgbSize64;
+    if (env->GetArrayLength(yuvData) < (jsize)totalYuvSize) {
+        return JNI_FALSE;
+    }
 
-    if (env->GetArrayLength(yuvData) < (jsize)totalYuvSize) return JNI_FALSE;
-    if (env->GetArrayLength(rgbScratch) < (jsize)rgbSize) return JNI_FALSE;
+    pthread_mutex_lock(&g_surface_cache_mutex);
 
-    ANativeWindow *win = ANativeWindow_fromSurface(env, surface);
-    if (win == nullptr) return JNI_FALSE;
-
-    ANativeWindow_setBuffersGeometry(win, width, height, WINDOW_FORMAT_RGB_565);
+    ANativeWindow *win = acquire_surface_locked(env, surface, width, height);
+    if (win == nullptr) {
+        pthread_mutex_unlock(&g_surface_cache_mutex);
+        return JNI_FALSE;
+    }
 
     ANativeWindow_Buffer buf;
     jboolean posted = JNI_FALSE;
     if (ANativeWindow_lock(win, &buf, nullptr) == 0) {
-        jbyte *yuv = env->GetByteArrayElements(yuvData, nullptr);
-        jint *rgb = env->GetIntArrayElements(rgbScratch, nullptr);
-        if (yuv != nullptr && rgb != nullptr) {
+        if ((buf.bits != nullptr) && (buf.width >= width) && (buf.height >= height) &&
+            (buf.format == WINDOW_FORMAT_RGB_565)) {
+            jbyte *yuv = (jbyte *)env->GetPrimitiveArrayCritical(yuvData, nullptr);
+            if (yuv != nullptr) {
 #if ARCH_ARM_NEON
-            convertYUVtoRGB_NEON((const uint8_t *)yuv, rgb, width, height, yStride, uStride, vStride,
-                                 totalYuvSize, rgbSize);
-#elif ARCH_X86_SSE2
-            convertYUVtoRGB_SSE2((const uint8_t *)yuv, rgb, width, height, yStride, uStride, vStride,
-                                 totalYuvSize, rgbSize);
+                convertYUVtoRGB565_NEON((const uint8_t *)yuv, (uint16_t *)buf.bits,
+                                        width, height, buf.stride, yStride, uStride, vStride,
+                                        totalYuvSize);
 #else
-            convertYUVtoRGB_Scalar((const uint8_t *)yuv, rgb, width, height, yStride, uStride, vStride,
-                                   totalYuvSize, rgbSize);
+                convertYUVtoRGB565_Scalar((const uint8_t *)yuv, (uint16_t *)buf.bits,
+                                          width, height, buf.stride, yStride, uStride, vStride,
+                                          totalYuvSize);
 #endif
-            if (buf.bits != nullptr && buf.width >= width && buf.height >= height) {
-                uint16_t *dst = (uint16_t *)buf.bits;
-                for (int row = 0; row < height; row++) {
-                    const jint *srcRow = rgb + (size_t)row * width;
-                    uint16_t *dstRow = dst + (size_t)row * buf.stride;
-                    for (int col = 0; col < width; col++) {
-                        int px = srcRow[col];
-                        int r = (px >> 16) & 0xFF;
-                        int g = (px >> 8) & 0xFF;
-                        int b = px & 0xFF;
-                        dstRow[col] = (uint16_t)(((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3));
-                    }
-                }
+                env->ReleasePrimitiveArrayCritical(yuvData, yuv, JNI_ABORT);
                 posted = JNI_TRUE;
             }
         }
-        if (yuv != nullptr) env->ReleaseByteArrayElements(yuvData, yuv, JNI_ABORT);
-        if (rgb != nullptr) env->ReleaseIntArrayElements(rgbScratch, rgb, JNI_ABORT);
         ANativeWindow_unlockAndPost(win);
     }
 
-    ANativeWindow_release(win);
+    pthread_mutex_unlock(&g_surface_cache_mutex);
     return posted;
 }
 
