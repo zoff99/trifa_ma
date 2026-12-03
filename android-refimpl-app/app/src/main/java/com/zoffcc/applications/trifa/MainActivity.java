@@ -6097,40 +6097,55 @@ public class MainActivity extends AppCompatActivity
     static void android_toxav_callback_call_comm_cb_method(long friend_number, long a_TOXAV_CALL_COMM_INFO, long comm_number)
     {
         // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
+
+        // These messages are per call. Writing them all into slot 0 meant
+        // that the second call never learned its own codecs and bitrates,
+        // and that it overwrote the values of the first call. After a
+        // promotion the "is the outgoing codec H264?" test then failed and
+        // we stopped feeding the hardware encoder, so the promoted call
+        // sent no video at all.
+        final Callstate comm_call = Callstate.get_by_friend_number(friend_number);
+
+        if (comm_call == null)
+        {
+            // not a friend we are in a call with (anymore)
+            return;
+        }
+
         if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_DECODER_IN_USE_VP8.value)
         {
             // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:3:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
-            Callstate.get().video_in_codec = VIDEO_CODEC_VP8;
+            comm_call.video_in_codec = VIDEO_CODEC_VP8;
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_DECODER_IN_USE_H264.value)
         {
             // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:4:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
-            Callstate.get().video_in_codec = VIDEO_CODEC_H264;
+            comm_call.video_in_codec = VIDEO_CODEC_H264;
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_DECODER_IN_USE_H265.value)
         {
             // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:4:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
-            Callstate.get().video_in_codec = VIDEO_CODEC_H265;
+            comm_call.video_in_codec = VIDEO_CODEC_H265;
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_ENCODER_IN_USE_VP8.value)
         {
-            Callstate.get().video_out_codec = VIDEO_CODEC_VP8;
+            comm_call.video_out_codec = VIDEO_CODEC_VP8;
             // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:1:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_ENCODER_IN_USE_H264.value)
         {
-            Callstate.get().video_out_codec = VIDEO_CODEC_H264;
+            comm_call.video_out_codec = VIDEO_CODEC_H264;
             // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:2:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_DECODER_CURRENT_BITRATE.value)
         {
-            Callstate.get().video_in_bitrate = comm_number;
+            comm_call.video_in_bitrate = comm_number;
             // Log.i(TAG,
             //      "android_toxav_callback_call_comm_cb_method:TOXAV_CALL_COMM_DECODER_CURRENT_BITRATE:" + comm_number);
         }
         else if (a_TOXAV_CALL_COMM_INFO == TOXAV_CALL_COMM_ENCODER_CURRENT_BITRATE.value)
         {
-            Callstate.get().video_bitrate = comm_number;
+            comm_call.video_bitrate = comm_number;
             // Log.i(TAG,
             //      "android_toxav_callback_call_comm_cb_method:TOXAV_CALL_COMM_ENCODER_CURRENT_BITRATE:" + comm_number);
         }
@@ -6138,15 +6153,15 @@ public class MainActivity extends AppCompatActivity
         {
             if (comm_number < 0)
             {
-                Callstate.get().play_buffer_entries = 0;
+                comm_call.play_buffer_entries = 0;
             }
             else if (comm_number > 9900)
             {
-                Callstate.get().play_buffer_entries = 99;
+                comm_call.play_buffer_entries = 99;
             }
             else
             {
-                Callstate.get().play_buffer_entries = (int) comm_number;
+                comm_call.play_buffer_entries = (int) comm_number;
                 // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:play_buffer_entries=:" + comm_number);
             }
         }
@@ -6154,15 +6169,15 @@ public class MainActivity extends AppCompatActivity
         {
             if (comm_number < 0)
             {
-                Callstate.get().round_trip_time = 0;
+                comm_call.round_trip_time = 0;
             }
             else if (comm_number > 9900)
             {
-                Callstate.get().round_trip_time = 9900;
+                comm_call.round_trip_time = 9900;
             }
             else
             {
-                Callstate.get().round_trip_time = comm_number;
+                comm_call.round_trip_time = comm_number;
                 // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:round_trip_time=:" + Callstate.round_trip_time);
             }
         }
@@ -6170,15 +6185,15 @@ public class MainActivity extends AppCompatActivity
         {
             if (comm_number < 0)
             {
-                Callstate.get().play_delay = 0;
+                comm_call.play_delay = 0;
             }
             else if (comm_number > 9900)
             {
-                Callstate.get().play_delay = 9900;
+                comm_call.play_delay = 9900;
             }
             else
             {
-                Callstate.get().play_delay = comm_number;
+                comm_call.play_delay = comm_number;
                 // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:play_delay=:" + Callstate.play_delay);
             }
         }
