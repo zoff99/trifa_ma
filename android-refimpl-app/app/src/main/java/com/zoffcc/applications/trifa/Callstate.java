@@ -121,7 +121,7 @@ public class Callstate
         Callstate.play_buffer_entries = 0;
         Callstate.audio_group_active = false;
         Callstate.audio_ngc_group_active = false;
-        MainActivity.set_av_call_status(Callstate.state);
+        HelperCall.update_av_active_flag();
     }
 
     public static String codec_to_str(long v)

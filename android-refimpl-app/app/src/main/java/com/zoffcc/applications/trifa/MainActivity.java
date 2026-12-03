@@ -2248,7 +2248,7 @@ public class MainActivity extends AppCompatActivity
         receiver4 = new HeadsetStateReceiver();
         registerReceiver(receiver4, receiverFilter4);
         // --
-        MainActivity.set_av_call_status(Callstate.state);
+        HelperCall.update_av_active_flag();
 
         /*
         ////// WATCHDOG //////
@@ -5616,7 +5616,8 @@ public class MainActivity extends AppCompatActivity
     {
         if (Callstate.state != 0)
         {
-            // don't accept a new call if we already are in a call
+            // we are already in a call, let the helper decide what to do
+            HelperCall.on_second_incoming_call(friend_number);
             return;
         }
 
@@ -5676,7 +5677,7 @@ public class MainActivity extends AppCompatActivity
                         count_video_frame_sent = 0;
                         VIDEO_FRAME_RATE_INCOMING = 0;
                         last_video_frame_received = -1;
-                        MainActivity.set_av_call_status(Callstate.state);
+                        HelperCall.update_av_active_flag();
                         HelperGeneric.clear_audio_play_buffers();
                         try
                         {
