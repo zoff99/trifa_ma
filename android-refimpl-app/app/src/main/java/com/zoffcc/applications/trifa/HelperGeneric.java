@@ -5190,107 +5190,130 @@ public class HelperGeneric
     // were given, which is exactly the old single call behavior.
     // ---------------------------------------------------------------------
 
+    /**
+     * May this call receive our camera frames right now?
+     *
+     * A slot that is still ringing must not get video: the call is not
+     * answered yet. A slot whose call ended has state 0 and no friend
+     * number. Both are skipped, so after a hangup or a promotion we only
+     * ever send to peers we are really in a call with.
+     */
+    private static boolean call_sends_video(Callstate call)
+    {
+        if (call == null)
+        {
+            return false;
+        }
+
+        if ((call.state == 0) || (call.friend_number < 0))
+        {
+            return false;
+        }
+
+        if (call.accepted_call != 1)
+        {
+            // still ringing
+            return false;
+        }
+
+        if (call.my_video_enabled != 1)
+        {
+            // we turned our camera off for this call
+            return false;
+        }
+
+        return true;
+    }
+
     private static int send_video_h264_age_to_all_calls(long friendnum, int w, int h, long len, int age)
     {
         int res = 0;
-        boolean sent = false;
 
         for (int i = 0; i < Callstate.SLOT.length; i++)
         {
             final Callstate call = Callstate.SLOT[i];
 
-            if ((call.state == 0) || (call.friend_number < 0))
+            if (!call_sends_video(call))
             {
                 continue;
             }
 
             res = MainActivity.toxav_video_send_frame_h264_age(call.friend_number, w, h, len, age);
-            sent = true;
         }
 
-        if (!sent)
-        {
-            res = MainActivity.toxav_video_send_frame_h264_age(friendnum, w, h, len, age);
-        }
-
+        // No active call took the frame. Do NOT fall back to the friend
+        // number the camera captured: after a hangup or a promotion that
+        // number can belong to a call that is already gone, and we would
+        // keep sending our camera to a peer we are no longer talking to.
         return res;
     }
 
     private static int send_video_h264_to_all_calls(long friendnum, int w, int h, long len)
     {
         int res = 0;
-        boolean sent = false;
 
         for (int i = 0; i < Callstate.SLOT.length; i++)
         {
             final Callstate call = Callstate.SLOT[i];
 
-            if ((call.state == 0) || (call.friend_number < 0))
+            if (!call_sends_video(call))
             {
                 continue;
             }
 
             res = MainActivity.toxav_video_send_frame_h264(call.friend_number, w, h, len);
-            sent = true;
         }
 
-        if (!sent)
-        {
-            res = MainActivity.toxav_video_send_frame_h264(friendnum, w, h, len);
-        }
-
+        // No active call took the frame. Do NOT fall back to the friend
+        // number the camera captured: after a hangup or a promotion that
+        // number can belong to a call that is already gone, and we would
+        // keep sending our camera to a peer we are no longer talking to.
         return res;
     }
 
     private static int send_video_uv_reversed_to_all_calls(long friendnum, int w, int h)
     {
         int res = 0;
-        boolean sent = false;
 
         for (int i = 0; i < Callstate.SLOT.length; i++)
         {
             final Callstate call = Callstate.SLOT[i];
 
-            if ((call.state == 0) || (call.friend_number < 0))
+            if (!call_sends_video(call))
             {
                 continue;
             }
 
             res = MainActivity.toxav_video_send_frame_uv_reversed(call.friend_number, w, h);
-            sent = true;
         }
 
-        if (!sent)
-        {
-            res = MainActivity.toxav_video_send_frame_uv_reversed(friendnum, w, h);
-        }
-
+        // No active call took the frame. Do NOT fall back to the friend
+        // number the camera captured: after a hangup or a promotion that
+        // number can belong to a call that is already gone, and we would
+        // keep sending our camera to a peer we are no longer talking to.
         return res;
     }
 
     private static int send_video_to_all_calls(long friendnum, int w, int h)
     {
         int res = 0;
-        boolean sent = false;
 
         for (int i = 0; i < Callstate.SLOT.length; i++)
         {
             final Callstate call = Callstate.SLOT[i];
 
-            if ((call.state == 0) || (call.friend_number < 0))
+            if (!call_sends_video(call))
             {
                 continue;
             }
 
             res = MainActivity.toxav_video_send_frame(call.friend_number, w, h);
-            sent = true;
         }
 
-        if (!sent)
-        {
-            res = MainActivity.toxav_video_send_frame(friendnum, w, h);
-        }
-
+        // No active call took the frame. Do NOT fall back to the friend
+        // number the camera captured: after a hangup or a promotion that
+        // number can belong to a call that is already gone, and we would
+        // keep sending our camera to a peer we are no longer talking to.
         return res;
     }
 
