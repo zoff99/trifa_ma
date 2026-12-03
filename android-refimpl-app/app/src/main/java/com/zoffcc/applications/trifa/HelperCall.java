@@ -506,6 +506,11 @@ public class HelperCall
                 return;
             }
 
+            // The primary-call answer path marks the call active right
+            // away, before the toxcore state callback arrives. The second
+            // call needs the same provisional state, otherwise the shared
+            // camera gate can still see NONE and skip outgoing video.
+            call.tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_SENDING_V.value;
             call.accepted_call = 1;
             call.call_start_timestamp = System.currentTimeMillis();
             CallingActivity.update_second_call_tile();
