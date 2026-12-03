@@ -5580,6 +5580,10 @@ public class MainActivity extends AppCompatActivity
     // slot -1 removes the friend from the table when the call ends.
     public static native void set_call_slot(long friend_number, int slot);
 
+    // Two simultaneous calls: playback volume of one call (0..100 percent),
+    // applied in native code before the two calls are mixed.
+    public static native void set_call_audio_play_gain(int slot, int percent);
+
     // buffer2 is for sending video (call)
     public static native void set_JNI_video_buffer2(ByteBuffer buffer2, int frame_width_px, int frame_height_px);
 
@@ -5700,6 +5704,7 @@ public class MainActivity extends AppCompatActivity
                         Callstate.get().friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(fn);
                         Callstate.get().friend_number = fn;
                         HelperCall.native_set_call_slot(fn, Callstate.get().slot_index);
+                        HelperCall.set_call_play_gain(Callstate.get(), 100);
                         Callstate.get().friend_alias_name = get_friend_name_from_pubkey(Callstate.get().friend_pubkey);
                         Callstate.get().other_audio_enabled = f_audio_enabled;
                         Callstate.get().other_video_enabled = f_video_enabled;

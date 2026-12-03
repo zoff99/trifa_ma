@@ -2147,6 +2147,7 @@ public class MessageListActivity extends AppCompatActivity
                         Callstate.get().friend_pubkey = tox_friend_get_public_key__wrapper(fn);
                         Callstate.get().friend_number = fn;
                         HelperCall.native_set_call_slot(fn, Callstate.get().slot_index);
+                        HelperCall.set_call_play_gain(Callstate.get(), 100);
                         Callstate.get().camera_opened = false;
                         Callstate.get().audio_speaker = true;
                         Callstate.get().other_audio_enabled = 1;

@@ -83,6 +83,39 @@ public class HelperCall
         }
     }
 
+    /**
+     * Set the playback volume of one call. 100 is normal, 0 is muted.
+     * The master volume rail is separate and still affects both calls.
+     * Needs the jni-c-toxcore patch 0007.
+     */
+    static void set_call_play_gain(Callstate call, int percent)
+    {
+        try
+        {
+            if (call == null)
+            {
+                return;
+            }
+
+            if (percent < 0)
+            {
+                percent = 0;
+            }
+
+            if (percent > 100)
+            {
+                percent = 100;
+            }
+
+            call.play_gain_percent = percent;
+            MainActivity.set_call_audio_play_gain(call.slot_index, percent);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** Remove a friend from the native call slot table (call ended). */
     static void native_clear_call_slot(long friend_number)
     {

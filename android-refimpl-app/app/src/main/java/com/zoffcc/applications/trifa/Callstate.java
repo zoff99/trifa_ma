@@ -131,6 +131,9 @@ public class Callstate
     // Kept next to friend_pubkey so the AV callbacks do not have to do a
     // pubkey -> number lookup on every frame.
     volatile long friend_number = -1;
+    // Playback volume of THIS call, 0..100 percent. Applied in native code
+    // before the two calls are mixed, so muting one call keeps the other.
+    int play_gain_percent = 100;
     boolean incoming_one_on_one_call = false;
     String friend_alias_name = "";
     int other_audio_enabled = 1;
@@ -182,6 +185,7 @@ public class Callstate
         friend_pubkey = "-1";
         HelperCall.native_clear_call_slot(friend_number);
         friend_number = -1;
+        play_gain_percent = 100;
         incoming_one_on_one_call = false;
         friend_alias_name = "";
         other_audio_enabled = 1;
