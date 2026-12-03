@@ -149,6 +149,15 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static CustomVideoImageView mContentView;
     // (5) optional SurfaceView for native incoming-video rendering
     static SurfaceView incoming_video_surface_view = null;
+
+    // second call (slot 1) UI
+    static View second_call_tile = null;
+    static ImageView second_call_video_view = null;
+    static TextView second_call_name = null;
+    static ImageButton second_call_mute_button = null;
+    static ImageButton second_call_end_button = null;
+    static View second_call_banner = null;
+    static TextView second_call_banner_text = null;
     static boolean incoming_surface_active = false;
     // (6) opt-in correct-aspect layout. Default "current" mode must not
     // change the existing full-screen rendering path at all.
@@ -472,6 +481,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         // Design C volume rail: closed by default, opened only by the edge handle.
         box_right_volumeslider_01.setVisibility(View.GONE);
         box_right_volumeslider_01.setAlpha(1.0f);
+        init_second_call_ui();
+
         setup_volume_rail();
         update_volume_percent_ui(PREF__audio_play_volume_percent);
 
@@ -1693,6 +1704,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     protected void onResume()
     {
         Log.i(TAG, "onResume:01");
+        update_second_call_tile();
 
         super.onResume();
 
@@ -1923,6 +1935,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     {
         super.onPause();
         MainActivity.video_render_visible = false;
+        SecondCallVideo.set_render_visible(false);
 
         try
         {
@@ -2000,19 +2013,196 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
      */
     static void show_second_call_banner()
     {
-        // filled in by the second call UI patch
-        Log.i(TAG, "show_second_call_banner");
+        if (callactivity_handler_s == null)
+        {
+            return;
+        }
+
+        callactivity_handler_s.post(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                try
+                {
+                    final Callstate call = Callstate.get_slot(1);
+
+                    if ((call == null) || (call.state == 0) || (call.accepted_call == 1))
+                    {
+                        return;
+                    }
+
+                    if ((second_call_banner == null) || (second_call_banner_text == null))
+                    {
+                        return;
+                    }
+
+                    second_call_banner_text.setText(context_s.getString(R.string.call_second_incoming, call.friend_alias_name));
+                    second_call_banner.setVisibility(View.VISIBLE);
+                }
+                catch (Throwable e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     static void update_second_call_tile()
     {
-        // filled in by the second call UI patch
-        Log.i(TAG, "update_second_call_tile");
+        if (callactivity_handler_s == null)
+        {
+            return;
+        }
+
+        callactivity_handler_s.post(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                try
+                {
+                    final Callstate call = Callstate.get_slot(1);
+                    final boolean active = (call != null) && (call.state != 0);
+
+                    if (second_call_banner != null)
+                    {
+                        if ((!active) || (call.accepted_call == 1))
+                        {
+                            second_call_banner.setVisibility(View.GONE);
+                        }
+                    }
+
+                    if (second_call_tile == null)
+                    {
+                        return;
+                    }
+
+                    if (!active)
+                    {
+                        second_call_tile.setVisibility(View.GONE);
+                        SecondCallVideo.set_render_visible(false);
+                        SecondCallVideo.set_target_view(null);
+                        return;
+                    }
+
+                    second_call_tile.setVisibility(View.VISIBLE);
+                    SecondCallVideo.set_target_view(second_call_video_view);
+                    SecondCallVideo.set_render_visible(true);
+
+                    if (second_call_name != null)
+                    {
+                        String label = call.friend_alias_name;
+
+                        if (call.play_gain_percent == 0)
+                        {
+                            label = label + " (" + context_s.getString(R.string.call_second_muted) + ")";
+                        }
+
+                        second_call_name.setText(label);
+                    }
+
+                    if (second_call_mute_button != null)
+                    {
+                        final boolean muted = (call.play_gain_percent == 0);
+                        second_call_mute_button.setAlpha(muted ? 0.4f : 1.0f);
+                        second_call_mute_button.setContentDescription(
+                            context_s.getString(muted ? R.string.call_second_unmute : R.string.call_second_mute));
+                    }
+                }
+                catch (Throwable e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /** Find the second call views and wire their buttons. */
+    private void init_second_call_ui()
+    {
+        try
+        {
+            second_call_tile = findViewById(R.id.second_call_tile);
+            second_call_video_view = (ImageView) findViewById(R.id.second_call_video_view);
+            second_call_name = (TextView) findViewById(R.id.second_call_name);
+            second_call_mute_button = (ImageButton) findViewById(R.id.second_call_mute_button);
+            second_call_end_button = (ImageButton) findViewById(R.id.second_call_end_button);
+            second_call_banner = findViewById(R.id.second_call_banner);
+            second_call_banner_text = (TextView) findViewById(R.id.second_call_banner_text);
+
+            if (second_call_end_button != null)
+            {
+                second_call_end_button.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        HelperCall.end_call_slot(1, true);
+                        update_second_call_tile();
+                    }
+                });
+            }
+
+            if (second_call_mute_button != null)
+            {
+                second_call_mute_button.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        final Callstate call = Callstate.get_slot(1);
+
+                        if (call == null)
+                        {
+                            return;
+                        }
+
+                        HelperCall.set_call_play_gain(call, (call.play_gain_percent == 0) ? 100 : 0);
+                        update_second_call_tile();
+                    }
+                });
+            }
+
+            View accept = findViewById(R.id.second_call_accept_button);
+            View decline = findViewById(R.id.second_call_decline_button);
+
+            if (accept != null)
+            {
+                accept.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        HelperCall.answer_second_call(1);
+                    }
+                });
+            }
+
+            if (decline != null)
+            {
+                decline.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        HelperCall.decline_second_call(1);
+                    }
+                });
+            }
+
+            update_second_call_tile();
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
     }
 
     static void stop_active_call()
     {
         activity_state = 0;
+        SecondCallVideo.release();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2)
         {

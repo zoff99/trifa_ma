@@ -24,6 +24,134 @@
         android:layout_height="match_parent"
         android:visibility="gone" />
 
+    <!-- ===== second call (slot 1) =====
+         Both views are gone until a second call exists, so a single call
+         looks exactly like before. -->
+    <LinearLayout
+        android:id="@+id/second_call_tile"
+        android:layout_width="168dp"
+        android:layout_height="240dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="104dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/call_second_tile_bg"
+        android:orientation="vertical"
+        android:padding="4dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/second_call_video_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#FF000000"
+            android:contentDescription="@string/call_second_title"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/second_call_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingLeft="4dp"
+            android:paddingTop="4dp"
+            android:paddingRight="4dp"
+            android:textColor="#FFFFFFFF"
+            android:textSize="13sp"
+            tools:text="Friend name" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingTop="4dp"
+            android:paddingBottom="2dp">
+
+            <ImageButton
+                android:id="@+id/second_call_mute_button"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/call_btn_neutral"
+                android:contentDescription="@string/call_second_mute"
+                android:padding="9dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/call_ic_speaker" />
+
+            <ImageButton
+                android:id="@+id/second_call_end_button"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/call_btn_end"
+                android:contentDescription="@string/call_second_end"
+                android:padding="9dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/call_ic_end" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/second_call_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginLeft="14dp"
+        android:layout_marginTop="56dp"
+        android:layout_marginRight="14dp"
+        android:background="@drawable/call_second_banner_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/second_call_banner_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="#FFFFFFFF"
+            android:textSize="15sp"
+            tools:text="Incoming call from Friend" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/second_call_decline_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/call_btn_neutral"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingLeft="14dp"
+            android:paddingTop="9dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="9dp"
+            android:text="@string/call_second_decline"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFFFF"
+            android:textSize="14sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/second_call_accept_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/call_btn_accept"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingLeft="14dp"
+            android:paddingTop="9dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="9dp"
+            android:text="@string/call_second_accept"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFFFF"
+            android:textSize="14sp" />
+    </LinearLayout>
+
     <ImageView
         android:id="@+id/caller_avatar_view"
         android:layout_width="176dp"
