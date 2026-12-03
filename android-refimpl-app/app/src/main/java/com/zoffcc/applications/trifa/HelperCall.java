@@ -218,6 +218,12 @@ public class HelperCall
             call.reset_values();
             update_av_active_flag();
 
+            // The second call tile and the ringing banner must always be
+            // refreshed, no matter which slot ended and who ended it.
+            // Without this the tile stayed on screen when the peer hung
+            // up the second call.
+            CallingActivity.update_second_call_tile();
+
             if (Callstate.count_active() == 0)
             {
                 // last call is gone, do the full teardown as before
