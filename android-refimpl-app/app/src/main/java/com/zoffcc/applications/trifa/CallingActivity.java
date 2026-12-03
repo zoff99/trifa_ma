@@ -2157,6 +2157,27 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     update_top_text_line();
                     update_call_subtitle();
                     HelperGeneric.update_bitrates();
+
+                    // The promoted call may be an audio call while the one
+                    // that ended was a video call (or the other way round).
+                    // Refresh everything that depends on the call type, so
+                    // no button or avatar of the old call is left behind.
+                    video_box_self_preview_01.setVisibility(
+                        Callstate.get().audio_call ? View.GONE : View.VISIBLE);
+                    apply_self_preview_visibility();
+                    caller_avatar_view.setVisibility(
+                        Callstate.get().audio_call ? View.VISIBLE : View.GONE);
+                    set_call_action_visible(accept_button, false);
+                    set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
+                    set_call_action_visible(mute_button, true);
+                    update_quality_button_visibility();
+                    update_quality_button();
+                    update_mute_button();
+                    update_camera_button();
+
+                    // The main view now shows the promoted call, the tile
+                    // and the banner must be gone.
+                    update_second_call_tile();
                 }
                 catch (Throwable e)
                 {
