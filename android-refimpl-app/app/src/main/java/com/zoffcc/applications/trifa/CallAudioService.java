@@ -99,8 +99,10 @@ public class CallAudioService extends Service
         try
         {
             // update the notification text
-            views.setTextViewText(R.id.status_bar_artist_name, "" + Callstate.get().friend_alias_name); // bold
-            bigViews.setTextViewText(R.id.status_bar_artist_name, "" + Callstate.get().friend_alias_name); // bold
+            // with two calls the notification shows both names
+            final String call_names = HelperCall.active_call_names();
+            views.setTextViewText(R.id.status_bar_artist_name, "" + call_names); // bold
+            bigViews.setTextViewText(R.id.status_bar_artist_name, "" + call_names); // bold
             noti_and_builder.n = noti_and_builder.b.build();
             nm3.notify(ONGOING_CALL_AUDIO_NOTIFICATION_ID, noti_and_builder.n);
         }
@@ -544,8 +546,19 @@ public class CallAudioService extends Service
         {
             try
             {
-                toxav_call_control(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
-                                   ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
+                // the notification stop button ends ALL running calls
+                for (int call_slot = 0; call_slot < Callstate.SLOT.length; call_slot++)
+                {
+                    final Callstate call = Callstate.SLOT[call_slot];
+
+                    if ((call.state == 0) || (call.friend_number < 0))
+                    {
+                        continue;
+                    }
+
+                    toxav_call_control(call.friend_number,
+                                       ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
+                }
             }
             catch (Exception e2)
             {

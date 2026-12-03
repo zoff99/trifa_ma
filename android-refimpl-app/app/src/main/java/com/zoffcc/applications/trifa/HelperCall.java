@@ -136,6 +136,41 @@ public class HelperCall
     }
 
     /**
+     * Names of all running calls for the ongoing call notification,
+     * for example "Anna" or "Anna + Ben".
+     */
+    static String active_call_names()
+    {
+        String names = "";
+
+        try
+        {
+            for (int i = 0; i < Callstate.SLOT.length; i++)
+            {
+                final Callstate call = Callstate.SLOT[i];
+
+                if (call.state == 0)
+                {
+                    continue;
+                }
+
+                if (names.length() > 0)
+                {
+                    names = names + " + ";
+                }
+
+                names = names + call.friend_alias_name;
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+
+        return names;
+    }
+
+    /**
      * End ONE call. The other call keeps running: the audio system, the
      * camera and the encoder are only torn down when the last call ends.
      *
