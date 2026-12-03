@@ -292,6 +292,73 @@ public class HelperCall
         }
     }
 
+    /**
+     * Start an outgoing call while another call is already running.
+     * The running call is not touched, the new call uses the free slot.
+     */
+    static void start_second_outgoing_call(final long friend_number)
+    {
+        try
+        {
+            if (MAX_CALLS < 2)
+            {
+                return;
+            }
+
+            final int slot = Callstate.first_free_slot();
+
+            if (slot < 0)
+            {
+                Log.i(TAG, "start_second_outgoing_call:no free slot");
+                return;
+            }
+
+            final Callstate call = Callstate.get_slot(slot);
+
+            if (call == null)
+            {
+                return;
+            }
+
+            call.reset_values();
+            call.state = 1;
+            call.accepted_call = 1;
+            call.incoming_one_on_one_call = false;
+            call.audio_call = false;
+            call.friend_number = friend_number;
+            call.friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
+            call.friend_alias_name = HelperFriend.get_friend_name_from_pubkey(call.friend_pubkey);
+            call.other_audio_enabled = 1;
+            call.other_video_enabled = 1;
+            call.my_audio_enabled = 1;
+            call.my_video_enabled = 1;
+            call.audio_speaker = true;
+            call.call_init_timestamp = System.currentTimeMillis();
+            call.call_start_timestamp = System.currentTimeMillis();
+
+            native_set_call_slot(friend_number, slot);
+            set_call_play_gain(call, 100);
+            update_av_active_flag();
+
+            final int res = MainActivity.toxav_call(friend_number, TRIFAGlobals.GLOBAL_AUDIO_BITRATE,
+                                                    TRIFAGlobals.GLOBAL_VIDEO_BITRATE);
+            Log.i(TAG, "start_second_outgoing_call:slot=" + slot + " friend=" + friend_number + " res=" + res);
+
+            if (res != 1)
+            {
+                call.reset_values();
+                update_av_active_flag();
+                return;
+            }
+
+            CallingActivity.update_second_call_tile();
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** Accept the ringing second call. */
     static void answer_second_call(int slot)
     {

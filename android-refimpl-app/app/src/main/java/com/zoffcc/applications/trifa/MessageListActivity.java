@@ -2127,6 +2127,14 @@ public class MessageListActivity extends AppCompatActivity
                 {
                     Log.i(TAG, "CALL:start:(2.0):Callstate.state=" + Callstate.get().state);
 
+                    // Already in a call: with two calls enabled this new
+                    // call goes into the free slot instead of being ignored.
+                    if ((Callstate.get().state != 0) && (HelperCall.MAX_CALLS > 1))
+                    {
+                        HelperCall.start_second_outgoing_call(fn);
+                        return;
+                    }
+
                     if (Callstate.get().state == 0)
                     {
                         Log.i(TAG, "CALL:start:(2.1):show activity");
