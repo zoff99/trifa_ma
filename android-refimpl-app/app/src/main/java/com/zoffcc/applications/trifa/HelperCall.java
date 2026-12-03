@@ -289,6 +289,31 @@ public class HelperCall
             final int old_state = call.tox_call_state;
             call.tox_call_state = new_state;
 
+            // The peer answered our second call, or turned his camera on
+            // or off. Keep the call type and the tile in sync with that.
+            final boolean sending_audio =
+                (new_state & ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_SENDING_A.value) > 0;
+            final boolean sending_video =
+                (new_state & ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_SENDING_V.value) > 0;
+            final boolean accepting =
+                (new_state & (ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_ACCEPTING_A.value +
+                              ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_ACCEPTING_V.value)) > 0;
+
+            if (sending_audio || sending_video || accepting)
+            {
+                call.other_audio_enabled = sending_audio ? 1 : 0;
+                call.other_video_enabled = sending_video ? 1 : 0;
+                call.audio_call = !sending_video;
+
+                if (call.accepted_call != 1)
+                {
+                    call.accepted_call = 1;
+                    call.call_start_timestamp = System.currentTimeMillis();
+                }
+
+                CallingActivity.update_second_call_tile();
+            }
+
             final boolean finished =
                 (new_state & ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_FINISHED.value) > 0;
             final boolean error =
