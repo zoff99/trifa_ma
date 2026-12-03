@@ -197,6 +197,7 @@ public class Callstate
     void reset_values()
     {
         state = 0;
+        tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value;
         audio_call = false;
         set_debug_text("VIDEO");
         call_first_video_frame_received = -1;
