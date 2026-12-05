@@ -58,7 +58,11 @@ then simply continues with the remaining call.
 * The second call appears as a tile in the top right corner with its own
   video, name, mute button and hangup button.
 * An incoming second call shows a banner with Accept / Decline.
-* A second outgoing call is started from the friend chat as usual.
+* A second outgoing call is started from the friend chat as usual, or
+  with the "Add call" button inside the name pill on the call screen.
+  The button is only shown while exactly one call is connected. It opens
+  a sheet with the online friends (`AddCallDialog`). The added call is
+  always a video call.
 * The ongoing call notification shows both names; its stop button ends
   both calls.
 
@@ -126,6 +130,16 @@ will not receive video or audio.
     disappears, the first call keeps playing.
 15. Start and end a group audio call while a 1:1 call is running: the
     1:1 audio must survive (patch 0010).
+
+## Test checklist for "Add call"
+
+1. While a call rings: no button. After the friend picks up: button shown.
+2. Add a friend: second tile appears, the button disappears.
+3. Hang up either call: the button comes back.
+4. Open the sheet, then let a third friend call: the sheet closes.
+5. Open the sheet, then let the running call end: the sheet closes.
+6. No other friend online: the sheet says so.
+7. A long friend name does not cover the icons at the top right.
 
 ## Bitmap rule for the second call tile
 
