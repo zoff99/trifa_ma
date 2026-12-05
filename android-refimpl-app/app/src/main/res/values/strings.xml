@@ -676,6 +676,11 @@
     <string name="call_unmute">Unmute microphone</string>
     <string name="call_switch_camera">Switch camera</string>
     <string name="call_end">End call</string>
+    <string name="call_add">Add call</string>
+    <string name="call_add_title">Add to call</string>
+    <string name="call_add_nobody">No other friend is online right now.</string>
+    <string name="call_add_failed">Could not start the call</string>
+    <string name="call_add_cancel">Cancel</string>
     <string name="call_second_title">Second call</string>
     <string name="call_second_incoming">Incoming call from %1$s</string>
     <string name="call_second_incoming_video">Incoming video call</string>

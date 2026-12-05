@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One friend in the "Add to call" sheet. SPDX-License-Identifier: GPL-2.0-or-later -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/call_add_row_bg"
+    android:clickable="true"
+    android:drawablePadding="12dp"
+    android:drawableStart="@drawable/call_ic_add_call"
+    android:drawableTint="@color/call_volume_fill"
+    android:ellipsize="end"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:maxLines="1"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:textColor="@color/call_text_primary"
+    android:textSize="15sp" />

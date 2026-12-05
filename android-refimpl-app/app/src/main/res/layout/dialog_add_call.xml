@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sheet to pick the friend for a second call. SPDX-License-Identifier: GPL-2.0-or-later -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/call_add_sheet_bg"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/call_add_title"
+        android:textColor="@color/call_text_primary"
+        android:textSize="18sp" />
+
+    <!-- shown only if there is nobody to call -->
+    <TextView
+        android:id="@+id/add_call_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:text="@string/call_add_nobody"
+        android:textColor="@color/call_text_meta"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <com.zoffcc.applications.trifa.MaxHeightScrollView
+        android:id="@+id/add_call_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- one row per friend is added here from Java -->
+        <LinearLayout
+            android:id="@+id/add_call_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </com.zoffcc.applications.trifa.MaxHeightScrollView>
+
+    <TextView
+        android:id="@+id/add_call_cancel"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/call_add_row_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="@string/call_add_cancel"
+        android:textColor="@color/call_text_primary"
+        android:textSize="14sp" />
+</LinearLayout>
