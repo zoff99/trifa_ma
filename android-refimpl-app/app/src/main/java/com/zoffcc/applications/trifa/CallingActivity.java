@@ -2124,6 +2124,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
                     if (!running)
                     {
+                        if (active)
+                        {
+                            // The call may have arrived before this screen
+                            // was ready, then nobody showed its banner yet.
+                            show_second_call_banner();
+                        }
+
                         second_call_tile.setVisibility(View.GONE);
                         SecondCallVideo.set_render_visible(false);
                         SecondCallVideo.set_target_view(null);
@@ -2551,6 +2558,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     update_camera_button();
                     refresh_call_avatars();
 
+                    // The promoted call may still be ringing. Without this
+                    // there was no button to answer it.
+                    show_ringing_state_of_main_call();
+
                     // The main view now shows the promoted call, the tile
                     // and the banner must be gone.
                     update_second_call_tile();
@@ -2561,6 +2572,39 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 }
             }
         });
+    }
+
+    /**
+     * Set the accept button and the ringtone to fit the main call, after
+     * another call has moved into its place. Must run on the UI thread.
+     */
+    private static void show_ringing_state_of_main_call()
+    {
+        try
+        {
+            // the ringtone may belong to the call that just ended
+            stop_ringtone();
+
+            if ((Callstate.get().state == 0) || (Callstate.get().accepted_call == 1))
+            {
+                return;
+            }
+
+            caller_avatar_view.setVisibility(View.VISIBLE);
+            set_call_action_visible(accept_button, true);
+            set_call_action_visible(camera_toggle_button, false);
+            set_call_action_visible(mute_button, false);
+            set_call_action_visible(quality_toggle_button, false);
+
+            if (ca != null)
+            {
+                ca.start_ringtone();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /** Find the "Add call" button in the name pill and react to taps on it. */
