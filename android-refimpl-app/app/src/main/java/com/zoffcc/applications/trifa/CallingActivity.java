@@ -161,6 +161,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static ImageView second_call_banner_avatar = null;
     static View call_split_swap_button = null;
     static View call_split_divider = null;
+    // "Add call" button inside the name pill, and the box around it
+    static View add_call_section = null;
+    static ImageButton add_call_button = null;
+    // widest the friend name may get, without and with the "Add call" button
+    private static final int CALL_NAME_MAX_WIDTH_DP = 180;
+    private static final int CALL_NAME_MAX_WIDTH_WITH_ADD_DP = 120;
     static View call_contact_pill = null;
     // True while the accepted second call makes the screen a 50/50 split.
     // Main-bottom variant: slot 0 (main) owns the BOTTOM half, slot 1 owns
@@ -500,6 +506,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         // Design C volume rail: closed by default, opened only by the edge handle.
         box_right_volumeslider_01.setVisibility(View.GONE);
         box_right_volumeslider_01.setAlpha(1.0f);
+        init_add_call_ui();
         init_second_call_ui();
 
         setup_volume_rail();
@@ -1308,6 +1315,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         HelperCall.update_av_active_flag();
         SecondCallVideo.release();
+        AddCallDialog.dismiss();
         // close calling activity --------
         try
         {
@@ -2073,6 +2081,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     }
 
                     load_call_avatar(call, second_call_banner_avatar);
+                    // an incoming second call has taken the free slot
+                    update_add_call_button();
 
                     second_call_banner_text.setText(context_s.getString(
                         call.audio_call ? R.string.call_second_incoming_audio : R.string.call_second_incoming_video));
@@ -2100,6 +2110,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 try
                 {
+                    // a second call started or ended
+                    update_add_call_button();
+
                     final Callstate call = Callstate.get_slot(1);
                     final boolean active = (call != null) && (call.state != 0);
                     // A ringing call is not a running call: it gets the
@@ -2561,6 +2574,83 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
     }
 
+    /** Find the "Add call" button in the name pill and react to taps on it. */
+    private void init_add_call_ui()
+    {
+        try
+        {
+            add_call_section = findViewById(R.id.add_call_section);
+            add_call_button = (ImageButton) findViewById(R.id.add_call_button);
+
+            if (add_call_button == null)
+            {
+                return;
+            }
+
+            add_call_button.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    AddCallDialog.show(CallingActivity.this);
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "init_add_call_ui:EE:" + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Show the "Add call" button only while another call can be added.
+     * If that is no longer true, an open friend sheet is closed too.
+     * Must run on the main (UI) thread.
+     */
+    static void update_add_call_button()
+    {
+        try
+        {
+            final boolean possible = HelperCall.can_add_call();
+
+            if (!possible)
+            {
+                AddCallDialog.dismiss();
+            }
+
+            if (add_call_section == null)
+            {
+                return;
+            }
+
+            if (possible)
+            {
+                add_call_section.setVisibility(View.VISIBLE);
+                set_call_name_max_width(CALL_NAME_MAX_WIDTH_WITH_ADD_DP);
+            }
+            else
+            {
+                add_call_section.setVisibility(View.GONE);
+                set_call_name_max_width(CALL_NAME_MAX_WIDTH_DP);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "update_add_call_button:EE:" + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    /** A shorter name keeps the wider pill away from the icons at the top right. */
+    private static void set_call_name_max_width(final int width_dp)
+    {
+        if (top_text_line != null)
+        {
+            top_text_line.setMaxWidth(dp(width_dp));
+        }
+    }
+
     /** Find the second call views and wire their buttons. */
     private void init_second_call_ui()
     {
@@ -2664,6 +2754,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     {
         activity_state = 0;
         SecondCallVideo.release();
+        AddCallDialog.dismiss();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2)
         {
@@ -3563,6 +3654,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
     void update_call_time()
     {
+        // runs every second, so the button appears soon after the friend picks up
+        update_add_call_button();
         update_custom_status();
         if (Callstate.get().accepted_call == 1)
         {
