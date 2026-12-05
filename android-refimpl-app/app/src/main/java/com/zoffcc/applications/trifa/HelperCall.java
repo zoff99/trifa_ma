@@ -512,6 +512,70 @@ public class HelperCall
     }
 
     /**
+     * May the user add another call from the call screen right now?
+     *
+     * Yes, only if all of these are true:
+     *   1. exactly one call is running (the maximum is MAX_CALLS = 2)
+     *   2. that call was accepted
+     *   3. the friend has really picked up, so the call is connected
+     */
+    static boolean can_add_call()
+    {
+        try
+        {
+            if (MAX_CALLS < 2)
+            {
+                return false;
+            }
+
+            if (Callstate.count_active() != 1)
+            {
+                return false;
+            }
+
+            // a single running call is always in slot 0
+            final Callstate call = Callstate.get();
+
+            if ((call.state == 0) || (call.accepted_call != 1))
+            {
+                return false;
+            }
+
+            return is_call_connected(call);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    /** A call is connected when tox reports a state other than these three. */
+    private static boolean is_call_connected(final Callstate call)
+    {
+        final int state = call.tox_call_state;
+
+        if (state == ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value)
+        {
+            // still ringing
+            return false;
+        }
+
+        if (state == ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_ERROR.value)
+        {
+            return false;
+        }
+
+        if (state == ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_FINISHED.value)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
      * Start an outgoing call while another call is already running.
      * The running call is not touched, the new call uses the free slot.
      *
