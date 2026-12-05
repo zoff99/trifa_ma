@@ -514,14 +514,25 @@ public class HelperCall
     /**
      * Start an outgoing call while another call is already running.
      * The running call is not touched, the new call uses the free slot.
+     *
+     * @return true if the new call was started, false if it was not
      */
-    static void start_second_outgoing_call(final long friend_number)
+    static boolean start_second_outgoing_call(final long friend_number)
     {
         try
         {
             if (MAX_CALLS < 2)
             {
-                return;
+                return false;
+            }
+
+            // One friend must never use both call slots. The second
+            // toxav_call would fail, and cleaning up after that failure
+            // would also remove the slot mapping of the running call.
+            if (Callstate.get_by_friend_number(friend_number) != null)
+            {
+                Log.i(TAG, "start_second_outgoing_call:already in a call with friend " + friend_number);
+                return false;
             }
 
             final int slot = Callstate.first_free_slot();
@@ -529,14 +540,14 @@ public class HelperCall
             if (slot < 0)
             {
                 Log.i(TAG, "start_second_outgoing_call:no free slot");
-                return;
+                return false;
             }
 
             final Callstate call = Callstate.get_slot(slot);
 
             if (call == null)
             {
-                return;
+                return false;
             }
 
             call.reset_values();
@@ -567,16 +578,19 @@ public class HelperCall
             {
                 call.reset_values();
                 update_av_active_flag();
-                return;
+                return false;
             }
 
             CallAudioService.update_call_names();
             CallingActivity.update_second_call_tile();
+            return true;
         }
         catch (Throwable e)
         {
             e.printStackTrace();
         }
+
+        return false;
     }
 
     /** Accept the ringing second call. */
