@@ -1477,4 +1477,118 @@ Java_com_zoffcc_applications_trifa_MainActivity_renderYUVtoSurface565_1native(
     return result;
 }
 
+// ============================================================================
+// JNI: YUV -> packed RGB_565 into a direct ByteBuffer.
+//
+// Same pixels as convertYUVtoRGB_native + Bitmap.setPixels(), but without the
+// int[] intermediate: the converter writes 16-bit pixels straight into the
+// buffer, and Java uploads it with copyPixelsFromBuffer() (a plain memcpy).
+//
+// It reuses the exact converters the direct-surface path already uses, so the
+// colour maths cannot drift between the two paths.
+//
+// Output layout: tightly packed rows, 'width' pixels per row, 2 bytes each.
+// ============================================================================
+JNIEXPORT void JNICALL
+Java_com_zoffcc_applications_trifa_MainActivity_convertYUVtoRGB565_1native(
+    JNIEnv *env,
+    jobject thiz,
+    jbyteArray yuvData,
+    jobject rgb565Out,
+    jint width,
+    jint height,
+    jint yStride,
+    jint uStride,
+    jint vStride)
+{
+    // 1. Null pointer checks.
+    if ((yuvData == nullptr) || (rgb565Out == nullptr))
+    {
+        LOGE("565: null argument");
+        return;
+    }
+
+    // 2. Dimension validation.
+    if ((width <= 0) || (height <= 0))
+    {
+        LOGE("565: invalid dimensions: %dx%d", width, height);
+        return;
+    }
+
+    if ((width > MAX_WIDTH) || (height > MAX_HEIGHT))
+    {
+        LOGE("565: resolution too large: %dx%d", width, height);
+        return;
+    }
+
+    // 3. Stride validation, each plane independently.
+    if ((yStride < width) || (uStride < (width + 1) / 2) || (vStride < (width + 1) / 2))
+    {
+        LOGE("565: invalid strides: y=%d u=%d v=%d width=%d", yStride, uStride, vStride, width);
+        return;
+    }
+
+    // 4. Overflow-safe size calculation.
+    int64_t ySize64 = (int64_t)yStride * (int64_t)height;
+    int64_t uSize64 = (int64_t)uStride * (int64_t)((height + 1) / 2);
+    int64_t vSize64 = (int64_t)vStride * (int64_t)((height + 1) / 2);
+    int64_t totalYuv64 = ySize64 + uSize64 + vSize64;
+    int64_t outBytes64 = (int64_t)width * (int64_t)height * 2;
+
+    if ((totalYuv64 > INT_MAX) || (outBytes64 > INT_MAX))
+    {
+        LOGE("565: integer overflow in size calculation");
+        return;
+    }
+
+    int totalYuvSize = (int)totalYuv64;
+
+    // 5. Input array must hold all three planes.
+    if (env->GetArrayLength(yuvData) < (jsize)totalYuvSize)
+    {
+        LOGE("565: yuv buffer too small");
+        return;
+    }
+
+    // 6. Output must be a direct ByteBuffer with room for width*height*2 bytes.
+    uint8_t *dst = (uint8_t *)env->GetDirectBufferAddress(rgb565Out);
+    if (dst == nullptr)
+    {
+        LOGE("565: output is not a direct ByteBuffer");
+        return;
+    }
+
+    jlong dstCapacity = env->GetDirectBufferCapacity(rgb565Out);
+    if (dstCapacity < (jlong)outBytes64)
+    {
+        LOGE("565: output buffer too small");
+        return;
+    }
+
+    // 7. Pin the input array and convert.
+    //
+    // GetPrimitiveArrayCritical avoids a copy of the YUV frame. The region is
+    // kept deliberately tiny: only integer arithmetic runs inside it, no
+    // allocation, no JNI calls and no logging, so it cannot block the GC for
+    // long and it cannot throw.
+    jbyte *yuv = (jbyte *)env->GetPrimitiveArrayCritical(yuvData, nullptr);
+    if (yuv == nullptr)
+    {
+        LOGE("565: failed to pin yuv array");
+        return;
+    }
+
+#if ARCH_ARM_NEON
+    convertYUVtoRGB565_NEON((const uint8_t *)yuv, (uint16_t *)dst,
+                            width, height, width, yStride, uStride, vStride,
+                            totalYuvSize);
+#else
+    convertYUVtoRGB565_Scalar((const uint8_t *)yuv, (uint16_t *)dst,
+                              width, height, width, yStride, uStride, vStride,
+                              totalYuvSize);
+#endif
+
+    env->ReleasePrimitiveArrayCritical(yuvData, yuv, JNI_ABORT);
+}
+
 } // extern "C"
