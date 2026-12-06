@@ -483,6 +483,11 @@ public class MainActivity extends AppCompatActivity
     static final Object video_snapshot_lock = new Object();
     static byte[] video_snap_shared = null;
     static byte[] video_worker_buf = null;
+    // (7) reusable direct buffer holding packed RGB_565 pixels (2 bytes per
+    // pixel). Native code fills it; copyPixelsFromBuffer() uploads it with a
+    // plain memcpy, so there is no int[] intermediate and no per-pixel
+    // ARGB->565 conversion.
+    static ByteBuffer video_frame_565_buf = null;
     static boolean video_latest_ready = false;
     static int video_snap_w = 0;
     static int video_snap_h = 0;
@@ -4877,10 +4882,11 @@ public class MainActivity extends AppCompatActivity
                     {
                         if ((current_logical_width == w) && (current_logical_height == h) &&
                             video_frame_image_valid && (video_frame_image != null) && !video_frame_image.isRecycled() &&
-                            (rgbPixels != null))
+                            (video_frame_565_buf != null))
                         {
-                            convertYUVtoRGB_native(video_worker_buf, rgbPixels, w, h, ys, us, vs);
-                            video_frame_image.setPixels(rgbPixels, 0, w, 0, 0, w, h);
+                            convertYUVtoRGB565_native(video_worker_buf, video_frame_565_buf, w, h, ys, us, vs);
+                            video_frame_565_buf.rewind();
+                            video_frame_image.copyPixelsFromBuffer(video_frame_565_buf);
                         }
                     }
                     catch (Exception e)
@@ -5038,16 +5044,17 @@ public class MainActivity extends AppCompatActivity
                 video_latest_ready = false;
             }
 
-            // Pre-allocate the reusable RGB pixel array based on LOGICAL dimensions
-            int logicalPixelCount = frame_width_px1 * frame_height_px1;
-            if (rgbPixels == null || rgbPixels.length < logicalPixelCount) {
-                rgbPixels = new int[logicalPixelCount];
+            // (7) reusable direct RGB_565 buffer: 2 bytes per pixel, tightly packed.
+            int pixelCount = frame_width_px1 * frame_height_px1;
+            if ((video_frame_565_buf == null) || (video_frame_565_buf.capacity() < (pixelCount * 2)))
+            {
+                video_frame_565_buf = ByteBuffer.allocateDirect(pixelCount * 2);
             }
 
             // (4) Create the Bitmap as RGB_565 (2 bytes/pixel) instead of ARGB_8888
             // (4 bytes/pixel). Incoming video is opaque, so the alpha channel is not
             // needed; this halves the Bitmap memory and the per-frame draw/composite
-            // bandwidth. setPixels converts the ARGB ints from the converter to 565.
+            // bandwidth. copyPixelsFromBuffer uploads the 565 bytes directly.
             video_frame_image = Bitmap.createBitmap(frame_width_px1, frame_height_px1, Bitmap.Config.RGB_565);
 
             if (video_frame_image == null)
@@ -5099,6 +5106,8 @@ public class MainActivity extends AppCompatActivity
 
     // -------- yuv_converter native methods --------
     static native void convertYUVtoRGB_native(byte[] yuvData, int[] rgbOut, int width, int height, int yStride, int uStride, int vStride);
+    // (7) same conversion, but writes packed RGB_565 into a direct ByteBuffer.
+    static native void convertYUVtoRGB565_native(byte[] yuvData, ByteBuffer rgb565Out, int width, int height, int yStride, int uStride, int vStride);
 
     static native void yv12Rotate90_native(byte[] srcData, byte[] dstData, int imageWidth, int imageHeight, int yStride, int uStride, int vStride);
     static native void yv12Rotate180_native(byte[] srcData, byte[] dstData, int imageWidth, int imageHeight, int yStride, int uStride, int vStride);
