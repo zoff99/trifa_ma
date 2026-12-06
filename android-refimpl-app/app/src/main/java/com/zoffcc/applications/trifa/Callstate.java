@@ -181,6 +181,8 @@ public class Callstate
     // Call news with this number or a smaller one belong to an older call,
     // see CallEvents.
     long first_event_number = 0;
+    // true from the moment on when both sides are talking
+    boolean answered = false;
     long call_init_timestamp = -1L; // when it starts ringing (someone calls us)
     long call_start_timestamp = -1L; // when we actually start the call (someone calls us)
     long call_first_video_frame_received = -1L; // when we receive the first video frame (someone calls us)
@@ -244,6 +246,7 @@ public class Callstate
         accepted_call = 0;
         call_id = 0;
         first_event_number = 0;
+        answered = false;
         audio_speaker = true;
         audio_device = 0;
         play_delay = 0;

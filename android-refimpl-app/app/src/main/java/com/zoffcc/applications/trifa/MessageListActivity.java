@@ -2070,8 +2070,15 @@ public class MessageListActivity extends AppCompatActivity
 
     public void start_call_to_friend(View view)
     {
-        if (is_friend_online_real(friendnum) == 0)
+        if (!HelperCall.is_friend_connected(friendnum))
         {
+            if (Callstate.count_active() > 0)
+            {
+                // do not cover the running call with the waiting screen
+                Toast.makeText(this, "Friend not online", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
             final long fn = friendnum;
             final String calling_friend_pk = tox_friend_get_public_key__wrapper(fn);
             Intent intent = new Intent(context_s, CallingWaitingActivity.class);
@@ -2096,7 +2103,7 @@ public class MessageListActivity extends AppCompatActivity
 
         Log.i(TAG, "start_call_to_friend_real:friendnum=" + friendnum);
 
-        if (is_friend_online(friendnum) == 0)
+        if (!HelperCall.is_friend_connected(friendnum))
         {
             Log.i(TAG, "TOX:friend offline");
             try
@@ -2125,11 +2132,23 @@ public class MessageListActivity extends AppCompatActivity
                 {
                     Log.i(TAG, "CALL:start:(2.0):Callstate.state=" + Callstate.get().state);
 
-                    // Already in a call: with two calls enabled this new
-                    // call goes into the free slot instead of being ignored.
-                    if ((Callstate.get().state != 0) && (HelperCall.MAX_CALLS > 1))
+                    if (Callstate.get_by_friend_number(fn) != null)
                     {
-                        HelperCall.start_second_outgoing_call(fn);
+                        // already in a call with this friend, show it
+                        main_activity_s.startActivityForResult(new Intent(context_s, CallingActivity.class),
+                                                               CallingActivity_ID);
+                        return;
+                    }
+
+                    // Already in a call: this new call goes into the free
+                    // slot.
+                    if (Callstate.get().state != 0)
+                    {
+                        if (!HelperCall.start_second_outgoing_call(fn, wanted_audio_only))
+                        {
+                            Toast.makeText(context_s, R.string.call_add_failed, Toast.LENGTH_LONG).show();
+                        }
+
                         return;
                     }
 
@@ -2182,108 +2201,26 @@ public class MessageListActivity extends AppCompatActivity
                         Intent intent = new Intent(context_s, CallingActivity.class);
                         Callstate.get().friend_alias_name = get_friend_name_from_pubkey(Callstate.get().friend_pubkey);
 
-                        Thread t = new Thread()
-                        {
-                            @Override
-                            public void run()
-                            {
-                                Log.i(TAG, "wating for camera open");
-
-                                try
-                                {
-                                    Thread.sleep(20);
-                                }
-                                catch (Exception e)
-                                {
-                                    e.printStackTrace();
-                                }
-
-                                boolean waiting = true;
-                                int i = 0;
-                                while (waiting)
-                                {
-                                    i++;
-                                    if (Callstate.get().camera_opened)
-                                    {
-                                        Log.i(TAG, "Callstate.camera_opened" + Callstate.get().camera_opened);
-                                        waiting = false;
-                                    }
-
-                                    if (i > 80)
-                                    {
-                                        waiting = false;
-                                    }
-
-                                    try
-                                    {
-                                        Thread.sleep(200); // wait a bit
-                                    }
-                                    catch (Exception e)
-                                    {
-                                        e.printStackTrace();
-                                    }
-                                }
-                                try
-                                {
-                                    CallingActivity.top_text_line_str2 = "0s";
-                                    update_top_text_line();
-                                    Log.i(TAG, "CALL_OUT:001:friendnum=" + fn + " f_audio_enabled=" + f_audio_enabled +
-                                               " f_video_enabled=" + f_video_enabled);
-
-                                    Callstate.get().audio_bitrate = GLOBAL_AUDIO_BITRATE;
-                                    Callstate.get().video_bitrate = GLOBAL_VIDEO_BITRATE;
-                                    VIDEO_FRAME_RATE_OUTGOING = 0;
-                                    last_video_frame_sent = -1;
-                                    VIDEO_FRAME_RATE_INCOMING = 0;
-                                    last_video_frame_received = -1;
-                                    count_video_frame_received = 0;
-                                    count_video_frame_sent = 0;
-
-                                    if (Callstate.get().audio_call)
-                                    {
-                                        int res1 = MainActivity.toxav_call(fn, GLOBAL_AUDIO_BITRATE, 0);
-                                        if (res1 != 1)
-                                        {
-                                            Log.i(TAG, "toxav_call:audio_call:RES=" + res1);
-                                            try
-                                            {
-                                                Toast.makeText(context_s, "Call Start ERROR", LENGTH_LONG).show();
-                                            }
-                                            catch (Exception e)
-                                            {
-                                            }
-                                        }
-                                    }
-                                    else
-                                    {
-                                        int res2 = MainActivity.toxav_call(fn, GLOBAL_AUDIO_BITRATE,
-                                                                           GLOBAL_VIDEO_BITRATE);
-                                        if (res2 != 1)
-                                        {
-                                            Log.i(TAG, "toxav_call:video_call:RES=" + res2);
-                                            try
-                                            {
-                                                Toast.makeText(context_s, "Call Start ERROR", LENGTH_LONG).show();
-                                            }
-                                            catch (Exception e)
-                                            {
-                                            }
-                                        }
-                                    }
-                                    Log.i(TAG, "CALL_OUT:002");
-                                }
-                                catch (Exception e)
-                                {
-                                    Log.i(TAG, "CALL_OUT:EE1:" + e.getMessage());
-                                    e.printStackTrace();
-                                }
-                            }
-                        };
-                        t.start();
-
+                        Callstate.get().audio_bitrate = GLOBAL_AUDIO_BITRATE;
+                        Callstate.get().video_bitrate = GLOBAL_VIDEO_BITRATE;
+                        VIDEO_FRAME_RATE_OUTGOING = 0;
+                        last_video_frame_sent = -1;
+                        VIDEO_FRAME_RATE_INCOMING = 0;
+                        last_video_frame_received = -1;
+                        count_video_frame_received = 0;
+                        count_video_frame_sent = 0;
                         Callstate.get().other_audio_enabled = f_audio_enabled;
                         Callstate.get().other_video_enabled = f_video_enabled;
                         Callstate.get().call_init_timestamp = System.currentTimeMillis();
+
+                        if (!HelperCall.place_call(Callstate.get()))
+                        {
+                            // no call, so no call screen either
+                            Callstate.get().reset_values();
+                            Toast.makeText(context_s, "Call Start ERROR", LENGTH_LONG).show();
+                            return;
+                        }
+
                         main_activity_s.startActivityForResult(intent, CallingActivity_ID);
                     }
                 }

@@ -268,6 +268,138 @@ public class HelperCall
         return names;
     }
 
+    /**
+     * Can we reach this friend right now? This asks toxcore itself. The
+     * online flags in the database can be old, and they also count friends
+     * who can only get messages through a relay.
+     */
+    static boolean is_friend_connected(final long friend_number)
+    {
+        try
+        {
+            return MainActivity.tox_friend_get_connection_status(friend_number) !=
+                   ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value;
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    /**
+     * Both sides are talking now. The call duration counts from the first
+     * time this happens, later camera on/off news must not restart it.
+     */
+    static void mark_answered(final Callstate call)
+    {
+        if (!call.answered)
+        {
+            call.answered = true;
+            call.call_start_timestamp = System.currentTimeMillis();
+        }
+    }
+
+    /**
+     * Tell toxav that we take the call of this slot. The screen is not
+     * touched here.
+     *
+     * @return true if toxav accepted our answer
+     */
+    static boolean accept_call(final Callstate call)
+    {
+        try
+        {
+            long video_bit_rate = TRIFAGlobals.GLOBAL_VIDEO_BITRATE;
+
+            if (call.audio_call)
+            {
+                video_bit_rate = 0;
+            }
+
+            final int res = MainActivity.toxav_answer(call.friend_number, TRIFAGlobals.GLOBAL_AUDIO_BITRATE,
+                                                      video_bit_rate);
+            Log.i(TAG, "accept_call:friend=" + call.friend_number + " res=" + res);
+
+            if (res != 1)
+            {
+                return false;
+            }
+
+            // The call counts as active right away, before the toxcore state
+            // callback arrives. Otherwise the shared camera gate can still
+            // see NONE and skip outgoing video.
+            call.tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_SENDING_V.value;
+            call.accepted_call = 1;
+            mark_answered(call);
+            return true;
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    /**
+     * Call the friend of a slot that was just set up for an outgoing call.
+     * This happens at once, on the main thread, so a hang up can never come
+     * before the call request.
+     *
+     * @return false if there is no call now, the caller must free the slot
+     */
+    static boolean place_call(final Callstate call)
+    {
+        try
+        {
+            if (send_call_request(call))
+            {
+                return true;
+            }
+
+            // toxav refused. Most likely it already has a call with this
+            // friend that we did not know about.
+
+            // 1. the friend is calling us at this very moment: answer him
+            if (accept_call(call))
+            {
+                return true;
+            }
+
+            // 2. an old call is left over: remove it and call again
+            send_call_cancel(call.friend_number);
+            return send_call_request(call);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    private static boolean send_call_request(final Callstate call)
+    {
+        long video_bit_rate = TRIFAGlobals.GLOBAL_VIDEO_BITRATE;
+
+        if (call.audio_call)
+        {
+            video_bit_rate = 0;
+        }
+
+        // taken before toxav_call(), so its answer counts as newer and an
+        // invite that is still waiting to be handled counts as older
+        call.first_event_number = CallEvents.next_number();
+
+        final int res = MainActivity.toxav_call(call.friend_number, TRIFAGlobals.GLOBAL_AUDIO_BITRATE,
+                                                video_bit_rate);
+        Log.i(TAG, "send_call_request:friend=" + call.friend_number + " res=" + res);
+
+        return res == 1;
+    }
+
     /** How often send_call_cancel() asks toxav before it gives up. */
     private static final int CANCEL_MAX_TRIES = 3;
 
@@ -443,12 +575,8 @@ public class HelperCall
                 call.other_video_enabled = sending_video ? 1 : 0;
                 call.audio_call = !sending_video;
 
-                if (call.accepted_call != 1)
-                {
-                    call.accepted_call = 1;
-                    call.call_start_timestamp = System.currentTimeMillis();
-                }
-
+                call.accepted_call = 1;
+                mark_answered(call);
                 CallingActivity.update_second_call_tile();
             }
 
@@ -607,7 +735,7 @@ public class HelperCall
      *
      * @return true if the new call was started, false if it was not
      */
-    static boolean start_second_outgoing_call(final long friend_number)
+    static boolean start_second_outgoing_call(final long friend_number, final boolean audio_only)
     {
         try
         {
@@ -622,6 +750,12 @@ public class HelperCall
             if (Callstate.get_by_friend_number(friend_number) != null)
             {
                 Log.i(TAG, "start_second_outgoing_call:already in a call with friend " + friend_number);
+                return false;
+            }
+
+            if (!is_friend_connected(friend_number))
+            {
+                Log.i(TAG, "start_second_outgoing_call:friend is offline " + friend_number);
                 return false;
             }
 
@@ -645,7 +779,7 @@ public class HelperCall
             call.begin_new_call(CallEvents.next_number());
             call.accepted_call = 1;
             call.incoming_one_on_one_call = false;
-            call.audio_call = false;
+            call.audio_call = audio_only;
             call.friend_number = friend_number;
             call.friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
             call.friend_alias_name = HelperFriend.get_friend_name_from_pubkey(call.friend_pubkey);
@@ -655,17 +789,12 @@ public class HelperCall
             call.my_video_enabled = 1;
             call.audio_speaker = true;
             call.call_init_timestamp = System.currentTimeMillis();
-            call.call_start_timestamp = System.currentTimeMillis();
 
             native_set_call_slot(friend_number, slot);
             set_call_play_gain(call, 100);
             update_av_active_flag();
 
-            final int res = MainActivity.toxav_call(friend_number, TRIFAGlobals.GLOBAL_AUDIO_BITRATE,
-                                                    TRIFAGlobals.GLOBAL_VIDEO_BITRATE);
-            Log.i(TAG, "start_second_outgoing_call:slot=" + slot + " friend=" + friend_number + " res=" + res);
-
-            if (res != 1)
+            if (!place_call(call))
             {
                 call.reset_values();
                 update_av_active_flag();

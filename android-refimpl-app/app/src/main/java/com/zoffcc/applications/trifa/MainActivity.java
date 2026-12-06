@@ -6015,7 +6015,7 @@ public class MainActivity extends AppCompatActivity
                   TOXAV_FRIEND_CALL_STATE_ACCEPTING_A.value + TOXAV_FRIEND_CALL_STATE_ACCEPTING_V.value)) > 0)
             {
                 Log.i(TAG, "toxav_call_state:from=" + friend_number + " call starting");
-                Callstate.get().call_start_timestamp = System.currentTimeMillis();
+                HelperCall.mark_answered(Callstate.get());
                 Runnable myRunnable = new Runnable()
                 {
                     @Override

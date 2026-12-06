@@ -189,7 +189,7 @@ class AddCallDialog
                 return;
             }
 
-            final boolean started = HelperCall.start_second_outgoing_call(friend_number);
+            final boolean started = HelperCall.start_second_outgoing_call(friend_number, false);
 
             if (!started)
             {
