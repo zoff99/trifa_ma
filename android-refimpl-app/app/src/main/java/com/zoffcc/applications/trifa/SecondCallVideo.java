@@ -162,11 +162,17 @@ public class SecondCallVideo
         }
     }
 
+    /** Read this BEFORE looking up the call that a frame belongs to. */
+    static int current_generation()
+    {
+        return generation;
+    }
+
     /**
      * (Re)allocate the incoming buffer for a new frame size and hand it to
      * native code as call slot 1. Called from the toxav callback thread.
      */
-    static void allocate(int width, int height, long ystride, long ustride, long vstride)
+    static void allocate(int expected_generation, int width, int height, long ystride, long ustride, long vstride)
     {
         try
         {
@@ -189,8 +195,17 @@ public class SecondCallVideo
 
             int size = (int) size_long;
 
+            // Native code gets the buffer inside the lock too. Otherwise a
+            // release() on the main thread could come in between, and the
+            // buffer of an ended call would be registered again.
             synchronized (snap_lock)
             {
+                if (expected_generation != generation)
+                {
+                    // the second call changed while this frame was handled
+                    return;
+                }
+
                 buffer = ByteBuffer.allocateDirect(size);
                 buffer_size = size;
                 logical_width = width;
@@ -200,9 +215,9 @@ public class SecondCallVideo
                 v_stride = vs;
                 snap = new byte[size];
                 snap_ready = false;
+                MainActivity.set_JNI_video_buffer_slot(buffer, ys, height, 1);
             }
 
-            MainActivity.set_JNI_video_buffer_slot(buffer, ys, height, 1);
             Log.i(TAG, "allocate:slot=1 w=" + width + " h=" + height + " bytes=" + size);
         }
         catch (Throwable e)
@@ -217,19 +232,19 @@ public class SecondCallVideo
      */
     static void release()
     {
-        generation++;
-
-        try
-        {
-            MainActivity.set_JNI_video_buffer_slot(null, 0, 0, 1);
-        }
-        catch (Throwable e)
-        {
-            e.printStackTrace();
-        }
-
         synchronized (snap_lock)
         {
+            generation++;
+
+            try
+            {
+                MainActivity.set_JNI_video_buffer_slot(null, 0, 0, 1);
+            }
+            catch (Throwable e)
+            {
+                e.printStackTrace();
+            }
+
             buffer = null;
             buffer_size = 0;
             logical_width = 0;

@@ -5835,6 +5835,9 @@ public class MainActivity extends AppCompatActivity
     {
         final long incoming_video_frame_ts = System.currentTimeMillis();
 
+        // read before the lookup, see SecondCallVideo.allocate()
+        final int second_video_generation = SecondCallVideo.current_generation();
+
         // Which of our calls does this frame belong to?
         final Callstate frame_call = Callstate.get_by_friend_number(friend_number);
 
@@ -5849,7 +5852,7 @@ public class MainActivity extends AppCompatActivity
             // second call: it has its own buffer, worker and view
             if (!SecondCallVideo.matches((int) frame_width_px, (int) frame_height_px, ystride, ustride, vstride))
             {
-                SecondCallVideo.allocate((int) frame_width_px, (int) frame_height_px, ystride, ustride, vstride);
+                SecondCallVideo.allocate(second_video_generation, (int) frame_width_px, (int) frame_height_px, ystride, ustride, vstride);
                 frame_call.frame_width_px = frame_width_px;
                 frame_call.frame_height_px = frame_height_px;
                 frame_call.call_first_video_frame_received = System.currentTimeMillis();

@@ -549,14 +549,15 @@ public class HelperCall
                 send_call_cancel(fn);
             }
 
+            // clears the state and the native slot mapping
+            call.reset_values();
+            update_av_active_flag();
+
+            // only now, so that a frame in flight cannot create it again
             if (slot != 0)
             {
                 SecondCallVideo.release();
             }
-
-            // clears the state and the native slot mapping
-            call.reset_values();
-            update_av_active_flag();
 
             if (slot == 0)
             {
@@ -588,9 +589,9 @@ public class HelperCall
                 if ((remaining != null) && (remaining.state != 0))
                 {
                     final long remaining_friend = remaining.friend_number;
-                    SecondCallVideo.release();
                     Callstate.promote_to_primary(1);
                     native_set_call_slot(remaining_friend, 0);
+                    SecondCallVideo.release();
                     MainActivity.forget_main_video_picture();
 
                     // The main video pipeline still holds the buffer and
@@ -977,12 +978,12 @@ public class HelperCall
             final int top_gain = top.play_gain_percent;
             final int bottom_gain = bottom.play_gain_percent;
 
-            // The tile renderer is about to show a different call.
-            SecondCallVideo.release();
-
             Callstate.promote_to_primary(1);
             native_set_call_slot(bottom_friend, 0);
             native_set_call_slot(top_friend, 1);
+
+            // The tile renderer shows a different call now.
+            SecondCallVideo.release();
             MainActivity.forget_main_video_picture();
 
             // Playback gain is per native slot, so re-apply it after the
