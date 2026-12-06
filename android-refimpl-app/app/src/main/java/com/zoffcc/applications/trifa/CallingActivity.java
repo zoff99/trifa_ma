@@ -2138,6 +2138,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     }
 
                     second_call_tile.setVisibility(View.VISIBLE);
+                    update_second_call_video_rotation();
                     SecondCallVideo.set_target_view(second_call_video_view);
                     SecondCallVideo.set_render_visible(true);
                     apply_two_call_split_layout(true);
@@ -2989,9 +2990,59 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
+    /**
+     * Turn the picture of the second call like the main video, when the
+     * phone is rotated. A picture turned by 90 degrees is scaled down, so
+     * it still fits into the tile. Runs on the UI thread.
+     */
+    static void update_second_call_video_rotation()
+    {
+        try
+        {
+            if (second_call_video_view == null)
+            {
+                return;
+            }
+
+            float rot_needed = 0;
+
+            if (device_orientation == 90)
+            {
+                rot_needed = 270;
+            }
+            else if (device_orientation == 270)
+            {
+                rot_needed = 90;
+            }
+            else if (device_orientation == 180)
+            {
+                rot_needed = 180;
+            }
+
+            float scale = 1.0f;
+            final int view_w = second_call_video_view.getWidth();
+            final int view_h = second_call_video_view.getHeight();
+
+            if (((rot_needed == 90) || (rot_needed == 270)) && (view_w > 0) && (view_h > 0))
+            {
+                scale = Math.min((float) view_w / (float) view_h, (float) view_h / (float) view_w);
+            }
+
+            second_call_video_view.setRotation(rot_needed);
+            second_call_video_view.setScaleX(scale);
+            second_call_video_view.setScaleY(scale);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     // (5) Mirror the ImageView rotation logic onto the SurfaceView.
     static void update_incoming_video_surface_rotation()
     {
+        update_second_call_video_rotation();
+
         try
         {
             if (incoming_video_surface_view == null)
