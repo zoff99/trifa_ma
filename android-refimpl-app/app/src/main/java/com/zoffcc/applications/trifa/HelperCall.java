@@ -108,6 +108,8 @@ public class HelperCall
             }
 
             call.play_gain_percent = percent;
+            Log.i(TAG, "AUDIO_DBG:set_call_play_gain slot=" + call.slot_index + " friend=" + call.friend_number +
+                       " percent=" + percent);
             MainActivity.set_call_audio_play_gain(call.slot_index, percent);
         }
         catch (Throwable e)
@@ -278,6 +280,61 @@ public class HelperCall
         }
 
         return false;
+    }
+
+    private static int audio_log_counter = 0;
+
+    /**
+     * Debug log for the incoming (mixed) audio. Logs the first 20 frames,
+     * then every 250th frame, so logcat does not overflow. Search logcat
+     * for "AUDIO_DBG".
+     *
+     * @param where short name of the place that calls this
+     */
+    static void log_incoming_audio(final String where, final long friend_number, final long sample_count,
+                                   final int channels, final long sampling_rate)
+    {
+        try
+        {
+            audio_log_counter++;
+
+            if ((audio_log_counter > 20) && ((audio_log_counter % 250) != 0))
+            {
+                return;
+            }
+
+            final Callstate[] slots = Callstate.SLOT;
+            final StringBuilder text = new StringBuilder();
+            text.append("AUDIO_DBG:").append(where);
+            text.append(" n=").append(audio_log_counter);
+            text.append(" friend=").append(friend_number);
+            text.append(" samples=").append(sample_count);
+            text.append(" ch=").append(channels);
+            text.append(" rate=").append(sampling_rate);
+            text.append(" active=").append(Callstate.count_active());
+            text.append(" any_audio=").append(any_call_sends_audio());
+            text.append(" friend_has_call=").append(Callstate.get_by_friend_number(friend_number) != null);
+
+            for (int i = 0; i < slots.length; i++)
+            {
+                final Callstate call = slots[i];
+                text.append(" | slot").append(i);
+                text.append(" idx=").append(call.slot_index);
+                text.append(" state=").append(call.state);
+                text.append(" friend=").append(call.friend_number);
+                text.append(" accepted=").append(call.accepted_call);
+                text.append(" tox_state=").append(call.tox_call_state);
+                text.append(" other_audio=").append(call.other_audio_enabled);
+                text.append(" gain=").append(call.play_gain_percent);
+                text.append(" first_audio=").append(call.call_first_audio_frame_received);
+            }
+
+            Log.i(TAG, text.toString());
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -1025,6 +1082,12 @@ public class HelperCall
             CallingActivity.update_second_call_tile();
 
             Log.i(TAG, "swap_call_slots:top friend=" + bottom_friend + " bottom friend=" + top_friend);
+            Log.i(TAG, "AUDIO_DBG:swap slot0 friend=" + Callstate.get_slot(0).friend_number +
+                       " slot0 other_audio=" + Callstate.get_slot(0).other_audio_enabled +
+                       " slot0 gain=" + Callstate.get_slot(0).play_gain_percent +
+                       " slot1 friend=" + Callstate.get_slot(1).friend_number +
+                       " slot1 other_audio=" + Callstate.get_slot(1).other_audio_enabled +
+                       " slot1 gain=" + Callstate.get_slot(1).play_gain_percent);
         }
         catch (Throwable e)
         {

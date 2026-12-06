@@ -6349,6 +6349,8 @@ public class MainActivity extends AppCompatActivity
         //      "audio_play:android_toxav_callback_audio_receive_frame_cb_method:" + friend_number + " " + sample_count +
         //      " " + channels + " " + sampling_rate);
 
+        HelperCall.log_incoming_audio("receive_cb", friend_number, sample_count, channels, sampling_rate);
+
         // Native code mixes both calls into the single playback buffer and
         // reports the friend of the first active call. The stream is the
         // mix of all calls, so it is played as long as any call sends audio.
