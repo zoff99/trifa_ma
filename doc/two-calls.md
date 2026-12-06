@@ -149,3 +149,40 @@ crashes with "Canvas: trying to use a recycled bitmap". `SecondCallVideo`
 therefore keeps two Bitmaps, never fills the one that is on screen or on
 its way to the screen, and only drops references. The garbage collector
 frees the memory. Patch 0179.
+
+## Keeping both phones in agreement
+
+Rules for anyone who changes the call code:
+
+* Only the main thread changes calls. News from the tox thread goes
+  through `CallEvents`, which keeps their order. Every call remembers a
+  number (`first_event_number`), so late news about an older call with
+  the same friend is ignored.
+* There are no timers and no polling. Everything is a reaction to news.
+* Only the call states "finished" and "error" end a call. "None" means
+  the friend paused it.
+* A friend never uses two slots. If he calls while we have a call with
+  him, toxav lost that call, so his new one takes over the slot. It is
+  answered at once if we had called or accepted him before.
+* If toxav refuses our call request, the friend may be calling us at the
+  same moment (answer him), or toxav still holds an old call (remove it
+  and ask again).
+* News about a call that we do not have is answered with a hang up.
+* A friend going offline ends his call. When we go offline, the calls of
+  friends who are not connected anymore end.
+* `Callstate.SLOT` is never changed in place, it is replaced as a whole.
+* `SecondCallVideo.release()` comes AFTER the calls have changed.
+
+## Test checklist for call state
+
+1. Press call and hang up at once: the friend must not keep ringing.
+2. Both press call at the same time: one connected call on both phones.
+3. Call a friend, then cut his network and bring it back, let him call
+   us: one connected call, no second tile.
+4. Kill the friend's app during a call and restart it, let him call.
+5. Friend calls and cancels at once: no ringing screen stays behind.
+6. Two friends call at nearly the same time: both can be answered.
+7. First call ends while the second still rings: accept button shown.
+8. Switch our own network off during a call.
+9. Swap and hang up repeatedly while both send video: no wrong picture,
+   no crash.
