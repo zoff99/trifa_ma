@@ -2050,23 +2050,21 @@ public class MessageListActivity extends AppCompatActivity
         }
     }
 
+    /** Which call button was pressed last: true for audio only. */
+    private static boolean wanted_audio_only = false;
+
     public void start_audio_call_to_friend(View view)
     {
         Log.i(TAG, "start_call_to_friend_real:audio_only");
-        Callstate.get().audio_call = true;
-        set_debug_text("_AUDIO_");
-
-        Log.i(TAG, "toxav_call:Callstate.audio_call = true");
+        // do not write into Callstate here, a call may be running already
+        wanted_audio_only = true;
         start_call_to_friend(view);
     }
 
     public void start_video_call_to_friend(View view)
     {
         Log.i(TAG, "start_call_to_friend_real:audio_video");
-        Callstate.get().audio_call = false;
-        set_debug_text("_VIDEO_");
-
-        Log.i(TAG, "toxav_call:Callstate.audio_call = false");
+        wanted_audio_only = false;
         start_call_to_friend(view);
     }
 
@@ -2147,7 +2145,8 @@ public class MessageListActivity extends AppCompatActivity
                             set_aec_active(0);
                         }
 
-                        Callstate.get().state = 1;
+                        Callstate.get().begin_new_call(CallEvents.next_number());
+                        Callstate.get().audio_call = wanted_audio_only;
                         Callstate.get().accepted_call = 1; // we started the call, so it's already accepted on our side
                         Callstate.get().call_first_video_frame_received = -1;
                         Callstate.get().call_start_timestamp = -1;
@@ -2171,6 +2170,15 @@ public class MessageListActivity extends AppCompatActivity
                         catch (Exception e)
                         {
                         }
+                        if (wanted_audio_only)
+                        {
+                            set_debug_text("_AUDIO_");
+                        }
+                        else
+                        {
+                            set_debug_text("_VIDEO_");
+                        }
+
                         Intent intent = new Intent(context_s, CallingActivity.class);
                         Callstate.get().friend_alias_name = get_friend_name_from_pubkey(Callstate.get().friend_pubkey);
 

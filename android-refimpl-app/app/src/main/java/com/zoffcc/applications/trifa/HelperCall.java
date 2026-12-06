@@ -442,7 +442,8 @@ public class HelperCall
      * but we log it so the situation is visible in logcat. Later patches
      * put the second call into a free call slot here.
      */
-    static void on_second_incoming_call(final long friend_number, final int audio_enabled, final int video_enabled)
+    static void on_second_incoming_call(final long friend_number, final int audio_enabled, final int video_enabled,
+                                        final long event_number)
     {
         Log.i(TAG, "second incoming call from friend " + friend_number + " MAX_CALLS=" + MAX_CALLS);
 
@@ -483,7 +484,7 @@ public class HelperCall
             }
 
             call.reset_values();
-            call.state = 1;
+            call.begin_new_call(event_number);
             call.incoming_one_on_one_call = true;
             call.accepted_call = 0;
             call.audio_call = (video_enabled == 0);
@@ -615,7 +616,8 @@ public class HelperCall
             }
 
             call.reset_values();
-            call.state = 1;
+            // taken before toxav_call(), so its answer counts as newer
+            call.begin_new_call(CallEvents.next_number());
             call.accepted_call = 1;
             call.incoming_one_on_one_call = false;
             call.audio_call = false;

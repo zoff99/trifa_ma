@@ -5679,102 +5679,88 @@ public class MainActivity extends AppCompatActivity
 
     static void android_toxav_callback_call_cb_method(long friend_number, int audio_enabled, int video_enabled)
     {
-        if (Callstate.get().state != 0)
+        // we are on the tox thread here, handle the call on the main thread
+        CallEvents.incoming_call(friend_number, audio_enabled, video_enabled);
+    }
+
+    /** A friend is calling us. Runs on the main thread, see CallEvents. */
+    static void handle_incoming_call(long friend_number, int audio_enabled, int video_enabled, long event_number)
+    {
+        if (Callstate.count_active() > 0)
         {
             // we are already in a call, let the helper decide what to do
-            HelperCall.on_second_incoming_call(friend_number, audio_enabled, video_enabled);
+            HelperCall.on_second_incoming_call(friend_number, audio_enabled, video_enabled, event_number);
             return;
         }
 
         Log.i(TAG, "toxav_call:from=" + friend_number + " audio=" + audio_enabled + " video=" + video_enabled);
-        final long fn = friend_number;
-        final int f_audio_enabled = audio_enabled;
-        final int f_video_enabled = video_enabled;
-        Runnable myRunnable = new Runnable()
+
+        try
         {
-            @Override
-            public void run()
+            Log.i(TAG, "CALL:start:show activity");
+
+            if (PREF__use_software_aec)
             {
-                try
-                {
-                    if (Callstate.get().state == 0)
-                    {
-                        Log.i(TAG, "CALL:start:show activity");
-
-                        if (PREF__use_software_aec)
-                        {
-                            set_aec_active(0); // --ACTIVE--
-                        }
-                        else
-                        {
-                            set_aec_active(0);
-                        }
-
-                        if (f_video_enabled == 0)
-                        {
-                            Callstate.get().audio_call = true;
-                            set_debug_text("_AUDIO_");
-
-                            Log.i(TAG, "toxav_call:Callstate.audio_call = true");
-                        }
-                        else
-                        {
-                            Callstate.get().audio_call = false;
-                            set_debug_text("VIDEO");
-
-                            Log.i(TAG, "toxav_call:Callstate.audio_call = false");
-                        }
-
-                        Callstate.get().state = 1;
-                        Callstate.get().incoming_one_on_one_call = true;
-                        Callstate.get().accepted_call = 0;
-                        Callstate.get().call_first_video_frame_received = -1;
-                        Callstate.get().call_first_audio_frame_received = -1;
-                        Callstate.get().call_start_timestamp = -1;
-                        Callstate.get().audio_speaker = true;
-                        Callstate.get().other_audio_enabled = 1;
-                        Callstate.get().other_video_enabled = 1;
-                        Callstate.get().my_audio_enabled = 1;
-                        Callstate.get().my_video_enabled = 1;
-                        VIDEO_FRAME_RATE_OUTGOING = 0;
-                        last_video_frame_sent = -1;
-                        count_video_frame_received = 0;
-                        count_video_frame_sent = 0;
-                        VIDEO_FRAME_RATE_INCOMING = 0;
-                        last_video_frame_received = -1;
-                        HelperCall.update_av_active_flag();
-                        HelperGeneric.clear_audio_play_buffers();
-                        try
-                        {
-                            set_audio_aec_delay(PREF__X_eac_delay_ms);
-                        }
-                        catch (Exception e)
-                        {
-                        }
-                        Intent intent = new Intent(context_s.getApplicationContext(), CallingActivity.class);
-                        Log.i(TAG, "friend_pubkey:set:003");
-                        Callstate.get().friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(fn);
-                        Callstate.get().friend_number = fn;
-                        HelperCall.native_set_call_slot(fn, Callstate.get().slot_index);
-                        HelperCall.set_call_play_gain(Callstate.get(), 100);
-                        Callstate.get().friend_alias_name = get_friend_name_from_pubkey(Callstate.get().friend_pubkey);
-                        Callstate.get().other_audio_enabled = f_audio_enabled;
-                        Callstate.get().other_video_enabled = f_video_enabled;
-                        Callstate.get().call_init_timestamp = System.currentTimeMillis();
-                        main_activity_s.startActivityForResult(intent, CallingActivity_ID);
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                    Log.i(TAG, "CALL:start:EE:" + e.getMessage());
-                }
+                set_aec_active(0); // --ACTIVE--
             }
-        };
+            else
+            {
+                set_aec_active(0);
+            }
 
-        if (main_handler_s != null)
+            Callstate.get().begin_new_call(event_number);
+            Callstate.get().audio_call = (video_enabled == 0);
+            Callstate.get().incoming_one_on_one_call = true;
+            Callstate.get().accepted_call = 0;
+            Callstate.get().call_first_video_frame_received = -1;
+            Callstate.get().call_first_audio_frame_received = -1;
+            Callstate.get().call_start_timestamp = -1;
+            Callstate.get().audio_speaker = true;
+            Callstate.get().other_audio_enabled = 1;
+            Callstate.get().other_video_enabled = 1;
+            Callstate.get().my_audio_enabled = 1;
+            Callstate.get().my_video_enabled = 1;
+            VIDEO_FRAME_RATE_OUTGOING = 0;
+            last_video_frame_sent = -1;
+            count_video_frame_received = 0;
+            count_video_frame_sent = 0;
+            VIDEO_FRAME_RATE_INCOMING = 0;
+            last_video_frame_received = -1;
+            HelperCall.update_av_active_flag();
+
+            if (video_enabled == 0)
+            {
+                set_debug_text("_AUDIO_");
+            }
+            else
+            {
+                set_debug_text("VIDEO");
+            }
+
+            HelperGeneric.clear_audio_play_buffers();
+            try
+            {
+                set_audio_aec_delay(PREF__X_eac_delay_ms);
+            }
+            catch (Exception e)
+            {
+            }
+            Intent intent = new Intent(context_s.getApplicationContext(), CallingActivity.class);
+            Log.i(TAG, "friend_pubkey:set:003");
+            Callstate.get().friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
+            Callstate.get().friend_number = friend_number;
+            HelperCall.native_set_call_slot(friend_number, Callstate.get().slot_index);
+            HelperCall.set_call_play_gain(Callstate.get(), 100);
+            Callstate.get().friend_alias_name = get_friend_name_from_pubkey(Callstate.get().friend_pubkey);
+            Callstate.get().other_audio_enabled = audio_enabled;
+            Callstate.get().other_video_enabled = video_enabled;
+            Callstate.get().call_init_timestamp = System.currentTimeMillis();
+            main_activity_s.startActivityForResult(intent, CallingActivity_ID);
+        }
+        catch (Exception e)
         {
-            main_handler_s.post(myRunnable);
+            e.printStackTrace();
+            Log.i(TAG, "CALL:start:EE:" + e.getMessage());
         }
     }
 
@@ -5986,11 +5972,25 @@ public class MainActivity extends AppCompatActivity
 
     static void android_toxav_callback_call_state_cb_method(long friend_number, int a_TOXAV_FRIEND_CALL_STATE)
     {
+        // we are on the tox thread here, handle the news on the main thread
+        CallEvents.call_state_changed(friend_number, a_TOXAV_FRIEND_CALL_STATE);
+    }
+
+    /** The state of a call changed. Runs on the main thread, see CallEvents. */
+    static void handle_call_state(long friend_number, int a_TOXAV_FRIEND_CALL_STATE, long event_number)
+    {
         final Callstate state_call = Callstate.get_by_friend_number(friend_number);
 
         if (state_call == null)
         {
             // not a friend we are in a call with
+            return;
+        }
+
+        if (event_number <= state_call.first_event_number)
+        {
+            // late news about an older call with this friend
+            Log.i(TAG, "handle_call_state:ignoring old news for friend " + friend_number);
             return;
         }
 
@@ -7009,12 +7009,7 @@ public class MainActivity extends AppCompatActivity
 
                         // Only end the call of the friend who went offline.
                         // A second call with somebody else keeps running.
-                        final Callstate offline_call = Callstate.get_by_friend_number(friend_number);
-
-                        if (offline_call != null)
-                        {
-                            HelperCall.end_call_slot(offline_call.slot_index, false);
-                        }
+                        CallEvents.friend_went_offline(friend_number);
                     }
                     catch (Exception e2)
                     {

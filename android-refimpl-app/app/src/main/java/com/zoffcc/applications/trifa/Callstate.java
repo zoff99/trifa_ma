@@ -175,6 +175,12 @@ public class Callstate
     long video_out_codec = VIDEO_CODEC_VP8;
     long video_in_codec = VIDEO_CODEC_VP8;
     int accepted_call = 0;
+    // A different number for every new call. 0 means "no call". Code that
+    // runs later uses it to check that its call is still the same one.
+    long call_id = 0;
+    // Call news with this number or a smaller one belong to an older call,
+    // see CallEvents.
+    long first_event_number = 0;
     long call_init_timestamp = -1L; // when it starts ringing (someone calls us)
     long call_start_timestamp = -1L; // when we actually start the call (someone calls us)
     long call_first_video_frame_received = -1L; // when we receive the first video frame (someone calls us)
@@ -193,6 +199,17 @@ public class Callstate
     int play_buffer_entries = 0;
     boolean audio_group_active = false;
     boolean audio_ngc_group_active = false;
+
+    /**
+     * Mark this slot as used by a new call. The slot must be free, which
+     * means that reset_values() ran when its last call ended.
+     */
+    void begin_new_call(long event_number)
+    {
+        state = 1;
+        call_id = CallEvents.next_number();
+        first_event_number = event_number;
+    }
 
     void reset_values()
     {
@@ -225,6 +242,8 @@ public class Callstate
         video_out_codec = VIDEO_CODEC_VP8;
         video_in_codec = VIDEO_CODEC_VP8;
         accepted_call = 0;
+        call_id = 0;
+        first_event_number = 0;
         audio_speaker = true;
         audio_device = 0;
         play_delay = 0;
