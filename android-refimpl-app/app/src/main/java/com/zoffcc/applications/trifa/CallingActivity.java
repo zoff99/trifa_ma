@@ -947,7 +947,11 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             update_camera_button();
             set_volume_handle_visible(false);
 
-            start_ringtone();
+            // the call may be gone already, then nothing may ring
+            if (Callstate.get().state != 0)
+            {
+                start_ringtone();
+            }
         }
 
         if (active_camera_type == FRONT_CAMERA_USED)
@@ -1716,6 +1720,16 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         update_second_call_tile();
 
         super.onResume();
+
+        // The call may have ended while this screen was still opening. Then
+        // close it again, it must not show a call that does not exist.
+        if (Callstate.count_active() == 0)
+        {
+            Log.i(TAG, "onResume:no call, closing the call screen");
+            stop_ringtone();
+            finish();
+            return;
+        }
 
         tox_set_onion_active(0);
         Callstate.get().incoming_one_on_one_call = false;

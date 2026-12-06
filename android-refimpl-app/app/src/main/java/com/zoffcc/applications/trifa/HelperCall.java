@@ -557,8 +557,9 @@ public class HelperCall
 
             if (Callstate.count_active() == 0)
             {
-                // last call is gone, do the full teardown as before
-                CallingActivity.stop_active_call();
+                // Last call is gone. Stopping the service also removes the
+                // notification, and then does the full teardown.
+                CallAudioService.stop_me(false);
             }
             else if (slot == 0)
             {
