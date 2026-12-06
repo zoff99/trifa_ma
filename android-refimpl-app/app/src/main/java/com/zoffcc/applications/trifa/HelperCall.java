@@ -268,6 +268,47 @@ public class HelperCall
         return names;
     }
 
+    /** How often send_call_cancel() asks toxav before it gives up. */
+    private static final int CANCEL_MAX_TRIES = 3;
+
+    /**
+     * Tell toxav and the friend that the call is over.
+     *
+     * toxav refuses this while it is busy for a moment, so we ask again
+     * right away. If it still refuses, the left over call is cleaned up
+     * later: by its next state change, or by our next call to the friend.
+     */
+    static void send_call_cancel(final long friend_number)
+    {
+        try
+        {
+            if (friend_number < 0)
+            {
+                return;
+            }
+
+            for (int i = 0; i < CANCEL_MAX_TRIES; i++)
+            {
+                final int res = MainActivity.toxav_call_control(friend_number,
+                                                                ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
+
+                if (res == 1)
+                {
+                    return;
+                }
+
+                Thread.yield();
+            }
+
+            // "false" also means that there was nothing to cancel
+            Log.i(TAG, "send_call_cancel:nothing cancelled for friend " + friend_number);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /**
      * End ONE call. The other call keeps running: the audio system, the
      * camera and the encoder are only torn down when the last call ends.
@@ -295,16 +336,9 @@ public class HelperCall
             final long fn = call.friend_number;
             Log.i(TAG, "end_call_slot:slot=" + slot + " friend=" + fn + " cancel=" + send_cancel);
 
-            if ((send_cancel) && (fn >= 0))
+            if (send_cancel)
             {
-                try
-                {
-                    MainActivity.toxav_call_control(fn, ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
-                }
-                catch (Throwable e)
-                {
-                    e.printStackTrace();
-                }
+                send_call_cancel(fn);
             }
 
             if (slot != 0)
@@ -463,16 +497,7 @@ public class HelperCall
                 // him ring forever against a phone that never answers.
                 Log.i(TAG, "second incoming call: no free slot, rejecting friend " + friend_number);
 
-                try
-                {
-                    MainActivity.toxav_call_control(friend_number,
-                                                    ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
-                }
-                catch (Throwable e)
-                {
-                    e.printStackTrace();
-                }
-
+                send_call_cancel(friend_number);
                 return;
             }
 

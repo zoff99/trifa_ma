@@ -62,7 +62,6 @@ import static com.zoffcc.applications.trifa.HelperGeneric.drawableToBitmap;
 import static com.zoffcc.applications.trifa.HelperGeneric.get_vfs_image_filename_friend_avatar;
 import static com.zoffcc.applications.trifa.HelperGeneric.put_vfs_image_on_imageview_real_remoteviews;
 import static com.zoffcc.applications.trifa.MainActivity.audio_manager_s;
-import static com.zoffcc.applications.trifa.MainActivity.toxav_call_control;
 import static com.zoffcc.applications.trifa.TrifaToxService.wakeup_tox_thread;
 
 public class CallAudioService extends Service
@@ -556,8 +555,7 @@ public class CallAudioService extends Service
                         continue;
                     }
 
-                    toxav_call_control(call.friend_number,
-                                       ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
+                    HelperCall.send_call_cancel(call.friend_number);
                 }
             }
             catch (Exception e2)
