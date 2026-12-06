@@ -278,6 +278,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     private static float slider_alpha = 0.3f;
     static boolean camera_toggle_button_pressed = false;
     static byte[] arr_h264_enc = null;
+    private static int volume_bubble_retries = 0;
 
     private static MediaCodec.BufferInfo mBufferInfo_h264_decoder;
     private static MediaCodec mDecoder_h264;
@@ -4002,6 +4003,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     {
         try
         {
+            volume_bubble_retries = 0;
+
             if ((box_right_volumeslider_01 == null) || (callactivity_handler_s == null))
             {
                 return;
@@ -4255,16 +4258,15 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 return;
             }
-            if (percent < 0)
-            {
-                percent = 0;
-            }
-            if (percent > 100)
-            {
-                percent = 100;
-            }
+            if (percent < 0) { percent = 0; }
+            if (percent > 100) { percent = 100; }
             call_volume_percent.setText("" + percent + "%");
-            position_volume_percent_bubble();
+
+            // Only position the bubble while the rail is actually open.
+            if (volume_rail_open)
+            {
+                position_volume_percent_bubble();
+            }
         }
         catch (Exception e)
         {
@@ -4280,33 +4282,37 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 return;
             }
-            if ((volume_slider_seekbar_01.getHeight() <= 0) || (call_volume_percent.getHeight() <= 0))
+
+            // Rail closed -> the bubble is invisible; nothing to position.
+            // This is the guard that stops the busy-loop.
+            if ((!volume_rail_open) || (box_right_volumeslider_01 == null) ||
+                (box_right_volumeslider_01.getVisibility() != View.VISIBLE))
             {
-                call_volume_percent.post(new Runnable()
-                {
-                    @Override
-                    public void run()
-                    {
-                        position_volume_percent_bubble();
-                    }
-                });
+                volume_bubble_retries = 0;
                 return;
             }
-            // The bubble used to sit 58dp to the LEFT of the rail, which is
-            // exactly where the AEC/NS toggles live now. Move it above the
-            // rail, centered, so the two never overlap.
-            if ((call_volume_rail == null) || (call_volume_rail.getWidth() <= 0))
+
+            if ((volume_slider_seekbar_01.getHeight() <= 0) || (call_volume_percent.getHeight() <= 0) ||
+                (call_volume_rail == null) || (call_volume_rail.getWidth() <= 0))
             {
-                call_volume_percent.post(new Runnable()
+                // Not laid out yet. Retry a bounded number of times with a REAL
+                // delay; never re-post with 0 delay (that pegs the main thread).
+                if (volume_bubble_retries < 20)
                 {
-                    @Override
-                    public void run()
+                    volume_bubble_retries++;
+                    call_volume_percent.postDelayed(new Runnable()
                     {
-                        position_volume_percent_bubble();
-                    }
-                });
+                        @Override
+                        public void run()
+                        {
+                            position_volume_percent_bubble();
+                        }
+                    }, 50);
+                }
                 return;
             }
+
+            volume_bubble_retries = 0;
             final float center_x = (call_volume_rail.getWidth() - call_volume_percent.getWidth()) / 2f;
             call_volume_percent.setTranslationX(center_x);
             call_volume_percent.setTranslationY(-(call_volume_percent.getHeight() + dp(6)));
