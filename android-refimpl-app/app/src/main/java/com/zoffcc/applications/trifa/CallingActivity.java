@@ -1292,6 +1292,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         HelperCall.update_av_active_flag();
         SecondCallVideo.release();
+        MainActivity.forget_main_video_picture();
         AddCallDialog.dismiss();
         // close calling activity --------
         try
