@@ -5983,7 +5983,8 @@ public class MainActivity extends AppCompatActivity
 
         if (state_call == null)
         {
-            // not a friend we are in a call with
+            // we have no call with this friend, but toxav may still have one
+            HelperCall.on_state_without_call(friend_number, a_TOXAV_FRIEND_CALL_STATE);
             return;
         }
 
@@ -6001,75 +6002,59 @@ public class MainActivity extends AppCompatActivity
             return;
         }
 
-        Log.i(TAG, "toxav_call_state:INCOMING_CALL:from=" + friend_number + " state=" + a_TOXAV_FRIEND_CALL_STATE);
-        Log.i(TAG, "Callstate.tox_call_state:INCOMING_CALL=" + a_TOXAV_FRIEND_CALL_STATE + " old=" +
+        Log.i(TAG, "toxav_call_state:from=" + friend_number + " state=" + a_TOXAV_FRIEND_CALL_STATE + " old=" +
                    Callstate.get().tox_call_state);
 
-        if (Callstate.get().state == 1)
+        if (HelperCall.is_call_over(a_TOXAV_FRIEND_CALL_STATE))
         {
-            int old_value = Callstate.get().tox_call_state;
-            Callstate.get().tox_call_state = a_TOXAV_FRIEND_CALL_STATE;
+            Log.i(TAG, "toxav_call_state:from=" + friend_number + " call ending");
+            end_primary_call_or_stop_all();
+            return;
+        }
 
-            if ((a_TOXAV_FRIEND_CALL_STATE &
-                 (TOXAV_FRIEND_CALL_STATE_SENDING_A.value + TOXAV_FRIEND_CALL_STATE_SENDING_V.value +
-                  TOXAV_FRIEND_CALL_STATE_ACCEPTING_A.value + TOXAV_FRIEND_CALL_STATE_ACCEPTING_V.value)) > 0)
-            {
-                Log.i(TAG, "toxav_call_state:from=" + friend_number + " call starting");
-                HelperCall.mark_answered(Callstate.get());
-                Runnable myRunnable = new Runnable()
-                {
-                    @Override
-                    public void run()
-                    {
-                        try
-                        {
-                            CallingActivity.accept_button.setVisibility(View.GONE);
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
+        Callstate.get().tox_call_state = a_TOXAV_FRIEND_CALL_STATE;
 
-                        try
-                        {
-                            CallingActivity.caller_avatar_view.setVisibility(View.GONE);
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
+        if (a_TOXAV_FRIEND_CALL_STATE == TOXAV_FRIEND_CALL_STATE_NONE.value)
+        {
+            // The friend paused the call. It is NOT over: only "finished"
+            // and "error" end a call.
+            return;
+        }
 
-                        if (Callstate.get().audio_call)
-                        {
-                            toggle_osd_view_including_cam_preview(!Callstate.get().audio_call);
-                        }
-                    }
-                };
-                CallingActivity.callactivity_handler_s.post(myRunnable);
-                Log.i(TAG, "on_call_started_actions:02");
-                on_call_started_actions();
+        Log.i(TAG, "toxav_call_state:from=" + friend_number + " call running");
+        HelperCall.mark_answered(Callstate.get());
 
-                if (Callstate.get().audio_call)
-                {
-                    toggle_osd_view_including_cam_preview(!Callstate.get().audio_call);
-                }
-            }
-            else if ((a_TOXAV_FRIEND_CALL_STATE & (TOXAV_FRIEND_CALL_STATE_FINISHED.value)) > 0)
+        try
+        {
+            CallingActivity.accept_button.setVisibility(View.GONE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        try
+        {
+            CallingActivity.caller_avatar_view.setVisibility(View.GONE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        try
+        {
+            on_call_started_actions();
+
+            if (Callstate.get().audio_call)
             {
-                Log.i(TAG, "toxav_call_state:from=" + friend_number + " call ending(1)");
-                end_primary_call_or_stop_all();
+                toggle_osd_view_including_cam_preview(!Callstate.get().audio_call);
             }
-            else if ((old_value > TOXAV_FRIEND_CALL_STATE_NONE.value) &&
-                     (a_TOXAV_FRIEND_CALL_STATE == TOXAV_FRIEND_CALL_STATE_NONE.value))
-            {
-                Log.i(TAG, "toxav_call_state:from=" + friend_number + " call ending(2)");
-                end_primary_call_or_stop_all();
-            }
-            else if ((a_TOXAV_FRIEND_CALL_STATE & (TOXAV_FRIEND_CALL_STATE_ERROR.value)) > 0)
-            {
-                Log.i(TAG, "toxav_call_state:from=" + friend_number + " call ERROR(3)");
-                end_primary_call_or_stop_all();
-            }
+        }
+        catch (Exception e)
+        {
+            // the call screen may still be opening, it reads the state itself
+            e.printStackTrace();
         }
     }
 

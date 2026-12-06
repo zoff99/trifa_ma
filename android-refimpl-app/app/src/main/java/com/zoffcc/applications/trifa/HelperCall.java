@@ -605,6 +605,31 @@ public class HelperCall
         }
     }
 
+    /** Only "finished" and "error" mean that a call does not exist anymore. */
+    static boolean is_call_over(final int tox_state)
+    {
+        final int over = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_FINISHED.value |
+                         ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_ERROR.value;
+
+        return (tox_state & over) != 0;
+    }
+
+    /**
+     * toxav reports news about a call that we do not have. Unless that news
+     * says the call is over, the friend still thinks that he is in a call
+     * with us, for example because an earlier hang up was refused. Hang up.
+     */
+    static void on_state_without_call(final long friend_number, final int tox_state)
+    {
+        if (is_call_over(tox_state))
+        {
+            return;
+        }
+
+        Log.i(TAG, "on_state_without_call:hanging up on friend " + friend_number + " state=" + tox_state);
+        send_call_cancel(friend_number);
+    }
+
     /**
      * Call state changes of the second call. Only that call is affected,
      * the first call and the shared audio system are left alone.
@@ -620,7 +645,14 @@ public class HelperCall
                 return;
             }
 
-            final int old_state = call.tox_call_state;
+            if (is_call_over(new_state))
+            {
+                Log.i(TAG, "on_second_call_state:ending slot=" + call.slot_index + " state=" + new_state);
+                end_call_slot(call.slot_index, false);
+                return;
+            }
+
+            // a state of "none" means paused, the call is not over
             call.tox_call_state = new_state;
 
             // The peer answered our second call, or turned his camera on
@@ -642,19 +674,6 @@ public class HelperCall
                 call.accepted_call = 1;
                 mark_answered(call);
                 CallingActivity.update_second_call_tile();
-            }
-
-            final boolean finished =
-                (new_state & ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_FINISHED.value) > 0;
-            final boolean error =
-                (new_state & ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_ERROR.value) > 0;
-            final boolean gone = (old_state > ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value) &&
-                                 (new_state == ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value);
-
-            if ((finished) || (error) || (gone))
-            {
-                Log.i(TAG, "on_second_call_state:ending slot=" + call.slot_index + " state=" + new_state);
-                end_call_slot(call.slot_index, false);
             }
         }
         catch (Throwable e)
