@@ -5230,10 +5230,8 @@ public class HelperGeneric
     {
         int res = 0;
 
-        for (int i = 0; i < Callstate.SLOT.length; i++)
+        for (final Callstate call : Callstate.SLOT)
         {
-            final Callstate call = Callstate.SLOT[i];
-
             if (!call_sends_video(call))
             {
                 continue;
@@ -5253,10 +5251,8 @@ public class HelperGeneric
     {
         int res = 0;
 
-        for (int i = 0; i < Callstate.SLOT.length; i++)
+        for (final Callstate call : Callstate.SLOT)
         {
-            final Callstate call = Callstate.SLOT[i];
-
             if (!call_sends_video(call))
             {
                 continue;
@@ -5276,10 +5272,8 @@ public class HelperGeneric
     {
         int res = 0;
 
-        for (int i = 0; i < Callstate.SLOT.length; i++)
+        for (final Callstate call : Callstate.SLOT)
         {
-            final Callstate call = Callstate.SLOT[i];
-
             if (!call_sends_video(call))
             {
                 continue;
@@ -5299,10 +5293,8 @@ public class HelperGeneric
     {
         int res = 0;
 
-        for (int i = 0; i < Callstate.SLOT.length; i++)
+        for (final Callstate call : Callstate.SLOT)
         {
-            final Callstate call = Callstate.SLOT[i];
-
             if (!call_sends_video(call))
             {
                 continue;

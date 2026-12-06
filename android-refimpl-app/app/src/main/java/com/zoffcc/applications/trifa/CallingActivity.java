@@ -1282,10 +1282,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         // The call screen is going away, so no call may keep a state.
         // Resetting only slot 0 left a "running" second call behind that
         // blocked the next incoming call from getting a free slot.
-        for (int call_slot = 0; call_slot < Callstate.SLOT.length; call_slot++)
+        for (final Callstate call : Callstate.SLOT)
         {
-            final Callstate call = Callstate.SLOT[call_slot];
-
             if ((call != null) && (call.state != 0))
             {
                 call.reset_values();

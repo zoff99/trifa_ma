@@ -42,7 +42,11 @@ public class Callstate
      * "Callstate.get().<field>", which is exactly slot 0. Nothing else
      * changed, so a single call behaves exactly as before.
      */
-    static final Callstate[] SLOT = new Callstate[] { new Callstate(), new Callstate() };
+    // Only the main thread changes calls, but the video, audio and camera
+    // threads read them. The array is therefore never changed in place: a
+    // swap puts a whole new array here, so a reader always sees both calls
+    // exactly once.
+    static volatile Callstate[] SLOT = new Callstate[] { new Callstate(), new Callstate() };
 
     /** The call the UI is currently showing: always slot 0 for now. */
     static Callstate get()
@@ -51,7 +55,7 @@ public class Callstate
     }
 
     /** Which entry of SLOT this object is. */
-    int slot_index = 0;
+    volatile int slot_index = 0;
 
     static
     {
@@ -82,11 +86,11 @@ public class Callstate
             return null;
         }
 
-        for (int i = 0; i < SLOT.length; i++)
+        for (final Callstate call : SLOT)
         {
-            if ((SLOT[i].state != 0) && (SLOT[i].friend_number == friend_number))
+            if ((call.state != 0) && (call.friend_number == friend_number))
             {
-                return SLOT[i];
+                return call;
             }
         }
 
@@ -98,9 +102,9 @@ public class Callstate
     {
         int n = 0;
 
-        for (int i = 0; i < SLOT.length; i++)
+        for (final Callstate call : SLOT)
         {
-            if (SLOT[i].state != 0)
+            if (call.state != 0)
             {
                 n++;
             }
@@ -115,7 +119,7 @@ public class Callstate
      * simply moves into slot 0, so the whole existing single call UI and
      * pipeline keep working for it.
      *
-     * Only the two array entries are exchanged, no field is copied.
+     * Only the two calls change places, no field is copied.
      */
     static void promote_to_primary(int slot)
     {
@@ -124,19 +128,22 @@ public class Callstate
             return;
         }
 
-        final Callstate tmp = SLOT[0];
-        SLOT[0] = SLOT[slot];
-        SLOT[slot] = tmp;
-        SLOT[0].slot_index = 0;
-        SLOT[slot].slot_index = slot;
+        final Callstate[] swapped = SLOT.clone();
+        swapped[0] = SLOT[slot];
+        swapped[slot] = SLOT[0];
+        swapped[0].slot_index = 0;
+        swapped[slot].slot_index = slot;
+        SLOT = swapped;
     }
 
     /** First slot without a call, or -1 when all slots are busy. */
     static int first_free_slot()
     {
-        for (int i = 0; i < SLOT.length; i++)
+        final Callstate[] slots = SLOT;
+
+        for (int i = 0; i < slots.length; i++)
         {
-            if (SLOT[i].state == 0)
+            if (slots[i].state == 0)
             {
                 return i;
             }
@@ -145,10 +152,10 @@ public class Callstate
         return -1;
     }
 
-    int state = 0; // 0 -> not in a call, 1 -> ringing/calling
-    int tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value;
-    boolean audio_call = false;
-    String friend_pubkey = "-1";
+    volatile int state = 0; // 0 -> not in a call, 1 -> ringing/calling
+    volatile int tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value;
+    volatile boolean audio_call = false;
+    volatile String friend_pubkey = "-1";
     // Tox friend number of this call. -1 when no call is active.
     // Kept next to friend_pubkey so the AV callbacks do not have to do a
     // pubkey -> number lookup on every frame.
@@ -158,36 +165,36 @@ public class Callstate
     int play_gain_percent = 100;
     boolean incoming_one_on_one_call = false;
     String friend_alias_name = "";
-    int other_audio_enabled = 1;
-    int other_video_enabled = 1;
-    int my_audio_enabled = 1;
-    int my_video_enabled = 1;
+    volatile int other_audio_enabled = 1;
+    volatile int other_video_enabled = 1;
+    volatile int my_audio_enabled = 1;
+    volatile int my_video_enabled = 1;
     // Incoming video resolution. Written by the toxav callback thread and
     // read by the UI thread for the call-stats popup, so keep it volatile.
     volatile long frame_width_px = -1;
     volatile long frame_height_px = -1;
-    long ystride = -1;
-    long ustride = -1;
-    long vstride = -1;
+    volatile long ystride = -1;
+    volatile long ustride = -1;
+    volatile long vstride = -1;
     long audio_bitrate = GLOBAL_AUDIO_BITRATE;
     long video_bitrate = GLOBAL_VIDEO_BITRATE;
     long video_in_bitrate = 0;
-    long video_out_codec = VIDEO_CODEC_VP8;
-    long video_in_codec = VIDEO_CODEC_VP8;
-    int accepted_call = 0;
+    volatile long video_out_codec = VIDEO_CODEC_VP8;
+    volatile long video_in_codec = VIDEO_CODEC_VP8;
+    volatile int accepted_call = 0;
     // A different number for every new call. 0 means "no call". Code that
     // runs later uses it to check that its call is still the same one.
     long call_id = 0;
     // Call news with this number or a smaller one belong to an older call,
     // see CallEvents.
-    long first_event_number = 0;
+    volatile long first_event_number = 0;
     // true from the moment on when both sides are talking
-    boolean answered = false;
+    volatile boolean answered = false;
     long call_init_timestamp = -1L; // when it starts ringing (someone calls us)
-    long call_start_timestamp = -1L; // when we actually start the call (someone calls us)
-    long call_first_video_frame_received = -1L; // when we receive the first video frame (someone calls us)
-    long call_first_audio_frame_received = -1L; // when we receive the first audio frame (someone calls us)
-    boolean camera_opened = false;
+    volatile long call_start_timestamp = -1L; // when we actually start the call (someone calls us)
+    volatile long call_first_video_frame_received = -1L; // when we receive the first video frame (someone calls us)
+    volatile long call_first_audio_frame_received = -1L; // when we receive the first audio frame (someone calls us)
+    volatile boolean camera_opened = false;
     boolean audio_speaker = true; // true -> loudspeaker, false -> for your ear-speaker
     int audio_device = 0; // 0 -> phone, 1 -> headset, 2 -> bluetoothdevice
     long play_delay = 0;
@@ -208,6 +215,14 @@ public class Callstate
      */
     void begin_new_call(long event_number)
     {
+        // a video thread may have written into the free slot after its reset
+        call_first_video_frame_received = -1;
+        frame_width_px = -1;
+        frame_height_px = -1;
+        ystride = -1;
+        ustride = -1;
+        vstride = -1;
+
         state = 1;
         call_id = CallEvents.next_number();
         first_event_number = event_number;

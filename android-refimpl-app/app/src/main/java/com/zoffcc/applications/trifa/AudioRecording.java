@@ -398,10 +398,8 @@ public class AudioRecording extends Thread
                         // One microphone, but every active call gets the same
                         // PCM frame. With a single call this is exactly the
                         // one send that was here before.
-                        for (int call_slot = 0; call_slot < Callstate.SLOT.length; call_slot++)
+                        for (final Callstate audio_call : Callstate.SLOT)
                         {
-                            final Callstate audio_call = Callstate.SLOT[call_slot];
-
                             if ((audio_call.state == 0) || (audio_call.friend_number < 0))
                             {
                                 continue;

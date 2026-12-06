@@ -546,10 +546,8 @@ public class CallAudioService extends Service
             try
             {
                 // the notification stop button ends ALL running calls
-                for (int call_slot = 0; call_slot < Callstate.SLOT.length; call_slot++)
+                for (final Callstate call : Callstate.SLOT)
                 {
-                    final Callstate call = Callstate.SLOT[call_slot];
-
                     if ((call.state == 0) || (call.friend_number < 0))
                     {
                         continue;

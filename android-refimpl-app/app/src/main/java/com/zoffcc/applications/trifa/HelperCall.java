@@ -147,10 +147,8 @@ public class HelperCall
     {
         try
         {
-            for (int i = 0; i < Callstate.SLOT.length; i++)
+            for (final Callstate call : Callstate.SLOT)
             {
-                final Callstate call = Callstate.SLOT[i];
-
                 if ((call.state != 0) && (call.friend_number >= 0) && (call.accepted_call == 1) &&
                     (call.my_video_enabled == 1))
                 {
@@ -171,10 +169,8 @@ public class HelperCall
     {
         try
         {
-            for (int i = 0; i < Callstate.SLOT.length; i++)
+            for (final Callstate call : Callstate.SLOT)
             {
-                final Callstate call = Callstate.SLOT[i];
-
                 if ((call.state == 0) || (call.friend_number < 0) || (call.accepted_call != 1) ||
                     (call.my_video_enabled != 1))
                 {
@@ -215,10 +211,8 @@ public class HelperCall
     {
         try
         {
-            for (int i = 0; i < Callstate.SLOT.length; i++)
+            for (final Callstate call : Callstate.SLOT)
             {
-                final Callstate call = Callstate.SLOT[i];
-
                 if ((call.state != 0) && (call.video_out_codec == TRIFAGlobals.VIDEO_CODEC_H264))
                 {
                     return true;
@@ -243,10 +237,8 @@ public class HelperCall
 
         try
         {
-            for (int i = 0; i < Callstate.SLOT.length; i++)
+            for (final Callstate call : Callstate.SLOT)
             {
-                final Callstate call = Callstate.SLOT[i];
-
                 if (call.state == 0)
                 {
                     continue;
