@@ -496,7 +496,7 @@ public class GroupGroupAudioService extends Service
             if (reset_call_values)
             {
                 Log.i(TAG, "reset_values:004");
-                Callstate.get().reset_values();
+                HelperCall.reset_call_slot_after_group_audio();
             }
         }
         GroupGroupAudioService.group_id = "-1";

@@ -464,6 +464,26 @@ public class HelperCall
         }
     }
 
+    /**
+     * Group audio keeps some of its flags in the first call slot. When it
+     * stops it may clear that slot, but never while a one on one call is in
+     * it: that call would vanish here and keep running at the friend.
+     */
+    static void reset_call_slot_after_group_audio()
+    {
+        try
+        {
+            if (Callstate.get().state == 0)
+            {
+                Callstate.get().reset_values();
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** How often send_call_cancel() asks toxav before it gives up. */
     private static final int CANCEL_MAX_TRIES = 3;
 

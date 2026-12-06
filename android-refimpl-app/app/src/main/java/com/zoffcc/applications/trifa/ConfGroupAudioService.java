@@ -539,7 +539,7 @@ public class ConfGroupAudioService extends Service
         if (stop_full)
         {
             Log.i(TAG, "reset_values:003");
-            Callstate.get().reset_values();
+            HelperCall.reset_call_slot_after_group_audio();
         }
         ConferenceAudioActivity.conf_id = "-1";
         ConfGroupAudioService.conf_id = "-1";

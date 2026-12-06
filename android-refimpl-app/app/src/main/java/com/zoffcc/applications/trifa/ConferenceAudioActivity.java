@@ -1444,7 +1444,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
     public static void close_conference_audio_activity()
     {
         Log.i(TAG, "reset_values:002");
-        Callstate.get().reset_values();
+        HelperCall.reset_call_slot_after_group_audio();
         conf_id = "-1";
         conf_id_prev = "-1";
 
