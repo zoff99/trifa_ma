@@ -100,6 +100,47 @@ class CallEvents
         });
     }
 
+    /**
+     * We lost our own connection. Calls with friends who are not connected
+     * anymore are over. A call with a friend who is still connected (for
+     * example in the same network) keeps running.
+     */
+    static void self_went_offline()
+    {
+        final long number = next_number();
+
+        run_on_main_thread(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                try
+                {
+                    // go backwards: ending slot 0 moves slot 1 into slot 0
+                    for (int slot = Callstate.SLOT.length - 1; slot >= 0; slot--)
+                    {
+                        final Callstate call = Callstate.get_slot(slot);
+
+                        if ((call.state == 0) || (number <= call.first_event_number))
+                        {
+                            continue;
+                        }
+
+                        if (!HelperCall.is_friend_connected(call.friend_number))
+                        {
+                            Log.i(TAG, "self_went_offline:ending call with friend " + call.friend_number);
+                            HelperCall.end_call_slot(slot, true);
+                        }
+                    }
+                }
+                catch (Throwable e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
     private static void run_on_main_thread(final Runnable runnable)
     {
         try

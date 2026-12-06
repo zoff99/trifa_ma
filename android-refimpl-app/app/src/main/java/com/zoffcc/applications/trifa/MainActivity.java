@@ -6725,6 +6725,11 @@ public class MainActivity extends AppCompatActivity
             append_logger_msg(TAG + "::" + "went OFFLINE:self connection status=" + a_TOX_CONNECTION);
         }
 
+        if (a_TOX_CONNECTION == TOX_CONNECTION_NONE.value)
+        {
+            CallEvents.self_went_offline();
+        }
+
         if (went_offline_edge)
         {
             // outage started: remember WHEN, but do NOT touch the online timestamp here
@@ -6835,6 +6840,24 @@ public class MainActivity extends AppCompatActivity
 
     static void android_tox_callback_friend_connection_status_cb_method(long friend_number, int a_TOX_CONNECTION)
     {
+        // Calls come first, and they do not depend on the friend database:
+        // an old "offline" entry there must not hide this news.
+        if (a_TOX_CONNECTION == TOX_CONNECTION_NONE.value)
+        {
+            try
+            {
+                // remove the call in toxav right away, while we are still on
+                // the tox thread and before any newer invite can arrive
+                toxav_call_control(friend_number, ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            CallEvents.friend_went_offline(friend_number);
+        }
+
         FriendList f = main_get_friend(friend_number);
         // Log.i(TAG, "friend_connection_status:pubkey=" + f.tox_public_key_string + " friend:" +
         //           get_friend_name_from_pubkey(f.tox_public_key_string) + " connection status:" + a_TOX_CONNECTION);
@@ -6983,25 +7006,6 @@ public class MainActivity extends AppCompatActivity
 
             if (f.TOX_CONNECTION_real != a_TOX_CONNECTION)
             {
-                if (a_TOX_CONNECTION == 0)
-                {
-                    // Log.i(TAG, "friend_connection_status:friend:" + friend_number + ":went offline");
-                    // TODO: stop any active calls to/from this friend
-                    try
-                    {
-                        // Log.i(TAG, "friend_connection_status:friend:" + friend_number + ":stop any calls");
-                        toxav_call_control(friend_number, ToxVars.TOXAV_CALL_CONTROL.TOXAV_CALL_CONTROL_CANCEL.value);
-
-                        // Only end the call of the friend who went offline.
-                        // A second call with somebody else keeps running.
-                        CallEvents.friend_went_offline(friend_number);
-                    }
-                    catch (Exception e2)
-                    {
-                        e2.printStackTrace();
-                    }
-                }
-
                 f.TOX_CONNECTION_real = a_TOX_CONNECTION;
                 f.TOX_CONNECTION_on_off_real = HelperGeneric.get_toxconnection_wrapper(f.TOX_CONNECTION);
                 HelperFriend.update_friend_in_db_connection_status_real(f);
