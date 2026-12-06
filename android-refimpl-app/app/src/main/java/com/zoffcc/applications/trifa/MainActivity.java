@@ -6350,14 +6350,14 @@ public class MainActivity extends AppCompatActivity
         //      " " + channels + " " + sampling_rate);
 
         // Native code mixes both calls into the single playback buffer and
-        // reports the friend of the first active call, so accept any call.
-        if (Callstate.get_by_friend_number(friend_number) == null)
+        // reports the friend of the first active call. The stream is the
+        // mix of all calls, so it is played as long as any call sends audio.
+        if (Callstate.count_active() == 0)
         {
-            // not a friend we are in a call with
             return;
         }
 
-        if (Callstate.get().other_audio_enabled == 0)
+        if (!HelperCall.any_call_sends_audio())
         {
             if (Callstate.get().call_first_audio_frame_received == -1)
             {

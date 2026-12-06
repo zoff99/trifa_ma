@@ -281,6 +281,24 @@ public class HelperCall
     }
 
     /**
+     * Does ANY running call send us audio? The native code mixes the audio
+     * of both calls into one playback stream, so the playback must not
+     * depend on the call in slot 0 alone.
+     */
+    static boolean any_call_sends_audio()
+    {
+        for (final Callstate call : Callstate.SLOT)
+        {
+            if ((call.state != 0) && (call.other_audio_enabled != 0))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Both sides are talking now. The call duration counts from the first
      * time this happens, later camera on/off news must not restart it.
      */
