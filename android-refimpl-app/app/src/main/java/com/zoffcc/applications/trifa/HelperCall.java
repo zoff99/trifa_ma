@@ -400,6 +400,70 @@ public class HelperCall
         return res == 1;
     }
 
+    /** Accept a call and let the screen show that it is running. */
+    static boolean accept_call_and_update_screen(final Callstate call)
+    {
+        if (!accept_call(call))
+        {
+            return false;
+        }
+
+        try
+        {
+            if (call.slot_index == 0)
+            {
+                CallingActivity.on_call_started_actions();
+            }
+        }
+        catch (Throwable e)
+        {
+            // the call screen may still be opening, it reads the state itself
+            e.printStackTrace();
+        }
+
+        CallingActivity.update_second_call_tile();
+        return true;
+    }
+
+    /**
+     * A friend calls us although we already have a call with him in one of
+     * our slots. toxav only reports an incoming call when it has no call
+     * with that friend. So our slot is out of date: for example we called
+     * him while he was not really reachable, and now he calls us.
+     */
+    private static void on_invite_from_friend_in_call(final Callstate call, final int audio_enabled,
+                                                      final int video_enabled, final long event_number)
+    {
+        if (event_number <= call.first_event_number)
+        {
+            // an old invite, our call to him is newer
+            return;
+        }
+
+        Log.i(TAG, "on_invite_from_friend_in_call:friend=" + call.friend_number +
+                   " accepted=" + call.accepted_call);
+
+        call.first_event_number = event_number;
+        call.tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE.value;
+        call.other_audio_enabled = audio_enabled;
+        call.other_video_enabled = video_enabled;
+
+        if (call.accepted_call != 1)
+        {
+            // it was ringing already, he just calls again: keep ringing
+            call.audio_call = (video_enabled == 0);
+            call.call_init_timestamp = System.currentTimeMillis();
+            CallingActivity.update_second_call_tile();
+            return;
+        }
+
+        // We called him, or we were talking with him: we want this call.
+        if (!accept_call_and_update_screen(call))
+        {
+            end_call_slot(call.slot_index, true);
+        }
+    }
+
     /** How often send_call_cancel() asks toxav before it gives up. */
     private static final int CANCEL_MAX_TRIES = 3;
 
@@ -617,6 +681,15 @@ public class HelperCall
 
         try
         {
+            final Callstate existing = Callstate.get_by_friend_number(friend_number);
+
+            if (existing != null)
+            {
+                // one friend must never use both call slots
+                on_invite_from_friend_in_call(existing, audio_enabled, video_enabled, event_number);
+                return;
+            }
+
             final int slot = Callstate.first_free_slot();
 
             if (slot < 0)
@@ -825,33 +898,7 @@ public class HelperCall
                 return;
             }
 
-            int res;
-
-            if (call.audio_call)
-            {
-                res = MainActivity.toxav_answer(call.friend_number, TRIFAGlobals.GLOBAL_AUDIO_BITRATE, 0);
-            }
-            else
-            {
-                res = MainActivity.toxav_answer(call.friend_number, TRIFAGlobals.GLOBAL_AUDIO_BITRATE,
-                                                TRIFAGlobals.GLOBAL_VIDEO_BITRATE);
-            }
-
-            Log.i(TAG, "answer_second_call:slot=" + slot + " res=" + res);
-
-            if (res != 1)
-            {
-                return;
-            }
-
-            // The primary-call answer path marks the call active right
-            // away, before the toxcore state callback arrives. The second
-            // call needs the same provisional state, otherwise the shared
-            // camera gate can still see NONE and skip outgoing video.
-            call.tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_SENDING_V.value;
-            call.accepted_call = 1;
-            call.call_start_timestamp = System.currentTimeMillis();
-            CallingActivity.update_second_call_tile();
+            accept_call_and_update_screen(call);
         }
         catch (Throwable e)
         {

@@ -119,7 +119,6 @@ import static com.zoffcc.applications.trifa.MainActivity.context_s;
 import static com.zoffcc.applications.trifa.MainActivity.set_audio_play_volume_percent;
 import static com.zoffcc.applications.trifa.MainActivity.tox_friend_get_connection_status;
 import static com.zoffcc.applications.trifa.MainActivity.tox_set_onion_active;
-import static com.zoffcc.applications.trifa.MainActivity.toxav_answer;
 import static com.zoffcc.applications.trifa.MainActivity.toxav_option_set;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.DEBUG_VIDEO_CAPTURE_TAG;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.GLOBAL_AUDIO_BITRATE;
@@ -1042,42 +1041,19 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     {
                         Log.i(TAG,
                               "accept_button:onTouch:003 " + Callstate.get().accepted_call + " " + Callstate.get().friend_pubkey);
-                        if (Callstate.get().accepted_call != 1)
+                        if ((Callstate.get().state != 0) && (Callstate.get().accepted_call != 1))
                         {
                             Log.i(TAG, "answer button pressed");
                             Log.i(TAG, "accept_button:onTouch:004 " + Callstate.get().audio_call);
 
-                            if (Callstate.get().audio_call)
+                            if (!HelperCall.accept_call(Callstate.get()))
                             {
-                                int res1 = toxav_answer(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
-                                                        GLOBAL_AUDIO_BITRATE, 0);
-
-                                Log.i(TAG, "accept_button:onTouch:004:001" + res1);
-                                if (res1 != 1)
-                                {
-                                    Log.i(TAG, "accept_button:onTouch:004:002");
-                                    return true;
-                                }
-                                Callstate.get().tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_SENDING_V.value;
-                                Log.i(TAG, "accept_button:onTouch:004:003");
-                            }
-                            else
-                            {
-                                int res2 = toxav_answer(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
-                                                        GLOBAL_AUDIO_BITRATE, GLOBAL_VIDEO_BITRATE);
-                                Log.i(TAG, "accept_button:onTouch:004:011: " + res2);
-
-                                if (res2 != 1)
-                                {
-                                    Log.i(TAG, "accept_button:onTouch:004:012");
-                                    return true;
-                                }
-
-                                Callstate.get().tox_call_state = ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_SENDING_V.value;
-                                Log.i(TAG, "accept_button:onTouch:004:014");
+                                Log.i(TAG, "accept_button:onTouch:004:002");
+                                Toast.makeText(context_s, "Could not answer, please try again",
+                                               Toast.LENGTH_SHORT).show();
+                                return true;
                             }
 
-                            Callstate.get().accepted_call = 1;
                             Log.i(TAG, "accept_button:onTouch:005");
 
                             caller_avatar_view.setVisibility(Callstate.get().audio_call ? View.VISIBLE : View.GONE);
@@ -1089,7 +1065,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                             update_mute_button();
                             update_camera_button();
 
-                            Callstate.get().call_start_timestamp = System.currentTimeMillis();
                             String a = "" +
                                        (int) ((Callstate.get().call_start_timestamp - Callstate.get().call_init_timestamp) / 1000) +
                                        "s";
