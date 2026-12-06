@@ -491,6 +491,10 @@ public class MainActivity extends AppCompatActivity
     static int video_snap_vs = 0;
     static int video_snap_len = 0;
     static long video_snap_ts = 0;
+    // Counts up whenever the main video belongs to another call (or to none).
+    // Work that was queued for an older number must not be shown.
+    static volatile int video_in_generation = 0;
+    static int video_snap_generation = 0;
     static Runnable video_worker_runnable = null;
     // (3) only render incoming video while the call screen is visible
     static volatile boolean video_render_visible = false;
@@ -4774,6 +4778,7 @@ public class MainActivity extends AppCompatActivity
                     int vs;
                     int len;
                     long ts;
+                    final int generation;
                     synchronized (video_snapshot_lock)
                     {
                         if (!video_latest_ready)
@@ -4787,6 +4792,7 @@ public class MainActivity extends AppCompatActivity
                         vs = video_snap_vs;
                         len = video_snap_len;
                         ts = video_snap_ts;
+                        generation = video_snap_generation;
                         if ((video_worker_buf == null) || (video_worker_buf.length < len))
                         {
                             video_worker_buf = new byte[len];
@@ -4864,7 +4870,6 @@ public class MainActivity extends AppCompatActivity
                     }
                     catch (InterruptedException e)
                     {
-                        semaphore_videoout_bitmap.release();
                         return;
                     }
 
@@ -4901,13 +4906,13 @@ public class MainActivity extends AppCompatActivity
                                 }
                                 catch (InterruptedException e)
                                 {
-                                    semaphore_videoout_bitmap.release();
                                     return;
                                 }
 
                                 try
                                 {
-                                    if ((video_frame_image_valid == true) && video_render_visible)
+                                    if ((video_frame_image_valid == true) && video_render_visible &&
+                                        (generation == video_in_generation))
                                     {
                                         CallingActivity.mContentView.setBitmap(video_frame_image);
                                         Callstate.get().java_video_play_delay = System.currentTimeMillis() - frame_ts;
@@ -4929,6 +4934,33 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    /**
+     * The main video now belongs to another call, or to no call anymore.
+     * Drop frames that are still on their way and remove the old picture.
+     * Called on the main thread, after the calls have changed.
+     */
+    static void forget_main_video_picture()
+    {
+        try
+        {
+            synchronized (video_snapshot_lock)
+            {
+                video_in_generation++;
+                video_latest_ready = false;
+            }
+
+            if (CallingActivity.mContentView != null)
+            {
+                // only drop the reference, the Bitmap is never recycled here
+                CallingActivity.mContentView.setImageDrawable(null);
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     static void allocate_video_buffer_1(int frame_width_px1, int frame_height_px1, long ystride, long ustride, long vstride)
     {
         try
@@ -4939,114 +4971,122 @@ public class MainActivity extends AppCompatActivity
         }
         catch (InterruptedException e)
         {
-            //Log.i("semaphore_01","release:01");
-            semaphore_videoout_bitmap.release();
-            //Log.i("semaphore_01","release:01:OK");
             return;
         }
 
-        if (video_buffer_1 != null)
+        try
         {
-            video_buffer_1 = null;
-        }
-
-        if (video_frame_image != null)
-        {
-            video_frame_image_valid = false;
-
-            if (!video_frame_image.isRecycled())
+            if (video_buffer_1 != null)
             {
-                if (!PREF__NO_RECYCLE_VIDEO_FRAME_BITMAP)
-                {
-                    Log.i(TAG, "video_frame_image.recycle:start");
-                    video_frame_image.recycle();
-                    Log.i(TAG, "video_frame_image.recycle:end");
-                }
+                video_buffer_1 = null;
             }
 
+            if (video_frame_image != null)
+            {
+                video_frame_image_valid = false;
+
+                if (!video_frame_image.isRecycled())
+                {
+                    if (!PREF__NO_RECYCLE_VIDEO_FRAME_BITMAP)
+                    {
+                        Log.i(TAG, "video_frame_image.recycle:start");
+                        video_frame_image.recycle();
+                        Log.i(TAG, "video_frame_image.recycle:end");
+                    }
+                }
+
+                video_frame_image = null;
+            }
+
+            /*
+             * YUV420 frame with width * height
+             */
+            int yStride = (int) Math.max(frame_width_px1, Math.abs(ystride));
+            int uStride = (int) Math.max((frame_width_px1 / 2), Math.abs(ustride));
+            int vStride = (int) Math.max((frame_width_px1 / 2), Math.abs(vstride));
+
+            // SAVE TO STATIC VARIABLES so Part 3 can access them
+            current_logical_width = frame_width_px1;
+            current_logical_height = frame_height_px1;
+            current_yStride = yStride;
+            current_uStride = uStride;
+            current_vStride = vStride;
+
+            int y_layer_size = yStride * frame_height_px1;
+            int u_layer_size = uStride * (frame_height_px1 / 2);
+            int v_layer_size = vStride * (frame_height_px1 / 2);
+
+            int frame_width_px = yStride;
+            int frame_height_px = frame_height_px1;
+
+            // Total size is identical whether it's Y-V-U or Y-U-V
+            buffer_size_in_bytes = y_layer_size + u_layer_size + v_layer_size;
+            Log.i(TAG, "YUV420 frame w1=" + frame_width_px1 + " h1=" + frame_height_px1 + " bytes=" + buffer_size_in_bytes);
+            Log.i(TAG, "YUV420 frame w=" + frame_width_px + " h=" + frame_height_px + " bytes=" + buffer_size_in_bytes);
+            Log.i(TAG, "YUV420 frame ystride=" + ystride + " ustride=" + ustride + " vstride=" + vstride);
+
+            video_buffer_1 = ByteBuffer.allocateDirect(buffer_size_in_bytes);
+            set_JNI_video_buffer_slot(video_buffer_1, frame_width_px, frame_height_px, 0);
+
+            // (2) reusable snapshot buffer for frame conflation
+            synchronized (video_snapshot_lock)
+            {
+                if ((video_snap_shared == null) || (video_snap_shared.length < buffer_size_in_bytes))
+                {
+                    video_snap_shared = new byte[buffer_size_in_bytes];
+                }
+                video_latest_ready = false;
+            }
+
+            // Pre-allocate the reusable RGB pixel array based on LOGICAL dimensions
+            int logicalPixelCount = frame_width_px1 * frame_height_px1;
+            if (rgbPixels == null || rgbPixels.length < logicalPixelCount) {
+                rgbPixels = new int[logicalPixelCount];
+            }
+
+            // (4) Create the Bitmap as RGB_565 (2 bytes/pixel) instead of ARGB_8888
+            // (4 bytes/pixel). Incoming video is opaque, so the alpha channel is not
+            // needed; this halves the Bitmap memory and the per-frame draw/composite
+            // bandwidth. setPixels converts the ARGB ints from the converter to 565.
+            video_frame_image = Bitmap.createBitmap(frame_width_px1, frame_height_px1, Bitmap.Config.RGB_565);
+
+            if (video_frame_image == null)
+            {
+                video_frame_image_valid = false;
+                video_buffer_1 = null;
+            }
+            else
+            {
+                video_frame_image_valid = true;
+            }
+
+            // The incoming picture size may have changed. Refresh the optional
+            // correct-aspect layout on the UI thread. In the default "current"
+            // mode this is a no-op and today's rendering path is untouched.
+            if (main_handler_s != null)
+            {
+                main_handler_s.post(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        CallingActivity.update_incoming_video_aspect_layout();
+                    }
+                });
+            }
+        }
+        catch (Throwable e)
+        {
+            // for example out of memory: no picture, but video keeps working
+            e.printStackTrace();
+            video_frame_image_valid = false;
             video_frame_image = null;
-        }
-
-        /*
-         * YUV420 frame with width * height
-         */
-        int yStride = (int) Math.max(frame_width_px1, Math.abs(ystride));
-        int uStride = (int) Math.max((frame_width_px1 / 2), Math.abs(ustride));
-        int vStride = (int) Math.max((frame_width_px1 / 2), Math.abs(vstride));
-
-        // SAVE TO STATIC VARIABLES so Part 3 can access them
-        current_logical_width = frame_width_px1;
-        current_logical_height = frame_height_px1;
-        current_yStride = yStride;
-        current_uStride = uStride;
-        current_vStride = vStride;
-
-        int y_layer_size = yStride * frame_height_px1;
-        int u_layer_size = uStride * (frame_height_px1 / 2);
-        int v_layer_size = vStride * (frame_height_px1 / 2);
-
-        int frame_width_px = yStride;
-        int frame_height_px = frame_height_px1;
-
-        // Total size is identical whether it's Y-V-U or Y-U-V
-        buffer_size_in_bytes = y_layer_size + u_layer_size + v_layer_size;
-        Log.i(TAG, "YUV420 frame w1=" + frame_width_px1 + " h1=" + frame_height_px1 + " bytes=" + buffer_size_in_bytes);
-        Log.i(TAG, "YUV420 frame w=" + frame_width_px + " h=" + frame_height_px + " bytes=" + buffer_size_in_bytes);
-        Log.i(TAG, "YUV420 frame ystride=" + ystride + " ustride=" + ustride + " vstride=" + vstride);
-
-        video_buffer_1 = ByteBuffer.allocateDirect(buffer_size_in_bytes);
-        set_JNI_video_buffer_slot(video_buffer_1, frame_width_px, frame_height_px, 0);
-
-        // (2) reusable snapshot buffer for frame conflation
-        synchronized (video_snapshot_lock)
-        {
-            if ((video_snap_shared == null) || (video_snap_shared.length < buffer_size_in_bytes))
-            {
-                video_snap_shared = new byte[buffer_size_in_bytes];
-            }
-            video_latest_ready = false;
-        }
-
-        // Pre-allocate the reusable RGB pixel array based on LOGICAL dimensions
-        int logicalPixelCount = frame_width_px1 * frame_height_px1;
-        if (rgbPixels == null || rgbPixels.length < logicalPixelCount) {
-            rgbPixels = new int[logicalPixelCount];
-        }
-
-        // (4) Create the Bitmap as RGB_565 (2 bytes/pixel) instead of ARGB_8888
-        // (4 bytes/pixel). Incoming video is opaque, so the alpha channel is not
-        // needed; this halves the Bitmap memory and the per-frame draw/composite
-        // bandwidth. setPixels converts the ARGB ints from the converter to 565.
-        video_frame_image = Bitmap.createBitmap(frame_width_px1, frame_height_px1, Bitmap.Config.RGB_565);
-
-        if (video_frame_image == null)
-        {
-            video_frame_image_valid = false;
             video_buffer_1 = null;
         }
-        else
+        finally
         {
-            video_frame_image_valid = true;
+            semaphore_videoout_bitmap.release();
         }
-
-        // The incoming picture size may have changed. Refresh the optional
-        // correct-aspect layout on the UI thread. In the default "current"
-        // mode this is a no-op and today's rendering path is untouched.
-        if (main_handler_s != null)
-        {
-            main_handler_s.post(new Runnable()
-            {
-                @Override
-                public void run()
-                {
-                    CallingActivity.update_incoming_video_aspect_layout();
-                }
-            });
-        }
-
-        //Log.i("semaphore_01","release:02");
-        semaphore_videoout_bitmap.release();
-        //Log.i("semaphore_01","relase:02:OK");
     }
     // -- this is for incoming video --
     // -- this is for incoming video --
@@ -5819,17 +5859,17 @@ public class MainActivity extends AppCompatActivity
             return;
         }
 
-        if (Callstate.get().other_video_enabled == 0)
+        if (frame_call.other_video_enabled == 0)
         {
             return;
         }
 
-        if (Callstate.get().audio_call)
+        if (frame_call.audio_call)
         {
             return;
         }
 
-        if (Callstate.get().friend_number != friend_number)
+        if (frame_call.friend_number != friend_number)
         {
             // not the friend we are in call with now
             return;
@@ -5842,26 +5882,30 @@ public class MainActivity extends AppCompatActivity
         //              "toxav_video_receive_frame:from=" + friend_number + " video width=" + frame_width_px + " video height=" +
         //              frame_height_px + " call_first_video_frame_received=" + Callstate.call_first_video_frame_received);
 
-        if ((Callstate.get().call_first_video_frame_received == -1) || (Callstate.get().frame_width_px != frame_width_px) ||
-            (Callstate.get().frame_height_px != frame_height_px) || (Callstate.get().ystride != ystride) ||
-            (Callstate.get().ustride != ustride) || (Callstate.get().vstride != vstride))
+        // The picture buffer is shared by all calls that were ever the main
+        // call, so it must be checked too, not only what this call remembers.
+        if ((video_buffer_1 == null) || (current_logical_width != frame_width_px) ||
+            (current_logical_height != frame_height_px) ||
+            (frame_call.call_first_video_frame_received == -1) || (frame_call.frame_width_px != frame_width_px) ||
+            (frame_call.frame_height_px != frame_height_px) || (frame_call.ystride != ystride) ||
+            (frame_call.ustride != ustride) || (frame_call.vstride != vstride))
         {
             //            Log.i(TAG, "toxav_video_receive_frame:from=" + friend_number + " video width=" + frame_width_px +
             //                       " video height=" + frame_height_px);
-            Callstate.get().call_first_video_frame_received = System.currentTimeMillis();
+            frame_call.call_first_video_frame_received = System.currentTimeMillis();
             last_video_frame_received = System.currentTimeMillis();
             count_video_frame_received++;
             // allocate new video buffer on 1 frame
             allocate_video_buffer_1((int) frame_width_px, (int) frame_height_px, ystride, ustride, vstride);
             temp_string_a =
-                    "" + (int) ((Callstate.get().call_first_video_frame_received - Callstate.get().call_start_timestamp) / 1000) +
+                    "" + (int) ((frame_call.call_first_video_frame_received - frame_call.call_start_timestamp) / 1000) +
                     "s";
             CallingActivity.update_top_text_line(temp_string_a, 3);
-            Callstate.get().frame_width_px = frame_width_px;
-            Callstate.get().frame_height_px = frame_height_px;
-            Callstate.get().ystride = ystride;
-            Callstate.get().ustride = ustride;
-            Callstate.get().vstride = vstride;
+            frame_call.frame_width_px = frame_width_px;
+            frame_call.frame_height_px = frame_height_px;
+            frame_call.ystride = ystride;
+            frame_call.ustride = ustride;
+            frame_call.vstride = vstride;
 
             // The incoming resolution changed (or this is the first frame).
             // Refresh the call-stats popup so it shows the new size right
@@ -5909,6 +5953,12 @@ public class MainActivity extends AppCompatActivity
 
         synchronized (video_snapshot_lock)
         {
+            // the calls may have changed while we were busy with this frame
+            if ((frame_call.state == 0) || (frame_call.slot_index != 0))
+            {
+                return;
+            }
+
             if ((video_snap_shared == null) || (video_snap_shared.length < snap_len))
             {
                 return;
@@ -5929,6 +5979,7 @@ public class MainActivity extends AppCompatActivity
             video_snap_vs = snap_vs;
             video_snap_len = snap_len;
             video_snap_ts = incoming_video_frame_ts;
+            video_snap_generation = video_in_generation;
             video_latest_ready = true;
         }
 

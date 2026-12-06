@@ -4441,7 +4441,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         long pts;
     }
 
-    public static void feed_h264_encoder(final byte[] buf, int frame_width_px, int frame_height_px, long pts)
+    public static synchronized void feed_h264_encoder(final byte[] buf, int frame_width_px, int frame_height_px, long pts)
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "feed_h264_encoder:buf.length=" + (buf != null ? buf.length : 0) + " frame_width_px=" + frame_width_px + " frame_height_px=" + frame_height_px + " pts=" + pts); }
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP)
@@ -4499,7 +4499,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    public static h264_encoder_output_data fetch_from_h264_encoder()
+    public static synchronized h264_encoder_output_data fetch_from_h264_encoder()
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:start mEncoder=" + (mEncoder != null)); }
         h264_encoder_output_data ret = new h264_encoder_output_data();
@@ -4687,7 +4687,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     /**
      * Configures the H264 encoder
      */
-    static void prepareEncoder()
+    static synchronized void prepareEncoder()
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "prepareEncoder:video_encoder_width=" + video_encoder_width + " video_encoder_height=" + video_encoder_height + " v_bitrate_bits_per_second=" + v_bitrate_bits_per_second); }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2)
@@ -4952,7 +4952,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     /**
      * Releases encoder resources.  May be called after partial / failed initialization.
      */
-    private static void releaseEncoder()
+    private static synchronized void releaseEncoder()
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "releaseEncoder:start mEncoder=" + (mEncoder != null)); }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2)

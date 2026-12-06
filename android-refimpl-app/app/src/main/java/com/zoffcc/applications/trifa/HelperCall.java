@@ -558,6 +558,11 @@ public class HelperCall
             call.reset_values();
             update_av_active_flag();
 
+            if (slot == 0)
+            {
+                MainActivity.forget_main_video_picture();
+            }
+
             // The notification must not keep showing the ended call.
             CallAudioService.update_call_names();
 
@@ -586,6 +591,7 @@ public class HelperCall
                     SecondCallVideo.release();
                     Callstate.promote_to_primary(1);
                     native_set_call_slot(remaining_friend, 0);
+                    MainActivity.forget_main_video_picture();
 
                     // The main video pipeline still holds the buffer and
                     // the resolution of the call that just ended. Forget
@@ -977,6 +983,7 @@ public class HelperCall
             Callstate.promote_to_primary(1);
             native_set_call_slot(bottom_friend, 0);
             native_set_call_slot(top_friend, 1);
+            MainActivity.forget_main_video_picture();
 
             // Playback gain is per native slot, so re-apply it after the
             // swap or the two calls would inherit each other's volume.
