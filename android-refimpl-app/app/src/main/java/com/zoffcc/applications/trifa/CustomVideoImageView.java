@@ -5,6 +5,8 @@ import android.graphics.Bitmap;
 import android.graphics.Matrix;
 import android.graphics.Point;
 import android.graphics.PointF;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.MotionEvent;
@@ -269,7 +271,23 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
 
                     if (!bitmap.isRecycled())
                     {
-                        setImageBitmap(bitmap);
+                        // The worker mutates this SAME reusable bitmap in
+                        // place every frame. setImageBitmap() would allocate
+                        // a new BitmapDrawable and requestLayout(), forcing a
+                        // full traversal at camera fps (the main-thread hog).
+                        // Same bitmap already shown -> just invalidate();
+                        // setPixels() bumped the generation id so HWUI
+                        // re-uploads the texture on the render thread.
+                        final Drawable current = getDrawable();
+                        if ((current instanceof BitmapDrawable) &&
+                            (((BitmapDrawable) current).getBitmap() == bitmap))
+                        {
+                            invalidate();
+                        }
+                        else
+                        {
+                            setImageBitmap(bitmap);
+                        }
                     }
                 }
             }
