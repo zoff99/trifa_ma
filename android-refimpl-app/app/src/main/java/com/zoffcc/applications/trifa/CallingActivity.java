@@ -1286,7 +1286,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     {
         try
         {
-            answer_drag_distance_px = dp(150);
+            // A bit larger than the original 150dp so the bigger accept
+            // button and target ring have a comfortable drag travel.
+            answer_drag_distance_px = dp(165);
             answer_drag_threshold_px = answer_drag_distance_px * 3 / 4;
 
             if (answer_target != null)

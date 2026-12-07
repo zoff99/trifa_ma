@@ -1166,12 +1166,12 @@
 
             <ImageButton
                 android:id="@+id/accept_button"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
                 android:layout_gravity="center"
                 android:background="@drawable/call_btn_accept"
                 android:contentDescription="@string/call_drag_to_answer"
-                android:padding="16dp"
+                android:padding="18dp"
                 android:keepScreenOn="true"
                 android:scaleType="fitCenter"
                 android:src="@drawable/call_ic_accept" />
