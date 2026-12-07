@@ -2592,10 +2592,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
             else
             {
+                // Single call: bottom-right corner, close to the screen edge
+                // and just above the bottom action buttons. Keep in sync with
+                // activity_calling.xml (video_box_self_preview_01).
                 lp = new FrameLayout.LayoutParams(dp(168), dp(224), Gravity.BOTTOM | Gravity.END);
                 lp.topMargin = 0;
-                lp.rightMargin = dp(16);
-                lp.bottomMargin = dp(150);
+                lp.rightMargin = dp(8);
+                lp.bottomMargin = dp(96);
             }
 
             video_box_self_preview_01.setLayoutParams(lp);

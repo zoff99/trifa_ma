@@ -513,13 +513,16 @@
         android:elevation="6dp"
         android:src="@null" />
 
+    <!-- Single-call self preview: tucked into the bottom-right corner, just
+         above the action buttons (small right gap, small gap above the bar).
+         Java keeps these same margins in set_self_preview_split(false). -->
     <FrameLayout
         android:id="@+id/video_box_self_preview_01"
         android:layout_width="168dp"
         android:layout_height="224dp"
         android:layout_gravity="bottom|end"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="150dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="96dp"
         android:background="@null"
         android:clickable="true"
         android:contentDescription="@string/call_toggle_self_preview"
