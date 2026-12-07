@@ -949,6 +949,8 @@
         android:layout_gravity="bottom"
         android:background="@drawable/call_bottom_scrim" />
 
+    <!-- Icons-only bottom bar: no text labels under the buttons. Each action
+         is a fixed-height box with the round icon button centered in it. -->
     <LinearLayout
         android:id="@+id/bottom"
         android:layout_width="match_parent"
@@ -964,35 +966,25 @@
         <FrameLayout
             android:id="@+id/call_action_camera"
             android:layout_width="0dp"
-            android:layout_height="84dp"
+            android:layout_height="56dp"
             android:layout_weight="1">
 
             <ImageButton
                 android:id="@+id/camera_toggle_button"
                 android:layout_width="52dp"
                 android:layout_height="52dp"
-                android:layout_gravity="top|center_horizontal"
+                android:layout_gravity="center"
                 android:background="@drawable/call_btn_neutral"
                 android:contentDescription="@string/call_switch_camera"
                 android:padding="13dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/call_ic_camera_front" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|center_horizontal"
-                android:fontFamily="sans-serif-medium"
-                android:text="@string/call_label_camera"
-                android:textColor="@color/call_label"
-                android:textSize="11sp"
-                android:textStyle="bold" />
         </FrameLayout>
 
         <FrameLayout
             android:id="@+id/call_action_quality"
             android:layout_width="0dp"
-            android:layout_height="84dp"
+            android:layout_height="56dp"
             android:layout_weight="1"
             android:visibility="gone">
 
@@ -1000,57 +992,36 @@
                 android:id="@+id/quality_toggle_button"
                 android:layout_width="52dp"
                 android:layout_height="52dp"
-                android:layout_gravity="top|center_horizontal"
+                android:layout_gravity="center"
                 android:background="@drawable/call_btn_neutral"
                 android:contentDescription="@string/call_quality_low"
                 android:padding="13dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/call_ic_quality_low" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|center_horizontal"
-                android:fontFamily="sans-serif-medium"
-                android:text="@string/call_label_quality"
-                android:textColor="@color/call_label"
-                android:textSize="11sp"
-                android:textStyle="bold" />
         </FrameLayout>
 
         <FrameLayout
             android:id="@+id/call_action_mute"
             android:layout_width="0dp"
-            android:layout_height="84dp"
+            android:layout_height="56dp"
             android:layout_weight="1">
 
             <ImageButton
                 android:id="@+id/mute_button"
                 android:layout_width="52dp"
                 android:layout_height="52dp"
-                android:layout_gravity="top|center_horizontal"
+                android:layout_gravity="center"
                 android:background="@drawable/call_btn_neutral"
                 android:contentDescription="@string/call_mute"
                 android:padding="13dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/call_ic_mic" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|center_horizontal"
-                android:fontFamily="sans-serif-medium"
-                android:id="@+id/mute_button_label"
-                android:text="@string/call_label_mute"
-                android:textColor="@color/call_label"
-                android:textSize="11sp"
-                android:textStyle="bold" />
         </FrameLayout>
 
         <FrameLayout
             android:id="@+id/call_action_misc"
             android:layout_width="0dp"
-            android:layout_height="84dp"
+            android:layout_height="56dp"
             android:layout_weight="1"
             android:visibility="gone">
 
@@ -1058,7 +1029,7 @@
                 android:id="@+id/misc_button"
                 android:layout_width="44dp"
                 android:layout_height="44dp"
-                android:layout_gravity="top|center_horizontal"
+                android:layout_gravity="center"
                 android:background="@drawable/call_btn_neutral"
                 android:contentDescription="@null"
                 android:padding="11dp"
@@ -1075,59 +1046,39 @@
         <FrameLayout
             android:id="@+id/call_action_end"
             android:layout_width="0dp"
-            android:layout_height="84dp"
+            android:layout_height="56dp"
             android:layout_weight="1">
 
             <ImageButton
                 android:id="@+id/decline_button"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
-                android:layout_gravity="top|center_horizontal"
+                android:layout_gravity="center"
                 android:background="@drawable/call_btn_end"
                 android:contentDescription="@string/call_end"
                 android:padding="16dp"
                 android:keepScreenOn="true"
                 android:scaleType="fitCenter"
                 android:src="@drawable/call_ic_end" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|center_horizontal"
-                android:fontFamily="sans-serif-medium"
-                android:text="@string/call_label_end"
-                android:textColor="@color/call_label_end"
-                android:textSize="11sp"
-                android:textStyle="bold" />
         </FrameLayout>
 
         <FrameLayout
             android:id="@+id/call_action_accept"
             android:layout_width="0dp"
-            android:layout_height="84dp"
+            android:layout_height="56dp"
             android:layout_weight="1">
 
             <ImageButton
                 android:id="@+id/accept_button"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
-                android:layout_gravity="top|center_horizontal"
+                android:layout_gravity="center"
                 android:background="@drawable/call_btn_accept"
                 android:contentDescription="@string/call_accept"
                 android:padding="16dp"
                 android:keepScreenOn="true"
                 android:scaleType="fitCenter"
                 android:src="@drawable/call_ic_accept" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|center_horizontal"
-                android:fontFamily="sans-serif-medium"
-                android:text="@string/call_label_accept"
-                android:textColor="@color/call_label_accept"
-                android:textSize="11sp"
-                android:textStyle="bold" />
         </FrameLayout>
     </LinearLayout>
 </FrameLayout>

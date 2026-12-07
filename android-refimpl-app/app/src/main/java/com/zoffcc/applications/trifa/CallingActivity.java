@@ -185,7 +185,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     ImageButton decline_button = null;
     static ImageButton camera_toggle_button = null;
     static ImageButton mute_button = null;
-    static TextView mute_button_label = null;
     static ImageButton quality_toggle_button = null;
     static Button video_box_aec_button = null;
     static View video_box_aec = null;
@@ -353,7 +352,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         decline_button = (ImageButton) findViewById(R.id.decline_button);
         camera_toggle_button = (ImageButton) findViewById(R.id.camera_toggle_button);
         mute_button = (ImageButton) findViewById(R.id.mute_button);
-        mute_button_label = (TextView) findViewById(R.id.mute_button_label);
         video_box_aec_button = findViewById(R.id.video_box_aec_button);
         quality_toggle_button = findViewById(R.id.quality_toggle_button);
         video_box_aec = findViewById(R.id.video_box_aec);
@@ -1506,11 +1504,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         mute_button.setImageResource(muted ? R.drawable.call_ic_mic_off : R.drawable.call_ic_mic);
         mute_button.setBackgroundResource(muted ? R.drawable.call_btn_active : R.drawable.call_btn_neutral);
         mute_button.setColorFilter(call_color(muted ? R.color.call_btn_active_icon : R.color.call_btn_neutral_icon));
-        if (mute_button_label != null)
-        {
-            mute_button_label.setText(muted ? R.string.call_label_muted : R.string.call_label_mute);
-            mute_button_label.setTextColor(call_color(muted ? R.color.call_label_active : R.color.call_label));
-        }
         if (ca != null)
         {
             mute_button.setContentDescription(ca.getString(muted ? R.string.call_unmute : R.string.call_mute));
