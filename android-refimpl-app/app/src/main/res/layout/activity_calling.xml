@@ -479,6 +479,29 @@
         android:src="@drawable/call_ic_info"
         android:tint="@color/call_debug_icon" />
 
+    <!-- Incoming video aspect ratio toggle. It sits directly below the
+         info/stats toggle because both change how the call is DISPLAYED,
+         not the call itself, and it keeps the busy bottom action bar
+         (with its drag-to-answer gesture) untouched. Java shows it only
+         for accepted video calls, see update_aspect_toggle_visibility()
+         in CallingActivity. The icon and tint always show the CURRENT
+         mode, like the mute button does. -->
+    <ImageButton
+        android:id="@+id/call_aspect_toggle"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="88dp"
+        android:layout_marginEnd="16dp"
+        android:alpha="0.72"
+        android:background="@drawable/call_debug_btn_bg"
+        android:contentDescription="@string/call_aspect_fill"
+        android:elevation="6dp"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/call_ic_aspect_fill"
+        android:visibility="gone" />
+
     <ImageView
         android:id="@+id/audio_device_icon"
         android:layout_width="20dp"
@@ -1000,6 +1023,33 @@
                 android:padding="13dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/call_ic_quality_low" />
+        </FrameLayout>
+
+        <!-- Incoming video aspect ratio toggle (chosen design: bottom
+             action bar, between quality and mute). Same 52dp round
+             action button as its neighbors, so it reads as a normal
+             call control. Java shows this slot only for accepted video
+             calls, see update_aspect_toggle_visibility() in
+             CallingActivity. The icon and tint always show the CURRENT
+             mode, like the mute button does: fullscreen arrows = fill,
+             blue fit-screen icon = whole picture fits with bars. -->
+        <FrameLayout
+            android:id="@+id/call_action_aspect"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:visibility="gone">
+
+            <ImageButton
+                android:id="@+id/aspect_toggle_button"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="center"
+                android:background="@drawable/call_btn_neutral"
+                android:contentDescription="@string/call_aspect_fill"
+                android:padding="13dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/call_ic_aspect_fill" />
         </FrameLayout>
 
         <FrameLayout
