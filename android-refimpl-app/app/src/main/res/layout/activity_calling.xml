@@ -304,12 +304,15 @@
 
     <!-- Accept-screen avatar: one large round image, no border ring and no
          padding. The placeholder drawable is already a filled circle; real
-         avatar photos are circle-cropped by Glide and fill the whole view. -->
+         avatar photos are circle-cropped by Glide and fill the whole view.
+         Anchored near the top (below the status/contact pill) so it stays
+         well clear of the drag-to-answer slider and hint at the bottom. -->
     <ImageView
         android:id="@+id/caller_avatar_view"
         android:layout_width="240dp"
         android:layout_height="240dp"
-        android:layout_gravity="center"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="96dp"
         android:background="@null"
         android:contentDescription="@null"
         android:elevation="2dp"
