@@ -17,6 +17,7 @@
         android:paddingEnd="24dp">
 
         <ImageView
+            android:id="@+id/call_waiting_avatar"
             android:layout_width="144dp"
             android:layout_height="144dp"
             android:background="@drawable/call_avatar_bg"

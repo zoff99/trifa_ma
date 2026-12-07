@@ -191,6 +191,58 @@ public class CallingWaitingActivity extends AppCompatActivity
         Log.i(TAG, "onCreate:99");
     }
 
+    /**
+     * Load the friend's avatar into the waiting screen. If the friend has no
+     * avatar, keep the layout placeholder. When a photo exists, circle-crop
+     * it and remove the placeholder ring/padding so it fills the view.
+     */
+    void load_waiting_avatar(String friend_pubkey)
+    {
+        try
+        {
+            final ImageView avatar = findViewById(R.id.call_waiting_avatar);
+            if ((avatar == null) || (friend_pubkey == null))
+            {
+                return;
+            }
+
+            final com.zoffcc.applications.sorm.FriendList fl = main_get_friend(friend_pubkey);
+            if ((fl == null) || (fl.avatar_pathname == null) || (fl.avatar_filename == null))
+            {
+                return;
+            }
+
+            final String fname = fl.avatar_pathname + "/" + fl.avatar_filename;
+            final Object source;
+            if (MainActivity.VFS_ENCRYPT)
+            {
+                source = new info.guardianproject.iocipher.File(fname);
+            }
+            else
+            {
+                source = new java.io.File(fname);
+            }
+
+            avatar.setPadding(0, 0, 0, 0);
+            avatar.setBackground(null);
+            avatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
+
+            GlideApp.with(this)
+                    .load(source)
+                    .placeholder(avatar.getDrawable())
+                    .apply(new com.bumptech.glide.request.RequestOptions().circleCrop())
+                    .diskCacheStrategy(com.bumptech.glide.load.engine.DiskCacheStrategy.RESOURCE)
+                    .signature(new com.bumptech.glide.signature.StringSignatureZ(
+                        "_waiting_avatar_" + friend_pubkey + "_" + fname + "_" + fl.avatar_update_timestamp))
+                    .skipMemoryCache(true)
+                    .into(avatar);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     @Override
     protected void onPause()
     {
