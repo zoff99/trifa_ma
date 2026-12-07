@@ -218,19 +218,14 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
                                 }
                                 else
                                 {
-                                    // "current" aspect mode: fill the video box with
-                                    // CENTER_CROP. The picture is scaled until BOTH of
-                                    // its sides are at least as big as the view, so
-                                    // there are no black bars and the overflow at the
-                                    // edges is cut off.
-                                    //
-                                    // The call activity gives this view the REAL screen
-                                    // box: full screen in portrait, and a landscape
-                                    // rectangle that this view rotates when the phone
-                                    // is held sideways. So no extra scale is needed
-                                    // here. (The old scale-up hack zoomed the already
-                                    // cropped picture by another screen-aspect factor,
-                                    // about 5x too much on tall phones.)
+                                    // "current" aspect mode: CENTER_CROP fills the video
+                                    // box. The call activity sizes that box for the real
+                                    // screen orientation AND stops it from growing once
+                                    // less than 50% of the incoming frame area would
+                                    // remain visible. So this view only does a plain
+                                    // CENTER_CROP; no extra rotation scale-up is needed.
+                                    // If the box is smaller than the screen, the black
+                                    // background shows as bars around it.
                                     this.setScaleType(ScaleType.CENTER_CROP);
                                     this.setScaleX(1.0f);
                                     this.setScaleY(1.0f);

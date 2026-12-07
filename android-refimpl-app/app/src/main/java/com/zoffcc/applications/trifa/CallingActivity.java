@@ -166,6 +166,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     // widest the friend name may get, without and with the "Add call" button
     private static final int CALL_NAME_MAX_WIDTH_DP = 180;
     private static final int CALL_NAME_MAX_WIDTH_WITH_ADD_DP = 120;
+    // "current" mode must keep at least this fraction of the incoming frame
+    // area visible. 0.5f = 50%. If filling the whole box would crop away more
+    // than that, the video box stops growing and the leftover space is bars.
+    private static final float CURRENT_MODE_MIN_VISIBLE_AREA = 0.5f;
     static View call_contact_pill = null;
     // True while the accepted second call makes the screen a 50/50 split.
     // Main-bottom variant: slot 0 (main) owns the BOTTOM half, slot 1 owns
@@ -3364,17 +3368,14 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
     // (6) Incoming video layout for both aspect modes.
     //
-    // "current" (fill): the picture covers the whole video box, the overflow
-    // is cropped and there are no black bars. In portrait the box is the full
-    // screen. When the phone is held sideways the box becomes a LANDSCAPE
-    // rectangle (box_h x screen_w) that the view rotates onto the screen, so
-    // CENTER_CROP fills the real screen with a single crop. (The old code
-    // cropped to the portrait box and then scaled the rotated view up again,
-    // which zoomed the picture by another screen-aspect factor.)
+    // "current" (adaptive fill): CENTER_CROP fills the video box, but the box
+    // is never allowed to crop away more than half of the incoming frame area
+    // (CURRENT_MODE_MIN_VISIBLE_AREA). If the screen is much taller/wider than
+    // the video, the box stops growing and black bars appear. The box is sized
+    // for the real screen orientation before CENTER_CROP runs, so there is no
+    // extra rotation scale-up.
     //
-    // "correct" (fit): the incoming view is sized to the video aspect ratio
-    // and centered, the black background shows as bars. For 90/270 degree
-    // rotation it fits into the swapped screen dimensions.
+    // "correct" (fit): the whole frame is visible, with black bars as needed.
     static void update_incoming_video_aspect_layout()
     {
         try
@@ -3402,6 +3403,17 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
             // In split mode the main video only owns the bottom half.
             final int box_h = two_call_split_active ? (screen_h / 2) : screen_h;
+            if (box_h <= 0)
+            {
+                return;
+            }
+
+            // Pinch-zoom draws with its own matrix. Give it the plain box.
+            if (MainActivity.PREF__X_zoom_incoming_video)
+            {
+                restore_incoming_video_fullscreen(screen_h);
+                return;
+            }
 
             int rot_needed = 0;
             if (device_orientation == 90)
@@ -3418,76 +3430,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
             final boolean rotated_90_or_270 = (rot_needed == 90) || (rot_needed == 270);
 
-            boolean correct = MainActivity.incoming_video_correct_aspect();
-            if (!correct)
-            {
-                // Leaving "correct" mode: give the normal background back.
-                if (incoming_video_original_background != null)
-                {
-                    calling_activity_top_viewgroup_vg.setBackground(incoming_video_original_background);
-                    incoming_video_original_background = null;
-                }
-
-                if (rotated_90_or_270 && !MainActivity.PREF__X_zoom_incoming_video)
-                {
-                    // Landscape fill box: long side = box_h, short side =
-                    // screen_w. The view rotates it, so after rotation it
-                    // covers exactly the box the main video owns.
-                    int fill_w = box_h;
-                    int fill_h = screen_w;
-                    // BOTTOM gravity measures the margin from the screen
-                    // bottom; half of the leftover space centers the view
-                    // inside its box (full screen, or bottom half in split).
-                    int fill_margin = (box_h - fill_h) / 2;
-
-                    FrameLayout.LayoutParams image_fill =
-                            new FrameLayout.LayoutParams(fill_w, fill_h, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-                    image_fill.bottomMargin = fill_margin;
-                    mContentView.setLayoutParams(image_fill);
-                    mContentView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                    mContentView.setScaleX(1.0f);
-                    mContentView.setScaleY(1.0f);
-                    mContentView.setRotation(rot_needed);
-
-                    if (incoming_video_surface_view != null)
-                    {
-                        FrameLayout.LayoutParams surface_fill =
-                                new FrameLayout.LayoutParams(fill_w, fill_h, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-                        surface_fill.bottomMargin = fill_margin;
-                        incoming_video_surface_view.setLayoutParams(surface_fill);
-                        incoming_video_surface_view.setRotation(rot_needed);
-                    }
-
-                    incoming_aspect_layout_applied = true;
-                    CustomVideoImageView.video_output_orentation_update();
-                }
-                else if (incoming_aspect_layout_applied)
-                {
-                    // Back to portrait (or zoom mode): restore the plain
-                    // full-screen box, or the bottom half in split mode.
-                    int restore_h = FrameLayout.LayoutParams.MATCH_PARENT;
-                    int restore_gravity = Gravity.CENTER;
-                    if (two_call_split_active)
-                    {
-                        restore_h = screen_h / 2;
-                        restore_gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-                    }
-                    FrameLayout.LayoutParams full =
-                            new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
-                                                         restore_h, restore_gravity);
-                    mContentView.setLayoutParams(full);
-                    if (incoming_video_surface_view != null)
-                    {
-                        incoming_video_surface_view.setLayoutParams(full);
-                    }
-                    incoming_aspect_layout_applied = false;
-                    CustomVideoImageView.video_output_orentation_update();
-                }
-                return;
-            }
-
-            final int box_gravity = two_call_split_active ? (Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL) : Gravity.CENTER;
-
             int video_w = MainActivity.current_logical_width;
             int video_h = MainActivity.current_logical_height;
             if ((video_w <= 0) || (video_h <= 0))
@@ -3496,29 +3438,43 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 return;
             }
 
-            float avail_w = rotated_90_or_270 ? box_h : screen_w;
-            float avail_h = rotated_90_or_270 ? screen_w : box_h;
-            float video_aspect = (float) video_w / (float) video_h;
+            // Available box in the video's own (unrotated) coordinates.
+            final int avail_w = rotated_90_or_270 ? box_h : screen_w;
+            final int avail_h = rotated_90_or_270 ? screen_w : box_h;
 
-            int fit_w;
-            int fit_h;
-            if ((avail_w / avail_h) > video_aspect)
+            // Scale that shows the whole frame inside the available box.
+            double fit_scale = Math.min((double) avail_w / (double) video_w,
+                                        (double) avail_h / (double) video_h);
+            int fit_w = Math.max(1, (int) Math.round(fit_scale * video_w));
+            int fit_h = Math.max(1, (int) Math.round(fit_scale * video_h));
+
+            int layout_w;
+            int layout_h;
+            int gravity;
+            int bottom_margin = 0;
+            ImageView.ScaleType scale_type;
+
+            if (MainActivity.incoming_video_correct_aspect())
             {
-                fit_h = Math.round(avail_h);
-                fit_w = Math.round(avail_h * video_aspect);
+                // Fit mode: show 100% of the frame.
+                layout_w = fit_w;
+                layout_h = fit_h;
+                gravity = two_call_split_active ? (Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL) : Gravity.CENTER;
+                scale_type = ImageView.ScaleType.FIT_CENTER;
             }
             else
             {
-                fit_w = Math.round(avail_w);
-                fit_h = Math.round(avail_w / video_aspect);
-            }
-            if (fit_w < 1)
-            {
-                fit_w = 1;
-            }
-            if (fit_h < 1)
-            {
-                fit_h = 1;
+                // Adaptive fill: a box twice as large as the fit box shows 50%
+                // of the frame area. Grow toward the screen box, but stop at
+                // that limit so the visible area never drops below the minimum.
+                int limit_w = (int) Math.floor(fit_scale * video_w / CURRENT_MODE_MIN_VISIBLE_AREA);
+                int limit_h = (int) Math.floor(fit_scale * video_h / CURRENT_MODE_MIN_VISIBLE_AREA);
+                layout_w = Math.min(avail_w, Math.max(1, limit_w));
+                layout_h = Math.min(avail_h, Math.max(1, limit_h));
+                gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+                // Center the (possibly rotated) view inside the box it owns.
+                bottom_margin = Math.max(0, (box_h - layout_h) / 2);
+                scale_type = ImageView.ScaleType.CENTER_CROP;
             }
 
             if (incoming_video_original_background == null)
@@ -3527,23 +3483,67 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 calling_activity_top_viewgroup_vg.setBackgroundColor(Color.BLACK);
             }
 
-            FrameLayout.LayoutParams image_fit =
-                    new FrameLayout.LayoutParams(fit_w, fit_h, box_gravity);
-            mContentView.setLayoutParams(image_fit);
-            mContentView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            FrameLayout.LayoutParams image_lp = new FrameLayout.LayoutParams(layout_w, layout_h, gravity);
+            image_lp.bottomMargin = bottom_margin;
+            mContentView.setLayoutParams(image_lp);
+            mContentView.setScaleType(scale_type);
             mContentView.setScaleX(1.0f);
             mContentView.setScaleY(1.0f);
             mContentView.setRotation(rot_needed);
 
             if (incoming_video_surface_view != null)
             {
-                FrameLayout.LayoutParams surface_fit =
-                        new FrameLayout.LayoutParams(fit_w, fit_h, box_gravity);
-                incoming_video_surface_view.setLayoutParams(surface_fit);
+                FrameLayout.LayoutParams surface_lp = new FrameLayout.LayoutParams(layout_w, layout_h, gravity);
+                surface_lp.bottomMargin = bottom_margin;
+                incoming_video_surface_view.setLayoutParams(surface_lp);
                 incoming_video_surface_view.setRotation(rot_needed);
             }
 
             incoming_aspect_layout_applied = true;
+            CustomVideoImageView.video_output_orentation_update();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // Put the video view back to the plain full-screen (or split half) box.
+    // Used by pinch-zoom, which handles scaling itself.
+    private static void restore_incoming_video_fullscreen(int screen_h)
+    {
+        try
+        {
+            int restore_h = FrameLayout.LayoutParams.MATCH_PARENT;
+            int restore_gravity = Gravity.CENTER;
+            if (two_call_split_active)
+            {
+                restore_h = screen_h / 2;
+                restore_gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+            }
+
+            FrameLayout.LayoutParams image_lp =
+                    new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, restore_h, restore_gravity);
+            mContentView.setLayoutParams(image_lp);
+            mContentView.setScaleX(1.0f);
+            mContentView.setScaleY(1.0f);
+            mContentView.setRotation(0.0f);
+
+            if (incoming_video_surface_view != null)
+            {
+                FrameLayout.LayoutParams surface_lp =
+                        new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, restore_h, restore_gravity);
+                incoming_video_surface_view.setLayoutParams(surface_lp);
+                incoming_video_surface_view.setRotation(0.0f);
+            }
+
+            if (incoming_video_original_background != null)
+            {
+                calling_activity_top_viewgroup_vg.setBackground(incoming_video_original_background);
+                incoming_video_original_background = null;
+            }
+            incoming_aspect_layout_applied = false;
+            CustomVideoImageView.video_output_orentation_update();
         }
         catch (Exception e)
         {
