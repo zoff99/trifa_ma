@@ -5076,6 +5076,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         {
             // e.printStackTrace();
         }
+        mMediaPlayer = null;
     }
 
     void start_ringtone()
@@ -5090,15 +5091,41 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 mMediaPlayer.setAudioStreamType(AudioManager.STREAM_RING);
                 mMediaPlayer.setLooping(true);
+
+                // prepareAsync() loads the ringtone on a background thread so
+                // the main (UI) thread is not blocked. When it is ready, the
+                // listener below starts playback.
+                final MediaPlayer player = mMediaPlayer;
+                player.setOnPreparedListener(new MediaPlayer.OnPreparedListener()
+                {
+                    @Override
+                    public void onPrepared(MediaPlayer mp)
+                    {
+                        try
+                        {
+                            // Only start if this is still the active ringtone
+                            // player. The call may have been answered or
+                            // declined while we were preparing.
+                            if (mMediaPlayer == mp)
+                            {
+                                mp.start();
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                });
+
                 try
                 {
-                    mMediaPlayer.prepare();
+                    player.prepareAsync();
                 }
                 catch (Exception e1)
                 {
                     e1.printStackTrace();
                 }
-                mMediaPlayer.start();
             }
         }
         catch (Exception e)
