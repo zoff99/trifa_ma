@@ -302,20 +302,20 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Accept-screen avatar: large centered circle so the caller is easy to
-         recognize before answering. Padding scales with the circle so the
-         person icon keeps a comfortable inset. -->
+    <!-- Accept-screen avatar: one large round image, no border ring and no
+         padding. The placeholder drawable is already a filled circle; real
+         avatar photos are circle-cropped by Glide and fill the whole view. -->
     <ImageView
         android:id="@+id/caller_avatar_view"
         android:layout_width="240dp"
         android:layout_height="240dp"
         android:layout_gravity="center"
-        android:background="@drawable/call_avatar_bg"
+        android:background="@null"
         android:contentDescription="@null"
         android:elevation="2dp"
-        android:padding="40dp"
+        android:padding="0dp"
         android:scaleType="centerInside"
-        android:src="@drawable/chat_ic_person" />
+        android:src="@drawable/call_avatar_placeholder" />
 
     <View
         android:layout_width="match_parent"

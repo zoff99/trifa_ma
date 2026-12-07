@@ -2747,7 +2747,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
             // Always start from the neutral placeholder. If the new call
             // has no avatar, an old Glide image must not remain visible.
-            target.setImageResource(R.drawable.chat_ic_person);
+            // The accept-screen avatar uses a round filled-circle placeholder
+            // (no ring, no padding); the small pills keep the plain icon.
+            final int placeholder_res = (target == caller_avatar_view)
+                                        ? R.drawable.call_avatar_placeholder
+                                        : R.drawable.chat_ic_person;
+            target.setImageResource(placeholder_res);
 
             if ((call == null) || (call.state == 0))
             {

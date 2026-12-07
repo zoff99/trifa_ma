@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round accept-screen avatar placeholder: a plain filled circle (no border
+     ring) with the person icon centered inside. Used when the caller has no
+     avatar photo. Real photos are circle-cropped by Glide and fill the view.
+     SPDX-License-Identifier: GPL-2.0-or-later -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/call_avatar_bg_solid" />
+        </shape>
+    </item>
+
+    <item>
+        <inset
+            android:drawable="@drawable/chat_ic_person"
+            android:insetLeft="52dp"
+            android:insetTop="52dp"
+            android:insetRight="52dp"
+            android:insetBottom="52dp" />
+    </item>
+
+</layer-list>
