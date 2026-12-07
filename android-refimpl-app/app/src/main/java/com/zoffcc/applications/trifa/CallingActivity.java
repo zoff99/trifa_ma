@@ -183,6 +183,14 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static ImageView call_contact_avatar;
     static ImageButton accept_button = null;
     ImageButton decline_button = null;
+    // Drag-to-answer (Design C): lift the green button up to the target ring.
+    ImageView answer_target = null;
+    View answer_rail = null;
+    TextView answer_hint = null;
+    int answer_drag_distance_px = 0;
+    int answer_drag_threshold_px = 0;
+    float answer_drag_start_raw_y = 0f;
+    boolean answer_dragging = false;
     static ImageButton camera_toggle_button = null;
     static ImageButton mute_button = null;
     static ImageButton quality_toggle_button = null;
@@ -350,6 +358,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         update_custom_status();
         accept_button = (ImageButton) findViewById(R.id.accept_button);
         decline_button = (ImageButton) findViewById(R.id.decline_button);
+        answer_target = (ImageView) findViewById(R.id.call_answer_target);
+        answer_rail = findViewById(R.id.call_answer_rail);
+        answer_hint = (TextView) findViewById(R.id.call_answer_hint);
+        setup_answer_drag();
         camera_toggle_button = (ImageButton) findViewById(R.id.camera_toggle_button);
         mute_button = (ImageButton) findViewById(R.id.mute_button);
         video_box_aec_button = findViewById(R.id.video_box_aec_button);
@@ -933,6 +945,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         {
             caller_avatar_view.setVisibility(View.VISIBLE);
             set_call_action_visible(accept_button, true);
+            reset_answer_drag();
             set_call_action_visible(camera_toggle_button, false);
             set_call_action_visible(mute_button, false);
             set_call_action_visible(quality_toggle_button, false);
@@ -1021,75 +1034,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         top_text_line_str3 = "";
         top_text_line_str4 = "";
         update_top_text_line();
-
-        accept_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                Log.i(TAG, "accept_button:onTouch:001");
-                try
-                {
-                    if (event.getAction() != MotionEvent.ACTION_UP)
-                    {
-                        Log.i(TAG, "accept_button:onTouch:002");
-                    }
-                    else
-                    {
-                        Log.i(TAG,
-                              "accept_button:onTouch:003 " + Callstate.get().accepted_call + " " + Callstate.get().friend_pubkey);
-                        if ((Callstate.get().state != 0) && (Callstate.get().accepted_call != 1))
-                        {
-                            Log.i(TAG, "answer button pressed");
-                            Log.i(TAG, "accept_button:onTouch:004 " + Callstate.get().audio_call);
-
-                            if (!HelperCall.accept_call(Callstate.get()))
-                            {
-                                Log.i(TAG, "accept_button:onTouch:004:002");
-                                Toast.makeText(context_s, "Could not answer, please try again",
-                                               Toast.LENGTH_SHORT).show();
-                                return true;
-                            }
-
-                            Log.i(TAG, "accept_button:onTouch:005");
-
-                            caller_avatar_view.setVisibility(Callstate.get().audio_call ? View.VISIBLE : View.GONE);
-                            set_call_action_visible(accept_button, false);
-                            set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
-                            set_call_action_visible(mute_button, true);
-                            update_quality_button_visibility();
-                            update_quality_button();
-                            update_mute_button();
-                            update_camera_button();
-
-                            String a = "" +
-                                       (int) ((Callstate.get().call_start_timestamp - Callstate.get().call_init_timestamp) / 1000) +
-                                       "s";
-                            top_text_line_str2 = a;
-                            update_top_text_line();
-
-                            Log.i(TAG, "on_call_started_actions:01");
-                            on_call_started_actions();
-                            Log.i(TAG, "accept_button:onTouch:006");
-
-                            if (Callstate.get().audio_call)
-                            {
-                                Log.i(TAG, "accept_button:onTouch:006 " + Callstate.get().audio_call);
-
-                                toggle_osd_view_including_cam_preview(!Callstate.get().audio_call);
-                            }
-
-                        }
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                    Log.i(TAG, "accept_button:onTouch:006:EE01:" + e.getMessage());
-                }
-                return true;
-            }
-        });
 
         decline_button.setOnTouchListener(new View.OnTouchListener()
         {
@@ -1309,6 +1253,209 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         if (button.getParent() instanceof View)
         {
             ((View) button.getParent()).setVisibility(v);
+        }
+    }
+
+    /**
+     * Drag-to-answer (Design C). The green button must be lifted up to the
+     * target ring to answer; a plain tap does NOT answer. The hint, target
+     * ring and rail sit in the same box as the button, so they appear and
+     * disappear together with the incoming-call state.
+     */
+    private void setup_answer_drag()
+    {
+        try
+        {
+            answer_drag_distance_px = dp(150);
+            answer_drag_threshold_px = answer_drag_distance_px * 3 / 4;
+
+            if (answer_target != null)
+            {
+                answer_target.setTranslationY(-answer_drag_distance_px);
+                answer_target.setAlpha(0.7f);
+            }
+            if (answer_rail != null)
+            {
+                ViewGroup.LayoutParams lp = answer_rail.getLayoutParams();
+                if (lp != null)
+                {
+                    lp.height = answer_drag_distance_px;
+                    answer_rail.setLayoutParams(lp);
+                }
+                answer_rail.setTranslationY(-answer_drag_distance_px / 2f);
+            }
+            if (answer_hint != null)
+            {
+                answer_hint.setTranslationY(-answer_drag_distance_px - dp(42));
+            }
+
+            accept_button.setOnTouchListener(new View.OnTouchListener()
+            {
+                @Override
+                public boolean onTouch(View v, MotionEvent event)
+                {
+                    return handle_answer_drag(event);
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "setup_answer_drag:EE01:" + e.getMessage());
+        }
+    }
+
+    /**
+     * Handles the lift gesture on the accept button. Only an upward drag that
+     * reaches the threshold answers the call; a tap or short drag springs back
+     * without answering. Always consumes the touch (returns true).
+     */
+    private boolean handle_answer_drag(MotionEvent event)
+    {
+        try
+        {
+            int action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN)
+            {
+                answer_dragging = true;
+                answer_drag_start_raw_y = event.getRawY();
+                accept_button.animate().cancel();
+                accept_button.setTranslationY(0f);
+                return true;
+            }
+            else if (action == MotionEvent.ACTION_MOVE)
+            {
+                if (answer_dragging)
+                {
+                    float dy = answer_drag_start_raw_y - event.getRawY();
+                    if (dy < 0f)
+                    {
+                        dy = 0f;
+                    }
+                    if (dy > answer_drag_distance_px)
+                    {
+                        dy = answer_drag_distance_px;
+                    }
+                    accept_button.setTranslationY(-dy);
+                    update_answer_drag_feedback(dy);
+                }
+                return true;
+            }
+            else if ((action == MotionEvent.ACTION_UP) || (action == MotionEvent.ACTION_CANCEL))
+            {
+                if (answer_dragging)
+                {
+                    answer_dragging = false;
+                    float dy = answer_drag_start_raw_y - event.getRawY();
+                    if ((action == MotionEvent.ACTION_UP) && (dy >= answer_drag_threshold_px))
+                    {
+                        accept_button.setTranslationY(-answer_drag_distance_px);
+                        do_accept_incoming_call();
+                    }
+                    else
+                    {
+                        // A tap or a short drag must NOT answer: spring back.
+                        accept_button.animate().translationY(0f).setDuration(180).start();
+                        update_answer_drag_feedback(0f);
+                    }
+                }
+                return true;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "handle_answer_drag:EE01:" + e.getMessage());
+        }
+        return true;
+    }
+
+    /** Brightens the target ring as the button approaches it. */
+    private void update_answer_drag_feedback(float dy)
+    {
+        if (answer_target == null)
+        {
+            return;
+        }
+        float progress = 0f;
+        if (answer_drag_distance_px > 0)
+        {
+            progress = dy / answer_drag_distance_px;
+        }
+        if (progress < 0f)
+        {
+            progress = 0f;
+        }
+        if (progress > 1f)
+        {
+            progress = 1f;
+        }
+        answer_target.setAlpha(0.7f + (0.3f * progress));
+    }
+
+    /** Returns the accept button and its affordance to the resting state. */
+    private void reset_answer_drag()
+    {
+        answer_dragging = false;
+        if (accept_button != null)
+        {
+            accept_button.animate().cancel();
+            accept_button.setTranslationY(0f);
+        }
+        update_answer_drag_feedback(0f);
+    }
+
+    /**
+     * Answers the incoming call. This is the same work the old tap handler did;
+     * it now runs only after the button has been dragged up to the target ring.
+     */
+    private void do_accept_incoming_call()
+    {
+        try
+        {
+            Log.i(TAG, "accept_drag:answer " + Callstate.get().accepted_call + " " + Callstate.get().friend_pubkey);
+            if ((Callstate.get().state != 0) && (Callstate.get().accepted_call != 1))
+            {
+                Log.i(TAG, "accept_drag:answer button pressed");
+                if (!HelperCall.accept_call(Callstate.get()))
+                {
+                    Toast.makeText(context_s, "Could not answer, please try again", Toast.LENGTH_SHORT).show();
+                    reset_answer_drag();
+                    return;
+                }
+
+                caller_avatar_view.setVisibility(Callstate.get().audio_call ? View.VISIBLE : View.GONE);
+                set_call_action_visible(accept_button, false);
+                set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
+                set_call_action_visible(mute_button, true);
+                update_quality_button_visibility();
+                update_quality_button();
+                update_mute_button();
+                update_camera_button();
+
+                String a = "" +
+                           (int) ((Callstate.get().call_start_timestamp - Callstate.get().call_init_timestamp) / 1000) +
+                           "s";
+                top_text_line_str2 = a;
+                update_top_text_line();
+
+                on_call_started_actions();
+
+                if (Callstate.get().audio_call)
+                {
+                    toggle_osd_view_including_cam_preview(!Callstate.get().audio_call);
+                }
+            }
+            else
+            {
+                reset_answer_drag();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "do_accept_incoming_call:EE01:" + e.getMessage());
+            reset_answer_drag();
         }
     }
 
@@ -2580,6 +2727,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
             caller_avatar_view.setVisibility(View.VISIBLE);
             set_call_action_visible(accept_button, true);
+            reset_answer_drag();
             set_call_action_visible(camera_toggle_button, false);
             set_call_action_visible(mute_button, false);
             set_call_action_visible(quality_toggle_button, false);

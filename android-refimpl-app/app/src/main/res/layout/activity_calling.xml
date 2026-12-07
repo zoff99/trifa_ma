@@ -959,6 +959,8 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="24dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:elevation="12dp"
         android:gravity="center"
         android:orientation="horizontal">
@@ -1066,7 +1068,42 @@
             android:id="@+id/call_action_accept"
             android:layout_width="0dp"
             android:layout_height="56dp"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- Drag-to-answer affordance (Design C). The hint, target
+                 ring and rail are positioned above the button in Java.
+                 They live in this box so they show and hide with the
+                 incoming-call state automatically. A tap does NOT answer;
+                 the button must be dragged up to the target ring. -->
+            <TextView
+                android:id="@+id/call_answer_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/call_drag_to_answer"
+                android:textColor="@color/call_text_meta"
+                android:textSize="12sp" />
+
+            <ImageView
+                android:id="@+id/call_answer_target"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="center"
+                android:background="@drawable/call_answer_target"
+                android:contentDescription="@null"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/call_ic_accept"
+                android:tint="@color/call_label_accept" />
+
+            <View
+                android:id="@+id/call_answer_rail"
+                android:layout_width="2dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:background="@drawable/call_answer_rail" />
 
             <ImageButton
                 android:id="@+id/accept_button"
@@ -1074,7 +1111,7 @@
                 android:layout_height="56dp"
                 android:layout_gravity="center"
                 android:background="@drawable/call_btn_accept"
-                android:contentDescription="@string/call_accept"
+                android:contentDescription="@string/call_drag_to_answer"
                 android:padding="16dp"
                 android:keepScreenOn="true"
                 android:scaleType="fitCenter"
