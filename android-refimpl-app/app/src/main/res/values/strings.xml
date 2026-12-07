@@ -672,6 +672,12 @@
     <string name="call_quality_medium">Video quality: medium</string>
     <string name="call_quality_high">Video quality: high</string>
     <string name="call_quality_change_failed">Could not change video quality</string>
+    <!-- Incoming video aspect ratio toggle on the call screen -->
+    <string name="call_aspect_fill">Incoming video fills the screen. Tap to fit the whole picture.</string>
+    <string name="call_aspect_fit">Incoming video shows the whole picture. Tap to fill the screen.</string>
+    <string name="call_aspect_fill_toast">Incoming video: fill screen</string>
+    <string name="call_aspect_fit_toast">Incoming video: fit whole picture</string>
+    <string name="call_aspect_zoom_hint">Pinch-zoom is on. The aspect ratio applies when pinch-zoom is off.</string>
     <string name="call_mute">Mute microphone</string>
     <string name="call_unmute">Unmute microphone</string>
     <string name="call_switch_camera">Switch camera</string>

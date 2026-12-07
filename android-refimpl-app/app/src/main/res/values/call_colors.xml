@@ -45,4 +45,7 @@
     <color name="call_audio_on_border">#732FBF71</color>
     <color name="call_audio_dot_on">#2FBF71</color>
     <color name="call_audio_dot_off">#6B7780</color>
+    <!-- Aspect ratio toggle: blue icon = "fit whole picture" mode is on.
+         Same blue as the medium video quality state. -->
+    <color name="call_aspect_active">#4FC3F7</color>
 </resources>
