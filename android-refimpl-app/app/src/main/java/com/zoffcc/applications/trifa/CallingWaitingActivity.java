@@ -140,6 +140,8 @@ public class CallingWaitingActivity extends AppCompatActivity
 
         if (calling_friend_pk != null)
         {
+            load_waiting_avatar(calling_friend_pk);
+
             running = true;
             CallWThread = new Thread()
             {
