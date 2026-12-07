@@ -194,6 +194,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static ImageButton camera_toggle_button = null;
     static ImageButton mute_button = null;
     static ImageButton quality_toggle_button = null;
+    // Incoming video aspect ratio toggle, bottom bar between quality and mute.
+    static ImageButton aspect_toggle_button = null;
     static Button video_box_aec_button = null;
     static View video_box_aec = null;
     ImageButton misc_button = null;
@@ -366,6 +368,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         mute_button = (ImageButton) findViewById(R.id.mute_button);
         video_box_aec_button = findViewById(R.id.video_box_aec_button);
         quality_toggle_button = findViewById(R.id.quality_toggle_button);
+        aspect_toggle_button = (ImageButton) findViewById(R.id.aspect_toggle_button);
         video_box_aec = findViewById(R.id.video_box_aec);
         audio_device_icon = (ImageView) findViewById(R.id.audio_device_icon);
         misc_button = (ImageButton) findViewById(R.id.misc_button);
@@ -758,6 +761,16 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
         });
 
+        aspect_toggle_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                toggle_incoming_video_aspect_mode();
+            }
+        });
+        update_aspect_toggle_button();
+
         try
         {
             video_box_aec_button.setText("AEC: " + get_aec_active());
@@ -934,6 +947,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             set_call_action_visible(mute_button, true);
             update_quality_button_visibility();
             update_quality_button();
+            update_aspect_toggle_visibility();
+            update_aspect_toggle_button();
             update_mute_button();
             update_camera_button();
             set_volume_handle_visible(true);
@@ -949,6 +964,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             set_call_action_visible(camera_toggle_button, false);
             set_call_action_visible(mute_button, false);
             set_call_action_visible(quality_toggle_button, false);
+            set_call_action_visible(aspect_toggle_button, false);
             update_mute_button();
             update_camera_button();
             set_volume_handle_visible(false);
@@ -1430,6 +1446,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 set_call_action_visible(mute_button, true);
                 update_quality_button_visibility();
                 update_quality_button();
+                update_aspect_toggle_visibility();
+                update_aspect_toggle_button();
                 update_mute_button();
                 update_camera_button();
 
@@ -1504,6 +1522,134 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         if (ca != null)
         {
             quality_toggle_button.setContentDescription(ca.getString(description));
+        }
+    }
+
+    /**
+     * Shows the aspect ratio toggle only for an accepted video call.
+     * Audio-only calls have no incoming picture to fit or fill, and a
+     * ringing call has no picture yet either. Same rule as the quality
+     * button, so the two always appear and disappear together.
+     */
+    static void update_aspect_toggle_visibility()
+    {
+        boolean visible = Callstate.get().accepted_call == 1 && !Callstate.get().audio_call;
+        set_call_action_visible(aspect_toggle_button, visible);
+    }
+
+    /**
+     * Updates the aspect toggle icon, tint and accessibility text.
+     * The icon always shows the CURRENT mode (like the mute button):
+     *  - "current": fullscreen arrows, neutral tint. Video fills the screen.
+     *  - "correct": fit-screen icon, blue tint. Whole picture fits, bars show.
+     * The round background stays neutral so the bar keeps its calm look.
+     */
+    static void update_aspect_toggle_button()
+    {
+        try
+        {
+            if (aspect_toggle_button == null)
+            {
+                return;
+            }
+
+            boolean correct = "correct".equals(MainActivity.PREF__incoming_video_aspect_mode);
+
+            int icon = R.drawable.call_ic_aspect_fill;
+            int tint = call_color(R.color.call_btn_neutral_icon);
+            int description = R.string.call_aspect_fill;
+            if (correct)
+            {
+                icon = R.drawable.call_ic_aspect_fit;
+                tint = call_color(R.color.call_aspect_active);
+                description = R.string.call_aspect_fit;
+            }
+
+            aspect_toggle_button.setImageResource(icon);
+            aspect_toggle_button.setBackgroundResource(R.drawable.call_btn_neutral);
+            aspect_toggle_button.setColorFilter(tint);
+            if (ca != null)
+            {
+                aspect_toggle_button.setContentDescription(ca.getString(description));
+            }
+        }
+        catch (Exception e)
+        {
+            // A broken icon must never take the call down.
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Switches the incoming video between "fill the screen" (current) and
+     * "fit the whole picture" (correct). The choice is saved to the same
+     * preference the settings screen uses, so both always agree. The
+     * running call is re-laid out immediately, no restart needed.
+     */
+    static void toggle_incoming_video_aspect_mode()
+    {
+        try
+        {
+            // Step 1: work out the new mode from the current one.
+            String new_mode = "correct";
+            if ("correct".equals(MainActivity.PREF__incoming_video_aspect_mode))
+            {
+                new_mode = "current";
+            }
+
+            // Step 2: save it. apply() writes in the background, so the
+            // call is never blocked by slow storage.
+            SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(context_s);
+            settings.edit().putString("incoming_video_aspect_mode", new_mode).apply();
+
+            // Step 3: reload the in-memory value through the same safe
+            // loader the settings screen uses.
+            MainActivity.reload_incoming_video_preferences(settings);
+
+            // Step 4: apply the new mode to the running call right away.
+            update_incoming_video_aspect_layout();
+
+            // Step 5: refresh the button and tell the user what happened.
+            update_aspect_toggle_button();
+            show_aspect_mode_toast();
+        }
+        catch (Exception e)
+        {
+            // A failed toggle must never end or crash the call.
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Short confirmation after the aspect mode changed. When the
+     * experimental pinch-zoom is enabled it draws the video itself, so
+     * the aspect setting only takes effect once pinch-zoom is off.
+     */
+    static void show_aspect_mode_toast()
+    {
+        try
+        {
+            if (ca == null)
+            {
+                return;
+            }
+
+            int text = R.string.call_aspect_fill_toast;
+            if ("correct".equals(MainActivity.PREF__incoming_video_aspect_mode))
+            {
+                text = R.string.call_aspect_fit_toast;
+            }
+
+            if (MainActivity.PREF__X_zoom_incoming_video)
+            {
+                text = R.string.call_aspect_zoom_hint;
+            }
+
+            Toast.makeText(ca, ca.getString(text), Toast.LENGTH_SHORT).show();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -2689,6 +2835,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     set_call_action_visible(mute_button, true);
                     update_quality_button_visibility();
                     update_quality_button();
+                    update_aspect_toggle_visibility();
+                    update_aspect_toggle_button();
                     update_mute_button();
                     update_camera_button();
                     refresh_call_avatars();
@@ -2737,6 +2885,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             set_call_action_visible(camera_toggle_button, false);
             set_call_action_visible(mute_button, false);
             set_call_action_visible(quality_toggle_button, false);
+            set_call_action_visible(aspect_toggle_button, false);
 
             if (ca != null)
             {
@@ -3833,6 +3982,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     CallingActivity.set_volume_handle_visible(Callstate.get().accepted_call == 1);
                     CallingActivity.video_box_aec.setVisibility(View.GONE);
                     CallingActivity.update_quality_button_visibility();
+                    CallingActivity.update_aspect_toggle_visibility();
                 }
                 catch (Exception e)
                 {
@@ -4589,6 +4739,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                             Callstate.get().audio_call ? View.GONE : View.VISIBLE);
                     apply_self_preview_visibility();
                     CallingActivity.update_quality_button_visibility();
+                    CallingActivity.update_aspect_toggle_visibility();
                     CallingActivity.caller_avatar_view.setVisibility(
                             Callstate.get().audio_call ? View.VISIBLE : View.GONE);
                     set_call_action_visible(accept_button, false);
