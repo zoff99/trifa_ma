@@ -2727,7 +2727,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
             caller_avatar_view.setVisibility(View.VISIBLE);
             set_call_action_visible(accept_button, true);
-            reset_answer_drag();
+            // This method is static, so use the activity instance "ca"
+            // (same pattern as ca.start_ringtone() below) to reset the
+            // drag-to-answer button to its rest position.
+            if (ca != null)
+            {
+                ca.reset_answer_drag();
+            }
             set_call_action_visible(camera_toggle_button, false);
             set_call_action_visible(mute_button, false);
             set_call_action_visible(quality_toggle_button, false);
