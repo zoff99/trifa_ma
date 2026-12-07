@@ -218,28 +218,22 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
                                 }
                                 else
                                 {
-                                    // "current" aspect mode: fill the whole video
-                                    // box with CENTER_CROP. The picture is scaled
-                                    // until BOTH of its sides are at least as big
-                                    // as the view, so there are no black bars and
-                                    // the overflow at the edges is cut off.
+                                    // "current" aspect mode: fill the video box with
+                                    // CENTER_CROP. The picture is scaled until BOTH of
+                                    // its sides are at least as big as the view, so
+                                    // there are no black bars and the overflow at the
+                                    // edges is cut off.
+                                    //
+                                    // The call activity gives this view the REAL screen
+                                    // box: full screen in portrait, and a landscape
+                                    // rectangle that this view rotates when the phone
+                                    // is held sideways. So no extra scale is needed
+                                    // here. (The old scale-up hack zoomed the already
+                                    // cropped picture by another screen-aspect factor,
+                                    // about 5x too much on tall phones.)
                                     this.setScaleType(ScaleType.CENTER_CROP);
-
-                                    float scale_up = 1.0f;
-                                    if ((rot_needed == 90) || (rot_needed == 270))
-                                    {
-                                        // The view is turned by 90/270 degrees.
-                                        // Scale it up so the turned picture still
-                                        // covers the whole box and no bars appear.
-                                        float view_w = mViewWidth;
-                                        float view_h = mViewHeight;
-                                        if ((view_w > 0) && (view_h > 0))
-                                        {
-                                            scale_up = Math.max(view_w / view_h, view_h / view_w);
-                                        }
-                                    }
-                                    this.setScaleX(scale_up);
-                                    this.setScaleY(scale_up);
+                                    this.setScaleX(1.0f);
+                                    this.setScaleY(1.0f);
                                     this.setRotation(rot_needed);
 
                                     matrix_was_reset = false;
