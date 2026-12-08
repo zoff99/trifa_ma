@@ -48,6 +48,7 @@ import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.View;
 import android.widget.RemoteViews;
 
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
@@ -381,8 +382,9 @@ public class CallAudioService extends Service
         }
 
         // ---- round avatar with a green ring ----
-        // This is shown by the system in the left icon column of the
-        // notification (setLargeIcon below), NOT inside our custom layout.
+        // It is drawn by an ImageView inside our own layouts. We do not use
+        // setLargeIcon(): Android 12+ puts that one at the top right and it
+        // takes width away from our card.
         Bitmap avatar = get_circular_avatar(get_call_avatar_bitmap());
 
         // ---- are we in dark mode? pick readable colors accordingly ----
@@ -394,6 +396,17 @@ public class CallAudioService extends Service
                 R.layout.call_notification_collapsed);
         RemoteViews big_views = new RemoteViews(context_gas_static.getPackageName(),
                 R.layout.call_notification_expanded);
+
+        if (avatar != null)
+        {
+            views.setImageViewBitmap(R.id.call_avatar_collapsed, avatar);
+            big_views.setImageViewBitmap(R.id.call_avatar_expanded, avatar);
+        }
+        else
+        {
+            views.setViewVisibility(R.id.call_avatar_collapsed, View.GONE);
+            big_views.setViewVisibility(R.id.call_avatar_expanded, View.GONE);
+        }
 
         views.setTextViewText(R.id.call_name_collapsed, call_names);
         big_views.setTextViewText(R.id.call_name_expanded, call_names);
@@ -483,10 +496,6 @@ public class CallAudioService extends Service
         // ---- the notification itself ----
         NotificationCompat.Builder b = new NotificationCompat.Builder(context_gas_static, CallingActivity.channelId);
         b.setSmallIcon(R.drawable.chat_ic_phone);
-        // Show the round avatar in the system's left icon column. Without a
-        // large icon that column stays empty, which looks like a strange
-        // blank gap on the left of the notification.
-        b.setLargeIcon(avatar);
         b.setStyle(new NotificationCompat.DecoratedCustomViewStyle());
         b.setCustomContentView(views);
         b.setCustomBigContentView(big_views);
