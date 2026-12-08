@@ -29,6 +29,7 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.pm.ServiceInfo;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.media.AudioAttributes;
@@ -41,14 +42,16 @@ import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
 import android.util.Log;
 import android.view.KeyEvent;
-import android.widget.RemoteViews;
 
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.IconicsDrawable;
 import com.zoffcc.applications.nativeaudio.NativeAudio;
 
 import androidx.core.app.NotificationCompat;
+import androidx.core.app.Person;
 import androidx.core.app.ServiceCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.drawable.IconCompat;
 import androidx.media.app.NotificationCompat.MediaStyle;
 
 import static com.zoffcc.applications.trifa.CallingActivity.callactivity_handler_s;
@@ -56,11 +59,11 @@ import static com.zoffcc.applications.trifa.CallingActivity.mute_button;
 import static com.zoffcc.applications.trifa.CallingActivity.stop_active_call;
 import static com.zoffcc.applications.trifa.CallingActivity.trifa_is_MicrophoneMute;
 import static com.zoffcc.applications.trifa.GroupMessageListActivity.init_native_audio_stuff;
-import static com.zoffcc.applications.trifa.HelperFriend.main_get_friend;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
 import static com.zoffcc.applications.trifa.HelperGeneric.drawableToBitmap;
 import static com.zoffcc.applications.trifa.HelperGeneric.get_vfs_image_filename_friend_avatar;
-import static com.zoffcc.applications.trifa.HelperGeneric.put_vfs_image_on_imageview_real_remoteviews;
+import static com.zoffcc.applications.trifa.HelperGeneric.set_audio_to_ear;
+import static com.zoffcc.applications.trifa.HelperGeneric.set_audio_to_loudspeaker;
 import static com.zoffcc.applications.trifa.MainActivity.audio_manager_s;
 import static com.zoffcc.applications.trifa.TrifaToxService.wakeup_tox_thread;
 
@@ -70,8 +73,10 @@ public class CallAudioService extends Service
     static int ONGOING_CALL_AUDIO_NOTIFICATION_ID = 886614;
     public static final String ACTION_MUTE = "com.zoffcc.applications.trifa.ACTION_MUTE";
     public static final String ACTION_STOP = "com.zoffcc.applications.trifa.ACTION_STOP";
+    public static final String ACTION_SPEAKER = "com.zoffcc.applications.trifa.ACTION_SPEAKER";
     public static final int ACTION_MUTE_ID = 112128;
     public static final int ACTION_STOP_ID = 112129;
+    public static final int ACTION_SPEAKER_ID = 112130;
     static boolean running = false;
     static Thread AudioCallThread = null;
     static NotificationManager nm3 = null;
@@ -79,12 +84,10 @@ public class CallAudioService extends Service
     static CallAudioService ga_service = null;
     static int activity_state = 0;
     static notification_and_builder noti_and_builder = null;
-    static RemoteViews views = null;
-    static RemoteViews bigViews = null;
-    static RemoteViews status_bar_album_art = null;
     static Context context_gas_static = null;
-    static long chronometer_base = 0;
-    static long chronometer_base2 = 0;
+    // wall clock time when the call notification was first created.
+    // the notification shows a live timer counting up from this moment.
+    static long call_start_wallclock_ms = 0;
 
     static final int GAS_PAUSED = 0;
     static final int GAS_PLAYING = 1;
@@ -95,20 +98,9 @@ public class CallAudioService extends Service
     {
         Log.i(TAG, "onStartCommand");
 
-        try
-        {
-            // update the notification text
-            // with two calls the notification shows both names
-            final String call_names = HelperCall.active_call_names();
-            views.setTextViewText(R.id.status_bar_artist_name, "" + call_names); // bold
-            bigViews.setTextViewText(R.id.status_bar_artist_name, "" + call_names); // bold
-            noti_and_builder.n = noti_and_builder.b.build();
-            nm3.notify(ONGOING_CALL_AUDIO_NOTIFICATION_ID, noti_and_builder.n);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        // Update the notification with the latest caller names.
+        // With two calls the notification shows both names.
+        rebuild_and_post_notification();
 
         return START_NOT_STICKY;
     }
@@ -181,6 +173,7 @@ public class CallAudioService extends Service
         mediaSession.setActive(true);
 
         nm3 = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        call_start_wallclock_ms = System.currentTimeMillis();
         noti_and_builder = buildNotification(global_gas_status);
         int type = 0;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
@@ -342,143 +335,206 @@ public class CallAudioService extends Service
         NotificationCompat.Builder b;
     }
 
-    private notification_and_builder buildNotification(int playbackStatus)
+    /**
+     * Build the ongoing call notification with the modern "CallStyle" look
+     * (the native Android call notification style introduced in Android 12):
+     *
+     *   - the caller's name is the headline, with a round avatar
+     *   - an "Ongoing call" line with a live call timer
+     *   - mute and speaker buttons, plus a prominent hang-up button
+     *
+     * On Android 12+ the system draws the card itself, so it automatically
+     * matches light/dark mode and the device's design. On older Android
+     * versions androidx draws a very similar looking fallback card.
+     *
+     * @param playbackStatus kept for compatibility with the old music-player
+     *                       style notification; it is not used anymore.
+     */
+    private static notification_and_builder buildNotification(int playbackStatus)
     {
         notification_and_builder nb = new notification_and_builder();
 
-        views = new RemoteViews(getPackageName(), R.layout.gas_status_bar);
-        bigViews = new RemoteViews(getPackageName(), R.layout.gas_status_bar_expanded);
+        NotificationCompat.Builder b = create_call_builder();
+        nb.b = b;
+        nb.n = b.build();
 
-        views.setChronometer(R.id.status_bar_chrono1, SystemClock.elapsedRealtime(), null, true);
-        bigViews.setChronometer(R.id.status_bar_chrono2, SystemClock.elapsedRealtime(), null, true);
+        return nb;
+    }
 
-        chronometer_base = 0;
-        chronometer_base2 = SystemClock.elapsedRealtime();
-
-        Drawable d_mute = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_mic).backgroundColor(
-                Color.TRANSPARENT).sizeDp(50);
-
-        Drawable d_stop = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_stop).backgroundColor(
-                Color.TRANSPARENT).sizeDp(50);
-
-        try
+    /**
+     * Assemble the CallStyle notification from the current call state.
+     * This runs again whenever something visible changes (caller names,
+     * mute state, speaker state), so the notification always stays current.
+     */
+    private static NotificationCompat.Builder create_call_builder()
+    {
+        // ---- who are we talking to? ----
+        String call_names = HelperCall.active_call_names();
+        if ((call_names == null) || (call_names.length() == 0))
         {
-            views.setImageViewBitmap(R.id.status_bar_play, drawableToBitmap(d_mute));
-            bigViews.setImageViewBitmap(R.id.status_bar_play, drawableToBitmap(d_mute));
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
+            call_names = context_gas_static.getString(R.string.app_name);
         }
 
-        try
+        Person.Builder caller_builder = new Person.Builder();
+        caller_builder.setName(call_names);
+        caller_builder.setImportant(true);
+
+        Bitmap avatar = get_call_avatar_bitmap();
+        if (avatar != null)
         {
-            views.setImageViewBitmap(R.id.status_bar_stop, drawableToBitmap(d_stop));
-            bigViews.setImageViewBitmap(R.id.status_bar_stop, drawableToBitmap(d_stop));
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-
-        // *************
-        // *************
-        // *************
-        Intent stopIntent = new Intent(this, ButtonReceiver.class);
-        stopIntent.setAction(ACTION_STOP);
-        PendingIntent playPendingIntent = PendingIntent.getBroadcast(this, ACTION_STOP_ID, stopIntent,
-                                                                     PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.status_bar_stop, playPendingIntent);
-        bigViews.setOnClickPendingIntent(R.id.status_bar_stop, playPendingIntent);
-        // *************
-        // *************
-        // *************
-        Intent pauseIntent = new Intent(this, ButtonReceiver.class);
-        pauseIntent.setAction(ACTION_MUTE);
-        PendingIntent pausePendingIntent = PendingIntent.getBroadcast(this, ACTION_MUTE_ID, pauseIntent,
-                                                                      PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.status_bar_play, pausePendingIntent);
-        bigViews.setOnClickPendingIntent(R.id.status_bar_play, pausePendingIntent);
-        // *************
-        // *************
-        // *************
-
-        views.setTextViewText(R.id.status_bar_artist_name, "...");
-        bigViews.setTextViewText(R.id.status_bar_artist_name, "...");
-
-        views.setTextViewText(R.id.status_bar_track_name, "Tox:" + "Call"); // bold
-        bigViews.setTextViewText(R.id.status_bar_track_name, "Tox:" + "Call"); // bold
-
-        NotificationCompat.Builder b;
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
-        {
-            b = new NotificationCompat.Builder(this, CallingActivity.channelId);
-        }
-        else
-        {
-            b = new NotificationCompat.Builder(this);
+            caller_builder.setIcon(IconCompat.createWithBitmap(avatar));
         }
 
-        b.setContentTitle("...");
-        b.setShowWhen(false);
-        // b.setStyle(new androidx.media.app.NotificationCompat.MediaStyle());
-        b.setStyle(new NotificationCompat.DecoratedCustomViewStyle());
-        b.setColor(getResources().getColor(R.color.colorPrimary));
-        b.setSmallIcon(R.mipmap.ic_launcher);
-        b.setLargeIcon((Bitmap) null);
-        b.setContentText("Tox:" + "Call ...");
-        b.setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
-        b.setAutoCancel(false);
-        b.setOngoing(true);
-        b.setLocalOnly(true);
+        // ---- the prominent hang-up button ----
+        Intent stop_intent = new Intent(context_gas_static, ButtonReceiver.class);
+        stop_intent.setAction(ACTION_STOP);
+        PendingIntent hangup_pending_intent = PendingIntent.getBroadcast(context_gas_static, ACTION_STOP_ID,
+                stop_intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        // note: the androidx compat API takes the Person FIRST and the
+        // hang-up PendingIntent SECOND (the reverse of the platform API)
+        NotificationCompat.CallStyle call_style = NotificationCompat.CallStyle.forOngoingCall(caller_builder.build(),
+                hangup_pending_intent);
+
+        NotificationCompat.Builder b = new NotificationCompat.Builder(context_gas_static, CallingActivity.channelId);
+        b.setStyle(call_style);
+        b.setSmallIcon(R.drawable.chat_ic_phone);
         // Mark this notification as a call, so the system and other apps
         // (for example Always-On-Display notification listeners) can
         // recognize it as an ongoing call and treat it accordingly.
         b.setCategory(NotificationCompat.CATEGORY_CALL);
-        b.setCustomContentView(views);
-        b.setCustomBigContentView(bigViews);
+        b.setOngoing(true);
+        b.setOnlyAlertOnce(true);
+        b.setAutoCancel(false);
+        b.setLocalOnly(true);
+        b.setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
+        // The accent color tints the card background on Android 12+
+        // (a soft green tint).
+        b.setColor(context_gas_static.getResources().getColor(R.color.call_notification_green));
 
-        Intent notificationIntent = new Intent(this, CallingActivity.class);
-        notificationIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_IMMUTABLE);
+        // ---- live call timer ("Ongoing call  02:34") ----
+        b.setWhen(call_start_wallclock_ms);
+        b.setUsesChronometer(true);
+        b.setShowWhen(false);
 
-        b.setContentIntent(pendingIntent);
+        // ---- tapping the card itself opens the call screen ----
+        Intent notification_intent = new Intent(context_gas_static, CallingActivity.class);
+        notification_intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        PendingIntent content_pending_intent = PendingIntent.getActivity(context_gas_static, 0, notification_intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        b.setContentIntent(content_pending_intent);
 
-        Notification n = b.build();
-        nb.b = b;
-        nb.n = n;
+        // ---- mute button ----
+        // gray icons stay readable on both light and dark cards
+        GoogleMaterial.Icon mute_icon = GoogleMaterial.Icon.gmd_mic;
+        String mute_title = context_gas_static.getString(R.string.call_action_mute);
+        if (trifa_is_MicrophoneMute)
+        {
+            mute_icon = GoogleMaterial.Icon.gmd_mic_off;
+            mute_title = context_gas_static.getString(R.string.call_action_unmute);
+        }
 
+        Drawable mute_drawable = new IconicsDrawable(context_gas_static).icon(mute_icon).color(Color.GRAY).sizeDp(24);
+
+        Intent mute_intent = new Intent(context_gas_static, ButtonReceiver.class);
+        mute_intent.setAction(ACTION_MUTE);
+        PendingIntent mute_pending_intent = PendingIntent.getBroadcast(context_gas_static, ACTION_MUTE_ID,
+                mute_intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        b.addAction(new NotificationCompat.Action.Builder(IconCompat.createWithBitmap(drawableToBitmap(mute_drawable)),
+                mute_title, mute_pending_intent).build());
+
+        // ---- speaker button ----
+        Drawable speaker_drawable = new IconicsDrawable(context_gas_static).icon(
+                GoogleMaterial.Icon.gmd_volume_up).color(Color.GRAY).sizeDp(24);
+
+        Intent speaker_intent = new Intent(context_gas_static, ButtonReceiver.class);
+        speaker_intent.setAction(ACTION_SPEAKER);
+        PendingIntent speaker_pending_intent = PendingIntent.getBroadcast(context_gas_static, ACTION_SPEAKER_ID,
+                speaker_intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        b.addAction(new NotificationCompat.Action.Builder(IconCompat.createWithBitmap(drawableToBitmap(speaker_drawable)),
+                context_gas_static.getString(R.string.call_action_speaker), speaker_pending_intent).build());
+
+        return b;
+    }
+
+    /**
+     * Load the caller's avatar as a bitmap for the notification.
+     * Falls back to the round placeholder avatar when the friend has no
+     * picture (or anything goes wrong while loading it).
+     */
+    private static Bitmap get_call_avatar_bitmap()
+    {
         try
         {
-            final Drawable d1 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
-                    getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
-
-            views.setImageViewBitmap(R.id.status_bar_album_art, drawableToBitmap(d1));
-            bigViews.setImageViewBitmap(R.id.status_bar_album_art, drawableToBitmap(d1));
-
             String fname = get_vfs_image_filename_friend_avatar(
                     tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey));
 
             if (fname != null)
             {
-                put_vfs_image_on_imageview_real_remoteviews(this, n, ONGOING_CALL_AUDIO_NOTIFICATION_ID,
-                                                            R.id.status_bar_album_art, views, d1, fname, false, true,
-                                                            main_get_friend(tox_friend_by_public_key__wrapper(
-                                                                    Callstate.get().friend_pubkey)));
-                put_vfs_image_on_imageview_real_remoteviews(this, n, ONGOING_CALL_AUDIO_NOTIFICATION_ID,
-                                                            R.id.status_bar_album_art, bigViews, d1, fname, false, true,
-                                                            main_get_friend(tox_friend_by_public_key__wrapper(
-                                                                    Callstate.get().friend_pubkey)));
+                Bitmap decoded = BitmapFactory.decodeFile(fname);
+                if (decoded != null)
+                {
+                    // keep the bitmap small: notifications have a strict
+                    // memory limit, and the avatar is only shown tiny
+                    int max_side = Math.max(decoded.getWidth(), decoded.getHeight());
+                    if (max_side > 256)
+                    {
+                        float scale = 256f / max_side;
+                        Bitmap scaled = Bitmap.createScaledBitmap(decoded,
+                                Math.round(decoded.getWidth() * scale),
+                                Math.round(decoded.getHeight() * scale), true);
+                        decoded.recycle();
+                        return scaled;
+                    }
+
+                    return decoded;
+                }
             }
         }
-        catch (Exception e)
+        catch (Throwable e)
         {
             e.printStackTrace();
-            Log.i(TAG, "EEE:" + e.getMessage());
         }
 
-        return nb;
+        try
+        {
+            Drawable placeholder = ContextCompat.getDrawable(context_gas_static, R.drawable.call_avatar_placeholder);
+            if (placeholder != null)
+            {
+                return drawableToBitmap(placeholder);
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+
+    /**
+     * Rebuild the notification from the current call state and post it.
+     * Called whenever the caller names, the mute state or the speaker
+     * state change.
+     */
+    static void rebuild_and_post_notification()
+    {
+        try
+        {
+            if ((!running) || (nm3 == null) || (context_gas_static == null))
+            {
+                return;
+            }
+
+            noti_and_builder = buildNotification(global_gas_status);
+            nm3.notify(ONGOING_CALL_AUDIO_NOTIFICATION_ID, noti_and_builder.n);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private static void removeNotification()
@@ -588,44 +644,19 @@ public class CallAudioService extends Service
      */
     static void update_call_names()
     {
-        try
-        {
-            if ((!running) || (nm3 == null) || (views == null) || (bigViews == null) || (noti_and_builder == null))
-            {
-                return;
-            }
-
-            final String call_names = HelperCall.active_call_names();
-            views.setTextViewText(R.id.status_bar_artist_name, "" + call_names);
-            bigViews.setTextViewText(R.id.status_bar_artist_name, "" + call_names);
-            noti_and_builder.n = noti_and_builder.b.build();
-            nm3.notify(ONGOING_CALL_AUDIO_NOTIFICATION_ID, noti_and_builder.n);
-        }
-        catch (Throwable e)
-        {
-            e.printStackTrace();
-        }
+        rebuild_and_post_notification();
     }
 
     static void do_mute()
     {
         try
         {
-            // update the notification
-            noti_and_builder.n = noti_and_builder.b.build();
-
-            Drawable d_mute = new IconicsDrawable(context_gas_static).icon(
-                    GoogleMaterial.Icon.gmd_mic_off).backgroundColor(Color.TRANSPARENT).sizeDp(50);
-
             try
             {
                 if (trifa_is_MicrophoneMute)
                 {
                     audio_manager_s.setMicrophoneMute(false);
                     trifa_is_MicrophoneMute = false;
-                    d_mute = new IconicsDrawable(context_gas_static).icon(GoogleMaterial.Icon.gmd_mic).backgroundColor(
-                            Color.TRANSPARENT).sizeDp(50);
-
                 }
                 else
                 {
@@ -692,19 +723,38 @@ public class CallAudioService extends Service
                 Log.i(TAG, "setMicrophoneMute:003:EE:" + e.getMessage());
             }
 
-            try
-            {
-                views.setImageViewBitmap(R.id.status_bar_play, drawableToBitmap(d_mute));
-                bigViews.setImageViewBitmap(R.id.status_bar_play, drawableToBitmap(d_mute));
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            nm3.notify(ONGOING_CALL_AUDIO_NOTIFICATION_ID, noti_and_builder.n);
+            // rebuild the notification so the mute button shows the new state
+            rebuild_and_post_notification();
         }
         catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Toggle between loudspeaker and earpiece, using the same audio routing
+     * helpers the call screen and the proximity sensor use.
+     */
+    static void do_speaker()
+    {
+        try
+        {
+            AudioManager manager = (AudioManager) context_gas_static.getSystemService(Context.AUDIO_SERVICE);
+
+            if (Callstate.get().audio_speaker)
+            {
+                set_audio_to_ear(manager);
+            }
+            else
+            {
+                set_audio_to_loudspeaker(manager);
+            }
+
+            // rebuild the notification so it stays in sync
+            rebuild_and_post_notification();
+        }
+        catch (Throwable e)
         {
             e.printStackTrace();
         }
@@ -726,6 +776,10 @@ public class CallAudioService extends Service
                 else if (intent.getAction().equals(ACTION_MUTE))
                 {
                     do_mute();
+                }
+                else if (intent.getAction().equals(ACTION_SPEAKER))
+                {
+                    do_speaker();
                 }
             }
             catch (Exception e)

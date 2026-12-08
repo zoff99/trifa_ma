@@ -514,6 +514,9 @@
     <string name="incoming_call_notification_title_default">Incoming call</string>
     <string name="incoming_call_notification_text_audio">Incoming Tox audio call</string>
     <string name="incoming_call_notification_text_video">Incoming Tox video call</string>
+    <string name="call_action_mute">Mute</string>
+    <string name="call_action_unmute">Unmute</string>
+    <string name="call_action_speaker">Speaker</string>
     <string name="MainActivity_friend_is_typing">friend is typing ...</string>
     <string name="MainActivity_notification_new_message">new Message</string>
     <string name="MainActivity_notification_new_message2">new Message</string>
