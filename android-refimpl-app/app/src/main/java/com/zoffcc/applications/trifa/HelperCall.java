@@ -602,6 +602,11 @@ public class HelperCall
      */
     static void end_call_slot(int slot, boolean send_cancel)
     {
+        // A call in this slot is ending (peer hung up, friend went offline,
+        // or we cancel it). Remove a possibly still ringing "Incoming call"
+        // notification, its full screen intent must not survive the call.
+        HelperIncomingCallNotification.cancel(MainActivity.context_s);
+
         try
         {
             final Callstate call = Callstate.get_slot(slot);

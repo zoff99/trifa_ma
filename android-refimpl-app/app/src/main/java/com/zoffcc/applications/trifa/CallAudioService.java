@@ -432,6 +432,10 @@ public class CallAudioService extends Service
         b.setAutoCancel(false);
         b.setOngoing(true);
         b.setLocalOnly(true);
+        // Mark this notification as a call, so the system and other apps
+        // (for example Always-On-Display notification listeners) can
+        // recognize it as an ongoing call and treat it accordingly.
+        b.setCategory(NotificationCompat.CATEGORY_CALL);
         b.setCustomContentView(views);
         b.setCustomBigContentView(bigViews);
 
@@ -540,6 +544,11 @@ public class CallAudioService extends Service
         ga_service = null;
 
         removeNotification();
+
+        // Also remove a possibly still ringing "Incoming call" notification
+        // (belt and braces: the call-end paths already cancel it, but the
+        // full screen intent must never survive a stopped call service).
+        HelperIncomingCallNotification.cancel(context_gas_static);
 
         if (cancel_toxav_call)
         {

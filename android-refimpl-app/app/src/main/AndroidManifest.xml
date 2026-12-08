@@ -166,8 +166,11 @@
         <activity
             android:name=".CallingWaitingActivity"
             android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
             android:screenOrientation="portrait"
-            android:launchMode="singleTask">
+            android:launchMode="singleTask"
+            tools:ignore="UnusedAttribute">
         </activity>
         <activity
             android:name=".ProfileActivity"

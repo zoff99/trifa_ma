@@ -5781,6 +5781,16 @@ public class MainActivity extends AppCompatActivity
             Callstate.get().other_audio_enabled = audio_enabled;
             Callstate.get().other_video_enabled = video_enabled;
             Callstate.get().call_init_timestamp = System.currentTimeMillis();
+
+            // Post the "Incoming call" notification with a full screen intent
+            // BEFORE trying to start the accept screen directly. Since
+            // Android 10 a background app may not start activities on its
+            // own; the full screen intent lets the SYSTEM show the accept
+            // screen over the lock screen / Always-On-Display instead.
+            // When the app is visible in the foreground, the direct start
+            // below still works and is faster. See HelperIncomingCallNotification.
+            HelperIncomingCallNotification.show(context_s, Callstate.get().friend_alias_name, (video_enabled != 0));
+
             main_activity_s.startActivityForResult(intent, CallingActivity_ID);
         }
         catch (Exception e)
@@ -5993,6 +6003,11 @@ public class MainActivity extends AppCompatActivity
      */
     static void end_primary_call_or_stop_all()
     {
+        // The call is over (peer hung up, cancelled or error). Remove the
+        // ringing "Incoming call" notification if it is still showing,
+        // otherwise its full screen intent could linger forever.
+        HelperIncomingCallNotification.cancel(context_s);
+
         try
         {
             if (Callstate.count_active() > 1)

@@ -322,14 +322,22 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         {
             setShowWhenLocked(true);
             setTurnScreenOn(true);
+            // Keep the screen on while the call screen is visible (ringing
+            // or in a call). setShowWhenLocked/setTurnScreenOn do NOT
+            // include this, the legacy branch below already had it.
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
         else
         {
-
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED);
             getWindow().addFlags(
                     WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
         }
+
+        // The accept screen is now visible (either started directly, or by
+        // the system through the full screen intent). Remove the ringing
+        // "Incoming call" notification, it has done its job.
+        HelperIncomingCallNotification.cancel(this);
 
         super.onCreate(savedInstanceState);
 
@@ -2138,7 +2146,11 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
         {
             String channelName = "Tox Call";
-            int importance = NotificationManager.IMPORTANCE_DEFAULT;
+            // HIGH importance: this is a call channel. Note that Android
+            // does not allow changing the importance of an already
+            // existing channel, so installs that created it with DEFAULT
+            // keep that until the user changes it in the system settings.
+            int importance = NotificationManager.IMPORTANCE_HIGH;
             channelId = "trifa_call_audio_play";
             notification_channel_call_audio_play_service = new NotificationChannel(channelId, channelName, importance);
             notification_channel_call_audio_play_service.setDescription(channelId);
