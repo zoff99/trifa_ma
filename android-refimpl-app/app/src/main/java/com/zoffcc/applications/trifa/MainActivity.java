@@ -468,6 +468,9 @@ public class MainActivity extends AppCompatActivity
     final static int AddPrivateGroupActivity_ID = 10012;
     final static int AddPublicGroupActivity_ID = 10013;
     final static int JoinPublicGroupActivity_ID = 10014;
+    // request code for the "Alarms and reminders" system settings screen
+    // (used by the startup permissions flow, see HelperStartupPermissions)
+    final static int ExactAlarmSettingsActivity_ID = 10015;
     final static int Notification_new_message_ID = 10023;
     final static int Notification_watchdog_trifa_stopped_ID = 10099;
     static long Notification_new_message_last_shown_timestamp = -1;
@@ -538,6 +541,10 @@ public class MainActivity extends AppCompatActivity
     static int audio_buffer_play_length = 0;
     static int[] audio_buffer_2_read_length = new int[audio_in_buffer_max_count];
     static TrifaToxService tox_service_fg = null;
+    // True while the startup permissions flow is running (a dialog is
+    // showing, or the user is in a system settings screen we opened).
+    // See HelperStartupPermissions for the whole flow.
+    boolean startup_permissions_flow_running = false;
     static long update_all_messages_global_timestamp = -1;
     final static SimpleDateFormat df_date_time_long = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     final static SimpleDateFormat df_seconds_time = new SimpleDateFormat("mm:ss");
@@ -4621,43 +4628,13 @@ public class MainActivity extends AppCompatActivity
 
         try
         {
-            // ask user to whitelist app from DozeMode/BatteryOptimizations
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
-            {
-                SharedPreferences settings2 = PreferenceManager.getDefaultSharedPreferences(this);
-                boolean asked_for_whitelist_doze_already = settings2.getBoolean("asked_whitelist_doze", false);
-
-                if (!asked_for_whitelist_doze_already)
-                {
-                    settings2.edit().putBoolean("asked_whitelist_doze", true).commit();
-                    final Intent intent = new Intent();
-                    intent.setAction(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
-                    ResolveInfo resolve_activity = getPackageManager().resolveActivity(intent, 0);
-
-                    if (resolve_activity != null)
-                    {
-                        AlertDialog ad = new AlertDialog.Builder(this).setNegativeButton(
-                                R.string.MainActivity_no_button, new DialogInterface.OnClickListener()
-                                {
-                                    public void onClick(DialogInterface dialog, int id)
-                                    {
-                                    }
-                                }).setPositiveButton(R.string.MainActivity_ok_take_me_there_button,
-                                                     new DialogInterface.OnClickListener()
-                                                     {
-                                                         public void onClick(DialogInterface dialog, int id)
-                                                         {
-                                                             startActivity(intent);
-                                                         }
-                                                     }).create();
-                        ad.setTitle(getString(R.string.MainActivity_info_dialog_title));
-                        ad.setMessage(getString(R.string.MainActivity_add_to_batt_opt));
-                        ad.setCancelable(false);
-                        ad.setCanceledOnTouchOutside(false);
-                        ad.show();
-                    }
-                }
-            }
+            // On app start, ask for the two background permissions, one
+            // after the other (see HelperStartupPermissions for details):
+            //   1. exemption from battery optimization
+            //   2. "Alarms and reminders" (exact alarms) for battery saving mode
+            // The helper skips anything that is already allowed, and it
+            // remembers an explicit "no", so the user is not nagged.
+            HelperStartupPermissions.on_activity_resumed(this);
         }
         catch (Exception e)
         {
@@ -10266,6 +10243,15 @@ public class MainActivity extends AppCompatActivity
     protected void onActivityResult(int requestCode, int resultCode, Intent data)
     {
         super.onActivityResult(requestCode, resultCode, data);
+
+        // Startup permissions flow: the user is coming back from the
+        // battery optimization screen or the "Alarms and reminders"
+        // screen. Let the helper continue with the next step.
+        if ((requestCode == WhiteListFromDozeActivity_ID) || (requestCode == ExactAlarmSettingsActivity_ID))
+        {
+            HelperStartupPermissions.on_activity_result(this, requestCode);
+            return;
+        }
 
         if (requestCode == AddFriendActivity_ID)
         {

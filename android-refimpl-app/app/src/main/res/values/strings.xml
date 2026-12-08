@@ -508,6 +508,9 @@
     <string name="MainActivity_new_noti_token_dialog_text">New Notification Token received. Use this Token?</string>
     <string name="MainActivity_info_dialog_title">INFO</string>
     <string name="MainActivity_add_to_batt_opt">Please add TRIfA to the exception list for Batteryoptimization!</string>
+    <string name="MainActivity_battery_optimization_title">Battery optimization</string>
+    <string name="MainActivity_exact_alarm_title">Alarms &amp; reminders</string>
+    <string name="MainActivity_exact_alarm_message">TRIfA uses an alarm to wake up from battery saving mode, so you keep receiving messages. Please allow TRIfA to set alarms and reminders.</string>
     <string name="MainActivity_friend_is_typing">friend is typing ...</string>
     <string name="MainActivity_notification_new_message">new Message</string>
     <string name="MainActivity_notification_new_message2">new Message</string>
