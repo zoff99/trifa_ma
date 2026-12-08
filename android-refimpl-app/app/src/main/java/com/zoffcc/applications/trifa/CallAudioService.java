@@ -345,9 +345,9 @@ public class CallAudioService extends Service
     /**
      * Build the ongoing call notification with our own custom card:
      *
-     *   - the caller's name is the headline, with a round avatar
-     *   - a green "Ongoing call" line with a live call timer
-     *   - three round buttons: mute, speaker, and a red hang-up
+     *   - the caller's name is the big headline, with a round avatar at the right
+     *   - a green dot and a grey "Ongoing call" line with a live call timer
+     *   - three round buttons: a red hang-up, mute and speaker
      *
      * We draw the card ourselves (instead of letting the system draw it)
      * so the look is exactly what we designed, on every Android version.
@@ -422,6 +422,18 @@ public class CallAudioService extends Service
         }
         views.setTextColor(R.id.call_name_collapsed, name_color);
         big_views.setTextColor(R.id.call_name_expanded, name_color);
+
+        // The grey "Ongoing call" line and the timer follow the same rule:
+        // a softer grey, light on a dark card and dark on a light card.
+        int status_color = Color.parseColor("#99000000");
+        if (night_mode)
+        {
+            status_color = Color.parseColor("#B3FFFFFF");
+        }
+        views.setTextColor(R.id.call_status_collapsed, status_color);
+        views.setTextColor(R.id.call_chrono_collapsed, status_color);
+        big_views.setTextColor(R.id.call_status_expanded, status_color);
+        big_views.setTextColor(R.id.call_chrono_expanded, status_color);
 
         // ---- live call timer ("Ongoing call  02:34") ----
         views.setChronometer(R.id.call_chrono_collapsed, call_start_elapsed_ms, null, true);

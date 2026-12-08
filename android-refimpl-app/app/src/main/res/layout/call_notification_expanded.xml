@@ -1,108 +1,135 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Expanded ongoing-call notification content: caller name, green
-     "Ongoing call" timer line, and a centered row of three large round
-     buttons (mute, speaker, red hang-up). The round avatar is an ImageView
-     in this layout (not Notification.setLargeIcon, which Android 12+
-     draws at the top right). -->
+<!-- Expanded ongoing-call notification content, like the design picture:
+       top:    big bold caller name, a green dot with the grey
+               "Ongoing call - timer" line, round avatar at the top right
+       bottom: three large round buttons spread over the full width, in this
+               order: red hang-up, mute, speaker.
+     The small "phone icon + TRIfA" header above this is drawn by the system
+     (small icon + app name, colored green with Builder.setColor).
+     The avatar is an ImageView here (NOT Notification.setLargeIcon, which
+     Android 12+ would draw by itself and take width from this card). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingTop="4dp"
-    android:paddingBottom="6dp">
+    android:paddingTop="2dp"
+    android:paddingBottom="8dp">
 
-  <LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:gravity="center_vertical">
-
-    <ImageView
-        android:id="@+id/call_avatar_expanded"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginEnd="12dp"
-        android:scaleType="centerCrop"
-        android:importantForAccessibility="no" />
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
-
-    <TextView
-        android:id="@+id/call_name_expanded"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="17sp"
-        android:textStyle="bold"
-        android:textColor="#DE000000"
-        android:maxLines="1"
-        android:ellipsize="end" />
-
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginTop="2dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/call_notification_ongoing"
-            android:textSize="13sp"
-            android:textColor="@color/call_notification_green" />
-
-        <Chronometer
-            android:id="@+id/call_chrono_expanded"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="13sp"
-            android:textColor="@color/call_notification_green" />
-    </LinearLayout>
-    </LinearLayout>
-  </LinearLayout>
-
+    <!-- name + status on the left, avatar on the right -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:gravity="center"
-        android:layout_marginTop="10dp">
+        android:gravity="center_vertical">
 
-        <ImageButton
-            android:id="@+id/call_btn_mute_expanded"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
-            android:padding="12dp"
-            android:background="@drawable/call_button_circle"
-            android:scaleType="fitCenter"
-            android:contentDescription="@string/call_action_mute" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginEnd="12dp">
 
-        <ImageButton
-            android:id="@+id/call_btn_speaker_expanded"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
-            android:padding="12dp"
-            android:background="@drawable/call_button_circle"
-            android:scaleType="fitCenter"
-            android:contentDescription="@string/call_action_speaker" />
+            <TextView
+                android:id="@+id/call_name_expanded"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#DE000000"
+                android:maxLines="1"
+                android:ellipsize="end" />
 
-        <ImageButton
-            android:id="@+id/call_btn_hangup_expanded"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
-            android:padding="12dp"
-            android:background="@drawable/call_button_circle_red"
-            android:scaleType="fitCenter"
-            android:contentDescription="@string/call_action_hangup" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
+
+                <View
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/call_status_dot" />
+
+                <TextView
+                    android:id="@+id/call_status_expanded"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/call_notification_ongoing"
+                    android:textSize="14sp"
+                    android:textColor="#99000000" />
+
+                <Chronometer
+                    android:id="@+id/call_chrono_expanded"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="#99000000" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/call_avatar_expanded"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+
+    <!-- three equal columns, so the round buttons are spread evenly -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/call_btn_hangup_expanded"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:padding="13dp"
+                android:background="@drawable/call_button_circle_red"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/call_action_hangup" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/call_btn_mute_expanded"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:padding="13dp"
+                android:background="@drawable/call_button_circle"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/call_action_mute" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/call_btn_speaker_expanded"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:padding="13dp"
+                android:background="@drawable/call_button_circle"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/call_action_speaker" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

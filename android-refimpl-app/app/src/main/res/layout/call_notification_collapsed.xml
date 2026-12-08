@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Collapsed ongoing-call notification content: caller name as the
-     headline, green "Ongoing call" timer line, and three round buttons
-     (mute, speaker, red hang-up). The round avatar is an ImageView in this
-     layout (NOT Notification.setLargeIcon: Android 12+ would draw that one
-     at the top right and take away width). Drawn by the app so the look is
-     identical on every Android version. -->
+<!-- Collapsed ongoing-call notification content: caller name, a green dot
+     with the grey "Ongoing call - timer" line, three small round buttons
+     (red hang-up, mute, speaker) and the round avatar at the right end.
+     The avatar is an ImageView here (NOT Notification.setLargeIcon, which
+     Android 12+ would draw by itself and take width from this card). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -12,14 +11,6 @@
     android:gravity="center_vertical"
     android:paddingTop="2dp"
     android:paddingBottom="2dp">
-
-    <ImageView
-        android:id="@+id/call_avatar_collapsed"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginEnd="10dp"
-        android:scaleType="centerCrop"
-        android:importantForAccessibility="no" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -32,7 +23,7 @@
             android:id="@+id/call_name_collapsed"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="15sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#DE000000"
             android:maxLines="1"
@@ -44,27 +35,43 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
+            <View
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/call_status_dot" />
+
             <TextView
+                android:id="@+id/call_status_collapsed"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/call_notification_ongoing"
                 android:textSize="12sp"
-                android:textColor="@color/call_notification_green" />
+                android:textColor="#99000000" />
 
             <Chronometer
                 android:id="@+id/call_chrono_collapsed"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="12sp"
-                android:textColor="@color/call_notification_green" />
+                android:textColor="#99000000" />
         </LinearLayout>
     </LinearLayout>
 
     <ImageButton
+        android:id="@+id/call_btn_hangup_collapsed"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:padding="8dp"
+        android:background="@drawable/call_button_circle_red"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/call_action_hangup" />
+
+    <ImageButton
         android:id="@+id/call_btn_mute_collapsed"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:layout_marginStart="4dp"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_marginStart="6dp"
         android:padding="8dp"
         android:background="@drawable/call_button_circle"
         android:scaleType="fitCenter"
@@ -72,21 +79,19 @@
 
     <ImageButton
         android:id="@+id/call_btn_speaker_collapsed"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
         android:layout_marginStart="6dp"
         android:padding="8dp"
         android:background="@drawable/call_button_circle"
         android:scaleType="fitCenter"
         android:contentDescription="@string/call_action_speaker" />
 
-    <ImageButton
-        android:id="@+id/call_btn_hangup_collapsed"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:layout_marginStart="6dp"
-        android:padding="8dp"
-        android:background="@drawable/call_button_circle_red"
-        android:scaleType="fitCenter"
-        android:contentDescription="@string/call_action_hangup" />
+    <ImageView
+        android:id="@+id/call_avatar_collapsed"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="10dp"
+        android:scaleType="centerCrop"
+        android:importantForAccessibility="no" />
 </LinearLayout>
