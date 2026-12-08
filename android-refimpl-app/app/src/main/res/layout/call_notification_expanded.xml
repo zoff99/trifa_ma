@@ -27,13 +27,13 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:layout_marginEnd="12dp">
+            android:layout_marginEnd="8dp">
 
             <TextView
                 android:id="@+id/call_name_expanded"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="24sp"
+                android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="#DE000000"
                 android:maxLines="1"
@@ -59,22 +59,24 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/call_notification_ongoing"
-                    android:textSize="14sp"
+                    android:maxLines="1"
+                    android:textSize="13sp"
                     android:textColor="#99000000" />
 
                 <Chronometer
                     android:id="@+id/call_chrono_expanded"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="14sp"
+                    android:maxLines="1"
+                    android:textSize="13sp"
                     android:textColor="#99000000" />
             </LinearLayout>
         </LinearLayout>
 
         <ImageView
             android:id="@+id/call_avatar_expanded"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:scaleType="centerCrop"
             android:importantForAccessibility="no" />
     </LinearLayout>
