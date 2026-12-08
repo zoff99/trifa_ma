@@ -41,6 +41,22 @@ public class HelperToxNotification
     private static final String TAG = "trifa.Hlp.ToxNoti";
     static int ONGOING_NOTIFICATION_ID = 1030;
 
+    // ------ de-duplication of notification updates ------
+    // "last_posted_signature" remembers what the notification looked like
+    // when we posted it the last time (connection state + title text).
+    // If a new update would show exactly the same thing, we skip the
+    // notify() call. Without this, a caller that runs in a fast loop
+    // (for example the tox main loop error handler) makes Android re-post
+    // the identical notification several times per second, which wakes
+    // up every NotificationListenerService on the device each time.
+    private static String last_posted_signature = null;
+
+    // Notification updates can arrive from different threads at the same
+    // time (each update runs in its own short-lived thread). All reads and
+    // writes of "last_posted_signature" therefore happen inside
+    // synchronized (NOTIFICATION_LOCK) blocks.
+    private static final Object NOTIFICATION_LOCK = new Object();
+
     static Notification tox_notification_setup(Context c, NotificationManager nmn2)
     {
         Log.i(TAG, "tox_notification_setup:start");
@@ -71,6 +87,15 @@ public class HelperToxNotification
             // remove the notification
             NotificationManager nmn2 = (NotificationManager) c.getSystemService(NOTIFICATION_SERVICE);
             nmn2.cancel(ONGOING_NOTIFICATION_ID);
+
+            // the notification is gone now. forget the signature so the
+            // next update posts a fresh notification, even if its content
+            // is the same as before the cancel.
+            synchronized (NOTIFICATION_LOCK)
+            {
+                last_posted_signature = null;
+            }
+
             Log.i(TAG, "tox_notification_cancel:OK");
         }
         catch (Exception e3)
@@ -128,10 +153,40 @@ public class HelperToxNotification
             title = "Tox Service: ONLINE [UDP] " + message;
         }
 
-        try {
-            nmn2.notify(ONGOING_NOTIFICATION_ID, build_notification(c, pendingIntent, a_TOXCONNECTION, title));
-        } catch(Exception ignored) {
+        // ------ post the notification, but only if something changed ------
+        // The "signature" contains everything the user can see:
+        // - the connection state (it selects the small icon)
+        // - the title text (it already contains online/offline,
+        //   bootstrapping, Tor proxy, battery saving and manual logout)
+        // If both are identical to the last posted notification, there is
+        // nothing to update, so we do not call notify() at all.
+        final String signature = a_TOXCONNECTION + "|" + title;
+
+        synchronized (NOTIFICATION_LOCK)
+        {
+            if (signature.equals(last_posted_signature))
+            {
+                // same content as last time -> do not re-post
+                Log.i(TAG, "tox_notification_change:unchanged, skip notify");
+                return;
+            }
+
+            try
+            {
+                nmn2.notify(ONGOING_NOTIFICATION_ID, build_notification(c, pendingIntent, a_TOXCONNECTION, title));
+
+                // remember the new content only AFTER notify() succeeded.
+                // if notify() throws, the next update will try again.
+                last_posted_signature = signature;
+            }
+            catch (Exception e)
+            {
+                // posting can fail, for example when the app is not allowed
+                // to post notifications. do not crash, just log it.
+                Log.i(TAG, "tox_notification_change:notify failed:" + e.getMessage());
+            }
         }
+
         Log.i(TAG, "tox_notification_change:end");
     }
 
