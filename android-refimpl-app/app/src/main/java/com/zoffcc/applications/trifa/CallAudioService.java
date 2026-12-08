@@ -28,9 +28,15 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.pm.ServiceInfo;
+import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
@@ -42,16 +48,15 @@ import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.widget.RemoteViews;
 
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.IconicsDrawable;
 import com.zoffcc.applications.nativeaudio.NativeAudio;
 
 import androidx.core.app.NotificationCompat;
-import androidx.core.app.Person;
 import androidx.core.app.ServiceCompat;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.drawable.IconCompat;
 import androidx.media.app.NotificationCompat.MediaStyle;
 
 import static com.zoffcc.applications.trifa.CallingActivity.callactivity_handler_s;
@@ -85,9 +90,9 @@ public class CallAudioService extends Service
     static int activity_state = 0;
     static notification_and_builder noti_and_builder = null;
     static Context context_gas_static = null;
-    // wall clock time when the call notification was first created.
+    // elapsedRealtime() moment when the call notification was first created.
     // the notification shows a live timer counting up from this moment.
-    static long call_start_wallclock_ms = 0;
+    static long call_start_elapsed_ms = 0;
 
     static final int GAS_PAUSED = 0;
     static final int GAS_PLAYING = 1;
@@ -173,7 +178,7 @@ public class CallAudioService extends Service
         mediaSession.setActive(true);
 
         nm3 = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-        call_start_wallclock_ms = System.currentTimeMillis();
+        call_start_elapsed_ms = SystemClock.elapsedRealtime();
         noti_and_builder = buildNotification(global_gas_status);
         int type = 0;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
@@ -336,16 +341,14 @@ public class CallAudioService extends Service
     }
 
     /**
-     * Build the ongoing call notification with the modern "CallStyle" look
-     * (the native Android call notification style introduced in Android 12):
+     * Build the ongoing call notification with our own custom card:
      *
      *   - the caller's name is the headline, with a round avatar
-     *   - an "Ongoing call" line with a live call timer
-     *   - mute and speaker buttons, plus a prominent hang-up button
+     *   - a green "Ongoing call" line with a live call timer
+     *   - three round buttons: mute, speaker, and a red hang-up
      *
-     * On Android 12+ the system draws the card itself, so it automatically
-     * matches light/dark mode and the device's design. On older Android
-     * versions androidx draws a very similar looking fallback card.
+     * We draw the card ourselves (instead of letting the system draw it)
+     * so the look is exactly what we designed, on every Android version.
      *
      * @param playbackStatus kept for compatibility with the old music-player
      *                       style notification; it is not used anymore.
@@ -362,9 +365,10 @@ public class CallAudioService extends Service
     }
 
     /**
-     * Assemble the CallStyle notification from the current call state.
-     * This runs again whenever something visible changes (caller names,
-     * mute state, speaker state), so the notification always stays current.
+     * Build the two custom views (collapsed and expanded) plus the
+     * notification builder from the current call state. This runs again
+     * whenever something visible changes (caller names, mute state,
+     * speaker state), so the notification always stays current.
      */
     private static NotificationCompat.Builder create_call_builder()
     {
@@ -375,30 +379,104 @@ public class CallAudioService extends Service
             call_names = context_gas_static.getString(R.string.app_name);
         }
 
-        Person.Builder caller_builder = new Person.Builder();
-        caller_builder.setName(call_names);
-        caller_builder.setImportant(true);
+        // ---- round avatar with a green ring ----
+        Bitmap avatar = get_circular_avatar(get_call_avatar_bitmap());
 
-        Bitmap avatar = get_call_avatar_bitmap();
+        // ---- our two custom layouts ----
+        RemoteViews views = new RemoteViews(context_gas_static.getPackageName(),
+                R.layout.call_notification_collapsed);
+        RemoteViews big_views = new RemoteViews(context_gas_static.getPackageName(),
+                R.layout.call_notification_expanded);
+
+        views.setTextViewText(R.id.call_name_collapsed, call_names);
+        big_views.setTextViewText(R.id.call_name_expanded, call_names);
+
         if (avatar != null)
         {
-            caller_builder.setIcon(IconCompat.createWithBitmap(avatar));
+            views.setImageViewBitmap(R.id.call_avatar_collapsed, avatar);
+            big_views.setImageViewBitmap(R.id.call_avatar_expanded, avatar);
         }
 
-        // ---- the prominent hang-up button ----
-        Intent stop_intent = new Intent(context_gas_static, ButtonReceiver.class);
-        stop_intent.setAction(ACTION_STOP);
-        PendingIntent hangup_pending_intent = PendingIntent.getBroadcast(context_gas_static, ACTION_STOP_ID,
-                stop_intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        // ---- live call timer ("Ongoing call  02:34") ----
+        views.setChronometer(R.id.call_chrono_collapsed, call_start_elapsed_ms, null, true);
+        big_views.setChronometer(R.id.call_chrono_expanded, call_start_elapsed_ms, null, true);
 
-        // note: the androidx compat API takes the Person FIRST and the
-        // hang-up PendingIntent SECOND (the reverse of the platform API)
-        NotificationCompat.CallStyle call_style = NotificationCompat.CallStyle.forOngoingCall(caller_builder.build(),
-                hangup_pending_intent);
+        // ---- button icons ----
+        // pick an icon color that stays readable in light and dark mode
+        boolean night_mode = (context_gas_static.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        int icon_color = Color.DKGRAY;
+        if (night_mode)
+        {
+            icon_color = Color.LTGRAY;
+        }
 
+        GoogleMaterial.Icon mute_icon = GoogleMaterial.Icon.gmd_mic;
+        String mute_title = context_gas_static.getString(R.string.call_action_mute);
+        if (trifa_is_MicrophoneMute)
+        {
+            mute_icon = GoogleMaterial.Icon.gmd_mic_off;
+            mute_title = context_gas_static.getString(R.string.call_action_unmute);
+        }
+
+        GoogleMaterial.Icon speaker_icon = GoogleMaterial.Icon.gmd_volume_off;
+        try
+        {
+            if (Callstate.get().audio_speaker)
+            {
+                speaker_icon = GoogleMaterial.Icon.gmd_volume_up;
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+
+        Bitmap mute_bitmap = drawableToBitmap(
+                new IconicsDrawable(context_gas_static).icon(mute_icon).color(icon_color).sizeDp(24));
+        Bitmap speaker_bitmap = drawableToBitmap(
+                new IconicsDrawable(context_gas_static).icon(speaker_icon).color(icon_color).sizeDp(24));
+        Bitmap hangup_bitmap = drawableToBitmap(
+                new IconicsDrawable(context_gas_static).icon(GoogleMaterial.Icon.gmd_call_end).color(
+                        Color.WHITE).sizeDp(24));
+
+        views.setImageViewBitmap(R.id.call_btn_mute_collapsed, mute_bitmap);
+        views.setImageViewBitmap(R.id.call_btn_speaker_collapsed, speaker_bitmap);
+        views.setImageViewBitmap(R.id.call_btn_hangup_collapsed, hangup_bitmap);
+        big_views.setImageViewBitmap(R.id.call_btn_mute_expanded, mute_bitmap);
+        big_views.setImageViewBitmap(R.id.call_btn_speaker_expanded, speaker_bitmap);
+        big_views.setImageViewBitmap(R.id.call_btn_hangup_expanded, hangup_bitmap);
+
+        // ---- what happens when a button is tapped ----
+        PendingIntent mute_pending_intent = make_button_pending_intent(ACTION_MUTE, ACTION_MUTE_ID);
+        PendingIntent speaker_pending_intent = make_button_pending_intent(ACTION_SPEAKER, ACTION_SPEAKER_ID);
+        PendingIntent hangup_pending_intent = make_button_pending_intent(ACTION_STOP, ACTION_STOP_ID);
+
+        views.setOnClickPendingIntent(R.id.call_btn_mute_collapsed, mute_pending_intent);
+        views.setOnClickPendingIntent(R.id.call_btn_speaker_collapsed, speaker_pending_intent);
+        views.setOnClickPendingIntent(R.id.call_btn_hangup_collapsed, hangup_pending_intent);
+        big_views.setOnClickPendingIntent(R.id.call_btn_mute_expanded, mute_pending_intent);
+        big_views.setOnClickPendingIntent(R.id.call_btn_speaker_expanded, speaker_pending_intent);
+        big_views.setOnClickPendingIntent(R.id.call_btn_hangup_expanded, hangup_pending_intent);
+
+        // ---- accessibility: describe the buttons for screen readers ----
+        String speaker_title = context_gas_static.getString(R.string.call_action_speaker);
+        String hangup_title = context_gas_static.getString(R.string.call_action_hangup);
+        views.setContentDescription(R.id.call_btn_mute_collapsed, mute_title);
+        views.setContentDescription(R.id.call_btn_speaker_collapsed, speaker_title);
+        views.setContentDescription(R.id.call_btn_hangup_collapsed, hangup_title);
+        big_views.setContentDescription(R.id.call_btn_mute_expanded, mute_title);
+        big_views.setContentDescription(R.id.call_btn_speaker_expanded, speaker_title);
+        big_views.setContentDescription(R.id.call_btn_hangup_expanded, hangup_title);
+
+        // ---- the notification itself ----
         NotificationCompat.Builder b = new NotificationCompat.Builder(context_gas_static, CallingActivity.channelId);
-        b.setStyle(call_style);
         b.setSmallIcon(R.drawable.chat_ic_phone);
+        b.setStyle(new NotificationCompat.DecoratedCustomViewStyle());
+        b.setCustomContentView(views);
+        b.setCustomBigContentView(big_views);
+        b.setContentTitle(call_names);
+        b.setContentText(context_gas_static.getString(R.string.call_notification_ongoing));
         // Mark this notification as a call, so the system and other apps
         // (for example Always-On-Display notification listeners) can
         // recognize it as an ongoing call and treat it accordingly.
@@ -408,13 +486,7 @@ public class CallAudioService extends Service
         b.setAutoCancel(false);
         b.setLocalOnly(true);
         b.setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
-        // The accent color tints the card background on Android 12+
-        // (a soft green tint).
         b.setColor(context_gas_static.getResources().getColor(R.color.call_notification_green));
-
-        // ---- live call timer ("Ongoing call  02:34") ----
-        b.setWhen(call_start_wallclock_ms);
-        b.setUsesChronometer(true);
         b.setShowWhen(false);
 
         // ---- tapping the card itself opens the call screen ----
@@ -424,39 +496,66 @@ public class CallAudioService extends Service
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         b.setContentIntent(content_pending_intent);
 
-        // ---- mute button ----
-        // gray icons stay readable on both light and dark cards
-        GoogleMaterial.Icon mute_icon = GoogleMaterial.Icon.gmd_mic;
-        String mute_title = context_gas_static.getString(R.string.call_action_mute);
-        if (trifa_is_MicrophoneMute)
+        return b;
+    }
+
+    /**
+     * Small helper: a PendingIntent that sends one of our button broadcasts
+     * (mute / speaker / hang-up) to ButtonReceiver when the button is tapped.
+     */
+    private static PendingIntent make_button_pending_intent(String action, int request_code)
+    {
+        Intent intent = new Intent(context_gas_static, ButtonReceiver.class);
+        intent.setAction(action);
+        return PendingIntent.getBroadcast(context_gas_static, request_code, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    /**
+     * Crop a bitmap into a circle and draw a thin green ring around it,
+     * so the avatar looks round in the notification. If anything goes
+     * wrong, the original bitmap is returned unchanged.
+     */
+    private static Bitmap get_circular_avatar(Bitmap source)
+    {
+        if (source == null)
         {
-            mute_icon = GoogleMaterial.Icon.gmd_mic_off;
-            mute_title = context_gas_static.getString(R.string.call_action_unmute);
+            return null;
         }
 
-        Drawable mute_drawable = new IconicsDrawable(context_gas_static).icon(mute_icon).color(Color.GRAY).sizeDp(24);
+        try
+        {
+            int size = Math.min(source.getWidth(), source.getHeight());
+            Bitmap output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(output);
 
-        Intent mute_intent = new Intent(context_gas_static, ButtonReceiver.class);
-        mute_intent.setAction(ACTION_MUTE);
-        PendingIntent mute_pending_intent = PendingIntent.getBroadcast(context_gas_static, ACTION_MUTE_ID,
-                mute_intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            // draw the bitmap through a circular "window" (center-cropped)
+            BitmapShader shader = new BitmapShader(source, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+            Matrix matrix = new Matrix();
+            matrix.postTranslate((size - source.getWidth()) / 2f, (size - source.getHeight()) / 2f);
+            shader.setLocalMatrix(matrix);
 
-        b.addAction(new NotificationCompat.Action.Builder(IconCompat.createWithBitmap(drawableToBitmap(mute_drawable)),
-                mute_title, mute_pending_intent).build());
+            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            paint.setShader(shader);
+            float radius = size / 2f;
+            canvas.drawCircle(radius, radius, radius, paint);
 
-        // ---- speaker button ----
-        Drawable speaker_drawable = new IconicsDrawable(context_gas_static).icon(
-                GoogleMaterial.Icon.gmd_volume_up).color(Color.GRAY).sizeDp(24);
+            // thin green ring around the avatar
+            Paint ring_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            ring_paint.setStyle(Paint.Style.STROKE);
+            ring_paint.setStrokeWidth(size * 0.05f);
+            ring_paint.setColor(context_gas_static.getResources().getColor(R.color.call_notification_green));
+            float ring_radius = radius - (ring_paint.getStrokeWidth() / 2f);
+            canvas.drawCircle(radius, radius, ring_radius, ring_paint);
 
-        Intent speaker_intent = new Intent(context_gas_static, ButtonReceiver.class);
-        speaker_intent.setAction(ACTION_SPEAKER);
-        PendingIntent speaker_pending_intent = PendingIntent.getBroadcast(context_gas_static, ACTION_SPEAKER_ID,
-                speaker_intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            return output;
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
 
-        b.addAction(new NotificationCompat.Action.Builder(IconCompat.createWithBitmap(drawableToBitmap(speaker_drawable)),
-                context_gas_static.getString(R.string.call_action_speaker), speaker_pending_intent).build());
-
-        return b;
+        return source;
     }
 
     /**

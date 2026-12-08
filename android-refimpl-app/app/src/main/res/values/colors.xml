@@ -6,6 +6,8 @@
     <!-- accent for the ongoing call notification (CallStyle tints the
          card background from this color on Android 12+) -->
     <color name="call_notification_green">#00A884</color>
+    <!-- red round hang-up button in the ongoing call notification -->
+    <color name="call_hangup_red">#E53935</color>
 
     <color name="black_overlay">#66000000</color>
 
