@@ -2433,65 +2433,150 @@ public class TrifaToxService extends Service
         }
     }
 
+    /**
+     * Sets the "wake up again" alarm for battery saving mode.
+     *
+     * WHY THIS METHOD IS CAREFUL WITH PERMISSIONS:
+     * On Android 12+ an exact alarm needs the special "Alarms and reminders"
+     * permission (SCHEDULE_EXACT_ALARM). Because this app targets SDK 33,
+     * that permission is OFF by default on Android 13+ devices.
+     * Calling setExactAndAllowWhileIdle() without it throws a
+     * SecurityException. That exception used to escape into the tox main
+     * loop, where the catch block re-posted the service notification on
+     * EVERY loop iteration (about 4 times per second, notification id 1030),
+     * and battery saving mode never actually slept.
+     *
+     * THE FIX:
+     * Ask canScheduleExactAlarms() first. If the answer is "no", use the
+     * inexact setAndAllowWhileIdle() instead. It needs no permission, and
+     * inexact is good enough here because the wakeup time already has
+     * 5 to 20 seconds of random jitter added on purpose.
+     * Every risky call is wrapped in try/catch, so a failing alarm can
+     * never crash the battery saving path again.
+     */
     private void set_alarm_for_battery_saving_sleep()
     {
-        // ---------------------------------------------------------
-        Intent intent_wakeup = new Intent(getApplicationContext(), WakeupAlarmReceiver.class);
-        // intentWakeFullBroacastReceiver.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
-        PendingIntent alarmIntent = PendingIntent.getBroadcast(getApplicationContext(), 1001,
-                                                               intent_wakeup,
-                                                               PendingIntent.FLAG_CANCEL_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-        getApplicationContext();
-        AlarmManager alarmManager = (AlarmManager) getApplicationContext().getSystemService(
-                ALARM_SERVICE);
+        // ------ step 1: when should the alarm wake us up? ------
+        // sleep duration + a random 5 to 20 seconds, so that many devices
+        // do not all wake up at exactly the same moment
+        final long wakeup_at = System.currentTimeMillis() +
+                               BATTERY_OPTIMIZATION_SLEEP_IN_MILLIS +
+                               (int) (Math.random() * 15000d) + 5000;
 
+        Log.i(TAG, "get BATTERY_OPTIMIZATION_SLEEP_IN_MILLIS:" +
+                   BATTERY_OPTIMIZATION_SLEEP_IN_MILLIS);
+
+        // ------ step 2: build the PendingIntent for the wakeup receiver ------
+        PendingIntent alarmIntent = null;
+        try
+        {
+            Intent intent_wakeup = new Intent(getApplicationContext(), WakeupAlarmReceiver.class);
+            alarmIntent = PendingIntent.getBroadcast(getApplicationContext(), 1001,
+                                                   intent_wakeup,
+                                                   PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "set_alarm_for_battery_saving_sleep:EE01:" + e.getMessage());
+        }
+
+        if (alarmIntent == null)
+        {
+            // without a PendingIntent no alarm can be set.
+            // return quietly instead of throwing: the tox main loop must
+            // keep running, other wakeup triggers still work.
+            Log.i(TAG, "set_alarm_for_battery_saving_sleep:no alarmIntent, skip alarm");
+            return;
+        }
+
+        // ------ step 3: get the system AlarmManager ------
+        AlarmManager alarmManager = null;
+        try
+        {
+            alarmManager = (AlarmManager) getApplicationContext().getSystemService(ALARM_SERVICE);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "set_alarm_for_battery_saving_sleep:EE02:" + e.getMessage());
+        }
+
+        if (alarmManager == null)
+        {
+            // no AlarmManager (should never happen) -> skip the alarm
+            Log.i(TAG, "set_alarm_for_battery_saving_sleep:no alarmManager, skip alarm");
+            return;
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
         {
-            //alarmManager.setExactAndAllowWhileIdle(
-            //        AlarmManager.ELAPSED_REALTIME_WAKEUP,
-            //        SystemClock.elapsedRealtime() +
-            //        BATTERY_OPTIMIZATION_SLEEP_IN_MILLIS +
-            //        (int) (Math.random() * 15000d) + 5000, alarmIntent);
+            // ------ step 4: are we allowed to set an EXACT alarm? ------
+            // Android 12 (S) introduced the "Alarms and reminders" permission.
+            // On older Android versions there is no such restriction.
+            boolean can_schedule_exact = true;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+            {
+                try
+                {
+                    can_schedule_exact = alarmManager.canScheduleExactAlarms();
+                }
+                catch (Exception e)
+                {
+                    // if we cannot even ask, assume "no" and stay safe
+                    can_schedule_exact = false;
+                }
+                Log.i(TAG, "canScheduleExactAlarms:" + can_schedule_exact);
+            }
 
-            Log.i(TAG, "get BATTERY_OPTIMIZATION_SLEEP_IN_MILLIS:" +
-                       BATTERY_OPTIMIZATION_SLEEP_IN_MILLIS);
-
+            // ------ step 5: set the alarm, exact if allowed, inexact otherwise ------
             try
             {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+                if (can_schedule_exact)
                 {
-                    if (alarmManager.canScheduleExactAlarms())
-                    {
-                        Log.i(TAG, "canScheduleExactAlarms:true");
-                    }
-                    else
-                    {
-                        Log.i(TAG, "canScheduleExactAlarms:**FALSE**");
-                    }
+                    alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, wakeup_at, alarmIntent);
+                }
+                else
+                {
+                    // inexact alarm: needs no permission, may fire a bit later,
+                    // which is fine for battery saving mode
+                    alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, wakeup_at, alarmIntent);
                 }
             }
-            catch(Exception e)
+            catch (Exception e)
             {
+                Log.i(TAG, "set_alarm_for_battery_saving_sleep:EE03:" + e.getMessage());
+                // last resort: try the inexact alarm once.
+                // it must never throw into the tox main loop.
+                try
+                {
+                    alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, wakeup_at, alarmIntent);
+                }
+                catch (Exception e2)
+                {
+                    Log.i(TAG, "set_alarm_for_battery_saving_sleep:EE04:" + e2.getMessage());
+                }
             }
-            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,
-                                                   System.currentTimeMillis() +
-                                                   BATTERY_OPTIMIZATION_SLEEP_IN_MILLIS +
-                                                   (int) (Math.random() * 15000d) + 5000,
-                                                   alarmIntent);
         }
         else
         {
-            //alarmManager.setExact(AlarmManager.ELAPSED_REALTIME_WAKEUP,
-            //                      SystemClock.elapsedRealtime() +
-            //                      BATTERY_OPTIMIZATION_SLEEP_IN_MILLIS +
-            //                      (int) (Math.random() * 15000d) + 5000,
-            //                      alarmIntent);
-
-            alarmManager.setExact(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() +
-                                                           BATTERY_OPTIMIZATION_SLEEP_IN_MILLIS +
-                                                           (int) (Math.random() * 15000d) +
-                                                           5000, alarmIntent);
+            // ------ Android 5.x (API 21/22): no exact alarm permission exists,
+            // and setAndAllowWhileIdle() does not exist yet, so use setExact() ------
+            try
+            {
+                alarmManager.setExact(AlarmManager.RTC_WAKEUP, wakeup_at, alarmIntent);
+            }
+            catch (Exception e)
+            {
+                Log.i(TAG, "set_alarm_for_battery_saving_sleep:EE05:" + e.getMessage());
+                // last resort: a normal (inexact) alarm, available on all versions
+                try
+                {
+                    alarmManager.set(AlarmManager.RTC_WAKEUP, wakeup_at, alarmIntent);
+                }
+                catch (Exception e2)
+                {
+                    Log.i(TAG, "set_alarm_for_battery_saving_sleep:EE06:" + e2.getMessage());
+                }
+            }
         }
     }
 
