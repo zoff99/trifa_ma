@@ -190,11 +190,19 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     // change the look of the incoming call answer screen
     static View bottom_bar_view = null;
     static View audio_meters_view = null;
+    static View answer_target_static = null;
     // distance of the bottom button bar from the bottom screen edge, in dp
     // (must match android:layout_marginBottom of @id/bottom in the layout)
     private static final int BOTTOM_BAR_MARGIN_DP_RUNNING_CALL = 24;
     // on the incoming call answer screen the buttons sit higher
     private static final int BOTTOM_BAR_MARGIN_DP_INCOMING_ANSWER = 72;
+    // size of the round accept and decline buttons, in dp
+    // (the running call values must match the layout: 56dp buttons, 16dp padding)
+    private static final int ANSWER_BUTTON_SIZE_DP_RUNNING_CALL = 56;
+    private static final int ANSWER_BUTTON_PADDING_DP_RUNNING_CALL = 16;
+    // on the incoming call answer screen they are larger, like in other call apps
+    private static final int ANSWER_BUTTON_SIZE_DP_INCOMING_ANSWER = 80;
+    private static final int ANSWER_BUTTON_PADDING_DP_INCOMING_ANSWER = 22;
     ImageButton decline_button = null;
     // Drag-to-answer (Design C): lift the green button up to the target ring.
     ImageView answer_target = null;
@@ -381,6 +389,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         update_custom_status();
         accept_button = (ImageButton) findViewById(R.id.accept_button);
         bottom_bar_view = findViewById(R.id.bottom);
+        answer_target_static = findViewById(R.id.call_answer_target);
         audio_meters_view = findViewById(R.id.call_audio_meters);
         decline_button = (ImageButton) findViewById(R.id.decline_button);
         answer_target = (ImageView) findViewById(R.id.call_answer_target);
@@ -1307,9 +1316,44 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     }
 
     /**
+     * Give a round button and the box around it a new size (in dp).
+     * The box only gets the new height, its width is shared by the bar.
+     */
+    static void set_answer_button_size(View button, View box, int size_dp, int padding_dp)
+    {
+        if (button != null)
+        {
+            set_view_size_dp(button, size_dp);
+            button.setPadding(dp(padding_dp), dp(padding_dp), dp(padding_dp), dp(padding_dp));
+        }
+
+        if (box != null)
+        {
+            ViewGroup.LayoutParams box_params = box.getLayoutParams();
+            if (box_params != null)
+            {
+                box_params.height = dp(size_dp);
+                box.setLayoutParams(box_params);
+            }
+        }
+    }
+
+    static void set_view_size_dp(View view, int size_dp)
+    {
+        ViewGroup.LayoutParams view_params = view.getLayoutParams();
+        if (view_params != null)
+        {
+            view_params.width = dp(size_dp);
+            view_params.height = dp(size_dp);
+            view.setLayoutParams(view_params);
+        }
+    }
+
+    /**
      * The incoming call answer screen (accept and decline button waiting)
      * looks a bit different from the screen of a running call:
      *   - the buttons sit higher, away from the bottom edge of the screen
+     *   - the accept and decline buttons are larger
      *   - the audio level bars are hidden, there is no audio to show yet
      * When the call is answered the normal look comes back.
      */
@@ -1339,6 +1383,29 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             if (audio_meters_view != null)
             {
                 audio_meters_view.setVisibility(incoming_answer_screen ? View.GONE : View.VISIBLE);
+            }
+
+            int button_size_dp = ANSWER_BUTTON_SIZE_DP_RUNNING_CALL;
+            int button_padding_dp = ANSWER_BUTTON_PADDING_DP_RUNNING_CALL;
+            if (incoming_answer_screen)
+            {
+                button_size_dp = ANSWER_BUTTON_SIZE_DP_INCOMING_ANSWER;
+                button_padding_dp = ANSWER_BUTTON_PADDING_DP_INCOMING_ANSWER;
+            }
+
+            if (bottom_bar_view != null)
+            {
+                // the button and the box around it (the box must grow too)
+                set_answer_button_size(bottom_bar_view.findViewById(R.id.decline_button),
+                        bottom_bar_view.findViewById(R.id.call_action_end), button_size_dp, button_padding_dp);
+                set_answer_button_size(accept_button,
+                        bottom_bar_view.findViewById(R.id.call_action_accept), button_size_dp, button_padding_dp);
+            }
+
+            // the ring at the end of the drag has the size of the button
+            if (answer_target_static != null)
+            {
+                set_view_size_dp(answer_target_static, button_size_dp);
             }
         }
         catch (Exception e)
