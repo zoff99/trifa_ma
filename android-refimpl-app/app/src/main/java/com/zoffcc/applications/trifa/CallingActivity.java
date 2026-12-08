@@ -203,6 +203,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     // on the incoming call answer screen they are larger, like in other call apps
     private static final int ANSWER_BUTTON_SIZE_DP_INCOMING_ANSWER = 80;
     private static final int ANSWER_BUTTON_PADDING_DP_INCOMING_ANSWER = 22;
+    // the 'drag up to answer' text sits this far above the target ring, in dp
+    private static final int ANSWER_HINT_GAP_DP = 14;
+    // about half the height of the hint text line (12sp), in dp
+    private static final int ANSWER_HINT_HALF_HEIGHT_DP = 8;
     ImageButton decline_button = null;
     // Drag-to-answer (Design C): lift the green button up to the target ring.
     ImageView answer_target = null;
@@ -1444,7 +1448,11 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
             if (answer_hint != null)
             {
-                answer_hint.setTranslationY(-answer_drag_distance_px - dp(42));
+                // above the top edge of the target ring: half of the ring,
+                // a gap, and half of the hint text itself
+                answer_hint.setTranslationY(-answer_drag_distance_px
+                        - dp((ANSWER_BUTTON_SIZE_DP_INCOMING_ANSWER / 2)
+                        + ANSWER_HINT_GAP_DP + ANSWER_HINT_HALF_HEIGHT_DP));
             }
 
             accept_button.setOnTouchListener(new View.OnTouchListener()
