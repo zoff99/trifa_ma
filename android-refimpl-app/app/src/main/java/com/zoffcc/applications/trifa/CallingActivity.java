@@ -186,6 +186,15 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static ImageView caller_avatar_view;
     static ImageView call_contact_avatar;
     static ImageButton accept_button = null;
+    // the bottom button bar and the two audio level bars, only needed to
+    // change the look of the incoming call answer screen
+    static View bottom_bar_view = null;
+    static View audio_meters_view = null;
+    // distance of the bottom button bar from the bottom screen edge, in dp
+    // (must match android:layout_marginBottom of @id/bottom in the layout)
+    private static final int BOTTOM_BAR_MARGIN_DP_RUNNING_CALL = 24;
+    // on the incoming call answer screen the buttons sit higher
+    private static final int BOTTOM_BAR_MARGIN_DP_INCOMING_ANSWER = 72;
     ImageButton decline_button = null;
     // Drag-to-answer (Design C): lift the green button up to the target ring.
     ImageView answer_target = null;
@@ -371,6 +380,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         call_status_battery = (TextView) findViewById(R.id.call_status_battery);
         update_custom_status();
         accept_button = (ImageButton) findViewById(R.id.accept_button);
+        bottom_bar_view = findViewById(R.id.bottom);
+        audio_meters_view = findViewById(R.id.call_audio_meters);
         decline_button = (ImageButton) findViewById(R.id.decline_button);
         answer_target = (ImageView) findViewById(R.id.call_answer_target);
         answer_rail = findViewById(R.id.call_answer_rail);
@@ -1285,6 +1296,54 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         if (button.getParent() instanceof View)
         {
             ((View) button.getParent()).setVisibility(v);
+        }
+
+        if (button == accept_button)
+        {
+            // the accept button is only shown while an incoming call waits
+            // for an answer, so it also tells us which screen state we are in
+            update_incoming_answer_layout(visible);
+        }
+    }
+
+    /**
+     * The incoming call answer screen (accept and decline button waiting)
+     * looks a bit different from the screen of a running call:
+     *   - the buttons sit higher, away from the bottom edge of the screen
+     *   - the audio level bars are hidden, there is no audio to show yet
+     * When the call is answered the normal look comes back.
+     */
+    static void update_incoming_answer_layout(boolean incoming_answer_screen)
+    {
+        try
+        {
+            if (bottom_bar_view != null)
+            {
+                ViewGroup.LayoutParams params = bottom_bar_view.getLayoutParams();
+                if (params instanceof ViewGroup.MarginLayoutParams)
+                {
+                    ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) params;
+                    int wanted_bottom_margin = dp(BOTTOM_BAR_MARGIN_DP_RUNNING_CALL);
+                    if (incoming_answer_screen)
+                    {
+                        wanted_bottom_margin = dp(BOTTOM_BAR_MARGIN_DP_INCOMING_ANSWER);
+                    }
+                    if (margins.bottomMargin != wanted_bottom_margin)
+                    {
+                        margins.bottomMargin = wanted_bottom_margin;
+                        bottom_bar_view.setLayoutParams(margins);
+                    }
+                }
+            }
+
+            if (audio_meters_view != null)
+            {
+                audio_meters_view.setVisibility(incoming_answer_screen ? View.GONE : View.VISIBLE);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
