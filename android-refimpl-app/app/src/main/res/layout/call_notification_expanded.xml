@@ -1,68 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Expanded ongoing-call notification: larger round avatar, caller name,
-     green "Ongoing call" timer line, and a centered row of three large
-     round buttons (mute, speaker, red hang-up). -->
+<!-- Expanded ongoing-call notification content: caller name, green
+     "Ongoing call" timer line, and a centered row of three large round
+     buttons (mute, speaker, red hang-up). The round avatar is shown by
+     the system in the left icon column (Notification.setLargeIcon). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingStart="8dp"
+    android:paddingStart="2dp"
     android:paddingEnd="8dp"
     android:paddingTop="6dp"
     android:paddingBottom="8dp">
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/call_name_expanded"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="#DE000000"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:layout_marginTop="2dp">
 
-        <ImageView
-            android:id="@+id/call_avatar_expanded"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:scaleType="fitCenter"
-            android:contentDescription="@string/call_notification_ongoing" />
-
-        <LinearLayout
-            android:layout_width="0dp"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="12dp">
+            android:text="@string/call_notification_ongoing"
+            android:textSize="13sp"
+            android:textColor="@color/call_notification_green" />
 
-            <TextView
-                android:id="@+id/call_name_expanded"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:textColor="?android:attr/textColorPrimary"
-                android:maxLines="1"
-                android:ellipsize="end" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginTop="2dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/call_notification_ongoing"
-                    android:textSize="13sp"
-                    android:textColor="@color/call_notification_green" />
-
-                <Chronometer
-                    android:id="@+id/call_chrono_expanded"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="13sp"
-                    android:textColor="@color/call_notification_green" />
-            </LinearLayout>
-        </LinearLayout>
+        <Chronometer
+            android:id="@+id/call_chrono_expanded"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textColor="@color/call_notification_green" />
     </LinearLayout>
 
     <LinearLayout

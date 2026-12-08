@@ -1,29 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Collapsed ongoing-call notification: round avatar, caller name as the
+<!-- Collapsed ongoing-call notification content: caller name as the
      headline, green "Ongoing call" timer line, and three round buttons
-     (mute, speaker, red hang-up). Drawn by the app so the look is identical
-     on every Android version. -->
+     (mute, speaker, red hang-up). The round avatar is shown by the system
+     in the left icon column (Notification.setLargeIcon), so it is NOT
+     part of this layout. Drawn by the app so the look is identical on
+     every Android version. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="64dp"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingStart="4dp"
+    android:paddingStart="2dp"
     android:paddingEnd="4dp">
-
-    <ImageView
-        android:id="@+id/call_avatar_collapsed"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:scaleType="fitCenter"
-        android:contentDescription="@string/call_notification_ongoing" />
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:layout_marginStart="10dp"
         android:layout_marginEnd="6dp">
 
         <TextView
@@ -32,7 +26,7 @@
             android:layout_height="wrap_content"
             android:textSize="15sp"
             android:textStyle="bold"
-            android:textColor="?android:attr/textColorPrimary"
+            android:textColor="#DE000000"
             android:maxLines="1"
             android:ellipsize="end" />
 

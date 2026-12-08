@@ -64,6 +64,7 @@ import static com.zoffcc.applications.trifa.CallingActivity.mute_button;
 import static com.zoffcc.applications.trifa.CallingActivity.stop_active_call;
 import static com.zoffcc.applications.trifa.CallingActivity.trifa_is_MicrophoneMute;
 import static com.zoffcc.applications.trifa.GroupMessageListActivity.init_native_audio_stuff;
+import static com.zoffcc.applications.trifa.HelperFriend.main_get_friend;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
 import static com.zoffcc.applications.trifa.HelperGeneric.drawableToBitmap;
 import static com.zoffcc.applications.trifa.HelperGeneric.get_vfs_image_filename_friend_avatar;
@@ -380,7 +381,13 @@ public class CallAudioService extends Service
         }
 
         // ---- round avatar with a green ring ----
+        // This is shown by the system in the left icon column of the
+        // notification (setLargeIcon below), NOT inside our custom layout.
         Bitmap avatar = get_circular_avatar(get_call_avatar_bitmap());
+
+        // ---- are we in dark mode? pick readable colors accordingly ----
+        boolean night_mode = (context_gas_static.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
 
         // ---- our two custom layouts ----
         RemoteViews views = new RemoteViews(context_gas_static.getPackageName(),
@@ -391,11 +398,17 @@ public class CallAudioService extends Service
         views.setTextViewText(R.id.call_name_collapsed, call_names);
         big_views.setTextViewText(R.id.call_name_expanded, call_names);
 
-        if (avatar != null)
+        // The caller name must match the notification background: near-white
+        // text in dark mode, near-black text in light mode. A theme attribute
+        // like ?android:attr/textColorPrimary resolves against the APP theme,
+        // not the notification shade, so it can end up dark-on-dark.
+        int name_color = Color.parseColor("#DE000000");
+        if (night_mode)
         {
-            views.setImageViewBitmap(R.id.call_avatar_collapsed, avatar);
-            big_views.setImageViewBitmap(R.id.call_avatar_expanded, avatar);
+            name_color = Color.WHITE;
         }
+        views.setTextColor(R.id.call_name_collapsed, name_color);
+        big_views.setTextColor(R.id.call_name_expanded, name_color);
 
         // ---- live call timer ("Ongoing call  02:34") ----
         views.setChronometer(R.id.call_chrono_collapsed, call_start_elapsed_ms, null, true);
@@ -403,8 +416,6 @@ public class CallAudioService extends Service
 
         // ---- button icons ----
         // pick an icon color that stays readable in light and dark mode
-        boolean night_mode = (context_gas_static.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         int icon_color = Color.DKGRAY;
         if (night_mode)
         {
@@ -472,6 +483,10 @@ public class CallAudioService extends Service
         // ---- the notification itself ----
         NotificationCompat.Builder b = new NotificationCompat.Builder(context_gas_static, CallingActivity.channelId);
         b.setSmallIcon(R.drawable.chat_ic_phone);
+        // Show the round avatar in the system's left icon column. Without a
+        // large icon that column stays empty, which looks like a strange
+        // blank gap on the left of the notification.
+        b.setLargeIcon(avatar);
         b.setStyle(new NotificationCompat.DecoratedCustomViewStyle());
         b.setCustomContentView(views);
         b.setCustomBigContentView(big_views);
@@ -567,28 +582,47 @@ public class CallAudioService extends Service
     {
         try
         {
-            String fname = get_vfs_image_filename_friend_avatar(
-                    tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey));
-
-            if (fname != null)
+            // Find the friend we are currently talking to (same lookup the
+            // call screen uses).
+            long friendnum = Callstate.get().friend_number;
+            if ((friendnum < 0) && (Callstate.get().friend_pubkey != null))
             {
-                Bitmap decoded = BitmapFactory.decodeFile(fname);
-                if (decoded != null)
-                {
-                    // keep the bitmap small: notifications have a strict
-                    // memory limit, and the avatar is only shown tiny
-                    int max_side = Math.max(decoded.getWidth(), decoded.getHeight());
-                    if (max_side > 256)
-                    {
-                        float scale = 256f / max_side;
-                        Bitmap scaled = Bitmap.createScaledBitmap(decoded,
-                                Math.round(decoded.getWidth() * scale),
-                                Math.round(decoded.getHeight() * scale), true);
-                        decoded.recycle();
-                        return scaled;
-                    }
+                friendnum = tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey);
+            }
 
-                    return decoded;
+            if (friendnum >= 0)
+            {
+                com.zoffcc.applications.sorm.FriendList fl = main_get_friend(friendnum);
+                if ((fl != null) && (fl.avatar_pathname != null) && (fl.avatar_filename != null))
+                {
+                    String fname = fl.avatar_pathname + "/" + fl.avatar_filename;
+
+                    // The avatar lives inside the encrypted virtual file
+                    // system, so we must read its DECRYPTED bytes. A plain
+                    // BitmapFactory.decodeFile() would only see encrypted
+                    // garbage and always fall back to the placeholder.
+                    byte[] avatar_bytes = read_vfs_file_bytes(fname);
+                    if (avatar_bytes != null)
+                    {
+                        Bitmap decoded = BitmapFactory.decodeByteArray(avatar_bytes, 0, avatar_bytes.length);
+                        if (decoded != null)
+                        {
+                            // keep the bitmap small: notifications have a strict
+                            // memory limit, and the avatar is only shown tiny
+                            int max_side = Math.max(decoded.getWidth(), decoded.getHeight());
+                            if (max_side > 256)
+                            {
+                                float scale = 256f / max_side;
+                                Bitmap scaled = Bitmap.createScaledBitmap(decoded,
+                                        Math.round(decoded.getWidth() * scale),
+                                        Math.round(decoded.getHeight() * scale), true);
+                                decoded.recycle();
+                                return scaled;
+                            }
+
+                            return decoded;
+                        }
+                    }
                 }
             }
         }
@@ -597,6 +631,7 @@ public class CallAudioService extends Service
             e.printStackTrace();
         }
 
+        // Fallback: the round placeholder avatar.
         try
         {
             Drawable placeholder = ContextCompat.getDrawable(context_gas_static, R.drawable.call_avatar_placeholder);
@@ -608,6 +643,67 @@ public class CallAudioService extends Service
         catch (Throwable e)
         {
             e.printStackTrace();
+        }
+
+        return null;
+    }
+
+    /**
+     * Read a file out of the (encrypted) virtual file system and return its
+     * decrypted bytes. Returns null if the file does not exist or cannot be
+     * read. When the VFS is not encrypted, a normal file read is used.
+     */
+    private static byte[] read_vfs_file_bytes(String fname)
+    {
+        java.io.InputStream is = null;
+        try
+        {
+            if (MainActivity.VFS_ENCRYPT)
+            {
+                info.guardianproject.iocipher.File f = new info.guardianproject.iocipher.File(fname);
+                if (!f.exists())
+                {
+                    return null;
+                }
+                is = new info.guardianproject.iocipher.FileInputStream(f);
+            }
+            else
+            {
+                java.io.File f = new java.io.File(fname);
+                if (!f.exists())
+                {
+                    return null;
+                }
+                is = new java.io.FileInputStream(f);
+            }
+
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int length;
+            while ((length = is.read(chunk)) > 0)
+            {
+                buffer.write(chunk, 0, length);
+            }
+
+            return buffer.toByteArray();
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+        finally
+        {
+            try
+            {
+                if (is != null)
+                {
+                    is.close();
+                }
+            }
+            catch (Throwable e)
+            {
+                e.printStackTrace();
+            }
         }
 
         return null;
