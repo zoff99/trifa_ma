@@ -929,6 +929,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                             update_mute_button();
                             audio_bar_in_v.setLevel(0);
                         }
+
+                        // the notification has its own mute button, show the
+                        // new state there too
+                        CallAudioService.rebuild_and_post_notification();
                     }
                     catch (Exception e)
                     {
