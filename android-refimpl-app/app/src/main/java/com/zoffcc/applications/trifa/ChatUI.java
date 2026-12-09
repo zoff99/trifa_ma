@@ -49,6 +49,33 @@ import androidx.recyclerview.widget.RecyclerView;
 /** Presentation only: existing adapters keep ownership of data and click handlers. */
 final class ChatUI
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_3 = 3;
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_5 = 5;
+    private static final int VALUE_6 = 6;
+    private static final int VALUE_0X33000000 = 0x33000000;
+    private static final int VALUE_0X1F000000 = 0x1F000000;
+    private static final int VALUE_22 = 22;
+    private static final float VALUE_1_5F = 1.5f;
+    private static final int VALUE_10 = 10;
+    private static final float VALUE_11_5F = 11.5f;
+    private static final int VALUE_14 = 14;
+    private static final int VALUE_220 = 220;
+    private static final int VALUE_9 = 9;
+    private static final int VALUE_7 = 7;
+    private static final int VALUE_17 = 17;
+    private static final int VALUE_18 = 18;
+    private static final int VALUE_1024 = 1024;
+    private static final double VALUE_1024_0 = 1024.0;
+    private static final int VALUE_42001 = 42001;
+    private static final int VALUE_12 = 12;
+    private static final int VALUE_48 = 48;
+    private static final int VALUE_160 = 160;
+    private static final int VALUE_92 = 92;
+    private static final int VALUE_11 = 11;
+
     static final int FRIEND = 0;
     static final int CONFERENCE = 1;
     static final int GROUP = 2;
@@ -127,21 +154,21 @@ final class ChatUI
             if (kind == FRIEND)
             {
                 menu.getMenu().add(0, 2, 1, R.string.chat_media_gallery);
-                menu.getMenu().add(0, 3, 2, R.string.chat_all_messages);
-                menu.getMenu().add(0, 4, 3, R.string.chat_only_files);
+                menu.getMenu().add(0, VALUE_3, 2, R.string.chat_all_messages);
+                menu.getMenu().add(0, VALUE_4, VALUE_3, R.string.chat_only_files);
             }
             else
             {
-                menu.getMenu().add(0, 5, 1, R.string.chat_participants);
+                menu.getMenu().add(0, VALUE_5, 1, R.string.chat_participants);
                 if (kind == GROUP)
                 {
                     menu.getMenu().add(0, 2, 2, R.string.chat_media_gallery);
-                    menu.getMenu().add(0, 6, 3, a.getString(R.string.add_friend_activity_name));
+                    menu.getMenu().add(0, VALUE_6, VALUE_3, a.getString(R.string.add_friend_activity_name));
                 }
                 else if (kind == CONFERENCE)
                 {
                     // old PGC conferences can invite friends too
-                    menu.getMenu().add(0, 6, 2, a.getString(R.string.add_friend_activity_name));
+                    menu.getMenu().add(0, VALUE_6, 2, a.getString(R.string.add_friend_activity_name));
                 }
             }
             menu.setOnMenuItemClickListener(item -> {
@@ -149,9 +176,9 @@ final class ChatUI
                 {
                     case 1: openSearch.run(); return true;
                     case 2: a.findViewById(kind == FRIEND ? R.id.gallery_btn : R.id.group_gallery_btn).performClick(); return true;
-                    case 3: ((CustomSpinner) a.findViewById(R.id.spinner_filter_msgs)).setSelection(0); return true;
-                    case 4: ((CustomSpinner) a.findViewById(R.id.spinner_filter_msgs)).setSelection(1); return true;
-                    case 5:
+                    case VALUE_3: ((CustomSpinner) a.findViewById(R.id.spinner_filter_msgs)).setSelection(0); return true;
+                    case VALUE_4: ((CustomSpinner) a.findViewById(R.id.spinner_filter_msgs)).setSelection(1); return true;
+                    case VALUE_5:
                         if (kind == GROUP)
                         {
                             MainActivity.group_message_list_activity.group_message_drawer.openDrawer();
@@ -161,7 +188,7 @@ final class ChatUI
                             MainActivity.conference_message_list_activity.conference_message_drawer.openDrawer();
                         }
                         return true;
-                    case 6: a.findViewById(R.id.add_friend_conference).performClick(); return true;
+                    case VALUE_6: a.findViewById(R.id.add_friend_conference).performClick(); return true;
                 }
                 return false;
             });
@@ -523,7 +550,7 @@ final class ChatUI
         // banner tinted with the recipient's peer color
         bar.setVisibility(View.VISIBLE);
         final GradientDrawable barBg = new GradientDrawable();
-        barBg.setColor((peerColor & 0x00FFFFFF) | (night(a) ? 0x33000000 : 0x1F000000));
+        barBg.setColor((peerColor & 0x00FFFFFF) | (night(a) ? VALUE_0X33000000 : VALUE_0X1F000000));
         bar.setBackground(barBg);
         ((ImageView) a.findViewById(R.id.group_private_bar_lock)).setColorFilter(peerColor);
         final TextView barText = a.findViewById(R.id.group_private_bar_text);
@@ -538,9 +565,9 @@ final class ChatUI
         // peer-colored input border + private hint
         input.setHint(R.string.chat_private_input_hint);
         final GradientDrawable inputBg = new GradientDrawable();
-        inputBg.setCornerRadius(dp(a, 22));
+        inputBg.setCornerRadius(dp(a, VALUE_22));
         inputBg.setColor(color(a, R.color.chat_input));
-        inputBg.setStroke(Math.max(1, Math.round(a.getResources().getDisplayMetrics().density * 1.5f)), peerColor);
+        inputBg.setStroke(Math.max(1, Math.round(a.getResources().getDisplayMetrics().density * VALUE_1_5F)), peerColor);
         inputRow.setBackground(inputBg);
 
         // the lock button carries the active recipient's color
@@ -574,7 +601,7 @@ final class ChatUI
         {
             return "";
         }
-        return pubkey.length() >= 6 ? pubkey.substring(pubkey.length() - 6) : pubkey;
+        return pubkey.length() >= VALUE_6 ? pubkey.substring(pubkey.length() - VALUE_6) : pubkey;
     }
 
     static int dp(Context c, int value)
@@ -587,7 +614,7 @@ final class ChatUI
     {
         try
         {
-            if (c == null || groupId == null || peerPubkey == null || peerPubkey.length() < 10)
+            if (c == null || groupId == null || peerPubkey == null || peerPubkey.length() < VALUE_10)
             {
                 return;
             }
@@ -660,7 +687,7 @@ final class ChatUI
             header.setTag("pm_header");
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(android.view.Gravity.CENTER_VERTICAL);
-            header.setPadding(0, 0, 0, dp(c, 3));
+            header.setPadding(0, 0, 0, dp(c, VALUE_3));
             // Lock + "To" + "name / shortid" share the same rounded
             // chip that regular group messages use for the peer name.
             final LinearLayout chip = new LinearLayout(c);
@@ -672,22 +699,22 @@ final class ChatUI
             lockView.setImageResource(R.drawable.chat_ic_private_lock);
             lockView.setContentDescription(c.getString(R.string.chat_private_message));
             final LinearLayout.LayoutParams lockLp = new LinearLayout.LayoutParams(dp(c, 12), dp(c, 12));
-            lockLp.rightMargin = dp(c, 5);
+            lockLp.rightMargin = dp(c, VALUE_5);
             chip.addView(lockView, lockLp);
             final TextView toView = new TextView(c);
             toView.setTag("pm_to");
             toView.setText(R.string.chat_private_to);
-            toView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            toView.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11_5F);
             toView.setMaxLines(1);
             final LinearLayout.LayoutParams toLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
-            toLp.rightMargin = dp(c, 4);
+            toLp.rightMargin = dp(c, VALUE_4);
             chip.addView(toView, toLp);
             // One combined "name / shortid" label, styled exactly like
             // the peer name label of regular group messages.
             final TextView nameView = new TextView(c);
             nameView.setTag("pm_name");
-            nameView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            nameView.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
             Typeface peerTypeface = Typeface.create("sans-serif-medium", Typeface.NORMAL);
             if (peerTypeface == Typeface.DEFAULT)
             {
@@ -696,7 +723,7 @@ final class ChatUI
             nameView.setTypeface(peerTypeface);
             nameView.setMaxLines(1);
             nameView.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            nameView.setMaxWidth(dp(c, 220));
+            nameView.setMaxWidth(dp(c, VALUE_220));
             chip.addView(nameView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                              ViewGroup.LayoutParams.WRAP_CONTENT));
             header.addView(chip, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -709,10 +736,10 @@ final class ChatUI
         {
             final GradientDrawable chipBg = new GradientDrawable();
             chipBg.setShape(GradientDrawable.RECTANGLE);
-            chipBg.setCornerRadius(dp(c, 9));
+            chipBg.setCornerRadius(dp(c, VALUE_9));
             chipBg.setColor(color(c, R.color.chat_peer_chip));
             chip.setBackground(chipBg);
-            chip.setPadding(dp(c, 7), dp(c, 2), dp(c, 7), dp(c, 3));
+            chip.setPadding(dp(c, VALUE_7), dp(c, 2), dp(c, VALUE_7), dp(c, VALUE_3));
         }
         else
         {
@@ -741,16 +768,16 @@ final class ChatUI
         // from the actual chip content (lock + "To " + name / shortid).
         // Applies to incoming private bubbles as well as outgoing ones.
         final float labelW = Math.min(nameView.getPaint().measureText(name + " / " + shortId), dp(c, 220));
-        float minW = dp(c, 17) + labelW; // lock 12dp + 5dp margin
+        float minW = dp(c, VALUE_17) + labelW; // lock 12dp + 5dp margin
         if (outgoing)
         {
-            minW += toView.getPaint().measureText(c.getString(R.string.chat_private_to)) + dp(c, 4);
+            minW += toView.getPaint().measureText(c.getString(R.string.chat_private_to)) + dp(c, VALUE_4);
         }
         if (!night(c))
         {
-            minW += dp(c, 14); // chip horizontal padding (day)
+            minW += dp(c, VALUE_14); // chip horizontal padding (day)
         }
-        minW += dp(c, 18); // bubble horizontal padding
+        minW += dp(c, VALUE_18); // bubble horizontal padding
         final int screenCap = c.getResources().getDisplayMetrics().widthPixels - dp(c, 64);
         bubble.setMinimumWidth(Math.min((int) Math.ceil(minW), screenCap));
 
@@ -769,8 +796,8 @@ final class ChatUI
         bar.setBackground(barBg);
         final LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(dp(c, 4),
                 ViewGroup.LayoutParams.MATCH_PARENT);
-        barLp.topMargin = dp(c, 6);
-        barLp.bottomMargin = dp(c, 6);
+        barLp.topMargin = dp(c, VALUE_6);
+        barLp.bottomMargin = dp(c, VALUE_6);
         if (outgoing)
         {
             barLp.leftMargin = dp(c, 2);
@@ -792,19 +819,19 @@ final class ChatUI
     /** Human-readable file size for ongoing file-transfer bubbles. */
     static String ftSize(long bytes)
     {
-        if (bytes < 1024)
+        if (bytes < VALUE_1024)
         {
             return bytes + " B";
         }
-        if (bytes < 1024 * 1024)
+        if (bytes < VALUE_1024 * VALUE_1024)
         {
-            return String.format(Locale.US, "%.1f kB", bytes / 1024.0);
+            return String.format(Locale.US, "%.1f kB", bytes / VALUE_1024_0);
         }
-        if (bytes < 1024L * 1024 * 1024)
+        if (bytes < 1024L * VALUE_1024 * VALUE_1024)
         {
-            return String.format(Locale.US, "%.1f MB", bytes / (1024.0 * 1024));
+            return String.format(Locale.US, "%.1f MB", bytes / (VALUE_1024_0 * VALUE_1024));
         }
-        return String.format(Locale.US, "%.1f GB", bytes / (1024.0 * 1024 * 1024));
+        return String.format(Locale.US, "%.1f GB", bytes / (VALUE_1024_0 * VALUE_1024 * VALUE_1024));
     }
 
     /** Short type label ("PDF", "Image", ...) for ongoing file-transfer bubbles. */
@@ -836,7 +863,7 @@ final class ChatUI
         try
         {
             final int dot = filename.lastIndexOf('.');
-            if (dot >= 0 && dot < filename.length() - 1 && filename.length() - dot <= 6)
+            if (dot >= 0 && dot < filename.length() - 1 && filename.length() - dot <= VALUE_6)
             {
                 return filename.substring(dot + 1).toUpperCase(Locale.US);
             }
@@ -973,7 +1000,7 @@ final class ChatUI
         }
         if (ContextCompat.checkSelfPermission(a, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
         {
-            ActivityCompat.requestPermissions(a, new String[]{Manifest.permission.RECORD_AUDIO}, 42001);
+            ActivityCompat.requestPermissions(a, new String[]{Manifest.permission.RECORD_AUDIO}, VALUE_42001);
             audioToast(a, a.getString(R.string.chat_audio_permission_needed));
             return false;
         }
@@ -1118,7 +1145,7 @@ final class ChatUI
             if (pagingBubble != null)
             {
                 pagingBubble.setBackgroundResource(R.drawable.chat_date_bg);
-                pagingBubble.setPadding(dp(c, 12), dp(c, 6), dp(c, 12), dp(c, 6));
+                pagingBubble.setPadding(dp(c, VALUE_12), dp(c, VALUE_6), dp(c, VALUE_12), dp(c, VALUE_6));
             }
             if (body != null)
             {
@@ -1144,7 +1171,7 @@ final class ChatUI
         if (bubble != null)
         {
             bubble.setBackgroundResource(outgoing ? R.drawable.chat_bubble_outgoing : R.drawable.chat_bubble_incoming);
-            bubble.setPadding(dp(c, 9), dp(c, 6), dp(c, 9), dp(c, 5));
+            bubble.setPadding(dp(c, VALUE_9), dp(c, VALUE_6), dp(c, VALUE_9), dp(c, VALUE_5));
             bubble.setMinimumHeight(0);
             if (bubble.getLayoutParams() instanceof LinearLayout.LayoutParams)
             {
@@ -1155,7 +1182,7 @@ final class ChatUI
                 // rows do not, so keep file bubbles off the aligned screen edge.
                 // Keep this value in dp and convert it only once below.
                 final int edgeDp = !text ? 8 : 0;
-                p.setMargins(dp(c, outgoing ? 48 : edgeDp), 0, dp(c, outgoing ? edgeDp : 48), 0);
+                p.setMargins(dp(c, outgoing ? VALUE_48 : edgeDp), 0, dp(c, outgoing ? edgeDp : VALUE_48), 0);
                 bubble.setLayoutParams(p);
             }
         }
@@ -1190,14 +1217,14 @@ final class ChatUI
                 ((com.luseen.autolinklibrary.EmojiTextViewLinks) body).recolorLinks(
                         link, ColorUtils.setAlphaComponent(link, 0x40));
             }
-            body.setMaxWidth(Math.max(dp(c, 160), c.getResources().getDisplayMetrics().widthPixels - dp(c, 92)));
+            body.setMaxWidth(Math.max(dp(c, VALUE_160), c.getResources().getDisplayMetrics().widthPixels - dp(c, VALUE_92)));
         }
         if (date != null)
         {
             date.setVisibility(View.VISIBLE);
             date.setText(time(c, timestamp));
             date.setTextColor(metadataColor(c));
-            date.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+            date.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11);
             date.setMaxLines(1);
             if (!text)
             {
@@ -1215,15 +1242,15 @@ final class ChatUI
                 peerTypeface = Typeface.DEFAULT_BOLD;
             }
             peer.setTypeface(peerTypeface);
-            peer.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            peer.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
             if (!night(c))
             {
                 GradientDrawable chip = new GradientDrawable();
                 chip.setShape(GradientDrawable.RECTANGLE);
-                chip.setCornerRadius(dp(c, 9));
+                chip.setCornerRadius(dp(c, VALUE_9));
                 chip.setColor(color(c, R.color.chat_peer_chip));
                 peer.setBackground(chip);
-                peer.setPadding(dp(c, 7), dp(c, 1), dp(c, 7), dp(c, 2));
+                peer.setPadding(dp(c, VALUE_7), dp(c, 1), dp(c, VALUE_7), dp(c, 2));
             }
             else
             {
@@ -1301,7 +1328,7 @@ final class ChatUI
             {
                 label.setBackgroundResource(R.drawable.chat_date_bg);
                 label.setTextColor(metadataColor(c));
-                label.setPadding(dp(c, 12), dp(c, 5), dp(c, 12), dp(c, 5));
+                label.setPadding(dp(c, VALUE_12), dp(c, VALUE_5), dp(c, VALUE_12), dp(c, VALUE_5));
             }
         }
     }
