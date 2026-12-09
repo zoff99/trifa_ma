@@ -42,7 +42,8 @@ public final class MyGlideModule extends AppGlideModule
     //}
 
     @Override
-    public void registerComponents(@NonNull Context context, @NonNull Glide glide, @NonNull Registry registry) {
+    public void registerComponents(@NonNull Context context, @NonNull Glide glide, @NonNull Registry registry)
+    {
         super.registerComponents(context, glide, registry);
         Log.i(TAG, "registerComponents");
 
