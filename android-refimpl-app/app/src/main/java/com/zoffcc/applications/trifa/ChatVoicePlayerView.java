@@ -177,7 +177,8 @@ public class ChatVoicePlayerView extends LinearLayout
     /** Kept for the old binding flow; waveform loading is already async. */
     public void refreshVisualizer()
     {
-        post(() -> {
+        post(() ->
+        {
             if (path != null)
             {
                 load_waveform();
@@ -293,7 +294,8 @@ public class ChatVoicePlayerView extends LinearLayout
         {
             return;
         }
-        ChatVoiceWaveformExtractor.loadAsync(getContext(), load_path, data -> {
+        ChatVoiceWaveformExtractor.loadAsync(getContext(), load_path, data ->
+        {
             if (data == null)
             {
                 return;
@@ -378,7 +380,8 @@ public class ChatVoicePlayerView extends LinearLayout
                 media_player.setDataSource(path);
             }
 
-            media_player.setOnPreparedListener(mp -> {
+            media_player.setOnPreparedListener(mp ->
+            {
                 if (mp != media_player)
                 {
                     return;
@@ -410,7 +413,8 @@ public class ChatVoicePlayerView extends LinearLayout
                 }
             });
 
-            media_player.setOnCompletionListener(mp -> {
+            media_player.setOnCompletionListener(mp ->
+            {
                 if (mp != media_player)
                 {
                     return;
@@ -427,7 +431,8 @@ public class ChatVoicePlayerView extends LinearLayout
                 }
             });
 
-            media_player.setOnErrorListener((mp, what, extra) -> {
+            media_player.setOnErrorListener((mp, what, extra) ->
+            {
                 if (mp != media_player)
                 {
                     return true;
