@@ -903,7 +903,24 @@ public class FriendListFragment extends Fragment
 
         try
         {
-            final Thread t = new Thread()
+            final Thread t = createFriendListWorkerThread(delay);
+            t.start();
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "add_all_friends_clear_real:EE:" + e.getMessage());
+            e.printStackTrace();
+        }
+
+        // Log.i(TAG, "add_all_friends_clear:READY");
+
+        // Log.i(TAG, "add_all_friends_clear:B:");
+    }
+
+    // ---- extracted from add_all_friends_clear_real ----
+    private Thread createFriendListWorkerThread(int delay)
+    {
+            return new Thread()
             {
                 @Override
                 public void run()
@@ -1232,17 +1249,6 @@ public class FriendListFragment extends Fragment
                     }
                 }
             };
-            t.start();
-        }
-        catch (Exception e)
-        {
-            Log.i(TAG, "add_all_friends_clear_real:EE:" + e.getMessage());
-            e.printStackTrace();
-        }
-
-        // Log.i(TAG, "add_all_friends_clear:READY");
-
-        // Log.i(TAG, "add_all_friends_clear:B:");
     }
 
     synchronized void add_all_friends_clear(final int delay)
