@@ -401,15 +401,15 @@ public class ConferenceAudioActivity extends AppCompatActivity
         ml_icon.setImageResource(R.drawable.circle_red);
         set_conference_connection_status_icon();
 
-        final Drawable d1 = new IconicsDrawable(getBaseContext()).
+        new IconicsDrawable(getBaseContext()).
                 icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
                 color(getResources().
                         getColor(R.color.colorPrimaryDark)).
-                sizeDp(80);
+                sizeDp(80);  // kept for side effects (was assigned to unused variable "d1")
 
         // final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
-        final Drawable send_message_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
-                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
+        new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
+                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);  // kept for side effects (was assigned to unused variable "send_message_icon")
 
 
         try
@@ -643,7 +643,6 @@ public class ConferenceAudioActivity extends AppCompatActivity
                     int sleep_millis_current = sleep_millis;
                     Group_audio_play_thread_running = true;
                     long d1 = 0;
-                    long d2 = 0;
 
                     while (Group_audio_play_thread_running)
                     {
@@ -1369,7 +1368,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
             {
                 try
                 {
-                    int item_type = Integer.parseInt( data.getData().toString().substring(0, 1));
+                    Integer.parseInt( data.getData().toString().substring(0, 1));  // kept for side effects (was assigned to unused variable "item_type")
                     String result_friend_pubkey = data.getData().toString().substring(2);
                     if (result_friend_pubkey != null)
                     {
