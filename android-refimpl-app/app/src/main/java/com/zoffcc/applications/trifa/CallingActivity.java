@@ -462,14 +462,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         // set volume control -------------
         System.out.println("AVCS:MUSIC:0");
-        try
-        {
-            setVolumeControlStream(AudioManager.STREAM_VOICE_CALL);
-        }
-        catch (Exception e2)
-        {
-            e2.printStackTrace();
-        }
+        setupVolumeControlStream();
 
         // set volume control -------------
 
@@ -795,6 +788,19 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setupDeclineButtonTouchListener();
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupVolumeControlStream()
+    {
+        try
+        {
+            setVolumeControlStream(AudioManager.STREAM_VOICE_CALL);
+        }
+        catch (Exception e2)
+        {
+            e2.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----
