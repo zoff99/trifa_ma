@@ -749,69 +749,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
-        ngc_video_quality_toggle_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() != MotionEvent.ACTION_UP)
-                {
-                    if (PREF__ngc_video_bitrate == LOWER_NGC_VIDEO_BITRATE)
-                    {
-                        Drawable d2a = new IconicsDrawable(v.getContext()).icon(
-                                GoogleMaterial.Icon.gmd_photo_size_select_small).backgroundColor(
-                                Color.TRANSPARENT).color(getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
-                        ngc_video_quality_toggle_button.setImageDrawable(d2a);
-                    }
-                    else
-                    {
-                        Drawable d2a = new IconicsDrawable(v.getContext()).icon(
-                                GoogleMaterial.Icon.gmd_hd).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
-                        ngc_video_quality_toggle_button.setImageDrawable(d2a);
-                    }
-                }
-                else
-                {
-                    if (PREF__ngc_video_bitrate == LOWER_NGC_VIDEO_BITRATE)
-                    {
-                        Drawable d2a = new IconicsDrawable(v.getContext()).icon(
-                                GoogleMaterial.Icon.gmd_hd).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
-                        ngc_video_quality_toggle_button.setImageDrawable(d2a);
-                    }
-                    else
-                    {
-                        Drawable d2a = new IconicsDrawable(v.getContext()).icon(
-                                GoogleMaterial.Icon.gmd_photo_size_select_small).backgroundColor(
-                                Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
-                        ngc_video_quality_toggle_button.setImageDrawable(d2a);
-                    }
-
-                    try
-                    {
-                        if (PREF__ngc_video_bitrate == LOWER_NGC_VIDEO_BITRATE)
-                        {
-                            PREF__ngc_video_bitrate = HIGHER_NGC_VIDEO_BITRATE;
-                            PREF__ngc_video_max_quantizer = HIGHER_NGC_VIDEO_QUANTIZER;
-                            Log.i(TAG, "PREF__ngc_video_bitrate(8a)=" + PREF__ngc_video_bitrate);
-                        }
-                        else
-                        {
-                            PREF__ngc_video_bitrate = LOWER_NGC_VIDEO_BITRATE;
-                            PREF__ngc_video_max_quantizer = LOWER_NGC_VIDEO_QUANTIZER;
-                            Log.i(TAG, "PREF__ngc_video_bitrate(8b)=" + PREF__ngc_video_bitrate);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-                return true;
-            }
-        });
+        setupVideoQualityButtonListener();
 
         ml_phone_icon.setVisibility(View.GONE);
         ml_status_icon.setVisibility(View.INVISIBLE);
@@ -1426,6 +1364,74 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupVideoQualityButtonListener()
+    {
+        ngc_video_quality_toggle_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() != MotionEvent.ACTION_UP)
+                {
+                    if (PREF__ngc_video_bitrate == LOWER_NGC_VIDEO_BITRATE)
+                    {
+                        Drawable d2a = new IconicsDrawable(v.getContext()).icon(
+                                GoogleMaterial.Icon.gmd_photo_size_select_small).backgroundColor(
+                                Color.TRANSPARENT).color(getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
+                        ngc_video_quality_toggle_button.setImageDrawable(d2a);
+                    }
+                    else
+                    {
+                        Drawable d2a = new IconicsDrawable(v.getContext()).icon(
+                                GoogleMaterial.Icon.gmd_hd).backgroundColor(Color.TRANSPARENT).color(
+                                getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
+                        ngc_video_quality_toggle_button.setImageDrawable(d2a);
+                    }
+                }
+                else
+                {
+                    if (PREF__ngc_video_bitrate == LOWER_NGC_VIDEO_BITRATE)
+                    {
+                        Drawable d2a = new IconicsDrawable(v.getContext()).icon(
+                                GoogleMaterial.Icon.gmd_hd).backgroundColor(Color.TRANSPARENT).color(
+                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
+                        ngc_video_quality_toggle_button.setImageDrawable(d2a);
+                    }
+                    else
+                    {
+                        Drawable d2a = new IconicsDrawable(v.getContext()).icon(
+                                GoogleMaterial.Icon.gmd_photo_size_select_small).backgroundColor(
+                                Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
+                        ngc_video_quality_toggle_button.setImageDrawable(d2a);
+                    }
+
+                    try
+                    {
+                        if (PREF__ngc_video_bitrate == LOWER_NGC_VIDEO_BITRATE)
+                        {
+                            PREF__ngc_video_bitrate = HIGHER_NGC_VIDEO_BITRATE;
+                            PREF__ngc_video_max_quantizer = HIGHER_NGC_VIDEO_QUANTIZER;
+                            Log.i(TAG, "PREF__ngc_video_bitrate(8a)=" + PREF__ngc_video_bitrate);
+                        }
+                        else
+                        {
+                            PREF__ngc_video_bitrate = LOWER_NGC_VIDEO_BITRATE;
+                            PREF__ngc_video_max_quantizer = LOWER_NGC_VIDEO_QUANTIZER;
+                            Log.i(TAG, "PREF__ngc_video_bitrate(8b)=" + PREF__ngc_video_bitrate);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                return true;
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
