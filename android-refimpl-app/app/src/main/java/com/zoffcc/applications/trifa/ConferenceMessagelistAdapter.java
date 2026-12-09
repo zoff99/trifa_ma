@@ -50,7 +50,6 @@ public class ConferenceMessagelistAdapter extends RecyclerView.Adapter implement
     private final SparseArray<Boolean> only_emojis_cache = new SparseArray<>();
     private Context context;
 
-    private ConferenceMessage getSectionText_message_object = null;
     long getSectionText_message_object_ts = -1L;
     long getSectionText_message_object_ts2 = -1L;
     String getSectionText_message_object_ts_string = " ";
