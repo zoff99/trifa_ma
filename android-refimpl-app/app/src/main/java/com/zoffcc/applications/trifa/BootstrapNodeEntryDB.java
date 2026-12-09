@@ -25,19 +25,13 @@ import com.zoffcc.applications.sorm.Column;
 import com.zoffcc.applications.sorm.PrimaryKey;
 import com.zoffcc.applications.sorm.Table;
 
-import java.io.DataInputStream;
-import java.io.InputStreamReader;
-import java.io.PrintStream;
-import java.net.Socket;
 import java.util.Iterator;
 
 import static com.zoffcc.applications.trifa.HelperGeneric.validate_ipv4;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__orbot_enabled;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.TOX_NODELIST_HOST;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.bootstrap_node_list;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.tcprelay_node_list;
 import static com.zoffcc.applications.trifa.TorHelper.TorResolve;
-import static com.zoffcc.applications.trifa.TorHelper.TorSocket;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 @Table
