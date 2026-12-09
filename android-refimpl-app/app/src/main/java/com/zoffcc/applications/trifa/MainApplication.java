@@ -58,6 +58,14 @@ import static com.zoffcc.applications.trifa.TrifaToxService.is_tox_started;
 
 public class MainApplication extends Application
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final double VALUE_1000D = 1000d;
+    private static final int VALUE_10000 = 10000;
+    private static final int VALUE_100 = 100;
+    private static final int VALUE_60 = 60;
+    private static final int VALUE_1000 = 1000;
+
     // -----------------------
     // -----------------------
     // -----------------------
@@ -100,7 +108,7 @@ public class MainApplication extends Application
         }
         // Lingver.getInstance().setFollowSystemLocale(this);
 
-        randnum = (int) (Math.random() * 1000d);
+        randnum = (int) (Math.random() * VALUE_1000D);
         Log.i(TAG, "MainApplication:" + randnum + ":" + "onCreate");
         super.onCreate();
 
@@ -120,7 +128,7 @@ public class MainApplication extends Application
 
         crashes = PreferenceManager.getDefaultSharedPreferences(this.getApplicationContext()).getInt("crashes", 0);
 
-        if (crashes > 10000)
+        if (crashes > VALUE_10000)
         {
             crashes = 0;
             PreferenceManager.getDefaultSharedPreferences(this.getApplicationContext()).edit().putInt("crashes",
@@ -217,7 +225,7 @@ public class MainApplication extends Application
                 log.append(separator);
             }
 
-            if ((log.length() < 100) || (Build.VERSION.SDK_INT < Build.VERSION_CODES.KITKAT))
+            if ((log.length() < VALUE_100) || (Build.VERSION.SDK_INT < Build.VERSION_CODES.KITKAT))
             {
                 // some problems with the params?
                 final Process process2 = Runtime.getRuntime().exec("logcat -d");
@@ -339,10 +347,10 @@ public class MainApplication extends Application
         }
 
         Log.i(TAG, "MainApplication:" + randnum + ":" + "crashes[set]=" + crashes);
-        Log.i(TAG, "MainApplication:" + randnum + ":" + "?:" + (prevlast_crash_time + (60 * 1000)) + " < " +
+        Log.i(TAG, "MainApplication:" + randnum + ":" + "?:" + (prevlast_crash_time + (VALUE_60 * VALUE_1000)) + " < " +
                    System.currentTimeMillis());
         Log.i(TAG, "MainApplication:" + randnum + ":" + "?:" +
-                   (System.currentTimeMillis() - (prevlast_crash_time + (60 * 1000))));
+                   (System.currentTimeMillis() - (prevlast_crash_time + (VALUE_60 * VALUE_1000))));
 
 
         try
