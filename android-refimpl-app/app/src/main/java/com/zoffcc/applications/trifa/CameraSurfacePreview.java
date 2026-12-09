@@ -36,6 +36,12 @@ import static com.zoffcc.applications.trifa.CallingActivity.toggle_osd_views;
 public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.Callback
 {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_0_75F = 0.75f;
+    private static final int VALUE_168 = 168;
+    private static final int VALUE_224 = 224;
+
+
     public static final String TAG = "trifa.CameraSurfacePrv";
     SurfaceHolder mSurfaceHolder;
     Context mContext;
@@ -46,7 +52,7 @@ public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.C
     // Portrait width/height ratio of the camera preview (after the 90 deg
     // display rotation). Used to center-crop the preview into its box so the
     // video fills the box without distortion. Default 480x640 = 3:4.
-    private static volatile float s_preview_aspect = 0.75f;
+    private static volatile float s_preview_aspect = VALUE_0_75F;
     private static CameraSurfacePreview s_instance = null;
 
     CameraWrapper mCameraWrapper;
@@ -214,7 +220,7 @@ public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.C
             float aspect = s_preview_aspect;
             if (aspect <= 0f)
             {
-                aspect = 0.75f;
+                aspect = VALUE_0_75F;
             }
             final float boxAspect = (float) boxW / (float) boxH;
             int coverW;
@@ -232,8 +238,8 @@ public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.C
             setMeasuredDimension(coverW, coverH);
             return;
         }
-        width = convertDpToPixels(168, getContext());
-        height = convertDpToPixels(224, getContext());
+        width = convertDpToPixels(VALUE_168, getContext());
+        height = convertDpToPixels(VALUE_224, getContext());
         setMeasuredDimension(width, height);
         if (2 == 1 + 1)
         {
