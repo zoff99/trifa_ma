@@ -373,86 +373,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         img_corner.setVisibility(View.GONE);
         date_time.setVisibility(View.VISIBLE);
 
-        if (is_system_message)
-        {
-            img_avatar.setVisibility(View.GONE);
-            img_corner.setVisibility(View.GONE);
-            imageView.setVisibility(View.GONE);
-            textView_container.setMinimumHeight(VALUE_4);
-            textView_container.setPadding((int) dp2px(VALUE_4), textView_container.getPaddingTop(), (int) dp2px(VALUE_4),
-                                          textView_container.getPaddingBottom()); // left, top, right, bottom
-            LinearLayout.LayoutParams parameter = (LinearLayout.LayoutParams) textView_container.getLayoutParams();
-            parameter.setMargins((int) dp2px(VALUE_20), parameter.topMargin, parameter.rightMargin,
-                                 parameter.bottomMargin); // left, top, right, bottom
-            textView_container.setLayoutParams(parameter);
-            // peer_name_text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
-
-            // -------------------------------
-            // make text smaller for system messages
-            int system_font_size_used = MESSAGE_TEXT_SIZE[PREF__global_font_size] - VALUE_5;
-            if (system_font_size_used < VALUE_9)
-            {
-                system_font_size_used = VALUE_9;
-            }
-            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, system_font_size_used);
-            // -------------------------------
-        }
-        else
-        {
-
-            // TODO: do we need to reset here? -> yes
-            img_avatar.setVisibility(View.VISIBLE);
-            img_corner.setVisibility(View.GONE);
-            imageView.setVisibility(View.VISIBLE);
-            textView_container.setMinimumHeight((int) dp2px(0));
-            textView_container.setPadding(0, textView_container.getPaddingTop(), 0,
-                                          textView_container.getPaddingBottom()); // left, top, right, bottom
-            LinearLayout.LayoutParams parameter = (LinearLayout.LayoutParams) textView_container.getLayoutParams();
-            parameter.setMargins(0, parameter.topMargin, parameter.rightMargin,
-                                 parameter.bottomMargin); // left, top, right, bottom
-            textView_container.setLayoutParams(parameter);
-            // peer_name_text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-
-            img_avatar.setImageDrawable(smiley_face);
-
-            if (m.was_synced)
-            {
-                try
-                {
-                    if (m.TRIFA_SYNC_TYPE == TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NGC_PEERS.value)
-                    {
-                        imageView.setImageResource(R.drawable.circle_pink);
-                    }
-                    else
-                    {
-                        imageView.setImageResource(R.drawable.circle_orange);
-                    }
-
-                    if (m.sync_confirmations > 0)
-                    {
-                        String confirmations_text = "" + m.sync_confirmations;
-                        if (m.sync_confirmations > VALUE_9)
-                        {
-                            confirmations_text = "+";
-                        }
-
-                        final TextDrawable drawable2 = TextDrawable.builder().beginConfig().textColor(Color.WHITE).bold().width(60).height(60).fontSize(58).endConfig().buildRound(
-                                confirmations_text, Color.GRAY);
-                        imageView.setImageDrawable(drawable2);
-                    }
-                }
-                catch(Exception e3)
-                {
-                    imageView.setImageResource(R.drawable.circle_orange);
-                }
-            }
-            else
-            {
-                // received directly
-                imageView.setImageResource(R.drawable.circle_green);
-            }
-
-        }
+        bindSystemMessageAvatar(m, smiley_face);
 
         // --------- peer name (show only if different from previous message) ---------
         // --------- peer name (show only if different from previous message) ---------
@@ -862,6 +783,91 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         imageView.setVisibility(View.VISIBLE);
 
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindSystemMessageAvatar(GroupMessage m, Drawable smiley_face)
+    {
+        if (is_system_message)
+        {
+            img_avatar.setVisibility(View.GONE);
+            img_corner.setVisibility(View.GONE);
+            imageView.setVisibility(View.GONE);
+            textView_container.setMinimumHeight(VALUE_4);
+            textView_container.setPadding((int) dp2px(VALUE_4), textView_container.getPaddingTop(), (int) dp2px(VALUE_4),
+                                          textView_container.getPaddingBottom()); // left, top, right, bottom
+            LinearLayout.LayoutParams parameter = (LinearLayout.LayoutParams) textView_container.getLayoutParams();
+            parameter.setMargins((int) dp2px(VALUE_20), parameter.topMargin, parameter.rightMargin,
+                                 parameter.bottomMargin); // left, top, right, bottom
+            textView_container.setLayoutParams(parameter);
+            // peer_name_text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
+
+            // -------------------------------
+            // make text smaller for system messages
+            int system_font_size_used = MESSAGE_TEXT_SIZE[PREF__global_font_size] - VALUE_5;
+            if (system_font_size_used < VALUE_9)
+            {
+                system_font_size_used = VALUE_9;
+            }
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, system_font_size_used);
+            // -------------------------------
+        }
+        else
+        {
+
+            // TODO: do we need to reset here? -> yes
+            img_avatar.setVisibility(View.VISIBLE);
+            img_corner.setVisibility(View.GONE);
+            imageView.setVisibility(View.VISIBLE);
+            textView_container.setMinimumHeight((int) dp2px(0));
+            textView_container.setPadding(0, textView_container.getPaddingTop(), 0,
+                                          textView_container.getPaddingBottom()); // left, top, right, bottom
+            LinearLayout.LayoutParams parameter = (LinearLayout.LayoutParams) textView_container.getLayoutParams();
+            parameter.setMargins(0, parameter.topMargin, parameter.rightMargin,
+                                 parameter.bottomMargin); // left, top, right, bottom
+            textView_container.setLayoutParams(parameter);
+            // peer_name_text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+
+            img_avatar.setImageDrawable(smiley_face);
+
+            if (m.was_synced)
+            {
+                try
+                {
+                    if (m.TRIFA_SYNC_TYPE == TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NGC_PEERS.value)
+                    {
+                        imageView.setImageResource(R.drawable.circle_pink);
+                    }
+                    else
+                    {
+                        imageView.setImageResource(R.drawable.circle_orange);
+                    }
+
+                    if (m.sync_confirmations > 0)
+                    {
+                        String confirmations_text = "" + m.sync_confirmations;
+                        if (m.sync_confirmations > VALUE_9)
+                        {
+                            confirmations_text = "+";
+                        }
+
+                        final TextDrawable drawable2 = TextDrawable.builder().beginConfig().textColor(Color.WHITE).bold().width(60).height(60).fontSize(58).endConfig().buildRound(
+                                confirmations_text, Color.GRAY);
+                        imageView.setImageDrawable(drawable2);
+                    }
+                }
+                catch(Exception e3)
+                {
+                    imageView.setImageResource(R.drawable.circle_orange);
+                }
+            }
+            else
+            {
+                // received directly
+                imageView.setImageResource(R.drawable.circle_green);
+            }
+
+        }
     }
 
     // ---- extracted from bindMessageList ----
