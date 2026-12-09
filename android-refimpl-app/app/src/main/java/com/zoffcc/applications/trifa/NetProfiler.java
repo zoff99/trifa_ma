@@ -36,7 +36,8 @@ import static com.zoffcc.applications.trifa.TrifaToxService.stats_time_tox_not_i
 import static com.zoffcc.applications.trifa.TrifaToxService.tox_startup_timestamp;
 
 /** @noinspection ALL*/
-public class NetProfiler extends AppCompatActivity {
+public class NetProfiler extends AppCompatActivity
+{
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int VALUE_120 = 120;
@@ -108,7 +109,8 @@ public class NetProfiler extends AppCompatActivity {
     private boolean isFirstSample = true;
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    protected void onCreate(@Nullable Bundle savedInstanceState)
+    {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_netprofiler);
 
@@ -145,7 +147,8 @@ public class NetProfiler extends AppCompatActivity {
         tv_os_deep_sleep_container = findViewById(R.id.tv_os_deep_sleep_container);
         try
         {
-            tv_os_deep_sleep_container.setOnClickListener(v -> {
+            tv_os_deep_sleep_container.setOnClickListener(v ->
+            {
                 Intent intent = new Intent(v.getContext(), HistoryChartActivity.class);
                 startActivity(intent);
             });
@@ -171,7 +174,8 @@ public class NetProfiler extends AppCompatActivity {
         tvSleepValue.setOnClickListener(v -> showSleepLogDialog());
         try
         {
-            if (tvSleepValue.getParent() instanceof android.view.View) {
+            if (tvSleepValue.getParent() instanceof android.view.View)
+            {
                 ((android.view.View) tvSleepValue.getParent()).setOnClickListener(v -> showSleepLogDialog());
             }
         }
@@ -193,55 +197,71 @@ public class NetProfiler extends AppCompatActivity {
     }
 
     @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data)
+    {
         super.onActivityResult(requestCode, resultCode, data);
         // Let the exporter handle the SAF result
-        if (documentExporter != null) {
+        if (documentExporter != null)
+        {
             documentExporter.handleActivityResult(requestCode, resultCode, data);
         }
     }
 
     @Override
-    protected void onResume() {
+    protected void onResume()
+    {
         super.onResume();
         startPolling();
     }
 
     @Override
-    protected void onPause() {
+    protected void onPause()
+    {
         super.onPause();
         stopPolling();
     }
 
-    private void startPolling() {
-        if (executor == null || executor.isShutdown()) {
+    private void startPolling()
+    {
+        if (executor == null || executor.isShutdown())
+        {
             executor = Executors.newSingleThreadScheduledExecutor();
             executor.scheduleWithFixedDelay(this::pollNetworkStats, 0, VALUE_1000, TimeUnit.MILLISECONDS);
         }
     }
 
-    private void stopPolling() {
-        if (executor != null) {
+    private void stopPolling()
+    {
+        if (executor != null)
+        {
             executor.shutdownNow();
             executor = null;
         }
     }
 
-    private String getTimestamp() {
+    private String getTimestamp()
+    {
         return new java.text.SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new java.util.Date());
     }
 
-    private void exportTextFile(String fileName, String content) {
-        documentExporter.ensureDirectory(() -> {
-            new Thread(() -> {
-                try {
+    private void exportTextFile(String fileName, String content)
+    {
+        documentExporter.ensureDirectory(() ->
+        {
+            new Thread(() ->
+            {
+                try
+                {
                     Uri fileUri = documentExporter.createFileUri(fileName, "text/plain");
-                    if (fileUri == null) {
+                    if (fileUri == null)
+                    {
                         runOnUiThread(() -> Toast.makeText(this, "Export failed: cannot create file", Toast.LENGTH_SHORT).show());
                         return;
                     }
-                    try (OutputStream os = getContentResolver().openOutputStream(fileUri, "w")) {
-                        if (os == null) {
+                    try (OutputStream os = getContentResolver().openOutputStream(fileUri, "w"))
+                    {
+                        if (os == null)
+                        {
                             runOnUiThread(() -> Toast.makeText(this, "Export failed: cannot open stream", Toast.LENGTH_SHORT).show());
                             return;
                         }
@@ -249,14 +269,17 @@ public class NetProfiler extends AppCompatActivity {
                         os.flush();
                     }
                     runOnUiThread(() -> Toast.makeText(this, "Saved: " + fileName, Toast.LENGTH_SHORT).show());
-                } catch (Exception e) {
+                }
+                catch (Exception e)
+                {
                     runOnUiThread(() -> Toast.makeText(this, "Export failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
                 }
             }, "netprofiler-export").start();
         }, error -> runOnUiThread(() -> Toast.makeText(this, error, Toast.LENGTH_SHORT).show()));
     }
 
-    private void showSleepLogDialog() {
+    private void showSleepLogDialog()
+    {
         // Fetch the dump from HelperGeneric
         String logDump = HelperGeneric.battery_sleep_log_dump();
         boolean hasData = logDump != null && !logDump.trim().isEmpty();
@@ -279,8 +302,10 @@ public class NetProfiler extends AppCompatActivity {
                 .setView(scrollView)
                 .setPositiveButton("Close", null);
 
-        if (hasData) {
-            builder.setNeutralButton("Export Log", (dialog, which) -> {
+        if (hasData)
+        {
+            builder.setNeutralButton("Export Log", (dialog, which) ->
+            {
                 String fileName = "tox_sleep_log_" + getTimestamp() + ".txt";
                 exportTextFile(fileName, logDump);
             });
@@ -289,7 +314,8 @@ public class NetProfiler extends AppCompatActivity {
         builder.show();
     }
 
-    private void pollNetworkStats() {
+    private void pollNetworkStats()
+    {
         if (tox_startup_timestamp == -1L)
         {
             return;
@@ -343,7 +369,8 @@ public class NetProfiler extends AppCompatActivity {
         midStat.bytesPerSec = midBps;
         newStats.add(midStat);
 
-        for (ToxVars.TOX_NETPROF_PACKET_ID id : ToxVars.TOX_NETPROF_PACKET_ID.values()) {
+        for (ToxVars.TOX_NETPROF_PACKET_ID id : ToxVars.TOX_NETPROF_PACKET_ID.values())
+        {
             addPacketStat(newStats, id, "TCP", typeTcp, dirSent, dirRecv, deltaTimeSec);
             addPacketStat(newStats, id, "UDP", typeUdp, dirSent, dirRecv, deltaTimeSec);
         }
@@ -369,7 +396,8 @@ public class NetProfiler extends AppCompatActivity {
         final long fTcpRecvBytes = tcpRecvBytes;
         final long fUdpRecvBytes = udpRecvBytes;
 
-        mainHandler.post(() -> {
+        mainHandler.post(() ->
+        {
             updateSummaryCards(fTotalSentBytes, fTotalSentCount, fSentBps, fTotalRecvBytes, fTotalRecvCount, fRecvBps,
                                fTcpSentBytes, fUdpSentBytes, fTcpRecvBytes, fUdpRecvBytes);
             updateHeatBars(fSentBps, fRecvBps, fCpuCps);
@@ -380,7 +408,8 @@ public class NetProfiler extends AppCompatActivity {
         });
     }
 
-    private void addPacketStat(List<PacketStat> list, ToxVars.TOX_NETPROF_PACKET_ID id, String transport, int type, int dirSent, int dirRecv, double deltaTimeSec) {
+    private void addPacketStat(List<PacketStat> list, ToxVars.TOX_NETPROF_PACKET_ID id, String transport, int type, int dirSent, int dirRecv, double deltaTimeSec)
+    {
         long sC = MainActivity.tox_netprof_get_packet_id_count(type, id.value, dirSent);
         long rC = MainActivity.tox_netprof_get_packet_id_count(type, id.value, dirRecv);
         long sB = MainActivity.tox_netprof_get_packet_id_bytes(type, id.value, dirSent);
@@ -405,7 +434,8 @@ public class NetProfiler extends AppCompatActivity {
         list.add(stat);
     }
 
-    private long calculateRate(long currentBytes, long previousBytes, double deltaTimeSec) {
+    private long calculateRate(long currentBytes, long previousBytes, double deltaTimeSec)
+    {
         if (isFirstSample || deltaTimeSec <= 0.0)
         {
             return 0;
@@ -419,7 +449,8 @@ public class NetProfiler extends AppCompatActivity {
     }
 
     private void updateSummaryCards(long sentBytes, long sentPkts, long sentBps, long recvBytes, long recvPkts, long recvBps,
-                                    long tcpSentBytes, long udpSentBytes, long tcpRecvBytes, long udpRecvBytes) {
+                                    long tcpSentBytes, long udpSentBytes, long tcpRecvBytes, long udpRecvBytes)
+                                    {
         tvSentBytes.setText(formatBytes(sentBytes));
         tvSentRate.setText(formatRate(sentBps));
         tvSentPkts.setText(sentPkts + " pkts");
@@ -441,7 +472,8 @@ public class NetProfiler extends AppCompatActivity {
         long avgRecvBps = 0;
         long total24hBytes = 0;
 
-        if (uptimeSec > 0) {
+        if (uptimeSec > 0)
+        {
             avgSentBps = (long) (sentBytes / uptimeSec);
             avgRecvBps = (long) (recvBytes / uptimeSec);
 
@@ -485,14 +517,16 @@ public class NetProfiler extends AppCompatActivity {
     }
 
     /** Compact one-line view: specific emoji codes + relative age. */
-    private void updateWakeupHistory() {
+    private void updateWakeupHistory()
+    {
         long now = System.currentTimeMillis();
         StringBuilder sb = new StringBuilder();
         int idx = TrifaToxService.wakeup_ring_index;
         int maxHistory = TrifaToxService.MAX_WAKEUP_HISTORY;
         boolean hasHistory = false;
 
-        for (int i = 0; i < maxHistory; i++) {
+        for (int i = 0; i < maxHistory; i++)
+        {
             int readIdx = (idx - 1 - i + maxHistory) % maxHistory;
             String reason = TrifaToxService.last_wakeup_reasons[readIdx];
             long time = TrifaToxService.last_wakeup_times[readIdx];
@@ -530,13 +564,15 @@ public class NetProfiler extends AppCompatActivity {
     }
 
     /** Compact but specific code for the one-line view. */
-    private String wakeupCode(String reason) {
+    private String wakeupCode(String reason)
+    {
         if (reason == null || reason.isEmpty())
         {
             return "?";
         }
 
-        if (reason.startsWith("INT:")) {
+        if (reason.startsWith("INT:"))
+        {
             String exc = reason.substring(VALUE_4);
             int colon = exc.indexOf(':');
             if (colon > 0)
@@ -558,7 +594,8 @@ public class NetProfiler extends AppCompatActivity {
             return "🔔" + reason.substring(VALUE_5).toLowerCase(Locale.US);
         }
 
-        switch (reason) {
+        switch (reason)
+        {
             case "SCHED_FULL":   return "⏰full";
             case "UI_MSGVIEW":   return "📱msgV";
             case "UI_GROUPVIEW": return "📱grpV";
@@ -589,14 +626,16 @@ public class NetProfiler extends AppCompatActivity {
     }
 
     /** Tap target: exact reasons with exact wall-clock timestamps. */
-    private void showWakeupDetailsDialog() {
+    private void showWakeupDetailsDialog()
+    {
         long now = System.currentTimeMillis();
         StringBuilder sb = new StringBuilder();
         int idx = TrifaToxService.wakeup_ring_index;
         int maxHistory = TrifaToxService.MAX_WAKEUP_HISTORY;
         boolean hasHistory = false;
 
-        for (int i = 0; i < maxHistory; i++) {
+        for (int i = 0; i < maxHistory; i++)
+        {
             int readIdx = (idx - 1 - i + maxHistory) % maxHistory;
             String reason = TrifaToxService.last_wakeup_reasons[readIdx];
             long time = TrifaToxService.last_wakeup_times[readIdx];
@@ -628,20 +667,25 @@ public class NetProfiler extends AppCompatActivity {
                 .setTitle("Sleep / Wake Cycle History")
                 .setPositiveButton("OK", null);
 
-        if (hasHistory) {
+        if (hasHistory)
+        {
             builder.setMessage(sb.toString());
-            builder.setNeutralButton("Export Log", (dialog, which) -> {
+            builder.setNeutralButton("Export Log", (dialog, which) ->
+            {
                 String fileName = "tox_wakeup_history_" + getTimestamp() + ".txt";
                 exportTextFile(fileName, sb.toString());
             });
-        } else {
+        }
+        else
+        {
             builder.setMessage("No wakeups recorded yet");
         }
 
         builder.show();
     }
 
-    private String formatDurationShort(long ms) {
+    private String formatDurationShort(long ms)
+    {
         if (ms < 0)
         {
             ms = 0;
@@ -665,7 +709,8 @@ public class NetProfiler extends AppCompatActivity {
         return days + "d " + (hr % VALUE_24) + "h";
     }
 
-    private String formatTimeAgo(long ms) {
+    private String formatTimeAgo(long ms)
+    {
         if (ms < 0)
         {
             ms = 0;
@@ -694,7 +739,8 @@ public class NetProfiler extends AppCompatActivity {
      * and appends the percentage relative to the total uptime.
      * Example output: "02h 15m 30s (45.2%)"
      */
-    private String formatSleepWithPercent(long sleepMs, long uptimeMs) {
+    private String formatSleepWithPercent(long sleepMs, long uptimeMs)
+    {
         if (sleepMs < 0)
         {
             sleepMs = 0;
@@ -709,13 +755,20 @@ public class NetProfiler extends AppCompatActivity {
         hours = hours % VALUE_24;
 
         String timeStr;
-        if (days > 0) {
+        if (days > 0)
+        {
             timeStr = String.format(Locale.US, "%dd %02dh %02dm %02ds", days, hours, minutes, seconds);
-        } else if (hours > 0) {
+        }
+        else if (hours > 0)
+        {
             timeStr = String.format(Locale.US, "%02dh %02dm %02ds", hours, minutes, seconds);
-        } else if (minutes > 0) {
+        }
+        else if (minutes > 0)
+        {
             timeStr = String.format(Locale.US, "%02dm %02ds", minutes, seconds);
-        } else {
+        }
+        else
+        {
             timeStr = String.format(Locale.US, "%02ds", seconds);
         }
 
@@ -723,7 +776,8 @@ public class NetProfiler extends AppCompatActivity {
         return timeStr + " (" + String.format(Locale.US, "%.1f%%", pct) + ")";
     }
 
-    private void updateHeatBars(long sentBps, long recvBps, long cpuCps) {
+    private void updateHeatBars(long sentBps, long recvBps, long cpuCps)
+    {
         float sentRatio = rateToHeatRatio(sentBps);
         float recvRatio = rateToHeatRatio(recvBps);
         float cpuRatio = cpuToHeatRatio(cpuCps);
@@ -774,11 +828,13 @@ public class NetProfiler extends AppCompatActivity {
     /**
      * Shows a detailed popup dialog for a specific packet or the middleware box.
      */
-    public static void showPacketDetailsDialog(android.content.Context context, PacketStat stat) {
+    public static void showPacketDetailsDialog(android.content.Context context, PacketStat stat)
+    {
         StringBuilder sb = new StringBuilder();
         String title;
 
-        if (stat.id == -1) {
+        if (stat.id == -1)
+        {
             // Middleware details
             title = "Middleware Details";
             sb.append("Middleware Custom Packets (NGC)\n");
@@ -788,7 +844,9 @@ public class NetProfiler extends AppCompatActivity {
             sb.append("Rate: ").append(formatRate(stat.bytesPerSec)).append("\n");
             sb.append("\n");
             sb.append("Total: ").append(formatBytes(stat.sentBytes + stat.recvBytes)).append("\n");
-        } else {
+        }
+        else
+        {
             // Standard Packet Details
             String hexId = String.format(Locale.US, "0x%02X", stat.id);
             title = stat.name + " (" + stat.transport + ")";
@@ -814,7 +872,8 @@ public class NetProfiler extends AppCompatActivity {
 
     // --- Formatting & Math Helpers ---
 
-    public static String formatBytes(long bytes) {
+    public static String formatBytes(long bytes)
+    {
         if (bytes < VALUE_1024)
         {
             return bytes + " B";
@@ -833,7 +892,8 @@ public class NetProfiler extends AppCompatActivity {
         return String.format(Locale.US, "%.2f GB", gb);
     }
 
-    public static String formatRate(long bytesPerSec) {
+    public static String formatRate(long bytesPerSec)
+    {
         if (bytesPerSec <= 0)
         {
             return "0 B/s";
@@ -856,7 +916,8 @@ public class NetProfiler extends AppCompatActivity {
         return String.format(Locale.US, "%.2f GB/s", gb);
     }
 
-    public static String formatCycles(long cps) {
+    public static String formatCycles(long cps)
+    {
         if (cps <= 0)
         {
             return "0 c/s";
@@ -879,7 +940,8 @@ public class NetProfiler extends AppCompatActivity {
         return String.format(Locale.US, "%.2f Gc/s", g);
     }
 
-    public static String formatUptime(long millis) {
+    public static String formatUptime(long millis)
+    {
         if (millis < 0)
         {
             return "00:00:00";
@@ -894,7 +956,8 @@ public class NetProfiler extends AppCompatActivity {
     /**
      * Formats milliseconds into a human-readable duration string (e.g., "1d 02h 30m 15s").
      */
-    private String formatDuration(long ms) {
+    private String formatDuration(long ms)
+    {
         if (ms < 0)
         {
             ms = 0;
@@ -908,18 +971,26 @@ public class NetProfiler extends AppCompatActivity {
         minutes = minutes % VALUE_60;
         hours = hours % VALUE_24;
 
-        if (days > 0) {
+        if (days > 0)
+        {
             return String.format(Locale.US, "%dd %02dh", days, hours);
-        } else if (hours > 0) {
+        }
+        else if (hours > 0)
+        {
             return String.format(Locale.US, "%02dh %02dm", hours, minutes);
-        } else if (minutes > 0) {
+        }
+        else if (minutes > 0)
+        {
             return String.format(Locale.US, "%02dm %02ds", minutes, seconds);
-        } else {
+        }
+        else
+        {
             return String.format(Locale.US, "%02ds", seconds);
         }
     }
 
-    public static float rateToHeatRatio(long bytesPerSec) {
+    public static float rateToHeatRatio(long bytesPerSec)
+    {
         if (bytesPerSec <= 0)
         {
             return 0f;
@@ -935,7 +1006,8 @@ public class NetProfiler extends AppCompatActivity {
      * Map CPU cycles per second to a 0..1 heat ratio.
      * Uses a shifted log scale from 10 Mc/s to 10 Gc/s.
      */
-    public static float cpuToHeatRatio(long cps) {
+    public static float cpuToHeatRatio(long cps)
+    {
         if (cps <= 10_000_000L)
         {
             return 0f;
@@ -946,7 +1018,8 @@ public class NetProfiler extends AppCompatActivity {
         return Math.max(ratio, VALUE_0_05F);
     }
 
-    public static int lerpColor(int c1, int c2, float t) {
+    public static int lerpColor(int c1, int c2, float t)
+    {
         float f = Math.min(Math.max(t, 0f), 1f);
         int a = (int) (Color.alpha(c1) + (Color.alpha(c2) - Color.alpha(c1)) * f);
         int r = (int) (Color.red(c1) + (Color.red(c2) - Color.red(c1)) * f);
@@ -955,7 +1028,8 @@ public class NetProfiler extends AppCompatActivity {
         return Color.argb(a, r, g, b);
     }
 
-    public static int getHeatColor(float ratio) {
+    public static int getHeatColor(float ratio)
+    {
         float r = Math.min(Math.max(ratio, 0f), 1f);
         int C_NONE = Color.parseColor("#2C2C2E");
         int C_LOW1 = Color.parseColor("#1A237E");
@@ -993,13 +1067,15 @@ public class NetProfiler extends AppCompatActivity {
 
     }
 
-    private int dpToPx(int dp) {
+    private int dpToPx(int dp)
+    {
         return Math.round(dp * getResources().getDisplayMetrics().density);
     }
 
     // --- Data Model & Adapter ---
 
-    private static class PacketStat {
+    private static class PacketStat
+    {
         int id;
         String name;
         String transport;
@@ -1010,37 +1086,44 @@ public class NetProfiler extends AppCompatActivity {
         long bytesPerSec;
     }
 
-    private static class PacketAdapter extends RecyclerView.Adapter<PacketAdapter.ViewHolder> {
+    private static class PacketAdapter extends RecyclerView.Adapter<PacketAdapter.ViewHolder>
+    {
         private final List<PacketStat> stats;
 
-        public PacketAdapter(List<PacketStat> stats) {
+        public PacketAdapter(List<PacketStat> stats)
+        {
             this.stats = stats;
         }
 
         @NonNull
         @Override
-        public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType)
+        {
             View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_netprof_packet, parent, false);
             return new ViewHolder(view);
         }
 
         @Override
-        public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        public void onBindViewHolder(@NonNull ViewHolder holder, int position)
+        {
             PacketStat stat = stats.get(position);
             holder.bind(stat);
             holder.itemView.setOnClickListener(v -> showPacketDetailsDialog(v.getContext(), stat));
         }
 
         @Override
-        public int getItemCount() {
+        public int getItemCount()
+        {
             return stats.size();
         }
 
-        static class ViewHolder extends RecyclerView.ViewHolder {
+        static class ViewHolder extends RecyclerView.ViewHolder
+        {
             LinearLayout layoutPacket;
             TextView tvName, tvTransport, tvBytes, tvRatePkts;
 
-            public ViewHolder(@NonNull View itemView) {
+            public ViewHolder(@NonNull View itemView)
+            {
                 super(itemView);
                 layoutPacket = itemView.findViewById(R.id.layout_packet);
                 tvName = itemView.findViewById(R.id.tv_packet_name);
@@ -1049,8 +1132,10 @@ public class NetProfiler extends AppCompatActivity {
                 tvRatePkts = itemView.findViewById(R.id.tv_packet_rate_pkts);
             }
 
-            public void bind(PacketStat stat) {
-                if (stat.id == -1) {
+            public void bind(PacketStat stat)
+            {
+                if (stat.id == -1)
+                {
                     // Middleware
                     tvName.setText("MIDDLEWARE");
                     tvTransport.setText("NGC");
@@ -1061,7 +1146,9 @@ public class NetProfiler extends AppCompatActivity {
                     tvTransport.setTextColor(Color.argb(VALUE_180, VALUE_255, VALUE_255, VALUE_255));
                     tvBytes.setTextColor(Color.WHITE);
                     tvRatePkts.setTextColor(Color.argb(VALUE_200, VALUE_255, VALUE_255, VALUE_255));
-                } else {
+                }
+                else
+                {
                     tvName.setText(stat.name);
                     tvTransport.setText(stat.transport);
                     long totalBytes = stat.sentBytes + stat.recvBytes;
