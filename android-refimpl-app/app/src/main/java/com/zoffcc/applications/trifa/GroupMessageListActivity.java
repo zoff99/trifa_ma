@@ -3007,6 +3007,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
+    // FLOW msg-group | out | ui | send button -> tox_group_send_message + DB GroupMessage
     synchronized public void send_message_onclick(View view)
     {
         // Log.i(TAG,"send_message_onclick:---start");
@@ -3080,6 +3081,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                         }
                         else
                         {
+                            // FLOW msg-group | out | nat | tox_group_send_message
                             message_id = tox_group_send_message(tox_group_by_groupid__wrapper(group_id), 0, msg);
                         }
                     }

@@ -130,6 +130,7 @@ public class AddFriendActivity extends AppCompatActivity
         }
     }
 
+    // FLOW friend-add | out | ui | add button -> tox_friend_add + DB FriendList
     public void add_friend_clicked(View v)
     {
         Intent intent = new Intent();

@@ -797,6 +797,7 @@ public class MessageListActivity extends AppCompatActivity
         });
     }
 
+    // FLOW typing | out | ui | text watcher -> tox_self_set_typing native
     // ---- extracted from onCreate ----
     private void setupMlNewMessageTextWatcher(ImageButton button01_, Drawable add_attachement_icon, Drawable send_message_icon)
     {
@@ -1681,6 +1682,7 @@ public class MessageListActivity extends AppCompatActivity
         }
     }
 
+    // FLOW msg-1to1 | out | ui | send button -> tox_friend_send_message_wrapper -> native + DB
     /* HINT: send a message to a friend */
     synchronized public void send_message_onclick(View view)
     {
