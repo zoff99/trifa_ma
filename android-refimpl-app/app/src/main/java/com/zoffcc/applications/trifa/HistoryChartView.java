@@ -203,7 +203,10 @@ public class HistoryChartView extends View
             isZooming = true;
             startDp = currentDpPerMinute;
             liveScaleFactor = 1f;
-            if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
+            if (getParent() != null)
+            {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
             return true;
         }
 
@@ -214,8 +217,14 @@ public class HistoryChartView extends View
             float projectedDp = startDp * newScale;
 
             // clamp visually during the gesture
-            if (projectedDp < MIN_DP_PER_MINUTE) newScale = MIN_DP_PER_MINUTE / startDp;
-            else if (projectedDp > MAX_DP_PER_MINUTE) newScale = MAX_DP_PER_MINUTE / startDp;
+            if (projectedDp < MIN_DP_PER_MINUTE)
+            {
+                newScale = MIN_DP_PER_MINUTE / startDp;
+            }
+            else if (projectedDp > MAX_DP_PER_MINUTE)
+            {
+                newScale = MAX_DP_PER_MINUTE / startDp;
+            }
 
             liveScaleFactor = newScale;
             livePivotX = detector.getFocusX();
@@ -257,14 +266,23 @@ public class HistoryChartView extends View
                 public void onGlobalLayout()
                 {
                     getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                    if (!(getParent() instanceof HorizontalScrollView)) return;
+                    if (!(getParent() instanceof HorizontalScrollView))
+                    {
+                        return;
+                    }
                     HorizontalScrollView sv = (HorizontalScrollView) getParent();
 
                     float newX = getXForTimestamp(anchorTs) - focusScreenX;
                     int maxScroll = Math.max(0, getWidth() - sv.getWidth());   // FRESH width
                     int target = (int) newX;
-                    if (target < 0) target = 0;
-                    if (target > maxScroll) target = maxScroll;
+                    if (target < 0)
+                    {
+                        target = 0;
+                    }
+                    if (target > maxScroll)
+                    {
+                        target = maxScroll;
+                    }
                     sv.scrollTo(target, 0);
                 }
             });
@@ -279,7 +297,10 @@ public class HistoryChartView extends View
 
         final int w = getWidth();
         final int h = getHeight();
-        if (w == 0 || h == 0) return;
+        if (w == 0 || h == 0)
+        {
+            return;
+        }
 
         // Apply visual matrix zoom during the pinch gesture
         boolean applyMatrix = isZooming && liveScaleFactor != 1f;
@@ -344,9 +365,18 @@ public class HistoryChartView extends View
 
         // Dynamic sub-gridlines based on zoom level
         long gridIntervalMs = 3600000L;
-        if (currentDpPerMinute >= 40) gridIntervalMs = 60000L;      // 1 min
-        else if (currentDpPerMinute >= 15) gridIntervalMs = 300000L; // 5 mins
-        else if (currentDpPerMinute >= 5) gridIntervalMs = 900000L;  // 15 mins
+        if (currentDpPerMinute >= 40)
+        {
+            gridIntervalMs = 60000L;
+        }      // 1 min
+        else if (currentDpPerMinute >= 15)
+        {
+            gridIntervalMs = 300000L;
+        } // 5 mins
+        else if (currentDpPerMinute >= 5)
+        {
+            gridIntervalMs = 900000L;
+        }  // 15 mins
 
         if (gridIntervalMs < 3600000L)
         {
@@ -355,7 +385,10 @@ public class HistoryChartView extends View
             subGridPaint.setStrokeWidth(1f);
             for (long t = ceilToInterval(startTs, gridIntervalMs); t <= endTs; t += gridIntervalMs)
             {
-                if (t % 3600000L == 0) continue;
+                if (t % 3600000L == 0)
+                {
+                    continue;
+                }
                 float x = (t - startTs) / 60000f * minuteWidthPx;
                 canvas.drawLine(x, 0, x, h, subGridPaint);
 
@@ -407,9 +440,18 @@ public class HistoryChartView extends View
                 int idx = (currentIndex + offset) % TrifaToxService.HISTORY_SIZE;
                 long ts = TrifaToxService.app_state_history_ts[idx];
 
-                if (ts <= 0) continue;
-                if (ts < startTs) continue;
-                if (ts > now) break;
+                if (ts <= 0)
+                {
+                    continue;
+                }
+                if (ts < startTs)
+                {
+                    continue;
+                }
+                if (ts > now)
+                {
+                    break;
+                }
 
                 // Draw individual squares for EVERY active parallel state at this minute.
                 // NOTE: missing samples are NO LONGER painted as ASLEEP.
@@ -436,14 +478,29 @@ public class HistoryChartView extends View
                 int sIdx = (sFirst + i) % TrifaToxService.SLEEP_HISTORY_SIZE;
                 long sStart = TrifaToxService.sleep_history_start[sIdx];
                 long sEnd = TrifaToxService.sleep_history_end[sIdx];
-                if (sStart <= 0 || sEnd <= sStart) continue;
-                if (sEnd < startTs) continue;   // older than 24h window
-                if (sStart > now) break;        // ring is chronological
+                if (sStart <= 0 || sEnd <= sStart)
+                {
+                    continue;
+                }
+                if (sEnd < startTs)
+                {
+                    continue;
+                }   // older than 24h window
+                if (sStart > now)
+                {
+                    break;
+                }        // ring is chronological
 
                 float x1 = xOf(sStart, startTs, minuteWidthPx);
                 float x2 = xOf(sEnd, startTs, minuteWidthPx);
-                if (x2 > nowX) x2 = nowX;       // never draw into the padding strip
-                if (x2 <= x1) continue;
+                if (x2 > nowX)
+                {
+                    x2 = nowX;
+                }       // never draw into the padding strip
+                if (x2 <= x1)
+                {
+                    continue;
+                }
 
                 drawBar(canvas, x1, x2, TRIFAGlobals.APP_STATE.STATE_ASLEEP.value, laneHeight, drawH, cornerRadius, w, maxLanes);
             }
@@ -454,7 +511,10 @@ public class HistoryChartView extends View
             if ((liveSleepStart > 0) && (liveSleepStart <= now))
             {
                 float x1 = xOf(liveSleepStart, startTs, minuteWidthPx);
-                if (x1 < 0) x1 = 0;
+                if (x1 < 0)
+                {
+                    x1 = 0;
+                }
                 if (nowX > x1)
                 {
                     drawBar(canvas, x1, nowX, TRIFAGlobals.APP_STATE.STATE_ASLEEP.value, laneHeight, drawH, cornerRadius, w, maxLanes);
@@ -483,7 +543,10 @@ public class HistoryChartView extends View
             textPaint.setColor(Color.parseColor("#B0BEC5"));
             float tw = textPaint.measureText(pushCaption);
             float cx = nowX - tw - (8f * density);
-            if (cx < (8f * density)) cx = (8f * density);
+            if (cx < (8f * density))
+            {
+                cx = (8f * density);
+            }
             canvas.drawText(pushCaption, cx, pushSectionTop + (10f * density), textPaint);
         }
 
@@ -496,9 +559,18 @@ public class HistoryChartView extends View
             for (int i = 0; i < TrifaToxService.push_history_count; i++)
             {
                 long pts = TrifaToxService.push_history_ts[(pstart + i) % TrifaToxService.PUSH_HISTORY_SIZE];
-                if (pts <= 0) continue;
-                if (pts < startTs) continue;   // older than 24h window
-                if (pts > now) break;          // ring is chronological
+                if (pts <= 0)
+                {
+                    continue;
+                }
+                if (pts < startTs)
+                {
+                    continue;
+                }   // older than 24h window
+                if (pts > now)
+                {
+                    break;
+                }          // ring is chronological
                 long minuteBucket = pts / TrifaToxService.MINUTE_IN_MILLIS;
                 Integer c = pushPerMinute.get(minuteBucket);
                 pushPerMinute.put(minuteBucket, (c == null) ? 1 : (c + 1));
@@ -514,7 +586,10 @@ public class HistoryChartView extends View
         {
             long minuteTs = e.getKey() * TrifaToxService.MINUTE_IN_MILLIS;
             float x = xOf(minuteTs, startTs, minuteWidthPx);
-            if (x < -drawW || x > nowX) continue; // never draw into the padding strip
+            if (x < -drawW || x > nowX)
+            {
+                continue;
+            } // never draw into the padding strip
 
             int c = e.getValue();
             int color;
@@ -557,7 +632,10 @@ public class HistoryChartView extends View
             textPaint.setColor(Color.parseColor("#B0BEC5"));
             float tw = textPaint.measureText(transportCaption);
             float cx = nowX - tw - (8f * density);
-            if (cx < (8f * density)) cx = (8f * density);
+            if (cx < (8f * density))
+            {
+                cx = (8f * density);
+            }
             canvas.drawText(transportCaption, cx, transportSectionTop + (10f * density), textPaint);
             textPaint.setColor(Color.parseColor("#DDDDDD"));
         }
@@ -571,12 +649,24 @@ public class HistoryChartView extends View
             {
                 int idx = (oldest3 + i) % TrifaToxService.HISTORY_SIZE;
                 long ts = TrifaToxService.app_state_history_ts[idx];
-                if (ts <= 0) continue;
-                if (ts < startTs) continue;
-                if (ts > now) break;
+                if (ts <= 0)
+                {
+                    continue;
+                }
+                if (ts < startTs)
+                {
+                    continue;
+                }
+                if (ts > now)
+                {
+                    break;
+                }
 
                 float x = xOf(ts, startTs, minuteWidthPx);
-                if (x < -drawW || x > nowX) continue;
+                if (x < -drawW || x > nowX)
+                {
+                    continue;
+                }
 
                 // Iterate through all defined transport types
                 for (ConnectionManager.NetworkTransportType type : ConnectionManager.NetworkTransportType.values())
@@ -598,7 +688,10 @@ public class HistoryChartView extends View
         }
 
         // Restore canvas BEFORE drawing UI overlays so they don't get stretched
-        if (applyMatrix) canvas.restore();
+        if (applyMatrix)
+        {
+            canvas.restore();
+        }
 
         // Touch Marker (drawn unstretched, hidden while pinch-zooming)
         if (isTouching && !isZooming && touchX >= 0 && touchX <= w)
@@ -617,8 +710,14 @@ public class HistoryChartView extends View
             float textWidth = badgePaint.measureText(timeStr);
 
             float badgeX = touchX - textWidth / 2;
-            if (badgeX < 10) badgeX = 10;
-            if (badgeX + textWidth > w - 10) badgeX = w - textWidth - 10;
+            if (badgeX < 10)
+            {
+                badgeX = 10;
+            }
+            if (badgeX + textWidth > w - 10)
+            {
+                badgeX = w - textWidth - 10;
+            }
 
             Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             bgPaint.setColor(Color.parseColor("#CC000000"));
@@ -633,7 +732,10 @@ public class HistoryChartView extends View
     public long getTimestampAtX(float x)
     {
         int w = getWidth();
-        if (w <= 0) return System.currentTimeMillis();
+        if (w <= 0)
+        {
+            return System.currentTimeMillis();
+        }
         float minuteWidthPx = w / (float) getTotalSpanMinutes();
         long startTs = System.currentTimeMillis() - WINDOW_MS;
         return startTs + (long) ((x / minuteWidthPx) * 60000f);   // float math, ms precision
@@ -643,22 +745,40 @@ public class HistoryChartView extends View
     public float getXForTimestamp(long timestamp)
     {
         int w = getWidth();
-        if (w <= 0) return 0f;
+        if (w <= 0)
+        {
+            return 0f;
+        }
         float minuteWidthPx = w / (float) getTotalSpanMinutes();
         long startTs = System.currentTimeMillis() - WINDOW_MS;
         return ((timestamp - startTs) / 60000f) * minuteWidthPx;   // float math, no truncation
     }
 
-    private float xOf(long ts, long startTs, float minuteWidthPx) { return (ts - startTs) / 60000f * minuteWidthPx; }
-    private long ceilToHour(long ts) { return ((ts + 3599999L) / 3600000L) * 3600000L; }
-    private long ceilToInterval(long ts, long interval) { return ((ts + interval - 1) / interval) * interval; }
+    private float xOf(long ts, long startTs, float minuteWidthPx)
+    {
+        return (ts - startTs) / 60000f * minuteWidthPx;
+    }
+    private long ceilToHour(long ts)
+    {
+        return ((ts + 3599999L) / 3600000L) * 3600000L;
+    }
+    private long ceilToInterval(long ts, long interval)
+    {
+        return ((ts + interval - 1) / interval) * interval;
+    }
 
     /** Draws a single box for an active state lane. */
     private void drawSquare(Canvas canvas, float x, int state, float laneHeight, float boxW, float boxH, float cornerRadius, int w, int maxLanes)
     {
-        if (x < -boxW || x > w) return;
+        if (x < -boxW || x > w)
+        {
+            return;
+        }
         int s = state;
-        if (s < 0 || s >= maxLanes) s = 0;
+        if (s < 0 || s >= maxLanes)
+        {
+            s = 0;
+        }
 
         float y = ((maxLanes - 1) - s) * laneHeight + (laneHeight - boxH) / 2f;
 
@@ -669,11 +789,17 @@ public class HistoryChartView extends View
     /** Draws a continuous bar spanning multiple minutes (used for ASLEEP gaps). */
     private void drawBar(Canvas canvas, float x1, float x2, int state, float laneHeight, float boxH, float cornerRadius, int w, int maxLanes)
     {
-        if (x2 <= 0 || x1 >= w) return;
+        if (x2 <= 0 || x1 >= w)
+        {
+            return;
+        }
         x1 = Math.max(0, x1);
         x2 = Math.min(w, x2);
         int s = state;
-        if (s < 0 || s >= maxLanes) s = 0;
+        if (s < 0 || s >= maxLanes)
+        {
+            s = 0;
+        }
 
         float y = ((maxLanes - 1) - s) * laneHeight + (laneHeight - boxH) / 2f;
 
