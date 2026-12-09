@@ -68,6 +68,23 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class HelperFriend
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_180 = 180;
+    private static final int SLEEP_MS_10 = 10;
+    private static final int SLEEP_MS_20 = 20;
+    private static final int VALUE_5 = 5;
+    private static final int SLEEP_MS_100 = 100;
+    private static final int VALUE_300 = 300;
+    private static final int VALUE_12 = 12;
+    private static final int VALUE_3 = 3;
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_6 = 6;
+    private static final int VALUE_8 = 8;
+    private static final int VALUE_429 = 429;
+    private static final int VALUE_20000 = 20000;
+    private static final int VALUE_199 = 199;
+
     private static final String TAG = "trifa.Hlp.Friend";
 
     static HashMap<String, Long> ping_push_blocker_cache = new HashMap<>();
@@ -512,7 +529,7 @@ public class HelperFriend
         }
         else
         {
-            if (MainActivity.cache_pubkey_fnum.size() >= 180)
+            if (MainActivity.cache_pubkey_fnum.size() >= VALUE_180)
             {
                 // TODO: bad!
                 MainActivity.cache_pubkey_fnum.clear();
@@ -533,7 +550,7 @@ public class HelperFriend
         }
         else
         {
-            if (MainActivity.cache_fnum_pubkey.size() >= 180)
+            if (MainActivity.cache_fnum_pubkey.size() >= VALUE_180)
             {
                 // TODO: bad!
                 MainActivity.cache_fnum_pubkey.clear();
@@ -686,7 +703,7 @@ public class HelperFriend
                 try
                 {
                     // toxcore needs this!!
-                    Thread.sleep(10);
+                    Thread.sleep(SLEEP_MS_10);
                 }
                 catch (Exception e)
                 {
@@ -709,7 +726,7 @@ public class HelperFriend
                         // add relay for friend to DB
                         // Log.d(TAG, "add_friend_to_system:add_or_update_friend_relay");
                         HelperRelay.add_or_update_friend_relay(friend_public_key, owner_public_key);
-                        add_all_friends_clear_wrapper(10);
+                        add_all_friends_clear_wrapper(SLEEP_MS_10);
                     }
 
                     return;
@@ -717,7 +734,7 @@ public class HelperFriend
 
                 try
                 {
-                    Thread.sleep(20);
+                    Thread.sleep(SLEEP_MS_20);
                 }
                 catch (Exception e)
                 {
@@ -731,7 +748,7 @@ public class HelperFriend
                 f.TOX_CONNECTION = 0;
                 f.TOX_CONNECTION_on_off = HelperGeneric.get_toxconnection_wrapper(f.TOX_CONNECTION);
                 // set name as the last 5 char of the publickey (until we get a proper name)
-                f.name = friend_public_key.substring(friend_public_key.length() - 5, friend_public_key.length());
+                f.name = friend_public_key.substring(friend_public_key.length() - VALUE_5, friend_public_key.length());
                 f.avatar_pathname = null;
                 f.avatar_filename = null;
                 f.capabilities = 0;
@@ -756,7 +773,7 @@ public class HelperFriend
                     // Log.d(TAG, "add_friend_to_system:add_or_update_friend_relay");
                     HelperRelay.add_or_update_friend_relay(friend_public_key, owner_public_key);
                     // update friendlist on screen
-                    add_all_friends_clear_wrapper(10);
+                    add_all_friends_clear_wrapper(SLEEP_MS_10);
                 }
                 else
                 {
@@ -769,7 +786,7 @@ public class HelperFriend
 
                 try
                 {
-                    Thread.sleep(100);
+                    Thread.sleep(SLEEP_MS_100);
                 }
                 catch (Exception e)
                 {
@@ -956,7 +973,7 @@ public class HelperFriend
 
         if (friendnum == UINT32_MAX_JAVA)
         {
-            display_toast(context_s.getString(R.string.add_friend_failed), false, 300);
+            display_toast(context_s.getString(R.string.add_friend_failed), false, VALUE_300);
         }
         else if (friendnum > -1)
         {
@@ -968,7 +985,7 @@ public class HelperFriend
             try
             {
                 // set name as the last 5 char of TOXID (until we get a name sent from friend)
-                f.name = friend_public_key.substring(friend_public_key.length() - 5, friend_public_key.length());
+                f.name = friend_public_key.substring(friend_public_key.length() - VALUE_5, friend_public_key.length());
             }
             catch (Exception e)
             {
@@ -982,7 +999,7 @@ public class HelperFriend
             f.avatar_filename = null;
             f.avatar_pathname = null;
 
-            display_toast(context_s.getString(R.string.add_friend_success), false, 300);
+            display_toast(context_s.getString(R.string.add_friend_success), false, VALUE_300);
 
             try
             {
@@ -997,7 +1014,7 @@ public class HelperFriend
         }
         else
         {
-            display_toast(context_s.getString(R.string.add_friend_failed), false, 300);
+            display_toast(context_s.getString(R.string.add_friend_failed), false, VALUE_300);
         }
 
         if (friendnum == -1)
@@ -1040,7 +1057,7 @@ public class HelperFriend
         if (friendnum > -1)
         {
             // nospam=8 chars, checksum=4 chars
-            String friend_public_key = friend_tox_id.substring(0, friend_tox_id.length() - 12);
+            String friend_public_key = friend_tox_id.substring(0, friend_tox_id.length() - VALUE_12);
             // Log.i(TAG, "add_friend_real:add friend PK:" + friend_public_key);
             FriendList f = new FriendList();
             f.tox_public_key_string = friend_public_key;
@@ -1048,7 +1065,7 @@ public class HelperFriend
             try
             {
                 // set name as the last 5 char of TOXID (until we get a name sent from friend)
-                f.name = friend_public_key.substring(friend_public_key.length() - 5, friend_public_key.length());
+                f.name = friend_public_key.substring(friend_public_key.length() - VALUE_5, friend_public_key.length());
             }
             catch (Exception e)
             {
@@ -1062,7 +1079,7 @@ public class HelperFriend
             f.avatar_filename = null;
             f.avatar_pathname = null;
 
-            display_toast(context_s.getString(R.string.add_friend_success), false, 300);
+            display_toast(context_s.getString(R.string.add_friend_success), false, VALUE_300);
 
             try
             {
@@ -1077,7 +1094,7 @@ public class HelperFriend
         }
         else
         {
-            display_toast(context_s.getString(R.string.add_friend_failed), false, 300);
+            display_toast(context_s.getString(R.string.add_friend_failed), false, VALUE_300);
         }
 
         if (friendnum == -1)
@@ -1357,7 +1374,7 @@ public class HelperFriend
             };
             t.start();
         }
-        else if (msg_type == 3)
+        else if (msg_type == VALUE_3)
         {
             // send message receipt v2
             /*
@@ -1370,7 +1387,7 @@ public class HelperFriend
              */
             MainActivity.tox_util_friend_send_msg_receipt_v2(friend_number, t_sec_receipt, msg_id_buffer);
         }
-        else if (msg_type == 4)
+        else if (msg_type == VALUE_4)
         {
             // send message receipt v2 for unknown message
             MainActivity.tox_util_friend_send_msg_receipt_v2(friend_number, t_sec_receipt, msg_id_buffer);
@@ -1450,19 +1467,19 @@ public class HelperFriend
 
             client = new OkHttpClient.Builder().
                     proxy(proxy).
-                    readTimeout(5, TimeUnit.SECONDS).
-                    callTimeout(6, TimeUnit.SECONDS).
-                    connectTimeout(12, TimeUnit.SECONDS).
-                    writeTimeout(5, TimeUnit.SECONDS).
+                    readTimeout(VALUE_5, TimeUnit.SECONDS).
+                    callTimeout(VALUE_6, TimeUnit.SECONDS).
+                    connectTimeout(VALUE_12, TimeUnit.SECONDS).
+                    writeTimeout(VALUE_5, TimeUnit.SECONDS).
                     build();
         }
         else
         {
             client = new OkHttpClient.Builder().
-                    readTimeout(5, TimeUnit.SECONDS).
-                    callTimeout(6, TimeUnit.SECONDS).
-                    connectTimeout(8, TimeUnit.SECONDS).
-                    writeTimeout(5, TimeUnit.SECONDS).
+                    readTimeout(VALUE_5, TimeUnit.SECONDS).
+                    callTimeout(VALUE_6, TimeUnit.SECONDS).
+                    connectTimeout(VALUE_8, TimeUnit.SECONDS).
+                    writeTimeout(VALUE_5, TimeUnit.SECONDS).
                     build();
         }
 
@@ -1483,18 +1500,18 @@ public class HelperFriend
         try (Response response = client.newCall(request).execute())
         {
             Log.i(TAG, "friend_call_push_url"); // :url=" + pushurl_for_friend + " RES=" + response.code());
-            if (response.code() == 429)
+            if (response.code() == VALUE_429)
             {
                 // HINT: set timestamp of last 429 HTTP code (Error Too Many Requests)
                 ping_push_blocker_cache.put(pushurl_for_friend, System.currentTimeMillis());
-                if (ping_push_blocker_cache.size() >= 20000)
+                if (ping_push_blocker_cache.size() >= VALUE_20000)
                 {
                     // HINT: too many entries. just clear the hasmap.
                     // but probably nobody will have 20k friends in this app in sum?
                     ping_push_blocker_cache.clear();
                 }
             }
-            else if ((response.code() < 300) && (response.code() > 199))
+            else if ((response.code() < VALUE_300) && (response.code() > VALUE_199))
             {
                     if (update_message_flag)
                     {
