@@ -13,11 +13,23 @@ public class MaxHeightScrollView extends ScrollView
 {
     private int mMaxHeight = 0;
 
-    public MaxHeightScrollView(Context context) { super(context); }
-    public MaxHeightScrollView(Context context, AttributeSet attrs) { super(context, attrs); }
-    public MaxHeightScrollView(Context context, AttributeSet attrs, int defStyleAttr) { super(context, attrs, defStyleAttr); }
+    public MaxHeightScrollView(Context context)
+    {
+        super(context);
+    }
+    public MaxHeightScrollView(Context context, AttributeSet attrs)
+    {
+        super(context, attrs);
+    }
+    public MaxHeightScrollView(Context context, AttributeSet attrs, int defStyleAttr)
+    {
+        super(context, attrs, defStyleAttr);
+    }
 
-    public void setMaxHeight(int px) { mMaxHeight = px; }
+    public void setMaxHeight(int px)
+    {
+        mMaxHeight = px;
+    }
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec)
