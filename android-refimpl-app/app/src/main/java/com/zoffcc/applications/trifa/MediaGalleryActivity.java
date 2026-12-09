@@ -21,7 +21,6 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class MediaGalleryActivity extends AppCompatActivity {
 
-    private static final String TAG = "trifa.MediaGalleryActy";
     private List<Message_for_img> allImages = new ArrayList<>();
     private MediaGalleryAdapter adapter;
 
