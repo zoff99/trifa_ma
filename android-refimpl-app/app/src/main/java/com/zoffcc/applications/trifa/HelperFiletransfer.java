@@ -101,6 +101,7 @@ public class HelperFiletransfer
 
     private static final String TAG = "trifa.Hlp.Filetransfer";
 
+    // FLOW file-in | in | proc | auto-accept decision for incoming file
     public static boolean check_auto_accept_incoming_filetransfer(Message message)
     {
         try
@@ -764,6 +765,7 @@ public class HelperFiletransfer
         }
     }
 
+    // FLOW file-in | in | db | update transfer progress -> Filetransfer
     static void update_filetransfer_db_current_position(final Filetransfer f)
     {
         orma.updateFiletransfer().
@@ -818,6 +820,8 @@ public class HelperFiletransfer
                 execute();
     }
 
+    // FLOW file-out | out | db | persist outgoing Filetransfer row
+    // FLOW file-in | in | db | persist Filetransfer row
     static long insert_into_filetransfer_db(final Filetransfer f)
     {
         //Thread t = new Thread()
@@ -1304,6 +1308,7 @@ public class HelperFiletransfer
         }
     }
 
+    // FLOW group-file | in | proc | write incoming group file bytes to disk
     static void save_group_incoming_file(String file_path_name, String file_name, byte[] data, long buffer_offset, long write_bytes)
     {
         try
