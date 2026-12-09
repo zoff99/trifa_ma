@@ -424,6 +424,39 @@ public class SettingsActivity extends AppCompatActivity
             // ---- dark mode (apply + recreate) ----
             final ListPreference pref_dark_mode_pref = (ListPreference) findPreference("dark_mode_pref");
 
+            bindDarkModeListener(pref_dark_mode_pref);
+
+            // ---- notification ringtone (system picker + summary) ----
+            final RingtonePreferenceCompat pref_ringtone = findPreference("notifications_new_message_ringtone");
+            if (pref_ringtone != null)
+            {
+                bindPreferenceSummaryToValue(pref_ringtone);
+                pref_ringtone.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
+                {
+                    @Override
+                    public boolean onPreferenceClick(Preference preference)
+                    {
+                        pref_ringtone.launchPicker(SettingsFragment.this);
+                        return true;
+                    }
+                });
+            }
+
+            // ---- numeric input constraints (parity with the old android:maxLength / android:numeric) ----
+            bindNumericEditText("message_paging_num_msgs_per_page", VALUE_5);
+            bindNumericEditText("X_eac_delay_ms_2", VALUE_3);
+            bindNumericEditText("X_audio_play_buffer_custom", VALUE_6);
+
+            // let the activity (re)apply any search term now that the screen exists
+            if (getActivity() instanceof SettingsActivity)
+            {
+                ((SettingsActivity) getActivity()).onSettingsReady();
+            }
+        }
+
+        // ---- extracted from onCreatePreferences ----
+        private void bindDarkModeListener(ListPreference pref_dark_mode_pref)
+        {
             pref_dark_mode_pref.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
             {
                 @Override
@@ -452,33 +485,6 @@ public class SettingsActivity extends AppCompatActivity
                     return true;
                 }
             });
-
-            // ---- notification ringtone (system picker + summary) ----
-            final RingtonePreferenceCompat pref_ringtone = findPreference("notifications_new_message_ringtone");
-            if (pref_ringtone != null)
-            {
-                bindPreferenceSummaryToValue(pref_ringtone);
-                pref_ringtone.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
-                {
-                    @Override
-                    public boolean onPreferenceClick(Preference preference)
-                    {
-                        pref_ringtone.launchPicker(SettingsFragment.this);
-                        return true;
-                    }
-                });
-            }
-
-            // ---- numeric input constraints (parity with the old android:maxLength / android:numeric) ----
-            bindNumericEditText("message_paging_num_msgs_per_page", VALUE_5);
-            bindNumericEditText("X_eac_delay_ms_2", VALUE_3);
-            bindNumericEditText("X_audio_play_buffer_custom", VALUE_6);
-
-            // let the activity (re)apply any search term now that the screen exists
-            if (getActivity() instanceof SettingsActivity)
-            {
-                ((SettingsActivity) getActivity()).onSettingsReady();
-            }
         }
 
         // ---- extracted from onCreatePreferences ----
