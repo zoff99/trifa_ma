@@ -387,10 +387,12 @@ public class HistoryChartView extends View
         {
             float x = (hh - startTs) / VALUE_60000F * minuteWidthPx;
             canvas.drawLine(x, 0, x, h, linePaint);
-            if (hh <= now)
+            if (!(hh <= now))
             {
-                canvas.drawText(hourFmt.format(new Date(hh)) + ":00", x + VALUE_6, VALUE_36, textPaint);
+                continue;
             }
+            canvas.drawText(hourFmt.format(new Date(hh)) + ":00", x + VALUE_6, VALUE_36, textPaint);
+
         }
 
         // Dynamic sub-gridlines based on zoom level
@@ -422,15 +424,17 @@ public class HistoryChartView extends View
                 float x = (t - startTs) / VALUE_60000F * minuteWidthPx;
                 canvas.drawLine(x, 0, x, h, subGridPaint);
 
-                if ((currentDpPerMinute >= VALUE_20) && (t <= now))
+                if (!((currentDpPerMinute >= VALUE_20) && (t <= now)))
                 {
-                    String subLabel = new SimpleDateFormat("mm", Locale.US).format(new Date(t));
-                    textPaint.setTextSize(VALUE_20F);
-                    textPaint.setColor(Color.parseColor("#666666"));
-                    canvas.drawText(subLabel, x + VALUE_4, VALUE_60, textPaint);
-                    textPaint.setTextSize(VALUE_30F);
-                    textPaint.setColor(Color.parseColor("#DDDDDD"));
+                    continue;
                 }
+                String subLabel = new SimpleDateFormat("mm", Locale.US).format(new Date(t));
+                textPaint.setTextSize(VALUE_20F);
+                textPaint.setColor(Color.parseColor("#666666"));
+                canvas.drawText(subLabel, x + VALUE_4, VALUE_60, textPaint);
+                textPaint.setTextSize(VALUE_30F);
+                textPaint.setColor(Color.parseColor("#DDDDDD"));
+
             }
         }
 
@@ -447,11 +451,13 @@ public class HistoryChartView extends View
         boolean hasData = false;
         for (int i = 0; i < TrifaToxService.HISTORY_SIZE; i++)
         {
-            if (TrifaToxService.app_state_history_ts[i] > 0)
+            if (!(TrifaToxService.app_state_history_ts[i] > 0))
             {
-                hasData = true;
-                break;
+                continue;
             }
+            hasData = true;
+            break;
+
         }
 
         if (!hasData)
@@ -488,10 +494,12 @@ public class HistoryChartView extends View
                 // Real sleeps are drawn separately from the sleep-interval ring below.
                 for (int s = 0; s < maxLanes; s++)
                 {
-                    if (TrifaToxService.app_state_histories[s] != null && TrifaToxService.app_state_histories[s][idx])
+                    if (!(TrifaToxService.app_state_histories[s] != null && TrifaToxService.app_state_histories[s][idx]))
                     {
-                        drawSquare(canvas, xOf(ts, startTs, minuteWidthPx), s, laneHeight, drawW, drawH, cornerRadius, w, maxLanes);
+                        continue;
                     }
+                    drawSquare(canvas, xOf(ts, startTs, minuteWidthPx), s, laneHeight, drawW, drawH, cornerRadius, w, maxLanes);
+
                 }
             }
         }
@@ -704,15 +712,17 @@ public class HistoryChartView extends View
                     int arrayIndex = type.value;
 
                     // Safety check to prevent out-of-bounds if array sizing mismatches
-                    if (arrayIndex < TrifaToxService.app_transport_histories.length &&
-                        TrifaToxService.app_transport_histories[arrayIndex][idx])
+                    if (!(arrayIndex < TrifaToxService.app_transport_histories.length &&
+                        TrifaToxService.app_transport_histories[arrayIndex][idx]))
                     {
-                        float y = transportLanesTop + ((maxTransportValue - type.value) * laneHeight) + (laneHeight - drawH) / 2f;
-
-                        // Use the color embedded in the enum
-                        squarePaint.setColor(type.color);
-                        canvas.drawRoundRect(new RectF(x, y, x + drawW, y + drawH), cornerRadius, cornerRadius, squarePaint);
+                        continue;
                     }
+                    float y = transportLanesTop + ((maxTransportValue - type.value) * laneHeight) + (laneHeight - drawH) / 2f;
+
+                    // Use the color embedded in the enum
+                    squarePaint.setColor(type.color);
+                    canvas.drawRoundRect(new RectF(x, y, x + drawW, y + drawH), cornerRadius, cornerRadius, squarePaint);
+
                 }
             }
         }
