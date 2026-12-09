@@ -504,7 +504,7 @@ public class HelperGeneric
         }
         else
         {
-            long new_msg_id = HelperConference.insert_into_conference_message_db(m, false);
+            HelperConference.insert_into_conference_message_db(m, false);  // kept for side effects (was assigned to unused variable "new_msg_id")
             // Log.i(TAG, "conference_message_add_from_sync:new_msg_id=" + new_msg_id);
         }
 
@@ -2685,10 +2685,10 @@ public class HelperGeneric
                 long t1 = System.nanoTime() / 1_000_000;
 
                 MainActivity.semaphore_tox_savedata.acquire();
-                long start_timestamp = System.currentTimeMillis();
+                System.currentTimeMillis();  // kept for side effects (was assigned to unused variable "start_timestamp")
                 MainActivity.update_savedata_file(TrifaSetPatternActivity.bytesToString(
                         TrifaSetPatternActivity.sha256(TrifaSetPatternActivity.StringToBytes2(PREF__DB_secrect_key))));
-                long end_timestamp = System.currentTimeMillis();
+                System.currentTimeMillis();  // kept for side effects (was assigned to unused variable "end_timestamp")
                 MainActivity.semaphore_tox_savedata.release();
                 // Log.i(TAG,
                 //      "update_savedata_file() took:" + (((float) (end_timestamp - start_timestamp)) / 1000f) + "s");
@@ -3596,7 +3596,7 @@ public class HelperGeneric
             //vfs.detachThread();
             //Log.i(TAG, "VFS:detachThread:OK");
 
-            Runnable myRunnable = new Runnable()
+            new Runnable()
             {
                 @Override
                 public void run()
@@ -3606,7 +3606,7 @@ public class HelperGeneric
                     vfs.detachThread();
                     Log.i(TAG, "VFS:detachThread:OK");
                 }
-            };
+            };  // kept for side effects (was assigned to unused variable "myRunnable")
             if (main_handler_s != null)
             {
                 //main_handler_s.post(myRunnable);
