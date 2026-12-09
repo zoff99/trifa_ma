@@ -279,60 +279,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupExportSavedataClickListener(this_activity);
 
-        button_report_issue.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle("Report a bug");
-                    builder.setMessage(
-                            "This will open a webbrowser to github.com and let you report a bug or issue");
-
-                    builder.setPositiveButton("Yes, I want to report a bug", new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int id)
-                        {
-                            String url = TRIFA_GITHUB_NEW_ISSUE_URL;
-                            url = url + "?labels=bug";
-                            url = url + "&title=Bug:%20";
-                            url = url + "&template=bug.yaml";
-                            try
-                            {
-                                url = url + "&trifa_version=" + URLEncoder.encode(MainActivity.versionName, "UTF-8");
-                            }
-                            catch (Exception e)
-                            {
-                                url = url + "&trifa_version=" + "unknown";
-                            }
-
-                            try
-                            {
-                                url = url + "&build=" + URLEncoder.encode(get_trifa_build_str(), "UTF-8");
-                            }
-                            catch (Exception e)
-                            {
-                                url = url + "&build=" + "unknown";
-                            }
-
-                            // Log.i(TAG, "GITHUB_NEW_ISSUE_URL:" + url);
-                            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                            v.getContext().startActivity(intent);
-                        }
-                    });
-                    builder.setNegativeButton("Cancel", null);
-
-                    AlertDialog dialog = builder.create();
-                    dialog.show();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupReportIssueClickListener(this_context);
 
         button_export_encrypted_files.setOnClickListener(new View.OnClickListener()
         {
@@ -901,6 +848,65 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupReportIssueClickListener(Context this_context)
+    {
+        button_report_issue.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
+                    builder.setTitle("Report a bug");
+                    builder.setMessage(
+                            "This will open a webbrowser to github.com and let you report a bug or issue");
+
+                    builder.setPositiveButton("Yes, I want to report a bug", new DialogInterface.OnClickListener()
+                    {
+                        public void onClick(DialogInterface dialog, int id)
+                        {
+                            String url = TRIFA_GITHUB_NEW_ISSUE_URL;
+                            url = url + "?labels=bug";
+                            url = url + "&title=Bug:%20";
+                            url = url + "&template=bug.yaml";
+                            try
+                            {
+                                url = url + "&trifa_version=" + URLEncoder.encode(MainActivity.versionName, "UTF-8");
+                            }
+                            catch (Exception e)
+                            {
+                                url = url + "&trifa_version=" + "unknown";
+                            }
+
+                            try
+                            {
+                                url = url + "&build=" + URLEncoder.encode(get_trifa_build_str(), "UTF-8");
+                            }
+                            catch (Exception e)
+                            {
+                                url = url + "&build=" + "unknown";
+                            }
+
+                            // Log.i(TAG, "GITHUB_NEW_ISSUE_URL:" + url);
+                            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                            v.getContext().startActivity(intent);
+                        }
+                    });
+                    builder.setNegativeButton("Cancel", null);
+
+                    AlertDialog dialog = builder.create();
+                    dialog.show();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
