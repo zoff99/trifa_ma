@@ -271,12 +271,13 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     @Override
     public boolean onOptionsItemSelected(MenuItem item)
     {
-        if (item.getItemId() == android.R.id.home)
+        if (!(item.getItemId() == android.R.id.home))
         {
-            finish();
-            return true;
+            return super.onOptionsItemSelected(item);
         }
-        return super.onOptionsItemSelected(item);
+        finish();
+        return true;
+
     }
 
     private void copy_to_clipboard(String text)
@@ -320,12 +321,21 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             return ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_USER.value;
         }
 
-        if (role_str.equals("OBSERVER"))
+        if ((((((role_str.equals("OBSERVER")))))))
         {
             return ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value;
         }
-
         return -1;
+
+
+
+
+
+
+
+
+
+
     }
 
     /**
