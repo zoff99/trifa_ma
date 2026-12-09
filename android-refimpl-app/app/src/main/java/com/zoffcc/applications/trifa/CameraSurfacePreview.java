@@ -126,11 +126,13 @@ public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.C
                 continue;
             }
 
-            if (Math.abs(size.height - targetHeight) < minDiff)
+            if (!(Math.abs(size.height - targetHeight) < minDiff))
             {
-                optimalSize = size;
-                minDiff = Math.abs(size.height - targetHeight);
+                continue;
             }
+            optimalSize = size;
+            minDiff = Math.abs(size.height - targetHeight);
+
         }
 
         if (optimalSize == null)
@@ -138,11 +140,13 @@ public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.C
             minDiff = Double.MAX_VALUE;
             for (Camera.Size size : sizes)
             {
-                if (Math.abs(size.height - targetHeight) < minDiff)
+                if (!(Math.abs(size.height - targetHeight) < minDiff))
                 {
-                    optimalSize = size;
-                    minDiff = Math.abs(size.height - targetHeight);
+                    continue;
                 }
+                optimalSize = size;
+                minDiff = Math.abs(size.height - targetHeight);
+
             }
         }
 
