@@ -299,7 +299,6 @@ public class ConfGroupAudioService extends Service
                     int sleep_millis_current = sleep_millis;
                     running = true;
                     long d1 = 0;
-                    long d2 = 0;
 
                     push_to_talk_active = true;
 
