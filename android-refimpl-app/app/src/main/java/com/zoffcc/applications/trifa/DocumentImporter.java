@@ -16,6 +16,10 @@ import java.io.OutputStream;
  * Handles file selection and copying the contents to a specified internal destination path.
  */
 public class DocumentImporter {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int BUFFER_SIZE_8192 = 8192;
+
     private final Activity activity;
     private final int requestCode;
 
@@ -265,7 +269,7 @@ public class DocumentImporter {
 
                     out = new FileOutputStream(destFile);
 
-                    byte[] buffer = new byte[8192];
+                    byte[] buffer = new byte[BUFFER_SIZE_8192];
                     int bytesRead;
                     while ((bytesRead = in.read(buffer)) != -1) {
                         out.write(buffer, 0, bytesRead);
