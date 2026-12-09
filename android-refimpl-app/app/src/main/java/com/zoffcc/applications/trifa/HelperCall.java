@@ -32,6 +32,12 @@ import android.util.Log;
  */
 public class HelperCall
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_100 = 100;
+    private static final int VALUE_20 = 20;
+    private static final int VALUE_250 = 250;
+
     private static final String TAG = "trifa.HelperCall";
 
     /** Hard upper limit of simultaneous one-on-one calls. */
@@ -102,9 +108,9 @@ public class HelperCall
                 percent = 0;
             }
 
-            if (percent > 100)
+            if (percent > VALUE_100)
             {
-                percent = 100;
+                percent = VALUE_100;
             }
 
             call.play_gain_percent = percent;
@@ -298,7 +304,7 @@ public class HelperCall
         {
             audio_log_counter++;
 
-            if ((audio_log_counter > 20) && ((audio_log_counter % 250) != 0))
+            if ((audio_log_counter > VALUE_20) && ((audio_log_counter % VALUE_250) != 0))
             {
                 return;
             }
@@ -844,7 +850,7 @@ public class HelperCall
             call.call_init_timestamp = System.currentTimeMillis();
 
             native_set_call_slot(friend_number, slot);
-            set_call_play_gain(call, 100);
+            set_call_play_gain(call, VALUE_100);
             update_av_active_flag();
 
             Log.i(TAG, "second incoming call: ringing in slot " + slot + " name=" + call.friend_alias_name);
@@ -983,7 +989,7 @@ public class HelperCall
             call.call_init_timestamp = System.currentTimeMillis();
 
             native_set_call_slot(friend_number, slot);
-            set_call_play_gain(call, 100);
+            set_call_play_gain(call, VALUE_100);
             update_av_active_flag();
 
             if (!place_call(call))
