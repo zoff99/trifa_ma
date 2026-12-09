@@ -58,6 +58,10 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class ConferenceMessageListFragment extends Fragment
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_12 = 12;
+
     private static final String TAG = "trifa.CnfMsgListFrgnt";
     List<ConferenceMessage> data_values = null;
     String current_conf_id = "-1";
@@ -152,8 +156,8 @@ public class ConferenceMessageListFragment extends Fragment
         listingsView.setItemAnimator(new DefaultItemAnimator());
         listingsView.setHasFixedSize(false);
         // G: keep more recycled text rows around to avoid re-inflation when scrolling back
-        listingsView.getRecycledViewPool().setMaxRecycledViews(Message_model.TEXT_INCOMING_NOT_READ, 12);
-        listingsView.getRecycledViewPool().setMaxRecycledViews(Message_model.TEXT_OUTGOING_HAVE_READ, 12);
+        listingsView.getRecycledViewPool().setMaxRecycledViews(Message_model.TEXT_INCOMING_NOT_READ, VALUE_12);
+        listingsView.getRecycledViewPool().setMaxRecycledViews(Message_model.TEXT_OUTGOING_HAVE_READ, VALUE_12);
 
         listingsView.setFastScrollListener(new FastScroller.FastScrollListener()
         {
