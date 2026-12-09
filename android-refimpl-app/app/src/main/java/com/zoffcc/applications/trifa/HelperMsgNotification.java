@@ -419,8 +419,14 @@ public class HelperMsgNotification
 
                             if (PREF__notification_show_content)
                             {
-                                if (nf_title != null && !nf_title.isEmpty()) title = nf_title;
-                                if (nf_text != null && !nf_text.isEmpty()) text = nf_text;
+                                if (nf_title != null && !nf_title.isEmpty())
+                                {
+                                    title = nf_title;
+                                }
+                                if (nf_text != null && !nf_text.isEmpty())
+                                {
+                                    text = nf_text;
+                                }
                             }
 
                             int totalUnread = get_total_unread_count();
