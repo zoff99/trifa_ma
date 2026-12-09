@@ -55,6 +55,13 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class HelperMessage
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_40 = 40;
+    private static final int SLEEP_MS_200 = 200;
+    private static final int VALUE_1000 = 1000;
+    private static final int VALUE_4 = 4;
+
     private static final String TAG = "trifa.Hlp.Message";
 
     synchronized static void update_message_in_db(final Message m)
@@ -335,13 +342,13 @@ public class HelperMessage
                                         HelperGeneric.incmsgflow_log(TAG, "friend/add_single: row=" + m.id + " ref=null -> wait-loop (max 8s)");
                                         long loop = 0;
 
-                                        while (loop < 40)  // wait 8 sec., then give up
+                                        while (loop < VALUE_40)  // wait 8 sec., then give up
                                         {
                                             loop++;
 
                                             try
                                             {
-                                                Thread.sleep(200);
+                                                Thread.sleep(SLEEP_MS_200);
                                             }
                                             catch (InterruptedException e)
                                             {
@@ -1434,7 +1441,7 @@ public class HelperMessage
         }
         ByteBuffer hash_bytes = hexstring_to_bytebuffer(msgV3hash_hex_string);
 
-        long t_sec = (System.currentTimeMillis() / 1000);
+        long t_sec = (System.currentTimeMillis() / VALUE_1000);
         MainActivity.tox_messagev3_friend_send_message(friend_number, TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK.value,
                                                                   "_", hash_bytes, t_sec);  // kept for side effects (was assigned to unused variable "res")
     }
@@ -1470,7 +1477,7 @@ public class HelperMessage
                     {
                         if (message_timestamp > 0)
                         {
-                            m2.rcvd_timestamp = message_timestamp * 1000;
+                            m2.rcvd_timestamp = message_timestamp * VALUE_1000;
                         }
                         else
                         {
@@ -1528,7 +1535,7 @@ public class HelperMessage
                                 long msg_wrapped_sec = MainActivity.tox_messagev2_get_ts_sec(raw_message_buf_wrapped);
                                 long msg_wrapped_ms = MainActivity.tox_messagev2_get_ts_ms(raw_message_buf_wrapped);
                                 m.raw_msgv2_bytes = "";
-                                m.rcvd_timestamp = (msg_wrapped_sec * 1000) + msg_wrapped_ms;
+                                m.rcvd_timestamp = (msg_wrapped_sec * VALUE_1000) + msg_wrapped_ms;
                                 m.read = true;
                                 update_message_in_db_read_rcvd_timestamp_rawmsgbytes(m);
                                 m.resend_count = 2;
@@ -1539,8 +1546,8 @@ public class HelperMessage
                             {
                                 e.printStackTrace();
                             }
-                            send_friend_msg_receipt_v2_wrapper(friend_number, 4, msg_id_buffer,
-                                                               (System.currentTimeMillis() / 1000));
+                            send_friend_msg_receipt_v2_wrapper(friend_number, VALUE_4, msg_id_buffer,
+                                                               (System.currentTimeMillis() / VALUE_1000));
                         }
                     };
 
@@ -1556,6 +1563,6 @@ public class HelperMessage
         {
         }
 
-        send_friend_msg_receipt_v2_wrapper(friend_number, 4, msg_id_buffer, (System.currentTimeMillis() / 1000));
+        send_friend_msg_receipt_v2_wrapper(friend_number, VALUE_4, msg_id_buffer, (System.currentTimeMillis() / VALUE_1000));
     }
 }
