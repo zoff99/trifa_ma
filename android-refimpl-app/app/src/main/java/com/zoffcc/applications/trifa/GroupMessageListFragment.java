@@ -107,23 +107,7 @@ public class GroupMessageListFragment extends Fragment
         is_at_bottom = true;
         faded_in = false;
 
-        try
-        {
-            // reset "new" flags for messages -------
-            if (orma != null)
-            {
-                orma.updateGroupMessage().
-                        group_identifierEq(current_group_id.toLowerCase()).
-                        is_newEq(true).
-                        is_new(false).execute();
-            }
-            // reset "new" flags for messages -------
-            HelperMsgNotification.update_msg_notification_unread_count();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        markGroupMessagesRead();
 
 
         HelperGeneric.perf_log(TAG, "group/frag:onCreateView:mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
@@ -387,6 +371,28 @@ public class GroupMessageListFragment extends Fragment
         HelperGeneric.perf_log(TAG, "group/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         HelperGeneric.perf_log_first_layout(TAG, "group/frag:onCreateView", listingsView, perf_t0);
         return view;
+    }
+
+    // ---- extracted from onCreateView ----
+    private void markGroupMessagesRead()
+    {
+        try
+        {
+            // reset "new" flags for messages -------
+            if (orma != null)
+            {
+                orma.updateGroupMessage().
+                        group_identifierEq(current_group_id.toLowerCase()).
+                        is_newEq(true).
+                        is_new(false).execute();
+            }
+            // reset "new" flags for messages -------
+            HelperMsgNotification.update_msg_notification_unread_count();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
