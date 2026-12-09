@@ -428,6 +428,14 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
         img_corner.setVisibility(View.GONE);
         date_time.setVisibility(View.VISIBLE);
 
+        bindSystemMessageAvatar(m, have_avatar_for_pubkey, smiley_face);
+
+        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindSystemMessageAvatar(ConferenceMessage m, boolean have_avatar_for_pubkey, Drawable smiley_face)
+    {
         if (is_system_message)
         {
             img_avatar.setVisibility(View.GONE);
@@ -598,8 +606,6 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             // --------- timestamp (show only if different from previous message) ---------
             // --------- timestamp (show only if different from previous message) ---------
         }
-
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
     }
 
     // ---- extracted from bindMessageList ----
