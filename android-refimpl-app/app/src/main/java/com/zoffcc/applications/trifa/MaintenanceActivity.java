@@ -131,6 +131,17 @@ import static com.zoffcc.applications.trifa.TrifaToxService.vfs;
 
 public class MaintenanceActivity extends AppCompatActivity implements StrongBuilder.Callback<OkHttpClient>
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_20 = 20;
+    private static final int VALUE_800 = 800;
+    private static final int VALUE_9 = 9;
+    private static final int VALUE_11 = 11;
+    private static final int VALUE_10 = 10;
+    private static final int BUFFER_SIZE_4096 = 4096;
+    private static final int BUFFER_SIZE_8192 = 8192;
+    private static final int VALUE_1024 = 1024;
+
     private static final String TAG = "trifa.MaintActy";
 
     Button button_clear_glide_cache;
@@ -539,9 +550,9 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                         return chain.proceed(new_request);
                                     }
                                 }).
-                                connectTimeout(20, TimeUnit.SECONDS).
-                                writeTimeout(20, TimeUnit.SECONDS).
-                                connectTimeout(20, TimeUnit.SECONDS).
+                                connectTimeout(VALUE_20, TimeUnit.SECONDS).
+                                writeTimeout(VALUE_20, TimeUnit.SECONDS).
+                                connectTimeout(VALUE_20, TimeUnit.SECONDS).
                                 build());
                         Log.i(TAG, "StrongOkHttpClientBuilder:003");
                     }
@@ -832,7 +843,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                                                               @Override
                                                                               public void onError(String message)
                                                                               {
-                                                                                  display_toast("Import failed: " + message, false, 800);
+                                                                                  display_toast("Import failed: " + message, false, VALUE_800);
                                                                               }
                                                                           });
                                                   }
@@ -1277,9 +1288,9 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 message.append("Status: Terminated by System Signal\n");
                 message.append("The process was forcefully terminated via a low-level OS command.\n");
                 // Decode specific common Linux signals
-                if (status == 9) {
+                if (status == VALUE_9) {
                     message.append("Detail: Process was forced killed via SIGKILL (Signal 9).\n");
-                } else if (status == 11) {
+                } else if (status == VALUE_11) {
                     message.append("Detail: Native Segmentation Fault (SIGSEGV - Signal 11).\n");
                 } else {
                     message.append("Detail: Linux OS Signal Code: ").append(status).append("\n");
@@ -1363,7 +1374,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             if (activityManager != null) {
                 c.getPackageName();  // kept for side effects (was assigned to unused variable "packageName")
                 List<ApplicationExitInfo> exitReasons = activityManager.getHistoricalProcessExitReasons(
-                        null, 0, 10 // Pull up to 10 entries to scan for tombstones
+                        null, 0, VALUE_10 // Pull up to 10 entries to scan for tombstones
                 );
 
                 int count = 0;
@@ -1394,7 +1405,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             if (activityManager != null) {
                 c.getPackageName();  // kept for side effects (was assigned to unused variable "packageName")
                 List<ApplicationExitInfo> exitReasons = activityManager.getHistoricalProcessExitReasons(
-                        null, 0, 10
+                        null, 0, VALUE_10
                 );
 
                 int currentTombstoneIndex = 0;
@@ -1408,7 +1419,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                 if (traceStream != null) {
                                     // 1. Drain the stream fully into memory once
                                     ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                                    byte[] buf = new byte[4096];
+                                    byte[] buf = new byte[BUFFER_SIZE_4096];
                                     int len;
                                     while ((len = traceStream.read(buf)) != -1) {
                                         baos.write(buf, 0, len);
@@ -1907,7 +1918,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                                                         FullImportLog.describe_activity(activity) +
                                                                         " message=" + message);
                                                      display_toast(activity.getString(R.string.full_import_error_generic,
-                                                                                      message), false, 800);
+                                                                                      message), false, VALUE_800);
                                                  }
                                              });
 
@@ -2173,7 +2184,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                 in = new FileInputStream(tempFile);
                                 out = activity.getContentResolver().openOutputStream(destUri);
 
-                                byte[] buffer = new byte[8192];
+                                byte[] buffer = new byte[BUFFER_SIZE_8192];
                                 int bytesRead;
                                 while ((bytesRead = in.read(buffer)) != -1) {
                                     out.write(buffer, 0, bytesRead);
@@ -2232,11 +2243,11 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     // --- Helper methods to safely show Toasts from background threads ---
 
     private static void showError(final Activity activity, final String message) {
-        display_toast(message, false, 800);
+        display_toast(message, false, VALUE_800);
     }
 
     private static void showSuccess(final Activity activity, final String message) {
-        display_toast(message, false, 800);
+        display_toast(message, false, VALUE_800);
     }
 
     public static void export_savedata_unsecure___OLD_UNUSED(final Context context)
@@ -2584,7 +2595,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                     {
                         // Log.i(TAG, "files_and_sizes_in_dir:file name=" + file.getName());
                         // Log.i(TAG, "files_and_sizes_in_dir:file len=" + file.length());
-                        if ((file.length() / 1024 / 1024) < 1)
+                        if ((file.length() / VALUE_1024 / VALUE_1024) < 1)
                         {
                             ret.append("\n").append(file.getName()).append("  \t").append(file.length()).append(
                                     " Bytes");
@@ -2592,7 +2603,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                         else
                         {
                             ret.append("\n").append(file.getName()).append("  \t").append(
-                                    file.length() / 1024 / 1024).append(" MBytes");
+                                    file.length() / VALUE_1024 / VALUE_1024).append(" MBytes");
                         }
                         size_sum = size_sum + file.length();
                         // Log.i(TAG, "files_and_sizes_in_dir:size_sum=" + size_sum);
@@ -2613,13 +2624,13 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             e.printStackTrace();
         }
 
-        if ((size_sum / 1024 / 1024) < 1)
+        if ((size_sum / VALUE_1024 / VALUE_1024) < 1)
         {
             ret.append("\nSize:  ").append(size_sum).append(" Bytes");
         }
         else
         {
-            ret.append("\nSize:  ").append(size_sum / 1024 / 1024).append(" MBytes");
+            ret.append("\nSize:  ").append(size_sum / VALUE_1024 / VALUE_1024).append(" MBytes");
         }
 
         return ret.toString();
