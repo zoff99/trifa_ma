@@ -250,21 +250,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         bindConnectionStatus(fl);
 
-        try
-        {
-            if (is_nightmode_active(context))
-            {
-                avatar.setBorderWidth((int) dp2px(VALUE_4));
-            }
-            else
-            {
-                avatar.setBorderWidth((int) dp2px(VALUE_4));
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        bindNightModeColors();
 
         try
         {
@@ -300,6 +286,26 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
 
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindNightModeColors()
+    {
+        try
+        {
+            if (is_nightmode_active(context))
+            {
+                avatar.setBorderWidth((int) dp2px(VALUE_4));
+            }
+            else
+            {
+                avatar.setBorderWidth((int) dp2px(VALUE_4));
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from bindFriendList ----
