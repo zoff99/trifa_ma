@@ -2692,7 +2692,10 @@ public class HelperGeneric
                 //      "update_savedata_file() took:" + (((float) (end_timestamp - start_timestamp)) / 1000f) + "s");
 
                 long t2 = System.nanoTime() / 1_000_000;
-                if ((t2 - t1) > 2000) HelperGeneric.battery_sleep_log_add("SLOW_SAVEFILE:part=toxsave|dur=" + (t2 - t1) + "ms");
+                if ((t2 - t1) > 2000)
+                {
+                    HelperGeneric.battery_sleep_log_add("SLOW_SAVEFILE:part=toxsave|dur=" + (t2 - t1) + "ms");
+                }
             }
             catch (InterruptedException e)
             {
@@ -3406,11 +3409,26 @@ public class HelperGeneric
      */
     static String battery_saving_must_wake_reason()
     {
-        if (global_showing_messageview) return "UI_MSGVIEW";
-        if (global_showing_anygroupview) return "UI_GROUPVIEW";
-        if (Callstate.get().state != 0) return "CALL_ACTIVE";
-        if (Callstate.get().audio_group_active) return "AUDIO_GROUP";
-        if (Callstate.get().audio_ngc_group_active) return "NGC_AUDIO_GROUP";
+        if (global_showing_messageview)
+        {
+            return "UI_MSGVIEW";
+        }
+        if (global_showing_anygroupview)
+        {
+            return "UI_GROUPVIEW";
+        }
+        if (Callstate.get().state != 0)
+        {
+            return "CALL_ACTIVE";
+        }
+        if (Callstate.get().audio_group_active)
+        {
+            return "AUDIO_GROUP";
+        }
+        if (Callstate.get().audio_ngc_group_active)
+        {
+            return "NGC_AUDIO_GROUP";
+        }
 
         if (need_wakeup_now)
         {
@@ -3419,7 +3437,10 @@ public class HelperGeneric
         }
 
         // time-based entry criteria from battery_saving_can_sleep(), re-checked:
-        if (global_self_last_went_online_timestamp == -1) return "ONLINE_TS_UNSET";
+        if (global_self_last_went_online_timestamp == -1)
+        {
+            return "ONLINE_TS_UNSET";
+        }
         if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * 1000) >= System.currentTimeMillis())
         {
             return "RECENTLY_ONLINE";
@@ -5175,7 +5196,10 @@ public class HelperGeneric
     // VIDEO SENDING - ENCODING -------------------------------------------------------
     static void save_sps_pps_nal(byte[] sps_pps_nal_unit_bytes, int length)
     {
-        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "save_sps_pps_nal:length=" + length + " sps_pps_nal_unit_bytes=" + (sps_pps_nal_unit_bytes != null)); }
+        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+        {
+            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "save_sps_pps_nal:length=" + length + " sps_pps_nal_unit_bytes=" + (sps_pps_nal_unit_bytes != null));
+        }
         if (sps_pps_nal_unit_bytes != null)
         {
             global_sps_pps_nal_unit_bytes = Arrays.copyOf(sps_pps_nal_unit_bytes, length);
@@ -5310,7 +5334,10 @@ public class HelperGeneric
 
     static int toxav_video_send_frame_uv_reversed_wrapper(final byte[] buf2, final long friendnum, final int frame_width_px, final int frame_height_px, long capture_ts)
     {
-        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:buf2.length=" + (buf2 != null ? buf2.length : 0) + " frame_width_px=" + frame_width_px + " frame_height_px=" + frame_height_px + " capture_ts=" + capture_ts); }
+        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+        {
+            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:buf2.length=" + (buf2 != null ? buf2.length : 0) + " frame_width_px=" + frame_width_px + " frame_height_px=" + frame_height_px + " capture_ts=" + capture_ts);
+        }
         // Log.i(TAG, "toxav_video_send_frame_uv_reversed_wrapper:all:--START--:");
         // long s_time_a = System.currentTimeMillis();
 
@@ -5356,7 +5383,10 @@ public class HelperGeneric
 
                         if (MainActivity.PREF__camera_get_preview_format.equals("YV12"))
                         {
-                            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread:YV12:paddedWidth=" + paddedWidth + " paddedBufSize=" + paddedBufSize); }
+                            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                            {
+                                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread:YV12:paddedWidth=" + paddedWidth + " paddedBufSize=" + paddedBufSize);
+                            }
                             // FIX: Allocate buffer with padded size for H264 encoder
                             if (buf_video_send_frame == null)
                             {
@@ -5382,7 +5412,10 @@ public class HelperGeneric
                         }
                         else // (PREF__camera_get_preview_format == "NV21")
                         {
-                            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread:NV21:paddedWidth=" + paddedWidth + " paddedBufSize=" + paddedBufSize); }
+                            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                            {
+                                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread:NV21:paddedWidth=" + paddedWidth + " paddedBufSize=" + paddedBufSize);
+                            }
                             // FIX: Allocate buffer with padded size for H264 encoder
                             if (buf_video_send_frame == null)
                             {
@@ -5532,7 +5565,10 @@ public class HelperGeneric
 
                                     //Log.i(TAG, "V:AGE:" + Callstate.delay_add + " : " + video_frame_age + " : " +
                                     //           ((int) (System.currentTimeMillis() - video_frame_age)));
-                                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread2:calling toxav_video_send_frame_h264_age w=" + frame_width_px + " h=" + frame_height_px + " data_length=" + data_length + " age=" + ((int) (System.currentTimeMillis() - video_frame_age) + Callstate.get().delay_add)); }
+                                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                                    {
+                                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread2:calling toxav_video_send_frame_h264_age w=" + frame_width_px + " h=" + frame_height_px + " data_length=" + data_length + " age=" + ((int) (System.currentTimeMillis() - video_frame_age) + Callstate.get().delay_add));
+                                    }
                                     // Log.i(TAG, "toxav_video_send_frame_h264_age:--START--");
                                     // long s_time_send = System.currentTimeMillis();
                                     send_video_h264_age_to_all_calls(friendnum, frame_width_px,
@@ -5599,7 +5635,10 @@ public class HelperGeneric
     public static byte[] YV12totoNV12(byte[] input, byte[] output, int width, int height,
                                       int yStride, int uStride, int vStride, int outputPaddedWidth)
     {
-        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "YV12totoNV12:width=" + width + " height=" + height + " yStride=" + yStride + " uStride=" + uStride + " vStride=" + vStride + " outputPaddedWidth=" + outputPaddedWidth + " input.length=" + (input != null ? input.length : 0) + " output.length=" + (output != null ? output.length : 0)); }
+        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+        {
+            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "YV12totoNV12:width=" + width + " height=" + height + " yStride=" + yStride + " uStride=" + uStride + " vStride=" + vStride + " outputPaddedWidth=" + outputPaddedWidth + " input.length=" + (input != null ? input.length : 0) + " output.length=" + (output != null ? output.length : 0));
+        }
         try
         {
             MainActivity.yv12ToNV12_native(input, output, width, height, yStride, uStride, vStride, outputPaddedWidth);
@@ -5664,7 +5703,10 @@ public class HelperGeneric
     // call is unavailable.
     public static byte[] NV21toNV12(byte[] input, byte[] output, int width, int height, int yStride, int outputPaddedWidth)
     {
-        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "NV21toNV12:width=" + width + " height=" + height + " yStride=" + yStride + " outputPaddedWidth=" + outputPaddedWidth + " input.length=" + (input != null ? input.length : 0) + " output.length=" + (output != null ? output.length : 0)); }
+        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+        {
+            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "NV21toNV12:width=" + width + " height=" + height + " yStride=" + yStride + " outputPaddedWidth=" + outputPaddedWidth + " input.length=" + (input != null ? input.length : 0) + " output.length=" + (output != null ? output.length : 0));
+        }
         try
         {
             MainActivity.nv21ToNV12_native(input, output, width, height, yStride, outputPaddedWidth);
@@ -5718,7 +5760,10 @@ public class HelperGeneric
 
     static int toxav_video_send_frame_wrapper(byte[] buf, long friendnum, int frame_width_px, int frame_height_px, long capture_ts)
     {
-        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_wrapper:buf.length=" + (buf != null ? buf.length : 0) + " frame_width_px=" + frame_width_px + " frame_height_px=" + frame_height_px + " capture_ts=" + capture_ts); }
+        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+        {
+            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_wrapper:buf.length=" + (buf != null ? buf.length : 0) + " frame_width_px=" + frame_width_px + " frame_height_px=" + frame_height_px + " capture_ts=" + capture_ts);
+        }
         if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) && (MainActivity.PREF__use_H264_hw_encoding) &&
             HelperCall.outgoing_uses_h264())
         {
@@ -5736,7 +5781,10 @@ public class HelperGeneric
 
                 if (buf_out != null)
                 {
-                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND) { Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_wrapper:jj=" + jj + " buf_out.length=" + buf_out.length + " h264_out_data.data_len=" + h264_out_data.data_len); }
+                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                    {
+                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_wrapper:jj=" + jj + " buf_out.length=" + buf_out.length + " h264_out_data.data_len=" + h264_out_data.data_len);
+                    }
                     if (global_sps_pps_nal_unit_bytes != null)
                     {
                         if (send_sps_pps_every_x_frames_current > send_sps_pps_every_x_frames)
