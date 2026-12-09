@@ -241,6 +241,15 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
 
         textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
 
+        bindFinishedFileBody(message, message2);
+
+        HelperGeneric.fill_friend_avatar_icon(m, context, img_avatar);
+        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindFinishedFileBody(Message message, Message message2)
+    {
         if (message.filedb_id == -1)
         {
             bindFinishedFileText(message, "\n *canceled*");
@@ -636,9 +645,6 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
             ft_preview_container.setVisibility(View.VISIBLE);
             ft_preview_image.setVisibility(View.VISIBLE);
         }
-
-        HelperGeneric.fill_friend_avatar_icon(m, context, img_avatar);
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
     }
 
     // ---- extracted from bindMessageList ----
