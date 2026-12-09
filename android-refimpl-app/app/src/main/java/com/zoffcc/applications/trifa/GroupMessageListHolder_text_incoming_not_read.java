@@ -370,63 +370,7 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
         // --------- peer name (show only if different from previous message) ---------
         peer_name_text.setVisibility(View.GONE);
         int my_position = this.getAdapterPosition();
-        if (my_position != RecyclerView.NO_POSITION)
-        {
-            try
-            {
-                if (MainActivity.group_message_list_fragment.adapter != null)
-                {
-                    if (my_position < 1)
-                    {
-                        peer_name_text.setVisibility(View.VISIBLE);
-                    }
-                    else
-                    {
-                        name_test_pk res2 = correct_pubkey(
-                                MainActivity.group_message_list_fragment.adapter.get_item(my_position));
-
-                        name_test_pk res3 = correct_pubkey(
-                                MainActivity.group_message_list_fragment.adapter.get_item(my_position - 1));
-
-                        String peer_cur = null;
-                        String peer_prev = null;
-
-                        if (res2.changed)
-                        {
-                            peer_cur = res2.tox_peerpubkey;
-                        }
-                        else
-                        {
-                            peer_cur = MainActivity.group_message_list_fragment.adapter.get_item(
-                                    my_position).tox_group_peer_pubkey;
-                        }
-
-                        if (res3.changed)
-                        {
-                            peer_prev = res3.tox_peerpubkey;
-                        }
-                        else
-                        {
-                            peer_prev = MainActivity.group_message_list_fragment.adapter.get_item(
-                                    my_position - 1).tox_group_peer_pubkey;
-                        }
-
-
-                        if ((peer_cur == null) || (peer_prev == null))
-                        {
-                            peer_name_text.setVisibility(View.VISIBLE);
-                        }
-                        else if (!peer_cur.equals(peer_prev))
-                        {
-                            peer_name_text.setVisibility(View.VISIBLE);
-                        }
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-            }
-        }
+        bindPeerNameVisibility(my_position);
         // --------- peer name (show only if different from previous message) ---------
         // --------- peer name (show only if different from previous message) ---------
         // --------- peer name (show only if different from previous message) ---------
@@ -488,6 +432,68 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
         // --------- timestamp (show only if different from previous message) ---------
 
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindPeerNameVisibility(int my_position)
+    {
+        if (my_position != RecyclerView.NO_POSITION)
+        {
+            try
+            {
+                if (MainActivity.group_message_list_fragment.adapter != null)
+                {
+                    if (my_position < 1)
+                    {
+                        peer_name_text.setVisibility(View.VISIBLE);
+                    }
+                    else
+                    {
+                        name_test_pk res2 = correct_pubkey(
+                                MainActivity.group_message_list_fragment.adapter.get_item(my_position));
+
+                        name_test_pk res3 = correct_pubkey(
+                                MainActivity.group_message_list_fragment.adapter.get_item(my_position - 1));
+
+                        String peer_cur = null;
+                        String peer_prev = null;
+
+                        if (res2.changed)
+                        {
+                            peer_cur = res2.tox_peerpubkey;
+                        }
+                        else
+                        {
+                            peer_cur = MainActivity.group_message_list_fragment.adapter.get_item(
+                                    my_position).tox_group_peer_pubkey;
+                        }
+
+                        if (res3.changed)
+                        {
+                            peer_prev = res3.tox_peerpubkey;
+                        }
+                        else
+                        {
+                            peer_prev = MainActivity.group_message_list_fragment.adapter.get_item(
+                                    my_position - 1).tox_group_peer_pubkey;
+                        }
+
+
+                        if ((peer_cur == null) || (peer_prev == null))
+                        {
+                            peer_name_text.setVisibility(View.VISIBLE);
+                        }
+                        else if (!peer_cur.equals(peer_prev))
+                        {
+                            peer_name_text.setVisibility(View.VISIBLE);
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+            }
+        }
     }
 
     // ---- extracted from bindMessageList ----
