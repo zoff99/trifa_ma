@@ -252,6 +252,14 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         bindNightModeColors();
 
+        bindUnreadMessageCount(fl);
+
+
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindUnreadMessageCount(FriendList fl)
+    {
         try
         {
             int new_messages_count = orma.selectFromMessage().tox_friendpubkeyEq(
@@ -284,8 +292,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
             unread_count.setText("");
             unread_count.setVisibility(View.INVISIBLE);
         }
-
-
     }
 
     // ---- extracted from bindFriendList ----
