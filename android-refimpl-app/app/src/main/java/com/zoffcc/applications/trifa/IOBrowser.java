@@ -49,6 +49,11 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class IOBrowser extends ListActivity
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int SLEEP_MS_300 = 300;
+    private static final int VALUE_1024 = 1024;
+
     private static final String TAG = "trifa.IOBrowser";
 
     private List<String> item = null;
@@ -112,7 +117,7 @@ public class IOBrowser extends ListActivity
         super.onResume();
         try
         {
-            Thread.sleep(300);
+            Thread.sleep(SLEEP_MS_300);
         }
         catch (InterruptedException e)
         {
@@ -354,15 +359,15 @@ public class IOBrowser extends ListActivity
                     icon.setImageResource(R.drawable.iobrowser_text);
                     long fsize = f.length();
 
-                    if (fsize > 1024)
+                    if (fsize > VALUE_1024)
                     {
-                        if (fsize > (1024 * 1024))
+                        if (fsize > (VALUE_1024 * VALUE_1024))
                         {
-                            filesize.setText("" + (f.length() / (1024 * 1024)) + " MB");
+                            filesize.setText("" + (f.length() / (VALUE_1024 * VALUE_1024)) + " MB");
                         }
                         else
                         {
-                            filesize.setText("" + (f.length() / 1024) + " KB");
+                            filesize.setText("" + (f.length() / VALUE_1024) + " KB");
                         }
                     }
                     else
