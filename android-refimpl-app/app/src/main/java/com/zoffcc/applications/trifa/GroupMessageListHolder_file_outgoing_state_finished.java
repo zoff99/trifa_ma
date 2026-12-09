@@ -199,6 +199,20 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
         // set default image
         ft_preview_image.setImageResource(R.drawable.round_loading_animation);
 
+        bindOutgoingFilePreviewByType(message, is_image, is_video, is_audio);
+
+        ft_preview_container.setVisibility(View.VISIBLE);
+        ft_preview_image.setVisibility(View.VISIBLE);
+        ft_progressbar.setVisibility(View.GONE);
+        ft_buttons_container.setVisibility(View.GONE);
+
+        HelperGeneric.fill_own_avatar_icon(context, img_avatar);
+        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindOutgoingFilePreviewByType(GroupMessage message, boolean is_image, boolean is_video, boolean is_audio)
+    {
         if (is_image)
         {
             ft_preview_image.setImageResource(R.drawable.round_loading_animation);
@@ -328,14 +342,6 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
 
             ft_preview_image.setImageDrawable(d3);
         }
-
-        ft_preview_container.setVisibility(View.VISIBLE);
-        ft_preview_image.setVisibility(View.VISIBLE);
-        ft_progressbar.setVisibility(View.GONE);
-        ft_buttons_container.setVisibility(View.GONE);
-
-        HelperGeneric.fill_own_avatar_icon(context, img_avatar);
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
     }
 
     // ---- extracted from bindMessageList ----
