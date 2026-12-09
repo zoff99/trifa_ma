@@ -311,19 +311,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
 
                 stopAudioRecording();
 
-                try
-                {
-                    if (!AudioReceiver.stopped)
-                    {
-                        AudioReceiver.close();
-                        CallingActivity.audio_receiver_thread.join();
-                        CallingActivity.audio_receiver_thread = null;
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
+                stopAudioReceiver();
 
                 try
                 {
@@ -519,6 +507,24 @@ public class AudioRoundtripActivity extends AppCompatActivity
 
                 Log.i(TAG, "LatencyTestThread:finished");
                 test_running = false;
+            }
+
+            // ---- extracted from run ----
+            private void stopAudioReceiver()
+            {
+                try
+                {
+                    if (!AudioReceiver.stopped)
+                    {
+                        AudioReceiver.close();
+                        CallingActivity.audio_receiver_thread.join();
+                        CallingActivity.audio_receiver_thread = null;
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
 
             // ---- extracted from run ----
