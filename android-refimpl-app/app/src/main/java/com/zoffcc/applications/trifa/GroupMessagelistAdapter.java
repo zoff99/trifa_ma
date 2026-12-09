@@ -323,7 +323,6 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
     public void add_list_clear(List<com.zoffcc.applications.sorm.GroupMessage> new_items)
     {
         final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
         // Log.i(TAG, "add_list_clear:" + new_items);
 
         try
