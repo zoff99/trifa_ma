@@ -359,6 +359,47 @@ public class AudioRoundtripActivity extends AppCompatActivity
                  *
                  */
 
+                runSineWaveRoundtripTest();
+
+                LatencyTestActive = false;
+                setMicGainToggle(PREF__mic_gain_factor_toggle);
+                setMicGainFactor(PREF_mic_gain_factor);
+
+                try
+                {
+                    if (!AudioRecording.stopped)
+                    {
+                        AudioRecording.close();
+                        CallingActivity.audio_thread.join();
+                        CallingActivity.audio_thread = null;
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+
+                try
+                {
+                    if (!AudioReceiver.stopped)
+                    {
+                        AudioReceiver.close();
+                        CallingActivity.audio_receiver_thread.join();
+                        CallingActivity.audio_receiver_thread = null;
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+
+                Log.i(TAG, "LatencyTestThread:finished");
+                test_running = false;
+            }
+
+            // ---- extracted from run ----
+            private void runSineWaveRoundtripTest()
+            {
                 try
                 {
                     d1 = 0;
@@ -457,41 +498,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
                 {
                     e1.printStackTrace();
                 }
-
-                LatencyTestActive = false;
-                setMicGainToggle(PREF__mic_gain_factor_toggle);
-                setMicGainFactor(PREF_mic_gain_factor);
-
-                try
-                {
-                    if (!AudioRecording.stopped)
-                    {
-                        AudioRecording.close();
-                        CallingActivity.audio_thread.join();
-                        CallingActivity.audio_thread = null;
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    if (!AudioReceiver.stopped)
-                    {
-                        AudioReceiver.close();
-                        CallingActivity.audio_receiver_thread.join();
-                        CallingActivity.audio_receiver_thread = null;
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                Log.i(TAG, "LatencyTestThread:finished");
-                test_running = false;
             }
 
             // ---- extracted from run ----
