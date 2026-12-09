@@ -111,7 +111,17 @@ public class FriendListFragment extends Fragment
         // -------------------------------------------
         // -------------------------------------------
 
-        ItemTouchHelper.SimpleCallback simpleItemTouchCallback = new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT)
+        ItemTouchHelper.SimpleCallback simpleItemTouchCallback = createSimpleItemTouchCallback();
+        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(simpleItemTouchCallback);
+        itemTouchHelper.attachToRecyclerView(listingsView);
+
+        return view1;
+    }
+
+    // ---- extracted from onCreateView ----
+    private ItemTouchHelper.SimpleCallback createSimpleItemTouchCallback()
+    {
+            return new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT)
         {
 
             // the item the user started swiping. used at commit time to check that a
@@ -440,10 +450,6 @@ public class FriendListFragment extends Fragment
                 swipe_armed = false;
             }
         };
-        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(simpleItemTouchCallback);
-        itemTouchHelper.attachToRecyclerView(listingsView);
-
-        return view1;
     }
 
     @Override
