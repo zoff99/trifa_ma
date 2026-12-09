@@ -340,7 +340,6 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
 
         int peer_color_fg = context.getResources().getColor(R.color.colorPrimaryDark);
         int peer_color_bg = context.getResources().getColor(R.color.material_drawer_background);
-        int alpha_value = 160;
         // int peer_color_bg_with_alpha = (peer_color_bg & 0x00FFFFFF) | (alpha_value << 24);
 
         final int linkcolor = lightenColor(Color.BLUE, 0.3f);
@@ -401,8 +400,6 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
 
 
 
-        boolean have_avatar_for_pubkey = false;
-        FriendList fl_temp = null;
 
         // we need to do the rounded corner background manually here, to change the color ---------------
         GradientDrawable shape = new GradientDrawable();
