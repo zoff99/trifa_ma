@@ -769,23 +769,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
         update_quality_button();
 
-        quality_toggle_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    // Cycle low -> medium -> high -> low.
-                    int next_quality = (PREF__video_call_quality + 1) % VALUE_3;
-                    change_video_quality(next_quality);
-                }
-                catch (Exception e)
-                {
-                    Log.e(TAG, "quality toggle click failed", e);
-                }
-            }
-        });
+        setupQualityToggleButtonClickListener();
 
         aspect_toggle_button.setOnClickListener(new View.OnClickListener()
         {
@@ -1112,6 +1096,28 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupQualityToggleButtonClickListener()
+    {
+        quality_toggle_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    // Cycle low -> medium -> high -> low.
+                    int next_quality = (PREF__video_call_quality + 1) % VALUE_3;
+                    change_video_quality(next_quality);
+                }
+                catch (Exception e)
+                {
+                    Log.e(TAG, "quality toggle click failed", e);
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
