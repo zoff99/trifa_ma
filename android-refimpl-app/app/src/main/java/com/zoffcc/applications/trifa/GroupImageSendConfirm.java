@@ -295,7 +295,8 @@ final class GroupImageSendConfirm
             }
         });
 
-        dialog.setOnCancelListener(d -> {
+        dialog.setOnCancelListener(d ->
+        {
             if (!handled[0])
             {
                 handled[0] = true;
@@ -359,7 +360,8 @@ final class GroupImageSendConfirm
                 };
         scroll.getViewTreeObserver().addOnScrollChangedListener(scroll_listener);
 
-        dialog.setOnDismissListener(d -> {
+        dialog.setOnDismissListener(d ->
+        {
             try
             {
                 scroll.getViewTreeObserver().removeOnScrollChangedListener(scroll_listener);
@@ -379,7 +381,8 @@ final class GroupImageSendConfirm
         // Cap the preview list at ~55% of the screen so the action bar stays fixed.
         // Run after show() so the views are attached and measured.
         final int max_height = (int) (a.getResources().getDisplayMetrics().heightPixels * 0.55f);
-        scroll.post(() -> {
+        scroll.post(() ->
+        {
             if (list.getHeight() > max_height)
             {
                 final ViewGroup.LayoutParams lp = scroll.getLayoutParams();
