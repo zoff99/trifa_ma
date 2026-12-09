@@ -473,18 +473,7 @@ public class HistoryChartView extends View
 
         canvas.drawLine(0, transportSectionTop, w, transportSectionTop, linePaint);
 
-        {
-            String transportCaption = "network state";
-            onDraw_repeatedBlock1(density);
-            float tw = textPaint.measureText(transportCaption);
-            float cx = nowX - tw - (VALUE_8F * density);
-            if (cx < (VALUE_8F * density))
-            {
-                cx = (VALUE_8F * density);
-            }
-            canvas.drawText(transportCaption, cx, transportSectionTop + (VALUE_10F * density), textPaint);
-            textPaint.setColor(Color.parseColor("#DDDDDD"));
-        }
+        drawTransportCaption(canvas, density, nowX, transportSectionTop);
 
         if (hasData)
         {
@@ -573,6 +562,23 @@ public class HistoryChartView extends View
 
             badgePaint.setColor(Color.WHITE);
             canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
+        }
+    }
+
+    // ---- extracted from onDraw ----
+    private void drawTransportCaption(Canvas canvas, float density, float nowX, float transportSectionTop)
+    {
+        {
+            String transportCaption = "network state";
+            onDraw_repeatedBlock1(density);
+            float tw = textPaint.measureText(transportCaption);
+            float cx = nowX - tw - (VALUE_8F * density);
+            if (cx < (VALUE_8F * density))
+            {
+                cx = (VALUE_8F * density);
+            }
+            canvas.drawText(transportCaption, cx, transportSectionTop + (VALUE_10F * density), textPaint);
+            textPaint.setColor(Color.parseColor("#DDDDDD"));
         }
     }
 
