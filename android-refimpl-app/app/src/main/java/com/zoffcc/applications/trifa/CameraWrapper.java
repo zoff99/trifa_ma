@@ -146,42 +146,44 @@ public class CameraWrapper
             Log.i(TAG, "doOpenCamera_wrapper:check camera num " + i);
             Camera.getCameraInfo(i, cameraInfo);
 
-            if (cameraInfo.facing == camera_type)
+            if (!(cameraInfo.facing == camera_type))
             {
+                continue;
+            }
+            try
+            {
+                Log.i(TAG, "doOpenCamera_wrapper:Camera.open " + i);
+                mCamera = Camera.open(i);
+                Log.i(TAG, "doOpenCamera_wrapper:Camera.open " + i + " done:" + mCamera);
+            }
+            catch (Exception e)
+            {
+                Log.i(TAG, "doOpenCamera_wrapper:check camera num " + i + " EE1:" + e.getMessage());
+
+                e.printStackTrace();
+
                 try
                 {
-                    Log.i(TAG, "doOpenCamera_wrapper:Camera.open " + i);
-                    mCamera = Camera.open(i);
-                    Log.i(TAG, "doOpenCamera_wrapper:Camera.open " + i + " done:" + mCamera);
+                    Thread.sleep(SLEEP_MS_200);
                 }
-                catch (Exception e)
+                catch (InterruptedException e1)
                 {
-                    Log.i(TAG, "doOpenCamera_wrapper:check camera num " + i + " EE1:" + e.getMessage());
-
-                    e.printStackTrace();
-
-                    try
-                    {
-                        Thread.sleep(SLEEP_MS_200);
-                    }
-                    catch (InterruptedException e1)
-                    {
-                        // e1.printStackTrace();
-                    }
-
-                    try
-                    {
-                        mCamera = Camera.open(i);
-                    }
-                    catch (Exception e2)
-                    {
-                        e2.printStackTrace();
-                        mCamera = null;
-                    }
+                    // e1.printStackTrace();
                 }
 
-                break;
+                try
+                {
+                    mCamera = Camera.open(i);
+                }
+                catch (Exception e2)
+                {
+                    e2.printStackTrace();
+                    mCamera = null;
+                }
             }
+
+            break;
+
         }
 
         if (mCamera == null)
