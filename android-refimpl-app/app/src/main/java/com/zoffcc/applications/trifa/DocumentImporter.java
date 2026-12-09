@@ -15,7 +15,8 @@ import java.io.OutputStream;
  * Reusable helper class for importing files using the Android Storage Access Framework (SAF).
  * Handles file selection and copying the contents to a specified internal destination path.
  */
-public class DocumentImporter {
+public class DocumentImporter
+{
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int BUFFER_SIZE_8192 = 8192;
@@ -31,7 +32,8 @@ public class DocumentImporter {
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
-    public interface ImportCallback {
+    public interface ImportCallback
+    {
         void onSuccess();
         void onError(String message);
     }
@@ -47,7 +49,8 @@ public class DocumentImporter {
      * @param activity    The calling Activity (needed for startActivityForResult and ContentResolver)
      * @param requestCode The request code to use for the SAF file picker Intent
      */
-    public DocumentImporter(Activity activity, int requestCode) {
+    public DocumentImporter(Activity activity, int requestCode)
+    {
         this.activity = activity;
         this.requestCode = requestCode;
     }
@@ -60,21 +63,26 @@ public class DocumentImporter {
      * @param mimeType      The MIME type to filter the file picker (e.g., "application/octet-stream" or "" or null for any file type)
      * @param callback      The callback to notify of success or failure.
      */
-    public void importFile(String destPath, String destFileName, String mimeType, ImportCallback callback) {
+    public void importFile(String destPath, String destFileName, String mimeType, ImportCallback callback)
+    {
         pendingAction = true;
         pendingDestPath = destPath;
         pendingDestFileName = destFileName;
         pendingCallback = callback;
 
-        try {
+        try
+        {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);
             // Fallback to all files if mimeType is null or empty
             intent.setType((mimeType != null && !mimeType.isEmpty()) ? mimeType : "*/*");
             activity.startActivityForResult(intent, requestCode);
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             pendingAction = false;
-            if (pendingCallback != null) {
+            if (pendingCallback != null)
+            {
                 pendingCallback.onError("Could not open file picker: " + e.getMessage());
             }
             pendingCallback = null;
@@ -132,7 +140,8 @@ public class DocumentImporter {
      * Call this from your Activity's onActivityResult.
      * @return true if the request code matched and was handled by this importer.
      */
-    public boolean handleActivityResult(int requestCode, int resultCode, Intent data) {
+    public boolean handleActivityResult(int requestCode, int resultCode, Intent data)
+    {
         FullImportLog.info("DocumentImporter.handleActivityResult: importer=" + FullImportLog.object_id(this) +
                            " activity=" + FullImportLog.describe_activity(activity) +
                            " request_code=" + requestCode +
@@ -217,9 +226,11 @@ public class DocumentImporter {
             return false;
         }
 
-        if (resultCode != Activity.RESULT_OK || data == null) {
+        if (resultCode != Activity.RESULT_OK || data == null)
+        {
             pendingAction = false;
-            if (pendingCallback != null) {
+            if (pendingCallback != null)
+            {
                 pendingCallback.onError("File selection cancelled");
             }
             pendingCallback = null;
@@ -227,9 +238,11 @@ public class DocumentImporter {
         }
 
         final Uri pickedUri = data.getData();
-        if (pickedUri == null) {
+        if (pickedUri == null)
+        {
             pendingAction = false;
-            if (pendingCallback != null) {
+            if (pendingCallback != null)
+            {
                 pendingCallback.onError("Invalid file selected");
             }
             pendingCallback = null;
@@ -248,22 +261,27 @@ public class DocumentImporter {
         pendingCallback = null;
 
         // Perform the file copy on a background thread to avoid ANRs
-        new Thread(new Runnable() {
+        new Thread(new Runnable()
+        {
             @Override
-            public void run() {
+            public void run()
+            {
                 InputStream in = null;
                 OutputStream out = null;
-                try {
+                try
+                {
                     // Ensure destination directory exists
                     File destDir = new File(finalDestPath);
-                    if (!destDir.exists()) {
+                    if (!destDir.exists())
+                    {
                         destDir.mkdirs();
                     }
 
                     File destFile = new File(destDir, finalDestFileName);
 
                     in = activity.getContentResolver().openInputStream(pickedUri);
-                    if (in == null) {
+                    if (in == null)
+                    {
                         throw new Exception("Could not open input stream from selected file");
                     }
 
@@ -271,45 +289,60 @@ public class DocumentImporter {
 
                     byte[] buffer = new byte[BUFFER_SIZE_8192];
                     int bytesRead;
-                    while ((bytesRead = in.read(buffer)) != -1) {
+                    while ((bytesRead = in.read(buffer)) != -1)
+                    {
                         out.write(buffer, 0, bytesRead);
                     }
                     out.flush();
 
                     // Success
-                    if (finalCallback != null) {
-                        mainHandler.post(new Runnable() {
+                    if (finalCallback != null)
+                    {
+                        mainHandler.post(new Runnable()
+                        {
                             @Override
-                            public void run() {
+                            public void run()
+                            {
                                 finalCallback.onSuccess();
                             }
                         });
                     }
-                } catch (final Exception e) {
+                }
+                catch (final Exception e)
+                {
                     e.printStackTrace();
-                    if (finalCallback != null) {
-                        mainHandler.post(new Runnable() {
+                    if (finalCallback != null)
+                    {
+                        mainHandler.post(new Runnable()
+                        {
                             @Override
-                            public void run() {
+                            public void run()
+                            {
                                 finalCallback.onError("Import failed: " + e.getMessage());
                             }
                         });
                     }
-                } finally {
+                }
+                finally
+                {
                     // Ensure streams are closed even if an exception occurs
-                    if (in != null) {
+                    if (in != null)
+                    {
                         try
                         {
                             in.close();
-                        } catch (Exception ignored)
+                        }
+                        catch (Exception ignored)
                         {
                         }
                     }
-                    if (out != null) {
+                    if (out != null)
+                    {
                         try
                         {
                             out.close();
-                        } catch (Exception ignored)
+                        }
+                        catch (Exception ignored)
                         {
                         }
                     }
