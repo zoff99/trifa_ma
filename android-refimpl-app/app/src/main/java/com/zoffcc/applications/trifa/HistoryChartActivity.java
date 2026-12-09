@@ -75,8 +75,14 @@ public class HistoryChartActivity extends AppCompatActivity
                     // We ONLY do this if the user is NOT actively touching the screen.
                     int newScrollX = (int) chartView.getXForTimestamp(targetTimestamp);
                     int maxScroll = Math.max(0, chartView.getWidth() - scrollView.getWidth());
-                    if (newScrollX < 0) newScrollX = 0;              // target aged out of the 24h window
-                    if (newScrollX > maxScroll) newScrollX = maxScroll; // safety, cannot normally happen
+                    if (newScrollX < 0)
+                    {
+                        newScrollX = 0;
+                    }              // target aged out of the 24h window
+                    if (newScrollX > maxScroll)
+                    {
+                        newScrollX = maxScroll;
+                    } // safety, cannot normally happen
                     scrollXTo(newScrollX);
                 }
             }
@@ -153,7 +159,10 @@ public class HistoryChartActivity extends AppCompatActivity
         // Track if the user scrolls away from the live "now" edge.
         // Only ignore OUR OWN corrections; user pans and pinch-commit scrolls must update the anchor.
         scrollView.getViewTreeObserver().addOnScrollChangedListener(() -> {
-            if (programmaticScroll || chartView == null) return;
+            if (programmaticScroll || chartView == null)
+            {
+                return;
+            }
 
             int maxScroll = Math.max(0, chartView.getWidth() - scrollView.getWidth());
             int currentScroll = scrollView.getScrollX();
@@ -178,9 +187,15 @@ public class HistoryChartActivity extends AppCompatActivity
         LinearLayout legendContainer = new LinearLayout(this)
         {
             @Override
-            public boolean onInterceptTouchEvent(MotionEvent ev) { return false; }
+            public boolean onInterceptTouchEvent(MotionEvent ev)
+            {
+                return false;
+            }
             @Override
-            public boolean onTouchEvent(MotionEvent event) { return false; }
+            public boolean onTouchEvent(MotionEvent event)
+            {
+                return false;
+            }
         };
 
         legendContainer.setOrientation(LinearLayout.VERTICAL);
@@ -262,7 +277,10 @@ public class HistoryChartActivity extends AppCompatActivity
 
     private void onExportClicked()
     {
-        if (exporting) return;
+        if (exporting)
+        {
+            return;
+        }
         exporting = true;
 
         // Ask exporter to ensure we have a directory.
@@ -282,7 +300,10 @@ public class HistoryChartActivity extends AppCompatActivity
                     effDp *= (float) MAX_EXPORT_WIDTH_PX / (float) w;
                     w = MAX_EXPORT_WIDTH_PX;
                 }
-                if (w < 1) w = 1;
+                if (w < 1)
+                {
+                    w = 1;
+                }
 
                 HistoryChartView exportView = new HistoryChartView(this);
                 exportView.setDpPerMinute(effDp);
@@ -447,7 +468,10 @@ public class HistoryChartActivity extends AppCompatActivity
         public boolean onInterceptTouchEvent(MotionEvent ev)
         {
             // Never steal the gesture while pinching
-            if (ev.getPointerCount() > 1) return false;
+            if (ev.getPointerCount() > 1)
+            {
+                return false;
+            }
             return super.onInterceptTouchEvent(ev);
         }
 
@@ -455,7 +479,10 @@ public class HistoryChartActivity extends AppCompatActivity
         public boolean onTouchEvent(MotionEvent ev)
         {
             // While pinching, consume silently (no scrolling, no fling velocity buildup)
-            if (ev.getPointerCount() > 1) return true;
+            if (ev.getPointerCount() > 1)
+            {
+                return true;
+            }
             return super.onTouchEvent(ev);
         }
     }
