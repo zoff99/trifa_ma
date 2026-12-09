@@ -211,39 +211,7 @@ public class FriendInfoActivity extends AppCompatActivity
 
         fi_relay_pubkey_textview.setText("");
 
-        try
-        {
-            if (friend_relay_pubkey == null)
-            {
-                fi_relay_text.setVisibility(View.GONE);
-                fi_relay_pubkey_textview.setVisibility(View.GONE);
-                copy_relay.setVisibility(View.GONE);
-                remove_friend_relay_button.setVisibility(View.GONE);
-            }
-            else
-            {
-                fi_relay_text.setVisibility(View.VISIBLE);
-                fi_relay_pubkey_textview.setVisibility(View.VISIBLE);
-                copy_relay.setVisibility(View.VISIBLE);
-                fi_relay_pubkey_textview.setText(friend_relay_pubkey);
-
-                remove_friend_relay_button.setText("remove Friends Relay");
-                // Removing a relay cannot be undone here, so ask first.
-                remove_friend_relay_button.setOnClickListener(new View.OnClickListener()
-                {
-                    @Override
-                    public void onClick(View v)
-                    {
-                        confirm_remove_relay();
-                    }
-                });
-                remove_friend_relay_button.setVisibility(View.VISIBLE);
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        bindFriendRelayViews(copy_relay, friend_relay_pubkey);
 
         String pushurl_for_friend = get_pushurl_for_friend(friend_pubkey);
 
@@ -404,6 +372,44 @@ public class FriendInfoActivity extends AppCompatActivity
             Log.i(TAG, "EE2:" + e.getMessage());
         }
 
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindFriendRelayViews(ImageView copy_relay, String friend_relay_pubkey)
+    {
+        try
+        {
+            if (friend_relay_pubkey == null)
+            {
+                fi_relay_text.setVisibility(View.GONE);
+                fi_relay_pubkey_textview.setVisibility(View.GONE);
+                copy_relay.setVisibility(View.GONE);
+                remove_friend_relay_button.setVisibility(View.GONE);
+            }
+            else
+            {
+                fi_relay_text.setVisibility(View.VISIBLE);
+                fi_relay_pubkey_textview.setVisibility(View.VISIBLE);
+                copy_relay.setVisibility(View.VISIBLE);
+                fi_relay_pubkey_textview.setText(friend_relay_pubkey);
+
+                remove_friend_relay_button.setText("remove Friends Relay");
+                // Removing a relay cannot be undone here, so ask first.
+                remove_friend_relay_button.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        confirm_remove_relay();
+                    }
+                });
+                remove_friend_relay_button.setVisibility(View.VISIBLE);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
