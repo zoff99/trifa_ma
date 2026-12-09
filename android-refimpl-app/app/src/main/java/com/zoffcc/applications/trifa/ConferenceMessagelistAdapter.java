@@ -247,8 +247,10 @@ public class ConferenceMessagelistAdapter extends RecyclerView.Adapter implement
                             m2.read, false, false, MainActivity.selected_conference_messages.contains(m2.id), true, false, 0,
                             m2.tox_peerpubkey);
             if (getItemViewType(position) != Message_model.PAGING_OLDER && getItemViewType(position) != Message_model.PAGING_NEWER)
-            ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
-                            m2.sent_timestamp, m2.direction != 0);
+            {
+                ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
+                                m2.sent_timestamp, m2.direction != 0);
+            }
         }
         catch (Exception e)
         {
@@ -443,7 +445,10 @@ public class ConferenceMessagelistAdapter extends RecyclerView.Adapter implement
     {
         try
         {
-            if (position < 0 || position >= messagelistitems.size()) return "";
+            if (position < 0 || position >= messagelistitems.size())
+            {
+                return "";
+            }
             return ChatUI.date(context, messageTimestamp(position));
         }
         catch (Exception e)
