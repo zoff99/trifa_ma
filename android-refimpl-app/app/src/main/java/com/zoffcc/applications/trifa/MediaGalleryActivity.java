@@ -21,6 +21,10 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class MediaGalleryActivity extends AppCompatActivity {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_3 = 3;
+
+
     private List<Message_for_img> allImages = new ArrayList<>();
     private MediaGalleryAdapter adapter;
 
@@ -32,7 +36,7 @@ public class MediaGalleryActivity extends AppCompatActivity {
         FastScrollRecyclerView recyclerView = findViewById(R.id.gallery_recycler_view);
 
         // 3 columns for the grid
-        GridLayoutManager layoutManager = new GridLayoutManager(this, 3);
+        GridLayoutManager layoutManager = new GridLayoutManager(this, VALUE_3);
         recyclerView.setLayoutManager(layoutManager);
 
         String friend_pubkey = getIntent().getStringExtra("friend_pubkey");
