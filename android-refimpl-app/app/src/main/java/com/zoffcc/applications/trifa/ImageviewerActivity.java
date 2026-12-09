@@ -49,6 +49,12 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 public class ImageviewerActivity extends AppCompatActivity
 {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_10 = 10;
+    private static final int VALUE_8 = 8;
+    private static final int VALUE_13 = 13;
+
+
     private List<Message_for_img> imageMessages = new ArrayList<>();
     private LinearLayoutManager layoutManager;
 
@@ -428,16 +434,16 @@ public class ImageviewerActivity extends AppCompatActivity
         // Build custom scrollable, selectable content view
         android.widget.ScrollView scrollView = new android.widget.ScrollView(this);
         scrollView.setPadding(
-                (int) (10 * getResources().getDisplayMetrics().density),
-                (int) (8 * getResources().getDisplayMetrics().density),
-                (int) (10 * getResources().getDisplayMetrics().density),
+                (int) (VALUE_10 * getResources().getDisplayMetrics().density),
+                (int) (VALUE_8 * getResources().getDisplayMetrics().density),
+                (int) (VALUE_10 * getResources().getDisplayMetrics().density),
                 0
         );
         scrollView.setFillViewport(true);
 
         TextView contentView = new TextView(this);
         contentView.setText(sb.toString());
-        contentView.setTextSize(13);
+        contentView.setTextSize(VALUE_13);
 
         // Use theme-resolved text color instead of hardcoded light/dark
         android.util.TypedValue typedValue = new android.util.TypedValue();
