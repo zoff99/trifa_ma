@@ -241,6 +241,12 @@ public class HelperFullImport
         // a long time before anything is restored.
         show_ongoing_notification(app_context);
 
+        runFullImportBody(activity, zip_uri, password, import_id, zip_check, zip_restore, tox_stopped, run_start_ms, app_context);
+    }
+
+    // ---- extracted from run_full_import ----
+    private static void runFullImportBody(Activity activity, Uri zip_uri, String password, long import_id, ZipInputStream zip_check, ZipInputStream zip_restore, boolean tox_stopped, long run_start_ms, Context app_context)
+    {
         try
         {
             // ---------- 1. validation pass: read the zip, change nothing ----------
