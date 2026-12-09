@@ -77,7 +77,8 @@ public class WatchdogService extends Service
     public int onStartCommand(Intent intent, int flags, int startId)
     {
         Log.i(TAG, "onStartCommand intent=" + intent + " flags=" + flags + " startId=" + startId);
-        try {
+        try
+        {
             Notification notification = new NotificationCompat.Builder(this, channelId_toxservice).build();
             int type = 0;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
