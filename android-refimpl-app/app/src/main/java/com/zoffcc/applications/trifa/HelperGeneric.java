@@ -2603,6 +2603,7 @@ public class HelperGeneric
 
             if (need_call_push_url)
             {
+                // FLOW push | out | proc | message send triggers wake-up push to friend
                 friend_call_push_url(f.tox_public_key_string, System.currentTimeMillis());
             }
 
@@ -5276,6 +5277,7 @@ public class HelperGeneric
         }
     }
 
+    // FLOW push | in | proc | wake TrifaToxService (outside tox thread) to sync
     /**
      * Overloaded version that accepts a specific wakeup reason for the Network Profiler.
      */

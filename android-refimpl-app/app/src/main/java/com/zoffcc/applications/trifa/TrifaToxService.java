@@ -518,6 +518,7 @@ public class TrifaToxService extends Service
         textView.setTextColor(textColor);
     }
 
+    // FLOW push | in | proc | record push + flood/threshold detection
     /**
      * Records ONE incoming push notification with its exact timestamp.
      * Ring is chronological, so flood scanning can stop early.
@@ -2976,6 +2977,7 @@ public class TrifaToxService extends Service
                     Message m_resend_push = (Message) ii.next();
                     if ((m_resend_push.msg_idv3_hash != null) && (m_resend_push.msg_idv3_hash.length() > 3))
                     {
+                        // FLOW push | out | proc | message resend triggers wake-up push
                         friend_call_push_url(m_resend_push.tox_friendpubkey, m_resend_push.sent_timestamp);
                     }
                 }
