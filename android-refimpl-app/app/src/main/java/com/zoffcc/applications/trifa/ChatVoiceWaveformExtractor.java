@@ -56,6 +56,11 @@ import java.util.concurrent.Executors;
  */
 final class ChatVoiceWaveformExtractor
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_1000 = 1000;
+    private static final int VALUE_4 = 4;
+
     static final class WaveformData
     {
         final float[] peaks;
@@ -389,7 +394,7 @@ final class ChatVoiceWaveformExtractor
             }
 
             normalize(peaks);
-            return new WaveformData(peaks, duration_us / 1000);
+            return new WaveformData(peaks, duration_us / VALUE_1000);
         }
         catch (Exception e)
         {
@@ -443,9 +448,9 @@ final class ChatVoiceWaveformExtractor
         buffer.position(info.offset);
         final int end = info.offset + info.size;
         float peak = 0f;
-        if (pcm_encoding == 4) // float PCM
+        if (pcm_encoding == VALUE_4) // float PCM
         {
-            while (buffer.position() + 4 <= end)
+            while (buffer.position() + VALUE_4 <= end)
             {
                 final float v = Math.abs(buffer.getFloat());
                 if (v > peak)
