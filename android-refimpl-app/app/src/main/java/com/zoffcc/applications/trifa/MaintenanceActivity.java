@@ -2752,120 +2752,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         if (requestCode == SelectLanguageActivity_ID)
         {
-            if (resultCode == RESULT_OK)
-            {
-                try
-                {
-                    String result_lang = data.getData().toString();
-                    if (result_lang != null)
-                    {
-                        if (result_lang.length() > 0)
-                        {
-                            Log.i(TAG, "onActivityResult:result_lang:" + result_lang);
-
-                            if (result_lang.compareTo("_default_") == 0)
-                            {
-                                Lingver.getInstance().setFollowSystemLocale(this);
-                            }
-                            else if (result_lang.compareTo("en") == 0)
-                            {
-                                Lingver.getInstance().setLocale(this, Locale.ENGLISH);
-                            }
-                            else if (result_lang.compareTo("de") == 0)
-                            {
-                                Lingver.getInstance().setLocale(this, Locale.GERMAN);
-                            }
-                            else if (result_lang.compareTo("zh-rCN") == 0)
-                            {
-                                Lingver.getInstance().setLocale(this, Locale.SIMPLIFIED_CHINESE);
-                            }
-                            // ------------------
-                            // ------------------
-                            // ------------------
-                            //else if (result_lang.compareTo("ar") == 0)
-                            //{
-                            //    // TODO: left to right languages corrupt the layout now
-                            //    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                            //}
-                            else if (result_lang.compareTo("es") == 0)
-                            {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                                {
-                                    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                                }
-                            }
-                            //else if (result_lang.compareTo("fa") == 0)
-                            //{
-                            //    // TODO: left to right languages corrupt the layout now
-                            //    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                            //}
-                            else if (result_lang.compareTo("fr") == 0)
-                            {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                                {
-                                    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                                }
-                            }
-                            else if (result_lang.compareTo("hi") == 0)
-                            {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                                {
-                                    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                                }
-                            }
-                            else if (result_lang.compareTo("hu") == 0)
-                            {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                                {
-                                    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                                }
-                            }
-                            else if (result_lang.compareTo("it") == 0)
-                            {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                                {
-                                    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                                }
-                            }
-                            else if (result_lang.compareTo("kn") == 0)
-                            {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                                {
-                                    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                                }
-                            }
-                            else if (result_lang.compareTo("tr") == 0)
-                            {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                                {
-                                    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                                }
-                            }
-                            else if (result_lang.compareTo("sv") == 0)
-                            {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                                {
-                                    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                                }
-                            }
-                            else if (result_lang.compareTo("ru") == 0)
-                            {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                                {
-                                    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                                }
-                            }
-                            // ------------------
-                            // ------------------
-                            // ------------------
-                        }
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
+            handleSelectLanguageResult(resultCode, data);
         }
         else if (requestCode == REQUEST_CODE_SAVEDATA_EXPORT)
         {
@@ -2926,6 +2813,126 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 FullImportLog.warn("MaintenanceActivity.onActivityResult full import: importer is null");
             }
         }
+    }
+
+    // ---- extracted from onActivityResult: SelectLanguageActivity_ID branch ----
+    private void handleSelectLanguageResult(int resultCode, Intent data)
+    {
+        if (resultCode == RESULT_OK)
+        {
+            try
+            {
+                String result_lang = data.getData().toString();
+                if (result_lang != null)
+                {
+                    if (result_lang.length() > 0)
+                    {
+                        Log.i(TAG, "onActivityResult:result_lang:" + result_lang);
+
+                        if (result_lang.compareTo("_default_") == 0)
+                        {
+                            Lingver.getInstance().setFollowSystemLocale(this);
+                        }
+                        else if (result_lang.compareTo("en") == 0)
+                        {
+                            Lingver.getInstance().setLocale(this, Locale.ENGLISH);
+                        }
+                        else if (result_lang.compareTo("de") == 0)
+                        {
+                            Lingver.getInstance().setLocale(this, Locale.GERMAN);
+                        }
+                        else if (result_lang.compareTo("zh-rCN") == 0)
+                        {
+                            Lingver.getInstance().setLocale(this, Locale.SIMPLIFIED_CHINESE);
+                        }
+                        // ------------------
+                        // ------------------
+                        // ------------------
+                        //else if (result_lang.compareTo("ar") == 0)
+                        //{
+                        //    // TODO: left to right languages corrupt the layout now
+                        //    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
+                        //}
+                        else if (result_lang.compareTo("es") == 0)
+                        {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+                            {
+                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
+                            }
+                        }
+                        //else if (result_lang.compareTo("fa") == 0)
+                        //{
+                        //    // TODO: left to right languages corrupt the layout now
+                        //    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
+                        //}
+                        else if (result_lang.compareTo("fr") == 0)
+                        {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+                            {
+                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
+                            }
+                        }
+                        else if (result_lang.compareTo("hi") == 0)
+                        {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+                            {
+                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
+                            }
+                        }
+                        else if (result_lang.compareTo("hu") == 0)
+                        {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+                            {
+                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
+                            }
+                        }
+                        else if (result_lang.compareTo("it") == 0)
+                        {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+                            {
+                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
+                            }
+                        }
+                        else if (result_lang.compareTo("kn") == 0)
+                        {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+                            {
+                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
+                            }
+                        }
+                        else if (result_lang.compareTo("tr") == 0)
+                        {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+                            {
+                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
+                            }
+                        }
+                        else if (result_lang.compareTo("sv") == 0)
+                        {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+                            {
+                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
+                            }
+                        }
+                        else if (result_lang.compareTo("ru") == 0)
+                        {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+                            {
+                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
+                            }
+                        }
+                        // ------------------
+                        // ------------------
+                        // ------------------
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
     }
 
     /**
