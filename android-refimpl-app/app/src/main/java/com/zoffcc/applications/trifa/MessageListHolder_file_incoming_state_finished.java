@@ -340,6 +340,34 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
             ft_share_button.setVisibility(View.GONE);
         }
 
+        bindFinishedExportTouch(message2);
+
+        ft_share_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() == MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        try_to_share_incoming_encrypted_file(message2, v.getContext());
+                    }
+                    catch (Exception ignored)
+                    {
+                    }
+                }
+                return true;
+            }
+        });
+
+        ft_preview_container.setVisibility(View.VISIBLE);
+        ft_preview_image.setVisibility(View.VISIBLE);
+    }
+
+    // ---- extracted from bindFinishedFileOkBody ----
+    private void bindFinishedExportTouch(Message message2)
+    {
         ft_export_button.setOnTouchListener(new View.OnTouchListener()
         {
             @Override
@@ -419,28 +447,6 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
                 return true;
             }
         });
-
-        ft_share_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        try_to_share_incoming_encrypted_file(message2, v.getContext());
-                    }
-                    catch (Exception ignored)
-                    {
-                    }
-                }
-                return true;
-            }
-        });
-
-        ft_preview_container.setVisibility(View.VISIBLE);
-        ft_preview_image.setVisibility(View.VISIBLE);
     }
 
     // ---- extracted from bindFinishedFileOkBody ----
