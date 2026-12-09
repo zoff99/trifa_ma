@@ -64,6 +64,12 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
 
         buildAboutPage();
 
+        bindAboutIcon();
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindAboutIcon()
+    {
         try
         {
             // find the large top icon in aboutpage layout
