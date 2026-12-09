@@ -38,6 +38,10 @@ import android.widget.SeekBar;
  */
 public class CallVolumeSeekBar extends SeekBar
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_100 = 100;
+
     private boolean tracking = false;
 
     private final Paint track_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -67,7 +71,7 @@ public class CallVolumeSeekBar extends SeekBar
     {
         try
         {
-            setMax(100);
+            setMax(VALUE_100);
             final int pad = dp(10);
             setPadding(pad, 0, pad, 0);
 
