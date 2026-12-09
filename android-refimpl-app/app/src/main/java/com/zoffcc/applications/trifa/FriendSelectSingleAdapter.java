@@ -67,7 +67,6 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_CONNECTION.TOX_CONNECTIO
 public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
         implements FastScroller.SectionIndexer
 {
-    private static final String TAG = "trifa.FrndSelSglAdptr";
 
     private static final int VIEW_TYPE_FRIEND = 0;
     private static final int VIEW_TYPE_GROUP = 1;
