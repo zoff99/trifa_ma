@@ -43,6 +43,13 @@ import androidx.core.content.ContextCompat;
  */
 public class ChatVoiceWaveformView extends View
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_3 = 3;
+    private static final float VALUE_0_18F = 0.18f;
+    private static final float VALUE_0_12F = 0.12f;
+    private static final int VALUE_6 = 6;
+
     interface OnScrubListener
     {
         void onScrub(float fraction, boolean commit);
@@ -147,7 +154,7 @@ public class ChatVoiceWaveformView extends View
 
         final int bars = bar_count();
         float gap = dp(2);
-        float bar_w = dp(3);
+        float bar_w = dp(VALUE_3);
         float total = bars * bar_w + (bars - 1) * gap;
         if (total > w)
         {
@@ -168,14 +175,14 @@ public class ChatVoiceWaveformView extends View
 
         for (int i = 0; i < bars; i++)
         {
-            float amp = 0.18f;
+            float amp = VALUE_0_18F;
             if ((peaks != null) && (i < peaks.length))
             {
                 amp = peaks[i];
             }
-            if (amp < 0.12f)
+            if (amp < VALUE_0_12F)
             {
-                amp = 0.12f;
+                amp = VALUE_0_12F;
             }
             if (amp > 1f)
             {
@@ -191,7 +198,7 @@ public class ChatVoiceWaveformView extends View
         if (scrubbing)
         {
             handle_paint.setColor(handle_color);
-            canvas.drawCircle(played_x, mid, dp(6), handle_paint);
+            canvas.drawCircle(played_x, mid, dp(VALUE_6), handle_paint);
         }
     }
 
