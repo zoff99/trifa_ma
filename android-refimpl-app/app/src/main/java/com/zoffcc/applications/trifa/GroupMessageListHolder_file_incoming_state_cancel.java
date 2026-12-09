@@ -444,6 +444,35 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
 
         bindFilePreviewByType(is_image, is_video, is_audio);
 
+        bindExportButtonTouchListener(m);
+
+        ft_share_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() == MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        try_to_share_incoming_encrypted_file(message_, v.getContext());
+                    }
+                    catch (Exception ignored)
+                    {
+                    }
+                }
+                return true;
+            }
+        });
+
+        imageView.setVisibility(View.VISIBLE);
+
+        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindExportButtonTouchListener(GroupMessage m)
+    {
         try
         {
             ft_export_button.setOnTouchListener(new View.OnTouchListener()
@@ -503,29 +532,6 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         {
 
         }
-
-        ft_share_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        try_to_share_incoming_encrypted_file(message_, v.getContext());
-                    }
-                    catch (Exception ignored)
-                    {
-                    }
-                }
-                return true;
-            }
-        });
-
-        imageView.setVisibility(View.VISIBLE);
-
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
     }
 
     // ---- extracted from bindMessageList ----
