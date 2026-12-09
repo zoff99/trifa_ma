@@ -156,20 +156,7 @@ public class GroupInfoActivity extends AppCompatActivity
         {
         }
 
-        group_voicestate_select.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener()
-        {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id)
-            {
-                Log.i(TAG, "selected_new_voicestate:" + parent.getItemAtPosition(position));
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent)
-            {
-
-            }
-        });
+        bindVoiceStateSelectListener();
 
         group_voicestate_set_button.setOnClickListener(new View.OnClickListener()
         {
@@ -504,6 +491,25 @@ public class GroupInfoActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindVoiceStateSelectListener()
+    {
+        group_voicestate_select.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener()
+        {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id)
+            {
+                Log.i(TAG, "selected_new_voicestate:" + parent.getItemAtPosition(position));
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent)
+            {
+
+            }
+        });
     }
 
     @Override
