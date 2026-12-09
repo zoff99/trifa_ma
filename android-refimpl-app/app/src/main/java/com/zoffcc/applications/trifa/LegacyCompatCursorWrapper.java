@@ -156,8 +156,17 @@ public class LegacyCompatCursorWrapper extends CursorWrapper
         {
             return (fakeMimeTypeColumn);
         }
-
         return (super.getColumnIndex(columnName));
+
+
+
+
+
+
+
+
+
+
     }
 
     /**
@@ -175,8 +184,17 @@ public class LegacyCompatCursorWrapper extends CursorWrapper
         {
             return (MIME_TYPE);
         }
-
         return (super.getColumnName(columnIndex));
+
+
+
+
+
+
+
+
+
+
     }
 
     /**
@@ -226,8 +244,17 @@ public class LegacyCompatCursorWrapper extends CursorWrapper
         {
             return (mimeType);
         }
-
         return (super.getString(columnIndex));
+
+
+
+
+
+
+
+
+
+
     }
 
     /**
@@ -245,8 +272,17 @@ public class LegacyCompatCursorWrapper extends CursorWrapper
         {
             return (Cursor.FIELD_TYPE_STRING);
         }
-
         return (super.getType(columnIndex));
+
+
+
+
+
+
+
+
+
+
     }
 
     /**
