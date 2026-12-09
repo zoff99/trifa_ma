@@ -699,6 +699,41 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         accept_button.setBackgroundResource(R.drawable.call_btn_accept);
         accept_button.setColorFilter(Color.WHITE);
 
+        setupInitialCallButtonState();
+
+        if (active_camera_type == FRONT_CAMERA_USED)
+        {
+            update_camera_button();
+            Log.i(TAG, "active_camera_type(5)=" + active_camera_type);
+        }
+        else
+        {
+            update_camera_button();
+            Log.i(TAG, "active_camera_type(6)=" + active_camera_type);
+        }
+
+        setupCameraToggleButtonTouchListener();
+
+        Log.i(TAG, "start:0001");
+        initUI();
+        Log.i(TAG, "start:0002");
+        initViewParams();
+        Log.i(TAG, "start:0003");
+
+        top_text_line_str1 = Callstate.get().friend_alias_name;
+        top_text_line_str2 = "";
+        top_text_line_str3 = "";
+        top_text_line_str4 = "";
+        update_top_text_line();
+
+        setupDeclineButtonTouchListener();
+
+        Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupInitialCallButtonState()
+    {
         if (Callstate.get().accepted_call == 1)
         {
             // HINT: also when starting a call ourselves!!
@@ -736,35 +771,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 start_ringtone();
             }
         }
-
-        if (active_camera_type == FRONT_CAMERA_USED)
-        {
-            update_camera_button();
-            Log.i(TAG, "active_camera_type(5)=" + active_camera_type);
-        }
-        else
-        {
-            update_camera_button();
-            Log.i(TAG, "active_camera_type(6)=" + active_camera_type);
-        }
-
-        setupCameraToggleButtonTouchListener();
-
-        Log.i(TAG, "start:0001");
-        initUI();
-        Log.i(TAG, "start:0002");
-        initViewParams();
-        Log.i(TAG, "start:0003");
-
-        top_text_line_str1 = Callstate.get().friend_alias_name;
-        top_text_line_str2 = "";
-        top_text_line_str3 = "";
-        top_text_line_str4 = "";
-        update_top_text_line();
-
-        setupDeclineButtonTouchListener();
-
-        Log.i(TAG, "onCreate:99");
     }
 
     // ---- extracted from onCreate ----
