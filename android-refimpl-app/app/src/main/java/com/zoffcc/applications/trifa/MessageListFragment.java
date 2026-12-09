@@ -172,46 +172,7 @@ public class MessageListFragment extends Fragment
         listingsView.getRecycledViewPool().setMaxRecycledViews(Message_model.TEXT_OUTGOING_NOT_READ, VALUE_12);
         listingsView.getRecycledViewPool().setMaxRecycledViews(Message_model.TEXT_OUTGOING_HAVE_READ, VALUE_12);
 
-        listingsView.setFastScrollListener(new FastScroller.FastScrollListener()
-        {
-            @Override
-            public void onFastScrollStart(FastScroller fastScroller)
-            {
-                if (!is_at_bottom)
-                {
-                    if (faded_in)
-                    {
-                        try
-                        {
-                            do_fade_anim_on_fab(MainActivity.message_list_fragment.unread_messages_notice_button, false,
-                                                this.getClass().getName());
-                        }
-                        catch (Exception ignored)
-                        {
-                        }
-                    }
-                }
-            }
-
-            @Override
-            public void onFastScrollStop(FastScroller fastScroller)
-            {
-                if (!is_at_bottom)
-                {
-                    if (!faded_in)
-                    {
-                        try
-                        {
-                            do_fade_anim_on_fab(MainActivity.message_list_fragment.unread_messages_notice_button, true,
-                                                this.getClass().getName());
-                        }
-                        catch (Exception ignored)
-                        {
-                        }
-                    }
-                }
-            }
-        });
+        bindFastScrollListener();
 
         RecyclerView.OnScrollListener mScrollListener = new RecyclerView.OnScrollListener()
         {
@@ -377,6 +338,51 @@ public class MessageListFragment extends Fragment
         HelperGeneric.perf_log(TAG, "friend/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         HelperGeneric.perf_log_first_layout(TAG, "friend/frag:onCreateView", listingsView, perf_t0);
         return view;
+    }
+
+    // ---- extracted from onCreateView ----
+    private void bindFastScrollListener()
+    {
+        listingsView.setFastScrollListener(new FastScroller.FastScrollListener()
+        {
+            @Override
+            public void onFastScrollStart(FastScroller fastScroller)
+            {
+                if (!is_at_bottom)
+                {
+                    if (faded_in)
+                    {
+                        try
+                        {
+                            do_fade_anim_on_fab(MainActivity.message_list_fragment.unread_messages_notice_button, false,
+                                                this.getClass().getName());
+                        }
+                        catch (Exception ignored)
+                        {
+                        }
+                    }
+                }
+            }
+
+            @Override
+            public void onFastScrollStop(FastScroller fastScroller)
+            {
+                if (!is_at_bottom)
+                {
+                    if (!faded_in)
+                    {
+                        try
+                        {
+                            do_fade_anim_on_fab(MainActivity.message_list_fragment.unread_messages_notice_button, true,
+                                                this.getClass().getName());
+                        }
+                        catch (Exception ignored)
+                        {
+                        }
+                    }
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreateView ----
