@@ -60,6 +60,14 @@ import static com.zoffcc.applications.trifa.TrifaToxService.wakeup_tox_thread;
 
 public class ConfGroupAudioService extends Service
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_5 = 5;
+    private static final int VALUE_1000000 = 1000000;
+    private static final int VALUE_5000 = 5000;
+    private static final int VALUE_50 = 50;
+    private static final int VALUE_999 = 999;
+
     static final String TAG = "trifa.GAService";
     static String conf_id = "-1";
     static int ONGOING_GROUP_AUDIO_NOTIFICATION_ID = 886613;
@@ -315,12 +323,12 @@ public class ConfGroupAudioService extends Service
                         {
                             sleep_millis_current = 1;
                         }
-                        else if (sleep_millis_current > sleep_millis + 5)
+                        else if (sleep_millis_current > sleep_millis + VALUE_5)
                         {
-                            sleep_millis_current = sleep_millis + 5;
+                            sleep_millis_current = sleep_millis + VALUE_5;
                         }
 
-                        Thread.sleep(sleep_millis_current - 1, (1000000 - 5000)); // sleep
+                        Thread.sleep(sleep_millis_current - 1, (VALUE_1000000 - VALUE_5000)); // sleep
                     }
                 }
                 catch (Exception e)
@@ -417,10 +425,10 @@ public class ConfGroupAudioService extends Service
         chronometer_base2 = SystemClock.elapsedRealtime();
 
         Drawable d_pause = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_pause).backgroundColor(
-                Color.TRANSPARENT).sizeDp(50);
+                Color.TRANSPARENT).sizeDp(VALUE_50);
 
         Drawable d_stop = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_stop).backgroundColor(
-                Color.TRANSPARENT).sizeDp(50);
+                Color.TRANSPARENT).sizeDp(VALUE_50);
 
         try
         {
@@ -543,7 +551,7 @@ public class ConfGroupAudioService extends Service
         ConferenceAudioActivity.conf_id = "-1";
         ConfGroupAudioService.conf_id = "-1";
         ConferenceAudioActivity.conf_id_prev = "-1";
-        AudioRecording.global_audio_group_send_res = -999;
+        AudioRecording.global_audio_group_send_res = -VALUE_999;
 
         try
         {
@@ -625,7 +633,7 @@ public class ConfGroupAudioService extends Service
                                     false);
 
             Drawable d_play = new IconicsDrawable(context_gas_static).icon(
-                    GoogleMaterial.Icon.gmd_play_arrow).backgroundColor(Color.TRANSPARENT).sizeDp(50);
+                    GoogleMaterial.Icon.gmd_play_arrow).backgroundColor(Color.TRANSPARENT).sizeDp(VALUE_50);
 
             // Log.i(TAG, "toxav_groupchat_disable_av:D:gnum=" + tox_conference_by_confid__wrapper(conf_id));
             // Log.i(TAG, "toxav_groupchat_disable_av:D:gid=" + conf_id);
@@ -674,7 +682,7 @@ public class ConfGroupAudioService extends Service
             chronometer_base2 = SystemClock.elapsedRealtime();
 
             Drawable d_pause = new IconicsDrawable(context_gas_static).icon(
-                    GoogleMaterial.Icon.gmd_pause).backgroundColor(Color.TRANSPARENT).sizeDp(50);
+                    GoogleMaterial.Icon.gmd_pause).backgroundColor(Color.TRANSPARENT).sizeDp(VALUE_50);
 
             toxav_groupchat_enable_av(tox_conference_by_confid__wrapper(conf_id));
             push_to_talk_active = true;
