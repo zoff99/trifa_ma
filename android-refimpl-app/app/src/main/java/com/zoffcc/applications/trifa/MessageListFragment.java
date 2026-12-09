@@ -132,26 +132,7 @@ public class MessageListFragment extends Fragment
         is_at_bottom = true;
         faded_in = false;
 
-        try
-        {
-            // reset "new" flags for messages -------
-            if (orma != null)
-            {
-                String friend_pubkey = tox_friend_get_public_key__wrapper(current_friendnum);
-                int count_read = orma.selectFromMessage().tox_friendpubkeyEq(friend_pubkey).is_newEq(true).count();
-                orma.updateMessage().
-                        tox_friendpubkeyEq(friend_pubkey).
-                        is_newEq(true).
-                        is_new(false).
-                        execute();
-                HelperMsgNotification.subtract_unread_count_for_key(friend_pubkey, count_read);
-            }
-            // reset "new" flags for messages -------
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        resetNewFlags();
 
         try
         {
@@ -455,6 +436,31 @@ public class MessageListFragment extends Fragment
         HelperGeneric.perf_log(TAG, "friend/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         HelperGeneric.perf_log_first_layout(TAG, "friend/frag:onCreateView", listingsView, perf_t0);
         return view;
+    }
+
+    // ---- extracted from onCreateView ----
+    private void resetNewFlags()
+    {
+        try
+        {
+            // reset "new" flags for messages -------
+            if (orma != null)
+            {
+                String friend_pubkey = tox_friend_get_public_key__wrapper(current_friendnum);
+                int count_read = orma.selectFromMessage().tox_friendpubkeyEq(friend_pubkey).is_newEq(true).count();
+                orma.updateMessage().
+                        tox_friendpubkeyEq(friend_pubkey).
+                        is_newEq(true).
+                        is_new(false).
+                        execute();
+                HelperMsgNotification.subtract_unread_count_for_key(friend_pubkey, count_read);
+            }
+            // reset "new" flags for messages -------
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
