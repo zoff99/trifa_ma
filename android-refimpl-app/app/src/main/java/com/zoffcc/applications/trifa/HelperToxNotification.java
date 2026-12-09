@@ -71,9 +71,12 @@ public class HelperToxNotification
         PendingIntent pendingIntent = PendingIntent.getActivity(c, 0, notificationIntent, PendingIntent.FLAG_IMMUTABLE);
 
         String title;
-        if (PREF__orbot_enabled) {
+        if (PREF__orbot_enabled)
+        {
             title = "Tox Service: OFFLINE  [Tor Proxy]";
-        } else {
+        }
+        else
+        {
             title = "Tox Service: OFFLINE";
         }
 
@@ -127,21 +130,28 @@ public class HelperToxNotification
         else if (bootstrapping)
         {
             Log.i(TrifaToxService.TAG, "change_notification_fg:bootstrapping=true");
-            if (PREF__orbot_enabled) {
+            if (PREF__orbot_enabled)
+            {
                 title = "Tox Service: Bootstrapping [Tor Proxy] " + message;
-            } else {
+            }
+            else
+            {
                 title = "Tox Service: Bootstrapping " + message;
             }
         }
         else if (a_TOXCONNECTION == 0)
         {
             String offline_text = "OFFLINE";
-            if (battery_saving_mode_active) {
+            if (battery_saving_mode_active)
+            {
                 offline_text = "Battery Saving";
             }
-            if (PREF__orbot_enabled) {
+            if (PREF__orbot_enabled)
+            {
                 title = "Tox Service: " + offline_text + " [Tor Proxy] " + message;
-            } else {
+            }
+            else
+            {
                 title = "Tox Service: " + offline_text + " " + message;
             }
         }
@@ -213,7 +223,8 @@ public class HelperToxNotification
     }
 
     // Helper to keep the switch statement clean
-    private static int getSmallIconForState(int a_TOXCONNECTION) {
+    private static int getSmallIconForState(int a_TOXCONNECTION)
+    {
         if (manually_logged_out || a_TOXCONNECTION == CONNECTION_STATUS_MANUAL_LOGOUT)
         {
             return R.drawable.circle_manuallyoffline_notification;
@@ -254,12 +265,16 @@ public class HelperToxNotification
         final int a_TOXCONNECTION_f = a_TOXCONNECTION;
         final Context static_context = context_s;
 
-        try {
-            Thread t = new Thread() {
+        try
+        {
+            Thread t = new Thread()
+            {
                 @Override
-                public void run() {
+                public void run()
+                {
                     long counter = 0;
-                    while (MainActivity.tox_service_fg == null) {
+                    while (MainActivity.tox_service_fg == null)
+                    {
                         counter++;
                         if (counter > VALUE_10)
                         {
@@ -268,7 +283,8 @@ public class HelperToxNotification
                         try
                         {
                             Thread.sleep(SLEEP_MS_100);
-                        } catch (Exception ignored)
+                        }
+                        catch (Exception ignored)
                         {
                         }
                     }
