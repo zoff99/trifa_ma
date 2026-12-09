@@ -609,19 +609,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
 
         PREF__ngc_video_bitrate = LOWER_NGC_VIDEO_BITRATE;
-        if (PREF__ngc_video_bitrate == LOWER_NGC_VIDEO_BITRATE)
-        {
-            Drawable d2a = new IconicsDrawable(this).icon(
-                    GoogleMaterial.Icon.gmd_photo_size_select_small).backgroundColor(Color.TRANSPARENT).color(
-                    getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
-            ngc_video_quality_toggle_button.setImageDrawable(d2a);
-        }
-        else
-        {
-            Drawable d2a = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_hd).backgroundColor(
-                    Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
-            ngc_video_quality_toggle_button.setImageDrawable(d2a);
-        }
+        applyLowerVideoBitrate();
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
@@ -860,6 +848,24 @@ public class GroupMessageListActivity extends AppCompatActivity
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+    }
+
+    // ---- extracted from onCreate ----
+    private void applyLowerVideoBitrate()
+    {
+        if (PREF__ngc_video_bitrate == LOWER_NGC_VIDEO_BITRATE)
+        {
+            Drawable d2a = new IconicsDrawable(this).icon(
+                    GoogleMaterial.Icon.gmd_photo_size_select_small).backgroundColor(Color.TRANSPARENT).color(
+                    getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
+            ngc_video_quality_toggle_button.setImageDrawable(d2a);
+        }
+        else
+        {
+            Drawable d2a = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_hd).backgroundColor(
+                    Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
+            ngc_video_quality_toggle_button.setImageDrawable(d2a);
         }
     }
 
