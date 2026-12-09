@@ -202,10 +202,7 @@ public class MessageListHolder_text_outgoing_read extends RecyclerView.ViewHolde
 
 
 
-        final String unicode_PERSONAL_COMPUTER = "\uD83D\uDCBB";
-        final String unicode_INCOMING_ENVELOPE = "\uD83D\uDCE8";
         final String unicode_Mobile_Phone_With_Arrow = "\uD83D\uDCF2";
-        final String unicode_MEMO = "\uD83D\uDCDD";
         final String unicode_ARROW_LEFT = "←";
 
         if ((m.msg_version == 1) || (get_friend_msgv3_capability(m.tox_friendpubkey) == 1))
