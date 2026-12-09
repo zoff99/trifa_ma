@@ -194,26 +194,7 @@ public class ProfileActivity extends AppCompatActivity
 
         bindLoadNetworkConnectionsButton();
 
-        new_nospam_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    set_new_random_nospam_value();
-                    Toast.makeText(v.getContext(), "generated new Random NOSPAM value", Toast.LENGTH_SHORT).show();
-
-                    // ---- change display to the new ToxID ----
-                    update_toxid_display();
-                    // ---- change display to the new ToxID ----
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        bindNewNospamButton();
 
         my_relay_toxid_text.setVisibility(View.GONE);
         copy_relay_button.setVisibility(View.GONE);
@@ -480,6 +461,31 @@ public class ProfileActivity extends AppCompatActivity
             }
         });
         profile_handler_s = profile_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindNewNospamButton()
+    {
+        new_nospam_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    set_new_random_nospam_value();
+                    Toast.makeText(v.getContext(), "generated new Random NOSPAM value", Toast.LENGTH_SHORT).show();
+
+                    // ---- change display to the new ToxID ----
+                    update_toxid_display();
+                    // ---- change display to the new ToxID ----
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
