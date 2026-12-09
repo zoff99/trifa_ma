@@ -587,14 +587,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         perf_t = SystemClock.elapsedRealtime();
 
         group_gallery_btn = findViewById(R.id.group_gallery_btn);
-        group_gallery_btn.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                open_group_media_gallery(v);
-            }
-        });
+        setupGroupGalleryButtonListener();
 
         // Concept A: X on the private banner returns to normal group sending
         findViewById(R.id.group_private_bar_exit).setOnClickListener(new View.OnClickListener()
@@ -1699,6 +1692,19 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupGroupGalleryButtonListener()
+    {
+        group_gallery_btn.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                open_group_media_gallery(v);
+            }
+        });
     }
 
     // the header row has a fixed height (60dp). at large OS font scale the
