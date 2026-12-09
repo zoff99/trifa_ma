@@ -837,6 +837,7 @@ public class HelperFriend
         }
     }
 
+    // FLOW friend-req | in | db | persist FriendList row
     synchronized static void insert_into_friendlist_db(final FriendList f)
     {
         try
@@ -1044,6 +1045,7 @@ public class HelperFriend
         // add friend ---------------
     }
 
+    // FLOW friend-add | out | proc | add friend -> native tox_friend_add + DB FriendList
     static void add_friend_real(String friend_tox_id)
     {
         // Log.i(TAG, "add_friend_real:add friend ID:" + friend_tox_id);
@@ -1055,6 +1057,7 @@ public class HelperFriend
         }
 
         Log.i(TAG, "add_friend_real:add friend ID len:" + friend_tox_id.length());
+        // FLOW friend-add | out | nat | tox_friend_add
         long friendnum = MainActivity.tox_friend_add(friend_tox_id, "please add me"); // add friend
         Log.i(TAG, "add_friend_real:add friend  #:" + friendnum);
         HelperGeneric.update_savedata_file_wrapper(); // save toxcore datafile (new friend added)

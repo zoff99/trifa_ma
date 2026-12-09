@@ -903,6 +903,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         dialog.show();
     }
 
+    // FLOW friend-del | out | ui | delete-friend confirm -> native tox_friend_delete + DB
     public void show_delete_friend_confirm_dialog(final View view, final FriendList f2)
     {
         AlertDialog.Builder builder = new AlertDialog.Builder(view.getContext());
