@@ -50,7 +50,6 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
     private final SparseArray<Boolean> only_emojis_cache = new SparseArray<>();
     private Context context;
 
-    private GroupMessage getSectionText_message_object = null;
     long getSectionText_message_object_ts = -1L;
     long getSectionText_message_object_ts2 = -1L;
     String getSectionText_message_object_ts_string = " ";
