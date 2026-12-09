@@ -60,7 +60,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.TOXURL_PATTERN;
 
 public class ConferenceMessageListHolder_text_outgoing_read extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
-    private static final String TAG = "trifa.MessageListHolder";
 
     private ConferenceMessage message_;
     private Context context;
