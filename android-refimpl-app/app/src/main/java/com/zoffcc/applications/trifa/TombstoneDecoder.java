@@ -8,6 +8,20 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 public class TombstoneDecoder {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int BUFFER_SIZE_4096 = 4096;
+    private static final int VALUE_3 = 3;
+    private static final int VALUE_0X07 = 0x07;
+    private static final int VALUE_6 = 6;
+    private static final int VALUE_16 = 16;
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_64 = 64;
+    private static final float VALUE_0X7F = 0x7F;
+    private static final int VALUE_0X80 = 0x80;
+    private static final int VALUE_8 = 8;
+    private static final int VALUE_5 = 5;
+
     private static final String TAG = "TombstoneParser";
 
     private static final int MAX_NUMBER_OF_FRAMES_BT = 20;
@@ -15,7 +29,7 @@ public class TombstoneDecoder {
     public static String parseNativeStacktrace(InputStream is) {
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            byte[] buffer = new byte[4096];
+            byte[] buffer = new byte[BUFFER_SIZE_4096];
             int bytesRead;
             while ((bytesRead = is.read(buffer)) != -1) {
                 baos.write(buffer, 0, bytesRead);
@@ -39,10 +53,10 @@ public class TombstoneDecoder {
     private static long findCrashingThreadId(ByteArrayInputStream bis) throws IOException {
         while (bis.available() > 0) {
             int tag = (int) readVarint(bis);
-            int fieldNum = tag >>> 3;
-            int wireType = tag & 0x07;
+            int fieldNum = tag >>> VALUE_3;
+            int wireType = tag & VALUE_0X07;
 
-            if (fieldNum == 6 && wireType == 0) {
+            if (fieldNum == VALUE_6 && wireType == 0) {
                 return readVarint(bis);
             } else {
                 skipField(bis, wireType);
@@ -54,11 +68,11 @@ public class TombstoneDecoder {
     private static void parseTombstoneForThread(ByteArrayInputStream bis, StringBuilder sb, long targetTid) throws IOException {
         while (bis.available() > 0) {
             int tag = (int) readVarint(bis);
-            int fieldNum = tag >>> 3;
-            int wireType = tag & 0x07;
+            int fieldNum = tag >>> VALUE_3;
+            int wireType = tag & VALUE_0X07;
 
             // Root Field 16: map<uint32, Thread> threads
-            if (fieldNum == 16 && wireType == 2) {
+            if (fieldNum == VALUE_16 && wireType == 2) {
                 int mapEntryLength = (int) readVarint(bis);
                 byte[] mapEntryBuffer = readBytes(bis, mapEntryLength);
 
@@ -67,8 +81,8 @@ public class TombstoneDecoder {
 
                 while (entryBis.available() > 0) {
                     int entryTag = (int) readVarint(entryBis);
-                    int entryFieldNum = entryTag >>> 3;
-                    int entryWireType = entryTag & 0x07;
+                    int entryFieldNum = entryTag >>> VALUE_3;
+                    int entryWireType = entryTag & VALUE_0X07;
 
                     if (entryFieldNum == 2 && entryWireType == 2) {
                         int threadLength = (int) readVarint(entryBis);
@@ -87,11 +101,11 @@ public class TombstoneDecoder {
 
                         while (threadBis.available() > 0) {
                             int tTag = (int) readVarint(threadBis);
-                            int tFieldNum = tTag >>> 3;
-                            int tWireType = tTag & 0x07;
+                            int tFieldNum = tTag >>> VALUE_3;
+                            int tWireType = tTag & VALUE_0X07;
 
                             // Thread Field 4 contains backtrace frames
-                            if (tFieldNum == 4 && tWireType == 2) {
+                            if (tFieldNum == VALUE_4 && tWireType == 2) {
                                 int frameLength = (int) readVarint(threadBis);
                                 byte[] frameBuffer = readBytes(threadBis, frameLength);
 
@@ -122,8 +136,8 @@ public class TombstoneDecoder {
     private static long parseThreadId(ByteArrayInputStream bis) throws IOException {
         while (bis.available() > 0) {
             int tag = (int) readVarint(bis);
-            int fieldNum = tag >>> 3;
-            int wireType = tag & 0x07;
+            int fieldNum = tag >>> VALUE_3;
+            int wireType = tag & VALUE_0X07;
 
             if (fieldNum == 1 && wireType == 0) {
                 return readVarint(bis);
@@ -141,11 +155,11 @@ public class TombstoneDecoder {
 
         while (bis.available() > 0) {
             int tag = (int) readVarint(bis);
-            int fieldNum = tag >>> 3;
-            int wireType = tag & 0x07;
+            int fieldNum = tag >>> VALUE_3;
+            int wireType = tag & VALUE_0X07;
 
             switch (fieldNum) {
-                case 3: // uint64 pc
+                case VALUE_3: // uint64 pc
                     if (wireType == 0)
                     {
                         pc = readVarint(bis);
@@ -155,7 +169,7 @@ public class TombstoneDecoder {
                         skipField(bis, wireType);
                     }
                     break;
-                case 4: // string file_name
+                case VALUE_4: // string file_name
                     if (wireType == 2)
                     {
                         fileName = new String(readBytes(bis, (int) readVarint(bis)), StandardCharsets.UTF_8);
@@ -165,7 +179,7 @@ public class TombstoneDecoder {
                         skipField(bis, wireType);
                     }
                     break;
-                case 6: // string function_name
+                case VALUE_6: // string function_name
                     if (wireType == 2)
                     {
                         functionName = new String(readBytes(bis, (int) readVarint(bis)), StandardCharsets.UTF_8);
@@ -201,18 +215,18 @@ public class TombstoneDecoder {
     private static long readVarint(ByteArrayInputStream bis) throws IOException {
         long result = 0;
         int shift = 0;
-        while (shift < 64) {
+        while (shift < VALUE_64) {
             int b = bis.read();
             if (b == -1)
             {
                 throw new IOException("Unexpected EOF reading Varint");
             }
-            result |= (long) (b & 0x7F) << shift;
-            if ((b & 0x80) == 0)
+            result |= (long) (b & VALUE_0X7F) << shift;
+            if ((b & VALUE_0X80) == 0)
             {
                 return result;
             }
-            shift += 7;
+            shift += VALUE_0X07;
         }
         throw new IOException("Malformed Varint signature");
     }
@@ -230,9 +244,9 @@ public class TombstoneDecoder {
     private static void skipField(ByteArrayInputStream bis, int wireType) throws IOException {
         switch (wireType) {
             case 0: readVarint(bis); break;
-            case 1: bis.skip(8); break;
+            case 1: bis.skip(VALUE_8); break;
             case 2: bis.skip((int) readVarint(bis)); break;
-            case 5: bis.skip(4); break;
+            case VALUE_5: bis.skip(VALUE_4); break;
             default: throw new IOException("Invalid Protobuf Wire Type Encountered: " + wireType);
         }
     }
