@@ -59,6 +59,14 @@ import static com.zoffcc.applications.trifa.HelperGeneric.stop_ngc_audio_system;
 
 public class GroupGroupAudioService extends Service
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_5 = 5;
+    private static final int VALUE_1000000 = 1000000;
+    private static final int VALUE_5000 = 5000;
+    private static final int VALUE_50 = 50;
+    private static final int VALUE_999 = 999;
+
     static final String TAG = "trifa.GRService";
     static String group_id = "-1";
     static int ONGOING_NGC_AUDIO_NOTIFICATION_ID = 886627;
@@ -295,12 +303,12 @@ public class GroupGroupAudioService extends Service
                         {
                             sleep_millis_current = 1;
                         }
-                        else if (sleep_millis_current > sleep_millis + 5)
+                        else if (sleep_millis_current > sleep_millis + VALUE_5)
                         {
-                            sleep_millis_current = sleep_millis + 5;
+                            sleep_millis_current = sleep_millis + VALUE_5;
                         }
 
-                        Thread.sleep(sleep_millis_current - 1, (1000000 - 5000)); // sleep
+                        Thread.sleep(sleep_millis_current - 1, (VALUE_1000000 - VALUE_5000)); // sleep
                     }
                 }
                 catch (Exception e)
@@ -393,10 +401,10 @@ public class GroupGroupAudioService extends Service
         ngc_chronometer_base2 = SystemClock.elapsedRealtime();
 
         Drawable d_pause = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_pause).backgroundColor(
-                Color.TRANSPARENT).sizeDp(50);
+                Color.TRANSPARENT).sizeDp(VALUE_50);
 
         Drawable d_stop = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_stop).backgroundColor(
-                Color.TRANSPARENT).sizeDp(50);
+                Color.TRANSPARENT).sizeDp(VALUE_50);
 
         try
         {
@@ -498,7 +506,7 @@ public class GroupGroupAudioService extends Service
             }
         }
         GroupGroupAudioService.group_id = "-1";
-        AudioRecording.global_audio_group_send_res = -999;
+        AudioRecording.global_audio_group_send_res = -VALUE_999;
 
         try
         {
