@@ -62,6 +62,10 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class ConferenceListHolder extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_99 = 99;
+
     private static final String TAG = "trifa.ConferenceLstHldr";
 
     private ConferenceDB conference;
@@ -246,7 +250,7 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
 
             if (new_messages_count > 0)
             {
-                if (new_messages_count > 99)
+                if (new_messages_count > VALUE_99)
                 {
                     unread_count.setText("+"); //("∞");
                 }
