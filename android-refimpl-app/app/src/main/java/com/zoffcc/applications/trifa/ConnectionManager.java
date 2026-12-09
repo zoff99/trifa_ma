@@ -139,7 +139,10 @@ public class ConnectionManager extends BroadcastReceiver
         {
             int max = 0;
             for (NetworkTransportType t : values()) {
-                if (t.value > max) max = t.value;
+                if (t.value > max)
+                {
+                    max = t.value;
+                }
             }
             return max;
         }
