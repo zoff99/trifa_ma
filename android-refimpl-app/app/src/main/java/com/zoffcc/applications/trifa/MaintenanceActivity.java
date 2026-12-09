@@ -293,39 +293,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupShareCrashReportClickListener();
 
-        reveal_passwords.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle("Show Passwords");
-                    builder.setMessage("This will show the Database and Tox passwords");
-
-                    builder.setPositiveButton("Yes, I really want to see the passwords in clear text",
-                                              new DialogInterface.OnClickListener()
-                                              {
-                                                  public void onClick(DialogInterface dialog, int id)
-                                                  {
-                                                      Intent intent = new Intent(v.getContext(), ExportActivity.class);
-                                                      intent.putExtra("act", "MaintenanceActivity");
-                                                      startActivity(intent);
-                                                  }
-                                              });
-                    builder.setNegativeButton("Cancel", null);
-
-                    // create and show the alert dialog
-                    AlertDialog dialog = builder.create();
-                    dialog.show();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupRevealPasswordsClickListener(this_context);
 
         button_reset_nodelist.setOnClickListener(new View.OnClickListener()
         {
@@ -621,6 +589,44 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupRevealPasswordsClickListener(Context this_context)
+    {
+        reveal_passwords.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
+                    builder.setTitle("Show Passwords");
+                    builder.setMessage("This will show the Database and Tox passwords");
+
+                    builder.setPositiveButton("Yes, I really want to see the passwords in clear text",
+                                              new DialogInterface.OnClickListener()
+                                              {
+                                                  public void onClick(DialogInterface dialog, int id)
+                                                  {
+                                                      Intent intent = new Intent(v.getContext(), ExportActivity.class);
+                                                      intent.putExtra("act", "MaintenanceActivity");
+                                                      startActivity(intent);
+                                                  }
+                                              });
+                    builder.setNegativeButton("Cancel", null);
+
+                    // create and show the alert dialog
+                    AlertDialog dialog = builder.create();
+                    dialog.show();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
