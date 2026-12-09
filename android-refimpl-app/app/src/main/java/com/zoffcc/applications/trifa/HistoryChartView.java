@@ -403,33 +403,7 @@ public class HistoryChartView extends View
             gridIntervalMs = 900000L;
         }  // 15 mins
 
-        if (gridIntervalMs < 3600000L)
-        {
-            Paint subGridPaint = new Paint();
-            subGridPaint.setColor(Color.parseColor("#2A2A2A"));
-            subGridPaint.setStrokeWidth(1f);
-            for (long t = ceilToInterval(startTs, gridIntervalMs); t <= endTs; t += gridIntervalMs)
-            {
-                if (t % 3600000L == 0)
-                {
-                    continue;
-                }
-                float x = (t - startTs) / VALUE_60000F * minuteWidthPx;
-                canvas.drawLine(x, 0, x, h, subGridPaint);
-
-                if (!((currentDpPerMinute >= VALUE_20) && (t <= now)))
-                {
-                    continue;
-                }
-                String subLabel = new SimpleDateFormat("mm", Locale.US).format(new Date(t));
-                textPaint.setTextSize(VALUE_20F);
-                textPaint.setColor(Color.parseColor("#666666"));
-                canvas.drawText(subLabel, x + VALUE_4, VALUE_60, textPaint);
-                textPaint.setTextSize(VALUE_30F);
-                textPaint.setColor(Color.parseColor("#DDDDDD"));
-
-            }
-        }
+        drawSubHourGridlines(canvas, h, now, startTs, endTs, minuteWidthPx, gridIntervalMs);
 
         // NOW marker: drawn at the TRUE now position (left of the right edge)
         final float nowX = xOf(now, startTs, minuteWidthPx);
@@ -756,6 +730,38 @@ public class HistoryChartView extends View
 
             badgePaint.setColor(Color.WHITE);
             canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
+        }
+    }
+
+    // ---- extracted from onDraw ----
+    private void drawSubHourGridlines(Canvas canvas, int h, long now, long startTs, long endTs, float minuteWidthPx, long gridIntervalMs)
+    {
+        if (gridIntervalMs < 3600000L)
+        {
+            Paint subGridPaint = new Paint();
+            subGridPaint.setColor(Color.parseColor("#2A2A2A"));
+            subGridPaint.setStrokeWidth(1f);
+            for (long t = ceilToInterval(startTs, gridIntervalMs); t <= endTs; t += gridIntervalMs)
+            {
+                if (t % 3600000L == 0)
+                {
+                    continue;
+                }
+                float x = (t - startTs) / VALUE_60000F * minuteWidthPx;
+                canvas.drawLine(x, 0, x, h, subGridPaint);
+
+                if (!((currentDpPerMinute >= VALUE_20) && (t <= now)))
+                {
+                    continue;
+                }
+                String subLabel = new SimpleDateFormat("mm", Locale.US).format(new Date(t));
+                textPaint.setTextSize(VALUE_20F);
+                textPaint.setColor(Color.parseColor("#666666"));
+                canvas.drawText(subLabel, x + VALUE_4, VALUE_60, textPaint);
+                textPaint.setTextSize(VALUE_30F);
+                textPaint.setColor(Color.parseColor("#DDDDDD"));
+
+            }
         }
     }
 
