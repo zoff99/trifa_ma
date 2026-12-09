@@ -263,11 +263,7 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
 
         if (message.filedb_id == -1)
         {
-            textView.setAutoLinkText("" + message.text + "\n *canceled*");
-            if (MESSAGE_TEXT_SIZE[PREF__global_font_size] > MESSAGE_TEXT_SIZE_FT_NORMAL)
-            {
-                textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE_FT_NORMAL);
-            }
+            bindFinishedFileText(message, "\n *canceled*");
 
             ft_preview_image.setImageDrawable(null);
             ft_preview_container.setVisibility(View.GONE);
@@ -278,11 +274,7 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
         }
         else
         {
-            textView.setAutoLinkText("" + message.text + "\n OK");
-            if (MESSAGE_TEXT_SIZE[PREF__global_font_size] > MESSAGE_TEXT_SIZE_FT_NORMAL)
-            {
-                textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE_FT_NORMAL);
-            }
+            bindFinishedFileText(message, "\n OK");
 
             String export_filename_with_path = check_if_incoming_file_was_exported(message2);
 
@@ -667,6 +659,16 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
 
         HelperGeneric.fill_friend_avatar_icon(m, context, img_avatar);
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted near-duplicate block (Type-2, 2 occurrences in bindMessageList) ----
+    private void bindFinishedFileText(Message message, String statusText)
+    {
+        textView.setAutoLinkText("" + message.text + statusText);
+        if (MESSAGE_TEXT_SIZE[PREF__global_font_size] > MESSAGE_TEXT_SIZE_FT_NORMAL)
+        {
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE_FT_NORMAL);
+        }
     }
 
     // ---- extracted repeated block (was duplicated 2 times in bindMessageList) ----
