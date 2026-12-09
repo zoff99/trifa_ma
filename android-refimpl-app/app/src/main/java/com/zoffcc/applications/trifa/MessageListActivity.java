@@ -2639,7 +2639,10 @@ public class MessageListActivity extends AppCompatActivity
 
     public void open_media_gallery(View v)
     {
-        if (friendnum == -1) return;
+        if (friendnum == -1)
+        {
+            return;
+        }
 
         String pubkey = tox_friend_get_public_key__wrapper(friendnum);
         Intent intent = new Intent(this, MediaGalleryActivity.class);
