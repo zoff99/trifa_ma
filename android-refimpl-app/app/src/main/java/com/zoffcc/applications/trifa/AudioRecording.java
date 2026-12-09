@@ -57,6 +57,17 @@ import static com.zoffcc.applications.trifa.MainActivity.toxav_group_send_audio;
 
 public class AudioRecording extends Thread
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_9999 = 9999;
+    private static final int SLEEP_MS_100 = 100;
+    private static final float VALUE_48000_0F = 48000.0f;
+    private static final float VALUE_1000_0F = 1000.0f;
+    private static final int VALUE_1000 = 1000;
+    private static final int SLEEP_MS_500 = 500;
+    private static final int VALUE_48000 = 48000;
+    private static final int VALUE_30 = 30;
+
     static final String TAG = "trifa.AudioRecording";
     static boolean stopped = true;
     static boolean finished = true;
@@ -69,7 +80,7 @@ public class AudioRecording extends Thread
     public static boolean microphone_muted = false;
     static final boolean DEBUG_MIC_DATA_LOGGING = false;
     static boolean audio_engine_starting = false;
-    static int global_audio_group_send_res = -9999;
+    static int global_audio_group_send_res = -VALUE_9999;
 
     // -----------------------
     static ByteBuffer _recBuffer = null;
@@ -133,7 +144,7 @@ public class AudioRecording extends Thread
                 {
                     try
                     {
-                        Thread.sleep(100);
+                        Thread.sleep(SLEEP_MS_100);
                     }
                     catch (Exception e)
                     {
@@ -142,16 +153,16 @@ public class AudioRecording extends Thread
 
                 NativeAudio.createAudioRecorder((int) SMAPLINGRATE_TOX, n_rec_audio_in_buffer_max_count);
 
-                int want_buf_size_in_bytes = (int) ((48000.0f / 1000.0f) * milliseconds_audio_samples_max * 2 * 2);
+                int want_buf_size_in_bytes = (int) ((VALUE_48000_0F / VALUE_1000_0F) * milliseconds_audio_samples_max * 2 * 2);
                 Log.i(TAG, "want_buf_size_in_bytes(1)=" + want_buf_size_in_bytes);
 
                 _recBuffer = ByteBuffer.allocateDirect(
-                        (int) ((48000.0f / 1000.0f) * milliseconds_audio_samples_max * 2 * 2)); // Max 120 ms @ 48 kHz
+                        (int) ((VALUE_48000_0F / VALUE_1000_0F) * milliseconds_audio_samples_max * 2 * 2)); // Max 120 ms @ 48 kHz
                 set_JNI_audio_buffer(_recBuffer);
 
                 // for 60 ms --> 5760 bytes
                 NativeAudio.n_rec_buf_size_in_bytes =
-                        ((sampling_rate * channel_count * 2) / 1000) * PREF__X_audio_recording_frame_size;
+                        ((sampling_rate * channel_count * 2) / VALUE_1000) * PREF__X_audio_recording_frame_size;
 
                 Log.i(TAG, "NativeAudio.n_rec_buf_size_in_bytes=" + NativeAudio.n_rec_buf_size_in_bytes +
                            " PREF__X_audio_recording_frame_size=" + PREF__X_audio_recording_frame_size +
@@ -219,7 +230,7 @@ public class AudioRecording extends Thread
             {
                 try
                 {
-                    Thread.sleep(500);
+                    Thread.sleep(SLEEP_MS_500);
                 }
                 catch (Exception e)
                 {
@@ -335,7 +346,7 @@ public class AudioRecording extends Thread
                     }
                     else if (Callstate.get().audio_ngc_group_active)
                     {
-                        if ((CHANNELS_TOX == 1) && (SMAPLINGRATE_TOX == 48000))
+                        if ((CHANNELS_TOX == 1) && (SMAPLINGRATE_TOX == VALUE_48000))
                         {
                             if (ngc_audio_mute == false)
                             {
@@ -364,7 +375,7 @@ public class AudioRecording extends Thread
                         if (cur_recording_level > -2)
                         {
                             long ms_latency = SystemClock.uptimeMillis() - AudioRoundtripActivity.d1;
-                            if ((ms_latency > 30) && (!measured_audio_latency_set))
+                            if ((ms_latency > VALUE_30) && (!measured_audio_latency_set))
                             {
                                 Log.i(TAG, "LatencyTestThread:--recording--:level=" + cur_recording_level +
                                            " latency in ms=" + ms_latency + " bufnum=" + bufnum_ + " data=" +
