@@ -75,9 +75,18 @@ public class ChatColors
         // Log.i(TAG, "get_shade:pubkey=" + pubkey + " pubkey.substring(0, 1)=" + pubkey.substring(0, 1));
         // Log.i(TAG, "get_shade:pubkey=" + pubkey + " pubkey.substring(1, 2)=" + pubkey.substring(1, 2));
 
-        float factor =
-            (Integer.parseInt(pubkey.substring(0, 1), VALUE_16) + (Integer.parseInt(pubkey.substring(1, 2), VALUE_16) * VALUE_16)) /
-            VALUE_255_0F;
+        float factor;
+        try
+        {
+            factor =
+                (Integer.parseInt(pubkey.substring(0, 1), VALUE_16) + (Integer.parseInt(pubkey.substring(1, 2), VALUE_16) * VALUE_16)) /
+                VALUE_255_0F;
+        }
+        catch (Exception e)
+        {
+            // pubkey is null, too short or not hex: keep the original color
+            return color;
+        }
 
         final float range = 0.5f;
         final float min_value = 1.0f - (range * 0.6f);
