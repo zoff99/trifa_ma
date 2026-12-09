@@ -44,7 +44,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_TEXT_SIZE;
 
 public class GroupMessageListHolder_paging extends RecyclerView.ViewHolder implements View.OnClickListener
 {
-    private static final String TAG = "trifa.GrpLstHdrPaging";
 
     private GroupMessage message_;
     private Context context;
