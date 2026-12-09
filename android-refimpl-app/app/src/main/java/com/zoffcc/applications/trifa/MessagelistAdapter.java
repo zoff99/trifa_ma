@@ -525,11 +525,13 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
             //    appends are infrequent, so it is cheap.
             for (Message existing : this.messagelistitems)
             {
-                if ((existing != null) && (existing.id == new_item.id))
+                if (!((existing != null) && (existing.id == new_item.id)))
                 {
-                    HelperGeneric.incmsgflow_log(TAG, "friend/adapter.add_item: row=" + new_item.id + " DEDUP already-present -> skip");
-                    return false;
+                    continue;
                 }
+                HelperGeneric.incmsgflow_log(TAG, "friend/adapter.add_item: row=" + new_item.id + " DEDUP already-present -> skip");
+                return false;
+
             }
 
             // HINT: synced messages can arrive out of order (older timestamps). while the chat is open
@@ -594,19 +596,21 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
             {
                 Message m2 = (Message) it.next();
 
-                if (m2.id == new_item.id)
+                if (!(m2.id == new_item.id))
                 {
-                    found_item = true;
-                    int pos = this.messagelistitems.indexOf(m2);
-                    // Log.i(TAG, "update_item:003:" + pos);
-                    this.messagelistitems.set(pos, new_item);
-                    // timestamps may have changed (e.g. read receipt): invalidate this and the next header
-                    date_header_cache.delete(pos);
-                    date_header_cache.delete(pos + 1);
-                    only_emojis_cache.delete(pos);
-                    this.notifyItemChanged(pos);
-                    break;
+                    continue;
                 }
+                found_item = true;
+                int pos = this.messagelistitems.indexOf(m2);
+                // Log.i(TAG, "update_item:003:" + pos);
+                this.messagelistitems.set(pos, new_item);
+                // timestamps may have changed (e.g. read receipt): invalidate this and the next header
+                date_header_cache.delete(pos);
+                date_header_cache.delete(pos + 1);
+                only_emojis_cache.delete(pos);
+                this.notifyItemChanged(pos);
+                break;
+
             }
 
             // this.notifyDataSetChanged();
@@ -630,17 +634,19 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
             {
                 Message m2 = (Message) it.next();
 
-                if (m2.id == del_item.id)
+                if (!(m2.id == del_item.id))
                 {
-                    int pos = this.messagelistitems.indexOf(m2);
-                    this.messagelistitems.remove(pos);
-                    HelperGeneric.incmsgflow_log(TAG, "friend/adapter.remove_item: row=" + del_item.id + " pos=" + pos);
-                    // positions shifted: rebuild the position-keyed caches
-                    recompute_all_date_headers();
-                    only_emojis_cache.clear();
-                    this.notifyItemRemoved(pos);
-                    break;
+                    continue;
                 }
+                int pos = this.messagelistitems.indexOf(m2);
+                this.messagelistitems.remove(pos);
+                HelperGeneric.incmsgflow_log(TAG, "friend/adapter.remove_item: row=" + del_item.id + " pos=" + pos);
+                // positions shifted: rebuild the position-keyed caches
+                recompute_all_date_headers();
+                only_emojis_cache.clear();
+                this.notifyItemRemoved(pos);
+                break;
+
             }
         }
         catch (Exception e)
