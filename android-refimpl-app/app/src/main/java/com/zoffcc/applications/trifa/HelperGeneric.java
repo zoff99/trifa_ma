@@ -177,6 +177,55 @@ import static com.zoffcc.applications.trifa.TrifaToxService.wakeup_trigger_reaso
 /** @noinspection ExtractMethodRecommender*/
 public class HelperGeneric
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int SLEEP_MS_400 = 400;
+    private static final int VALUE_90 = 90;
+    private static final int VALUE_180 = 180;
+    private static final int VALUE_270 = 270;
+    private static final int VALUE_16 = 16;
+    private static final int VALUE_32 = 32;
+    private static final double VALUE_10000D = 10000d;
+    private static final int BUFFER_SIZE_1024 = 1024;
+    private static final int BUFFER_SIZE_8192 = 8192;
+    private static final int VALUE_3600 = 3600;
+    private static final int VALUE_60 = 60;
+    private static final int VALUE_48 = 48;
+    private static final int VALUE_57 = 57;
+    private static final int VALUE_65 = 65;
+    private static final int VALUE_10 = 10;
+    private static final int VALUE_97 = 97;
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_1000 = 1000;
+    private static final int VALUE_3 = 3;
+    private static final double VALUE_0_5 = 0.5;
+    private static final double VALUE_2_2 = 2.2;
+    private static final double VALUE_255_0 = 255.0;
+    private static final double VALUE_0_2126 = 0.2126;
+    private static final double VALUE_0_7152 = 0.7152;
+    private static final double VALUE_0_0722 = 0.0722;
+    private static final double VALUE_0_299 = 0.299;
+    private static final double VALUE_0_587 = 0.587;
+    private static final double VALUE_0_114 = 0.114;
+    private static final int VALUE_146 = 146;
+    private static final int VALUE_255 = 255;
+    private static final int VALUE_9999 = 9999;
+    private static final int VALUE_9991 = 9991;
+    private static final int VALUE_31 = 31;
+    private static final int VALUE_1_000_000 = 1_000_000;
+    private static final int VALUE_2000 = 2000;
+    private static final int SLEEP_MS_50 = 50;
+    private static final int VALUE_60000 = 60000;
+    private static final float VALUE_12F = 12f;
+    private static final float VALUE_16F = 16f;
+    private static final int VALUE_7 = 7;
+    private static final int VALUE_128 = 128;
+    private static final int VALUE_65535 = 65535;
+    private static final int VALUE_8 = 8;
+    private static final int VALUE_6 = 6;
+    private static final int VALUE_80 = 80;
+    private static final int VALUE_99 = 99;
+
     private static final String TAG = "trifa.Hlp.Generic";
 
     /*
@@ -299,7 +348,7 @@ public class HelperGeneric
 
                 try
                 {
-                    Thread.sleep(400);
+                    Thread.sleep(SLEEP_MS_400);
                 }
                 catch (Exception e)
                 {
@@ -771,13 +820,13 @@ public class HelperGeneric
             switch (orientation)
             {
                 case ExifInterface.ORIENTATION_ROTATE_90:
-                    matrix.postRotate(90);
+                    matrix.postRotate(VALUE_90);
                     break;
                 case ExifInterface.ORIENTATION_ROTATE_180:
-                    matrix.postRotate(180);
+                    matrix.postRotate(VALUE_180);
                     break;
                 case ExifInterface.ORIENTATION_ROTATE_270:
-                    matrix.postRotate(270);
+                    matrix.postRotate(VALUE_270);
                     break;
                 default:
                     return bitmap;
@@ -942,10 +991,10 @@ public class HelperGeneric
             java.security.MessageDigest md5_ = java.security.MessageDigest.getInstance("MD5");
             byte[] md5_digest = md5_.digest((filesize + ":" + filename_with_path).getBytes());
             BigInteger bigInt = new BigInteger(1, md5_digest);
-            StringBuilder hashtext = new StringBuilder(bigInt.toString(16));
+            StringBuilder hashtext = new StringBuilder(bigInt.toString(VALUE_16));
 
             // Now we need to zero pad it if you actually want the full 32 chars.
-            while (hashtext.length() < 32)
+            while (hashtext.length() < VALUE_32)
             {
                 hashtext.insert(0, "0");
             }
@@ -957,7 +1006,7 @@ public class HelperGeneric
         {
             e.printStackTrace();
             Log.i(TAG, "get_uniq_tmp_filename:EE:" + e.getMessage());
-            ret = "temp__" + System.currentTimeMillis() + (int) (Math.random() * 10000d);
+            ret = "temp__" + System.currentTimeMillis() + (int) (Math.random() * VALUE_10000D);
         }
 
         return ret;
@@ -987,7 +1036,7 @@ public class HelperGeneric
                 {
                     is = new java.io.FileInputStream(f_real);
                     os = new info.guardianproject.iocipher.FileOutputStream(f2);
-                    byte[] buffer = new byte[1024];
+                    byte[] buffer = new byte[BUFFER_SIZE_1024];
                     int length;
 
                     while ((length = is.read(buffer)) > 0)
@@ -1019,7 +1068,7 @@ public class HelperGeneric
                 {
                     is = new java.io.FileInputStream(f_real);
                     os = new java.io.FileOutputStream(f2);
-                    byte[] buffer = new byte[1024];
+                    byte[] buffer = new byte[BUFFER_SIZE_1024];
                     int length;
 
                     while ((length = is.read(buffer)) > 0)
@@ -1107,7 +1156,7 @@ public class HelperGeneric
             //            os.close();
             java.io.InputStream ins = context.getResources().openRawResource(
                     context.getResources().getIdentifier("ic_plus_sign", "drawable", context.getPackageName()));
-            byte[] buffer = new byte[1024];
+            byte[] buffer = new byte[BUFFER_SIZE_1024];
             int length;
 
             while ((length = ins.read(buffer)) > 0)
@@ -1158,7 +1207,7 @@ public class HelperGeneric
                 {
                     is = new info.guardianproject.iocipher.FileInputStream(f_real);
                     os = new java.io.FileOutputStream(f2);
-                    byte[] buffer = new byte[8192];
+                    byte[] buffer = new byte[BUFFER_SIZE_8192];
                     int length;
 
                     while ((length = is.read(buffer)) > 0)
@@ -1205,7 +1254,7 @@ public class HelperGeneric
                 {
                     is = new info.guardianproject.iocipher.FileInputStream(f_real);
                     os = new java.io.FileOutputStream(f2);
-                    byte[] buffer = new byte[8192];
+                    byte[] buffer = new byte[BUFFER_SIZE_8192];
                     int length;
 
                     while ((length = is.read(buffer)) > 0)
@@ -1644,15 +1693,15 @@ public class HelperGeneric
         String positive = "";
         final long absSeconds = Math.abs(seconds);
         // Log.i(TAG,"format_timeduration_from_seconds:seconds="+seconds+" absSeconds="+absSeconds);
-        int hours = (int) (absSeconds / 3600);
+        int hours = (int) (absSeconds / VALUE_3600);
 
         if (hours < 1)
         {
-            positive = String.format("%02d:%02d", (absSeconds % 3600) / 60, absSeconds % 60);
+            positive = String.format("%02d:%02d", (absSeconds % VALUE_3600) / VALUE_60, absSeconds % VALUE_60);
         }
         else
         {
-            positive = String.format("%d:%02d:%02d", hours, (absSeconds % 3600) / 60, absSeconds % 60);
+            positive = String.format("%d:%02d:%02d", hours, (absSeconds % VALUE_3600) / VALUE_60, absSeconds % VALUE_60);
         }
 
         return seconds < 0 ? "-" + positive : positive;
@@ -1715,30 +1764,30 @@ public class HelperGeneric
         // ascii:0 .. 9 -> byte:48 ..  57
         // ascii:A .. F -> byte:65 ..  70
         // ascii:a .. f -> byte:97 .. 102
-        if (48 <= b1 && b1 <= 57)
+        if (VALUE_48 <= b1 && b1 <= VALUE_57)
         {
-            res = b1 - 48;
+            res = b1 - VALUE_48;
         }
         else if ('A' <= b1 && b1 <= 'F')
         {
-            res = b1 - 65 + 10;
+            res = b1 - VALUE_65 + VALUE_10;
         }
         else if ('a' <= b1 && b1 <= 'f')
         {
-            res = b1 - 97 + 10;
+            res = b1 - VALUE_97 + VALUE_10;
         }
 
-        if (48 <= b2 && b2 <= 57)
+        if (VALUE_48 <= b2 && b2 <= VALUE_57)
         {
-            res = res + ((b2 - 48) * 16);
+            res = res + ((b2 - VALUE_48) * VALUE_16);
         }
         else if ('A' <= b2 && b2 <= 'F')
         {
-            res = res + ((b2 - 65 + 10) * 16);
+            res = res + ((b2 - VALUE_65 + VALUE_10) * VALUE_16);
         }
         else if ('a' <= b2 && b2 <= 'f')
         {
-            res = res + ((b2 - 97 + 10) * 16);
+            res = res + ((b2 - VALUE_97 + VALUE_10) * VALUE_16);
         }
 
         return res;
@@ -1862,7 +1911,7 @@ public class HelperGeneric
         for (int j = start; j < (start + len); j++)
         {
             int v = bytes[j] & 0xFF;
-            hexChars[(j - start) * 2] = MainActivity.hexArray[v >>> 4];
+            hexChars[(j - start) * 2] = MainActivity.hexArray[v >>> VALUE_4];
             hexChars[(j - start) * 2 + 1] = MainActivity.hexArray[v & 0x0F];
         }
 
@@ -1918,7 +1967,7 @@ public class HelperGeneric
 
         for (int i = 0; i < len; i += 2)
         {
-            data[i / 2] = (byte) ((Character.digit(s.charAt(i), 16) << 4) + Character.digit(s.charAt(i + 1), 16));
+            data[i / 2] = (byte) ((Character.digit(s.charAt(i), VALUE_16) << VALUE_4) + Character.digit(s.charAt(i + 1), VALUE_16));
         }
 
         return data;
@@ -2021,7 +2070,7 @@ public class HelperGeneric
     {
         try
         {
-            return MainActivity.df_seconds_time.format(new Date(time_in_seconds * 1000));
+            return MainActivity.df_seconds_time.format(new Date(time_in_seconds * VALUE_1000));
         }
         catch (Exception e)
         {
@@ -2292,13 +2341,13 @@ public class HelperGeneric
         try
         {
             int ret = 0;
-            int value = (Integer.parseInt(hash_value.substring(hash_value.length() - 1, hash_value.length() - 0), 16) +
-                         (Integer.parseInt(hash_value.substring(hash_value.length() - 2, hash_value.length() - 1), 16) *
-                          16) +
-                         (Integer.parseInt(hash_value.substring(hash_value.length() - 3, hash_value.length() - 2), 16) *
-                          (16 * 2)) +
-                         (Integer.parseInt(hash_value.substring(hash_value.length() - 4, hash_value.length() - 3), 16) *
-                          (16 * 3)));
+            int value = (Integer.parseInt(hash_value.substring(hash_value.length() - 1, hash_value.length() - 0), VALUE_16) +
+                         (Integer.parseInt(hash_value.substring(hash_value.length() - 2, hash_value.length() - 1), VALUE_16) *
+                          VALUE_16) +
+                         (Integer.parseInt(hash_value.substring(hash_value.length() - VALUE_3, hash_value.length() - 2), VALUE_16) *
+                          (VALUE_16 * 2)) +
+                         (Integer.parseInt(hash_value.substring(hash_value.length() - VALUE_4, hash_value.length() - VALUE_3), VALUE_16) *
+                          (VALUE_16 * VALUE_3)));
 
             // Log.i(TAG, "hash_to_bucket:value=" + value);
 
@@ -2319,25 +2368,25 @@ public class HelperGeneric
 
     public static boolean isColorLight(int color)
     {
-        float[] hsv = new float[3];
+        float[] hsv = new float[VALUE_3];
         Color.colorToHSV(color, hsv);
         // System.out.println("HSV="+hsv[0]+" "+hsv[1]+" "+hsv[2]);
-        return !(hsv[2] < 0.5);
+        return !(hsv[2] < VALUE_0_5);
     }
 
     public static float getColorLuminance(int color)
     {
-        double gamma = 2.2;
-        double r = Math.pow((Color.red(color) / 255.0), gamma);
-        double g = Math.pow((Color.green(color) / 255.0), gamma);
-        double b = Math.pow((Color.blue(color) / 255.0), gamma);
+        double gamma = VALUE_2_2;
+        double r = Math.pow((Color.red(color) / VALUE_255_0), gamma);
+        double g = Math.pow((Color.green(color) / VALUE_255_0), gamma);
+        double b = Math.pow((Color.blue(color) / VALUE_255_0), gamma);
 
-        return (float) ((0.2126 * r) + (0.7152 * g) + (0.0722 * b));
+        return (float) ((VALUE_0_2126 * r) + (VALUE_0_7152 * g) + (VALUE_0_0722 * b));
     }
 
     public static boolean isColorDarkLum(int color)
     {
-        if (getColorLuminance(color) <= 0.5)
+        if (getColorLuminance(color) <= VALUE_0_5)
         {
             return true;
         }
@@ -2349,18 +2398,18 @@ public class HelperGeneric
 
     public static double getColorDarkBrightness(int color)
     {
-        double luminosity = Math.sqrt(Math.pow(Color.red(color), 2) * 0.299 + Math.pow(Color.green(color), 2) * 0.587 +
-                                      Math.pow(Color.blue(color), 2) * 0.114);
+        double luminosity = Math.sqrt(Math.pow(Color.red(color), 2) * VALUE_0_299 + Math.pow(Color.green(color), 2) * VALUE_0_587 +
+                                      Math.pow(Color.blue(color), 2) * VALUE_0_114);
 
         return luminosity;
     }
 
     public static boolean isColorDarkBrightness(int color)
     {
-        double luminosity = Math.sqrt(Math.pow(Color.red(color), 2) * 0.299 + Math.pow(Color.green(color), 2) * 0.587 +
-                                      Math.pow(Color.blue(color), 2) * 0.114);
+        double luminosity = Math.sqrt(Math.pow(Color.red(color), 2) * VALUE_0_299 + Math.pow(Color.green(color), 2) * VALUE_0_587 +
+                                      Math.pow(Color.blue(color), 2) * VALUE_0_114);
 
-        if (luminosity > 146)
+        if (luminosity > VALUE_146)
         {
             return false;
         }
@@ -2372,16 +2421,16 @@ public class HelperGeneric
 
     public static int lightenColor(int inColor, float inAmount)
     {
-        return Color.argb(Color.alpha(inColor), (int) Math.min(255, red(inColor) + 255 * inAmount),
-                          (int) Math.min(255, green(inColor) + 255 * inAmount),
-                          (int) Math.min(255, blue(inColor) + 255 * inAmount));
+        return Color.argb(Color.alpha(inColor), (int) Math.min(VALUE_255, red(inColor) + VALUE_255 * inAmount),
+                          (int) Math.min(VALUE_255, green(inColor) + VALUE_255 * inAmount),
+                          (int) Math.min(VALUE_255, blue(inColor) + VALUE_255 * inAmount));
     }
 
     public static int darkenColor(int inColor, float inAmount)
     {
-        return Color.argb(Color.alpha(inColor), (int) Math.max(0, red(inColor) - 255 * inAmount),
-                          (int) Math.max(0, green(inColor) - 255 * inAmount),
-                          (int) Math.max(0, blue(inColor) - 255 * inAmount));
+        return Color.argb(Color.alpha(inColor), (int) Math.max(0, red(inColor) - VALUE_255 * inAmount),
+                          (int) Math.max(0, green(inColor) - VALUE_255 * inAmount),
+                          (int) Math.max(0, blue(inColor) - VALUE_255 * inAmount));
     }
 
     static int get_toxconnection_wrapper(int TOX_CONNECTION_)
@@ -2461,7 +2510,7 @@ public class HelperGeneric
         ByteBuffer hash_bytes = hexstring_to_bytebuffer(m.msg_idv3_hash);
         long res = MainActivity.tox_messagev3_friend_send_message(tox_friend_by_public_key__wrapper(m.tox_friendpubkey),
                                                                   TRIFA_MSG_TYPE_TEXT.value, m.text, hash_bytes,
-                                                                  (m.sent_timestamp / 1000));
+                                                                  (m.sent_timestamp / VALUE_1000));
 
         m.resend_count++;
         m.message_id = res;
@@ -2575,7 +2624,7 @@ public class HelperGeneric
 
             result.error_num = res;
 
-            if (res == -9999)
+            if (res == -VALUE_9999)
             {
                 // msg V2 OK
                 result.msg_num = MESSAGE_V2_MSG_SENT_OK;
@@ -2592,7 +2641,7 @@ public class HelperGeneric
             }
             else
             {
-                if (res == -9991)
+                if (res == -VALUE_9991)
                 {
                     result.msg_num = -1;
                 }
@@ -2618,7 +2667,7 @@ public class HelperGeneric
         // Log.i(TAG, "old ToxID=" + MainActivity.get_my_toxid());
         // Log.i(TAG, "old NOSPAM=" + MainActivity.tox_self_get_nospam());
         Random random = new Random();
-        long new_nospam = (long) random.nextInt() + (1L << 31);
+        long new_nospam = (long) random.nextInt() + (1L << VALUE_31);
         // Log.i(TAG, "generated NOSPAM=" + new_nospam);
         MainActivity.tox_self_set_nospam(new_nospam);
         update_savedata_file_wrapper(); // set new random nospam
@@ -2680,7 +2729,7 @@ public class HelperGeneric
             //update_savedata_file_wrapper_last_ts = System.currentTimeMillis();
             try
             {
-                long t1 = System.nanoTime() / 1_000_000;
+                long t1 = System.nanoTime() / VALUE_1_000_000;
 
                 MainActivity.semaphore_tox_savedata.acquire();
                 System.currentTimeMillis();  // kept for side effects (was assigned to unused variable "start_timestamp")
@@ -2691,8 +2740,8 @@ public class HelperGeneric
                 // Log.i(TAG,
                 //      "update_savedata_file() took:" + (((float) (end_timestamp - start_timestamp)) / 1000f) + "s");
 
-                long t2 = System.nanoTime() / 1_000_000;
-                if ((t2 - t1) > 2000)
+                long t2 = System.nanoTime() / VALUE_1_000_000;
+                if ((t2 - t1) > VALUE_2000)
                 {
                     HelperGeneric.battery_sleep_log_add("SLOW_SAVEFILE:part=toxsave|dur=" + (t2 - t1) + "ms");
                 }
@@ -2811,7 +2860,7 @@ public class HelperGeneric
             m.rcvd_timestamp_ms = 0;
             if (message_timestamp > 0)
             {
-                m.sent_timestamp = message_timestamp * 1000;
+                m.sent_timestamp = message_timestamp * VALUE_1000;
             }
             else
             {
@@ -2934,7 +2983,7 @@ public class HelperGeneric
                 // send message receipt v2, most likely the other party did not get it yet
                 // TODO: use received timstamp, not "now" here!
                 HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number, msg_type, msg_id_buffer,
-                                                                (pin_timestamp / 1000));
+                                                                (pin_timestamp / VALUE_1000));
                 return;
             }
 
@@ -2962,7 +3011,7 @@ public class HelperGeneric
             m.ft_accepted = false;
             m.ft_outgoing_started = false;
             m.ft_outgoing_queued = false;
-            m.sent_timestamp = (ts_sec * 1000); // sent time as unix timestamp -> convert to milliseconds
+            m.sent_timestamp = (ts_sec * VALUE_1000); // sent time as unix timestamp -> convert to milliseconds
             m.sent_timestamp_ms = ts_ms; // "ms" part of timestamp (could be just an increasing number)
             m.rcvd_timestamp = pin_timestamp;
             m.rcvd_timestamp_ms = 0;
@@ -2989,7 +3038,7 @@ public class HelperGeneric
             }
 
             HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number, msg_type, msg_id_buffer,
-                                                            (pin_timestamp / 1000));
+                                                            (pin_timestamp / VALUE_1000));
             String friendname = null;
             try
             {
@@ -3075,7 +3124,7 @@ public class HelperGeneric
                 //      "receive_incoming_message:ACK1:" + get_friend_name_from_num(friend_number_real_sender) + " " +
                 //      msg_id_as_hex_string);
                 HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number_real_sender, msg_type, msg_id_buffer,
-                                                                (pin_timestamp / 1000));
+                                                                (pin_timestamp / VALUE_1000));
                 return;
             }
 
@@ -3103,7 +3152,7 @@ public class HelperGeneric
             m.ft_accepted = false;
             m.ft_outgoing_started = false;
             m.ft_outgoing_queued = false;
-            m.sent_timestamp = (ts_sec * 1000); // sent time as unix timestamp -> convert to milliseconds
+            m.sent_timestamp = (ts_sec * VALUE_1000); // sent time as unix timestamp -> convert to milliseconds
             m.sent_timestamp_ms = ts_ms; // "ms" part of timestamp (could be just an increasing number)
             m.rcvd_timestamp = pin_timestamp;
             m.rcvd_timestamp_ms = 0;
@@ -3134,7 +3183,7 @@ public class HelperGeneric
             // Log.i(TAG, "receive_incoming_message:ACK2:" + get_friend_name_from_num(friend_number_real_sender) + " " +
             //           msg_id_as_hex_string);
             HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number_real_sender, msg_type, msg_id_buffer,
-                                                            (pin_timestamp / 1000));
+                                                            (pin_timestamp / VALUE_1000));
 
             String friendname = null;
             try
@@ -3202,7 +3251,7 @@ public class HelperGeneric
             {
                 // HINT: wait for tox thread to stop ...
                 //noinspection BusyWait
-                Thread.sleep(50);
+                Thread.sleep(SLEEP_MS_50);
                 if ((stop_tox_fg_done) && (!is_tox_started))
                 {
                     Log.i(TAG, "ToxThread has ended");
@@ -3314,7 +3363,7 @@ public class HelperGeneric
             try (java.io.OutputStream out = new java.io.FileOutputStream(dst))
             {
                 // Transfer bytes from in to out
-                byte[] buf = new byte[1024];
+                byte[] buf = new byte[BUFFER_SIZE_1024];
                 int len;
                 while ((len = in.read(buf)) > 0)
                 {
@@ -3441,11 +3490,11 @@ public class HelperGeneric
         {
             return "ONLINE_TS_UNSET";
         }
-        if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * 1000) >= System.currentTimeMillis())
+        if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) >= System.currentTimeMillis())
         {
             return "RECENTLY_ONLINE";
         }
-        if ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * 1000) >= System.currentTimeMillis())
+        if ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) >= System.currentTimeMillis())
         {
             return "RECENT_ACTIVITY";
         }
@@ -3455,7 +3504,7 @@ public class HelperGeneric
 
     static boolean battery_saving_can_sleep_old__XXX_UNUSED()
     {
-        if ((last_log_battery_savings_criteria_ts + 60000) < System.currentTimeMillis())
+        if ((last_log_battery_savings_criteria_ts + VALUE_60000) < System.currentTimeMillis())
         {
             last_log_battery_savings_criteria_ts = System.currentTimeMillis();
             Log.i(TAG, "battery_saving_can_sleep:global_self_connection_status:" + global_self_connection_status +
@@ -3478,11 +3527,11 @@ public class HelperGeneric
         {
             if (global_self_last_went_online_timestamp != -1)
             {
-                if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * 1000) <
+                if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) <
                     System.currentTimeMillis())
                 {
                     if ((global_last_activity_for_battery_savings_ts +
-                         SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * 1000) < System.currentTimeMillis())
+                         SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) < System.currentTimeMillis())
                     {
                         return true;
                     }
@@ -3538,17 +3587,17 @@ public class HelperGeneric
         {
             cat = "NOT_YET_ONLINE";
         }
-        else if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * 1000) >= now)
+        else if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) >= now)
         {
             cat = "RECENTLY_ONLINE";
             fields = "elapsed=" + (now - global_self_last_went_online_timestamp) + "ms" +
-                     "|remaining=" + ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * 1000) - now) + "ms";
+                     "|remaining=" + ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) - now) + "ms";
         }
-        else if ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * 1000) >= now)
+        else if ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) >= now)
         {
             cat = "RECENT_ACTIVITY";
             fields = "elapsed=" + (now - global_last_activity_for_battery_savings_ts) + "ms" +
-                     "|remaining=" + ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * 1000) - now) + "ms";
+                     "|remaining=" + ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) - now) + "ms";
             if (global_last_activity_for_battery_savings_reason != null && !global_last_activity_for_battery_savings_reason.isEmpty())
             {
                 fields = fields + "|sub=" + global_last_activity_for_battery_savings_reason;
@@ -3575,8 +3624,8 @@ public class HelperGeneric
                                     "|ngc=" + (Callstate.get().audio_ngc_group_active ? "T" : "F") +
                                     "|conn=" + global_self_connection_status +
                                     "|online_ago=" + (global_self_last_went_online_timestamp == -1 ? "n/a"
-                        : ((now - global_self_last_went_online_timestamp) / 1000) + "s") +
-                                    "|activity_ago=" + ((now - global_last_activity_for_battery_savings_ts) / 1000) + "s";
+                        : ((now - global_self_last_went_online_timestamp) / VALUE_1000) + "s") +
+                                    "|activity_ago=" + ((now - global_last_activity_for_battery_savings_ts) / VALUE_1000) + "s";
 
                 Log.i(TAG, "battery_saving_can_sleep:" + ring_entry.replace("|", ":")); // logcat stays 1 line
                 battery_sleep_log_add(ring_entry);
@@ -3656,7 +3705,7 @@ public class HelperGeneric
             }
             Log.i(TAG, "VFS:unmount:2:OK");
 
-            Thread.sleep(10);
+            Thread.sleep(VALUE_10);
             Log.i(TAG, "VFS:unmount:END");
         }
         catch (Exception e5)
@@ -3698,7 +3747,7 @@ public class HelperGeneric
         try
         {
             StackTraceElement[] elements = Thread.currentThread().getStackTrace();
-            for (int i = 3; i < elements.length; i++)
+            for (int i = VALUE_3; i < elements.length; i++)
             {
                 StackTraceElement s = elements[i];
                 Log.i("STACK_TRACE:",
@@ -3720,8 +3769,8 @@ public class HelperGeneric
     {
         try
         {
-            Log.i(TAG, "CALLED_BY:" + Thread.currentThread().getStackTrace()[4].getMethodName() + " " +
-                       Thread.currentThread().getStackTrace()[4].getFileName() + ":" + Thread.currentThread().getStackTrace()[4].getLineNumber());
+            Log.i(TAG, "CALLED_BY:" + Thread.currentThread().getStackTrace()[VALUE_4].getMethodName() + " " +
+                       Thread.currentThread().getStackTrace()[VALUE_4].getFileName() + ":" + Thread.currentThread().getStackTrace()[VALUE_4].getLineNumber());
         }
         catch(Exception ignored)
         {
@@ -3856,11 +3905,11 @@ public class HelperGeneric
             // --- 1. soft glow around the icon -------------------------------
             Bitmap alpha = Bitmap.createScaledBitmap(source.extractAlpha(), icon_size, icon_size, true);
             Paint glow_paint = new Paint();
-            float glow_radius = 12f;
+            float glow_radius = VALUE_12F;
             if (is_nightmode_active(c))
             {
                 // on a dark background the glow has to be a bit wider
-                glow_radius = 16f;
+                glow_radius = VALUE_16F;
             }
             glow_paint.setMaskFilter(new BlurMaskFilter(glow_radius, BlurMaskFilter.Blur.OUTER));
             glow_paint.setColor(blur_color);
@@ -3879,7 +3928,7 @@ public class HelperGeneric
             Paint dot_outline = new Paint(Paint.ANTI_ALIAS_FLAG);
             dot_outline.setStyle(Paint.Style.FILL);
             dot_outline.setColor(ContextCompat.getColor(c, R.color.main_list_header));
-            canvas.drawCircle(dot_center_x, dot_center_y, dot_radius + 7, dot_outline);
+            canvas.drawCircle(dot_center_x, dot_center_y, dot_radius + VALUE_7, dot_outline);
 
             Paint dot_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
             dot_paint.setStyle(Paint.Style.FILL);
@@ -4025,7 +4074,7 @@ public class HelperGeneric
         int start = 0;
         while (start < temp.length() && (pos = temp.indexOf('.', start)) > start)
         {
-            if (octets == 4)
+            if (octets == VALUE_4)
             {
                 return false;
             }
@@ -4037,7 +4086,7 @@ public class HelperGeneric
             {
                 return false;
             }
-            if (octet < 0 || octet > 255)
+            if (octet < 0 || octet > VALUE_255)
             {
                 return false;
             }
@@ -4045,7 +4094,7 @@ public class HelperGeneric
             octets++;
         }
 
-        return octets == 4;
+        return octets == VALUE_4;
     }
 
     public static boolean isValidIPv4WithNetmask(String address)
@@ -4053,7 +4102,7 @@ public class HelperGeneric
         int index = address.indexOf("/");
         String mask = address.substring(index + 1);
 
-        return (index > 0) && isValidIPv4(address.substring(0, index)) && (isValidIPv4(mask) || isMaskValue(mask, 32));
+        return (index > 0) && isValidIPv4(address.substring(0, index)) && (isValidIPv4(mask) || isMaskValue(mask, VALUE_32));
     }
 
     public static boolean isValidIPv6WithNetmask(String address)
@@ -4062,7 +4111,7 @@ public class HelperGeneric
         String mask = address.substring(index + 1);
 
         return (index > 0) &&
-               (isValidIPv6(address.substring(0, index)) && (isValidIPv6(mask) || isMaskValue(mask, 128)));
+               (isValidIPv6(address.substring(0, index)) && (isValidIPv6(mask) || isMaskValue(mask, VALUE_128)));
     }
 
     public static boolean isIPPortValid(String port)
@@ -4071,7 +4120,7 @@ public class HelperGeneric
         try
         {
             int port_int = Integer.parseInt(port);
-            if ((port_int > 0) && (port_int < 65535))
+            if ((port_int > 0) && (port_int < VALUE_65535))
             {
                 return true;
             }
@@ -4119,7 +4168,7 @@ public class HelperGeneric
         int start = 0;
         while (start < temp.length() && (pos = temp.indexOf(':', start)) >= start)
         {
-            if (octets == 8)
+            if (octets == VALUE_8)
             {
                 return false;
             }
@@ -4141,7 +4190,7 @@ public class HelperGeneric
                 {
                     try
                     {
-                        octet = Integer.parseInt(temp.substring(start, pos), 16);
+                        octet = Integer.parseInt(temp.substring(start, pos), VALUE_16);
                     }
                     catch (NumberFormatException ex)
                     {
@@ -4165,7 +4214,7 @@ public class HelperGeneric
             octets++;
         }
 
-        return octets == 8 || doubleColonFound;
+        return octets == VALUE_8 || doubleColonFound;
     }
 
 
@@ -4935,7 +4984,7 @@ public class HelperGeneric
             // BitmapFactory options to downsize the image
             BitmapFactory.Options o = new BitmapFactory.Options();
             o.inJustDecodeBounds = true;
-            o.inSampleSize = 6;
+            o.inSampleSize = VALUE_6;
             // factor of downsizing the image
 
             java.io.FileInputStream inputStream = new java.io.FileInputStream(file);
@@ -4961,7 +5010,7 @@ public class HelperGeneric
             file.createNewFile();
             java.io.FileOutputStream outputStream = new java.io.FileOutputStream(file);
 
-            selectedBitmap.compress(Bitmap.CompressFormat.JPEG, 80 , outputStream);
+            selectedBitmap.compress(Bitmap.CompressFormat.JPEG, VALUE_80 , outputStream);
 
             return file;
         }
@@ -4997,7 +5046,7 @@ public class HelperGeneric
 
         try
         {
-            build_str = build_str + BuildConfig.GitHash.substring(0, 4);
+            build_str = build_str + BuildConfig.GitHash.substring(0, VALUE_4);
         }
         catch (Exception e)
         {
@@ -5006,7 +5055,7 @@ public class HelperGeneric
 
         try
         {
-            build_str = build_str + "-" + MainActivity.getNativeLibTOXGITHASH().substring(0, 3);
+            build_str = build_str + "-" + MainActivity.getNativeLibTOXGITHASH().substring(0, VALUE_3);
         }
         catch (Exception e)
         {
@@ -5015,7 +5064,7 @@ public class HelperGeneric
 
         try
         {
-            build_str = build_str + "-" + MainActivity.getNativeLibGITHASH().substring(0, 3);
+            build_str = build_str + "-" + MainActivity.getNativeLibGITHASH().substring(0, VALUE_3);
         }
         catch (Exception e)
         {
@@ -5109,7 +5158,7 @@ public class HelperGeneric
                 m.msg_id_hash = "";
                 m.raw_msgv2_bytes = "";
 
-                long row_id = -99;
+                long row_id = -VALUE_99;
                 if (MainActivity.message_list_activity != null)
                 {
                     final long friend_number_ = tox_friend_by_public_key__wrapper(log_friend_pubkey);
