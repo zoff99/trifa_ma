@@ -4696,6 +4696,42 @@ public class GroupMessageListActivity extends AppCompatActivity
         startGroupVideoPlayThread();
         NGC_Group_video_play_thread.start();
 
+        startGroupAudioRecordThread();
+        NGC_Group_audio_record_thread.start();
+
+        // update every x times per second -----------
+        final int update_per_sec = 8;
+        final Handler ha2 = new Handler();
+        ha2.postDelayed(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                try
+                {
+                    // Log.i(TAG, "update_call_time -> call");
+                    update_call_ngc_audio_bars();
+                    if (NGC_Group_audio_record_thread_running)
+                    {
+                        ha2.postDelayed(this, VALUE_1000 / update_per_sec);
+                    }
+                }
+                catch (Exception e)
+                {
+                }
+            }
+        }, VALUE_1000);
+        // update every x times per second -----------
+
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+    }
+
+    // ---- extracted from start_group_video ----
+    private static void startGroupAudioRecordThread()
+    {
         NGC_Group_audio_record_thread = new Thread()
         {
             @Override
@@ -4853,36 +4889,6 @@ public class GroupMessageListActivity extends AppCompatActivity
                 Log.i(TAG, "NGC_Group_audio_record_thread:finished");
             }
         };
-        NGC_Group_audio_record_thread.start();
-
-        // update every x times per second -----------
-        final int update_per_sec = 8;
-        final Handler ha2 = new Handler();
-        ha2.postDelayed(new Runnable()
-        {
-            @Override
-            public void run()
-            {
-                try
-                {
-                    // Log.i(TAG, "update_call_time -> call");
-                    update_call_ngc_audio_bars();
-                    if (NGC_Group_audio_record_thread_running)
-                    {
-                        ha2.postDelayed(this, VALUE_1000 / update_per_sec);
-                    }
-                }
-                catch (Exception e)
-                {
-                }
-            }
-        }, VALUE_1000);
-        // update every x times per second -----------
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
     }
 
     // ---- extracted from start_group_video ----
