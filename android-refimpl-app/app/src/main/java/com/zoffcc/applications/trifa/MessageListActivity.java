@@ -251,14 +251,7 @@ public class MessageListActivity extends AppCompatActivity
         messageSearchView.setIconifiedByDefault(true);
 
         gallery_btn = findViewById(R.id.gallery_btn);
-        gallery_btn.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                open_media_gallery(v);
-            }
-        });
+        setupGalleryBtnClickListener();
 
         spinner_filter_msgs = (CustomSpinner) findViewById(R.id.spinner_filter_msgs);
         ArrayList<String> own_online_status_string_values = new ArrayList<String>(Arrays.asList("all", "files"));
@@ -976,6 +969,19 @@ public class MessageListActivity extends AppCompatActivity
         ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
         ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
         oncreate_finished = true;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupGalleryBtnClickListener()
+    {
+        gallery_btn.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                open_media_gallery(v);
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
