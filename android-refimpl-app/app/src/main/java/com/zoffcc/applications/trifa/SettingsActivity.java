@@ -159,12 +159,13 @@ public class SettingsActivity extends AppCompatActivity
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event)
             {
-                if (actionId == EditorInfo.IME_ACTION_SEARCH)
+                if (!(actionId == EditorInfo.IME_ACTION_SEARCH))
                 {
-                    hideKeyboard();
-                    return true;
+                    return false;
                 }
-                return false;
+                hideKeyboard();
+                return true;
+
             }
         });
 
@@ -874,13 +875,15 @@ public class SettingsActivity extends AppCompatActivity
                 for (int i = 0; i < screen.getPreferenceCount(); i++)
                 {
                     final Preference p = screen.getPreference(i);
-                    if (p instanceof CollapsiblePreferenceCategory)
+                    if (!(p instanceof CollapsiblePreferenceCategory))
                     {
-                        final CollapsiblePreferenceCategory cat = (CollapsiblePreferenceCategory) p;
-                        cat.setSearchMode(false);
-                        cat.setVisible(true);
-                        cat.restorePersistedState();
+                        continue;
                     }
+                    final CollapsiblePreferenceCategory cat = (CollapsiblePreferenceCategory) p;
+                    cat.setSearchMode(false);
+                    cat.setVisible(true);
+                    cat.restorePersistedState();
+
                 }
                 return -1;
             }
@@ -903,18 +906,22 @@ public class SettingsActivity extends AppCompatActivity
                     final Preference child = cat.getPreference(j);
                     final boolean m = sectionMatch || prefMatches(child, q);
                     child.setVisible(m);
-                    if (m)
+                    if (!(m))
                     {
-                        anyMatch = true;
-                        matches++;
+                        continue;
                     }
+                    anyMatch = true;
+                    matches++;
+
                 }
                 cat.setVisible(anyMatch);
-                if (anyMatch)
+                if (!(anyMatch))
                 {
-                    // chevron up; child visibility stays as filtered (searchMode is on)
-                    cat.setExpandedTransient(true);
+                    continue;
                 }
+                // chevron up; child visibility stays as filtered (searchMode is on)
+                cat.setExpandedTransient(true);
+
             }
             return matches;
         }
@@ -942,10 +949,12 @@ public class SettingsActivity extends AppCompatActivity
                 {
                     for (CharSequence e : entries)
                     {
-                        if (textMatches(e, q))
+                        if (!(textMatches(e, q)))
                         {
-                            return true;
+                            continue;
                         }
+                        return true;
+
                     }
                 }
             }
