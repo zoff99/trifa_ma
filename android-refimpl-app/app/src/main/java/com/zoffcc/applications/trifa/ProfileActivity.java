@@ -208,22 +208,7 @@ public class ProfileActivity extends AppCompatActivity
 
         bindOwnPushUrlViews();
 
-        copy_toxid_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    clipboard.setPrimaryClip(ClipData.newPlainText("", "tox:" + MainActivity.get_my_toxid()));
-                    Toast.makeText(v.getContext(), R.string.info_toxid_copied, Toast.LENGTH_SHORT).show();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        bindCopyToxidButton();
 
         copy_relay_button.setOnClickListener(new View.OnClickListener()
         {
@@ -348,6 +333,27 @@ public class ProfileActivity extends AppCompatActivity
             }
         });
         profile_handler_s = profile_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindCopyToxidButton()
+    {
+        copy_toxid_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    clipboard.setPrimaryClip(ClipData.newPlainText("", "tox:" + MainActivity.get_my_toxid()));
+                    Toast.makeText(v.getContext(), R.string.info_toxid_copied, Toast.LENGTH_SHORT).show();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
