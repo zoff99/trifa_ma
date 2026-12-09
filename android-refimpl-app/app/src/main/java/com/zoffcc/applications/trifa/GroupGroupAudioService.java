@@ -255,7 +255,6 @@ public class GroupGroupAudioService extends Service
                     int sleep_millis_current = sleep_millis;
                     ngc_running = true;
                     long d1 = 0;
-                    long d2 = 0;
 
                     init_native_audio_stuff();
 
@@ -272,7 +271,7 @@ public class GroupGroupAudioService extends Service
                                 NativeAudio.n_bytes_in_buffer[NativeAudio.n_cur_buf] = buf.length;
                                 NativeAudio.n_audio_buffer[NativeAudio.n_cur_buf].rewind();
                                 NativeAudio.n_audio_buffer[NativeAudio.n_cur_buf].put(buf);
-                                int res = NativeAudio.PlayPCM16(NativeAudio.n_cur_buf);
+                                NativeAudio.PlayPCM16(NativeAudio.n_cur_buf);  // kept for side effects (was assigned to unused variable "res")
                                 // Log.i(TAG, "NGCGAThread:playPCM16:res=" + res);
 
                                 if (NativeAudio.n_cur_buf + 1 >= n_audio_in_buffer_max_count)
