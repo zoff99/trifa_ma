@@ -80,8 +80,10 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     // the item view is never detached, so touches/clicks in progress survive the update)
     private static final Object CHANGE_PAYLOAD = new Object();
 
-    public static class SeparatorViewHolder extends RecyclerView.ViewHolder {
-        public SeparatorViewHolder(View itemView) {
+    public static class SeparatorViewHolder extends RecyclerView.ViewHolder
+    {
+        public SeparatorViewHolder(View itemView)
+        {
             super(itemView);
         }
     }
@@ -154,7 +156,8 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     {
         // Log.i(TAG, "onBindViewHolder:position=" + position);
 
-        if (holder instanceof SeparatorViewHolder) {
+        if (holder instanceof SeparatorViewHolder)
+        {
             return;
         }
 
@@ -205,14 +208,18 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         }
     }
 
-    public CombinedFriendsAndConferences getItem(int position) {
+    public CombinedFriendsAndConferences getItem(int position)
+    {
         return this.friendlistitems.get(position);
     }
 
-    public void add_item(CombinedFriendsAndConferences new_item) {
-        try {
+    public void add_item(CombinedFriendsAndConferences new_item)
+    {
+        try
+        {
             this.all_items.add(new_item);
-            if (matchesFilter(new_item)) {
+            if (matchesFilter(new_item))
+            {
                 this.friendlistitems.add(new_item);
                 if (!bulk_update_in_progress)
                 {
@@ -220,7 +227,8 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
                 }
             }
         }
-        catch (Exception e) {
+        catch (Exception e)
+        {
             e.printStackTrace();
             Log.i(TAG, "add_item:EE:" + e.getMessage());
         }
@@ -236,40 +244,54 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         }
     }
 
-    public boolean update_item(CombinedFriendsAndConferences new_item_combined, int is_friend) {
+    public boolean update_item(CombinedFriendsAndConferences new_item_combined, int is_friend)
+    {
         boolean found_item = false;
         // freeze the currently visible state BEFORE replacing the item below,
         // so the diff can see that this row's content changed
         List<CombinedFriendsAndConferences> old_visible = snapshot_visible();
-        try {
+        try
+        {
             Iterator it = this.all_items.iterator(); // Changed from friendlistitems to all_items
-            while (it.hasNext()) {
+            while (it.hasNext())
+            {
                 CombinedFriendsAndConferences f_combined = (CombinedFriendsAndConferences) it.next();
-                if (is_friend == COMBINED_IS_FRIEND) {
-                    if (f_combined.is_friend == COMBINED_IS_FRIEND) {
+                if (is_friend == COMBINED_IS_FRIEND)
+                {
+                    if (f_combined.is_friend == COMBINED_IS_FRIEND)
+                    {
                         FriendList f = f_combined.friend_item;
                         FriendList new_item = new_item_combined.friend_item;
-                        if (f.tox_public_key_string.compareTo(new_item.tox_public_key_string) == 0) {
+                        if (f.tox_public_key_string.compareTo(new_item.tox_public_key_string) == 0)
+                        {
                             found_item = true;
                             f_combined.friend_item = new_item; // Update the internal item directly
                             break;
                         }
                     }
-                } else if (is_friend == COMBINED_IS_GROUP) {
-                    if (f_combined.is_friend == COMBINED_IS_GROUP) {
+                }
+                else if (is_friend == COMBINED_IS_GROUP)
+                {
+                    if (f_combined.is_friend == COMBINED_IS_GROUP)
+                    {
                         GroupDB f = f_combined.group_item;
                         GroupDB new_item = new_item_combined.group_item;
-                        if (f.group_identifier.compareTo(new_item.group_identifier) == 0) {
+                        if (f.group_identifier.compareTo(new_item.group_identifier) == 0)
+                        {
                             found_item = true;
                             f_combined.group_item = new_item;
                             break;
                         }
                     }
-                } else { // is conference
-                    if (f_combined.is_friend == COMBINED_IS_CONFERENCE) {
+                }
+                else
+                { // is conference
+                    if (f_combined.is_friend == COMBINED_IS_CONFERENCE)
+                    {
                         ConferenceDB f = f_combined.conference_item;
                         ConferenceDB new_item = new_item_combined.conference_item;
-                        if (f.conference_identifier.compareTo(new_item.conference_identifier) == 0) {
+                        if (f.conference_identifier.compareTo(new_item.conference_identifier) == 0)
+                        {
                             found_item = true;
                             f_combined.conference_item = new_item;
                             break;
@@ -278,12 +300,14 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
                 }
             }
         }
-        catch (Exception e) {
+        catch (Exception e)
+        {
             e.printStackTrace();
             Log.i(TAG, "update_item:EE:" + e.getMessage());
         }
 
-        if (found_item) {
+        if (found_item)
+        {
             // re-apply filter after an item changes (e.g., a friend renames themselves),
             // but only notify the rows that actually changed instead of refreshing everything
             rebuild_visible_and_diff(old_visible, false);
@@ -298,12 +322,14 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         return " ";
     }
 
-    public void setFilter(String filter) {
+    public void setFilter(String filter)
+    {
         this.current_filter = filter;
         filterList();
     }
 
-    private void filterList() {
+    private void filterList()
+    {
         rebuild_visible_and_diff(snapshot_visible(), false);
     }
 
@@ -504,14 +530,17 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         diff.dispatchUpdatesTo(this);
     }
 
-    private boolean matchesFilter(CombinedFriendsAndConferences row) {
+    private boolean matchesFilter(CombinedFriendsAndConferences row)
+    {
         if (current_filter == null || current_filter.isEmpty())
         {
             return true;
         }
         String lowerFilter = current_filter.toLowerCase();
-        if (row.is_friend == COMBINED_IS_FRIEND) {
-            if (row.friend_item != null) {
+        if (row.is_friend == COMBINED_IS_FRIEND)
+        {
+            if (row.friend_item != null)
+            {
                 if (row.friend_item.name != null && row.friend_item.name.toLowerCase().contains(lowerFilter))
                 {
                     return true;
@@ -521,15 +550,21 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
                     return true;
                 }
             }
-        } else if (row.is_friend == COMBINED_IS_CONFERENCE) {
-            if (row.conference_item != null) {
+        }
+        else if (row.is_friend == COMBINED_IS_CONFERENCE)
+        {
+            if (row.conference_item != null)
+            {
                 if (row.conference_item.name != null && row.conference_item.name.toLowerCase().contains(lowerFilter))
                 {
                     return true;
                 }
             }
-        } else if (row.is_friend == COMBINED_IS_GROUP) {
-            if (row.group_item != null) {
+        }
+        else if (row.is_friend == COMBINED_IS_GROUP)
+        {
+            if (row.group_item != null)
+            {
                 if (row.group_item.name != null && row.group_item.name.toLowerCase().contains(lowerFilter))
                 {
                     return true;
@@ -543,16 +578,21 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         return false;
     }
 
-    public void move_item_to_end(CombinedFriendsAndConferences item) {
-        try {
+    public void move_item_to_end(CombinedFriendsAndConferences item)
+    {
+        try
+        {
             this.all_items.remove(item);
             this.all_items.add(item);
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             e.printStackTrace();
         }
     }
 
-    private boolean isPinned(CombinedFriendsAndConferences item) {
+    private boolean isPinned(CombinedFriendsAndConferences item)
+    {
         if (item == null)
         {
             return false;
@@ -582,9 +622,11 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
 
     }
 
-    private void insertPinnedSeparator(List<CombinedFriendsAndConferences> visible_items) {
+    private void insertPinnedSeparator(List<CombinedFriendsAndConferences> visible_items)
+    {
         // defensive: remove any existing separator first
-        for (int i = visible_items.size() - 1; i >= 0; i--) {
+        for (int i = visible_items.size() - 1; i >= 0; i--)
+        {
             if (!(visible_items.get(i).is_friend == COMBINED_IS_SEPARATOR))
             {
                 continue;
@@ -595,12 +637,17 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
 
         // find the boundary: first NON-pinned item that comes after at least one pinned item
         int pinnedSeen = 0;
-        for (int i = 0; i < visible_items.size(); i++) {
+        for (int i = 0; i < visible_items.size(); i++)
+        {
             CombinedFriendsAndConferences it = visible_items.get(i);
-            if (isPinned(it)) {
+            if (isPinned(it))
+            {
                 pinnedSeen++;
-            } else {
-                if (pinnedSeen > 0) {
+            }
+            else
+            {
+                if (pinnedSeen > 0)
+                {
                     CombinedFriendsAndConferences sep = new CombinedFriendsAndConferences();
                     sep.is_friend = COMBINED_IS_SEPARATOR;
                     visible_items.add(i, sep);   // insert right below the pinned block
@@ -611,7 +658,8 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         // no separator if there are no pinned items, or if ALL items are pinned
     }
 
-    private View buildPinnedSeparatorView(Context ctx) {
+    private View buildPinnedSeparatorView(Context ctx)
+    {
         is_nightmode_active(ctx);  // kept for side effects (was assigned to unused variable "dark")
 
         int lineColor = ctx.getResources().getColor(R.color.main_list_divider);
@@ -634,14 +682,17 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         label.setTextColor(accent);
         label.setTypeface(label.getTypeface(), Typeface.BOLD);
         label.setAllCaps(true);
-        try {
+        try
+        {
             Drawable pin = new IconicsDrawable(ctx)
                     .icon(FontAwesome.Icon.faw_thumbtack)
                     .color(accent)
                     .sizeDp(VALUE_11);
             label.setCompoundDrawablesWithIntrinsicBounds(pin, null, null, null);
             label.setCompoundDrawablePadding((int)dp2px(VALUE_6));
-        } catch (Exception ignored) {
+        }
+        catch (Exception ignored)
+        {
         }
 
         LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
