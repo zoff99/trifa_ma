@@ -38,7 +38,6 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_ADDRESS_SIZE;
 
 public class AddFriendActivity extends AppCompatActivity
 {
-    private static final String TAG = "trifa.AddFrdActivity";
     EditText toxid_text = null;
     Button button_add = null;
     TextInputLayout friend_toxid_inputlayout = null;
