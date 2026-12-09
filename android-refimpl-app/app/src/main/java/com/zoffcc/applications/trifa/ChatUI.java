@@ -804,8 +804,8 @@ final class ChatUI
         Calendar day = Calendar.getInstance();
         day.setTimeInMillis(millis);
         Calendar today = Calendar.getInstance();
-        int dayOfYear = day.get(Calendar.DAY_OF_YEAR);
-        int year = day.get(Calendar.YEAR);
+        day.get(Calendar.DAY_OF_YEAR);  // kept for side effects (was assigned to unused variable "dayOfYear")
+        day.get(Calendar.YEAR);  // kept for side effects (was assigned to unused variable "year")
         if (sameDay(day, today)) return c.getString(R.string.chat_today);
         today.add(Calendar.DAY_OF_YEAR, -1);
         if (sameDay(day, today)) return c.getString(R.string.chat_yesterday);
