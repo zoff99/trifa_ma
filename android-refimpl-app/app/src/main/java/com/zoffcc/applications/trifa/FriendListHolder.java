@@ -177,33 +177,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         bindRowTapToggle();
 
-        try
-        {
-            // show only the first IP address (the string may list several);
-            // full detail is on the friend profile page. cut at the first comma.
-            String ip_str = fl.ip_addr_str;
-            if (ip_str != null)
-            {
-                final int comma = ip_str.indexOf(',');
-                if (comma >= 0)
-                {
-                    ip_str = ip_str.substring(0, comma);
-                }
-            }
-            ip_addr_text.setText(ip_str);
-            // no empty chip bubble when there is no IP text
-            if ((ip_str == null) || (ip_str.length() == 0))
-            {
-                ip_addr_text.setVisibility(View.GONE);
-            }
-            else
-            {
-                ip_addr_text.setVisibility(View.VISIBLE);
-            }
-        }
-        catch(Exception ignored)
-        {
-        }
+        bindFirstIpAddress(fl);
 
         friend_line_container.setBackground(null);
         if (fl.last_online_timestamp == LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
@@ -625,6 +599,38 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
 
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindFirstIpAddress(FriendList fl)
+    {
+        try
+        {
+            // show only the first IP address (the string may list several);
+            // full detail is on the friend profile page. cut at the first comma.
+            String ip_str = fl.ip_addr_str;
+            if (ip_str != null)
+            {
+                final int comma = ip_str.indexOf(',');
+                if (comma >= 0)
+                {
+                    ip_str = ip_str.substring(0, comma);
+                }
+            }
+            ip_addr_text.setText(ip_str);
+            // no empty chip bubble when there is no IP text
+            if ((ip_str == null) || (ip_str.length() == 0))
+            {
+                ip_addr_text.setVisibility(View.GONE);
+            }
+            else
+            {
+                ip_addr_text.setVisibility(View.VISIBLE);
+            }
+        }
+        catch(Exception ignored)
+        {
+        }
     }
 
     // ---- extracted from bindFriendList ----
