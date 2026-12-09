@@ -134,7 +134,8 @@ public class HistoryChartActivity extends AppCompatActivity
                                                                    FrameLayout.LayoutParams.MATCH_PARENT));
 
         // Intercept touch events to know when the user's fingers are on the screen
-        scrollView.setOnTouchListener((v, event) -> {
+        scrollView.setOnTouchListener((v, event) ->
+        {
             int action = event.getActionMasked();
 
             if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN)
@@ -147,7 +148,8 @@ public class HistoryChartActivity extends AppCompatActivity
 
                 // Post to the message queue so we calculate the timestamp AFTER
                 // the HorizontalScrollView finishes any fling or edge-snap animations.
-                scrollView.post(() -> {
+                scrollView.post(() ->
+                {
                     if (chartView != null)
                     {
                         int maxScroll = Math.max(0, chartView.getWidth() - scrollView.getWidth());
@@ -172,7 +174,8 @@ public class HistoryChartActivity extends AppCompatActivity
 
         // Track if the user scrolls away from the live "now" edge.
         // Only ignore OUR OWN corrections; user pans and pinch-commit scrolls must update the anchor.
-        scrollView.getViewTreeObserver().addOnScrollChangedListener(() -> {
+        scrollView.getViewTreeObserver().addOnScrollChangedListener(() ->
+        {
             if (programmaticScroll || chartView == null)
             {
                 return;
@@ -278,7 +281,8 @@ public class HistoryChartActivity extends AppCompatActivity
         fabExport.setLayoutParams(fabParams);
 
         fabExport.setOnClickListener(v -> onExportClicked());
-        fabExport.setOnLongClickListener(v -> {
+        fabExport.setOnLongClickListener(v ->
+        {
             onChangeFolderClicked();
             return true;
         });
@@ -299,7 +303,8 @@ public class HistoryChartActivity extends AppCompatActivity
 
         // Ask exporter to ensure we have a directory.
         // The callback runs on the UI thread, which is perfect for View measurement/drawing.
-        exporter.ensureDirectory(() -> {
+        exporter.ensureDirectory(() ->
+        {
 
             final Bitmap bmp;
             try
@@ -356,7 +361,8 @@ public class HistoryChartActivity extends AppCompatActivity
             final String fileName = "trifa_stats_" + new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date()) + ".png";
 
             // Now do the actual I/O on a background thread
-            new Thread(() -> {
+            new Thread(() ->
+            {
                 try
                 {
                     Uri fileUri = exporter.createFileUri(fileName, "image/png");
@@ -390,7 +396,8 @@ public class HistoryChartActivity extends AppCompatActivity
                 }
             }, "stats-export").start();
 
-        }, error -> {
+        }, error ->
+        {
             exporting = false;
             toast(error);
         });
@@ -398,7 +405,8 @@ public class HistoryChartActivity extends AppCompatActivity
 
     private void onChangeFolderClicked()
     {
-        exporter.changeDirectory(() -> {
+        exporter.changeDirectory(() ->
+        {
             toast("Export folder updated");
         }, error -> toast(error));
     }
