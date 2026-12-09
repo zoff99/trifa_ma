@@ -371,14 +371,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         // startActivity called from non-Activity context
         Log.i(TAG, "onCreate:01");
 
-        try
-        {
-            ConfGroupAudioService.stop_me(false);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        stopConfGroupAudioService();
 
         setupShowWhenLockedFlags();
 
@@ -813,6 +806,19 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setupDeclineButtonTouchListener();
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void stopConfGroupAudioService()
+    {
+        try
+        {
+            ConfGroupAudioService.stop_me(false);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----
