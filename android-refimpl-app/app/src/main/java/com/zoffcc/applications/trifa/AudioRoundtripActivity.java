@@ -365,19 +365,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
                 setMicGainToggle(PREF__mic_gain_factor_toggle);
                 setMicGainFactor(PREF_mic_gain_factor);
 
-                try
-                {
-                    if (!AudioRecording.stopped)
-                    {
-                        AudioRecording.close();
-                        CallingActivity.audio_thread.join();
-                        CallingActivity.audio_thread = null;
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
+                stopAudioRecordingFinal();
 
                 try
                 {
@@ -395,6 +383,24 @@ public class AudioRoundtripActivity extends AppCompatActivity
 
                 Log.i(TAG, "LatencyTestThread:finished");
                 test_running = false;
+            }
+
+            // ---- extracted from run ----
+            private void stopAudioRecordingFinal()
+            {
+                try
+                {
+                    if (!AudioRecording.stopped)
+                    {
+                        AudioRecording.close();
+                        CallingActivity.audio_thread.join();
+                        CallingActivity.audio_thread = null;
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
 
             // ---- extracted from run ----
