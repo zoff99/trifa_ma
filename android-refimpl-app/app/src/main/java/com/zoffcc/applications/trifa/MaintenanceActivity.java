@@ -283,37 +283,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupExportEncryptedFilesClickListener(this_context);
 
-        button_export_encrypted_chats.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle("Export Encrypted Chats");
-                    builder.setMessage("Your Encrypted Chats will be exported unencrypted to this location:" + "\n\n" +
-                                       MainActivity.SD_CARD_FILES_EXPORT_DIR + SD_CARD_ENC_CHATS_EXPORT_DIR);
-
-                    builder.setPositiveButton("Yes, I want to export", new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int id)
-                        {
-                            export_encrypted_chats_unsecure(this_context);
-                            return;
-                        }
-                    });
-                    builder.setNegativeButton("Cancel", null);
-
-                    AlertDialog dialog = builder.create();
-                    dialog.show();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupExportEncryptedChatsClickListener(this_context);
 
         button_full_import.setOnClickListener(new View.OnClickListener()
         {
@@ -817,6 +787,42 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupExportEncryptedChatsClickListener(Context this_context)
+    {
+        button_export_encrypted_chats.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
+                    builder.setTitle("Export Encrypted Chats");
+                    builder.setMessage("Your Encrypted Chats will be exported unencrypted to this location:" + "\n\n" +
+                                       MainActivity.SD_CARD_FILES_EXPORT_DIR + SD_CARD_ENC_CHATS_EXPORT_DIR);
+
+                    builder.setPositiveButton("Yes, I want to export", new DialogInterface.OnClickListener()
+                    {
+                        public void onClick(DialogInterface dialog, int id)
+                        {
+                            export_encrypted_chats_unsecure(this_context);
+                            return;
+                        }
+                    });
+                    builder.setNegativeButton("Cancel", null);
+
+                    AlertDialog dialog = builder.create();
+                    dialog.show();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
