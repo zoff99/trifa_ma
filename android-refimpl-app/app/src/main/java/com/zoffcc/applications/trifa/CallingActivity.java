@@ -919,6 +919,14 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         top_text_line_str4 = "";
         update_top_text_line();
 
+        setupDeclineButtonTouchListener();
+
+        Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupDeclineButtonTouchListener()
+    {
         decline_button.setOnTouchListener(new View.OnTouchListener()
         {
             @Override
@@ -948,8 +956,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 return true;
             }
         });
-
-        Log.i(TAG, "onCreate:99");
     }
 
     // ---- extracted from onCreate ----
