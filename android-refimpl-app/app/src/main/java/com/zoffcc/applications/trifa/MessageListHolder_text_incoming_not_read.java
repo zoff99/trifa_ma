@@ -62,7 +62,6 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class MessageListHolder_text_incoming_not_read extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
-    private static final String TAG = "trifa.MessageListHolder";
 
     private Message message_;
     private Context context;
