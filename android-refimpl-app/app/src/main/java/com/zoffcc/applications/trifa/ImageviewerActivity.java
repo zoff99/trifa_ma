@@ -48,7 +48,6 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 /** @noinspection ExtractMethodRecommender*/
 public class ImageviewerActivity extends AppCompatActivity
 {
-    private static final String TAG = "trifa.ImageviewerActy";
 
     private List<Message_for_img> imageMessages = new ArrayList<>();
     private LinearLayoutManager layoutManager;
