@@ -299,6 +299,18 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 Color.TRANSPARENT).color(caa.getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_50);
         group_audio_player_icon.setImageDrawable(d677);
 
+        bindAudioPlayerIconTouch();
+
+        set_peer_count_header();
+        set_peer_names_and_avatars();
+        set_audio_play_volume();
+
+        Log.i(TAG, "onCreate:099");
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindAudioPlayerIconTouch()
+    {
         group_audio_player_icon.setOnTouchListener(new View.OnTouchListener()
         {
             @Override
@@ -334,12 +346,6 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 return false;
             }
         });
-
-        set_peer_count_header();
-        set_peer_names_and_avatars();
-        set_audio_play_volume();
-
-        Log.i(TAG, "onCreate:099");
     }
 
     // ---- extracted from onCreate ----
