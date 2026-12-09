@@ -2709,12 +2709,16 @@ public class HelperGeneric
                 trigger_in_ms_again = INTERVAL_UPDATE_SAVE_FILE_WRAPPER_THROTTLED_MS;
             }
             final long trigger_in_ms_again_ = trigger_in_ms_again + 2;
-            final Thread thread = new Thread(() -> {
-                try {
+            final Thread thread = new Thread(() ->
+            {
+                try
+                {
                     Thread.sleep(trigger_in_ms_again_);
                     // Log.i(TAG, "update_savedata_file_wrapper_throttled:__ CALL from Trigger");
                     update_savedata_file_wrapper_throttled();
-                } catch (InterruptedException e) {
+                }
+                catch (InterruptedException e)
+                {
                     e.printStackTrace();
                 }
             });
@@ -3328,7 +3332,8 @@ public class HelperGeneric
         });
 
         // create and show the alert dialog
-        Runnable myRunnable = () -> {
+        Runnable myRunnable = () ->
+        {
             try
             {
                 final AlertDialog dialog = builder.create();
@@ -3963,7 +3968,8 @@ public class HelperGeneric
         {
             if (!is_fg)
             {
-                Runnable myRunnable = () -> {
+                Runnable myRunnable = () ->
+                {
                     try
                     {
                         draw_main_top_icon__real(view, c, blur_color, is_fg);
@@ -5016,7 +5022,8 @@ public class HelperGeneric
 
     static public File saveBitmapToFile(File file, final int REQUIRED_SIZE)
     {
-        try {
+        try
+        {
 
             // BitmapFactory options to downsize the image
             BitmapFactory.Options o = new BitmapFactory.Options();
