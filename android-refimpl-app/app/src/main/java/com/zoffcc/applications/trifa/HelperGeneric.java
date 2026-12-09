@@ -2772,177 +2772,7 @@ public class HelperGeneric
         // (msg_type == 2) msgV2 relay message     -> msg_type, friend_number, friend_message_text_utf8, raw_message, raw_message_length, original_sender_pubkey
         if (msg_type == 0)
         {
-            // msgV1 text only message
-            // Log.i(TAG, "friend_message:friend:" + friend_number + " msgV3hash:" + msgV3hash_bin);
-
-            String msgV3hash_hex_string = null;
-            if (msgV3hash_bin != null)
-            {
-                msgV3hash_hex_string = HelperGeneric.bytesToHex(msgV3hash_bin, 0, msgV3hash_bin.length);
-
-                int got_messages = orma.selectFromMessage().tox_friendpubkeyEq(
-                        HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).directionEq(0).msg_idv3_hashEq(
-                        msgV3hash_hex_string).count();
-
-                // Log.i(TAG, "friend_message:friend:" + friend_number + " msgV3hash_hex_string:" + msgV3hash_hex_string +
-                //           " got_messages=" + got_messages);
-
-                if (got_messages > 0)
-                {
-                    // HINT: we already have received a message with this hash
-                    // still send the msgV3 high level ACK, and then ignore
-                    HelperMessage.send_msgv3_high_level_ack(friend_number, msgV3hash_hex_string);
-                    return;
-                }
-            }
-
-            if (tox_message_type == TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK.value)
-            {
-                // TODO: ack message in database and update messagelist UI
-                process_msgv3_high_level_ack(friend_number, msgV3hash_hex_string, message_timestamp);
-                return;
-            }
-
-            if (msgV3hash_bin != null)
-            {
-                int got_messages_mirrored = orma.selectFromMessage().tox_friendpubkeyEq(
-                        HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).directionEq(1).msg_idv3_hashEq(
-                        msgV3hash_hex_string).count();
-
-                //Log.i(TAG, "update_friend_msgv3_capability:got_messages_mirrored=" + got_messages_mirrored + " hash1=" +
-                //           msgV3hash_bin + " " + msgV3hash_hex_string);
-                if (got_messages_mirrored > 0)
-                {
-                    update_friend_msgv3_capability(friend_number, 0);
-                }
-                else
-                {
-                    update_friend_msgv3_capability(friend_number, 1);
-                }
-            }
-            else
-            {
-                // Log.i(TAG, "update_friend_msgv3_capability:hash0=" + msgV3hash_bin + " " + msgV3hash_hex_string);
-                update_friend_msgv3_capability(friend_number, 0);
-            }
-
-            // if message list for this friend is open, then don't do notification and "new" badge
-            boolean do_notification = true;
-            boolean do_badge_update = true;
-
-            // Log.i(TAG, "noti_and_badge:001:" + message_list_activity);
-            if (MainActivity.message_list_activity != null)
-            {
-                // Log.i(TAG, "noti_and_badge:002:" + message_list_activity.get_current_friendnum() + ":" + friend_number);
-                if (MainActivity.message_list_activity.get_current_friendnum() == friend_number)
-                {
-                    // Log.i(TAG, "noti_and_badge:003:");
-                    // no notifcation and no badge update
-                    do_notification = false;
-                    do_badge_update = false;
-                }
-            }
-
-            Message m = new Message();
-
-            if (!do_badge_update)
-            {
-                Log.i(TAG, "noti_and_badge:004a:");
-                m.is_new = false;
-            }
-            else
-            {
-                Log.i(TAG, "noti_and_badge:004b:");
-                m.is_new = true;
-            }
-
-            // m.tox_friendnum = friend_number;
-            m.tox_friendpubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
-            m.direction = 0; // msg received
-            m.TOX_MESSAGE_TYPE = 0;
-            m.read = false;
-            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
-            m.rcvd_timestamp = System.currentTimeMillis();
-            m.rcvd_timestamp_ms = 0;
-            if (message_timestamp > 0)
-            {
-                m.sent_timestamp = message_timestamp * VALUE_1000;
-            }
-            else
-            {
-                m.sent_timestamp = System.currentTimeMillis();
-            }
-            m.sent_timestamp_ms = 0;
-            m.text = friend_message_text_utf8;
-            m.msg_version = 0;
-            m.msg_idv3_hash = msgV3hash_hex_string;
-            m.sent_push = 0;
-
-            long db_result = -1;
-
-            if (MainActivity.message_list_activity != null)
-            {
-                if (MainActivity.message_list_activity.get_current_friendnum() == friend_number)
-                {
-                    db_result = HelperMessage.insert_into_message_db(m, true);
-                }
-                else
-                {
-                    db_result = HelperMessage.insert_into_message_db(m, false);
-                }
-            }
-            else
-            {
-                db_result = HelperMessage.insert_into_message_db(m, false);
-            }
-
-            if (db_result == -1)
-            {
-                // error on inserting message into db, most likely msgV3 double message
-                return;
-            }
-
-            String friendname = null;
-            try
-            {
-                // update "new" status on friendlist fragment
-                FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
-                // HelperFriend.update_single_friend_in_friendlist_view(f);
-                HelperFriend.add_all_friends_clear_wrapper(0);
-
-                if (f.notification_silent)
-                {
-                    do_notification = false;
-                }
-
-                if (f.alias_name == null)
-                {
-                    friendname = f.name;
-                }
-                else if (f.alias_name.length() < 1)
-                {
-                    friendname = f.name;
-                }
-                else
-                {
-                    friendname = f.alias_name;
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-                Log.i(TAG, "update *new* status:EE1:" + e.getMessage());
-            }
-
-            if (do_notification)
-            {
-                change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.tox_friendpubkey, friendname, m.text);
-            }
-
-            if (msgV3hash_hex_string != null)
-            {
-                HelperMessage.send_msgv3_high_level_ack(friend_number, msgV3hash_hex_string);
-            }
+            handleMsgV1Text(tox_message_type, friend_number, friend_message_text_utf8, msgV3hash_bin, message_timestamp);
         }
         else if (msg_type == 1)
         {
@@ -3227,6 +3057,182 @@ public class HelperGeneric
             {
                 change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.tox_friendpubkey, friendname, m.text);
             }
+        }
+    }
+
+    // ---- extracted from receive_incoming_message (then branch) ----
+    private void handleMsgV1Text(int tox_message_type, long friend_number, String friend_message_text_utf8, byte[] msgV3hash_bin, long message_timestamp)
+    {
+        // msgV1 text only message
+        // Log.i(TAG, "friend_message:friend:" + friend_number + " msgV3hash:" + msgV3hash_bin);
+
+        String msgV3hash_hex_string = null;
+        if (msgV3hash_bin != null)
+        {
+            msgV3hash_hex_string = HelperGeneric.bytesToHex(msgV3hash_bin, 0, msgV3hash_bin.length);
+
+            int got_messages = orma.selectFromMessage().tox_friendpubkeyEq(
+                    HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).directionEq(0).msg_idv3_hashEq(
+                    msgV3hash_hex_string).count();
+
+            // Log.i(TAG, "friend_message:friend:" + friend_number + " msgV3hash_hex_string:" + msgV3hash_hex_string +
+            //           " got_messages=" + got_messages);
+
+            if (got_messages > 0)
+            {
+                // HINT: we already have received a message with this hash
+                // still send the msgV3 high level ACK, and then ignore
+                HelperMessage.send_msgv3_high_level_ack(friend_number, msgV3hash_hex_string);
+                return;
+            }
+        }
+
+        if (tox_message_type == TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK.value)
+        {
+            // TODO: ack message in database and update messagelist UI
+            process_msgv3_high_level_ack(friend_number, msgV3hash_hex_string, message_timestamp);
+            return;
+        }
+
+        if (msgV3hash_bin != null)
+        {
+            int got_messages_mirrored = orma.selectFromMessage().tox_friendpubkeyEq(
+                    HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).directionEq(1).msg_idv3_hashEq(
+                    msgV3hash_hex_string).count();
+
+            //Log.i(TAG, "update_friend_msgv3_capability:got_messages_mirrored=" + got_messages_mirrored + " hash1=" +
+            //           msgV3hash_bin + " " + msgV3hash_hex_string);
+            if (got_messages_mirrored > 0)
+            {
+                update_friend_msgv3_capability(friend_number, 0);
+            }
+            else
+            {
+                update_friend_msgv3_capability(friend_number, 1);
+            }
+        }
+        else
+        {
+            // Log.i(TAG, "update_friend_msgv3_capability:hash0=" + msgV3hash_bin + " " + msgV3hash_hex_string);
+            update_friend_msgv3_capability(friend_number, 0);
+        }
+
+        // if message list for this friend is open, then don't do notification and "new" badge
+        boolean do_notification = true;
+        boolean do_badge_update = true;
+
+        // Log.i(TAG, "noti_and_badge:001:" + message_list_activity);
+        if (MainActivity.message_list_activity != null)
+        {
+            // Log.i(TAG, "noti_and_badge:002:" + message_list_activity.get_current_friendnum() + ":" + friend_number);
+            if (MainActivity.message_list_activity.get_current_friendnum() == friend_number)
+            {
+                // Log.i(TAG, "noti_and_badge:003:");
+                // no notifcation and no badge update
+                do_notification = false;
+                do_badge_update = false;
+            }
+        }
+
+        Message m = new Message();
+
+        if (!do_badge_update)
+        {
+            Log.i(TAG, "noti_and_badge:004a:");
+            m.is_new = false;
+        }
+        else
+        {
+            Log.i(TAG, "noti_and_badge:004b:");
+            m.is_new = true;
+        }
+
+        // m.tox_friendnum = friend_number;
+        m.tox_friendpubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
+        m.direction = 0; // msg received
+        m.TOX_MESSAGE_TYPE = 0;
+        m.read = false;
+        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
+        m.rcvd_timestamp = System.currentTimeMillis();
+        m.rcvd_timestamp_ms = 0;
+        if (message_timestamp > 0)
+        {
+            m.sent_timestamp = message_timestamp * VALUE_1000;
+        }
+        else
+        {
+            m.sent_timestamp = System.currentTimeMillis();
+        }
+        m.sent_timestamp_ms = 0;
+        m.text = friend_message_text_utf8;
+        m.msg_version = 0;
+        m.msg_idv3_hash = msgV3hash_hex_string;
+        m.sent_push = 0;
+
+        long db_result = -1;
+
+        if (MainActivity.message_list_activity != null)
+        {
+            if (MainActivity.message_list_activity.get_current_friendnum() == friend_number)
+            {
+                db_result = HelperMessage.insert_into_message_db(m, true);
+            }
+            else
+            {
+                db_result = HelperMessage.insert_into_message_db(m, false);
+            }
+        }
+        else
+        {
+            db_result = HelperMessage.insert_into_message_db(m, false);
+        }
+
+        if (db_result == -1)
+        {
+            // error on inserting message into db, most likely msgV3 double message
+            return;
+        }
+
+        String friendname = null;
+        try
+        {
+            // update "new" status on friendlist fragment
+            FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
+            // HelperFriend.update_single_friend_in_friendlist_view(f);
+            HelperFriend.add_all_friends_clear_wrapper(0);
+
+            if (f.notification_silent)
+            {
+                do_notification = false;
+            }
+
+            if (f.alias_name == null)
+            {
+                friendname = f.name;
+            }
+            else if (f.alias_name.length() < 1)
+            {
+                friendname = f.name;
+            }
+            else
+            {
+                friendname = f.alias_name;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "update *new* status:EE1:" + e.getMessage());
+        }
+
+        if (do_notification)
+        {
+            change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.tox_friendpubkey, friendname, m.text);
+        }
+
+        if (msgV3hash_hex_string != null)
+        {
+            HelperMessage.send_msgv3_high_level_ack(friend_number, msgV3hash_hex_string);
         }
     }
 
