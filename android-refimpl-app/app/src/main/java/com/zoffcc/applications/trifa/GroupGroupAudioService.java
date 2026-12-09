@@ -56,7 +56,6 @@ import static com.zoffcc.applications.trifa.HelperGeneric.drawableToBitmap;
 import static com.zoffcc.applications.trifa.HelperGeneric.reset_audio_mode;
 import static com.zoffcc.applications.trifa.HelperGeneric.set_audio_to_headset;
 import static com.zoffcc.applications.trifa.HelperGeneric.stop_ngc_audio_system;
-import static com.zoffcc.applications.trifa.MainActivity.WATCHDOG_NOTIFICATION_ID;
 
 public class GroupGroupAudioService extends Service
 {
