@@ -191,6 +191,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static View bottom_bar_view = null;
     static View audio_meters_view = null;
     static View answer_target_static = null;
+    static View decline_target_static = null;
+    static View decline_rail_static = null;
+    static View decline_hint_static = null;
     // distance of the bottom button bar from the bottom screen edge, in dp
     // (must match android:layout_marginBottom of @id/bottom in the layout)
     private static final int BOTTOM_BAR_MARGIN_DP_RUNNING_CALL = 24;
@@ -216,6 +219,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     int answer_drag_threshold_px = 0;
     float answer_drag_start_raw_y = 0f;
     boolean answer_dragging = false;
+    // Drag-to-decline: same gesture as drag-to-answer, for the red button
+    // (only while a call waits for an answer)
+    boolean decline_dragging = false;
+    float decline_drag_start_raw_y = 0f;
     static ImageButton camera_toggle_button = null;
     static ImageButton mute_button = null;
     static ImageButton quality_toggle_button = null;
@@ -394,6 +401,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         accept_button = (ImageButton) findViewById(R.id.accept_button);
         bottom_bar_view = findViewById(R.id.bottom);
         answer_target_static = findViewById(R.id.call_answer_target);
+        decline_target_static = findViewById(R.id.call_decline_target);
+        decline_rail_static = findViewById(R.id.call_decline_rail);
+        decline_hint_static = findViewById(R.id.call_decline_hint);
         audio_meters_view = findViewById(R.id.call_audio_meters);
         decline_button = (ImageButton) findViewById(R.id.decline_button);
         answer_target = (ImageView) findViewById(R.id.call_answer_target);
@@ -1096,29 +1106,20 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             @Override
             public boolean onTouch(View v, MotionEvent event)
             {
-                Log.i(TAG, "decline_button_pressed:000");
-
                 try
                 {
+                    if (is_incoming_answer_screen())
+                    {
+                        // a call waits for an answer: a touch alone must not
+                        // decline it, the button has to be dragged up
+                        return handle_decline_drag(event);
+                    }
+
+                    // call is running: the red button hangs up on touch
                     if (event.getAction() == MotionEvent.ACTION_DOWN)
                     {
                         Log.i(TAG, "decline_button_pressed:DOWN");
-
-                        if (Callstate.count_active() > 1)
-                        {
-                            // Another call is still running. The big red
-                            // button ends only the call we are looking at,
-                            // the survivor is promoted to the main view by
-                            // end_call_slot(). Tearing down the whole audio
-                            // system here would kill the other call too.
-                            Log.i(TAG, "decline_button_pressed:end primary call only");
-                            HelperCall.end_call_slot(0, true);
-                        }
-                        else
-                        {
-                            Log.i(TAG, "decline_button_pressed:on_call_ended_actions");
-                            CallAudioService.stop_me(true);
-                        }
+                        do_decline_or_hang_up();
                     }
                 }
                 catch (Exception e)
@@ -1358,6 +1359,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
      * looks a bit different from the screen of a running call:
      *   - the buttons sit higher, away from the bottom edge of the screen
      *   - the accept and decline buttons are larger
+     *   - the decline button must be dragged up, like the accept button
      *   - the audio level bars are hidden, there is no audio to show yet
      * When the call is answered the normal look comes back.
      */
@@ -1411,11 +1413,175 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 set_view_size_dp(answer_target_static, button_size_dp);
             }
+
+            // the red button has its own ring, rail and hint, but only
+            // while a call waits for an answer
+            int decline_affordance_visibility = View.GONE;
+            if (incoming_answer_screen)
+            {
+                decline_affordance_visibility = View.VISIBLE;
+            }
+            if (decline_target_static != null)
+            {
+                set_view_size_dp(decline_target_static, button_size_dp);
+                decline_target_static.setVisibility(decline_affordance_visibility);
+            }
+            if (decline_rail_static != null)
+            {
+                decline_rail_static.setVisibility(decline_affordance_visibility);
+            }
+            if (decline_hint_static != null)
+            {
+                decline_hint_static.setVisibility(decline_affordance_visibility);
+            }
+            if (!incoming_answer_screen && (bottom_bar_view != null))
+            {
+                // the red button must sit at its normal place in a running call
+                View red_button = bottom_bar_view.findViewById(R.id.decline_button);
+                if (red_button != null)
+                {
+                    red_button.animate().cancel();
+                    red_button.setTranslationY(0f);
+                }
+            }
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    /**
+     * True while an incoming call waits for an answer. The accept button is
+     * only visible in this state.
+     */
+    static boolean is_incoming_answer_screen()
+    {
+        return (accept_button != null) && (accept_button.getVisibility() == View.VISIBLE);
+    }
+
+    /**
+     * Ends the call that is shown (decline of an incoming call or hang up of
+     * a running one). This is the work the red button always did on touch.
+     */
+    private void do_decline_or_hang_up()
+    {
+        if (Callstate.count_active() > 1)
+        {
+            // Another call is still running. The big red
+            // button ends only the call we are looking at,
+            // the survivor is promoted to the main view by
+            // end_call_slot(). Tearing down the whole audio
+            // system here would kill the other call too.
+            Log.i(TAG, "decline_button_pressed:end primary call only");
+            HelperCall.end_call_slot(0, true);
+        }
+        else
+        {
+            Log.i(TAG, "decline_button_pressed:on_call_ended_actions");
+            CallAudioService.stop_me(true);
+        }
+    }
+
+    /**
+     * Handles the lift gesture on the red button of the incoming call answer
+     * screen. Only an upward drag that reaches the threshold declines the
+     * call; a tap or a short drag springs back without declining.
+     * Always consumes the touch (returns true).
+     */
+    private boolean handle_decline_drag(MotionEvent event)
+    {
+        try
+        {
+            int action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN)
+            {
+                decline_dragging = true;
+                decline_drag_start_raw_y = event.getRawY();
+                decline_button.animate().cancel();
+                decline_button.setTranslationY(0f);
+                return true;
+            }
+            else if (action == MotionEvent.ACTION_MOVE)
+            {
+                if (decline_dragging)
+                {
+                    float dy = decline_drag_start_raw_y - event.getRawY();
+                    if (dy < 0f)
+                    {
+                        dy = 0f;
+                    }
+                    if (dy > answer_drag_distance_px)
+                    {
+                        dy = answer_drag_distance_px;
+                    }
+                    decline_button.setTranslationY(-dy);
+                    update_decline_drag_feedback(dy);
+                }
+                return true;
+            }
+            else if ((action == MotionEvent.ACTION_UP) || (action == MotionEvent.ACTION_CANCEL))
+            {
+                if (decline_dragging)
+                {
+                    decline_dragging = false;
+                    float dy = decline_drag_start_raw_y - event.getRawY();
+                    if ((action == MotionEvent.ACTION_UP) && (dy >= answer_drag_threshold_px))
+                    {
+                        decline_button.setTranslationY(-answer_drag_distance_px);
+                        do_decline_or_hang_up();
+                    }
+                    else
+                    {
+                        // A tap or a short drag must NOT decline: spring back.
+                        decline_button.animate().translationY(0f).setDuration(180).start();
+                        update_decline_drag_feedback(0f);
+                    }
+                }
+                return true;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "handle_decline_drag:EE01:" + e.getMessage());
+        }
+        return true;
+    }
+
+    /** Brightens the red target ring as the button approaches it. */
+    private void update_decline_drag_feedback(float dy)
+    {
+        if (decline_target_static == null)
+        {
+            return;
+        }
+        float progress = 0f;
+        if (answer_drag_distance_px > 0)
+        {
+            progress = dy / answer_drag_distance_px;
+        }
+        if (progress < 0f)
+        {
+            progress = 0f;
+        }
+        if (progress > 1f)
+        {
+            progress = 1f;
+        }
+        decline_target_static.setAlpha(0.7f + (0.3f * progress));
+    }
+
+    /** Returns the red button and its affordance to the resting state. */
+    private void reset_decline_drag()
+    {
+        decline_dragging = false;
+        if (decline_button != null)
+        {
+            decline_button.animate().cancel();
+            decline_button.setTranslationY(0f);
+        }
+        update_decline_drag_feedback(0f);
     }
 
     /**
@@ -1451,6 +1617,29 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 // above the top edge of the target ring: half of the ring,
                 // a gap, and half of the hint text itself
                 answer_hint.setTranslationY(-answer_drag_distance_px
+                        - dp((ANSWER_BUTTON_SIZE_DP_INCOMING_ANSWER / 2)
+                        + ANSWER_HINT_GAP_DP + ANSWER_HINT_HALF_HEIGHT_DP));
+            }
+
+            // the red button has the same drag distance as the green one
+            if (decline_target_static != null)
+            {
+                decline_target_static.setTranslationY(-answer_drag_distance_px);
+                decline_target_static.setAlpha(0.7f);
+            }
+            if (decline_rail_static != null)
+            {
+                ViewGroup.LayoutParams lp = decline_rail_static.getLayoutParams();
+                if (lp != null)
+                {
+                    lp.height = answer_drag_distance_px;
+                    decline_rail_static.setLayoutParams(lp);
+                }
+                decline_rail_static.setTranslationY(-answer_drag_distance_px / 2f);
+            }
+            if (decline_hint_static != null)
+            {
+                decline_hint_static.setTranslationY(-answer_drag_distance_px
                         - dp((ANSWER_BUTTON_SIZE_DP_INCOMING_ANSWER / 2)
                         + ANSWER_HINT_GAP_DP + ANSWER_HINT_HALF_HEIGHT_DP));
             }
@@ -1569,6 +1758,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             accept_button.setTranslationY(0f);
         }
         update_answer_drag_feedback(0f);
+        reset_decline_drag();
     }
 
     /**

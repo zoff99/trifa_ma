@@ -1108,7 +1108,45 @@
             android:id="@+id/call_action_end"
             android:layout_width="0dp"
             android:layout_height="56dp"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- Drag-to-decline affordance, same idea as the drag-to-answer
+                 one in the box of the accept button. These three views are
+                 only shown while a call waits for an answer (Java switches
+                 them, see update_incoming_answer_layout()). A tap does NOT
+                 decline there; the button must be dragged up to the ring. -->
+            <TextView
+                android:id="@+id/call_decline_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/call_drag_to_decline"
+                android:textColor="@color/call_text_meta"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/call_decline_target"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="center"
+                android:background="@drawable/call_decline_target"
+                android:contentDescription="@null"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/call_ic_end"
+                android:tint="#E5484D"
+                android:visibility="gone" />
+
+            <View
+                android:id="@+id/call_decline_rail"
+                android:layout_width="2dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:background="@drawable/call_decline_rail"
+                android:visibility="gone" />
 
             <ImageButton
                 android:id="@+id/decline_button"
