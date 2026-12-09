@@ -1412,7 +1412,10 @@ public class HelperFiletransfer
                     // Fallback: extract extension from the filename
                     String fileName = filename_fullpath;
                     int lastSlash = Math.max(fileName.lastIndexOf('/'), fileName.lastIndexOf('\\'));
-                    if (lastSlash >= 0) fileName = fileName.substring(lastSlash + 1);
+                    if (lastSlash >= 0)
+                    {
+                        fileName = fileName.substring(lastSlash + 1);
+                    }
 
                     int lastDotIndex = fileName.lastIndexOf('.');
                     if (lastDotIndex > 0)
@@ -1488,7 +1491,9 @@ public class HelperFiletransfer
                     Toast.makeText(context, "Critical error sharing file.", Toast.LENGTH_SHORT).show();
                 }
             }
-            catch (Exception ignored) {}
+            catch (Exception ignored)
+            {
+            }
         }
     }
 
@@ -1597,7 +1602,9 @@ public class HelperFiletransfer
                                     filename_without_path = filename_fullpath.substring(lastSlash + 1);
                                 }
                             }
-                            catch (Exception ignored) {}
+                            catch (Exception ignored)
+                            {
+                            }
 
                             // 6. Detect MIME type so the system knows which app to open
                             String mimeType = "application/octet-stream";
@@ -1616,7 +1623,10 @@ public class HelperFiletransfer
                                         String ext = filename_without_path.substring(lastDotIndex + 1).toLowerCase();
                                         android.webkit.MimeTypeMap myMime = android.webkit.MimeTypeMap.getSingleton();
                                         String detectedMimeType = myMime.getMimeTypeFromExtension(ext);
-                                        if (detectedMimeType != null) mimeType = detectedMimeType;
+                                        if (detectedMimeType != null)
+                                        {
+                                            mimeType = detectedMimeType;
+                                        }
                                     }
                                 }
                             }
@@ -1710,7 +1720,9 @@ public class HelperFiletransfer
                                     Toast.makeText(v.getContext(), "Critical error opening file.", Toast.LENGTH_SHORT).show();
                                 }
                             }
-                            catch (Exception ignored) {}
+                            catch (Exception ignored)
+                            {
+                            }
                         }
                     }
                     return true;
