@@ -355,11 +355,13 @@ public class HelperMessage
                                                 e.printStackTrace();
                                             }
 
-                                            if (MainActivity.message_list_fragment != null)
+                                            if (!(MainActivity.message_list_fragment != null))
                                             {
-                                                // got it
-                                                break;
+                                                continue;
                                             }
+                                            // got it
+                                            break;
+
                                         }
                                         HelperGeneric.incmsgflow_log(TAG, "friend/add_single: row=" + m.id + " wait-loop done polls=" + loop +
                                                                       " ref=" + ((MainActivity.message_list_fragment != null) ? "set" : "null(gave up)"));
