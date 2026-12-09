@@ -251,22 +251,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        button_iobrowser_start.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    Intent intent = new Intent(getBaseContext(), IOBrowser.class);
-                    startActivity(intent);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupIobrowserStartClickListener();
 
         button_netprofiler_start.setOnClickListener(new View.OnClickListener()
         {
@@ -1211,6 +1196,27 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupIobrowserStartClickListener()
+    {
+        button_iobrowser_start.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    Intent intent = new Intent(getBaseContext(), IOBrowser.class);
+                    startActivity(intent);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     Handler maint_handler = new Handler()
