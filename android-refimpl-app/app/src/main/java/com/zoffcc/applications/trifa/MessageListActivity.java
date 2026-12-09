@@ -351,18 +351,7 @@ public class MessageListActivity extends AppCompatActivity
         setupMlNewMessageTextWatcher(button01_, add_attachement_icon, send_message_icon);
 
         // fill out input text field with shared text value
-        try
-        {
-            String fillouttext = intent.getStringExtra("fillouttext");
-            if ((fillouttext != null) && (fillouttext.length() > 0))
-            {
-                ml_new_message.setText("");
-                ml_new_message.append(fillouttext);
-            }
-        }
-        catch (Exception ignored)
-        {
-        }
+        applyFillOutTextIntent(intent);
 
         final Drawable d2 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_phone).color(
                 getResources().getColor(R.color.icon_colors)).sizeDp(80);
@@ -422,6 +411,23 @@ public class MessageListActivity extends AppCompatActivity
         ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
         ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
         oncreate_finished = true;
+    }
+
+    // ---- extracted from onCreate ----
+    private void applyFillOutTextIntent(Intent intent)
+    {
+        try
+        {
+            String fillouttext = intent.getStringExtra("fillouttext");
+            if ((fillouttext != null) && (fillouttext.length() > 0))
+            {
+                ml_new_message.setText("");
+                ml_new_message.append(fillouttext);
+            }
+        }
+        catch (Exception ignored)
+        {
+        }
     }
 
     // ---- extracted from onCreate ----
