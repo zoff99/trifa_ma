@@ -47,6 +47,10 @@ import java.security.MessageDigest;
  */
 public class GlideVFSLoader implements ModelLoader<info.guardianproject.iocipher.File, java.io.InputStream> {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_31 = 31;
+
+
     private static final String TAG = "GlideVFSLoader";
 
     public GlideVFSLoader() {
@@ -122,7 +126,7 @@ public class GlideVFSLoader implements ModelLoader<info.guardianproject.iocipher
         @Override
         public int hashCode() {
             int result = filePath.hashCode();
-            result = 31 * result + Long.hashCode(fileLength);
+            result = VALUE_31 * result + Long.hashCode(fileLength);
             return result;
         }
 
