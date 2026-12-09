@@ -25,6 +25,10 @@ import static com.zoffcc.applications.trifa.TrifaToxService.bootstrap_me;
 
 public class ConnectionManager extends BroadcastReceiver
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_0XFF888888 = 0xFF888888;
+
     private static final String TAG = "trifa.ConManager";
 
     // [ADDED] Holds the modern NetworkCallback. If non-null, the modern monitor is active.
@@ -111,7 +115,7 @@ public class ConnectionManager extends BroadcastReceiver
             this.text = text;
             this.color = (value >= 0 && value < TRANSPORT_PALETTE.COLORS.length)
                     ? TRANSPORT_PALETTE.COLORS[value]
-                    : 0xFF888888; // fallback grey
+                    : VALUE_0XFF888888; // fallback grey
         }
 
         public static NetworkTransportType fromInt(int value)
@@ -132,7 +136,7 @@ public class ConnectionManager extends BroadcastReceiver
             {
                 return TRANSPORT_PALETTE.COLORS[stateValue];
             }
-            return 0xFF888888;
+            return VALUE_0XFF888888;
         }
 
         public static int getMaxValue()
