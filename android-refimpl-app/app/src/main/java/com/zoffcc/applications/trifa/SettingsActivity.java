@@ -77,7 +77,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.TOX_PUSH_MSG_APP_WEBDOW
 
 public class SettingsActivity extends AppCompatActivity
 {
-    private static final String TAG = "trifa.SettingsActivity";
 
     private SettingsFragment settingsFragment;
     private EditText searchInput;
