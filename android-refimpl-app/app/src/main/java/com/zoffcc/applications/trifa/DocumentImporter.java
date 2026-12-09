@@ -294,10 +294,20 @@ public class DocumentImporter {
                 } finally {
                     // Ensure streams are closed even if an exception occurs
                     if (in != null) {
-                        try { in.close(); } catch (Exception ignored) {}
+                        try
+                        {
+                            in.close();
+                        } catch (Exception ignored)
+                        {
+                        }
                     }
                     if (out != null) {
-                        try { out.close(); } catch (Exception ignored) {}
+                        try
+                        {
+                            out.close();
+                        } catch (Exception ignored)
+                        {
+                        }
                     }
                 }
             }
