@@ -166,6 +166,7 @@ public class HelperMessage
         }
     }
 
+    // FLOW receipt | in | db | mark Message read + rcvd timestamp
     static void update_message_in_db_read_rcvd_timestamp_rawmsgbytes(final Message m)
     {
         try
@@ -1504,6 +1505,7 @@ public class HelperMessage
         }
     }
 
+    // FLOW receipt-out | out | proc | sync message answer -> send read receipt
     static void sync_messagev2_answer(ByteBuffer raw_message_buf_wrapped, long friend_number, ByteBuffer msg_id_buffer, String real_sender_as_hex_string, String msg_id_as_hex_string_wrapped)
     {
         // we got an "msg receipt" from the relay

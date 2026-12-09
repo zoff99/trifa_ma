@@ -1275,6 +1275,7 @@ public class HelperFriend
         return ret;
     }
 
+    // FLOW receipt-out | out | wrap | build receipt -> native tox_util_friend_send_msg_receipt_v2
     static void send_friend_msg_receipt_v2_wrapper(final long friend_number, final int msg_type, final ByteBuffer msg_id_buffer, long t_sec_receipt)
     {
         // (msg_type == 1) msgV2 direct message
@@ -1284,6 +1285,7 @@ public class HelperFriend
         if (msg_type == 1)
         {
             // send message receipt v2
+            // FLOW receipt-out | out | nat | tox_util_friend_send_msg_receipt_v2
             MainActivity.tox_util_friend_send_msg_receipt_v2(friend_number, t_sec_receipt, msg_id_buffer);
 
             try

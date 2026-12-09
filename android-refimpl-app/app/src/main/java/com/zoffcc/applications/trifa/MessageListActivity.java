@@ -1930,6 +1930,7 @@ public class MessageListActivity extends AppCompatActivity
         long file_size_wrapped = -1;
     }
 
+    // FLOW file-out | out | ui | attach/send file -> DB Filetransfer + native tox_file_send
     static void add_outgoing_file(Context c, long friendnum, String filepath, String filename, Uri uri, long file_size_manual, boolean real_file_path, boolean update_message_view, boolean use_file_size_manual)
     {
         // Log.i(TAG, "add_outgoing_file:001");

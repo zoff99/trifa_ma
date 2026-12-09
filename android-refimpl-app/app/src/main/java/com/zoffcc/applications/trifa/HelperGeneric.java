@@ -2850,6 +2850,7 @@ public class HelperGeneric
                                 // Log.i(TAG,
                                 //      "receive_incoming_message:ACK1:" + get_friend_name_from_num(friend_number_real_sender) + " " +
                                 //      msg_id_as_hex_string);
+                                // FLOW receipt-out | out | proc | auto read-receipt back to sender on incoming message
                                 HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number_real_sender, msg_type, msg_id_buffer,
                                                                                 (pin_timestamp / VALUE_1000));
                                 return;
