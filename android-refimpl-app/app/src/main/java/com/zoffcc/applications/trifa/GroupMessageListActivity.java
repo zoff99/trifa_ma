@@ -2068,184 +2068,7 @@ public class GroupMessageListActivity extends AppCompatActivity
     {
         if (PREF__X_persistent_peerlist)
         {
-            HelperGeneric.perf_log(TAG, "peers:branch=persistent");
-            // 1. Get the atomic, thread-safe snapshot from the middleware
-            List<MainActivity.MidPeerEntry> mid_peers = MainActivity.get_mid_peer_list_snapshot();
-            if (mid_peers == null || mid_peers.isEmpty())
-            {
-                HelperGeneric.perf_log(TAG, "peers:snapshot-empty:exit");
-                return;
-            }
-            HelperGeneric.perf_log(TAG, "peers:snapshot n=" + mid_peers.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-            perf_t = SystemClock.elapsedRealtime();
-
-            final long conference_num = tox_group_by_groupid__wrapper(group_id);
-
-            // Get our own pubkey to flag the "self" peer
-            String self_pubkey = "";
-            try
-            {
-                self_pubkey = tox_group_self_get_public_key(conference_num);
-                if (self_pubkey == null)
-                {
-                        self_pubkey = "";
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            // 2. Sort the MidPeerEntry snapshot directly before building the UI list
-            List<MainActivity.MidPeerEntry> sorted_mid_peers = new ArrayList<>(mid_peers);
-            try
-            {
-                String finalSelf_pubkey = self_pubkey;
-                Collections.sort(sorted_mid_peers, new Comparator<MainActivity.MidPeerEntry>()
-                {
-                    @Override
-                    public int compare(MainActivity.MidPeerEntry p1, MainActivity.MidPeerEntry p2)
-                    {
-                        // --- TIER 1: Myself always first ---
-                        boolean p1_self =
-                                p1.identity_key_hex != null && p1.identity_key_hex.equalsIgnoreCase(finalSelf_pubkey);
-                        boolean p2_self =
-                                p2.identity_key_hex != null && p2.identity_key_hex.equalsIgnoreCase(finalSelf_pubkey);
-                        if (p1_self && !p2_self)
-                        {
-                                return -1;
-                        }
-                        if (!p1_self && p2_self)
-                        {
-                                return 1;
-                        }
-                        if (p1_self && p2_self)
-                        {
-                                return 0;
-                        }
-
-                        // --- TIER 2: Online before Offline (0=NONE, 1=TCP, 2=UDP) ---
-                        boolean p1_online = (p1.connection_status != 0);
-                        boolean p2_online = (p2.connection_status != 0);
-                        if (p1_online && !p2_online)
-                        {
-                                return -1;
-                        }
-                        if (!p1_online && p2_online)
-                        {
-                                return 1;
-                        }
-
-                        // --- TIER 3: Role order (FOUNDER=0, MOD=1, USER=2, OBSERVER=3) ---
-                        if (p1.role != p2.role)
-                        {
-                            return Integer.compare(p1.role, p2.role);
-                        }
-
-                        // --- TIER 4: Alphabetical by nickname ---
-                        String name1 = p1.nickname != null ? p1.nickname : "";
-                        String name2 = p2.nickname != null ? p2.nickname : "";
-                        return name1.compareToIgnoreCase(name2);
-                    }
-                });
-            }
-            catch (Exception ignored)
-            {
-            }
-
-            HelperGeneric.perf_log(TAG, "peers:sort +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-            List<group_list_peer> group_peers_combined = new ArrayList<>();
-            int i = 0;
-            // capture BEFORE enriching: a DB write during the build must force a rebuild next cycle
-            final long db_version_at_build_start = MainActivity.group_peer_db_write_version.get();
-            long new_tag_expiry = Long.MAX_VALUE;
-            final long now_ms = System.currentTimeMillis();
-
-            // 3. Iterate the sorted snapshot to build the UI list
-            for (MainActivity.MidPeerEntry entry : sorted_mid_peers)
-            {
-                // --- HIDE PERMANENTLY LEFT PEERS FROM THE UI ---
-                // The middleware keeps them for security (tombstones),
-                // but we don't need to show them in the sidebar.
-                if (entry.is_left())
-                {
-                    continue;
-                }
-                // -----------------------------------------------
-
-                try
-                {
-                    String peer_pubkey_temp = entry.identity_key_hex;
-                    String peer_name = entry.nickname != null ? entry.nickname : "";
-                    int peerrole = entry.role;
-                    int connection_status = entry.connection_status;
-
-                    // Enrich with local DB data (e.g. notification settings, "_NEW_" tag)
-                    GroupPeerDB peer_from_db = null;
-                    try
-                    {
-                        peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(
-                                group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
-                    }
-                    catch (Exception e)
-                    {
-                        // DB miss, ignore
-                    }
-
-                    if (peer_from_db != null)
-                    {
-                        long tag_expiry = peer_from_db.first_join_timestamp + NGC_NEW_PEERS_TIMEDELTA_IN_MS;
-                        if (tag_expiry > now_ms)
-                        {
-                            peer_name = "_NEW_ " + peer_name;
-                            if (tag_expiry < new_tag_expiry)
-                            {
-                                new_tag_expiry = tag_expiry;
-                            }
-                        }
-                    }
-
-                    String role_char = ToxVars.Tox_Group_Role.value_char(peerrole);
-                    String pubkey_prefix = (peer_pubkey_temp != null &&
-                                            peer_pubkey_temp.length() >= VALUE_6) ? peer_pubkey_temp.substring(0, VALUE_6) : (
-                            peer_pubkey_temp != null ? peer_pubkey_temp : "");
-
-                    String peer_name_temp = role_char + " " + peer_name + " :" + i + ": " + pubkey_prefix;
-
-                    group_list_peer glp = new group_list_peer();
-                    glp.self = peer_pubkey_temp != null && peer_pubkey_temp.equalsIgnoreCase(self_pubkey);
-                    glp.notification_silent = (peer_from_db != null) ? peer_from_db.notification_silent : false;
-                    glp.peer_pubkey = peer_pubkey_temp;
-                    glp.peer_num = i;
-                    glp.peer_name = peer_name_temp;
-                    glp.peer_connection_status = connection_status;
-
-                    group_peers_combined.add(glp);
-                    i++;
-                }
-                catch (Exception ignored)
-                {
-                }
-            }
-
-            HelperGeneric.perf_log(TAG, "peers:db-enrich n=" + group_peers_combined.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-            perf_t = SystemClock.elapsedRealtime();
-            // 4. Push to UI (already perfectly sorted by the Comparator above!)
-            for (group_list_peer peerl : group_peers_combined)
-            {
-                add_group_user(peerl.peer_pubkey, peerl.peer_num, peerl.peer_name, peerl.peer_connection_status,
-                               peerl.self, peerl.notification_silent);
-            }
-            HelperGeneric.perf_log(TAG, "peers:add-group-users +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-            // remember what we built so unchanged refreshes can be skipped
-            List<String> built_tuples = peer_list_tuples(mid_peers);
-            last_peer_list_tuples = built_tuples;
-            last_peer_list_fingerprint = peer_list_fingerprint(built_tuples, self_pubkey);
-            last_peer_list_db_version = db_version_at_build_start;
-            next_new_tag_expiry = new_tag_expiry;
-            HelperGeneric.perf_log(TAG, "peers:persistent-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+            bindPeerListPersistentMode(perf_t0, perf_t);
         }
         else
         {
@@ -2406,6 +2229,189 @@ public class GroupMessageListActivity extends AppCompatActivity
             }
             HelperGeneric.perf_log(TAG, "peers:legacy-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         }
+    }
+
+    // ---- extracted from bindPersistentPeerList (then branch) ----
+    private void bindPeerListPersistentMode(long perf_t0, long perf_t)
+    {
+        HelperGeneric.perf_log(TAG, "peers:branch=persistent");
+        // 1. Get the atomic, thread-safe snapshot from the middleware
+        List<MainActivity.MidPeerEntry> mid_peers = MainActivity.get_mid_peer_list_snapshot();
+        if (mid_peers == null || mid_peers.isEmpty())
+        {
+            HelperGeneric.perf_log(TAG, "peers:snapshot-empty:exit");
+            return;
+        }
+        HelperGeneric.perf_log(TAG, "peers:snapshot n=" + mid_peers.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        perf_t = SystemClock.elapsedRealtime();
+
+        final long conference_num = tox_group_by_groupid__wrapper(group_id);
+
+        // Get our own pubkey to flag the "self" peer
+        String self_pubkey = "";
+        try
+        {
+            self_pubkey = tox_group_self_get_public_key(conference_num);
+            if (self_pubkey == null)
+            {
+                    self_pubkey = "";
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        // 2. Sort the MidPeerEntry snapshot directly before building the UI list
+        List<MainActivity.MidPeerEntry> sorted_mid_peers = new ArrayList<>(mid_peers);
+        try
+        {
+            String finalSelf_pubkey = self_pubkey;
+            Collections.sort(sorted_mid_peers, new Comparator<MainActivity.MidPeerEntry>()
+            {
+                @Override
+                public int compare(MainActivity.MidPeerEntry p1, MainActivity.MidPeerEntry p2)
+                {
+                    // --- TIER 1: Myself always first ---
+                    boolean p1_self =
+                            p1.identity_key_hex != null && p1.identity_key_hex.equalsIgnoreCase(finalSelf_pubkey);
+                    boolean p2_self =
+                            p2.identity_key_hex != null && p2.identity_key_hex.equalsIgnoreCase(finalSelf_pubkey);
+                    if (p1_self && !p2_self)
+                    {
+                            return -1;
+                    }
+                    if (!p1_self && p2_self)
+                    {
+                            return 1;
+                    }
+                    if (p1_self && p2_self)
+                    {
+                            return 0;
+                    }
+
+                    // --- TIER 2: Online before Offline (0=NONE, 1=TCP, 2=UDP) ---
+                    boolean p1_online = (p1.connection_status != 0);
+                    boolean p2_online = (p2.connection_status != 0);
+                    if (p1_online && !p2_online)
+                    {
+                            return -1;
+                    }
+                    if (!p1_online && p2_online)
+                    {
+                            return 1;
+                    }
+
+                    // --- TIER 3: Role order (FOUNDER=0, MOD=1, USER=2, OBSERVER=3) ---
+                    if (p1.role != p2.role)
+                    {
+                        return Integer.compare(p1.role, p2.role);
+                    }
+
+                    // --- TIER 4: Alphabetical by nickname ---
+                    String name1 = p1.nickname != null ? p1.nickname : "";
+                    String name2 = p2.nickname != null ? p2.nickname : "";
+                    return name1.compareToIgnoreCase(name2);
+                }
+            });
+        }
+        catch (Exception ignored)
+        {
+        }
+
+        HelperGeneric.perf_log(TAG, "peers:sort +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+    perf_t = SystemClock.elapsedRealtime();
+        List<group_list_peer> group_peers_combined = new ArrayList<>();
+        int i = 0;
+        // capture BEFORE enriching: a DB write during the build must force a rebuild next cycle
+        final long db_version_at_build_start = MainActivity.group_peer_db_write_version.get();
+        long new_tag_expiry = Long.MAX_VALUE;
+        final long now_ms = System.currentTimeMillis();
+
+        // 3. Iterate the sorted snapshot to build the UI list
+        for (MainActivity.MidPeerEntry entry : sorted_mid_peers)
+        {
+            // --- HIDE PERMANENTLY LEFT PEERS FROM THE UI ---
+            // The middleware keeps them for security (tombstones),
+            // but we don't need to show them in the sidebar.
+            if (entry.is_left())
+            {
+                continue;
+            }
+            // -----------------------------------------------
+
+            try
+            {
+                String peer_pubkey_temp = entry.identity_key_hex;
+                String peer_name = entry.nickname != null ? entry.nickname : "";
+                int peerrole = entry.role;
+                int connection_status = entry.connection_status;
+
+                // Enrich with local DB data (e.g. notification settings, "_NEW_" tag)
+                GroupPeerDB peer_from_db = null;
+                try
+                {
+                    peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(
+                            group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
+                }
+                catch (Exception e)
+                {
+                    // DB miss, ignore
+                }
+
+                if (peer_from_db != null)
+                {
+                    long tag_expiry = peer_from_db.first_join_timestamp + NGC_NEW_PEERS_TIMEDELTA_IN_MS;
+                    if (tag_expiry > now_ms)
+                    {
+                        peer_name = "_NEW_ " + peer_name;
+                        if (tag_expiry < new_tag_expiry)
+                        {
+                            new_tag_expiry = tag_expiry;
+                        }
+                    }
+                }
+
+                String role_char = ToxVars.Tox_Group_Role.value_char(peerrole);
+                String pubkey_prefix = (peer_pubkey_temp != null &&
+                                        peer_pubkey_temp.length() >= VALUE_6) ? peer_pubkey_temp.substring(0, VALUE_6) : (
+                        peer_pubkey_temp != null ? peer_pubkey_temp : "");
+
+                String peer_name_temp = role_char + " " + peer_name + " :" + i + ": " + pubkey_prefix;
+
+                group_list_peer glp = new group_list_peer();
+                glp.self = peer_pubkey_temp != null && peer_pubkey_temp.equalsIgnoreCase(self_pubkey);
+                glp.notification_silent = (peer_from_db != null) ? peer_from_db.notification_silent : false;
+                glp.peer_pubkey = peer_pubkey_temp;
+                glp.peer_num = i;
+                glp.peer_name = peer_name_temp;
+                glp.peer_connection_status = connection_status;
+
+                group_peers_combined.add(glp);
+                i++;
+            }
+            catch (Exception ignored)
+            {
+            }
+        }
+
+        HelperGeneric.perf_log(TAG, "peers:db-enrich n=" + group_peers_combined.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        perf_t = SystemClock.elapsedRealtime();
+        // 4. Push to UI (already perfectly sorted by the Comparator above!)
+        for (group_list_peer peerl : group_peers_combined)
+        {
+            add_group_user(peerl.peer_pubkey, peerl.peer_num, peerl.peer_name, peerl.peer_connection_status,
+                           peerl.self, peerl.notification_silent);
+        }
+        HelperGeneric.perf_log(TAG, "peers:add-group-users +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+    perf_t = SystemClock.elapsedRealtime();
+        // remember what we built so unchanged refreshes can be skipped
+        List<String> built_tuples = peer_list_tuples(mid_peers);
+        last_peer_list_tuples = built_tuples;
+        last_peer_list_fingerprint = peer_list_fingerprint(built_tuples, self_pubkey);
+        last_peer_list_db_version = db_version_at_build_start;
+        next_new_tag_expiry = new_tag_expiry;
+        HelperGeneric.perf_log(TAG, "peers:persistent-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
     }
 
     @Override
