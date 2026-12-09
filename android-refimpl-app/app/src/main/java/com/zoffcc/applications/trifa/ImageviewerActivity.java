@@ -271,6 +271,41 @@ public class ImageviewerActivity extends AppCompatActivity
         updateBottomInfo(currentImageIndex);
 
         // Update info when user swipes to a different image
+        bindImageScrollListener();
+
+        // --- Share Button Logic ---
+        btnShare.setOnClickListener(v ->
+                                    {
+                                        int currentPosition = layoutManager.findFirstCompletelyVisibleItemPosition();
+                                        if (currentPosition == RecyclerView.NO_POSITION)
+                                        {
+                                            currentPosition = layoutManager.findFirstVisibleItemPosition();
+                                        }
+                                        if (currentPosition >= 0 && currentPosition < imageMessages.size())
+                                        {
+                                            Message_for_img msg = imageMessages.get(currentPosition);
+                                            shareImage(msg);
+                                        }
+                                    });
+
+        // --- Info Button Logic ---
+        btnInfo.setOnClickListener(v ->
+                                   {
+                                       int currentPosition = layoutManager.findFirstCompletelyVisibleItemPosition();
+                                       if (currentPosition == RecyclerView.NO_POSITION)
+                                       {
+                                           currentPosition = layoutManager.findFirstVisibleItemPosition();
+                                       }
+                                       if (currentPosition >= 0 && currentPosition < imageMessages.size())
+                                       {
+                                           showImageDetailDialog(imageMessages.get(currentPosition));
+                                       }
+                                   });
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindImageScrollListener()
+    {
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener()
         {
             @Override
@@ -314,35 +349,6 @@ public class ImageviewerActivity extends AppCompatActivity
                 }
             }
         });
-
-        // --- Share Button Logic ---
-        btnShare.setOnClickListener(v ->
-                                    {
-                                        int currentPosition = layoutManager.findFirstCompletelyVisibleItemPosition();
-                                        if (currentPosition == RecyclerView.NO_POSITION)
-                                        {
-                                            currentPosition = layoutManager.findFirstVisibleItemPosition();
-                                        }
-                                        if (currentPosition >= 0 && currentPosition < imageMessages.size())
-                                        {
-                                            Message_for_img msg = imageMessages.get(currentPosition);
-                                            shareImage(msg);
-                                        }
-                                    });
-
-        // --- Info Button Logic ---
-        btnInfo.setOnClickListener(v ->
-                                   {
-                                       int currentPosition = layoutManager.findFirstCompletelyVisibleItemPosition();
-                                       if (currentPosition == RecyclerView.NO_POSITION)
-                                       {
-                                           currentPosition = layoutManager.findFirstVisibleItemPosition();
-                                       }
-                                       if (currentPosition >= 0 && currentPosition < imageMessages.size())
-                                       {
-                                           showImageDetailDialog(imageMessages.get(currentPosition));
-                                       }
-                                   });
     }
 
     /**
