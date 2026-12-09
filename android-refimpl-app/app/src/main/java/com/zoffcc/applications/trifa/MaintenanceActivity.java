@@ -300,66 +300,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupTestNotificationClickListener();
 
-        button_test_ringtone.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                if (button_test_ringtone_start == true)
-                {
-                    button_test_ringtone_start = false;
-                    button_test_ringtone.setText("-- stop Ringtone --");
-
-                    try
-                    {
-                        Uri ringtone_uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
-                        mMediaPlayer = new MediaPlayer();
-                        mMediaPlayer.setDataSource(getApplicationContext(), ringtone_uri);
-                        final AudioManager audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-                        if (audioManager.getStreamVolume(AudioManager.STREAM_RING) != 0)
-                        {
-                            mMediaPlayer.setAudioStreamType(AudioManager.STREAM_RING);
-                            mMediaPlayer.setLooping(true);
-                            try
-                            {
-                                mMediaPlayer.prepare();
-                            }
-                            catch (Exception e1)
-                            {
-                                e1.printStackTrace();
-                            }
-                            mMediaPlayer.start();
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-                else
-                {
-                    button_test_ringtone_start = true;
-                    button_test_ringtone.setText("test Ringtone sound");
-                    try
-                    {
-                        mMediaPlayer.stop();
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-
-                    try
-                    {
-                        mMediaPlayer.release();
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-            }
-        });
+        setupTestRingtoneClickListener();
 
         String debug__sqlite_user_version = "unknown";
         try
@@ -554,6 +495,71 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupTestRingtoneClickListener()
+    {
+        button_test_ringtone.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                if (button_test_ringtone_start == true)
+                {
+                    button_test_ringtone_start = false;
+                    button_test_ringtone.setText("-- stop Ringtone --");
+
+                    try
+                    {
+                        Uri ringtone_uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
+                        mMediaPlayer = new MediaPlayer();
+                        mMediaPlayer.setDataSource(getApplicationContext(), ringtone_uri);
+                        final AudioManager audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                        if (audioManager.getStreamVolume(AudioManager.STREAM_RING) != 0)
+                        {
+                            mMediaPlayer.setAudioStreamType(AudioManager.STREAM_RING);
+                            mMediaPlayer.setLooping(true);
+                            try
+                            {
+                                mMediaPlayer.prepare();
+                            }
+                            catch (Exception e1)
+                            {
+                                e1.printStackTrace();
+                            }
+                            mMediaPlayer.start();
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                else
+                {
+                    button_test_ringtone_start = true;
+                    button_test_ringtone.setText("test Ringtone sound");
+                    try
+                    {
+                        mMediaPlayer.stop();
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    try
+                    {
+                        mMediaPlayer.release();
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
