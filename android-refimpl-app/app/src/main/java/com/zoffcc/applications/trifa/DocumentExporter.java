@@ -234,9 +234,12 @@ public class DocumentExporter {
                 return false;
             }
             for (UriPermission p : perms) {
-                if (p.getUri().equals(u) && p.isWritePermission()) {
-                    return true;
+                if (!(p.getUri().equals(u) && p.isWritePermission()))
+                {
+                    continue;
                 }
+                return true;
+
             }
         } catch (Exception ignored)
         {
@@ -268,9 +271,12 @@ public class DocumentExporter {
                 }
 
                 Object value = entry.getValue();
-                if (value instanceof String && value.equals(uriString)) {
-                    return true; // Found it in another exporter's prefs
+                if (!(value instanceof String && value.equals(uriString)))
+                {
+                    continue;
                 }
+                return true; // Found it in another exporter's prefs
+
             }
         } catch (Exception ignored)
         {
