@@ -21,7 +21,6 @@ package com.zoffcc.applications.trifa;
 
 import android.graphics.ImageFormat;
 import android.hardware.Camera;
-import android.media.Image;
 import android.os.AsyncTask;
 import android.util.Log;
 import android.view.Display;
@@ -30,7 +29,6 @@ import android.view.SurfaceHolder;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
-import java.nio.ReadOnlyBufferException;
 import java.util.List;
 
 import static com.zoffcc.applications.trifa.CallingActivity.device_orientation;
@@ -50,9 +48,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.DEBUG_VIDEO_CAPTURE_TAG
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VIDEO_FRAME_RATE_OUTGOING;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.count_video_frame_sent;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.last_video_frame_sent;
-import static com.zoffcc.applications.trifa.ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_ERROR;
-import static com.zoffcc.applications.trifa.ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_FINISHED;
-import static com.zoffcc.applications.trifa.ToxVars.TOXAV_FRIEND_CALL_STATE.TOXAV_FRIEND_CALL_STATE_NONE;
 
 public class CameraWrapper
 {
