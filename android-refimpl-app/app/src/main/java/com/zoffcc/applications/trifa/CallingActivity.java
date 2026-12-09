@@ -590,52 +590,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setup_volume_rail();
         update_volume_percent_ui(PREF__audio_play_volume_percent);
 
-        volume_slider_seekbar_01.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
-        {
-            @Override
-            public void onProgressChanged(SeekBar s, int progress_value, boolean from_user)
-            {
-                if ((progress_value >= 0) && (progress_value <= VALUE_100))
-                {
-                    PREF__audio_play_volume_percent = progress_value;
-                    try
-                    {
-                        set_audio_play_volume_percent(PREF__audio_play_volume_percent);
-                    }
-                    catch (Exception ee)
-                    {
-                        ee.printStackTrace();
-                    }
-                    try
-                    {
-                        SharedPreferences settings_cs2 = PreferenceManager.getDefaultSharedPreferences(
-                                getApplicationContext());
-                        settings_cs2.edit().putInt("audio_play_volume_percent",
-                                                   PREF__audio_play_volume_percent).apply();
-                        Log.i(TAG, "pref:set:PREF__audio_play_volume_percent=" + PREF__audio_play_volume_percent);
-                    }
-                    catch (Exception ee)
-                    {
-                        ee.printStackTrace();
-                        Log.i(TAG, "pref:set:PREF__audio_play_volume_percent:EE:" + ee.getMessage());
-                    }
-                    update_volume_percent_ui(progress_value);
-                    schedule_volume_rail_hide();
-                }
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar)
-            {
-                schedule_volume_rail_hide();
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar)
-            {
-                schedule_volume_rail_hide();
-            }
-        });
+        setupVolumeSliderSeekbar01SeekBarChangeListener();
 
 
         box_right_video_add_delay_slider_01 = (View) findViewById(R.id.video_box_right_video_add_delay_slider_01);
@@ -1157,6 +1112,57 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupVolumeSliderSeekbar01SeekBarChangeListener()
+    {
+        volume_slider_seekbar_01.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
+        {
+            @Override
+            public void onProgressChanged(SeekBar s, int progress_value, boolean from_user)
+            {
+                if ((progress_value >= 0) && (progress_value <= VALUE_100))
+                {
+                    PREF__audio_play_volume_percent = progress_value;
+                    try
+                    {
+                        set_audio_play_volume_percent(PREF__audio_play_volume_percent);
+                    }
+                    catch (Exception ee)
+                    {
+                        ee.printStackTrace();
+                    }
+                    try
+                    {
+                        SharedPreferences settings_cs2 = PreferenceManager.getDefaultSharedPreferences(
+                                getApplicationContext());
+                        settings_cs2.edit().putInt("audio_play_volume_percent",
+                                                   PREF__audio_play_volume_percent).apply();
+                        Log.i(TAG, "pref:set:PREF__audio_play_volume_percent=" + PREF__audio_play_volume_percent);
+                    }
+                    catch (Exception ee)
+                    {
+                        ee.printStackTrace();
+                        Log.i(TAG, "pref:set:PREF__audio_play_volume_percent:EE:" + ee.getMessage());
+                    }
+                    update_volume_percent_ui(progress_value);
+                    schedule_volume_rail_hide();
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar)
+            {
+                schedule_volume_rail_hide();
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar)
+            {
+                schedule_volume_rail_hide();
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
