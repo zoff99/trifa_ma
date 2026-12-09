@@ -808,14 +808,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
-        insert_emoji.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                emojiPopup.toggle();
-            }
-        });
+        setupInsertEmojiListener();
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
@@ -1272,6 +1265,19 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupInsertEmojiListener()
+    {
+        insert_emoji.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                emojiPopup.toggle();
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
