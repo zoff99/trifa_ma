@@ -435,18 +435,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         calling_friend_online_status = (View) findViewById(R.id.calling_friend_online_status);
 
         int conn_status = tox_friend_get_connection_status(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey));
-        if (conn_status == ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value)
-        {
-            calling_friend_online_status.setBackgroundColor(Color.parseColor("#04b431"));
-        }
-        else if (conn_status == ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP.value)
-        {
-            calling_friend_online_status.setBackgroundColor(Color.parseColor("#ffce00"));
-        }
-        else
-        {
-            calling_friend_online_status.setBackgroundColor(Color.parseColor("#ff0000"));
-        }
+        updateFriendOnlineStatusColor(conn_status);
 
         audio_bar_in_v = (BarLevelDrawable) findViewById(R.id.audio_bar_in_v);
         audio_bar_out_v = (BarLevelDrawable) findViewById(R.id.audio_bar_out_v);
@@ -806,6 +795,23 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setupDeclineButtonTouchListener();
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void updateFriendOnlineStatusColor(int conn_status)
+    {
+        if (conn_status == ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value)
+        {
+            calling_friend_online_status.setBackgroundColor(Color.parseColor("#04b431"));
+        }
+        else if (conn_status == ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP.value)
+        {
+            calling_friend_online_status.setBackgroundColor(Color.parseColor("#ffce00"));
+        }
+        else
+        {
+            calling_friend_online_status.setBackgroundColor(Color.parseColor("#ff0000"));
+        }
     }
 
     // ---- extracted from onCreate ----
