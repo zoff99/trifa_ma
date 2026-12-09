@@ -276,7 +276,6 @@ public class ConferenceMessagelistAdapter extends RecyclerView.Adapter implement
     public void add_list_clear(List<ConferenceMessage> new_items)
     {
         final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
         // Log.i(TAG, "add_list_clear:" + new_items);
 
         try
