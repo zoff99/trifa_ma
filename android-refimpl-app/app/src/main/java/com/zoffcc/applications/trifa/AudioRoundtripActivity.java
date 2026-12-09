@@ -367,6 +367,15 @@ public class AudioRoundtripActivity extends AppCompatActivity
 
                 stopAudioRecordingFinal();
 
+                stopAudioReceiverFinal();
+
+                Log.i(TAG, "LatencyTestThread:finished");
+                test_running = false;
+            }
+
+            // ---- extracted from run ----
+            private void stopAudioReceiverFinal()
+            {
                 try
                 {
                     if (!AudioReceiver.stopped)
@@ -380,9 +389,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
                 {
                     e.printStackTrace();
                 }
-
-                Log.i(TAG, "LatencyTestThread:finished");
-                test_running = false;
             }
 
             // ---- extracted from run ----
