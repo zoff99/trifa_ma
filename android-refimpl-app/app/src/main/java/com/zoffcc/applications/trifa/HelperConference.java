@@ -382,6 +382,7 @@ public class HelperConference
         }
     }
 
+    // FLOW msg-conf | in | db | write ConferenceMessage row + refresh conf UI
     static long insert_into_conference_message_db(final ConferenceMessage m, final boolean update_conference_view_flag)
     {
         long row_id = orma.insertIntoConferenceMessage(m);

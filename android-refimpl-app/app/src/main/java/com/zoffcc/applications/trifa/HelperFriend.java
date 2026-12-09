@@ -693,6 +693,7 @@ public class HelperFriend
         return ret;
     }
 
+    // FLOW friend-req | in | proc | add friend -> native tox_friend_add_norequest + DB FriendList + UI
     static void add_friend_to_system(final String friend_public_key, final boolean as_friends_relay, final String owner_public_key)
     {
         Thread t = new Thread()

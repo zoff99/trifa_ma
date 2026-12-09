@@ -816,6 +816,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
         }
     }
 
+    // FLOW msg-conf | out | ui | send button -> tox_conference_send_message + DB ConferenceMessage
     synchronized public void send_message_onclick(View view)
     {
         // Log.i(TAG,"send_message_onclick:---start");
@@ -847,6 +848,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
 
                     if ((msg != null) && (!msg.equalsIgnoreCase("")))
                     {
+                        // FLOW msg-conf | out | nat | tox_conference_send_message
                         int res = tox_conference_send_message(tox_conference_by_confid__wrapper(conf_id), 0, msg);
                         // Log.i(TAG, "tox_conference_send_message:result=" + res + " m=" + m);
                         if (PREF__X_battery_saving_mode)
@@ -859,6 +861,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
                         if (res > -1)
                         {
                             // message was sent OK
+                            // FLOW msg-conf | out | db | insert ConferenceMessage row
                             insert_into_conference_message_db(m, true);
                             ml_new_conf_message.setText("");
                         }

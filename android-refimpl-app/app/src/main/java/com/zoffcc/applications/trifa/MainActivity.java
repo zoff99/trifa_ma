@@ -5675,6 +5675,7 @@ public class MainActivity extends AppCompatActivity
      *                      rates are 8000, 12000, 16000, 24000, or 48000.
      */
     public static native int toxav_audio_send_frame(long friend_number, long sample_count, int channels, long sampling_rate);
+    // FLOW call | in | jni | native toxav call signaling -> HelperCall/Callstate + CallingActivity UI
     // --------------- AV -------------
     // --------------- AV -------------
     // --------------- AV -------------
@@ -5784,6 +5785,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW av-video | in | jni | native incoming video frame -> render path -> video surface UI
     static void android_toxav_callback_video_receive_frame_pts_cb_method(long friend_number, long frame_width_px, long frame_height_px, long ystride, long ustride, long vstride, long pts)
     {
 /*
@@ -5811,6 +5813,7 @@ public class MainActivity extends AppCompatActivity
                                                              ustride, vstride);
     }
 
+    // FLOW av-video | in | jni | native incoming video frame -> render path -> video surface UI
     static void android_toxav_callback_video_receive_frame_cb_method(long friend_number, long frame_width_px, long frame_height_px, long ystride, long ustride, long vstride)
     {
         final long incoming_video_frame_ts = System.currentTimeMillis();
@@ -5974,6 +5977,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW av-video | in | jni | native incoming video frame -> render path -> video surface UI
     static void android_toxav_callback_video_receive_frame_h264_cb_method(long friend_number, long buf_size)
     {
         // HINT: Disabled. this is now handled by c-toxcore. how nice.
@@ -6009,6 +6013,7 @@ public class MainActivity extends AppCompatActivity
         CallAudioService.stop_me(false);
     }
 
+    // FLOW call | in | jni | native toxav call signaling -> HelperCall/Callstate + CallingActivity UI
     static void android_toxav_callback_call_state_cb_method(long friend_number, int a_TOXAV_FRIEND_CALL_STATE)
     {
         // we are on the tox thread here, handle the news on the main thread
@@ -6097,6 +6102,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW call | in | jni | native toxav call signaling -> HelperCall/Callstate + CallingActivity UI
     static void android_toxav_callback_bit_rate_status_cb_method(long friend_number, long audio_bit_rate, long video_bit_rate)
     {
         final Callstate rate_call = Callstate.get_by_friend_number(friend_number);
@@ -6170,6 +6176,7 @@ public class MainActivity extends AppCompatActivity
         // TODO: suggested bitrates!!!! ---------------
     }
 
+    // FLOW call | in | jni | native toxav call signaling -> HelperCall/Callstate + CallingActivity UI
     static void android_toxav_callback_call_comm_cb_method(long friend_number, long a_TOXAV_CALL_COMM_INFO, long comm_number)
     {
         // Log.i(TAG, "android_toxav_callback_call_comm_cb_method:" + a_TOXAV_CALL_COMM_INFO + ":" + comm_number);
@@ -6293,6 +6300,7 @@ public class MainActivity extends AppCompatActivity
     static long global_last_video_pts = 0;
     static long global_last_video_ts = 0;
 
+    // FLOW av-audio | in | jni | native incoming audio frame -> audio playback
     static void android_toxav_callback_audio_receive_frame_pts_cb_method(long friend_number, long sample_count, int channels, long sampling_rate, long pts)
     {
         /*
@@ -6328,6 +6336,7 @@ public class MainActivity extends AppCompatActivity
         android_toxav_callback_audio_receive_frame_cb_method(friend_number, sample_count, channels, sampling_rate);
     }
 
+    // FLOW av-audio | in | jni | native incoming audio frame -> audio playback
     static void android_toxav_callback_audio_receive_frame_cb_method(long friend_number, long sample_count, int channels, long sampling_rate)
     {
         // Log.i(TAG,
@@ -6548,6 +6557,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW av-audio | in | jni | native incoming audio frame -> audio playback
     static void android_toxav_callback_group_audio_receive_frame_cb_method(long conference_number, long peer_number, long sample_count, int channels, long sampling_rate)
     {
         if (!Callstate.get().audio_ngc_group_active)
@@ -6735,6 +6745,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW conn | in | jni | native self connection status -> bootstrap + status UI
     // -------- called by AV native methods --------
     // -------- called by AV native methods --------
     // -------- called by AV native methods --------
@@ -6821,6 +6832,7 @@ public class MainActivity extends AppCompatActivity
         // -- notification ------------------
     }
 
+    // FLOW presence | in | jni | native name/status/typing/connection -> DB FriendList + UI presence
     static void android_tox_callback_friend_name_cb_method(long friend_number, String friend_name, long length)
     {
         // Log.i(TAG, "friend_alias_name:friend:" + friend_number + " name:" + friend_alias_name);
@@ -6835,6 +6847,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW presence | in | jni | native name/status/typing/connection -> DB FriendList + UI presence
     static void android_tox_callback_friend_status_message_cb_method(long friend_number, String status_message, long length)
     {
         // Log.i(TAG, "friend_status_message:friend:" + friend_number + " status message:" + status_message);
@@ -6848,6 +6861,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW presence | in | jni | native name/status/typing/connection -> DB FriendList + UI presence
     static void android_tox_callback_friend_status_cb_method(long friend_number, int a_TOX_USER_STATUS)
     {
         // Log.i(TAG, "friend_status:friend:" + friend_number + " status:" + a_TOX_USER_STATUS);
@@ -6879,6 +6893,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW presence | in | jni | native name/status/typing/connection -> DB FriendList + UI presence
     static void android_tox_callback_friend_connection_status_cb_method(long friend_number, int a_TOX_CONNECTION)
     {
         // Calls come first, and they do not depend on the friend database:
@@ -7109,6 +7124,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW presence | in | jni | native name/status/typing/connection -> DB FriendList + UI presence
     static void android_tox_callback_friend_typing_cb_method(long friend_number, final int typing)
     {
         // Log.i(TAG, "friend_typing_cb:fn=" + friend_number + " typing=" + typing);
@@ -7153,6 +7169,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW receipt | in | jni | native read receipt -> DB Message read flag + UI
     static void android_tox_callback_friend_read_receipt_message_v2_cb_method(final long friend_number, long ts_sec, byte[] msg_id)
     {
         if (PREF__X_battery_saving_mode)
@@ -7273,6 +7290,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW receipt | in | jni | native read receipt -> DB Message read flag + UI
     static void android_tox_callback_friend_read_receipt_cb_method(long friend_number, long message_id)
     {
         // Log.i(TAG,
@@ -7343,6 +7361,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW friend-req | in | jni | native friend request -> HelperFriend.add_friend_to_system -> DB FriendList + UI
     static void android_tox_callback_friend_request_cb_method(String friend_public_key, String friend_request_message, long length)
     {
         // Log.i(TAG, "friend_request:friend:" + friend_public_key + " friend request message:" + friend_request_message);
@@ -7354,6 +7373,7 @@ public class MainActivity extends AppCompatActivity
         display_toast(context_s.getString(R.string.invite_friend_success), false, 300);
     }
 
+    // FLOW msg-1to1 | in | jni | native 1:1 message -> HelperGeneric.receive_incoming_message -> DB Message + UI
     static void android_tox_callback_friend_message_v2_cb_method(long friend_number, String friend_message, long length, long ts_sec, long ts_ms, byte[] raw_message, long raw_message_length)
     {
         // Log.i(TAG, "friend_message_v2_cb::IN:fn=" + get_friend_name_from_num(friend_number) + " len=" + length);
@@ -7369,6 +7389,7 @@ public class MainActivity extends AppCompatActivity
                                                null, null, 0);
     }
 
+    // FLOW packet | in | jni | native lossless/custom packet -> msgv3 / av signaling
     static void android_tox_callback_friend_lossless_packet_cb_method(long friend_number, byte[] data, long length)
     {
         // Log.i(TAG, "friend_lossless_packet_cb::IN:fn=" + get_friend_name_from_num(friend_number) + " len=" + length +
@@ -7413,6 +7434,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW msg-1to1 | in | jni | native 1:1 message -> HelperGeneric.receive_incoming_message -> DB Message + UI
     static void android_tox_callback_friend_sync_message_v2_cb_method(long friend_number, long ts_sec, long ts_ms, byte[] raw_message, long raw_message_length, byte[] raw_data, long raw_data_length)
     {
         // Log.i(TAG, "friend_sync_message_v2_cb::IN:fn=" + get_friend_name_from_num(friend_number));
@@ -7690,6 +7712,7 @@ public class MainActivity extends AppCompatActivity
         send_friend_msg_receipt_v2_wrapper(friend_number, 4, msg_id_buffer, (System.currentTimeMillis() / 1000));
     }
 
+    // FLOW msg-1to1 | in | jni | native 1:1 message -> HelperGeneric.receive_incoming_message -> DB Message + UI
     // --- incoming message ---
     // --- incoming message ---
     // --- incoming message ---
@@ -7707,6 +7730,7 @@ public class MainActivity extends AppCompatActivity
         HelperGeneric.receive_incoming_message(0, message_type, friend_number, friend_message, null, 0, null,
                                                msgV3hash_bin, message_timestamp);
     }
+    // FLOW file-in | in | jni | native file transfer -> HelperFiletransfer -> DB Filetransfer/FileDB + UI
     // --- incoming message ---
     // --- incoming message ---
     // --- incoming message ---
@@ -7816,6 +7840,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW file-in | in | jni | native file transfer -> HelperFiletransfer -> DB Filetransfer/FileDB + UI
     static void android_tox_callback_file_chunk_request_cb_method(long friend_number, long file_number, long position, long length)
     {
         long t1 = System.nanoTime() / 1_000_000;
@@ -8217,6 +8242,7 @@ public class MainActivity extends AppCompatActivity
         if ((t2 - t1) > 10000) HelperGeneric.battery_sleep_log_add("SLOW_CALLBACK:part=file_chunk_request_2|dur=" + (t2 - t1) + "ms");
     }
 
+    // FLOW file-in | in | jni | native file transfer -> HelperFiletransfer -> DB Filetransfer/FileDB + UI
     static void android_tox_callback_file_recv_cb_method(long friend_number, long file_number, int a_TOX_FILE_KIND, long file_size, String filename, long filename_length)
     {
         // HINT: ~~IOCipher can only handle files up to 2GBytes in size~~
@@ -8656,6 +8682,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW file-in | in | jni | native file transfer -> HelperFiletransfer -> DB Filetransfer/FileDB + UI
     static void android_tox_callback_file_recv_chunk_cb_method(long friend_number, long file_number, long position, byte[] data, long length)
     {
         long t1 = System.nanoTime() / 1_000_000;
@@ -8893,6 +8920,7 @@ public class MainActivity extends AppCompatActivity
         if ((t2 - t1) > 10000) HelperGeneric.battery_sleep_log_add("SLOW_CALLBACK:part=file_recv_chunk_3|dur=" + (t2 - t1) + "ms");
     }
 
+    // FLOW log | in | jni | native tox log -> Android logcat
     // void test(int i)
     // {
     //    Log.i(TAG, "test:" + i);
@@ -8911,6 +8939,7 @@ public class MainActivity extends AppCompatActivity
     {
         Log.i(TAG, text);
     }
+    // FLOW conf-mgmt | in | jni | native conference lifecycle -> HelperConference -> DB ConferenceDB + UI
     // -------- called by native methods --------
     // -------- called by native methods --------
     // -------- called by native methods --------
@@ -8933,6 +8962,7 @@ public class MainActivity extends AppCompatActivity
         HelperGeneric.update_savedata_file_wrapper();
     }
 
+    // FLOW conf-mgmt | in | jni | native conference lifecycle -> HelperConference -> DB ConferenceDB + UI
     static void android_tox_callback_conference_invite_cb_method(final long friend_number, final int a_TOX_CONFERENCE_TYPE, final byte[] cookie_buffer, final long cookie_length)
     {
         // Log.i(TAG, "conference_invite_cb:fn=" + friend_number + " type=" + a_TOX_CONFERENCE_TYPE + " cookie_length=" +
@@ -8989,6 +9019,7 @@ public class MainActivity extends AppCompatActivity
         HelperGeneric.update_savedata_file_wrapper();
     }
 
+    // FLOW msg-conf | in | jni | native conference message -> HelperConference -> DB ConferenceMessage + UI
     static void android_tox_callback_conference_message_cb_method(long conference_number, long peer_number, int a_TOX_MESSAGE_TYPE, String message_orig, long length)
     {
         if (tox_conference_get_type(conference_number) == TOX_CONFERENCE_TYPE_AV.value)
@@ -9134,6 +9165,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW conf-mgmt | in | jni | native conference lifecycle -> HelperConference -> DB ConferenceDB + UI
     static void android_tox_callback_conference_title_cb_method(long conference_number, long peer_number, String title, long title_length)
     {
         // Log.i(TAG, "conference_title_cb:" + "confnum=" + conference_number + " peernum=" + peer_number + " new_title=" +
@@ -9193,6 +9225,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW conf-mgmt | in | jni | native conference lifecycle -> HelperConference -> DB ConferenceDB + UI
     static void android_tox_callback_conference_peer_name_cb_method(long conference_number, long peer_number, String name, long name_length)
     {
         // Log.i(TAG, "conference_peer_name_cb:cf_num=" + conference_number);
@@ -9325,6 +9358,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW conf-mgmt | in | jni | native conference lifecycle -> HelperConference -> DB ConferenceDB + UI
     static void android_tox_callback_conference_peer_list_changed_cb_method(long conference_number)
     {
         // update all peers in this conference
@@ -9406,6 +9440,7 @@ public class MainActivity extends AppCompatActivity
         // update_savedata_file_wrapper();
     }
 
+    // FLOW conf-mgmt | in | jni | native conference lifecycle -> HelperConference -> DB ConferenceDB + UI
     // ------------------------
     // this is an old toxcore 0.1.x callback
     // not called anymore!!
@@ -9413,6 +9448,7 @@ public class MainActivity extends AppCompatActivity
     static void android_tox_callback_conference_namelist_change_cb_method(long conference_number, long peer_number, int a_TOX_CONFERENCE_STATE_CHANGE)
     {
     }
+    // FLOW msg-group | in | jni | native group message -> HelperGroup -> DB GroupMessage + UI
     // ------------------------
     // this is an old toxcore 0.1.x callback
     // not called anymore!!
@@ -9434,6 +9470,7 @@ public class MainActivity extends AppCompatActivity
         global_last_activity_for_GROUP_MSG_INCOMING_ts = System.currentTimeMillis();
     }
 
+    // FLOW msg-group | in | jni | native group message -> HelperGroup -> DB GroupMessage + UI
     static void android_tox_callback_group_private_message_cb_method(long group_number, long peer_id, int a_TOX_MESSAGE_TYPE, String message_orig, long length, long message_id)
     {
         android_tox_callback_group_message_cb_method_wrapper(group_number, peer_id, a_TOX_MESSAGE_TYPE, message_orig,
@@ -9444,6 +9481,7 @@ public class MainActivity extends AppCompatActivity
 
     }
 
+    // FLOW group-mgmt | in | jni | native group lifecycle -> HelperGroup -> DB GroupDB/GroupPeerDB + UI
     static void android_tox_callback_group_privacy_state_cb_method(long group_number, final int a_TOX_GROUP_PRIVACY_STATE)
     {
         Log.i(TAG,
@@ -9458,6 +9496,7 @@ public class MainActivity extends AppCompatActivity
         update_savedata_file_wrapper();
     }
 
+    // FLOW group-mgmt | in | jni | native group lifecycle -> HelperGroup -> DB GroupDB/GroupPeerDB + UI
     static void android_tox_callback_group_invite_cb_method(long friend_number, final byte[] invite_data, final long invite_data_length, String group_name)
     {
         Log.i(TAG,
@@ -9493,6 +9532,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW group-mgmt | in | jni | native group lifecycle -> HelperGroup -> DB GroupDB/GroupPeerDB + UI
     static void android_tox_callback_group_peer_join_cb_method(long group_number, long peer_id)
     {
         // Log.i(TAG, "group_peer_join_cb:group_number=" + group_number + " peer_id=" + peer_id);
@@ -9525,6 +9565,7 @@ public class MainActivity extends AppCompatActivity
         update_savedata_file_wrapper();
     }
 
+    // FLOW group-mgmt | in | jni | native group lifecycle -> HelperGroup -> DB GroupDB/GroupPeerDB + UI
     static void android_tox_callback_group_peer_exit_cb_method(long group_number, long peer_id, int a_Tox_Group_Exit_Type)
     {
         // Log.i(TAG, "group_peer_exit_cb:group_number=" + group_number + " peer_id=" + peer_id + " exit_type=" +
@@ -9539,6 +9580,7 @@ public class MainActivity extends AppCompatActivity
         update_savedata_file_wrapper();
     }
 
+    // FLOW group-mgmt | in | jni | native group lifecycle -> HelperGroup -> DB GroupDB/GroupPeerDB + UI
     static void android_tox_callback_group_peer_name_cb_method(long group_number, long peer_id)
     {
         String group_peer_pubkey = null;
@@ -9562,6 +9604,7 @@ public class MainActivity extends AppCompatActivity
         update_savedata_file_wrapper();
     }
 
+    // FLOW group-mgmt | in | jni | native group lifecycle -> HelperGroup -> DB GroupDB/GroupPeerDB + UI
     static void android_tox_callback_group_join_fail_cb_method(long group_number, int a_Tox_Group_Join_Fail)
     {
         Log.i(TAG, "group_join_fail_cb:group_number=" + group_number + " fail=" + a_Tox_Group_Join_Fail);
@@ -9569,6 +9612,7 @@ public class MainActivity extends AppCompatActivity
         update_savedata_file_wrapper();
     }
 
+    // FLOW group-mgmt | in | jni | native group lifecycle -> HelperGroup -> DB GroupDB/GroupPeerDB + UI
     static void android_tox_callback_group_self_join_cb_method(long group_number)
     {
         Log.i(TAG, "group_self_join_cb:group_number=" + group_number);
@@ -9598,6 +9642,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW group-mgmt | in | jni | native group lifecycle -> HelperGroup -> DB GroupDB/GroupPeerDB + UI
     static void android_tox_callback_group_moderation_cb_method(long group_number, long source_peer_id, long target_peer_id, int a_Tox_Group_Mod_Event)
     {
         try
@@ -9646,6 +9691,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW group-mgmt | in | jni | native group lifecycle -> HelperGroup -> DB GroupDB/GroupPeerDB + UI
     static void android_tox_callback_group_connection_status_cb_method(long group_number, int a_TOX_GROUP_CONNECTION_STATUS)
     {
         // Log.i(TAG, "group_connection_status_cb:group_number=" + group_number + " status=" + a_TOX_GROUP_CONNECTION_STATUS);
@@ -9669,6 +9715,7 @@ public class MainActivity extends AppCompatActivity
         update_savedata_file_wrapper();
     }
 
+    // FLOW group-mgmt | in | jni | native group lifecycle -> HelperGroup -> DB GroupDB/GroupPeerDB + UI
     static void android_tox_callback_group_topic_cb_method(long group_number, long peer_id, String topic, long topic_length)
     {
         // Log.i(TAG, "group_topic_cb: groupnum=" + group_number + " peer=" + peer_id + " topic=" + topic);
@@ -9683,6 +9730,7 @@ public class MainActivity extends AppCompatActivity
         update_savedata_file_wrapper();
     }
 
+    // FLOW packet | in | jni | native lossless/custom packet -> msgv3 / av signaling
     static void android_tox_callback_group_custom_packet_cb_method(long group_number, long peer_id, final byte[] data, long length)
     {
         try
@@ -9811,6 +9859,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW packet | in | jni | native lossless/custom packet -> msgv3 / av signaling
     static void android_tox_callback_group_custom_private_packet_cb_method(long group_number, long peer_id, final byte[] data, long length)
     {
         try

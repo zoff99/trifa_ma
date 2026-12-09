@@ -2523,6 +2523,7 @@ public class HelperGeneric
         return true;
     }
 
+    // FLOW msg-1to1 | out | wrap | lookup friend + native send + DB Message + UI
     /*
      * returns: send_message_result class
      *
@@ -2585,6 +2586,7 @@ public class HelperGeneric
             MainActivity.send_message_result result = new MainActivity.send_message_result();
 
             // long t_sec = (System.currentTimeMillis() / 1000);
+            // FLOW msg-1to1 | out | nat | tox_messagev3_friend_send_message
             long res = MainActivity.tox_messagev3_friend_send_message(friendnum_to_use, a_TOX_MESSAGE_TYPE, message,
                                                                       hash_bytes, timestamp_unixtime_seconds);
             // Log.i(TAG, "tox_friend_send_message_wrapper:msg=" + message + " " + timestamp_unixtime_seconds + " " +
@@ -2611,6 +2613,7 @@ public class HelperGeneric
             ByteBuffer msg_id_buffer = ByteBuffer.allocateDirect(TOX_HASH_LENGTH);
             // use msg V2 API Call
             // long t_sec = (System.currentTimeMillis() / 1000);
+            // FLOW msg-1to1 | out | nat | tox_util_friend_send_message_v2
             long res = MainActivity.tox_util_friend_send_message_v2(friendnum_to_use, a_TOX_MESSAGE_TYPE,
                                                                     timestamp_unixtime_seconds, message,
                                                                     message.length(), raw_message_buf,
@@ -2726,6 +2729,7 @@ public class HelperGeneric
         }
     }
 
+    // FLOW savedata | out | wrap | persist tox savedata via native update_savedata_file
     static void update_savedata_file_wrapper()
     {
         if (is_tox_started == true)
@@ -2764,6 +2768,7 @@ public class HelperGeneric
         }
     }
 
+    // FLOW msg-1to1 | in | proc | persist incoming Message + refresh message-list UI
     static void receive_incoming_message(int msg_type, int tox_message_type, long friend_number, String friend_message_text_utf8, byte[] raw_message, long raw_message_length, String original_sender_pubkey, byte[] msgV3hash_bin, long message_timestamp)
     {
         // incoming msg can be:
