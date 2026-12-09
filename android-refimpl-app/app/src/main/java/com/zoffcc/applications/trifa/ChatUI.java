@@ -137,18 +137,21 @@ final class ChatUI
             searchText.setTextColor(textColor(a));
             searchText.setHintTextColor(metadataColor(a));
         }
-        a.findViewById(R.id.chat_search_close).setOnClickListener(v -> {
+        a.findViewById(R.id.chat_search_close).setOnClickListener(v ->
+        {
             search.setQuery("", false);
             bar.setVisibility(View.GONE);
             search.clearFocus();
         });
-        final Runnable openSearch = () -> {
+        final Runnable openSearch = () ->
+        {
             bar.setVisibility(View.VISIBLE);
             search.setIconified(false);
             search.requestFocus();
         };
         final ImageButton more = a.findViewById(R.id.chat_more);
-        more.setOnClickListener(v -> {
+        more.setOnClickListener(v ->
+        {
             PopupMenu menu = new PopupMenu(a, v);
             menu.getMenu().add(0, 1, 0, R.string.chat_search);
             if (kind == FRIEND)
@@ -171,7 +174,8 @@ final class ChatUI
                     menu.getMenu().add(0, VALUE_6, 2, a.getString(R.string.add_friend_activity_name));
                 }
             }
-            menu.setOnMenuItemClickListener(item -> {
+            menu.setOnMenuItemClickListener(item ->
+            {
                 switch (item.getItemId())
                 {
                     case 1: openSearch.run(); return true;
@@ -195,7 +199,8 @@ final class ChatUI
             menu.show();
         });
         final View headerText = a.findViewById(R.id.chat_header_text);
-        headerText.setOnClickListener(v -> {
+        headerText.setOnClickListener(v ->
+        {
             if (kind == FRIEND)
             {
                 Intent i = new Intent(a, FriendInfoActivity.class);
@@ -259,7 +264,8 @@ final class ChatUI
         // tapping the name next to it: open the info page of this chat.
         avatar.setClickable(true);
         avatar.setFocusable(true);
-        avatar.setOnClickListener(v -> {
+        avatar.setOnClickListener(v ->
+        {
             if (kind == FRIEND)
             {
                 Intent i = new Intent(a, FriendInfoActivity.class);
@@ -455,7 +461,8 @@ final class ChatUI
         {
             // Concept A: NGC-only lock button opens the private peer picker
             lock.setVisibility(View.VISIBLE);
-            lock.setOnClickListener(v -> {
+            lock.setOnClickListener(v ->
+            {
                 final GroupMessageListActivity ga = (GroupMessageListActivity) a;
                 if (GroupMessageListActivity.ml_is_recording || GroupMessageListActivity.ml_is_rec_ok)
                 {
@@ -475,7 +482,8 @@ final class ChatUI
         final ViewGroup outer = (ViewGroup) action.getParent().getParent();
         final ViewGroup inputRow = (ViewGroup) action.getParent();
         final int actionIndex = inputRow.indexOfChild(action);
-        final Runnable update = () -> {
+        final Runnable update = () ->
+        {
             boolean empty = input.getText().toString().trim().isEmpty();
             // keep the keyboard icon while the emoji picker is open
             updateEmojiButtonIcon(emoji);
@@ -766,7 +774,8 @@ final class ChatUI
         final String clickPubkey = pubkey;
         final String clickGroupId = m.group_identifier;
         final long clickMsgId = m.id;
-        nameView.setOnClickListener(v -> {
+        nameView.setOnClickListener(v ->
+        {
             if (!MainActivity.selected_group_messages.contains(clickMsgId))
             {
                 openGroupPeerInfo(v.getContext(), clickGroupId, clickPubkey);
@@ -1080,7 +1089,8 @@ final class ChatUI
         {
             return;
         }
-        final Runnable update = () -> {
+        final Runnable update = () ->
+        {
             try
             {
                 if (button instanceof ImageButton)
