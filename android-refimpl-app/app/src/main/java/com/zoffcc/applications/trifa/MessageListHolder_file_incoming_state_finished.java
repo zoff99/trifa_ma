@@ -219,18 +219,14 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
                 {
                     if (my_position < 1)
                     {
-                        message_text_date_string.setText(
-                                MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position));
-                        message_text_date.setVisibility(View.VISIBLE);
+                        bindMessageList_repeatedBlock1(my_position);
                     }
                     else
                     {
                         if (!MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position).equals(
                                 MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position - 1)))
                         {
-                            message_text_date_string.setText(
-                                    MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position));
-                            message_text_date.setVisibility(View.VISIBLE);
+                            bindMessageList_repeatedBlock1(my_position);
                         }
                     }
                 }
@@ -671,6 +667,14 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
 
         HelperGeneric.fill_friend_avatar_icon(m, context, img_avatar);
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted repeated block (was duplicated 2 times in bindMessageList) ----
+    private void bindMessageList_repeatedBlock1(int my_position)
+    {
+        message_text_date_string.setText(
+                MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position));
+        message_text_date.setVisibility(View.VISIBLE);
     }
 
     @Override
