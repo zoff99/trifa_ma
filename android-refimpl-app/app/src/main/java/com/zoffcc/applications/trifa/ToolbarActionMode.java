@@ -79,14 +79,28 @@ public class ToolbarActionMode implements ActionMode.Callback
         try
         {
             MenuItem reply = mode.getMenu().findItem(R.id.action_reply);
-            if (reply == null) return;
+            if (reply == null)
+            {
+                return;
+            }
             boolean visible = false;
-            if (MainActivity.message_list_activity != null) visible = MainActivity.selected_messages_text_only.size() == 1 && MainActivity.selected_messages.size() == 1;
-            else if (MainActivity.group_message_list_activity != null) visible = MainActivity.selected_group_messages_text_only.size() == 1 && MainActivity.selected_group_messages.size() == 1;
-            else if (MainActivity.conference_message_list_activity != null) visible = MainActivity.selected_conference_messages.size() == 1;
+            if (MainActivity.message_list_activity != null)
+            {
+                visible = MainActivity.selected_messages_text_only.size() == 1 && MainActivity.selected_messages.size() == 1;
+            }
+            else if (MainActivity.group_message_list_activity != null)
+            {
+                visible = MainActivity.selected_group_messages_text_only.size() == 1 && MainActivity.selected_group_messages.size() == 1;
+            }
+            else if (MainActivity.conference_message_list_activity != null)
+            {
+                visible = MainActivity.selected_conference_messages.size() == 1;
+            }
             reply.setVisible(visible);
         }
-        catch (Exception ignored) {}
+        catch (Exception ignored)
+        {
+        }
     }
 
     public static void update_fullscreen_menu_visibility(ActionMode mode)
