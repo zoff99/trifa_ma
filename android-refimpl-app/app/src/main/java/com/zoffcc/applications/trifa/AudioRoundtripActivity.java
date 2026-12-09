@@ -435,7 +435,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
             }
 
             // ---- extracted from runSineWaveRoundtripTest ----
-            private void runSineWaveLoop(byte[] toneBuffer, byte[] silenceBuffer, long silence_iters, long sound_iters, long cur_iter)
+            private void runSineWaveLoop(byte[] toneBuffer, byte[] silenceBuffer, long silence_iters, long sound_iters, long cur_iter) throws InterruptedException
             {
                 while (test_running)
                     {
