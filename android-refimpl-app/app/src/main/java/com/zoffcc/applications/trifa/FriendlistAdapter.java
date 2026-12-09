@@ -53,6 +53,14 @@ import static com.zoffcc.applications.trifa.HelperGeneric.is_nightmode_active;
 
 public class FriendlistAdapter extends RecyclerView.Adapter implements FastScroller.SectionIndexer
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_16 = 16;
+    private static final int VALUE_12 = 12;
+    private static final float VALUE_11F = 11f;
+    private static final int VALUE_11 = 11;
+    private static final int VALUE_6 = 6;
+
     private static final String TAG = "trifa.FriendlistAdapter";
 
     private static final int VIEW_TYPE_SEPARATOR = 1000;
@@ -577,7 +585,7 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         LinearLayout row = new LinearLayout(ctx);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding((int) dp2px(16), (int) dp2px(12), (int) dp2px(16), (int) dp2px(12));
+        row.setPadding((int) dp2px(VALUE_16), (int) dp2px(VALUE_12), (int) dp2px(VALUE_16), (int) dp2px(VALUE_12));
 
         // left line
         View leftLine = new View(ctx);
@@ -587,7 +595,7 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         // centered "PINNED" label with a pin icon
         TextView label = new TextView(ctx);
         label.setText("Pinned");
-        label.setTextSize(11f);
+        label.setTextSize(VALUE_11F);
         label.setTextColor(accent);
         label.setTypeface(label.getTypeface(), Typeface.BOLD);
         label.setAllCaps(true);
@@ -595,16 +603,16 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
             Drawable pin = new IconicsDrawable(ctx)
                     .icon(FontAwesome.Icon.faw_thumbtack)
                     .color(accent)
-                    .sizeDp(11);
+                    .sizeDp(VALUE_11);
             label.setCompoundDrawablesWithIntrinsicBounds(pin, null, null, null);
-            label.setCompoundDrawablePadding((int)dp2px(6));
+            label.setCompoundDrawablePadding((int)dp2px(VALUE_6));
         } catch (Exception ignored) {
         }
 
         LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        labelLp.leftMargin = (int)dp2px(12);
-        labelLp.rightMargin = (int)dp2px(12);
+        labelLp.leftMargin = (int)dp2px(VALUE_12);
+        labelLp.rightMargin = (int)dp2px(VALUE_12);
         row.addView(label, labelLp);
 
         // right line
