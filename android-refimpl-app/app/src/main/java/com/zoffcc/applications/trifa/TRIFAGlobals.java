@@ -598,7 +598,10 @@ public class TRIFAGlobals
         {
             for (APP_STATE state : values())
             {
-                if (state.value == value) return state;
+                if (state.value == value)
+                {
+                    return state;
+                }
             }
             return STATE_UNKNOWN;
         }
