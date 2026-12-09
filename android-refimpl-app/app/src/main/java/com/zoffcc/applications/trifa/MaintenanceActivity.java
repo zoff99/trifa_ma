@@ -295,23 +295,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupRevealPasswordsClickListener(this_context);
 
-        button_reset_nodelist.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    orma.deleteFromBootstrapNodeEntryDB().execute();
-                    insert_default_udp_nodes_into_db();
-                    insert_default_tcprelay_nodes_into_db();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupResetNodelistClickListener();
 
 
         button_test_notification.setOnClickListener(new View.OnClickListener()
@@ -589,6 +573,28 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupResetNodelistClickListener()
+    {
+        button_reset_nodelist.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    orma.deleteFromBootstrapNodeEntryDB().execute();
+                    insert_default_udp_nodes_into_db();
+                    insert_default_tcprelay_nodes_into_db();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
