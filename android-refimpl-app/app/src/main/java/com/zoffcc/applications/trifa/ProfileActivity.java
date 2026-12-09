@@ -212,22 +212,7 @@ public class ProfileActivity extends AppCompatActivity
 
         bindCopyRelayButton();
 
-        copy_pushurl_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    clipboard.setPrimaryClip(ClipData.newPlainText("", my_pushurl_textview.getText().toString()));
-                    Toast.makeText(v.getContext(), R.string.info_copied, Toast.LENGTH_SHORT).show();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        bindCopyPushurlButton();
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -318,6 +303,27 @@ public class ProfileActivity extends AppCompatActivity
             }
         });
         profile_handler_s = profile_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindCopyPushurlButton()
+    {
+        copy_pushurl_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    clipboard.setPrimaryClip(ClipData.newPlainText("", my_pushurl_textview.getText().toString()));
+                    Toast.makeText(v.getContext(), R.string.info_copied, Toast.LENGTH_SHORT).show();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
