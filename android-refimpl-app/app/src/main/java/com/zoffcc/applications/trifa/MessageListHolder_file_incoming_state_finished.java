@@ -342,6 +342,15 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
 
         bindFinishedExportTouch(message2);
 
+        bindFinishedShareTouch(message2);
+
+        ft_preview_container.setVisibility(View.VISIBLE);
+        ft_preview_image.setVisibility(View.VISIBLE);
+    }
+
+    // ---- extracted from bindFinishedFileOkBody ----
+    private void bindFinishedShareTouch(Message message2)
+    {
         ft_share_button.setOnTouchListener(new View.OnTouchListener()
         {
             @Override
@@ -360,9 +369,6 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
                 return true;
             }
         });
-
-        ft_preview_container.setVisibility(View.VISIBLE);
-        ft_preview_image.setVisibility(View.VISIBLE);
     }
 
     // ---- extracted from bindFinishedFileOkBody ----
