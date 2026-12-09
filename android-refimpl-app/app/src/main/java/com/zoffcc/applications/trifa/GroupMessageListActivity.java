@@ -778,99 +778,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
-        messageSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener()
-        {
-
-            @Override
-            public boolean onQueryTextSubmit(String query)
-            {
-                // Log.i(TAG, "search:1:" + query);
-                if (search_debounce_runnable != null)
-                {
-                    search_debounce_handler.removeCallbacks(search_debounce_runnable);
-                    search_debounce_runnable = null;
-                }
-
-                if ((query == null) || (query.length() == 0))
-                {
-                    try
-                    {
-                        // all messages
-                        group_search_messages_text = null;
-                        MainActivity.group_message_list_fragment.update_all_messages(true, PREF__messageview_paging);
-                    }
-                    catch (Exception e2)
-                    {
-                        e2.printStackTrace();
-                    }
-                }
-                else
-                {
-                    try
-                    {
-                        // all messages and search string
-                        group_search_messages_text = query;
-                        MainActivity.group_message_list_fragment.update_all_messages(true, PREF__messageview_paging);
-                    }
-                    catch (Exception e2)
-                    {
-                        e2.printStackTrace();
-                    }
-                }
-
-                return false;
-            }
-
-            @Override
-            public boolean onQueryTextChange(String query)
-            {
-                // Log.i(TAG, "search:2:" + query);
-                if (search_debounce_runnable != null)
-                {
-                    search_debounce_handler.removeCallbacks(search_debounce_runnable);
-                    search_debounce_runnable = null;
-                }
-
-                if ((query == null) || (query.length() == 0))
-                {
-                    try
-                    {
-                        // all messages
-                        group_search_messages_text = null;
-                        MainActivity.group_message_list_fragment.update_all_messages(true, PREF__messageview_paging);
-                    }
-                    catch (Exception e2)
-                    {
-                        e2.printStackTrace();
-                    }
-                }
-                else
-                {
-                    // C: debounce keystrokes; run the search once typing pauses
-                    final String debounce_query = query;
-                    search_debounce_runnable = new Runnable()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            try
-                            {
-                                // all messages and search string
-                                group_search_messages_text = debounce_query;
-                                MainActivity.group_message_list_fragment.update_all_messages(true, PREF__messageview_paging);
-                            }
-                            catch (Exception e2)
-                            {
-                                e2.printStackTrace();
-                            }
-                        }
-                    };
-                    search_debounce_handler.postDelayed(search_debounce_runnable, SEARCH_DEBOUNCE_MS);
-                }
-
-                return true;
-            }
-        });
+        setupMessageSearchListener();
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
@@ -1364,6 +1272,104 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupMessageSearchListener()
+    {
+        messageSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener()
+        {
+
+            @Override
+            public boolean onQueryTextSubmit(String query)
+            {
+                // Log.i(TAG, "search:1:" + query);
+                if (search_debounce_runnable != null)
+                {
+                    search_debounce_handler.removeCallbacks(search_debounce_runnable);
+                    search_debounce_runnable = null;
+                }
+
+                if ((query == null) || (query.length() == 0))
+                {
+                    try
+                    {
+                        // all messages
+                        group_search_messages_text = null;
+                        MainActivity.group_message_list_fragment.update_all_messages(true, PREF__messageview_paging);
+                    }
+                    catch (Exception e2)
+                    {
+                        e2.printStackTrace();
+                    }
+                }
+                else
+                {
+                    try
+                    {
+                        // all messages and search string
+                        group_search_messages_text = query;
+                        MainActivity.group_message_list_fragment.update_all_messages(true, PREF__messageview_paging);
+                    }
+                    catch (Exception e2)
+                    {
+                        e2.printStackTrace();
+                    }
+                }
+
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String query)
+            {
+                // Log.i(TAG, "search:2:" + query);
+                if (search_debounce_runnable != null)
+                {
+                    search_debounce_handler.removeCallbacks(search_debounce_runnable);
+                    search_debounce_runnable = null;
+                }
+
+                if ((query == null) || (query.length() == 0))
+                {
+                    try
+                    {
+                        // all messages
+                        group_search_messages_text = null;
+                        MainActivity.group_message_list_fragment.update_all_messages(true, PREF__messageview_paging);
+                    }
+                    catch (Exception e2)
+                    {
+                        e2.printStackTrace();
+                    }
+                }
+                else
+                {
+                    // C: debounce keystrokes; run the search once typing pauses
+                    final String debounce_query = query;
+                    search_debounce_runnable = new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            try
+                            {
+                                // all messages and search string
+                                group_search_messages_text = debounce_query;
+                                MainActivity.group_message_list_fragment.update_all_messages(true, PREF__messageview_paging);
+                            }
+                            catch (Exception e2)
+                            {
+                                e2.printStackTrace();
+                            }
+                        }
+                    };
+                    search_debounce_handler.postDelayed(search_debounce_runnable, SEARCH_DEBOUNCE_MS);
+                }
+
+                return true;
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
