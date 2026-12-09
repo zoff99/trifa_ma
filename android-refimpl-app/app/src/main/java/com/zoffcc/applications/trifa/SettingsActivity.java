@@ -401,110 +401,7 @@ public class SettingsActivity extends AppCompatActivity
 
             // ---- experimental: persistent peerlist (confirmation dialog before enabling) ----
             final SwitchPreference pref_persistent_peerlist = (SwitchPreference) findPreference("X_persistent_peerlist");
-            if (pref_persistent_peerlist != null)
-            {
-                pref_persistent_peerlist.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
-                {
-                    @Override
-                    public boolean onPreferenceChange(final Preference preference, Object newValue)
-                    {
-                        boolean isChecked = (Boolean) newValue;
-
-                        if (isChecked)
-                        {
-                            AlertDialog.Builder builder = new AlertDialog.Builder(preference.getContext());
-                            builder.setTitle("Persistent Peerlist");
-
-                            try
-                            {
-                                final Drawable d1 = new IconicsDrawable(preference.getContext()).
-                                        icon(FontAwesome.Icon.faw_exclamation_circle).
-                                        color(getResources().getColor(R.color.md_red_600)).sizeDp(100);
-                                builder.setIcon(d1);
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-
-                            final View dialogView = LayoutInflater.from(preference.getContext())
-                                    .inflate(R.layout.dialog_persistent_peerlist_warning, null);
-
-                            // Cap the scroll area to 70% of the screen so the button bar
-                            // can never fall below the display edge.
-                            MaxHeightScrollView scroll = dialogView.findViewById(R.id.warning_scroll);
-                            android.util.DisplayMetrics dm = preference.getContext().getResources().getDisplayMetrics();
-                            scroll.setMaxHeight((int) (dm.heightPixels * VALUE_0_70F));
-
-                            LinearLayout container = dialogView.findViewById(R.id.scenarios_container);
-
-                            addWarningScenario(container,
-                                               "Everyday use: friends, family, hobby groups",
-                                               "Negligible",
-                                               VALUE_0XFF4CAF50, // Green
-                                               "This feature provides undeniable proof that your PeerID was in the group. " +
-                                               "Without it, someone can only say 'I saw them there'. With it, they have " +
-                                               "proof they can show to others. For most people, this changes nothing.");
-
-                            addWarningScenario(container,
-                                               "Activism, journalism, support group",
-                                               "Think carefully",
-                                               VALUE_0XFFF44336, // Red
-                                               "In sensitive groups, the danger is someone reporting on you. " +
-                                               "Normally, an infiltrator can only say 'I saw them in the chat' " +
-                                               "(which you can deny). With this feature, they get a mathematical " +
-                                               "proof they can hand to others: 'Here is undeniable proof this PeerID " +
-                                               "was in this group.'");
-
-                            addWarningScenario(container,
-                                               "State actor or high-risk target",
-                                               "Changes nothing",
-                                               VALUE_0XFF9E9E9E, // Grey
-                                               "If a powerful adversary is targeting you, they don't need this " +
-                                               "feature to prove your PeerID is in a group. They likely already have " +
-                                               "spyware on your phone, can read your screen, and can see your " +
-                                               "messages. This feature doesn't make you safer, but it also " +
-                                               "doesn't give them anything they didn't already have.");
-
-                            builder.setView(dialogView);
-                            builder.setCancelable(true);
-
-                            final AlertDialog dialog = builder.create();
-
-                            dialogView.findViewById(R.id.btn_cancel).setOnClickListener(new View.OnClickListener()
-                            {
-                                @Override
-                                public void onClick(View v)
-                                {
-                                    dialog.dismiss();   // switch stays OFF
-                                }
-                            });
-
-                            dialogView.findViewById(R.id.btn_enable).setOnClickListener(new View.OnClickListener()
-                            {
-                                @Override
-                                public void onClick(View v)
-                                {
-                                    dialog.dismiss();
-                                    ((SwitchPreference) preference).setChecked(true);
-                                    PREF__X_persistent_peerlist = true;
-                                    ngcmidenable(1);
-                                }
-                            });
-
-                            dialog.show();
-
-                            return false;   // do not flip the switch until confirmed
-                        }
-                        else
-                        {
-                            PREF__X_persistent_peerlist = false;
-                            ngcmidenable(0);
-                            return true;    // turning OFF needs no confirmation
-                        }
-                    }
-                });
-            }
+            bindPersistentPeerlistPref(pref_persistent_peerlist);
 
             // ---- start on boot (Android 10+ note) ----
             final SwitchPreference pref_startonboot = (SwitchPreference) findPreference("start_on_boot");
@@ -749,6 +646,115 @@ public class SettingsActivity extends AppCompatActivity
             if (getActivity() instanceof SettingsActivity)
             {
                 ((SettingsActivity) getActivity()).onSettingsReady();
+            }
+        }
+
+        // ---- extracted from onCreatePreferences ----
+        private void bindPersistentPeerlistPref(SwitchPreference pref_persistent_peerlist)
+        {
+            if (pref_persistent_peerlist != null)
+            {
+                pref_persistent_peerlist.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
+                {
+                    @Override
+                    public boolean onPreferenceChange(final Preference preference, Object newValue)
+                    {
+                        boolean isChecked = (Boolean) newValue;
+
+                        if (isChecked)
+                        {
+                            AlertDialog.Builder builder = new AlertDialog.Builder(preference.getContext());
+                            builder.setTitle("Persistent Peerlist");
+
+                            try
+                            {
+                                final Drawable d1 = new IconicsDrawable(preference.getContext()).
+                                        icon(FontAwesome.Icon.faw_exclamation_circle).
+                                        color(getResources().getColor(R.color.md_red_600)).sizeDp(100);
+                                builder.setIcon(d1);
+                            }
+                            catch (Exception e)
+                            {
+                                e.printStackTrace();
+                            }
+
+                            final View dialogView = LayoutInflater.from(preference.getContext())
+                                    .inflate(R.layout.dialog_persistent_peerlist_warning, null);
+
+                            // Cap the scroll area to 70% of the screen so the button bar
+                            // can never fall below the display edge.
+                            MaxHeightScrollView scroll = dialogView.findViewById(R.id.warning_scroll);
+                            android.util.DisplayMetrics dm = preference.getContext().getResources().getDisplayMetrics();
+                            scroll.setMaxHeight((int) (dm.heightPixels * VALUE_0_70F));
+
+                            LinearLayout container = dialogView.findViewById(R.id.scenarios_container);
+
+                            addWarningScenario(container,
+                                               "Everyday use: friends, family, hobby groups",
+                                               "Negligible",
+                                               VALUE_0XFF4CAF50, // Green
+                                               "This feature provides undeniable proof that your PeerID was in the group. " +
+                                               "Without it, someone can only say 'I saw them there'. With it, they have " +
+                                               "proof they can show to others. For most people, this changes nothing.");
+
+                            addWarningScenario(container,
+                                               "Activism, journalism, support group",
+                                               "Think carefully",
+                                               VALUE_0XFFF44336, // Red
+                                               "In sensitive groups, the danger is someone reporting on you. " +
+                                               "Normally, an infiltrator can only say 'I saw them in the chat' " +
+                                               "(which you can deny). With this feature, they get a mathematical " +
+                                               "proof they can hand to others: 'Here is undeniable proof this PeerID " +
+                                               "was in this group.'");
+
+                            addWarningScenario(container,
+                                               "State actor or high-risk target",
+                                               "Changes nothing",
+                                               VALUE_0XFF9E9E9E, // Grey
+                                               "If a powerful adversary is targeting you, they don't need this " +
+                                               "feature to prove your PeerID is in a group. They likely already have " +
+                                               "spyware on your phone, can read your screen, and can see your " +
+                                               "messages. This feature doesn't make you safer, but it also " +
+                                               "doesn't give them anything they didn't already have.");
+
+                            builder.setView(dialogView);
+                            builder.setCancelable(true);
+
+                            final AlertDialog dialog = builder.create();
+
+                            dialogView.findViewById(R.id.btn_cancel).setOnClickListener(new View.OnClickListener()
+                            {
+                                @Override
+                                public void onClick(View v)
+                                {
+                                    dialog.dismiss();   // switch stays OFF
+                                }
+                            });
+
+                            dialogView.findViewById(R.id.btn_enable).setOnClickListener(new View.OnClickListener()
+                            {
+                                @Override
+                                public void onClick(View v)
+                                {
+                                    dialog.dismiss();
+                                    ((SwitchPreference) preference).setChecked(true);
+                                    PREF__X_persistent_peerlist = true;
+                                    ngcmidenable(1);
+                                }
+                            });
+
+                            dialog.show();
+
+                            return false;   // do not flip the switch until confirmed
+                        }
+                        else
+                        {
+                            PREF__X_persistent_peerlist = false;
+                            ngcmidenable(0);
+                            return true;    // turning OFF needs no confirmation
+                        }
+                    }
+                });
             }
         }
 
