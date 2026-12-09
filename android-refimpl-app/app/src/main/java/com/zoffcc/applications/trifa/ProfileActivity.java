@@ -166,18 +166,7 @@ public class ProfileActivity extends AppCompatActivity
         mytoxid_imageview = findViewById(R.id.mytoxid_imageview);
 
         // Design A: size the ToxID QR code to 75% of the view width.
-        try
-        {
-            int qr_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_75F);
-            ViewGroup.LayoutParams qr_lp = mytoxid_imageview.getLayoutParams();
-            qr_lp.width = qr_size;
-            qr_lp.height = qr_size;
-            mytoxid_imageview.setLayoutParams(qr_lp);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        bindQrSize();
 
         mytoxid_textview = findViewById(R.id.mytoxid_textview);
         mynospam_textview = findViewById(R.id.mynospam_textview);
@@ -544,6 +533,23 @@ public class ProfileActivity extends AppCompatActivity
             }
         });
         profile_handler_s = profile_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindQrSize()
+    {
+        try
+        {
+            int qr_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_75F);
+            ViewGroup.LayoutParams qr_lp = mytoxid_imageview.getLayoutParams();
+            qr_lp.width = qr_size;
+            qr_lp.height = qr_size;
+            mytoxid_imageview.setLayoutParams(qr_lp);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----
