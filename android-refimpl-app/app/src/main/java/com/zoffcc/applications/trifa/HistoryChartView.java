@@ -386,17 +386,7 @@ public class HistoryChartView extends View
         // ------------------------------
 
         // Hour grid + labels
-        for (long hh = ceilToHour(startTs); hh <= endTs; hh += 3600000L)
-        {
-            float x = (hh - startTs) / VALUE_60000F * minuteWidthPx;
-            canvas.drawLine(x, 0, x, h, linePaint);
-            if (!(hh <= now))
-            {
-                continue;
-            }
-            canvas.drawText(hourFmt.format(new Date(hh)) + ":00", x + VALUE_6, VALUE_36, textPaint);
-
-        }
+        drawHourGridlines(canvas, h, now, startTs, endTs, minuteWidthPx);
 
         // Dynamic sub-gridlines based on zoom level
         long gridIntervalMs = 3600000L;
@@ -766,6 +756,22 @@ public class HistoryChartView extends View
 
             badgePaint.setColor(Color.WHITE);
             canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
+        }
+    }
+
+    // ---- extracted from onDraw ----
+    private void drawHourGridlines(Canvas canvas, int h, long now, long startTs, long endTs, float minuteWidthPx)
+    {
+        for (long hh = ceilToHour(startTs); hh <= endTs; hh += 3600000L)
+        {
+            float x = (hh - startTs) / VALUE_60000F * minuteWidthPx;
+            canvas.drawLine(x, 0, x, h, linePaint);
+            if (!(hh <= now))
+            {
+                continue;
+            }
+            canvas.drawText(hourFmt.format(new Date(hh)) + ":00", x + VALUE_6, VALUE_36, textPaint);
+
         }
     }
 
