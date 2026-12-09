@@ -294,8 +294,10 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
                 ChatUI.bindPrivateGroup(holder.itemView, m2, m2.direction != 0);
             }
             if (getItemViewType(position) != Message_model.PAGING_OLDER && getItemViewType(position) != Message_model.PAGING_NEWER)
-            ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
-                            m2.sent_timestamp, m2.direction != 0);
+            {
+                ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
+                                m2.sent_timestamp, m2.direction != 0);
+            }
         }
         catch (Exception e)
         {
@@ -490,7 +492,10 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
     {
         try
         {
-            if (position < 0 || position >= messagelistitems.size()) return "";
+            if (position < 0 || position >= messagelistitems.size())
+            {
+                return "";
+            }
             return ChatUI.date(context, messageTimestamp(position));
         }
         catch (Exception e)
