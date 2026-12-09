@@ -84,6 +84,14 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.ORBOT_PROXY_PORT;
 public class TorHelper
 {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_90 = 90;
+    private static final int BUFFER_SIZE_4 = 4;
+    private static final int VALUE_91 = 91;
+    private static final int VALUE_92 = 92;
+    private static final int VALUE_93 = 93;
+
+
     /**
      * Default TOR Proxy port.
      */
@@ -134,13 +142,13 @@ public class TorHelper
 
             is.readByte();  // kept for side effects (was assigned to unused variable "version")
             byte status = is.readByte();
-            if (status != (byte) 90)
+            if (status != (byte) VALUE_90)
             {
                 //failed for some reason, return useful exception
                 throw (new IOException(ParseSOCKSStatus(status)));
             }
             is.readShort();  // kept for side effects (was assigned to unused variable "port")
-            byte[] ipAddrBytes = new byte[4];
+            byte[] ipAddrBytes = new byte[BUFFER_SIZE_4];
             is.read(ipAddrBytes);
             InetAddress ia = InetAddress.getByAddress(ipAddrBytes);
             //System.out.println("Resolved into:"+ia);
@@ -170,16 +178,16 @@ public class TorHelper
         String retval;
         switch (status)
         {
-            case 90:
+            case VALUE_90:
                 retval = status + " Request granted.";
                 break;
-            case 91:
+            case VALUE_91:
                 retval = status + " Request rejected/failed - unknown reason.";
                 break;
-            case 92:
+            case VALUE_92:
                 retval = status + " Request rejected: SOCKS server cannot connect to identd on the client.";
                 break;
-            case 93:
+            case VALUE_93:
                 retval = status + " Request rejected: the client program and identd report different user-ids.";
                 break;
             default:
@@ -238,7 +246,7 @@ public class TorHelper
         // only the status is useful on a TOR CONNECT
         is.readByte();  // kept for side effects (was assigned to unused variable "version")
         byte status = is.readByte();
-        if (status != (byte) 90)
+        if (status != (byte) VALUE_90)
         {
             //failed for some reason, return useful exception
             throw (new IOException(ParseSOCKSStatus(status)));
