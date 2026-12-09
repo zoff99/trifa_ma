@@ -2186,8 +2186,24 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                 showSuccess(activity, "Savedata exported successfully.");
                             } finally {
                                 // Ensure streams are closed even if an exception occurs
-                                if (in != null) try { in.close(); } catch (Exception ignored) {}
-                                if (out != null) try { out.close(); } catch (Exception ignored) {}
+                                if (in != null)
+                                {
+                                    try
+                                    {
+                                        in.close();
+                                    } catch (Exception ignored)
+                                    {
+                                    }
+                                }
+                                if (out != null)
+                                {
+                                    try
+                                    {
+                                        out.close();
+                                    } catch (Exception ignored)
+                                    {
+                                    }
+                                }
                             }
                         } catch (final Exception e) {
                             e.printStackTrace();
