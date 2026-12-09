@@ -466,7 +466,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         // set volume control -------------
 
-        boolean mVisible = true;
         mContentView = (CustomVideoImageView) findViewById(R.id.video_view);
 
         // (5) optional SurfaceView for native incoming-video rendering (default on)
