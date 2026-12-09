@@ -397,40 +397,7 @@ public class SettingsActivity extends AppCompatActivity
 
             bindKeepNspamChecked(pref_keepnpspam);
 
-            pref_keepnpspam.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
-            {
-                @Override
-                public boolean onPreferenceChange(Preference preference, Object newValue)
-                {
-                    if (newValue == (Object) true)
-                    {
-                        try
-                        {
-                            final Drawable d1 = new IconicsDrawable(preference.getContext()).
-                                    icon(FontAwesome.Icon.faw_exclamation_circle).
-                                    color(getResources().getColor(R.color.md_red_600)).
-                                    sizeDp(100);
-                            preference.setIcon(d1);
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-                    }
-                    else
-                    {
-                        try
-                        {
-                            preference.setIcon(null);
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-                    }
-                    return true;
-                }
-            });
+            bindKeepNspamListener(pref_keepnpspam);
 
             // ---- experimental: persistent peerlist (confirmation dialog before enabling) ----
             final SwitchPreference pref_persistent_peerlist = (SwitchPreference) findPreference("X_persistent_peerlist");
@@ -783,6 +750,45 @@ public class SettingsActivity extends AppCompatActivity
             {
                 ((SettingsActivity) getActivity()).onSettingsReady();
             }
+        }
+
+        // ---- extracted from onCreatePreferences ----
+        private void bindKeepNspamListener(SwitchPreference pref_keepnpspam)
+        {
+            pref_keepnpspam.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
+            {
+                @Override
+                public boolean onPreferenceChange(Preference preference, Object newValue)
+                {
+                    if (newValue == (Object) true)
+                    {
+                        try
+                        {
+                            final Drawable d1 = new IconicsDrawable(preference.getContext()).
+                                    icon(FontAwesome.Icon.faw_exclamation_circle).
+                                    color(getResources().getColor(R.color.md_red_600)).
+                                    sizeDp(100);
+                            preference.setIcon(d1);
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                    else
+                    {
+                        try
+                        {
+                            preference.setIcon(null);
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                    return true;
+                }
+            });
         }
 
         // ---- extracted from onCreatePreferences ----
