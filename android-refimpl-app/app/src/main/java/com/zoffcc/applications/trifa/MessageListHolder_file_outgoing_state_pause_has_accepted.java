@@ -58,6 +58,11 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
  */
 public class MessageListHolder_file_outgoing_state_pause_has_accepted extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_100F = 100f;
+    private static final int VALUE_100 = 100;
+
     private static final String TAG = "trifa.MessageListHolder";
 
     private Context context;
@@ -140,7 +145,7 @@ public class MessageListHolder_file_outgoing_state_pause_has_accepted extends Re
                 final Filetransfer ft_ = (Filetransfer) orma.selectFromFiletransfer().idEq(ft_id).get(0);
                 if (ft_ != null && ft_.filesize > 0)
                 {
-                    percent = (int) (100f * (float) ft_.current_position / (float) ft_.filesize);
+                    percent = (int) (VALUE_100F * (float) ft_.current_position / (float) ft_.filesize);
                 }
             }
             catch (Exception e)
@@ -148,8 +153,8 @@ public class MessageListHolder_file_outgoing_state_pause_has_accepted extends Re
                 e.printStackTrace();
             }
         }
-        percent = Math.max(0, Math.min(100, percent));
-        ft_progressbar.setMax(100);
+        percent = Math.max(0, Math.min(VALUE_100, percent));
+        ft_progressbar.setMax(VALUE_100);
         ft_progressbar.setProgress(percent);
 
         button_cancel.setOnClickListener(new View.OnClickListener()
