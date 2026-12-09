@@ -58,7 +58,10 @@ public class MediaGalleryAdapter extends RecyclerView.Adapter<MediaGalleryAdapte
         void bind(Message_for_img msg, MediaGalleryActivity activity) {
             if (msg == null || msg.filename_fullpath == null) {
                 imageView.setImageResource(R.drawable.round_loading_animation);
-                if (vfsIndicator != null) vfsIndicator.setVisibility(View.GONE);
+                if (vfsIndicator != null)
+                {
+                    vfsIndicator.setVisibility(View.GONE);
+                }
                 return;
             }
 
@@ -66,7 +69,10 @@ public class MediaGalleryAdapter extends RecyclerView.Adapter<MediaGalleryAdapte
                 RequestOptions req_options = new RequestOptions().centerCrop();
                 String path = msg.filename_fullpath;
                 String uriStr = msg.getfile_uri();
-                if (uriStr == null || uriStr.isEmpty()) uriStr = path;
+                if (uriStr == null || uriStr.isEmpty())
+                {
+                    uriStr = path;
+                }
 
                 // Strictly check if it is an actual URI scheme
                 boolean is_uri = uriStr.startsWith("content://") || uriStr.startsWith("file://");
