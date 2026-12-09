@@ -25,6 +25,19 @@ import android.widget.TextView;
  */
 final class MainListUI
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_20 = 20;
+    private static final int VALUE_8 = 8;
+    private static final int VALUE_16 = 16;
+    private static final int VALUE_13 = 13;
+    private static final int VALUE_11 = 11;
+    private static final int VALUE_120 = 120;
+    private static final int VALUE_4 = 4;
+    private static final float VALUE_0_72F = 0.72f;
+    private static final float VALUE_0_95F = 0.95f;
+    private static final float VALUE_0_9F = 0.9f;
+
     private MainListUI()
     {
     }
@@ -57,7 +70,7 @@ final class MainListUI
         {
             line.setBackgroundColor(Color.TRANSPARENT);
             line.setElevation(0f);
-            line.setPadding(dp(c, 20), dp(c, 8), dp(c, 20), dp(c, 8));
+            line.setPadding(dp(c, VALUE_20), dp(c, VALUE_8), dp(c, VALUE_20), dp(c, VALUE_8));
             selectable(line);
         }
 
@@ -65,7 +78,7 @@ final class MainListUI
         if (name != null)
         {
             name.setTextColor(color(c, R.color.main_list_text));
-            name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+            name.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_16);
             name.setTypeface(Typeface.DEFAULT_BOLD);
             name.setMaxLines(1);
             name.setEllipsize(TextUtils.TruncateAt.END);
@@ -76,7 +89,7 @@ final class MainListUI
         if (status != null)
         {
             status.setTextColor(color(c, R.color.main_list_metadata));
-            status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            status.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_13);
             status.setTypeface(Typeface.DEFAULT);
             status.setMaxLines(1);
             status.setEllipsize(TextUtils.TruncateAt.END);
@@ -94,11 +107,11 @@ final class MainListUI
         if (last != null)
         {
             last.setTextColor(color(c, R.color.main_list_metadata));
-            last.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+            last.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11);
             last.setTypeface(Typeface.DEFAULT);
             last.setMaxLines(1);
             last.setEllipsize(TextUtils.TruncateAt.END);
-            last.setMaxWidth(dp(c, 120));
+            last.setMaxWidth(dp(c, VALUE_120));
             last.setBackground(null);
             last.setPadding(0, 0, 0, 0);
         }
@@ -112,17 +125,17 @@ final class MainListUI
             }
             unread.setBackgroundResource(R.drawable.main_list_unread_badge);
             unread.setTextColor(color(c, R.color.main_list_badge_text));
-            unread.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+            unread.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11);
             unread.setTypeface(Typeface.DEFAULT_BOLD);
             unread.setGravity(android.view.Gravity.CENTER);
-            unread.setMinWidth(dp(c, 20));
-            unread.setMinHeight(dp(c, 20));
-            unread.setPadding(dp(c, 4), 0, dp(c, 4), 0);
+            unread.setMinWidth(dp(c, VALUE_20));
+            unread.setMinHeight(dp(c, VALUE_20));
+            unread.setPadding(dp(c, VALUE_4), 0, dp(c, VALUE_4), 0);
             ViewGroup.LayoutParams lp = unread.getLayoutParams();
             if (lp != null)
             {
                 lp.width = ViewGroup.LayoutParams.WRAP_CONTENT;
-                lp.height = dp(c, 20);
+                lp.height = dp(c, VALUE_20);
                 unread.setLayoutParams(lp);
             }
         }
@@ -130,12 +143,12 @@ final class MainListUI
         final ImageView notification = row.findViewById(R.id.f_notification);
         if (notification != null)
         {
-            notification.setAlpha(0.72f);
+            notification.setAlpha(VALUE_0_72F);
             ViewGroup.LayoutParams lp = notification.getLayoutParams();
             if (lp != null)
             {
-                lp.width = dp(c, 16);
-                lp.height = dp(c, 16);
+                lp.width = dp(c, VALUE_16);
+                lp.height = dp(c, VALUE_16);
                 notification.setLayoutParams(lp);
             }
         }
@@ -143,19 +156,19 @@ final class MainListUI
         final ImageView presence = row.findViewById(R.id.f_status_icon);
         if (presence != null)
         {
-            presence.setAlpha(0.95f);
+            presence.setAlpha(VALUE_0_95F);
         }
 
         final ImageView relay = row.findViewById(R.id.f_relay_icon);
         if (relay != null)
         {
-            relay.setAlpha(0.9f);
+            relay.setAlpha(VALUE_0_9F);
         }
 
         final ImageView userStatus = row.findViewById(R.id.f_user_status_icon);
         if (userStatus != null)
         {
-            userStatus.setAlpha(0.9f);
+            userStatus.setAlpha(VALUE_0_9F);
         }
 
         final ImageView avatar = row.findViewById(R.id.f_avatar_icon);
