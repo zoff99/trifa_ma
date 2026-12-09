@@ -253,43 +253,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
         AudioGroupPushToTalkButton.setBackgroundResource(R.drawable.button_audio_round_bg);
         AudioGroupPushToTalkButton.setText(getString(R.string.ConferenceAudioActivity_17));
 
-        AudioGroupPushToTalkButton.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() != MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        AudioGroupPushToTalkButton.setBackgroundResource(R.drawable.button_audio_round_bg_pressed);
-                        AudioGroupPushToTalkButton.setText(getString(R.string.ConferenceAudioActivity_18));
-                        push_to_talk_active = true;
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-                else if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        AudioGroupPushToTalkButton.setBackgroundResource(R.drawable.button_audio_round_bg);
-                        AudioGroupPushToTalkButton.setText(getString(R.string.ConferenceAudioActivity_17));
-                        push_to_talk_active = false;
-                        update_group_audio_send_icon(0);
-                        AudioRecording.global_audio_group_send_res = -VALUE_999;
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                        Log.i(TAG, "setMicrophoneMute:001:EE:" + e.getMessage());
-                    }
-                }
-                return true;
-            }
-        });
+        bindPushToTalkTouch();
 
         ml_status_icon.setVisibility(View.INVISIBLE);
 
@@ -376,6 +340,48 @@ public class ConferenceAudioActivity extends AppCompatActivity
         set_audio_play_volume();
 
         Log.i(TAG, "onCreate:099");
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindPushToTalkTouch()
+    {
+        AudioGroupPushToTalkButton.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() != MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        AudioGroupPushToTalkButton.setBackgroundResource(R.drawable.button_audio_round_bg_pressed);
+                        AudioGroupPushToTalkButton.setText(getString(R.string.ConferenceAudioActivity_18));
+                        push_to_talk_active = true;
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                else if (event.getAction() == MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        AudioGroupPushToTalkButton.setBackgroundResource(R.drawable.button_audio_round_bg);
+                        AudioGroupPushToTalkButton.setText(getString(R.string.ConferenceAudioActivity_17));
+                        push_to_talk_active = false;
+                        update_group_audio_send_icon(0);
+                        AudioRecording.global_audio_group_send_res = -VALUE_999;
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                        Log.i(TAG, "setMicrophoneMute:001:EE:" + e.getMessage());
+                    }
+                }
+                return true;
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
