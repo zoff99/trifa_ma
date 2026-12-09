@@ -701,16 +701,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         setupInitialCallButtonState();
 
-        if (active_camera_type == FRONT_CAMERA_USED)
-        {
-            update_camera_button();
-            Log.i(TAG, "active_camera_type(5)=" + active_camera_type);
-        }
-        else
-        {
-            update_camera_button();
-            Log.i(TAG, "active_camera_type(6)=" + active_camera_type);
-        }
+        updateInitialCameraButton();
 
         setupCameraToggleButtonTouchListener();
 
@@ -729,6 +720,21 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setupDeclineButtonTouchListener();
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void updateInitialCameraButton()
+    {
+        if (active_camera_type == FRONT_CAMERA_USED)
+        {
+            update_camera_button();
+            Log.i(TAG, "active_camera_type(5)=" + active_camera_type);
+        }
+        else
+        {
+            update_camera_button();
+            Log.i(TAG, "active_camera_type(6)=" + active_camera_type);
+        }
     }
 
     // ---- extracted from onCreate ----
