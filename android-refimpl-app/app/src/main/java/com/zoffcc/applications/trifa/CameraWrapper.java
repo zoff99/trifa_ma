@@ -689,6 +689,18 @@ public class CameraWrapper
 */
 
             // Log.i(TAG, "doInBackground:start:#" + num);
+            processCameraFrame();
+
+            // Log.i(TAG, "doInBackground:END:#" + num);
+
+            // Log.i(TAG, "proccesImageOnBackground:--END--:" + (System.currentTimeMillis() - s_time) + "ms");
+
+            return null;
+        }
+
+        // ---- extracted from doInBackground ----
+        private void processCameraFrame()
+        {
             try
             {
                 // Log.i(TAG, "Callstate.tox_call_state=" + Callstate.tox_call_state + " my_video_enabled=" + Callstate.my_video_enabled);
@@ -1027,12 +1039,6 @@ public class CameraWrapper
                 e.printStackTrace();
                 Log.i(TAG, "onPreviewFrame:EE2:" + e.getMessage());
             }
-
-            // Log.i(TAG, "doInBackground:END:#" + num);
-
-            // Log.i(TAG, "proccesImageOnBackground:--END--:" + (System.currentTimeMillis() - s_time) + "ms");
-
-            return null;
         }
 
 
