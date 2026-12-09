@@ -137,10 +137,16 @@ public class GestureImageView extends AppCompatImageView {
 
     private void setupBaseScale() {
         Drawable d = getDrawable();
-        if (d == null) return;
+        if (d == null)
+        {
+            return;
+        }
         imageWidth = d.getIntrinsicWidth();
         imageHeight = d.getIntrinsicHeight();
-        if (imageWidth <= 0 || imageHeight <= 0) return;
+        if (imageWidth <= 0 || imageHeight <= 0)
+        {
+            return;
+        }
 
         float scaleX = viewWidth / imageWidth;
         float scaleY = viewHeight / imageHeight;
@@ -155,7 +161,10 @@ public class GestureImageView extends AppCompatImageView {
 
     private void updateMatrix() {
         matrix.reset();
-        if (imageWidth <= 0 || imageHeight <= 0) return;
+        if (imageWidth <= 0 || imageHeight <= 0)
+        {
+            return;
+        }
 
         float imgCenterX = imageWidth / 2f;
         float imgCenterY = imageHeight / 2f;
@@ -182,7 +191,10 @@ public class GestureImageView extends AppCompatImageView {
         boolean canPan = (canScrollHorizontally(1) || canScrollHorizontally(-1) ||
                           canScrollVertically(1) || canScrollVertically(-1));
 
-        if (!canPan) return;
+        if (!canPan)
+        {
+            return;
+        }
 
         isFlinging = true;
         // OverScroller expects integers for coordinates and velocities
@@ -199,7 +211,10 @@ public class GestureImageView extends AppCompatImageView {
      * Called every frame while flinging to update position and check bounds
      */
     private void computeFling() {
-        if (!isFlinging) return;
+        if (!isFlinging)
+        {
+            return;
+        }
 
         if (scroller.computeScrollOffset()) {
             float oldPanX = panX;
@@ -236,9 +251,15 @@ public class GestureImageView extends AppCompatImageView {
     // Added vertical scroll check for fling validation
     @Override
     public boolean canScrollVertically(int direction) {
-        if (zoom <= 1.01f) return false;
+        if (zoom <= 1.01f)
+        {
+            return false;
+        }
 
-        if (imageWidth <= 0 || imageHeight <= 0) return false;
+        if (imageWidth <= 0 || imageHeight <= 0)
+        {
+            return false;
+        }
         float w = imageWidth * baseScale * zoom;
         float h = imageHeight * baseScale * zoom;
 
@@ -249,14 +270,23 @@ public class GestureImageView extends AppCompatImageView {
         float boundH = w * sin + h * cos;
 
         // If the image fits vertically, no scrolling needed
-        if (boundH < viewHeight) return false;
+        if (boundH < viewHeight)
+        {
+            return false;
+        }
 
         float edgePaddingPx = HelperGeneric.dp2px(EDGE_PADDING_DP);
         float top = panY - boundH / 2f;
         float bottom = panY + boundH / 2f;
 
-        if (direction < 0) return top < edgePaddingPx - 1f;
-        if (direction > 0) return bottom > (viewHeight - edgePaddingPx) + 1f;
+        if (direction < 0)
+        {
+            return top < edgePaddingPx - 1f;
+        }
+        if (direction > 0)
+        {
+            return bottom > (viewHeight - edgePaddingPx) + 1f;
+        }
 
         return false;
     }
@@ -325,8 +355,14 @@ public class GestureImageView extends AppCompatImageView {
                     float currentAngleDeg = (float) Math.toDegrees(Math.atan2(y1 - y0, x1 - x0));
 
                     float deltaAngle = currentAngleDeg - startAngle;
-                    while (deltaAngle > 180) deltaAngle -= 360;
-                    while (deltaAngle < -180) deltaAngle += 360;
+                    while (deltaAngle > 180)
+                    {
+                        deltaAngle -= 360;
+                    }
+                    while (deltaAngle < -180)
+                    {
+                        deltaAngle += 360;
+                    }
 
                     zoom = startZoom * (currentDist / startDist);
                     currentAngle = startAngleState + deltaAngle;
@@ -557,28 +593,49 @@ public class GestureImageView extends AppCompatImageView {
     @Override
     public boolean canScrollHorizontally(int direction) {
         float normAngle = currentAngle % 360;
-        if (normAngle > 180) normAngle -= 360;
-        if (normAngle < -180) normAngle += 360;
+        if (normAngle > 180)
+        {
+            normAngle -= 360;
+        }
+        if (normAngle < -180)
+        {
+            normAngle += 360;
+        }
 
         // Rotated, consume all horizontal to allow panning (handled dynamically in onTouchEvent now)
         // if (Math.abs(normAngle) > 5f) return true;
 
-        if (zoom <= 1.01f) return false; // Let parent (RecyclerView) scroll
+        if (zoom <= 1.01f)
+        {
+            return false;
+        } // Let parent (RecyclerView) scroll
 
         RectF rect = getDisplayRect();
         if (rect != null) {
             // If the image fits horizontally, no scrolling needed
-            if ((rect.right - rect.left) < viewWidth) return false;
+            if ((rect.right - rect.left) < viewWidth)
+            {
+                return false;
+            }
 
             float edgePaddingPx = HelperGeneric.dp2px(EDGE_PADDING_DP);
-            if (direction < 0) return rect.left < edgePaddingPx - 1f;
-            if (direction > 0) return rect.right > (viewWidth - edgePaddingPx) + 1f;
+            if (direction < 0)
+            {
+                return rect.left < edgePaddingPx - 1f;
+            }
+            if (direction > 0)
+            {
+                return rect.right > (viewWidth - edgePaddingPx) + 1f;
+            }
         }
         return false;
     }
 
     private RectF getDisplayRect() {
-        if (imageWidth <= 0 || imageHeight <= 0) return null;
+        if (imageWidth <= 0 || imageHeight <= 0)
+        {
+            return null;
+        }
         float w = imageWidth * baseScale * zoom;
         float h = imageHeight * baseScale * zoom;
 
@@ -595,7 +652,10 @@ public class GestureImageView extends AppCompatImageView {
     }
 
     private void clampPan() {
-        if (imageWidth <= 0 || imageHeight <= 0) return;
+        if (imageWidth <= 0 || imageHeight <= 0)
+        {
+            return;
+        }
 
         float w = imageWidth * baseScale * zoom;
         float h = imageHeight * baseScale * zoom;
