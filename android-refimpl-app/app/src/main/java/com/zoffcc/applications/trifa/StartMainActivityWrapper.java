@@ -53,7 +53,7 @@ public class StartMainActivityWrapper extends AppCompatActivity
 
         try
         {
-            Bundle extras = getIntent().getExtras();
+            getIntent().getExtras();  // kept for side effects (was assigned to unused variable "extras")
             // Log.i(TAG, "change_msg_notification:extras=" + extras + " i=" + getIntent());
             String should_clear_notification_list = getIntent().getStringExtra("CLEAR_NEW_MESSAGE_NOTIFICATION");
             Log.i(TAG, "change_msg_notification:extra:" + should_clear_notification_list);
