@@ -73,8 +73,17 @@ public class Callstate
         {
             return null;
         }
-
         return SLOT[slot];
+
+
+
+
+
+
+
+
+
+
     }
 
     /**
@@ -91,10 +100,12 @@ public class Callstate
 
         for (final Callstate call : SLOT)
         {
-            if ((call.state != 0) && (call.friend_number == friend_number))
+            if (!((call.state != 0) && (call.friend_number == friend_number)))
             {
-                return call;
+                continue;
             }
+            return call;
+
         }
 
         return null;
@@ -107,10 +118,12 @@ public class Callstate
 
         for (final Callstate call : SLOT)
         {
-            if (call.state != 0)
+            if (!(call.state != 0))
             {
-                n++;
+                continue;
             }
+            n++;
+
         }
 
         return n;
@@ -146,10 +159,12 @@ public class Callstate
 
         for (int i = 0; i < slots.length; i++)
         {
-            if (slots[i].state == 0)
+            if (!(slots[i].state == 0))
             {
-                return i;
+                continue;
             }
+            return i;
+
         }
 
         return -1;
