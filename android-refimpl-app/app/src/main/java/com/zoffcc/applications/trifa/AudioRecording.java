@@ -122,7 +122,6 @@ public class AudioRecording extends Thread
         audio_engine_starting = true;
 
         Log.i(TAG, "Running Audio Thread [OUT]");
-        AudioRecord recorder = null;
 
         try
         {
@@ -190,11 +189,7 @@ public class AudioRecording extends Thread
          * Reads the data from the recorder and writes it to the audio track for playback.
          */
 
-        int readBytes = 0;
-        int audio_send_res2 = 0;
 
-        int want_to_read_bytes = (int) (((float) SMAPLINGRATE_TOX / 1000.0f) *
-                                        (float) PREF__X_audio_recording_frame_size * (float) CHANNELS_TOX * 2.0f);
         // try to read "PREF__X_audio_recording_frame_size" of audio data
 
         microphone_muted = false;
