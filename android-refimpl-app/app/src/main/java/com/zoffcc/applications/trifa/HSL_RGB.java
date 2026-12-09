@@ -93,6 +93,16 @@ public class HSL_RGB
             return p + (q - p) * (2f / VALUE_3F - t) * VALUE_6F;
         }
         return p;
+
+
+
+
+
+
+
+
+
+
     }
 
 
