@@ -246,49 +246,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
         bindVolumeSliderTouch();
 
 
-        group_volume_slider_seekbar_01.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
-        {
-            @Override
-            public void onProgressChanged(SeekBar s, int progress_value, boolean from_user)
-            {
-                if ((progress_value >= 0) && (progress_value <= VALUE_100))
-                {
-                    PREF__audio_group_play_volume_percent = progress_value;
-                    try
-                    {
-                        set_audio_play_volume_percent(PREF__audio_group_play_volume_percent);
-                    }
-                    catch (Exception ee)
-                    {
-                        ee.printStackTrace();
-                    }
-                    try
-                    {
-                        SharedPreferences settings_cs2 = PreferenceManager.getDefaultSharedPreferences(
-                                getApplicationContext());
-                        settings_cs2.edit().putInt("audio_group_play_volume_percent",
-                                                   PREF__audio_group_play_volume_percent).apply();
-                        Log.i(TAG, "pref:set:PREF__audio_group_play_volume_percent=" +
-                                   PREF__audio_group_play_volume_percent);
-                    }
-                    catch (Exception ee)
-                    {
-                        ee.printStackTrace();
-                        Log.i(TAG, "pref:set:PREF__audio_group_play_volume_percent:EE:" + ee.getMessage());
-                    }
-                }
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar)
-            {
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar)
-            {
-            }
-        });
+        bindVolumeSliderChange();
 
 
         AudioGroupPushToTalkButton = (Button) findViewById(R.id.AudioGroupPushToTalkButton);
@@ -418,6 +376,54 @@ public class ConferenceAudioActivity extends AppCompatActivity
         set_audio_play_volume();
 
         Log.i(TAG, "onCreate:099");
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindVolumeSliderChange()
+    {
+        group_volume_slider_seekbar_01.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
+        {
+            @Override
+            public void onProgressChanged(SeekBar s, int progress_value, boolean from_user)
+            {
+                if ((progress_value >= 0) && (progress_value <= VALUE_100))
+                {
+                    PREF__audio_group_play_volume_percent = progress_value;
+                    try
+                    {
+                        set_audio_play_volume_percent(PREF__audio_group_play_volume_percent);
+                    }
+                    catch (Exception ee)
+                    {
+                        ee.printStackTrace();
+                    }
+                    try
+                    {
+                        SharedPreferences settings_cs2 = PreferenceManager.getDefaultSharedPreferences(
+                                getApplicationContext());
+                        settings_cs2.edit().putInt("audio_group_play_volume_percent",
+                                                   PREF__audio_group_play_volume_percent).apply();
+                        Log.i(TAG, "pref:set:PREF__audio_group_play_volume_percent=" +
+                                   PREF__audio_group_play_volume_percent);
+                    }
+                    catch (Exception ee)
+                    {
+                        ee.printStackTrace();
+                        Log.i(TAG, "pref:set:PREF__audio_group_play_volume_percent:EE:" + ee.getMessage());
+                    }
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar)
+            {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar)
+            {
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
