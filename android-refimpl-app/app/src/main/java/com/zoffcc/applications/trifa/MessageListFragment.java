@@ -146,66 +146,7 @@ public class MessageListFragment extends Fragment
         {
         }
 
-        if (2 == 1 + VALUE_4)
-        {
-            // Log.i(TAG, "loaded_messages:start");
-            try
-            {
-                if (orma != null)
-                {
-                    // Log.i(TAG, "current_friendpublic_key=" + tox_friend_get_public_key__wrapper(current_friendnum));
-                    // -------------------------------------------------
-                    // HINT: here ordering of messages is applied !!
-                    // -------------------------------------------------
-                    if (show_only_files)
-                    {
-                        data_values = orma.selectFromMessage().tox_friendpubkeyEq(
-                                tox_friend_get_public_key__wrapper(current_friendnum)).
-                                TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
-                                orderBySent_timestampAsc().
-                                orderBySent_timestamp_msAsc().
-                                toList();
-                    }
-                    else
-                    {
-                        if ((search_messages_text == null) || (search_messages_text.length() == 0))
-                        {
-                            data_values = orma.selectFromMessage().tox_friendpubkeyEq(
-                                    tox_friend_get_public_key__wrapper(current_friendnum)).
-                                    orderBySent_timestampAsc().
-                                    orderBySent_timestamp_msAsc().
-                                    toList();
-                        }
-                        else
-                        {
-                        /*
-                         searching for case-IN-sensitive non ascii chars is not working:
-
-                         https://sqlite.org/lang_expr.html#like
-
-                         Important Note: SQLite only understands upper/lower case for ASCII characters by default.
-                         The LIKE operator is case sensitive by default for unicode characters that are beyond
-                         the ASCII range. For example, the expression 'a' LIKE 'A' is TRUE but 'æ' LIKE 'Æ' is FALSE
-                         */
-                            data_values = orma.selectFromMessage().tox_friendpubkeyEq(
-                                    tox_friend_get_public_key__wrapper(current_friendnum)).
-                                    orderBySent_timestampAsc().
-                                    orderBySent_timestamp_msAsc().
-                                    textLike(get_sqlite_search_string(search_messages_text)).
-                                    toList();
-                        }
-                    }
-                    // Log.i(TAG, "loading data:001");
-                    // Log.i(TAG, "current_friendpublic_key:data_values=" + data_values);
-                    // Log.i(TAG, "current_friendpublic_key:data_values size=" + data_values.size());
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-                // data_values is NULL here!!
-            }
-        }
+        bindLoadedMessages();
         // Log.i(TAG, "loaded_messages:ready");
 
         // --------------
@@ -436,6 +377,71 @@ public class MessageListFragment extends Fragment
         HelperGeneric.perf_log(TAG, "friend/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         HelperGeneric.perf_log_first_layout(TAG, "friend/frag:onCreateView", listingsView, perf_t0);
         return view;
+    }
+
+    // ---- extracted from onCreateView ----
+    private void bindLoadedMessages()
+    {
+        if (2 == 1 + VALUE_4)
+        {
+            // Log.i(TAG, "loaded_messages:start");
+            try
+            {
+                if (orma != null)
+                {
+                    // Log.i(TAG, "current_friendpublic_key=" + tox_friend_get_public_key__wrapper(current_friendnum));
+                    // -------------------------------------------------
+                    // HINT: here ordering of messages is applied !!
+                    // -------------------------------------------------
+                    if (show_only_files)
+                    {
+                        data_values = orma.selectFromMessage().tox_friendpubkeyEq(
+                                tox_friend_get_public_key__wrapper(current_friendnum)).
+                                TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
+                                orderBySent_timestampAsc().
+                                orderBySent_timestamp_msAsc().
+                                toList();
+                    }
+                    else
+                    {
+                        if ((search_messages_text == null) || (search_messages_text.length() == 0))
+                        {
+                            data_values = orma.selectFromMessage().tox_friendpubkeyEq(
+                                    tox_friend_get_public_key__wrapper(current_friendnum)).
+                                    orderBySent_timestampAsc().
+                                    orderBySent_timestamp_msAsc().
+                                    toList();
+                        }
+                        else
+                        {
+                        /*
+                         searching for case-IN-sensitive non ascii chars is not working:
+
+                         https://sqlite.org/lang_expr.html#like
+
+                         Important Note: SQLite only understands upper/lower case for ASCII characters by default.
+                         The LIKE operator is case sensitive by default for unicode characters that are beyond
+                         the ASCII range. For example, the expression 'a' LIKE 'A' is TRUE but 'æ' LIKE 'Æ' is FALSE
+                         */
+                            data_values = orma.selectFromMessage().tox_friendpubkeyEq(
+                                    tox_friend_get_public_key__wrapper(current_friendnum)).
+                                    orderBySent_timestampAsc().
+                                    orderBySent_timestamp_msAsc().
+                                    textLike(get_sqlite_search_string(search_messages_text)).
+                                    toList();
+                        }
+                    }
+                    // Log.i(TAG, "loading data:001");
+                    // Log.i(TAG, "current_friendpublic_key:data_values=" + data_values);
+                    // Log.i(TAG, "current_friendpublic_key:data_values size=" + data_values.size());
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                // data_values is NULL here!!
+            }
+        }
     }
 
     // ---- extracted from onCreateView ----
