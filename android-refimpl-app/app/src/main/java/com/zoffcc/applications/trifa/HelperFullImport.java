@@ -142,6 +142,10 @@ import static com.zoffcc.applications.trifa.TrifaToxService.stop_tox_fg_done;
  */
 public class HelperFullImport
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_800 = 800;
+
     // Used only to correlate log lines belonging to one import attempt.
     private static final AtomicLong IMPORT_COUNTER = new AtomicLong(0);
 
@@ -1582,7 +1586,7 @@ public class HelperFullImport
                 catch (Exception e)
                 {
                     FullImportLog.error("error dialog failed: import_id=" + import_id, e);
-                    display_toast(error_text, false, 800);
+                    display_toast(error_text, false, VALUE_800);
                     FullImportLog.info("error toast requested: import_id=" + import_id);
                 }
             }
