@@ -138,7 +138,10 @@ public class MediaGalleryActivity extends AppCompatActivity {
     }
 
     private boolean isImage(String path) {
-        if (path == null) return false;
+        if (path == null)
+        {
+            return false;
+        }
         try {
             String lower = path.toLowerCase(Locale.US);
 
@@ -162,7 +165,9 @@ public class MediaGalleryActivity extends AppCompatActivity {
                     if (type != null && type.startsWith("image/")) {
                         return true;
                     }
-                } catch (Exception ignored) {}
+                } catch (Exception ignored)
+                {
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -187,8 +192,14 @@ public class MediaGalleryActivity extends AppCompatActivity {
         String friend_pubkey = getIntent().getStringExtra("friend_pubkey");
         String group_identifier = getIntent().getStringExtra("group_identifier");
 
-        if (friend_pubkey != null) intent.putExtra("friend_pubkey", friend_pubkey);
-        if (group_identifier != null) intent.putExtra("group_identifier", group_identifier);
+        if (friend_pubkey != null)
+        {
+            intent.putExtra("friend_pubkey", friend_pubkey);
+        }
+        if (group_identifier != null)
+        {
+            intent.putExtra("group_identifier", group_identifier);
+        }
 
         startActivity(intent);
     }
