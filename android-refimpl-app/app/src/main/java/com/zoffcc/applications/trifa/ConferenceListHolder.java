@@ -20,7 +20,6 @@
 package com.zoffcc.applications.trifa;
 
 import android.os.SystemClock;
-import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
