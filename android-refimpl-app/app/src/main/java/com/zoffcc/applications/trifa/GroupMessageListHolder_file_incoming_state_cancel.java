@@ -89,6 +89,18 @@ import static com.zoffcc.applications.trifa.TrifaToxService.MESSAGE_AUDIO_EXECUT
 
 public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_150 = 150;
+    private static final int VALUE_6 = 6;
+    private static final float VALUE_0_1F = 0.1f;
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_20 = 20;
+    private static final int VALUE_5 = 5;
+    private static final int VALUE_9 = 9;
+    private static final int VALUE_55 = 55;
+    private static final int VALUE_3 = 3;
+
     private static final String TAG = "trifa.MessageListHolder";
 
     private GroupMessage message_;
@@ -154,7 +166,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         ft_preview_container.setVisibility(View.VISIBLE);
         ft_preview_image.setVisibility(View.VISIBLE);
         textView.setVisibility(View.VISIBLE);
-        ft_preview_image.getLayoutParams().height = (int)dp2px(150);
+        ft_preview_image.getLayoutParams().height = (int)dp2px(VALUE_150);
 
         String message__text = m.text;
 
@@ -302,7 +314,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
                 else
                 {
                     peer_name_text.setText(peer_name + " / " +
-                                           message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - 6),
+                                           message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - VALUE_6),
                                                                              message__tox_peerpubkey.length()));
                 }
             }
@@ -368,7 +380,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
 
             if (isColorDarkBrightness(peer_color_bg))
             {
-                textView.setTextColor(darkenColor(Color.WHITE, 0.1f));
+                textView.setTextColor(darkenColor(Color.WHITE, VALUE_0_1F));
                 //
                 final int linkcolor_for_other_bg = darkenColor(Color.YELLOW, 0.1f);
                 textView.setMentionModeColor(linkcolor_for_other_bg);
@@ -420,21 +432,21 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
             img_avatar.setVisibility(View.GONE);
             img_corner.setVisibility(View.GONE);
             imageView.setVisibility(View.GONE);
-            textView_container.setMinimumHeight(4);
-            textView_container.setPadding((int) dp2px(4), textView_container.getPaddingTop(), (int) dp2px(4),
+            textView_container.setMinimumHeight(VALUE_4);
+            textView_container.setPadding((int) dp2px(VALUE_4), textView_container.getPaddingTop(), (int) dp2px(VALUE_4),
                                           textView_container.getPaddingBottom()); // left, top, right, bottom
             LinearLayout.LayoutParams parameter = (LinearLayout.LayoutParams) textView_container.getLayoutParams();
-            parameter.setMargins((int) dp2px(20), parameter.topMargin, parameter.rightMargin,
+            parameter.setMargins((int) dp2px(VALUE_20), parameter.topMargin, parameter.rightMargin,
                                  parameter.bottomMargin); // left, top, right, bottom
             textView_container.setLayoutParams(parameter);
             // peer_name_text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
 
             // -------------------------------
             // make text smaller for system messages
-            int system_font_size_used = MESSAGE_TEXT_SIZE[PREF__global_font_size] - 5;
-            if (system_font_size_used < 9)
+            int system_font_size_used = MESSAGE_TEXT_SIZE[PREF__global_font_size] - VALUE_5;
+            if (system_font_size_used < VALUE_9)
             {
-                system_font_size_used = 9;
+                system_font_size_used = VALUE_9;
             }
             textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, system_font_size_used);
             // -------------------------------
@@ -473,7 +485,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
                     if (m.sync_confirmations > 0)
                     {
                         String confirmations_text = "" + m.sync_confirmations;
-                        if (m.sync_confirmations > 9)
+                        if (m.sync_confirmations > VALUE_9)
                         {
                             confirmations_text = "+";
                         }
@@ -727,7 +739,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
                     // Log.i(TAG, "glide:img:001");
 
                     new RequestOptions().fitCenter().optionalTransform(
-                            new RoundedCorners((int) dp2px(20)));  // kept for side effects (was assigned to unused variable "glide_options")
+                            new RoundedCorners((int) dp2px(VALUE_20)));  // kept for side effects (was assigned to unused variable "glide_options")
                     // apply(glide_options).
 
                     // loadImageFromUri(context, Uri.fromFile(new File(message2.filename_fullpath)), ft_preview_image,
@@ -769,7 +781,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
 
             ft_audio_player.setVisibility(View.VISIBLE);
 
-            ft_preview_image.getLayoutParams().height = (int)dp2px(55);
+            ft_preview_image.getLayoutParams().height = (int)dp2px(VALUE_55);
 
             // Defer heavy audio init to background thread
             final String audioPath = message_.filename_fullpath;
@@ -973,7 +985,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
                     if (m.tox_group_peer_pubkey.equals(TOXIRC_NGC_PUBKEY))
                     {
                         // toxirc messages will be displayed in a special way
-                        if (m.text.length() > (3 + 1))
+                        if (m.text.length() > (VALUE_3 + 1))
                         {
                             if (m.text.startsWith("<"))
                             {
@@ -1022,7 +1034,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
                     if (ret.tox_peerpubkey.equals(TOXIRC_TOKTOK_IRC_USER_PUBKEY) && ret.changed)
                     {
                         // toktok irc messages will be displayed in a special way
-                        if (ret.text.length() > (3 + 1))
+                        if (ret.text.length() > (VALUE_3 + 1))
                         {
                             if (ret.text.startsWith("<"))
                             {
