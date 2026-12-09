@@ -536,7 +536,7 @@ public class CameraWrapper
             int previewFormat = mCameraParamters2.getPreviewFormat();
             int bitsperpixel = ImageFormat.getBitsPerPixel(previewFormat);
             float byteperpixel = (float) bitsperpixel / 8.0f;
-            Camera.Size camerasize = mCameraParamters2.getPreviewSize();
+            mCameraParamters2.getPreviewSize();  // kept for side effects (was assigned to unused variable "camerasize")
             int frame_bytesize = (int) (((float) mCameraParamters.getPreviewSize().width *
                                          (float) mCameraParamters.getPreviewSize().height) * byteperpixel);
             Log.i(TAG,
@@ -548,7 +548,7 @@ public class CameraWrapper
             Log.i(TAG, "initCamera:previewFormats:ImageFormat.YV12=" + ImageFormat.YV12);
             Log.i(TAG, "initCamera:previewFormats:ImageFormat.NV21=" + ImageFormat.NV21);
             Log.i(TAG, "initCamera:previewFormats:ImageFormat.YUY2=" + ImageFormat.YUY2);
-            Camera.Size s = mCameraParamters.getPreviewSize();
+            mCameraParamters.getPreviewSize();  // kept for side effects (was assigned to unused variable "s")
             mCamera.setPreviewCallbackWithBuffer(
                     mCameraPreviewCallback);    // assign the callback called when a frame is shown by the camera preview (for frame processing)
             // **broken ** // setupCallback((3 * s.width * s.height / 2));
@@ -1144,7 +1144,6 @@ public class CameraWrapper
 
         // Rotate the U and V color components (NV21 = interleaved VUVU)
         int yInPlaneSize = inputStride * imageHeight;
-        int halfW = imageWidth / 2;
         int halfH = imageHeight / 2;
         // Output UV starts after tightly-packed Y plane (outW * outH bytes)
         i = outW * outH + (outW * outH / 2) - 1;
@@ -1246,7 +1245,6 @@ public class CameraWrapper
 
         // Rotate the U and V color components
         int yInPlaneSize = inputStride * imageHeight;
-        int halfW = imageWidth / 2;
         int halfH = imageHeight / 2;
         // Output UV starts after tightly-packed Y plane
         i = outW * outH;
