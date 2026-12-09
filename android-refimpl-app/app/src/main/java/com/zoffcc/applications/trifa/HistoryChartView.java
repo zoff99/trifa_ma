@@ -228,7 +228,6 @@ public class HistoryChartView extends View
         public void onScaleEnd(ScaleGestureDetector detector)
         {
             isZooming = false;
-            float oldDp = startDp;
             float newDp = startDp * liveScaleFactor;
             newDp = Math.max(MIN_DP_PER_MINUTE, Math.min(MAX_DP_PER_MINUTE, newDp));
 
