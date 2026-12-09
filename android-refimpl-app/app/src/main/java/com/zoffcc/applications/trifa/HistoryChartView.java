@@ -427,49 +427,7 @@ public class HistoryChartView extends View
 
         }
 
-        if (!hasData)
-        {
-            textPaint.setTextSize(VALUE_44F);
-            canvas.drawText("No data yet - waiting for first sample ...", VALUE_60, (maxLanes * laneHeight) / 2f, textPaint);
-            textPaint.setTextSize(VALUE_30F);
-        }
-        else
-        {
-            int currentIndex = TrifaToxService.app_state_history_index;
-
-            // Walk the ring buffer chronologically
-            for (int offset = 0; offset < TrifaToxService.HISTORY_SIZE; offset++)
-            {
-                int idx = (currentIndex + offset) % TrifaToxService.HISTORY_SIZE;
-                long ts = TrifaToxService.app_state_history_ts[idx];
-
-                if (ts <= 0)
-                {
-                    continue;
-                }
-                if (ts < startTs)
-                {
-                    continue;
-                }
-                if (ts > now)
-                {
-                    break;
-                }
-
-                // Draw individual squares for EVERY active parallel state at this minute.
-                // NOTE: missing samples are NO LONGER painted as ASLEEP.
-                // Real sleeps are drawn separately from the sleep-interval ring below.
-                for (int s = 0; s < maxLanes; s++)
-                {
-                    if (!(TrifaToxService.app_state_histories[s] != null && TrifaToxService.app_state_histories[s][idx]))
-                    {
-                        continue;
-                    }
-                    drawSquare(canvas, xOf(ts, startTs, minuteWidthPx), s, laneHeight, drawW, drawH, cornerRadius, w, maxLanes);
-
-                }
-            }
-        }
+        drawNoDataMessage(canvas, w, now, startTs, minuteWidthPx, laneHeight, drawW, drawH, cornerRadius, hasData);
 
         // ====================================================================
         // ASLEEP lane: magenta bars ONLY for real, recorded battery sleeps.
@@ -730,6 +688,54 @@ public class HistoryChartView extends View
 
             badgePaint.setColor(Color.WHITE);
             canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
+        }
+    }
+
+    // ---- extracted from onDraw ----
+    private void drawNoDataMessage(Canvas canvas, int w, long now, long startTs, float minuteWidthPx, float laneHeight, float drawW, float drawH, float cornerRadius, boolean hasData)
+    {
+        if (!hasData)
+        {
+            textPaint.setTextSize(VALUE_44F);
+            canvas.drawText("No data yet - waiting for first sample ...", VALUE_60, (maxLanes * laneHeight) / 2f, textPaint);
+            textPaint.setTextSize(VALUE_30F);
+        }
+        else
+        {
+            int currentIndex = TrifaToxService.app_state_history_index;
+
+            // Walk the ring buffer chronologically
+            for (int offset = 0; offset < TrifaToxService.HISTORY_SIZE; offset++)
+            {
+                int idx = (currentIndex + offset) % TrifaToxService.HISTORY_SIZE;
+                long ts = TrifaToxService.app_state_history_ts[idx];
+
+                if (ts <= 0)
+                {
+                    continue;
+                }
+                if (ts < startTs)
+                {
+                    continue;
+                }
+                if (ts > now)
+                {
+                    break;
+                }
+
+                // Draw individual squares for EVERY active parallel state at this minute.
+                // NOTE: missing samples are NO LONGER painted as ASLEEP.
+                // Real sleeps are drawn separately from the sleep-interval ring below.
+                for (int s = 0; s < maxLanes; s++)
+                {
+                    if (!(TrifaToxService.app_state_histories[s] != null && TrifaToxService.app_state_histories[s][idx]))
+                    {
+                        continue;
+                    }
+                    drawSquare(canvas, xOf(ts, startTs, minuteWidthPx), s, laneHeight, drawW, drawH, cornerRadius, w, maxLanes);
+
+                }
+            }
         }
     }
 
