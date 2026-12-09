@@ -490,17 +490,21 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                          * !!DANGER!! !!DANGER!!
                          */
                         TrustManager[] trustAllCerts = new TrustManager[]{
-                                new X509TrustManager() {
+                                new X509TrustManager()
+                                {
                                     @Override
-                                    public void checkClientTrusted(java.security.cert.X509Certificate[] chain, String authType) {
+                                    public void checkClientTrusted(java.security.cert.X509Certificate[] chain, String authType)
+                                    {
                                     }
 
                                     @Override
-                                    public void checkServerTrusted(java.security.cert.X509Certificate[] chain, String authType) {
+                                    public void checkServerTrusted(java.security.cert.X509Certificate[] chain, String authType)
+                                    {
                                     }
 
                                     @Override
-                                    public java.security.cert.X509Certificate[] getAcceptedIssuers() {
+                                    public java.security.cert.X509Certificate[] getAcceptedIssuers()
+                                    {
                                         return new java.security.cert.X509Certificate[]{};
                                     }
                                 }
@@ -1218,21 +1222,25 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         }
     };
 
-    private String getLastExitReasonMessage() {
+    private String getLastExitReasonMessage()
+    {
         // This API requires Android 11 (API 30) or higher
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R)
+        {
             return "Exit diagnosis requires Android 11 or higher.";
         }
 
         ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
-        if (am == null) {
+        if (am == null)
+        {
             return "System service unavailable.";
         }
 
         // Retrieve only the single most recent exit reason
         List<ApplicationExitInfo> exitList = am.getHistoricalProcessExitReasons(null, 0, 1);
 
-        if (exitList == null || exitList.isEmpty()) {
+        if (exitList == null || exitList.isEmpty())
+        {
             return "No previous exit history found.";
         }
 
@@ -1245,7 +1253,8 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         StringBuilder message = new StringBuilder();
 
         // 1. Map all official Main Reason Codes
-        switch (reason) {
+        switch (reason)
+        {
             case ApplicationExitInfo.REASON_UNKNOWN:
                 message.append("Status: Unknown Reason\n");
                 message.append("The process died or was killed for an unmapped or unknown reason.\n");
@@ -1290,11 +1299,16 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 message.append("Status: Terminated by System Signal\n");
                 message.append("The process was forcefully terminated via a low-level OS command.\n");
                 // Decode specific common Linux signals
-                if (status == VALUE_9) {
+                if (status == VALUE_9)
+                {
                     message.append("Detail: Process was forced killed via SIGKILL (Signal 9).\n");
-                } else if (status == VALUE_11) {
+                }
+                else if (status == VALUE_11)
+                {
                     message.append("Detail: Native Segmentation Fault (SIGSEGV - Signal 11).\n");
-                } else {
+                }
+                else
+                {
                     message.append("Detail: Linux OS Signal Code: ").append(status).append("\n");
                 }
                 break;
@@ -1326,18 +1340,26 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         // 2. Add App Process State at time of death
         message.append("\nApp Visibility State: ");
-        if (importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+        if (importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND)
+        {
             message.append("Foreground (Active on screen)\n");
-        } else if (importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_BACKGROUND) {
+        }
+        else if (importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_BACKGROUND)
+        {
             message.append("Background (Running hidden)\n");
-        } else if (importance >= ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED) {
+        }
+        else if (importance >= ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED)
+        {
             message.append("Cached (Suspended memory state)\n");
-        } else {
+        }
+        else
+        {
             message.append("Code ").append(importance).append("\n");
         }
 
         // 3. Append raw truncated System Description if it exists
-        if (systemDescription != null && !systemDescription.isEmpty()) {
+        if (systemDescription != null && !systemDescription.isEmpty())
+        {
             message.append("\nSystem Note: ").append(systemDescription).append("\n");
         }
 
@@ -1368,19 +1390,23 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         return message.toString();
     }
 
-    public static int getTombstoneCount(Context c) {
+    public static int getTombstoneCount(Context c)
+    {
         // This API requires Android 11 (API Level 30) or higher
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+        {
             ActivityManager activityManager = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
 
-            if (activityManager != null) {
+            if (activityManager != null)
+            {
                 c.getPackageName();  // kept for side effects (was assigned to unused variable "packageName")
                 List<ApplicationExitInfo> exitReasons = activityManager.getHistoricalProcessExitReasons(
                         null, 0, VALUE_10 // Pull up to 10 entries to scan for tombstones
                 );
 
                 int count = 0;
-                for (ApplicationExitInfo info : exitReasons) {
+                for (ApplicationExitInfo info : exitReasons)
+                {
                     Log.i(TAG, "" + info.getReason());
                     if (!(info.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE))
                     {
@@ -1402,19 +1428,23 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         }
     }
 
-    public static String getTombstoneTextData(Context c, int targetTombstoneNumber) {
+    public static String getTombstoneTextData(Context c, int targetTombstoneNumber)
+    {
         // Tombstone stream extraction requires Android 12 (API Level 31) or higher
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+        {
             ActivityManager activityManager = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
 
-            if (activityManager != null) {
+            if (activityManager != null)
+            {
                 c.getPackageName();  // kept for side effects (was assigned to unused variable "packageName")
                 List<ApplicationExitInfo> exitReasons = activityManager.getHistoricalProcessExitReasons(
                         null, 0, VALUE_10
                 );
 
                 int currentTombstoneIndex = 0;
-                for (ApplicationExitInfo info : exitReasons) {
+                for (ApplicationExitInfo info : exitReasons)
+                {
                     if (!(info.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE))
                     {
                         continue;
@@ -1426,13 +1456,16 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                     {
                         continue;
                     }
-                    try (InputStream traceStream = info.getTraceInputStream()) {
-                        if (traceStream != null) {
+                    try (InputStream traceStream = info.getTraceInputStream())
+                    {
+                        if (traceStream != null)
+                        {
                             // 1. Drain the stream fully into memory once
                             ByteArrayOutputStream baos = new ByteArrayOutputStream();
                             byte[] buf = new byte[BUFFER_SIZE_4096];
                             int len;
-                            while ((len = traceStream.read(buf)) != -1) {
+                            while ((len = traceStream.read(buf)) != -1)
+                            {
                                 baos.write(buf, 0, len);
                             }
                             byte[] rawTombstoneBytes = baos.toByteArray();
@@ -1449,7 +1482,9 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                    "=== BACKTRACE ===\n" +
                                    stacktrace;
                         }
-                    } catch (Exception e) {
+                    }
+                    catch (Exception e)
+                    {
                         return "Error reading tombstone stream: " + e.getMessage();
                     }
                     return "Tombstone found, but trace stream data is empty.";
@@ -1462,18 +1497,22 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         return "Tombstone text extraction is only supported on Android 12 (API 31) or higher.";
     }
 
-    public static void shareFirstTombstoneData(Context c) {
+    public static void shareFirstTombstoneData(Context c)
+    {
         int totalTombstones = getTombstoneCount(c);
 
-        if (totalTombstones > 0) {
+        if (totalTombstones > 0)
+        {
             String tombstoneText = getTombstoneTextData(c, 1);
 
-            if (tombstoneText != null) {
+            if (tombstoneText != null)
+            {
                 // 1. Truncate the text to a maximum of 150,000 bytes safely
                 byte[] rawBytes = tombstoneText.getBytes(StandardCharsets.UTF_8);
                 final int MAX_BYTES = 150000;
 
-                if (rawBytes.length > MAX_BYTES) {
+                if (rawBytes.length > MAX_BYTES)
+                {
                     // Construct a new string using only the first 150,000 bytes
                     tombstoneText = new String(rawBytes, 0, MAX_BYTES, StandardCharsets.UTF_8)
                                     + "\n\n[... TRUNCATED TO 150KB TO PREVENT TRANSACTION CRASHES ...]";
@@ -1489,18 +1528,24 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             Intent chooserIntent = Intent.createChooser(shareIntent, "Share Tombstone Log Via:");
 
             // Ensure flag compatibility if called outside an Activity
-            if (!(c instanceof android.app.Activity)) {
+            if (!(c instanceof android.app.Activity))
+            {
                 chooserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             }
 
             // 3. Execute safely inside a try-catch block
-            try {
+            try
+            {
                 c.startActivity(chooserIntent);
-            } catch (android.content.ActivityNotFoundException e) {
+            }
+            catch (android.content.ActivityNotFoundException e)
+            {
                 Toast.makeText(c, "No apps found to handle text sharing.", Toast.LENGTH_SHORT).show();
             }
 
-        } else {
+        }
+        else
+        {
             Toast.makeText(c, "No tombstones found to share.", Toast.LENGTH_SHORT).show();
         }
     }
@@ -2099,12 +2144,15 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         }
     }
 
-    public static void export_savedata_unsecure(final Activity activity) {
+    public static void export_savedata_unsecure(final Activity activity)
+    {
         final String fileName = "unsecure_export_savedata.tox";
         final String tempFilePath = SD_CARD_FILES_EXPORT_DIR + "/" + fileName;
 
-        try {
-            if (exporter == null) {
+        try
+        {
+            if (exporter == null)
+            {
                 exporter = new DocumentExporter(activity, PREFS_KEY_SAVEDATA_EXPORT, REQUEST_CODE_SAVEDATA_EXPORT);
             }
 
@@ -2114,27 +2162,36 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             AlertDialog.Builder builder = new AlertDialog.Builder(activity);
             builder.setTitle("Export Tox Savedata");
 
-            if (hasDir) {
+            if (hasDir)
+            {
                 builder.setMessage("Tox Savedata File will be exported unencrypted to the previously selected folder.");
 
-                builder.setPositiveButton("Export", new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int id) {
+                builder.setPositiveButton("Export", new DialogInterface.OnClickListener()
+                {
+                    public void onClick(DialogInterface dialog, int id)
+                    {
                         // Just export using the existing directory
                         runExport(activity, exporter, tempFilePath, fileName, false);
                     }
                 });
 
-                builder.setNeutralButton("Change directory & Export", new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int id) {
+                builder.setNeutralButton("Change directory & Export", new DialogInterface.OnClickListener()
+                {
+                    public void onClick(DialogInterface dialog, int id)
+                    {
                         // Force the folder picker to open, then export
                         runExport(activity, exporter, tempFilePath, fileName, true);
                     }
                 });
-            } else {
+            }
+            else
+            {
                 builder.setMessage("Tox Savedata File will be exported unencrypted. Please select a destination folder.");
 
-                builder.setPositiveButton("Select Folder & Export", new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int id) {
+                builder.setPositiveButton("Select Folder & Export", new DialogInterface.OnClickListener()
+                {
+                    public void onClick(DialogInterface dialog, int id)
+                    {
                         // Open folder picker, then export
                         runExport(activity, exporter, tempFilePath, fileName, false);
                     }
@@ -2144,7 +2201,9 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             builder.setNegativeButton("Cancel", null);
             AlertDialog dialog = builder.create();
             dialog.show();
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             e.printStackTrace();
         }
     }
@@ -2152,19 +2211,27 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     /**
      * Helper method to handle the actual export logic, preventing code duplication.
      */
-    private static void runExport(final Activity activity, final DocumentExporter exporter, final String tempFilePath, final String fileName, final boolean forceChange) {
-        Runnable onSuccess = new Runnable() {
+    private static void runExport(final Activity activity, final DocumentExporter exporter, final String tempFilePath, final String fileName, final boolean forceChange)
+    {
+        Runnable onSuccess = new Runnable()
+        {
             @Override
-            public void run() {
-                new Thread(new Runnable() {
+            public void run()
+            {
+                new Thread(new Runnable()
+                {
                     @Override
-                    public void run() {
-                        try {
+                    public void run()
+                    {
+                        try
+                        {
                             // === Ensure the directory exists before native fopen ===
                             File exportDir = new File(SD_CARD_FILES_EXPORT_DIR);
-                            if (!exportDir.exists()) {
+                            if (!exportDir.exists())
+                            {
                                 boolean created = exportDir.mkdirs();
-                                if (!created && !exportDir.exists()) {
+                                if (!created && !exportDir.exists())
+                                {
                                     showError(activity, "Failed to create export directory.");
                                     return;
                                 }
@@ -2176,14 +2243,16 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
                             // Step B: Verify the file was actually created
                             File tempFile = new File(tempFilePath);
-                            if (!tempFile.exists() || tempFile.length() == 0) {
+                            if (!tempFile.exists() || tempFile.length() == 0)
+                            {
                                 showError(activity, "Failed to generate savedata file.");
                                 return;
                             }
 
                             // Step C: Create the destination file in the user-selected SAF directory
                             Uri destUri = exporter.createFileUri(fileName, "application/octet-stream");
-                            if (destUri == null) {
+                            if (destUri == null)
+                            {
                                 showError(activity, "Failed to create destination file in selected folder.");
                                 return;
                             }
@@ -2191,13 +2260,15 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                             // Step D: Copy the file contents from the hardcoded path to the SAF Uri
                             InputStream in = null;
                             OutputStream out = null;
-                            try {
+                            try
+                            {
                                 in = new FileInputStream(tempFile);
                                 out = activity.getContentResolver().openOutputStream(destUri);
 
                                 byte[] buffer = new byte[BUFFER_SIZE_8192];
                                 int bytesRead;
-                                while ((bytesRead = in.read(buffer)) != -1) {
+                                while ((bytesRead = in.read(buffer)) != -1)
+                                {
                                     out.write(buffer, 0, bytesRead);
                                 }
                                 out.flush();
@@ -2206,14 +2277,17 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                 tempFile.delete();
 
                                 showSuccess(activity, "Savedata exported successfully.");
-                            } finally {
+                            }
+                            finally
+                            {
                                 // Ensure streams are closed even if an exception occurs
                                 if (in != null)
                                 {
                                     try
                                     {
                                         in.close();
-                                    } catch (Exception ignored)
+                                    }
+                                    catch (Exception ignored)
                                     {
                                     }
                                 }
@@ -2222,12 +2296,15 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                     try
                                     {
                                         out.close();
-                                    } catch (Exception ignored)
+                                    }
+                                    catch (Exception ignored)
                                     {
                                     }
                                 }
                             }
-                        } catch (final Exception e) {
+                        }
+                        catch (final Exception e)
+                        {
                             e.printStackTrace();
                             showError(activity, "Export failed: " + e.getMessage());
                         }
@@ -2236,28 +2313,35 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             }
         };
 
-        DocumentExporter.ErrorCallback onError = new DocumentExporter.ErrorCallback() {
+        DocumentExporter.ErrorCallback onError = new DocumentExporter.ErrorCallback()
+        {
             @Override
-            public void onError(String message) {
+            public void onError(String message)
+            {
                 showError(activity, "Export cancelled or failed: " + message);
             }
         };
 
         // If forceChange is true, we bypass the saved directory check and force the picker
-        if (forceChange) {
+        if (forceChange)
+        {
             exporter.changeDirectory(onSuccess, onError);
-        } else {
+        }
+        else
+        {
             exporter.ensureDirectory(onSuccess, onError);
         }
     }
 
     // --- Helper methods to safely show Toasts from background threads ---
 
-    private static void showError(final Activity activity, final String message) {
+    private static void showError(final Activity activity, final String message)
+    {
         display_toast(message, false, VALUE_800);
     }
 
-    private static void showSuccess(final Activity activity, final String message) {
+    private static void showSuccess(final Activity activity, final String message)
+    {
         display_toast(message, false, VALUE_800);
     }
 
