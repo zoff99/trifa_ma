@@ -18,6 +18,15 @@ import static com.zoffcc.applications.trifa.MainActivity.PREF__X_zoom_incoming_v
 
 public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatImageView implements View.OnTouchListener
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_10_0F = 10.0f;
+    private static final float VALUE_0_0001F = 0.0001f;
+    private static final int VALUE_90 = 90;
+    private static final int VALUE_270 = 270;
+    private static final int VALUE_180 = 180;
+    private static final int VALUE_5 = 5;
+
     private static final String TAG = "trifa.CustomVImgVw";
     private static Matrix matrix = new Matrix();
     private Matrix savedMatrix = new Matrix();
@@ -140,8 +149,8 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
 
                                 // System.out.println("__onTouch__:" + "scale_w=" + scale_w + ",scale_h=" + scale_h);
                                 float scale = Math.min(scale_h, scale_w);
-                                float MAX_SCALE_BITMAP = 10.0f;
-                                float MIN_SCALE_BITMAP = 0.0001f;
+                                float MAX_SCALE_BITMAP = VALUE_10_0F;
+                                float MIN_SCALE_BITMAP = VALUE_0_0001F;
                                 if (scale < MIN_SCALE_BITMAP)
                                 {
                                     scale = MIN_SCALE_BITMAP;
@@ -182,20 +191,20 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
                             {
                                 int rot_needed = 0;
 
-                                if (device_orientation == 90)
+                                if (device_orientation == VALUE_90)
                                 {
                                     Log.i(TAG, "rot_dev:270");
-                                    rot_needed = 270;
+                                    rot_needed = VALUE_270;
                                 }
-                                else if (device_orientation == 270)
+                                else if (device_orientation == VALUE_270)
                                 {
                                     Log.i(TAG, "rot_dev:90");
-                                    rot_needed = 90;
+                                    rot_needed = VALUE_90;
                                 }
-                                else if (device_orientation == 180)
+                                else if (device_orientation == VALUE_180)
                                 {
                                     Log.i(TAG, "rot_dev:180");
-                                    rot_needed = 180;
+                                    rot_needed = VALUE_180;
                                 }
                                 else
                                 {
@@ -287,7 +296,7 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
                 case MotionEvent.ACTION_POINTER_DOWN:
                     // System.out.println("__onTouch__:" + "ACTION_POINTER_DOWN");
                     oldDist = spacing(event);
-                    if (oldDist > 10f)
+                    if (oldDist > VALUE_10_0F)
                     {
                         savedMatrix.set(matrix);
                         midPoint(mMiddlePoint, event);
@@ -326,7 +335,7 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
         matrix.getValues(matrixValues);
 
         float left = matrixValues[2];
-        float top = matrixValues[5];
+        float top = matrixValues[VALUE_5];
         float bottom = (top + (matrixValues[0] * scaled_mBitmapHeight)) - mViewHeight;
         float right = (left + (matrixValues[0] * scaled_mBitmapWidth)) - mViewWidth;
 
