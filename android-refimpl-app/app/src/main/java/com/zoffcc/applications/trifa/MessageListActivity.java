@@ -149,6 +149,12 @@ import static com.zoffcc.applications.trifa.TrifaToxService.wakeup_tox_thread;
 /** @noinspection ConstantValue*/
 public class MessageListActivity extends AppCompatActivity
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_80 = 80;
+    private static final int VALUE_1000 = 1000;
+    private static final int VALUE_100 = 100;
+
     // C: debounce search input so we don't run a full query + rebuild on every keystroke
     private static final long SEARCH_DEBOUNCE_MS = 250;
     private final android.os.Handler search_debounce_handler = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -479,7 +485,7 @@ public class MessageListActivity extends AppCompatActivity
                 icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
                 color(getResources().
                         getColor(R.color.icon_colors)).
-                sizeDp(80);  // kept for side effects (was assigned to unused variable "d1")
+                sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
 
         ChatUI.updateEmojiButtonIcon(insert_emoji);
         // insert_emoji.setImageResource(R.drawable.emoji_ios_category_people);
@@ -1534,7 +1540,7 @@ public class MessageListActivity extends AppCompatActivity
         if ((msg != null) && (!msg.equalsIgnoreCase("")))
         {
             MainActivity.send_message_result result = tox_friend_send_message_wrapper(friend_pubkey, 0, msg,
-                                                                                      (m.sent_timestamp / 1000));
+                                                                                      (m.sent_timestamp / VALUE_1000));
 
             if (result == null)
             {
@@ -1866,7 +1872,7 @@ public class MessageListActivity extends AppCompatActivity
 
         if (file_size > FT_OUTGOING_FILESIZE_FRIEND_MAX_TOTAL)
         {
-            display_toast("File too large", true, 100);
+            display_toast("File too large", true, VALUE_100);
             Log.i(TAG, "add_outgoing_file:documentFile:file_size=File too large");
             return;
         }
@@ -2161,7 +2167,7 @@ public class MessageListActivity extends AppCompatActivity
                         Callstate.get().friend_pubkey = tox_friend_get_public_key__wrapper(fn);
                         Callstate.get().friend_number = fn;
                         HelperCall.native_set_call_slot(fn, Callstate.get().slot_index);
-                        HelperCall.set_call_play_gain(Callstate.get(), 100);
+                        HelperCall.set_call_play_gain(Callstate.get(), VALUE_100);
                         Callstate.get().camera_opened = false;
                         Callstate.get().audio_speaker = true;
                         Callstate.get().other_audio_enabled = 1;
