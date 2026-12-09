@@ -319,7 +319,6 @@ public class GroupMessageListActivity extends AppCompatActivity
     private CameraDevice mCameraDevice;
     private CameraCaptureSession mCaptureSession;
     private ImageReader mImageReader;
-    private HandlerThread mBackgroundThread;
     private Handler mBackgroundHandler;
 
     // static byte[] y_buf__ = new byte[240 * 320];
