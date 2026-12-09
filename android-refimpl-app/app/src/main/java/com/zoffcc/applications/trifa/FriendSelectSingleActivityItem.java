@@ -26,7 +26,6 @@ import android.widget.TextView;
 
 public class FriendSelectSingleActivityItem extends AppCompatActivity
 {
-    private static final String TAG = "trifa.FrndSelSglItmActy";
 
     @Override
     public void onCreate(Bundle savedInstanceState)
