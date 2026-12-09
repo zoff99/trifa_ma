@@ -262,6 +262,84 @@ public class GroupInfoActivity extends AppCompatActivity
         bindReconnectButton(group_num_);
 
 
+        bindDumpOfflinePeersButton(group_num_);
+
+        group_del_sysmsgs_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
+                    builder.setTitle("Delete System Messages");
+                    builder.setMessage(
+                            "Do you want to delete ALL system generated messages (like join/leave/exit messages) in this group permanently?");
+
+                    builder.setPositiveButton("Yes, I want to delete them!", new DialogInterface.OnClickListener()
+                    {
+                        public void onClick(DialogInterface dialog, int id)
+                        {
+                            try
+                            {
+                                final Thread t2 = new Thread()
+                                {
+                                    @Override
+                                    public void run()
+                                    {
+                                        try
+                                        {
+                                            Log.i(TAG, "del_group_system_messages:START:");
+                                            display_toast("starting to delete, please wait ...", true, 0);
+                                            orma.deleteFromGroupMessage().
+                                                    group_identifierEq(group_id).
+                                                    tox_group_peer_pubkeyEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
+                                                    execute();
+                                            Log.i(TAG, "del_group_system_messages:DONE:");
+                                            display_toast("System Messages deleted", true, 0);
+                                            reload_message_counts(group_id);
+                                        }
+                                        catch (Exception e2)
+                                        {
+                                            e2.printStackTrace();
+                                            Log.i(TAG, "del_group_system_messages:EE:" + e2.getMessage());
+                                        }
+                                    }
+                                };
+                                t2.start();
+                            }
+                            catch (Exception e)
+                            {
+                                e.printStackTrace();
+                            }
+                        }
+                    });
+                    builder.setNegativeButton("Cancel", null);
+
+                    AlertDialog dialog = builder.create();
+                    dialog.show();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+
+        try
+        {
+            final int myrole = tox_group_self_get_role(group_num);
+            group_myrole_text.setText(short_role_name(myrole));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindDumpOfflinePeersButton(long group_num_)
+    {
         group_dumpofflinepeers_button.setOnClickListener(new View.OnClickListener()
         {
             @Override
@@ -356,78 +434,6 @@ public class GroupInfoActivity extends AppCompatActivity
                 }
             }
         });
-
-        group_del_sysmsgs_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-                    builder.setTitle("Delete System Messages");
-                    builder.setMessage(
-                            "Do you want to delete ALL system generated messages (like join/leave/exit messages) in this group permanently?");
-
-                    builder.setPositiveButton("Yes, I want to delete them!", new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int id)
-                        {
-                            try
-                            {
-                                final Thread t2 = new Thread()
-                                {
-                                    @Override
-                                    public void run()
-                                    {
-                                        try
-                                        {
-                                            Log.i(TAG, "del_group_system_messages:START:");
-                                            display_toast("starting to delete, please wait ...", true, 0);
-                                            orma.deleteFromGroupMessage().
-                                                    group_identifierEq(group_id).
-                                                    tox_group_peer_pubkeyEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                                                    execute();
-                                            Log.i(TAG, "del_group_system_messages:DONE:");
-                                            display_toast("System Messages deleted", true, 0);
-                                            reload_message_counts(group_id);
-                                        }
-                                        catch (Exception e2)
-                                        {
-                                            e2.printStackTrace();
-                                            Log.i(TAG, "del_group_system_messages:EE:" + e2.getMessage());
-                                        }
-                                    }
-                                };
-                                t2.start();
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-                    });
-                    builder.setNegativeButton("Cancel", null);
-
-                    AlertDialog dialog = builder.create();
-                    dialog.show();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
-
-        try
-        {
-            final int myrole = tox_group_self_get_role(group_num);
-            group_myrole_text.setText(short_role_name(myrole));
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
     }
 
     // ---- extracted from onCreate ----
