@@ -370,6 +370,12 @@ public class CameraWrapper
         }
         Log.i(TAG, "initCamera:camera:startPreview:initCamera:start");
 
+        configureCameraParameters();
+    }
+
+    // ---- extracted from initCamera ----
+    private void configureCameraParameters()
+    {
         if (mCamera != null)
         {
             camera_video_rotate_angle = getRotation();
