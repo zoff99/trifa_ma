@@ -602,6 +602,16 @@ final class ChatUI
             return "";
         }
         return pubkey.length() >= VALUE_6 ? pubkey.substring(pubkey.length() - VALUE_6) : pubkey;
+
+
+
+
+
+
+
+
+
+
     }
 
     static int dp(Context c, int value)
@@ -832,6 +842,16 @@ final class ChatUI
             return String.format(Locale.US, "%.1f MB", bytes / (VALUE_1024_0 * VALUE_1024));
         }
         return String.format(Locale.US, "%.1f GB", bytes / (VALUE_1024_0 * VALUE_1024 * VALUE_1024));
+
+
+
+
+
+
+
+
+
+
     }
 
     /** Short type label ("PDF", "Image", ...) for ongoing file-transfer bubbles. */
@@ -887,6 +907,16 @@ final class ChatUI
             return R.drawable.chat_ic_ft_image;
         }
         return R.drawable.chat_ic_ft_file;
+
+
+
+
+
+
+
+
+
+
     }
 
     static String time(Context c, long millis)
@@ -896,6 +926,16 @@ final class ChatUI
             return "";
         }
         return new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(millis));
+
+
+
+
+
+
+
+
+
+
     }
 
     /** Local calendar day, not a fixed 24-hour interval. */
@@ -1314,10 +1354,12 @@ final class ChatUI
             for (int i = 0; i < ((ViewGroup) header).getChildCount(); i++)
             {
                 View child = ((ViewGroup) header).getChildAt(i);
-                if (child instanceof ImageView)
+                if (!(child instanceof ImageView))
                 {
-                    child.setVisibility(View.GONE);
+                    continue;
                 }
+                child.setVisibility(View.GONE);
+
             }
             if (header instanceof LinearLayout)
             {
