@@ -230,18 +230,7 @@ public class GroupInfoActivity extends AppCompatActivity
             e.printStackTrace();
         }
 
-        try
-        {
-            String group_name = orma.selectFromGroupDB().
-                    group_identifierEq(group_id.toLowerCase()).
-                    toList().get(0).name;
-            this_title.setText(group_name);
-            ((TextView) findViewById(R.id.group_title_hero)).setText(group_name);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        bindGroupName();
 
         String privacy_state_text = "Unknown Group Privacy State";
 
@@ -451,6 +440,23 @@ public class GroupInfoActivity extends AppCompatActivity
         {
             final int myrole = tox_group_self_get_role(group_num);
             group_myrole_text.setText(short_role_name(myrole));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindGroupName()
+    {
+        try
+        {
+            String group_name = orma.selectFromGroupDB().
+                    group_identifierEq(group_id.toLowerCase()).
+                    toList().get(0).name;
+            this_title.setText(group_name);
+            ((TextView) findViewById(R.id.group_title_hero)).setText(group_name);
         }
         catch (Exception e)
         {
