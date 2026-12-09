@@ -244,56 +244,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         String relay_ = get_relay_for_friend(fl.tox_public_key_string);
 
-        if (relay_ != null) // friend HAS a relay
-        {
-            FriendList relay_fl = main_get_friend(tox_friend_by_public_key__wrapper(relay_));
-
-            if (relay_fl != null)
-            {
-                if (fl.TOX_CONNECTION_real == 0)
-                {
-                    f_status_icon.setImageResource(R.drawable.circle_red);
-                }
-                else
-                {
-                    f_status_icon.setImageResource(R.drawable.circle_green);
-                }
-
-                if (relay_fl.TOX_CONNECTION_real == 0)
-                {
-                    f_relay_icon.setImageResource(R.drawable.circle_red);
-                }
-                else
-                {
-                    f_relay_icon.setImageResource(R.drawable.circle_green);
-                }
-
-                f_status_icon.setVisibility(View.VISIBLE);
-                f_relay_icon.setVisibility(View.VISIBLE);
-            }
-        }
-        else // friend has no relay
-        {
-            // Log.d(TAG, "004");
-
-            String get_pushurl_for_friend = get_pushurl_for_friend(fl.tox_public_key_string);
-
-            if ((get_pushurl_for_friend != null) && (get_pushurl_for_friend.length() > "https:".length()))
-            {
-                // friend has push support
-                f_relay_icon.setImageResource(R.drawable.circle_orange);
-                f_relay_icon.setVisibility(View.VISIBLE);
-            }
-
-            if (fl.TOX_CONNECTION == 0)
-            {
-                f_status_icon.setImageResource(R.drawable.circle_red);
-            }
-            else
-            {
-                f_status_icon.setImageResource(R.drawable.circle_green);
-            }
-        }
+        bindRelayInfo(fl, relay_);
 
         if (fl.TOX_USER_STATUS == 0)
         {
@@ -392,6 +343,61 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
 
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindRelayInfo(FriendList fl, String relay_)
+    {
+        if (relay_ != null) // friend HAS a relay
+        {
+            FriendList relay_fl = main_get_friend(tox_friend_by_public_key__wrapper(relay_));
+
+            if (relay_fl != null)
+            {
+                if (fl.TOX_CONNECTION_real == 0)
+                {
+                    f_status_icon.setImageResource(R.drawable.circle_red);
+                }
+                else
+                {
+                    f_status_icon.setImageResource(R.drawable.circle_green);
+                }
+
+                if (relay_fl.TOX_CONNECTION_real == 0)
+                {
+                    f_relay_icon.setImageResource(R.drawable.circle_red);
+                }
+                else
+                {
+                    f_relay_icon.setImageResource(R.drawable.circle_green);
+                }
+
+                f_status_icon.setVisibility(View.VISIBLE);
+                f_relay_icon.setVisibility(View.VISIBLE);
+            }
+        }
+        else // friend has no relay
+        {
+            // Log.d(TAG, "004");
+
+            String get_pushurl_for_friend = get_pushurl_for_friend(fl.tox_public_key_string);
+
+            if ((get_pushurl_for_friend != null) && (get_pushurl_for_friend.length() > "https:".length()))
+            {
+                // friend has push support
+                f_relay_icon.setImageResource(R.drawable.circle_orange);
+                f_relay_icon.setVisibility(View.VISIBLE);
+            }
+
+            if (fl.TOX_CONNECTION == 0)
+            {
+                f_status_icon.setImageResource(R.drawable.circle_red);
+            }
+            else
+            {
+                f_status_icon.setImageResource(R.drawable.circle_green);
+            }
+        }
     }
 
     // ---- extracted from bindFriendList ----
