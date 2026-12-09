@@ -563,15 +563,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         video_box_right_top_01 = findViewById(R.id.video_box_right_top_01);
 
         video_box_self_preview_01.setVisibility(View.INVISIBLE);
-        video_box_self_preview_01.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                self_preview_hidden_by_user = !self_preview_hidden_by_user;
-                apply_self_preview_visibility();
-            }
-        });
+        setupVideoBoxSelfPreview01ClickListener();
         video_box_left_top_01.setVisibility(View.INVISIBLE);
         video_box_right_top_01.setVisibility(View.INVISIBLE);
 
@@ -1165,6 +1157,20 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupVideoBoxSelfPreview01ClickListener()
+    {
+        video_box_self_preview_01.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                self_preview_hidden_by_user = !self_preview_hidden_by_user;
+                apply_self_preview_visibility();
+            }
+        });
     }
 
     @Override
