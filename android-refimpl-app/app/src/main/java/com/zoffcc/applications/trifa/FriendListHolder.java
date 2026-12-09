@@ -237,151 +237,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         avatar.setImageDrawable(d_lock);
 
-        try
-        {
-            if (VFS_ENCRYPT)
-            {
-                boolean need_create_identicon = true;
-
-                info.guardianproject.iocipher.File f1 = null;
-                try
-                {
-                    f1 = new info.guardianproject.iocipher.File(fl.avatar_pathname + "/" + fl.avatar_filename);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                if ((f1 != null) && (fl.avatar_pathname != null))
-                {
-                    if (f1.length() > 0)
-                    {
-                        // Log.i(TAG, "AVATAR_GLIDE:" + ":" + fl.name + ":" + fl.avatar_filename);
-                        final RequestOptions glide_options = new RequestOptions().fitCenter();
-
-                        //                        GlideApp.
-                        //                                with(avatar.getContext()).
-                        //                                load(new info.guardianproject.iocipher.FileInputStream(f1)).
-                        //                                diskCacheStrategy(DiskCacheStrategy.NONE).
-                        //                                placeholder(d_lock).
-                        //                                priority(Priority.HIGH).
-                        //                                skipMemoryCache(false).
-                        //                                apply(glide_options).
-                        //                                into(avatar);
-
-                        GlideApp.
-                                with(avatar.getContext()).
-                                load(f1).
-                                diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                                placeholder(d_lock).
-                                priority(Priority.HIGH).
-                                skipMemoryCache(false).
-                                apply(glide_options).
-                                into(avatar);
-
-                        need_create_identicon = false;
-                    }
-                    else
-                    {
-                        avatar.setImageDrawable(d_lock);
-                    }
-                }
-
-                if (need_create_identicon)
-                {
-                    // no avatar icon? create and use Identicon ------------
-                    // Log.i(TAG, "indenticon:002");
-
-                    create_avatar_identicon_for_pubkey(fl.tox_public_key_string);
-
-
-                    // -- ok, now try to show the avtar icon again --
-
-                    String new_avatar_pathname = VFS_PREFIX + VFS_FILE_DIR + "/" + fl.tox_public_key_string + "/";
-                    String new_avatar_filename = FRIEND_AVATAR_FILENAME;
-                    f1 = null;
-                    try
-                    {
-                        f1 = new info.guardianproject.iocipher.File(new_avatar_pathname + "/" + new_avatar_filename);
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-
-                    if ((f1 != null) && (new_avatar_pathname != null))
-                    {
-                        if (f1.length() > 0)
-                        {
-                            // Log.i(TAG, "AVATAR_GLIDE:" + ":" + fl.name + ":" + new_avatar_filename);
-
-                            final RequestOptions glide_options = new RequestOptions().fitCenter();
-                            GlideApp.
-                                    with(avatar.getContext()).
-                                    load(f1).
-                                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                                    signature(new com.bumptech.glide.signature.StringSignatureZ(
-                                            "_avatar_" + new_avatar_pathname + "/" + FRIEND_AVATAR_FILENAME + "_" +
-                                            fl.avatar_update_timestamp)).
-                                    placeholder(d_lock).
-                                    priority(Priority.HIGH).
-                                    skipMemoryCache(false).
-                                    apply(glide_options).
-                                    into(avatar);
-                        }
-                        else
-                        {
-                            // ok still nothing, show that default "lock" icon
-                            avatar.setImageDrawable(d_lock);
-                        }
-                    }
-                    // -- ok, now try to show the avtar icon again --
-
-                    // no avatar icon? create and use Identicon ------------
-                }
-
-
-            } // VFS_ENCRYPT -- END --
-            else
-            {
-                java.io.File f1 = null;
-                try
-                {
-                    f1 = new java.io.File(fl.avatar_pathname + "/" + fl.avatar_filename);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                if ((f1 != null) && (fl.avatar_pathname != null))
-                {
-                    java.io.FileInputStream fis = new java.io.FileInputStream(f1);
-
-                    byte[] byteArray = new byte[(int) f1.length()];
-                    fis.read(byteArray, 0, (int) f1.length());
-                    fis.close();
-
-                    final RequestOptions glide_options = new RequestOptions().fitCenter();
-                    GlideApp.
-                            with(context).
-                            load(byteArray).
-                            placeholder(d_lock).
-                            diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                            signature(new com.bumptech.glide.signature.StringSignatureZ(
-                                    "_avatar_" + fl.avatar_pathname + "/" + fl.avatar_filename + "_" +
-                                    fl.avatar_update_timestamp)).
-                            skipMemoryCache(false).
-                            apply(glide_options).
-                            into(avatar);
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        bindAvatarWithLock(fl, d_lock);
 
         f_status_icon.setVisibility(View.VISIBLE);
         f_relay_icon.setVisibility(View.INVISIBLE);
@@ -536,6 +392,156 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
 
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindAvatarWithLock(FriendList fl, Drawable d_lock)
+    {
+        try
+        {
+            if (VFS_ENCRYPT)
+            {
+                boolean need_create_identicon = true;
+
+                info.guardianproject.iocipher.File f1 = null;
+                try
+                {
+                    f1 = new info.guardianproject.iocipher.File(fl.avatar_pathname + "/" + fl.avatar_filename);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+
+                if ((f1 != null) && (fl.avatar_pathname != null))
+                {
+                    if (f1.length() > 0)
+                    {
+                        // Log.i(TAG, "AVATAR_GLIDE:" + ":" + fl.name + ":" + fl.avatar_filename);
+                        final RequestOptions glide_options = new RequestOptions().fitCenter();
+
+                        //                        GlideApp.
+                        //                                with(avatar.getContext()).
+                        //                                load(new info.guardianproject.iocipher.FileInputStream(f1)).
+                        //                                diskCacheStrategy(DiskCacheStrategy.NONE).
+                        //                                placeholder(d_lock).
+                        //                                priority(Priority.HIGH).
+                        //                                skipMemoryCache(false).
+                        //                                apply(glide_options).
+                        //                                into(avatar);
+
+                        GlideApp.
+                                with(avatar.getContext()).
+                                load(f1).
+                                diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                                placeholder(d_lock).
+                                priority(Priority.HIGH).
+                                skipMemoryCache(false).
+                                apply(glide_options).
+                                into(avatar);
+
+                        need_create_identicon = false;
+                    }
+                    else
+                    {
+                        avatar.setImageDrawable(d_lock);
+                    }
+                }
+
+                if (need_create_identicon)
+                {
+                    // no avatar icon? create and use Identicon ------------
+                    // Log.i(TAG, "indenticon:002");
+
+                    create_avatar_identicon_for_pubkey(fl.tox_public_key_string);
+
+
+                    // -- ok, now try to show the avtar icon again --
+
+                    String new_avatar_pathname = VFS_PREFIX + VFS_FILE_DIR + "/" + fl.tox_public_key_string + "/";
+                    String new_avatar_filename = FRIEND_AVATAR_FILENAME;
+                    f1 = null;
+                    try
+                    {
+                        f1 = new info.guardianproject.iocipher.File(new_avatar_pathname + "/" + new_avatar_filename);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    if ((f1 != null) && (new_avatar_pathname != null))
+                    {
+                        if (f1.length() > 0)
+                        {
+                            // Log.i(TAG, "AVATAR_GLIDE:" + ":" + fl.name + ":" + new_avatar_filename);
+
+                            final RequestOptions glide_options = new RequestOptions().fitCenter();
+                            GlideApp.
+                                    with(avatar.getContext()).
+                                    load(f1).
+                                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                                    signature(new com.bumptech.glide.signature.StringSignatureZ(
+                                            "_avatar_" + new_avatar_pathname + "/" + FRIEND_AVATAR_FILENAME + "_" +
+                                            fl.avatar_update_timestamp)).
+                                    placeholder(d_lock).
+                                    priority(Priority.HIGH).
+                                    skipMemoryCache(false).
+                                    apply(glide_options).
+                                    into(avatar);
+                        }
+                        else
+                        {
+                            // ok still nothing, show that default "lock" icon
+                            avatar.setImageDrawable(d_lock);
+                        }
+                    }
+                    // -- ok, now try to show the avtar icon again --
+
+                    // no avatar icon? create and use Identicon ------------
+                }
+
+
+            } // VFS_ENCRYPT -- END --
+            else
+            {
+                java.io.File f1 = null;
+                try
+                {
+                    f1 = new java.io.File(fl.avatar_pathname + "/" + fl.avatar_filename);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+
+                if ((f1 != null) && (fl.avatar_pathname != null))
+                {
+                    java.io.FileInputStream fis = new java.io.FileInputStream(f1);
+
+                    byte[] byteArray = new byte[(int) f1.length()];
+                    fis.read(byteArray, 0, (int) f1.length());
+                    fis.close();
+
+                    final RequestOptions glide_options = new RequestOptions().fitCenter();
+                    GlideApp.
+                            with(context).
+                            load(byteArray).
+                            placeholder(d_lock).
+                            diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                            signature(new com.bumptech.glide.signature.StringSignatureZ(
+                                    "_avatar_" + fl.avatar_pathname + "/" + fl.avatar_filename + "_" +
+                                    fl.avatar_update_timestamp)).
+                            skipMemoryCache(false).
+                            apply(glide_options).
+                            into(avatar);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from bindFriendList ----
