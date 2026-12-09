@@ -237,7 +237,7 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
                             {
                                 Uri uri = Uri.parse(message.filename_fullpath);
                                 DocumentFile documentFile = DocumentFile.fromSingleUri(context, uri);
-                                String fileName = documentFile.getName();
+                                documentFile.getName();  // kept for side effects (was assigned to unused variable "fileName")
 
                                 Intent intent = new Intent(v.getContext(), ImageviewerActivity.class);
                                 intent.putExtra("image_filename", uri.toString());
@@ -270,8 +270,8 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
             {
                 try
                 {
-                    final RequestOptions glide_options = new RequestOptions().fitCenter().optionalTransform(
-                            new RoundedCorners((int) dp2px(20)));
+                    new RequestOptions().fitCenter().optionalTransform(
+                            new RoundedCorners((int) dp2px(20)));  // kept for side effects (was assigned to unused variable "glide_options")
 
                     GlideApp.
                             with(context).
@@ -292,8 +292,8 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
                 java.io.File f2 = new java.io.File(message.filename_fullpath);
                 try
                 {
-                    final RequestOptions glide_options = new RequestOptions().fitCenter().optionalTransform(
-                            new RoundedCorners((int) dp2px(20)));
+                    new RequestOptions().fitCenter().optionalTransform(
+                            new RoundedCorners((int) dp2px(20)));  // kept for side effects (was assigned to unused variable "glide_options")
 
                     GlideApp.
                             with(context).
