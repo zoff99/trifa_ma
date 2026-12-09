@@ -226,11 +226,21 @@ public class HelperToxNotification
         {
             return R.drawable.circle_red_notification;
         }
-        if (PREF__orbot_enabled)
+        if ((((((PREF__orbot_enabled))))))
         {
             return R.drawable.circle_torproxy_notification;
         }
-        return R.drawable.circle_green_notification; // TCP or UDP
+        return R.drawable.circle_green_notification;
+
+
+
+
+
+
+
+
+
+ // TCP or UDP
     }
 
     static void tox_notification_change_wrapper(int a_TOXCONNECTION, final String message)
