@@ -76,6 +76,11 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class FriendInfoActivity extends AppCompatActivity
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_0_70F = 0.70f;
+    private static final float VALUE_0_3F = 0.3f;
+
     static final String TAG = "trifa.FriendInfoActy";
     de.hdodenhof.circleimageview.CircleImageView profile_icon = null;
     TextView mytoxid = null;
@@ -111,7 +116,7 @@ public class FriendInfoActivity extends AppCompatActivity
         profile_icon = (de.hdodenhof.circleimageview.CircleImageView) findViewById(R.id.fi_profile_icon);
 
         // size the avatar circle to about 70% of the view width
-        int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * 0.70f);
+        int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_70F);
         ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
         avatar_lp.width = avatar_size;
         avatar_lp.height = avatar_size;
@@ -280,7 +285,7 @@ public class FriendInfoActivity extends AppCompatActivity
                 else
                 {
                     Spannable spannable = new SpannableString(pushurl_for_friend + "\n" + "( OK )");
-                    spannable.setSpan(new ForegroundColorSpan(darkenColor(Color.GREEN, 0.3f)),
+                    spannable.setSpan(new ForegroundColorSpan(darkenColor(Color.GREEN, VALUE_0_3F)),
                                       pushurl_for_friend.length(), (pushurl_for_friend + "\n" + "( OK )").length(),
                                       Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                     fi_pushurl_textview.setText(spannable, TextView.BufferType.SPANNABLE);
