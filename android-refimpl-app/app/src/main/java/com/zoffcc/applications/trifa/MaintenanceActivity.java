@@ -257,22 +257,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupAudioRoundtripTestStartClickListener();
 
-        button_set_app_language.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    Intent intent = new Intent(getBaseContext(), SelectLanguageActivity.class);
-                    startActivityForResult(intent, SelectLanguageActivity_ID);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupSetAppLanguageClickListener();
 
         button_clear_glide_cache.setOnClickListener(new View.OnClickListener()
         {
@@ -1166,6 +1151,27 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupSetAppLanguageClickListener()
+    {
+        button_set_app_language.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    Intent intent = new Intent(getBaseContext(), SelectLanguageActivity.class);
+                    startActivityForResult(intent, SelectLanguageActivity_ID);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
