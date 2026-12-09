@@ -2060,6 +2060,12 @@ public class GroupMessageListActivity extends AppCompatActivity
         HelperGeneric.perf_log(TAG, "peers:remove-all-users +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
 
+        bindPersistentPeerList(perf_t0, perf_t);
+    }
+
+    // ---- extracted from set_peer_names_and_avatars ----
+    private void bindPersistentPeerList(long perf_t0, long perf_t)
+    {
         if (PREF__X_persistent_peerlist)
         {
             HelperGeneric.perf_log(TAG, "peers:branch=persistent");
