@@ -175,20 +175,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         itemView.setOnClickListener(this);
         itemView.setOnLongClickListener(this);
 
-        try
-        {
-            // Tapping anywhere in the right part of the row toggles the
-            // notifications, so the small bell does not have to be hit
-            // exactly. The left part still opens the chat.
-            if (f_notification_area != null)
-            {
-                f_notification_area.setOnClickListener(this);
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        bindRowTapToggle();
 
         try
         {
@@ -638,6 +625,25 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
 
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindRowTapToggle()
+    {
+        try
+        {
+            // Tapping anywhere in the right part of the row toggles the
+            // notifications, so the small bell does not have to be hit
+            // exactly. The left part still opens the chat.
+            if (f_notification_area != null)
+            {
+                f_notification_area.setOnClickListener(this);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
 
