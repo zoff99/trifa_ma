@@ -206,55 +206,7 @@ public class ProfileActivity extends AppCompatActivity
         my_pushurl_text.setVisibility(View.GONE);
         copy_pushurl_button.setVisibility(View.GONE);
 
-        if (have_own_pushurl())
-        {
-            own_push_token_load();
-            remove_own_pushurl_button.setVisibility(View.VISIBLE);
-
-            remove_own_pushurl_button.setOnClickListener(new View.OnClickListener()
-            {
-                @Override
-                public void onClick(View v)
-                {
-                    try
-                    {
-                        AlertDialog ad = new AlertDialog.Builder(v.getContext())
-                                .setTitle(R.string.info_remove_own_pushurl_confirm_title)
-                                .setMessage(R.string.info_remove_own_pushurl_confirm_text)
-                                .setPositiveButton(R.string.MainActivity_button_ok,
-                                        new DialogInterface.OnClickListener()
-                                        {
-                                            public void onClick(DialogInterface dialog, int id)
-                                            {
-                                                remove_own_pushurl_now();
-                                            }
-                                        })
-                                .setNegativeButton(R.string.info_cancel,
-                                        new DialogInterface.OnClickListener()
-                                        {
-                                            public void onClick(DialogInterface dialog, int id)
-                                            {
-                                            }
-                                        })
-                                .create();
-                        ad.show();
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-            });
-
-            final String push_url_temp = push_token_to_push_url(TRIFAGlobals.global_notification_token);
-            if (push_url_temp != null)
-            {
-                my_pushurl_textview.setText(push_url_temp);
-                my_pushurl_textview.setVisibility(View.VISIBLE);
-                my_pushurl_text.setVisibility(View.VISIBLE);
-                copy_pushurl_button.setVisibility(View.VISIBLE);
-            }
-        }
+        bindOwnPushUrlViews();
 
         copy_toxid_button.setOnClickListener(new View.OnClickListener()
         {
@@ -396,6 +348,60 @@ public class ProfileActivity extends AppCompatActivity
             }
         });
         profile_handler_s = profile_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindOwnPushUrlViews()
+    {
+        if (have_own_pushurl())
+        {
+            own_push_token_load();
+            remove_own_pushurl_button.setVisibility(View.VISIBLE);
+
+            remove_own_pushurl_button.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    try
+                    {
+                        AlertDialog ad = new AlertDialog.Builder(v.getContext())
+                                .setTitle(R.string.info_remove_own_pushurl_confirm_title)
+                                .setMessage(R.string.info_remove_own_pushurl_confirm_text)
+                                .setPositiveButton(R.string.MainActivity_button_ok,
+                                        new DialogInterface.OnClickListener()
+                                        {
+                                            public void onClick(DialogInterface dialog, int id)
+                                            {
+                                                remove_own_pushurl_now();
+                                            }
+                                        })
+                                .setNegativeButton(R.string.info_cancel,
+                                        new DialogInterface.OnClickListener()
+                                        {
+                                            public void onClick(DialogInterface dialog, int id)
+                                            {
+                                            }
+                                        })
+                                .create();
+                        ad.show();
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+            });
+
+            final String push_url_temp = push_token_to_push_url(TRIFAGlobals.global_notification_token);
+            if (push_url_temp != null)
+            {
+                my_pushurl_textview.setText(push_url_temp);
+                my_pushurl_textview.setVisibility(View.VISIBLE);
+                my_pushurl_text.setVisibility(View.VISIBLE);
+                copy_pushurl_button.setVisibility(View.VISIBLE);
+            }
+        }
     }
 
     // ---- extracted from onCreate ----
