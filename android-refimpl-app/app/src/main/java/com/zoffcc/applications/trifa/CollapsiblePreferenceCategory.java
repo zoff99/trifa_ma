@@ -43,6 +43,10 @@ import androidx.preference.PreferenceViewHolder;
  */
 public class CollapsiblePreferenceCategory extends PreferenceCategory
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_150 = 150;
+
     private static final String STATE_KEY_PREFIX = "ui_settings_section_expanded_";
 
     private boolean defaultExpanded = false;
@@ -192,7 +196,7 @@ public class CollapsiblePreferenceCategory extends PreferenceCategory
             final float target = expanded ? 180f : 0f;
             if (animate)
             {
-                chevronView.animate().rotation(target).setDuration(150).start();
+                chevronView.animate().rotation(target).setDuration(VALUE_150).start();
             }
             else
             {
