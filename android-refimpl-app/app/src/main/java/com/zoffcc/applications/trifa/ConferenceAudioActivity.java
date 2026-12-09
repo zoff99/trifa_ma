@@ -91,6 +91,20 @@ import static com.zoffcc.applications.trifa.TrifaToxService.wakeup_tox_thread;
 
 public class ConferenceAudioActivity extends AppCompatActivity
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_0_3F = 0.3f;
+    private static final int VALUE_27 = 27;
+    private static final int VALUE_100 = 100;
+    private static final int VALUE_999 = 999;
+    private static final int VALUE_80 = 80;
+    private static final int VALUE_50 = 50;
+    private static final int VALUE_1000 = 1000;
+    private static final int SLEEP_MS_500 = 500;
+    private static final int VALUE_5 = 5;
+    private static final float VALUE_90_0F = 90.0f;
+    private static final float VALUE_140_0F = 140.0f;
+
     private static final String TAG = "trifa.CnfAudioActivity";
     static String conf_id = "-1";
     static String conf_id_prev = "-1";
@@ -119,7 +133,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
     static boolean push_to_talk_active = false;
     static SeekBar group_volume_slider_seekbar_01 = null;
     View group_box_right_volumeslider_01 = null;
-    private static float group_slider_alpha = 0.3f;
+    private static float group_slider_alpha = VALUE_0_3F;
     static ImageView group_audio_device_icon = null;
     static ImageView group_audio_send_icon = null;
     ImageButton group_audio_player_icon = null;
@@ -150,7 +164,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
             e.printStackTrace();
         }
 
-        if (Build.VERSION.SDK_INT >= 27)
+        if (Build.VERSION.SDK_INT >= VALUE_27)
         {
             setTurnScreenOn(true);
         }
@@ -180,7 +194,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
         conference_audio_activity = this;
 
         SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        PREF__audio_group_play_volume_percent = settings_cs1.getInt("audio_group_play_volume_percent", 100);
+        PREF__audio_group_play_volume_percent = settings_cs1.getInt("audio_group_play_volume_percent", VALUE_100);
         Log.i(TAG, "pref:get:PREF__audio_play_volume_percent=" + PREF__audio_group_play_volume_percent);
 
         caa = this;
@@ -314,7 +328,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
             @Override
             public void onProgressChanged(SeekBar s, int progress_value, boolean from_user)
             {
-                if ((progress_value >= 0) && (progress_value <= 100))
+                if ((progress_value >= 0) && (progress_value <= VALUE_100))
                 {
                     PREF__audio_group_play_volume_percent = progress_value;
                     try
@@ -384,7 +398,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                         AudioGroupPushToTalkButton.setText(getString(R.string.ConferenceAudioActivity_17));
                         push_to_talk_active = false;
                         update_group_audio_send_icon(0);
-                        AudioRecording.global_audio_group_send_res = -999;
+                        AudioRecording.global_audio_group_send_res = -VALUE_999;
                     }
                     catch (Exception e)
                     {
@@ -405,11 +419,11 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
                 color(getResources().
                         getColor(R.color.colorPrimaryDark)).
-                sizeDp(80);  // kept for side effects (was assigned to unused variable "d1")
+                sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
 
         // final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
         new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
-                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);  // kept for side effects (was assigned to unused variable "send_message_icon")
+                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "send_message_icon")
 
 
         try
@@ -437,7 +451,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
         group_audio_player_icon = (ImageButton) findViewById(R.id.group_audio_player_icon);
         group_audio_player_icon.setVisibility(View.VISIBLE);
         Drawable d677 = new IconicsDrawable(caa).icon(GoogleMaterial.Icon.gmd_lock).backgroundColor(
-                Color.TRANSPARENT).color(caa.getResources().getColor(R.color.colorPrimaryDark)).sizeDp(50);
+                Color.TRANSPARENT).color(caa.getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_50);
         group_audio_player_icon.setImageDrawable(d677);
 
         group_audio_player_icon.setOnTouchListener(new View.OnTouchListener()
@@ -563,7 +577,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
 
         wakeup_tox_thread("AUDIO_GROUP");
 
-        if (Build.VERSION.SDK_INT >= 27)
+        if (Build.VERSION.SDK_INT >= VALUE_27)
         {
             setTurnScreenOn(true);
         }
@@ -588,17 +602,17 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 update_group_audio_bars();
                 if (activity_state != 0)
                 {
-                    ha.postDelayed(this, 1000 / update_per_sec);
+                    ha.postDelayed(this, VALUE_1000 / update_per_sec);
                 }
             }
-        }, 1000 / update_per_sec);
+        }, VALUE_1000 / update_per_sec);
         // update every x times per second -----------
 
 
         try
         {
             // let the audio engine start up
-            Thread.sleep(50);
+            Thread.sleep(VALUE_50);
         }
         catch (Exception e)
         {
@@ -627,7 +641,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 try
                 {
                     // wait for conference to be available in DB to lookup current conf num
-                    Thread.sleep(500);
+                    Thread.sleep(SLEEP_MS_500);
                 }
                 catch (Exception e)
                 {
@@ -657,9 +671,9 @@ public class ConferenceAudioActivity extends AppCompatActivity
                         {
                             sleep_millis_current = 1;
                         }
-                        else if (sleep_millis_current > sleep_millis + 5)
+                        else if (sleep_millis_current > sleep_millis + VALUE_5)
                         {
-                            sleep_millis_current = sleep_millis + 5;
+                            sleep_millis_current = sleep_millis + VALUE_5;
                         }
 
                         //if (delta > 5)
@@ -701,7 +715,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
         Log.i(TAG, "Group_audio_play_thread:done");
 
         conference_audio_activity = null;
-        AudioRecording.global_audio_group_send_res = -999;
+        AudioRecording.global_audio_group_send_res = -VALUE_999;
 
         super.onPause();
 
@@ -806,13 +820,13 @@ public class ConferenceAudioActivity extends AppCompatActivity
         else if (state == 1)
         {
             Drawable d4 = new IconicsDrawable(caa).icon(GoogleMaterial.Icon.gmd_play_circle_outline).backgroundColor(
-                    Color.TRANSPARENT).color(caa.getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
+                    Color.TRANSPARENT).color(caa.getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_80);
             group_audio_send_icon.setImageDrawable(d4);
         }
         else
         {
             Drawable d4 = new IconicsDrawable(caa).icon(GoogleMaterial.Icon.gmd_report).backgroundColor(
-                    Color.TRANSPARENT).color(caa.getResources().getColor(R.color.md_red_800)).sizeDp(80);
+                    Color.TRANSPARENT).color(caa.getResources().getColor(R.color.md_red_800)).sizeDp(VALUE_80);
             group_audio_send_icon.setImageDrawable(d4);
         }
     }
@@ -838,7 +852,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                         Log.i(TAG, "update_group_audio_device_icon:headset");
                         Drawable d4 = new IconicsDrawable(caa).icon(GoogleMaterial.Icon.gmd_headset).backgroundColor(
                                 Color.TRANSPARENT).color(caa.getResources().getColor(R.color.colorPrimaryDark)).sizeDp(
-                                80);
+                                VALUE_80);
                         group_audio_device_icon.setImageDrawable(d4);
                     }
                     else if (Callstate.get().audio_device == 2)
@@ -846,7 +860,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                         Log.i(TAG, "update_group_audio_device_icon:bluetooth");
                         Drawable d4 = new IconicsDrawable(caa).icon(
                                 GoogleMaterial.Icon.gmd_bluetooth_audio).backgroundColor(Color.TRANSPARENT).color(
-                                caa.getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
+                                caa.getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_80);
                         group_audio_device_icon.setImageDrawable(d4);
                     }
                     else // audio_device == ??
@@ -956,14 +970,14 @@ public class ConferenceAudioActivity extends AppCompatActivity
         {
             if (push_to_talk_active)
             {
-                audio_bar_in.setLevel(get_vu_in() / 90.0f);
+                audio_bar_in.setLevel(get_vu_in() / VALUE_90_0F);
             }
             else
             {
                 audio_bar_in.setLevel(0.0);
             }
 
-            audio_bar_out.setLevel(get_vu_out() / 140.0f);
+            audio_bar_out.setLevel(get_vu_out() / VALUE_140_0F);
         }
         catch (Exception e)
         {
@@ -1156,7 +1170,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 }
                 else
                 {
-                    name2 = peer_pubkey.substring(peer_pubkey.length() - 5, peer_pubkey.length());
+                    name2 = peer_pubkey.substring(peer_pubkey.length() - VALUE_5, peer_pubkey.length());
                 }
 
                 try
@@ -1289,7 +1303,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 }
                 else
                 {
-                    name2 = peer_pubkey.substring(peer_pubkey.length() - 5, peer_pubkey.length());
+                    name2 = peer_pubkey.substring(peer_pubkey.length() - VALUE_5, peer_pubkey.length());
                 }
 
                 try
