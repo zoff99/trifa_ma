@@ -484,6 +484,12 @@ public class HistoryChartView extends View
         }
 
         // Touch Marker (drawn unstretched, hidden while pinch-zooming)
+        drawTouchTooltip(canvas, w, h, startTs, minuteWidthPx);
+    }
+
+    // ---- extracted from onDraw ----
+    private void drawTouchTooltip(Canvas canvas, int w, int h, long startTs, float minuteWidthPx)
+    {
         if (isTouching && !isZooming && touchX >= 0 && touchX <= w)
         {
             Paint markerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
