@@ -65,6 +65,7 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
         matrix_was_reset = true;
     }
 
+    // FLOW av-video | in | ui | render incoming video frame to surface
     public void setBitmap(Bitmap bitmap)
     {
         synchronized(VIDEO_ROTATION_LOCK)

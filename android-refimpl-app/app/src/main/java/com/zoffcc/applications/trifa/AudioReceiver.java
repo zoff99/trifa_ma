@@ -81,6 +81,7 @@ public class AudioReceiver extends Thread
         start();
     }
 
+    // FLOW av-audio | in | proc | audio playback thread writes PCM to AudioTrack
     @Override
     public void run()
     {

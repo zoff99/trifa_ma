@@ -5191,6 +5191,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         CallingActivity.callactivity_handler_s.post(myRunnable);
     }
 
+    // FLOW call | in | ui | call connected -> CallingActivity UI
     // actions to take when a call starts by:
     // a) accepting an incoming call
     // b) the other party accepting our call invitation
@@ -5234,6 +5235,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         CallingActivity.callactivity_handler_s.post(myRunnable);
     }
 
+    // FLOW call | in | ui | call ended -> CallingActivity UI teardown
     // actions to take when a call ends by:
     // a) us ending the call
     // b) the other party ending the call

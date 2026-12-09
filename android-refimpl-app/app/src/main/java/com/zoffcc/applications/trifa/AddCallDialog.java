@@ -188,6 +188,7 @@ class AddCallDialog
         list.addView(row);
     }
 
+    // FLOW call | out | ui | start call -> HelperCall.place_call -> native toxav_call
     private static void start_call(final Activity activity, final long friend_number)
     {
         try
