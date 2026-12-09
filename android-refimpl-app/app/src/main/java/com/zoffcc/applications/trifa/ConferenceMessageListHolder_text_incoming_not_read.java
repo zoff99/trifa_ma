@@ -300,7 +300,6 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
 
         int peer_color_fg = context.getResources().getColor(R.color.colorPrimaryDark);
         int peer_color_bg = context.getResources().getColor(R.color.material_drawer_background);
-        int alpha_value = 160;
         // int peer_color_bg_with_alpha = (peer_color_bg & 0x00FFFFFF) | (alpha_value << 24);
 
         final int linkcolor = lightenColor(Color.BLUE, 0.3f);
