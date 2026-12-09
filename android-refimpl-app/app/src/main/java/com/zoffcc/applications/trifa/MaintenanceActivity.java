@@ -289,75 +289,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupFullExportClickListener(this_context, this_activity);
 
-        button_import_savedata.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle("Import Tox Savedata");
-                    builder.setMessage("Select a Tox Savedata file to import. This will wipe all current data and replace it with the imported save.");
-
-                    builder.setPositiveButton("Select File & Import",
-                                              new DialogInterface.OnClickListener()
-                                              {
-                                                  public void onClick(DialogInterface dialog, int id)
-                                                  {
-                                                      if (importer == null)
-                                                      {
-                                                          importer = new DocumentImporter(MaintenanceActivity.this, REQUEST_CODE_SAVEDATA_IMPORT);
-                                                      }
-
-                                                      final String destDir = MainActivity.SD_CARD_FILES_EXPORT_DIR;
-                                                      final String destFileName = "I_WANT_TO_IMPORT_savedata.tox";
-
-                                                      importer.importFile(destDir, destFileName, "application/octet-stream",
-                                                                          new DocumentImporter.ImportCallback()
-                                                                          {
-                                                                              @Override
-                                                                              public void onSuccess()
-                                                                              {
-                                                                                  // File has been copied to destDir/destFileName via SAF
-                                                                                  // Now run the actual import on a background thread
-                                                                                  final Thread import_thread = new Thread()
-                                                                                  {
-                                                                                      @Override
-                                                                                      public void run()
-                                                                                      {
-                                                                                          try
-                                                                                          {
-                                                                                              import_toxsave_file_unsecure(this_context);
-                                                                                          }
-                                                                                          catch (Exception ignored)
-                                                                                          {
-                                                                                          }
-                                                                                      }
-                                                                                  };
-                                                                                  import_thread.start();
-                                                                              }
-
-                                                                              @Override
-                                                                              public void onError(String message)
-                                                                              {
-                                                                                  display_toast("Import failed: " + message, false, VALUE_800);
-                                                                              }
-                                                                          });
-                                                  }
-                                              });
-                    builder.setNegativeButton("Cancel", null);
-
-                    // create and show the alert dialog
-                    AlertDialog dialog = builder.create();
-                    dialog.show();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupImportSavedataClickListener(this_context);
 
         share_crash_report.setOnClickListener(new View.OnClickListener()
         {
@@ -703,6 +635,80 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupImportSavedataClickListener(Context this_context)
+    {
+        button_import_savedata.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
+                    builder.setTitle("Import Tox Savedata");
+                    builder.setMessage("Select a Tox Savedata file to import. This will wipe all current data and replace it with the imported save.");
+
+                    builder.setPositiveButton("Select File & Import",
+                                              new DialogInterface.OnClickListener()
+                                              {
+                                                  public void onClick(DialogInterface dialog, int id)
+                                                  {
+                                                      if (importer == null)
+                                                      {
+                                                          importer = new DocumentImporter(MaintenanceActivity.this, REQUEST_CODE_SAVEDATA_IMPORT);
+                                                      }
+
+                                                      final String destDir = MainActivity.SD_CARD_FILES_EXPORT_DIR;
+                                                      final String destFileName = "I_WANT_TO_IMPORT_savedata.tox";
+
+                                                      importer.importFile(destDir, destFileName, "application/octet-stream",
+                                                                          new DocumentImporter.ImportCallback()
+                                                                          {
+                                                                              @Override
+                                                                              public void onSuccess()
+                                                                              {
+                                                                                  // File has been copied to destDir/destFileName via SAF
+                                                                                  // Now run the actual import on a background thread
+                                                                                  final Thread import_thread = new Thread()
+                                                                                  {
+                                                                                      @Override
+                                                                                      public void run()
+                                                                                      {
+                                                                                          try
+                                                                                          {
+                                                                                              import_toxsave_file_unsecure(this_context);
+                                                                                          }
+                                                                                          catch (Exception ignored)
+                                                                                          {
+                                                                                          }
+                                                                                      }
+                                                                                  };
+                                                                                  import_thread.start();
+                                                                              }
+
+                                                                              @Override
+                                                                              public void onError(String message)
+                                                                              {
+                                                                                  display_toast("Import failed: " + message, false, VALUE_800);
+                                                                              }
+                                                                          });
+                                                  }
+                                              });
+                    builder.setNegativeButton("Cancel", null);
+
+                    // create and show the alert dialog
+                    AlertDialog dialog = builder.create();
+                    dialog.show();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
