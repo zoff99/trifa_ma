@@ -298,26 +298,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         setupResetNodelistClickListener();
 
 
-        button_test_notification.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    //play notification sound
-                    Uri ringtone_uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
-                    Ringtone ringtone = RingtoneManager.getRingtone(getApplicationContext(), ringtone_uri);
-                    ringtone.play();
-
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-            }
-        });
+        setupTestNotificationClickListener();
 
         button_test_ringtone.setOnClickListener(new View.OnClickListener()
         {
@@ -573,6 +554,31 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupTestNotificationClickListener()
+    {
+        button_test_notification.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    //play notification sound
+                    Uri ringtone_uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+                    Ringtone ringtone = RingtoneManager.getRingtone(getApplicationContext(), ringtone_uri);
+                    ringtone.play();
+
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
