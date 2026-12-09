@@ -476,18 +476,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         group_message_profile_item = new ProfileDrawerItem().withName("Userlist").withIcon(drawer_header_icon);
 
         // Create the AccountHeader
-        group_message_drawer_header = new AccountHeaderBuilder().withActivity(
-                this).withSelectionListEnabledForSingleProfile(false).withTextColor(
-                getResources().getColor(R.color.md_dark_primary_text)).withHeaderBackground(
-                R.color.colorHeader).withCompactStyle(true).addProfiles(
-                group_message_profile_item).withOnAccountHeaderListener(new AccountHeader.OnAccountHeaderListener()
-        {
-            @Override
-            public boolean onProfileChanged(View view, IProfile profile, boolean currentProfile)
-            {
-                return false;
-            }
-        }).build();
+        buildGroupDrawerHeader();
 
         //        PrimaryDrawerItem item1 = new PrimaryDrawerItem().withIdentifier(1).
         //                withIdentifier(1L).
@@ -919,6 +908,23 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
+    }
+
+    // ---- extracted from onCreate ----
+    private void buildGroupDrawerHeader()
+    {
+        group_message_drawer_header = new AccountHeaderBuilder().withActivity(
+                this).withSelectionListEnabledForSingleProfile(false).withTextColor(
+                getResources().getColor(R.color.md_dark_primary_text)).withHeaderBackground(
+                R.color.colorHeader).withCompactStyle(true).addProfiles(
+                group_message_profile_item).withOnAccountHeaderListener(new AccountHeader.OnAccountHeaderListener()
+        {
+            @Override
+            public boolean onProfileChanged(View view, IProfile profile, boolean currentProfile)
+            {
+                return false;
+            }
+        }).build();
     }
 
     // ---- extracted from onCreate ----
