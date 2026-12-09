@@ -33,7 +33,6 @@ import com.zoffcc.applications.sorm.Message;
 import java.util.Iterator;
 import java.util.List;
 
-import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.HelperGeneric.only_date_time_format;
