@@ -713,5 +713,15 @@ public class ChatVoicePlayerView extends LinearLayout
             return String.format(Locale.US, "%d:%02d:%02d", hours, minutes, seconds);
         }
         return String.format(Locale.US, "%d:%02d", minutes, seconds);
+
+
+
+
+
+
+
+
+
+
     }
 }
