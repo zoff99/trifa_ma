@@ -108,30 +108,7 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
         ft_preview_image.getLayoutParams().height = (int)dp2px(VALUE_150);
 
         int drawable_id = R.drawable.rounded_blue_bg;
-        try
-        {
-            final int sdk = android.os.Build.VERSION.SDK_INT;
-            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
-            {
-                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
-            }
-            else
-            {
-                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
-            }
-        }
-        catch (Exception e)
-        {
-            final int sdk = android.os.Build.VERSION.SDK_INT;
-            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
-            {
-                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
-            }
-            else
-            {
-                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
-            }
-        }
+        bindOutgoingFileBackground(drawable_id);
 
         is_selected = false;
         if (selected_group_messages.isEmpty())
@@ -359,6 +336,35 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
 
         HelperGeneric.fill_own_avatar_icon(context, img_avatar);
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindOutgoingFileBackground(int drawable_id)
+    {
+        try
+        {
+            final int sdk = android.os.Build.VERSION.SDK_INT;
+            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
+            {
+                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
+            }
+            else
+            {
+                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
+            }
+        }
+        catch (Exception e)
+        {
+            final int sdk = android.os.Build.VERSION.SDK_INT;
+            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
+            {
+                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
+            }
+            else
+            {
+                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
+            }
+        }
     }
 
     @Override
