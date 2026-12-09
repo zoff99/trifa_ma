@@ -62,7 +62,6 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
  */
 final class GroupImageSendConfirm
 {
-    private static final String TAG = "trifa.GrpcImgSendConfirm";
 
     private static class image_entry
     {
