@@ -67,13 +67,15 @@ public class DetectHeadset
             for (int i = 0; i < audioDeviceInfos.length; i++)
             {
                 int type = audioDeviceInfos[i].getType();
-                if (type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
+                if (!(type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
                     type == AudioDeviceInfo.TYPE_WIRED_HEADSET ||
                     type == AudioDeviceInfo.TYPE_USB_DEVICE ||
-                    type == AudioDeviceInfo.TYPE_USB_HEADSET)
+                    type == AudioDeviceInfo.TYPE_USB_HEADSET))
                 {
-                    return true;
+                    continue;
                 }
+                return true;
+
             }
         }
         else
