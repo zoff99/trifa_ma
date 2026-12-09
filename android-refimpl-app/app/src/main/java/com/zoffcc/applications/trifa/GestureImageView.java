@@ -39,6 +39,20 @@ import androidx.appcompat.widget.AppCompatImageView;
 /** @noinspection FieldCanBeLocal*/
 public class GestureImageView extends AppCompatImageView {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_1_5F = 1.5f;
+    private static final float VALUE_2_5F = 2.5f;
+    private static final float VALUE_0_1F = 0.1f;
+    private static final float VALUE_1_01F = 1.01f;
+    private static final int VALUE_180 = 180;
+    private static final int VALUE_360 = 360;
+    private static final float VALUE_5F = 5f;
+    private static final int VALUE_1000 = 1000;
+    private static final float VALUE_90F = 90f;
+    private static final int VALUE_200 = 200;
+    private static final int VALUE_300 = 300;
+
+
     private Matrix matrix = new Matrix();
     private float imageWidth, imageHeight;
     private float viewWidth, viewHeight;
@@ -98,7 +112,7 @@ public class GestureImageView extends AppCompatImageView {
             @Override
             public boolean onDoubleTap(MotionEvent e) {
                 stopFling(); // Stop any ongoing fling on double tap
-                float targetZoom = (zoom > 1.5f) ? 1.0f : 2.5f;
+                float targetZoom = (zoom > VALUE_1_5F) ? 1.0f : VALUE_2_5F;
 
                 doubleTapFocalX = e.getX();
                 doubleTapFocalY = e.getY();
@@ -228,7 +242,7 @@ public class GestureImageView extends AppCompatImageView {
 
             // If clamping changed the values significantly, we hit an edge.
             // Stop the fling so it doesn't grind against the boundary.
-            if (Math.abs(panX - oldPanX) > 0.1f || Math.abs(panY - oldPanY) > 0.1f) {
+            if (Math.abs(panX - oldPanX) > VALUE_0_1F || Math.abs(panY - oldPanY) > VALUE_0_1F) {
                 // We didn't hit an edge, continue
                 updateMatrix();
                 postInvalidateOnAnimation();
@@ -251,7 +265,7 @@ public class GestureImageView extends AppCompatImageView {
     // Added vertical scroll check for fling validation
     @Override
     public boolean canScrollVertically(int direction) {
-        if (zoom <= 1.01f)
+        if (zoom <= VALUE_1_01F)
         {
             return false;
         }
@@ -355,13 +369,13 @@ public class GestureImageView extends AppCompatImageView {
                     float currentAngleDeg = (float) Math.toDegrees(Math.atan2(y1 - y0, x1 - x0));
 
                     float deltaAngle = currentAngleDeg - startAngle;
-                    while (deltaAngle > 180)
+                    while (deltaAngle > VALUE_180)
                     {
-                        deltaAngle -= 360;
+                        deltaAngle -= VALUE_360;
                     }
-                    while (deltaAngle < -180)
+                    while (deltaAngle < -VALUE_180)
                     {
-                        deltaAngle += 360;
+                        deltaAngle += VALUE_360;
                     }
 
                     zoom = startZoom * (currentDist / startDist);
@@ -409,7 +423,7 @@ public class GestureImageView extends AppCompatImageView {
                             if (Math.abs(totalDx) > touchSlop || Math.abs(totalDy) > touchSlop) {
                                 isGestureDirectionDetermined = true;
 
-                                boolean isZoomedOrRotated = (zoom > 1.01f || Math.abs(currentAngle % 360) > 5f);
+                                boolean isZoomedOrRotated = (zoom > VALUE_1_01F || Math.abs(currentAngle % VALUE_360) > VALUE_5F);
 
                                 if (!isZoomedOrRotated) {
                                     isGestureLockedToChild = false; // Let RecyclerView handle page swipe
@@ -459,7 +473,7 @@ public class GestureImageView extends AppCompatImageView {
                     snapToNearestRightAngle();
                 } else if (activePointerId != -1) {
                     // Calculate fling velocity on single-finger release
-                    velocityTracker.computeCurrentVelocity(1000);
+                    velocityTracker.computeCurrentVelocity(VALUE_1000);
                     float vx = velocityTracker.getXVelocity(activePointerId);
                     float vy = velocityTracker.getYVelocity(activePointerId);
 
@@ -506,9 +520,9 @@ public class GestureImageView extends AppCompatImageView {
 
     private void snapToNearestRightAngle() {
         // Find the nearest 90 degree multiple
-        float targetAngle = Math.round(currentAngle / 90f) * 90f;
+        float targetAngle = Math.round(currentAngle / VALUE_90F) * VALUE_90F;
 
-        if (Math.abs(currentAngle - targetAngle) > 0.1f) {
+        if (Math.abs(currentAngle - targetAngle) > VALUE_0_1F) {
             float snapFocalX = viewWidth / 2f;
             float snapFocalY = viewHeight / 2f;
             float[] imgPoint = new float[]{snapFocalX, snapFocalY};
@@ -525,7 +539,7 @@ public class GestureImageView extends AppCompatImageView {
             final float finalSnapImgY = snapImgY;
 
             ValueAnimator animator = ValueAnimator.ofFloat(currentAngle, targetAngle);
-            animator.setDuration(200);
+            animator.setDuration(VALUE_200);
             animator.setInterpolator(new DecelerateInterpolator());
             animator.addUpdateListener(animation -> {
                 currentAngle = (float) animation.getAnimatedValue();
@@ -556,7 +570,7 @@ public class GestureImageView extends AppCompatImageView {
 
     private void animateZoom(float targetZoom) {
         ValueAnimator animator = ValueAnimator.ofFloat(zoom, targetZoom);
-        animator.setDuration(300);
+        animator.setDuration(VALUE_300);
         animator.setInterpolator(new DecelerateInterpolator());
         animator.addUpdateListener(a -> {
             zoom = (float) a.getAnimatedValue();
@@ -592,20 +606,20 @@ public class GestureImageView extends AppCompatImageView {
 
     @Override
     public boolean canScrollHorizontally(int direction) {
-        float normAngle = currentAngle % 360;
-        if (normAngle > 180)
+        float normAngle = currentAngle % VALUE_360;
+        if (normAngle > VALUE_180)
         {
-            normAngle -= 360;
+            normAngle -= VALUE_360;
         }
-        if (normAngle < -180)
+        if (normAngle < -VALUE_180)
         {
-            normAngle += 360;
+            normAngle += VALUE_360;
         }
 
         // Rotated, consume all horizontal to allow panning (handled dynamically in onTouchEvent now)
         // if (Math.abs(normAngle) > 5f) return true;
 
-        if (zoom <= 1.01f)
+        if (zoom <= VALUE_1_01F)
         {
             return false;
         } // Let parent (RecyclerView) scroll
