@@ -389,54 +389,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         // --------- timestamp (show only if different from previous message) ---------
         // --------- timestamp (show only if different from previous message) ---------
         date_time.setVisibility(View.GONE);
-        if (my_position != RecyclerView.NO_POSITION)
-        {
-            try
-            {
-                if (MainActivity.group_message_list_fragment.adapter != null)
-                {
-                    if (my_position < 1)
-                    {
-                        date_time.setVisibility(View.VISIBLE);
-                    }
-                    else
-                    {
-                        final GroupMessagelistAdapter.DateTime_in_out peer_cur = MainActivity.group_message_list_fragment.adapter.getDateTime(
-                                my_position);
-                        final GroupMessagelistAdapter.DateTime_in_out peer_prev = MainActivity.group_message_list_fragment.adapter.getDateTime(
-                                my_position - 1);
-                        if ((peer_cur == null) || (peer_prev == null))
-                        {
-                            date_time.setVisibility(View.VISIBLE);
-                        }
-                        // else if (peer_cur.direction != peer_prev.direction)
-                        // {
-                        //     date_time.setVisibility(View.VISIBLE);
-                        // }
-                        // else if (!peer_cur.pk.equals(peer_prev.pk))
-                        // {
-                        //     date_time.setVisibility(View.VISIBLE);
-                        // }
-                        else
-                        {
-                            // if message is within 20 seconds of previous message and same direction and same peer
-                            // then do not show timestamp
-                            if (peer_cur.timestamp > peer_prev.timestamp + (MESSAGES_TIMEDELTA_NO_TIMESTAMP_MS))
-                            {
-                                date_time.setVisibility(View.VISIBLE);
-                            }
-                        }
-
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-            }
-        }
-        else
-        {
-        }
+        bindDateTimeVisibility(my_position);
         // --------- timestamp (show only if different from previous message) ---------
         // --------- timestamp (show only if different from previous message) ---------
         // --------- timestamp (show only if different from previous message) ---------
@@ -727,6 +680,59 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         imageView.setVisibility(View.VISIBLE);
 
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindDateTimeVisibility(int my_position)
+    {
+        if (my_position != RecyclerView.NO_POSITION)
+        {
+            try
+            {
+                if (MainActivity.group_message_list_fragment.adapter != null)
+                {
+                    if (my_position < 1)
+                    {
+                        date_time.setVisibility(View.VISIBLE);
+                    }
+                    else
+                    {
+                        final GroupMessagelistAdapter.DateTime_in_out peer_cur = MainActivity.group_message_list_fragment.adapter.getDateTime(
+                                my_position);
+                        final GroupMessagelistAdapter.DateTime_in_out peer_prev = MainActivity.group_message_list_fragment.adapter.getDateTime(
+                                my_position - 1);
+                        if ((peer_cur == null) || (peer_prev == null))
+                        {
+                            date_time.setVisibility(View.VISIBLE);
+                        }
+                        // else if (peer_cur.direction != peer_prev.direction)
+                        // {
+                        //     date_time.setVisibility(View.VISIBLE);
+                        // }
+                        // else if (!peer_cur.pk.equals(peer_prev.pk))
+                        // {
+                        //     date_time.setVisibility(View.VISIBLE);
+                        // }
+                        else
+                        {
+                            // if message is within 20 seconds of previous message and same direction and same peer
+                            // then do not show timestamp
+                            if (peer_cur.timestamp > peer_prev.timestamp + (MESSAGES_TIMEDELTA_NO_TIMESTAMP_MS))
+                            {
+                                date_time.setVisibility(View.VISIBLE);
+                            }
+                        }
+
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+            }
+        }
+        else
+        {
+        }
     }
 
     // ---- extracted from bindMessageList ----
