@@ -380,21 +380,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             e.printStackTrace();
         }
 
-        if (Build.VERSION.SDK_INT >= VALUE_27)
-        {
-            setShowWhenLocked(true);
-            setTurnScreenOn(true);
-            // Keep the screen on while the call screen is visible (ringing
-            // or in a call). setShowWhenLocked/setTurnScreenOn do NOT
-            // include this, the legacy branch below already had it.
-            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        }
-        else
-        {
-            getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED);
-            getWindow().addFlags(
-                    WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
-        }
+        setupShowWhenLockedFlags();
 
         // The accept screen is now visible (either started directly, or by
         // the system through the full screen intent). Remove the ringing
@@ -922,6 +908,26 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setupDeclineButtonTouchListener();
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupShowWhenLockedFlags()
+    {
+        if (Build.VERSION.SDK_INT >= VALUE_27)
+        {
+            setShowWhenLocked(true);
+            setTurnScreenOn(true);
+            // Keep the screen on while the call screen is visible (ringing
+            // or in a call). setShowWhenLocked/setTurnScreenOn do NOT
+            // include this, the legacy branch below already had it.
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        }
+        else
+        {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED);
+            getWindow().addFlags(
+                    WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
+        }
     }
 
     // ---- extracted from onCreate ----
