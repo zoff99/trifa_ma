@@ -225,29 +225,7 @@ public class MessageListActivity extends AppCompatActivity
         {
         }
 
-        mla_handler = new Handler(Looper.getMainLooper())
-        {
-            @Override
-            public void handleMessage(android.os.Message m)
-            {
-                try
-                {
-                    switch (m.what)
-                    {
-                        case 1:
-                            stop_self_typing_indicator();
-                            break;
-                        default:
-                            super.handleMessage(m);
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                    super.handleMessage(m);
-                }
-            }
-        };
+        initMlaHandler();
 
         mla_handler_s = mla_handler;
 
@@ -998,6 +976,34 @@ public class MessageListActivity extends AppCompatActivity
         ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
         ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
         oncreate_finished = true;
+    }
+
+    // ---- extracted from onCreate ----
+    private void initMlaHandler()
+    {
+        mla_handler = new Handler(Looper.getMainLooper())
+        {
+            @Override
+            public void handleMessage(android.os.Message m)
+            {
+                try
+                {
+                    switch (m.what)
+                    {
+                        case 1:
+                            stop_self_typing_indicator();
+                            break;
+                        default:
+                            super.handleMessage(m);
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                    super.handleMessage(m);
+                }
+            }
+        };
     }
 
     @Override
