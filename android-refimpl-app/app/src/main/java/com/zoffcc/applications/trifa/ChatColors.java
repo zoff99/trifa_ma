@@ -23,7 +23,6 @@ import android.graphics.Color;
 
 public class ChatColors
 {
-    private static final String TAG = "trifa.ChatCols";
 
     static int[] PeerAvatarColors = {
         //
