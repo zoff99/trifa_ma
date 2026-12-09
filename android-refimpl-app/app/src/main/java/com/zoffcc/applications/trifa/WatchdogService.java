@@ -27,7 +27,6 @@ import android.app.Service;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.pm.ServiceInfo;
-import android.graphics.Bitmap;
 import android.os.Build;
 import android.os.IBinder;
 import android.util.Log;
@@ -36,12 +35,10 @@ import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.ServiceCompat;
 
-import static com.zoffcc.applications.trifa.MainActivity.Notification_new_message_ID;
 import static com.zoffcc.applications.trifa.MainActivity.Notification_watchdog_trifa_stopped_ID;
 import static com.zoffcc.applications.trifa.MainActivity.WATCHDOG_NOTIFICATION_ID;
 import static com.zoffcc.applications.trifa.MainActivity.channelId_newmessage_sound_and_vibrate;
 import static com.zoffcc.applications.trifa.MainActivity.channelId_toxservice;
-import static com.zoffcc.applications.trifa.MainActivity.context_s;
 
 public class WatchdogService extends Service
 {
