@@ -1419,9 +1419,7 @@ public class HelperGroup
         }
         //
         // TODO: write actual timestamp into buffer
-        data_buf.put((byte)0x0);
-        data_buf.put((byte)0x0);
-        data_buf.put((byte)0x0);
+        send_group_image_repeatedBlock1(data_buf);
         data_buf.put((byte)0x0);
         //
         byte[] fn = "image.jpg".getBytes(StandardCharsets.UTF_8);
@@ -1489,6 +1487,14 @@ public class HelperGroup
                                      1,
                                      data,
                                      (int)data_length);
+    }
+
+    // ---- extracted repeated block (was duplicated 2 times in send_group_image) ----
+    private static void send_group_image_repeatedBlock1(ByteBuffer data_buf)
+    {
+        data_buf.put((byte)0x0);
+        data_buf.put((byte)0x0);
+        data_buf.put((byte)0x0);
     }
 
     static void shrink_image_file(Context c, MessageListActivity.outgoing_file_wrapped ofw)
