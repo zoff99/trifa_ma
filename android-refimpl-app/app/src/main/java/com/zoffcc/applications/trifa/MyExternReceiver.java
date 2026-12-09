@@ -38,7 +38,6 @@ import static com.zoffcc.applications.trifa.HelperGeneric.trigger_proper_wakeup_
 import static com.zoffcc.applications.trifa.TRIFAGlobals.global_last_activity_for_battery_savings_reason;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.global_last_activity_for_battery_savings_ts;
 import static com.zoffcc.applications.trifa.TrifaToxService.record_push_notification;
-import static com.zoffcc.applications.trifa.TrifaToxService.trifa_service_thread;
 
 public class MyExternReceiver extends BroadcastReceiver
 {
