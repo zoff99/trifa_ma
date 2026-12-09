@@ -60,6 +60,14 @@ import static com.zoffcc.applications.trifa.MainActivity.tox_group_self_get_publ
 final class GroupPrivatePeerPicker
 {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_10 = 10;
+    private static final float VALUE_14F = 14f;
+    private static final int VALUE_18 = 18;
+    private static final int VALUE_12 = 12;
+    private static final int VALUE_16 = 16;
+
+
     interface Callback
     {
         void on_peer_picked(String peer_pubkey, String peer_name);
@@ -145,7 +153,7 @@ final class GroupPrivatePeerPicker
                             continue;
                         }
                         String pk = tox_group_peer_get_public_key(group_num, peer_id);
-                        if ((pk == null) || (pk.length() < 10))
+                        if ((pk == null) || (pk.length() < VALUE_10))
                         {
                             continue;
                         }
@@ -221,8 +229,8 @@ final class GroupPrivatePeerPicker
             final TextView empty = new TextView(a);
             empty.setText(R.string.chat_private_no_peers);
             empty.setTextColor(ChatUI.metadataColor(a));
-            empty.setTextSize(14f);
-            empty.setPadding(ChatUI.dp(a, 18), ChatUI.dp(a, 12), ChatUI.dp(a, 18), ChatUI.dp(a, 16));
+            empty.setTextSize(VALUE_14F);
+            empty.setPadding(ChatUI.dp(a, VALUE_18), ChatUI.dp(a, VALUE_12), ChatUI.dp(a, VALUE_18), ChatUI.dp(a, VALUE_16));
             list.addView(empty);
         }
 
