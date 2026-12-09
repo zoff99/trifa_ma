@@ -50,6 +50,10 @@ import static com.zoffcc.applications.trifa.MainActivity.main_activity_s;
 
 public class Aboutpage extends AppCompatActivity implements Logging.AsyncResponse
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_200 = 200;
+
     private static final String TAG = "trifa.Aboutpage";
     ProgressDialog progressDialog2 = null;
 
@@ -342,7 +346,7 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
             Log.i(TAG, "onCreate:bm1.getWidth()=" + bm1.getWidth() + " bm1.getHeight()=" +
                        bm1.getHeight());
             final Bitmap bm1_scaled = Bitmap.createScaledBitmap(bm1, (int) dp2px(200), (int) dp2px(200), true);
-            Log.i(TAG, "onCreate:dp2px(200)=" + dp2px(200));
+            Log.i(TAG, "onCreate:dp2px(200)=" + dp2px(VALUE_200));
 
             icon_big.setImageBitmap(bm1_scaled);
         }
