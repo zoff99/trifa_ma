@@ -391,120 +391,7 @@ public class MessageListActivity extends AppCompatActivity
         ml_new_message.setText("");
 
         // add text change listener to input text field
-        ml_new_message.addTextChangedListener(new TextWatcher()
-        {
-            public void afterTextChanged(Editable s)
-            {
-                if (s.length() > 0)
-                {
-                    attachemnt_instead_of_send = false;
-                    button01_.setImageDrawable(send_message_icon);
-                }
-                else
-                {
-                    attachemnt_instead_of_send = true;
-                    button01_.setImageDrawable(add_attachement_icon);
-                }
-
-                // TODO bad hack!
-                // Log.i(TAG, "TextWatcher:afterTextChanged");
-                if (global_typing == 0)
-                {
-                    global_typing = 1;  // typing = 1
-
-                    Runnable myRunnable = new Runnable()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            try
-                            {
-                                tox_self_set_typing(friendnum, global_typing);
-                                // Log.i(TAG, "typing:fn#" + friendnum + ":activated");
-                            }
-                            catch (Exception e)
-                            {
-                                Log.i(TAG, "typing:fn#" + friendnum + ":EE1" + e.getMessage());
-                            }
-                        }
-                    };
-
-                    if (main_handler_s != null)
-                    {
-                        main_handler_s.post(myRunnable);
-                    }
-                }
-
-                try
-                {
-                    typing_flag_thread.interrupt();
-                }
-                catch (Exception e)
-                {
-                    // e.printStackTrace();
-                }
-
-                typing_flag_thread = new Thread()
-                {
-                    @Override
-                    public void run()
-                    {
-                        boolean skip_flag_update = false;
-                        try
-                        {
-                            Thread.sleep(TYPING_FLAG_DEACTIVATE_DELAY_IN_MILLIS); // sleep for n seconds
-                        }
-                        catch (Exception e)
-                        {
-                            // e.printStackTrace();
-                            // ok, dont update typing flag
-                            skip_flag_update = true;
-                        }
-
-                        if (global_typing == 1)
-                        {
-                            if (skip_flag_update == false)
-                            {
-                                global_typing = 0;  // typing = 0
-                                Runnable myRunnable = new Runnable()
-                                {
-                                    @Override
-                                    public void run()
-                                    {
-                                        try
-                                        {
-                                            tox_self_set_typing(friendnum, global_typing);
-                                            // Log.i(TAG, "typing:fn#" + friendnum + ":DEactivated");
-                                        }
-                                        catch (Exception e)
-                                        {
-                                            Log.i(TAG, "typing:fn#" + friendnum + ":EE2" + e.getMessage());
-                                        }
-                                    }
-                                };
-
-                                if (main_handler_s != null)
-                                {
-                                    main_handler_s.post(myRunnable);
-                                }
-                            }
-                        }
-                    }
-                };
-                typing_flag_thread.start();
-                // TODO bad hack! sends way too many "typing" messages --------
-            }
-
-            public void beforeTextChanged(CharSequence s, int start, int count, int after)
-            {
-                // Log.i(TAG,"TextWatcher:beforeTextChanged");
-            }
-
-            public void onTextChanged(CharSequence s, int start, int before, int count)
-            {
-                // Log.i(TAG,"TextWatcher:onTextChanged");
-            }
-        });
+        setupMlNewMessageTextWatcher(button01_, add_attachement_icon, send_message_icon);
 
         // fill out input text field with shared text value
         try
@@ -866,6 +753,125 @@ public class MessageListActivity extends AppCompatActivity
         ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
         ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
         oncreate_finished = true;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupMlNewMessageTextWatcher(ImageButton button01_, Drawable add_attachement_icon, Drawable send_message_icon)
+    {
+        ml_new_message.addTextChangedListener(new TextWatcher()
+        {
+            public void afterTextChanged(Editable s)
+            {
+                if (s.length() > 0)
+                {
+                    attachemnt_instead_of_send = false;
+                    button01_.setImageDrawable(send_message_icon);
+                }
+                else
+                {
+                    attachemnt_instead_of_send = true;
+                    button01_.setImageDrawable(add_attachement_icon);
+                }
+
+                // TODO bad hack!
+                // Log.i(TAG, "TextWatcher:afterTextChanged");
+                if (global_typing == 0)
+                {
+                    global_typing = 1;  // typing = 1
+
+                    Runnable myRunnable = new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            try
+                            {
+                                tox_self_set_typing(friendnum, global_typing);
+                                // Log.i(TAG, "typing:fn#" + friendnum + ":activated");
+                            }
+                            catch (Exception e)
+                            {
+                                Log.i(TAG, "typing:fn#" + friendnum + ":EE1" + e.getMessage());
+                            }
+                        }
+                    };
+
+                    if (main_handler_s != null)
+                    {
+                        main_handler_s.post(myRunnable);
+                    }
+                }
+
+                try
+                {
+                    typing_flag_thread.interrupt();
+                }
+                catch (Exception e)
+                {
+                    // e.printStackTrace();
+                }
+
+                typing_flag_thread = new Thread()
+                {
+                    @Override
+                    public void run()
+                    {
+                        boolean skip_flag_update = false;
+                        try
+                        {
+                            Thread.sleep(TYPING_FLAG_DEACTIVATE_DELAY_IN_MILLIS); // sleep for n seconds
+                        }
+                        catch (Exception e)
+                        {
+                            // e.printStackTrace();
+                            // ok, dont update typing flag
+                            skip_flag_update = true;
+                        }
+
+                        if (global_typing == 1)
+                        {
+                            if (skip_flag_update == false)
+                            {
+                                global_typing = 0;  // typing = 0
+                                Runnable myRunnable = new Runnable()
+                                {
+                                    @Override
+                                    public void run()
+                                    {
+                                        try
+                                        {
+                                            tox_self_set_typing(friendnum, global_typing);
+                                            // Log.i(TAG, "typing:fn#" + friendnum + ":DEactivated");
+                                        }
+                                        catch (Exception e)
+                                        {
+                                            Log.i(TAG, "typing:fn#" + friendnum + ":EE2" + e.getMessage());
+                                        }
+                                    }
+                                };
+
+                                if (main_handler_s != null)
+                                {
+                                    main_handler_s.post(myRunnable);
+                                }
+                            }
+                        }
+                    }
+                };
+                typing_flag_thread.start();
+                // TODO bad hack! sends way too many "typing" messages --------
+            }
+
+            public void beforeTextChanged(CharSequence s, int start, int count, int after)
+            {
+                // Log.i(TAG,"TextWatcher:beforeTextChanged");
+            }
+
+            public void onTextChanged(CharSequence s, int start, int before, int count)
+            {
+                // Log.i(TAG,"TextWatcher:onTextChanged");
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
