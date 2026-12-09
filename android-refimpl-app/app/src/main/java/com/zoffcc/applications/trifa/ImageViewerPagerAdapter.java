@@ -15,7 +15,8 @@ import com.bumptech.glide.request.RequestOptions;
 
 import java.util.List;
 
-public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPagerAdapter.ImageViewHolder> {
+public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPagerAdapter.ImageViewHolder>
+{
 
     private List<Message_for_img> imageMessages;
     private ImageviewerActivity activity;
@@ -25,62 +26,74 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
     // 2048 uses ~16MB RAM per image. 4096 uses ~64MB RAM.
     private static final int MAX_IMAGE_RESOLUTION_PX = 2048;
 
-    public ImageViewerPagerAdapter(ImageviewerActivity activity, List<Message_for_img> imageMessages) {
+    public ImageViewerPagerAdapter(ImageviewerActivity activity, List<Message_for_img> imageMessages)
+    {
         this.activity = activity;
         this.imageMessages = imageMessages;
     }
 
     @NonNull
     @Override
-    public ImageViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public ImageViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType)
+    {
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_imageviewer_page, parent, false);
         return new ImageViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ImageViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull ImageViewHolder holder, int position)
+    {
         Message_for_img msg = imageMessages.get(position);
         holder.bind(msg, activity);
     }
 
     @Override
-    public void onViewRecycled(@NonNull ImageViewHolder holder) {
+    public void onViewRecycled(@NonNull ImageViewHolder holder)
+    {
         super.onViewRecycled(holder);
         // Reset transformations immediately when the view is fully swiped away and recycled
-        if (holder.photoView != null) {
+        if (holder.photoView != null)
+        {
             holder.photoView.resetState();
         }
     }
 
     @Override
-    public void onViewDetachedFromWindow(@NonNull ImageViewHolder holder) {
+    public void onViewDetachedFromWindow(@NonNull ImageViewHolder holder)
+    {
         super.onViewDetachedFromWindow(holder);
         // Reset when the view is fully swiped away and detached
-        if (holder.photoView != null) {
+        if (holder.photoView != null)
+        {
             holder.photoView.resetState();
         }
     }
 
     @Override
-    public int getItemCount() {
+    public int getItemCount()
+    {
         return imageMessages != null ? imageMessages.size() : 0;
     }
 
-    static class ImageViewHolder extends RecyclerView.ViewHolder {
+    static class ImageViewHolder extends RecyclerView.ViewHolder
+    {
         GestureImageView photoView;
         TextView vfsIndicator;
 
-        public ImageViewHolder(@NonNull View itemView) {
+        public ImageViewHolder(@NonNull View itemView)
+        {
             super(itemView);
             photoView = itemView.findViewById(R.id.photo_view);
             vfsIndicator = itemView.findViewById(R.id.vfs_indicator);
         }
 
-        void bind(Message_for_img msg, ImageviewerActivity activity) {
+        void bind(Message_for_img msg, ImageviewerActivity activity)
+        {
             // Reset any previous zoom/pan/rotation when this ViewHolder is bound
             photoView.resetState();
 
-            if (msg == null || msg.filename_fullpath == null) {
+            if (msg == null || msg.filename_fullpath == null)
+            {
                 photoView.setImageResource(R.drawable.round_loading_animation);
                 if (vfsIndicator != null)
                 {
@@ -91,7 +104,8 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
 
             photoView.setImageResource(R.drawable.round_loading_animation);
 
-            try {
+            try
+            {
                 // Compromise: Load up to the configured limit for crisp zooming, but cap memory to prevent OOMs
                 RequestOptions req_options = new RequestOptions()
                         .override(MAX_IMAGE_RESOLUTION_PX, MAX_IMAGE_RESOLUTION_PX)
@@ -105,8 +119,10 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
 
                 boolean is_uri = uriStr.startsWith("content://") || uriStr.startsWith("file://");
 
-                if (msg.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value) {
-                    if (is_uri) {
+                if (msg.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
+                {
+                    if (is_uri)
+                    {
                         GlideApp.with(activity)
                                 .load(Uri.parse(uriStr))
                                 .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
@@ -115,7 +131,9 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
                                 .placeholder(R.drawable.round_loading_animation)
                                 .error(R.drawable.round_loading_animation)
                                 .into(photoView);
-                    } else {
+                    }
+                    else
+                    {
                         GlideApp.with(activity)
                                 .load(new java.io.File(path))
                                 .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
@@ -125,8 +143,11 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
                                 .error(R.drawable.round_loading_animation)
                                 .into(photoView);
                     }
-                } else {
-                    if (is_uri) {
+                }
+                else
+                {
+                    if (is_uri)
+                    {
                         GlideApp.with(activity)
                                 .load(Uri.parse(uriStr))
                                 .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
@@ -135,7 +156,9 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
                                 .placeholder(R.drawable.round_loading_animation)
                                 .error(R.drawable.round_loading_animation)
                                 .into(photoView);
-                    } else {
+                    }
+                    else
+                    {
                         GlideApp.with(activity)
                                 .load(new info.guardianproject.iocipher.File(path))
                                 .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
@@ -146,14 +169,20 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
                                 .into(photoView);
                     }
                 }
-            } catch (Exception e) {
+            }
+            catch (Exception e)
+            {
                 e.printStackTrace();
             }
 
-            if (vfsIndicator != null) {
-                if (msg.direction != TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value) {
+            if (vfsIndicator != null)
+            {
+                if (msg.direction != TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
+                {
                     vfsIndicator.setVisibility(View.VISIBLE);
-                } else {
+                }
+                else
+                {
                     vfsIndicator.setVisibility(View.GONE);
                 }
             }
