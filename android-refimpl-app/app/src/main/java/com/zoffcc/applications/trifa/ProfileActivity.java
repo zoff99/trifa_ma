@@ -748,17 +748,23 @@ public class ProfileActivity extends AppCompatActivity
                                     int j;
                                     for (j = 0; j < metaCursor.getColumnNames().length; j++)
                                     {
-                                        if (metaCursor.getColumnName(j).equals(
-                                                DocumentsContract.Document.COLUMN_DISPLAY_NAME))
+                                        if (!(metaCursor.getColumnName(j).equals(
+                                                DocumentsContract.Document.COLUMN_DISPLAY_NAME)))
                                         {
-                                            if (metaCursor.getString(j) != null)
-                                            {
-                                                if (metaCursor.getString(j).length() > 0)
-                                                {
-                                                    fileName1 = metaCursor.getString(j);
-                                                }
-                                            }
+                                            continue;
                                         }
+                                        if (!(metaCursor.getString(j) != null))
+                                        {
+                                            continue;
+                                        }
+                                        if (!(metaCursor.getString(j).length() > 0))
+                                        {
+                                            continue;
+                                        }
+                                        fileName1 = metaCursor.getString(j);
+
+
+
                                     }
                                 }
                             }
