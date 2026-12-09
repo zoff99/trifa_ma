@@ -1061,6 +1061,12 @@ public class GroupMessageListActivity extends AppCompatActivity
     // ---- extracted from onCreate ----
     private void setupRecordAudioLongClickListener()
     {
+        bindRecordAudioLongClick();
+    }
+
+    // ---- extracted from setupRecordAudioLongClickListener ----
+    private void bindRecordAudioLongClick()
+    {
         ml_button_recaudio.setOnLongClickListener(new View.OnLongClickListener()
         {
             @Override
