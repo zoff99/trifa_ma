@@ -450,10 +450,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                     while (it.hasNext())
                     {
                         FriendList f = (FriendList) it.next();
-                        if ((f.avatar_pathname != null) && (f.avatar_filename != null))
+                        if (!((f.avatar_pathname != null) && (f.avatar_filename != null)))
                         {
-                            delete_vfs_file(f.avatar_pathname, f.avatar_filename);
+                            continue;
                         }
+                        delete_vfs_file(f.avatar_pathname, f.avatar_filename);
+
                     }
                 }
                 catch (Exception e)
@@ -1380,9 +1382,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 int count = 0;
                 for (ApplicationExitInfo info : exitReasons) {
                     Log.i(TAG, "" + info.getReason());
-                    if (info.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE) {
-                        count++;
+                    if (!(info.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE))
+                    {
+                        continue;
                     }
+                    count++;
+
                 }
                 return count;
             }
@@ -1410,40 +1415,46 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
                 int currentTombstoneIndex = 0;
                 for (ApplicationExitInfo info : exitReasons) {
-                    if (info.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE) {
-                        currentTombstoneIndex++;
-
-                        // Match the 1-based index requested by the user
-                        if (currentTombstoneIndex == targetTombstoneNumber) {
-                            try (InputStream traceStream = info.getTraceInputStream()) {
-                                if (traceStream != null) {
-                                    // 1. Drain the stream fully into memory once
-                                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                                    byte[] buf = new byte[BUFFER_SIZE_4096];
-                                    int len;
-                                    while ((len = traceStream.read(buf)) != -1) {
-                                        baos.write(buf, 0, len);
-                                    }
-                                    byte[] rawTombstoneBytes = baos.toByteArray();
-
-                                    // 2. Decode the crash reason using the new independent helper
-                                    String crashReason = TombstoneSignalDecoder.parseCrashReason(new ByteArrayInputStream(rawTombstoneBytes));
-
-                                    // 3. Decode the raw backtrace frames using your current working decoder
-                                    String stacktrace = TombstoneDecoder.parseNativeStacktrace(new ByteArrayInputStream(rawTombstoneBytes));
-
-                                    // 4. Combine them cleanly into the final output text block
-                                    return "=== NATIVE CRASH DETAILS ===\n" +
-                                           crashReason + "\n\n" +
-                                           "=== BACKTRACE ===\n" +
-                                           stacktrace;
-                                }
-                            } catch (Exception e) {
-                                return "Error reading tombstone stream: " + e.getMessage();
-                            }
-                            return "Tombstone found, but trace stream data is empty.";
-                        }
+                    if (!(info.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE))
+                    {
+                        continue;
                     }
+                    currentTombstoneIndex++;
+
+                    // Match the 1-based index requested by the user
+                    if (!(currentTombstoneIndex == targetTombstoneNumber))
+                    {
+                        continue;
+                    }
+                    try (InputStream traceStream = info.getTraceInputStream()) {
+                        if (traceStream != null) {
+                            // 1. Drain the stream fully into memory once
+                            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                            byte[] buf = new byte[BUFFER_SIZE_4096];
+                            int len;
+                            while ((len = traceStream.read(buf)) != -1) {
+                                baos.write(buf, 0, len);
+                            }
+                            byte[] rawTombstoneBytes = baos.toByteArray();
+
+                            // 2. Decode the crash reason using the new independent helper
+                            String crashReason = TombstoneSignalDecoder.parseCrashReason(new ByteArrayInputStream(rawTombstoneBytes));
+
+                            // 3. Decode the raw backtrace frames using your current working decoder
+                            String stacktrace = TombstoneDecoder.parseNativeStacktrace(new ByteArrayInputStream(rawTombstoneBytes));
+
+                            // 4. Combine them cleanly into the final output text block
+                            return "=== NATIVE CRASH DETAILS ===\n" +
+                                   crashReason + "\n\n" +
+                                   "=== BACKTRACE ===\n" +
+                                   stacktrace;
+                        }
+                    } catch (Exception e) {
+                        return "Error reading tombstone stream: " + e.getMessage();
+                    }
+                    return "Tombstone found, but trace stream data is empty.";
+
+
                 }
                 return "Tombstone #" + targetTombstoneNumber + " not found in exit history.";
             }
@@ -2525,36 +2536,40 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
                 for (IOBrowser.dir_item friend_dir : l)
                 {
-                    if (friend_dir.get_is_dir())
+                    if (!(friend_dir.get_is_dir()))
                     {
-                        File export_friend_dir = new File(export_dir_string + "/" + friend_dir.get_path());
-                        // Log.i(TAG, "export:mkdir1:" + export_friend_dir);
-                        export_friend_dir.mkdirs();
-                        List<IOBrowser.dir_item> f = getFilesInDir("/datadir/files/" + friend_dir.get_path());
-
-                        for (IOBrowser.dir_item friend_file : f)
-                        {
-                            if (!friend_file.get_is_dir())
-                            {
-                                // Log.i(TAG, "export:mkdir2:" + export_friend_dir);
-                                export_friend_dir.mkdirs();
-
-                                //Log.i(TAG, "export:2:" +
-                                //           ("/datadir/files/" + friend_dir.get_path() + "/" + friend_file.get_path()) +
-                                //           " --> " + export_friend_dir + "/" + friend_file.get_path());
-
-                                try
-                                {
-                                    HelperGeneric.export_vfs_file_to_real_file(
-                                            "/datadir/files/" + friend_dir.get_path() + "/", friend_file.get_path(),
-                                            export_friend_dir + "/", friend_file.get_path());
-                                }
-                                catch (Exception e)
-                                {
-                                }
-                            }
-                        }
+                        continue;
                     }
+                    File export_friend_dir = new File(export_dir_string + "/" + friend_dir.get_path());
+                    // Log.i(TAG, "export:mkdir1:" + export_friend_dir);
+                    export_friend_dir.mkdirs();
+                    List<IOBrowser.dir_item> f = getFilesInDir("/datadir/files/" + friend_dir.get_path());
+
+                    for (IOBrowser.dir_item friend_file : f)
+                    {
+                        if (friend_file.get_is_dir())
+                        {
+                            continue;
+                        }
+                        // Log.i(TAG, "export:mkdir2:" + export_friend_dir);
+                        export_friend_dir.mkdirs();
+
+                        //Log.i(TAG, "export:2:" +
+                        //           ("/datadir/files/" + friend_dir.get_path() + "/" + friend_file.get_path()) +
+                        //           " --> " + export_friend_dir + "/" + friend_file.get_path());
+
+                        try
+                        {
+                            HelperGeneric.export_vfs_file_to_real_file(
+                                    "/datadir/files/" + friend_dir.get_path() + "/", friend_file.get_path(),
+                                    export_friend_dir + "/", friend_file.get_path());
+                        }
+                        catch (Exception e)
+                        {
+                        }
+
+                    }
+
                 }
             }
             catch (Exception e)
