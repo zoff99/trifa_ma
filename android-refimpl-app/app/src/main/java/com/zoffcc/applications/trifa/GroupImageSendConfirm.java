@@ -324,17 +324,19 @@ final class GroupImageSendConfirm
                         {
                             continue;
                         }
-                        if ((row.getBottom() > top) && (row.getTop() < bottom))
+                        if (!((row.getBottom() > top) && (row.getTop() < bottom)))
                         {
-                            row.setTag(Boolean.TRUE);
-                            final ImageView image = row.findViewById(R.id.gis_image);
-                            Glide.with(a).
-                                    load(entries.get(i).uri).
-                                    centerCrop().
-                                    placeholder(R.drawable.chat_ic_ft_image).
-                                    error(R.drawable.chat_ic_ft_file).
-                                    into(image);
+                            continue;
                         }
+                        row.setTag(Boolean.TRUE);
+                        final ImageView image = row.findViewById(R.id.gis_image);
+                        Glide.with(a).
+                                load(entries.get(i).uri).
+                                centerCrop().
+                                placeholder(R.drawable.chat_ic_ft_image).
+                                error(R.drawable.chat_ic_ft_file).
+                                into(image);
+
                     }
                 }
                 catch (Exception ignored)
@@ -407,5 +409,15 @@ final class GroupImageSendConfirm
             return String.format(Locale.US, "%.1f MB", bytes / (VALUE_1024_0 * VALUE_1024_0));
         }
         return String.format(Locale.US, "%.1f GB", bytes / (VALUE_1024_0 * VALUE_1024_0 * VALUE_1024_0));
+
+
+
+
+
+
+
+
+
+
     }
 }
