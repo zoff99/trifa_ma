@@ -50,6 +50,11 @@ import static com.zoffcc.applications.trifa.HelperGeneric.reset_audio_mode;
 
 public class CrashActivity extends AppCompatActivity implements Logging.AsyncResponse
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_10 = 10;
+    private static final int VALUE_300 = 300;
+
     static final String TAG = "trifa.CrashActy";
 
     ImageView bug_button = null;
@@ -252,16 +257,16 @@ public class CrashActivity extends AppCompatActivity implements Logging.AsyncRes
                     int action = e.getAction();
                     if (action == MotionEvent.ACTION_DOWN)
                     {
-                        bug_button.setLeft(bug_button.getLeft() + 10);
-                        bug_button.setTop(bug_button.getTop() + 10);
+                        bug_button.setLeft(bug_button.getLeft() + VALUE_10);
+                        bug_button.setTop(bug_button.getTop() + VALUE_10);
                         return true;
                     }
                     else
                     {
                         if (action == MotionEvent.ACTION_UP)
                         {
-                            bug_button.setLeft(bug_button.getLeft() - 10);
-                            bug_button.setTop(bug_button.getTop() - 10);
+                            bug_button.setLeft(bug_button.getLeft() - VALUE_10);
+                            bug_button.setTop(bug_button.getTop() - VALUE_10);
                             restart_app();
                             finish();
                             // android.os.Process.killProcess(android.os.Process.myPid());
@@ -286,7 +291,7 @@ public class CrashActivity extends AppCompatActivity implements Logging.AsyncRes
                                                                                          com.zoffcc.applications.trifa.StartMainActivityWrapper.class),
                                                          PendingIntent.FLAG_CANCEL_CURRENT|PendingIntent.FLAG_IMMUTABLE);
         AlarmManager mgr = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
-        mgr.set(AlarmManager.RTC, System.currentTimeMillis() + 300, intent); // restart app after n seconds delay
+        mgr.set(AlarmManager.RTC, System.currentTimeMillis() + VALUE_300, intent); // restart app after n seconds delay
     }
 
     @Override
