@@ -82,7 +82,10 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
 
             if (msg == null || msg.filename_fullpath == null) {
                 photoView.setImageResource(R.drawable.round_loading_animation);
-                if (vfsIndicator != null) vfsIndicator.setVisibility(View.GONE);
+                if (vfsIndicator != null)
+                {
+                    vfsIndicator.setVisibility(View.GONE);
+                }
                 return;
             }
 
@@ -95,7 +98,10 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
                         .downsample(DownsampleStrategy.CENTER_INSIDE);
                 String path = msg.filename_fullpath;
                 String uriStr = msg.getfile_uri();
-                if (uriStr == null || uriStr.isEmpty()) uriStr = path;
+                if (uriStr == null || uriStr.isEmpty())
+                {
+                    uriStr = path;
+                }
 
                 boolean is_uri = uriStr.startsWith("content://") || uriStr.startsWith("file://");
 
