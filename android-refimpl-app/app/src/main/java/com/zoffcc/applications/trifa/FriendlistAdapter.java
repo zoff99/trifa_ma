@@ -543,7 +543,7 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     }
 
     private View buildPinnedSeparatorView(Context ctx) {
-        boolean dark = is_nightmode_active(ctx);
+        is_nightmode_active(ctx);  // kept for side effects (was assigned to unused variable "dark")
 
         int lineColor = ctx.getResources().getColor(R.color.main_list_divider);
         int accent    = ctx.getResources().getColor(R.color.main_list_metadata);
