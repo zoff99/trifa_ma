@@ -902,6 +902,28 @@ public class GroupMessageListActivity extends AppCompatActivity
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
 
+        setupRecordAudioClickListener();
+
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+
+        HelperGeneric.perf_log(TAG, "group/act:onCreate:audio-rec-listeners +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        perf_t = SystemClock.elapsedRealtime();
+        HelperGeneric.perf_log(TAG, "group/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        Log.i(TAG, "onCreate:099");
+        ChatUI.setup(this, ChatUI.GROUP, messageSearchView);
+        oncreate_finished = true;
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupRecordAudioClickListener()
+    {
         ml_button_recaudio.setOnClickListener(new View.OnClickListener()
         {
             @Override
@@ -923,22 +945,6 @@ public class GroupMessageListActivity extends AppCompatActivity
                               false, 0);
             }
         });
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:audio-rec-listeners +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
-        Log.i(TAG, "onCreate:099");
-        ChatUI.setup(this, ChatUI.GROUP, messageSearchView);
-        oncreate_finished = true;
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
     }
 
     // ---- extracted from onCreate ----
