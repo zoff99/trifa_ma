@@ -137,35 +137,7 @@ public class MessageListHolder_file_outgoing_state_finished extends RecyclerView
         ft_preview_image.getLayoutParams().height = (int)dp2px(VALUE_150);
 
         int drawable_id = R.drawable.rounded_blue_bg_with_border;
-        try
-        {
-            if (m.filetransfer_kind == TOX_FILE_KIND_FTV2.value)
-            {
-                drawable_id = R.drawable.rounded_blue_bg;
-            }
-
-            final int sdk = android.os.Build.VERSION.SDK_INT;
-            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
-            {
-                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
-            }
-            else
-            {
-                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
-            }
-        }
-        catch (Exception e)
-        {
-            final int sdk = android.os.Build.VERSION.SDK_INT;
-            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
-            {
-                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
-            }
-            else
-            {
-                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
-            }
-        }
+        bindOutgoingFileKindIcon(m, drawable_id);
 
         is_selected = false;
         if (selected_messages.isEmpty())
@@ -443,6 +415,40 @@ public class MessageListHolder_file_outgoing_state_finished extends RecyclerView
 
         HelperGeneric.fill_own_avatar_icon(context, img_avatar);
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindOutgoingFileKindIcon(Message m, int drawable_id)
+    {
+        try
+        {
+            if (m.filetransfer_kind == TOX_FILE_KIND_FTV2.value)
+            {
+                drawable_id = R.drawable.rounded_blue_bg;
+            }
+
+            final int sdk = android.os.Build.VERSION.SDK_INT;
+            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
+            {
+                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
+            }
+            else
+            {
+                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
+            }
+        }
+        catch (Exception e)
+        {
+            final int sdk = android.os.Build.VERSION.SDK_INT;
+            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
+            {
+                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
+            }
+            else
+            {
+                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
+            }
+        }
     }
 
     // ---- extracted repeated block (was duplicated 2 times in bindMessageList) ----
