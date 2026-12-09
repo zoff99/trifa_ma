@@ -887,12 +887,14 @@ public class HelperGeneric
                     {
                         FriendList n = (FriendList) fl.get(i);
                         // iterate over all online friends, and send them our new avatar
-                        if (n.TOX_CONNECTION != TOX_CONNECTION_NONE.value)
+                        if (!(n.TOX_CONNECTION != TOX_CONNECTION_NONE.value))
                         {
-                            // Log.i(TAG, "select_avatar:send_avatar_to_friend:online:i=" + i);
-                            send_avatar_to_friend(
-                                    HelperFriend.tox_friend_by_public_key__wrapper(n.tox_public_key_string));
+                            continue;
                         }
+                        // Log.i(TAG, "select_avatar:send_avatar_to_friend:online:i=" + i);
+                        send_avatar_to_friend(
+                                HelperFriend.tox_friend_by_public_key__wrapper(n.tox_public_key_string));
+
                     }
                 }
             }
@@ -3252,11 +3254,13 @@ public class HelperGeneric
                 // HINT: wait for tox thread to stop ...
                 //noinspection BusyWait
                 Thread.sleep(SLEEP_MS_50);
-                if ((stop_tox_fg_done) && (!is_tox_started))
+                if (!((stop_tox_fg_done) && (!is_tox_started)))
                 {
-                    Log.i(TAG, "ToxThread has ended");
-                    break;
+                    continue;
                 }
+                Log.i(TAG, "ToxThread has ended");
+                break;
+
             }
         }
         catch (Exception ignored)
@@ -3434,12 +3438,14 @@ public class HelperGeneric
             for (int i = count - 1; i >= 0; i--)
             {
                 int idx = (start_index + i) % BATTERY_SLEEP_LOG_MAX_ENTRIES;
-                if (battery_sleep_log_ring[idx] != null)
+                if (!(battery_sleep_log_ring[idx] != null))
                 {
-                    // every pipe-field becomes its own indented line
-                    sb.append(battery_sleep_log_ring[idx].replace("|", "\n ")).append("\n");
-                    sb.append(separator);
+                    continue;
                 }
+                // every pipe-field becomes its own indented line
+                sb.append(battery_sleep_log_ring[idx].replace("|", "\n ")).append("\n");
+                sb.append(separator);
+
             }
             return sb.toString();
         }
@@ -3498,8 +3504,17 @@ public class HelperGeneric
         {
             return "RECENT_ACTIVITY";
         }
+        return null;
 
-        return null; // still allowed to sleep
+
+
+
+
+
+
+
+
+ // still allowed to sleep
     }
 
     static boolean battery_saving_can_sleep_old__XXX_UNUSED()
@@ -4421,11 +4436,19 @@ public class HelperGeneric
 
         if (!pubkey.toUpperCase().matches("^[A-Z0-9]+$"))
         {
-            // string contains illegal characters
             return false;
         }
-
         return true;
+
+
+
+
+
+
+
+
+
+
     }
 
     public static void do_fade_anim_on_fab(final FloatingActionButton fab, boolean fade_in, final String caller_class_name)
@@ -4712,15 +4735,19 @@ public class HelperGeneric
                 {
                     for (AudioDeviceInfo device : devices)
                     {
-                        if (device.getType() == targetType)
+                        if (!(device.getType() == targetType))
                         {
-                            result = manager.setCommunicationDevice(device);
-                            Log.i(TAG, "AUDIOROUTE:setCommunicationDevice type:" + targetType + " result:" + result);
-                            if (result)
-                            {
-                                Callstate.get().audio_speaker = true;
-                            }
+                            continue;
                         }
+                        result = manager.setCommunicationDevice(device);
+                        Log.i(TAG, "AUDIOROUTE:setCommunicationDevice type:" + targetType + " result:" + result);
+                        if (!(result))
+                        {
+                            continue;
+                        }
+                        Callstate.get().audio_speaker = true;
+
+
                     }
                 }
             }
@@ -4758,15 +4785,19 @@ public class HelperGeneric
                 {
                     for (AudioDeviceInfo device : devices)
                     {
-                        if (device.getType() == targetType)
+                        if (!(device.getType() == targetType))
                         {
-                            result = manager.setCommunicationDevice(device);
-                            Log.i(TAG, "AUDIOROUTE:setCommunicationDevice type:" + targetType + " result:" + result);
-                            if (result)
-                            {
-                                Callstate.get().audio_speaker = false;
-                            }
+                            continue;
                         }
+                        result = manager.setCommunicationDevice(device);
+                        Log.i(TAG, "AUDIOROUTE:setCommunicationDevice type:" + targetType + " result:" + result);
+                        if (!(result))
+                        {
+                            continue;
+                        }
+                        Callstate.get().audio_speaker = false;
+
+
                     }
                 }
             }
@@ -4819,15 +4850,21 @@ public class HelperGeneric
                 {
                     for (AudioDeviceInfo device : devices)
                     {
-                        if (device.getType() == targetType)
+                        if (!(device.getType() == targetType))
                         {
-                            result = manager.setCommunicationDevice(device);
-                            Log.i(TAG, "AUDIOROUTE:setCommunicationDevice type:" + targetType + " result:" + result);
-                            if (result)
-                            {
-                                // HINT: set some var here?
-                            }
+                            continue;
                         }
+                        result = manager.setCommunicationDevice(device);
+                        Log.i(TAG, "AUDIOROUTE:setCommunicationDevice type:" + targetType + " result:" + result);
+                        if ((result))
+                        {
+                            continue;
+                        }
+                        continue;
+
+                        // HINT: set some var here?
+
+
                     }
                 }
             }
@@ -5290,11 +5327,19 @@ public class HelperGeneric
 
         if (call.my_video_enabled != 1)
         {
-            // we turned our camera off for this call
             return false;
         }
-
         return true;
+
+
+
+
+
+
+
+
+
+
     }
 
     private static int send_video_h264_age_to_all_calls(long friendnum, int w, int h, long len, int age)
@@ -5507,131 +5552,133 @@ public class HelperGeneric
                         {
                             CallingActivity.h264_encoder_output_data h264_out_data = fetch_from_h264_encoder();
 
-                            if (h264_out_data != null)
+                            if (!(h264_out_data != null))
                             {
-                                if (h264_out_data.sps_pps != null)
-                                {
-                                    save_sps_pps_nal(h264_out_data.sps_pps, h264_out_data.data_len);
-                                }
-
-                                if (h264_out_data.data != null)
-                                {
-                                    MainActivity.video_buffer_2.rewind();
-                                    long data_length = 0;
-
-                                    if (global_sps_pps_nal_unit_bytes != null)
-                                    {
-                                        if (send_sps_pps_every_x_frames_current >= send_sps_pps_every_x_frames)
-                                        {
-                                            // Log.i(TAG, "video_send_frame_uv_reversed_wrapper:send_sps_pps:1");
-                                            if (h264_out_data.sps_pps == null)
-                                            {
-                                                // only add sps/pps if this NALU does not contain it already
-                                                MainActivity.video_buffer_2.put(global_sps_pps_nal_unit_bytes);
-                                                data_length = data_length + global_sps_pps_nal_unit_bytes.length;
-                                            }
-                                            send_sps_pps_every_x_frames_current = 0;
-
-                                            if (set_vdelay_every_x_frames_current >= set_vdelay_every_x_frames)
-                                            {
-                                                set_vdelay_every_x_frames_current = 0;
-
-                                                video_frame_age_values[video_frame_age_values_cur_index] = (int) (
-                                                        System.currentTimeMillis() - video_frame_age);
-                                                video_frame_age_values_cur_index++;
-                                                if (video_frame_age_values_cur_index >=
-                                                    video_frame_age_values_cur_index_count)
-                                                {
-                                                    video_frame_age_values_cur_index = 0;
-                                                }
-
-                                                video_frame_age_mean = 0;
-                                                for (int kk = 0; kk < video_frame_age_values_cur_index_count; kk++)
-                                                {
-                                                    video_frame_age_mean =
-                                                            video_frame_age_mean + video_frame_age_values[kk];
-                                                }
-
-                                                video_frame_age_mean = video_frame_age_mean / 10;
-
-                                                if (1 == 1)
-                                                {
-                                                    toxav_option_set(friendnum,
-                                                                     TOXAV_CLIENT_VIDEO_CAPTURE_DELAY_MS.value,
-                                                                     video_frame_age_mean + Callstate.get().delay_add);
-                                                }
-                                                else
-                                                {
-                                                    toxav_option_set(friendnum,
-                                                                     TOXAV_CLIENT_VIDEO_CAPTURE_DELAY_MS.value,
-                                                                     Callstate.get().java_video_encoder_delay);
-                                                }
-                                            }
-
-                                            set_vdelay_every_x_frames_current++;
-
-                                        }
-
-                                        send_sps_pps_every_x_frames_current++;
-                                    }
-
-                                    MainActivity.video_buffer_2.put(h264_out_data.data, 0, h264_out_data.data_len);
-                                    data_length = data_length + h264_out_data.data_len;
-
-                                    // Log.i(TAG,
-                                    //      "H264:video_frame_age=" + (System.currentTimeMillis() - video_frame_age));
-
-                                    if (Callstate.get().java_video_encoder_delay_set == 0)
-                                    {
-                                        Callstate.get().java_video_encoder_delay = (System.currentTimeMillis() -
-                                                                              Callstate.get().java_video_encoder_delay_start_ts);
-
-
-                                        if ((Callstate.get().java_video_encoder_delay < 3) ||
-                                            (Callstate.get().java_video_encoder_delay > 300))
-                                        {
-                                            Callstate.get().java_video_encoder_delay = 120;
-                                        }
-
-                                        Callstate.get().java_video_encoder_delay_set = 1;
-                                        //Log.i(TAG,
-                                        //      "java_video_encoder_delay=" + Callstate.java_video_encoder_delay + " ms");
-                                    }
-
-                                    //Log.i(TAG,
-                                    //      "java_video_encoder_delay=" + Callstate.java_video_encoder_delay + " ms " +
-                                    //      ((int) (System.currentTimeMillis() - h264_out_data.pts)) + " ms");
-
-                                    //Log.i(TAG, "java_video_encoder_delay=" +
-                                    //           (int) (System.currentTimeMillis() - video_frame_age) + " ms");
-
-
-                                    Callstate.get().delay_add = (int) (System.currentTimeMillis() - h264_out_data.pts);
-                                    if ((Callstate.get().delay_add < 1) || (Callstate.get().delay_add > 25))
-                                    {
-                                        Callstate.get().delay_add = 10;
-                                    }
-
-                                    //Log.i(TAG, "V:AGE:" + Callstate.delay_add + " : " + video_frame_age + " : " +
-                                    //           ((int) (System.currentTimeMillis() - video_frame_age)));
-                                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                                    {
-                                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread2:calling toxav_video_send_frame_h264_age w=" + frame_width_px + " h=" + frame_height_px + " data_length=" + data_length + " age=" + ((int) (System.currentTimeMillis() - video_frame_age) + Callstate.get().delay_add));
-                                    }
-                                    // Log.i(TAG, "toxav_video_send_frame_h264_age:--START--");
-                                    // long s_time_send = System.currentTimeMillis();
-                                    send_video_h264_age_to_all_calls(friendnum, frame_width_px,
-                                            frame_height_px, data_length,
-                                            (int) (System.currentTimeMillis() - video_frame_age) +
-                                            Callstate.get().delay_add);
-
-                                    // Log.i(TAG, "toxav_video_send_frame_h264_age:--END--:" + (System.currentTimeMillis() - s_time_send) + "ms");
-                                }
-                                else
-                                {
-                                    // Log.i(TAG, "video_send_frame_uv_reversed_wrapper:buf_out==null:#" + jj);
-                                }
+                                continue;
                             }
+                            if (h264_out_data.sps_pps != null)
+                            {
+                                save_sps_pps_nal(h264_out_data.sps_pps, h264_out_data.data_len);
+                            }
+
+                            if (h264_out_data.data != null)
+                            {
+                                MainActivity.video_buffer_2.rewind();
+                                long data_length = 0;
+
+                                if (global_sps_pps_nal_unit_bytes != null)
+                                {
+                                    if (send_sps_pps_every_x_frames_current >= send_sps_pps_every_x_frames)
+                                    {
+                                        // Log.i(TAG, "video_send_frame_uv_reversed_wrapper:send_sps_pps:1");
+                                        if (h264_out_data.sps_pps == null)
+                                        {
+                                            // only add sps/pps if this NALU does not contain it already
+                                            MainActivity.video_buffer_2.put(global_sps_pps_nal_unit_bytes);
+                                            data_length = data_length + global_sps_pps_nal_unit_bytes.length;
+                                        }
+                                        send_sps_pps_every_x_frames_current = 0;
+
+                                        if (set_vdelay_every_x_frames_current >= set_vdelay_every_x_frames)
+                                        {
+                                            set_vdelay_every_x_frames_current = 0;
+
+                                            video_frame_age_values[video_frame_age_values_cur_index] = (int) (
+                                                    System.currentTimeMillis() - video_frame_age);
+                                            video_frame_age_values_cur_index++;
+                                            if (video_frame_age_values_cur_index >=
+                                                video_frame_age_values_cur_index_count)
+                                            {
+                                                video_frame_age_values_cur_index = 0;
+                                            }
+
+                                            video_frame_age_mean = 0;
+                                            for (int kk = 0; kk < video_frame_age_values_cur_index_count; kk++)
+                                            {
+                                                video_frame_age_mean =
+                                                        video_frame_age_mean + video_frame_age_values[kk];
+                                            }
+
+                                            video_frame_age_mean = video_frame_age_mean / 10;
+
+                                            if (1 == 1)
+                                            {
+                                                toxav_option_set(friendnum,
+                                                                 TOXAV_CLIENT_VIDEO_CAPTURE_DELAY_MS.value,
+                                                                 video_frame_age_mean + Callstate.get().delay_add);
+                                            }
+                                            else
+                                            {
+                                                toxav_option_set(friendnum,
+                                                                 TOXAV_CLIENT_VIDEO_CAPTURE_DELAY_MS.value,
+                                                                 Callstate.get().java_video_encoder_delay);
+                                            }
+                                        }
+
+                                        set_vdelay_every_x_frames_current++;
+
+                                    }
+
+                                    send_sps_pps_every_x_frames_current++;
+                                }
+
+                                MainActivity.video_buffer_2.put(h264_out_data.data, 0, h264_out_data.data_len);
+                                data_length = data_length + h264_out_data.data_len;
+
+                                // Log.i(TAG,
+                                //      "H264:video_frame_age=" + (System.currentTimeMillis() - video_frame_age));
+
+                                if (Callstate.get().java_video_encoder_delay_set == 0)
+                                {
+                                    Callstate.get().java_video_encoder_delay = (System.currentTimeMillis() -
+                                                                          Callstate.get().java_video_encoder_delay_start_ts);
+
+
+                                    if ((Callstate.get().java_video_encoder_delay < 3) ||
+                                        (Callstate.get().java_video_encoder_delay > 300))
+                                    {
+                                        Callstate.get().java_video_encoder_delay = 120;
+                                    }
+
+                                    Callstate.get().java_video_encoder_delay_set = 1;
+                                    //Log.i(TAG,
+                                    //      "java_video_encoder_delay=" + Callstate.java_video_encoder_delay + " ms");
+                                }
+
+                                //Log.i(TAG,
+                                //      "java_video_encoder_delay=" + Callstate.java_video_encoder_delay + " ms " +
+                                //      ((int) (System.currentTimeMillis() - h264_out_data.pts)) + " ms");
+
+                                //Log.i(TAG, "java_video_encoder_delay=" +
+                                //           (int) (System.currentTimeMillis() - video_frame_age) + " ms");
+
+
+                                Callstate.get().delay_add = (int) (System.currentTimeMillis() - h264_out_data.pts);
+                                if ((Callstate.get().delay_add < 1) || (Callstate.get().delay_add > 25))
+                                {
+                                    Callstate.get().delay_add = 10;
+                                }
+
+                                //Log.i(TAG, "V:AGE:" + Callstate.delay_add + " : " + video_frame_age + " : " +
+                                //           ((int) (System.currentTimeMillis() - video_frame_age)));
+                                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                                {
+                                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread2:calling toxav_video_send_frame_h264_age w=" + frame_width_px + " h=" + frame_height_px + " data_length=" + data_length + " age=" + ((int) (System.currentTimeMillis() - video_frame_age) + Callstate.get().delay_add));
+                                }
+                                // Log.i(TAG, "toxav_video_send_frame_h264_age:--START--");
+                                // long s_time_send = System.currentTimeMillis();
+                                send_video_h264_age_to_all_calls(friendnum, frame_width_px,
+                                        frame_height_px, data_length,
+                                        (int) (System.currentTimeMillis() - video_frame_age) +
+                                        Callstate.get().delay_add);
+
+                                // Log.i(TAG, "toxav_video_send_frame_h264_age:--END--:" + (System.currentTimeMillis() - s_time_send) + "ms");
+                            }
+                            else
+                            {
+                                // Log.i(TAG, "video_send_frame_uv_reversed_wrapper:buf_out==null:#" + jj);
+                            }
+
                         }
 
                         // Log.i(TAG, "toxav_video_send_frame_uv_reversed_wrapper:fetch:--END--:" + (System.currentTimeMillis() - s_time) + "ms");
