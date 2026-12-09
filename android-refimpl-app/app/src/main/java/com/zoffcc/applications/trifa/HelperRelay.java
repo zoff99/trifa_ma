@@ -232,8 +232,8 @@ public class HelperRelay
                     for (int i = 0; i < c.size(); i++)
                     {
                         ConferenceDB conf = (ConferenceDB) c.get(i);
-                        int res = tox_conference_invite(tox_friend_by_public_key__wrapper(relay_public_key_string),
-                                                        conf.tox_conference_number);
+                        tox_conference_invite(tox_friend_by_public_key__wrapper(relay_public_key_string),
+                                                        conf.tox_conference_number);  // kept for side effects (was assigned to unused variable "res")
 
                         // Log.i(TAG,
                         //       "invite_to_all_conferences_own_relay:confnum=" + conf.tox_conference_number + " res=" +
@@ -272,8 +272,8 @@ public class HelperRelay
                         {
                             // only send group to relay, if we have NOT left it
                             final long group_num = tox_group_by_groupid__wrapper(conf.group_identifier);
-                            int res = tox_group_invite_friend(group_num,
-                                                              tox_friend_by_public_key__wrapper(relay_public_key_string));
+                            tox_group_invite_friend(group_num,
+                                                              tox_friend_by_public_key__wrapper(relay_public_key_string));  // kept for side effects (was assigned to unused variable "res")
                             update_savedata_file_wrapper();
 
                             byte[] data = HelperGeneric.hex_to_bytes("FF" + conf.group_identifier);
@@ -314,23 +314,21 @@ public class HelperRelay
 
     static void send_friend_pubkey_to_relay(String relay_public_key_string, String friend_pubkey)
     {
-        int i = 0;
         long friend_num = tox_friend_by_public_key__wrapper(relay_public_key_string);
         byte[] data = HelperGeneric.hex_to_bytes("FF" + friend_pubkey);
         data[0] = (byte) CONTROL_PROXY_MESSAGE_TYPE_FRIEND_PUBKEY_FOR_PROXY.value;
         // Log.d(TAG, "send_friend_pubkey_to_relay:data=" + data);
-        int result = tox_friend_send_lossless_packet(friend_num, data, TOX_PUBLIC_KEY_SIZE + 1);
+        tox_friend_send_lossless_packet(friend_num, data, TOX_PUBLIC_KEY_SIZE + 1);  // kept for side effects (was assigned to unused variable "result")
         // Log.d(TAG, "send_friend_pubkey_to_relay:res=" + result);
     }
 
     static void send_relay_pubkey_to_friend(String relay_public_key_string, String friend_pubkey)
     {
-        int i = 0;
         long friend_num = tox_friend_by_public_key__wrapper(friend_pubkey);
         byte[] data = HelperGeneric.hex_to_bytes("FF" + relay_public_key_string);
         data[0] = (byte) CONTROL_PROXY_MESSAGE_TYPE_PROXY_PUBKEY_FOR_FRIEND.value;
         // Log.d(TAG, "send_relay_pubkey_to_friend:data=" + data);
-        int result = tox_friend_send_lossless_packet(friend_num, data, TOX_PUBLIC_KEY_SIZE + 1);
+        tox_friend_send_lossless_packet(friend_num, data, TOX_PUBLIC_KEY_SIZE + 1);  // kept for side effects (was assigned to unused variable "result")
         // Log.d(TAG, "send_relay_pubkey_to_friend:res=" + result);
     }
 
@@ -716,8 +714,8 @@ public class HelperRelay
                             }
                             try
                             {
-                                int res = tox_friend_send_lossless_packet(tox_friend_by_public_key__wrapper(get_own_relay_pubkey()), data_bin,
-                                                                          data_bin_len);
+                                tox_friend_send_lossless_packet(tox_friend_by_public_key__wrapper(get_own_relay_pubkey()), data_bin,
+                                                                          data_bin_len);  // kept for side effects (was assigned to unused variable "res")
                                 // Log.i(TAG, "send_pushtoken_to_relay:defered:" + res + " token=" + temp_string);
                             }
                             catch(Exception e)
