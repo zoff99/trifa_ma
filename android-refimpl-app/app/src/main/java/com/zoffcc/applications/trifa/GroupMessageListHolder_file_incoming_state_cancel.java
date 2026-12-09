@@ -796,21 +796,28 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
             if (VFS_ENCRYPT)
             {
                 // Offload to background thread
-                MESSAGE_AUDIO_EXECUTOR.execute(() -> {
-                    try {
+                MESSAGE_AUDIO_EXECUTOR.execute(() ->
+                {
+                    try
+                    {
                         // Only proceed if this ViewHolder hasn't been recycled
-                        if (audioPath.equals(playerRef.getTag())) {
+                        if (audioPath.equals(playerRef.getTag()))
+                        {
                             playerRef.refreshPlayer(audioPath);
                             playerRef.refreshVisualizer();
 
                             // Post UI update back to main thread
-                            playerRef.post(() -> {
-                                if (audioPath.equals(playerRef.getTag())) {
+                            playerRef.post(() ->
+                            {
+                                if (audioPath.equals(playerRef.getTag()))
+                                {
                                     playerRef.onDataReady(); // Notify visualizer is loaded
                                 }
                             });
                         }
-                    } catch (Exception e) {
+                    }
+                    catch (Exception e)
+                    {
                         Log.e(TAG, "Group Audio init failed", e);
                     }
                 });
