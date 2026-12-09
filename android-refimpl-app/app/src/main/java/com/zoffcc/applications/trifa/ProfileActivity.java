@@ -192,60 +192,7 @@ public class ProfileActivity extends AppCompatActivity
         my_toxcapabilities_textview.setText(
                 TOX_CAPABILITY_DECODE_TO_STRING(TOX_CAPABILITY_DECODE(tox_self_get_capabilities())));
 
-        load_network_connections_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    final Thread t4 = new Thread()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            try
-                            {
-                                final String net_conn_text =
-                                        "THIS feature is BETA, and does not show all connections yet!!\n\nCurrently conntected TCP Relays:\n(If you are using a Proxy this will show the connections after the Proxy!)\n\n" +
-                                        tox_get_all_tcp_relays() + "\nCurrent UDP connections:\n\n" +
-                                        tox_get_all_udp_connections() + "\n\nOLD:\n" + get_network_connections();
-                                PrecomputedTextCompat.Params tvcp = TextViewCompat.getTextMetricsParams(
-                                        mytox_network_connections);
-                                PrecomputedTextCompat pText = PrecomputedTextCompat.create(net_conn_text, tvcp);
-                                Runnable myRunnable = new Runnable()
-                                {
-                                    @Override
-                                    public void run()
-                                    {
-                                        try
-                                        {
-                                            TextViewCompat.setPrecomputedText(mytox_network_connections, pText);
-                                        }
-                                        catch (Exception e)
-                                        {
-                                            e.printStackTrace();
-                                        }
-                                    }
-                                };
-                                if (main_handler_s != null)
-                                {
-                                    main_handler_s.post(myRunnable);
-                                }
-                            }
-                            catch (Exception ignored)
-                            {
-                            }
-                        }
-                    };
-                    t4.start();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        bindLoadNetworkConnectionsButton();
 
         new_nospam_button.setOnClickListener(new View.OnClickListener()
         {
@@ -533,6 +480,65 @@ public class ProfileActivity extends AppCompatActivity
             }
         });
         profile_handler_s = profile_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindLoadNetworkConnectionsButton()
+    {
+        load_network_connections_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    final Thread t4 = new Thread()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            try
+                            {
+                                final String net_conn_text =
+                                        "THIS feature is BETA, and does not show all connections yet!!\n\nCurrently conntected TCP Relays:\n(If you are using a Proxy this will show the connections after the Proxy!)\n\n" +
+                                        tox_get_all_tcp_relays() + "\nCurrent UDP connections:\n\n" +
+                                        tox_get_all_udp_connections() + "\n\nOLD:\n" + get_network_connections();
+                                PrecomputedTextCompat.Params tvcp = TextViewCompat.getTextMetricsParams(
+                                        mytox_network_connections);
+                                PrecomputedTextCompat pText = PrecomputedTextCompat.create(net_conn_text, tvcp);
+                                Runnable myRunnable = new Runnable()
+                                {
+                                    @Override
+                                    public void run()
+                                    {
+                                        try
+                                        {
+                                            TextViewCompat.setPrecomputedText(mytox_network_connections, pText);
+                                        }
+                                        catch (Exception e)
+                                        {
+                                            e.printStackTrace();
+                                        }
+                                    }
+                                };
+                                if (main_handler_s != null)
+                                {
+                                    main_handler_s.post(myRunnable);
+                                }
+                            }
+                            catch (Exception ignored)
+                            {
+                            }
+                        }
+                    };
+                    t4.start();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
