@@ -75,6 +75,16 @@ public class PowerSaverHelper
             return DozeState.ERROR_GETTING_STATE;
         }
         return pm.isDeviceIdleMode() ? DozeState.DOZE_TURNED_ON_IDLE : pm.isInteractive() ? DozeState.NORMAL_INTERACTIVE : DozeState.NORMAL_NON_INTERACTIVE;
+
+
+
+
+
+
+
+
+
+
     }
 
     @NonNull
@@ -90,6 +100,16 @@ public class PowerSaverHelper
             return PowerSaveState.ERROR_GETTING_STATE;
         }
         return pm.isPowerSaveMode() ? PowerSaveState.ON : PowerSaveState.OFF;
+
+
+
+
+
+
+
+
+
+
     }
 
 
@@ -110,7 +130,17 @@ public class PowerSaverHelper
             return WhiteListedInBatteryOptimizations.ERROR_GETTING_STATE;
         }
         return pm.isIgnoringBatteryOptimizations(
-                packageName) ? WhiteListedInBatteryOptimizations.WHITE_LISTED : WhiteListedInBatteryOptimizations.NOT_WHITE_LISTED;
+packageName) ? WhiteListedInBatteryOptimizations.WHITE_LISTED : WhiteListedInBatteryOptimizations.NOT_WHITE_LISTED;
+
+
+
+
+
+
+
+
+
+
     }
 
     @TargetApi(Build.VERSION_CODES.M)
