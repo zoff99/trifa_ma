@@ -287,35 +287,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupFullImportClickListener(this_context, this_activity);
 
-        button_full_export.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle(R.string.full_export_confirm_title);
-                    builder.setMessage(R.string.full_export_confirm_message);
-
-                    builder.setPositiveButton(R.string.full_export_password_ok, new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int id)
-                        {
-                            ask_full_export_password(this_activity);
-                        }
-                    });
-                    builder.setNegativeButton(R.string.cancel, null);
-
-                    AlertDialog dialog = builder.create();
-                    dialog.show();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupFullExportClickListener(this_context, this_activity);
 
         button_import_savedata.setOnClickListener(new View.OnClickListener()
         {
@@ -731,6 +703,40 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupFullExportClickListener(Context this_context, Activity this_activity)
+    {
+        button_full_export.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
+                    builder.setTitle(R.string.full_export_confirm_title);
+                    builder.setMessage(R.string.full_export_confirm_message);
+
+                    builder.setPositiveButton(R.string.full_export_password_ok, new DialogInterface.OnClickListener()
+                    {
+                        public void onClick(DialogInterface dialog, int id)
+                        {
+                            ask_full_export_password(this_activity);
+                        }
+                    });
+                    builder.setNegativeButton(R.string.cancel, null);
+
+                    AlertDialog dialog = builder.create();
+                    dialog.show();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
