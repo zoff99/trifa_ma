@@ -598,10 +598,12 @@ public class TRIFAGlobals
         {
             for (APP_STATE state : values())
             {
-                if (state.value == value)
+                if (!(state.value == value))
                 {
-                    return state;
+                    continue;
                 }
+                return state;
+
             }
             return STATE_UNKNOWN;
         }
@@ -612,7 +614,17 @@ public class TRIFAGlobals
             {
                 return PRIORITY_PALETTE.COLORS[stateValue];
             }
-            return PRIORITY_PALETTE.COLORS[0]; // fallback Grey
+            return PRIORITY_PALETTE.COLORS[0];
+
+
+
+
+
+
+
+
+
+ // fallback Grey
         }
 
         public static String value_str(int value)
