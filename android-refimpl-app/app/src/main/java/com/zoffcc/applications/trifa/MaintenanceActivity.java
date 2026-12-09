@@ -291,21 +291,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupImportSavedataClickListener(this_context);
 
-        share_crash_report.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    shareFirstTombstoneData(v.getContext());
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupShareCrashReportClickListener();
 
         reveal_passwords.setOnClickListener(new View.OnClickListener()
         {
@@ -635,6 +621,26 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupShareCrashReportClickListener()
+    {
+        share_crash_report.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    shareFirstTombstoneData(v.getContext());
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
