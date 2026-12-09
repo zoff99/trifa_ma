@@ -76,6 +76,14 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class ConferenceMessageListHolder_text_incoming_not_read extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_6 = 6;
+    private static final float VALUE_0_1F = 0.1f;
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_20 = 20;
+    private static final int VALUE_3 = 3;
+
     private static final String TAG = "trifa.MessageListHolder";
 
     private ConferenceMessage message_;
@@ -265,7 +273,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             try
             {
                 peer_name_text.setText(peer_name + " / " +
-                                       message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - 6),
+                                       message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - VALUE_6),
                                                                          message__tox_peerpubkey.length()));
             }
             catch (Exception e2)
@@ -323,7 +331,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
 
             if (isColorDarkBrightness(peer_color_bg))
             {
-                textView.setTextColor(darkenColor(Color.WHITE, 0.1f));
+                textView.setTextColor(darkenColor(Color.WHITE, VALUE_0_1F));
                 //
                 final int linkcolor_for_other_bg = darkenColor(Color.YELLOW, 0.1f);
                 textView.setMentionModeColor(linkcolor_for_other_bg);
@@ -472,11 +480,11 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             img_avatar.setVisibility(View.GONE);
             img_corner.setVisibility(View.GONE);
             imageView.setVisibility(View.GONE);
-            textView_container.setMinimumHeight(4);
-            textView_container.setPadding((int) dp2px(4), textView_container.getPaddingTop(), (int) dp2px(4),
+            textView_container.setMinimumHeight(VALUE_4);
+            textView_container.setPadding((int) dp2px(VALUE_4), textView_container.getPaddingTop(), (int) dp2px(VALUE_4),
                                           textView_container.getPaddingBottom()); // left, top, right, bottom
             LinearLayout.LayoutParams parameter = (LinearLayout.LayoutParams) textView_container.getLayoutParams();
-            parameter.setMargins((int) dp2px(20), parameter.topMargin, parameter.rightMargin,
+            parameter.setMargins((int) dp2px(VALUE_20), parameter.topMargin, parameter.rightMargin,
                                  parameter.bottomMargin); // left, top, right, bottom
             textView_container.setLayoutParams(parameter);
             // peer_name_text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
@@ -801,7 +809,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             if (m.tox_peerpubkey.equals(TOXIRC_PUBKEY))
             {
                 // toxirc messages will be displayed in a special way
-                if (m.text.length() > (3 + 1))
+                if (m.text.length() > (VALUE_3 + 1))
                 {
                     if (m.text.startsWith("<"))
                     {
