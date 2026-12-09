@@ -259,22 +259,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupSetAppLanguageClickListener();
 
-        button_clear_glide_cache.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    HelperGeneric.clearCache_s();
-                    // Toast.makeText(v.getContext(), "cleared Glide Cache", Toast.LENGTH_SHORT).show();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupClearGlideCacheClickListener();
 
         button_sql_vacuum.setOnClickListener(new View.OnClickListener()
         {
@@ -1151,6 +1136,27 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupClearGlideCacheClickListener()
+    {
+        button_clear_glide_cache.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    HelperGeneric.clearCache_s();
+                    // Toast.makeText(v.getContext(), "cleared Glide Cache", Toast.LENGTH_SHORT).show();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
