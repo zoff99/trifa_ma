@@ -365,6 +365,16 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
             return item.conference_item;
         }
         return null;
+
+
+
+
+
+
+
+
+
+
     }
 
     // shallow copies of the visible rows: freezes the old inner-object references and order,
@@ -415,10 +425,12 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         {
             for (CombinedFriendsAndConferences item : this.all_items)
             {
-                if (matchesFilter(item))
+                if (!(matchesFilter(item)))
                 {
-                    new_visible.add(item);
+                    continue;
                 }
+                new_visible.add(item);
+
             }
         }
         insertPinnedSeparator(new_visible);
@@ -462,11 +474,21 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
                 {
                     return true;
                 }
-                if (force_rebind)
+                if ((((((force_rebind))))))
                 {
                     return false;
                 }
                 return (old_item.is_friend == new_item.is_friend) && (inner_item(old_item) == inner_item(new_item));
+
+
+
+
+
+
+
+
+
+
             }
 
             @Override
@@ -545,17 +567,30 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         }
         if (item.is_friend == COMBINED_IS_GROUP)
         {
-                return item.group_item != null && item.group_item.pinned;
+            return item.group_item != null && item.group_item.pinned;
         }
         return false;
+
+
+
+
+
+
+
+
+
+
     }
 
     private void insertPinnedSeparator(List<CombinedFriendsAndConferences> visible_items) {
         // defensive: remove any existing separator first
         for (int i = visible_items.size() - 1; i >= 0; i--) {
-            if (visible_items.get(i).is_friend == COMBINED_IS_SEPARATOR) {
-                visible_items.remove(i);
+            if (!(visible_items.get(i).is_friend == COMBINED_IS_SEPARATOR))
+            {
+                continue;
             }
+            visible_items.remove(i);
+
         }
 
         // find the boundary: first NON-pinned item that comes after at least one pinned item
@@ -689,8 +724,18 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
                     if (!p1 && p2)
                     {
                         return 1;
-                    }   // o2 pinned, o1 not → o2 first
-                    return 0;                   // both same → keep original order
+                    }
+                    return 0;
+
+
+
+
+
+
+
+
+
+                   // both same → keep original order
                 }
             };
 
