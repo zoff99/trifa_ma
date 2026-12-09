@@ -203,9 +203,7 @@ final class ChatUI
         {
             if (kind == FRIEND)
             {
-                Intent i = new Intent(a, FriendInfoActivity.class);
-                i.putExtra("friendnum", ((MessageListActivity) a).get_current_friendnum());
-                a.startActivity(i);
+                setup_repeatedBlock1(a);
             }
             else
             {
@@ -268,9 +266,7 @@ final class ChatUI
         {
             if (kind == FRIEND)
             {
-                Intent i = new Intent(a, FriendInfoActivity.class);
-                i.putExtra("friendnum", ((MessageListActivity) a).get_current_friendnum());
-                a.startActivity(i);
+                setup_repeatedBlock1(a);
             }
             else
             {
@@ -283,6 +279,14 @@ final class ChatUI
         {
             ((MessageListActivity) a).refresh_friend_presence();
         }
+    }
+
+    // ---- extracted repeated block (was duplicated 2 times in setup) ----
+    private static void setup_repeatedBlock1(AppCompatActivity a)
+    {
+        Intent i = new Intent(a, FriendInfoActivity.class);
+        i.putExtra("friendnum", ((MessageListActivity) a).get_current_friendnum());
+        a.startActivity(i);
     }
 
     /**
@@ -1333,8 +1337,7 @@ final class ChatUI
                 int label;
                 if (multiUser)
                 {
-                    icon.setImageResource(R.drawable.chat_ic_check);
-                    icon.setColorFilter(metadataColor(c));
+                    decorate_repeatedBlock1(c, icon);
                     label = R.string.chat_sent;
                 }
                 else if (read)
@@ -1345,8 +1348,7 @@ final class ChatUI
                 }
                 else if (relay || push)
                 {
-                    icon.setImageResource(R.drawable.chat_ic_check);
-                    icon.setColorFilter(metadataColor(c));
+                    decorate_repeatedBlock1(c, icon);
                     label = relay ? R.string.chat_relayed : R.string.chat_push_requested;
                 }
                 else
@@ -1383,6 +1385,13 @@ final class ChatUI
                 label.setPadding(dp(c, VALUE_12), dp(c, VALUE_5), dp(c, VALUE_12), dp(c, VALUE_5));
             }
         }
+    }
+
+    // ---- extracted repeated block (was duplicated 2 times in decorate) ----
+    private static void decorate_repeatedBlock1(Context c, ImageView icon)
+    {
+        icon.setImageResource(R.drawable.chat_ic_check);
+        icon.setColorFilter(metadataColor(c));
     }
 
     /**
