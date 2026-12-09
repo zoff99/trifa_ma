@@ -452,30 +452,7 @@ public class HistoryChartView extends View
 
         // Bucket the exact-timestamp push ring into per-minute counts
         java.util.HashMap<Long, Integer> pushPerMinute = new java.util.HashMap<>();
-        if (TrifaToxService.push_history_count > 0)
-        {
-            int pstart = (TrifaToxService.push_history_index - TrifaToxService.push_history_count +
-                          TrifaToxService.PUSH_HISTORY_SIZE) % TrifaToxService.PUSH_HISTORY_SIZE;
-            for (int i = 0; i < TrifaToxService.push_history_count; i++)
-            {
-                long pts = TrifaToxService.push_history_ts[(pstart + i) % TrifaToxService.PUSH_HISTORY_SIZE];
-                if (pts <= 0)
-                {
-                    continue;
-                }
-                if (pts < startTs)
-                {
-                    continue;
-                }   // older than 24h window
-                if (pts > now)
-                {
-                    break;
-                }          // ring is chronological
-                long minuteBucket = pts / TrifaToxService.MINUTE_IN_MILLIS;
-                Integer c = pushPerMinute.get(minuteBucket);
-                pushPerMinute.put(minuteBucket, (c == null) ? 1 : (c + 1));
-            }
-        }
+        drawPushHistory(now, startTs, pushPerMinute);
 
         // Y positions of the 3 push lanes (red top, orange middle, green bottom)
         final float pushRedY    = pushLanesTop + (laneHeight - drawH) / 2f;
@@ -626,6 +603,35 @@ public class HistoryChartView extends View
 
             badgePaint.setColor(Color.WHITE);
             canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
+        }
+    }
+
+    // ---- extracted from onDraw ----
+    private void drawPushHistory(long now, long startTs, java.util.HashMap<Long, Integer> pushPerMinute)
+    {
+        if (TrifaToxService.push_history_count > 0)
+        {
+            int pstart = (TrifaToxService.push_history_index - TrifaToxService.push_history_count +
+                          TrifaToxService.PUSH_HISTORY_SIZE) % TrifaToxService.PUSH_HISTORY_SIZE;
+            for (int i = 0; i < TrifaToxService.push_history_count; i++)
+            {
+                long pts = TrifaToxService.push_history_ts[(pstart + i) % TrifaToxService.PUSH_HISTORY_SIZE];
+                if (pts <= 0)
+                {
+                    continue;
+                }
+                if (pts < startTs)
+                {
+                    continue;
+                }   // older than 24h window
+                if (pts > now)
+                {
+                    break;
+                }          // ring is chronological
+                long minuteBucket = pts / TrifaToxService.MINUTE_IN_MILLIS;
+                Integer c = pushPerMinute.get(minuteBucket);
+                pushPerMinute.put(minuteBucket, (c == null) ? 1 : (c + 1));
+            }
         }
     }
 
