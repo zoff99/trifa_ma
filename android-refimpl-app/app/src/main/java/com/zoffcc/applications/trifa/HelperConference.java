@@ -462,14 +462,18 @@ public class HelperConference
                 {
                     String pubkey_try = MainActivity.tox_conference_peer_get_public_key(conf_num, i);
 
-                    if (pubkey_try != null)
+                    if (!(pubkey_try != null))
                     {
-                        if (pubkey_try.equals(peer_pubkey))
-                        {
-                            // we found the peer number
-                            return i;
-                        }
+                        continue;
                     }
+                    if (!(pubkey_try.equals(peer_pubkey)))
+                    {
+                        continue;
+                    }
+                    // we found the peer number
+                    return i;
+
+
                 }
             }
 
