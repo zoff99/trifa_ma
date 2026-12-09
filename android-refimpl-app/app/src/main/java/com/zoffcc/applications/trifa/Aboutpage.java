@@ -62,6 +62,32 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
     {
         super.onCreate(savedInstanceState);
 
+        buildAboutPage();
+
+        try
+        {
+            // find the large top icon in aboutpage layout
+            ImageView icon_big = (ImageView) findViewById(R.id.image);
+            Log.i(TAG, "onCreate:icon_big=" + icon_big);
+
+            final Bitmap bm1 = BitmapFactory.decodeResource(getResources(), R.drawable.web_hi_res_512);
+            Log.i(TAG, "onCreate:bm1.getWidth()=" + bm1.getWidth() + " bm1.getHeight()=" +
+                       bm1.getHeight());
+            final Bitmap bm1_scaled = Bitmap.createScaledBitmap(bm1, (int) dp2px(200), (int) dp2px(200), true);
+            Log.i(TAG, "onCreate:dp2px(200)=" + dp2px(VALUE_200));
+
+            icon_big.setImageBitmap(bm1_scaled);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "onCreate:EE2:" + e.getMessage());
+        }
+    }
+
+    // ---- extracted from onCreate ----
+    private void buildAboutPage()
+    {
         try
         {
             AboutPage aboutPage = new AboutPage(this).
@@ -334,26 +360,6 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
         {
             e.printStackTrace();
             Log.i(TAG, "onCreate:EE1:" + e.getMessage());
-        }
-
-        try
-        {
-            // find the large top icon in aboutpage layout
-            ImageView icon_big = (ImageView) findViewById(R.id.image);
-            Log.i(TAG, "onCreate:icon_big=" + icon_big);
-
-            final Bitmap bm1 = BitmapFactory.decodeResource(getResources(), R.drawable.web_hi_res_512);
-            Log.i(TAG, "onCreate:bm1.getWidth()=" + bm1.getWidth() + " bm1.getHeight()=" +
-                       bm1.getHeight());
-            final Bitmap bm1_scaled = Bitmap.createScaledBitmap(bm1, (int) dp2px(200), (int) dp2px(200), true);
-            Log.i(TAG, "onCreate:dp2px(200)=" + dp2px(VALUE_200));
-
-            icon_big.setImageBitmap(bm1_scaled);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "onCreate:EE2:" + e.getMessage());
         }
     }
 
