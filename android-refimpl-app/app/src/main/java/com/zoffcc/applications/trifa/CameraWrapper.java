@@ -51,6 +51,27 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.last_video_frame_sent;
 
 public class CameraWrapper
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int SLEEP_MS_200 = 200;
+    private static final int VALUE_90 = 90;
+    private static final int VALUE_180 = 180;
+    private static final int VALUE_270 = 270;
+    private static final int VALUE_360 = 360;
+    private static final int VALUE_15000 = 15000;
+    private static final int VALUE_640 = 640;
+    private static final int VALUE_480 = 480;
+    private static final int VALUE_1920 = 1920;
+    private static final int VALUE_1080 = 1080;
+    private static final int VALUE_1280 = 1280;
+    private static final int VALUE_720 = 720;
+    private static final float VALUE_8_0F = 8.0f;
+    private static final int VALUE_20 = 20;
+    private static final int VALUE_2000 = 2000;
+    private static final float VALUE_1000_0F = 1000.0f;
+    private static final double VALUE_0_5 = 0.5;
+    private static final int VALUE_4 = 4;
+
     private static final String TAG = "CameraWrapper";
     static Camera mCamera;
     static Camera.CameraInfo cameraInfo = null;
@@ -141,7 +162,7 @@ public class CameraWrapper
 
                     try
                     {
-                        Thread.sleep(200);
+                        Thread.sleep(SLEEP_MS_200);
                     }
                     catch (InterruptedException e1)
                     {
@@ -285,46 +306,46 @@ public class CameraWrapper
                 break;
 
             case Surface.ROTATION_90:
-                degrees = 90;
+                degrees = VALUE_90;
                 break;
 
             case Surface.ROTATION_180:
-                degrees = 180;
+                degrees = VALUE_180;
                 break;
 
             case Surface.ROTATION_270:
-                degrees = 270;
+                degrees = VALUE_270;
                 break;
         }
 
         Log.i(TAG, "cam:getRotation:[display]degrees:1:=" + degrees);
 
         // now compensate for device orientation
-        if (device_orientation == 90)
+        if (device_orientation == VALUE_90)
         {
-            degrees = degrees + 270;
+            degrees = degrees + VALUE_270;
         }
-        else if (device_orientation == 270)
+        else if (device_orientation == VALUE_270)
         {
-            degrees = degrees + 90;
+            degrees = degrees + VALUE_90;
         }
-        else if (device_orientation == 180)
+        else if (device_orientation == VALUE_180)
         {
-            degrees = degrees + 180;
+            degrees = degrees + VALUE_180;
         }
 
         Log.i(TAG, "cam:getRotation:[display]degrees:2:=" + degrees);
 
         if (cameraInfo.facing == Camera.CameraInfo.CAMERA_FACING_FRONT)
         {
-            result = (cameraInfo.orientation + degrees) % 360;
+            result = (cameraInfo.orientation + degrees) % VALUE_360;
             Log.i(TAG,
                   "cam:getRotation:[FRONT CAMERA] tmp=" + (cameraInfo.orientation + degrees) + " result=" + result);
             // result = (360 - result) % 360;    // compensate the mirror
         }
         else
         {
-            result = (cameraInfo.orientation - degrees + 360) % 360;
+            result = (cameraInfo.orientation - degrees + VALUE_360) % VALUE_360;
         }
 
 
@@ -483,7 +504,7 @@ public class CameraWrapper
                 if (PREF__set_fps)
                 {
                     Log.i(TAG, "initCamera:preview_framerates2:SET:setting FPS to 15:START");
-                    mCameraParamters.setPreviewFpsRange(15000, 15000);
+                    mCameraParamters.setPreviewFpsRange(VALUE_15000, VALUE_15000);
                     Log.i(TAG, "initCamera:preview_framerates2:SET:setting FPS to 15:Ready");
                 }
                 else
@@ -507,31 +528,31 @@ public class CameraWrapper
                        mCameraParamters.getPreviewSize().height);
 
             // ---------- configure camera resolution for video calling ------------
-            int IMAGE_WIDTH = 640;
-            int IMAGE_HEIGHT = 480;
+            int IMAGE_WIDTH = VALUE_640;
+            int IMAGE_HEIGHT = VALUE_480;
 
             if (PREF__video_cam_resolution == 2)
             {
-                IMAGE_WIDTH = 1920;
-                IMAGE_HEIGHT = 1080;
+                IMAGE_WIDTH = VALUE_1920;
+                IMAGE_HEIGHT = VALUE_1080;
             }
             else if (PREF__video_cam_resolution == 1)
             {
-                IMAGE_WIDTH = 1280;
-                IMAGE_HEIGHT = 720;
+                IMAGE_WIDTH = VALUE_1280;
+                IMAGE_HEIGHT = VALUE_720;
             }
             else
             {
                 // default setting
-                IMAGE_WIDTH = 640;
-                IMAGE_HEIGHT = 480;
+                IMAGE_WIDTH = VALUE_640;
+                IMAGE_HEIGHT = VALUE_480;
             }
             // ---------- configure camera resolution for video calling ------------
 
             mCameraParamters.setPreviewSize(IMAGE_WIDTH, IMAGE_HEIGHT);
             Log.i(TAG, "initCamera:preview size after 1=" + mCameraParamters.getPreviewSize().width + "," +
                        mCameraParamters.getPreviewSize().height);
-            mCamera.setDisplayOrientation(90); // always 90 ??
+            mCamera.setDisplayOrientation(VALUE_90); // always 90 ??
             // After the 90 deg rotation the portrait preview is HEIGHT x WIDTH.
             CameraSurfacePreview.setPreviewAspectRatio(IMAGE_HEIGHT, IMAGE_WIDTH);
             Log.i(TAG, "initCamera:preview size after 2=" + mCameraParamters.getPreviewSize().width + "," +
@@ -554,7 +575,7 @@ public class CameraWrapper
             Camera.Parameters mCameraParamters2 = mCamera.getParameters();
             int previewFormat = mCameraParamters2.getPreviewFormat();
             int bitsperpixel = ImageFormat.getBitsPerPixel(previewFormat);
-            float byteperpixel = (float) bitsperpixel / 8.0f;
+            float byteperpixel = (float) bitsperpixel / VALUE_8_0F;
             mCameraParamters2.getPreviewSize();  // kept for side effects (was assigned to unused variable "camerasize")
             int frame_bytesize = (int) (((float) mCameraParamters.getPreviewSize().width *
                                          (float) mCameraParamters.getPreviewSize().height) * byteperpixel);
@@ -688,7 +709,7 @@ public class CameraWrapper
                             int us = camera_u_stride;
                             int vs = camera_v_stride;
 
-                            if (CameraWrapper.camera_video_rotate_angle == 90)
+                            if (CameraWrapper.camera_video_rotate_angle == VALUE_90)
                             {
                                 if (PREF__camera_get_preview_format.equals("YV12"))
                                 {
@@ -764,7 +785,7 @@ public class CameraWrapper
                                 }
 
                             }
-                            else if (CameraWrapper.camera_video_rotate_angle == 270)
+                            else if (CameraWrapper.camera_video_rotate_angle == VALUE_270)
                             {
 
                                 if (PREF__camera_get_preview_format.equals("YV12"))
@@ -840,7 +861,7 @@ public class CameraWrapper
                                                                                  capture_ts);
                                 }
                             }
-                            else if (CameraWrapper.camera_video_rotate_angle == 180)
+                            else if (CameraWrapper.camera_video_rotate_angle == VALUE_180)
                             {
                                 if (PREF__camera_get_preview_format.equals("YV12"))
                                 {
@@ -970,12 +991,12 @@ public class CameraWrapper
                             }
                             else
                             {
-                                if ((count_video_frame_sent > 20) ||
-                                    ((last_video_frame_sent + 2000) < System.currentTimeMillis()))
+                                if ((count_video_frame_sent > VALUE_20) ||
+                                    ((last_video_frame_sent + VALUE_2000) < System.currentTimeMillis()))
                                 {
                                     VIDEO_FRAME_RATE_OUTGOING = (int) ((((float) count_video_frame_sent / ((float) (
-                                            (System.currentTimeMillis() - last_video_frame_sent) / 1000.0f))) / 1.0f) +
-                                                                       0.5);
+                                            (System.currentTimeMillis() - last_video_frame_sent) / VALUE_1000_0F))) / 1.0f) +
+                                                                       VALUE_0_5);
                                     // Log.i(TAG, "VIDEO_FRAME_RATE_OUTGOING=" + VIDEO_FRAME_RATE_OUTGOING + " fps");
                                     update_fps();
                                     last_video_frame_sent = System.currentTimeMillis();
@@ -1261,7 +1282,7 @@ public class CameraWrapper
         // Rotate the U and V color components
         int size = imageWidth * imageHeight;
         int outSize = outW * outH;
-        int uv = outSize / 4;
+        int uv = outSize / VALUE_4;
         int j = size;
         for (int x = 0; x < (imageWidth / 2); x++)
         {
@@ -1270,7 +1291,7 @@ public class CameraWrapper
                 try
                 {
                     output[i] = data[j + (y * (imageWidth / 2) + x)];
-                    output[i + uv] = data[j + (imageWidth * imageHeight / 4) + (y * (imageWidth / 2) + x)];
+                    output[i + uv] = data[j + (imageWidth * imageHeight / VALUE_4) + (y * (imageWidth / 2) + x)];
                 }
                 catch (Exception e)
                 {
