@@ -37,6 +37,10 @@ import static com.zoffcc.applications.trifa.HelperGeneric.set_calling_audio_mode
 
 public class ConfGroupAudioPlayer extends AppCompatActivity
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_80 = 80;
+
     static final String TAG = "trifa.GAActy";
 
     public static final String ACTION_PLAY = "action_play";
@@ -113,7 +117,7 @@ public class ConfGroupAudioPlayer extends AppCompatActivity
         }
 
         Drawable d4 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_music_video).backgroundColor(
-            Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
+            Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_80);
         this.getWindow().setBackgroundDrawable(d4);
     }
 
