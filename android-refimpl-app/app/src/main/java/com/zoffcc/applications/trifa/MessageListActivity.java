@@ -273,9 +273,11 @@ public class MessageListActivity extends AppCompatActivity
         messageSearchView.setIconifiedByDefault(true);
 
         gallery_btn = findViewById(R.id.gallery_btn);
-        gallery_btn.setOnClickListener(new View.OnClickListener() {
+        gallery_btn.setOnClickListener(new View.OnClickListener()
+        {
             @Override
-            public void onClick(View v) {
+            public void onClick(View v)
+            {
                 open_media_gallery(v);
             }
         });
@@ -677,7 +679,8 @@ public class MessageListActivity extends AppCompatActivity
                     @Override
                     public void run()
                     {
-                        runOnUiThread(() -> {
+                        runOnUiThread(() ->
+                        {
                             ChatUI.setHeader(MessageListActivity.this, f_name, null);
                             refresh_friend_presence();
                         });
@@ -692,9 +695,11 @@ public class MessageListActivity extends AppCompatActivity
         };
         t.start();
 
-        ml_button_recaudio.setOnLongClickListener(new View.OnLongClickListener() {
+        ml_button_recaudio.setOnLongClickListener(new View.OnLongClickListener()
+        {
             @Override
-            public boolean onLongClick(View v) {
+            public boolean onLongClick(View v)
+            {
 
                 if (ml_is_rec_ok)
                 {
@@ -872,7 +877,8 @@ public class MessageListActivity extends AppCompatActivity
 
                         // Queue the outgoing audio message and clean up the temp file on
                         // the UI thread; add_outgoing_file may update the message list.
-                        MessageListActivity.this.runOnUiThread(() -> {
+                        MessageListActivity.this.runOnUiThread(() ->
+                        {
                             try
                             {
                                 if (rec_ok && audio_rec_filename_final_s != null)
