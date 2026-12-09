@@ -33,6 +33,7 @@ final class OwnRelayInfoDialog
     {
     }
 
+    // FLOW toxproxy | out | ui | own toxproxy info dialog (ToxID + connection status)
     /**
      * Show the popup. If we have our own toxproxy it shows its state and its
      * pubkey, otherwise it explains that no toxproxy is set up.

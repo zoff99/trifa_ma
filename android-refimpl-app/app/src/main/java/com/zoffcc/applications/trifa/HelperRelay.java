@@ -65,6 +65,7 @@ public class HelperRelay
 
     private static final String TAG = "trifa.Hlp.Relay";
 
+    // FLOW toxproxy | in | db | register friend's toxproxy -> RelayListDB + FriendList.is_relay
     static void add_or_update_friend_relay(String relay_public_key_string, String friend_pubkey)
     {
         if (relay_public_key_string == null)
@@ -144,6 +145,7 @@ public class HelperRelay
         }
     }
 
+    // FLOW toxproxy | in | db | remove friend's toxproxy association -> RelayListDB/FriendList
     static void delete_friend_current_relay(String friend_pubkey)
     {
         try
@@ -178,6 +180,7 @@ public class HelperRelay
         }
     }
 
+    // FLOW toxproxy | out | wrap | announce own toxproxy pubkey to all friends
     static void send_relay_pubkey_to_all_friends(String relay_public_key_string)
     {
         List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().is_relayNotEq(true).toList();
@@ -195,12 +198,14 @@ public class HelperRelay
                     friend_num = tox_friend_by_public_key__wrapper(n.tox_public_key_string);
                     byte[] data = HelperGeneric.hex_to_bytes("FF" + relay_public_key_string);
                     data[0] = (byte) CONTROL_PROXY_MESSAGE_TYPE_PROXY_PUBKEY_FOR_FRIEND.value;
+                    // FLOW toxproxy | out | nat | tox_friend_send_lossless_packet (own relay pubkey -> friends)
                     tox_friend_send_lossless_packet(friend_num, data, TOX_PUBLIC_KEY_SIZE + 1);
                 }
             }
         }
     }
 
+    // FLOW toxproxy | out | wrap | send all friend pubkeys to own toxproxy
     static void send_all_friend_pubkeys_to_relay(String relay_public_key_string)
     {
         List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().is_relayNotEq(true).toList();
@@ -217,12 +222,14 @@ public class HelperRelay
                     FriendList n = (FriendList) fl.get(i);
                     byte[] data = HelperGeneric.hex_to_bytes("FF" + n.tox_public_key_string);
                     data[0] = (byte) CONTROL_PROXY_MESSAGE_TYPE_FRIEND_PUBKEY_FOR_PROXY.value;
+                    // FLOW toxproxy | out | nat | tox_friend_send_lossless_packet (friend pubkeys -> own relay)
                     tox_friend_send_lossless_packet(friend_num, data, TOX_PUBLIC_KEY_SIZE + 1);
                 }
             }
         }
     }
 
+    // FLOW toxproxy | out | wrap | invite own toxproxy into all conferences
     static void invite_to_all_conferences_own_relay(String relay_public_key_string)
     {
         try
@@ -254,12 +261,14 @@ public class HelperRelay
         }
     }
 
+    // FLOW toxproxy | out | nat | tox_conference_invite (own toxproxy)
     static int invite_to_conference_own_relay(long conference_num)
     {
         return tox_conference_invite(tox_friend_by_public_key__wrapper(HelperRelay.get_own_relay_pubkey()),
                                      conference_num);
     }
 
+    // FLOW toxproxy | out | wrap | invite own toxproxy into all groups
     static void invite_to_all_groups_own_relay(String relay_public_key_string)
     {
         try
@@ -298,6 +307,7 @@ public class HelperRelay
         }
     }
 
+    // FLOW toxproxy | out | nat | tox_group_invite_friend (own toxproxy)
     static int invite_to_group_own_relay(long group_num)
     {
         int res = tox_group_invite_friend(group_num,
@@ -319,22 +329,26 @@ public class HelperRelay
         return ret;
     }
 
+    // FLOW toxproxy | out | wrap | friend pubkey -> own toxproxy via lossless packet
     static void send_friend_pubkey_to_relay(String relay_public_key_string, String friend_pubkey)
     {
         long friend_num = tox_friend_by_public_key__wrapper(relay_public_key_string);
         byte[] data = HelperGeneric.hex_to_bytes("FF" + friend_pubkey);
         data[0] = (byte) CONTROL_PROXY_MESSAGE_TYPE_FRIEND_PUBKEY_FOR_PROXY.value;
         // Log.d(TAG, "send_friend_pubkey_to_relay:data=" + data);
+        // FLOW toxproxy | out | nat | tox_friend_send_lossless_packet (friend pubkey -> own relay)
         tox_friend_send_lossless_packet(friend_num, data, TOX_PUBLIC_KEY_SIZE + 1);  // kept for side effects (was assigned to unused variable "result")
         // Log.d(TAG, "send_friend_pubkey_to_relay:res=" + result);
     }
 
+    // FLOW toxproxy | out | wrap | own toxproxy pubkey -> friend via lossless packet
     static void send_relay_pubkey_to_friend(String relay_public_key_string, String friend_pubkey)
     {
         long friend_num = tox_friend_by_public_key__wrapper(friend_pubkey);
         byte[] data = HelperGeneric.hex_to_bytes("FF" + relay_public_key_string);
         data[0] = (byte) CONTROL_PROXY_MESSAGE_TYPE_PROXY_PUBKEY_FOR_FRIEND.value;
         // Log.d(TAG, "send_relay_pubkey_to_friend:data=" + data);
+        // FLOW toxproxy | out | nat | tox_friend_send_lossless_packet (own relay pubkey -> friend)
         tox_friend_send_lossless_packet(friend_num, data, TOX_PUBLIC_KEY_SIZE + 1);  // kept for side effects (was assigned to unused variable "result")
         // Log.d(TAG, "send_relay_pubkey_to_friend:res=" + result);
     }
@@ -352,6 +366,7 @@ public class HelperRelay
         return ret;
     }
 
+    // FLOW toxproxy | out | proc | load own FCM push token for toxproxy
     static void own_push_token_load()
     {
         if (TRIFAGlobals.global_notification_token == null)
@@ -363,6 +378,7 @@ public class HelperRelay
         }
     }
 
+    // FLOW toxproxy | out | proc | build push URL from FCM token
     static String push_token_to_push_url(final String push_token)
     {
         if (push_token != null)
@@ -510,6 +526,7 @@ public class HelperRelay
         return ret;
     }
 
+    // FLOW toxproxy | in | proc | validate friend's push URL against whitelist
     static boolean is_valid_pushurl_for_friend_with_whitelist(String push_url)
     {
         // whitelist google FCM gateway
@@ -567,6 +584,7 @@ public class HelperRelay
         return false;
     }
 
+    // FLOW toxproxy | out | db | mark friend as own toxproxy -> RelayListDB + FriendList
     static boolean set_friend_as_own_relay_in_db(String friend_public_key)
     {
         boolean ret = false;
@@ -602,6 +620,7 @@ public class HelperRelay
         return ret;
     }
 
+    // FLOW toxproxy | in | db | remove friend's toxproxy -> FriendList.is_relay=false + RelayListDB
     static boolean remove_friend_relay_in_db(String friend_pubkey)
     {
         boolean ret = false;
@@ -639,6 +658,7 @@ public class HelperRelay
         return ret;
     }
 
+    // FLOW toxproxy | in | db | remove friend's push URL -> FriendList
     static void remove_friend_pushurl_in_db(String friend_pubkey)
     {
         try
@@ -651,6 +671,7 @@ public class HelperRelay
         }
     }
 
+    // FLOW toxproxy | out | db | remove own toxproxy -> RelayListDB + FriendList
     static boolean remove_own_relay_in_db()
     {
         boolean ret = false;
@@ -677,11 +698,13 @@ public class HelperRelay
         return ret;
     }
 
+    // FLOW toxproxy | out | db | remove own push URL -> FriendList
     static void remove_own_pushurl_in_db()
     {
         del_g_opts(NOTIFICATION_TOKEN_DB_KEY);
     }
 
+    // FLOW toxproxy | out | wrap | send own push token to own toxproxy
     static void send_pushtoken_to_relay()
     {
         own_push_token_load();
