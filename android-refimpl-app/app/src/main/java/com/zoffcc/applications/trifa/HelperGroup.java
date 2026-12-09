@@ -104,6 +104,35 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class HelperGroup
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_6 = 6;
+    private static final int VALUE_8 = 8;
+    private static final int VALUE_1000 = 1000;
+    private static final int VALUE_0X66 = 0x66;
+    private static final int VALUE_0X77 = 0x77;
+    private static final int VALUE_0X88 = 0x88;
+    private static final int VALUE_0X11 = 0x11;
+    private static final int VALUE_0X34 = 0x34;
+    private static final int VALUE_0X35 = 0x35;
+    private static final int VALUE_32 = 32;
+    private static final int VALUE_255 = 255;
+    private static final int BUFFER_SIZE_1024 = 1024;
+    private static final int VALUE_800 = 800;
+    private static final int VALUE_20 = 20;
+    private static final int VALUE_30 = 30;
+    private static final int VALUE_50 = 50;
+    private static final int VALUE_300 = 300;
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_301 = 301;
+    private static final int VALUE_40000 = 40000;
+    private static final int VALUE_0X3 = 0x3;
+    private static final int VALUE_60 = 60;
+    private static final int VALUE_5 = 5;
+    private static final int VALUE_200 = 200;
+    private static final int VALUE_37000 = 37000;
+    private static final int VALUE_25 = 25;
+
     private static final String TAG = "trifa.Hlp.Group";
 
     static void add_group_wrapper(final long friend_number, long group_num, String group_identifier_in, final int a_TOX_GROUP_PRIVACY_STATE)
@@ -596,12 +625,12 @@ public class HelperGroup
         {
             if (uppercase_result)
             {
-                return (group_identifier.substring(group_identifier.length() - 6,
+                return (group_identifier.substring(group_identifier.length() - VALUE_6,
                                                    group_identifier.length())).toUpperCase(Locale.ENGLISH);
             }
             else
             {
-                return group_identifier.substring(group_identifier.length() - 6, group_identifier.length());
+                return group_identifier.substring(group_identifier.length() - VALUE_6, group_identifier.length());
             }
         }
         catch (Exception e)
@@ -1143,7 +1172,7 @@ public class HelperGroup
     {
         try
         {
-            if ((message_id_tox == null) || (message_id_tox.length() < 8))
+            if ((message_id_tox == null) || (message_id_tox.length() < VALUE_8))
             {
                 return null;
             }
@@ -1152,7 +1181,7 @@ public class HelperGroup
                     group_identifierEq(group_identifier.toLowerCase()).
                     tox_group_peer_pubkeyEq(sender_pubkey.toUpperCase()).
                     message_id_toxEq(message_id_tox.toLowerCase()).
-                    sent_timestampGt(sent_timestamp - (time_delta_ms * 1000)).
+                    sent_timestampGt(sent_timestamp - (time_delta_ms * VALUE_1000)).
                     textEq(message_text).
                     limit(1).
                     toList().
@@ -1366,24 +1395,24 @@ public class HelperGroup
 
         data_buf.rewind();
         //
-        data_buf.put((byte)0x66);
-        data_buf.put((byte)0x77);
-        data_buf.put((byte)0x88);
-        data_buf.put((byte)0x11);
-        data_buf.put((byte)0x34);
-        data_buf.put((byte)0x35);
+        data_buf.put((byte)VALUE_0X66);
+        data_buf.put((byte)VALUE_0X77);
+        data_buf.put((byte)VALUE_0X88);
+        data_buf.put((byte)VALUE_0X11);
+        data_buf.put((byte)VALUE_0X34);
+        data_buf.put((byte)VALUE_0X35);
         //
         data_buf.put((byte)0x01);
         //
-        data_buf.put((byte)0x11);
+        data_buf.put((byte)VALUE_0X11);
         //
         try
         {
-            data_buf.put(HelperGeneric.hex_to_bytes(g.msg_id_hash), 0, 32);
+            data_buf.put(HelperGeneric.hex_to_bytes(g.msg_id_hash), 0, VALUE_32);
         }
         catch(Exception e)
         {
-            for(int jj=0;jj<32;jj++)
+            for(int jj=0;jj<VALUE_32;jj++)
             {
                 data_buf.put((byte)0x0);
             }
@@ -1398,7 +1427,7 @@ public class HelperGroup
         byte[] fn = "image.jpg".getBytes(StandardCharsets.UTF_8);
         try
         {
-            if (g.file_name.getBytes(StandardCharsets.UTF_8).length <= 255)
+            if (g.file_name.getBytes(StandardCharsets.UTF_8).length <= VALUE_255)
             {
                 fn = g.file_name.getBytes(StandardCharsets.UTF_8);
             }
@@ -1407,7 +1436,7 @@ public class HelperGroup
         {
         }
         data_buf.put(fn);
-        for (int k=0;k<(255 - fn.length);k++)
+        for (int k=0;k<(VALUE_255 - fn.length);k++)
         {
             // fill with null bytes up to 255 for the filename
             data_buf.put((byte) 0x0);
@@ -1427,7 +1456,7 @@ public class HelperGroup
         try
         {
             is = new java.io.FileInputStream(img_file);
-            byte[] buffer = new byte[1024];
+            byte[] buffer = new byte[BUFFER_SIZE_1024];
             int length;
 
             while ((length = is.read(buffer)) > 0)
@@ -1470,7 +1499,7 @@ public class HelperGroup
             Log.i(TAG, "shrink_image_file:fsize_before=" + ff1.length());
 
             long new_len = ff1.length();
-            int max_width = 800;
+            int max_width = VALUE_800;
             java.io.File ff2 = null;
 
             final int[] qualityies = new int[]{70, 50, 30, 10, 4, 2, 1, 0};
@@ -1516,18 +1545,18 @@ public class HelperGroup
 
                 if (quality > 0)
                 {
-                    max_width = max_width - 20;
+                    max_width = max_width - VALUE_20;
                 }
                 else
                 {
                     max_width = max_width / 2;
-                    if (max_width < 30)
+                    if (max_width < VALUE_30)
                     {
-                        max_width = 30;
+                        max_width = VALUE_30;
                     }
                 }
 
-                if (max_width <= 30)
+                if (max_width <= VALUE_30)
                 {
                     try
                     {
@@ -1587,7 +1616,7 @@ public class HelperGroup
 
             if (ff1.length() > TOX_MAX_NGC_FILESIZE)
             {
-                display_toast("Group Image shrinking failed", true, 50);
+                display_toast("Group Image shrinking failed", true, VALUE_50);
             }
         }
         catch (Exception e)
@@ -1630,7 +1659,7 @@ public class HelperGroup
 
                     add_group_wrapper(0, new_group_num, group_identifier, privacy_state);
 
-                    display_toast(MainActivity.context_s.getString(R.string.join_public_group_joined), false, 300);
+                    display_toast(MainActivity.context_s.getString(R.string.join_public_group_joined), false, VALUE_300);
                     set_group_active(group_identifier);
                     try
                     {
@@ -1649,7 +1678,7 @@ public class HelperGroup
             }
             else
             {
-                display_toast(MainActivity.context_s.getString(R.string.join_public_group_failed), false, 300);
+                display_toast(MainActivity.context_s.getString(R.string.join_public_group_failed), false, VALUE_300);
             }
         }
         catch (Exception e)
@@ -1737,7 +1766,7 @@ public class HelperGroup
             }
 
             ByteBuffer hash_bytes = ByteBuffer.allocateDirect(TOX_HASH_LENGTH);
-            hash_bytes.put(data, 8, 32);
+            hash_bytes.put(data, VALUE_8, VALUE_32);
             //Log.i(TAG, "group_custom_packet_cb:filename:"+hash_bytes.arrayOffset()+" "
             //           +hash_bytes.limit()+" "+hash_bytes.array().length);
             //Log.i(TAG, "group_custom_packet_cb:hash_bytes hex="
@@ -1749,7 +1778,7 @@ public class HelperGroup
             try
             {
                 ByteBuffer filename_bytes = ByteBuffer.allocateDirect(TOX_MAX_FILENAME_LENGTH);
-                filename_bytes.put(data, 8 + 32 + 4, TOX_MAX_FILENAME_LENGTH);
+                filename_bytes.put(data, VALUE_8 + VALUE_32 + VALUE_4, TOX_MAX_FILENAME_LENGTH);
                 filename = utf8_string_from_bytes_with_padding(filename_bytes,
                                                                TOX_MAX_FILENAME_LENGTH,
                                                                "image.jpg");
@@ -2011,15 +2040,15 @@ public class HelperGroup
         try
         {
             Random rand = new Random();
-            int rndi = rand.nextInt(301);
-            int n = 300 + rndi;
+            int rndi = rand.nextInt(VALUE_301);
+            int n = VALUE_300 + rndi;
             // Log.i(TAG, "send_ngch_syncmsg: sleep for " + n + " ms");
             Thread.sleep(n);
             //
             final int header_length = 6 + 1 + 1 + 4 + 32 + 4 + 25;
             final int data_length = header_length + m.text.getBytes(StandardCharsets.UTF_8).length;
 
-            if (data_length < (header_length + 1) || (data_length > 40000))
+            if (data_length < (header_length + 1) || (data_length > VALUE_40000))
             {
                 Log.i(TAG, "send_ngch_syncmsg: some error in calculating data length");
                 return;
@@ -2029,12 +2058,12 @@ public class HelperGroup
 
             data_buf.rewind();
             //
-            data_buf.put((byte) 0x66);
-            data_buf.put((byte) 0x77);
-            data_buf.put((byte) 0x88);
-            data_buf.put((byte) 0x11);
-            data_buf.put((byte) 0x34);
-            data_buf.put((byte) 0x35);
+            data_buf.put((byte) VALUE_0X66);
+            data_buf.put((byte) VALUE_0X77);
+            data_buf.put((byte) VALUE_0X88);
+            data_buf.put((byte) VALUE_0X11);
+            data_buf.put((byte) VALUE_0X34);
+            data_buf.put((byte) VALUE_0X35);
             //
             data_buf.put((byte) 0x1);
             //
@@ -2042,7 +2071,7 @@ public class HelperGroup
             // should be 4 bytes
             try
             {
-                data_buf.put(HelperGeneric.hex_to_bytes(m.message_id_tox), 0,4);
+                data_buf.put(HelperGeneric.hex_to_bytes(m.message_id_tox), 0,VALUE_4);
             }
             catch (Exception e)
             {
@@ -2054,23 +2083,23 @@ public class HelperGroup
             // should be 32 bytes
             try
             {
-                data_buf.put(HelperGeneric.hex_to_bytes(m.tox_group_peer_pubkey), 0, 32);
+                data_buf.put(HelperGeneric.hex_to_bytes(m.tox_group_peer_pubkey), 0, VALUE_32);
             }
             catch (Exception e)
             {
                 e.printStackTrace();
-                for(int jj=0;jj<32;jj++)
+                for(int jj=0;jj<VALUE_32;jj++)
                 {
                     data_buf.put((byte) 0x0);
                 }
             }
             //
             // unix timestamp
-            long timestamp_tmp = (m.sent_timestamp / 1000);
+            long timestamp_tmp = (m.sent_timestamp / VALUE_1000);
             // Log.i(TAG,"send_ngch_syncmsg:outgoing_timestamp=" + timestamp_tmp);
-            ByteBuffer temp_buffer = ByteBuffer.allocate(8);
+            ByteBuffer temp_buffer = ByteBuffer.allocate(VALUE_8);
             temp_buffer.putLong(timestamp_tmp).order(ByteOrder.BIG_ENDIAN);
-            temp_buffer.position(4);
+            temp_buffer.position(VALUE_4);
             data_buf.put(temp_buffer);
             //Log.i(TAG,"send_ngch_syncmsg:send_ts_bytes:" +
             //         HelperGeneric.bytesToHex(temp_buffer.array(), temp_buffer.arrayOffset(), temp_buffer.limit()));
@@ -2132,8 +2161,8 @@ public class HelperGroup
         try
         {
             Random rand = new Random();
-            int rndi = rand.nextInt(301);
-            int n = 300 + rndi;
+            int rndi = rand.nextInt(VALUE_301);
+            int n = VALUE_300 + rndi;
             Log.i(TAG, "send_ngch_syncfile: sleep for " + n + " ms");
             Thread.sleep(n);
             //
@@ -2161,7 +2190,7 @@ public class HelperGroup
             Log.i(TAG, "send_ngch_syncfile: data_length=" + data_length_ + " header_length=" +
                        header_length + " filesize=" + f_length);
 
-            if (data_length_ < (header_length + 1) || (data_length_ > 40000))
+            if (data_length_ < (header_length + 1) || (data_length_ > VALUE_40000))
             {
                 Log.i(TAG, "send_ngch_syncfile: some error in calculating data length");
                 return;
@@ -2172,25 +2201,25 @@ public class HelperGroup
 
             data_buf.rewind();
             //
-            data_buf.put((byte) 0x66);
-            data_buf.put((byte) 0x77);
-            data_buf.put((byte) 0x88);
-            data_buf.put((byte) 0x11);
-            data_buf.put((byte) 0x34);
-            data_buf.put((byte) 0x35);
+            data_buf.put((byte) VALUE_0X66);
+            data_buf.put((byte) VALUE_0X77);
+            data_buf.put((byte) VALUE_0X88);
+            data_buf.put((byte) VALUE_0X11);
+            data_buf.put((byte) VALUE_0X34);
+            data_buf.put((byte) VALUE_0X35);
             //
             data_buf.put((byte) 0x1);
             //
-            data_buf.put((byte) 0x3);
+            data_buf.put((byte) VALUE_0X3);
             // should be 32 bytes
             try
             {
-                data_buf.put(HelperGeneric.hex_to_bytes(m.msg_id_hash), 0,32);
+                data_buf.put(HelperGeneric.hex_to_bytes(m.msg_id_hash), 0,VALUE_32);
             }
             catch (Exception e)
             {
                 e.printStackTrace();
-                for(int jj=0;jj<32;jj++)
+                for(int jj=0;jj<VALUE_32;jj++)
                 {
                     data_buf.put((byte) 0x0);
                 }
@@ -2198,23 +2227,23 @@ public class HelperGroup
             // should be 32 bytes
             try
             {
-                data_buf.put(HelperGeneric.hex_to_bytes(m.tox_group_peer_pubkey), 0, 32);
+                data_buf.put(HelperGeneric.hex_to_bytes(m.tox_group_peer_pubkey), 0, VALUE_32);
             }
             catch (Exception e)
             {
                 e.printStackTrace();
-                for(int jj=0;jj<32;jj++)
+                for(int jj=0;jj<VALUE_32;jj++)
                 {
                     data_buf.put((byte) 0x0);
                 }
             }
             //
             // unix timestamp
-            long timestamp_tmp = (m.sent_timestamp / 1000);
+            long timestamp_tmp = (m.sent_timestamp / VALUE_1000);
             Log.i(TAG,"send_ngch_syncfile:outgoing_timestamp=" + timestamp_tmp);
-            ByteBuffer temp_buffer = ByteBuffer.allocate(8);
+            ByteBuffer temp_buffer = ByteBuffer.allocate(VALUE_8);
             temp_buffer.putLong(timestamp_tmp).order(ByteOrder.BIG_ENDIAN);
-            temp_buffer.position(4);
+            temp_buffer.position(VALUE_4);
             data_buf.put(temp_buffer);
             //Log.i(TAG,"send_ngch_syncmsg:send_ts_bytes:" +
             //          HelperGeneric.bytesToHex(temp_buffer.array(), temp_buffer.arrayOffset(), temp_buffer.limit()));
@@ -2335,7 +2364,7 @@ public class HelperGroup
             final String syncer_pubkey = tox_group_peer_get_public_key__wrapper(group_number, peer_id);
 
             ByteBuffer hash_bytes = ByteBuffer.allocateDirect(TOX_GROUP_PEER_PUBLIC_KEY_SIZE);
-            hash_bytes.put(data, 8 + 4, 32);
+            hash_bytes.put(data, VALUE_8 + VALUE_4, VALUE_32);
             final String original_sender_peerpubkey = HelperGeneric.bytesToHex(hash_bytes.array(),hash_bytes.arrayOffset(),hash_bytes.limit()).toUpperCase();
             // Log.i(TAG, "handle_incoming_sync_group_message:peerpubkey hex=" + original_sender_peerpubkey);
 
@@ -2355,12 +2384,12 @@ public class HelperGroup
             //
             //
             // HINT: putting 4 bytes unsigned int in big endian format into a java "long" is more complex than i thought
-            ByteBuffer timestamp_byte_buffer = ByteBuffer.allocateDirect(8);
+            ByteBuffer timestamp_byte_buffer = ByteBuffer.allocateDirect(VALUE_8);
             timestamp_byte_buffer.put((byte)0x0);
             timestamp_byte_buffer.put((byte)0x0);
             timestamp_byte_buffer.put((byte)0x0);
             timestamp_byte_buffer.put((byte)0x0);
-            timestamp_byte_buffer.put(data, 8+4+32, 4);
+            timestamp_byte_buffer.put(data, VALUE_8+VALUE_4+VALUE_32, VALUE_4);
             timestamp_byte_buffer.order(ByteOrder.BIG_ENDIAN);
             timestamp_byte_buffer.rewind();
             long timestamp = timestamp_byte_buffer.getLong();
@@ -2374,15 +2403,15 @@ public class HelperGroup
 
             // Log.i(TAG, "handle_incoming_sync_group_message:timestamp=" + timestamp);
 
-            if (timestamp > ((System.currentTimeMillis() / 1000) + (60 * 5)))
+            if (timestamp > ((System.currentTimeMillis() / VALUE_1000) + (VALUE_60 * VALUE_5)))
             {
-                long delta_t = timestamp - (System.currentTimeMillis() / 1000);
+                long delta_t = timestamp - (System.currentTimeMillis() / VALUE_1000);
                 // Log.i(TAG, "handle_incoming_sync_group_message:delta t=" + delta_t + " do NOT sync messages from the future");
                 return;
             }
-            else if (timestamp < ((System.currentTimeMillis() / 1000) - (60 * 200)))
+            else if (timestamp < ((System.currentTimeMillis() / VALUE_1000) - (VALUE_60 * VALUE_200)))
             {
-                long delta_t = (System.currentTimeMillis() / 1000) - timestamp;
+                long delta_t = (System.currentTimeMillis() / VALUE_1000) - timestamp;
                 // Log.i(TAG, "handle_incoming_sync_group_message:delta t=" + (-delta_t) + " do NOT sync messages that are too old");
                 return;
             }
@@ -2390,8 +2419,8 @@ public class HelperGroup
             //
             //
             //
-            ByteBuffer hash_msg_id_bytes = ByteBuffer.allocateDirect(4);
-            hash_msg_id_bytes.put(data, 8, 4);
+            ByteBuffer hash_msg_id_bytes = ByteBuffer.allocateDirect(VALUE_4);
+            hash_msg_id_bytes.put(data, VALUE_8, VALUE_4);
             final String message_id_tox = HelperGeneric.bytesToHex(hash_msg_id_bytes.array(),hash_msg_id_bytes.arrayOffset(),hash_msg_id_bytes.limit()).toLowerCase();
             // Log.i(TAG, "handle_incoming_sync_group_message:message_id_tox hex=" + message_id_tox);
             //
@@ -2400,7 +2429,7 @@ public class HelperGroup
             try
             {
                 ByteBuffer name_buffer = ByteBuffer.allocateDirect(TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES);
-                name_buffer.put(data, 8 + 4 + 32 + 4, TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES);
+                name_buffer.put(data, VALUE_8 + VALUE_4 + VALUE_32 + VALUE_4, TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES);
                 String peer_name = utf8_string_from_bytes_with_padding(name_buffer,
                                                                              TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES,
                                                                              "peer");
@@ -2410,7 +2439,7 @@ public class HelperGroup
                 //
                 final int header = 6+1+1+4+32+4+25; // 73 bytes
                 long text_size = length - header;
-                if ((text_size < 1) || (text_size > 37000))
+                if ((text_size < 1) || (text_size > VALUE_37000))
                 {
                     Log.i(TAG, "handle_incoming_sync_group_message: text size less than 1 byte or larger than 37000 bytes");
                     return;
@@ -2424,7 +2453,7 @@ public class HelperGroup
                                                                                       original_sender_peerpubkey);
 
                 GroupMessage gm = get_last_group_message_in_this_group_within_n_seconds_from_sender_pubkey(
-                        group_identifier, original_sender_peerpubkey, (timestamp * 1000),
+                        group_identifier, original_sender_peerpubkey, (timestamp * VALUE_1000),
                         message_id_tox, MESSAGE_GROUP_HISTORY_SYNC_DOUBLE_INTERVAL_SECS, message_str);
 
                 try
@@ -2450,7 +2479,7 @@ public class HelperGroup
                                                 original_sender_peerpubkey).message_id_toxEq(message_id_tox).textEq(
                                                 message_str).sync_confirmations(gmsg.sync_confirmations + 1).
                                                 tox_group_peer_pubkey_syncer_02(syncer_pubkey).
-                                                tox_group_peer_pubkey_syncer_02_sent_timestamp(timestamp*1000).
+                                                tox_group_peer_pubkey_syncer_02_sent_timestamp(timestamp*VALUE_1000).
                                                 execute();
                                         // Log.i(TAG,"handle_incoming_sync_group_message:syn_conf=1, syncer=" + syncer_pubkey);
                                         gmsg.sync_confirmations++;
@@ -2468,7 +2497,7 @@ public class HelperGroup
                                                 original_sender_peerpubkey).message_id_toxEq(message_id_tox).textEq(
                                                 message_str).sync_confirmations(gmsg.sync_confirmations + 1).
                                                 tox_group_peer_pubkey_syncer_03(syncer_pubkey).
-                                                tox_group_peer_pubkey_syncer_03_sent_timestamp(timestamp*1000).
+                                                tox_group_peer_pubkey_syncer_03_sent_timestamp(timestamp*VALUE_1000).
                                                 execute();
                                         // Log.i(TAG,"handle_incoming_sync_group_message:syn_conf=2, syncer=" + syncer_pubkey);
                                         gmsg.sync_confirmations++;
@@ -2515,7 +2544,7 @@ public class HelperGroup
 
                 group_message_add_from_sync(group_identifier, syncer_pubkey, sender_peer_num, original_sender_peerpubkey,
                                             TRIFA_MSG_TYPE_TEXT.value, message_str, message_str.length(),
-                                            (timestamp * 1000), message_id_tox,
+                                            (timestamp * VALUE_1000), message_id_tox,
                                             TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NGC_PEERS.value,
                                             peer_name);
             }
@@ -2548,7 +2577,7 @@ public class HelperGroup
             final String syncer_pubkey = tox_group_peer_get_public_key__wrapper(group_number, peer_id);
 
             ByteBuffer hash_bytes = ByteBuffer.allocateDirect(TOX_GROUP_PEER_PUBLIC_KEY_SIZE);
-            hash_bytes.put(data, 8 + 32, 32);
+            hash_bytes.put(data, VALUE_8 + VALUE_32, VALUE_32);
             final String original_sender_peerpubkey = HelperGeneric.bytesToHex(hash_bytes.array(),hash_bytes.arrayOffset(),hash_bytes.limit()).toUpperCase();
             // Log.i(TAG, "handle_incoming_sync_group_file:peerpubkey hex=" + original_sender_peerpubkey);
 
@@ -2568,12 +2597,12 @@ public class HelperGroup
             //
             //
             // HINT: putting 4 bytes unsigned int in big endian format into a java "long" is more complex than i thought
-            ByteBuffer timestamp_byte_buffer = ByteBuffer.allocateDirect(8);
+            ByteBuffer timestamp_byte_buffer = ByteBuffer.allocateDirect(VALUE_8);
             timestamp_byte_buffer.put((byte)0x0);
             timestamp_byte_buffer.put((byte)0x0);
             timestamp_byte_buffer.put((byte)0x0);
             timestamp_byte_buffer.put((byte)0x0);
-            timestamp_byte_buffer.put(data, 8+32+32, 4);
+            timestamp_byte_buffer.put(data, VALUE_8+VALUE_32+VALUE_32, VALUE_4);
             timestamp_byte_buffer.order(ByteOrder.BIG_ENDIAN);
             timestamp_byte_buffer.rewind();
             long timestamp = timestamp_byte_buffer.getLong();
@@ -2587,15 +2616,15 @@ public class HelperGroup
 
             //Log.i(TAG, "handle_incoming_sync_group_file:timestamp=" + timestamp);
 
-            if (timestamp > ((System.currentTimeMillis() / 1000) + (60 * 5)))
+            if (timestamp > ((System.currentTimeMillis() / VALUE_1000) + (VALUE_60 * VALUE_5)))
             {
-                long delta_t = timestamp - (System.currentTimeMillis() / 1000);
+                long delta_t = timestamp - (System.currentTimeMillis() / VALUE_1000);
                 // Log.i(TAG, "handle_incoming_sync_group_file:delta t=" + delta_t + " do NOT sync files from the future");
                 return;
             }
-            else if (timestamp < ((System.currentTimeMillis() / 1000) - (60 * 200)))
+            else if (timestamp < ((System.currentTimeMillis() / VALUE_1000) - (VALUE_60 * VALUE_200)))
             {
-                long delta_t = (System.currentTimeMillis() / 1000) - timestamp;
+                long delta_t = (System.currentTimeMillis() / VALUE_1000) - timestamp;
                 // Log.i(TAG, "handle_incoming_sync_group_file:delta t=" + (-delta_t) + " do NOT sync files that are too old");
                 return;
             }
@@ -2603,8 +2632,8 @@ public class HelperGroup
             //
             //
             //
-            ByteBuffer hash_msg_id_bytes = ByteBuffer.allocateDirect(32);
-            hash_msg_id_bytes.put(data, 8, 32);
+            ByteBuffer hash_msg_id_bytes = ByteBuffer.allocateDirect(VALUE_32);
+            hash_msg_id_bytes.put(data, VALUE_8, VALUE_32);
             final String message_id_hash = HelperGeneric.bytesToHex(hash_msg_id_bytes.array(),hash_msg_id_bytes.arrayOffset(),hash_msg_id_bytes.limit()).toUpperCase();
             // Log.i(TAG, "handle_incoming_sync_group_file:message_id_hash hex=" + message_id_hash);
             //
@@ -2612,7 +2641,7 @@ public class HelperGroup
             try
             {
                 ByteBuffer name_buffer = ByteBuffer.allocateDirect(TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES);
-                name_buffer.put(data, 8 + 32 + 32 + 4, TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES);
+                name_buffer.put(data, VALUE_8 + VALUE_32 + VALUE_32 + VALUE_4, TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES);
                 final String peer_name = utf8_string_from_bytes_with_padding(name_buffer,
                                                                              TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES,
                                                                              "peer");
@@ -2621,7 +2650,7 @@ public class HelperGroup
                 //
                 //
                 ByteBuffer filename_buffer = ByteBuffer.allocateDirect(TOX_NGC_HISTORY_SYNC_MAX_FILENAME_BYTES);
-                filename_buffer.put(data, 6 + 1 + 1 + 32 + 32 + 4 + 25, TOX_NGC_HISTORY_SYNC_MAX_FILENAME_BYTES);
+                filename_buffer.put(data, VALUE_6 + 1 + 1 + VALUE_32 + VALUE_32 + VALUE_4 + VALUE_25, TOX_NGC_HISTORY_SYNC_MAX_FILENAME_BYTES);
                 final String filename = utf8_string_from_bytes_with_padding(filename_buffer,
                                                                             TOX_NGC_HISTORY_SYNC_MAX_FILENAME_BYTES,
                                                                             "image.jpg");
@@ -2631,7 +2660,7 @@ public class HelperGroup
                 //
                 final int header = 6+1+1+32+32+4+25+255;
                 long filedata_size = length - header;
-                if ((filedata_size < 1) || (filedata_size > 37000))
+                if ((filedata_size < 1) || (filedata_size > VALUE_37000))
                 {
                     Log.i(TAG, "handle_incoming_sync_group_file: file size less than 1 byte or larger than 37000 bytes");
                     return;
@@ -2662,7 +2691,7 @@ public class HelperGroup
 
                 group_file_add_from_sync(group_identifier, syncer_pubkey, sender_peer_num, original_sender_peerpubkey,
                                             file_byte_buf, filename, peer_name,
-                                            (timestamp * 1000), message_id_hash,
+                                            (timestamp * VALUE_1000), message_id_hash,
                                             TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NGC_PEERS.value);
             }
             catch(Exception e)
@@ -2893,7 +2922,7 @@ public class HelperGroup
         Iterator<Long> iterator = lookup_ngc_incoming_video_peer_list.values().iterator();
         while (iterator.hasNext())
         {
-            if (iterator.next() < (System.currentTimeMillis() - (5 * 1000)))
+            if (iterator.next() < (System.currentTimeMillis() - (VALUE_5 * VALUE_1000)))
             {
                 iterator.remove();
             }
@@ -3037,7 +3066,7 @@ public class HelperGroup
                 final String peer_pubkey = (String) lookup_ngc_incoming_video_peer_list.keySet().toArray()[0];
                 try
                 {
-                    Log.i(TAG, "ngc_get_index_video_incoming_peer_list:peer_pubkey=" + peer_pubkey.substring(0, 6));
+                    Log.i(TAG, "ngc_get_index_video_incoming_peer_list:peer_pubkey=" + peer_pubkey.substring(0, VALUE_6));
                 }
                 catch(Exception e)
                 {
