@@ -95,8 +95,10 @@ public class IOCipherContentProvider extends AbstractFileProvider
         // This allows native apps (PDF/Video viewers) to use kernel-level lseek() on our virtual file system
         // without decrypting to a temporary file on disk. It intercepts native read/seek calls and routes them
         // to our Java callback, keeping the file strictly in memory/encrypted storage.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+        {
+            try
+            {
                 StorageManager sm = (StorageManager) getContext().getSystemService(Context.STORAGE_SERVICE);
 
                 // We need a dedicated background thread to handle the asynchronous read/seek requests from the kernel
@@ -104,7 +106,8 @@ public class IOCipherContentProvider extends AbstractFileProvider
                 ht.start();
                 Handler handler = new Handler(ht.getLooper());
 
-                return sm.openProxyFileDescriptor(ParcelFileDescriptor.MODE_READ_ONLY, new ProxyFileDescriptorCallback() {
+                return sm.openProxyFileDescriptor(ParcelFileDescriptor.MODE_READ_ONLY, new ProxyFileDescriptorCallback()
+                {
                     private info.guardianproject.iocipher.FileInputStream currentStream;
                     private long currentStreamPos = 0;
                     private final Object lock = new Object();
@@ -113,21 +116,27 @@ public class IOCipherContentProvider extends AbstractFileProvider
                      * Helper to ensure our InputStream is at the exact byte offset requested by the viewer app.
                      * Since standard InputStreams cannot seek backwards efficiently, we reopen the stream if needed.
                      */
-                    private void ensureStreamAt(long offset) throws IOException {
-                        synchronized (lock) {
-                            if (currentStream == null) {
+                    private void ensureStreamAt(long offset) throws IOException
+                    {
+                        synchronized (lock)
+                        {
+                            if (currentStream == null)
+                            {
                                 currentStream = new info.guardianproject.iocipher.FileInputStream(new info.guardianproject.iocipher.File(path));
                                 currentStreamPos = 0;
                             }
-                            if (offset != currentStreamPos) {
-                                if (offset < currentStreamPos) {
+                            if (offset != currentStreamPos)
+                            {
+                                if (offset < currentStreamPos)
+                                {
                                     // IOCipher streams cannot seek backwards, so we must reopen and skip forward
                                     currentStream.close();
                                     currentStream = new info.guardianproject.iocipher.FileInputStream(new info.guardianproject.iocipher.File(path));
                                     currentStreamPos = 0;
                                 }
                                 long toSkip = offset - currentStreamPos;
-                                while (toSkip > 0) {
+                                while (toSkip > 0)
+                                {
                                     long skipped = currentStream.skip(toSkip);
                                     if (skipped <= 0)
                                     {
@@ -141,40 +150,52 @@ public class IOCipherContentProvider extends AbstractFileProvider
                     }
 
                     @Override
-                    public long onGetSize() throws ErrnoException {
+                    public long onGetSize() throws ErrnoException
+                    {
                         return new info.guardianproject.iocipher.File(path).length();
                     }
 
                     @Override
-                    public int onRead(long offset, int size, byte[] data) throws ErrnoException {
-                        try {
+                    public int onRead(long offset, int size, byte[] data) throws ErrnoException
+                    {
+                        try
+                        {
                             ensureStreamAt(offset);
-                            synchronized (lock) {
+                            synchronized (lock)
+                            {
                                 int bytesRead = currentStream.read(data, 0, size);
-                                if (bytesRead > 0) {
+                                if (bytesRead > 0)
+                                {
                                     currentStreamPos += bytesRead;
                                 }
                                 return bytesRead;
                             }
-                        } catch (IOException e) {
+                        }
+                        catch (IOException e)
+                        {
                             throw new ErrnoException("onRead", OsConstants.EIO);
                         }
                     }
 
                     @Override
-                    public void onFsync() throws ErrnoException {
+                    public void onFsync() throws ErrnoException
+                    {
                         // Read-only virtual file, nothing to sync to disk
                     }
 
                     @Override
-                    public void onRelease() {
+                    public void onRelease()
+                    {
                         // Called when the external app closes the file. Clean up resources.
-                        synchronized (lock) {
-                            if (currentStream != null) {
+                        synchronized (lock)
+                        {
+                            if (currentStream != null)
+                            {
                                 try
                                 {
                                     currentStream.close();
-                                } catch (IOException ignored)
+                                }
+                                catch (IOException ignored)
                                 {
                                 }
                                 currentStream = null;
@@ -183,7 +204,9 @@ public class IOCipherContentProvider extends AbstractFileProvider
                         ht.quitSafely();
                     }
                 }, handler);
-            } catch (Exception e) {
+            }
+            catch (Exception e)
+            {
                 Log.e(TAG, "Error opening ProxyFileDescriptor, falling back to pipe", e);
             }
         }
