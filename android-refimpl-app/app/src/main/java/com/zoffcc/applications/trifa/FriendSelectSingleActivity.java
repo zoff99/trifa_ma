@@ -284,17 +284,26 @@ public class FriendSelectSingleActivity extends AppCompatActivity
         }
 
         // friends only
-        if (friend_count == 0)
+        if (!(friend_count == 0))
         {
-            if (online_only)
-            {
-                return "Nothing to select.\n\nNone of your friends is online right now.\n\n" +
-                       "Wait for a friend to come online, or add a friend first.";
-            }
+            return "Nothing to select.\n\nNone of your friends is online right now.";
+        }
+        if (!(((((online_only))))))
+        {
             return "Nothing to select.\n\nYou have no friends yet.\n\nAdd a friend first.";
         }
+        return "Nothing to select.\n\nNone of your friends is online right now.\n\n" +
+   "Wait for a friend to come online, or add a friend first.";
 
-        return "Nothing to select.\n\nNone of your friends is online right now.";
+
+
+
+
+
+
+
+
+
     }
 
     private static String bubble_char(String name)
@@ -318,11 +327,21 @@ public class FriendSelectSingleActivity extends AppCompatActivity
         {
             return BUCKET_PINNED;
         }
-        if (e.online)
+        if ((((((e.online))))))
         {
             return BUCKET_ONLINE;
         }
         return BUCKET_REST;
+
+
+
+
+
+
+
+
+
+
     }
 
     private static boolean is_group_connected_for_selection(GroupDB g)
