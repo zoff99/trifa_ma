@@ -459,37 +459,7 @@ public class HistoryChartView extends View
         final float pushOrangeY = pushLanesTop + laneHeight + (laneHeight - drawH) / 2f;
         final float pushGreenY  = pushLanesTop + (2f * laneHeight) + (laneHeight - drawH) / 2f;
 
-        for (java.util.Map.Entry<Long, Integer> e : pushPerMinute.entrySet())
-        {
-            long minuteTs = e.getKey() * TrifaToxService.MINUTE_IN_MILLIS;
-            float x = xOf(minuteTs, startTs, minuteWidthPx);
-            if (x < -drawW || x > nowX)
-            {
-                continue;
-            } // never draw into the padding strip
-
-            int c = e.getValue();
-            int color;
-            float y;
-            if (c >= TrifaToxService.PUSH_FLOOD_THRESHOLD_PER_MINUTE)
-            {
-                color = PUSH_COLOR_FLOOD;
-                y = pushRedY;
-            }
-            else if (c >= PUSH_WARN_THRESHOLD_PER_MINUTE)
-            {
-                color = PUSH_COLOR_WARN;
-                y = pushOrangeY;
-            }
-            else
-            {
-                color = PUSH_COLOR_NORMAL;
-                y = pushGreenY;
-            }
-
-            squarePaint.setColor(color);
-            canvas.drawRoundRect(new RectF(x, y, x + drawW, y + drawH), cornerRadius, cornerRadius, squarePaint);
-        }
+        drawPushPerMinuteLanes(canvas, startTs, minuteWidthPx, drawW, drawH, cornerRadius, nowX, pushPerMinute, pushRedY, pushOrangeY, pushGreenY);
 
         // ====================================================================
         // Network State section: lanes below the 3 push lanes.
@@ -603,6 +573,42 @@ public class HistoryChartView extends View
 
             badgePaint.setColor(Color.WHITE);
             canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
+        }
+    }
+
+    // ---- extracted from onDraw ----
+    private void drawPushPerMinuteLanes(Canvas canvas, long startTs, float minuteWidthPx, float drawW, float drawH, float cornerRadius, float nowX, java.util.HashMap<Long, Integer> pushPerMinute, float pushRedY, float pushOrangeY, float pushGreenY)
+    {
+        for (java.util.Map.Entry<Long, Integer> e : pushPerMinute.entrySet())
+        {
+            long minuteTs = e.getKey() * TrifaToxService.MINUTE_IN_MILLIS;
+            float x = xOf(minuteTs, startTs, minuteWidthPx);
+            if (x < -drawW || x > nowX)
+            {
+                continue;
+            } // never draw into the padding strip
+
+            int c = e.getValue();
+            int color;
+            float y;
+            if (c >= TrifaToxService.PUSH_FLOOD_THRESHOLD_PER_MINUTE)
+            {
+                color = PUSH_COLOR_FLOOD;
+                y = pushRedY;
+            }
+            else if (c >= PUSH_WARN_THRESHOLD_PER_MINUTE)
+            {
+                color = PUSH_COLOR_WARN;
+                y = pushOrangeY;
+            }
+            else
+            {
+                color = PUSH_COLOR_NORMAL;
+                y = pushGreenY;
+            }
+
+            squarePaint.setColor(color);
+            canvas.drawRoundRect(new RectF(x, y, x + drawW, y + drawH), cornerRadius, cornerRadius, squarePaint);
         }
     }
 
