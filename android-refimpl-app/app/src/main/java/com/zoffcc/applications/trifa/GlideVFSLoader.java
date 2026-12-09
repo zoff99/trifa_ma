@@ -107,8 +107,14 @@ public class GlideVFSLoader implements ModelLoader<info.guardianproject.iocipher
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof VFSCacheKey)) return false;
+            if (this == o)
+            {
+                return true;
+            }
+            if (!(o instanceof VFSCacheKey))
+            {
+                return false;
+            }
             VFSCacheKey that = (VFSCacheKey) o;
             return fileLength == that.fileLength && filePath.equals(that.filePath);
         }
