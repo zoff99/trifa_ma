@@ -20,6 +20,36 @@ import static com.zoffcc.applications.trifa.TrifaToxService.PUSH_WARN_THRESHOLD_
 
 public class HistoryChartView extends View
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_6_0F = 6.0f;
+    private static final float VALUE_30F = 30f;
+    private static final int VALUE_1440 = 1440;
+    private static final float VALUE_3F = 3f;
+    private static final int VALUE_0XFF121212 = 0xFF121212;
+    private static final int VALUE_3 = 3;
+    private static final float VALUE_4F = 4f;
+    private static final float VALUE_0_85F = 0.85f;
+    private static final float VALUE_60000F = 60000f;
+    private static final int VALUE_6 = 6;
+    private static final int VALUE_36 = 36;
+    private static final int VALUE_40 = 40;
+    private static final int VALUE_15 = 15;
+    private static final int VALUE_5 = 5;
+    private static final int VALUE_20 = 20;
+    private static final float VALUE_20F = 20f;
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_60 = 60;
+    private static final float VALUE_44F = 44f;
+    private static final float VALUE_11F = 11f;
+    private static final float VALUE_8F = 8f;
+    private static final float VALUE_10F = 10f;
+    private static final float VALUE_32F = 32f;
+    private static final int VALUE_10 = 10;
+    private static final int VALUE_55 = 55;
+    private static final int VALUE_12 = 12;
+    private static final int VALUE_42 = 42;
+
     static final String TAG = "trifa.HstChart";
 
     private static final long WINDOW_MS = 24L * 60L * 60L * 1000L;
@@ -46,7 +76,7 @@ public class HistoryChartView extends View
     private static final int PUSH_COLOR_WARN = 0xFFFF9800;
     private static final int PUSH_COLOR_NORMAL = 0xFF4CAF50;
 
-    private float currentDpPerMinute = 6.0f;
+    private float currentDpPerMinute = VALUE_6_0F;
 
     // --- Matrix zoom state (visual-only during the gesture, committed on release) ---
     private boolean isZooming = false;
@@ -90,7 +120,7 @@ public class HistoryChartView extends View
         linePaint.setColor(Color.parseColor("#444444"));
         linePaint.setStrokeWidth(2f);
         textPaint.setColor(Color.parseColor("#DDDDDD"));
-        textPaint.setTextSize(30f);
+        textPaint.setTextSize(VALUE_30F);
 
         maxLanes = TRIFAGlobals.APP_STATE.values().length;
         yLane = new int[maxLanes];
@@ -114,7 +144,7 @@ public class HistoryChartView extends View
     /** Total horizontal span in minutes (24h window + right padding strip). */
     public static int getTotalSpanMinutes()
     {
-        return 1440 + RIGHT_PAD_MINUTES;
+        return VALUE_1440 + RIGHT_PAD_MINUTES;
     }
 
     /** Exact pixel height of the *content* (all lanes + captions + bottom pad). */
@@ -126,7 +156,7 @@ public class HistoryChartView extends View
         int lanes = (maxLanes > 0) ? maxLanes : TRIFAGlobals.APP_STATE.values().length;
         int transportLanes = ConnectionManager.NetworkTransportType.values().length;
         // lanes + 3 push + transport lanes
-        float bottom = (lanes + 3f + transportLanes) * laneHeight + 2f * labelPad + EXPORT_BOTTOM_PAD_DP * density;
+        float bottom = (lanes + VALUE_3F + transportLanes) * laneHeight + 2f * labelPad + EXPORT_BOTTOM_PAD_DP * density;
         return Math.max(1, (int) Math.ceil(bottom));
     }
 
@@ -138,7 +168,7 @@ public class HistoryChartView extends View
         float density = getResources().getDisplayMetrics().density;
 
         // 1. Width covers the 24h window PLUS the right padding strip
-        int totalSpanMinutes = 1440 + RIGHT_PAD_MINUTES;
+        int totalSpanMinutes = VALUE_1440 + RIGHT_PAD_MINUTES;
         int wantedWidthPx = (int) (totalSpanMinutes * currentDpPerMinute * density);
         widthMeasureSpec = MeasureSpec.makeMeasureSpec(wantedWidthPx, MeasureSpec.EXACTLY);
 
@@ -293,7 +323,7 @@ public class HistoryChartView extends View
     protected void onDraw(Canvas canvas)
     {
         super.onDraw(canvas);
-        canvas.drawColor(0xFF121212);
+        canvas.drawColor(VALUE_0XFF121212);
 
         final int w = getWidth();
         final int h = getHeight();
@@ -323,7 +353,7 @@ public class HistoryChartView extends View
         float fixedVerticalPadding = (2f * PUSH_LABEL_PAD_DP * density) + (EXPORT_BOTTOM_PAD_DP * density);
         int transportLanesCount = ConnectionManager.NetworkTransportType.values().length;
         // 2. Total number of horizontal lanes (States + 3 Push + Transport Lanes)
-        int totalLaneSlots = maxLanes + 3 + transportLanesCount;
+        int totalLaneSlots = maxLanes + VALUE_3 + transportLanesCount;
         // 3. DYNAMIC LANE HEIGHT: shrink lanes if the screen is too short (prevents clipping)
         float idealLaneHeight = LANE_HEIGHT_DP * density;
         float maxAvailableLaneHeight = (h - fixedVerticalPadding) / totalLaneSlots;
@@ -343,37 +373,37 @@ public class HistoryChartView extends View
             // Tiny gap between blocks: at least 2px, otherwise 10% of the minute cell
             final float gap = Math.max(2f, minuteWidthPx * 0.1f);
             drawW = minuteWidthPx - gap;
-            drawH = Math.max(4f * density, laneHeight * 0.85f);
+            drawH = Math.max(VALUE_4F * density, laneHeight * VALUE_0_85F);
             cornerRadius = 0f;
         } else {
             drawW = squareSize;
             drawH = squareSize;
-            cornerRadius = 4f;
+            cornerRadius = VALUE_4F;
         }
         // ------------------------------
 
         // Hour grid + labels
         for (long hh = ceilToHour(startTs); hh <= endTs; hh += 3600000L)
         {
-            float x = (hh - startTs) / 60000f * minuteWidthPx;
+            float x = (hh - startTs) / VALUE_60000F * minuteWidthPx;
             canvas.drawLine(x, 0, x, h, linePaint);
             if (hh <= now)
             {
-                canvas.drawText(hourFmt.format(new Date(hh)) + ":00", x + 6, 36, textPaint);
+                canvas.drawText(hourFmt.format(new Date(hh)) + ":00", x + VALUE_6, VALUE_36, textPaint);
             }
         }
 
         // Dynamic sub-gridlines based on zoom level
         long gridIntervalMs = 3600000L;
-        if (currentDpPerMinute >= 40)
+        if (currentDpPerMinute >= VALUE_40)
         {
             gridIntervalMs = 60000L;
         }      // 1 min
-        else if (currentDpPerMinute >= 15)
+        else if (currentDpPerMinute >= VALUE_15)
         {
             gridIntervalMs = 300000L;
         } // 5 mins
-        else if (currentDpPerMinute >= 5)
+        else if (currentDpPerMinute >= VALUE_5)
         {
             gridIntervalMs = 900000L;
         }  // 15 mins
@@ -389,16 +419,16 @@ public class HistoryChartView extends View
                 {
                     continue;
                 }
-                float x = (t - startTs) / 60000f * minuteWidthPx;
+                float x = (t - startTs) / VALUE_60000F * minuteWidthPx;
                 canvas.drawLine(x, 0, x, h, subGridPaint);
 
-                if ((currentDpPerMinute >= 20) && (t <= now))
+                if ((currentDpPerMinute >= VALUE_20) && (t <= now))
                 {
                     String subLabel = new SimpleDateFormat("mm", Locale.US).format(new Date(t));
-                    textPaint.setTextSize(20f);
+                    textPaint.setTextSize(VALUE_20F);
                     textPaint.setColor(Color.parseColor("#666666"));
-                    canvas.drawText(subLabel, x + 4, 60, textPaint);
-                    textPaint.setTextSize(30f);
+                    canvas.drawText(subLabel, x + VALUE_4, VALUE_60, textPaint);
+                    textPaint.setTextSize(VALUE_30F);
                     textPaint.setColor(Color.parseColor("#DDDDDD"));
                 }
             }
@@ -426,9 +456,9 @@ public class HistoryChartView extends View
 
         if (!hasData)
         {
-            textPaint.setTextSize(44f);
-            canvas.drawText("No data yet - waiting for first sample ...", 60, (maxLanes * laneHeight) / 2f, textPaint);
-            textPaint.setTextSize(30f);
+            textPaint.setTextSize(VALUE_44F);
+            canvas.drawText("No data yet - waiting for first sample ...", VALUE_60, (maxLanes * laneHeight) / 2f, textPaint);
+            textPaint.setTextSize(VALUE_30F);
         }
         else
         {
@@ -539,15 +569,15 @@ public class HistoryChartView extends View
             String pushCaption = "push/min   green<" + PUSH_WARN_THRESHOLD_PER_MINUTE +
                                  "   orange>=" + PUSH_WARN_THRESHOLD_PER_MINUTE +
                                  "   red>=" + TrifaToxService.PUSH_FLOOD_THRESHOLD_PER_MINUTE + " \u25BC";
-            textPaint.setTextSize(11f * density);
+            textPaint.setTextSize(VALUE_11F * density);
             textPaint.setColor(Color.parseColor("#B0BEC5"));
             float tw = textPaint.measureText(pushCaption);
-            float cx = nowX - tw - (8f * density);
-            if (cx < (8f * density))
+            float cx = nowX - tw - (VALUE_8F * density);
+            if (cx < (VALUE_8F * density))
             {
-                cx = (8f * density);
+                cx = (VALUE_8F * density);
             }
-            canvas.drawText(pushCaption, cx, pushSectionTop + (10f * density), textPaint);
+            canvas.drawText(pushCaption, cx, pushSectionTop + (VALUE_10F * density), textPaint);
         }
 
         // Bucket the exact-timestamp push ring into per-minute counts
@@ -628,15 +658,15 @@ public class HistoryChartView extends View
 
         {
             String transportCaption = "network state";
-            textPaint.setTextSize(11f * density);
+            textPaint.setTextSize(VALUE_11F * density);
             textPaint.setColor(Color.parseColor("#B0BEC5"));
             float tw = textPaint.measureText(transportCaption);
-            float cx = nowX - tw - (8f * density);
-            if (cx < (8f * density))
+            float cx = nowX - tw - (VALUE_8F * density);
+            if (cx < (VALUE_8F * density))
             {
-                cx = (8f * density);
+                cx = (VALUE_8F * density);
             }
-            canvas.drawText(transportCaption, cx, transportSectionTop + (10f * density), textPaint);
+            canvas.drawText(transportCaption, cx, transportSectionTop + (VALUE_10F * density), textPaint);
             textPaint.setColor(Color.parseColor("#DDDDDD"));
         }
 
@@ -701,30 +731,30 @@ public class HistoryChartView extends View
             markerPaint.setStrokeWidth(2f);
             canvas.drawLine(touchX, 0, touchX, h, markerPaint);
 
-            long timeAtTouch = startTs + (long) ((touchX / minuteWidthPx) * 60000f);
+            long timeAtTouch = startTs + (long) ((touchX / minuteWidthPx) * VALUE_60000F);
             String timeStr = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date(timeAtTouch));
 
             Paint badgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             badgePaint.setColor(Color.parseColor("#EEEEEE"));
-            badgePaint.setTextSize(32f);
+            badgePaint.setTextSize(VALUE_32F);
             float textWidth = badgePaint.measureText(timeStr);
 
             float badgeX = touchX - textWidth / 2;
-            if (badgeX < 10)
+            if (badgeX < VALUE_10)
             {
-                badgeX = 10;
+                badgeX = VALUE_10;
             }
-            if (badgeX + textWidth > w - 10)
+            if (badgeX + textWidth > w - VALUE_10)
             {
-                badgeX = w - textWidth - 10;
+                badgeX = w - textWidth - VALUE_10;
             }
 
             Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             bgPaint.setColor(Color.parseColor("#CC000000"));
-            canvas.drawRoundRect(new RectF(badgeX - 15, 10, badgeX + textWidth + 15, 55), 12, 12, bgPaint);
+            canvas.drawRoundRect(new RectF(badgeX - VALUE_15, VALUE_10, badgeX + textWidth + VALUE_15, VALUE_55), VALUE_12, VALUE_12, bgPaint);
 
             badgePaint.setColor(Color.WHITE);
-            canvas.drawText(timeStr, badgeX, 42, badgePaint);
+            canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
         }
     }
 
@@ -738,7 +768,7 @@ public class HistoryChartView extends View
         }
         float minuteWidthPx = w / (float) getTotalSpanMinutes();
         long startTs = System.currentTimeMillis() - WINDOW_MS;
-        return startTs + (long) ((x / minuteWidthPx) * 60000f);   // float math, ms precision
+        return startTs + (long) ((x / minuteWidthPx) * VALUE_60000F);   // float math, ms precision
     }
 
     /** Exact x pixel coordinate for a timestamp. Same mapping as onDraw(). */
@@ -751,12 +781,12 @@ public class HistoryChartView extends View
         }
         float minuteWidthPx = w / (float) getTotalSpanMinutes();
         long startTs = System.currentTimeMillis() - WINDOW_MS;
-        return ((timestamp - startTs) / 60000f) * minuteWidthPx;   // float math, no truncation
+        return ((timestamp - startTs) / VALUE_60000F) * minuteWidthPx;   // float math, no truncation
     }
 
     private float xOf(long ts, long startTs, float minuteWidthPx)
     {
-        return (ts - startTs) / 60000f * minuteWidthPx;
+        return (ts - startTs) / VALUE_60000F * minuteWidthPx;
     }
     private long ceilToHour(long ts)
     {
