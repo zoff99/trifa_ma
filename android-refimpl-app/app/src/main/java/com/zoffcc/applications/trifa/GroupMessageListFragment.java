@@ -637,6 +637,7 @@ public class GroupMessageListFragment extends Fragment
         }
     }
 
+    // FLOW msg-group | in | ui | reload group message list from DB
     void update_all_messages(boolean always, boolean paging)
     {
         Log.i(TAG, "update_all_messages");

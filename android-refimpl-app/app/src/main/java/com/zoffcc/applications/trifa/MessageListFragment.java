@@ -664,6 +664,7 @@ public class MessageListFragment extends Fragment
         load_all_messages = false; // reset "load all messages" when we change friend that is shown
     }
 
+    // FLOW msg-1to1 | in | ui | reload 1:1 message list from DB
     void update_all_messages(final boolean from_resume_fragment, final boolean stay_at_top, final boolean paging)
     {
         Log.i(TAG, "update_all_messages");

@@ -64,6 +64,7 @@ public class HelperMessage
 
     private static final String TAG = "trifa.Hlp.Message";
 
+    // FLOW msg-1to1 | in | db | persist Message row (incoming/outgoing)
     synchronized static void update_message_in_db(final Message m)
     {
         final Thread t = new Thread()
