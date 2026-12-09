@@ -283,7 +283,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
                     set_JNI_audio_buffer2(audio_buffer_2);
                 }
                 audio_buffer_2_read_length[0] = 0;
-                int frame_size_ = (int) ((sample_count * 1000) / sampling_rate);
                 Log.i(TAG, "LatencyTestThread:audio_buffer_play size=" + AudioReceiver.buffer_size);
                 sampling_rate_ = sampling_rate;
                 channels_ = channels;
@@ -454,7 +453,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
                         }
 
                         audio_buffer_2.position(0);
-                        int res = NativeAudio.PlayPCM16(NativeAudio.n_cur_buf);
+                        NativeAudio.PlayPCM16(NativeAudio.n_cur_buf);  // kept for side effects (was assigned to unused variable "res")
                         if (NativeAudio.n_cur_buf + 1 >= n_audio_in_buffer_max_count)
                         {
                             NativeAudio.n_cur_buf = 0;
