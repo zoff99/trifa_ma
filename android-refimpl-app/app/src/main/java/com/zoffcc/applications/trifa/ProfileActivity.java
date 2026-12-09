@@ -199,72 +199,7 @@ public class ProfileActivity extends AppCompatActivity
         my_relay_toxid_text.setVisibility(View.GONE);
         copy_relay_button.setVisibility(View.GONE);
 
-        if (have_own_relay())
-        {
-            my_relay_toxid_text.setVisibility(View.VISIBLE);
-            copy_relay_button.setVisibility(View.VISIBLE);
-            remove_own_relay_button.setVisibility(View.VISIBLE);
-
-            remove_own_relay_button.setOnClickListener(new View.OnClickListener()
-            {
-                @Override
-                public void onClick(View v)
-                {
-                    try
-                    {
-                        AlertDialog ad = new AlertDialog.Builder(v.getContext())
-                                .setTitle(R.string.info_remove_own_relay_confirm_title)
-                                .setMessage(R.string.info_remove_own_relay_confirm_text)
-                                .setPositiveButton(R.string.MainActivity_button_ok,
-                                        new DialogInterface.OnClickListener()
-                                        {
-                                            public void onClick(DialogInterface dialog, int id)
-                                            {
-                                                remove_own_relay_now();
-                                            }
-                                        })
-                                .setNegativeButton(R.string.info_cancel,
-                                        new DialogInterface.OnClickListener()
-                                        {
-                                            public void onClick(DialogInterface dialog, int id)
-                                            {
-                                            }
-                                        })
-                                .create();
-                        ad.show();
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-            });
-            my_relay_toxid_textview.setText(get_own_relay_pubkey());
-            my_relay_toxid_textview.setVisibility(View.VISIBLE);
-            copy_relay_button.setVisibility(View.VISIBLE);
-        }
-        else
-        {
-            remove_own_relay_button.setVisibility(View.INVISIBLE);
-            try
-            {
-                remove_own_relay_button.setVisibility(View.GONE);
-            }
-            catch (Exception e1)
-            {
-            }
-
-            my_relay_toxid_textview.setText("--");
-            my_relay_toxid_textview.setVisibility(View.INVISIBLE);
-            copy_relay_button.setVisibility(View.GONE);
-            try
-            {
-                my_relay_toxid_textview.setVisibility(View.GONE);
-            }
-            catch (Exception e1)
-            {
-            }
-        }
+        bindOwnRelayViews();
 
         remove_own_pushurl_button.setVisibility(View.GONE);
         my_pushurl_textview.setVisibility(View.GONE);
@@ -461,6 +396,77 @@ public class ProfileActivity extends AppCompatActivity
             }
         });
         profile_handler_s = profile_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindOwnRelayViews()
+    {
+        if (have_own_relay())
+        {
+            my_relay_toxid_text.setVisibility(View.VISIBLE);
+            copy_relay_button.setVisibility(View.VISIBLE);
+            remove_own_relay_button.setVisibility(View.VISIBLE);
+
+            remove_own_relay_button.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    try
+                    {
+                        AlertDialog ad = new AlertDialog.Builder(v.getContext())
+                                .setTitle(R.string.info_remove_own_relay_confirm_title)
+                                .setMessage(R.string.info_remove_own_relay_confirm_text)
+                                .setPositiveButton(R.string.MainActivity_button_ok,
+                                        new DialogInterface.OnClickListener()
+                                        {
+                                            public void onClick(DialogInterface dialog, int id)
+                                            {
+                                                remove_own_relay_now();
+                                            }
+                                        })
+                                .setNegativeButton(R.string.info_cancel,
+                                        new DialogInterface.OnClickListener()
+                                        {
+                                            public void onClick(DialogInterface dialog, int id)
+                                            {
+                                            }
+                                        })
+                                .create();
+                        ad.show();
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+            });
+            my_relay_toxid_textview.setText(get_own_relay_pubkey());
+            my_relay_toxid_textview.setVisibility(View.VISIBLE);
+            copy_relay_button.setVisibility(View.VISIBLE);
+        }
+        else
+        {
+            remove_own_relay_button.setVisibility(View.INVISIBLE);
+            try
+            {
+                remove_own_relay_button.setVisibility(View.GONE);
+            }
+            catch (Exception e1)
+            {
+            }
+
+            my_relay_toxid_textview.setText("--");
+            my_relay_toxid_textview.setVisibility(View.INVISIBLE);
+            copy_relay_button.setVisibility(View.GONE);
+            try
+            {
+                my_relay_toxid_textview.setVisibility(View.GONE);
+            }
+            catch (Exception e1)
+            {
+            }
+        }
     }
 
     // ---- extracted from onCreate ----
