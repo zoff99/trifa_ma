@@ -120,18 +120,7 @@ public class GroupMessageListFragment extends Fragment
         HelperGeneric.perf_log(TAG, "group/frag:onCreateView:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         HelperGeneric.incmsgflow_log(TAG, "group/onCreateView: count-before-select=" + messages_count_at_last_load);
         perf_t = SystemClock.elapsedRealtime();
-        try
-        {
-            if (orma != null)
-            {
-                data_values = get_messages();
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            // data_values is NULL here!!
-        }
+        loadGroupMessages();
         HelperGeneric.perf_log(TAG, "group/frag:onCreateView:get-messages rows=" + ((data_values != null) ? data_values.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         HelperGeneric.incmsgflow_log(TAG, "group/onCreateView: select rows=" + ((data_values != null) ? data_values.size() : -1));
         perf_t = SystemClock.elapsedRealtime();
@@ -371,6 +360,23 @@ public class GroupMessageListFragment extends Fragment
         HelperGeneric.perf_log(TAG, "group/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         HelperGeneric.perf_log_first_layout(TAG, "group/frag:onCreateView", listingsView, perf_t0);
         return view;
+    }
+
+    // ---- extracted from onCreateView ----
+    private void loadGroupMessages()
+    {
+        try
+        {
+            if (orma != null)
+            {
+                data_values = get_messages();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            // data_values is NULL here!!
+        }
     }
 
     // ---- extracted from onCreateView ----
