@@ -139,6 +139,16 @@ public class ChatVoiceWaveformView extends View
             return peaks.length;
         }
         return DEFAULT_BARS;
+
+
+
+
+
+
+
+
+
+
     }
 
     @Override
