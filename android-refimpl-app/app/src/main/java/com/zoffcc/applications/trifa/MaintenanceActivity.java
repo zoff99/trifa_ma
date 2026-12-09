@@ -2760,16 +2760,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         }
         else if (requestCode == REQUEST_CODE_SAVEDATA_IMPORT)
         {
-            if (importer != null)
-            {
-                try
-                {
-                    importer.handleActivityResult(requestCode, resultCode, data);
-                }
-                catch(Exception ignored)
-                {
-                }
-            }
+            handleSavedataImportResult(requestCode, resultCode, data);
         }
         else if (requestCode == REQUEST_CODE_FULL_EXPORT)
         {
@@ -2804,6 +2795,22 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 FullImportLog.warn("MaintenanceActivity.onActivityResult full import: importer is null");
             }
         }
+    }
+
+    // ---- extracted from onActivityResult: REQUEST_CODE_SAVEDATA_IMPORT branch ----
+    private void handleSavedataImportResult(int requestCode, int resultCode, Intent data)
+    {
+        if (importer != null)
+        {
+            try
+            {
+                importer.handleActivityResult(requestCode, resultCode, data);
+            }
+            catch(Exception ignored)
+            {
+            }
+        }
+
     }
 
     // ---- extracted from onActivityResult: REQUEST_CODE_SAVEDATA_EXPORT branch ----
