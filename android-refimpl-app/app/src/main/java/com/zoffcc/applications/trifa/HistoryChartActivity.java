@@ -487,6 +487,16 @@ public class HistoryChartActivity extends AppCompatActivity
                 return false;
             }
             return super.onInterceptTouchEvent(ev);
+
+
+
+
+
+
+
+
+
+
         }
 
         @Override
@@ -498,6 +508,16 @@ public class HistoryChartActivity extends AppCompatActivity
                 return true;
             }
             return super.onTouchEvent(ev);
+
+
+
+
+
+
+
+
+
+
         }
     }
 }
