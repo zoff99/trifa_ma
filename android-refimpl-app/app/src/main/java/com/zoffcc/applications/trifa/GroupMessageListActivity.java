@@ -219,6 +219,46 @@ import static com.zoffcc.applications.trifa.TrifaToxService.wakeup_tox_thread;
 
 public class GroupMessageListActivity extends AppCompatActivity
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_3 = 3;
+    private static final int VALUE_5 = 5;
+    private static final int VALUE_480 = 480;
+    private static final int VALUE_640 = 640;
+    private static final int VALUE_7 = 7;
+    private static final int VALUE_1000 = 1000;
+    private static final int VALUE_80 = 80;
+    private static final float VALUE_19F = 19f;
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_6 = 6;
+    private static final int VALUE_100 = 100;
+    private static final int SLEEP_MS_2000 = 2000;
+    private static final int VALUE_10 = 10;
+    private static final int VALUE_40000 = 40000;
+    private static final int VALUE_32 = 32;
+    private static final int VALUE_11 = 11;
+    private static final int VALUE_14 = 14;
+    private static final int VALUE_12 = 12;
+    private static final int VALUE_13 = 13;
+    private static final int VALUE_8 = 8;
+    private static final int VALUE_50 = 50;
+    private static final int VALUE_0X66 = 0x66;
+    private static final int VALUE_0X77 = 0x77;
+    private static final int VALUE_0X88 = 0x88;
+    private static final int VALUE_0X11 = 0x11;
+    private static final int VALUE_0X34 = 0x34;
+    private static final int VALUE_0X35 = 0x35;
+    private static final int VALUE_0X21 = 0x21;
+    private static final int SLEEP_MS_120 = 120;
+    private static final int VALUE_0X31 = 0x31;
+    private static final int VALUE_48 = 48;
+    private static final int SLEEP_MS_60 = 60;
+    private static final int VALUE_48000 = 48000;
+    private static final float VALUE_1000_0F = 1000.0f;
+    private static final float VALUE_0_9F = 0.9f;
+    private static final float VALUE_90_0F = 90.0f;
+    private static final float VALUE_140_0F = 140.0f;
+
     // C: debounce search input so we don't run a full query + rebuild on every keystroke
     private static final long SEARCH_DEBOUNCE_MS = 250;
     private final android.os.Handler search_debounce_handler = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -260,8 +300,8 @@ public class GroupMessageListActivity extends AppCompatActivity
     public static String ngc_channelId = "";
     static NotificationChannel ngc_notification_channel_group_audio_play_service = null;
     static NotificationManager ngc_nmn3 = null;
-    static BlockingQueue<byte[]> ngc_audio_in_queue = new LinkedBlockingQueue<byte[]>(3 * 5);
-    static BlockingQueue<byte[]> ngc_audio_out_queue = new LinkedBlockingQueue<byte[]>(3 * 5);
+    static BlockingQueue<byte[]> ngc_audio_in_queue = new LinkedBlockingQueue<byte[]>(VALUE_3 * VALUE_5);
+    static BlockingQueue<byte[]> ngc_audio_out_queue = new LinkedBlockingQueue<byte[]>(VALUE_3 * VALUE_5);
     //
     ImageView ml_icon = null;
     ImageView ml_status_icon = null;
@@ -319,9 +359,9 @@ public class GroupMessageListActivity extends AppCompatActivity
     private Handler mBackgroundHandler;
 
     // static byte[] y_buf__ = new byte[240 * 320];
-    static byte[] y_buf__ = new byte[480 * 640];
-    static byte[] u_buf__ = new byte[(480 / 2) * (640 / 2)];
-    static byte[] v_buf__ = new byte[(480 / 2) * (640 / 2)];
+    static byte[] y_buf__ = new byte[VALUE_480 * VALUE_640];
+    static byte[] u_buf__ = new byte[(VALUE_480 / 2) * (VALUE_640 / 2)];
+    static byte[] v_buf__ = new byte[(VALUE_480 / 2) * (VALUE_640 / 2)];
 
     private static final int CAMERAX_NGC_IMAGE_WIDTH = 640;
     private static final int CAMERAX_NGC_IMAGE_HEIGHT = 480;
@@ -376,8 +416,8 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
         //
         // Pre-allocate reusable RGB pixel arrays for native conversion
-        ngc_rgbPixels = new int[480 * 640];
-        ngc_own_rgbPixels = new int[480 * 640];
+        ngc_rgbPixels = new int[VALUE_480 * VALUE_640];
+        ngc_own_rgbPixels = new int[VALUE_480 * VALUE_640];
         //
         //
         sending_video_to_group = false;
@@ -643,13 +683,13 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             Drawable d2a = new IconicsDrawable(this).icon(
                     GoogleMaterial.Icon.gmd_photo_size_select_small).backgroundColor(Color.TRANSPARENT).color(
-                    getResources().getColor(R.color.colorPrimaryDark)).sizeDp(7);
+                    getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
             ngc_video_quality_toggle_button.setImageDrawable(d2a);
         }
         else
         {
             Drawable d2a = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_hd).backgroundColor(
-                    Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(7);
+                    Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
             ngc_video_quality_toggle_button.setImageDrawable(d2a);
         }
 
@@ -671,14 +711,14 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_camera_front).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.md_green_600)).sizeDp(7);
+                                getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
                         ngc_camera_toggle_button.setImageDrawable(d2a);
                     }
                     else
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_camera_rear).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.md_green_600)).sizeDp(7);
+                                getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
                         ngc_camera_toggle_button.setImageDrawable(d2a);
                     }
                 }
@@ -690,14 +730,14 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_camera_rear).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(7);
+                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
                         ngc_camera_toggle_button.setImageDrawable(d2a);
                     }
                     else
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_camera_front).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(7);
+                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
                         ngc_camera_toggle_button.setImageDrawable(d2a);
                     }
 
@@ -743,20 +783,20 @@ public class GroupMessageListActivity extends AppCompatActivity
                 {
                     Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                             GoogleMaterial.Icon.gmd_rotate_right).backgroundColor(Color.TRANSPARENT).color(
-                            getResources().getColor(R.color.md_green_600)).sizeDp(7);
+                            getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
                     ngc_camera_next_button.setImageDrawable(d2a);
                 }
                 else
                 {
                     Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                             GoogleMaterial.Icon.gmd_rotate_right).backgroundColor(Color.TRANSPARENT).color(
-                            getResources().getColor(R.color.colorPrimaryDark)).sizeDp(7);
+                            getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
                     ngc_camera_next_button.setImageDrawable(d2a);
 
                     try
                     {
                         // toggle to next ngc peer with incoming video
-                        if (ngc_incoming_video_peer_toggle_current_index < 1000)
+                        if (ngc_incoming_video_peer_toggle_current_index < VALUE_1000)
                         {
                             ngc_incoming_video_peer_toggle_current_index++;
                         }
@@ -818,14 +858,14 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_mic_off).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.md_green_600)).sizeDp(7);
+                                getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
                         ngc_mute_button.setImageDrawable(d2a);
                     }
                     else
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_mic).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.md_green_600)).sizeDp(7);
+                                getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
                         ngc_mute_button.setImageDrawable(d2a);
                     }
                 }
@@ -835,14 +875,14 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_mic).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(7);
+                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
                         ngc_mute_button.setImageDrawable(d2a);
                     }
                     else
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_mic_off).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(7);
+                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
                         ngc_mute_button.setImageDrawable(d2a);
                     }
 
@@ -910,14 +950,14 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_videocam_off).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.md_green_600)).sizeDp(7);
+                                getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
                         ngc_video_off_button.setImageDrawable(d2a);
                     }
                     else
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_videocam).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.md_green_600)).sizeDp(7);
+                                getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
                         ngc_video_off_button.setImageDrawable(d2a);
                     }
                 }
@@ -927,14 +967,14 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_videocam).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(7);
+                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
                         ngc_video_off_button.setImageDrawable(d2a);
                     }
                     else
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_videocam_off).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(7);
+                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
                         ngc_video_off_button.setImageDrawable(d2a);
                     }
 
@@ -992,14 +1032,14 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_photo_size_select_small).backgroundColor(
-                                Color.TRANSPARENT).color(getResources().getColor(R.color.md_green_600)).sizeDp(7);
+                                Color.TRANSPARENT).color(getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
                         ngc_video_quality_toggle_button.setImageDrawable(d2a);
                     }
                     else
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_hd).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.md_green_600)).sizeDp(7);
+                                getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
                         ngc_video_quality_toggle_button.setImageDrawable(d2a);
                     }
                 }
@@ -1009,14 +1049,14 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_hd).backgroundColor(Color.TRANSPARENT).color(
-                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(7);
+                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
                         ngc_video_quality_toggle_button.setImageDrawable(d2a);
                     }
                     else
                     {
                         Drawable d2a = new IconicsDrawable(v.getContext()).icon(
                                 GoogleMaterial.Icon.gmd_photo_size_select_small).backgroundColor(
-                                Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(7);
+                                Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
                         ngc_video_quality_toggle_button.setImageDrawable(d2a);
                     }
 
@@ -1181,7 +1221,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
         new IconicsDrawable(getBaseContext()).icon(
                 GoogleMaterial.Icon.gmd_sentiment_satisfied).color(getResources().getColor(R.color.icon_colors)).sizeDp(
-                80);  // kept for side effects (was assigned to unused variable "d1")
+                VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
@@ -1670,11 +1710,11 @@ public class GroupMessageListActivity extends AppCompatActivity
             final float font_scale = getResources().getConfiguration().fontScale;
             if (font_scale > 1.0f)
             {
-                ml_maintext.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f / font_scale);
+                ml_maintext.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_19F / font_scale);
             }
             else
             {
-                ml_maintext.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f);
+                ml_maintext.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_19F);
             }
         }
         catch (Exception e)
@@ -1830,9 +1870,9 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             if (!current.get(k).equals(last_peer_list_tuples.get(k)))
             {
-                String[] old_f = last_peer_list_tuples.get(k).split("\u0001", 5);
-                String[] new_f = current.get(k).split("\u0001", 5);
-                for (int f = 0; f < 5; f++)
+                String[] old_f = last_peer_list_tuples.get(k).split("\u0001", VALUE_5);
+                String[] new_f = current.get(k).split("\u0001", VALUE_5);
+                for (int f = 0; f < VALUE_5; f++)
                 {
                     if (!old_f[f].equals(new_f[f]))
                     {
@@ -1840,7 +1880,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                         {
                             return "peer[" + k + "] field=pubkey changed (roster membership)";
                         }
-                        if (f == 4)
+                        if (f == VALUE_4)
                         {
                             return "peer[" + k + "] field=nick changed (len " + old_f[f].length() + "->" +
                                    new_f[f].length() + ")";
@@ -2068,7 +2108,7 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                     String role_char = ToxVars.Tox_Group_Role.value_char(peerrole);
                     String pubkey_prefix = (peer_pubkey_temp != null &&
-                                            peer_pubkey_temp.length() >= 6) ? peer_pubkey_temp.substring(0, 6) : (
+                                            peer_pubkey_temp.length() >= VALUE_6) ? peer_pubkey_temp.substring(0, VALUE_6) : (
                             peer_pubkey_temp != null ? peer_pubkey_temp : "");
 
                     String peer_name_temp = role_char + " " + peer_name + " :" + i + ": " + pubkey_prefix;
@@ -2149,7 +2189,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 }
                             }
 
-                            String peer_name_temp = ToxVars.Tox_Group_Role.value_char(peerrole) + " " + peer_name + " :" + peers[(int) i] + ": " + peer_pubkey_temp.substring(0, 6);
+                            String peer_name_temp = ToxVars.Tox_Group_Role.value_char(peerrole) + " " + peer_name + " :" + peers[(int) i] + ": " + peer_pubkey_temp.substring(0, VALUE_6);
 
                             group_list_peer glp = new group_list_peer();
                             glp.self = (peers[(int) i] == self_peer_id);
@@ -2213,7 +2253,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                             peerrole = ToxVars.Tox_Group_Role.value_char(peer_from_db.Tox_Group_Role) + " ";
                         }
 
-                        String peer_name_temp = peerrole + peer_name + " :" + i + ": " + peer_pubkey_temp.substring(0, 6);
+                        String peer_name_temp = peerrole + peer_name + " :" + i + ": " + peer_pubkey_temp.substring(0, VALUE_6);
 
                         group_list_peer glp3 = new group_list_peer();
                         glp3.notification_silent = (peer_from_db != null) ? peer_from_db.notification_silent : false;
@@ -2296,7 +2336,7 @@ public class GroupMessageListActivity extends AppCompatActivity
     {
         try
         {
-            na_set_audio_play_volume_percent(100);
+            na_set_audio_play_volume_percent(VALUE_100);
         }
         catch (Exception ee)
         {
@@ -2412,7 +2452,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         // Log.i(TAG, "NGC_Group_video_check_incoming_thread:running --=> " + (ngc_video_packet_last_incoming_ts + (2 * 1000)) + " " + System.currentTimeMillis());
                         ngc_update_video_incoming_peer_list_ts();
-                        if ((ngc_video_packet_last_incoming_ts + (2 * 1000)) < System.currentTimeMillis())
+                        if ((ngc_video_packet_last_incoming_ts + (2 * VALUE_1000)) < System.currentTimeMillis())
                         {
                             if (sending_video_to_group)
                             {
@@ -2459,7 +2499,7 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                         try
                         {
-                            Thread.sleep(2000);
+                            Thread.sleep(SLEEP_MS_2000);
                         }
                         catch (Exception e)
                         {
@@ -2719,7 +2759,7 @@ public class GroupMessageListActivity extends AppCompatActivity
     // ChatUI.applyGroupPrivateComposer via the composer update hook.
     void enter_private_mode(String peer_pubkey, String peer_name)
     {
-        if ((peer_pubkey == null) || (peer_pubkey.length() < 10))
+        if ((peer_pubkey == null) || (peer_pubkey.length() < VALUE_10))
         {
             return;
         }
@@ -3997,7 +4037,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             {
                 com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
             }
-            return new Size(640, 480);
+            return new Size(VALUE_640, VALUE_480);
         }
     }
 
@@ -4077,7 +4117,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 final byte[] pcm_decoded_buf_delta_3 = new byte[bytes_in_40ms * 2];
                 try
                 {
-                    System.arraycopy(encoded_audio_and_header, 10, pcm_encoded_buf, 0, pcm_encoded_length);
+                    System.arraycopy(encoded_audio_and_header, VALUE_10, pcm_encoded_buf, 0, pcm_encoded_length);
                     //
                     toxav_ngc_audio_decode(pcm_encoded_buf, pcm_encoded_length, pcm_decoded_buf);  // kept for side effects (was assigned to unused variable "decoded_samples")
                     // Log.i(TAG, "play_ngc_incoming_audio_frame:toxav_ngc_audio_decode:decoded_samples=" + decoded_samples);
@@ -4138,12 +4178,12 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                 // remove header from data (11 bytes)
                 final int yuv_frame_encoded_bytes = (int) (length - 11);
-                if ((yuv_frame_encoded_bytes > 0) && (yuv_frame_encoded_bytes < 40000))
+                if ((yuv_frame_encoded_bytes > 0) && (yuv_frame_encoded_bytes < VALUE_40000))
                 {
                     // TODO: make faster and better. this is not optimized.
                     final byte[] yuv_frame_encoded_buf = new byte[yuv_frame_encoded_bytes];
-                    int w2 = 480 + 32; // 240 + 16; // encoder stride added
-                    int h2 = 640; // 320;
+                    int w2 = VALUE_480 + VALUE_32; // 240 + 16; // encoder stride added
+                    int h2 = VALUE_640; // 320;
                     final int y_bytes2 = w2 * h2;
                     final int u_bytes2 = (w2 * h2) / 4;
                     final int v_bytes2 = (w2 * h2) / 4;
@@ -4153,7 +4193,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                     int ystride = -1;
                     try
                     {
-                        System.arraycopy(encoded_video_and_header, 11, yuv_frame_encoded_buf, 0,
+                        System.arraycopy(encoded_video_and_header, VALUE_11, yuv_frame_encoded_buf, 0,
                                          yuv_frame_encoded_bytes);
                         //
                         ystride = toxav_ngc_video_decode(yuv_frame_encoded_buf, yuv_frame_encoded_bytes, w2, h2, y_buf2,
@@ -4186,7 +4226,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 {
                                     int w2_decoder = ystride_; // encoder stride
                                     int w2_decoder_uv = ystride_ / 2; // encoder stride
-                                    int h2_decoder = 640; // 320;
+                                    int h2_decoder = VALUE_640; // 320;
                                     int h2_decoder_uv = h2_decoder / 2;
                                     final int y_bytes2_decoder = h2_decoder * w2_decoder;
                                     final int u_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
@@ -4214,8 +4254,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                                     // We pass logical width=480, height=640, but use the ACTUAL decoder strides
                                     // (w2_decoder, w2_decoder_uv) so the native function skips the padding exactly
                                     // as the original data layout intended.
-                                    convertYUVtoRGB_native(yuvData, ngc_rgbPixels, 480, 640, w2_decoder, w2_decoder_uv, w2_decoder_uv);
-                                    ngc_video_frame_image.setPixels(ngc_rgbPixels, 0, 480, 0, 0, 480, 640);
+                                    convertYUVtoRGB_native(yuvData, ngc_rgbPixels, VALUE_480, VALUE_640, w2_decoder, w2_decoder_uv, w2_decoder_uv);
+                                    ngc_video_frame_image.setPixels(ngc_rgbPixels, 0, VALUE_480, 0, 0, VALUE_480, VALUE_640);
                                     ngc_video_view.setBitmap(ngc_video_frame_image);
                                 }
                                 ngc_video_frame_last_incoming_ts = System.currentTimeMillis();
@@ -4273,12 +4313,12 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                 // remove header from data (14 bytes)
                 final int yuv_frame_encoded_bytes = (int) (length - 14);
-                if ((yuv_frame_encoded_bytes > 0) && (yuv_frame_encoded_bytes < 40000))
+                if ((yuv_frame_encoded_bytes > 0) && (yuv_frame_encoded_bytes < VALUE_40000))
                 {
                     // TODO: make faster and better. this is not optimized.
                     final byte[] yuv_frame_encoded_buf = new byte[yuv_frame_encoded_bytes];
-                    int w2 = 480 + 32; // 240 + 16; // encoder stride added
-                    int h2 = 640; // 320;
+                    int w2 = VALUE_480 + VALUE_32; // 240 + 16; // encoder stride added
+                    int h2 = VALUE_640; // 320;
                     final int y_bytes2 = w2 * h2;
                     final int u_bytes2 = (w2 * h2) / 4;
                     final int v_bytes2 = (w2 * h2) / 4;
@@ -4291,13 +4331,13 @@ public class GroupMessageListActivity extends AppCompatActivity
                     final byte[] high_seqnum = new byte[1];
                     try
                     {
-                        System.arraycopy(encoded_video_and_header, 14, yuv_frame_encoded_buf, 0,
+                        System.arraycopy(encoded_video_and_header, VALUE_14, yuv_frame_encoded_buf, 0,
                                          yuv_frame_encoded_bytes);
 
-                        System.arraycopy(encoded_video_and_header, 11, low_seqnum, 0, 1);
-                        System.arraycopy(encoded_video_and_header, 12, high_seqnum, 0, 1);
-                        System.arraycopy(encoded_video_and_header, 13, chkskum, 0, 1);
-                        long seqnum = Byte.toUnsignedInt(low_seqnum[0]) + Integer.toUnsignedLong((high_seqnum[0] << 8));
+                        System.arraycopy(encoded_video_and_header, VALUE_11, low_seqnum, 0, 1);
+                        System.arraycopy(encoded_video_and_header, VALUE_12, high_seqnum, 0, 1);
+                        System.arraycopy(encoded_video_and_header, VALUE_13, chkskum, 0, 1);
+                        long seqnum = Byte.toUnsignedInt(low_seqnum[0]) + Integer.toUnsignedLong((high_seqnum[0] << VALUE_8));
                         if (seqnum != (last_video_seq_num + 1))
                         {
                             //Log.i(TAG, "!!!!!!!seqnumber_missing!!!!! " + seqnum + " -> " + (last_video_seq_num + 1));
@@ -4341,7 +4381,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 {
                                     int w2_decoder = ystride_; // encoder stride
                                     int w2_decoder_uv = ystride_ / 2; // encoder stride
-                                    int h2_decoder = 640; // 320;
+                                    int h2_decoder = VALUE_640; // 320;
                                     int h2_decoder_uv = h2_decoder / 2;
                                     final int y_bytes2_decoder = h2_decoder * w2_decoder;
                                     final int u_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
@@ -4369,8 +4409,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                                     // We pass logical width=480, height=640, but use the ACTUAL decoder strides
                                     // (w2_decoder, w2_decoder_uv) so the native function skips the padding exactly
                                     // as the original data layout intended.
-                                    convertYUVtoRGB_native(yuvData, ngc_rgbPixels, 480, 640, w2_decoder, w2_decoder_uv, w2_decoder_uv);
-                                    ngc_video_frame_image.setPixels(ngc_rgbPixels, 0, 480, 0, 0, 480, 640);
+                                    convertYUVtoRGB_native(yuvData, ngc_rgbPixels, VALUE_480, VALUE_640, w2_decoder, w2_decoder_uv, w2_decoder_uv);
+                                    ngc_video_frame_image.setPixels(ngc_rgbPixels, 0, VALUE_480, 0, 0, VALUE_480, VALUE_640);
                                     ngc_video_view.setBitmap(ngc_video_frame_image);
                                 }
                                 ngc_video_frame_last_incoming_ts = System.currentTimeMillis();
@@ -4399,7 +4439,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         for (int i = 0; i < yuv_frame_encoded_buf.length; i++)
         {
             crc_U ^= Byte.toUnsignedInt(yuv_frame_encoded_buf[i]);
-            for (int j = 0; j < 8; j++)
+            for (int j = 0; j < VALUE_8; j++)
             {
                 if ((crc_U & 0x01) != 0)
                 {
@@ -4471,7 +4511,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 }
                 try
                 {
-                    Thread.sleep(sleep_millis + 50);
+                    Thread.sleep(sleep_millis + VALUE_50);
                 }
                 catch (Exception e)
                 {
@@ -4496,7 +4536,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                         byte[] y_buf = y_buf__;
                         byte[] u_buf = u_buf__;
                         byte[] v_buf = v_buf__;
-                        byte[] encoded_vframe = new byte[40000];
+                        byte[] encoded_vframe = new byte[VALUE_40000];
                         int encoded_bytes = toxav_ngc_video_encode(video_enc_bitrate, PREF__ngc_video_max_quantizer, w,
                                                                    h, y_buf, y_bytes, u_buf, u_bytes, v_buf, v_bytes,
                                                                    encoded_vframe);
@@ -4517,16 +4557,16 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 ByteBuffer data_buf = ByteBuffer.allocateDirect(data_length);
                                 data_buf.rewind();
                                 //
-                                data_buf.put((byte) 0x66);
-                                data_buf.put((byte) 0x77);
-                                data_buf.put((byte) 0x88);
-                                data_buf.put((byte) 0x11);
-                                data_buf.put((byte) 0x34);
-                                data_buf.put((byte) 0x35);
+                                data_buf.put((byte) VALUE_0X66);
+                                data_buf.put((byte) VALUE_0X77);
+                                data_buf.put((byte) VALUE_0X88);
+                                data_buf.put((byte) VALUE_0X11);
+                                data_buf.put((byte) VALUE_0X34);
+                                data_buf.put((byte) VALUE_0X35);
                                 //
                                 data_buf.put((byte) 0x02);
                                 //
-                                data_buf.put((byte) 0x21);
+                                data_buf.put((byte) VALUE_0X21);
                                 //
                                 data_buf.put((byte) w); // width: always 480 --> LOL
                                 data_buf.put((byte) h); // height: always 640 --> LOL
@@ -4559,7 +4599,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 e.printStackTrace();
                             }
                             //
-                            if ((ngc_video_frame_last_incoming_ts + (5 * 1000)) < System.currentTimeMillis())
+                            if ((ngc_video_frame_last_incoming_ts + (VALUE_5 * VALUE_1000)) < System.currentTimeMillis())
                             {
                                 if (ngc_video_frame_last_incoming_ts != -1)
                                 {
@@ -4639,7 +4679,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 catch (Exception e)
                                 {
                                 }
-                                Thread.sleep(120);
+                                Thread.sleep(SLEEP_MS_120);
                             }
                             else
                             {
@@ -4697,19 +4737,19 @@ public class GroupMessageListActivity extends AppCompatActivity
                                                 ByteBuffer data_buf = ByteBuffer.allocateDirect(data_length);
                                                 data_buf.rewind();
                                                 //
-                                                data_buf.put((byte) 0x66);
-                                                data_buf.put((byte) 0x77);
-                                                data_buf.put((byte) 0x88);
-                                                data_buf.put((byte) 0x11);
-                                                data_buf.put((byte) 0x34);
-                                                data_buf.put((byte) 0x35);
+                                                data_buf.put((byte) VALUE_0X66);
+                                                data_buf.put((byte) VALUE_0X77);
+                                                data_buf.put((byte) VALUE_0X88);
+                                                data_buf.put((byte) VALUE_0X11);
+                                                data_buf.put((byte) VALUE_0X34);
+                                                data_buf.put((byte) VALUE_0X35);
                                                 //
                                                 data_buf.put((byte) 0x01);
                                                 //
-                                                data_buf.put((byte) 0x31);
+                                                data_buf.put((byte) VALUE_0X31);
                                                 //
                                                 data_buf.put((byte) 1); // always 1 (for MONO)
-                                                data_buf.put((byte) 48); // always 48 (for 48kHz)
+                                                data_buf.put((byte) VALUE_48); // always 48 (for 48kHz)
                                                 //
                                                 data_buf.put(encoded_aframe, 0,
                                                              encoded_bytes); // put encoded audio frame into buffer
@@ -4743,7 +4783,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 }
                                 else
                                 {
-                                    Thread.sleep(60);
+                                    Thread.sleep(SLEEP_MS_60);
                                 }
                             }
                         }
@@ -4776,14 +4816,14 @@ public class GroupMessageListActivity extends AppCompatActivity
                     update_call_ngc_audio_bars();
                     if (NGC_Group_audio_record_thread_running)
                     {
-                        ha2.postDelayed(this, 1000 / update_per_sec);
+                        ha2.postDelayed(this, VALUE_1000 / update_per_sec);
                     }
                 }
                 catch (Exception e)
                 {
                 }
             }
-        }, 1000);
+        }, VALUE_1000);
         // update every x times per second -----------
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
@@ -4959,7 +4999,7 @@ public class GroupMessageListActivity extends AppCompatActivity
 
         if (file_size > FT_OUTGOING_FILESIZE_NGC_MAX_TOTAL)
         {
-            display_toast("File too large", true, 100);
+            display_toast("File too large", true, VALUE_100);
             Log.i(TAG, "add_outgoing_file:documentFile:file_size=File too large");
             return;
         }
@@ -5088,9 +5128,9 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             Callstate.get().call_first_audio_frame_received = System.currentTimeMillis();
             // HINT: PCM_16 needs 2 bytes per sample per channel
-            AudioReceiver.buffer_size = ((int) ((48000 * 2) * 2)) * audio_out_buffer_mult; // TODO: this is really bad
-            AudioReceiver.sleep_millis = (int) (((float) sample_count / (float) sampling_rate) * 1000.0f *
-                                                0.9f); // TODO: this is bad also
+            AudioReceiver.buffer_size = ((int) ((VALUE_48000 * 2) * 2)) * audio_out_buffer_mult; // TODO: this is really bad
+            AudioReceiver.sleep_millis = (int) (((float) sample_count / (float) sampling_rate) * VALUE_1000_0F *
+                                                VALUE_0_9F); // TODO: this is bad also
             Log.i(TAG, "init_native_audio_stuff:read:init buffer_size=" + AudioReceiver.buffer_size);
             Log.i(TAG, "init_native_audio_stuff:read:init sleep_millis=" + AudioReceiver.sleep_millis);
         }
@@ -5138,9 +5178,9 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         if (ngc_audio_mute == false)
                         {
-                            ngc_audio_bar_in_v.setLevel(get_vu_in() / 90.0f);
+                            ngc_audio_bar_in_v.setLevel(get_vu_in() / VALUE_90_0F);
                         }
-                        ngc_audio_bar_out_v.setLevel(get_vu_out() / 140.0f);
+                        ngc_audio_bar_out_v.setLevel(get_vu_out() / VALUE_140_0F);
                     }
                     catch (Exception e)
                     {
