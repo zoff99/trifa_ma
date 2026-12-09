@@ -205,7 +205,6 @@ public class HelperMsgNotification
     static synchronized void update_msg_notification_unread_count()
     {
         final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
         // Log.i(TAG, "update_msg_notification_unread_count: posted=" + msg_notification_is_posted);
 
         if (!msg_notification_is_posted)
