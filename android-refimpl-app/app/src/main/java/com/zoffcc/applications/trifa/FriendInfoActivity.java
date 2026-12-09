@@ -226,6 +226,13 @@ public class FriendInfoActivity extends AppCompatActivity
         startFriendInfoBackgroundLoad();
 
 
+        bindFriendAvatarImage(d1);
+
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindFriendAvatarImage(Drawable d1)
+    {
         try
         {
             String fname = get_vfs_image_filename_friend_avatar(friendnum);
@@ -257,7 +264,6 @@ public class FriendInfoActivity extends AppCompatActivity
             e.printStackTrace();
             Log.i(TAG, "EE2:" + e.getMessage());
         }
-
     }
 
     // ---- extracted from onCreate ----
