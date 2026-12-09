@@ -378,8 +378,8 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
                     {
                         // Log.i(TAG, "glide:img:001");
 
-                        final RequestOptions glide_options = new RequestOptions().fitCenter().optionalTransform(
-                                new RoundedCorners((int) dp2px(20)));
+                        new RequestOptions().fitCenter().optionalTransform(
+                                new RoundedCorners((int) dp2px(20)));  // kept for side effects (was assigned to unused variable "glide_options")
                         // apply(glide_options).
 
                         // loadImageFromUri(context, Uri.fromFile(new File(message2.filename_fullpath)), ft_preview_image,
