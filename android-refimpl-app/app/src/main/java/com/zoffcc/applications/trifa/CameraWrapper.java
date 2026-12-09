@@ -707,7 +707,24 @@ public class CameraWrapper
                 // The camera is shared by both calls, so ask all slots and
                 // not only slot 0: a ringing or already ended call in slot 0
                 // must not stop the camera for a call that is running.
-                if (HelperCall.outgoing_video_wanted())
+                processOutgoingVideoFrame();
+            }
+            catch (java.nio.BufferOverflowException e)
+            {
+                e.printStackTrace();
+                Log.i(TAG, "onPreviewFrame:EE1:" + e.getMessage());
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                Log.i(TAG, "onPreviewFrame:EE2:" + e.getMessage());
+            }
+        }
+
+        // ---- extracted from processCameraFrame ----
+        private void processOutgoingVideoFrame()
+        {
+            if (HelperCall.outgoing_video_wanted())
                 {
                     // only send video frame if a call has started
                     if (HelperCall.outgoing_video_active())
@@ -1028,17 +1045,6 @@ public class CameraWrapper
                         // Log.i(TAG, "onPreviewFrame:not sending video:Callstate.tox_call_state=" + Callstate.tox_call_state);
                     }
                 }
-            }
-            catch (java.nio.BufferOverflowException e)
-            {
-                e.printStackTrace();
-                Log.i(TAG, "onPreviewFrame:EE1:" + e.getMessage());
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-                Log.i(TAG, "onPreviewFrame:EE2:" + e.getMessage());
-            }
         }
 
 
