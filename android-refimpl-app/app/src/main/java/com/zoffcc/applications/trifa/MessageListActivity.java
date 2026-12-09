@@ -456,24 +456,7 @@ public class MessageListActivity extends AppCompatActivity
 
         setupAudioRecPopupTimeClickListener();
 
-        audio_rec_popup_container.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
-            }
-        });
+        setupAudioRecPopupContainerClickListener();
 
         ml_button_recaudio.setOnClickListener(new View.OnClickListener()
         {
@@ -501,6 +484,29 @@ public class MessageListActivity extends AppCompatActivity
         ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
         ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
         oncreate_finished = true;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupAudioRecPopupContainerClickListener()
+    {
+        audio_rec_popup_container.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                if (ml_is_rec_ok)
+                {
+                    return;
+                }
+
+                if (ml_is_recording)
+                {
+                    ml_is_rec_ok = true;
+                    ml_is_recording = false;
+                    return;
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
