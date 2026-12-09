@@ -258,50 +258,7 @@ public class MessageListActivity extends AppCompatActivity
         ArrayAdapter<String> myAdapter = new FilterMsgsSpinnerAdapter(this, R.layout.own_status_spinner_item,
                                                                       own_online_status_string_values);
 
-        if (spinner_filter_msgs != null)
-        {
-            spinner_filter_msgs.setAdapter(myAdapter);
-            spinner_filter_msgs.setSelection(0);
-            spinner_filter_msgs.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener()
-            {
-                @Override
-                public void onItemSelected(AdapterView<?> parentView, View v, int position, long id)
-                {
-                    try
-                    {
-                        if (id == 0)
-                        {
-                            // id: all messages
-                            messageSearchView.setQuery("", false);
-                            messageSearchView.setIconified(true);
-                            show_only_files = false;
-                            search_messages_text = null;
-                            MainActivity.message_list_fragment.update_all_messages(false, false,
-                                                                                   PREF__messageview_paging);
-                        }
-                        else if (id == 1)
-                        {
-                            // id: only files
-                            messageSearchView.setQuery("", false);
-                            messageSearchView.setIconified(true);
-                            show_only_files = true;
-                            search_messages_text = null;
-                            MainActivity.message_list_fragment.update_all_messages(false, false,
-                                                                                   PREF__messageview_paging);
-                        }
-                    }
-                    catch (Exception e2)
-                    {
-                        e2.printStackTrace();
-                    }
-                }
-
-                @Override
-                public void onNothingSelected(AdapterView<?> parent)
-                {
-                }
-            });
-        }
+        bindMessageFilterSpinner(myAdapter);
 
         try
         {
@@ -465,6 +422,55 @@ public class MessageListActivity extends AppCompatActivity
         ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
         ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
         oncreate_finished = true;
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindMessageFilterSpinner(ArrayAdapter<String> myAdapter)
+    {
+        if (spinner_filter_msgs != null)
+        {
+            spinner_filter_msgs.setAdapter(myAdapter);
+            spinner_filter_msgs.setSelection(0);
+            spinner_filter_msgs.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener()
+            {
+                @Override
+                public void onItemSelected(AdapterView<?> parentView, View v, int position, long id)
+                {
+                    try
+                    {
+                        if (id == 0)
+                        {
+                            // id: all messages
+                            messageSearchView.setQuery("", false);
+                            messageSearchView.setIconified(true);
+                            show_only_files = false;
+                            search_messages_text = null;
+                            MainActivity.message_list_fragment.update_all_messages(false, false,
+                                                                                   PREF__messageview_paging);
+                        }
+                        else if (id == 1)
+                        {
+                            // id: only files
+                            messageSearchView.setQuery("", false);
+                            messageSearchView.setIconified(true);
+                            show_only_files = true;
+                            search_messages_text = null;
+                            MainActivity.message_list_fragment.update_all_messages(false, false,
+                                                                                   PREF__messageview_paging);
+                        }
+                    }
+                    catch (Exception e2)
+                    {
+                        e2.printStackTrace();
+                    }
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent)
+                {
+                }
+            });
+        }
     }
 
     // ---- extracted from onCreate ----
