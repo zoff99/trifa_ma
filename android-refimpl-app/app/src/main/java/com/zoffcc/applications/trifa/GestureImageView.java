@@ -37,7 +37,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatImageView;
 
 /** @noinspection FieldCanBeLocal*/
-public class GestureImageView extends AppCompatImageView {
+public class GestureImageView extends AppCompatImageView
+{
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final float VALUE_1_5F = 1.5f;
@@ -90,17 +91,20 @@ public class GestureImageView extends AppCompatImageView {
     private float downX, downY;
     private int touchSlop;
 
-    public GestureImageView(Context context) {
+    public GestureImageView(Context context)
+    {
         super(context);
         init();
     }
 
-    public GestureImageView(Context context, @Nullable AttributeSet attrs) {
+    public GestureImageView(Context context, @Nullable AttributeSet attrs)
+    {
         super(context, attrs);
         init();
     }
 
-    private void init() {
+    private void init()
+    {
         setScaleType(ImageView.ScaleType.MATRIX);
 
         // Initialize Fling components
@@ -108,9 +112,11 @@ public class GestureImageView extends AppCompatImageView {
         velocityTracker = VelocityTracker.obtain();
         touchSlop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
 
-        gestureDetector = new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() {
+        gestureDetector = new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener()
+        {
             @Override
-            public boolean onDoubleTap(MotionEvent e) {
+            public boolean onDoubleTap(MotionEvent e)
+            {
                 stopFling(); // Stop any ongoing fling on double tap
                 float targetZoom = (zoom > VALUE_1_5F) ? 1.0f : VALUE_2_5F;
 
@@ -118,7 +124,8 @@ public class GestureImageView extends AppCompatImageView {
                 doubleTapFocalY = e.getY();
                 float[] imgPoint = new float[]{doubleTapFocalX, doubleTapFocalY};
                 Matrix inverse = new Matrix();
-                if (matrix.invert(inverse)) {
+                if (matrix.invert(inverse))
+                {
                     inverse.mapPoints(imgPoint);
                 }
                 doubleTapImgX = imgPoint[0];
@@ -131,25 +138,30 @@ public class GestureImageView extends AppCompatImageView {
     }
 
     @Override
-    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+    protected void onSizeChanged(int w, int h, int oldw, int oldh)
+    {
         super.onSizeChanged(w, h, oldw, oldh);
         viewWidth = w;
         viewHeight = h;
-        if (getDrawable() != null && imageWidth == 0) {
+        if (getDrawable() != null && imageWidth == 0)
+        {
             setupBaseScale();
         }
     }
 
     @Override
-    public void setImageDrawable(@Nullable Drawable drawable) {
+    public void setImageDrawable(@Nullable Drawable drawable)
+    {
         super.setImageDrawable(drawable);
         stopFling(); // CRITICAL: Stop fling when a new image is loaded/recycled
-        if (drawable != null && viewWidth > 0) {
+        if (drawable != null && viewWidth > 0)
+        {
             setupBaseScale();
         }
     }
 
-    private void setupBaseScale() {
+    private void setupBaseScale()
+    {
         Drawable d = getDrawable();
         if (d == null)
         {
@@ -173,7 +185,8 @@ public class GestureImageView extends AppCompatImageView {
         updateMatrix();
     }
 
-    private void updateMatrix() {
+    private void updateMatrix()
+    {
         matrix.reset();
         if (imageWidth <= 0 || imageHeight <= 0)
         {
@@ -193,14 +206,17 @@ public class GestureImageView extends AppCompatImageView {
     }
 
     // --- FLING HELPER METHODS ---
-    private void stopFling() {
-        if (isFlinging) {
+    private void stopFling()
+    {
+        if (isFlinging)
+        {
             isFlinging = false;
             scroller.abortAnimation();
         }
     }
 
-    private void startFling(float velocityX, float velocityY) {
+    private void startFling(float velocityX, float velocityY)
+    {
         // Only allow flinging if zoomed in or rotated enough to have pannable area
         boolean canPan = (canScrollHorizontally(1) || canScrollHorizontally(-1) ||
                           canScrollVertically(1) || canScrollVertically(-1));
@@ -224,13 +240,15 @@ public class GestureImageView extends AppCompatImageView {
     /**
      * Called every frame while flinging to update position and check bounds
      */
-    private void computeFling() {
+    private void computeFling()
+    {
         if (!isFlinging)
         {
             return;
         }
 
-        if (scroller.computeScrollOffset()) {
+        if (scroller.computeScrollOffset())
+        {
             float oldPanX = panX;
             float oldPanY = panY;
 
@@ -242,29 +260,36 @@ public class GestureImageView extends AppCompatImageView {
 
             // If clamping changed the values significantly, we hit an edge.
             // Stop the fling so it doesn't grind against the boundary.
-            if (Math.abs(panX - oldPanX) > VALUE_0_1F || Math.abs(panY - oldPanY) > VALUE_0_1F) {
+            if (Math.abs(panX - oldPanX) > VALUE_0_1F || Math.abs(panY - oldPanY) > VALUE_0_1F)
+            {
                 // We didn't hit an edge, continue
                 updateMatrix();
                 postInvalidateOnAnimation();
-            } else {
+            }
+            else
+            {
                 // Hit an edge, stop flinging
                 stopFling();
             }
-        } else {
+        }
+        else
+        {
             // Fling finished naturally
             isFlinging = false;
         }
     }
 
     @Override
-    public void computeScroll() {
+    public void computeScroll()
+    {
         super.computeScroll();
         computeFling();
     }
 
     // Added vertical scroll check for fling validation
     @Override
-    public boolean canScrollVertically(int direction) {
+    public boolean canScrollVertically(int direction)
+    {
         if (zoom <= VALUE_1_01F)
         {
             return false;
@@ -315,7 +340,8 @@ public class GestureImageView extends AppCompatImageView {
     }
 
     @Override
-    public boolean onTouchEvent(MotionEvent event) {
+    public boolean onTouchEvent(MotionEvent event)
+    {
         gestureDetector.onTouchEvent(event);
 
         // Track velocity for fling
@@ -323,8 +349,10 @@ public class GestureImageView extends AppCompatImageView {
 
         int action = event.getActionMasked();
 
-        switch (action) {
-            case MotionEvent.ACTION_DOWN: {
+        switch (action)
+        {
+            case MotionEvent.ACTION_DOWN:
+            {
                 stopFling(); // CRITICAL: Stop fling immediately on touch
                 activePointerId = event.getPointerId(0);
                 lastTouchX = event.getX();
@@ -341,7 +369,8 @@ public class GestureImageView extends AppCompatImageView {
                 break;
             }
 
-            case MotionEvent.ACTION_POINTER_DOWN: {
+            case MotionEvent.ACTION_POINTER_DOWN:
+            {
                 stopFling(); // Stop fling on multi-touch
                 isTwoFingerGesture = true;
                 isGestureLockedToChild = true; // Multi-touch is always consumed by us
@@ -362,7 +391,8 @@ public class GestureImageView extends AppCompatImageView {
                 // Calculate the image point under the focal point (center of fingers)
                 float[] imgPoint = new float[]{startCenterX, startCenterY};
                 Matrix inverse = new Matrix();
-                if (matrix.invert(inverse)) {
+                if (matrix.invert(inverse))
+                {
                     inverse.mapPoints(imgPoint);
                 }
                 focalPointImgX = imgPoint[0];
@@ -370,8 +400,10 @@ public class GestureImageView extends AppCompatImageView {
                 break;
             }
 
-            case MotionEvent.ACTION_MOVE: {
-                if (isTwoFingerGesture && event.getPointerCount() >= 2) {
+            case MotionEvent.ACTION_MOVE:
+            {
+                if (isTwoFingerGesture && event.getPointerCount() >= 2)
+                {
                     float x0 = event.getX(0), y0 = event.getY(0);
                     float x1 = event.getX(1), y1 = event.getY(1);
                     float currentDist = distance(x0, x1, y0, y1);
@@ -414,9 +446,12 @@ public class GestureImageView extends AppCompatImageView {
                     clampPan();
                     updateMatrix();
                     isGestureLockedToChild = true;
-                } else if (!isTwoFingerGesture && activePointerId != -1) {
+                }
+                else if (!isTwoFingerGesture && activePointerId != -1)
+                {
                     int pointerIndex = event.findPointerIndex(activePointerId);
-                    if (pointerIndex != -1) {
+                    if (pointerIndex != -1)
+                    {
                         float x = event.getX(pointerIndex);
                         float y = event.getY(pointerIndex);
 
@@ -428,20 +463,28 @@ public class GestureImageView extends AppCompatImageView {
 
                         // Determine if we can pan in the direction of the gesture
                         // Determine gesture direction ONLY ONCE after moving past touch slop
-                        if (!isGestureDirectionDetermined) {
-                            if (Math.abs(totalDx) > touchSlop || Math.abs(totalDy) > touchSlop) {
+                        if (!isGestureDirectionDetermined)
+                        {
+                            if (Math.abs(totalDx) > touchSlop || Math.abs(totalDy) > touchSlop)
+                            {
                                 isGestureDirectionDetermined = true;
 
                                 boolean isZoomedOrRotated = (zoom > VALUE_1_01F || Math.abs(currentAngle % VALUE_360) > VALUE_5F);
 
-                                if (!isZoomedOrRotated) {
+                                if (!isZoomedOrRotated)
+                                {
                                     isGestureLockedToChild = false; // Let RecyclerView handle page swipe
-                                } else {
-                                    if (Math.abs(totalDx) > Math.abs(totalDy)) {
+                                }
+                                else
+                                {
+                                    if (Math.abs(totalDx) > Math.abs(totalDy))
+                                    {
                                         // Horizontal dominant swipe
                                         boolean canScroll = (totalDx < 0) ? canScrollHorizontally(1) : canScrollHorizontally(-1);
                                         isGestureLockedToChild = canScroll;
-                                    } else {
+                                    }
+                                    else
+                                    {
                                         // Vertical dominant swipe
                                         // Vertical swipe - always allow panning if zoomed/rotated
                                         isGestureLockedToChild = true;
@@ -451,7 +494,8 @@ public class GestureImageView extends AppCompatImageView {
                         }
 
                         // Only pan the image if we locked the gesture to this view
-                        if (isGestureLockedToChild) {
+                        if (isGestureLockedToChild)
+                        {
                             panX += dx;
                             panY += dy;
                             clampPan();
@@ -465,9 +509,12 @@ public class GestureImageView extends AppCompatImageView {
 
                 // Handle RecyclerView Swiping vs Panning
                 // Apply the lock state to the parent
-                if (!isGestureDirectionDetermined) {
+                if (!isGestureDirectionDetermined)
+                {
                     getParent().requestDisallowInterceptTouchEvent(true);
-                } else {
+                }
+                else
+                {
                     // Only consume the event if we are locked to the child (zoomed/rotated AND allowed to pan)
                     // Give control back to RecyclerView so it can swipe to the next/prev page otherwise
                     getParent().requestDisallowInterceptTouchEvent(isGestureLockedToChild || isTwoFingerGesture);
@@ -476,19 +523,25 @@ public class GestureImageView extends AppCompatImageView {
             }
 
             case MotionEvent.ACTION_UP:
-            case MotionEvent.ACTION_CANCEL: {
-                if (isTwoFingerGesture) {
+            case MotionEvent.ACTION_CANCEL:
+            {
+                if (isTwoFingerGesture)
+                {
                     isTwoFingerGesture = false;
                     snapToNearestRightAngle();
-                } else if (activePointerId != -1) {
+                }
+                else if (activePointerId != -1)
+                {
                     // Calculate fling velocity on single-finger release
                     velocityTracker.computeCurrentVelocity(VALUE_1000);
                     float vx = velocityTracker.getXVelocity(activePointerId);
                     float vy = velocityTracker.getYVelocity(activePointerId);
 
-                    if (Math.abs(vx) > MIN_FLING_VELOCITY || Math.abs(vy) > MIN_FLING_VELOCITY) {
+                    if (Math.abs(vx) > MIN_FLING_VELOCITY || Math.abs(vy) > MIN_FLING_VELOCITY)
+                    {
                         // Only fling if we were actually panning the image
-                        if (isGestureLockedToChild) {
+                        if (isGestureLockedToChild)
+                        {
                             startFling(vx, vy);
                         }
                     }
@@ -500,22 +553,28 @@ public class GestureImageView extends AppCompatImageView {
                 break;
             }
 
-            case MotionEvent.ACTION_POINTER_UP: {
+            case MotionEvent.ACTION_POINTER_UP:
+            {
                 int pointerIndex = (event.getAction() & MotionEvent.ACTION_POINTER_INDEX_MASK) >> MotionEvent.ACTION_POINTER_INDEX_SHIFT;
                 int pointerId = event.getPointerId(pointerIndex);
 
-                if (pointerId == activePointerId) {
+                if (pointerId == activePointerId)
+                {
                     int newPointerIndex = pointerIndex == 0 ? 1 : 0;
-                    if (event.getPointerCount() > newPointerIndex) {
+                    if (event.getPointerCount() > newPointerIndex)
+                    {
                         lastTouchX = event.getX(newPointerIndex);
                         lastTouchY = event.getY(newPointerIndex);
                         activePointerId = event.getPointerId(newPointerIndex);
-                    } else {
+                    }
+                    else
+                    {
                         activePointerId = -1;
                     }
                 }
 
-                if (isTwoFingerGesture && event.getPointerCount() == 2) {
+                if (isTwoFingerGesture && event.getPointerCount() == 2)
+                {
                     isTwoFingerGesture = false;
                     snapToNearestRightAngle();
                     // Keep isGestureLockedToChild = true since it was a multi-touch gesture
@@ -527,18 +586,21 @@ public class GestureImageView extends AppCompatImageView {
         return true;
     }
 
-    private void snapToNearestRightAngle() {
+    private void snapToNearestRightAngle()
+    {
         // Find the nearest 90 degree multiple
         float targetAngle = Math.round(currentAngle / VALUE_90F) * VALUE_90F;
 
-        if (Math.abs(currentAngle - targetAngle) > VALUE_0_1F) {
+        if (Math.abs(currentAngle - targetAngle) > VALUE_0_1F)
+        {
             float snapFocalX = viewWidth / 2f;
             float snapFocalY = viewHeight / 2f;
             float[] imgPoint = new float[]{snapFocalX, snapFocalY};
             Matrix inverse = new Matrix();
             float snapImgX = focalPointImgX;
             float snapImgY = focalPointImgY;
-            if (matrix.invert(inverse)) {
+            if (matrix.invert(inverse))
+            {
                 inverse.mapPoints(imgPoint);
                 snapImgX = imgPoint[0];
                 snapImgY = imgPoint[1];
@@ -550,7 +612,8 @@ public class GestureImageView extends AppCompatImageView {
             ValueAnimator animator = ValueAnimator.ofFloat(currentAngle, targetAngle);
             animator.setDuration(VALUE_200);
             animator.setInterpolator(new DecelerateInterpolator());
-            animator.addUpdateListener(animation -> {
+            animator.addUpdateListener(animation ->
+            {
                 currentAngle = (float) animation.getAnimatedValue();
 
                 float totalScale = baseScale * zoom;
@@ -577,11 +640,13 @@ public class GestureImageView extends AppCompatImageView {
         }
     }
 
-    private void animateZoom(float targetZoom) {
+    private void animateZoom(float targetZoom)
+    {
         ValueAnimator animator = ValueAnimator.ofFloat(zoom, targetZoom);
         animator.setDuration(VALUE_300);
         animator.setInterpolator(new DecelerateInterpolator());
-        animator.addUpdateListener(a -> {
+        animator.addUpdateListener(a ->
+        {
             zoom = (float) a.getAnimatedValue();
 
             float totalScale = baseScale * zoom;
@@ -607,14 +672,16 @@ public class GestureImageView extends AppCompatImageView {
         animator.start();
     }
 
-    private float distance(float x0, float x1, float y0, float y1) {
+    private float distance(float x0, float x1, float y0, float y1)
+    {
         float dx = x0 - x1;
         float dy = y0 - y1;
         return (float) Math.sqrt(dx * dx + dy * dy);
     }
 
     @Override
-    public boolean canScrollHorizontally(int direction) {
+    public boolean canScrollHorizontally(int direction)
+    {
         float normAngle = currentAngle % VALUE_360;
         if (normAngle > VALUE_180)
         {
@@ -634,7 +701,8 @@ public class GestureImageView extends AppCompatImageView {
         } // Let parent (RecyclerView) scroll
 
         RectF rect = getDisplayRect();
-        if (rect != null) {
+        if (rect != null)
+        {
             // If the image fits horizontally, no scrolling needed
             if ((rect.right - rect.left) < viewWidth)
             {
@@ -654,7 +722,8 @@ public class GestureImageView extends AppCompatImageView {
         return false;
     }
 
-    private RectF getDisplayRect() {
+    private RectF getDisplayRect()
+    {
         if (imageWidth <= 0 || imageHeight <= 0)
         {
             return null;
@@ -674,7 +743,8 @@ public class GestureImageView extends AppCompatImageView {
         return new RectF(left, 0, right, 0);
     }
 
-    private void clampPan() {
+    private void clampPan()
+    {
         if (imageWidth <= 0 || imageHeight <= 0)
         {
             return;
@@ -694,17 +764,23 @@ public class GestureImageView extends AppCompatImageView {
         float edgePaddingPx = HelperGeneric.dp2px(EDGE_PADDING_DP);
 
         float minPanX, maxPanX;
-        if (boundW < viewWidth) {
+        if (boundW < viewWidth)
+        {
             minPanX = maxPanX = viewWidth / 2f; // Center horizontally if smaller than view
-        } else {
+        }
+        else
+        {
             minPanX = viewWidth - boundW / 2f - edgePaddingPx;
             maxPanX = boundW / 2f + edgePaddingPx;
         }
 
         float minPanY, maxPanY;
-        if (boundH < viewHeight) {
+        if (boundH < viewHeight)
+        {
             minPanY = maxPanY = viewHeight / 2f; // Center vertically if smaller than view
-        } else {
+        }
+        else
+        {
             minPanY = viewHeight - boundH / 2f - edgePaddingPx;
             maxPanY = boundH / 2f + edgePaddingPx;
         }
@@ -714,14 +790,18 @@ public class GestureImageView extends AppCompatImageView {
         panY = Math.max(minPanY, Math.min(maxPanY, panY));
     }
 
-    public void resetState() {
+    public void resetState()
+    {
         stopFling();
         zoom = 1f;
         currentAngle = 0f;
-        if (viewWidth > 0 && viewHeight > 0) {
+        if (viewWidth > 0 && viewHeight > 0)
+        {
             panX = viewWidth / 2f;
             panY = viewHeight / 2f;
-        } else {
+        }
+        else
+        {
             panX = 0f;
             panY = 0f;
         }
