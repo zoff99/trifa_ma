@@ -183,22 +183,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         bindOnlineOfflineBackground(fl);
 
         // Log.i(TAG, "lot=" + fl.last_online_timestamp + " -> " + LAST_ONLINE_TIMSTAMP_ONLINE_NOW);
-        if (fl.last_online_timestamp_real == LAST_ONLINE_TIMSTAMP_ONLINE_NOW)
-        {
-            f_last_online_timestamp.setText("now");
-        }
-        else if (fl.last_online_timestamp_real == LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
-        {
-            f_last_online_timestamp.setText("never");
-        }
-        else if (fl.last_online_timestamp_real > LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
-        {
-            f_last_online_timestamp.setText("" + long_date_time_format(fl.last_online_timestamp_real));
-        }
-        else
-        {
-            f_last_online_timestamp.setText("");
-        }
+        bindLastOnlineNowText(fl);
 
         // no empty chip bubble when there is no timestamp text
         if (f_last_online_timestamp.getText().length() == 0)
@@ -583,6 +568,27 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
 
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindLastOnlineNowText(FriendList fl)
+    {
+        if (fl.last_online_timestamp_real == LAST_ONLINE_TIMSTAMP_ONLINE_NOW)
+        {
+            f_last_online_timestamp.setText("now");
+        }
+        else if (fl.last_online_timestamp_real == LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
+        {
+            f_last_online_timestamp.setText("never");
+        }
+        else if (fl.last_online_timestamp_real > LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
+        {
+            f_last_online_timestamp.setText("" + long_date_time_format(fl.last_online_timestamp_real));
+        }
+        else
+        {
+            f_last_online_timestamp.setText("");
+        }
     }
 
     // ---- extracted from bindFriendList ----
