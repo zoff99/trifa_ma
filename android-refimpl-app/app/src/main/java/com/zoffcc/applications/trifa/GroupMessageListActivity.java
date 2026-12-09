@@ -579,18 +579,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
 
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
-        {
-            String channelName = "Tox NGC Group Audio Play";
-            int importance = NotificationManager.IMPORTANCE_DEFAULT;
-            ngc_channelId = "trifa_ngc_audio_play";
-            ngc_notification_channel_group_audio_play_service = new NotificationChannel(ngc_channelId, channelName,
-                                                                                        importance);
-            ngc_notification_channel_group_audio_play_service.setDescription(ngc_channelId);
-            ngc_notification_channel_group_audio_play_service.setSound(null, null);
-            ngc_notification_channel_group_audio_play_service.enableVibration(false);
-            ngc_nmn3.createNotificationChannel(ngc_notification_channel_group_audio_play_service);
-        }
+        setupNotificationChannel();
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
@@ -884,6 +873,23 @@ public class GroupMessageListActivity extends AppCompatActivity
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupNotificationChannel()
+    {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
+        {
+            String channelName = "Tox NGC Group Audio Play";
+            int importance = NotificationManager.IMPORTANCE_DEFAULT;
+            ngc_channelId = "trifa_ngc_audio_play";
+            ngc_notification_channel_group_audio_play_service = new NotificationChannel(ngc_channelId, channelName,
+                                                                                        importance);
+            ngc_notification_channel_group_audio_play_service.setDescription(ngc_channelId);
+            ngc_notification_channel_group_audio_play_service.setSound(null, null);
+            ngc_notification_channel_group_audio_play_service.enableVibration(false);
+            ngc_nmn3.createNotificationChannel(ngc_notification_channel_group_audio_play_service);
         }
     }
 
