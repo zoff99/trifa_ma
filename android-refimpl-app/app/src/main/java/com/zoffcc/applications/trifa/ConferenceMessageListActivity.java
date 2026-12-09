@@ -106,6 +106,12 @@ import static com.zoffcc.applications.trifa.TrifaToxService.wakeup_tox_thread;
 
 public class ConferenceMessageListActivity extends AppCompatActivity
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_80 = 80;
+    private static final float VALUE_19F = 19f;
+    private static final int VALUE_5 = 5;
+
     // C: debounce search input so we don't run a full query + rebuild on every keystroke
     private static final long SEARCH_DEBOUNCE_MS = 250;
     private final android.os.Handler search_debounce_handler = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -398,7 +404,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
                 icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
                 color(getResources().
                         getColor(R.color.icon_colors)).
-                sizeDp(80);  // kept for side effects (was assigned to unused variable "d1")
+                sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
 
         ChatUI.updateEmojiButtonIcon(insert_emoji);
 
@@ -465,11 +471,11 @@ public class ConferenceMessageListActivity extends AppCompatActivity
             final float font_scale = getResources().getConfiguration().fontScale;
             if (font_scale > 1.0f)
             {
-                ml_maintext.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f / font_scale);
+                ml_maintext.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_19F / font_scale);
             }
             else
             {
-                ml_maintext.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f);
+                ml_maintext.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_19F);
             }
         }
         catch (Exception e)
@@ -1150,7 +1156,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
                 }
                 else
                 {
-                    name2 = peer_pubkey.substring(peer_pubkey.length() - 5, peer_pubkey.length());
+                    name2 = peer_pubkey.substring(peer_pubkey.length() - VALUE_5, peer_pubkey.length());
                 }
 
                 try
