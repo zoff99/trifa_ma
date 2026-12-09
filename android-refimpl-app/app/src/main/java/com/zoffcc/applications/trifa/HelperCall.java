@@ -157,11 +157,13 @@ public class HelperCall
         {
             for (final Callstate call : Callstate.SLOT)
             {
-                if ((call.state != 0) && (call.friend_number >= 0) && (call.accepted_call == 1) &&
-                    (call.my_video_enabled == 1))
+                if (!((call.state != 0) && (call.friend_number >= 0) && (call.accepted_call == 1) &&
+                    (call.my_video_enabled == 1)))
                 {
-                    return true;
+                    continue;
                 }
+                return true;
+
             }
         }
         catch (Throwable e)
@@ -221,10 +223,12 @@ public class HelperCall
         {
             for (final Callstate call : Callstate.SLOT)
             {
-                if ((call.state != 0) && (call.video_out_codec == TRIFAGlobals.VIDEO_CODEC_H264))
+                if (!((call.state != 0) && (call.video_out_codec == TRIFAGlobals.VIDEO_CODEC_H264)))
                 {
-                    return true;
+                    continue;
                 }
+                return true;
+
             }
         }
         catch (Throwable e)
@@ -352,10 +356,12 @@ public class HelperCall
     {
         for (final Callstate call : Callstate.SLOT)
         {
-            if ((call.state != 0) && (call.other_audio_enabled != 0))
+            if (!((call.state != 0) && (call.other_audio_enabled != 0)))
             {
-                return true;
+                continue;
             }
+            return true;
+
         }
 
         return false;
@@ -923,8 +929,17 @@ public class HelperCall
         {
             return false;
         }
-
         return true;
+
+
+
+
+
+
+
+
+
+
     }
 
     /**
