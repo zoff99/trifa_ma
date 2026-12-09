@@ -83,8 +83,6 @@
     <string name="pref_description_U_keep_nospam">NoSpam मान रखें। यह सुरक्षित नहीं है, केवल सक्रिय करें यदि आप जानते हैं कि आप क्या कर रहे हैं!</string>
     <string name="pref_title_allow_screen_off_in_audio_call">स्क्रीन बंद करें</string>
     <string name="pref_description_allow_screen_off_in_audio_call">यदि आप ऑडीओकल में स्क्रीन को बंद करने में परेशानी का अनुभव करते हैं, तो इसे बंद कर दें</string>
-    <string name="pref_title_X_zoom_incoming_video">ज़ूम वीडियोकॉल विंडो</string>
-    <string name="pref_description_X_zoom_incoming_video">विडोकॉल विंडो को पिंच-ज़ूम करने की अनुमति दें। यह पूरी तरह से काम नहीं कर रहा है!</string>
     <string name="pref_title_X_use_native_audio_play">देशी ऑडियो सिस्टम</string>
     <string name="pref_description_X_use_native_audio_play">!! प्रायोगिक !!
 \nध्वनि सुनने के लिए मूल ऑडियो का उपयोग करें</string>

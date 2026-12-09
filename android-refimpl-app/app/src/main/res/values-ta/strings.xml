@@ -217,8 +217,6 @@
     <string name="pref_description_U_keep_nospam">நோச்பாம் மதிப்பை வைத்திருங்கள். இது பாதுகாப்பானது அல்ல, நீங்கள் என்ன செய்கிறீர்கள் என்று உங்களுக்குத் தெரிந்தால் மட்டுமே செயல்படுத்தவும்!</string>
     <string name="pref_description_allow_open_encrypted_file_via_intent">குறியாக்கப்பட்ட சேமிப்பகத்திலிருந்து நேரடியாக கோப்புகளை நோக்கம் வழியாக திறக்கவும். இது ஆபத்தானது, ஏனென்றால் மற்ற தீங்கிழைக்கும் பயன்பாடுகள் ட்ரிஃபாவின் மறைகுறியாக்கப்பட்ட சேமிப்பகத்தில் மற்ற கோப்புகளைத் திறக்க முடியும்.</string>
     <string name="pref_title_allow_screen_off_in_audio_call">திரையை அணைக்கவும்</string>
-    <string name="pref_title_X_zoom_incoming_video">வீடியோகால் சாளரத்தை பெரிதாக்கவும்</string>
-    <string name="pref_description_X_zoom_incoming_video">வீடியோ அழைப்பு சாளரத்தை கிள்ளுங்கள். இது முழுமையாக வேலை செய்யவில்லை!</string>
     <string name="pref_title_X_use_native_audio_play">சொந்த ஆடியோ அமைப்பு</string>
     <string name="pref_description_X_use_native_audio_play">!! சோதனை !!\n ஒலியை இயக்க சொந்த ஆடியோவைப் பயன்படுத்தவும்</string>
     <string name="pref_title_X_misc_button_enabled">தவறான. பொத்தான்</string>

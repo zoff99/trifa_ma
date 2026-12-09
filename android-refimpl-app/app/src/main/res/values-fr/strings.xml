@@ -88,8 +88,6 @@
     <string name="pref_description_U_keep_nospam">conserver la valeur NoSpam. Ce n\'est pas sûr, activez uniquement si vous savez ce que vous faites !</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Éteignez l\'écran</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Si vous rencontrez des problèmes avec la désactivation de l\'écran dans un Audiocall, désactivez-la</string>
-    <string name="pref_title_X_zoom_incoming_video">Fenêtre Zoom Videocall</string>
-    <string name="pref_description_X_zoom_incoming_video">permet de pincer-zoomer la fenêtre Videocall. Cela ne fonctionne pas pleinement !</string>
     <string name="pref_title_X_use_native_audio_play">Système audio natif</string>
     <string name="pref_description_X_use_native_audio_play">! ! Expérimental ! !
 \nUtilisez l\'audio natif pour lire le son</string>

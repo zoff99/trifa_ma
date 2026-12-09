@@ -83,8 +83,6 @@
     <string name="pref_description_U_keep_nospam">mantener el valor NoSpam. Esto no es seguro, ¡solo actívalo si sabes lo que estás haciendo!</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Apaga la pantalla</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Si tiene problemas para apagar la pantalla en una llamada de audio, desactívela</string>
-    <string name="pref_title_X_zoom_incoming_video">Zoom Ventana de videollamada</string>
-    <string name="pref_description_X_zoom_incoming_video">permitir pellizcar-hacer zoom en la ventana de videollamada. ¡Esto no está funcionando completamente!</string>
     <string name="pref_title_X_use_native_audio_play">Sistema de audio nativo</string>
     <string name="pref_description_X_use_native_audio_play">!! Experimental !! \nUtilice audio nativo para reproducir sonido</string>
     <string name="pref_title_X_battery_saving_mode">Modo de ahorro de batería</string>

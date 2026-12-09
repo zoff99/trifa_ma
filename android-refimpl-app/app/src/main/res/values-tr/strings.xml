@@ -90,8 +90,6 @@
     <string name="pref_description_U_keep_nospam">NoSpam değerini koru. Bu güvenli değildir, yalnızca ne yaptığınızı biliyorsanız etkinleştirin!</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Ekranı kapat</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Sesli Aramada ekran kapanırken sorun yaşıyorsanız bunu kapalı olarak ayarlayın</string>
-    <string name="pref_title_X_zoom_incoming_video">Görüntülü Arama Penceresini Yakınlaştır</string>
-    <string name="pref_description_X_zoom_incoming_video">Video Arama Penceresini sıkıştırarak yakınlaştırmaya izin ver. Bu tam olarak çalışmıyor!</string>
     <string name="pref_title_X_use_native_audio_play">Yerel Ses Sistemi</string>
     <string name="pref_description_X_use_native_audio_play">!! Deneysel !! \nSes Çalmak için Yerel Sesi Kullanın</string>
     <string name="pref_title_X_battery_saving_mode">Pil Tasarruf Modu</string>

@@ -108,8 +108,6 @@
     <string name="pref_title_allow_screen_off_in_audio_call">Kapcsolja ki a képernyőt</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Ha problémákat tapasztal a képernyő kikapcsolásakor az audiohívásban, kapcsolja ki ezt</string>
 
-    <string name="pref_title_X_zoom_incoming_video">Zoom Videocall ablak</string>
-    <string name="pref_description_X_zoom_incoming_video">engedje meg, hogy nagyításra nagyítsa a Videocall ablakot. Ez nem működik teljesen!</string>
 
     <string name="pref_title_X_use_native_audio_play">Natív audiorendszer</string>
     <string name="pref_description_X_use_native_audio_play">!! Kísérleti !! \nHasználja a natív hangot a hang lejátszásához</string>

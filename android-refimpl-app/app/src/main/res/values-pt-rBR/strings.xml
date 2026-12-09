@@ -105,8 +105,6 @@
     <string name="pref_description_X_use_native_audio_play">!! Experimental !!
 \nUsar o Áudio Nativo para Reproduzir Som</string>
     <string name="pref_title_X_use_native_audio_play">Sistema de Áudio Nativo</string>
-    <string name="pref_description_X_zoom_incoming_video">Permitir o zoom de pinça da janela de Chamada de Vídeo. Isso não está funcionando plenamente!</string>
-    <string name="pref_title_X_zoom_incoming_video">Ampliar a Janela de Chamada de Vídeo</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Se você tiver problemas com a tela desligando em uma Chamada de Áudio, desative esta opção</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Desligar a tela</string>
     <string name="pref_description_U_keep_nospam">Manter o valor noSpam. Isso não é seguro, só ative se você souber o que está fazendo!</string>

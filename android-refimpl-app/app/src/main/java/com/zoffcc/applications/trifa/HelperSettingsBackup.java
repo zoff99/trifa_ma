@@ -63,7 +63,6 @@ public class HelperSettingsBackup
         m.put("X_persistent_peerlist", true);
         m.put("X_tox_set_do_not_sync_av", false);
         m.put("X_use_native_audio_play", true);
-        m.put("X_zoom_incoming_video", false);
         m.put("allow_file_sharing_to_trifa_via_intent", true);
         m.put("allow_open_encrypted_file_via_intent", true);
         m.put("allow_push_server_ntfy", true);

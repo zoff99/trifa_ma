@@ -85,8 +85,6 @@
     <string name="pref_description_U_keep_nospam">behålla NoSpam-värde. Det här är inte säkert, aktivera bara om du vet vad du gör!</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Stäng av skärmen</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Om du får problem med att stänga av skärmen i en Audiocall ställer du in den till</string>
-    <string name="pref_title_X_zoom_incoming_video">Zoom Videocall-fönster</string>
-    <string name="pref_description_X_zoom_incoming_video">låt att knipa in zoomfönstret Videocall. Detta fungerar inte helt!</string>
     <string name="pref_title_X_use_native_audio_play">Native Audio System</string>
     <string name="pref_description_X_use_native_audio_play">!! Experimentell !! \nAnvänd Native Audio för att spela ljud</string>
     <string name="pref_title_X_battery_saving_mode">Batterisparläge</string>

@@ -83,8 +83,6 @@
     <string name="pref_description_U_keep_nospam">مقدار NoSpam را حفظ کنید. این بی خطر نیست ، فقط اگر می دانید چه می کنید فعال کنید!</string>
     <string name="pref_title_allow_screen_off_in_audio_call">صفحه را خاموش کنید</string>
     <string name="pref_description_allow_screen_off_in_audio_call">اگر با خاموش کردن صفحه در Audiocall مشکلی دارید ، این را خاموش کنید</string>
-    <string name="pref_title_X_zoom_incoming_video">پنجره بزرگنمایی Videocall</string>
-    <string name="pref_description_X_zoom_incoming_video">اجازه دهید پنجره Videocall را بزرگنمایی کنید. این به طور کامل کار نمی کند!</string>
     <string name="pref_title_X_use_native_audio_play">سیستم صوتی بومی</string>
     <string name="pref_description_X_use_native_audio_play">!! Expermimental !! \nبرای پخش صدا از صدای بومی استفاده کنید</string>
     <string name="pref_title_X_battery_saving_mode">حالت پس انداز باتری</string>

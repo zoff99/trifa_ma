@@ -83,8 +83,6 @@
     <string name="pref_description_U_keep_nospam">الحفاظ على قيمة NoSpam. هذا ليس آمنًا ، قم بالتنشيط فقط إذا كنت تعرف ما تفعله!</string>
     <string name="pref_title_allow_screen_off_in_audio_call">قم بإيقاف تشغيل الشاشة</string>
     <string name="pref_description_allow_screen_off_in_audio_call">إذا واجهت مشاكل مع إيقاف تشغيل الشاشة في Audiocall ، فاضبط هذا على</string>
-    <string name="pref_title_X_zoom_incoming_video">تكبير نافذة محادثة فيديو</string>
-    <string name="pref_description_X_zoom_incoming_video">السماح بتكبير /تصغير نافذة مكالمة الفيديو. هذا لا يعمل بشكل كامل!</string>
     <string name="pref_title_X_use_native_audio_play">نظام الصوت الأصلي</string>
     <string name="pref_description_X_use_native_audio_play">!! تجريبي !! \nاستخدم الصوت الأصلي لتشغيل الصوت</string>
     <string name="pref_title_X_battery_saving_mode">وضع توفير البطارية</string>

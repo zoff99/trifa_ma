@@ -602,7 +602,6 @@ public class MainActivity extends AppCompatActivity
     // 120 is also valid!!
     static int FRAME_SIZE_FIXED = 40; // this is only for recording audio!
     static int PREF__X_audio_recording_frame_size = FRAME_SIZE_FIXED; // !! 120 seems to work also !!
-    static volatile boolean PREF__X_zoom_incoming_video = false;
     static boolean PREF__use_software_aec = true;
     static boolean PREF__allow_screen_off_in_audio_call = true;
     static boolean PREF__use_H264_hw_encoding = true;
@@ -3963,16 +3962,6 @@ public class MainActivity extends AppCompatActivity
     {
         try
         {
-            PREF__X_zoom_incoming_video = settings.getBoolean("X_zoom_incoming_video", false);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            PREF__X_zoom_incoming_video = false;
-        }
-
-        try
-        {
             PREF__use_surface_incoming_video = settings.getBoolean("use_surface_incoming_video", true);
         }
         catch (Exception e)
@@ -4001,12 +3990,11 @@ public class MainActivity extends AppCompatActivity
     }
 
     /**
-     * True only for the opt-in correct-aspect mode. Pinch-zoom keeps its
-     * own matrix behavior, so this mode does not fight the zoom gesture.
+     * True only for the opt-in correct-aspect mode.
      */
     static boolean incoming_video_correct_aspect()
     {
-        return "correct".equals(PREF__incoming_video_aspect_mode) && !PREF__X_zoom_incoming_video;
+        return "correct".equals(PREF__incoming_video_aspect_mode);
     }
 
     @Override
@@ -4795,7 +4783,7 @@ public class MainActivity extends AppCompatActivity
                     // If anything is unavailable or fails, fall through to
                     // the Bitmap path below and make that visible in logs.
                     String fallback_reason = "surface disabled";
-                    if (DIRECT_SURFACE_INCOMING_ENABLED && PREF__use_surface_incoming_video && !PREF__X_zoom_incoming_video)
+                    if (DIRECT_SURFACE_INCOMING_ENABLED && PREF__use_surface_incoming_video)
                     {
                         android.view.Surface surf = video_in_surface;
                         if (surf == null)
@@ -4834,10 +4822,6 @@ public class MainActivity extends AppCompatActivity
 
                             fallback_reason = "native rc=" + rc;
                         }
-                    }
-                    else if (DIRECT_SURFACE_INCOMING_ENABLED && PREF__X_zoom_incoming_video)
-                    {
-                        fallback_reason = "zoom mode";
                     }
                     else if (DIRECT_SURFACE_INCOMING_ENABLED && !PREF__use_surface_incoming_video)
                     {

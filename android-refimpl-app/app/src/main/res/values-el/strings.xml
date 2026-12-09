@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pref_description_X_zoom_incoming_video">επιτρέπετε να κάνετε pinch-zoom στο παράθυρο Videocall. Αυτό δεν λειτουργεί πλήρως!</string>
-    <string name="pref_title_X_zoom_incoming_video">Μεγέθυνση του Παραθύρου τηλεοπτικής κλήσης</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Εάν αντιμετωπίζετε προβλήματα με την απενεργοποίηση της οθόνης σε μια ακουστική κλήση, ρυθμίστε το σε off</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Απενεργοποίηση οθόνης</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">μοιραστείτε αρχεία στο TRIfA μέσω της πρόθεσης κοινής χρήσης.</string>

@@ -148,8 +148,6 @@
     <string name="pref_description_X_use_native_audio_play">!! Bandoma !!
 \nNaudoti vietinę garso išvestį garsui leisti</string>
     <string name="pref_title_X_use_native_audio_play">Vietinė garso sistema</string>
-    <string name="pref_description_X_zoom_incoming_video">Leisti pirštais priartinti vaizdo skambučio langą. Neveikia visiškai!</string>
-    <string name="pref_title_X_zoom_incoming_video">Priartinti vaizdo skambučio langą</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Jei yra problemų su ekrano išsijunginėju skambučio metu, išjunkite</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Išjungti ekraną</string>
     <string name="pref_description_U_keep_nospam">Išlaikyti NoSpam reikšmę. Nesaugu, įjunkite tik jei žinote ką darote!</string>

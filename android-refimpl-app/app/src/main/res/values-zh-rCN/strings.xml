@@ -103,8 +103,6 @@
     <string name="pref_description_U_keep_nospam">保存 NoSpam 值。这不安全，仅在你知道自己在做什么时启用！</string>
     <string name="pref_title_allow_screen_off_in_audio_call">关闭屏幕</string>
     <string name="pref_description_allow_screen_off_in_audio_call">如果你在音频通话中屏幕关闭时遇到问题，请设置为关闭</string>
-    <string name="pref_title_X_zoom_incoming_video">缩放视频通话窗口</string>
-    <string name="pref_description_X_zoom_incoming_video">允许二指缩放视频通话窗口。这无法完全工作！</string>
     <string name="pref_title_X_use_native_audio_play">原生音频系统</string>
     <string name="pref_description_X_use_native_audio_play">!! 实验性 !!\n使用原生音频播放声音</string>
     <string name="pref_title_X_battery_saving_mode">省电选项</string>

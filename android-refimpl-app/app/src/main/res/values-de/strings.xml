@@ -85,8 +85,6 @@
     <string name="pref_description_U_keep_nospam">Behalten Sie den NoSpam-Wert bei. Dies ist nicht sicher, nur aktivieren, wenn Sie wissen, was Sie tun!</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Schalten Sie den Bildschirm aus</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Wenn beim Ausschalten des Bildschirms in einem Audiocall Probleme auftreten, schalten Sie diese Option aus</string>
-    <string name="pref_title_X_zoom_incoming_video">Zoom-Videoanruffenster</string>
-    <string name="pref_description_X_zoom_incoming_video">Ermöglichen Sie das Zoomen des Videoanruffensters. Dies funktioniert nicht vollständig!</string>
     <string name="pref_title_X_use_native_audio_play">Natives Audiosystem</string>
     <string name="pref_description_X_use_native_audio_play">!! Experimentell !! \nVerwenden Sie Native Audio, um Sound abzuspielen</string>
     <string name="pref_title_X_battery_saving_mode">Batteriesparmodus</string>

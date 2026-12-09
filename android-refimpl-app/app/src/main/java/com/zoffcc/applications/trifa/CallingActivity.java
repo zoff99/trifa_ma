@@ -2115,11 +2115,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 text = R.string.call_aspect_fit_toast;
             }
 
-            if (MainActivity.PREF__X_zoom_incoming_video)
-            {
-                text = R.string.call_aspect_zoom_hint;
-            }
-
             Toast.makeText(ca, ca.getString(text), Toast.LENGTH_SHORT).show();
         }
         catch (Exception e)
@@ -3747,8 +3742,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         try
         {
             boolean want_surface = MainActivity.DIRECT_SURFACE_INCOMING_ENABLED
-                                   && MainActivity.PREF__use_surface_incoming_video
-                                   && !MainActivity.PREF__X_zoom_incoming_video;
+                                   && MainActivity.PREF__use_surface_incoming_video;
             boolean surface_ready = want_surface && (MainActivity.video_in_surface != null);
             incoming_surface_active = surface_ready;
 
@@ -3891,13 +3885,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 return;
             }
 
-            // Pinch-zoom draws with its own matrix. Give it the plain box.
-            if (MainActivity.PREF__X_zoom_incoming_video)
-            {
-                restore_incoming_video_fullscreen(screen_h);
-                return;
-            }
-
             int rot_needed = 0;
             if (device_orientation == VALUE_90)
             {
@@ -3983,49 +3970,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
 
             incoming_aspect_layout_applied = true;
-            CustomVideoImageView.video_output_orentation_update();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    // Put the video view back to the plain full-screen (or split half) box.
-    // Used by pinch-zoom, which handles scaling itself.
-    private static void restore_incoming_video_fullscreen(int screen_h)
-    {
-        try
-        {
-            int restore_h = FrameLayout.LayoutParams.MATCH_PARENT;
-            int restore_gravity = Gravity.CENTER;
-            if (two_call_split_active)
-            {
-                restore_h = screen_h / 2;
-                restore_gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-            }
-
-            FrameLayout.LayoutParams image_lp =
-                    new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, restore_h, restore_gravity);
-            mContentView.setLayoutParams(image_lp);
-            mContentView.setScaleX(1.0f);
-            mContentView.setScaleY(1.0f);
-            mContentView.setRotation(0.0f);
-
-            if (incoming_video_surface_view != null)
-            {
-                FrameLayout.LayoutParams surface_lp =
-                        new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, restore_h, restore_gravity);
-                incoming_video_surface_view.setLayoutParams(surface_lp);
-                incoming_video_surface_view.setRotation(0.0f);
-            }
-
-            if (incoming_video_original_background != null)
-            {
-                calling_activity_top_viewgroup_vg.setBackground(incoming_video_original_background);
-                incoming_video_original_background = null;
-            }
-            incoming_aspect_layout_applied = false;
             CustomVideoImageView.video_output_orentation_update();
         }
         catch (Exception e)

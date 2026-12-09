@@ -67,7 +67,6 @@
     <string name="pref_description_local_discovery_enabled">Օգտագորխել լոկալ ցանցի սկզբնական հանգույցները</string>
     <string name="pref_title_U_keep_nospam">պահել NoSpam</string>
     <string name="pref_title_allow_screen_off_in_audio_call">անջատել էկրանը</string>
-    <string name="pref_title_X_zoom_incoming_video">ՎիդեոԶանգի պատուհանի չափսը</string>
     <string name="pref_title_window_security">արգելել էկրանի պատկեր ստեղծելը</string>
     <string name="pref_title_set_fps">սահմանել կադրերի քանակը վայրկյանում</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">կիսվել ֆայլերով</string>

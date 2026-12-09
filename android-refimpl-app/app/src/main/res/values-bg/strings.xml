@@ -66,7 +66,6 @@
     <string name="pref_title_allow_screen_off_in_audio_call">Изключване на екрана</string>
     <string name="pref_title_speakerphone_tweak">Поправка на високоговорителя при разговори</string>
     <string name="pref_description_speakerphone_tweak">Ако приложението не превключва на високоговорител по време на обаждане, пробвайте като включите тази настройка.</string>
-    <string name="pref_title_X_zoom_incoming_video">Мащабиране на видеоразговор</string>
     <string name="pref_title_X_use_native_audio_play">Вградена аудиосистема</string>
     <string name="pref_description_X_use_native_audio_play">!!! Експериментална възможност !!!\nИзползване на вградената аудиосистема за възпроизвеждане на звук</string>
     <string name="pref_title_X_misc_button_enabled">Бутон „Разни“</string>
@@ -205,7 +204,6 @@
     <string name="pref_description_toxirc_muted_peers_02">Заглушен потребител 2 (оставете празно, ако не го използвате)</string>
     <string name="layout___toxid">Tox ID</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Изключете ако имате проблеми с изгасянето на екрана при обаждане</string>
-    <string name="pref_description_X_zoom_incoming_video">Дава възможност да мащабирате прозореца за видеоразговори с жест. Не работи напълно!</string>
     <string name="pref_title_X_battery_saving_mode">Режим на пестене на батерията</string>
     <string name="pref_description_X_battery_saving_mode">!!! Експериментална възможност !!!\nПестене на малко повече батерия за сметка на забавено изпращане и получаване на съобщения.\nВъзможни са и други странични ефекти!</string>
     <string name="pref_description_X_tox_set_do_not_sync_av">!!! Експериментална възможност !!!\nБез синхронизиране на звук и картина. Използвайте само в краен случай ако имате проблеми с видеоразговорите.</string>

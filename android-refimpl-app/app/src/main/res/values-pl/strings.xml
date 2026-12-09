@@ -51,8 +51,6 @@
     <string name="pref_description_orbot_enabled">Musisz zainstalować Orbot aby tego użyć.
 \nZmiana wymaga PONOWNEGO URUCHOMIENIA!</string>
     <string name="pref_title_X_use_native_audio_play">Natywny system audio</string>
-    <string name="pref_description_X_zoom_incoming_video">umożliwienie powiększania okna wideo za pomocą gestów. Funkcja nie jest w pełni zaimplementowana!</string>
-    <string name="pref_title_X_zoom_incoming_video">Powiększ okno wideo</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Jeśli występują problemy z wyłączaniem ekranu podczas połączenia Audio, należy ustawić tę opcję na wyłączoną</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Wyłącz ekran</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">udostępnianie plików w TRIfA za pomocą innej aplikacji.</string>
