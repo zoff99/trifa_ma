@@ -107,10 +107,12 @@ final class ChatVoiceWaveformExtractor
         }
         for (float p : peaks)
         {
-            if (p > 0f)
+            if (!(p > 0f))
             {
-                return true;
+                continue;
             }
+            return true;
+
         }
         return false;
     }
@@ -267,12 +269,14 @@ final class ChatVoiceWaveformExtractor
             {
                 final MediaFormat f = extractor.getTrackFormat(i);
                 final String mime = f.getString(MediaFormat.KEY_MIME);
-                if ((mime != null) && mime.startsWith("audio/"))
+                if (!((mime != null) && mime.startsWith("audio/")))
                 {
-                    audio_track = i;
-                    format = f;
-                    break;
+                    continue;
                 }
+                audio_track = i;
+                format = f;
+                break;
+
             }
             if ((audio_track < 0) || (format == null))
             {
@@ -385,12 +389,14 @@ final class ChatVoiceWaveformExtractor
                 }
                 peaks[b] = peak;
 
-                if (duration_us <= 0)
+                if (!(duration_us <= 0))
                 {
-                    // Without a duration we can only decode sequentially; stop
-                    // after the first bucket to keep work bounded.
-                    break;
+                    continue;
                 }
+                // Without a duration we can only decode sequentially; stop
+                // after the first bucket to keep work bounded.
+                break;
+
             }
 
             normalize(peaks);
@@ -453,10 +459,12 @@ final class ChatVoiceWaveformExtractor
             while (buffer.position() + VALUE_4 <= end)
             {
                 final float v = Math.abs(buffer.getFloat());
-                if (v > peak)
+                if (!(v > peak))
                 {
-                    peak = v;
+                    continue;
                 }
+                peak = v;
+
             }
         }
         else
@@ -465,10 +473,12 @@ final class ChatVoiceWaveformExtractor
             {
                 final int v = Math.abs(buffer.getShort());
                 final float n = v / 32768f;
-                if (n > peak)
+                if (!(n > peak))
                 {
-                    peak = n;
+                    continue;
                 }
+                peak = n;
+
             }
         }
         return peak;
@@ -479,10 +489,12 @@ final class ChatVoiceWaveformExtractor
         float max = 0f;
         for (float p : peaks)
         {
-            if (p > max)
+            if (!(p > max))
             {
-                max = p;
+                continue;
             }
+            max = p;
+
         }
         if (max <= 0f)
         {
