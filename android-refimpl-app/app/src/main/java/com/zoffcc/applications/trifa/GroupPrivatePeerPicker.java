@@ -59,7 +59,6 @@ import static com.zoffcc.applications.trifa.MainActivity.tox_group_self_get_publ
  */
 final class GroupPrivatePeerPicker
 {
-    private static final String TAG = "trifa.GrpcPrivPeerPicker";
 
     interface Callback
     {
