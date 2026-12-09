@@ -2072,104 +2072,42 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
         else
         {
-            HelperGeneric.perf_log(TAG, "peers:branch=legacy-tox-peerlist");
-            final long conference_num = tox_group_by_groupid__wrapper(group_id);
-            long num_peers = tox_group_peer_count(conference_num);
-            final long self_peer_id = tox_group_self_get_peer_id(conference_num);
+            bindPeerListLegacyMode(perf_t0, perf_t);
+        }
+    }
 
-            if (num_peers > 0)
+    // ---- extracted from bindPersistentPeerList (else branch) ----
+    private void bindPeerListLegacyMode(long perf_t0, long perf_t)
+    {
+        HelperGeneric.perf_log(TAG, "peers:branch=legacy-tox-peerlist");
+        final long conference_num = tox_group_by_groupid__wrapper(group_id);
+        long num_peers = tox_group_peer_count(conference_num);
+        final long self_peer_id = tox_group_self_get_peer_id(conference_num);
+
+        if (num_peers > 0)
+        {
+            long[] peers = tox_group_get_peerlist(conference_num);
+            if (peers != null)
             {
-                long[] peers = tox_group_get_peerlist(conference_num);
-                if (peers != null)
+                List<group_list_peer> group_peers1 = new ArrayList<>();
+                long i = 0;
+                for (i = 0; i < num_peers; i++)
                 {
-                    List<group_list_peer> group_peers1 = new ArrayList<>();
-                    long i = 0;
-                    for (i = 0; i < num_peers; i++)
+                    try
                     {
+                        String peer_pubkey_temp = tox_group_peer_get_public_key(conference_num, peers[(int) i]);
+                        String peer_name = tox_group_peer_get_name(conference_num, peers[(int) i]);
+
+                        int peerrole = ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value;
                         try
                         {
-                            String peer_pubkey_temp = tox_group_peer_get_public_key(conference_num, peers[(int) i]);
-                            String peer_name = tox_group_peer_get_name(conference_num, peers[(int) i]);
-
-                            int peerrole = ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value;
-                            try
-                            {
-                                peerrole = tox_group_peer_get_role(conference_num, get_group_peernum_from_peer_pubkey(group_id, peer_pubkey_temp));
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-
-                            GroupPeerDB peer_from_db = null;
-                            try
-                            {
-                                peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
-                            }
-                            catch (Exception e)
-                            {
-                            }
-
-                            if (peer_from_db != null)
-                            {
-                                if ((peer_from_db.first_join_timestamp + NGC_NEW_PEERS_TIMEDELTA_IN_MS) > System.currentTimeMillis())
-                                {
-                                    peer_name = "_NEW_ " + peer_name;
-                                }
-                            }
-
-                            String peer_name_temp = ToxVars.Tox_Group_Role.value_char(peerrole) + " " + peer_name + " :" + peers[(int) i] + ": " + peer_pubkey_temp.substring(0, VALUE_6);
-
-                            group_list_peer glp = new group_list_peer();
-                            glp.self = (peers[(int) i] == self_peer_id);
-                            glp.notification_silent = (peer_from_db != null) ? peer_from_db.notification_silent : false;
-                            glp.peer_pubkey = peer_pubkey_temp;
-                            glp.peer_num = i;
-                            glp.peer_name = peer_name_temp;
-                            glp.peer_connection_status = tox_group_peer_get_connection_status(conference_num, peers[(int) i]);
-                            group_peers1.add(glp);
+                            peerrole = tox_group_peer_get_role(conference_num, get_group_peernum_from_peer_pubkey(group_id, peer_pubkey_temp));
                         }
-                        catch (Exception ignored)
+                        catch (Exception e)
                         {
+                            e.printStackTrace();
                         }
-                    }
 
-                    try
-                    {
-                        Collections.sort(group_peers1, new Comparator<group_list_peer>()
-                        {
-                            @Override
-                            public int compare(group_list_peer p1, group_list_peer p2)
-                            {
-                                return p1.peer_name.compareToIgnoreCase(p2.peer_name);
-                            }
-                        });
-                    }
-                    catch (Exception ignored)
-                    {
-                    }
-
-                    for (group_list_peer peerl : group_peers1)
-                    {
-                        add_group_user(peerl.peer_pubkey, peerl.peer_num, peerl.peer_name, peerl.peer_connection_status, peerl.self, peerl.notification_silent);
-                    }
-                }
-            }
-
-            HelperGeneric.perf_log(TAG, "peers:legacy-online n=" + num_peers + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-            long offline_num_peers = tox_group_offline_peer_count(conference_num);
-
-            if (offline_num_peers > 0)
-            {
-                List<group_list_peer> group_peers_offline = new ArrayList<group_list_peer>();
-                long i = 0;
-                for (i = 0; i < GC_MAX_SAVED_PEERS; i++)
-                {
-                    try
-                    {
-                        String peer_pubkey_temp = tox_group_savedpeer_get_public_key(conference_num, i);
-                        String peer_name = "zzzzzoffline " + i;
                         GroupPeerDB peer_from_db = null;
                         try
                         {
@@ -2179,26 +2117,24 @@ public class GroupMessageListActivity extends AppCompatActivity
                         {
                         }
 
-                        String peerrole = "";
                         if (peer_from_db != null)
                         {
-                            peer_name = peer_from_db.peer_name;
                             if ((peer_from_db.first_join_timestamp + NGC_NEW_PEERS_TIMEDELTA_IN_MS) > System.currentTimeMillis())
                             {
                                 peer_name = "_NEW_ " + peer_name;
                             }
-                            peerrole = ToxVars.Tox_Group_Role.value_char(peer_from_db.Tox_Group_Role) + " ";
                         }
 
-                        String peer_name_temp = peerrole + peer_name + " :" + i + ": " + peer_pubkey_temp.substring(0, VALUE_6);
+                        String peer_name_temp = ToxVars.Tox_Group_Role.value_char(peerrole) + " " + peer_name + " :" + peers[(int) i] + ": " + peer_pubkey_temp.substring(0, VALUE_6);
 
-                        group_list_peer glp3 = new group_list_peer();
-                        glp3.notification_silent = (peer_from_db != null) ? peer_from_db.notification_silent : false;
-                        glp3.peer_pubkey = peer_pubkey_temp;
-                        glp3.peer_num = i;
-                        glp3.peer_name = peer_name_temp;
-                        glp3.peer_connection_status = ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value;
-                        group_peers_offline.add(glp3);
+                        group_list_peer glp = new group_list_peer();
+                        glp.self = (peers[(int) i] == self_peer_id);
+                        glp.notification_silent = (peer_from_db != null) ? peer_from_db.notification_silent : false;
+                        glp.peer_pubkey = peer_pubkey_temp;
+                        glp.peer_num = i;
+                        glp.peer_name = peer_name_temp;
+                        glp.peer_connection_status = tox_group_peer_get_connection_status(conference_num, peers[(int) i]);
+                        group_peers1.add(glp);
                     }
                     catch (Exception ignored)
                     {
@@ -2207,7 +2143,7 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                 try
                 {
-                    Collections.sort(group_peers_offline, new Comparator<group_list_peer>()
+                    Collections.sort(group_peers1, new Comparator<group_list_peer>()
                     {
                         @Override
                         public int compare(group_list_peer p1, group_list_peer p2)
@@ -2220,15 +2156,85 @@ public class GroupMessageListActivity extends AppCompatActivity
                 {
                 }
 
-                for (group_list_peer peerloffline : group_peers_offline)
+                for (group_list_peer peerl : group_peers1)
                 {
-                    add_group_user(peerloffline.peer_pubkey, peerloffline.peer_num, peerloffline.peer_name, peerloffline.peer_connection_status, false, peerloffline.notification_silent);
+                    add_group_user(peerl.peer_pubkey, peerl.peer_num, peerl.peer_name, peerl.peer_connection_status, peerl.self, peerl.notification_silent);
                 }
-                HelperGeneric.perf_log(TAG, "peers:legacy-offline n=" + offline_num_peers + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
             }
-            HelperGeneric.perf_log(TAG, "peers:legacy-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         }
+
+        HelperGeneric.perf_log(TAG, "peers:legacy-online n=" + num_peers + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+    perf_t = SystemClock.elapsedRealtime();
+        long offline_num_peers = tox_group_offline_peer_count(conference_num);
+
+        if (offline_num_peers > 0)
+        {
+            List<group_list_peer> group_peers_offline = new ArrayList<group_list_peer>();
+            long i = 0;
+            for (i = 0; i < GC_MAX_SAVED_PEERS; i++)
+            {
+                try
+                {
+                    String peer_pubkey_temp = tox_group_savedpeer_get_public_key(conference_num, i);
+                    String peer_name = "zzzzzoffline " + i;
+                    GroupPeerDB peer_from_db = null;
+                    try
+                    {
+                        peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
+                    }
+                    catch (Exception e)
+                    {
+                    }
+
+                    String peerrole = "";
+                    if (peer_from_db != null)
+                    {
+                        peer_name = peer_from_db.peer_name;
+                        if ((peer_from_db.first_join_timestamp + NGC_NEW_PEERS_TIMEDELTA_IN_MS) > System.currentTimeMillis())
+                        {
+                            peer_name = "_NEW_ " + peer_name;
+                        }
+                        peerrole = ToxVars.Tox_Group_Role.value_char(peer_from_db.Tox_Group_Role) + " ";
+                    }
+
+                    String peer_name_temp = peerrole + peer_name + " :" + i + ": " + peer_pubkey_temp.substring(0, VALUE_6);
+
+                    group_list_peer glp3 = new group_list_peer();
+                    glp3.notification_silent = (peer_from_db != null) ? peer_from_db.notification_silent : false;
+                    glp3.peer_pubkey = peer_pubkey_temp;
+                    glp3.peer_num = i;
+                    glp3.peer_name = peer_name_temp;
+                    glp3.peer_connection_status = ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value;
+                    group_peers_offline.add(glp3);
+                }
+                catch (Exception ignored)
+                {
+                }
+            }
+
+            try
+            {
+                Collections.sort(group_peers_offline, new Comparator<group_list_peer>()
+                {
+                    @Override
+                    public int compare(group_list_peer p1, group_list_peer p2)
+                    {
+                        return p1.peer_name.compareToIgnoreCase(p2.peer_name);
+                    }
+                });
+            }
+            catch (Exception ignored)
+            {
+            }
+
+            for (group_list_peer peerloffline : group_peers_offline)
+            {
+                add_group_user(peerloffline.peer_pubkey, peerloffline.peer_num, peerloffline.peer_name, peerloffline.peer_connection_status, false, peerloffline.notification_silent);
+            }
+            HelperGeneric.perf_log(TAG, "peers:legacy-offline n=" + offline_num_peers + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+    perf_t = SystemClock.elapsedRealtime();
+        }
+        HelperGeneric.perf_log(TAG, "peers:legacy-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
     }
 
     // ---- extracted from bindPersistentPeerList (then branch) ----
