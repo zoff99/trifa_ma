@@ -398,6 +398,7 @@ public class HelperCall
                 video_bit_rate = 0;
             }
 
+            // FLOW call | out | nat | toxav_answer
             final int res = MainActivity.toxav_answer(call.friend_number, TRIFAGlobals.GLOBAL_AUDIO_BITRATE,
                                                       video_bit_rate);
             Log.i(TAG, "accept_call:friend=" + call.friend_number + " res=" + res);
@@ -473,6 +474,7 @@ public class HelperCall
         // invite that is still waiting to be handled counts as older
         call.first_event_number = CallEvents.next_number();
 
+        // FLOW call | out | nat | toxav_call
         final int res = MainActivity.toxav_call(call.friend_number, TRIFAGlobals.GLOBAL_AUDIO_BITRATE,
                                                 video_bit_rate);
         Log.i(TAG, "send_call_request:friend=" + call.friend_number + " res=" + res);

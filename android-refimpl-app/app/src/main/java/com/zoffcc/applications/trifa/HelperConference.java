@@ -640,6 +640,7 @@ public class HelperConference
         }
     }
 
+    // FLOW conf-mgmt | in | db | mark all conferences inactive -> ConferenceDB
     static void set_all_conferences_inactive()
     {
         try
@@ -657,6 +658,7 @@ public class HelperConference
         }
     }
 
+    // FLOW conf-mgmt | in | db | mark conference inactive -> ConferenceDB
     static void set_conference_inactive(String conference_identifier)
     {
         try
@@ -674,6 +676,7 @@ public class HelperConference
         }
     }
 
+    // FLOW conf-mgmt | in | proc | add/update conference -> DB ConferenceDB + UI
     static void new_or_updated_conference(long conference_number, String who_invited_public_key, String conference_identifier, int conference_type)
     {
         try

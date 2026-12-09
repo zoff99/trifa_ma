@@ -625,6 +625,7 @@ public class ConferenceMessageListFragment extends Fragment
         load_all_messages = false; // reset "load all messages" when we change conference that is shown
     }
 
+    // FLOW msg-conf | in | ui | reload conference message list from DB
     void update_all_messages(final boolean stay_at_top, final boolean paging)
     {
         Log.i(TAG, "update_all_messages");

@@ -1092,6 +1092,7 @@ public class ProfileActivity extends AppCompatActivity
         }
     }
 
+    // FLOW profile | out | ui | save profile on pause -> native tox_self_set_name/status
     @Override
     protected void onPause()
     {

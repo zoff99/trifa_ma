@@ -1534,6 +1534,7 @@ public class HelperGeneric
     // FLOW relay | out | wrap | add relay -> native add_tcp_relay_single + DB RelayListDB
     static int add_tcp_relay_single_wrapper(String ip, long port, String key_hex)
     {
+        // FLOW relay | out | nat | add_tcp_relay_single
         return MainActivity.add_tcp_relay_single(ip, key_hex, port);
     }
 
@@ -2745,6 +2746,7 @@ public class HelperGeneric
 
                 MainActivity.semaphore_tox_savedata.acquire();
                 System.currentTimeMillis();  // kept for side effects (was assigned to unused variable "start_timestamp")
+                // FLOW savedata | out | nat | update_savedata_file
                 MainActivity.update_savedata_file(TrifaSetPatternActivity.bytesToString(
                         TrifaSetPatternActivity.sha256(TrifaSetPatternActivity.StringToBytes2(PREF__DB_secrect_key))));
                 System.currentTimeMillis();  // kept for side effects (was assigned to unused variable "end_timestamp")

@@ -2782,6 +2782,7 @@ public class TrifaToxService extends Service
         }
     }
 
+    // FLOW conn | in | proc | bootstrap DHT -> self connection status UI
     static void bootstrap_me(boolean force)
     {
         append_logger_msg(TAG + "::" + "calling bootstrap_me()");
@@ -2826,6 +2827,7 @@ public class TrifaToxService extends Service
         }
     }
 
+    // FLOW conn | in | proc | bootstrap via relay nodes -> connection
     static void bootstrap_me__real()
     {
         Log.i(TAG, "bootstrap_me");

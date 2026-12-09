@@ -270,6 +270,7 @@ public class HelperGroup
         }
     }
 
+    // FLOW group-mgmt | in | ui | refresh group in friend/group list
     static void update_group_in_friendlist(long group_num)
     {
         try
@@ -335,6 +336,8 @@ public class HelperGroup
         }
     }
 
+    // FLOW msg-group | out | db | persist outgoing GroupMessage row
+    // FLOW msg-group | in | db | persist GroupMessage row
     static long insert_into_group_message_db(final GroupMessage m, final boolean update_group_view_flag)
     {
         long row_id = orma.insertIntoGroupMessage(m);
@@ -641,6 +644,7 @@ public class HelperGroup
         }
     }
 
+    // FLOW group-mgmt | in | db | persist group name -> GroupDB
     static void update_group_in_db_name(final String group_identifier, final String name)
     {
         try
@@ -655,6 +659,7 @@ public class HelperGroup
         }
     }
 
+    // FLOW group-mgmt | in | db | persist group topic -> GroupDB
     static void update_group_in_db_topic(final String group_identifier, final String topic)
     {
         try
@@ -669,6 +674,7 @@ public class HelperGroup
         }
     }
 
+    // FLOW group-mgmt | in | db | persist group privacy -> GroupDB
     static void update_group_in_db_privacy_state(final String group_identifier, final int a_TOX_GROUP_PRIVACY_STATE)
     {
         try
@@ -773,6 +779,7 @@ public class HelperGroup
         }
     }
 
+    // FLOW group-mgmt | in | db | update group peer -> GroupPeerDB
     static void update_group_peer_in_db(final long group_number, final String group_identifier,
                                         final long peerid, final String group_peer_pubkey,
                                         int aTox_Group_Role)
@@ -852,6 +859,7 @@ public class HelperGroup
         }
     }
 
+    // FLOW group-mgmt | in | db | persist group peer -> GroupPeerDB
     static void add_group_peer_to_db(final long group_number, final String group_identifier,
                                      final long peerid, final String group_peer_pubkey, int aTox_Group_Role)
     {
@@ -934,6 +942,7 @@ public class HelperGroup
         }
     }
 
+    // FLOW group-mgmt | in | ui | refresh group in group-message list
     static void update_group_in_groupmessagelist(final String group_identifier)
     {
         if (!PREF__X_persistent_peerlist)
