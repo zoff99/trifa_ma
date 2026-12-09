@@ -8,7 +8,6 @@ import java.security.MessageDigest;
 
 public final class StringObjectKey implements Key
 {
-    private static final String TAG = "trifa.StringObjectKey";
 
     private final Object object;
 
