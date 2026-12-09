@@ -37,7 +37,6 @@ import static com.zoffcc.applications.trifa.TrifaToxService.tox_startup_timestam
 
 /** @noinspection ALL*/
 public class NetProfiler extends AppCompatActivity {
-    private static final String TAG = "trifa.NetProfiler";
 
     // Exporter configuration
     private static final int REQ_EXPORT_TREE = 0x52;
