@@ -5490,11 +5490,11 @@ public class HelperGeneric
         }
 */
 
-        sendReversedVideoFrameH264(buf2, friendnum, frame_width_px, frame_height_px, capture_ts);
+        return sendReversedVideoFrameH264(buf2, friendnum, frame_width_px, frame_height_px, capture_ts);
     }
 
     // ---- extracted from toxav_video_send_frame_uv_reversed_wrapper ----
-    private static void sendReversedVideoFrameH264(byte[] buf2, long friendnum, int frame_width_px, int frame_height_px, long capture_ts)
+    private static int sendReversedVideoFrameH264(byte[] buf2, long friendnum, int frame_width_px, int frame_height_px, long capture_ts)
     {
         if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) && (MainActivity.PREF__use_H264_hw_encoding) &&
             HelperCall.outgoing_uses_h264())

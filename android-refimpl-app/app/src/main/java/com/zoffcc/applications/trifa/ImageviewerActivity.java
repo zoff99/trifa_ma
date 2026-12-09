@@ -271,7 +271,7 @@ public class ImageviewerActivity extends AppCompatActivity
         updateBottomInfo(currentImageIndex);
 
         // Update info when user swipes to a different image
-        bindImageScrollListener();
+        bindImageScrollListener(recyclerView);
 
         // --- Share Button Logic ---
         btnShare.setOnClickListener(v ->
@@ -304,7 +304,7 @@ public class ImageviewerActivity extends AppCompatActivity
     }
 
     // ---- extracted from onCreate ----
-    private void bindImageScrollListener()
+    private void bindImageScrollListener(final RecyclerView recyclerView)
     {
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener()
         {
