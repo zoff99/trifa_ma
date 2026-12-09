@@ -264,72 +264,7 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
         // textView.setText("#" + m.id + ":" + message__text);
 
 
-        try
-        {
-            String peer_name = tox_group_peer_get_name__wrapper(m.group_identifier, message__tox_peerpubkey);
-
-            if (peer_name == null)
-            {
-                peer_name = message__tox_peername;
-
-                if ((peer_name == null) || (message__tox_peername.equals("")) || (peer_name.equals("-1")))
-                {
-                    peer_name = "Unknown";
-                }
-            }
-            else
-            {
-                if (peer_name.equals("-1"))
-                {
-                    if ((message__tox_peername == null) || (message__tox_peername.equals("")))
-                    {
-                        peer_name = "Unknown";
-                    }
-                    else
-                    {
-                        peer_name = message__tox_peername;
-                    }
-                }
-            }
-
-            layout_peer_name_container.setVisibility(View.VISIBLE);
-            peer_name_text.setOnClickListener(new View.OnClickListener()
-            {
-                @Override
-                public void onClick(final View v)
-                {
-                    if (!is_selected)
-                    {
-                        ChatUI.openGroupPeerInfo(v.getContext(), m.group_identifier, m.tox_group_peer_pubkey);
-                    }
-                }
-            });
-            try
-            {
-                if (message__tox_peerpubkey.compareTo("-1") == 0)
-                {
-                    peer_name_text.setText("-system-");
-                }
-                else
-                {
-                    peer_name_text.setText(peer_name + " / " +
-                                           message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - VALUE_6),
-                                                                             message__tox_peerpubkey.length()));
-                }
-            }
-            catch (Exception e2)
-            {
-                e2.printStackTrace();
-                Log.i(TAG, "bindMessageList:EE2:" + e2.getMessage());
-
-                peer_name_text.setText(peer_name);
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "bindMessageList:EE:" + e.getMessage());
-        }
+        bindPeerNameAndColor(m, message__tox_peername, message__tox_peerpubkey);
 
         //        textView.setAutoLinkText("" + message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - 6),
         //                //
@@ -663,6 +598,77 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
         // --------- timestamp (show only if different from previous message) ---------
 
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindPeerNameAndColor(GroupMessage m, String message__tox_peername, String message__tox_peerpubkey)
+    {
+        try
+        {
+            String peer_name = tox_group_peer_get_name__wrapper(m.group_identifier, message__tox_peerpubkey);
+
+            if (peer_name == null)
+            {
+                peer_name = message__tox_peername;
+
+                if ((peer_name == null) || (message__tox_peername.equals("")) || (peer_name.equals("-1")))
+                {
+                    peer_name = "Unknown";
+                }
+            }
+            else
+            {
+                if (peer_name.equals("-1"))
+                {
+                    if ((message__tox_peername == null) || (message__tox_peername.equals("")))
+                    {
+                        peer_name = "Unknown";
+                    }
+                    else
+                    {
+                        peer_name = message__tox_peername;
+                    }
+                }
+            }
+
+            layout_peer_name_container.setVisibility(View.VISIBLE);
+            peer_name_text.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(final View v)
+                {
+                    if (!is_selected)
+                    {
+                        ChatUI.openGroupPeerInfo(v.getContext(), m.group_identifier, m.tox_group_peer_pubkey);
+                    }
+                }
+            });
+            try
+            {
+                if (message__tox_peerpubkey.compareTo("-1") == 0)
+                {
+                    peer_name_text.setText("-system-");
+                }
+                else
+                {
+                    peer_name_text.setText(peer_name + " / " +
+                                           message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - VALUE_6),
+                                                                             message__tox_peerpubkey.length()));
+                }
+            }
+            catch (Exception e2)
+            {
+                e2.printStackTrace();
+                Log.i(TAG, "bindMessageList:EE2:" + e2.getMessage());
+
+                peer_name_text.setText(peer_name);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "bindMessageList:EE:" + e.getMessage());
+        }
     }
 
     @Override
