@@ -534,31 +534,29 @@ public class AudioRoundtripActivity extends AppCompatActivity
         if (enable_fast_path)
         {
             // ------------ test with fast audio path ------------
-            try
-            {
-                set_rec_preset(false);
-            }
-            catch (Exception ignored)
-            {
-            }
-            Log.i(TAG, "restart_audio_system__normal_call:201:preset_false");
-            restart_audio_system();
+            restartAudioSystemWithPreset(false, "restart_audio_system__normal_call:201:preset_false");
             // ------------ test with fast audio path ------------
         }
         else
         {
             // ------------ test with "slower" audio path ------------
-            try
-            {
-                set_rec_preset(true);
-            }
-            catch (Exception ignored)
-            {
-            }
-            Log.i(TAG, "restart_audio_system__normal_call:202:preset_TRUE");
-            restart_audio_system();
+            restartAudioSystemWithPreset(true, "restart_audio_system__normal_call:202:preset_TRUE");
             // ------------ test with "slower" audio path ------------
         }
+    }
+
+    // ---- extracted near-duplicate block (Type-2, 2 occurrences in switch_fast_audio_path) ----
+    private void restartAudioSystemWithPreset(boolean preset, String logLabel)
+    {
+        try
+        {
+            set_rec_preset(preset);
+        }
+        catch (Exception ignored)
+        {
+        }
+        Log.i(TAG, logLabel);
+        restart_audio_system();
     }
 
     @Override
