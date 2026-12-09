@@ -64,7 +64,8 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
     }
 
     @Override
-    public void onViewDetachedFromWindow(@NonNull RecyclerView.ViewHolder holder) {
+    public void onViewDetachedFromWindow(@NonNull RecyclerView.ViewHolder holder)
+    {
         try
         {
             ((GroupMessageListHolder_file_outgoing_state_finished) holder).DetachedFromWindow(false);
