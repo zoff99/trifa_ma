@@ -348,6 +348,16 @@ public class GroupMessageListFragment extends Fragment
                     return m.id;
                 }
                 return -1;
+
+
+
+
+
+
+
+
+
+
             }
 
             @Override
