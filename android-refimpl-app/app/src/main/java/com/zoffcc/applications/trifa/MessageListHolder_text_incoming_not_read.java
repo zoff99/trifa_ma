@@ -231,10 +231,7 @@ public class MessageListHolder_text_incoming_not_read extends RecyclerView.ViewH
             textView.setAutoLinkTextHighlight(m.text, search_messages_text);
         }
 
-        final String unicode_PERSONAL_COMPUTER = "\uD83D\uDCBB";
-        final String unicode_INCOMING_ENVELOPE = "\uD83D\uDCE8";
         final String unicode_Mobile_Phone_With_Arrow = "\uD83D\uDCF2";
-        final String unicode_MEMO = "\uD83D\uDCDD";
         final String unicode_ARROW_LEFT = "←";
 
         if (m.msg_version == 1)
