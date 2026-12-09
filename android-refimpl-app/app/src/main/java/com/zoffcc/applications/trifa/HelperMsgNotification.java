@@ -134,20 +134,12 @@ public class HelperMsgNotification
     {
         if (action == NOTIFICATION_EDIT_ACTION_CLEAR.value)
         {
-            Log.i(TAG, "change_msg_notification:NOTIFICATION_EDIT_ACTION_CLEAR");
-            global_active_notifications.clear();
-            unread_count_map.clear();
-            msg_notification_is_posted = false;
+            clearActiveNotifications("change_msg_notification:NOTIFICATION_EDIT_ACTION_CLEAR");
             remove_msg_notification();
         }
         else if (action == NOTIFICATION_EDIT_ACTION_EMPTY_THE_LIST.value)
         {
-            Log.i(TAG, "change_msg_notification:NOTIFICATION_EDIT_ACTION_EMPTY_THE_LIST");
-            // only call this when clicking on the notification to remove it
-            // so the notification is now already removed!
-            global_active_notifications.clear();
-            unread_count_map.clear();
-            msg_notification_is_posted = false;
+            clearActiveNotifications("change_msg_notification:NOTIFICATION_EDIT_ACTION_EMPTY_THE_LIST");
         }
         else if (action == NOTIFICATION_EDIT_ACTION_ADD.value)
         {
@@ -200,6 +192,15 @@ public class HelperMsgNotification
                 update_msg_notification_unread_count();
             }
         }
+    }
+
+    // ---- extracted near-duplicate block (Type-2, 2 occurrences in change_msg_notification) ----
+    private static void clearActiveNotifications(String logLabel)
+    {
+        Log.i(TAG, logLabel);
+        global_active_notifications.clear();
+        unread_count_map.clear();
+        msg_notification_is_posted = false;
     }
 
     /**
