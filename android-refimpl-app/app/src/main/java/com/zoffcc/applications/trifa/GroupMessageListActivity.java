@@ -2138,6 +2138,13 @@ public class GroupMessageListActivity extends AppCompatActivity
     perf_t = SystemClock.elapsedRealtime();
         long offline_num_peers = tox_group_offline_peer_count(conference_num);
 
+        bindOfflineGroupPeers(perf_t, conference_num, offline_num_peers);
+        HelperGeneric.perf_log(TAG, "peers:legacy-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+    }
+
+    // ---- extracted from bindPeerListLegacyMode ----
+    private void bindOfflineGroupPeers(long perf_t, long conference_num, long offline_num_peers)
+    {
         if (offline_num_peers > 0)
         {
             List<group_list_peer> group_peers_offline = new ArrayList<group_list_peer>();
@@ -2205,7 +2212,6 @@ public class GroupMessageListActivity extends AppCompatActivity
             HelperGeneric.perf_log(TAG, "peers:legacy-offline n=" + offline_num_peers + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
     perf_t = SystemClock.elapsedRealtime();
         }
-        HelperGeneric.perf_log(TAG, "peers:legacy-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
     }
 
     // ---- extracted from bindPeerListLegacyMode ----
