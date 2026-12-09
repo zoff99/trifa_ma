@@ -495,11 +495,13 @@ public class ProfileActivity extends AppCompatActivity
         mynick_edittext.setText(global_my_name);
         mystatus_message_edittext.setText(global_my_status_message);
 
-        profile_icon_edit.setOnClickListener(v -> {
+        profile_icon_edit.setOnClickListener(v ->
+        {
             pick_own_avatar_image();
         });
 
-        profile_icon_remove.setOnClickListener(v -> {
+        profile_icon_remove.setOnClickListener(v ->
+        {
             try
             {
                 AlertDialog ad = new AlertDialog.Builder(v.getContext()).
