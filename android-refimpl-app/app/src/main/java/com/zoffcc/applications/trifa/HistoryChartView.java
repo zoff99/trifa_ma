@@ -433,57 +433,7 @@ public class HistoryChartView extends View
         // ASLEEP lane: magenta bars ONLY for real, recorded battery sleeps.
         // Gaps WITHOUT a sleep record (stalled loop, startup, ...) stay blank.
         // ====================================================================
-        {
-            int sCount = TrifaToxService.sleep_history_count;
-            int sFirst = (TrifaToxService.sleep_history_index - sCount + TrifaToxService.SLEEP_HISTORY_SIZE) % TrifaToxService.SLEEP_HISTORY_SIZE;
-            for (int i = 0; i < sCount; i++)
-            {
-                int sIdx = (sFirst + i) % TrifaToxService.SLEEP_HISTORY_SIZE;
-                long sStart = TrifaToxService.sleep_history_start[sIdx];
-                long sEnd = TrifaToxService.sleep_history_end[sIdx];
-                if (sStart <= 0 || sEnd <= sStart)
-                {
-                    continue;
-                }
-                if (sEnd < startTs)
-                {
-                    continue;
-                }   // older than 24h window
-                if (sStart > now)
-                {
-                    break;
-                }        // ring is chronological
-
-                float x1 = xOf(sStart, startTs, minuteWidthPx);
-                float x2 = xOf(sEnd, startTs, minuteWidthPx);
-                if (x2 > nowX)
-                {
-                    x2 = nowX;
-                }       // never draw into the padding strip
-                if (x2 <= x1)
-                {
-                    continue;
-                }
-
-                drawBar(canvas, x1, x2, TRIFAGlobals.APP_STATE.STATE_ASLEEP.value, laneHeight, drawH, cornerRadius, w, maxLanes);
-            }
-
-            // Sleep currently IN PROGRESS (tox loop frozen right now):
-            // live bar from sleep start up to the NOW marker.
-            long liveSleepStart = TrifaToxService.battery_sleep_start_ms;
-            if ((liveSleepStart > 0) && (liveSleepStart <= now))
-            {
-                float x1 = xOf(liveSleepStart, startTs, minuteWidthPx);
-                if (x1 < 0)
-                {
-                    x1 = 0;
-                }
-                if (nowX > x1)
-                {
-                    drawBar(canvas, x1, nowX, TRIFAGlobals.APP_STATE.STATE_ASLEEP.value, laneHeight, drawH, cornerRadius, w, maxLanes);
-                }
-            }
-        }
+        drawSleepSection(canvas, w, now, startTs, minuteWidthPx, laneHeight, drawH, cornerRadius, nowX);
 
         // ====================================================================
         // Push notification section: 3 lanes at the very bottom.
@@ -688,6 +638,62 @@ public class HistoryChartView extends View
 
             badgePaint.setColor(Color.WHITE);
             canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
+        }
+    }
+
+    // ---- extracted from onDraw ----
+    private void drawSleepSection(Canvas canvas, int w, long now, long startTs, float minuteWidthPx, float laneHeight, float drawH, float cornerRadius, float nowX)
+    {
+        {
+            int sCount = TrifaToxService.sleep_history_count;
+            int sFirst = (TrifaToxService.sleep_history_index - sCount + TrifaToxService.SLEEP_HISTORY_SIZE) % TrifaToxService.SLEEP_HISTORY_SIZE;
+            for (int i = 0; i < sCount; i++)
+            {
+                int sIdx = (sFirst + i) % TrifaToxService.SLEEP_HISTORY_SIZE;
+                long sStart = TrifaToxService.sleep_history_start[sIdx];
+                long sEnd = TrifaToxService.sleep_history_end[sIdx];
+                if (sStart <= 0 || sEnd <= sStart)
+                {
+                    continue;
+                }
+                if (sEnd < startTs)
+                {
+                    continue;
+                }   // older than 24h window
+                if (sStart > now)
+                {
+                    break;
+                }        // ring is chronological
+
+                float x1 = xOf(sStart, startTs, minuteWidthPx);
+                float x2 = xOf(sEnd, startTs, minuteWidthPx);
+                if (x2 > nowX)
+                {
+                    x2 = nowX;
+                }       // never draw into the padding strip
+                if (x2 <= x1)
+                {
+                    continue;
+                }
+
+                drawBar(canvas, x1, x2, TRIFAGlobals.APP_STATE.STATE_ASLEEP.value, laneHeight, drawH, cornerRadius, w, maxLanes);
+            }
+
+            // Sleep currently IN PROGRESS (tox loop frozen right now):
+            // live bar from sleep start up to the NOW marker.
+            long liveSleepStart = TrifaToxService.battery_sleep_start_ms;
+            if ((liveSleepStart > 0) && (liveSleepStart <= now))
+            {
+                float x1 = xOf(liveSleepStart, startTs, minuteWidthPx);
+                if (x1 < 0)
+                {
+                    x1 = 0;
+                }
+                if (nowX > x1)
+                {
+                    drawBar(canvas, x1, nowX, TRIFAGlobals.APP_STATE.STATE_ASLEEP.value, laneHeight, drawH, cornerRadius, w, maxLanes);
+                }
+            }
         }
     }
 
