@@ -209,10 +209,12 @@ public class MyExternReceiver extends BroadcastReceiver
         ActivityManager manager = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
         for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE))
         {
-            if (serviceClassName.equals(service.service.getClassName()))
+            if (!(serviceClassName.equals(service.service.getClassName())))
             {
-                return true;
+                continue;
             }
+            return true;
+
         }
         return false;
     }
