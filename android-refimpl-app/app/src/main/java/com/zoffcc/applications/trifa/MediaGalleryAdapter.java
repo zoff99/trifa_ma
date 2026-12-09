@@ -15,6 +15,10 @@ import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 
 public class MediaGalleryAdapter extends RecyclerView.Adapter<MediaGalleryAdapter.GalleryViewHolder> {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_150 = 150;
+
+
     private List<Message_for_img> imageMessages;
     private MediaGalleryActivity activity;
 
@@ -84,7 +88,7 @@ public class MediaGalleryAdapter extends RecyclerView.Adapter<MediaGalleryAdapte
                                 .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
                                 .skipMemoryCache(false)
                                 .apply(req_options)
-                                .override((int) dp2px(150), (int) dp2px(150))
+                                .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
                                 .placeholder(R.drawable.round_loading_animation)
                                 .error(R.drawable.round_loading_animation)
                                 .into(imageView);
@@ -95,7 +99,7 @@ public class MediaGalleryAdapter extends RecyclerView.Adapter<MediaGalleryAdapte
                                 .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
                                 .skipMemoryCache(false)
                                 .apply(req_options)
-                                .override((int) dp2px(150), (int) dp2px(150))
+                                .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
                                 .placeholder(R.drawable.round_loading_animation)
                                 .error(R.drawable.round_loading_animation)
                                 .into(imageView);
@@ -107,7 +111,7 @@ public class MediaGalleryAdapter extends RecyclerView.Adapter<MediaGalleryAdapte
                                 .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
                                 .skipMemoryCache(false)
                                 .apply(req_options)
-                                .override((int) dp2px(150), (int) dp2px(150))
+                                .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
                                 .placeholder(R.drawable.round_loading_animation)
                                 .error(R.drawable.round_loading_animation)
                                 .into(imageView);
@@ -117,7 +121,7 @@ public class MediaGalleryAdapter extends RecyclerView.Adapter<MediaGalleryAdapte
                                 .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
                                 .skipMemoryCache(false)
                                 .apply(req_options)
-                                .override((int) dp2px(150), (int) dp2px(150))
+                                .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
                                 .placeholder(R.drawable.round_loading_animation)
                                 .error(R.drawable.round_loading_animation)
                                 .into(imageView);
