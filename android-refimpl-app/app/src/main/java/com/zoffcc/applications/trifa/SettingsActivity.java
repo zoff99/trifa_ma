@@ -412,30 +412,7 @@ public class SettingsActivity extends AppCompatActivity
             Preference pref_download_push_msg_app = findPreference("download_push_msg_app");
             pref_download_push_msg_app.setSummary("Download the Tox Push Message App for TRIfAma");
 
-            pref_download_push_msg_app.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
-            {
-                @Override
-                public boolean onPreferenceClick(Preference preference)
-                {
-                    String[] destinations = {"Github"};
-
-                    AlertDialog.Builder builder = new AlertDialog.Builder(preference.getContext());
-                    builder.setTitle("Download from:");
-                    builder.setItems(destinations, new DialogInterface.OnClickListener()
-                    {
-                        @Override
-                        public void onClick(DialogInterface dialog, int which)
-                        {
-                            Intent i = new Intent(Intent.ACTION_VIEW);
-                            i.setData(Uri.parse(TOX_PUSH_MSG_APP_WEBDOWNLOAD));
-                            startActivity(i);
-                        }
-                    });
-                    builder.show();
-
-                    return true;
-                }
-            });
+            bindDownloadPushMsgListener(pref_download_push_msg_app);
 
             // ---- custom bootstrap nodes (editor dialog + summary) ----
             Preference pref_custom_bootstrap_nodes = findPreference("custom_bootstrap_nodes");
@@ -606,6 +583,35 @@ public class SettingsActivity extends AppCompatActivity
             {
                 ((SettingsActivity) getActivity()).onSettingsReady();
             }
+        }
+
+        // ---- extracted from onCreatePreferences ----
+        private void bindDownloadPushMsgListener(Preference pref_download_push_msg_app)
+        {
+            pref_download_push_msg_app.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
+            {
+                @Override
+                public boolean onPreferenceClick(Preference preference)
+                {
+                    String[] destinations = {"Github"};
+
+                    AlertDialog.Builder builder = new AlertDialog.Builder(preference.getContext());
+                    builder.setTitle("Download from:");
+                    builder.setItems(destinations, new DialogInterface.OnClickListener()
+                    {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which)
+                        {
+                            Intent i = new Intent(Intent.ACTION_VIEW);
+                            i.setData(Uri.parse(TOX_PUSH_MSG_APP_WEBDOWNLOAD));
+                            startActivity(i);
+                        }
+                    });
+                    builder.show();
+
+                    return true;
+                }
+            });
         }
 
         // ---- extracted from onCreatePreferences ----
