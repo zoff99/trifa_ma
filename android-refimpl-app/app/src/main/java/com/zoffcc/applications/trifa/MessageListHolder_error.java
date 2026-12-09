@@ -39,7 +39,6 @@ public class MessageListHolder_error extends RecyclerView.ViewHolder
     {
         super(itemView);
         Log.i(TAG, "MessageListHolder");
-        Context context = c;
 
         textView = (EmojiTextViewLinks) itemView.findViewById(R.id.m_text);
         textView.addAutoLinkMode(AutoLinkMode.MODE_URL);
