@@ -152,7 +152,10 @@ public class NetProfiler extends AppCompatActivity {
 
         // Setup RecyclerView (Auto-fit columns based on screen width, min 120dp per box)
         int spanCount = getResources().getDisplayMetrics().widthPixels / dpToPx(120);
-        if (spanCount < 2) spanCount = 2;
+        if (spanCount < 2)
+        {
+            spanCount = 2;
+        }
         rvPackets.setLayoutManager(new GridLayoutManager(this, spanCount));
         adapter = new PacketAdapter(packetStats);
         rvPackets.setAdapter(adapter);
@@ -372,9 +375,15 @@ public class NetProfiler extends AppCompatActivity {
     }
 
     private long calculateRate(long currentBytes, long previousBytes, double deltaTimeSec) {
-        if (isFirstSample || deltaTimeSec <= 0.0) return 0;
+        if (isFirstSample || deltaTimeSec <= 0.0)
+        {
+            return 0;
+        }
         long delta = currentBytes - previousBytes;
-        if (delta < 0) delta = 0; // Handle counter wrap-around gracefully
+        if (delta < 0)
+        {
+            delta = 0;
+        } // Handle counter wrap-around gracefully
         return (long) (delta / deltaTimeSec);
     }
 
@@ -460,15 +469,24 @@ public class NetProfiler extends AppCompatActivity {
             long awakeDur = TrifaToxService.last_awake_durations[readIdx];
 
             if (reason != null && time > 0) {
-                if (hasHistory) sb.append("\n");
+                if (hasHistory)
+                {
+                    sb.append("\n");
+                }
 
                 String code = wakeupCode(reason);
                 String ago = formatTimeAgo(now - time);
 
                 // Format: 🔔push(2m ago) 💤20m ⚡5m
                 sb.append(code).append("(").append(ago).append(" ago)");
-                if (sleepDur > 0) sb.append(" 💤").append(formatDurationShort(sleepDur));
-                if (awakeDur > 0) sb.append(" ⚡").append(formatDurationShort(awakeDur));
+                if (sleepDur > 0)
+                {
+                    sb.append(" 💤").append(formatDurationShort(sleepDur));
+                }
+                if (awakeDur > 0)
+                {
+                    sb.append(" ⚡").append(formatDurationShort(awakeDur));
+                }
 
                 hasHistory = true;
             }
@@ -479,17 +497,32 @@ public class NetProfiler extends AppCompatActivity {
 
     /** Compact but specific code for the one-line view. */
     private String wakeupCode(String reason) {
-        if (reason == null || reason.isEmpty()) return "?";
+        if (reason == null || reason.isEmpty())
+        {
+            return "?";
+        }
 
         if (reason.startsWith("INT:")) {
             String exc = reason.substring(4);
             int colon = exc.indexOf(':');
-            if (colon > 0) exc = exc.substring(0, colon);
-            if (exc.length() > 10) exc = exc.substring(0, 10);
+            if (colon > 0)
+            {
+                exc = exc.substring(0, colon);
+            }
+            if (exc.length() > 10)
+            {
+                exc = exc.substring(0, 10);
+            }
             return "⚠️" + exc;
         }
-        if (reason.startsWith("PUSH_NTFY")) return "🔔push";
-        if (reason.startsWith("PUSH_")) return "🔔" + reason.substring(5).toLowerCase(Locale.US);
+        if (reason.startsWith("PUSH_NTFY"))
+        {
+            return "🔔push";
+        }
+        if (reason.startsWith("PUSH_"))
+        {
+            return "🔔" + reason.substring(5).toLowerCase(Locale.US);
+        }
 
         switch (reason) {
             case "SCHED_FULL":   return "⏰full";
@@ -513,7 +546,10 @@ public class NetProfiler extends AppCompatActivity {
             case "TRIG_UNKNOWN": return "❓trig";
             default:
                 String r = reason.toLowerCase(Locale.US);
-                if (r.length() > 12) r = r.substring(0, 12);
+                if (r.length() > 12)
+                {
+                    r = r.substring(0, 12);
+                }
                 return r;
         }
     }
@@ -538,8 +574,14 @@ public class NetProfiler extends AppCompatActivity {
 
                 sb.append("⏰ ").append(ts).append("  (").append(formatTimeAgo(now - time)).append(" ago)\n");
                 sb.append("   Reason: ").append(reason).append("\n");
-                if (sleepDur > 0) sb.append("   💤 Sleep duration: ").append(formatDuration(sleepDur)).append("\n");
-                if (awakeDur > 0) sb.append("   ⚡ Awake before sleep: ").append(formatDuration(awakeDur)).append("\n");
+                if (sleepDur > 0)
+                {
+                    sb.append("   💤 Sleep duration: ").append(formatDuration(sleepDur)).append("\n");
+                }
+                if (awakeDur > 0)
+                {
+                    sb.append("   ⚡ Awake before sleep: ").append(formatDuration(awakeDur)).append("\n");
+                }
                 sb.append("\n");
                 hasHistory = true;
             }
@@ -563,25 +605,49 @@ public class NetProfiler extends AppCompatActivity {
     }
 
     private String formatDurationShort(long ms) {
-        if (ms < 0) ms = 0;
+        if (ms < 0)
+        {
+            ms = 0;
+        }
         long sec = ms / 1000;
-        if (sec < 60) return sec + "s";
+        if (sec < 60)
+        {
+            return sec + "s";
+        }
         long min = sec / 60;
-        if (min < 60) return min + "m";
+        if (min < 60)
+        {
+            return min + "m";
+        }
         long hr = min / 60;
-        if (hr < 24) return hr + "h " + (min % 60) + "m";
+        if (hr < 24)
+        {
+            return hr + "h " + (min % 60) + "m";
+        }
         long days = hr / 24;
         return days + "d " + (hr % 24) + "h";
     }
 
     private String formatTimeAgo(long ms) {
-        if (ms < 0) ms = 0;
+        if (ms < 0)
+        {
+            ms = 0;
+        }
         long sec = ms / 1000;
-        if (sec < 60) return sec + "s";
+        if (sec < 60)
+        {
+            return sec + "s";
+        }
         long min = sec / 60;
-        if (min < 60) return min + "m";
+        if (min < 60)
+        {
+            return min + "m";
+        }
         long hr = min / 60;
-        if (hr < 24) return hr + "h";
+        if (hr < 24)
+        {
+            return hr + "h";
+        }
         long days = hr / 24;
         return days + "d";
     }
@@ -592,7 +658,10 @@ public class NetProfiler extends AppCompatActivity {
      * Example output: "02h 15m 30s (45.2%)"
      */
     private String formatSleepWithPercent(long sleepMs, long uptimeMs) {
-        if (sleepMs < 0) sleepMs = 0;
+        if (sleepMs < 0)
+        {
+            sleepMs = 0;
+        }
         long seconds = sleepMs / 1000;
         long minutes = seconds / 60;
         long hours = minutes / 60;
@@ -630,13 +699,22 @@ public class NetProfiler extends AppCompatActivity {
         double maxBpsLinear = 500.0 * 1024.0;
         float sentWidthRatio = (float) Math.min(Math.max(sentBps / maxBpsLinear, 0.02), 1.0);
         float recvWidthRatio = (float) Math.min(Math.max(recvBps / maxBpsLinear, 0.02), 1.0);
-        if (sentBps == 0) sentWidthRatio = 0;
-        if (recvBps == 0) recvWidthRatio = 0;
+        if (sentBps == 0)
+        {
+            sentWidthRatio = 0;
+        }
+        if (recvBps == 0)
+        {
+            recvWidthRatio = 0;
+        }
 
         // Linear width based on 3 Gc/s max for CPU
         double maxCpsLinear = 3_000_000_000.0;
         float cpuWidthRatio = (float) Math.min(Math.max(cpuCps / maxCpsLinear, 0.02), 1.0);
-        if (cpuCps == 0) cpuWidthRatio = 0;
+        if (cpuCps == 0)
+        {
+            cpuWidthRatio = 0;
+        }
 
         viewSentHeat.setBackgroundColor(sentColor);
         viewRecvHeat.setBackgroundColor(recvColor);
@@ -700,39 +778,75 @@ public class NetProfiler extends AppCompatActivity {
     // --- Formatting & Math Helpers ---
 
     public static String formatBytes(long bytes) {
-        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024)
+        {
+            return bytes + " B";
+        }
         double kb = bytes / 1024.0;
-        if (kb < 1024) return String.format(Locale.US, "%.1f KB", kb);
+        if (kb < 1024)
+        {
+            return String.format(Locale.US, "%.1f KB", kb);
+        }
         double mb = kb / 1024.0;
-        if (mb < 1024) return String.format(Locale.US, "%.2f MB", mb);
+        if (mb < 1024)
+        {
+            return String.format(Locale.US, "%.2f MB", mb);
+        }
         double gb = mb / 1024.0;
         return String.format(Locale.US, "%.2f GB", gb);
     }
 
     public static String formatRate(long bytesPerSec) {
-        if (bytesPerSec <= 0) return "0 B/s";
-        if (bytesPerSec < 1024) return bytesPerSec + " B/s";
+        if (bytesPerSec <= 0)
+        {
+            return "0 B/s";
+        }
+        if (bytesPerSec < 1024)
+        {
+            return bytesPerSec + " B/s";
+        }
         double kb = bytesPerSec / 1024.0;
-        if (kb < 1024) return String.format(Locale.US, "%.1f KB/s", kb);
+        if (kb < 1024)
+        {
+            return String.format(Locale.US, "%.1f KB/s", kb);
+        }
         double mb = kb / 1024.0;
-        if (mb < 1024) return String.format(Locale.US, "%.2f MB/s", mb);
+        if (mb < 1024)
+        {
+            return String.format(Locale.US, "%.2f MB/s", mb);
+        }
         double gb = mb / 1024.0;
         return String.format(Locale.US, "%.2f GB/s", gb);
     }
 
     public static String formatCycles(long cps) {
-        if (cps <= 0) return "0 c/s";
-        if (cps < 1000) return cps + " c/s";
+        if (cps <= 0)
+        {
+            return "0 c/s";
+        }
+        if (cps < 1000)
+        {
+            return cps + " c/s";
+        }
         double k = cps / 1000.0;
-        if (k < 1000) return String.format(Locale.US, "%.1f Kc/s", k);
+        if (k < 1000)
+        {
+            return String.format(Locale.US, "%.1f Kc/s", k);
+        }
         double m = k / 1000.0;
-        if (m < 1000) return String.format(Locale.US, "%.1f Mc/s", m);
+        if (m < 1000)
+        {
+            return String.format(Locale.US, "%.1f Mc/s", m);
+        }
         double g = m / 1000.0;
         return String.format(Locale.US, "%.2f Gc/s", g);
     }
 
     public static String formatUptime(long millis) {
-        if (millis < 0) return "00:00:00";
+        if (millis < 0)
+        {
+            return "00:00:00";
+        }
         long totalSeconds = millis / 1000;
         long hours = totalSeconds / 3600;
         long minutes = (totalSeconds % 3600) / 60;
@@ -744,7 +858,10 @@ public class NetProfiler extends AppCompatActivity {
      * Formats milliseconds into a human-readable duration string (e.g., "1d 02h 30m 15s").
      */
     private String formatDuration(long ms) {
-        if (ms < 0) ms = 0;
+        if (ms < 0)
+        {
+            ms = 0;
+        }
         long seconds = ms / 1000;
         long minutes = seconds / 60;
         long hours = minutes / 60;
@@ -766,7 +883,10 @@ public class NetProfiler extends AppCompatActivity {
     }
 
     public static float rateToHeatRatio(long bytesPerSec) {
-        if (bytesPerSec <= 0) return 0f;
+        if (bytesPerSec <= 0)
+        {
+            return 0f;
+        }
         double maxBps = 500.0 * 1024.0;
         double logMax = Math.log10(maxBps);
         double logVal = Math.log10(Math.max(bytesPerSec, 1.0));
@@ -779,7 +899,10 @@ public class NetProfiler extends AppCompatActivity {
      * Uses a shifted log scale from 10 Mc/s to 10 Gc/s.
      */
     public static float cpuToHeatRatio(long cps) {
-        if (cps <= 10_000_000L) return 0f; // Below 10 Mc/s is essentially idle
+        if (cps <= 10_000_000L)
+        {
+            return 0f;
+        } // Below 10 Mc/s is essentially idle
         double logMax = 3.0; // 10 Mc/s to 10 Gc/s is 3 decades
         double logVal = Math.log10(cps / 10_000_000.0);
         float ratio = (float) Math.min(Math.max(logVal / logMax, 0.0), 1.0);
@@ -804,10 +927,22 @@ public class NetProfiler extends AppCompatActivity {
         int C_HIGH = Color.parseColor("#FFEB3B");
         int C_MAX  = Color.parseColor("#F44336");
 
-        if (r == 0f) return C_NONE;
-        if (r < 0.25f) return lerpColor(C_LOW1, C_LOW2, r / 0.25f);
-        if (r < 0.5f) return lerpColor(C_LOW2, C_MED, (r - 0.25f) / 0.25f);
-        if (r < 0.75f) return lerpColor(C_MED, C_HIGH, (r - 0.5f) / 0.25f);
+        if (r == 0f)
+        {
+            return C_NONE;
+        }
+        if (r < 0.25f)
+        {
+            return lerpColor(C_LOW1, C_LOW2, r / 0.25f);
+        }
+        if (r < 0.5f)
+        {
+            return lerpColor(C_LOW2, C_MED, (r - 0.25f) / 0.25f);
+        }
+        if (r < 0.75f)
+        {
+            return lerpColor(C_MED, C_HIGH, (r - 0.5f) / 0.25f);
+        }
         return lerpColor(C_HIGH, C_MAX, (r - 0.75f) / 0.25f);
     }
 
