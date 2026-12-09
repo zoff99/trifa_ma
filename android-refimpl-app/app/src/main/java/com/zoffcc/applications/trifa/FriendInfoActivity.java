@@ -223,6 +223,46 @@ public class FriendInfoActivity extends AppCompatActivity
                 getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
         profile_icon.setImageDrawable(d1);
 
+        startFriendInfoBackgroundLoad();
+
+
+        try
+        {
+            String fname = get_vfs_image_filename_friend_avatar(friendnum);
+            // Log.i(TAG, "fname=" + fname);
+            if (fname != null)
+            {
+                put_vfs_image_on_imageview_real(this, profile_icon, d1, fname, false, true, main_get_friend(friendnum));
+            }
+            else
+            {
+                // Log.i(TAG, "indenticon:001");
+
+                final FriendList f = (FriendList) orma.selectFromFriendList().
+                        tox_public_key_stringEq(friend_pubkey).
+                        toList().get(0);
+
+                create_avatar_identicon_for_pubkey(f.tox_public_key_string);
+                set_friend_avatar_update(friend_pubkey, true);
+
+                String fname3 = get_vfs_image_filename_friend_avatar(friendnum);
+                if (fname3 != null)
+                {
+                    put_vfs_image_on_imageview_real(this, profile_icon, d1, fname3, false, true, f);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "EE2:" + e.getMessage());
+        }
+
+    }
+
+    // ---- extracted from onCreate ----
+    private void startFriendInfoBackgroundLoad()
+    {
         try
         {
             final long friendnum_ = friendnum;
@@ -279,40 +319,6 @@ public class FriendInfoActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
-
-
-        try
-        {
-            String fname = get_vfs_image_filename_friend_avatar(friendnum);
-            // Log.i(TAG, "fname=" + fname);
-            if (fname != null)
-            {
-                put_vfs_image_on_imageview_real(this, profile_icon, d1, fname, false, true, main_get_friend(friendnum));
-            }
-            else
-            {
-                // Log.i(TAG, "indenticon:001");
-
-                final FriendList f = (FriendList) orma.selectFromFriendList().
-                        tox_public_key_stringEq(friend_pubkey).
-                        toList().get(0);
-
-                create_avatar_identicon_for_pubkey(f.tox_public_key_string);
-                set_friend_avatar_update(friend_pubkey, true);
-
-                String fname3 = get_vfs_image_filename_friend_avatar(friendnum);
-                if (fname3 != null)
-                {
-                    put_vfs_image_on_imageview_real(this, profile_icon, d1, fname3, false, true, f);
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "EE2:" + e.getMessage());
-        }
-
     }
 
     // ---- extracted from onCreate ----
