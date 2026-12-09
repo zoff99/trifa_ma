@@ -235,8 +235,6 @@ public class CallAudioService extends Service
                     running = true;
                     int res = 0;
                     long nextWakeTime = SystemClock.uptimeMillis();
-                    int framesProduced = 0;
-                    long windowStart = nextWakeTime;
 
                     while (running)
                     {
