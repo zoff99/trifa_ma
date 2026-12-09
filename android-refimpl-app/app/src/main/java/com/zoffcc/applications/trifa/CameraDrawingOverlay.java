@@ -37,9 +37,15 @@ import static com.zoffcc.applications.trifa.CallingActivity.toggle_osd_views;
 public class CameraDrawingOverlay extends SurfaceView
 {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_480 = 480;
+    private static final double VALUE_0_75 = 0.75;
+    private static final int VALUE_640 = 640;
+
+
     Bitmap maskBitmap = null;
     boolean flipimage = false;
-    Rect r = new Rect(0, 0, (int) (480 * 0.75), (int) (640 * 0.75));
+    Rect r = new Rect(0, 0, (int) (VALUE_480 * VALUE_0_75), (int) (VALUE_640 * VALUE_0_75));
     private float my_alpha = 1.0f;
 
     public CameraDrawingOverlay(Context context)
