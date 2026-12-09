@@ -44,6 +44,10 @@ import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
  */
 final class ChatFtIncomingCard
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_0_55F = 0.55f;
+
     static final int STATE_ACCEPT = 0;
     static final int STATE_PAUSED = 1;
     static final int STATE_CANCELED = 2;
@@ -130,9 +134,9 @@ final class ChatFtIncomingCard
 
                 // dim the file row and strike through the file name
                 name.setPaintFlags(name.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-                name.setAlpha(0.55f);
-                meta.setAlpha(0.55f);
-                file_icon.setAlpha(0.55f);
+                name.setAlpha(VALUE_0_55F);
+                meta.setAlpha(VALUE_0_55F);
+                file_icon.setAlpha(VALUE_0_55F);
             }
             else if (state == STATE_RECEIVED)
             {
