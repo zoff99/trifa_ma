@@ -147,7 +147,8 @@ final class ChatVoiceWaveformExtractor
         }
 
         final Context app = context.getApplicationContext();
-        EXEC.execute(() -> {
+        EXEC.execute(() ->
+        {
             WaveformData data = null;
             try
             {
@@ -179,7 +180,8 @@ final class ChatVoiceWaveformExtractor
             }
             if (waiters != null)
             {
-                MAIN.post(() -> {
+                MAIN.post(() ->
+                {
                     for (Callback waiter : waiters)
                     {
                         try
