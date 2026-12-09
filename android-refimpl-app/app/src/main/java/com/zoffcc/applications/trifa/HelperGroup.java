@@ -1696,6 +1696,7 @@ public class HelperGroup
         }
     }
 
+    // FLOW group-file | in | proc | parse incoming group file header/data -> DB + UI
     static void handle_incoming_group_file(long group_number, long peer_id, byte[] data, long length, long header)
     {
         // HINT: ok we have a group file
@@ -1953,6 +1954,7 @@ public class HelperGroup
         t.start();
     }
 
+    // FLOW group-file | out | proc | sync history incl files -> send_ngch_syncfile
     static void sync_group_message_history(final long group_number, final long peer_id)
     {
         final String peer_pubkey = tox_group_peer_get_public_key__wrapper(group_number, peer_id);
@@ -2164,6 +2166,7 @@ public class HelperGroup
         }
     }
 
+    // FLOW group-file | out | wrap | build file packet -> native tox_group_send_custom_private_packet
     private static void send_ngch_syncfile(final String group_identifier, final String peer_pubkey, final GroupMessage m)
     {
         try
@@ -2343,6 +2346,7 @@ public class HelperGroup
             byte[] data = new byte[data_length];
             data_buf.rewind();
             data_buf.get(data);
+            // FLOW group-file | out | nat | tox_group_send_custom_private_packet (file bytes)
             tox_group_send_custom_private_packet(tox_group_by_groupid__wrapper(group_identifier),
                                                               get_group_peernum_from_peer_pubkey(group_identifier,
                                                                                                  peer_pubkey), 1, data,
@@ -2569,6 +2573,7 @@ public class HelperGroup
         }
     }
 
+    // FLOW group-file | in | proc | parse synced group file -> group_file_add_from_sync
     static void handle_incoming_sync_group_file(final long group_number, final long peer_id, final byte[] data, final long length)
     {
         try
@@ -2715,6 +2720,7 @@ public class HelperGroup
         }
     }
 
+    // FLOW group-file | in | db | persist GroupMessage file row + refresh group UI
     private static void group_file_add_from_sync(final String group_identifier, final String syncer_pubkey,
                                                  final long sender_peer_num,
                                                  final String original_sender_peerpubkey,

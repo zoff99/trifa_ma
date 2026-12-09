@@ -9772,6 +9772,7 @@ public class MainActivity extends AppCompatActivity
             {
                 if ((data[6] == (byte) 0x1) && (data[7] == (byte) 0x11))
                 {
+                    // FLOW group-file | in | proc | group custom packet carries file -> HelperGroup.handle_incoming_group_file
                     handle_incoming_group_file(group_number, peer_id, data, length, header_ngc_histsync_and_files);
                 }
                 else
@@ -9947,6 +9948,7 @@ public class MainActivity extends AppCompatActivity
                 if (length >= (header_syncfile + 1))
                 {
                     // Log.i(TAG, "group_custom_private_packet_cb: got ngch_syncfile");
+                    // FLOW group-file | in | proc | sync private packet carries file -> HelperGroup.handle_incoming_sync_group_file
                     handle_incoming_sync_group_file(group_number, peer_id, data, length);
                 }
             }
