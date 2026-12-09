@@ -99,6 +99,11 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class FriendListHolder extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_99 = 99;
+
     private static final String TAG = "trifa.FriendListHolder";
 
     private FriendList friendlist;
@@ -587,11 +592,11 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         {
             if (is_nightmode_active(context))
             {
-                avatar.setBorderWidth((int) dp2px(4));
+                avatar.setBorderWidth((int) dp2px(VALUE_4));
             }
             else
             {
-                avatar.setBorderWidth((int) dp2px(4));
+                avatar.setBorderWidth((int) dp2px(VALUE_4));
             }
         }
         catch (Exception e)
@@ -608,7 +613,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
             if (new_messages_count > 0)
             {
-                if (new_messages_count > 99)
+                if (new_messages_count > VALUE_99)
                 {
                     unread_count.setText("+"); //("∞");
                 }
