@@ -82,11 +82,17 @@ public class DocumentExporter {
      * @return The Uri of the created file, or null if failed.
      */
     public Uri createFileUri(String fileName, String mimeType) {
-        if (!hasUsableTree(treeUri)) return null;
+        if (!hasUsableTree(treeUri))
+        {
+            return null;
+        }
 
         try {
             DocumentFile directoryFile = DocumentFile.fromTreeUri(activity, treeUri);
-            if (directoryFile == null) return null;
+            if (directoryFile == null)
+            {
+                return null;
+            }
 
             // Delete existing file to prevent SAF from appending " (1)" to the filename
             DocumentFile existing = directoryFile.findFile(fileName);
@@ -163,7 +169,9 @@ public class DocumentExporter {
                 try {
                     activity.getContentResolver().releasePersistableUriPermission(treeUri,
                                                                                   Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-                } catch (Exception ignored) {}
+                } catch (Exception ignored)
+                {
+                }
             }
         }
         // --------------------------
@@ -171,7 +179,9 @@ public class DocumentExporter {
         try {
             activity.getContentResolver().takePersistableUriPermission(picked,
                                                                        Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-        } catch (Exception ignored) {}
+        } catch (Exception ignored)
+        {
+        }
 
         treeUri = picked;
         saveTreeUri(picked);
@@ -191,12 +201,20 @@ public class DocumentExporter {
 
     private Uri loadSavedTreeUri() {
         String s = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getString(prefsKey, null);
-        if (s == null) return null;
+        if (s == null)
+        {
+            return null;
+        }
         try {
             Uri u = Uri.parse(s);
-            if (hasUsableTree(u)) return u;
+            if (hasUsableTree(u))
+            {
+                return u;
+            }
             activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().remove(prefsKey).apply();
-        } catch (Exception e) {}
+        } catch (Exception e)
+        {
+        }
         return null;
     }
 
@@ -205,16 +223,24 @@ public class DocumentExporter {
     }
 
     private boolean hasUsableTree(Uri u) {
-        if (u == null) return false;
+        if (u == null)
+        {
+            return false;
+        }
         try {
             List<UriPermission> perms = activity.getContentResolver().getPersistedUriPermissions();
-            if (perms == null) return false;
+            if (perms == null)
+            {
+                return false;
+            }
             for (UriPermission p : perms) {
                 if (p.getUri().equals(u) && p.isWritePermission()) {
                     return true;
                 }
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored)
+        {
+        }
         return false;
     }
 
@@ -223,7 +249,10 @@ public class DocumentExporter {
      * This prevents us from accidentally revoking a folder permission that is still in use by another part of the app.
      */
     private boolean isUriUsedByOtherExporters(Uri uriToCheck, String currentPrefsKey) {
-        if (uriToCheck == null) return false;
+        if (uriToCheck == null)
+        {
+            return false;
+        }
         String uriString = uriToCheck.toString();
 
         try {
@@ -233,14 +262,19 @@ public class DocumentExporter {
             for (Map.Entry<String, ?> entry : allEntries.entrySet()) {
                 String key = entry.getKey();
                 // Skip the current exporter's key, as it's about to be overwritten
-                if (key.equals(currentPrefsKey)) continue;
+                if (key.equals(currentPrefsKey))
+                {
+                    continue;
+                }
 
                 Object value = entry.getValue();
                 if (value instanceof String && value.equals(uriString)) {
                     return true; // Found it in another exporter's prefs
                 }
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored)
+        {
+        }
         return false;
     }
 }
