@@ -259,24 +259,7 @@ public class GroupInfoActivity extends AppCompatActivity
         group_update_connected_status_on_groupinfo(group_num);
 
         final long group_num_ = group_num;
-        group_reconnect_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    tox_group_reconnect(group_num_);
-                    update_savedata_file_wrapper();
-                    clear_group_group_we_left(group_id);
-                    group_update_connected_status_on_groupinfo(group_num_);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        bindReconnectButton(group_num_);
 
 
         group_dumpofflinepeers_button.setOnClickListener(new View.OnClickListener()
@@ -445,6 +428,29 @@ public class GroupInfoActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindReconnectButton(long group_num_)
+    {
+        group_reconnect_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    tox_group_reconnect(group_num_);
+                    update_savedata_file_wrapper();
+                    clear_group_group_we_left(group_id);
+                    group_update_connected_status_on_groupinfo(group_num_);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
