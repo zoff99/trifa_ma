@@ -495,45 +495,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         // (5) optional SurfaceView for native incoming-video rendering (default on)
         incoming_video_surface_view = (SurfaceView) findViewById(R.id.incoming_video_surface);
-        if (incoming_video_surface_view != null)
-        {
-            incoming_video_surface_view.getHolder().addCallback(new SurfaceHolder.Callback()
-            {
-                @Override
-                public void surfaceCreated(SurfaceHolder holder)
-                {
-                    MainActivity.video_in_surface = holder.getSurface();
-                    Log.i(TAG, "incoming video surface created");
-                    update_incoming_video_surface_rotation();
-                    update_incoming_video_surface_visibility();
-                    update_incoming_video_aspect_layout();
-                }
-
-                @Override
-                public void surfaceChanged(SurfaceHolder holder, int format, int width, int height)
-                {
-                    update_incoming_video_surface_rotation();
-                    update_incoming_video_aspect_layout();
-                }
-
-                @Override
-                public void surfaceDestroyed(SurfaceHolder holder)
-                {
-                    MainActivity.video_in_surface = null;
-                    incoming_surface_active = false;
-                    Log.i(TAG, "incoming video surface destroyed");
-                    try
-                    {
-                        MainActivity.releaseYUVSurfaceCache_native();
-                    }
-                    catch (Throwable t)
-                    {
-                        t.printStackTrace();
-                    }
-                    update_incoming_video_surface_visibility();
-                }
-            });
-        }
+        setupIncomingVideoSurfaceView();
         update_incoming_video_surface_visibility();
 
         calling_activity_top_viewgroup_vg = (ViewGroup) findViewById(R.id.calling_activity_top_viewgroup);
@@ -908,6 +870,50 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setupDeclineButtonTouchListener();
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupIncomingVideoSurfaceView()
+    {
+        if (incoming_video_surface_view != null)
+        {
+            incoming_video_surface_view.getHolder().addCallback(new SurfaceHolder.Callback()
+            {
+                @Override
+                public void surfaceCreated(SurfaceHolder holder)
+                {
+                    MainActivity.video_in_surface = holder.getSurface();
+                    Log.i(TAG, "incoming video surface created");
+                    update_incoming_video_surface_rotation();
+                    update_incoming_video_surface_visibility();
+                    update_incoming_video_aspect_layout();
+                }
+
+                @Override
+                public void surfaceChanged(SurfaceHolder holder, int format, int width, int height)
+                {
+                    update_incoming_video_surface_rotation();
+                    update_incoming_video_aspect_layout();
+                }
+
+                @Override
+                public void surfaceDestroyed(SurfaceHolder holder)
+                {
+                    MainActivity.video_in_surface = null;
+                    incoming_surface_active = false;
+                    Log.i(TAG, "incoming video surface destroyed");
+                    try
+                    {
+                        MainActivity.releaseYUVSurfaceCache_native();
+                    }
+                    catch (Throwable t)
+                    {
+                        t.printStackTrace();
+                    }
+                    update_incoming_video_surface_visibility();
+                }
+            });
+        }
     }
 
     // ---- extracted from onCreate ----
