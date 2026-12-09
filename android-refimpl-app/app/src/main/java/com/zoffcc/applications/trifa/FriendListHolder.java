@@ -180,23 +180,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         bindFirstIpAddress(fl);
 
         friend_line_container.setBackground(null);
-        if (fl.last_online_timestamp == LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
-        {
-            // friend_line_container.setBackgroundResource(R.drawable.friend_list_neveronline_round_bg);
-            friend_line_container.setBackgroundColor(context.getResources().getColor(R.color.md_amber_300));
-        }
-        else
-        {
-            if (fl.added_timestamp > (System.currentTimeMillis() - ONE_HOUR_IN_MS))
-            {
-                friend_line_container.setBackgroundColor(context.getResources().getColor(R.color.md_amber_700));
-            }
-            else
-            {
-                // friend_line_container.setBackgroundResource(R.drawable.friend_list_round_bg);
-                friend_line_container.setBackgroundColor(Color.TRANSPARENT);
-            }
-        }
+        bindOnlineOfflineBackground(fl);
 
         // Log.i(TAG, "lot=" + fl.last_online_timestamp + " -> " + LAST_ONLINE_TIMSTAMP_ONLINE_NOW);
         if (fl.last_online_timestamp_real == LAST_ONLINE_TIMSTAMP_ONLINE_NOW)
@@ -599,6 +583,28 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
 
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindOnlineOfflineBackground(FriendList fl)
+    {
+        if (fl.last_online_timestamp == LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
+        {
+            // friend_line_container.setBackgroundResource(R.drawable.friend_list_neveronline_round_bg);
+            friend_line_container.setBackgroundColor(context.getResources().getColor(R.color.md_amber_300));
+        }
+        else
+        {
+            if (fl.added_timestamp > (System.currentTimeMillis() - ONE_HOUR_IN_MS))
+            {
+                friend_line_container.setBackgroundColor(context.getResources().getColor(R.color.md_amber_700));
+            }
+            else
+            {
+                // friend_line_container.setBackgroundResource(R.drawable.friend_list_round_bg);
+                friend_line_container.setBackgroundColor(Color.TRANSPARENT);
+            }
+        }
     }
 
     // ---- extracted from bindFriendList ----
