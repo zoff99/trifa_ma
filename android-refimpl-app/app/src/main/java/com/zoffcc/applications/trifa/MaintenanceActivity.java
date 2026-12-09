@@ -285,63 +285,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupExportEncryptedChatsClickListener(this_context);
 
-        button_full_import.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                FullImportLog.info("button_full_import clicked: activity=" +
-                                   FullImportLog.describe_activity(this_activity));
-
-                try
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setIcon(R.drawable.ic_full_import_warning);
-                    builder.setTitle(R.string.full_import_confirm_title);
-                    builder.setMessage(R.string.full_import_confirm_message);
-
-                    builder.setPositiveButton(R.string.full_import_confirm_ok, new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int id)
-                        {
-                            FullImportLog.info("first import warning accepted");
-                            confirm_full_import_again(this_activity);
-                        }
-                    });
-                    builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int id)
-                        {
-                            FullImportLog.info("first import warning cancelled");
-                        }
-                    });
-
-                    AlertDialog dialog = builder.create();
-                    dialog.setOnCancelListener(new DialogInterface.OnCancelListener()
-                    {
-                        @Override
-                        public void onCancel(DialogInterface dialog)
-                        {
-                            FullImportLog.info("first import warning dialog cancelled");
-                        }
-                    });
-                    dialog.setOnDismissListener(new DialogInterface.OnDismissListener()
-                    {
-                        @Override
-                        public void onDismiss(DialogInterface dialog)
-                        {
-                            FullImportLog.info("first import warning dialog dismissed");
-                        }
-                    });
-                    dialog.show();
-                    FullImportLog.info("first import warning dialog shown");
-                }
-                catch (Exception e)
-                {
-                    FullImportLog.error("first import warning dialog failed", e);
-                }
-            }
-        });
+        setupFullImportClickListener(this_context, this_activity);
 
         button_full_export.setOnClickListener(new View.OnClickListener()
         {
@@ -787,6 +731,68 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupFullImportClickListener(Context this_context, Activity this_activity)
+    {
+        button_full_import.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                FullImportLog.info("button_full_import clicked: activity=" +
+                                   FullImportLog.describe_activity(this_activity));
+
+                try
+                {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
+                    builder.setIcon(R.drawable.ic_full_import_warning);
+                    builder.setTitle(R.string.full_import_confirm_title);
+                    builder.setMessage(R.string.full_import_confirm_message);
+
+                    builder.setPositiveButton(R.string.full_import_confirm_ok, new DialogInterface.OnClickListener()
+                    {
+                        public void onClick(DialogInterface dialog, int id)
+                        {
+                            FullImportLog.info("first import warning accepted");
+                            confirm_full_import_again(this_activity);
+                        }
+                    });
+                    builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener()
+                    {
+                        public void onClick(DialogInterface dialog, int id)
+                        {
+                            FullImportLog.info("first import warning cancelled");
+                        }
+                    });
+
+                    AlertDialog dialog = builder.create();
+                    dialog.setOnCancelListener(new DialogInterface.OnCancelListener()
+                    {
+                        @Override
+                        public void onCancel(DialogInterface dialog)
+                        {
+                            FullImportLog.info("first import warning dialog cancelled");
+                        }
+                    });
+                    dialog.setOnDismissListener(new DialogInterface.OnDismissListener()
+                    {
+                        @Override
+                        public void onDismiss(DialogInterface dialog)
+                        {
+                            FullImportLog.info("first import warning dialog dismissed");
+                        }
+                    });
+                    dialog.show();
+                    FullImportLog.info("first import warning dialog shown");
+                }
+                catch (Exception e)
+                {
+                    FullImportLog.error("first import warning dialog failed", e);
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
