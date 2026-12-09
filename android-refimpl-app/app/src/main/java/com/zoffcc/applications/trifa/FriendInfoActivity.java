@@ -217,66 +217,7 @@ public class FriendInfoActivity extends AppCompatActivity
 
         fi_pushurl_textview.setText("");
 
-        try
-        {
-            if (pushurl_for_friend == null)
-            {
-                fi_pushurl_text.setVisibility(View.GONE);
-                fi_pushurl_textview.setVisibility(View.GONE);
-                copy_push.setVisibility(View.GONE);
-                remove_friend_pushurl_button.setVisibility(View.GONE);
-            }
-            else
-            {
-                fi_pushurl_text.setVisibility(View.VISIBLE);
-                fi_pushurl_textview.setVisibility(View.VISIBLE);
-                copy_push.setVisibility(View.VISIBLE);
-                fi_pushurl_textview.setText(pushurl_for_friend);
-
-                boolean is_valid = false;
-                if (pushurl_for_friend.length() > "https://".length())
-                {
-                    if (is_valid_pushurl_for_friend_with_whitelist(pushurl_for_friend))
-                    {
-                        is_valid = true;
-                    }
-                }
-
-                if (!is_valid)
-                {
-                    Spannable spannable = new SpannableString(pushurl_for_friend + "\n" + "(*invalid*)");
-                    spannable.setSpan(new ForegroundColorSpan(Color.RED), pushurl_for_friend.length(),
-                                      (pushurl_for_friend + "\n" + "(*invalid*)").length(),
-                                      Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                    fi_pushurl_textview.setText(spannable, TextView.BufferType.SPANNABLE);
-                }
-                else
-                {
-                    Spannable spannable = new SpannableString(pushurl_for_friend + "\n" + "( OK )");
-                    spannable.setSpan(new ForegroundColorSpan(darkenColor(Color.GREEN, VALUE_0_3F)),
-                                      pushurl_for_friend.length(), (pushurl_for_friend + "\n" + "( OK )").length(),
-                                      Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                    fi_pushurl_textview.setText(spannable, TextView.BufferType.SPANNABLE);
-                }
-
-                remove_friend_pushurl_button.setText("remove Friend Push URL");
-                // Removing the push URL stops push wake-ups for this friend,
-                // so ask the user before doing it.
-                remove_friend_pushurl_button.setOnClickListener(new View.OnClickListener()
-                {
-                    @Override
-                    public void onClick(View v)
-                    {
-                        confirm_remove_pushurl();
-                    }
-                });
-                remove_friend_pushurl_button.setVisibility(View.VISIBLE);
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        bindFriendPushUrlViews(copy_push, pushurl_for_friend);
 
         final Drawable d1 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
                 getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
@@ -372,6 +313,71 @@ public class FriendInfoActivity extends AppCompatActivity
             Log.i(TAG, "EE2:" + e.getMessage());
         }
 
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindFriendPushUrlViews(ImageView copy_push, String pushurl_for_friend)
+    {
+        try
+        {
+            if (pushurl_for_friend == null)
+            {
+                fi_pushurl_text.setVisibility(View.GONE);
+                fi_pushurl_textview.setVisibility(View.GONE);
+                copy_push.setVisibility(View.GONE);
+                remove_friend_pushurl_button.setVisibility(View.GONE);
+            }
+            else
+            {
+                fi_pushurl_text.setVisibility(View.VISIBLE);
+                fi_pushurl_textview.setVisibility(View.VISIBLE);
+                copy_push.setVisibility(View.VISIBLE);
+                fi_pushurl_textview.setText(pushurl_for_friend);
+
+                boolean is_valid = false;
+                if (pushurl_for_friend.length() > "https://".length())
+                {
+                    if (is_valid_pushurl_for_friend_with_whitelist(pushurl_for_friend))
+                    {
+                        is_valid = true;
+                    }
+                }
+
+                if (!is_valid)
+                {
+                    Spannable spannable = new SpannableString(pushurl_for_friend + "\n" + "(*invalid*)");
+                    spannable.setSpan(new ForegroundColorSpan(Color.RED), pushurl_for_friend.length(),
+                                      (pushurl_for_friend + "\n" + "(*invalid*)").length(),
+                                      Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    fi_pushurl_textview.setText(spannable, TextView.BufferType.SPANNABLE);
+                }
+                else
+                {
+                    Spannable spannable = new SpannableString(pushurl_for_friend + "\n" + "( OK )");
+                    spannable.setSpan(new ForegroundColorSpan(darkenColor(Color.GREEN, VALUE_0_3F)),
+                                      pushurl_for_friend.length(), (pushurl_for_friend + "\n" + "( OK )").length(),
+                                      Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    fi_pushurl_textview.setText(spannable, TextView.BufferType.SPANNABLE);
+                }
+
+                remove_friend_pushurl_button.setText("remove Friend Push URL");
+                // Removing the push URL stops push wake-ups for this friend,
+                // so ask the user before doing it.
+                remove_friend_pushurl_button.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        confirm_remove_pushurl();
+                    }
+                });
+                remove_friend_pushurl_button.setVisibility(View.VISIBLE);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----
