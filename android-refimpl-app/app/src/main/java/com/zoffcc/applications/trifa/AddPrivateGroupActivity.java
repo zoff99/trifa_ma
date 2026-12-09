@@ -38,7 +38,6 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_ADDRESS_SIZE;
 
 public class AddPrivateGroupActivity extends AppCompatActivity
 {
-    private static final String TAG = "trifa.AddGrpActivity";
     EditText groupname_text = null;
     Button button_add = null;
     TextInputLayout new_group_inputlayout = null;
