@@ -339,6 +339,7 @@ public class HelperFiletransfer
         }
     }
 
+    // FLOW file-out | out | db | mark Filetransfer sending-started
     public static void set_filetransfer_start_sending_from_id(long filetransfer_id)
     {
         try
@@ -351,6 +352,7 @@ public class HelperFiletransfer
         }
     }
 
+    // FLOW file-out | out | db | mark Filetransfer accepted by peer
     public static void set_filetransfer_accepted_from_id(long filetransfer_id)
     {
         try
@@ -629,6 +631,7 @@ public class HelperFiletransfer
         }
     }
 
+    // FLOW file-out | out | proc | cancel transfer -> native tox_file_control + DB cleanup
     static void cancel_filetransfer(long friend_number, long file_number)
     {
         // Log.i(TAG, "FTFTFT:cancel_filetransfer");
@@ -765,6 +768,7 @@ public class HelperFiletransfer
         }
     }
 
+    // FLOW file-out | out | db | update outgoing transfer progress -> Filetransfer
     // FLOW file-in | in | db | update transfer progress -> Filetransfer
     static void update_filetransfer_db_current_position(final Filetransfer f)
     {
@@ -956,6 +960,7 @@ public class HelperFiletransfer
         }
     }
 
+    // FLOW file-out | out | proc | start outgoing transfer -> native tox_file_send + DB state
     static void start_outgoing_ft(Message m)
     {
         try
@@ -1273,6 +1278,7 @@ public class HelperFiletransfer
         }
     }
 
+    // FLOW file-out | out | ui | open/view a sent file
     static void open_local_outgoing_file(final String filename_fullpath, final Context context)
     {
         try

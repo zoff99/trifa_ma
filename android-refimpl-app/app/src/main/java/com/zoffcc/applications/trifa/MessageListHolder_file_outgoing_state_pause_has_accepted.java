@@ -199,6 +199,7 @@ public class MessageListHolder_file_outgoing_state_pause_has_accepted extends Re
     {
         try
         {
+            // FLOW file-out | out | ui | pause/resume button -> native tox_file_control
             tox_file_control(tox_friend_by_public_key__wrapper(message.tox_friendpubkey),
                              get_filetransfer_filenum_from_id(message.filetransfer_id),
                              TOX_FILE_CONTROL_CANCEL.value);

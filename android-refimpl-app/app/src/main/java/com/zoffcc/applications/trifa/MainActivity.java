@@ -7730,7 +7730,7 @@ public class MainActivity extends AppCompatActivity
         HelperGeneric.receive_incoming_message(0, message_type, friend_number, friend_message, null, 0, null,
                                                msgV3hash_bin, message_timestamp);
     }
-    // FLOW file-in | in | jni | native file transfer -> HelperFiletransfer -> DB Filetransfer/FileDB + UI
+    // FLOW file-out | out | jni | peer accept/cancel of our outgoing file -> set_filetransfer_accepted / cancel_filetransfer
     // --- incoming message ---
     // --- incoming message ---
     // --- incoming message ---
@@ -7840,7 +7840,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
-    // FLOW file-in | in | jni | native file transfer -> HelperFiletransfer -> DB Filetransfer/FileDB + UI
+    // FLOW file-out | out | jni | peer requests chunk of outgoing file -> tox_file_send_chunk
     static void android_tox_callback_file_chunk_request_cb_method(long friend_number, long file_number, long position, long length)
     {
         long t1 = System.nanoTime() / 1_000_000;
@@ -7881,6 +7881,7 @@ public class MainActivity extends AppCompatActivity
                     // done below // orma.deleteFromFiletransfer().idEq(ft.id);
                     // avatar transfer finished -----------
                     ByteBuffer avatar_chunk = ByteBuffer.allocateDirect(1);
+                    // FLOW file-out | out | nat | tox_file_send_chunk (outgoing avatar)
                     int res = tox_file_send_chunk(friend_number, file_number, position, avatar_chunk, 0);
                     // Log.i(TAG, "file_chunk_request:res(2)=" + res);
                     // remove FT from DB
@@ -8003,6 +8004,7 @@ public class MainActivity extends AppCompatActivity
                         ByteBuffer file_id_hash_bytes = hexstring_to_bytebuffer(ft.tox_file_id_hex);
                         file_chunk.put(file_id_hash_bytes);
                         file_chunk.put(bytes_chunck);
+                        // FLOW file-out | out | nat | tox_file_send_chunk (outgoing file data)
                         int res = tox_file_send_chunk(friend_number, file_number, position, file_chunk,
                                                       file_chunk_length + TOX_FILE_ID_LENGTH);
                     }
@@ -8134,6 +8136,7 @@ public class MainActivity extends AppCompatActivity
 
                     // transfer finished -----------
                     ByteBuffer dummy_chunk = ByteBuffer.allocateDirect(1);
+                    // FLOW file-out | out | nat | tox_file_send_chunk (zero-length/dummy final chunk)
                     int res = tox_file_send_chunk(friend_number, file_number, position, dummy_chunk, 0);
                     // Log.i(TAG, "file_chunk_request:res(2)=" + res);
                     // remove FT from DB
@@ -8348,6 +8351,7 @@ public class MainActivity extends AppCompatActivity
             long row_id = HelperFiletransfer.insert_into_filetransfer_db(f);
             f.id = row_id;
             // TODO: we just accept incoming avatar, maybe make some checks first?
+            // FLOW file-out | out | nat | tox_file_control RESUME (restart outgoing transfer)
             tox_file_control(friend_number, file_number, TOX_FILE_CONTROL_RESUME.value);
         }
         else if (a_TOX_FILE_KIND == TOX_FILE_KIND_FTV2.value)
