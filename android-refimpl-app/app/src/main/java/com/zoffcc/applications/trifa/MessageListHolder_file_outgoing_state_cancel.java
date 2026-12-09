@@ -168,9 +168,7 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
             }
             else
             {
-                ft_preview_image.setVisibility(View.GONE);
-                ft_preview_image.setOnTouchListener(null);
-                ft_file_icon.setVisibility(View.VISIBLE);
+                bindMessageList_repeatedBlock1();
             }
         }
         else
@@ -181,9 +179,7 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
             if (is_audio)
             {
                 // inline audio player, same as before but inside the new card
-                ft_preview_image.setVisibility(View.GONE);
-                ft_preview_image.setOnTouchListener(null);
-                ft_file_icon.setVisibility(View.VISIBLE);
+                bindMessageList_repeatedBlock1();
 
                 ft_audio_player.setVisibility(View.VISIBLE);
                 ft_audio_player.refreshPlayer(message.filename_fullpath);
@@ -207,9 +203,7 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
             else
             {
                 // other files: type icon, tap opens the local file
-                ft_preview_image.setVisibility(View.GONE);
-                ft_preview_image.setOnTouchListener(null);
-                ft_file_icon.setVisibility(View.VISIBLE);
+                bindMessageList_repeatedBlock1();
 
                 ft_preview_container_tap_opens_file(message);
             }
@@ -217,6 +211,14 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
 
         HelperGeneric.fill_own_avatar_icon(context, img_avatar);
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted repeated block (was duplicated 3 times in bindMessageList) ----
+    private void bindMessageList_repeatedBlock1()
+    {
+        ft_preview_image.setVisibility(View.GONE);
+        ft_preview_image.setOnTouchListener(null);
+        ft_file_icon.setVisibility(View.VISIBLE);
     }
 
     /** Makes the whole icon tile open a finished non-image, non-audio file. */
