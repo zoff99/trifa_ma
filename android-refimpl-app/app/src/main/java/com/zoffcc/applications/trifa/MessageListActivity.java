@@ -458,6 +458,18 @@ public class MessageListActivity extends AppCompatActivity
 
         setupAudioRecPopupContainerClickListener();
 
+        setupMlButtonRecaudioClickListener();
+
+        HelperGeneric.perf_log(TAG, "friend/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        Log.i(TAG, "onCreate:099");
+        ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
+        ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
+        oncreate_finished = true;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupMlButtonRecaudioClickListener()
+    {
         ml_button_recaudio.setOnClickListener(new View.OnClickListener()
         {
             @Override
@@ -478,12 +490,6 @@ public class MessageListActivity extends AppCompatActivity
                 display_toast(v.getContext().getString(R.string.MessageListActivity_longpress_to_record_audiomsg), false, 0);
             }
         });
-
-        HelperGeneric.perf_log(TAG, "friend/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
-        Log.i(TAG, "onCreate:099");
-        ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
-        ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
-        oncreate_finished = true;
     }
 
     // ---- extracted from onCreate ----
