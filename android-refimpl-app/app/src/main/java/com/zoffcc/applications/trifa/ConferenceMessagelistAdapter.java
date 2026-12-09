@@ -313,11 +313,13 @@ public class ConferenceMessagelistAdapter extends RecyclerView.Adapter implement
             //    by the load limit and live appends are infrequent, so it is cheap.
             for (ConferenceMessage existing : this.messagelistitems)
             {
-                if ((existing != null) && (existing.id == new_item.id))
+                if (!((existing != null) && (existing.id == new_item.id)))
                 {
-                    HelperGeneric.incmsgflow_log(TAG, "conf/adapter.add_item: row=" + new_item.id + " DEDUP already-present -> skip");
-                    return false;
+                    continue;
                 }
+                HelperGeneric.incmsgflow_log(TAG, "conf/adapter.add_item: row=" + new_item.id + " DEDUP already-present -> skip");
+                return false;
+
             }
 
             // HINT: synced messages can arrive out of order (older timestamps). while the chat is open
@@ -363,16 +365,18 @@ public class ConferenceMessagelistAdapter extends RecyclerView.Adapter implement
             {
                 ConferenceMessage m2 = (ConferenceMessage) it.next();
 
-                if (m2.id == new_item.id)
+                if (!(m2.id == new_item.id))
                 {
-                    found_item = true;
-                    int pos = this.messagelistitems.indexOf(m2);
-                    // Log.i(TAG, "update_item:003:" + pos);
-                    this.messagelistitems.set(pos, new_item);
-                    only_emojis_cache.delete(pos);
-                    this.notifyItemChanged(pos);
-                    break;
+                    continue;
                 }
+                found_item = true;
+                int pos = this.messagelistitems.indexOf(m2);
+                // Log.i(TAG, "update_item:003:" + pos);
+                this.messagelistitems.set(pos, new_item);
+                only_emojis_cache.delete(pos);
+                this.notifyItemChanged(pos);
+                break;
+
             }
 
             // this.notifyDataSetChanged();
@@ -396,16 +400,18 @@ public class ConferenceMessagelistAdapter extends RecyclerView.Adapter implement
             {
                 ConferenceMessage m2 = (ConferenceMessage) it.next();
 
-                if (m2.id == del_item.id)
+                if (!(m2.id == del_item.id))
                 {
-                    int pos = this.messagelistitems.indexOf(m2);
-                    this.messagelistitems.remove(pos);
-                    HelperGeneric.incmsgflow_log(TAG, "conf/adapter.remove_item: row=" + del_item.id + " pos=" + pos);
-                    // positions shifted: rebuild the position-keyed cache
-                    only_emojis_cache.clear();
-                    this.notifyItemRemoved(pos);
-                    break;
+                    continue;
                 }
+                int pos = this.messagelistitems.indexOf(m2);
+                this.messagelistitems.remove(pos);
+                HelperGeneric.incmsgflow_log(TAG, "conf/adapter.remove_item: row=" + del_item.id + " pos=" + pos);
+                // positions shifted: rebuild the position-keyed cache
+                only_emojis_cache.clear();
+                this.notifyItemRemoved(pos);
+                break;
+
             }
         }
         catch (Exception e)
