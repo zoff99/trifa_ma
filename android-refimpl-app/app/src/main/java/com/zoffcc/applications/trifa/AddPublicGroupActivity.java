@@ -35,7 +35,6 @@ import androidx.appcompat.widget.Toolbar;
 
 public class AddPublicGroupActivity extends AppCompatActivity
 {
-    private static final String TAG = "trifa.AddPubGrpActy";
     EditText groupname_text = null;
     Button button_add = null;
     TextInputLayout new_group_inputlayout = null;
