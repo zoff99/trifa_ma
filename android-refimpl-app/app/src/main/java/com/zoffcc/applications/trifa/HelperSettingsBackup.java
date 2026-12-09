@@ -162,6 +162,16 @@ public class HelperSettingsBackup
             return "string";
         }
         return null;
+
+
+
+
+
+
+
+
+
+
     }
 
     /**
@@ -171,10 +181,12 @@ public class HelperSettingsBackup
     {
         for (String numeric_key : NUMERIC_STRING_KEYS)
         {
-            if (numeric_key.equals(key))
+            if (!(numeric_key.equals(key)))
             {
-                return true;
+                continue;
             }
+            return true;
+
         }
         return false;
     }
