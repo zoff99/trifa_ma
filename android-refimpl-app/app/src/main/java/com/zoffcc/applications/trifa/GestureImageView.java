@@ -301,8 +301,17 @@ public class GestureImageView extends AppCompatImageView {
         {
             return bottom > (viewHeight - edgePaddingPx) + 1f;
         }
-
         return false;
+
+
+
+
+
+
+
+
+
+
     }
 
     @Override
