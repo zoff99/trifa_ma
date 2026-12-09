@@ -36,7 +36,6 @@ import static com.zoffcc.applications.trifa.CallingActivity.toggle_osd_views;
 
 public class CameraDrawingOverlay extends SurfaceView
 {
-    private static final String TAG = "trifa.CamDOverlay";
 
     Bitmap maskBitmap = null;
     boolean flipimage = false;
