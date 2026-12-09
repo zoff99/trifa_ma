@@ -446,6 +446,16 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
 
         bindExportButtonTouchListener(m);
 
+        bindShareButtonTouchListener();
+
+        imageView.setVisibility(View.VISIBLE);
+
+        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindShareButtonTouchListener()
+    {
         ft_share_button.setOnTouchListener(new View.OnTouchListener()
         {
             @Override
@@ -464,10 +474,6 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
                 return true;
             }
         });
-
-        imageView.setVisibility(View.VISIBLE);
-
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
     }
 
     // ---- extracted from bindMessageList ----
