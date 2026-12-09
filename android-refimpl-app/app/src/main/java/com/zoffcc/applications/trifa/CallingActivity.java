@@ -732,64 +732,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setupVideoBoxAecButtonTouchListener();
 
 
-        if (PREF__X_misc_button_enabled)
-        {
-            set_call_action_visible(misc_button, true);
-            misc_button_pad.setVisibility(View.GONE);
-
-            misc_button.setImageResource(R.drawable.chat_ic_more);
-            misc_button.setBackgroundResource(R.drawable.call_btn_neutral);
-            misc_button.setColorFilter(call_color(R.color.call_btn_neutral_icon));
-
-            misc_button.setOnTouchListener(new View.OnTouchListener()
-            {
-                @Override
-                public boolean onTouch(View v, MotionEvent event)
-                {
-                    if (event.getAction() != MotionEvent.ACTION_UP)
-                    {
-                        try
-                        {
-                            misc_button.setBackgroundResource(R.drawable.call_btn_active);
-                            misc_button.setColorFilter(call_color(R.color.call_btn_active_icon));
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-                    }
-                    else
-                    {
-                        try
-                        {
-                            misc_button.setBackgroundResource(R.drawable.call_btn_neutral);
-                            misc_button.setColorFilter(call_color(R.color.call_btn_neutral_icon));
-
-                            // send misc. message to friend, and do NOT save to DB
-                            // TODO: use new functions to send the message
-                            //
-                            //MainActivity.send_message_result result = tox_friend_send_message_wrapper(
-                            //        tox_friend_by_public_key__wrapper(Callstate.friend_pubkey), 0,
-                            //        PREF__X_misc_button_msg);
-                            //long res = result.msg_num;
-                            //Log.i(TAG, "tox_friend_send_message_wrapper:result=" + res);
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-                    }
-                    return true;
-                }
-            });
-
-
-        }
-        else
-        {
-            set_call_action_visible(misc_button, false);
-            misc_button_pad.setVisibility(View.GONE);
-        }
+        setupMiscActionButton();
 
         update_mute_button();
         setupMuteButtonTouchListener();
@@ -870,6 +813,69 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setupDeclineButtonTouchListener();
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupMiscActionButton()
+    {
+        if (PREF__X_misc_button_enabled)
+        {
+            set_call_action_visible(misc_button, true);
+            misc_button_pad.setVisibility(View.GONE);
+
+            misc_button.setImageResource(R.drawable.chat_ic_more);
+            misc_button.setBackgroundResource(R.drawable.call_btn_neutral);
+            misc_button.setColorFilter(call_color(R.color.call_btn_neutral_icon));
+
+            misc_button.setOnTouchListener(new View.OnTouchListener()
+            {
+                @Override
+                public boolean onTouch(View v, MotionEvent event)
+                {
+                    if (event.getAction() != MotionEvent.ACTION_UP)
+                    {
+                        try
+                        {
+                            misc_button.setBackgroundResource(R.drawable.call_btn_active);
+                            misc_button.setColorFilter(call_color(R.color.call_btn_active_icon));
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                    else
+                    {
+                        try
+                        {
+                            misc_button.setBackgroundResource(R.drawable.call_btn_neutral);
+                            misc_button.setColorFilter(call_color(R.color.call_btn_neutral_icon));
+
+                            // send misc. message to friend, and do NOT save to DB
+                            // TODO: use new functions to send the message
+                            //
+                            //MainActivity.send_message_result result = tox_friend_send_message_wrapper(
+                            //        tox_friend_by_public_key__wrapper(Callstate.friend_pubkey), 0,
+                            //        PREF__X_misc_button_msg);
+                            //long res = result.msg_num;
+                            //Log.i(TAG, "tox_friend_send_message_wrapper:result=" + res);
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                    return true;
+                }
+            });
+
+
+        }
+        else
+        {
+            set_call_action_visible(misc_button, false);
+            misc_button_pad.setVisibility(View.GONE);
+        }
     }
 
     // ---- extracted from onCreate ----
