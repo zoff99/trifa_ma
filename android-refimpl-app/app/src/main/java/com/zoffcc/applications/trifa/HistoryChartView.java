@@ -580,8 +580,7 @@ public class HistoryChartView extends View
             String pushCaption = "push/min   green<" + PUSH_WARN_THRESHOLD_PER_MINUTE +
                                  "   orange>=" + PUSH_WARN_THRESHOLD_PER_MINUTE +
                                  "   red>=" + TrifaToxService.PUSH_FLOOD_THRESHOLD_PER_MINUTE + " \u25BC";
-            textPaint.setTextSize(VALUE_11F * density);
-            textPaint.setColor(Color.parseColor("#B0BEC5"));
+            onDraw_repeatedBlock1(density);
             float tw = textPaint.measureText(pushCaption);
             float cx = nowX - tw - (VALUE_8F * density);
             if (cx < (VALUE_8F * density))
@@ -669,8 +668,7 @@ public class HistoryChartView extends View
 
         {
             String transportCaption = "network state";
-            textPaint.setTextSize(VALUE_11F * density);
-            textPaint.setColor(Color.parseColor("#B0BEC5"));
+            onDraw_repeatedBlock1(density);
             float tw = textPaint.measureText(transportCaption);
             float cx = nowX - tw - (VALUE_8F * density);
             if (cx < (VALUE_8F * density))
@@ -769,6 +767,13 @@ public class HistoryChartView extends View
             badgePaint.setColor(Color.WHITE);
             canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
         }
+    }
+
+    // ---- extracted repeated block (was duplicated 2 times in onDraw) ----
+    private void onDraw_repeatedBlock1(float density)
+    {
+        textPaint.setTextSize(VALUE_11F * density);
+        textPaint.setColor(Color.parseColor("#B0BEC5"));
     }
 
     /** Exact timestamp (ms) at a given x pixel coordinate. Same mapping as onDraw(). */
