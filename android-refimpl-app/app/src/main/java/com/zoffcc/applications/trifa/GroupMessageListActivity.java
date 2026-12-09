@@ -587,9 +587,11 @@ public class GroupMessageListActivity extends AppCompatActivity
         perf_t = SystemClock.elapsedRealtime();
 
         group_gallery_btn = findViewById(R.id.group_gallery_btn);
-        group_gallery_btn.setOnClickListener(new View.OnClickListener() {
+        group_gallery_btn.setOnClickListener(new View.OnClickListener()
+        {
             @Override
-            public void onClick(View v) {
+            public void onClick(View v)
+            {
                 open_group_media_gallery(v);
             }
         });
@@ -2177,22 +2179,28 @@ public class GroupMessageListActivity extends AppCompatActivity
                             String peer_name = tox_group_peer_get_name(conference_num, peers[(int) i]);
 
                             int peerrole = ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value;
-                            try {
+                            try
+                            {
                                 peerrole = tox_group_peer_get_role(conference_num, get_group_peernum_from_peer_pubkey(group_id, peer_pubkey_temp));
-                            } catch (Exception e)
+                            }
+                            catch (Exception e)
                             {
                                 e.printStackTrace();
                             }
 
                             GroupPeerDB peer_from_db = null;
-                            try {
+                            try
+                            {
                                 peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
-                            } catch (Exception e)
+                            }
+                            catch (Exception e)
                             {
                             }
 
-                            if (peer_from_db != null) {
-                                if ((peer_from_db.first_join_timestamp + NGC_NEW_PEERS_TIMEDELTA_IN_MS) > System.currentTimeMillis()) {
+                            if (peer_from_db != null)
+                            {
+                                if ((peer_from_db.first_join_timestamp + NGC_NEW_PEERS_TIMEDELTA_IN_MS) > System.currentTimeMillis())
+                                {
                                     peer_name = "_NEW_ " + peer_name;
                                 }
                             }
@@ -2213,18 +2221,23 @@ public class GroupMessageListActivity extends AppCompatActivity
                         }
                     }
 
-                    try {
-                        Collections.sort(group_peers1, new Comparator<group_list_peer>() {
+                    try
+                    {
+                        Collections.sort(group_peers1, new Comparator<group_list_peer>()
+                        {
                             @Override
-                            public int compare(group_list_peer p1, group_list_peer p2) {
+                            public int compare(group_list_peer p1, group_list_peer p2)
+                            {
                                 return p1.peer_name.compareToIgnoreCase(p2.peer_name);
                             }
                         });
-                    } catch (Exception ignored)
+                    }
+                    catch (Exception ignored)
                     {
                     }
 
-                    for (group_list_peer peerl : group_peers1) {
+                    for (group_list_peer peerl : group_peers1)
+                    {
                         add_group_user(peerl.peer_pubkey, peerl.peer_num, peerl.peer_name, peerl.peer_connection_status, peerl.self, peerl.notification_silent);
                     }
                 }
@@ -2245,9 +2258,11 @@ public class GroupMessageListActivity extends AppCompatActivity
                         String peer_pubkey_temp = tox_group_savedpeer_get_public_key(conference_num, i);
                         String peer_name = "zzzzzoffline " + i;
                         GroupPeerDB peer_from_db = null;
-                        try {
+                        try
+                        {
                             peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
-                        } catch (Exception e)
+                        }
+                        catch (Exception e)
                         {
                         }
 
@@ -2255,7 +2270,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                         if (peer_from_db != null)
                         {
                             peer_name = peer_from_db.peer_name;
-                            if ((peer_from_db.first_join_timestamp + NGC_NEW_PEERS_TIMEDELTA_IN_MS) > System.currentTimeMillis()) {
+                            if ((peer_from_db.first_join_timestamp + NGC_NEW_PEERS_TIMEDELTA_IN_MS) > System.currentTimeMillis())
+                            {
                                 peer_name = "_NEW_ " + peer_name;
                             }
                             peerrole = ToxVars.Tox_Group_Role.value_char(peer_from_db.Tox_Group_Role) + " ";
@@ -2276,18 +2292,23 @@ public class GroupMessageListActivity extends AppCompatActivity
                     }
                 }
 
-                try {
-                    Collections.sort(group_peers_offline, new Comparator<group_list_peer>() {
+                try
+                {
+                    Collections.sort(group_peers_offline, new Comparator<group_list_peer>()
+                    {
                         @Override
-                        public int compare(group_list_peer p1, group_list_peer p2) {
+                        public int compare(group_list_peer p1, group_list_peer p2)
+                        {
                             return p1.peer_name.compareToIgnoreCase(p2.peer_name);
                         }
                     });
-                } catch (Exception ignored)
+                }
+                catch (Exception ignored)
                 {
                 }
 
-                for (group_list_peer peerloffline : group_peers_offline) {
+                for (group_list_peer peerloffline : group_peers_offline)
+                {
                     add_group_user(peerloffline.peer_pubkey, peerloffline.peer_num, peerloffline.peer_name, peerloffline.peer_connection_status, false, peerloffline.notification_silent);
                 }
                 HelperGeneric.perf_log(TAG, "peers:legacy-offline n=" + offline_num_peers + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
@@ -3418,7 +3439,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                 trigger_in_ms_again = INTERVAL_UPDATE_NGC_GROUP_ALL_USERS_MS;
             }
             final long trigger_in_ms_again_ = trigger_in_ms_again + 2;
-            final Thread thread = new Thread(() -> {
+            final Thread thread = new Thread(() ->
+            {
                 try
                 {
                     Thread.sleep(trigger_in_ms_again_);
@@ -4927,7 +4949,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                 if (!uris.isEmpty())
                 {
                     GroupImageSendConfirm.show(this, group_id, uris,
-                                               () -> {
+                                               () ->
+                                               {
                                                    for (Uri uri : uris)
                                                    {
                                                        final Intent fixup = new Intent();
@@ -5258,7 +5281,8 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    public void open_group_media_gallery(View v) {
+    public void open_group_media_gallery(View v)
+    {
         if ((group_id == null) || (group_id.equals("-1")))
         {
             return;
