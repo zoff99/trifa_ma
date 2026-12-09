@@ -207,36 +207,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
         lookup_peer_listnum_pubkey.clear();
 
         // create the drawer and remember the `Drawer` result object
-        conference_message_drawer = new DrawerBuilder().
-                withActivity(this).
-                withAccountHeader(conference_message_drawer_header).
-                withInnerShadow(false).
-                withRootView(R.id.drawer_container).
-                withShowDrawerOnFirstLaunch(false).
-                withActionBarDrawerToggleAnimated(true).
-                withActionBarDrawerToggle(true).
-                withToolbar(toolbar).
-                withTranslucentStatusBar(false).
-                withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener()
-                {
-                    @Override
-                    public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
-                    {
-                        Log.i(TAG, "drawer:item=" + position);
-                        if (position == 1)
-                        {
-                            // profile
-                            try
-                            {
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-                        return true;
-                    }
-                }).build();
+        buildConferenceDrawer(toolbar);
 
 
         rootView = (ViewGroup) findViewById(R.id.emoji_bar);
@@ -440,6 +411,41 @@ public class ConferenceMessageListActivity extends AppCompatActivity
 
         ChatUI.setup(this, ChatUI.CONFERENCE, messageSearchView);
         Log.i(TAG, "onCreate:099");
+    }
+
+    // ---- extracted from onCreate ----
+    private void buildConferenceDrawer(Toolbar toolbar)
+    {
+        conference_message_drawer = new DrawerBuilder().
+                withActivity(this).
+                withAccountHeader(conference_message_drawer_header).
+                withInnerShadow(false).
+                withRootView(R.id.drawer_container).
+                withShowDrawerOnFirstLaunch(false).
+                withActionBarDrawerToggleAnimated(true).
+                withActionBarDrawerToggle(true).
+                withToolbar(toolbar).
+                withTranslucentStatusBar(false).
+                withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener()
+                {
+                    @Override
+                    public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
+                    {
+                        Log.i(TAG, "drawer:item=" + position);
+                        if (position == 1)
+                        {
+                            // profile
+                            try
+                            {
+                            }
+                            catch (Exception e)
+                            {
+                                e.printStackTrace();
+                            }
+                        }
+                        return true;
+                    }
+                }).build();
     }
 
     // ---- extracted from onCreate ----
