@@ -379,6 +379,17 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
         // --------- timestamp (show only if different from previous message) ---------
         // --------- timestamp (show only if different from previous message) ---------
         date_time.setVisibility(View.GONE);
+        bindDateTimeVisibility(my_position);
+        // --------- timestamp (show only if different from previous message) ---------
+        // --------- timestamp (show only if different from previous message) ---------
+        // --------- timestamp (show only if different from previous message) ---------
+
+        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindDateTimeVisibility(int my_position)
+    {
         if (my_position != RecyclerView.NO_POSITION)
         {
             try
@@ -427,11 +438,6 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
         else
         {
         }
-        // --------- timestamp (show only if different from previous message) ---------
-        // --------- timestamp (show only if different from previous message) ---------
-        // --------- timestamp (show only if different from previous message) ---------
-
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
     }
 
     // ---- extracted from bindMessageList ----
