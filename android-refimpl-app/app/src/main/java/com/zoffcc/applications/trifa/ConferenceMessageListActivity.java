@@ -257,6 +257,69 @@ public class ConferenceMessageListActivity extends AppCompatActivity
         ml_icon.setImageResource(R.drawable.circle_red);
         set_conference_connection_status_icon();
 
+        bindMessageSearchListener();
+
+        setUpEmojiPopup();
+
+        new IconicsDrawable(getBaseContext()).
+                icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
+                color(getResources().
+                        getColor(R.color.icon_colors)).
+                sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
+
+        ChatUI.updateEmojiButtonIcon(insert_emoji);
+
+        insert_emoji.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                emojiPopup.toggle();
+            }
+        });
+
+        // final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
+        final Drawable send_message_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
+                getResources().getColor(R.color.icon_colors)).sizeDp(80);
+
+        attachemnt_instead_of_send = true;
+        ml_button_01.setImageDrawable(send_message_icon);
+
+        final Drawable d2 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_phone).color(
+                getResources().getColor(R.color.icon_colors)).sizeDp(80);
+        ml_phone_icon.setImageDrawable(d2);
+
+        if (PREF__use_incognito_keyboard)
+        {
+            ml_new_conf_message.setImeOptions(
+                    EditorInfo.IME_ACTION_SEND | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+        }
+        else
+        {
+            ml_new_conf_message.setImeOptions(EditorInfo.IME_ACTION_SEND);
+        }
+
+        if (PREF__window_security)
+        {
+            // prevent screenshots and also dont show the window content in recent activity screen
+            initializeScreenshotSecurity(this);
+        }
+
+        HelperGeneric.perf_log(TAG, "conference/act:onCreate:setup-before-peers +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        perf_t = SystemClock.elapsedRealtime();
+        set_peer_count_header();
+        set_peer_names_and_avatars();
+        HelperGeneric.perf_log(TAG, "conference/act:onCreate:peer-headers +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        perf_t = SystemClock.elapsedRealtime();
+        HelperGeneric.perf_log(TAG, "conference/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+
+        ChatUI.setup(this, ChatUI.CONFERENCE, messageSearchView);
+        Log.i(TAG, "onCreate:099");
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindMessageSearchListener()
+    {
         messageSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener()
         {
 
@@ -354,63 +417,6 @@ public class ConferenceMessageListActivity extends AppCompatActivity
                 return true;
             }
         });
-
-        setUpEmojiPopup();
-
-        new IconicsDrawable(getBaseContext()).
-                icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
-                color(getResources().
-                        getColor(R.color.icon_colors)).
-                sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
-
-        ChatUI.updateEmojiButtonIcon(insert_emoji);
-
-        insert_emoji.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                emojiPopup.toggle();
-            }
-        });
-
-        // final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
-        final Drawable send_message_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
-                getResources().getColor(R.color.icon_colors)).sizeDp(80);
-
-        attachemnt_instead_of_send = true;
-        ml_button_01.setImageDrawable(send_message_icon);
-
-        final Drawable d2 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_phone).color(
-                getResources().getColor(R.color.icon_colors)).sizeDp(80);
-        ml_phone_icon.setImageDrawable(d2);
-
-        if (PREF__use_incognito_keyboard)
-        {
-            ml_new_conf_message.setImeOptions(
-                    EditorInfo.IME_ACTION_SEND | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
-        }
-        else
-        {
-            ml_new_conf_message.setImeOptions(EditorInfo.IME_ACTION_SEND);
-        }
-
-        if (PREF__window_security)
-        {
-            // prevent screenshots and also dont show the window content in recent activity screen
-            initializeScreenshotSecurity(this);
-        }
-
-        HelperGeneric.perf_log(TAG, "conference/act:onCreate:setup-before-peers +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-        set_peer_count_header();
-        set_peer_names_and_avatars();
-        HelperGeneric.perf_log(TAG, "conference/act:onCreate:peer-headers +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-        HelperGeneric.perf_log(TAG, "conference/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
-
-        ChatUI.setup(this, ChatUI.CONFERENCE, messageSearchView);
-        Log.i(TAG, "onCreate:099");
     }
 
     // ---- extracted from onCreate ----
