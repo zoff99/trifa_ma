@@ -346,22 +346,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
                     e.printStackTrace();
                 }
 
-                if (audio_engine_starting)
-                {
-                    // native audio engine is down. lets wait for it to get up ...
-                    while (audio_engine_starting == true)
-                    {
-                        try
-                        {
-                            Thread.sleep(SLEEP_MS_20);
-                            Log.i(TAG, "LatencyTestThread:sleep --------");
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-                    }
-                }
+                waitForAudioEngineStart();
                 audio_buffer_2.position(0);
                 set_audio_to_loudspeaker(manager);
 
@@ -507,6 +492,27 @@ public class AudioRoundtripActivity extends AppCompatActivity
 
                 Log.i(TAG, "LatencyTestThread:finished");
                 test_running = false;
+            }
+
+            // ---- extracted from run ----
+            private void waitForAudioEngineStart()
+            {
+                if (audio_engine_starting)
+                {
+                    // native audio engine is down. lets wait for it to get up ...
+                    while (audio_engine_starting == true)
+                    {
+                        try
+                        {
+                            Thread.sleep(SLEEP_MS_20);
+                            Log.i(TAG, "LatencyTestThread:sleep --------");
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                }
             }
 
             // ---- extracted from run ----
