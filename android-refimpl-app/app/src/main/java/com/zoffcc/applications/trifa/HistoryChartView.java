@@ -448,19 +448,7 @@ public class HistoryChartView extends View
         canvas.drawLine(0, pushSectionTop, w, pushSectionTop, linePaint);
 
         // caption, right-aligned to the NOW edge
-        {
-            String pushCaption = "push/min   green<" + PUSH_WARN_THRESHOLD_PER_MINUTE +
-                                 "   orange>=" + PUSH_WARN_THRESHOLD_PER_MINUTE +
-                                 "   red>=" + TrifaToxService.PUSH_FLOOD_THRESHOLD_PER_MINUTE + " \u25BC";
-            onDraw_repeatedBlock1(density);
-            float tw = textPaint.measureText(pushCaption);
-            float cx = nowX - tw - (VALUE_8F * density);
-            if (cx < (VALUE_8F * density))
-            {
-                cx = (VALUE_8F * density);
-            }
-            canvas.drawText(pushCaption, cx, pushSectionTop + (VALUE_10F * density), textPaint);
-        }
+        drawPushCaption(canvas, density, nowX, pushSectionTop);
 
         // Bucket the exact-timestamp push ring into per-minute counts
         java.util.HashMap<Long, Integer> pushPerMinute = new java.util.HashMap<>();
@@ -638,6 +626,24 @@ public class HistoryChartView extends View
 
             badgePaint.setColor(Color.WHITE);
             canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
+        }
+    }
+
+    // ---- extracted from onDraw ----
+    private void drawPushCaption(Canvas canvas, float density, float nowX, float pushSectionTop)
+    {
+        {
+            String pushCaption = "push/min   green<" + PUSH_WARN_THRESHOLD_PER_MINUTE +
+                                 "   orange>=" + PUSH_WARN_THRESHOLD_PER_MINUTE +
+                                 "   red>=" + TrifaToxService.PUSH_FLOOD_THRESHOLD_PER_MINUTE + " \u25BC";
+            onDraw_repeatedBlock1(density);
+            float tw = textPaint.measureText(pushCaption);
+            float cx = nowX - tw - (VALUE_8F * density);
+            if (cx < (VALUE_8F * density))
+            {
+                cx = (VALUE_8F * density);
+            }
+            canvas.drawText(pushCaption, cx, pushSectionTop + (VALUE_10F * density), textPaint);
         }
     }
 
