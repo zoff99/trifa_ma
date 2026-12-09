@@ -8,7 +8,6 @@ import android.widget.TextView;
 
 public class ConversationDateHeader extends HeaderViewHolder
 {
-    private static final String TAG = "trifa.ConversDateHdr";
 
     private final Animation animateIn;
     private final Animation animateOut;
