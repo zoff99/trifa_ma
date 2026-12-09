@@ -354,103 +354,7 @@ public class MessageListActivity extends AppCompatActivity
         ml_status_icon.setImageResource(R.drawable.circle_green);
         set_friend_status_icon();
 
-        messageSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener()
-        {
-
-            @Override
-            public boolean onQueryTextSubmit(String query)
-            {
-                // Log.i(TAG, "search:1:" + query);
-                if (search_debounce_runnable != null)
-                {
-                    search_debounce_handler.removeCallbacks(search_debounce_runnable);
-                    search_debounce_runnable = null;
-                }
-
-                if ((query == null) || (query.length() == 0))
-                {
-                    try
-                    {
-                        // all messages
-                        show_only_files = false;
-                        search_messages_text = null;
-                        MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
-                    }
-                    catch (Exception e2)
-                    {
-                        e2.printStackTrace();
-                    }
-                }
-                else
-                {
-                    try
-                    {
-                        // all messages and search string
-                        show_only_files = false;
-                        search_messages_text = query;
-                        MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
-                    }
-                    catch (Exception e2)
-                    {
-                        e2.printStackTrace();
-                    }
-                }
-
-                return false;
-            }
-
-            @Override
-            public boolean onQueryTextChange(String query)
-            {
-                // Log.i(TAG, "search:2:" + query);
-                if (search_debounce_runnable != null)
-                {
-                    search_debounce_handler.removeCallbacks(search_debounce_runnable);
-                    search_debounce_runnable = null;
-                }
-
-                if ((query == null) || (query.length() == 0))
-                {
-                    try
-                    {
-                        // all messages
-                        show_only_files = false;
-                        MessageListFragment.search_messages_text = null;
-                        MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
-                    }
-                    catch (Exception e2)
-                    {
-                        e2.printStackTrace();
-                    }
-                }
-                else
-                {
-                    // C: debounce keystrokes; run the search once typing pauses
-                    final String debounce_query = query;
-                    search_debounce_runnable = new Runnable()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            try
-                            {
-                                // all messages and search string
-                                show_only_files = false;
-                                MessageListFragment.search_messages_text = debounce_query;
-                                MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
-                            }
-                            catch (Exception e2)
-                            {
-                                e2.printStackTrace();
-                            }
-                        }
-                    };
-                    search_debounce_handler.postDelayed(search_debounce_runnable, SEARCH_DEBOUNCE_MS);
-                }
-
-                return true;
-            }
-        });
+        setupMessagesearchviewQueryTextListener();
 
         setUpEmojiPopup();
 
@@ -969,6 +873,108 @@ public class MessageListActivity extends AppCompatActivity
         ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
         ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
         oncreate_finished = true;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupMessagesearchviewQueryTextListener()
+    {
+        messageSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener()
+        {
+
+            @Override
+            public boolean onQueryTextSubmit(String query)
+            {
+                // Log.i(TAG, "search:1:" + query);
+                if (search_debounce_runnable != null)
+                {
+                    search_debounce_handler.removeCallbacks(search_debounce_runnable);
+                    search_debounce_runnable = null;
+                }
+
+                if ((query == null) || (query.length() == 0))
+                {
+                    try
+                    {
+                        // all messages
+                        show_only_files = false;
+                        search_messages_text = null;
+                        MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
+                    }
+                    catch (Exception e2)
+                    {
+                        e2.printStackTrace();
+                    }
+                }
+                else
+                {
+                    try
+                    {
+                        // all messages and search string
+                        show_only_files = false;
+                        search_messages_text = query;
+                        MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
+                    }
+                    catch (Exception e2)
+                    {
+                        e2.printStackTrace();
+                    }
+                }
+
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String query)
+            {
+                // Log.i(TAG, "search:2:" + query);
+                if (search_debounce_runnable != null)
+                {
+                    search_debounce_handler.removeCallbacks(search_debounce_runnable);
+                    search_debounce_runnable = null;
+                }
+
+                if ((query == null) || (query.length() == 0))
+                {
+                    try
+                    {
+                        // all messages
+                        show_only_files = false;
+                        MessageListFragment.search_messages_text = null;
+                        MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
+                    }
+                    catch (Exception e2)
+                    {
+                        e2.printStackTrace();
+                    }
+                }
+                else
+                {
+                    // C: debounce keystrokes; run the search once typing pauses
+                    final String debounce_query = query;
+                    search_debounce_runnable = new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            try
+                            {
+                                // all messages and search string
+                                show_only_files = false;
+                                MessageListFragment.search_messages_text = debounce_query;
+                                MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
+                            }
+                            catch (Exception e2)
+                            {
+                                e2.printStackTrace();
+                            }
+                        }
+                    };
+                    search_debounce_handler.postDelayed(search_debounce_runnable, SEARCH_DEBOUNCE_MS);
+                }
+
+                return true;
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
