@@ -691,50 +691,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
-        ngc_camera_next_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() != MotionEvent.ACTION_UP)
-                {
-                    Drawable d2a = new IconicsDrawable(v.getContext()).icon(
-                            GoogleMaterial.Icon.gmd_rotate_right).backgroundColor(Color.TRANSPARENT).color(
-                            getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
-                    ngc_camera_next_button.setImageDrawable(d2a);
-                }
-                else
-                {
-                    Drawable d2a = new IconicsDrawable(v.getContext()).icon(
-                            GoogleMaterial.Icon.gmd_rotate_right).backgroundColor(Color.TRANSPARENT).color(
-                            getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
-                    ngc_camera_next_button.setImageDrawable(d2a);
-
-                    try
-                    {
-                        // toggle to next ngc peer with incoming video
-                        if (ngc_incoming_video_peer_toggle_current_index < VALUE_1000)
-                        {
-                            ngc_incoming_video_peer_toggle_current_index++;
-                        }
-                        else
-                        {
-                            ngc_incoming_video_peer_toggle_current_index = 0;
-                        }
-                        flush_decoder = 1;
-                        ngc_video_showing_video_from_peer_pubkey = ngc_get_index_video_incoming_peer_list(
-                                ngc_incoming_video_peer_toggle_current_index);
-                        ngc_video_frame_last_incoming_ts = System.currentTimeMillis();
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-                return true;
-            }
-        });
+        setupCameraNextButtonListener();
 
         // on startup always mute mic
         HelperGeneric.perf_log(TAG, "group/act:onCreate:camera-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
@@ -1615,6 +1572,55 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupCameraNextButtonListener()
+    {
+        ngc_camera_next_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() != MotionEvent.ACTION_UP)
+                {
+                    Drawable d2a = new IconicsDrawable(v.getContext()).icon(
+                            GoogleMaterial.Icon.gmd_rotate_right).backgroundColor(Color.TRANSPARENT).color(
+                            getResources().getColor(R.color.md_green_600)).sizeDp(VALUE_7);
+                    ngc_camera_next_button.setImageDrawable(d2a);
+                }
+                else
+                {
+                    Drawable d2a = new IconicsDrawable(v.getContext()).icon(
+                            GoogleMaterial.Icon.gmd_rotate_right).backgroundColor(Color.TRANSPARENT).color(
+                            getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_7);
+                    ngc_camera_next_button.setImageDrawable(d2a);
+
+                    try
+                    {
+                        // toggle to next ngc peer with incoming video
+                        if (ngc_incoming_video_peer_toggle_current_index < VALUE_1000)
+                        {
+                            ngc_incoming_video_peer_toggle_current_index++;
+                        }
+                        else
+                        {
+                            ngc_incoming_video_peer_toggle_current_index = 0;
+                        }
+                        flush_decoder = 1;
+                        ngc_video_showing_video_from_peer_pubkey = ngc_get_index_video_incoming_peer_list(
+                                ngc_incoming_video_peer_toggle_current_index);
+                        ngc_video_frame_last_incoming_ts = System.currentTimeMillis();
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                return true;
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
