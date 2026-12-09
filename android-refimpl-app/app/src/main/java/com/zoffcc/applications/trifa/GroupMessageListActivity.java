@@ -1104,9 +1104,9 @@ public class GroupMessageListActivity extends AppCompatActivity
         perf_t = SystemClock.elapsedRealtime();
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING) { com.zoffcc.applications.trifa.HelperGeneric.log_source_line(); }
-        final Drawable d1 = new IconicsDrawable(getBaseContext()).icon(
+        new IconicsDrawable(getBaseContext()).icon(
                 GoogleMaterial.Icon.gmd_sentiment_satisfied).color(getResources().getColor(R.color.icon_colors)).sizeDp(
-                80);
+                80);  // kept for side effects (was assigned to unused variable "d1")
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING) { com.zoffcc.applications.trifa.HelperGeneric.log_source_line(); }
         ChatUI.updateEmojiButtonIcon(insert_emoji);
@@ -2744,7 +2744,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         if (metaCursor.moveToFirst())
                         {
-                            String file_path = metaCursor.getString(0);
+                            metaCursor.getString(0);  // kept for side effects (was assigned to unused variable "file_path")
                             // Log.i(TAG, "file_attach_for_send:metaCursor_path:fp=" + file_path);
                             // Log.i(TAG, "file_attach_for_send:metaCursor_path:column names=" +
                             //            metaCursor.getColumnNames().length);
@@ -3527,10 +3527,10 @@ public class GroupMessageListActivity extends AppCompatActivity
                 {
                     last_processed_camera_frame = System.currentTimeMillis();
 
-                    int yRowStride = image.getPlanes()[0].getRowStride();
-                    int uRowStride = image.getPlanes()[1].getRowStride();
-                    int vRowStride = image.getPlanes()[2].getRowStride();
-                    int ypixelStride = image.getPlanes()[0].getPixelStride();
+                    image.getPlanes()[0].getRowStride();  // kept for side effects (was assigned to unused variable "yRowStride")
+                    image.getPlanes()[1].getRowStride();  // kept for side effects (was assigned to unused variable "uRowStride")
+                    image.getPlanes()[2].getRowStride();  // kept for side effects (was assigned to unused variable "vRowStride")
+                    image.getPlanes()[0].getPixelStride();  // kept for side effects (was assigned to unused variable "ypixelStride")
                     int upixelStride = image.getPlanes()[1].getPixelStride();
                     int vpixelStride = image.getPlanes()[2].getPixelStride();
                     //Log.i(TAG, "yRowStride="+ yRowStride +  " uRowStride=" + uRowStride + " vRowStride=" + vRowStride +
@@ -3824,7 +3824,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 {
                     System.arraycopy(encoded_audio_and_header, 10, pcm_encoded_buf, 0, pcm_encoded_length);
                     //
-                    int decoded_samples = toxav_ngc_audio_decode(pcm_encoded_buf, pcm_encoded_length, pcm_decoded_buf);
+                    toxav_ngc_audio_decode(pcm_encoded_buf, pcm_encoded_length, pcm_decoded_buf);  // kept for side effects (was assigned to unused variable "decoded_samples")
                     // Log.i(TAG, "play_ngc_incoming_audio_frame:toxav_ngc_audio_decode:decoded_samples=" + decoded_samples);
 
                     // put pcm data into a FIFO
@@ -4285,14 +4285,14 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 data_buf.get(data);
                                 if (data_length < MAX_GC_PACKET_CHUNK_SIZE)
                                 {
-                                    int result = tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
-                                                                              0, data, data_length);
+                                    tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
+                                                                              0, data, data_length);  // kept for side effects (was assigned to unused variable "result")
                                     // Log.i(TAG, "toxav_ngc_video_encode:ls:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
                                 }
                                 else
                                 {
-                                    int result = tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
-                                                                              1, data, data_length);
+                                    tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
+                                                                              1, data, data_length);  // kept for side effects (was assigned to unused variable "result")
                                     // Log.i(TAG, "toxav_ngc_video_encode:LL:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
                                 }
                             }
@@ -4461,16 +4461,16 @@ public class GroupMessageListActivity extends AppCompatActivity
                                                 data_buf.get(data);
                                                 if (data_length < MAX_GC_PACKET_CHUNK_SIZE)
                                                 {
-                                                    int result = tox_group_send_custom_packet(
+                                                    tox_group_send_custom_packet(
                                                             tox_group_by_groupid__wrapper(group_id), 0, data,
-                                                            data_length);
+                                                            data_length);  // kept for side effects (was assigned to unused variable "result")
                                                     // Log.i(TAG, "NGC_Group_audio_record_thread:ls:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
                                                 }
                                                 else
                                                 {
-                                                    int result = tox_group_send_custom_packet(
+                                                    tox_group_send_custom_packet(
                                                             tox_group_by_groupid__wrapper(group_id), 1, data,
-                                                            data_length);
+                                                            data_length);  // kept for side effects (was assigned to unused variable "result")
                                                     // Log.i(TAG, "NGC_Group_audio_record_thread:LL:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
                                                 }
                                             }
@@ -4616,7 +4616,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 Log.i(TAG, "onActivityResult:tox_group_invite_friend:002");
                 try
                 {
-                    int item_type = Integer.parseInt(data.getData().toString().substring(0, 1));
+                    Integer.parseInt(data.getData().toString().substring(0, 1));  // kept for side effects (was assigned to unused variable "item_type")
                     String result_friend_pubkey = data.getData().toString().substring(2);
                     Log.i(TAG, "onActivityResult:tox_group_invite_friend:003:");
                     if (result_friend_pubkey != null)
@@ -4675,7 +4675,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             else
             {
                 DocumentFile documentFile = DocumentFile.fromSingleUri(c, uri);
-                String fileName = documentFile.getName();
+                documentFile.getName();  // kept for side effects (was assigned to unused variable "fileName")
                 // Log.i(TAG, "add_outgoing_file:documentFile:fileName=" + fileName);
                 // Log.i(TAG, "add_outgoing_file:documentFile:fileLength=" + documentFile.length());
                 file_size = documentFile.length();
