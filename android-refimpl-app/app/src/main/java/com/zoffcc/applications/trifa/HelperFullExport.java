@@ -104,7 +104,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.HALT_TOX_THREAD_SLEEP_M
  */
 public class HelperFullExport
 {
-    private static final String TAG = "TRIFA.HelperFullExport";
 
     /**
      * Entry point, called from MaintenanceActivity after the confirmation
