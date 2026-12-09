@@ -106,6 +106,21 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_MAX_STATUS_MESSAGE_LENGT
 
 public class ProfileActivity extends AppCompatActivity
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_0_70F = 0.70f;
+    private static final float VALUE_0_75F = 0.75f;
+    private static final int VALUE_100 = 100;
+    private static final int VALUE_10 = 10;
+    private static final int VALUE_1024 = 1024;
+    private static final int VALUE_640 = 640;
+    private static final int VALUE_80 = 80;
+    private static final int VALUE_64 = 64;
+    private static final int VALUE_72 = 72;
+    private static final int VALUE_400 = 400;
+    private static final int VALUE_200 = 200;
+    private static final int VALUE_3 = 3;
+
     static final String TAG = "trifa.ProfileActy";
     CircleImageView profile_icon = null;
     Button profile_icon_edit = null;
@@ -146,7 +161,7 @@ public class ProfileActivity extends AppCompatActivity
         // just like the friend / peer info screens.
         try
         {
-            int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * 0.70f);
+            int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_70F);
             ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
             avatar_lp.width = avatar_size;
             avatar_lp.height = avatar_size;
@@ -164,7 +179,7 @@ public class ProfileActivity extends AppCompatActivity
         // Design A: size the ToxID QR code to 75% of the view width.
         try
         {
-            int qr_size = (int) (getResources().getDisplayMetrics().widthPixels * 0.75f);
+            int qr_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_75F);
             ViewGroup.LayoutParams qr_lp = mytoxid_imageview.getLayoutParams();
             qr_lp.width = qr_size;
             qr_lp.height = qr_size;
@@ -776,13 +791,13 @@ public class ProfileActivity extends AppCompatActivity
                             return;
                         }
 
-                        if (file_size < 100)
+                        if (file_size < VALUE_100)
                         {
                             // file length very small?
                             return;
                         }
 
-                        if (file_size > 10 * 1024 * 1024)
+                        if (file_size > VALUE_10 * VALUE_1024 * VALUE_1024)
                         {
                             // file size too large
                             return;
@@ -800,12 +815,12 @@ public class ProfileActivity extends AppCompatActivity
                         if (need_rotate_image_to_exif(b, ofw.filepath_wrapped + "/" + ofw.filename_wrapped))
                         {
                             out = scale_bitmap_keep_aspect(
-                                    rotate_image_to_exif(b, ofw.filepath_wrapped + "/" + ofw.filename_wrapped), 640,
-                                    640);
+                                    rotate_image_to_exif(b, ofw.filepath_wrapped + "/" + ofw.filename_wrapped), VALUE_640,
+                                    VALUE_640);
                         }
                         else
                         {
-                            out = scale_bitmap_keep_aspect(b, 640, 640);
+                            out = scale_bitmap_keep_aspect(b, VALUE_640, VALUE_640);
                         }
                         java.io.File file = new java.io.File(ofw.filepath_wrapped, ofw.filename_wrapped);
                         Log.i(TAG, "profile_avatar:1:w x h=" + out.getWidth() + " " + out.getHeight());
@@ -813,7 +828,7 @@ public class ProfileActivity extends AppCompatActivity
                         try
                         {
                             fOut = new java.io.FileOutputStream(file);
-                            out.compress(Bitmap.CompressFormat.JPEG, 80, fOut);
+                            out.compress(Bitmap.CompressFormat.JPEG, VALUE_80, fOut);
                             fOut.flush();
                             fOut.close();
                             b.recycle();
@@ -894,9 +909,9 @@ public class ProfileActivity extends AppCompatActivity
                 my_tox_id_temp = "76518406F6A9F2217E8DC487CC783C25CC16A15EB36FF32E335A235342C48A39218F515C39A6";
             }
 
-            String my_pk_key_temp = my_tox_id_temp.substring(0, 64);
-            String my_nospam_temp = my_tox_id_temp.substring(64, 72);
-            String my_chksum_temp = my_tox_id_temp.substring(72, my_tox_id_temp.length());
+            String my_pk_key_temp = my_tox_id_temp.substring(0, VALUE_64);
+            String my_nospam_temp = my_tox_id_temp.substring(VALUE_64, VALUE_72);
+            String my_chksum_temp = my_tox_id_temp.substring(VALUE_72, my_tox_id_temp.length());
 
             try
             {
@@ -950,8 +965,8 @@ public class ProfileActivity extends AppCompatActivity
 
             if ((w == 0) || (h == 0))
             {
-                w = 400;
-                h = 400;
+                w = VALUE_400;
+                h = VALUE_400;
             }
 
             // Log.i(TAG, "update_toxid_display:w=" + w);
@@ -1041,7 +1056,7 @@ public class ProfileActivity extends AppCompatActivity
         BitMatrix result;
         try
         {
-            result = new MultiFormatWriter().encode(str, BarcodeFormat.QR_CODE, 200, 200, null);
+            result = new MultiFormatWriter().encode(str, BarcodeFormat.QR_CODE, VALUE_200, VALUE_200, null);
         }
         catch (IllegalArgumentException iae)
         {
@@ -1060,7 +1075,7 @@ public class ProfileActivity extends AppCompatActivity
             }
         }
         Bitmap bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        bitmap.setPixels(pixels, 0, 200, 0, 0, w, h);
+        bitmap.setPixels(pixels, 0, VALUE_200, 0, 0, w, h);
         return bitmap;
     }
 
@@ -1079,7 +1094,7 @@ public class ProfileActivity extends AppCompatActivity
                 {
                     update_toxid_display();
                 }
-                else if (id == 3)
+                else if (id == VALUE_3)
                 {
                     try
                     {
