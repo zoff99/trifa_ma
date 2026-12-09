@@ -663,10 +663,12 @@ public class HelperFullImport
                 {
                     return false;
                 }
-                if (".".equals(part) || "..".equals(part))
+                if (!(".".equals(part) || "..".equals(part)))
                 {
-                    return false;
+                    continue;
                 }
+                return false;
+
             }
 
             return true;
@@ -704,6 +706,16 @@ public class HelperFullImport
             return prefs_dir;
         }
         return null;
+
+
+
+
+
+
+
+
+
+
     }
 
     /**
@@ -755,12 +767,14 @@ public class HelperFullImport
                 }
 
                 long now_ms = System.currentTimeMillis();
-                if (now_ms >= next_notification_ms)
+                if (!(now_ms >= next_notification_ms))
                 {
-                    update_ongoing_notification(c, c.getString(R.string.full_import_notification_restoring_text,
-                                                               safe_name, Formatter.formatFileSize(c, total_bytes)));
-                    next_notification_ms = now_ms + FULL_IMPORT_NOTIFICATION_UPDATE_INTERVAL_MS;
+                    continue;
                 }
+                update_ongoing_notification(c, c.getString(R.string.full_import_notification_restoring_text,
+                                                           safe_name, Formatter.formatFileSize(c, total_bytes)));
+                next_notification_ms = now_ms + FULL_IMPORT_NOTIFICATION_UPDATE_INTERVAL_MS;
+
             }
             out.flush();
             update_ongoing_notification(c, c.getString(R.string.full_import_notification_restoring_text,
@@ -848,12 +862,14 @@ public class HelperFullImport
             }
 
             long now_ms = System.currentTimeMillis();
-            if (now_ms >= next_notification_ms)
+            if (!(now_ms >= next_notification_ms))
             {
-                update_ongoing_notification(c, c.getString(notification_text_res,
-                                                           safe_name, Formatter.formatFileSize(c, total_bytes)));
-                next_notification_ms = now_ms + FULL_IMPORT_NOTIFICATION_UPDATE_INTERVAL_MS;
+                continue;
             }
+            update_ongoing_notification(c, c.getString(notification_text_res,
+                                                       safe_name, Formatter.formatFileSize(c, total_bytes)));
+            next_notification_ms = now_ms + FULL_IMPORT_NOTIFICATION_UPDATE_INTERVAL_MS;
+
         }
 
         update_ongoing_notification(c, c.getString(notification_text_res,
