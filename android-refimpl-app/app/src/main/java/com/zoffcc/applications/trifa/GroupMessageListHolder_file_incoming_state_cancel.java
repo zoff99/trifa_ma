@@ -442,6 +442,95 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         // set default image
         ft_preview_image.setImageResource(R.drawable.round_loading_animation);
 
+        bindFilePreviewByType(is_image, is_video, is_audio);
+
+        try
+        {
+            ft_export_button.setOnTouchListener(new View.OnTouchListener()
+            {
+                @Override
+                public boolean onTouch(View v, MotionEvent event)
+                {
+                    if (event.getAction() == MotionEvent.ACTION_UP)
+                    {
+                        try
+                        {
+                            new android.app.AlertDialog.Builder(v.getContext()).setIcon(R.mipmap.ic_launcher).setTitle(
+                                    "Export File to unencrypted Storage?").setCancelable(true).setNeutralButton("Export", new DialogInterface.OnClickListener()
+                            {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which)
+                                {
+                                    try
+                                    {
+                                        final String export_dst_pathname =
+                                                SD_CARD_FILES_EXPORT_DIR + "/" + m.group_identifier + "/";
+                                        try
+                                        {
+                                            File dir = new File(export_dst_pathname);
+                                            dir.mkdirs();
+                                        }
+                                        catch(Exception e)
+                                        {
+                                        }
+
+                                        new MainActivity.save_selected_group_message_custom_asynchtask(v.getContext(),
+                                                                                                       m.path_name,
+                                                                                                       m.file_name,
+                                                                                                       export_dst_pathname,
+                                                                                                       v).execute();
+                                    }
+                                    catch (Exception e)
+                                    {
+                                    }
+                                }
+                            }).setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                            {
+                                public void onClick(DialogInterface dialog, int id)
+                                {
+                                }
+                            }).show();
+                        }
+                        catch (Exception e)
+                        {
+                        }
+                    }
+                    return true;
+                }
+            });
+        }
+        catch (Exception e)
+        {
+
+        }
+
+        ft_share_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() == MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        try_to_share_incoming_encrypted_file(message_, v.getContext());
+                    }
+                    catch (Exception ignored)
+                    {
+                    }
+                }
+                return true;
+            }
+        });
+
+        imageView.setVisibility(View.VISIBLE);
+
+        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindFilePreviewByType(boolean is_image, boolean is_video, boolean is_audio)
+    {
         if (is_image)
         {
 
@@ -581,89 +670,6 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
             ft_preview_image.setImageDrawable(d3);
             try_to_open_incoming_encrypted_file(message_, ft_preview_image);
         }
-
-        try
-        {
-            ft_export_button.setOnTouchListener(new View.OnTouchListener()
-            {
-                @Override
-                public boolean onTouch(View v, MotionEvent event)
-                {
-                    if (event.getAction() == MotionEvent.ACTION_UP)
-                    {
-                        try
-                        {
-                            new android.app.AlertDialog.Builder(v.getContext()).setIcon(R.mipmap.ic_launcher).setTitle(
-                                    "Export File to unencrypted Storage?").setCancelable(true).setNeutralButton("Export", new DialogInterface.OnClickListener()
-                            {
-                                @Override
-                                public void onClick(DialogInterface dialog, int which)
-                                {
-                                    try
-                                    {
-                                        final String export_dst_pathname =
-                                                SD_CARD_FILES_EXPORT_DIR + "/" + m.group_identifier + "/";
-                                        try
-                                        {
-                                            File dir = new File(export_dst_pathname);
-                                            dir.mkdirs();
-                                        }
-                                        catch(Exception e)
-                                        {
-                                        }
-
-                                        new MainActivity.save_selected_group_message_custom_asynchtask(v.getContext(),
-                                                                                                       m.path_name,
-                                                                                                       m.file_name,
-                                                                                                       export_dst_pathname,
-                                                                                                       v).execute();
-                                    }
-                                    catch (Exception e)
-                                    {
-                                    }
-                                }
-                            }).setNegativeButton("Cancel", new DialogInterface.OnClickListener()
-                            {
-                                public void onClick(DialogInterface dialog, int id)
-                                {
-                                }
-                            }).show();
-                        }
-                        catch (Exception e)
-                        {
-                        }
-                    }
-                    return true;
-                }
-            });
-        }
-        catch (Exception e)
-        {
-
-        }
-
-        ft_share_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        try_to_share_incoming_encrypted_file(message_, v.getContext());
-                    }
-                    catch (Exception ignored)
-                    {
-                    }
-                }
-                return true;
-            }
-        });
-
-        imageView.setVisibility(View.VISIBLE);
-
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
     }
 
     // ---- extracted from bindMessageList ----
