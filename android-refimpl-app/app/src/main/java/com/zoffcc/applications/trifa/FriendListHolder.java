@@ -950,6 +950,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                             Log.i(TAG, "onMenuItemClick:4");
                             if (friend_num_temp > -1)
                             {
+                                // FLOW friend-del | out | nat | tox_friend_delete + DB FriendList removal
                                 int res = tox_friend_delete(friend_num_temp);
                                 cache_pubkey_fnum.clear();
                                 cache_fnum_pubkey.clear();

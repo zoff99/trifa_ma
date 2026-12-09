@@ -380,6 +380,7 @@ public class HelperCall
         }
     }
 
+    // FLOW call | out | proc | accept -> native toxav_answer + Callstate + UI
     /**
      * Tell toxav that we take the call of this slot. The screen is not
      * touched here.
@@ -479,6 +480,7 @@ public class HelperCall
         return res == 1;
     }
 
+    // FLOW call | out | proc | accept + switch CallingActivity UI
     /** Accept a call and let the screen show that it is running. */
     static boolean accept_call_and_update_screen(final Callstate call)
     {

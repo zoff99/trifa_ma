@@ -334,6 +334,7 @@ public class HelperFriend
                 execute();
     }
 
+    // FLOW presence | in | db | persist friend status message -> FriendList
     synchronized static void update_friend_in_db_status_message(FriendList f)
     {
         orma.updateFriendList().
@@ -342,6 +343,7 @@ public class HelperFriend
                 execute();
     }
 
+    // FLOW presence | in | db | persist friend status -> FriendList
     synchronized static void update_friend_in_db_status(FriendList f)
     {
         // Log.i(TAG, "update_friend_in_db_status:f=" + f);
@@ -360,6 +362,7 @@ public class HelperFriend
                 execute();
     }
 
+    // FLOW presence | in | db | persist friend connection -> FriendList
     synchronized static void update_friend_in_db_connection_status(FriendList f)
     {
         try
@@ -438,6 +441,7 @@ public class HelperFriend
         }
     }
 
+    // FLOW presence | in | db | persist friend name -> FriendList
     synchronized static void update_friend_in_db_name(FriendList f)
     {
         orma.updateFriendList().

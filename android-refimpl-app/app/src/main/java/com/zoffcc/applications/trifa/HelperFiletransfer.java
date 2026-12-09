@@ -1001,6 +1001,7 @@ public class HelperFiletransfer
             if (TOX_CAPABILITY_DECODE(
                     tox_friend_get_capabilities(tox_friend_by_public_key__wrapper(m.tox_friendpubkey))).ftv2)
             {
+                // FLOW file-out | out | nat | tox_file_send
                 file_number = tox_file_send(tox_friend_by_public_key__wrapper(m.tox_friendpubkey),
                                             ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_FTV2.value, ft.filesize, file_id_buffer,
                                             ft.file_name, ft.file_name.length());

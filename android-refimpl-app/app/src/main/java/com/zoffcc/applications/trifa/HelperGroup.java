@@ -135,6 +135,7 @@ public class HelperGroup
 
     private static final String TAG = "trifa.Hlp.Group";
 
+    // FLOW group-mgmt | out | wrap | create/join group -> native + DB GroupDB + UI
     static void add_group_wrapper(final long friend_number, long group_num, String group_identifier_in, final int a_TOX_GROUP_PRIVACY_STATE)
     {
         if (group_num < 0)

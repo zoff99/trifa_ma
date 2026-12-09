@@ -1103,7 +1103,9 @@ public class ProfileActivity extends AppCompatActivity
                     mynick_edittext.getText().toString().length(), TOX_MAX_NAME_LENGTH));
             global_my_status_message = mystatus_message_edittext.getText().toString().substring(0, Math.min(
                     mystatus_message_edittext.getText().toString().length(), TOX_MAX_STATUS_MESSAGE_LENGTH));
+            // FLOW profile | out | nat | tox_self_set_name
             tox_self_set_name(global_my_name);
+            // FLOW profile | out | nat | tox_self_set_status_message
             tox_self_set_status_message(global_my_status_message);
             update_savedata_file_wrapper(); // after exiting from Profile Activity
         }
