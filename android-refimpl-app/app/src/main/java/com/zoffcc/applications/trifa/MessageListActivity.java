@@ -829,6 +829,7 @@ public class MessageListActivity extends AppCompatActivity
                         {
                             try
                             {
+                                // FLOW typing | out | nat | tox_self_set_typing
                                 tox_self_set_typing(friendnum, global_typing);
                                 // Log.i(TAG, "typing:fn#" + friendnum + ":activated");
                             }

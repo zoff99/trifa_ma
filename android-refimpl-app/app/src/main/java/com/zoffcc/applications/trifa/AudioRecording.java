@@ -295,6 +295,7 @@ public class AudioRecording extends Thread
                             NativeAudio.n_rec_audio_buffer[bufnum_].rewind();
                             _recBuffer.put(NativeAudio.n_rec_audio_buffer[bufnum_]);
 
+                            // FLOW av-audio | out | nat | toxav_group_send_audio
                             int audio_group_send_res = toxav_group_send_audio(
                                     tox_conference_by_confid__wrapper(ConferenceAudioActivity.conf_id),
                                     (long) ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);
@@ -411,6 +412,7 @@ public class AudioRecording extends Thread
                                 continue;
                             }
 
+                            // FLOW av-audio | out | nat | toxav_audio_send_frame
                             audio_send_res = toxav_audio_send_frame(
                                     audio_call.friend_number,
                                     ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);

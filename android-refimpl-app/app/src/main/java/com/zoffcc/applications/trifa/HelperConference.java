@@ -209,6 +209,7 @@ public class HelperConference
         }
     }
 
+    // FLOW conf-mgmt | out | wrap | create/join conference -> native + DB ConferenceDB + UI
     static void add_conference_wrapper(final long friend_number, long conference_num, String conference_identifier_in, final int a_TOX_CONFERENCE_TYPE, boolean has_conference_identifier)
     {
         if (conference_num < 0)

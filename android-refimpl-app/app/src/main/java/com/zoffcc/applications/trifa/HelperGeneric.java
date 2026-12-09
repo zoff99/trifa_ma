@@ -689,6 +689,7 @@ public class HelperGeneric
         }
     }
 
+    // FLOW file-out | out | proc | avatar -> native tox_file_send + tox_file_send_chunk
     public static void send_avatar_to_friend(final long friend_number_)
     {
         final Thread new_thread = new Thread()
@@ -1530,6 +1531,7 @@ public class HelperGeneric
         }
     }
 
+    // FLOW relay | out | wrap | add relay -> native add_tcp_relay_single + DB RelayListDB
     static int add_tcp_relay_single_wrapper(String ip, long port, String key_hex)
     {
         return MainActivity.add_tcp_relay_single(ip, key_hex, port);
@@ -5473,6 +5475,7 @@ public class HelperGeneric
         return res;
     }
 
+    // FLOW av-video | out | wrap | reversed UV frame -> native toxav_video_send_frame_uv_reversed
     static int toxav_video_send_frame_uv_reversed_wrapper(final byte[] buf2, final long friendnum, final int frame_width_px, final int frame_height_px, long capture_ts)
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
@@ -5907,6 +5910,7 @@ public class HelperGeneric
         return output;
     }
 
+    // FLOW av-video | out | wrap | camera frame -> native toxav_video_send_frame
     static int toxav_video_send_frame_wrapper(byte[] buf, long friendnum, int frame_width_px, int frame_height_px, long capture_ts)
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
