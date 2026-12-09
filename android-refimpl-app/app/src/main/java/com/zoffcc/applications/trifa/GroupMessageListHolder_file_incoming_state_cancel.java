@@ -350,7 +350,6 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
 
         int peer_color_fg = context.getResources().getColor(R.color.colorPrimaryDark);
         int peer_color_bg = context.getResources().getColor(R.color.material_drawer_background);
-        int alpha_value = 160;
         // int peer_color_bg_with_alpha = (peer_color_bg & 0x00FFFFFF) | (alpha_value << 24);
 
         final int linkcolor = lightenColor(Color.BLUE, 0.3f);
@@ -409,8 +408,6 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
 
         date_time.setText(long_date_time_format(m.sent_timestamp));
 
-        boolean have_avatar_for_pubkey = false;
-        FriendList fl_temp = null;
 
         // we need to do the rounded corner background manually here, to change the color ---------------
         GradientDrawable shape = new GradientDrawable();
@@ -741,8 +738,8 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
                 {
                     // Log.i(TAG, "glide:img:001");
 
-                    final RequestOptions glide_options = new RequestOptions().fitCenter().optionalTransform(
-                            new RoundedCorners((int) dp2px(20)));
+                    new RequestOptions().fitCenter().optionalTransform(
+                            new RoundedCorners((int) dp2px(20)));  // kept for side effects (was assigned to unused variable "glide_options")
                     // apply(glide_options).
 
                     // loadImageFromUri(context, Uri.fromFile(new File(message2.filename_fullpath)), ft_preview_image,
