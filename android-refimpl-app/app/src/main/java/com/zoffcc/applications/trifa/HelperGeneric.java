@@ -3647,8 +3647,7 @@ public class HelperGeneric
                         : ((now - global_self_last_went_online_timestamp) / VALUE_1000) + "s") +
                                     "|activity_ago=" + ((now - global_last_activity_for_battery_savings_ts) / VALUE_1000) + "s";
 
-                Log.i(TAG, "battery_saving_can_sleep:" + ring_entry.replace("|", ":")); // logcat stays 1 line
-                battery_sleep_log_add(ring_entry);
+                battery_saving_can_sleep_repeatedBlock1(ring_entry);
                 last_prevented_sleep_reason = cat;
                 last_log_battery_savings_criteria_ts = now;
             }
@@ -3667,13 +3666,19 @@ public class HelperGeneric
             if (last_prevented_sleep_reason != null)
             {
                 String ring_entry = "ALLOWED: prev=" + last_prevented_sleep_reason;
-                Log.i(TAG, "battery_saving_can_sleep:" + ring_entry.replace("|", ":"));
-                battery_sleep_log_add(ring_entry);
+                battery_saving_can_sleep_repeatedBlock1(ring_entry);
                 last_prevented_sleep_reason = null;
                 last_log_battery_savings_criteria_ts = now;
             }
             return true;
         }
+    }
+
+    // ---- extracted repeated block (was duplicated 2 times in battery_saving_can_sleep) ----
+    private static void battery_saving_can_sleep_repeatedBlock1(String ring_entry)
+    {
+        Log.i(TAG, "battery_saving_can_sleep:" + ring_entry.replace("|", ":")); // logcat stays 1 line
+        battery_sleep_log_add(ring_entry);
     }
 
     static void vfs__detach()
