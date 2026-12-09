@@ -243,41 +243,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
         group_box_right_volumeslider_01.setAlpha(group_slider_alpha);
 
         group_volume_slider_seekbar_01 = (SeekBar) findViewById(R.id.group_volume_slider_seekbar);
-        group_volume_slider_seekbar_01.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                // Log.i(TAG, "volume_slider_seekbar_01.setOnTouchListener:touch:action:" + event.getAction());
-
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        group_box_right_volumeslider_01.setAlpha(group_slider_alpha);
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                        Log.i(TAG, "group_volume_slider_seekbar_01.setOnTouchListener:touch:001:EE:" + e.getMessage());
-                    }
-                }
-                else if ((event.getAction() == MotionEvent.ACTION_DOWN) ||
-                         (event.getAction() == MotionEvent.ACTION_CANCEL))
-                {
-                    try
-                    {
-                        group_box_right_volumeslider_01.setAlpha(1.0f);
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                        Log.i(TAG, "group_volume_slider_seekbar_01.setOnTouchListener:touch:001:EE:" + e.getMessage());
-                    }
-                }
-                return false;
-            }
-        });
+        bindVolumeSliderTouch();
 
 
         group_volume_slider_seekbar_01.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
@@ -452,6 +418,46 @@ public class ConferenceAudioActivity extends AppCompatActivity
         set_audio_play_volume();
 
         Log.i(TAG, "onCreate:099");
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindVolumeSliderTouch()
+    {
+        group_volume_slider_seekbar_01.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                // Log.i(TAG, "volume_slider_seekbar_01.setOnTouchListener:touch:action:" + event.getAction());
+
+                if (event.getAction() == MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        group_box_right_volumeslider_01.setAlpha(group_slider_alpha);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                        Log.i(TAG, "group_volume_slider_seekbar_01.setOnTouchListener:touch:001:EE:" + e.getMessage());
+                    }
+                }
+                else if ((event.getAction() == MotionEvent.ACTION_DOWN) ||
+                         (event.getAction() == MotionEvent.ACTION_CANCEL))
+                {
+                    try
+                    {
+                        group_box_right_volumeslider_01.setAlpha(1.0f);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                        Log.i(TAG, "group_volume_slider_seekbar_01.setOnTouchListener:touch:001:EE:" + e.getMessage());
+                    }
+                }
+                return false;
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
