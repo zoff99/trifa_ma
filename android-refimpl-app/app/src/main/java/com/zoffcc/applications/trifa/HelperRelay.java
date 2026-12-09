@@ -57,6 +57,12 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class HelperRelay
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_5 = 5;
+    private static final int VALUE_10 = 10;
+    private static final int VALUE_300 = 300;
+
     private static final String TAG = "trifa.Hlp.Relay";
 
     static void add_or_update_friend_relay(String relay_public_key_string, String friend_pubkey)
@@ -387,7 +393,7 @@ public class HelperRelay
             if (get_g_opts(NOTIFICATION_TOKEN_DB_KEY) != null)
             {
                 final String tmp = get_g_opts(NOTIFICATION_TOKEN_DB_KEY);
-                if (tmp.length() > 5)
+                if (tmp.length() > VALUE_5)
                 {
                     return true;
                 }
@@ -680,8 +686,8 @@ public class HelperRelay
 
         if (TRIFAGlobals.global_notification_token != null)
         {
-            if ((TRIFAGlobals.global_notification_token.length() > 10) &&
-                (TRIFAGlobals.global_notification_token.length() < 300))
+            if ((TRIFAGlobals.global_notification_token.length() > VALUE_10) &&
+                (TRIFAGlobals.global_notification_token.length() < VALUE_300))
             {
                 final String notification_push_url = push_token_to_push_url(TRIFAGlobals.global_notification_token);
 
