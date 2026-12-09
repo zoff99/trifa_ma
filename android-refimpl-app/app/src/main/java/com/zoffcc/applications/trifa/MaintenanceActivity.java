@@ -272,110 +272,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupAvatarIconsDeleteClickListener();
 
-        button_update_nodelist.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                Log.i(TAG, "StrongOkHttpClientBuilder:001");
-                try
-                {
-                    if (PREF__orbot_enabled)
-                    {
-                        Log.i(TAG, "StrongOkHttpClientBuilder:002T");
-                        StrongOkHttpClientBuilder2 bb = StrongOkHttpClientBuilder2.
-                                forMaxSecurity(MaintenanceActivity.this).
-                                withTorValidation();
-                        bb.build(MaintenanceActivity.this);
-                        Log.i(TAG, "StrongOkHttpClientBuilder:003T");
-                    }
-                    else
-                    {
-                        /*
-                         *
-                         * this will trust all CERTS
-                         * !!DANGER!! !!DANGER!!
-                         */
-                        TrustManager[] trustAllCerts = new TrustManager[]{
-                                new X509TrustManager()
-                                {
-                                    @Override
-                                    public void checkClientTrusted(java.security.cert.X509Certificate[] chain, String authType)
-                                    {
-                                    }
-
-                                    @Override
-                                    public void checkServerTrusted(java.security.cert.X509Certificate[] chain, String authType)
-                                    {
-                                    }
-
-                                    @Override
-                                    public java.security.cert.X509Certificate[] getAcceptedIssuers()
-                                    {
-                                        return new java.security.cert.X509Certificate[]{};
-                                    }
-                                }
-                        };
-                        SSLContext sslContext = SSLContext.getInstance("SSL");
-                        sslContext.init(null, trustAllCerts, new java.security.SecureRandom());
-                        /*
-                         *
-                         * this will trust all CERTS
-                         * !!DANGER!! !!DANGER!!
-                         */
-
-                        // this is correct call in all cases -------------
-                        // this is correct call in all cases -------------
-                        OkHttpClient.Builder newBuilder = new OkHttpClient.Builder();
-                        // this is correct call in all cases -------------
-                        // this is correct call in all cases -------------
-
-                        /*
-                         *
-                         * this will trust all CERTS
-                         * !!DANGER!! !!DANGER!!
-                         * to avoid this: java.security.cert.CertPathValidatorException: Trust anchor for certification path not found.
-                         * when your android is just too old
-                         */
-                        if (PREF__trust_all_webcerts)
-                        {
-                            newBuilder.sslSocketFactory(sslContext.getSocketFactory(), (X509TrustManager) trustAllCerts[0]);
-                            newBuilder.hostnameVerifier((hostname, session) -> true);
-                        }
-                        /*
-                         *
-                         * this will trust all CERTS
-                         * !!DANGER!! !!DANGER!!
-                         */
-
-                        Log.i(TAG, "StrongOkHttpClientBuilder:002");
-                        onConnected(newBuilder.
-                                addNetworkInterceptor(new Interceptor()
-                                {
-                                    @NonNull
-                                    @Override
-                                    public Response intercept(@NonNull Chain chain) throws IOException
-                                    {
-                                        Request request = chain.request();
-                                        Request new_request = request.newBuilder().removeHeader("User-Agent").addHeader(
-                                                "User-Agent", GENERIC_TOR_USERAGENT).
-                                                build();
-                                        return chain.proceed(new_request);
-                                    }
-                                }).
-                                connectTimeout(VALUE_20, TimeUnit.SECONDS).
-                                writeTimeout(VALUE_20, TimeUnit.SECONDS).
-                                connectTimeout(VALUE_20, TimeUnit.SECONDS).
-                                build());
-                        Log.i(TAG, "StrongOkHttpClientBuilder:003");
-                    }
-                }
-                catch (Exception e)
-                {
-                    Log.i(TAG, "StrongOkHttpClientBuilder:EE:" + e.getMessage());
-                }
-            }
-        });
+        setupUpdateNodelistClickListener();
 
         final Context this_context = this;
         final Activity this_activity = this;
@@ -1018,6 +915,115 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupUpdateNodelistClickListener()
+    {
+        button_update_nodelist.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                Log.i(TAG, "StrongOkHttpClientBuilder:001");
+                try
+                {
+                    if (PREF__orbot_enabled)
+                    {
+                        Log.i(TAG, "StrongOkHttpClientBuilder:002T");
+                        StrongOkHttpClientBuilder2 bb = StrongOkHttpClientBuilder2.
+                                forMaxSecurity(MaintenanceActivity.this).
+                                withTorValidation();
+                        bb.build(MaintenanceActivity.this);
+                        Log.i(TAG, "StrongOkHttpClientBuilder:003T");
+                    }
+                    else
+                    {
+                        /*
+                         *
+                         * this will trust all CERTS
+                         * !!DANGER!! !!DANGER!!
+                         */
+                        TrustManager[] trustAllCerts = new TrustManager[]{
+                                new X509TrustManager()
+                                {
+                                    @Override
+                                    public void checkClientTrusted(java.security.cert.X509Certificate[] chain, String authType)
+                                    {
+                                    }
+
+                                    @Override
+                                    public void checkServerTrusted(java.security.cert.X509Certificate[] chain, String authType)
+                                    {
+                                    }
+
+                                    @Override
+                                    public java.security.cert.X509Certificate[] getAcceptedIssuers()
+                                    {
+                                        return new java.security.cert.X509Certificate[]{};
+                                    }
+                                }
+                        };
+                        SSLContext sslContext = SSLContext.getInstance("SSL");
+                        sslContext.init(null, trustAllCerts, new java.security.SecureRandom());
+                        /*
+                         *
+                         * this will trust all CERTS
+                         * !!DANGER!! !!DANGER!!
+                         */
+
+                        // this is correct call in all cases -------------
+                        // this is correct call in all cases -------------
+                        OkHttpClient.Builder newBuilder = new OkHttpClient.Builder();
+                        // this is correct call in all cases -------------
+                        // this is correct call in all cases -------------
+
+                        /*
+                         *
+                         * this will trust all CERTS
+                         * !!DANGER!! !!DANGER!!
+                         * to avoid this: java.security.cert.CertPathValidatorException: Trust anchor for certification path not found.
+                         * when your android is just too old
+                         */
+                        if (PREF__trust_all_webcerts)
+                        {
+                            newBuilder.sslSocketFactory(sslContext.getSocketFactory(), (X509TrustManager) trustAllCerts[0]);
+                            newBuilder.hostnameVerifier((hostname, session) -> true);
+                        }
+                        /*
+                         *
+                         * this will trust all CERTS
+                         * !!DANGER!! !!DANGER!!
+                         */
+
+                        Log.i(TAG, "StrongOkHttpClientBuilder:002");
+                        onConnected(newBuilder.
+                                addNetworkInterceptor(new Interceptor()
+                                {
+                                    @NonNull
+                                    @Override
+                                    public Response intercept(@NonNull Chain chain) throws IOException
+                                    {
+                                        Request request = chain.request();
+                                        Request new_request = request.newBuilder().removeHeader("User-Agent").addHeader(
+                                                "User-Agent", GENERIC_TOR_USERAGENT).
+                                                build();
+                                        return chain.proceed(new_request);
+                                    }
+                                }).
+                                connectTimeout(VALUE_20, TimeUnit.SECONDS).
+                                writeTimeout(VALUE_20, TimeUnit.SECONDS).
+                                connectTimeout(VALUE_20, TimeUnit.SECONDS).
+                                build());
+                        Log.i(TAG, "StrongOkHttpClientBuilder:003");
+                    }
+                }
+                catch (Exception e)
+                {
+                    Log.i(TAG, "StrongOkHttpClientBuilder:EE:" + e.getMessage());
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
