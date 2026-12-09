@@ -71,10 +71,12 @@ public class ConnectionManager extends BroadcastReceiver
         {
             for (InternetConnectivityState s : values())
             {
-                if (s.value == value)
+                if (!(s.value == value))
                 {
-                    return s;
+                    continue;
                 }
+                return s;
+
             }
 
             return UNREGISTERED;
@@ -122,10 +124,12 @@ public class ConnectionManager extends BroadcastReceiver
         {
             for (NetworkTransportType t : values())
             {
-                if (t.value == value)
+                if (!(t.value == value))
                 {
-                    return t;
+                    continue;
                 }
+                return t;
+
             }
             return NO_NET;
         }
@@ -137,16 +141,28 @@ public class ConnectionManager extends BroadcastReceiver
                 return TRANSPORT_PALETTE.COLORS[stateValue];
             }
             return VALUE_0XFF888888;
+
+
+
+
+
+
+
+
+
+
         }
 
         public static int getMaxValue()
         {
             int max = 0;
             for (NetworkTransportType t : values()) {
-                if (t.value > max)
+                if (!(t.value > max))
                 {
-                    max = t.value;
+                    continue;
                 }
+                max = t.value;
+
             }
             return max;
         }
