@@ -844,63 +844,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
 
         update_mute_button();
-        mute_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() != MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        // if (audio_manager_s.isMicrophoneMute())
-                        if (trifa_is_MicrophoneMute)
-                        {
-                            update_mute_button();
-                        }
-                        else
-                        {
-                            update_mute_button();
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-                else if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        // if (audio_manager_s.isMicrophoneMute())
-                        if (trifa_is_MicrophoneMute)
-                        {
-                            audio_manager_s.setMicrophoneMute(false);
-                            trifa_is_MicrophoneMute = false;
-        self_preview_hidden_by_user = false;
-                            update_mute_button();
-                        }
-                        else
-                        {
-                            audio_manager_s.setMicrophoneMute(true);
-                            trifa_is_MicrophoneMute = true;
-                            update_mute_button();
-                            audio_bar_in_v.setLevel(0);
-                        }
-
-                        // the notification has its own mute button, show the
-                        // new state there too
-                        CallAudioService.rebuild_and_post_notification();
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                        Log.i(TAG, "setMicrophoneMute:001:EE:" + e.getMessage());
-                    }
-                }
-                return true;
-            }
-        });
+        setupMuteButtonTouchListener();
 
         // on startup always use front camera
         active_camera_type = FRONT_CAMERA_USED;
@@ -1056,6 +1000,68 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupMuteButtonTouchListener()
+    {
+        mute_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() != MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        // if (audio_manager_s.isMicrophoneMute())
+                        if (trifa_is_MicrophoneMute)
+                        {
+                            update_mute_button();
+                        }
+                        else
+                        {
+                            update_mute_button();
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                else if (event.getAction() == MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        // if (audio_manager_s.isMicrophoneMute())
+                        if (trifa_is_MicrophoneMute)
+                        {
+                            audio_manager_s.setMicrophoneMute(false);
+                            trifa_is_MicrophoneMute = false;
+        self_preview_hidden_by_user = false;
+                            update_mute_button();
+                        }
+                        else
+                        {
+                            audio_manager_s.setMicrophoneMute(true);
+                            trifa_is_MicrophoneMute = true;
+                            update_mute_button();
+                            audio_bar_in_v.setLevel(0);
+                        }
+
+                        // the notification has its own mute button, show the
+                        // new state there too
+                        CallAudioService.rebuild_and_post_notification();
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                        Log.i(TAG, "setMicrophoneMute:001:EE:" + e.getMessage());
+                    }
+                }
+                return true;
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
