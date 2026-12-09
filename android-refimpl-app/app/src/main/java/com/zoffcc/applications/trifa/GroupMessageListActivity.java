@@ -590,14 +590,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         setupGroupGalleryButtonListener();
 
         // Concept A: X on the private banner returns to normal group sending
-        findViewById(R.id.group_private_bar_exit).setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                exit_private_mode();
-            }
-        });
+        setupGroupPrivateBarExitListener();
 
         audio_rec_popup_container.setVisibility(View.GONE);
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
@@ -1692,6 +1685,19 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupGroupPrivateBarExitListener()
+    {
+        findViewById(R.id.group_private_bar_exit).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                exit_private_mode();
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
