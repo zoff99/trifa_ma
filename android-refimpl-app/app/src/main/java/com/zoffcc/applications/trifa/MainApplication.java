@@ -405,7 +405,8 @@ public class MainApplication extends Application
 
     }
 
-    private final SharedPreferences.OnSharedPreferenceChangeListener sp_change_listener = (sharedPreferences, key) -> {
+    private final SharedPreferences.OnSharedPreferenceChangeListener sp_change_listener = (sharedPreferences, key) ->
+    {
         if (key.equals("dark_mode_pref"))
         {
             updateTheme(sharedPreferences);
