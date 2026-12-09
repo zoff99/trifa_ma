@@ -248,39 +248,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         bindUserStatusIcon(fl);
 
-        try
-        {
-            if (fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value)
-            {
-                avatar.setBorderColor(Color.parseColor("#40000000"));
-            }
-            else if (fl.TOX_CONNECTION_real == TOX_CONNECTION_TCP.value)
-            {
-                if (is_nightmode_active(context))
-                {
-                    avatar.setBorderColor(Color.parseColor("#A8FFCE00"));
-                }
-                else
-                {
-                    avatar.setBorderColor(Color.parseColor("#FFCE00"));
-                }
-            }
-            else // UDP
-            {
-                if (is_nightmode_active(context))
-                {
-                    avatar.setBorderColor(Color.parseColor("#A804B431"));
-                }
-                else
-                {
-                    avatar.setBorderColor(Color.parseColor("#04B431"));
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        bindConnectionStatus(fl);
 
         try
         {
@@ -332,6 +300,44 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
 
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindConnectionStatus(FriendList fl)
+    {
+        try
+        {
+            if (fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value)
+            {
+                avatar.setBorderColor(Color.parseColor("#40000000"));
+            }
+            else if (fl.TOX_CONNECTION_real == TOX_CONNECTION_TCP.value)
+            {
+                if (is_nightmode_active(context))
+                {
+                    avatar.setBorderColor(Color.parseColor("#A8FFCE00"));
+                }
+                else
+                {
+                    avatar.setBorderColor(Color.parseColor("#FFCE00"));
+                }
+            }
+            else // UDP
+            {
+                if (is_nightmode_active(context))
+                {
+                    avatar.setBorderColor(Color.parseColor("#A804B431"));
+                }
+                else
+                {
+                    avatar.setBorderColor(Color.parseColor("#04B431"));
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from bindFriendList ----
