@@ -277,21 +277,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         final Context this_context = this;
         final Activity this_activity = this;
 
-        button_export_savedata.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    export_savedata_unsecure(this_activity);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupExportSavedataClickListener(this_activity);
 
         button_report_issue.setOnClickListener(new View.OnClickListener()
         {
@@ -915,6 +901,26 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupExportSavedataClickListener(Activity this_activity)
+    {
+        button_export_savedata.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    export_savedata_unsecure(this_activity);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
