@@ -45,6 +45,10 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_TEXT_SIZE;
 public class MessageListHolder_paging extends RecyclerView.ViewHolder implements View.OnClickListener
 {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_0_1F = 0.1f;
+
+
     private Message message_;
     private Context context;
 
@@ -89,7 +93,7 @@ public class MessageListHolder_paging extends RecyclerView.ViewHolder implements
             textView.setTextColor(Color.BLACK);
             if (isColorDarkBrightness(peer_color_bg))
             {
-                textView.setTextColor(darkenColor(Color.WHITE, 0.1f));
+                textView.setTextColor(darkenColor(Color.WHITE, VALUE_0_1F));
             }
         }
         catch (Exception e)
