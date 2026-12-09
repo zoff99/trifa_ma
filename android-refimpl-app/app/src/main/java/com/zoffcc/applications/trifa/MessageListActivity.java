@@ -1428,6 +1428,7 @@ public class MessageListActivity extends AppCompatActivity
         refresh_friend_presence();
     }
 
+    // FLOW presence | in | ui | refresh friend presence in UI
     public void refresh_friend_presence()
     {
         Runnable myRunnable = new Runnable()
