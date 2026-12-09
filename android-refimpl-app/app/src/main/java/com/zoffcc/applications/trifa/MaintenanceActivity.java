@@ -267,22 +267,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupConvertOutgoingPathsClickListener();
 
-        button_fav_emoji_reset.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    getSharedPreferences(PREFERENCE_NAME, Context.MODE_PRIVATE).
-                            edit().putString(RECENT_EMOJIS, "").commit();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupFavEmojiResetClickListener();
 
 
         button_avatar_icons_delete.setOnClickListener(new View.OnClickListener()
@@ -1057,6 +1042,27 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupFavEmojiResetClickListener()
+    {
+        button_fav_emoji_reset.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    getSharedPreferences(PREFERENCE_NAME, Context.MODE_PRIVATE).
+                            edit().putString(RECENT_EMOJIS, "").commit();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
