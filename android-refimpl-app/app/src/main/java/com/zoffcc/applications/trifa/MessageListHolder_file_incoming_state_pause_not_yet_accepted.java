@@ -130,6 +130,7 @@ public class MessageListHolder_file_incoming_state_pause_not_yet_accepted extend
             set_filetransfer_state_from_id(message.filetransfer_id, TOX_FILE_CONTROL_RESUME.value);
             set_message_accepted_from_id(message.id);
             set_message_state_from_id(message.id, TOX_FILE_CONTROL_RESUME.value);
+            // FLOW file-in | in | ui | accept incoming file button -> native tox_file_control RESUME
             tox_file_control(tox_friend_by_public_key__wrapper(message.tox_friendpubkey),
                              get_filetransfer_filenum_from_id(message.filetransfer_id),
                              TOX_FILE_CONTROL_RESUME.value);
