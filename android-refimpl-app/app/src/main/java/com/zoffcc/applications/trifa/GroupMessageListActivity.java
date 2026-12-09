@@ -4693,154 +4693,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
         // init audio stuff ------
 
-        NGC_Group_video_play_thread = new Thread()
-        {
-            @Override
-            public void run()
-            {
-                final int sleep_millis = PREF__ngc_video_frame_delta_ms;
-                try
-                {
-                    this.setName("t_gv_play");
-                    android.os.Process.setThreadPriority(Thread.NORM_PRIORITY);
-                    android.os.Process.setThreadPriority(Process.THREAD_PRIORITY_LESS_FAVORABLE);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-                try
-                {
-                    Thread.sleep(sleep_millis + VALUE_50);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    Log.i(TAG, "NGC_Group_video_play_thread:starting ...");
-                    NGC_Group_video_play_thread_running = true;
-                    Log.i(TAG, "NGC_Group_video_play_thread_running:true:003");
-                    while (NGC_Group_video_play_thread_running)
-                    {
-                        // Log.i(TAG, "NGC_Group_video_play_thread:running --=>");
-                        final int w = 480; // 240;
-                        final int h = 640; // 320;
-                        final int video_enc_bitrate = PREF__ngc_video_bitrate;
-                        final int y_bytes = w * h;
-                        final int u_bytes = (w * h) / 4;
-                        final int v_bytes = (w * h) / 4;
-                        // byte[] y_buf = new byte[y_bytes];
-                        byte[] y_buf = y_buf__;
-                        byte[] u_buf = u_buf__;
-                        byte[] v_buf = v_buf__;
-                        byte[] encoded_vframe = new byte[VALUE_40000];
-                        int encoded_bytes = toxav_ngc_video_encode(video_enc_bitrate, PREF__ngc_video_max_quantizer, w,
-                                                                   h, y_buf, y_bytes, u_buf, u_bytes, v_buf, v_bytes,
-                                                                   encoded_vframe);
-                        // Log.i(TAG, "toxav_ngc_video_encode:bytes=" + encoded_bytes + " video_enc_bitrate=" + video_enc_bitrate);
-
-                        if ((encoded_bytes < 1) || (encoded_bytes > TOX_MAX_NGC_VIDEO_AND_HEADER_SIZE))
-                        {
-                            // some error with encoding
-                        }
-                        else
-                        {
-                            final int header_length = 6 + 1 + 1 + 1 + 1 + 1 + 2 + 1;
-                            long data_length_ = header_length + encoded_bytes;
-                            final int data_length = (int) data_length_;
-                            //
-                            try
-                            {
-                                ByteBuffer data_buf = ByteBuffer.allocateDirect(data_length);
-                                data_buf.rewind();
-                                //
-                                data_buf.put((byte) VALUE_0X66);
-                                data_buf.put((byte) VALUE_0X77);
-                                data_buf.put((byte) VALUE_0X88);
-                                data_buf.put((byte) VALUE_0X11);
-                                data_buf.put((byte) VALUE_0X34);
-                                data_buf.put((byte) VALUE_0X35);
-                                //
-                                data_buf.put((byte) 0x02);
-                                //
-                                data_buf.put((byte) VALUE_0X21);
-                                //
-                                data_buf.put((byte) w); // width: always 480 --> LOL
-                                data_buf.put((byte) h); // height: always 640 --> LOL
-                                data_buf.put((byte) 1); // codec: always 1  (1 -> H264)
-                                //
-                                data_buf.put((byte) 1); // seq num low byte
-                                data_buf.put((byte) 0); // seq num high byte
-                                data_buf.put((byte) 0); // CRC8 checksum
-                                //
-                                data_buf.put(encoded_vframe, 0, encoded_bytes); // put encoded video frame into buffer
-                                //
-                                byte[] data = new byte[data_length];
-                                data_buf.rewind();
-                                data_buf.get(data);
-                                if (data_length < MAX_GC_PACKET_CHUNK_SIZE)
-                                {
-                                    tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
-                                                                              0, data, data_length);  // kept for side effects (was assigned to unused variable "result")
-                                    // Log.i(TAG, "toxav_ngc_video_encode:ls:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
-                                }
-                                else
-                                {
-                                    tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
-                                                                              1, data, data_length);  // kept for side effects (was assigned to unused variable "result")
-                                    // Log.i(TAG, "toxav_ngc_video_encode:LL:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
-                                }
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                            //
-                            if ((ngc_video_frame_last_incoming_ts + (VALUE_5 * VALUE_1000)) < System.currentTimeMillis())
-                            {
-                                if (ngc_video_frame_last_incoming_ts != -1)
-                                {
-                                    Log.i(TAG,
-                                          "toxav_ngc_video_encode:no incoming video for 5 seconds. resetting video and peer ...");
-                                    Runnable myRunnable = new Runnable()
-                                    {
-                                        @Override
-                                        public void run()
-                                        {
-                                            try
-                                            {
-                                                ngc_video_view.setImageResource(R.drawable.round_loading_animation);
-                                            }
-                                            catch (Exception e)
-                                            {
-                                                e.printStackTrace();
-                                            }
-                                        }
-                                    };
-                                    if (main_handler_s != null)
-                                    {
-                                        main_handler_s.post(myRunnable);
-                                    }
-                                }
-                                ngc_video_frame_last_incoming_ts = -1;
-                                ngc_video_showing_video_from_peer_pubkey = "-1";
-                            }
-                        }
-                        //
-                        Thread.sleep(sleep_millis); // sleep
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                Log.i(TAG, "NGC_Group_video_play_thread:finished");
-            }
-        };
+        startGroupVideoPlayThread();
         NGC_Group_video_play_thread.start();
 
         NGC_Group_audio_record_thread = new Thread()
@@ -5030,6 +4883,159 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
+    }
+
+    // ---- extracted from start_group_video ----
+    private static void startGroupVideoPlayThread()
+    {
+        NGC_Group_video_play_thread = new Thread()
+        {
+            @Override
+            public void run()
+            {
+                final int sleep_millis = PREF__ngc_video_frame_delta_ms;
+                try
+                {
+                    this.setName("t_gv_play");
+                    android.os.Process.setThreadPriority(Thread.NORM_PRIORITY);
+                    android.os.Process.setThreadPriority(Process.THREAD_PRIORITY_LESS_FAVORABLE);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+                try
+                {
+                    Thread.sleep(sleep_millis + VALUE_50);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+
+                try
+                {
+                    Log.i(TAG, "NGC_Group_video_play_thread:starting ...");
+                    NGC_Group_video_play_thread_running = true;
+                    Log.i(TAG, "NGC_Group_video_play_thread_running:true:003");
+                    while (NGC_Group_video_play_thread_running)
+                    {
+                        // Log.i(TAG, "NGC_Group_video_play_thread:running --=>");
+                        final int w = 480; // 240;
+                        final int h = 640; // 320;
+                        final int video_enc_bitrate = PREF__ngc_video_bitrate;
+                        final int y_bytes = w * h;
+                        final int u_bytes = (w * h) / 4;
+                        final int v_bytes = (w * h) / 4;
+                        // byte[] y_buf = new byte[y_bytes];
+                        byte[] y_buf = y_buf__;
+                        byte[] u_buf = u_buf__;
+                        byte[] v_buf = v_buf__;
+                        byte[] encoded_vframe = new byte[VALUE_40000];
+                        int encoded_bytes = toxav_ngc_video_encode(video_enc_bitrate, PREF__ngc_video_max_quantizer, w,
+                                                                   h, y_buf, y_bytes, u_buf, u_bytes, v_buf, v_bytes,
+                                                                   encoded_vframe);
+                        // Log.i(TAG, "toxav_ngc_video_encode:bytes=" + encoded_bytes + " video_enc_bitrate=" + video_enc_bitrate);
+
+                        if ((encoded_bytes < 1) || (encoded_bytes > TOX_MAX_NGC_VIDEO_AND_HEADER_SIZE))
+                        {
+                            // some error with encoding
+                        }
+                        else
+                        {
+                            final int header_length = 6 + 1 + 1 + 1 + 1 + 1 + 2 + 1;
+                            long data_length_ = header_length + encoded_bytes;
+                            final int data_length = (int) data_length_;
+                            //
+                            try
+                            {
+                                ByteBuffer data_buf = ByteBuffer.allocateDirect(data_length);
+                                data_buf.rewind();
+                                //
+                                data_buf.put((byte) VALUE_0X66);
+                                data_buf.put((byte) VALUE_0X77);
+                                data_buf.put((byte) VALUE_0X88);
+                                data_buf.put((byte) VALUE_0X11);
+                                data_buf.put((byte) VALUE_0X34);
+                                data_buf.put((byte) VALUE_0X35);
+                                //
+                                data_buf.put((byte) 0x02);
+                                //
+                                data_buf.put((byte) VALUE_0X21);
+                                //
+                                data_buf.put((byte) w); // width: always 480 --> LOL
+                                data_buf.put((byte) h); // height: always 640 --> LOL
+                                data_buf.put((byte) 1); // codec: always 1  (1 -> H264)
+                                //
+                                data_buf.put((byte) 1); // seq num low byte
+                                data_buf.put((byte) 0); // seq num high byte
+                                data_buf.put((byte) 0); // CRC8 checksum
+                                //
+                                data_buf.put(encoded_vframe, 0, encoded_bytes); // put encoded video frame into buffer
+                                //
+                                byte[] data = new byte[data_length];
+                                data_buf.rewind();
+                                data_buf.get(data);
+                                if (data_length < MAX_GC_PACKET_CHUNK_SIZE)
+                                {
+                                    tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
+                                                                              0, data, data_length);  // kept for side effects (was assigned to unused variable "result")
+                                    // Log.i(TAG, "toxav_ngc_video_encode:ls:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
+                                }
+                                else
+                                {
+                                    tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
+                                                                              1, data, data_length);  // kept for side effects (was assigned to unused variable "result")
+                                    // Log.i(TAG, "toxav_ngc_video_encode:LL:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
+                                }
+                            }
+                            catch (Exception e)
+                            {
+                                e.printStackTrace();
+                            }
+                            //
+                            if ((ngc_video_frame_last_incoming_ts + (VALUE_5 * VALUE_1000)) < System.currentTimeMillis())
+                            {
+                                if (ngc_video_frame_last_incoming_ts != -1)
+                                {
+                                    Log.i(TAG,
+                                          "toxav_ngc_video_encode:no incoming video for 5 seconds. resetting video and peer ...");
+                                    Runnable myRunnable = new Runnable()
+                                    {
+                                        @Override
+                                        public void run()
+                                        {
+                                            try
+                                            {
+                                                ngc_video_view.setImageResource(R.drawable.round_loading_animation);
+                                            }
+                                            catch (Exception e)
+                                            {
+                                                e.printStackTrace();
+                                            }
+                                        }
+                                    };
+                                    if (main_handler_s != null)
+                                    {
+                                        main_handler_s.post(myRunnable);
+                                    }
+                                }
+                                ngc_video_frame_last_incoming_ts = -1;
+                                ngc_video_showing_video_from_peer_pubkey = "-1";
+                            }
+                        }
+                        //
+                        Thread.sleep(sleep_millis); // sleep
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+
+                Log.i(TAG, "NGC_Group_video_play_thread:finished");
+            }
+        };
     }
 
     public void toggle_group_video(final View view)
