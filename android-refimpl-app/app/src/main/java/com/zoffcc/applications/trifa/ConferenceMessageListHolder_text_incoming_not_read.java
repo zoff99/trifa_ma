@@ -241,54 +241,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
         // textView.setText("#" + m.id + ":" + message__text);
 
 
-        try
-        {
-            String peer_name = tox_conference_peer_get_name__wrapper(m.conference_identifier, message__tox_peerpubkey);
-
-            if (peer_name == null)
-            {
-                peer_name = message__tox_peername;
-
-                if ((peer_name == null) || (message__tox_peername.equals("")) || (peer_name.equals("-1")))
-                {
-                    peer_name = "Unknown";
-                }
-            }
-            else
-            {
-                if (peer_name.equals("-1"))
-                {
-                    if ((message__tox_peername == null) || (message__tox_peername.equals("")))
-                    {
-                        peer_name = "Unknown";
-                    }
-                    else
-                    {
-                        peer_name = message__tox_peername;
-                    }
-                }
-            }
-
-            layout_peer_name_container.setVisibility(View.VISIBLE);
-            try
-            {
-                peer_name_text.setText(peer_name + " / " +
-                                       message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - VALUE_6),
-                                                                         message__tox_peerpubkey.length()));
-            }
-            catch (Exception e2)
-            {
-                e2.printStackTrace();
-                Log.i(TAG, "bindMessageList:EE2:" + e2.getMessage());
-
-                peer_name_text.setText(peer_name);
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "bindMessageList:EE:" + e.getMessage());
-        }
+        bindPeerNameAndColor(m, message__tox_peername, message__tox_peerpubkey);
 
         //        textView.setAutoLinkText("" + message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - 6),
         //                //
@@ -647,6 +600,59 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
         }
 
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindPeerNameAndColor(ConferenceMessage m, String message__tox_peername, String message__tox_peerpubkey)
+    {
+        try
+        {
+            String peer_name = tox_conference_peer_get_name__wrapper(m.conference_identifier, message__tox_peerpubkey);
+
+            if (peer_name == null)
+            {
+                peer_name = message__tox_peername;
+
+                if ((peer_name == null) || (message__tox_peername.equals("")) || (peer_name.equals("-1")))
+                {
+                    peer_name = "Unknown";
+                }
+            }
+            else
+            {
+                if (peer_name.equals("-1"))
+                {
+                    if ((message__tox_peername == null) || (message__tox_peername.equals("")))
+                    {
+                        peer_name = "Unknown";
+                    }
+                    else
+                    {
+                        peer_name = message__tox_peername;
+                    }
+                }
+            }
+
+            layout_peer_name_container.setVisibility(View.VISIBLE);
+            try
+            {
+                peer_name_text.setText(peer_name + " / " +
+                                       message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - VALUE_6),
+                                                                         message__tox_peerpubkey.length()));
+            }
+            catch (Exception e2)
+            {
+                e2.printStackTrace();
+                Log.i(TAG, "bindMessageList:EE2:" + e2.getMessage());
+
+                peer_name_text.setText(peer_name);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "bindMessageList:EE:" + e.getMessage());
+        }
     }
 
     @Override
