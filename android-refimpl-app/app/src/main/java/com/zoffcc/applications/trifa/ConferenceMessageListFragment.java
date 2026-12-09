@@ -106,25 +106,7 @@ public class ConferenceMessageListFragment extends Fragment
         is_at_bottom = true;
         faded_in = false;
 
-        try
-        {
-            // reset "new" flags for messages -------
-            if (orma != null)
-            {
-                int count_read = orma.selectFromConferenceMessage().
-                        conference_identifierEq(current_conf_id).is_newEq(true).count();
-                orma.updateConferenceMessage().
-                        conference_identifierEq(current_conf_id).
-                        is_newEq(true).
-                        is_new(false).execute();
-                HelperMsgNotification.subtract_unread_count_for_key(current_conf_id, count_read);
-            }
-            // reset "new" flags for messages -------
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        markConferenceMessagesRead();
 
         try
         {
@@ -368,6 +350,30 @@ public class ConferenceMessageListFragment extends Fragment
         HelperGeneric.perf_log(TAG, "conference/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         HelperGeneric.perf_log_first_layout(TAG, "conference/frag:onCreateView", listingsView, perf_t0);
         return view;
+    }
+
+    // ---- extracted from onCreateView ----
+    private void markConferenceMessagesRead()
+    {
+        try
+        {
+            // reset "new" flags for messages -------
+            if (orma != null)
+            {
+                int count_read = orma.selectFromConferenceMessage().
+                        conference_identifierEq(current_conf_id).is_newEq(true).count();
+                orma.updateConferenceMessage().
+                        conference_identifierEq(current_conf_id).
+                        is_newEq(true).
+                        is_new(false).execute();
+                HelperMsgNotification.subtract_unread_count_for_key(current_conf_id, count_read);
+            }
+            // reset "new" flags for messages -------
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
