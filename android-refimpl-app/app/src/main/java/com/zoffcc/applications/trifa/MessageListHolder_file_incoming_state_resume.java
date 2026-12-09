@@ -50,6 +50,12 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class MessageListHolder_file_incoming_state_resume extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_100F = 100f;
+    private static final int VALUE_100 = 100;
+    private static final float VALUE_1000_0F = 1000.0f;
+
     private static final String TAG = "trifa.MessageListHolder";
 
     private Context context;
@@ -124,15 +130,15 @@ public class MessageListHolder_file_incoming_state_resume extends RecyclerView.V
                 filesize = ft_.filesize;
                 if (filesize > 0)
                 {
-                    percent = (int) (100f * (float) ft_.current_position / (float) filesize);
+                    percent = (int) (VALUE_100F * (float) ft_.current_position / (float) filesize);
                 }
-                percent = Math.max(0, Math.min(100, percent));
+                percent = Math.max(0, Math.min(VALUE_100, percent));
                 long delta_ts_ms = System.currentTimeMillis() - ft_.transfer_start_ts;
                 if (delta_ts_ms < 1)
                 {
                     delta_ts_ms = 1;
                 }
-                float speed_bytes_per_second = (((float) ft_.current_position) / (float) delta_ts_ms) * 1000.0f;
+                float speed_bytes_per_second = (((float) ft_.current_position) / (float) delta_ts_ms) * VALUE_1000_0F;
                 status = status + " " + format_speed(speed_bytes_per_second);
             }
             catch (Exception e)
@@ -141,7 +147,7 @@ public class MessageListHolder_file_incoming_state_resume extends RecyclerView.V
             }
         }
 
-        ft_progressbar.setMax(100);
+        ft_progressbar.setMax(VALUE_100);
         ft_progressbar.setProgress(percent);
         ft_percent.setText(percent + "%");
         ft_file_meta.setText(ChatUI.ftTypeLabel(mimeType, filename) + " \u2022 " + ChatUI.ftSize(filesize));
