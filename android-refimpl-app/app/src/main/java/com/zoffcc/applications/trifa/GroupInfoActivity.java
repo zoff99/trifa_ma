@@ -158,42 +158,7 @@ public class GroupInfoActivity extends AppCompatActivity
 
         bindVoiceStateSelectListener();
 
-        group_voicestate_set_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View view)
-            {
-                try
-                {
-                    String role_str = (String) group_voicestate_select.getSelectedItem();
-                    int new_role = ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_ALL.value;
-                    if (role_str.equals("FOUNDER"))
-                    {
-                        new_role = ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_FOUNDER.value;
-                    }
-                    else if (role_str.equals("MODERATOR"))
-                    {
-                        new_role = ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_MODERATOR.value;
-                    }
-                    else if (role_str.equals("ALL"))
-                    {
-                        new_role = ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_ALL.value;
-                    }
-                    else
-                    {
-                        // nothing valid selected
-                        return;
-                    }
-
-                    int result = tox_group_founder_set_voice_state(tox_group_by_groupid__wrapper(group_id), new_role);
-                    Log.i(TAG, "setting new voicestate to: " + new_role + " result=" + result);
-                    update_savedata_file_wrapper();
-                }
-                catch (Exception ignored)
-                {
-                }
-            }
-        });
+        bindVoiceStateSetButton();
 
         try
         {
@@ -491,6 +456,47 @@ public class GroupInfoActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindVoiceStateSetButton()
+    {
+        group_voicestate_set_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View view)
+            {
+                try
+                {
+                    String role_str = (String) group_voicestate_select.getSelectedItem();
+                    int new_role = ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_ALL.value;
+                    if (role_str.equals("FOUNDER"))
+                    {
+                        new_role = ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_FOUNDER.value;
+                    }
+                    else if (role_str.equals("MODERATOR"))
+                    {
+                        new_role = ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_MODERATOR.value;
+                    }
+                    else if (role_str.equals("ALL"))
+                    {
+                        new_role = ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_ALL.value;
+                    }
+                    else
+                    {
+                        // nothing valid selected
+                        return;
+                    }
+
+                    int result = tox_group_founder_set_voice_state(tox_group_by_groupid__wrapper(group_id), new_role);
+                    Log.i(TAG, "setting new voicestate to: " + new_role + " result=" + result);
+                    update_savedata_file_wrapper();
+                }
+                catch (Exception ignored)
+                {
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
