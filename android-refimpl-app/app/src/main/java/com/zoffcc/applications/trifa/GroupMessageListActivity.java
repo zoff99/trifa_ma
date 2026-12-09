@@ -5210,6 +5210,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
+    // FLOW group-file | out | ui | attach/send file -> DB GroupMessage + sync to peers
     static void add_outgoing_file(Context c, String groupid, String filepath, String filename, Uri uri, long file_size_manual, boolean real_file_path, boolean update_message_view, boolean use_file_size_manual)
     {
         long file_size = -1;
