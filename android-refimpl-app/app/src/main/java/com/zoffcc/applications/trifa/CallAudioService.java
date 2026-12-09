@@ -132,7 +132,8 @@ public class CallAudioService extends Service
 
         // 1. Request Audio Focus ONCE and hold it
         AudioManager audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+        {
             AudioAttributes audioAttributes = new AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
@@ -140,16 +141,20 @@ public class CallAudioService extends Service
             AudioFocusRequest focusRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
                     .setAudioAttributes(audioAttributes)
                     .setAcceptsDelayedFocusGain(true)
-                    .setOnAudioFocusChangeListener(new AudioManager.OnAudioFocusChangeListener() {
+                    .setOnAudioFocusChangeListener(new AudioManager.OnAudioFocusChangeListener()
+                    {
                         @Override
-                        public void onAudioFocusChange(int focusChange) {
+                        public void onAudioFocusChange(int focusChange)
+                        {
                             Log.i(TAG, "AUDIO_FOCUS: focusChange=" + focusChange);
                         }
                     })
                     .build();
             int result = audioManager.requestAudioFocus(focusRequest);
             Log.i(TAG, "AUDIO_FOCUS: Service requestAudioFocus result=" + result);
-        } else {
+        }
+        else
+        {
             int result = audioManager.requestAudioFocus(focusChangeListener, AudioManager.STREAM_VOICE_CALL,
                                                         AudioManager.AUDIOFOCUS_GAIN_TRANSIENT);
             Log.i(TAG, "AUDIO_FOCUS: Service requestAudioFocus (legacy) result=" + result);
@@ -157,20 +162,27 @@ public class CallAudioService extends Service
 
         // 2. Setup MediaSession for hardware volume buttons
         mediaSession = new MediaSessionCompat(this, "ToxCallSession");
-        mediaSession.setCallback(new MediaSessionCompat.Callback() {
+        mediaSession.setCallback(new MediaSessionCompat.Callback()
+        {
             @Override
-            public boolean onMediaButtonEvent(Intent mediaButtonIntent) {
+            public boolean onMediaButtonEvent(Intent mediaButtonIntent)
+            {
                 Log.i(TAG, "MEDIA_SESSION: onMediaButtonEvent received");
-                if (Intent.ACTION_MEDIA_BUTTON.equals(mediaButtonIntent.getAction())) {
+                if (Intent.ACTION_MEDIA_BUTTON.equals(mediaButtonIntent.getAction()))
+                {
                     KeyEvent event = mediaButtonIntent.getParcelableExtra(Intent.EXTRA_KEY_EVENT);
-                    if (event != null && event.getAction() == KeyEvent.ACTION_DOWN) {
+                    if (event != null && event.getAction() == KeyEvent.ACTION_DOWN)
+                    {
                         Log.i(TAG, "MEDIA_SESSION: KeyEvent keyCode=" + event.getKeyCode());
                         AudioManager audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-                        if (event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_UP) {
+                        if (event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_UP)
+                        {
                             audioManager.adjustStreamVolume(AudioManager.STREAM_VOICE_CALL,
                                                             AudioManager.ADJUST_RAISE, AudioManager.FLAG_SHOW_UI);
                             return true;
-                        } else if (event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_DOWN) {
+                        }
+                        else if (event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_DOWN)
+                        {
                             audioManager.adjustStreamVolume(AudioManager.STREAM_VOICE_CALL,
                                                             AudioManager.ADJUST_LOWER, AudioManager.FLAG_SHOW_UI);
                             return true;
@@ -212,7 +224,8 @@ public class CallAudioService extends Service
                 try
                 {
                     this.setName("t_va_call_play");
-                    try {
+                    try
+                    {
                         // 1. Attempt to set to the absolute highest audio priority (-19)
                         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO);
 
@@ -220,11 +233,14 @@ public class CallAudioService extends Service
                         int currentPriority = android.os.Process.getThreadPriority(android.os.Process.myTid());
                         Log.d("AudioDiagnostics", "Verified Thread Priority is now: " + currentPriority);
 
-                        if (currentPriority != android.os.Process.THREAD_PRIORITY_URGENT_AUDIO) {
+                        if (currentPriority != android.os.Process.THREAD_PRIORITY_URGENT_AUDIO)
+                        {
                             Log.w("AudioDiagnostics", "OS downgraded priority! Lowering fallback to standard AUDIO (-16).");
                             android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
                         }
-                    } catch (Exception e) {
+                    }
+                    catch (Exception e)
+                    {
                         Log.e("AudioDiagnostics", "Failed to set thread priority", e);
                     }
                 }
@@ -296,9 +312,11 @@ public class CallAudioService extends Service
         Log.i(TAG, "onCreate:thread:3");
     }
 
-    private AudioManager.OnAudioFocusChangeListener focusChangeListener = new AudioManager.OnAudioFocusChangeListener() {
+    private AudioManager.OnAudioFocusChangeListener focusChangeListener = new AudioManager.OnAudioFocusChangeListener()
+    {
         @Override
-        public void onAudioFocusChange(int focusChange) {
+        public void onAudioFocusChange(int focusChange)
+        {
             Log.i(TAG, "AUDIO_FOCUS: focusChange=" + focusChange);
         }
     };
@@ -324,7 +342,8 @@ public class CallAudioService extends Service
     {
         Log.i(TAG, "onDestroy");
         Log.i(TAG, "SERVICE: onDestroy called");
-        if (mediaSession != null) {
+        if (mediaSession != null)
+        {
             mediaSession.setActive(false);
             mediaSession.release();
             Log.i(TAG, "MEDIA_SESSION: Released");
@@ -774,7 +793,8 @@ public class CallAudioService extends Service
 
         try
         {
-            if (mediaSession != null) {
+            if (mediaSession != null)
+            {
                 mediaSession.setActive(false);
                 mediaSession.release();
                 mediaSession = null;
