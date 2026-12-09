@@ -2,9 +2,7 @@ package com.zoffcc.applications.trifa;
 
 import android.util.Log;
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 
 public class TombstoneSignalDecoder {
     private static final String TAG = "SignalDecoder";
