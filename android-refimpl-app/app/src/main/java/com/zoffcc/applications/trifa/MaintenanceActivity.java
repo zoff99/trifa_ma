@@ -2768,24 +2768,31 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         }
         else if (requestCode == REQUEST_CODE_FULL_IMPORT)
         {
-            if (full_import_importer != null)
+            handleFullImportResult(requestCode, resultCode, data);
+        }
+    }
+
+    // ---- extracted from onActivityResult: REQUEST_CODE_FULL_IMPORT branch ----
+    private void handleFullImportResult(int requestCode, int resultCode, Intent data)
+    {
+        if (full_import_importer != null)
+        {
+            try
             {
-                try
-                {
-                    boolean handled = full_import_importer.handleActivityResult(requestCode, resultCode, data);
-                    FullImportLog.info("MaintenanceActivity.onActivityResult full import handled=" + handled +
-                                       " importer=" + FullImportLog.object_id(full_import_importer));
-                }
-                catch (Exception e)
-                {
-                    FullImportLog.error("MaintenanceActivity.onActivityResult full import failed", e);
-                }
+                boolean handled = full_import_importer.handleActivityResult(requestCode, resultCode, data);
+                FullImportLog.info("MaintenanceActivity.onActivityResult full import handled=" + handled +
+                                   " importer=" + FullImportLog.object_id(full_import_importer));
             }
-            else
+            catch (Exception e)
             {
-                FullImportLog.warn("MaintenanceActivity.onActivityResult full import: importer is null");
+                FullImportLog.error("MaintenanceActivity.onActivityResult full import failed", e);
             }
         }
+        else
+        {
+            FullImportLog.warn("MaintenanceActivity.onActivityResult full import: importer is null");
+        }
+
     }
 
     // ---- extracted from onActivityResult: REQUEST_CODE_FULL_EXPORT branch ----
