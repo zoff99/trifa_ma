@@ -264,6 +264,22 @@ public class GroupInfoActivity extends AppCompatActivity
 
         bindDumpOfflinePeersButton(group_num_);
 
+        bindDelSysmsgsButton();
+
+        try
+        {
+            final int myrole = tox_group_self_get_role(group_num);
+            group_myrole_text.setText(short_role_name(myrole));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindDelSysmsgsButton()
+    {
         group_del_sysmsgs_button.setOnClickListener(new View.OnClickListener()
         {
             @Override
@@ -325,16 +341,6 @@ public class GroupInfoActivity extends AppCompatActivity
                 }
             }
         });
-
-        try
-        {
-            final int myrole = tox_group_self_get_role(group_num);
-            group_myrole_text.setText(short_role_name(myrole));
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
     }
 
     // ---- extracted from onCreate ----
