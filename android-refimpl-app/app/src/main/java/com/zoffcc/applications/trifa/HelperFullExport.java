@@ -405,13 +405,15 @@ public class HelperFullExport
                 total_bytes += bytes_read;
 
                 long now_ms = System.currentTimeMillis();
-                if (now_ms >= next_notification_ms)
+                if (!(now_ms >= next_notification_ms))
                 {
-                    update_export_file_notification(c, display_name, file_index, file_count,
-                                                    total_bytes, overall_bytes_before + total_bytes,
-                                                    total_source_bytes);
-                    next_notification_ms = now_ms + FULL_EXPORT_NOTIFICATION_UPDATE_INTERVAL_MS;
+                    continue;
                 }
+                update_export_file_notification(c, display_name, file_index, file_count,
+                                                total_bytes, overall_bytes_before + total_bytes,
+                                                total_source_bytes);
+                next_notification_ms = now_ms + FULL_EXPORT_NOTIFICATION_UPDATE_INTERVAL_MS;
+
             }
 
             update_export_file_notification(c, display_name, file_index, file_count,
@@ -511,10 +513,12 @@ public class HelperFullExport
         };
         for (File f : optional)
         {
-            if (f.exists())
+            if (!(f.exists()))
             {
-                files.add(new ExportEntry(f, f.getName()));
+                continue;
             }
+            files.add(new ExportEntry(f, f.getName()));
+
         }
 
         // Optional SharedPreferences XML files. They live in the app's
@@ -570,10 +574,12 @@ public class HelperFullExport
         // every required file must exist, otherwise the export is pointless
         for (ExportEntry entry : files)
         {
-            if (!entry.file.exists())
+            if (entry.file.exists())
             {
-                throw new Exception("required file is missing: " + entry.file.getName());
+                continue;
             }
+            throw new Exception("required file is missing: " + entry.file.getName());
+
         }
 
         return files;
@@ -666,10 +672,12 @@ public class HelperFullExport
                 JsonArray values = new JsonArray();
                 for (Object item : (Set<?>) value)
                 {
-                    if (item instanceof String)
+                    if (!(item instanceof String))
                     {
-                        values.add((String) item);
+                        continue;
                     }
+                    values.add((String) item);
+
                 }
                 json_entry.add("value", values);
             }
