@@ -80,7 +80,7 @@ public class ShareActivity extends AppCompatActivity
         {
             if (Intent.ACTION_SEARCH.equals(action))
             {
-                String query = intent.getStringExtra(SearchManager.QUERY);
+                intent.getStringExtra(SearchManager.QUERY);  // kept for side effects (was assigned to unused variable "query")
                 // Log.i(TAG, "onCreate:query=" + query);
             }
             else if (Intent.ACTION_SEND.equals(action) && type != null)
@@ -121,16 +121,16 @@ public class ShareActivity extends AppCompatActivity
                 // Log.i(TAG, "onCreate:cdata=" + cdata);
                 if (cdata != null)
                 {
-                    int item_count = cdata.getItemCount();
+                    cdata.getItemCount();  // kept for side effects (was assigned to unused variable "item_count")
                     // Log.i(TAG, "onCreate:item_count=" + item_count);
                     // Log.i(TAG, "onCreate:getDescription=" + cdata.getDescription());
                 }
 
-                Uri data = intent.getData();
+                intent.getData();  // kept for side effects (was assigned to unused variable "data")
                 // Log.i(TAG, "onCreate:data=" + data);
                 String dataString = intent.getDataString();
                 // Log.i(TAG, "onCreate:dataString=" + dataString);
-                String shareWith = dataString.substring(dataString.lastIndexOf('/') + 1);
+                dataString.substring(dataString.lastIndexOf('/') + 1);  // kept for side effects (was assigned to unused variable "shareWith")
                 // Log.i(TAG, "onCreate:shareWith=" + shareWith);
 
                 // handle tox:......... URL
@@ -159,18 +159,18 @@ public class ShareActivity extends AppCompatActivity
                 // Log.i(TAG, "onCreate:cdata=" + cdata);
                 if (cdata != null)
                 {
-                    int item_count = cdata.getItemCount();
+                    cdata.getItemCount();  // kept for side effects (was assigned to unused variable "item_count")
                     // Log.i(TAG, "onCreate:item_count=" + item_count);
                     // Log.i(TAG, "onCreate:getDescription=" + cdata.getDescription());
                 }
 
-                Uri data = intent.getData();
+                intent.getData();  // kept for side effects (was assigned to unused variable "data")
                 // Log.i(TAG, "onCreate:data=" + data);
                 String dataString = intent.getDataString();
                 // Log.i(TAG, "onCreate:dataString=" + dataString);
                 try
                 {
-                    String shareWith = dataString.substring(dataString.lastIndexOf('/') + 1);
+                    dataString.substring(dataString.lastIndexOf('/') + 1);  // kept for side effects (was assigned to unused variable "shareWith")
                     // Log.i(TAG, "onCreate:shareWith=" + shareWith);
                 }
                 catch (Exception e2)
