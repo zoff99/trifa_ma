@@ -5931,20 +5931,22 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 }
 
                 mEncoder = null;
-                Log.d(TAG, "releaseEncoder:SUCCESS");
-                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                {
-                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "releaseEncoder:SUCCESS");
-                }
+                logReleaseEncoderStatus("releaseEncoder:SUCCESS");
             }
             else
             {
-                Log.d(TAG, "releaseEncoder:already released");
-                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                {
-                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "releaseEncoder:already released");
-                }
+                logReleaseEncoderStatus("releaseEncoder:already released");
             }
+        }
+    }
+
+    // ---- extracted near-duplicate block (Type-2, 2 occurrences in releaseEncoder) ----
+    private static void logReleaseEncoderStatus(String status)
+    {
+        Log.d(TAG, status);
+        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+        {
+            Log.i(DEBUG_VIDEO_CAPTURE_TAG, status);
         }
     }
 
