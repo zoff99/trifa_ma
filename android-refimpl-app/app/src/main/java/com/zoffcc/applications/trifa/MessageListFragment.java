@@ -90,7 +90,6 @@ public class MessageListFragment extends Fragment
         Log.i(TAG, "onCreateView");
         View view = inflater.inflate(R.layout.message_list_layout, container, false);
         final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
 
         reset_paging();
 
