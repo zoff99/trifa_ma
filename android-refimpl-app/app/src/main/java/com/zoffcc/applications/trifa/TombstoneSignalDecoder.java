@@ -16,7 +16,10 @@ public class TombstoneSignalDecoder {
             // Load the first blocks where header metrics live
             while ((bytesRead = is.read(buffer)) != -1) {
                 baos.write(buffer, 0, bytesRead);
-                if (baos.size() > 16384) break; // Clamp data window to keep processing instant
+                if (baos.size() > 16384)
+                {
+                    break;
+                } // Clamp data window to keep processing instant
             }
             byte[] headerBytes = baos.toByteArray();
             Log.d(TAG, "Loaded header snapshot cache size: " + headerBytes.length + " bytes.");
