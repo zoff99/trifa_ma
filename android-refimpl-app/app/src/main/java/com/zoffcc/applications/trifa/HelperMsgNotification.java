@@ -397,11 +397,16 @@ public class HelperMsgNotification
                             String channelId = MainActivity.channelId_newmessage_silent; // Safe fallback for pre-O
                             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
                             {
-                                if (PREF__notification_sound && PREF__notification_vibrate) {
+                                if (PREF__notification_sound && PREF__notification_vibrate)
+                                {
                                     channelId = MainActivity.channelId_newmessage_sound_and_vibrate;
-                                } else if (PREF__notification_sound) {
+                                }
+                                else if (PREF__notification_sound)
+                                {
                                     channelId = MainActivity.channelId_newmessage_sound;
-                                } else if (PREF__notification_vibrate) {
+                                }
+                                else if (PREF__notification_vibrate)
+                                {
                                     channelId = MainActivity.channelId_newmessage_vibrate;
                                 }
                             }
@@ -412,10 +417,12 @@ public class HelperMsgNotification
                             if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O)
                             {
                                 b.setLights(Color.parseColor("#ffce00"), VALUE_500, VALUE_500);
-                                if (PREF__notification_sound) {
+                                if (PREF__notification_sound)
+                                {
                                     b.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
                                 }
-                                if (PREF__notification_vibrate) {
+                                if (PREF__notification_vibrate)
+                                {
                                     b.setVibrate(new long[]{VALUE_100, VALUE_300});
                                 }
                             }
