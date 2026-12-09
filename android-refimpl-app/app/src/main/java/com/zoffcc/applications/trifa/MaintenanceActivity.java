@@ -253,22 +253,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupIobrowserStartClickListener();
 
-        button_netprofiler_start.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    Intent intent = new Intent(v.getContext(), NetProfiler.class);
-                    startActivity(intent);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupNetprofilerStartClickListener();
 
         button_audio_roundtrip_test_start.setOnClickListener(new View.OnClickListener()
         {
@@ -1196,6 +1181,27 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupNetprofilerStartClickListener()
+    {
+        button_netprofiler_start.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    Intent intent = new Intent(v.getContext(), NetProfiler.class);
+                    startActivity(intent);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
