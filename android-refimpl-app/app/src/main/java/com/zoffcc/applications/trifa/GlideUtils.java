@@ -60,7 +60,7 @@ public class GlideUtils
                             color(Color.parseColor("#AA000000")).sizeDp(60);
 
                     long interval = 10 * 1000;
-                    RequestOptions options = new RequestOptions().frame(interval);
+                    new RequestOptions().frame(interval);  // kept for side effects (was assigned to unused variable "options")
 
                     GlideApp.
                             with(context).
