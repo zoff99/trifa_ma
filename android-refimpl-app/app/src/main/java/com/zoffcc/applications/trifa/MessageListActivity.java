@@ -777,15 +777,17 @@ public class MessageListActivity extends AppCompatActivity
                                 }
                                 count++;
 
-                                if (count > 50)
+                                if (!(count > 50))
                                 {
-                                    // HINT: just in case of an endless loop, we return here
-                                    ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
-                                    set_recording_pop_visibilty_s(false);
-                                    ml_is_recording = false;
-                                    ml_is_rec_ok = false;
-                                    return;
+                                    continue;
                                 }
+                                // HINT: just in case of an endless loop, we return here
+                                ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
+                                set_recording_pop_visibilty_s(false);
+                                ml_is_recording = false;
+                                ml_is_rec_ok = false;
+                                return;
+
                             }
 
                             File mAudioFile = new File(audio_rec_filename_final);
@@ -832,13 +834,15 @@ public class MessageListActivity extends AppCompatActivity
 
                                 set_recording_pop_text_s(seconds_time_format_or_empty(mAudioRecorder.progress()));
 
-                                if (mAudioRecorder.progress() > MAX_FRIEND_AUDIO_RECORDING_MSG_SECONDS)
+                                if (!(mAudioRecorder.progress() > MAX_FRIEND_AUDIO_RECORDING_MSG_SECONDS))
                                 {
-                                    // HINT: stop after x seconds of recording so it does not record endless
-                                    Log.i(TAG, "onCreate:record_audio:auto_stop");
-                                    ml_is_rec_ok = true;
-                                    ml_is_recording = false;
+                                    continue;
                                 }
+                                // HINT: stop after x seconds of recording so it does not record endless
+                                Log.i(TAG, "onCreate:record_audio:auto_stop");
+                                ml_is_rec_ok = true;
+                                ml_is_recording = false;
+
                             }
                             ChatUI.recordButtonState(v, R.drawable.chat_ic_pending, false);
                             set_recording_pop_visibilty_s(false);
@@ -993,12 +997,13 @@ public class MessageListActivity extends AppCompatActivity
     @Override
     public boolean onOptionsItemSelected(MenuItem item)
     {
-        if (item.getItemId() == android.R.id.home)
+        if (!(item.getItemId() == android.R.id.home))
         {
-            finish();
-            return true;
+            return super.onOptionsItemSelected(item);
         }
-        return super.onOptionsItemSelected(item);
+        finish();
+        return true;
+
     }
 
     @Override
@@ -1470,12 +1475,13 @@ public class MessageListActivity extends AppCompatActivity
                     }
             }
         }
-        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && findViewById(R.id.chat_search_bar).getVisibility() == View.VISIBLE)
+        if (!(event.getKeyCode() == KeyEvent.KEYCODE_BACK && findViewById(R.id.chat_search_bar).getVisibility() == View.VISIBLE))
         {
-            findViewById(R.id.chat_search_close).performClick();
-            return true;
+            return super.dispatchKeyEvent(event);
         }
-        return super.dispatchKeyEvent(event);
+        findViewById(R.id.chat_search_close).performClick();
+        return true;
+
     }
 
     public static void add_quote_message_text(final String quote_text)
@@ -1657,17 +1663,23 @@ public class MessageListActivity extends AppCompatActivity
                                 //           metaCursor.getColumnName(j));
                                 // Log.i(TAG,
                                 //       "file_attach_for_send:metaCursor_path:column data=" + metaCursor.getString(j));
-                                if (metaCursor.getColumnName(j).equals(DocumentsContract.Document.COLUMN_DISPLAY_NAME))
+                                if (!(metaCursor.getColumnName(j).equals(DocumentsContract.Document.COLUMN_DISPLAY_NAME)))
                                 {
-                                    if (metaCursor.getString(j) != null)
-                                    {
-                                        if (metaCursor.getString(j).length() > 0)
-                                        {
-                                            fileName = metaCursor.getString(j);
-                                            // Log.i(TAG, "file_attach_for_send:filename new=" + fileName);
-                                        }
-                                    }
+                                    continue;
                                 }
+                                if (!(metaCursor.getString(j) != null))
+                                {
+                                    continue;
+                                }
+                                if (!(metaCursor.getString(j).length() > 0))
+                                {
+                                    continue;
+                                }
+                                fileName = metaCursor.getString(j);
+                                // Log.i(TAG, "file_attach_for_send:filename new=" + fileName);
+
+
+
                             }
                         }
                     }
@@ -1711,15 +1723,19 @@ public class MessageListActivity extends AppCompatActivity
                                         e.printStackTrace();
                                     }
 
-                                    if (MainActivity.message_list_activity != null)
+                                    if (!(MainActivity.message_list_activity != null))
                                     {
-                                        if (MainActivity.message_list_activity.get_current_friendnum() > -1)
-                                        {
-                                            // got friendnum
-                                            Log.i(TAG, "add_outgoing_file:got friendnum");
-                                            break;
-                                        }
+                                        continue;
                                     }
+                                    if (!(MainActivity.message_list_activity.get_current_friendnum() > -1))
+                                    {
+                                        continue;
+                                    }
+                                    // got friendnum
+                                    Log.i(TAG, "add_outgoing_file:got friendnum");
+                                    break;
+
+
                                 }
 
                                 loop = 0;
@@ -1735,11 +1751,13 @@ public class MessageListActivity extends AppCompatActivity
                                         e.printStackTrace();
                                     }
 
-                                    if (oncreate_finished)
+                                    if (!(oncreate_finished))
                                     {
-                                        Log.i(TAG, "add_outgoing_file:oncreate_finished");
-                                        break;
+                                        continue;
                                     }
+                                    Log.i(TAG, "add_outgoing_file:oncreate_finished");
+                                    break;
+
                                 }
                             }
 
