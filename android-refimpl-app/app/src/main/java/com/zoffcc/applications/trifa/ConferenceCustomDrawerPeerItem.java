@@ -46,7 +46,6 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<ConferenceCustomDrawerPeerItem>
 {
-    private static final String TAG = "trifa.ConfPeerDItem";
     ImageView icon = null;
     String peer_pubkey = null;
     boolean have_avatar_for_pubkey = false;
