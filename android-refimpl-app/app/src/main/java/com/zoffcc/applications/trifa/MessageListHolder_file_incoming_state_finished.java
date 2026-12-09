@@ -74,6 +74,12 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class MessageListHolder_file_incoming_state_finished extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_150 = 150;
+    private static final int VALUE_20 = 20;
+    private static final int VALUE_60 = 60;
+
     private static final String TAG = "trifa.MessageListHolder";
 
     private Message message_;
@@ -142,7 +148,7 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
         message_ = m;
 
         ft_audio_player.setVisibility(View.GONE);
-        ft_preview_image.getLayoutParams().height = (int)dp2px(150);
+        ft_preview_image.getLayoutParams().height = (int)dp2px(VALUE_150);
 
         int drawable_id = R.drawable.rounded_orange_bg_with_border;
         try
@@ -197,8 +203,8 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
         // ft_preview_container.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.FILL_PARENT, 150));
         // ft_preview_image.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.FILL_PARENT, 150));
 
-        resize_viewgroup(ft_preview_container, 150);
-        resize_view(ft_preview_image, 150);
+        resize_viewgroup(ft_preview_container, VALUE_150);
+        resize_view(ft_preview_image, VALUE_150);
 
         // --------- message date header (show only if different from previous message) ---------
         // --------- message date header (show only if different from previous message) ---------
@@ -379,7 +385,7 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
                         // Log.i(TAG, "glide:img:001");
 
                         new RequestOptions().fitCenter().optionalTransform(
-                                new RoundedCorners((int) dp2px(20)));  // kept for side effects (was assigned to unused variable "glide_options")
+                                new RoundedCorners((int) dp2px(VALUE_20)));  // kept for side effects (was assigned to unused variable "glide_options")
                         // apply(glide_options).
 
                         // loadImageFromUri(context, Uri.fromFile(new File(message2.filename_fullpath)), ft_preview_image,
@@ -390,7 +396,7 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
                                 diskCacheStrategy(DiskCacheStrategy.RESOURCE).
                                 skipMemoryCache(false).
                                 priority(Priority.LOW).
-                                override((int) dp2px(150), (int) dp2px(150)).
+                                override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150)).
                                 placeholder(R.drawable.round_loading_animation).
                                 into(ft_preview_image);
                         // Log.i(TAG, "glide:img:002");
@@ -428,8 +434,8 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
                     }
                     else
                     {
-                        resize_viewgroup(ft_preview_container, 60);
-                        resize_view(ft_preview_image, 60);
+                        resize_viewgroup(ft_preview_container, VALUE_60);
+                        resize_view(ft_preview_image, VALUE_60);
 
                         GlideApp.
                                 with(context).
@@ -516,8 +522,8 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
                         backgroundColor(Color.TRANSPARENT).
                         color(Color.parseColor("#AA000000")).sizeDp(50);
 
-                resize_viewgroup(ft_preview_container, 60);
-                resize_view(ft_preview_image, 60);
+                resize_viewgroup(ft_preview_container, VALUE_60);
+                resize_view(ft_preview_image, VALUE_60);
 
                 // ft_preview_image.setImageDrawable(d3);
                 GlideApp.
