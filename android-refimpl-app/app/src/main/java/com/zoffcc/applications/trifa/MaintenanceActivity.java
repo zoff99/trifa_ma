@@ -261,39 +261,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupClearGlideCacheClickListener();
 
-        button_sql_vacuum.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    final Thread t2 = new Thread()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            try
-                            {
-                                Log.i(TAG, "VACUUM:start");
-                                orma.run_multi_sql("VACUUM");
-                                Log.i(TAG, "VACUUM:ready");
-                            }
-                            catch (Exception e2)
-                            {
-                                e2.printStackTrace();
-                                Log.i(TAG, "VACUUM:EE:" + e2.getMessage());
-                            }
-                        }
-                    };
-                    t2.start();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupSqlVacuumClickListener();
 
         button_sql_analyze.setOnClickListener(new View.OnClickListener()
         {
@@ -1136,6 +1104,44 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupSqlVacuumClickListener()
+    {
+        button_sql_vacuum.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    final Thread t2 = new Thread()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            try
+                            {
+                                Log.i(TAG, "VACUUM:start");
+                                orma.run_multi_sql("VACUUM");
+                                Log.i(TAG, "VACUUM:ready");
+                            }
+                            catch (Exception e2)
+                            {
+                                e2.printStackTrace();
+                                Log.i(TAG, "VACUUM:EE:" + e2.getMessage());
+                            }
+                        }
+                    };
+                    t2.start();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
