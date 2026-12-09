@@ -67,6 +67,16 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         implements FastScroller.SectionIndexer
 {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_16 = 16;
+    private static final int VALUE_8 = 8;
+    private static final float VALUE_11F = 11f;
+    private static final int VALUE_11 = 11;
+    private static final int VALUE_6 = 6;
+    private static final int VALUE_12 = 12;
+
+
     private static final int VIEW_TYPE_FRIEND = 0;
     private static final int VIEW_TYPE_GROUP = 1;
     private static final int VIEW_TYPE_SEPARATOR = 2;
@@ -289,7 +299,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         {
             holder.f_status_icon.setVisibility(View.INVISIBLE);
             holder.f_relay_icon.setVisibility(View.INVISIBLE);
-            set_connection_border(holder.avatar, TOX_CONNECTION_NONE.value, 4);
+            set_connection_border(holder.avatar, TOX_CONNECTION_NONE.value, VALUE_4);
             return;
         }
 
@@ -487,7 +497,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
             e.printStackTrace();
         }
 
-        set_connection_border(holder.avatar, fl.TOX_CONNECTION_real, 4);
+        set_connection_border(holder.avatar, fl.TOX_CONNECTION_real, VALUE_4);
         // ------ now fill with data ------
     }
 
@@ -602,7 +612,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding((int) dp2px(16), (int) dp2px(8), (int) dp2px(16), (int) dp2px(8));
+        row.setPadding((int) dp2px(VALUE_16), (int) dp2px(VALUE_8), (int) dp2px(VALUE_16), (int) dp2px(VALUE_8));
 
         // left line
         View left_line = new View(context);
@@ -612,16 +622,16 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         // centered label with pin icon
         TextView label = new TextView(context);
         label.setText(text);
-        label.setTextSize(11f);
+        label.setTextSize(VALUE_11F);
         label.setTextColor(accent);
         label.setTypeface(label.getTypeface(), Typeface.BOLD);
         label.setAllCaps(true);
         try
         {
             Drawable pin = new IconicsDrawable(context).
-                    icon(FontAwesome.Icon.faw_thumbtack).color(accent).sizeDp(11);
+                    icon(FontAwesome.Icon.faw_thumbtack).color(accent).sizeDp(VALUE_11);
             label.setCompoundDrawablesWithIntrinsicBounds(pin, null, null, null);
-            label.setCompoundDrawablePadding((int) dp2px(6));
+            label.setCompoundDrawablePadding((int) dp2px(VALUE_6));
         }
         catch (Exception ignored)
         {
@@ -629,8 +639,8 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
 
         LinearLayout.LayoutParams label_lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        label_lp.leftMargin = (int) dp2px(12);
-        label_lp.rightMargin = (int) dp2px(12);
+        label_lp.leftMargin = (int) dp2px(VALUE_12);
+        label_lp.rightMargin = (int) dp2px(VALUE_12);
         row.addView(label, label_lp);
 
         // right line
