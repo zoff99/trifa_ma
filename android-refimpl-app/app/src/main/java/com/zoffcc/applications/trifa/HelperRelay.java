@@ -273,19 +273,21 @@ public class HelperRelay
                     for (int i = 0; i < c.size(); i++)
                     {
                         GroupDB conf = (GroupDB) c.get(i);
-                        if (!is_group_we_left(conf.group_identifier))
+                        if (is_group_we_left(conf.group_identifier))
                         {
-                            // only send group to relay, if we have NOT left it
-                            final long group_num = tox_group_by_groupid__wrapper(conf.group_identifier);
-                            tox_group_invite_friend(group_num,
-                                                              tox_friend_by_public_key__wrapper(relay_public_key_string));  // kept for side effects (was assigned to unused variable "res")
-                            update_savedata_file_wrapper();
-
-                            byte[] data = HelperGeneric.hex_to_bytes("FF" + conf.group_identifier);
-                            data[0] = (byte) CONTROL_PROXY_MESSAGE_TYPE_GROUP_ID_FOR_PROXY.value;
-                            tox_friend_send_lossless_packet(tox_friend_by_public_key__wrapper(relay_public_key_string),
-                                                            data, TOX_GROUP_CHAT_ID_SIZE + 1);
+                            continue;
                         }
+                        // only send group to relay, if we have NOT left it
+                        final long group_num = tox_group_by_groupid__wrapper(conf.group_identifier);
+                        tox_group_invite_friend(group_num,
+                                                          tox_friend_by_public_key__wrapper(relay_public_key_string));  // kept for side effects (was assigned to unused variable "res")
+                        update_savedata_file_wrapper();
+
+                        byte[] data = HelperGeneric.hex_to_bytes("FF" + conf.group_identifier);
+                        data[0] = (byte) CONTROL_PROXY_MESSAGE_TYPE_GROUP_ID_FOR_PROXY.value;
+                        tox_friend_send_lossless_packet(tox_friend_by_public_key__wrapper(relay_public_key_string),
+                                                        data, TOX_GROUP_CHAT_ID_SIZE + 1);
+
                     }
                 }
             }
