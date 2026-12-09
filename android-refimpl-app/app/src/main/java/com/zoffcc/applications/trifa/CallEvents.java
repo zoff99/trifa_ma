@@ -126,11 +126,13 @@ class CallEvents
                             continue;
                         }
 
-                        if (!HelperCall.is_friend_connected(call.friend_number))
+                        if (HelperCall.is_friend_connected(call.friend_number))
                         {
-                            Log.i(TAG, "self_went_offline:ending call with friend " + call.friend_number);
-                            HelperCall.end_call_slot(slot, true);
+                            continue;
                         }
+                        Log.i(TAG, "self_went_offline:ending call with friend " + call.friend_number);
+                        HelperCall.end_call_slot(slot, true);
+
                     }
                 }
                 catch (Throwable e)
