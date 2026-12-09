@@ -24,10 +24,12 @@ public class TombstoneSignalDecoder {
             // Load the first blocks where header metrics live
             while ((bytesRead = is.read(buffer)) != -1) {
                 baos.write(buffer, 0, bytesRead);
-                if (baos.size() > VALUE_16384)
+                if (!(baos.size() > VALUE_16384))
                 {
-                    break;
-                } // Clamp data window to keep processing instant
+                    continue;
+                }
+                break;
+ // Clamp data window to keep processing instant
             }
             byte[] headerBytes = baos.toByteArray();
             Log.d(TAG, "Loaded header snapshot cache size: " + headerBytes.length + " bytes.");
@@ -74,10 +76,13 @@ public class TombstoneSignalDecoder {
         // Step 3: Handle a common fallback if strings match signatures but aren't standard tokens
         if (signalName.equals("UNKNOWN")) {
             for (String token : tokens) {
-                if (token.startsWith("SIG") && token.length() > VALUE_3 && token.length() < VALUE_10) {
-                    signalName = token;
-                    break;
+                if (!(token.startsWith("SIG") && token.length() > VALUE_3 && token.length() < VALUE_10))
+                {
+                    continue;
                 }
+                signalName = token;
+                break;
+
             }
         }
 
