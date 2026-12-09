@@ -394,11 +394,11 @@ public class ConferenceMessageListActivity extends AppCompatActivity
 
         setUpEmojiPopup();
 
-        final Drawable d1 = new IconicsDrawable(getBaseContext()).
+        new IconicsDrawable(getBaseContext()).
                 icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
                 color(getResources().
                         getColor(R.color.icon_colors)).
-                sizeDp(80);
+                sizeDp(80);  // kept for side effects (was assigned to unused variable "d1")
 
         ChatUI.updateEmojiButtonIcon(insert_emoji);
 
@@ -638,7 +638,6 @@ public class ConferenceMessageListActivity extends AppCompatActivity
         // the font size setting may have changed while we were away
         ChatUI.applyComposerFontSize(this);
         final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
 
         // Log.i(TAG, "onResume:001:conf_id=" + conf_id);
 
@@ -1318,7 +1317,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
             {
                 try
                 {
-                    int item_type = Integer.parseInt( data.getData().toString().substring(0, 1));
+                    Integer.parseInt( data.getData().toString().substring(0, 1));  // kept for side effects (was assigned to unused variable "item_type")
                     String result_friend_pubkey = data.getData().toString().substring(2);
                     if (result_friend_pubkey != null)
                     {
