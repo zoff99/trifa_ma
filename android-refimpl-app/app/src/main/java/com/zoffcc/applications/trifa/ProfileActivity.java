@@ -133,7 +133,6 @@ public class ProfileActivity extends AppCompatActivity
 
     static Handler profile_handler_s = null;
     Identicon.Identicon_data id_data = null;
-    private boolean stop_me_netconn = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
