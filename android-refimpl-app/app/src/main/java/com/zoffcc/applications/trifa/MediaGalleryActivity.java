@@ -56,13 +56,25 @@ public class MediaGalleryActivity extends AppCompatActivity {
                 long t1 = m1.sent_timestamp;
                 long t2 = m2.sent_timestamp;
                 // If timestamps are equal, use ms if available or id
-                if (t1 == t2) {
-                    if (m1.sent_timestamp_ms != m2.sent_timestamp_ms) {
-                        return Long.compare(m2.sent_timestamp_ms, m1.sent_timestamp_ms);
-                    }
+                if (!(t1 == t2))
+                {
+                    return Long.compare(t2, t1);
+                }
+                if (!(m1.sent_timestamp_ms != m2.sent_timestamp_ms))
+                {
                     return Long.compare(m2.id, m1.id);
                 }
-                return Long.compare(t2, t1); // Descending
+                return Long.compare(m2.sent_timestamp_ms, m1.sent_timestamp_ms);
+
+
+
+
+
+
+
+
+
+ // Descending
             }
         });
 
@@ -81,28 +93,31 @@ public class MediaGalleryActivity extends AppCompatActivity {
                         .toList();
 
                 for (GroupMessage gm : groupMsgs) {
-                    if (gm.filename_fullpath != null && isImage(gm.filename_fullpath)) {
-                        Message_for_img m = new Message_for_img();
-                        m.filename_fullpath = gm.filename_fullpath;
-                        m.id = gm.id;
-                        m.sent_timestamp = gm.sent_timestamp;
-                        m.sent_timestamp_ms = 0;
-                        m.direction = gm.direction;
-
-                        boolean is_uri = gm.filename_fullpath.startsWith("content://") || gm.filename_fullpath.startsWith("file://");
-                        if (is_uri) {
-                            m.setfile_uri(gm.filename_fullpath);
-                            if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value) {
-                                m.storage_frame_work = true;
-                            }
-                        } else if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value) {
-                            if (gm.filename_fullpath.contains(MainActivity.SD_CARD_FILES_OUTGOING_WRAPPER_DIR)) {
-                                m.storage_frame_work = true;
-                                m.setfile_uri(gm.filename_fullpath);
-                            }
-                        }
-                        allImages.add(m);
+                    if (!(gm.filename_fullpath != null && isImage(gm.filename_fullpath)))
+                    {
+                        continue;
                     }
+                    Message_for_img m = new Message_for_img();
+                    m.filename_fullpath = gm.filename_fullpath;
+                    m.id = gm.id;
+                    m.sent_timestamp = gm.sent_timestamp;
+                    m.sent_timestamp_ms = 0;
+                    m.direction = gm.direction;
+
+                    boolean is_uri = gm.filename_fullpath.startsWith("content://") || gm.filename_fullpath.startsWith("file://");
+                    if (is_uri) {
+                        m.setfile_uri(gm.filename_fullpath);
+                        if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value) {
+                            m.storage_frame_work = true;
+                        }
+                    } else if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value) {
+                        if (gm.filename_fullpath.contains(MainActivity.SD_CARD_FILES_OUTGOING_WRAPPER_DIR)) {
+                            m.storage_frame_work = true;
+                            m.setfile_uri(gm.filename_fullpath);
+                        }
+                    }
+                    allImages.add(m);
+
                 }
             } else if (friend_pubkey != null && !friend_pubkey.isEmpty()) {
                 List<Message> friendMsgs = orma.selectFromMessage()
@@ -113,27 +128,30 @@ public class MediaGalleryActivity extends AppCompatActivity {
                         .toList();
 
                 for (Message m_orig : friendMsgs) {
-                    if (m_orig.filename_fullpath != null && isImage(m_orig.filename_fullpath)) {
-                        Message_for_img m = new Message_for_img();
-                        m.filename_fullpath = m_orig.filename_fullpath;
-                        m.id = m_orig.id;
-                        m.sent_timestamp = m_orig.sent_timestamp;
-                        m.sent_timestamp_ms = m_orig.sent_timestamp_ms;
-                        m.direction = m_orig.direction;
-                        m.storage_frame_work = m_orig.storage_frame_work;
-
-                        boolean is_uri = m_orig.filename_fullpath.startsWith("content://") || m_orig.filename_fullpath.startsWith("file://");
-                        if (is_uri) {
-                            m.setfile_uri(m_orig.filename_fullpath);
-                            if (m.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value) {
-                                m.storage_frame_work = true;
-                            }
-                        } else if (m.storage_frame_work) {
-                            m.setfile_uri(m_orig.filename_fullpath);
-                        }
-
-                        allImages.add(m);
+                    if (!(m_orig.filename_fullpath != null && isImage(m_orig.filename_fullpath)))
+                    {
+                        continue;
                     }
+                    Message_for_img m = new Message_for_img();
+                    m.filename_fullpath = m_orig.filename_fullpath;
+                    m.id = m_orig.id;
+                    m.sent_timestamp = m_orig.sent_timestamp;
+                    m.sent_timestamp_ms = m_orig.sent_timestamp_ms;
+                    m.direction = m_orig.direction;
+                    m.storage_frame_work = m_orig.storage_frame_work;
+
+                    boolean is_uri = m_orig.filename_fullpath.startsWith("content://") || m_orig.filename_fullpath.startsWith("file://");
+                    if (is_uri) {
+                        m.setfile_uri(m_orig.filename_fullpath);
+                        if (m.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value) {
+                            m.storage_frame_work = true;
+                        }
+                    } else if (m.storage_frame_work) {
+                        m.setfile_uri(m_orig.filename_fullpath);
+                    }
+
+                    allImages.add(m);
+
                 }
             }
         } catch (Exception e) {
