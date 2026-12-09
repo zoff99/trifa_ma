@@ -484,11 +484,11 @@ public class MessageListActivity extends AppCompatActivity
 
         setUpEmojiPopup();
 
-        final Drawable d1 = new IconicsDrawable(getBaseContext()).
+        new IconicsDrawable(getBaseContext()).
                 icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
                 color(getResources().
                         getColor(R.color.icon_colors)).
-                sizeDp(80);
+                sizeDp(80);  // kept for side effects (was assigned to unused variable "d1")
 
         ChatUI.updateEmojiButtonIcon(insert_emoji);
         // insert_emoji.setImageResource(R.drawable.emoji_ios_category_people);
@@ -1058,7 +1058,6 @@ public class MessageListActivity extends AppCompatActivity
         // the font size setting may have changed while we were away
         ChatUI.applyComposerFontSize(this);
         final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
 
         // Log.i(TAG, "onResume:001:friendnum=" + friendnum);
 
@@ -1424,7 +1423,6 @@ public class MessageListActivity extends AppCompatActivity
     {
         Log.i(TAG, "send_attatchment:---start");
 
-        String msg = "";
         // add attachement ------------
         // add attachement ------------
 
@@ -1606,7 +1604,6 @@ public class MessageListActivity extends AppCompatActivity
     synchronized public void send_message_onclick(View view)
     {
         // Log.i(TAG, "send_message_onclick:---start");
-        String msg = "";
         try
         {
             if (attachemnt_instead_of_send)
@@ -1652,7 +1649,7 @@ public class MessageListActivity extends AppCompatActivity
                     {
                         if (metaCursor.moveToFirst())
                         {
-                            String file_path = metaCursor.getString(0);
+                            metaCursor.getString(0);  // kept for side effects (was assigned to unused variable "file_path")
                             // Log.i(TAG, "file_attach_for_send:metaCursor_path:fp=" + file_path);
                             // Log.i(TAG, "file_attach_for_send:metaCursor_path:column names=" +
                             //            metaCursor.getColumnNames().length);
@@ -1855,7 +1852,7 @@ public class MessageListActivity extends AppCompatActivity
             else
             {
                 DocumentFile documentFile = DocumentFile.fromSingleUri(c, uri);
-                String fileName = documentFile.getName();
+                documentFile.getName();  // kept for side effects (was assigned to unused variable "fileName")
                 // Log.i(TAG, "add_outgoing_file:documentFile:fileName=" + fileName);
                 // Log.i(TAG, "add_outgoing_file:documentFile:fileLength=" + documentFile.length());
                 file_size = documentFile.length();
@@ -2016,7 +2013,7 @@ public class MessageListActivity extends AppCompatActivity
 
             // ---------- DEBUG ----------
             Log.i(TAG, "add_outgoing_file:MM2MM:3:" + new_msg_id);
-            Message m_tmp = orma.selectFromMessage().idEq(new_msg_id).get(0);
+            orma.selectFromMessage().idEq(new_msg_id).get(0);  // kept for side effects (was assigned to unused variable "m_tmp")
             // Log.i(TAG, "add_outgoing_file:MM2MM:4:" + m.filetransfer_id + "::" + m_tmp);
             // ---------- DEBUG ----------
 
