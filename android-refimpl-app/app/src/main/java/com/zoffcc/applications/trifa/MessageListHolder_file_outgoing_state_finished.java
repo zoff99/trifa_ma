@@ -184,6 +184,15 @@ public class MessageListHolder_file_outgoing_state_finished extends RecyclerView
 
         textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
 
+        bindOutgoingFinishedFileBody(message);
+
+        HelperGeneric.fill_own_avatar_icon(context, img_avatar);
+        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindOutgoingFinishedFileBody(Message message)
+    {
         if (message.filedb_id == -1) // transfer was canceled somewhere
         {
 
@@ -392,9 +401,6 @@ public class MessageListHolder_file_outgoing_state_finished extends RecyclerView
             ft_progressbar.setVisibility(View.GONE);
             ft_buttons_container.setVisibility(View.GONE);
         }
-
-        HelperGeneric.fill_own_avatar_icon(context, img_avatar);
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
     }
 
     // ---- extracted from bindMessageList ----
