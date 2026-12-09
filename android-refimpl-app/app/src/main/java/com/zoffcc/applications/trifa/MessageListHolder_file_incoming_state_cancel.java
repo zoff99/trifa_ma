@@ -36,7 +36,6 @@ import android.widget.TextView;
 import com.zoffcc.applications.sorm.FileDB;
 import com.zoffcc.applications.sorm.Message;
 
-import java.net.URLConnection;
 
 import androidx.recyclerview.widget.RecyclerView;
 
