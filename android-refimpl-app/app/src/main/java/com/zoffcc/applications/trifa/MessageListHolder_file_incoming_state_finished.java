@@ -317,6 +317,135 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
 
         // Log.i(TAG, "getView:033:STATE:CANCEL:OK:is_image=" + is_image);
 
+        bindFinishedFilePreviewByType(message2, is_image, is_video, is_audio);
+
+        ft_export_button_container.setVisibility(View.VISIBLE);
+        ft_export_button.setVisibility(View.VISIBLE);
+        ft_share_button.setVisibility(View.GONE);
+
+        if (export_filename_with_path == null)
+        {
+            ft_export_button.setImageResource(android.R.drawable.ic_menu_save);
+        }
+        else
+        {
+            ft_export_button.setImageResource(android.R.drawable.ic_menu_set_as);
+        }
+        if (PREF__allow_open_encrypted_file_via_intent)
+        {
+            ft_share_button.setVisibility(View.VISIBLE);
+        }
+        else
+        {
+            ft_share_button.setVisibility(View.GONE);
+        }
+
+        ft_export_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() == MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        new AlertDialog.Builder(v.getContext()).setIcon(R.mipmap.ic_launcher).
+                                setTitle("Export File to unencrypted Storage?").
+                                setCancelable(true).
+                                setNeutralButton("Export", new DialogInterface.OnClickListener()
+                                {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int which)
+                                    {
+                                        final int view_position_in_adapter = getAbsoluteAdapterPosition();
+                                        final RecyclerView.Adapter<? extends RecyclerView.ViewHolder> adapter = getBindingAdapter();
+
+                                        getBindingAdapter().notifyItemChanged(1);
+
+                                        try
+                                        {
+                                            final String export_filename =
+                                                    SD_CARD_FILES_EXPORT_DIR + "/" + message2.tox_friendpubkey +
+                                                    "/";
+                                            final FileDB file_ = (FileDB) orma.selectFromFileDB().idEq(
+                                                    message2.filedb_id).get(0);
+                                            ProgressDialog progressDialog2 = null;
+
+                                            try
+                                            {
+                                                progressDialog2 = ProgressDialog.show(v.getContext(), "",
+                                                                                      "exporting File ...");
+                                                progressDialog2.setCanceledOnTouchOutside(false);
+                                                progressDialog2.setOnCancelListener(
+                                                        new DialogInterface.OnCancelListener()
+                                                        {
+                                                            @Override
+                                                            public void onCancel(DialogInterface dialog)
+                                                            {
+                                                            }
+                                                        });
+                                            }
+                                            catch (Exception e3)
+                                            {
+                                                e3.printStackTrace();
+                                                Log.i(TAG, "save_selected_messages:EE1:" + e3.getMessage());
+                                            }
+
+                                            new MainActivity.save_selected_message_custom_asynchtask(v.getContext(),
+                                                                                                     progressDialog2,
+                                                                                                     file_,
+                                                                                                     export_filename,
+                                                                                                     adapter,
+                                                                                                     view_position_in_adapter,
+                                                                                                     v).execute();
+                                        }
+                                        catch (Exception e)
+                                        {
+                                        }
+                                    }
+                                }).
+                                setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                                {
+                                    public void onClick(DialogInterface dialog, int id)
+                                    {
+                                    }
+                                }).
+                                show();
+                    }
+                    catch (Exception e)
+                    {
+                    }
+                }
+                return true;
+            }
+        });
+
+        ft_share_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() == MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        try_to_share_incoming_encrypted_file(message2, v.getContext());
+                    }
+                    catch (Exception ignored)
+                    {
+                    }
+                }
+                return true;
+            }
+        });
+
+        ft_preview_container.setVisibility(View.VISIBLE);
+        ft_preview_image.setVisibility(View.VISIBLE);
+    }
+
+    // ---- extracted from bindFinishedFileOkBody ----
+    private void bindFinishedFilePreviewByType(Message message2, boolean is_image, boolean is_video, boolean is_audio)
+    {
         if (is_image)
         {
 
@@ -528,129 +657,6 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
 
             try_to_open_incoming_encrypted_file(message2, ft_preview_image);
         }
-
-        ft_export_button_container.setVisibility(View.VISIBLE);
-        ft_export_button.setVisibility(View.VISIBLE);
-        ft_share_button.setVisibility(View.GONE);
-
-        if (export_filename_with_path == null)
-        {
-            ft_export_button.setImageResource(android.R.drawable.ic_menu_save);
-        }
-        else
-        {
-            ft_export_button.setImageResource(android.R.drawable.ic_menu_set_as);
-        }
-        if (PREF__allow_open_encrypted_file_via_intent)
-        {
-            ft_share_button.setVisibility(View.VISIBLE);
-        }
-        else
-        {
-            ft_share_button.setVisibility(View.GONE);
-        }
-
-        ft_export_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        new AlertDialog.Builder(v.getContext()).setIcon(R.mipmap.ic_launcher).
-                                setTitle("Export File to unencrypted Storage?").
-                                setCancelable(true).
-                                setNeutralButton("Export", new DialogInterface.OnClickListener()
-                                {
-                                    @Override
-                                    public void onClick(DialogInterface dialog, int which)
-                                    {
-                                        final int view_position_in_adapter = getAbsoluteAdapterPosition();
-                                        final RecyclerView.Adapter<? extends RecyclerView.ViewHolder> adapter = getBindingAdapter();
-
-                                        getBindingAdapter().notifyItemChanged(1);
-
-                                        try
-                                        {
-                                            final String export_filename =
-                                                    SD_CARD_FILES_EXPORT_DIR + "/" + message2.tox_friendpubkey +
-                                                    "/";
-                                            final FileDB file_ = (FileDB) orma.selectFromFileDB().idEq(
-                                                    message2.filedb_id).get(0);
-                                            ProgressDialog progressDialog2 = null;
-
-                                            try
-                                            {
-                                                progressDialog2 = ProgressDialog.show(v.getContext(), "",
-                                                                                      "exporting File ...");
-                                                progressDialog2.setCanceledOnTouchOutside(false);
-                                                progressDialog2.setOnCancelListener(
-                                                        new DialogInterface.OnCancelListener()
-                                                        {
-                                                            @Override
-                                                            public void onCancel(DialogInterface dialog)
-                                                            {
-                                                            }
-                                                        });
-                                            }
-                                            catch (Exception e3)
-                                            {
-                                                e3.printStackTrace();
-                                                Log.i(TAG, "save_selected_messages:EE1:" + e3.getMessage());
-                                            }
-
-                                            new MainActivity.save_selected_message_custom_asynchtask(v.getContext(),
-                                                                                                     progressDialog2,
-                                                                                                     file_,
-                                                                                                     export_filename,
-                                                                                                     adapter,
-                                                                                                     view_position_in_adapter,
-                                                                                                     v).execute();
-                                        }
-                                        catch (Exception e)
-                                        {
-                                        }
-                                    }
-                                }).
-                                setNegativeButton("Cancel", new DialogInterface.OnClickListener()
-                                {
-                                    public void onClick(DialogInterface dialog, int id)
-                                    {
-                                    }
-                                }).
-                                show();
-                    }
-                    catch (Exception e)
-                    {
-                    }
-                }
-                return true;
-            }
-        });
-
-        ft_share_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        try_to_share_incoming_encrypted_file(message2, v.getContext());
-                    }
-                    catch (Exception ignored)
-                    {
-                    }
-                }
-                return true;
-            }
-        });
-
-        ft_preview_container.setVisibility(View.VISIBLE);
-        ft_preview_image.setVisibility(View.VISIBLE);
     }
 
     // ---- extracted from bindMessageList ----
