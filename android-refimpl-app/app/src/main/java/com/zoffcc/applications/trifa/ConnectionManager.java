@@ -156,7 +156,8 @@ public class ConnectionManager extends BroadcastReceiver
         public static int getMaxValue()
         {
             int max = 0;
-            for (NetworkTransportType t : values()) {
+            for (NetworkTransportType t : values())
+            {
                 if (!(t.value > max))
                 {
                     continue;
@@ -183,8 +184,10 @@ public class ConnectionManager extends BroadcastReceiver
     public static volatile boolean latch_no_net = false;
     public static volatile boolean latch_fallback = false;
 
-    private static void set_latch(NetworkTransportType type) {
-        switch (type) {
+    private static void set_latch(NetworkTransportType type)
+    {
+        switch (type)
+        {
             case WIFI_NET: latch_wifi_net = true; break;
             case MOBILE_NET: latch_mobile_net = true; break;
             case MOBILE_BAD: latch_mobile_bad = true; break;
@@ -195,8 +198,10 @@ public class ConnectionManager extends BroadcastReceiver
 
     // [ADDED] Call this from TrifaToxService right before reading the latches.
     // This solves the "stayed in the same state for 3 minutes straight" edge case.
-    public static void trip_latch_for_current_state() {
-        synchronized (ConnectionManager.class) {
+    public static void trip_latch_for_current_state()
+    {
+        synchronized (ConnectionManager.class)
+        {
             set_latch(CURRENT_NETWORK_TRANSPORT_TYPE);
         }
     }
