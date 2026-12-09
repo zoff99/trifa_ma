@@ -450,6 +450,96 @@ public class MessageListActivity extends AppCompatActivity
         };
         t.start();
 
+        setupMlButtonRecaudioLongClickListener();
+
+        audio_rec_popup_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                if (ml_is_rec_ok)
+                {
+                    return;
+                }
+
+                if (ml_is_recording)
+                {
+                    ml_is_rec_ok = true;
+                    ml_is_recording = false;
+                    return;
+                }
+            }
+        });
+
+        audio_rec_popup_time.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                if (ml_is_rec_ok)
+                {
+                    return;
+                }
+
+                if (ml_is_recording)
+                {
+                    ml_is_rec_ok = true;
+                    ml_is_recording = false;
+                    return;
+                }
+            }
+        });
+
+        audio_rec_popup_container.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                if (ml_is_rec_ok)
+                {
+                    return;
+                }
+
+                if (ml_is_recording)
+                {
+                    ml_is_rec_ok = true;
+                    ml_is_recording = false;
+                    return;
+                }
+            }
+        });
+
+        ml_button_recaudio.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                if (ml_is_rec_ok)
+                {
+                    return;
+                }
+
+                if (ml_is_recording)
+                {
+                    ml_is_rec_ok = true;
+                    ml_is_recording = false;
+                    return;
+                }
+
+                display_toast(v.getContext().getString(R.string.MessageListActivity_longpress_to_record_audiomsg), false, 0);
+            }
+        });
+
+        HelperGeneric.perf_log(TAG, "friend/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        Log.i(TAG, "onCreate:099");
+        ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
+        ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
+        oncreate_finished = true;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupMlButtonRecaudioLongClickListener()
+    {
         ml_button_recaudio.setOnLongClickListener(new View.OnLongClickListener()
         {
             @Override
@@ -669,90 +759,6 @@ public class MessageListActivity extends AppCompatActivity
                 return true;
             }
         });
-
-        audio_rec_popup_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
-            }
-        });
-
-        audio_rec_popup_time.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
-            }
-        });
-
-        audio_rec_popup_container.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
-            }
-        });
-
-        ml_button_recaudio.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
-
-                display_toast(v.getContext().getString(R.string.MessageListActivity_longpress_to_record_audiomsg), false, 0);
-            }
-        });
-
-        HelperGeneric.perf_log(TAG, "friend/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
-        Log.i(TAG, "onCreate:099");
-        ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
-        ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
-        oncreate_finished = true;
     }
 
     // ---- extracted from onCreate ----
