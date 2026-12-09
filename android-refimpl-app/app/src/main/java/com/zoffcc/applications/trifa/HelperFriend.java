@@ -1440,6 +1440,7 @@ public class HelperFriend
         }
     }
 
+    // FLOW push | out | wrap | HTTP POST (OkHttp) to friend's push URL - wake-up push
     /*
      * return true if we should stop triggering push notifications
      *        false otherwise
@@ -1541,6 +1542,7 @@ public class HelperFriend
         return false;
     }
 
+    // FLOW push | out | proc | trigger wake-up push to offline friend
     static void friend_call_push_url(final String friend_pubkey, final long message_timestamp_circa)
     {
         try
@@ -1585,6 +1587,7 @@ public class HelperFriend
         }
     }
 
+    // FLOW push | out | proc | distribute own push URL to friend (registration)
     static void send_pushurl_to_friend(final String friend_pubkey)
     {
         own_push_token_load();
@@ -1608,6 +1611,7 @@ public class HelperFriend
         }
     }
 
+    // FLOW push | out | proc | distribute own push URL to all friends (registration)
     static void send_pushurl_to_all_friends()
     {
         own_push_token_load();

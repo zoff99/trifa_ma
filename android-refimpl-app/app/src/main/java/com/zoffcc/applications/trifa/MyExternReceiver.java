@@ -46,6 +46,7 @@ public class MyExternReceiver extends BroadcastReceiver
 
     static int ICOMING_MSG_NOTIFICATION_ID = 886676;
 
+    // FLOW push | in | proc | incoming push broadcast entry -> wakelock + tox wakeup
     @Override
     public void onReceive(Context context, Intent intent2)
     {
@@ -133,6 +134,7 @@ public class MyExternReceiver extends BroadcastReceiver
                                         setFullScreenIntent(fullScreenPendingIntent, true);
 
                                 Notification incomingMsgNotification = notificationBuilder.build();
+                                // FLOW push | in | ui | show incoming push notification
                                 nm3.notify(ICOMING_MSG_NOTIFICATION_ID, incomingMsgNotification);
                                 Log.i(TAG, "notify");
                             }
@@ -164,11 +166,13 @@ public class MyExternReceiver extends BroadcastReceiver
 
                     append_logger_msg(TAG + "::" + "need_wakeup_now trigger 002");
                     // Pass the exact reason to the trigger method
+                    // FLOW push | in | proc | trigger TrifaToxService wakeup to sync tox
                     trigger_proper_wakeup_outside_tox_service_thread("PUSH_NTFY");
 
                     global_last_activity_for_battery_savings_ts = System.currentTimeMillis();
                     global_last_activity_for_battery_savings_reason = "PUSH_NTFY";
 
+                    // FLOW push | in | proc | record incoming push (flood detection)
                     record_push_notification("PUSH_NTFY");
                 }
                 catch (Exception e)

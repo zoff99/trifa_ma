@@ -169,6 +169,7 @@ public class CallingWaitingActivity extends AppCompatActivity
                             {
                                 if (!sent_ping_message)
                                 {
+                                    // FLOW push | out | proc | outgoing call triggers wake-up push to friend
                                     friend_call_push_url(calling_friend_pk, System.currentTimeMillis());
                                     Log.i(TAG, "sent ping to push url");
                                     sent_ping_message = true;
