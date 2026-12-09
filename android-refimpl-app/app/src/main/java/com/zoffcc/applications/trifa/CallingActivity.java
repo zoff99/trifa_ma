@@ -180,8 +180,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     // change the existing full-screen rendering path at all.
     static boolean incoming_aspect_layout_applied = false;
     static Drawable incoming_video_original_background = null;
-    private Thread Videocall_audio_play_thread = null;
-    private boolean Videocall_audio_play_thread_running = false;
     static ViewGroup calling_activity_top_viewgroup_vg;
     static ImageView caller_avatar_view;
     static ImageView call_contact_avatar;
@@ -321,9 +319,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static byte[] arr_h264_enc = null;
     private static int volume_bubble_retries = 0;
 
-    private static MediaCodec.BufferInfo mBufferInfo_h264_decoder;
-    private static MediaCodec mDecoder_h264;
-    private static MediaFormat video_decoder_h264_format = null;
     private static DetectHeadset dh = null;
     public static long calling_activity_start_ms = 0;
     private static int BUFFER_DEQUEUE_TIMEOUT_US = 0; // "us" fetch encoded data from encoder
@@ -1202,14 +1197,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                                         | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN);
     }
 
-    // Shows the system bars by removing all the flags
-    // except for the ones that make the content appear under the system bars.
-    private void showSystemUI()
-    {
-        View decorView = getWindow().getDecorView();
-        decorView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION |
-                                        View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-    }
 
     void update_call_audio_bars()
     {
