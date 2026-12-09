@@ -644,20 +644,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         call_debug_extra = (TextView) findViewById(R.id.call_debug_extra);
         call_debug_panel = findViewById(R.id.call_debug_panel);
         call_debug_panel.setVisibility(View.GONE);
-        findViewById(R.id.call_debug_toggle).setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                boolean show = call_debug_panel.getVisibility() != View.VISIBLE;
-                call_debug_panel.setVisibility(show ? View.VISIBLE : View.GONE);
-                if (show)
-                {
-                    HelperGeneric.update_bitrates();
-                    HelperGeneric.update_fps();
-                }
-            }
-        });
+        setupCallDebugToggleClickListener();
         right_left_text_1 = (TextView) findViewById(R.id.right_left_text_1);
 
         debug001_text = (TextView) findViewById(R.id.debug001_text);
@@ -788,6 +775,25 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setupDeclineButtonTouchListener();
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupCallDebugToggleClickListener()
+    {
+        findViewById(R.id.call_debug_toggle).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                boolean show = call_debug_panel.getVisibility() != View.VISIBLE;
+                call_debug_panel.setVisibility(show ? View.VISIBLE : View.GONE);
+                if (show)
+                {
+                    HelperGeneric.update_bitrates();
+                    HelperGeneric.update_fps();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
