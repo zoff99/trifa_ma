@@ -395,23 +395,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         // --------- timestamp (show only if different from previous message) ---------
 
         textView.setVisibility(View.GONE);
-        try
-        {
-            ft_export_button_container.setVisibility(View.VISIBLE);
-            ft_export_button.setVisibility(View.VISIBLE);
-            if (PREF__allow_open_encrypted_file_via_intent)
-            {
-                ft_share_button.setVisibility(View.VISIBLE);
-            }
-            else
-            {
-                ft_share_button.setVisibility(View.GONE);
-            }
-            ft_export_button.setImageResource(android.R.drawable.ic_menu_save);
-        }
-        catch(Exception e)
-        {
-        }
+        showExportButtonContainer();
 
         boolean is_image = false;
         boolean is_video = false;
@@ -680,6 +664,28 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         imageView.setVisibility(View.VISIBLE);
 
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void showExportButtonContainer()
+    {
+        try
+        {
+            ft_export_button_container.setVisibility(View.VISIBLE);
+            ft_export_button.setVisibility(View.VISIBLE);
+            if (PREF__allow_open_encrypted_file_via_intent)
+            {
+                ft_share_button.setVisibility(View.VISIBLE);
+            }
+            else
+            {
+                ft_share_button.setVisibility(View.GONE);
+            }
+            ft_export_button.setImageResource(android.R.drawable.ic_menu_save);
+        }
+        catch(Exception e)
+        {
+        }
     }
 
     // ---- extracted from bindMessageList ----
