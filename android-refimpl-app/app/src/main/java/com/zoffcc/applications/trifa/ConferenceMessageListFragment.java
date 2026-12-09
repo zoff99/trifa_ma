@@ -108,18 +108,7 @@ public class ConferenceMessageListFragment extends Fragment
 
         markConferenceMessagesRead();
 
-        try
-        {
-            if (orma != null)
-            {
-                data_values = new ArrayList<ConferenceMessage>();
-                data_values.clear();
-            }
-        }
-        catch (Exception ignored)
-        {
-            ignored.printStackTrace();
-        }
+        loadConferenceMessages();
 
         // --------------
         // --------------
@@ -350,6 +339,23 @@ public class ConferenceMessageListFragment extends Fragment
         HelperGeneric.perf_log(TAG, "conference/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         HelperGeneric.perf_log_first_layout(TAG, "conference/frag:onCreateView", listingsView, perf_t0);
         return view;
+    }
+
+    // ---- extracted from onCreateView ----
+    private void loadConferenceMessages()
+    {
+        try
+        {
+            if (orma != null)
+            {
+                data_values = new ArrayList<ConferenceMessage>();
+                data_values.clear();
+            }
+        }
+        catch (Exception ignored)
+        {
+            ignored.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreateView ----
