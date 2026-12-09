@@ -111,7 +111,8 @@ public class FriendListFragment extends Fragment
         // -------------------------------------------
         // -------------------------------------------
 
-        ItemTouchHelper.SimpleCallback simpleItemTouchCallback = new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
+        ItemTouchHelper.SimpleCallback simpleItemTouchCallback = new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT)
+        {
 
             // the item the user started swiping. used at commit time to check that a
             // concurrent list rebuild did not swap another item into this row.
@@ -131,12 +132,14 @@ public class FriendListFragment extends Fragment
             private int last_swipe_dir = 0; // -1 = left (unpin), +1 = right (pin), 0 = none
 
             @Override
-            public boolean onMove(@NonNull RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder target) {
+            public boolean onMove(@NonNull RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder target)
+            {
                 return false;
             }
 
             @Override
-            public float getSwipeThreshold(@NonNull RecyclerView.ViewHolder viewHolder) {
+            public float getSwipeThreshold(@NonNull RecyclerView.ViewHolder viewHolder)
+            {
                 // unpin (left swipe) must go much farther than pin (right swipe).
                 // both values are defines in TRIFAGlobals so they are easy to tweak.
                 if (last_swipe_dx < 0)
@@ -157,16 +160,19 @@ public class FriendListFragment extends Fragment
             }
 
             @Override
-            public void onSelectedChanged(RecyclerView.ViewHolder viewHolder, int actionState) {
+            public void onSelectedChanged(RecyclerView.ViewHolder viewHolder, int actionState)
+            {
                 super.onSelectedChanged(viewHolder, actionState);
-                if ((actionState == ItemTouchHelper.ACTION_STATE_SWIPE) && (viewHolder != null)) {
+                if ((actionState == ItemTouchHelper.ACTION_STATE_SWIPE) && (viewHolder != null))
+                {
                     int position = viewHolder.getBindingAdapterPosition();
                     swipe_started_item = (position == RecyclerView.NO_POSITION) ? null : adapter.getItem(position);
                 }
             }
 
             @Override
-            public void onSwiped(RecyclerView.ViewHolder viewHolder, int swipeDir) {
+            public void onSwiped(RecyclerView.ViewHolder viewHolder, int swipeDir)
+            {
                 int position = viewHolder.getBindingAdapterPosition();
                 CombinedFriendsAndConferences cfac = (position == RecyclerView.NO_POSITION) ? null : adapter.getItem(position);
 
@@ -174,26 +180,35 @@ public class FriendListFragment extends Fragment
                 boolean pin_write_ok = false;
 
                 // only write if this row still shows the item the user started swiping
-                if ((cfac != null) && ((swipe_started_item == null) || FriendlistAdapter.same_item(cfac, swipe_started_item))) {
-                    try {
-                        if (cfac.is_friend == COMBINED_IS_FRIEND) {
+                if ((cfac != null) && ((swipe_started_item == null) || FriendlistAdapter.same_item(cfac, swipe_started_item)))
+                {
+                    try
+                    {
+                        if (cfac.is_friend == COMBINED_IS_FRIEND)
+                        {
                             cfac.friend_item.pinned = newPinnedState;
                             orma.updateFriendList()
                                     .tox_public_key_stringEq(cfac.friend_item.tox_public_key_string)
                                     .pinned(newPinnedState).execute();
-                        } else if (cfac.is_friend == COMBINED_IS_CONFERENCE) {
+                        }
+                        else if (cfac.is_friend == COMBINED_IS_CONFERENCE)
+                        {
                             cfac.conference_item.pinned = newPinnedState;
                             orma.updateConferenceDB()
                                     .conference_identifierEq(cfac.conference_item.conference_identifier)
                                     .pinned(newPinnedState).execute();
-                        } else if (cfac.is_friend == COMBINED_IS_GROUP) {
+                        }
+                        else if (cfac.is_friend == COMBINED_IS_GROUP)
+                        {
                             cfac.group_item.pinned = newPinnedState;
                             orma.updateGroupDB()
                                     .group_identifierEq(cfac.group_item.group_identifier)
                                     .pinned(newPinnedState).execute();
                         }
                         pin_write_ok = true;
-                    } catch (Exception e) {
+                    }
+                    catch (Exception e)
+                    {
                         e.printStackTrace();
                     }
                 }
@@ -204,10 +219,13 @@ public class FriendListFragment extends Fragment
                 adapter.swipe_remove_visible(position);
 
                 // step 2: rebuild. the keyed diff re-inserts the item at its new position.
-                if (pin_write_ok && newPinnedState) {
+                if (pin_write_ok && newPinnedState)
+                {
                     // PIN: move it to the top
                     adapter.sort_items();
-                } else {
+                }
+                else
+                {
                     // UNPIN (or aborted swipe): rebuild from the DB so the item returns
                     // to its normal position. bypass the throttle so it happens right away.
                     add_all_friends_clear_real(0);
@@ -215,11 +233,14 @@ public class FriendListFragment extends Fragment
             }
 
             @Override
-            public int getMovementFlags(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder) {
+            public int getMovementFlags(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder)
+            {
                 int position = viewHolder.getBindingAdapterPosition();
-                if (position != RecyclerView.NO_POSITION) {
+                if (position != RecyclerView.NO_POSITION)
+                {
                     CombinedFriendsAndConferences cfac = adapter.getItem(position);
-                    if (cfac != null && cfac.is_friend == COMBINED_IS_SEPARATOR) {
+                    if (cfac != null && cfac.is_friend == COMBINED_IS_SEPARATOR)
+                    {
                         // 0, 0 means NO drag and NO swipe allowed for the separator
                         return makeMovementFlags(0, 0);
                     }
@@ -230,28 +251,35 @@ public class FriendListFragment extends Fragment
 
             @Override
             public void onChildDraw(Canvas c, RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder,
-                                    float dX, float dY, int actionState, boolean isCurrentlyActive) {
-                if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE) {
+                                    float dX, float dY, int actionState, boolean isCurrentlyActive)
+                                    {
+                if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE)
+                {
                     // move only the card; the reveal layer behind it stays in place.
                     // do NOT call super here: it would move the whole row, reveal included.
                     last_swipe_dx = dX;
                     apply_swipe_visuals(viewHolder.itemView, dX);
-                } else {
+                }
+                else
+                {
                     super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
                 }
             }
 
             @Override
-            public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
+            public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder)
+            {
                 super.clearView(recyclerView, viewHolder);
                 // always leave the row in its normal look when the swipe is over
                 reset_swipe_visuals(viewHolder.itemView);
             }
 
             // the card is the view that carries the row background; it is the part that moves
-            private View swipe_card(View row) {
+            private View swipe_card(View row)
+            {
                 View card = row.findViewById(R.id.outside_friend_info_container);
-                if (card == null) {
+                if (card == null)
+                {
                     card = row.findViewById(R.id.f_conf_container_parent);
                 }
                 return card;
@@ -262,10 +290,12 @@ public class FriendListFragment extends Fragment
             // once the swipe passes the commit threshold for its direction the icon
             // "arms": bright accent color + gentle grow ("release to commit").
             // going back under the threshold calms it down again.
-            private void apply_swipe_visuals(View row, float dX) {
+            private void apply_swipe_visuals(View row, float dX)
+            {
                 View card = swipe_card(row);
                 View reveal = row.findViewById(R.id.swipe_reveal);
-                if ((card == null) || (reveal == null)) {
+                if ((card == null) || (reveal == null))
+                {
                     return;
                 }
 
@@ -275,18 +305,23 @@ public class FriendListFragment extends Fragment
                 ImageView unpin_icon = (ImageView) row.findViewById(R.id.swipe_reveal_unpin_icon);
 
                 int dir = 0;
-                if (dX > 0) {
+                if (dX > 0)
+                {
                     dir = 1;
-                } else if (dX < 0) {
+                }
+                else if (dX < 0)
+                {
                     dir = -1;
                 }
 
-                if (dir == 0) {
+                if (dir == 0)
+                {
                     reset_swipe_visuals(row);
                     return;
                 }
 
-                if (dir > 0) {
+                if (dir > 0)
+                {
                     reveal.setBackgroundResource(R.drawable.swipe_reveal_pin_bg);
                     if (pin_icon != null)
                     {
@@ -296,7 +331,9 @@ public class FriendListFragment extends Fragment
                     {
                         unpin_icon.setVisibility(View.GONE);
                     }
-                } else {
+                }
+                else
+                {
                     reveal.setBackgroundResource(R.drawable.swipe_reveal_unpin_bg);
                     if (pin_icon != null)
                     {
@@ -310,7 +347,8 @@ public class FriendListFragment extends Fragment
 
                 // direction changed (or first frame of this swipe)? start both icons
                 // from the calm idle look so no stale armed color/scale is left over.
-                if (dir != last_swipe_dir) {
+                if (dir != last_swipe_dir)
+                {
                     last_swipe_dir = dir;
                     swipe_armed = false;
                     set_icon_idle(pin_icon);
@@ -319,29 +357,38 @@ public class FriendListFragment extends Fragment
 
                 // has the swipe crossed the commit threshold for THIS direction?
                 boolean armed = false;
-                if (row.getWidth() > 0) {
+                if (row.getWidth() > 0)
+                {
                     float threshold = SWIPE_PIN_THRESHOLD;
-                    if (dir < 0) {
+                    if (dir < 0)
+                    {
                         threshold = SWIPE_UNPIN_THRESHOLD;
                     }
                     armed = (Math.abs(dX) >= (row.getWidth() * threshold));
                 }
 
                 // only animate on the actual crossing, not on every draw frame
-                if (armed != swipe_armed) {
+                if (armed != swipe_armed)
+                {
                     swipe_armed = armed;
                     ImageView active_icon = pin_icon;
-                    if (dir < 0) {
+                    if (dir < 0)
+                    {
                         active_icon = unpin_icon;
                     }
-                    if (active_icon != null) {
+                    if (active_icon != null)
+                    {
                         int color = getResources().getColor(R.color.swipe_icon_idle);
                         float scale = 1.0f;
-                        if (armed) {
+                        if (armed)
+                        {
                             scale = SWIPE_ICON_ARMED_SCALE;
-                            if (dir > 0) {
+                            if (dir > 0)
+                            {
                                 color = getResources().getColor(R.color.swipe_pin_icon_armed);
-                            } else {
+                            }
+                            else
+                            {
                                 color = getResources().getColor(R.color.swipe_unpin_icon_armed);
                             }
                         }
@@ -353,8 +400,10 @@ public class FriendListFragment extends Fragment
 
             // calm idle look for a reveal icon: soft white, normal size.
             // also cancels a grow/shrink animation that might still be running.
-            private void set_icon_idle(ImageView icon) {
-                if (icon != null) {
+            private void set_icon_idle(ImageView icon)
+            {
+                if (icon != null)
+                {
                     icon.animate().cancel();
                     icon.setColorFilter(getResources().getColor(R.color.swipe_icon_idle));
                     icon.setScaleX(1.0f);
@@ -363,13 +412,16 @@ public class FriendListFragment extends Fragment
             }
 
             // put the row back to its normal look: card in place, reveal hidden
-            private void reset_swipe_visuals(View row) {
+            private void reset_swipe_visuals(View row)
+            {
                 View card = swipe_card(row);
-                if (card != null) {
+                if (card != null)
+                {
                     card.setTranslationX(0f);
                 }
                 View reveal = row.findViewById(R.id.swipe_reveal);
-                if (reveal != null) {
+                if (reveal != null)
+                {
                     reveal.setBackground(null);
                 }
                 ImageView pin_icon = (ImageView) row.findViewById(R.id.swipe_reveal_pin_icon);
@@ -867,7 +919,8 @@ public class FriendListFragment extends Fragment
                         }
 
                         // on UI thread ---------------
-                        final Runnable myRunnable = () -> {
+                        final Runnable myRunnable = () ->
+                        {
                             try
                             {
                                 Thread.sleep(delay);
@@ -1206,12 +1259,16 @@ public class FriendListFragment extends Fragment
                 trigger_in_ms_again = INTERVAL_ADD_ALL_FRIENDS_CLEAR_MS;
             }
             final long trigger_in_ms_again_ = trigger_in_ms_again + 2;
-            final Thread thread = new Thread(() -> {
-                try {
+            final Thread thread = new Thread(() ->
+            {
+                try
+                {
                     Thread.sleep(trigger_in_ms_again_);
                     // Log.i(TAG, "add_all_friends_clear:__ CALL from Trigger");
                     add_all_friends_clear(0);
-                } catch (InterruptedException e) {
+                }
+                catch (InterruptedException e)
+                {
                     e.printStackTrace();
                 }
             });
