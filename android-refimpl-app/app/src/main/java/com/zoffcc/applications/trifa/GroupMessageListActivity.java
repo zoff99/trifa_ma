@@ -602,20 +602,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
-        if (ngc_active_camera_type == NGC_FRONT_CAMERA_USED)
-        {
-            final Drawable d5 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_camera_front).backgroundColor(
-                    Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(50);
-            ngc_camera_toggle_button.setImageDrawable(d5);
-            Log.i(TAG, "ngc_active_camera_type(5)=" + ngc_active_camera_type);
-        }
-        else
-        {
-            final Drawable d6 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_camera_rear).backgroundColor(
-                    Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(50);
-            ngc_camera_toggle_button.setImageDrawable(d6);
-            Log.i(TAG, "ngc_active_camera_type(6)=" + ngc_active_camera_type);
-        }
+        applyFrontCameraSetting();
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
@@ -873,6 +860,25 @@ public class GroupMessageListActivity extends AppCompatActivity
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+    }
+
+    // ---- extracted from onCreate ----
+    private void applyFrontCameraSetting()
+    {
+        if (ngc_active_camera_type == NGC_FRONT_CAMERA_USED)
+        {
+            final Drawable d5 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_camera_front).backgroundColor(
+                    Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(50);
+            ngc_camera_toggle_button.setImageDrawable(d5);
+            Log.i(TAG, "ngc_active_camera_type(5)=" + ngc_active_camera_type);
+        }
+        else
+        {
+            final Drawable d6 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_camera_rear).backgroundColor(
+                    Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(50);
+            ngc_camera_toggle_button.setImageDrawable(d6);
+            Log.i(TAG, "ngc_active_camera_type(6)=" + ngc_active_camera_type);
         }
     }
 
