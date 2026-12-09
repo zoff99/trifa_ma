@@ -22,7 +22,6 @@ package com.zoffcc.applications.trifa;
 import android.app.ProgressDialog;
 import android.content.ClipData;
 import android.content.Context;
-import android.database.Cursor;
 import android.util.Log;
 import android.widget.Toast;
 
