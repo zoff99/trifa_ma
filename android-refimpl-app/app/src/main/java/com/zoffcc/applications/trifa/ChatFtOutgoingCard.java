@@ -53,6 +53,10 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
  */
 final class ChatFtOutgoingCard
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_0_55F = 0.55f;
+
     static final int STATE_ASK = 0;
     static final int STATE_QUEUED = 1;
     static final int STATE_WAITING = 2;
@@ -274,12 +278,12 @@ final class ChatFtOutgoingCard
 
                 // dim the file row and strike through the file name
                 name.setPaintFlags(name.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-                name.setAlpha(0.55f);
-                meta.setAlpha(0.55f);
-                file_icon.setAlpha(0.55f);
+                name.setAlpha(VALUE_0_55F);
+                meta.setAlpha(VALUE_0_55F);
+                file_icon.setAlpha(VALUE_0_55F);
                 if (preview != null)
                 {
-                    preview.setAlpha(0.55f);
+                    preview.setAlpha(VALUE_0_55F);
                 }
             }
             else if (state == STATE_SENT)
