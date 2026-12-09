@@ -666,17 +666,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         update_quality_button();
 
-        try
-        {
-            if (!dh._Detect())
-            {
-                AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-                set_audio_to_loudspeaker(manager);
-            }
-        }
-        catch (Exception ignored)
-        {
-        }
+        setupLoudspeakerIfNoHeadset();
         update_quality_button();
 
         setupQualityToggleButtonClickListener();
@@ -775,6 +765,22 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setupDeclineButtonTouchListener();
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupLoudspeakerIfNoHeadset()
+    {
+        try
+        {
+            if (!dh._Detect())
+            {
+                AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                set_audio_to_loudspeaker(manager);
+            }
+        }
+        catch (Exception ignored)
+        {
+        }
     }
 
     // ---- extracted from onCreate ----
