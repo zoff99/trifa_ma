@@ -195,26 +195,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
             f_last_online_timestamp.setVisibility(View.VISIBLE);
         }
 
-        if (fl.notification_silent)
-        {
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_off).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
-            f_notification.setImageDrawable(d_notification);
-            f_notification.setOnClickListener(this);
-        }
-        else
-        {
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_active).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
-            f_notification.setImageDrawable(d_notification);
-            f_notification.setOnClickListener(this);
-        }
+        bindNotificationSilentIcon(fl);
 
         final Drawable d_lock = new IconicsDrawable(context).
                 icon(FontAwesome.Icon.faw_lock).color(context.getResources().
@@ -568,6 +549,31 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
 
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindNotificationSilentIcon(FriendList fl)
+    {
+        if (fl.notification_silent)
+        {
+            final Drawable d_notification = new IconicsDrawable(context).
+                    icon(GoogleMaterial.Icon.gmd_notifications_off).
+                    color(context.getResources().
+                            getColor(R.color.icon_colors)).
+                    alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
+            f_notification.setImageDrawable(d_notification);
+            f_notification.setOnClickListener(this);
+        }
+        else
+        {
+            final Drawable d_notification = new IconicsDrawable(context).
+                    icon(GoogleMaterial.Icon.gmd_notifications_active).
+                    color(context.getResources().
+                            getColor(R.color.icon_colors)).
+                    alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
+            f_notification.setImageDrawable(d_notification);
+            f_notification.setOnClickListener(this);
+        }
     }
 
     // ---- extracted from bindFriendList ----
