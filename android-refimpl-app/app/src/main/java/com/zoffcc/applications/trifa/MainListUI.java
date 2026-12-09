@@ -31,11 +31,17 @@ final class MainListUI
 
     static void decorate(View row, int type)
     {
-        if (row == null) return;
+        if (row == null)
+        {
+            return;
+        }
         final Context c = row.getContext();
 
         View card = row.findViewById(R.id.outside_friend_info_container);
-        if (card == null) card = row.findViewById(R.id.f_conf_container_parent);
+        if (card == null)
+        {
+            card = row.findViewById(R.id.f_conf_container_parent);
+        }
         if (card != null)
         {
             card.setBackground(null);
@@ -43,7 +49,10 @@ final class MainListUI
         }
 
         View line = row.findViewById(R.id.friend_line_container);
-        if (line == null) line = row.findViewById(R.id.f_conf_container_parent);
+        if (line == null)
+        {
+            line = row.findViewById(R.id.f_conf_container_parent);
+        }
         if (line != null)
         {
             line.setBackgroundColor(Color.TRANSPARENT);
@@ -76,7 +85,10 @@ final class MainListUI
         }
 
         final TextView ip = row.findViewById(R.id.f_ip_addr_text);
-        if (ip != null) ip.setVisibility(View.GONE);
+        if (ip != null)
+        {
+            ip.setVisibility(View.GONE);
+        }
 
         final TextView last = row.findViewById(R.id.f_last_online_timestamp);
         if (last != null)
@@ -129,13 +141,22 @@ final class MainListUI
         }
 
         final ImageView presence = row.findViewById(R.id.f_status_icon);
-        if (presence != null) presence.setAlpha(0.95f);
+        if (presence != null)
+        {
+            presence.setAlpha(0.95f);
+        }
 
         final ImageView relay = row.findViewById(R.id.f_relay_icon);
-        if (relay != null) relay.setAlpha(0.9f);
+        if (relay != null)
+        {
+            relay.setAlpha(0.9f);
+        }
 
         final ImageView userStatus = row.findViewById(R.id.f_user_status_icon);
-        if (userStatus != null) userStatus.setAlpha(0.9f);
+        if (userStatus != null)
+        {
+            userStatus.setAlpha(0.9f);
+        }
 
         final ImageView avatar = row.findViewById(R.id.f_avatar_icon);
         if (avatar instanceof de.hdodenhof.circleimageview.CircleImageView)
