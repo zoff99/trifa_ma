@@ -11,9 +11,13 @@ import android.widget.LinearLayout;
 
 public class ViewUtil
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_11 = 11;
+
     public static void setY(final @NonNull View v, final int y)
     {
-        if (Build.VERSION.SDK_INT >= 11)
+        if (Build.VERSION.SDK_INT >= VALUE_11)
         {
             ViewCompat.setY(v, y);
         }
@@ -27,7 +31,7 @@ public class ViewUtil
 
     public static float getY(final @NonNull View v)
     {
-        if (Build.VERSION.SDK_INT >= 11)
+        if (Build.VERSION.SDK_INT >= VALUE_11)
         {
             return ViewCompat.getY(v);
         }
@@ -39,7 +43,7 @@ public class ViewUtil
 
     public static float getX(final @NonNull View v)
     {
-        if (Build.VERSION.SDK_INT >= 11)
+        if (Build.VERSION.SDK_INT >= VALUE_11)
         {
             return ViewCompat.getX(v);
         }
