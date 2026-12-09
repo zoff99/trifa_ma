@@ -426,7 +426,18 @@ public class AudioRoundtripActivity extends AppCompatActivity
                     LatencyTestActive = true;
                     setMicGainToggle(false);
                     setMicGainFactor(1.0f);
-                    while (test_running)
+                    runSineWaveLoop(toneBuffer, silenceBuffer, silence_iters, sound_iters, cur_iter);
+                }
+                catch (Exception e1)
+                {
+                    e1.printStackTrace();
+                }
+            }
+
+            // ---- extracted from runSineWaveRoundtripTest ----
+            private void runSineWaveLoop(byte[] toneBuffer, byte[] silenceBuffer, long silence_iters, long sound_iters, long cur_iter)
+            {
+                while (test_running)
                     {
                         //Log.i(TAG, "LatencyTestThread:fill_play_buffer:" +
                         //           NativeAudio.n_audio_buffer[NativeAudio.n_cur_buf].position() + " " +
@@ -505,11 +516,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
                         }
                         Thread.sleep(SLEEP_MS_40); // sleep 40ms
                     }
-                }
-                catch (Exception e1)
-                {
-                    e1.printStackTrace();
-                }
             }
 
             // ---- extracted from run ----
