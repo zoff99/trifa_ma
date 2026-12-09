@@ -4702,6 +4702,18 @@ public class GroupMessageListActivity extends AppCompatActivity
         // update every x times per second -----------
         final int update_per_sec = 8;
         final Handler ha2 = new Handler();
+        scheduleGroupVideoStatsUpdate(update_per_sec, ha2);
+        // update every x times per second -----------
+
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+    }
+
+    // ---- extracted from start_group_video ----
+    private static void scheduleGroupVideoStatsUpdate(int update_per_sec, Handler ha2)
+    {
         ha2.postDelayed(new Runnable()
         {
             @Override
@@ -4721,12 +4733,6 @@ public class GroupMessageListActivity extends AppCompatActivity
                 }
             }
         }, VALUE_1000);
-        // update every x times per second -----------
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
     }
 
     // ---- extracted from start_group_video ----
