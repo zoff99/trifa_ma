@@ -485,30 +485,7 @@ public class GroupMessageListActivity extends AppCompatActivity
 
 
         // create the drawer and remember the `Drawer` result object
-        group_message_drawer = new DrawerBuilder().withActivity(this).withAccountHeader(
-                group_message_drawer_header).withInnerShadow(false).withRootView(
-                R.id.drawer_container).withShowDrawerOnFirstLaunch(false).withActionBarDrawerToggleAnimated(
-                true).withActionBarDrawerToggle(true).withToolbar(toolbar).withTranslucentStatusBar(
-                false).withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener()
-        {
-            @Override
-            public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
-            {
-                Log.i(TAG, "drawer:item=" + position);
-                if (position == 1)
-                {
-                    // profile
-                    try
-                    {
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-                return true;
-            }
-        }).build();
+        buildGroupDrawer(toolbar);
 
 
         HelperGeneric.perf_log(TAG, "group/act:onCreate:drawer+header +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
@@ -908,6 +885,35 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
+    }
+
+    // ---- extracted from onCreate ----
+    private void buildGroupDrawer(Toolbar toolbar)
+    {
+        group_message_drawer = new DrawerBuilder().withActivity(this).withAccountHeader(
+                group_message_drawer_header).withInnerShadow(false).withRootView(
+                R.id.drawer_container).withShowDrawerOnFirstLaunch(false).withActionBarDrawerToggleAnimated(
+                true).withActionBarDrawerToggle(true).withToolbar(toolbar).withTranslucentStatusBar(
+                false).withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener()
+        {
+            @Override
+            public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
+            {
+                Log.i(TAG, "drawer:item=" + position);
+                if (position == 1)
+                {
+                    // profile
+                    try
+                    {
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                return true;
+            }
+        }).build();
     }
 
     // ---- extracted from onCreate ----
