@@ -211,27 +211,7 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
         // --------- message date header (show only if different from previous message) ---------
         message_text_date.setVisibility(View.GONE);
         int my_position = this.getAdapterPosition();
-        if (my_position != RecyclerView.NO_POSITION)
-        {
-            if (MainActivity.message_list_fragment != null)
-            {
-                if (MainActivity.message_list_fragment.adapter != null)
-                {
-                    if (my_position < 1)
-                    {
-                        bindMessageList_repeatedBlock1(my_position);
-                    }
-                    else
-                    {
-                        if (!MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position).equals(
-                                MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position - 1)))
-                        {
-                            bindMessageList_repeatedBlock1(my_position);
-                        }
-                    }
-                }
-            }
-        }
+        bindFileRowClickHandler(my_position);
         // --------- message date header (show only if different from previous message) ---------
         // --------- message date header (show only if different from previous message) ---------
         // --------- message date header (show only if different from previous message) ---------
@@ -659,6 +639,32 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
 
         HelperGeneric.fill_friend_avatar_icon(m, context, img_avatar);
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    // ---- extracted from bindMessageList ----
+    private void bindFileRowClickHandler(int my_position)
+    {
+        if (my_position != RecyclerView.NO_POSITION)
+        {
+            if (MainActivity.message_list_fragment != null)
+            {
+                if (MainActivity.message_list_fragment.adapter != null)
+                {
+                    if (my_position < 1)
+                    {
+                        bindMessageList_repeatedBlock1(my_position);
+                    }
+                    else
+                    {
+                        if (!MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position).equals(
+                                MainActivity.message_list_fragment.adapter.getDateHeaderText(my_position - 1)))
+                        {
+                            bindMessageList_repeatedBlock1(my_position);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     // ---- extracted near-duplicate block (Type-2, 2 occurrences in bindMessageList) ----
