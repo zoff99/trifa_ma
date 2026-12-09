@@ -9,6 +9,11 @@ import android.widget.TextView;
 public class ConversationDateHeader extends HeaderViewHolder
 {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_100 = 100;
+    private static final int DELAY_MS_400 = 400;
+
+
     private final Animation animateIn;
     private final Animation animateOut;
 
@@ -22,8 +27,8 @@ public class ConversationDateHeader extends HeaderViewHolder
         this.animateIn = AnimationUtils.loadAnimation(context, R.anim.slide_from_top);
         this.animateOut = AnimationUtils.loadAnimation(context, R.anim.slide_to_top);
 
-        this.animateIn.setDuration(100);
-        this.animateOut.setDuration(100);
+        this.animateIn.setDuration(VALUE_100);
+        this.animateOut.setDuration(VALUE_100);
     }
 
     public void show()
@@ -52,6 +57,6 @@ public class ConversationDateHeader extends HeaderViewHolder
                     ViewUtil.animateOut(tv, animateOut, View.GONE);
                 }
             }
-        }, 400);
+        }, DELAY_MS_400);
     }
 }
