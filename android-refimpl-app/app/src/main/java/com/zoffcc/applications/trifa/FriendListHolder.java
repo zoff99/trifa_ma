@@ -246,18 +246,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         bindRelayInfo(fl, relay_);
 
-        if (fl.TOX_USER_STATUS == 0)
-        {
-            f_user_status_icon.setImageResource(R.drawable.circle_green);
-        }
-        else if (fl.TOX_USER_STATUS == 1)
-        {
-            f_user_status_icon.setImageResource(R.drawable.circle_orange);
-        }
-        else
-        {
-            f_user_status_icon.setImageResource(R.drawable.circle_red);
-        }
+        bindUserStatusIcon(fl);
 
         try
         {
@@ -343,6 +332,23 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
 
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindUserStatusIcon(FriendList fl)
+    {
+        if (fl.TOX_USER_STATUS == 0)
+        {
+            f_user_status_icon.setImageResource(R.drawable.circle_green);
+        }
+        else if (fl.TOX_USER_STATUS == 1)
+        {
+            f_user_status_icon.setImageResource(R.drawable.circle_orange);
+        }
+        else
+        {
+            f_user_status_icon.setImageResource(R.drawable.circle_red);
+        }
     }
 
     // ---- extracted from bindFriendList ----
