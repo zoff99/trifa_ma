@@ -1398,15 +1398,17 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 }
                                 count++;
 
-                                if (count > 50)
+                                if (!(count > 50))
                                 {
-                                    // HINT: just in case of an endless loop, we return here
-                                    ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
-                                    set_recording_pop_visibilty_s(false);
-                                    ml_is_recording = false;
-                                    ml_is_rec_ok = false;
-                                    return;
+                                    continue;
                                 }
+                                // HINT: just in case of an endless loop, we return here
+                                ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
+                                set_recording_pop_visibilty_s(false);
+                                ml_is_recording = false;
+                                ml_is_rec_ok = false;
+                                return;
+
                             }
 
                             File mAudioFile = new File(audio_rec_filename_final);
@@ -1454,13 +1456,15 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                                 set_recording_pop_text_s(seconds_time_format_or_empty(mAudioRecorder.progress()));
 
-                                if (mAudioRecorder.progress() > MAX_NGC_AUDIO_RECORDING_MSG_SECONDS)
+                                if (!(mAudioRecorder.progress() > MAX_NGC_AUDIO_RECORDING_MSG_SECONDS))
                                 {
-                                    // HINT: stop after x seconds of recording so it does not record endless
-                                    Log.i(TAG, "onCreate:record_audio:auto_stop");
-                                    ml_is_rec_ok = true;
-                                    ml_is_recording = false;
+                                    continue;
                                 }
+                                // HINT: stop after x seconds of recording so it does not record endless
+                                Log.i(TAG, "onCreate:record_audio:auto_stop");
+                                ml_is_rec_ok = true;
+                                ml_is_recording = false;
+
                             }
                             ChatUI.recordButtonState(v, R.drawable.chat_ic_pending, false);
                             set_recording_pop_visibilty_s(false);
@@ -1868,28 +1872,32 @@ public class GroupMessageListActivity extends AppCompatActivity
         final String[] field_names = {"pubkey", "status", "conn", "role", "nick"};
         for (int k = 0; k < current.size(); k++)
         {
-            if (!current.get(k).equals(last_peer_list_tuples.get(k)))
+            if (!(!current.get(k).equals(last_peer_list_tuples.get(k))))
             {
-                String[] old_f = last_peer_list_tuples.get(k).split("\u0001", VALUE_5);
-                String[] new_f = current.get(k).split("\u0001", VALUE_5);
-                for (int f = 0; f < VALUE_5; f++)
-                {
-                    if (!old_f[f].equals(new_f[f]))
-                    {
-                        if (f == 0)
-                        {
-                            return "peer[" + k + "] field=pubkey changed (roster membership)";
-                        }
-                        if (f == VALUE_4)
-                        {
-                            return "peer[" + k + "] field=nick changed (len " + old_f[f].length() + "->" +
-                                   new_f[f].length() + ")";
-                        }
-                        return "peer[" + k + "] field=" + field_names[f] + " " + old_f[f] + "->" + new_f[f];
-                    }
-                }
-                return "peer[" + k + "] changed (field parse mismatch)";
+                continue;
             }
+            String[] old_f = last_peer_list_tuples.get(k).split("\u0001", VALUE_5);
+            String[] new_f = current.get(k).split("\u0001", VALUE_5);
+            for (int f = 0; f < VALUE_5; f++)
+            {
+                if (!(!old_f[f].equals(new_f[f])))
+                {
+                    continue;
+                }
+                if (f == 0)
+                {
+                    return "peer[" + k + "] field=pubkey changed (roster membership)";
+                }
+                if (f == VALUE_4)
+                {
+                    return "peer[" + k + "] field=nick changed (len " + old_f[f].length() + "->" +
+                           new_f[f].length() + ")";
+                }
+                return "peer[" + k + "] field=" + field_names[f] + " " + old_f[f] + "->" + new_f[f];
+
+            }
+            return "peer[" + k + "] changed (field parse mismatch)";
+
         }
         return "none";
     }
@@ -2987,17 +2995,23 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 //           metaCursor.getColumnName(j));
                                 // Log.i(TAG,
                                 //       "file_attach_for_send:metaCursor_path:column data=" + metaCursor.getString(j));
-                                if (metaCursor.getColumnName(j).equals(DocumentsContract.Document.COLUMN_DISPLAY_NAME))
+                                if (!(metaCursor.getColumnName(j).equals(DocumentsContract.Document.COLUMN_DISPLAY_NAME)))
                                 {
-                                    if (metaCursor.getString(j) != null)
-                                    {
-                                        if (metaCursor.getString(j).length() > 0)
-                                        {
-                                            fileName = metaCursor.getString(j);
-                                            // Log.i(TAG, "file_attach_for_send:filename new=" + fileName);
-                                        }
-                                    }
+                                    continue;
                                 }
+                                if (!(metaCursor.getString(j) != null))
+                                {
+                                    continue;
+                                }
+                                if (!(metaCursor.getString(j).length() > 0))
+                                {
+                                    continue;
+                                }
+                                fileName = metaCursor.getString(j);
+                                // Log.i(TAG, "file_attach_for_send:filename new=" + fileName);
+
+
+
                             }
                         }
                     }
@@ -3042,16 +3056,20 @@ public class GroupMessageListActivity extends AppCompatActivity
                                         e.printStackTrace();
                                     }
 
-                                    if (MainActivity.group_message_list_activity != null)
+                                    if (!(MainActivity.group_message_list_activity != null))
                                     {
-                                        if (!MainActivity.group_message_list_activity.get_current_group_id().equals(
-                                                "-1"))
-                                        {
-                                            // got friendnum
-                                            Log.i(TAG, "add_outgoing_file:got groupnum");
-                                            break;
-                                        }
+                                        continue;
                                     }
+                                    if (!(!MainActivity.group_message_list_activity.get_current_group_id().equals(
+                                            "-1")))
+                                    {
+                                        continue;
+                                    }
+                                    // got friendnum
+                                    Log.i(TAG, "add_outgoing_file:got groupnum");
+                                    break;
+
+
                                 }
 
                                 loop = 0;
@@ -3067,11 +3085,13 @@ public class GroupMessageListActivity extends AppCompatActivity
                                         e.printStackTrace();
                                     }
 
-                                    if (oncreate_finished)
+                                    if (!(oncreate_finished))
                                     {
-                                        Log.i(TAG, "add_outgoing_file:oncreate_finished");
-                                        break;
+                                        continue;
                                     }
+                                    Log.i(TAG, "add_outgoing_file:oncreate_finished");
+                                    break;
+
                                 }
                             }
 
@@ -3124,15 +3144,19 @@ public class GroupMessageListActivity extends AppCompatActivity
                                     e.printStackTrace();
                                 }
 
-                                if (MainActivity.group_message_list_activity != null)
+                                if (!(MainActivity.group_message_list_activity != null))
                                 {
-                                    if (!MainActivity.group_message_list_activity.get_current_group_id().equals("-1"))
-                                    {
-                                        // got friendnum
-                                        Log.i(TAG, "add_outgoing_file:got groupnum:02");
-                                        break;
-                                    }
+                                    continue;
                                 }
+                                if (!(!MainActivity.group_message_list_activity.get_current_group_id().equals("-1")))
+                                {
+                                    continue;
+                                }
+                                // got friendnum
+                                Log.i(TAG, "add_outgoing_file:got groupnum:02");
+                                break;
+
+
                             }
 
                             loop = 0;
@@ -3148,11 +3172,13 @@ public class GroupMessageListActivity extends AppCompatActivity
                                     e.printStackTrace();
                                 }
 
-                                if (oncreate_finished)
+                                if (!(oncreate_finished))
                                 {
-                                    Log.i(TAG, "add_outgoing_file:oncreate_finished:02");
-                                    break;
+                                    continue;
                                 }
+                                Log.i(TAG, "add_outgoing_file:oncreate_finished:02");
+                                break;
+
                             }
                             add_outgoing_file(c, groupid_local, data.getData().toString(), fileName_, data.getData(), 0,
                                               false, activity_group_num, false);
@@ -3608,11 +3634,13 @@ public class GroupMessageListActivity extends AppCompatActivity
                     for (String cameraId_iter : manager.getCameraIdList())
                     {
                         CameraCharacteristics characteristics = manager.getCameraCharacteristics(cameraId_iter);
-                        if (characteristics.get(CameraCharacteristics.LENS_FACING) ==
-                            CameraCharacteristics.LENS_FACING_FRONT)
+                        if (!(characteristics.get(CameraCharacteristics.LENS_FACING) ==
+                            CameraCharacteristics.LENS_FACING_FRONT))
                         {
-                            cameraId = cameraId_iter;
+                            continue;
                         }
+                        cameraId = cameraId_iter;
+
                     }
                 }
                 else
@@ -3620,11 +3648,13 @@ public class GroupMessageListActivity extends AppCompatActivity
                     for (String cameraId_iter : manager.getCameraIdList())
                     {
                         CameraCharacteristics characteristics = manager.getCameraCharacteristics(cameraId_iter);
-                        if (characteristics.get(CameraCharacteristics.LENS_FACING) ==
-                            CameraCharacteristics.LENS_FACING_BACK)
+                        if (!(characteristics.get(CameraCharacteristics.LENS_FACING) ==
+                            CameraCharacteristics.LENS_FACING_BACK))
                         {
-                            cameraId = cameraId_iter;
+                            continue;
                         }
+                        cameraId = cameraId_iter;
+
                     }
                 }
             }
@@ -4000,10 +4030,12 @@ public class GroupMessageListActivity extends AppCompatActivity
             List<Size> bigEnough = new ArrayList<>();
             for (Size option : choices)
             {
-                if (option.getWidth() >= width && option.getHeight() >= height)
+                if (!(option.getWidth() >= width && option.getHeight() >= height))
                 {
-                    bigEnough.add(option);
+                    continue;
                 }
+                bigEnough.add(option);
+
             }
             if (bigEnough.size() > 0)
             {
@@ -4015,10 +4047,12 @@ public class GroupMessageListActivity extends AppCompatActivity
                 Size smallest = bigEnough.get(0);
                 for (Size option : bigEnough)
                 {
-                    if (option.getWidth() * option.getHeight() < smallest.getWidth() * smallest.getHeight())
+                    if (!(option.getWidth() * option.getHeight() < smallest.getWidth() * smallest.getHeight()))
                     {
-                        smallest = option;
+                        continue;
                     }
+                    smallest = option;
+
                 }
                 return smallest;
             }
@@ -4877,10 +4911,12 @@ public class GroupMessageListActivity extends AppCompatActivity
                     for (int i = 0; i < data.getClipData().getItemCount(); i++)
                     {
                         final Uri uri = data.getClipData().getItemAt(i).getUri();
-                        if (uri != null)
+                        if (!(uri != null))
                         {
-                            uris.add(uri);
+                            continue;
                         }
+                        uris.add(uri);
+
                     }
                 }
                 else if (data.getData() != null)
