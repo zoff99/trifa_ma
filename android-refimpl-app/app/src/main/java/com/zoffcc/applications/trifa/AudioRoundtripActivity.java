@@ -54,6 +54,21 @@ import static com.zoffcc.applications.trifa.MainActivity.set_JNI_audio_buffer2;
 
 public class AudioRoundtripActivity extends AppCompatActivity
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_1000 = 1000;
+    private static final float VALUE_127F = 127f;
+    private static final int VALUE_1920 = 1920;
+    private static final int VALUE_48000 = 48000;
+    private static final float VALUE_1000_0F = 1000.0f;
+    private static final float VALUE_0_9F = 0.9f;
+    private static final int SLEEP_MS_300 = 300;
+    private static final int SLEEP_MS_20 = 20;
+    private static final int VALUE_800 = 800;
+    private static final int VALUE_80 = 80;
+    private static final int BUFFER_SIZE_3840 = 3840;
+    private static final int SLEEP_MS_40 = 40;
+
     private static final String TAG = "trifa.ARoundtrActy";
     private TextView roundtrip_time_textview;
     private TextView roundtrip_info_textview;
@@ -206,14 +221,14 @@ public class AudioRoundtripActivity extends AppCompatActivity
     public static byte[] createSineWaveBuffer(double freq, int ms)
     {
         final int SAMPLE_RATE = 48000;
-        int samples = (int) ((ms * SAMPLE_RATE) / 1000);
+        int samples = (int) ((ms * SAMPLE_RATE) / VALUE_1000);
         byte[] output = new byte[samples];
         //
         double period = (double) SAMPLE_RATE / freq;
         for (int i = 0; i < output.length; i++)
         {
             double angle = 2.0 * Math.PI * i / period;
-            output[i] = (byte) (Math.sin(angle) * 127f);
+            output[i] = (byte) (Math.sin(angle) * VALUE_127F);
         }
         return output;
     }
@@ -256,13 +271,13 @@ public class AudioRoundtripActivity extends AppCompatActivity
 
                 AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
                 set_audio_to_loudspeaker(manager);
-                int sample_count = 1920;
-                int sampling_rate = 48000;
+                int sample_count = VALUE_1920;
+                int sampling_rate = VALUE_48000;
                 int channels = 1;
                 AudioReceiver.buffer_size =
-                        ((int) ((48000 * 2) * 2)) * audio_out_buffer_mult; // TODO: this is really bad
-                AudioReceiver.sleep_millis = (int) (((float) sample_count / (float) sampling_rate) * 1000.0f *
-                                                    0.9f); // TODO: this is bad also
+                        ((int) ((VALUE_48000 * 2) * 2)) * audio_out_buffer_mult; // TODO: this is really bad
+                AudioReceiver.sleep_millis = (int) (((float) sample_count / (float) sampling_rate) * VALUE_1000_0F *
+                                                    VALUE_0_9F); // TODO: this is bad also
                 Log.i(TAG, "LatencyTestThread:read:init buffer_size=" + AudioReceiver.buffer_size);
                 Log.i(TAG, "LatencyTestThread:read:init sleep_millis=" + AudioReceiver.sleep_millis);
                 try
@@ -341,7 +356,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
 
                 try
                 {
-                    Thread.sleep(300);
+                    Thread.sleep(SLEEP_MS_300);
                 }
                 catch (Exception e)
                 {
@@ -355,7 +370,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
                     {
                         try
                         {
-                            Thread.sleep(20);
+                            Thread.sleep(SLEEP_MS_20);
                             Log.i(TAG, "LatencyTestThread:sleep --------");
                         }
                         catch (Exception e)
@@ -379,9 +394,9 @@ public class AudioRoundtripActivity extends AppCompatActivity
                 try
                 {
                     d1 = 0;
-                    byte[] toneBuffer = createSineWaveBuffer(800, 80); // yeah it's bytes. but it'll do for now
+                    byte[] toneBuffer = createSineWaveBuffer(VALUE_800, VALUE_80); // yeah it's bytes. but it'll do for now
                     Log.i(TAG, "LatencyTestThread:toneBuffer:" + toneBuffer.length);
-                    byte[] silenceBuffer = new byte[3840];
+                    byte[] silenceBuffer = new byte[BUFFER_SIZE_3840];
                     Log.i(TAG, "LatencyTestThread:silenceBuffer:" + silenceBuffer.length);
 
                     final long silence_iters = (1000 / 40) * 4; // play a sound about every 4 seconds
@@ -467,7 +482,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
                         {
                             cur_iter = 0;
                         }
-                        Thread.sleep(40); // sleep 40ms
+                        Thread.sleep(SLEEP_MS_40); // sleep 40ms
                     }
                 }
                 catch (Exception e1)
