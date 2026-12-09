@@ -499,28 +499,31 @@ public class NetProfiler extends AppCompatActivity {
             long sleepDur = TrifaToxService.last_sleep_durations[readIdx];
             long awakeDur = TrifaToxService.last_awake_durations[readIdx];
 
-            if (reason != null && time > 0) {
-                if (hasHistory)
-                {
-                    sb.append("\n");
-                }
-
-                String code = wakeupCode(reason);
-                String ago = formatTimeAgo(now - time);
-
-                // Format: 🔔push(2m ago) 💤20m ⚡5m
-                sb.append(code).append("(").append(ago).append(" ago)");
-                if (sleepDur > 0)
-                {
-                    sb.append(" 💤").append(formatDurationShort(sleepDur));
-                }
-                if (awakeDur > 0)
-                {
-                    sb.append(" ⚡").append(formatDurationShort(awakeDur));
-                }
-
-                hasHistory = true;
+            if (!(reason != null && time > 0))
+            {
+                continue;
             }
+            if (hasHistory)
+            {
+                sb.append("\n");
+            }
+
+            String code = wakeupCode(reason);
+            String ago = formatTimeAgo(now - time);
+
+            // Format: 🔔push(2m ago) 💤20m ⚡5m
+            sb.append(code).append("(").append(ago).append(" ago)");
+            if (sleepDur > 0)
+            {
+                sb.append(" 💤").append(formatDurationShort(sleepDur));
+            }
+            if (awakeDur > 0)
+            {
+                sb.append(" ⚡").append(formatDurationShort(awakeDur));
+            }
+
+            hasHistory = true;
+
         }
 
         tvWakeupHistory.setText(hasHistory ? sb.toString() : "No recent wakeups");
@@ -600,22 +603,25 @@ public class NetProfiler extends AppCompatActivity {
             long sleepDur = TrifaToxService.last_sleep_durations[readIdx];
             long awakeDur = TrifaToxService.last_awake_durations[readIdx];
 
-            if (reason != null && time > 0) {
-                String ts = new java.text.SimpleDateFormat("HH:mm:ss", Locale.US).format(new java.util.Date(time));
-
-                sb.append("⏰ ").append(ts).append("  (").append(formatTimeAgo(now - time)).append(" ago)\n");
-                sb.append("   Reason: ").append(reason).append("\n");
-                if (sleepDur > 0)
-                {
-                    sb.append("   💤 Sleep duration: ").append(formatDuration(sleepDur)).append("\n");
-                }
-                if (awakeDur > 0)
-                {
-                    sb.append("   ⚡ Awake before sleep: ").append(formatDuration(awakeDur)).append("\n");
-                }
-                sb.append("\n");
-                hasHistory = true;
+            if (!(reason != null && time > 0))
+            {
+                continue;
             }
+            String ts = new java.text.SimpleDateFormat("HH:mm:ss", Locale.US).format(new java.util.Date(time));
+
+            sb.append("⏰ ").append(ts).append("  (").append(formatTimeAgo(now - time)).append(" ago)\n");
+            sb.append("   Reason: ").append(reason).append("\n");
+            if (sleepDur > 0)
+            {
+                sb.append("   💤 Sleep duration: ").append(formatDuration(sleepDur)).append("\n");
+            }
+            if (awakeDur > 0)
+            {
+                sb.append("   ⚡ Awake before sleep: ").append(formatDuration(awakeDur)).append("\n");
+            }
+            sb.append("\n");
+            hasHistory = true;
+
         }
 
         androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(this)
@@ -975,6 +981,16 @@ public class NetProfiler extends AppCompatActivity {
             return lerpColor(C_MED, C_HIGH, (r - VALUE_0_5F) / VALUE_0_25F);
         }
         return lerpColor(C_HIGH, C_MAX, (r - VALUE_0_75F) / VALUE_0_25F);
+
+
+
+
+
+
+
+
+
+
     }
 
     private int dpToPx(int dp) {
