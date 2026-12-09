@@ -475,6 +475,52 @@ public class HistoryChartView extends View
 
         drawTransportCaption(canvas, density, nowX, transportSectionTop);
 
+        drawTransportLanes(canvas, now, startTs, minuteWidthPx, laneHeight, drawW, drawH, cornerRadius, nowX, hasData, maxTransportValue, transportLanesTop);
+
+        // Restore canvas BEFORE drawing UI overlays so they don't get stretched
+        if (applyMatrix)
+        {
+            canvas.restore();
+        }
+
+        // Touch Marker (drawn unstretched, hidden while pinch-zooming)
+        if (isTouching && !isZooming && touchX >= 0 && touchX <= w)
+        {
+            Paint markerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            markerPaint.setColor(Color.WHITE);
+            markerPaint.setStrokeWidth(2f);
+            canvas.drawLine(touchX, 0, touchX, h, markerPaint);
+
+            long timeAtTouch = startTs + (long) ((touchX / minuteWidthPx) * VALUE_60000F);
+            String timeStr = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date(timeAtTouch));
+
+            Paint badgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            badgePaint.setColor(Color.parseColor("#EEEEEE"));
+            badgePaint.setTextSize(VALUE_32F);
+            float textWidth = badgePaint.measureText(timeStr);
+
+            float badgeX = touchX - textWidth / 2;
+            if (badgeX < VALUE_10)
+            {
+                badgeX = VALUE_10;
+            }
+            if (badgeX + textWidth > w - VALUE_10)
+            {
+                badgeX = w - textWidth - VALUE_10;
+            }
+
+            Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            bgPaint.setColor(Color.parseColor("#CC000000"));
+            canvas.drawRoundRect(new RectF(badgeX - VALUE_15, VALUE_10, badgeX + textWidth + VALUE_15, VALUE_55), VALUE_12, VALUE_12, bgPaint);
+
+            badgePaint.setColor(Color.WHITE);
+            canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
+        }
+    }
+
+    // ---- extracted from onDraw ----
+    private void drawTransportLanes(Canvas canvas, long now, long startTs, float minuteWidthPx, float laneHeight, float drawW, float drawH, float cornerRadius, float nowX, boolean hasData, int maxTransportValue, float transportLanesTop)
+    {
         if (hasData)
         {
             int oldest3 = (TrifaToxService.app_state_history_index - TrifaToxService.HISTORY_SIZE + TrifaToxService.HISTORY_SIZE) %
@@ -522,46 +568,6 @@ public class HistoryChartView extends View
 
                 }
             }
-        }
-
-        // Restore canvas BEFORE drawing UI overlays so they don't get stretched
-        if (applyMatrix)
-        {
-            canvas.restore();
-        }
-
-        // Touch Marker (drawn unstretched, hidden while pinch-zooming)
-        if (isTouching && !isZooming && touchX >= 0 && touchX <= w)
-        {
-            Paint markerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            markerPaint.setColor(Color.WHITE);
-            markerPaint.setStrokeWidth(2f);
-            canvas.drawLine(touchX, 0, touchX, h, markerPaint);
-
-            long timeAtTouch = startTs + (long) ((touchX / minuteWidthPx) * VALUE_60000F);
-            String timeStr = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date(timeAtTouch));
-
-            Paint badgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            badgePaint.setColor(Color.parseColor("#EEEEEE"));
-            badgePaint.setTextSize(VALUE_32F);
-            float textWidth = badgePaint.measureText(timeStr);
-
-            float badgeX = touchX - textWidth / 2;
-            if (badgeX < VALUE_10)
-            {
-                badgeX = VALUE_10;
-            }
-            if (badgeX + textWidth > w - VALUE_10)
-            {
-                badgeX = w - textWidth - VALUE_10;
-            }
-
-            Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            bgPaint.setColor(Color.parseColor("#CC000000"));
-            canvas.drawRoundRect(new RectF(badgeX - VALUE_15, VALUE_10, badgeX + textWidth + VALUE_15, VALUE_55), VALUE_12, VALUE_12, bgPaint);
-
-            badgePaint.setColor(Color.WHITE);
-            canvas.drawText(timeStr, badgeX, VALUE_42, badgePaint);
         }
     }
 
