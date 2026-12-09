@@ -5,18 +5,26 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 
 public class TombstoneSignalDecoder {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int BUFFER_SIZE_4096 = 4096;
+    private static final int VALUE_16384 = 16384;
+    private static final int VALUE_200 = 200;
+    private static final int VALUE_3 = 3;
+    private static final int VALUE_10 = 10;
+
     private static final String TAG = "SignalDecoder";
 
     public static String parseCrashReason(InputStream is) {
         Log.d(TAG, "===> Starting Robust Header Context Signal Scan <===");
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            byte[] buffer = new byte[4096];
+            byte[] buffer = new byte[BUFFER_SIZE_4096];
             int bytesRead;
             // Load the first blocks where header metrics live
             while ((bytesRead = is.read(buffer)) != -1) {
                 baos.write(buffer, 0, bytesRead);
-                if (baos.size() > 16384)
+                if (baos.size() > VALUE_16384)
                 {
                     break;
                 } // Clamp data window to keep processing instant
@@ -45,7 +53,7 @@ public class TombstoneSignalDecoder {
         }
 
         String flatText = textBuilder.toString().trim();
-        Log.d(TAG, "Dumped Header Strings: \"" + (flatText.length() > 200 ? flatText.substring(0, 200) + "..." : flatText) + "\"");
+        Log.d(TAG, "Dumped Header Strings: \"" + (flatText.length() > VALUE_200 ? flatText.substring(0, VALUE_200) + "..." : flatText) + "\"");
 
         String signalName = "UNKNOWN";
         String codeName = "";
@@ -66,7 +74,7 @@ public class TombstoneSignalDecoder {
         // Step 3: Handle a common fallback if strings match signatures but aren't standard tokens
         if (signalName.equals("UNKNOWN")) {
             for (String token : tokens) {
-                if (token.startsWith("SIG") && token.length() > 3 && token.length() < 10) {
+                if (token.startsWith("SIG") && token.length() > VALUE_3 && token.length() < VALUE_10) {
                     signalName = token;
                     break;
                 }
