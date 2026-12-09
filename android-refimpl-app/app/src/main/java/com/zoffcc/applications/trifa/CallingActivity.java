@@ -771,14 +771,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         setupQualityToggleButtonClickListener();
 
-        aspect_toggle_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                toggle_incoming_video_aspect_mode();
-            }
-        });
+        setupAspectToggleButtonClickListener();
         update_aspect_toggle_button();
 
         try
@@ -1096,6 +1089,19 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupAspectToggleButtonClickListener()
+    {
+        aspect_toggle_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                toggle_incoming_video_aspect_mode();
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
