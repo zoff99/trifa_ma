@@ -27,7 +27,6 @@ public final class StringObjectKey implements Key
     {
         if (o instanceof StringObjectKey)
         {
-            StringObjectKey other = (StringObjectKey) o;
             // Log.i(TAG, "equals:me=" + object.toString() + " o=" + o.toString());
             // Log.i(TAG, "equals:res=" + object.toString().equals(o.toString()));
             return object.toString().equals(o.toString());
