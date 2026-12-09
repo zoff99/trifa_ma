@@ -212,7 +212,8 @@ final class GroupPrivatePeerPicker
         {
             final View row = inflater.inflate(R.layout.group_private_peer_row, list, false);
             bind_row(a, row, e);
-            row.setOnClickListener(v -> {
+            row.setOnClickListener(v ->
+            {
                 dialog.dismiss();
                 cb.on_peer_picked(e.pubkey, e.name);
             });
@@ -279,7 +280,8 @@ final class GroupPrivatePeerPicker
         // Run after show() so the views are attached and measured.
         final ScrollView scroll = peer_scroll;
         final int max_height = (int) (a.getResources().getDisplayMetrics().heightPixels * 0.55f);
-        scroll.post(() -> {
+        scroll.post(() ->
+        {
             if (list.getHeight() > max_height)
             {
                 final ViewGroup.LayoutParams lp = scroll.getLayoutParams();
