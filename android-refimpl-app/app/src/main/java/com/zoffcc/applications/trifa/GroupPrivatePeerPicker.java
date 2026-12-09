@@ -188,6 +188,16 @@ final class GroupPrivatePeerPicker
             return "*unknown*";
         }
         return name;
+
+
+
+
+
+
+
+
+
+
     }
 
     private static void show_sheet(final GroupMessageListActivity a, final List<peer_entry> peers, final Callback cb)
