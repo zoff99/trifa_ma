@@ -367,14 +367,7 @@ public class MessageListActivity extends AppCompatActivity
         ChatUI.updateEmojiButtonIcon(insert_emoji);
         // insert_emoji.setImageResource(R.drawable.emoji_ios_category_people);
 
-        insert_emoji.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                emojiPopup.toggle();
-            }
-        });
+        setupInsertEmojiClickListener();
 
         final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(
                 getResources().getColor(R.color.icon_colors)).sizeDp(80);
@@ -873,6 +866,19 @@ public class MessageListActivity extends AppCompatActivity
         ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
         ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
         oncreate_finished = true;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupInsertEmojiClickListener()
+    {
+        insert_emoji.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                emojiPopup.toggle();
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
