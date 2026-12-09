@@ -406,48 +406,7 @@ public class SettingsActivity extends AppCompatActivity
             // ---- start on boot (Android 10+ note) ----
             final SwitchPreference pref_startonboot = (SwitchPreference) findPreference("start_on_boot");
 
-            pref_startonboot.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
-            {
-                @Override
-                public boolean onPreferenceChange(Preference preference, Object newValue)
-                {
-                    if (newValue == (Object) true)
-                    {
-                        try
-                        {
-                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q)
-                            {
-                                AlertDialog.Builder builder = new AlertDialog.Builder(preference.getContext());
-                                builder.setTitle("Android 10 and up");
-                                // @formatter:off
-                                builder.setMessage(
-                                        "\n"+
-                                        "Starting with Android 10 you must enable a setting that the App can start on Boot and display the Password Screen.\n"+
-                                        "Go to Android App Settings for TRIfA and select:\n\n"+
-                                        "     \"Display over other apps\"\n\n"+
-                                        "then enable\n\n"+
-                                        "     \"Allow display over other apps\""+
-                                        "\n\n"+
-                                        "Sorry for the inconvenience, Google Android does not allow it any other way.\n\n"+
-                                        "See:\n\n"+
-                                        "https://developer.android.com/guide/components/activities/background-starts\n\n"+
-                                        "for more details.\n"
-                                );
-                                // @formatter:on
-
-                                builder.setPositiveButton("OK", null);
-                                AlertDialog dialog = builder.create();
-                                dialog.show();
-                            }
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-                    }
-                    return true;
-                }
-            });
+            bindStartOnBootListener(pref_startonboot);
 
             // ---- download push message app (chooser) ----
             Preference pref_download_push_msg_app = findPreference("download_push_msg_app");
@@ -647,6 +606,53 @@ public class SettingsActivity extends AppCompatActivity
             {
                 ((SettingsActivity) getActivity()).onSettingsReady();
             }
+        }
+
+        // ---- extracted from onCreatePreferences ----
+        private void bindStartOnBootListener(SwitchPreference pref_startonboot)
+        {
+            pref_startonboot.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
+            {
+                @Override
+                public boolean onPreferenceChange(Preference preference, Object newValue)
+                {
+                    if (newValue == (Object) true)
+                    {
+                        try
+                        {
+                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q)
+                            {
+                                AlertDialog.Builder builder = new AlertDialog.Builder(preference.getContext());
+                                builder.setTitle("Android 10 and up");
+                                // @formatter:off
+                                builder.setMessage(
+                                        "\n"+
+                                        "Starting with Android 10 you must enable a setting that the App can start on Boot and display the Password Screen.\n"+
+                                        "Go to Android App Settings for TRIfA and select:\n\n"+
+                                        "     \"Display over other apps\"\n\n"+
+                                        "then enable\n\n"+
+                                        "     \"Allow display over other apps\""+
+                                        "\n\n"+
+                                        "Sorry for the inconvenience, Google Android does not allow it any other way.\n\n"+
+                                        "See:\n\n"+
+                                        "https://developer.android.com/guide/components/activities/background-starts\n\n"+
+                                        "for more details.\n"
+                                );
+                                // @formatter:on
+
+                                builder.setPositiveButton("OK", null);
+                                AlertDialog dialog = builder.create();
+                                dialog.show();
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                    return true;
+                }
+            });
         }
 
         // ---- extracted from onCreatePreferences ----
