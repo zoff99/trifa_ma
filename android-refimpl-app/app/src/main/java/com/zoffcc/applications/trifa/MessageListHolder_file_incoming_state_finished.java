@@ -263,388 +263,394 @@ public class MessageListHolder_file_incoming_state_finished extends RecyclerView
         }
         else
         {
-            bindFinishedFileText(message, "\n OK");
+            bindFinishedFileOkBody(message, message2);
+        }
+    }
 
-            String export_filename_with_path = check_if_incoming_file_was_exported(message2);
+    // ---- extracted from bindFinishedFileBody (else branch) ----
+    private void bindFinishedFileOkBody(Message message, Message message2)
+    {
+        bindFinishedFileText(message, "\n OK");
 
-            boolean is_image = false;
-            boolean is_video = false;
-            boolean is_audio = false;
+        String export_filename_with_path = check_if_incoming_file_was_exported(message2);
+
+        boolean is_image = false;
+        boolean is_video = false;
+        boolean is_audio = false;
+        try
+        {
+            String mimeType = URLConnection.guessContentTypeFromName(message.filename_fullpath.toLowerCase());
+            if (mimeType.startsWith("image/"))
+            {
+                is_image = true;
+            }
+        }
+        catch (Exception e)
+        {
+            // e.printStackTrace();
+        }
+
+        if (!is_image)
+        {
             try
             {
                 String mimeType = URLConnection.guessContentTypeFromName(message.filename_fullpath.toLowerCase());
-                if (mimeType.startsWith("image/"))
+                if (mimeType.startsWith("video/"))
                 {
-                    is_image = true;
+                    is_video = true;
+                }
+
+                if (mimeType.startsWith("audio/"))
+                {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
+                    {
+                        // since we need MediaDataSource which is only available on Android M and higher
+                        is_audio = true;
+                    }
                 }
             }
             catch (Exception e)
             {
                 // e.printStackTrace();
             }
+        }
 
-            if (!is_image)
+        // Log.i(TAG, "getView:033:STATE:CANCEL:OK:is_image=" + is_image);
+
+        if (is_image)
+        {
+
+            //                final Drawable d3 = new IconicsDrawable(this.context).
+            //                        icon(GoogleMaterial.Icon.gmd_photo).
+            //                        backgroundColor(Color.TRANSPARENT).
+            //                        color(Color.parseColor("#AA000000")).sizeDp(50);
+
+            // ft_preview_image.setImageDrawable(d3);
+            ft_preview_image.setImageResource(R.drawable.round_loading_animation);
+            // final ImageButton ft_preview_image_ = ft_preview_image;
+
+            textView.setVisibility(View.GONE);
+            imageView.setVisibility(View.GONE);
+
+            if (VFS_ENCRYPT)
             {
+                ft_preview_image.setOnTouchListener(new View.OnTouchListener()
+                {
+                    @Override
+                    public boolean onTouch(View v, MotionEvent event)
+                    {
+                        if (event.getAction() == MotionEvent.ACTION_UP)
+                        {
+                            try
+                            {
+                                Intent intent = new Intent(v.getContext(), ImageviewerActivity.class);
+                                intent.putExtra("image_filename", message2.filename_fullpath);
+                                intent.putExtra("friend_pubkey", message2.tox_friendpubkey);
+                                v.getContext().startActivity(intent);
+                            }
+                            catch (Exception e)
+                            {
+                                e.printStackTrace();
+                                Log.i(TAG, "open_attachment_intent:EE:" + e.getMessage());
+                            }
+                        }
+                        else
+                        {
+                        }
+                        return true;
+                    }
+                });
+
+
+                info.guardianproject.iocipher.File f2 = new info.guardianproject.iocipher.File(
+                        message2.filename_fullpath);
                 try
                 {
-                    String mimeType = URLConnection.guessContentTypeFromName(message.filename_fullpath.toLowerCase());
-                    if (mimeType.startsWith("video/"))
-                    {
-                        is_video = true;
-                    }
+                    // Log.i(TAG, "glide:img:001");
 
-                    if (mimeType.startsWith("audio/"))
-                    {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
-                        {
-                            // since we need MediaDataSource which is only available on Android M and higher
-                            is_audio = true;
-                        }
-                    }
-                }
-                catch (Exception e)
-                {
-                    // e.printStackTrace();
-                }
-            }
+                    new RequestOptions().fitCenter().optionalTransform(
+                            new RoundedCorners((int) dp2px(VALUE_20)));  // kept for side effects (was assigned to unused variable "glide_options")
+                    // apply(glide_options).
 
-            // Log.i(TAG, "getView:033:STATE:CANCEL:OK:is_image=" + is_image);
+                    // loadImageFromUri(context, Uri.fromFile(new File(message2.filename_fullpath)), ft_preview_image,
+                    //                  true);
+                    GlideApp.
+                            with(context).
+                            load(f2).
+                            diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                            skipMemoryCache(false).
+                            priority(Priority.LOW).
+                            override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150)).
+                            placeholder(R.drawable.round_loading_animation).
+                            into(ft_preview_image);
+                    // Log.i(TAG, "glide:img:002");
 
-            if (is_image)
-            {
-
-                //                final Drawable d3 = new IconicsDrawable(this.context).
-                //                        icon(GoogleMaterial.Icon.gmd_photo).
-                //                        backgroundColor(Color.TRANSPARENT).
-                //                        color(Color.parseColor("#AA000000")).sizeDp(50);
-
-                // ft_preview_image.setImageDrawable(d3);
-                ft_preview_image.setImageResource(R.drawable.round_loading_animation);
-                // final ImageButton ft_preview_image_ = ft_preview_image;
-
-                textView.setVisibility(View.GONE);
-                imageView.setVisibility(View.GONE);
-
-                if (VFS_ENCRYPT)
-                {
-                    ft_preview_image.setOnTouchListener(new View.OnTouchListener()
-                    {
-                        @Override
-                        public boolean onTouch(View v, MotionEvent event)
-                        {
-                            if (event.getAction() == MotionEvent.ACTION_UP)
-                            {
-                                try
-                                {
-                                    Intent intent = new Intent(v.getContext(), ImageviewerActivity.class);
-                                    intent.putExtra("image_filename", message2.filename_fullpath);
-                                    intent.putExtra("friend_pubkey", message2.tox_friendpubkey);
-                                    v.getContext().startActivity(intent);
-                                }
-                                catch (Exception e)
-                                {
-                                    e.printStackTrace();
-                                    Log.i(TAG, "open_attachment_intent:EE:" + e.getMessage());
-                                }
-                            }
-                            else
-                            {
-                            }
-                            return true;
-                        }
-                    });
-
-
-                    info.guardianproject.iocipher.File f2 = new info.guardianproject.iocipher.File(
-                            message2.filename_fullpath);
-                    try
-                    {
-                        // Log.i(TAG, "glide:img:001");
-
-                        new RequestOptions().fitCenter().optionalTransform(
-                                new RoundedCorners((int) dp2px(VALUE_20)));  // kept for side effects (was assigned to unused variable "glide_options")
-                        // apply(glide_options).
-
-                        // loadImageFromUri(context, Uri.fromFile(new File(message2.filename_fullpath)), ft_preview_image,
-                        //                  true);
-                        GlideApp.
-                                with(context).
-                                load(f2).
-                                diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                                skipMemoryCache(false).
-                                priority(Priority.LOW).
-                                override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150)).
-                                placeholder(R.drawable.round_loading_animation).
-                                into(ft_preview_image);
-                        // Log.i(TAG, "glide:img:002");
-
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-            }
-            else if (is_video)  // ---- a video ----
-            {
-                try
-                {
-                    final Drawable d4 = new IconicsDrawable(context).
-                            icon(GoogleMaterial.Icon.gmd_ondemand_video).
-                            backgroundColor(Color.TRANSPARENT).
-                            color(Color.parseColor("#AA000000")).sizeDp(50);
-
-                    if (1 == 2 - 0)
-                    {
-                        info.guardianproject.iocipher.File f2 = new info.guardianproject.iocipher.File(
-                                message2.filename_fullpath);
-
-                        GlideApp.
-                                with(context).
-                                load(f2).
-                                diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                                skipMemoryCache(false).
-                                priority(Priority.LOW).
-                                placeholder(R.drawable.round_loading_animation).
-                                error(d4).
-                                into(ft_preview_image);
-                    }
-                    else
-                    {
-                        resize_viewgroup(ft_preview_container, VALUE_60);
-                        resize_view(ft_preview_image, VALUE_60);
-
-                        GlideApp.
-                                with(context).
-                                load(d4).
-                                diskCacheStrategy(DiskCacheStrategy.NONE).
-                                skipMemoryCache(false).
-                                priority(Priority.LOW).
-                                into(ft_preview_image);
-                    }
-
-                    try_to_open_incoming_encrypted_file(message2, ft_preview_image);
                 }
                 catch (Exception e)
                 {
                     e.printStackTrace();
                 }
             }
-            else if (is_audio) // ---- an audio file ----
+        }
+        else if (is_video)  // ---- a video ----
+        {
+            try
             {
-                textView.setVisibility(View.GONE);
-                imageView.setVisibility(View.GONE);
-
-                ft_progressbar.setVisibility(View.GONE);
-                ft_buttons_container.setVisibility(View.GONE);
-                button_ok.setVisibility(View.GONE);
-                button_cancel.setVisibility(View.GONE);
-
-                ft_preview_container.setVisibility(View.VISIBLE);
-                ft_preview_image.setVisibility(View.GONE);
-
-                ft_audio_player.setVisibility(View.VISIBLE);
-
-                // The Design A voice player is taller than the old amber strip;
-                // let the preview container wrap it instead of clipping at 55dp.
-                try
-                {
-                    final ViewGroup.LayoutParams audio_params = ft_preview_container.getLayoutParams();
-                    audio_params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-                    ft_preview_container.setLayoutParams(audio_params);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-                resize_view(ft_preview_image, 1);
-
-                // Defer heavy init to background, only update UI reference
-                final String audioPath = message2.filename_fullpath;
-                final ChatVoicePlayerView playerRef = ft_audio_player;
-
-                // Tag prevents stale updates when ViewHolder is recycled
-                playerRef.setTag(audioPath);
-
-                // Show lightweight placeholder state immediately
-                playerRef.resetToIdleState(); // New method: instant UI reset, no I/O
-
-                if (VFS_ENCRYPT)
-                {
-                    // Offload to background thread
-                    MESSAGE_AUDIO_EXECUTOR.execute(() ->
-                    {
-                        try
-                        {
-                            // Only proceed if this ViewHolder hasn't been recycled
-                            if (audioPath.equals(playerRef.getTag()))
-                            {
-                                playerRef.refreshPlayer(audioPath);
-                                playerRef.refreshVisualizer();
-
-                                // Post UI update back to main thread
-                                playerRef.post(() ->
-                                {
-                                    if (audioPath.equals(playerRef.getTag()))
-                                    {
-                                        playerRef.onDataReady(); // Notify visualizer is loaded
-                                    }
-                                });
-                            }
-                        }
-                        catch (Exception e)
-                        {
-                            Log.e(TAG, "Audio init failed", e);
-                        }
-                    });
-                }
-            }
-            else // ---- not an image or a video ----
-            {
-                final Drawable d3 = new IconicsDrawable(this.context).
-                        icon(GoogleMaterial.Icon.gmd_attachment).
+                final Drawable d4 = new IconicsDrawable(context).
+                        icon(GoogleMaterial.Icon.gmd_ondemand_video).
                         backgroundColor(Color.TRANSPARENT).
                         color(Color.parseColor("#AA000000")).sizeDp(50);
 
-                resize_viewgroup(ft_preview_container, VALUE_60);
-                resize_view(ft_preview_image, VALUE_60);
+                if (1 == 2 - 0)
+                {
+                    info.guardianproject.iocipher.File f2 = new info.guardianproject.iocipher.File(
+                            message2.filename_fullpath);
 
-                // ft_preview_image.setImageDrawable(d3);
-                GlideApp.
-                        with(context).
-                        load(d3).
-                        diskCacheStrategy(DiskCacheStrategy.NONE).
-                        skipMemoryCache(false).
-                        priority(Priority.LOW).
-                        placeholder(R.drawable.round_loading_animation).
-                        into(ft_preview_image);
+                    GlideApp.
+                            with(context).
+                            load(f2).
+                            diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                            skipMemoryCache(false).
+                            priority(Priority.LOW).
+                            placeholder(R.drawable.round_loading_animation).
+                            error(d4).
+                            into(ft_preview_image);
+                }
+                else
+                {
+                    resize_viewgroup(ft_preview_container, VALUE_60);
+                    resize_view(ft_preview_image, VALUE_60);
+
+                    GlideApp.
+                            with(context).
+                            load(d4).
+                            diskCacheStrategy(DiskCacheStrategy.NONE).
+                            skipMemoryCache(false).
+                            priority(Priority.LOW).
+                            into(ft_preview_image);
+                }
 
                 try_to_open_incoming_encrypted_file(message2, ft_preview_image);
             }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+        else if (is_audio) // ---- an audio file ----
+        {
+            textView.setVisibility(View.GONE);
+            imageView.setVisibility(View.GONE);
 
-            ft_export_button_container.setVisibility(View.VISIBLE);
-            ft_export_button.setVisibility(View.VISIBLE);
-            ft_share_button.setVisibility(View.GONE);
+            ft_progressbar.setVisibility(View.GONE);
+            ft_buttons_container.setVisibility(View.GONE);
+            button_ok.setVisibility(View.GONE);
+            button_cancel.setVisibility(View.GONE);
 
-            if (export_filename_with_path == null)
-            {
-                ft_export_button.setImageResource(android.R.drawable.ic_menu_save);
-            }
-            else
-            {
-                ft_export_button.setImageResource(android.R.drawable.ic_menu_set_as);
-            }
-            if (PREF__allow_open_encrypted_file_via_intent)
-            {
-                ft_share_button.setVisibility(View.VISIBLE);
-            }
-            else
-            {
-                ft_share_button.setVisibility(View.GONE);
-            }
+            ft_preview_container.setVisibility(View.VISIBLE);
+            ft_preview_image.setVisibility(View.GONE);
 
-            ft_export_button.setOnTouchListener(new View.OnTouchListener()
+            ft_audio_player.setVisibility(View.VISIBLE);
+
+            // The Design A voice player is taller than the old amber strip;
+            // let the preview container wrap it instead of clipping at 55dp.
+            try
             {
-                @Override
-                public boolean onTouch(View v, MotionEvent event)
+                final ViewGroup.LayoutParams audio_params = ft_preview_container.getLayoutParams();
+                audio_params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                ft_preview_container.setLayoutParams(audio_params);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            resize_view(ft_preview_image, 1);
+
+            // Defer heavy init to background, only update UI reference
+            final String audioPath = message2.filename_fullpath;
+            final ChatVoicePlayerView playerRef = ft_audio_player;
+
+            // Tag prevents stale updates when ViewHolder is recycled
+            playerRef.setTag(audioPath);
+
+            // Show lightweight placeholder state immediately
+            playerRef.resetToIdleState(); // New method: instant UI reset, no I/O
+
+            if (VFS_ENCRYPT)
+            {
+                // Offload to background thread
+                MESSAGE_AUDIO_EXECUTOR.execute(() ->
                 {
-                    if (event.getAction() == MotionEvent.ACTION_UP)
+                    try
                     {
-                        try
+                        // Only proceed if this ViewHolder hasn't been recycled
+                        if (audioPath.equals(playerRef.getTag()))
                         {
-                            new AlertDialog.Builder(v.getContext()).setIcon(R.mipmap.ic_launcher).
-                                    setTitle("Export File to unencrypted Storage?").
-                                    setCancelable(true).
-                                    setNeutralButton("Export", new DialogInterface.OnClickListener()
-                                    {
-                                        @Override
-                                        public void onClick(DialogInterface dialog, int which)
-                                        {
-                                            final int view_position_in_adapter = getAbsoluteAdapterPosition();
-                                            final RecyclerView.Adapter<? extends RecyclerView.ViewHolder> adapter = getBindingAdapter();
+                            playerRef.refreshPlayer(audioPath);
+                            playerRef.refreshVisualizer();
 
-                                            getBindingAdapter().notifyItemChanged(1);
+                            // Post UI update back to main thread
+                            playerRef.post(() ->
+                            {
+                                if (audioPath.equals(playerRef.getTag()))
+                                {
+                                    playerRef.onDataReady(); // Notify visualizer is loaded
+                                }
+                            });
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        Log.e(TAG, "Audio init failed", e);
+                    }
+                });
+            }
+        }
+        else // ---- not an image or a video ----
+        {
+            final Drawable d3 = new IconicsDrawable(this.context).
+                    icon(GoogleMaterial.Icon.gmd_attachment).
+                    backgroundColor(Color.TRANSPARENT).
+                    color(Color.parseColor("#AA000000")).sizeDp(50);
+
+            resize_viewgroup(ft_preview_container, VALUE_60);
+            resize_view(ft_preview_image, VALUE_60);
+
+            // ft_preview_image.setImageDrawable(d3);
+            GlideApp.
+                    with(context).
+                    load(d3).
+                    diskCacheStrategy(DiskCacheStrategy.NONE).
+                    skipMemoryCache(false).
+                    priority(Priority.LOW).
+                    placeholder(R.drawable.round_loading_animation).
+                    into(ft_preview_image);
+
+            try_to_open_incoming_encrypted_file(message2, ft_preview_image);
+        }
+
+        ft_export_button_container.setVisibility(View.VISIBLE);
+        ft_export_button.setVisibility(View.VISIBLE);
+        ft_share_button.setVisibility(View.GONE);
+
+        if (export_filename_with_path == null)
+        {
+            ft_export_button.setImageResource(android.R.drawable.ic_menu_save);
+        }
+        else
+        {
+            ft_export_button.setImageResource(android.R.drawable.ic_menu_set_as);
+        }
+        if (PREF__allow_open_encrypted_file_via_intent)
+        {
+            ft_share_button.setVisibility(View.VISIBLE);
+        }
+        else
+        {
+            ft_share_button.setVisibility(View.GONE);
+        }
+
+        ft_export_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() == MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        new AlertDialog.Builder(v.getContext()).setIcon(R.mipmap.ic_launcher).
+                                setTitle("Export File to unencrypted Storage?").
+                                setCancelable(true).
+                                setNeutralButton("Export", new DialogInterface.OnClickListener()
+                                {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int which)
+                                    {
+                                        final int view_position_in_adapter = getAbsoluteAdapterPosition();
+                                        final RecyclerView.Adapter<? extends RecyclerView.ViewHolder> adapter = getBindingAdapter();
+
+                                        getBindingAdapter().notifyItemChanged(1);
+
+                                        try
+                                        {
+                                            final String export_filename =
+                                                    SD_CARD_FILES_EXPORT_DIR + "/" + message2.tox_friendpubkey +
+                                                    "/";
+                                            final FileDB file_ = (FileDB) orma.selectFromFileDB().idEq(
+                                                    message2.filedb_id).get(0);
+                                            ProgressDialog progressDialog2 = null;
 
                                             try
                                             {
-                                                final String export_filename =
-                                                        SD_CARD_FILES_EXPORT_DIR + "/" + message2.tox_friendpubkey +
-                                                        "/";
-                                                final FileDB file_ = (FileDB) orma.selectFromFileDB().idEq(
-                                                        message2.filedb_id).get(0);
-                                                ProgressDialog progressDialog2 = null;
-
-                                                try
-                                                {
-                                                    progressDialog2 = ProgressDialog.show(v.getContext(), "",
-                                                                                          "exporting File ...");
-                                                    progressDialog2.setCanceledOnTouchOutside(false);
-                                                    progressDialog2.setOnCancelListener(
-                                                            new DialogInterface.OnCancelListener()
+                                                progressDialog2 = ProgressDialog.show(v.getContext(), "",
+                                                                                      "exporting File ...");
+                                                progressDialog2.setCanceledOnTouchOutside(false);
+                                                progressDialog2.setOnCancelListener(
+                                                        new DialogInterface.OnCancelListener()
+                                                        {
+                                                            @Override
+                                                            public void onCancel(DialogInterface dialog)
                                                             {
-                                                                @Override
-                                                                public void onCancel(DialogInterface dialog)
-                                                                {
-                                                                }
-                                                            });
-                                                }
-                                                catch (Exception e3)
-                                                {
-                                                    e3.printStackTrace();
-                                                    Log.i(TAG, "save_selected_messages:EE1:" + e3.getMessage());
-                                                }
-
-                                                new MainActivity.save_selected_message_custom_asynchtask(v.getContext(),
-                                                                                                         progressDialog2,
-                                                                                                         file_,
-                                                                                                         export_filename,
-                                                                                                         adapter,
-                                                                                                         view_position_in_adapter,
-                                                                                                         v).execute();
+                                                            }
+                                                        });
                                             }
-                                            catch (Exception e)
+                                            catch (Exception e3)
                                             {
+                                                e3.printStackTrace();
+                                                Log.i(TAG, "save_selected_messages:EE1:" + e3.getMessage());
                                             }
+
+                                            new MainActivity.save_selected_message_custom_asynchtask(v.getContext(),
+                                                                                                     progressDialog2,
+                                                                                                     file_,
+                                                                                                     export_filename,
+                                                                                                     adapter,
+                                                                                                     view_position_in_adapter,
+                                                                                                     v).execute();
                                         }
-                                    }).
-                                    setNegativeButton("Cancel", new DialogInterface.OnClickListener()
-                                    {
-                                        public void onClick(DialogInterface dialog, int id)
+                                        catch (Exception e)
                                         {
                                         }
-                                    }).
-                                    show();
-                        }
-                        catch (Exception e)
-                        {
-                        }
+                                    }
+                                }).
+                                setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                                {
+                                    public void onClick(DialogInterface dialog, int id)
+                                    {
+                                    }
+                                }).
+                                show();
                     }
-                    return true;
-                }
-            });
-
-            ft_share_button.setOnTouchListener(new View.OnTouchListener()
-            {
-                @Override
-                public boolean onTouch(View v, MotionEvent event)
-                {
-                    if (event.getAction() == MotionEvent.ACTION_UP)
+                    catch (Exception e)
                     {
-                        try
-                        {
-                            try_to_share_incoming_encrypted_file(message2, v.getContext());
-                        }
-                        catch (Exception ignored)
-                        {
-                        }
                     }
-                    return true;
                 }
-            });
+                return true;
+            }
+        });
 
-            ft_preview_container.setVisibility(View.VISIBLE);
-            ft_preview_image.setVisibility(View.VISIBLE);
-        }
+        ft_share_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() == MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        try_to_share_incoming_encrypted_file(message2, v.getContext());
+                    }
+                    catch (Exception ignored)
+                    {
+                    }
+                }
+                return true;
+            }
+        });
+
+        ft_preview_container.setVisibility(View.VISIBLE);
+        ft_preview_image.setVisibility(View.VISIBLE);
     }
 
     // ---- extracted from bindMessageList ----
