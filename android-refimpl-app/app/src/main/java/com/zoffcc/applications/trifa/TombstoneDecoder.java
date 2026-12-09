@@ -195,21 +195,23 @@ public class TombstoneDecoder {
             }
         }
 
-        if (pc != 0 || !fileName.isEmpty()) {
-            if (fileName.isEmpty())
-            {
-                fileName = "unknown";
-            }
-
-            StringBuilder frameLine = new StringBuilder();
-            frameLine.append(String.format("#%02d pc %016x  ", index, pc));
-            if (!functionName.isEmpty()) {
-                frameLine.append(functionName).append(" ");
-            }
-            frameLine.append("[").append(fileName).append("]");
-            return frameLine.toString();
+        if (!(pc != 0 || !fileName.isEmpty()))
+        {
+            return "";
         }
-        return "";
+        if (fileName.isEmpty())
+        {
+            fileName = "unknown";
+        }
+
+        StringBuilder frameLine = new StringBuilder();
+        frameLine.append(String.format("#%02d pc %016x  ", index, pc));
+        if (!functionName.isEmpty()) {
+            frameLine.append(functionName).append(" ");
+        }
+        frameLine.append("[").append(fileName).append("]");
+        return frameLine.toString();
+
     }
 
     private static long readVarint(ByteArrayInputStream bis) throws IOException {
@@ -239,6 +241,16 @@ public class TombstoneDecoder {
             throw new IOException("Truncated payload stream block target window");
         }
         return data;
+
+
+
+
+
+
+
+
+
+
     }
 
     private static void skipField(ByteArrayInputStream bis, int wireType) throws IOException {
