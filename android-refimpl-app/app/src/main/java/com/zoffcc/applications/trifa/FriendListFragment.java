@@ -139,10 +139,21 @@ public class FriendListFragment extends Fragment
             public float getSwipeThreshold(@NonNull RecyclerView.ViewHolder viewHolder) {
                 // unpin (left swipe) must go much farther than pin (right swipe).
                 // both values are defines in TRIFAGlobals so they are easy to tweak.
-                if (last_swipe_dx < 0) {
+                if (last_swipe_dx < 0)
+                {
                     return SWIPE_UNPIN_THRESHOLD;
                 }
                 return SWIPE_PIN_THRESHOLD;
+
+
+
+
+
+
+
+
+
+
             }
 
             @Override
@@ -1038,14 +1049,16 @@ public class FriendListFragment extends Fragment
                                             {
                                             }
 
-                                            if (new_messages_count == 0)
+                                            if (!(new_messages_count == 0))
                                             {
-                                                CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
-                                                cfac.is_friend = COMBINED_IS_FRIEND;
-                                                cfac.friend_item = n;
-                                                adapter.add_item(cfac);
-                                                // Log.i(TAG, "add_all_friends_clear:add:" + n);
+                                                continue;
                                             }
+                                            CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
+                                            cfac.is_friend = COMBINED_IS_FRIEND;
+                                            cfac.friend_item = n;
+                                            adapter.add_item(cfac);
+                                            // Log.i(TAG, "add_all_friends_clear:add:" + n);
+
                                         }
                                     }
                                 }
@@ -1077,14 +1090,16 @@ public class FriendListFragment extends Fragment
                                             {
                                             }
 
-                                            if (new_messages_count == 0)
+                                            if (!(new_messages_count == 0))
                                             {
-                                                CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
-                                                cfac.is_friend = COMBINED_IS_CONFERENCE;
-                                                cfac.conference_item = n;
-                                                adapter.add_item(cfac);
-                                                // Log.i(TAG, "add_all_friends_clear:add:" + n);
+                                                continue;
                                             }
+                                            CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
+                                            cfac.is_friend = COMBINED_IS_CONFERENCE;
+                                            cfac.conference_item = n;
+                                            adapter.add_item(cfac);
+                                            // Log.i(TAG, "add_all_friends_clear:add:" + n);
+
                                         }
                                     }
                                 }
@@ -1116,14 +1131,16 @@ public class FriendListFragment extends Fragment
                                             {
                                             }
 
-                                            if (new_messages_count == 0)
+                                            if (!(new_messages_count == 0))
                                             {
-                                                CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
-                                                cfac.is_friend = COMBINED_IS_GROUP;
-                                                cfac.group_item = n;
-                                                adapter.add_item(cfac);
-                                                // Log.i(TAG, "add_all_friends_clear:add:" + n);
+                                                continue;
                                             }
+                                            CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
+                                            cfac.is_friend = COMBINED_IS_GROUP;
+                                            cfac.group_item = n;
+                                            adapter.add_item(cfac);
+                                            // Log.i(TAG, "add_all_friends_clear:add:" + n);
+
                                         }
                                     }
                                 }
