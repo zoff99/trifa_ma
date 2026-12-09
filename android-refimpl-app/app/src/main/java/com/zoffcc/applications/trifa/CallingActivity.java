@@ -905,6 +905,56 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             Log.i(TAG, "active_camera_type(6)=" + active_camera_type);
         }
 
+        setupCameraToggleButtonTouchListener();
+
+        Log.i(TAG, "start:0001");
+        initUI();
+        Log.i(TAG, "start:0002");
+        initViewParams();
+        Log.i(TAG, "start:0003");
+
+        top_text_line_str1 = Callstate.get().friend_alias_name;
+        top_text_line_str2 = "";
+        top_text_line_str3 = "";
+        top_text_line_str4 = "";
+        update_top_text_line();
+
+        decline_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                try
+                {
+                    if (is_incoming_answer_screen())
+                    {
+                        // a call waits for an answer: a touch alone must not
+                        // decline it, the button has to be dragged up
+                        return handle_decline_drag(event);
+                    }
+
+                    // call is running: the red button hangs up on touch
+                    if (event.getAction() == MotionEvent.ACTION_DOWN)
+                    {
+                        Log.i(TAG, "decline_button_pressed:DOWN");
+                        do_decline_or_hang_up();
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+
+                return true;
+            }
+        });
+
+        Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupCameraToggleButtonTouchListener()
+    {
         camera_toggle_button.setOnTouchListener(new View.OnTouchListener()
         {
             @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
@@ -956,50 +1006,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 return true;
             }
         });
-
-        Log.i(TAG, "start:0001");
-        initUI();
-        Log.i(TAG, "start:0002");
-        initViewParams();
-        Log.i(TAG, "start:0003");
-
-        top_text_line_str1 = Callstate.get().friend_alias_name;
-        top_text_line_str2 = "";
-        top_text_line_str3 = "";
-        top_text_line_str4 = "";
-        update_top_text_line();
-
-        decline_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                try
-                {
-                    if (is_incoming_answer_screen())
-                    {
-                        // a call waits for an answer: a touch alone must not
-                        // decline it, the button has to be dragged up
-                        return handle_decline_drag(event);
-                    }
-
-                    // call is running: the red button hangs up on touch
-                    if (event.getAction() == MotionEvent.ACTION_DOWN)
-                    {
-                        Log.i(TAG, "decline_button_pressed:DOWN");
-                        do_decline_or_hang_up();
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                return true;
-            }
-        });
-
-        Log.i(TAG, "onCreate:99");
     }
 
     // ---- extracted from onCreate ----
