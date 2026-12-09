@@ -38,6 +38,11 @@ import static com.zoffcc.applications.trifa.TrifaToxService.manually_logged_out;
 
 public class HelperToxNotification
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_10 = 10;
+    private static final int SLEEP_MS_100 = 100;
+
     private static final String TAG = "trifa.Hlp.ToxNoti";
     static int ONGOING_NOTIFICATION_ID = 1030;
 
@@ -246,13 +251,13 @@ public class HelperToxNotification
                     long counter = 0;
                     while (MainActivity.tox_service_fg == null) {
                         counter++;
-                        if (counter > 10)
+                        if (counter > VALUE_10)
                         {
                             break;
                         }
                         try
                         {
-                            Thread.sleep(100);
+                            Thread.sleep(SLEEP_MS_100);
                         } catch (Exception ignored)
                         {
                         }
