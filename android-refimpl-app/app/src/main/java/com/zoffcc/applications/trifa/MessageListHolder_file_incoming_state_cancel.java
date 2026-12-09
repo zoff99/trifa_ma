@@ -182,14 +182,16 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
             playerRef.setTag(audioPath);
             playerRef.resetToIdleState();
 
-            MESSAGE_AUDIO_EXECUTOR.execute(() -> {
+            MESSAGE_AUDIO_EXECUTOR.execute(() ->
+            {
                 try
                 {
                     if (audioPath.equals(playerRef.getTag()))
                     {
                         playerRef.refreshPlayer(audioPath);
                         playerRef.refreshVisualizer();
-                        playerRef.post(() -> {
+                        playerRef.post(() ->
+                        {
                             if (audioPath.equals(playerRef.getTag()))
                             {
                                 playerRef.onDataReady();
