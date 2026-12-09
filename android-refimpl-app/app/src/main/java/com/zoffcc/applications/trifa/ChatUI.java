@@ -52,7 +52,9 @@ final class ChatUI
     static final int FRIEND = 0;
     static final int CONFERENCE = 1;
     static final int GROUP = 2;
-    private ChatUI() {}
+    private ChatUI()
+    {
+    }
 
     static int color(Context c, int id)
     {
@@ -150,8 +152,14 @@ final class ChatUI
                     case 3: ((CustomSpinner) a.findViewById(R.id.spinner_filter_msgs)).setSelection(0); return true;
                     case 4: ((CustomSpinner) a.findViewById(R.id.spinner_filter_msgs)).setSelection(1); return true;
                     case 5:
-                        if (kind == GROUP) MainActivity.group_message_list_activity.group_message_drawer.openDrawer();
-                        else MainActivity.conference_message_list_activity.conference_message_drawer.openDrawer();
+                        if (kind == GROUP)
+                        {
+                            MainActivity.group_message_list_activity.group_message_drawer.openDrawer();
+                        }
+                        else
+                        {
+                            MainActivity.conference_message_list_activity.conference_message_drawer.openDrawer();
+                        }
                         return true;
                     case 6: a.findViewById(R.id.add_friend_conference).performClick(); return true;
                 }
@@ -297,9 +305,18 @@ final class ChatUI
         int label = R.string.chat_offline;
         if (online)
         {
-            if (toxUserStatus == 1) label = R.string.chat_away;
-            else if (toxUserStatus == 2) label = R.string.chat_busy;
-            else label = R.string.chat_online;
+            if (toxUserStatus == 1)
+            {
+                label = R.string.chat_away;
+            }
+            else if (toxUserStatus == 2)
+            {
+                label = R.string.chat_busy;
+            }
+            else
+            {
+                label = R.string.chat_online;
+            }
         }
         TextView subtitle = a.findViewById(R.id.chat_subtitle);
         subtitle.setText(label);
@@ -463,7 +480,10 @@ final class ChatUI
         };
         input.addTextChangedListener(new SimpleWatcher()
         {
-            @Override public void afterTextChanged(Editable s) { update.run(); }
+            @Override public void afterTextChanged(Editable s)
+            {
+                update.run();
+            }
         });
         update.run();
         if (kind == GROUP)
@@ -567,7 +587,10 @@ final class ChatUI
     {
         try
         {
-            if (c == null || groupId == null || peerPubkey == null || peerPubkey.length() < 10) return;
+            if (c == null || groupId == null || peerPubkey == null || peerPubkey.length() < 10)
+            {
+                return;
+            }
             final Intent intent = new Intent(c, GroupPeerInfoActivity.class);
             intent.putExtra("peer_pubkey", peerPubkey);
             intent.putExtra("group_id", groupId);
@@ -590,18 +613,30 @@ final class ChatUI
         final Context c = row.getContext();
         final ViewGroup bubble = (ViewGroup) row.findViewById(outgoing ? R.id.text_block_group : R.id.m_container);
         final ViewGroup container = (ViewGroup) row.findViewById(R.id.layout_message_container);
-        if (bubble == null || container == null) return;
+        if (bubble == null || container == null)
+        {
+            return;
+        }
         LinearLayout header = (LinearLayout) bubble.findViewWithTag("pm_header");
         View bar = container.findViewWithTag("pm_bar");
         if (m == null || m.private_message != 1)
         {
-            if (header != null) header.setVisibility(View.GONE);
-            if (bar != null) bar.setVisibility(View.GONE);
+            if (header != null)
+            {
+                header.setVisibility(View.GONE);
+            }
+            if (bar != null)
+            {
+                bar.setVisibility(View.GONE);
+            }
             bubble.setMinimumWidth(0);
             return;
         }
         String pubkey = outgoing ? m.sent_privately_to_tox_group_peer_pubkey : m.tox_group_peer_pubkey;
-        if (pubkey == null) pubkey = "";
+        if (pubkey == null)
+        {
+            pubkey = "";
+        }
         String name = null;
         try
         {
@@ -736,21 +771,39 @@ final class ChatUI
                 ViewGroup.LayoutParams.MATCH_PARENT);
         barLp.topMargin = dp(c, 6);
         barLp.bottomMargin = dp(c, 6);
-        if (outgoing) barLp.leftMargin = dp(c, 2);
-        else barLp.rightMargin = dp(c, 2);
+        if (outgoing)
+        {
+            barLp.leftMargin = dp(c, 2);
+        }
+        else
+        {
+            barLp.rightMargin = dp(c, 2);
+        }
         bar.setLayoutParams(barLp);
 
         // The in-bubble header replaces the legacy peer name row.
         final View peerRow = row.findViewById(R.id.layout_peer_name_container);
-        if (peerRow != null) peerRow.setVisibility(View.GONE);
+        if (peerRow != null)
+        {
+            peerRow.setVisibility(View.GONE);
+        }
     }
 
     /** Human-readable file size for ongoing file-transfer bubbles. */
     static String ftSize(long bytes)
     {
-        if (bytes < 1024) return bytes + " B";
-        if (bytes < 1024 * 1024) return String.format(Locale.US, "%.1f kB", bytes / 1024.0);
-        if (bytes < 1024L * 1024 * 1024) return String.format(Locale.US, "%.1f MB", bytes / (1024.0 * 1024));
+        if (bytes < 1024)
+        {
+            return bytes + " B";
+        }
+        if (bytes < 1024 * 1024)
+        {
+            return String.format(Locale.US, "%.1f kB", bytes / 1024.0);
+        }
+        if (bytes < 1024L * 1024 * 1024)
+        {
+            return String.format(Locale.US, "%.1f MB", bytes / (1024.0 * 1024));
+        }
         return String.format(Locale.US, "%.1f GB", bytes / (1024.0 * 1024 * 1024));
     }
 
@@ -759,11 +812,26 @@ final class ChatUI
     {
         if (mime != null)
         {
-            if (mime.equals("application/pdf")) return "PDF";
-            if (mime.startsWith("image/")) return "Image";
-            if (mime.startsWith("audio/")) return "Audio";
-            if (mime.startsWith("video/")) return "Video";
-            if (mime.startsWith("text/")) return "Text";
+            if (mime.equals("application/pdf"))
+            {
+                return "PDF";
+            }
+            if (mime.startsWith("image/"))
+            {
+                return "Image";
+            }
+            if (mime.startsWith("audio/"))
+            {
+                return "Audio";
+            }
+            if (mime.startsWith("video/"))
+            {
+                return "Video";
+            }
+            if (mime.startsWith("text/"))
+            {
+                return "Text";
+            }
         }
         try
         {
@@ -783,14 +851,23 @@ final class ChatUI
     static int ftTypeIcon(String mime, String filename)
     {
         final String label = ftTypeLabel(mime, filename);
-        if ("PDF".equals(label)) return R.drawable.chat_ic_ft_pdf;
-        if ("Image".equals(label)) return R.drawable.chat_ic_ft_image;
+        if ("PDF".equals(label))
+        {
+            return R.drawable.chat_ic_ft_pdf;
+        }
+        if ("Image".equals(label))
+        {
+            return R.drawable.chat_ic_ft_image;
+        }
         return R.drawable.chat_ic_ft_file;
     }
 
     static String time(Context c, long millis)
     {
-        if (millis <= 0) return "";
+        if (millis <= 0)
+        {
+            return "";
+        }
         return new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(millis));
     }
 
@@ -802,9 +879,15 @@ final class ChatUI
         Calendar today = Calendar.getInstance();
         day.get(Calendar.DAY_OF_YEAR);  // kept for side effects (was assigned to unused variable "dayOfYear")
         day.get(Calendar.YEAR);  // kept for side effects (was assigned to unused variable "year")
-        if (sameDay(day, today)) return c.getString(R.string.chat_today);
+        if (sameDay(day, today))
+        {
+            return c.getString(R.string.chat_today);
+        }
         today.add(Calendar.DAY_OF_YEAR, -1);
-        if (sameDay(day, today)) return c.getString(R.string.chat_yesterday);
+        if (sameDay(day, today))
+        {
+            return c.getString(R.string.chat_yesterday);
+        }
         int flags = DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR | DateUtils.FORMAT_ABBREV_MONTH;
         return DateUtils.formatDateTime(c, millis, flags);
     }
@@ -816,7 +899,10 @@ final class ChatUI
 
     static void select(View container, boolean selected)
     {
-        if (container == null) return;
+        if (container == null)
+        {
+            return;
+        }
         // Click-time path: the container is attached, so the item root can be
         // found by climbing parents.
         select(messageRow(container), container, selected);
@@ -841,8 +927,14 @@ final class ChatUI
     static void select(View row, View container, boolean selected)
     {
         // Clear any legacy selection tint on the clicked/bound container itself.
-        if (container != null) container.setBackgroundColor(Color.TRANSPARENT);
-        if (row == null) return;
+        if (container != null)
+        {
+            container.setBackgroundColor(Color.TRANSPARENT);
+        }
+        if (row == null)
+        {
+            return;
+        }
         row.setBackgroundColor(selected ? color(row, R.color.chat_selection) : Color.TRANSPARENT);
     }
 
@@ -854,11 +946,17 @@ final class ChatUI
      */
     static View messageRow(View view)
     {
-        if (view == null) return null;
+        if (view == null)
+        {
+            return null;
+        }
         View current = view;
         while (current.getParent() instanceof View)
         {
-            if (current.getParent() instanceof RecyclerView) return current;
+            if (current.getParent() instanceof RecyclerView)
+            {
+                return current;
+            }
             current = (View) current.getParent();
         }
         // Fallback for callers outside a RecyclerView: never climb into the
@@ -869,7 +967,10 @@ final class ChatUI
     /** Check permission and temp folder before starting an audio recording. */
     static boolean prepareAudioRecording(final Activity a)
     {
-        if (a == null) return false;
+        if (a == null)
+        {
+            return false;
+        }
         if (ContextCompat.checkSelfPermission(a, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
         {
             ActivityCompat.requestPermissions(a, new String[]{Manifest.permission.RECORD_AUDIO}, 42001);
@@ -895,7 +996,10 @@ final class ChatUI
 
     static void audioToast(final Activity a, final String msg)
     {
-        if (a == null || msg == null) return;
+        if (a == null || msg == null)
+        {
+            return;
+        }
         a.runOnUiThread(() -> HelperGeneric.display_toast_with_context(a, msg, true, 0));
     }
 
@@ -905,22 +1009,34 @@ final class ChatUI
      */
     static void recordButtonState(final View button, final int icon, final boolean recording)
     {
-        if (button == null) return;
+        if (button == null)
+        {
+            return;
+        }
         final Runnable update = () -> {
             try
             {
-                if (button instanceof ImageButton) ((ImageButton) button).setImageResource(icon);
+                if (button instanceof ImageButton)
+                {
+                    ((ImageButton) button).setImageResource(icon);
+                }
                 if (recording)
                 {
                     button.setBackgroundColor(Color.parseColor("#FF0000"));
-                    if (button instanceof ImageButton) ((ImageButton) button).setColorFilter(Color.WHITE);
+                    if (button instanceof ImageButton)
+                    {
+                        ((ImageButton) button).setColorFilter(Color.WHITE);
+                    }
                 }
                 else
                 {
                     // Restore the normal composer action-button style. Using select()
                     // here would leave the mic button transparent after recording.
                     button.setBackgroundResource(R.drawable.chat_send_bg);
-                    if (button instanceof ImageButton) ((ImageButton) button).setColorFilter(Color.WHITE);
+                    if (button instanceof ImageButton)
+                    {
+                        ((ImageButton) button).setColorFilter(Color.WHITE);
+                    }
                 }
             }
             catch (Exception ignored)
@@ -958,10 +1074,16 @@ final class ChatUI
     {
         View header = row.findViewById(R.id.message_text_date);
         TextView label = row.findViewById(R.id.message_text_date_string);
-        if (header == null || label == null) return;
+        if (header == null || label == null)
+        {
+            return;
+        }
         boolean show = timestamp > 0 && current != null && !current.isEmpty() && !current.equals(previous);
         header.setVisibility(show ? View.VISIBLE : View.GONE);
-        if (show) label.setText(current);
+        if (show)
+        {
+            label.setText(current);
+        }
     }
 
     static void decorate(View row, int type, long timestamp, boolean outgoing, boolean read,
@@ -972,7 +1094,10 @@ final class ChatUI
         final boolean text = type == Message_model.TEXT_INCOMING_NOT_READ || type == Message_model.TEXT_OUTGOING_NOT_READ || type == Message_model.TEXT_OUTGOING_HAVE_READ;
         final boolean system = type == Message_model.PAGING_OLDER || type == Message_model.PAGING_NEWER;
         final View container = row.findViewById(R.id.layout_message_container);
-        if (container == null) return;
+        if (container == null)
+        {
+            return;
+        }
         // "row" is holder.itemView: the actual RecyclerView item root. Use it
         // directly so the selection tint is always painted/cleared on the right
         // view, even while the holder is detached during a rebind.
@@ -981,23 +1106,38 @@ final class ChatUI
         if (system)
         {
             View header = row.findViewById(R.id.message_text_date);
-            if (header != null) header.setVisibility(View.GONE);
-            if (container instanceof LinearLayout) ((LinearLayout) container).setGravity(android.view.Gravity.CENTER);
+            if (header != null)
+            {
+                header.setVisibility(View.GONE);
+            }
+            if (container instanceof LinearLayout)
+            {
+                ((LinearLayout) container).setGravity(android.view.Gravity.CENTER);
+            }
             View pagingBubble = row.findViewById(R.id.m_container);
             if (pagingBubble != null)
             {
                 pagingBubble.setBackgroundResource(R.drawable.chat_date_bg);
                 pagingBubble.setPadding(dp(c, 12), dp(c, 6), dp(c, 12), dp(c, 6));
             }
-            if (body != null) body.setTextColor(metadataColor(c));
+            if (body != null)
+            {
+                body.setTextColor(metadataColor(c));
+            }
             return;
         }
         final TextView date = row.findViewById(R.id.date_time);
         final ImageView icon = row.findViewById(R.id.m_icon);
         final View avatar = row.findViewById(R.id.img_avatar);
         final View corner = row.findViewById(R.id.img_corner);
-        if (avatar != null) avatar.setVisibility(View.GONE);
-        if (corner != null) corner.setVisibility(View.GONE);
+        if (avatar != null)
+        {
+            avatar.setVisibility(View.GONE);
+        }
+        if (corner != null)
+        {
+            corner.setVisibility(View.GONE);
+        }
         final View bubble = row.findViewById(outgoing ? R.id.ft_outgoing_rounded_bg : R.id.ft_incoming_rounded_bg) != null
                 ? row.findViewById(outgoing ? R.id.ft_outgoing_rounded_bg : R.id.ft_incoming_rounded_bg)
                 : row.findViewById(R.id.text_block_group) != null ? row.findViewById(R.id.text_block_group) : row.findViewById(R.id.m_container);
@@ -1059,7 +1199,10 @@ final class ChatUI
             date.setTextColor(metadataColor(c));
             date.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
             date.setMaxLines(1);
-            if (!text) date.setGravity(android.view.Gravity.END);
+            if (!text)
+            {
+                date.setGravity(android.view.Gravity.END);
+            }
         }
         final TextView peer = row.findViewById(R.id.peer_name_text);
         if (peer != null && peer.getVisibility() == View.VISIBLE)
@@ -1101,7 +1244,10 @@ final class ChatUI
             {
                 // Do not replace NGC sync confirmation badges with fake delivery receipts.
                 icon.setVisibility(synced ? View.VISIBLE : View.GONE);
-                if (synced) icon.setContentDescription(c.getString(R.string.chat_sync_confirmations, confirmations));
+                if (synced)
+                {
+                    icon.setContentDescription(c.getString(R.string.chat_sync_confirmations, confirmations));
+                }
             }
             else
             {
@@ -1141,9 +1287,15 @@ final class ChatUI
             for (int i = 0; i < ((ViewGroup) header).getChildCount(); i++)
             {
                 View child = ((ViewGroup) header).getChildAt(i);
-                if (child instanceof ImageView) child.setVisibility(View.GONE);
+                if (child instanceof ImageView)
+                {
+                    child.setVisibility(View.GONE);
+                }
             }
-            if (header instanceof LinearLayout) ((LinearLayout) header).setGravity(android.view.Gravity.CENTER);
+            if (header instanceof LinearLayout)
+            {
+                ((LinearLayout) header).setGravity(android.view.Gravity.CENTER);
+            }
             TextView label = row.findViewById(R.id.message_text_date_string);
             if (label != null)
             {
@@ -1195,7 +1347,11 @@ final class ChatUI
 
     abstract static class SimpleWatcher implements TextWatcher
     {
-        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after)
+        {
+        }
+        @Override public void onTextChanged(CharSequence s, int start, int before, int count)
+        {
+        }
     }
 }
