@@ -129,7 +129,10 @@ public class IOCipherContentProvider extends AbstractFileProvider
                                 long toSkip = offset - currentStreamPos;
                                 while (toSkip > 0) {
                                     long skipped = currentStream.skip(toSkip);
-                                    if (skipped <= 0) break; // EOF or error
+                                    if (skipped <= 0)
+                                    {
+                                        break;
+                                    } // EOF or error
                                     toSkip -= skipped;
                                     currentStreamPos += skipped;
                                 }
@@ -168,7 +171,12 @@ public class IOCipherContentProvider extends AbstractFileProvider
                         // Called when the external app closes the file. Clean up resources.
                         synchronized (lock) {
                             if (currentStream != null) {
-                                try { currentStream.close(); } catch (IOException ignored) {}
+                                try
+                                {
+                                    currentStream.close();
+                                } catch (IOException ignored)
+                                {
+                                }
                                 currentStream = null;
                             }
                         }
