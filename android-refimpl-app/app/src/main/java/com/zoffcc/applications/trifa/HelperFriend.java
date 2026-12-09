@@ -813,6 +813,7 @@ public class HelperFriend
         t.start();
     }
 
+    // FLOW toxproxy | in | db | store friend's push URL -> FriendList.push_url
     // FLOW packet | in | proc | lossless packet push-url signaling -> DB FriendList
     static void add_pushurl_for_friend(final String friend_push_url, final String friend_pubkey)
     {
@@ -826,6 +827,7 @@ public class HelperFriend
         }
     }
 
+    // FLOW toxproxy | in | db | clear friend's push URL -> FriendList.push_url
     static void remove_pushurl_for_friend(final String friend_pubkey)
     {
         try

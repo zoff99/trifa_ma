@@ -7404,6 +7404,7 @@ public class MainActivity extends AppCompatActivity
                     // Log.i(TAG, "friend_lossless_packet_cb:recevied CONTROL_PROXY_MESSAGE_TYPE_PROXY_PUBKEY_FOR_FRIEND");
                     String relay_pubkey = bytes_to_hex(data).substring(2);
                     // Log.i(TAG, "friend_lossless_packet_cb:recevied pubkey:" + relay_pubkey);
+                    // FLOW toxproxy | in | proc | lossless packet: relay pubkey -> add friend's toxproxy
                     HelperFriend.add_friend_to_system(relay_pubkey.toUpperCase(), true,
                                                       HelperFriend.tox_friend_get_public_key__wrapper(friend_number));
                 }
@@ -7419,6 +7420,7 @@ public class MainActivity extends AppCompatActivity
                     //Log.i(TAG,
                     //      "android_tox_callback_friend_lossless_packet_cb_method:CONTROL_PROXY_MESSAGE_TYPE_PUSH_URL_FOR_FRIEND:pushurl=" +
                     //      pushurl);
+                    // FLOW toxproxy | in | proc | lossless packet: friend's push URL -> DB
                     HelperFriend.add_pushurl_for_friend(pushurl,
                                                         HelperFriend.tox_friend_get_public_key__wrapper(friend_number));
                 }
@@ -7426,6 +7428,7 @@ public class MainActivity extends AppCompatActivity
                 {
                     if (length == 0)
                     {
+                        // FLOW toxproxy | in | proc | lossless packet: remove friend's push URL
                         HelperFriend.remove_pushurl_for_friend(
                                 HelperFriend.tox_friend_get_public_key__wrapper(friend_number));
                     }

@@ -674,6 +674,7 @@ public class ProfileActivity extends AppCompatActivity
     {
         try
         {
+            // FLOW toxproxy | out | ui | remove own toxproxy button -> DB cleanup
             remove_own_relay_in_db();
 
             try

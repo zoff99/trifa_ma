@@ -1018,6 +1018,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                         try
                         {
                             // long friend_num_temp = tox_friend_by_public_key__wrapper(f2.tox_public_key_string);
+                            // FLOW toxproxy | out | ui | 'set as my toxproxy' action -> DB
                             if (set_friend_as_own_relay_in_db(f2.tox_public_key_string))
                             {
                                 // load all friends into data list ---
