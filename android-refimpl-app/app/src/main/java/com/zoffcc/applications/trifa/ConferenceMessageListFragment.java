@@ -330,6 +330,16 @@ public class ConferenceMessageListFragment extends Fragment
                     return m.id;
                 }
                 return -1;
+
+
+
+
+
+
+
+
+
+
             }
 
             @Override
