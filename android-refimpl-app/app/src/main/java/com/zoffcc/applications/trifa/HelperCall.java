@@ -424,6 +424,7 @@ public class HelperCall
         return false;
     }
 
+    // FLOW call | out | proc | place outgoing call -> native toxav_call
     /**
      * Call the friend of a slot that was just set up for an outgoing call.
      * This happens at once, on the main thread, so a hang up can never come
@@ -730,6 +731,7 @@ public class HelperCall
         return (tox_state & over) != 0;
     }
 
+    // FLOW call | in | proc | call state change without active call -> cleanup
     /**
      * toxav reports news about a call that we do not have. Unless that news
      * says the call is over, the friend still thinks that he is in a call

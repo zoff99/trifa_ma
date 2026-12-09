@@ -5447,6 +5447,7 @@ public class HelperGeneric
                 continue;
             }
 
+            // FLOW av-video | out | nat | toxav_video_send_frame_uv_reversed
             res = MainActivity.toxav_video_send_frame_uv_reversed(call.friend_number, w, h);
         }
 
@@ -5468,6 +5469,7 @@ public class HelperGeneric
                 continue;
             }
 
+            // FLOW av-video | out | nat | toxav_video_send_frame
             res = MainActivity.toxav_video_send_frame(call.friend_number, w, h);
         }
 
