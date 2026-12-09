@@ -67,6 +67,11 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_
  */
 public class MessageListHolder_file_outgoing_state_finished extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_150 = 150;
+    private static final int VALUE_20 = 20;
+
     private static final String TAG = "trifa.MessageListHolder";
 
     private Message message_;
@@ -129,7 +134,7 @@ public class MessageListHolder_file_outgoing_state_finished extends RecyclerView
         message_ = m;
 
         ft_audio_player.setVisibility(View.GONE);
-        ft_preview_image.getLayoutParams().height = (int)dp2px(150);
+        ft_preview_image.getLayoutParams().height = (int)dp2px(VALUE_150);
 
         int drawable_id = R.drawable.rounded_blue_bg_with_border;
         try
@@ -338,7 +343,7 @@ public class MessageListHolder_file_outgoing_state_finished extends RecyclerView
                     try
                     {
                         new RequestOptions().fitCenter().optionalTransform(
-                                new RoundedCorners((int) dp2px(20)));  // kept for side effects (was assigned to unused variable "glide_options")
+                                new RoundedCorners((int) dp2px(VALUE_20)));  // kept for side effects (was assigned to unused variable "glide_options")
 
                         GlideApp.
                                 with(context).
@@ -360,7 +365,7 @@ public class MessageListHolder_file_outgoing_state_finished extends RecyclerView
                     try
                     {
                         new RequestOptions().fitCenter().optionalTransform(
-                                new RoundedCorners((int) dp2px(20)));  // kept for side effects (was assigned to unused variable "glide_options")
+                                new RoundedCorners((int) dp2px(VALUE_20)));  // kept for side effects (was assigned to unused variable "glide_options")
 
                         GlideApp.
                                 with(context).
