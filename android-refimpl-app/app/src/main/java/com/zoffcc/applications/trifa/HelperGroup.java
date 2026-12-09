@@ -968,7 +968,7 @@ public class HelperGroup
         }
         else
         {
-            long new_msg_id = HelperGroup.insert_into_group_message_db(m, false);
+            HelperGroup.insert_into_group_message_db(m, false);  // kept for side effects (was assigned to unused variable "new_msg_id")
         }
     }
 
@@ -1314,7 +1314,7 @@ public class HelperGroup
         }
         else
         {
-            long new_msg_id = insert_into_group_message_db(m, false);
+            insert_into_group_message_db(m, false);  // kept for side effects (was assigned to unused variable "new_msg_id")
             // Log.i(TAG, "conference_message_add_from_sync:new_msg_id=" + new_msg_id);
         }
 
@@ -1745,7 +1745,6 @@ public class HelperGroup
             //           + HelperGeneric.bytesToHex(hash_bytes.array(),hash_bytes.arrayOffset(),hash_bytes.limit()));
 
             // TODO: fix me!
-            long timestamp = ((byte)data[8+32]<<3) + ((byte)data[8+32+1]<<2) + ((byte)data[8+32+2]<<1) + (byte)data[8+32+3];
 
             String filename = "image.jpg";
             try
@@ -1901,12 +1900,12 @@ public class HelperGroup
                     byte[] data = new byte[data_length];
                     data_buf.rewind();
                     data_buf.get(data);
-                    int result = tox_group_send_custom_private_packet(
+                    tox_group_send_custom_private_packet(
                             tox_group_by_groupid__wrapper(group_identifier),
                             get_group_peernum_from_peer_pubkey(group_identifier, peer_pubkey),
                             1,
                             data,
-                            data_length);
+                            data_length);  // kept for side effects (was assigned to unused variable "result")
                     // Log.i(TAG,"send_ngch_request: sending request:result=" + result);
                 }
                 catch(Exception e)
@@ -2116,10 +2115,10 @@ public class HelperGroup
             data_buf.get(data);
             //Log.i(TAG,"send_ngch_syncmsg:send_ts_bytes_to_network:" +
             //          HelperGeneric.bytesToHex(data, 6 + 1 + 1 + 4 + 32 , 4));
-            int result = tox_group_send_custom_private_packet(tox_group_by_groupid__wrapper(group_identifier),
+            tox_group_send_custom_private_packet(tox_group_by_groupid__wrapper(group_identifier),
                                                               get_group_peernum_from_peer_pubkey(group_identifier,
                                                                                                  peer_pubkey), 1, data,
-                                                              data_length);
+                                                              data_length);  // kept for side effects (was assigned to unused variable "result")
             // Log.i(TAG, "send_ngch_syncmsg: sending request:result=" + result);
         }
         catch(Exception e)
@@ -2308,10 +2307,10 @@ public class HelperGroup
             byte[] data = new byte[data_length];
             data_buf.rewind();
             data_buf.get(data);
-            int result = tox_group_send_custom_private_packet(tox_group_by_groupid__wrapper(group_identifier),
+            tox_group_send_custom_private_packet(tox_group_by_groupid__wrapper(group_identifier),
                                                               get_group_peernum_from_peer_pubkey(group_identifier,
                                                                                                  peer_pubkey), 1, data,
-                                                              data_length);
+                                                              data_length);  // kept for side effects (was assigned to unused variable "result")
             // Log.i(TAG, "send_ngch_syncfile: sending request:result=" + result);
         }
         catch(Exception e)
