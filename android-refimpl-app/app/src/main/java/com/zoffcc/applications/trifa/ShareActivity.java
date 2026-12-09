@@ -352,7 +352,8 @@ public class ShareActivity extends AppCompatActivity
                 final ArrayList<Uri> uris = new ArrayList<>();
                 uris.add(imageUri);
                 GroupImageSendConfirm.show(this, id, uris,
-                                           () -> {
+                                           () ->
+                                           {
                                                add_attachment_ngc_unchecked(this, intent_fixup, intent, id, false);
                                                GroupMessageListActivity.show_messagelist_for_id(this, id, null);
                                                this.finish();
@@ -383,7 +384,8 @@ public class ShareActivity extends AppCompatActivity
             {
                 // One confirmation for the whole batch; Cancel sends none.
                 GroupImageSendConfirm.show(this, id, imageUris,
-                                           () -> {
+                                           () ->
+                                           {
                                                for (Uri imageUri : imageUris)
                                                {
                                                    Intent intent_fixup = new Intent();
