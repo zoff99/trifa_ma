@@ -38,6 +38,37 @@ import static com.zoffcc.applications.trifa.TrifaToxService.tox_startup_timestam
 /** @noinspection ALL*/
 public class NetProfiler extends AppCompatActivity {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_120 = 120;
+    private static final int VALUE_1000 = 1000;
+    private static final int VALUE_12 = 12;
+    private static final int VALUE_30 = 30;
+    private static final double VALUE_1000_0 = 1000.0;
+    private static final double VALUE_86400000_0 = 86400000.0;
+    private static final double VALUE_100_0 = 100.0;
+    private static final int VALUE_4 = 4;
+    private static final int VALUE_10 = 10;
+    private static final int VALUE_5 = 5;
+    private static final int VALUE_60 = 60;
+    private static final int VALUE_24 = 24;
+    private static final double VALUE_500_0 = 500.0;
+    private static final double VALUE_1024_0 = 1024.0;
+    private static final double VALUE_0_02 = 0.02;
+    private static final double VALUE_3_000_000_000_0 = 3_000_000_000.0;
+    private static final int VALUE_1024 = 1024;
+    private static final int VALUE_3600 = 3600;
+    private static final float VALUE_0_05F = 0.05f;
+    private static final double VALUE_3_0 = 3.0;
+    private static final double VALUE_10_000_000_0 = 10_000_000.0;
+    private static final float VALUE_0_25F = 0.25f;
+    private static final float VALUE_0_5F = 0.5f;
+    private static final float VALUE_0_75F = 0.75f;
+    private static final int VALUE_180 = 180;
+    private static final int VALUE_255 = 255;
+    private static final int VALUE_200 = 200;
+    private static final float VALUE_0_6F = 0.6f;
+
+
     // Exporter configuration
     private static final int REQ_EXPORT_TREE = 0x52;
     private static final String PREF_EXPORT_TREE_URI = "netprofiler_export_tree_uri";
@@ -151,7 +182,7 @@ public class NetProfiler extends AppCompatActivity {
         rvPackets = findViewById(R.id.rv_packets);
 
         // Setup RecyclerView (Auto-fit columns based on screen width, min 120dp per box)
-        int spanCount = getResources().getDisplayMetrics().widthPixels / dpToPx(120);
+        int spanCount = getResources().getDisplayMetrics().widthPixels / dpToPx(VALUE_120);
         if (spanCount < 2)
         {
             spanCount = 2;
@@ -185,7 +216,7 @@ public class NetProfiler extends AppCompatActivity {
     private void startPolling() {
         if (executor == null || executor.isShutdown()) {
             executor = Executors.newSingleThreadScheduledExecutor();
-            executor.scheduleWithFixedDelay(this::pollNetworkStats, 0, 1000, TimeUnit.MILLISECONDS);
+            executor.scheduleWithFixedDelay(this::pollNetworkStats, 0, VALUE_1000, TimeUnit.MILLISECONDS);
         }
     }
 
@@ -236,8 +267,8 @@ public class NetProfiler extends AppCompatActivity {
 
         textView.setText(hasData ? logDump : "No log entries available.");
         textView.setTypeface(android.graphics.Typeface.MONOSPACE);
-        textView.setTextSize(12); // Smaller text for better log readability
-        textView.setPadding(30, 30, 30, 30);
+        textView.setTextSize(VALUE_12); // Smaller text for better log readability
+        textView.setPadding(VALUE_30, VALUE_30, VALUE_30, VALUE_30);
         textView.setTextIsSelectable(true); // Allow user to long-press and copy text
 
         scrollView.addView(textView);
@@ -265,7 +296,7 @@ public class NetProfiler extends AppCompatActivity {
         }
 
         long currentTime = System.currentTimeMillis();
-        double deltaTimeSec = (currentTime - prevTimestamp) / 1000.0;
+        double deltaTimeSec = (currentTime - prevTimestamp) / VALUE_1000_0;
 
         int typeTcp = ToxVars.TOX_NETPROF_PACKET_TYPE.TOX_NETPROF_PACKET_TYPE_TCP.value;
         int typeUdp = ToxVars.TOX_NETPROF_PACKET_TYPE.TOX_NETPROF_PACKET_TYPE_UDP.value;
@@ -405,7 +436,7 @@ public class NetProfiler extends AppCompatActivity {
         tvUptimeValue.setText(formatUptime(uptimeMillis));
 
         // Calculate Network Averages & 24h Estimate ---
-        double uptimeSec = uptimeMillis / 1000.0;
+        double uptimeSec = uptimeMillis / VALUE_1000_0;
         long avgSentBps = 0;
         long avgRecvBps = 0;
         long total24hBytes = 0;
@@ -416,7 +447,7 @@ public class NetProfiler extends AppCompatActivity {
 
             long totalNetBytes = sentBytes + recvBytes;
             // (total bytes / ms since start) * ms in 24 hours (86400000)
-            total24hBytes = (long) ((double) totalNetBytes / uptimeMillis * 86400000.0);
+            total24hBytes = (long) ((double) totalNetBytes / uptimeMillis * VALUE_86400000_0);
         }
 
         // formatRate handles B/s -> KB/s -> MB/s -> GB/s automatically
@@ -445,7 +476,7 @@ public class NetProfiler extends AppCompatActivity {
         long totalDeepSleepMs = currentElapsed - currentUptime;
         long totalBootMs = currentElapsed;
 
-        double sleepPct = (totalBootMs > 0) ? (totalDeepSleepMs * 100.0) / totalBootMs : 0.0;
+        double sleepPct = (totalBootMs > 0) ? (totalDeepSleepMs * VALUE_100_0) / totalBootMs : 0.0;
         String humanDeepSleep = formatDuration(totalDeepSleepMs);
 
         tvDeepSleepValue.setText(humanDeepSleep + " (" + String.format(Locale.US, "%.1f%%", sleepPct) + ")");
@@ -503,15 +534,15 @@ public class NetProfiler extends AppCompatActivity {
         }
 
         if (reason.startsWith("INT:")) {
-            String exc = reason.substring(4);
+            String exc = reason.substring(VALUE_4);
             int colon = exc.indexOf(':');
             if (colon > 0)
             {
                 exc = exc.substring(0, colon);
             }
-            if (exc.length() > 10)
+            if (exc.length() > VALUE_10)
             {
-                exc = exc.substring(0, 10);
+                exc = exc.substring(0, VALUE_10);
             }
             return "⚠️" + exc;
         }
@@ -521,7 +552,7 @@ public class NetProfiler extends AppCompatActivity {
         }
         if (reason.startsWith("PUSH_"))
         {
-            return "🔔" + reason.substring(5).toLowerCase(Locale.US);
+            return "🔔" + reason.substring(VALUE_5).toLowerCase(Locale.US);
         }
 
         switch (reason) {
@@ -546,9 +577,9 @@ public class NetProfiler extends AppCompatActivity {
             case "TRIG_UNKNOWN": return "❓trig";
             default:
                 String r = reason.toLowerCase(Locale.US);
-                if (r.length() > 12)
+                if (r.length() > VALUE_12)
                 {
-                    r = r.substring(0, 12);
+                    r = r.substring(0, VALUE_12);
                 }
                 return r;
         }
@@ -609,23 +640,23 @@ public class NetProfiler extends AppCompatActivity {
         {
             ms = 0;
         }
-        long sec = ms / 1000;
-        if (sec < 60)
+        long sec = ms / VALUE_1000;
+        if (sec < VALUE_60)
         {
             return sec + "s";
         }
-        long min = sec / 60;
-        if (min < 60)
+        long min = sec / VALUE_60;
+        if (min < VALUE_60)
         {
             return min + "m";
         }
-        long hr = min / 60;
-        if (hr < 24)
+        long hr = min / VALUE_60;
+        if (hr < VALUE_24)
         {
-            return hr + "h " + (min % 60) + "m";
+            return hr + "h " + (min % VALUE_60) + "m";
         }
-        long days = hr / 24;
-        return days + "d " + (hr % 24) + "h";
+        long days = hr / VALUE_24;
+        return days + "d " + (hr % VALUE_24) + "h";
     }
 
     private String formatTimeAgo(long ms) {
@@ -633,22 +664,22 @@ public class NetProfiler extends AppCompatActivity {
         {
             ms = 0;
         }
-        long sec = ms / 1000;
-        if (sec < 60)
+        long sec = ms / VALUE_1000;
+        if (sec < VALUE_60)
         {
             return sec + "s";
         }
-        long min = sec / 60;
-        if (min < 60)
+        long min = sec / VALUE_60;
+        if (min < VALUE_60)
         {
             return min + "m";
         }
-        long hr = min / 60;
-        if (hr < 24)
+        long hr = min / VALUE_60;
+        if (hr < VALUE_24)
         {
             return hr + "h";
         }
-        long days = hr / 24;
+        long days = hr / VALUE_24;
         return days + "d";
     }
 
@@ -662,14 +693,14 @@ public class NetProfiler extends AppCompatActivity {
         {
             sleepMs = 0;
         }
-        long seconds = sleepMs / 1000;
-        long minutes = seconds / 60;
-        long hours = minutes / 60;
-        long days = hours / 24;
+        long seconds = sleepMs / VALUE_1000;
+        long minutes = seconds / VALUE_60;
+        long hours = minutes / VALUE_60;
+        long days = hours / VALUE_24;
 
-        seconds = seconds % 60;
-        minutes = minutes % 60;
-        hours = hours % 24;
+        seconds = seconds % VALUE_60;
+        minutes = minutes % VALUE_60;
+        hours = hours % VALUE_24;
 
         String timeStr;
         if (days > 0) {
@@ -682,7 +713,7 @@ public class NetProfiler extends AppCompatActivity {
             timeStr = String.format(Locale.US, "%02ds", seconds);
         }
 
-        double pct = (uptimeMs > 0) ? (sleepMs * 100.0) / uptimeMs : 0.0;
+        double pct = (uptimeMs > 0) ? (sleepMs * VALUE_100_0) / uptimeMs : 0.0;
         return timeStr + " (" + String.format(Locale.US, "%.1f%%", pct) + ")";
     }
 
@@ -696,9 +727,9 @@ public class NetProfiler extends AppCompatActivity {
         int cpuColor = getHeatColor(cpuRatio);
 
         // Linear width based on 500KB/s max for network
-        double maxBpsLinear = 500.0 * 1024.0;
-        float sentWidthRatio = (float) Math.min(Math.max(sentBps / maxBpsLinear, 0.02), 1.0);
-        float recvWidthRatio = (float) Math.min(Math.max(recvBps / maxBpsLinear, 0.02), 1.0);
+        double maxBpsLinear = VALUE_500_0 * VALUE_1024_0;
+        float sentWidthRatio = (float) Math.min(Math.max(sentBps / maxBpsLinear, VALUE_0_02), 1.0);
+        float recvWidthRatio = (float) Math.min(Math.max(recvBps / maxBpsLinear, VALUE_0_02), 1.0);
         if (sentBps == 0)
         {
             sentWidthRatio = 0;
@@ -709,8 +740,8 @@ public class NetProfiler extends AppCompatActivity {
         }
 
         // Linear width based on 3 Gc/s max for CPU
-        double maxCpsLinear = 3_000_000_000.0;
-        float cpuWidthRatio = (float) Math.min(Math.max(cpuCps / maxCpsLinear, 0.02), 1.0);
+        double maxCpsLinear = VALUE_3_000_000_000_0;
+        float cpuWidthRatio = (float) Math.min(Math.max(cpuCps / maxCpsLinear, VALUE_0_02), 1.0);
         if (cpuCps == 0)
         {
             cpuWidthRatio = 0;
@@ -778,21 +809,21 @@ public class NetProfiler extends AppCompatActivity {
     // --- Formatting & Math Helpers ---
 
     public static String formatBytes(long bytes) {
-        if (bytes < 1024)
+        if (bytes < VALUE_1024)
         {
             return bytes + " B";
         }
-        double kb = bytes / 1024.0;
-        if (kb < 1024)
+        double kb = bytes / VALUE_1024_0;
+        if (kb < VALUE_1024)
         {
             return String.format(Locale.US, "%.1f KB", kb);
         }
-        double mb = kb / 1024.0;
-        if (mb < 1024)
+        double mb = kb / VALUE_1024_0;
+        if (mb < VALUE_1024)
         {
             return String.format(Locale.US, "%.2f MB", mb);
         }
-        double gb = mb / 1024.0;
+        double gb = mb / VALUE_1024_0;
         return String.format(Locale.US, "%.2f GB", gb);
     }
 
@@ -801,21 +832,21 @@ public class NetProfiler extends AppCompatActivity {
         {
             return "0 B/s";
         }
-        if (bytesPerSec < 1024)
+        if (bytesPerSec < VALUE_1024)
         {
             return bytesPerSec + " B/s";
         }
-        double kb = bytesPerSec / 1024.0;
-        if (kb < 1024)
+        double kb = bytesPerSec / VALUE_1024_0;
+        if (kb < VALUE_1024)
         {
             return String.format(Locale.US, "%.1f KB/s", kb);
         }
-        double mb = kb / 1024.0;
-        if (mb < 1024)
+        double mb = kb / VALUE_1024_0;
+        if (mb < VALUE_1024)
         {
             return String.format(Locale.US, "%.2f MB/s", mb);
         }
-        double gb = mb / 1024.0;
+        double gb = mb / VALUE_1024_0;
         return String.format(Locale.US, "%.2f GB/s", gb);
     }
 
@@ -824,21 +855,21 @@ public class NetProfiler extends AppCompatActivity {
         {
             return "0 c/s";
         }
-        if (cps < 1000)
+        if (cps < VALUE_1000)
         {
             return cps + " c/s";
         }
-        double k = cps / 1000.0;
-        if (k < 1000)
+        double k = cps / VALUE_1000_0;
+        if (k < VALUE_1000)
         {
             return String.format(Locale.US, "%.1f Kc/s", k);
         }
-        double m = k / 1000.0;
-        if (m < 1000)
+        double m = k / VALUE_1000_0;
+        if (m < VALUE_1000)
         {
             return String.format(Locale.US, "%.1f Mc/s", m);
         }
-        double g = m / 1000.0;
+        double g = m / VALUE_1000_0;
         return String.format(Locale.US, "%.2f Gc/s", g);
     }
 
@@ -847,10 +878,10 @@ public class NetProfiler extends AppCompatActivity {
         {
             return "00:00:00";
         }
-        long totalSeconds = millis / 1000;
-        long hours = totalSeconds / 3600;
-        long minutes = (totalSeconds % 3600) / 60;
-        long seconds = totalSeconds % 60;
+        long totalSeconds = millis / VALUE_1000;
+        long hours = totalSeconds / VALUE_3600;
+        long minutes = (totalSeconds % VALUE_3600) / VALUE_60;
+        long seconds = totalSeconds % VALUE_60;
         return String.format(Locale.US, "%02d:%02d:%02d", hours, minutes, seconds);
     }
 
@@ -862,14 +893,14 @@ public class NetProfiler extends AppCompatActivity {
         {
             ms = 0;
         }
-        long seconds = ms / 1000;
-        long minutes = seconds / 60;
-        long hours = minutes / 60;
-        long days = hours / 24;
+        long seconds = ms / VALUE_1000;
+        long minutes = seconds / VALUE_60;
+        long hours = minutes / VALUE_60;
+        long days = hours / VALUE_24;
 
-        seconds = seconds % 60;
-        minutes = minutes % 60;
-        hours = hours % 24;
+        seconds = seconds % VALUE_60;
+        minutes = minutes % VALUE_60;
+        hours = hours % VALUE_24;
 
         if (days > 0) {
             return String.format(Locale.US, "%dd %02dh", days, hours);
@@ -887,11 +918,11 @@ public class NetProfiler extends AppCompatActivity {
         {
             return 0f;
         }
-        double maxBps = 500.0 * 1024.0;
+        double maxBps = VALUE_500_0 * VALUE_1024_0;
         double logMax = Math.log10(maxBps);
         double logVal = Math.log10(Math.max(bytesPerSec, 1.0));
         float ratio = (float) Math.min(Math.max(logVal / logMax, 0.0), 1.0);
-        return Math.max(ratio, 0.05f);
+        return Math.max(ratio, VALUE_0_05F);
     }
 
     /**
@@ -903,10 +934,10 @@ public class NetProfiler extends AppCompatActivity {
         {
             return 0f;
         } // Below 10 Mc/s is essentially idle
-        double logMax = 3.0; // 10 Mc/s to 10 Gc/s is 3 decades
-        double logVal = Math.log10(cps / 10_000_000.0);
+        double logMax = VALUE_3_0; // 10 Mc/s to 10 Gc/s is 3 decades
+        double logVal = Math.log10(cps / VALUE_10_000_000_0);
         float ratio = (float) Math.min(Math.max(logVal / logMax, 0.0), 1.0);
-        return Math.max(ratio, 0.05f);
+        return Math.max(ratio, VALUE_0_05F);
     }
 
     public static int lerpColor(int c1, int c2, float t) {
@@ -931,19 +962,19 @@ public class NetProfiler extends AppCompatActivity {
         {
             return C_NONE;
         }
-        if (r < 0.25f)
+        if (r < VALUE_0_25F)
         {
-            return lerpColor(C_LOW1, C_LOW2, r / 0.25f);
+            return lerpColor(C_LOW1, C_LOW2, r / VALUE_0_25F);
         }
-        if (r < 0.5f)
+        if (r < VALUE_0_5F)
         {
-            return lerpColor(C_LOW2, C_MED, (r - 0.25f) / 0.25f);
+            return lerpColor(C_LOW2, C_MED, (r - VALUE_0_25F) / VALUE_0_25F);
         }
-        if (r < 0.75f)
+        if (r < VALUE_0_75F)
         {
-            return lerpColor(C_MED, C_HIGH, (r - 0.5f) / 0.25f);
+            return lerpColor(C_MED, C_HIGH, (r - VALUE_0_5F) / VALUE_0_25F);
         }
-        return lerpColor(C_HIGH, C_MAX, (r - 0.75f) / 0.25f);
+        return lerpColor(C_HIGH, C_MAX, (r - VALUE_0_75F) / VALUE_0_25F);
     }
 
     private int dpToPx(int dp) {
@@ -1011,9 +1042,9 @@ public class NetProfiler extends AppCompatActivity {
                     tvRatePkts.setText("S: " + formatBytes(stat.sentBytes) + "\n" + "R: " + formatBytes(stat.recvBytes));
                     layoutPacket.setBackgroundColor(Color.parseColor("#9C27B0"));
                     tvName.setTextColor(Color.WHITE);
-                    tvTransport.setTextColor(Color.argb(180, 255, 255, 255));
+                    tvTransport.setTextColor(Color.argb(VALUE_180, VALUE_255, VALUE_255, VALUE_255));
                     tvBytes.setTextColor(Color.WHITE);
-                    tvRatePkts.setTextColor(Color.argb(200, 255, 255, 255));
+                    tvRatePkts.setTextColor(Color.argb(VALUE_200, VALUE_255, VALUE_255, VALUE_255));
                 } else {
                     tvName.setText(stat.name);
                     tvTransport.setText(stat.transport);
@@ -1026,8 +1057,8 @@ public class NetProfiler extends AppCompatActivity {
                     int bgColor = getHeatColor(heatRatio);
                     layoutPacket.setBackgroundColor(bgColor);
 
-                    int textColor = heatRatio > 0.6f ? Color.BLACK : Color.WHITE;
-                    int subTextColor = heatRatio > 0.6f ? Color.argb(200, 0, 0, 0) : Color.argb(200, 255, 255, 255);
+                    int textColor = heatRatio > VALUE_0_6F ? Color.BLACK : Color.WHITE;
+                    int subTextColor = heatRatio > VALUE_0_6F ? Color.argb(VALUE_200, 0, 0, 0) : Color.argb(VALUE_200, VALUE_255, VALUE_255, VALUE_255);
 
                     tvName.setTextColor(textColor);
                     tvTransport.setTextColor(subTextColor);
