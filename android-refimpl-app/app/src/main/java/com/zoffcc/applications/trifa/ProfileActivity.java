@@ -159,18 +159,7 @@ public class ProfileActivity extends AppCompatActivity
 
         // Design A: size the avatar circle to about 70% of the view width,
         // just like the friend / peer info screens.
-        try
-        {
-            int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_70F);
-            ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
-            avatar_lp.width = avatar_size;
-            avatar_lp.height = avatar_size;
-            profile_icon.setLayoutParams(avatar_lp);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        bindAvatarSize();
 
         profile_icon_edit = findViewById(R.id.profile_icon_edit);
         profile_icon_remove = findViewById(R.id.profile_icon_remove);
@@ -555,6 +544,23 @@ public class ProfileActivity extends AppCompatActivity
             }
         });
         profile_handler_s = profile_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void bindAvatarSize()
+    {
+        try
+        {
+            int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_70F);
+            ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
+            avatar_lp.width = avatar_size;
+            avatar_lp.height = avatar_size;
+            profile_icon.setLayoutParams(avatar_lp);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
