@@ -78,6 +78,16 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.TOX_PUSH_MSG_APP_WEBDOW
 public class SettingsActivity extends AppCompatActivity
 {
 
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final float VALUE_0_70F = 0.70f;
+    private static final int VALUE_0XFF4CAF50 = 0xFF4CAF50;
+    private static final int VALUE_0XFFF44336 = 0xFFF44336;
+    private static final int VALUE_0XFF9E9E9E = 0xFF9E9E9E;
+    private static final int VALUE_5 = 5;
+    private static final int VALUE_3 = 3;
+    private static final int VALUE_6 = 6;
+
+
     private SettingsFragment settingsFragment;
     private EditText searchInput;
     private View searchClear;
@@ -480,14 +490,14 @@ public class SettingsActivity extends AppCompatActivity
                             // can never fall below the display edge.
                             MaxHeightScrollView scroll = dialogView.findViewById(R.id.warning_scroll);
                             android.util.DisplayMetrics dm = preference.getContext().getResources().getDisplayMetrics();
-                            scroll.setMaxHeight((int) (dm.heightPixels * 0.70f));
+                            scroll.setMaxHeight((int) (dm.heightPixels * VALUE_0_70F));
 
                             LinearLayout container = dialogView.findViewById(R.id.scenarios_container);
 
                             addWarningScenario(container,
                                                "Everyday use: friends, family, hobby groups",
                                                "Negligible",
-                                               0xFF4CAF50, // Green
+                                               VALUE_0XFF4CAF50, // Green
                                                "This feature provides undeniable proof that your PeerID was in the group. " +
                                                "Without it, someone can only say 'I saw them there'. With it, they have " +
                                                "proof they can show to others. For most people, this changes nothing.");
@@ -495,7 +505,7 @@ public class SettingsActivity extends AppCompatActivity
                             addWarningScenario(container,
                                                "Activism, journalism, support group",
                                                "Think carefully",
-                                               0xFFF44336, // Red
+                                               VALUE_0XFFF44336, // Red
                                                "In sensitive groups, the danger is someone reporting on you. " +
                                                "Normally, an infiltrator can only say 'I saw them in the chat' " +
                                                "(which you can deny). With this feature, they get a mathematical " +
@@ -505,7 +515,7 @@ public class SettingsActivity extends AppCompatActivity
                             addWarningScenario(container,
                                                "State actor or high-risk target",
                                                "Changes nothing",
-                                               0xFF9E9E9E, // Grey
+                                               VALUE_0XFF9E9E9E, // Grey
                                                "If a powerful adversary is targeting you, they don't need this " +
                                                "feature to prove your PeerID is in a group. They likely already have " +
                                                "spyware on your phone, can read your screen, and can see your " +
@@ -787,9 +797,9 @@ public class SettingsActivity extends AppCompatActivity
             }
 
             // ---- numeric input constraints (parity with the old android:maxLength / android:numeric) ----
-            bindNumericEditText("message_paging_num_msgs_per_page", 5);
-            bindNumericEditText("X_eac_delay_ms_2", 3);
-            bindNumericEditText("X_audio_play_buffer_custom", 6);
+            bindNumericEditText("message_paging_num_msgs_per_page", VALUE_5);
+            bindNumericEditText("X_eac_delay_ms_2", VALUE_3);
+            bindNumericEditText("X_audio_play_buffer_custom", VALUE_6);
 
             // let the activity (re)apply any search term now that the screen exists
             if (getActivity() instanceof SettingsActivity)
