@@ -2781,7 +2781,7 @@ public class HelperGeneric
     }
 
     // ---- extracted from receive_incoming_message (else branch) ----
-    private void handleMsgV2Relay(int msg_type, long friend_number, String friend_message_text_utf8, byte[] raw_message, long raw_message_length, String original_sender_pubkey)
+    private static void handleMsgV2Relay(int msg_type, long friend_number, String friend_message_text_utf8, byte[] raw_message, long raw_message_length, String original_sender_pubkey)
     {
         if (msg_type == 1)
                 {
@@ -3070,7 +3070,7 @@ public class HelperGeneric
     }
 
     // ---- extracted from receive_incoming_message (then branch) ----
-    private void handleMsgV1Text(int tox_message_type, long friend_number, String friend_message_text_utf8, byte[] msgV3hash_bin, long message_timestamp)
+    private static void handleMsgV1Text(int tox_message_type, long friend_number, String friend_message_text_utf8, byte[] msgV3hash_bin, long message_timestamp)
     {
         // msgV1 text only message
         // Log.i(TAG, "friend_message:friend:" + friend_number + " msgV3hash:" + msgV3hash_bin);
