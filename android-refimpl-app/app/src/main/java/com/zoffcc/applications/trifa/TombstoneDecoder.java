@@ -146,16 +146,34 @@ public class TombstoneDecoder {
 
             switch (fieldNum) {
                 case 3: // uint64 pc
-                    if (wireType == 0) pc = readVarint(bis);
-                    else skipField(bis, wireType);
+                    if (wireType == 0)
+                    {
+                        pc = readVarint(bis);
+                    }
+                    else
+                    {
+                        skipField(bis, wireType);
+                    }
                     break;
                 case 4: // string file_name
-                    if (wireType == 2) fileName = new String(readBytes(bis, (int) readVarint(bis)), StandardCharsets.UTF_8);
-                    else skipField(bis, wireType);
+                    if (wireType == 2)
+                    {
+                        fileName = new String(readBytes(bis, (int) readVarint(bis)), StandardCharsets.UTF_8);
+                    }
+                    else
+                    {
+                        skipField(bis, wireType);
+                    }
                     break;
                 case 6: // string function_name
-                    if (wireType == 2) functionName = new String(readBytes(bis, (int) readVarint(bis)), StandardCharsets.UTF_8);
-                    else skipField(bis, wireType);
+                    if (wireType == 2)
+                    {
+                        functionName = new String(readBytes(bis, (int) readVarint(bis)), StandardCharsets.UTF_8);
+                    }
+                    else
+                    {
+                        skipField(bis, wireType);
+                    }
                     break;
                 default:
                     skipField(bis, wireType);
@@ -164,7 +182,10 @@ public class TombstoneDecoder {
         }
 
         if (pc != 0 || !fileName.isEmpty()) {
-            if (fileName.isEmpty()) fileName = "unknown";
+            if (fileName.isEmpty())
+            {
+                fileName = "unknown";
+            }
 
             StringBuilder frameLine = new StringBuilder();
             frameLine.append(String.format("#%02d pc %016x  ", index, pc));
@@ -182,9 +203,15 @@ public class TombstoneDecoder {
         int shift = 0;
         while (shift < 64) {
             int b = bis.read();
-            if (b == -1) throw new IOException("Unexpected EOF reading Varint");
+            if (b == -1)
+            {
+                throw new IOException("Unexpected EOF reading Varint");
+            }
             result |= (long) (b & 0x7F) << shift;
-            if ((b & 0x80) == 0) return result;
+            if ((b & 0x80) == 0)
+            {
+                return result;
+            }
             shift += 7;
         }
         throw new IOException("Malformed Varint signature");
@@ -193,7 +220,10 @@ public class TombstoneDecoder {
     private static byte[] readBytes(ByteArrayInputStream bis, int length) throws IOException {
         byte[] data = new byte[length];
         int read = bis.read(data, 0, length);
-        if (read != length) throw new IOException("Truncated payload stream block target window");
+        if (read != length)
+        {
+            throw new IOException("Truncated payload stream block target window");
+        }
         return data;
     }
 
