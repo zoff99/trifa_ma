@@ -235,6 +235,13 @@ public class AudioRoundtripActivity extends AppCompatActivity
 
     private void start_test()
     {
+        startLatencyTestThread();
+        LatencyTestThread.start();
+    }
+
+    // ---- extracted from start_test ----
+    private void startLatencyTestThread()
+    {
         LatencyTestThread = new Thread()
         {
             @Override
@@ -526,7 +533,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
                 test_running = false;
             }
         };
-        LatencyTestThread.start();
     }
 
     private void switch_fast_audio_path(final boolean enable_fast_path)
