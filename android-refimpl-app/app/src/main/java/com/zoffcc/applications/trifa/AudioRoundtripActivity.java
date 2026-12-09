@@ -309,19 +309,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
                 sampling_rate_ = sampling_rate;
                 channels_ = channels;
 
-                try
-                {
-                    if (!AudioRecording.stopped)
-                    {
-                        AudioRecording.close();
-                        CallingActivity.audio_thread.join();
-                        CallingActivity.audio_thread = null;
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
+                stopAudioRecording();
 
                 try
                 {
@@ -531,6 +519,24 @@ public class AudioRoundtripActivity extends AppCompatActivity
 
                 Log.i(TAG, "LatencyTestThread:finished");
                 test_running = false;
+            }
+
+            // ---- extracted from run ----
+            private void stopAudioRecording()
+            {
+                try
+                {
+                    if (!AudioRecording.stopped)
+                    {
+                        AudioRecording.close();
+                        CallingActivity.audio_thread.join();
+                        CallingActivity.audio_thread = null;
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
         };
     }
