@@ -44,6 +44,14 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class HelperConference
 {
+
+    // ---- named constants (extracted from inline magic numbers) ----
+    private static final int VALUE_100 = 100;
+    private static final int VALUE_1000 = 1000;
+    private static final int VALUE_8 = 8;
+    private static final int VALUE_60 = 60;
+    private static final int VALUE_6 = 6;
+
     private static final String TAG = "trifa.Hlp.Conf";
 
     static void copy_selected_conference_messages(Context c)
@@ -293,7 +301,7 @@ public class HelperConference
         }
         else
         {
-            if (MainActivity.cache_peername_pubkey2.size() >= 100)
+            if (MainActivity.cache_peername_pubkey2.size() >= VALUE_100)
             {
                 // TODO: bad!
                 MainActivity.cache_peername_pubkey2.clear();
@@ -329,7 +337,7 @@ public class HelperConference
         {
             ConferenceMessage cm = (ConferenceMessage) orma.selectFromConferenceMessage().
                     conference_identifierEq(conference_identifier.toLowerCase()).
-                    rcvd_timestampGt(System.currentTimeMillis() - (n * 1000)).
+                    rcvd_timestampGt(System.currentTimeMillis() - (n * VALUE_1000)).
                     orderByRcvd_timestampDesc().
                     limit(1).
                     toList().
@@ -347,7 +355,7 @@ public class HelperConference
     {
         try
         {
-            if ((message_id_tox == null) || (message_id_tox.length() < 8))
+            if ((message_id_tox == null) || (message_id_tox.length() < VALUE_8))
             {
                 return null;
             }
@@ -358,8 +366,8 @@ public class HelperConference
                     conference_identifierEq(conference_identifier.toLowerCase()).
                     tox_peerpubkeyEq(sender_pubkey.toUpperCase()).
                     message_id_toxEq(message_id_tox.toLowerCase()).
-                    sent_timestampGt(sent_timestamp - (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * 1000)).
-                    sent_timestampLt(sent_timestamp + (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * 1000)).
+                    sent_timestampGt(sent_timestamp - (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * VALUE_1000)).
+                    sent_timestampLt(sent_timestamp + (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * VALUE_1000)).
                     limit(1).
                     toList().
                     get(0);
@@ -482,7 +490,7 @@ public class HelperConference
         }
         else
         {
-            if (MainActivity.cache_confid_confnum.size() >= 60)
+            if (MainActivity.cache_confid_confnum.size() >= VALUE_60)
             {
                 // TODO: bad!
                 MainActivity.cache_confid_confnum.clear();
@@ -610,12 +618,12 @@ public class HelperConference
             //                    conference_identifier.substring(conference_identifier.length() - 5, conference_identifier.length());
             if (uppercase_result)
             {
-                return (conference_identifier.substring(conference_identifier.length() - 6,
+                return (conference_identifier.substring(conference_identifier.length() - VALUE_6,
                                                         conference_identifier.length())).toUpperCase(Locale.ENGLISH);
             }
             else
             {
-                return conference_identifier.substring(conference_identifier.length() - 6,
+                return conference_identifier.substring(conference_identifier.length() - VALUE_6,
                                                        conference_identifier.length());
             }
         }
