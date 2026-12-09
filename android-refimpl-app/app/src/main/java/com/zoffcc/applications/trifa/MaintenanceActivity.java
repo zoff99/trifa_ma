@@ -270,31 +270,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         setupFavEmojiResetClickListener();
 
 
-        button_avatar_icons_delete.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    Iterator it = orma.selectFromFriendList().toList().iterator();
-                    while (it.hasNext())
-                    {
-                        FriendList f = (FriendList) it.next();
-                        if (!((f.avatar_pathname != null) && (f.avatar_filename != null)))
-                        {
-                            continue;
-                        }
-                        delete_vfs_file(f.avatar_pathname, f.avatar_filename);
-
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
+        setupAvatarIconsDeleteClickListener();
 
         button_update_nodelist.setOnClickListener(new View.OnClickListener()
         {
@@ -1042,6 +1018,36 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupAvatarIconsDeleteClickListener()
+    {
+        button_avatar_icons_delete.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    Iterator it = orma.selectFromFriendList().toList().iterator();
+                    while (it.hasNext())
+                    {
+                        FriendList f = (FriendList) it.next();
+                        if (!((f.avatar_pathname != null) && (f.avatar_filename != null)))
+                        {
+                            continue;
+                        }
+                        delete_vfs_file(f.avatar_pathname, f.avatar_filename);
+
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
