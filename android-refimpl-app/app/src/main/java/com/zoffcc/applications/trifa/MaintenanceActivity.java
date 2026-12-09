@@ -265,21 +265,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
         setupSqlAnalyzeClickListener();
 
-        button_convert_outgoing_paths.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    confirm_convert_outgoing_paths();
-                }
-                catch (Exception e)
-                {
-                    Log.e(TAG, "convert outgoing paths button failed", e);
-                }
-            }
-        });
+        setupConvertOutgoingPathsClickListener();
 
         button_fav_emoji_reset.setOnClickListener(new View.OnClickListener()
         {
@@ -1071,6 +1057,26 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                               num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
 
         maint_handler_s = maint_handler;
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupConvertOutgoingPathsClickListener()
+    {
+        button_convert_outgoing_paths.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    confirm_convert_outgoing_paths();
+                }
+                catch (Exception e)
+                {
+                    Log.e(TAG, "convert outgoing paths button failed", e);
+                }
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
