@@ -395,31 +395,7 @@ public class SettingsActivity extends AppCompatActivity
             // ---- unsafe: keep nospam (warning icon when enabled) ----
             final SwitchPreference pref_keepnpspam = (SwitchPreference) findPreference("U_keep_nospam");
 
-            if (pref_keepnpspam.isChecked())
-            {
-                try
-                {
-                    final Drawable d1 = new IconicsDrawable(pref_keepnpspam.getContext()).
-                            icon(FontAwesome.Icon.faw_exclamation_circle).
-                            color(getResources().getColor(R.color.md_red_700)).sizeDp(100);
-                    pref_keepnpspam.setIcon(d1);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-            else
-            {
-                try
-                {
-                    pref_keepnpspam.setIcon(null);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
+            bindKeepNspamChecked(pref_keepnpspam);
 
             pref_keepnpspam.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
             {
@@ -806,6 +782,36 @@ public class SettingsActivity extends AppCompatActivity
             if (getActivity() instanceof SettingsActivity)
             {
                 ((SettingsActivity) getActivity()).onSettingsReady();
+            }
+        }
+
+        // ---- extracted from onCreatePreferences ----
+        private void bindKeepNspamChecked(SwitchPreference pref_keepnpspam)
+        {
+            if (pref_keepnpspam.isChecked())
+            {
+                try
+                {
+                    final Drawable d1 = new IconicsDrawable(pref_keepnpspam.getContext()).
+                            icon(FontAwesome.Icon.faw_exclamation_circle).
+                            color(getResources().getColor(R.color.md_red_700)).sizeDp(100);
+                    pref_keepnpspam.setIcon(d1);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+            else
+            {
+                try
+                {
+                    pref_keepnpspam.setIcon(null);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
         }
 
