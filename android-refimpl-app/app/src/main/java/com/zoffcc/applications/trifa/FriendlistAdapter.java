@@ -475,21 +475,39 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     }
 
     private boolean matchesFilter(CombinedFriendsAndConferences row) {
-        if (current_filter == null || current_filter.isEmpty()) return true;
+        if (current_filter == null || current_filter.isEmpty())
+        {
+            return true;
+        }
         String lowerFilter = current_filter.toLowerCase();
         if (row.is_friend == COMBINED_IS_FRIEND) {
             if (row.friend_item != null) {
-                if (row.friend_item.name != null && row.friend_item.name.toLowerCase().contains(lowerFilter)) return true;
-                if (row.friend_item.alias_name != null && row.friend_item.alias_name.toLowerCase().contains(lowerFilter)) return true;
+                if (row.friend_item.name != null && row.friend_item.name.toLowerCase().contains(lowerFilter))
+                {
+                    return true;
+                }
+                if (row.friend_item.alias_name != null && row.friend_item.alias_name.toLowerCase().contains(lowerFilter))
+                {
+                    return true;
+                }
             }
         } else if (row.is_friend == COMBINED_IS_CONFERENCE) {
             if (row.conference_item != null) {
-                if (row.conference_item.name != null && row.conference_item.name.toLowerCase().contains(lowerFilter)) return true;
+                if (row.conference_item.name != null && row.conference_item.name.toLowerCase().contains(lowerFilter))
+                {
+                    return true;
+                }
             }
         } else if (row.is_friend == COMBINED_IS_GROUP) {
             if (row.group_item != null) {
-                if (row.group_item.name != null && row.group_item.name.toLowerCase().contains(lowerFilter)) return true;
-                if (row.group_item.topic != null && row.group_item.topic.toLowerCase().contains(lowerFilter)) return true;
+                if (row.group_item.name != null && row.group_item.name.toLowerCase().contains(lowerFilter))
+                {
+                    return true;
+                }
+                if (row.group_item.topic != null && row.group_item.topic.toLowerCase().contains(lowerFilter))
+                {
+                    return true;
+                }
             }
         }
         return false;
@@ -505,13 +523,22 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     }
 
     private boolean isPinned(CombinedFriendsAndConferences item) {
-        if (item == null) return false;
+        if (item == null)
+        {
+            return false;
+        }
         if (item.is_friend == COMBINED_IS_FRIEND)
-            return item.friend_item != null && item.friend_item.pinned;
+        {
+                return item.friend_item != null && item.friend_item.pinned;
+        }
         if (item.is_friend == COMBINED_IS_CONFERENCE)
-            return item.conference_item != null && item.conference_item.pinned;
+        {
+                return item.conference_item != null && item.conference_item.pinned;
+        }
         if (item.is_friend == COMBINED_IS_GROUP)
-            return item.group_item != null && item.group_item.pinned;
+        {
+                return item.group_item != null && item.group_item.pinned;
+        }
         return false;
     }
 
@@ -621,16 +648,40 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
                 {
                     boolean p1 = false, p2 = false;
 
-                    if (o1.is_friend == COMBINED_IS_FRIEND) p1 = o1.friend_item.pinned;
-                    else if (o1.is_friend == COMBINED_IS_CONFERENCE) p1 = o1.conference_item.pinned;
-                    else if (o1.is_friend == COMBINED_IS_GROUP) p1 = o1.group_item.pinned;
+                    if (o1.is_friend == COMBINED_IS_FRIEND)
+                    {
+                        p1 = o1.friend_item.pinned;
+                    }
+                    else if (o1.is_friend == COMBINED_IS_CONFERENCE)
+                    {
+                        p1 = o1.conference_item.pinned;
+                    }
+                    else if (o1.is_friend == COMBINED_IS_GROUP)
+                    {
+                        p1 = o1.group_item.pinned;
+                    }
 
-                    if (o2.is_friend == COMBINED_IS_FRIEND) p2 = o2.friend_item.pinned;
-                    else if (o2.is_friend == COMBINED_IS_CONFERENCE) p2 = o2.conference_item.pinned;
-                    else if (o2.is_friend == COMBINED_IS_GROUP) p2 = o2.group_item.pinned;
+                    if (o2.is_friend == COMBINED_IS_FRIEND)
+                    {
+                        p2 = o2.friend_item.pinned;
+                    }
+                    else if (o2.is_friend == COMBINED_IS_CONFERENCE)
+                    {
+                        p2 = o2.conference_item.pinned;
+                    }
+                    else if (o2.is_friend == COMBINED_IS_GROUP)
+                    {
+                        p2 = o2.group_item.pinned;
+                    }
 
-                    if (p1 && !p2) return -1;  // o1 pinned, o2 not → o1 first
-                    if (!p1 && p2) return 1;   // o2 pinned, o1 not → o2 first
+                    if (p1 && !p2)
+                    {
+                        return -1;
+                    }  // o1 pinned, o2 not → o1 first
+                    if (!p1 && p2)
+                    {
+                        return 1;
+                    }   // o2 pinned, o1 not → o2 first
                     return 0;                   // both same → keep original order
                 }
             };
