@@ -277,12 +277,24 @@ public class FriendListFragment extends Fragment
 
                 if (dir > 0) {
                     reveal.setBackgroundResource(R.drawable.swipe_reveal_pin_bg);
-                    if (pin_icon != null) { pin_icon.setVisibility(View.VISIBLE); }
-                    if (unpin_icon != null) { unpin_icon.setVisibility(View.GONE); }
+                    if (pin_icon != null)
+                    {
+                        pin_icon.setVisibility(View.VISIBLE);
+                    }
+                    if (unpin_icon != null)
+                    {
+                        unpin_icon.setVisibility(View.GONE);
+                    }
                 } else {
                     reveal.setBackgroundResource(R.drawable.swipe_reveal_unpin_bg);
-                    if (pin_icon != null) { pin_icon.setVisibility(View.GONE); }
-                    if (unpin_icon != null) { unpin_icon.setVisibility(View.VISIBLE); }
+                    if (pin_icon != null)
+                    {
+                        pin_icon.setVisibility(View.GONE);
+                    }
+                    if (unpin_icon != null)
+                    {
+                        unpin_icon.setVisibility(View.VISIBLE);
+                    }
                 }
 
                 // direction changed (or first frame of this swipe)? start both icons
@@ -351,10 +363,16 @@ public class FriendListFragment extends Fragment
                 }
                 ImageView pin_icon = (ImageView) row.findViewById(R.id.swipe_reveal_pin_icon);
                 set_icon_idle(pin_icon);
-                if (pin_icon != null) { pin_icon.setVisibility(View.GONE); }
+                if (pin_icon != null)
+                {
+                    pin_icon.setVisibility(View.GONE);
+                }
                 ImageView unpin_icon = (ImageView) row.findViewById(R.id.swipe_reveal_unpin_icon);
                 set_icon_idle(unpin_icon);
-                if (unpin_icon != null) { unpin_icon.setVisibility(View.GONE); }
+                if (unpin_icon != null)
+                {
+                    unpin_icon.setVisibility(View.GONE);
+                }
                 last_swipe_dir = 0;
                 swipe_armed = false;
             }
