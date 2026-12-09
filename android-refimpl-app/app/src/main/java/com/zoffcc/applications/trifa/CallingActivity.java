@@ -781,40 +781,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         catch (Exception e)
         {
         }
-        video_box_aec_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() != MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        video_box_aec_button.setText("AEC: " + get_aec_active());
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-                else if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        set_aec_active(1 - get_aec_active());
-                        video_box_aec_button.setText("AEC: " + get_aec_active());
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-                else
-                {
-                }
-                return true;
-            }
-        });
+        setupVideoBoxAecButtonTouchListener();
 
 
         if (PREF__X_misc_button_enabled)
@@ -1089,6 +1056,45 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupVideoBoxAecButtonTouchListener()
+    {
+        video_box_aec_button.setOnTouchListener(new View.OnTouchListener()
+        {
+            @Override
+            public boolean onTouch(View v, MotionEvent event)
+            {
+                if (event.getAction() != MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        video_box_aec_button.setText("AEC: " + get_aec_active());
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                else if (event.getAction() == MotionEvent.ACTION_UP)
+                {
+                    try
+                    {
+                        set_aec_active(1 - get_aec_active());
+                        video_box_aec_button.setText("AEC: " + get_aec_active());
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                else
+                {
+                }
+                return true;
+            }
+        });
     }
 
     // ---- extracted from onCreate ----
