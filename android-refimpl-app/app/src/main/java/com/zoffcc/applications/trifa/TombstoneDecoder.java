@@ -18,7 +18,7 @@ public class TombstoneDecoder
     private static final int VALUE_16 = 16;
     private static final int VALUE_4 = 4;
     private static final int VALUE_64 = 64;
-    private static final float VALUE_0X7F = 0x7F;
+    private static final int VALUE_0X7F = 0x7F;
     private static final int VALUE_0X80 = 0x80;
     private static final int VALUE_8 = 8;
     private static final int VALUE_5 = 5;
