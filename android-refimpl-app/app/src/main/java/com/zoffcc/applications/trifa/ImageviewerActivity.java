@@ -467,7 +467,10 @@ public class ImageviewerActivity extends AppCompatActivity
 
     private boolean isImage(String path)
     {
-        if (path == null) return false;
+        if (path == null)
+        {
+            return false;
+        }
         try
         {
             String lower = path.toLowerCase(Locale.US);
@@ -520,7 +523,10 @@ public class ImageviewerActivity extends AppCompatActivity
 
             String path = msg.filename_fullpath;
             String uriStr = msg.getfile_uri();
-            if (uriStr == null || uriStr.isEmpty()) uriStr = path;
+            if (uriStr == null || uriStr.isEmpty())
+            {
+                uriStr = path;
+            }
 
             // Strictly check if the strings are actual URI schemes
             boolean is_uri = uriStr != null
@@ -540,7 +546,10 @@ public class ImageviewerActivity extends AppCompatActivity
                     try
                     {
                         String type = getContentResolver().getType(shareUri);
-                        if (type != null) mimeType = type;
+                        if (type != null)
+                        {
+                            mimeType = type;
+                        }
                     }
                     catch (Exception ignored)
                     {
@@ -602,7 +611,10 @@ public class ImageviewerActivity extends AppCompatActivity
                     try
                     {
                         String type = getContentResolver().getType(shareUri);
-                        if (type != null) mimeType = type;
+                        if (type != null)
+                        {
+                            mimeType = type;
+                        }
                     }
                     catch (Exception ignored)
                     {
