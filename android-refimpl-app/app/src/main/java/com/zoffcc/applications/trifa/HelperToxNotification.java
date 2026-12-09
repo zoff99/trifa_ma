@@ -209,10 +209,22 @@ public class HelperToxNotification
 
     // Helper to keep the switch statement clean
     private static int getSmallIconForState(int a_TOXCONNECTION) {
-        if (manually_logged_out || a_TOXCONNECTION == CONNECTION_STATUS_MANUAL_LOGOUT) return R.drawable.circle_manuallyoffline_notification;
-        if (bootstrapping) return R.drawable.circle_orange_notification;
-        if (a_TOXCONNECTION == 0) return R.drawable.circle_red_notification;
-        if (PREF__orbot_enabled) return R.drawable.circle_torproxy_notification;
+        if (manually_logged_out || a_TOXCONNECTION == CONNECTION_STATUS_MANUAL_LOGOUT)
+        {
+            return R.drawable.circle_manuallyoffline_notification;
+        }
+        if (bootstrapping)
+        {
+            return R.drawable.circle_orange_notification;
+        }
+        if (a_TOXCONNECTION == 0)
+        {
+            return R.drawable.circle_red_notification;
+        }
+        if (PREF__orbot_enabled)
+        {
+            return R.drawable.circle_torproxy_notification;
+        }
         return R.drawable.circle_green_notification; // TCP or UDP
     }
 
@@ -234,8 +246,16 @@ public class HelperToxNotification
                     long counter = 0;
                     while (MainActivity.tox_service_fg == null) {
                         counter++;
-                        if (counter > 10) break;
-                        try { Thread.sleep(100); } catch (Exception ignored) {}
+                        if (counter > 10)
+                        {
+                            break;
+                        }
+                        try
+                        {
+                            Thread.sleep(100);
+                        } catch (Exception ignored)
+                        {
+                        }
                     }
 
                     try
