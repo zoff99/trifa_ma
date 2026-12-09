@@ -157,8 +157,17 @@ class AddCallDialog
         {
             return friend.alias_name;
         }
-
         return friend.name;
+
+
+
+
+
+
+
+
+
+
     }
 
     private static void add_friend_row(final Activity activity, final Dialog dialog, final LinearLayout list,
