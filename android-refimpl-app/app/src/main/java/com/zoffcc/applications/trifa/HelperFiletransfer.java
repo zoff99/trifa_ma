@@ -1112,11 +1112,13 @@ public class HelperFiletransfer
 
                 // Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:" + filename2 + " " + SD_CARD_FILES_OUTGOING_WRAPPER_DIR);
 
-                if (counter > VALUE_5000)
+                if (!(counter > VALUE_5000))
                 {
-                    Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:005");
-                    return null;
+                    continue;
                 }
+                Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:005");
+                return null;
+
             }
 
             ret.filepath_wrapped = SD_CARD_FILES_OUTGOING_WRAPPER_DIR;
