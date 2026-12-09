@@ -291,7 +291,8 @@ public class ImageviewerActivity extends AppCompatActivity
                         // --- FORCE RESET OTHER PAGES ---
                         // Loop through all children currently in the RecyclerView's memory.
                         // If a child is NOT the current page, reset its zoom/rotation.
-                        for (int i = 0; i < recyclerView.getChildCount(); i++) {
+                        for (int i = 0; i < recyclerView.getChildCount(); i++)
+                        {
                             View child = recyclerView.getChildAt(i);
                             int childPos = recyclerView.getChildAdapterPosition(child);
 
