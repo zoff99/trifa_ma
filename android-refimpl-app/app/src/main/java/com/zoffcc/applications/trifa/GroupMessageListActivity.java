@@ -878,6 +878,123 @@ public class GroupMessageListActivity extends AppCompatActivity
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
 
+        setupRecordAudioLongClickListener();
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+
+        audio_rec_popup_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                if (ml_is_rec_ok)
+                {
+                    return;
+                }
+
+                if (ml_is_recording)
+                {
+                    ml_is_rec_ok = true;
+                    ml_is_recording = false;
+                    return;
+                }
+            }
+        });
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+
+        audio_rec_popup_time.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                if (ml_is_rec_ok)
+                {
+                    return;
+                }
+
+                if (ml_is_recording)
+                {
+                    ml_is_rec_ok = true;
+                    ml_is_recording = false;
+                    return;
+                }
+            }
+        });
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+
+        audio_rec_popup_container.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                if (ml_is_rec_ok)
+                {
+                    return;
+                }
+
+                if (ml_is_recording)
+                {
+                    ml_is_rec_ok = true;
+                    ml_is_recording = false;
+                    return;
+                }
+            }
+        });
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+
+        ml_button_recaudio.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(final View v)
+            {
+                if (ml_is_rec_ok)
+                {
+                    return;
+                }
+
+                if (ml_is_recording)
+                {
+                    ml_is_rec_ok = true;
+                    ml_is_recording = false;
+                    return;
+                }
+
+                display_toast(v.getContext().getString(R.string.MessageListActivity_longpress_to_record_audiomsg),
+                              false, 0);
+            }
+        });
+
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+
+        HelperGeneric.perf_log(TAG, "group/act:onCreate:audio-rec-listeners +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        perf_t = SystemClock.elapsedRealtime();
+        HelperGeneric.perf_log(TAG, "group/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        Log.i(TAG, "onCreate:099");
+        ChatUI.setup(this, ChatUI.GROUP, messageSearchView);
+        oncreate_finished = true;
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+    }
+
+    // ---- extracted from onCreate ----
+    private void setupRecordAudioLongClickListener()
+    {
         ml_button_recaudio.setOnLongClickListener(new View.OnLongClickListener()
         {
             @Override
@@ -1154,117 +1271,6 @@ public class GroupMessageListActivity extends AppCompatActivity
                 return true;
             }
         });
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        audio_rec_popup_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
-            }
-        });
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        audio_rec_popup_time.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
-            }
-        });
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        audio_rec_popup_container.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
-            }
-        });
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        ml_button_recaudio.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
-
-                display_toast(v.getContext().getString(R.string.MessageListActivity_longpress_to_record_audiomsg),
-                              false, 0);
-            }
-        });
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:audio-rec-listeners +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
-        Log.i(TAG, "onCreate:099");
-        ChatUI.setup(this, ChatUI.GROUP, messageSearchView);
-        oncreate_finished = true;
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
     }
 
     // ---- extracted from onCreate ----
