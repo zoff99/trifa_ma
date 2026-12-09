@@ -81,7 +81,7 @@ public class HelperFriend
 
         try
         {
-            String pubkey_temp = tox_friend_get_public_key__wrapper(friendnum);
+            tox_friend_get_public_key__wrapper(friendnum);  // kept for side effects (was assigned to unused variable "pubkey_temp")
             // Log.i(TAG, "main_get_friend:pubkey=" + pubkey_temp + " fnum=" + friendnum);
             List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
                     tox_public_key_stringEq(tox_friend_get_public_key__wrapper(friendnum)).
@@ -1300,17 +1300,17 @@ public class HelperFriend
                         {
                             try
                             {
-                                String msg_id_as_hex_string = HelperGeneric.bytesToHex(msg_id_buffer.array(),
+                                HelperGeneric.bytesToHex(msg_id_buffer.array(),
                                                                                        msg_id_buffer.arrayOffset(),
-                                                                                       msg_id_buffer.limit());
+                                                                                       msg_id_buffer.limit());  // kept for side effects (was assigned to unused variable "msg_id_as_hex_string")
                                 // Log.i(TAG, "send_friend_msg_receipt_v2_wrapper:send delayed -> now msgid=" +
                                 //           msg_id_as_hex_string);
 
                                 try
                                 {
-                                    int res = MainActivity.tox_util_friend_send_msg_receipt_v2(friend_number,
+                                    MainActivity.tox_util_friend_send_msg_receipt_v2(friend_number,
                                                                                                t_sec_receipt,
-                                                                                               msg_id_buffer);
+                                                                                               msg_id_buffer);  // kept for side effects (was assigned to unused variable "res")
 
                                     // Log.i(TAG, "send_friend_msg_receipt_v2_wrapper:ACK:1:res=" + res + " f=" +
                                     //           get_friend_name_from_num(friend_number));
@@ -1323,9 +1323,9 @@ public class HelperFriend
                                         if (relay_for_friend != null)
                                         {
                                             // if friend has a relay, send the "msg receipt" also to the relay. just to be sure.
-                                            int res_relay = MainActivity.tox_util_friend_send_msg_receipt_v2(
+                                            MainActivity.tox_util_friend_send_msg_receipt_v2(
                                                     tox_friend_by_public_key__wrapper(relay_for_friend), t_sec_receipt,
-                                                    msg_id_buffer);
+                                                    msg_id_buffer);  // kept for side effects (was assigned to unused variable "res_relay")
 
                                             // Log.i(TAG,
                                             //      "send_friend_msg_receipt_v2_wrapper:ACK:2:res_relay=" + res_relay +
@@ -1572,8 +1572,8 @@ public class HelperFriend
                 byte[] data_bin = temp_string.getBytes(); // TODO: use specific characterset
                 int data_bin_len = data_bin.length;
                 data_bin[0] = (byte) CONTROL_PROXY_MESSAGE_TYPE_PUSH_URL_FOR_FRIEND.value; // replace "A" with pkgID
-                final int res = tox_friend_send_lossless_packet(tox_friend_by_public_key__wrapper(friend_pubkey),
-                                                                data_bin, data_bin_len);
+                tox_friend_send_lossless_packet(tox_friend_by_public_key__wrapper(friend_pubkey),
+                                                                data_bin, data_bin_len);  // kept for side effects (was assigned to unused variable "res")
                 // Log.i(TAG, "send_pushurl_to_friend:" +
                 //           get_friend_name_from_pubkey(friend_pubkey) + ":send push url:RES=" + res);
             }
