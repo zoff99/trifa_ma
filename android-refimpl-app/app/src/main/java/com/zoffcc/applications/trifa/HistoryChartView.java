@@ -369,13 +369,16 @@ public class HistoryChartView extends View
         final float drawW;
         final float drawH;
         final float cornerRadius;
-        if (isExporting) {
+        if (isExporting)
+        {
             // Tiny gap between blocks: at least 2px, otherwise 10% of the minute cell
             final float gap = Math.max(2f, minuteWidthPx * 0.1f);
             drawW = minuteWidthPx - gap;
             drawH = Math.max(VALUE_4F * density, laneHeight * VALUE_0_85F);
             cornerRadius = 0f;
-        } else {
+        }
+        else
+        {
             drawW = squareSize;
             drawH = squareSize;
             cornerRadius = VALUE_4F;
