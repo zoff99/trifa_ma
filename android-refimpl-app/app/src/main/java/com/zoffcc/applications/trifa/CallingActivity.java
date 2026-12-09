@@ -1303,10 +1303,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         // blocked the next incoming call from getting a free slot.
         for (final Callstate call : Callstate.SLOT)
         {
-            if ((call != null) && (call.state != 0))
+            if (!((call != null) && (call.state != 0)))
             {
-                call.reset_values();
+                continue;
             }
+            call.reset_values();
+
         }
 
         HelperCall.update_av_active_flag();
