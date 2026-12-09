@@ -20,7 +20,6 @@
 package com.zoffcc.applications.trifa;
 
 
-import android.provider.CallLog;
 import android.telecom.Call;
 import android.util.Log;
 
