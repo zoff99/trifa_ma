@@ -209,20 +209,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
         textView.setText(name_prefix + fl.name);
-        try
-        {
-            if (fl.alias_name != null)
-            {
-                if (fl.alias_name.length() > 0)
-                {
-                    textView.setText(name_prefix + fl.alias_name);
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        bindAliasOrName(fl, name_prefix);
 
         statusText.setText(fl.status_message);
 
@@ -549,6 +536,25 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
 
 
+    }
+
+    // ---- extracted from bindFriendList ----
+    private void bindAliasOrName(FriendList fl, String name_prefix)
+    {
+        try
+        {
+            if (fl.alias_name != null)
+            {
+                if (fl.alias_name.length() > 0)
+                {
+                    textView.setText(name_prefix + fl.alias_name);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from bindFriendList ----
