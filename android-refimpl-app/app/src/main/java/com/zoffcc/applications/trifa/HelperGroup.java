@@ -2922,10 +2922,12 @@ public class HelperGroup
         Iterator<Long> iterator = lookup_ngc_incoming_video_peer_list.values().iterator();
         while (iterator.hasNext())
         {
-            if (iterator.next() < (System.currentTimeMillis() - (VALUE_5 * VALUE_1000)))
+            if (!(iterator.next() < (System.currentTimeMillis() - (VALUE_5 * VALUE_1000))))
             {
-                iterator.remove();
+                continue;
             }
+            iterator.remove();
+
         }
     }
 
