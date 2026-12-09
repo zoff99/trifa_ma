@@ -62,7 +62,7 @@ public class ConferencePeerInfoActivity extends AppCompatActivity
         Intent intent = getIntent();
         peer_pubkey = intent.getStringExtra("peer_pubkey");
         conf_id = intent.getStringExtra("conf_id");
-        final long conference_num = tox_conference_by_confid__wrapper(conf_id);
+        tox_conference_by_confid__wrapper(conf_id);  // kept for side effects (was assigned to unused variable "conference_num")
 
         profile_icon = (de.hdodenhof.circleimageview.CircleImageView) findViewById(R.id.pi_profile_icon);
         peer_toxid = (TextView) findViewById(R.id.pi_toxprvkey_textview);
@@ -171,7 +171,6 @@ public class ConferencePeerInfoActivity extends AppCompatActivity
                     {
                         int peer_color_fg = getResources().getColor(R.color.colorPrimaryDark);
                         int peer_color_bg = getResources().getColor(R.color.material_drawer_background);
-                        int alpha_value = 160;
 
                         peer_color_bg = ChatColors.get_shade(
                             ChatColors.PeerAvatarColors[hash_to_bucket(peer_pubkey, ChatColors.get_size())],
