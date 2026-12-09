@@ -2318,60 +2318,7 @@ public class GroupMessageListActivity extends AppCompatActivity
 
         // 2. Sort the MidPeerEntry snapshot directly before building the UI list
         List<MainActivity.MidPeerEntry> sorted_mid_peers = new ArrayList<>(mid_peers);
-        try
-        {
-            String finalSelf_pubkey = self_pubkey;
-            Collections.sort(sorted_mid_peers, new Comparator<MainActivity.MidPeerEntry>()
-            {
-                @Override
-                public int compare(MainActivity.MidPeerEntry p1, MainActivity.MidPeerEntry p2)
-                {
-                    // --- TIER 1: Myself always first ---
-                    boolean p1_self =
-                            p1.identity_key_hex != null && p1.identity_key_hex.equalsIgnoreCase(finalSelf_pubkey);
-                    boolean p2_self =
-                            p2.identity_key_hex != null && p2.identity_key_hex.equalsIgnoreCase(finalSelf_pubkey);
-                    if (p1_self && !p2_self)
-                    {
-                            return -1;
-                    }
-                    if (!p1_self && p2_self)
-                    {
-                            return 1;
-                    }
-                    if (p1_self && p2_self)
-                    {
-                            return 0;
-                    }
-
-                    // --- TIER 2: Online before Offline (0=NONE, 1=TCP, 2=UDP) ---
-                    boolean p1_online = (p1.connection_status != 0);
-                    boolean p2_online = (p2.connection_status != 0);
-                    if (p1_online && !p2_online)
-                    {
-                            return -1;
-                    }
-                    if (!p1_online && p2_online)
-                    {
-                            return 1;
-                    }
-
-                    // --- TIER 3: Role order (FOUNDER=0, MOD=1, USER=2, OBSERVER=3) ---
-                    if (p1.role != p2.role)
-                    {
-                        return Integer.compare(p1.role, p2.role);
-                    }
-
-                    // --- TIER 4: Alphabetical by nickname ---
-                    String name1 = p1.nickname != null ? p1.nickname : "";
-                    String name2 = p2.nickname != null ? p2.nickname : "";
-                    return name1.compareToIgnoreCase(name2);
-                }
-            });
-        }
-        catch (Exception ignored)
-        {
-        }
+        sortPeerListEntries(self_pubkey, sorted_mid_peers);
 
         HelperGeneric.perf_log(TAG, "peers:sort +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
     perf_t = SystemClock.elapsedRealtime();
@@ -2466,6 +2413,65 @@ public class GroupMessageListActivity extends AppCompatActivity
         last_peer_list_db_version = db_version_at_build_start;
         next_new_tag_expiry = new_tag_expiry;
         HelperGeneric.perf_log(TAG, "peers:persistent-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+    }
+
+    // ---- extracted from bindPeerListPersistentMode ----
+    private void sortPeerListEntries(String self_pubkey, List<MainActivity.MidPeerEntry> sorted_mid_peers)
+    {
+        try
+        {
+            String finalSelf_pubkey = self_pubkey;
+            Collections.sort(sorted_mid_peers, new Comparator<MainActivity.MidPeerEntry>()
+            {
+                @Override
+                public int compare(MainActivity.MidPeerEntry p1, MainActivity.MidPeerEntry p2)
+                {
+                    // --- TIER 1: Myself always first ---
+                    boolean p1_self =
+                            p1.identity_key_hex != null && p1.identity_key_hex.equalsIgnoreCase(finalSelf_pubkey);
+                    boolean p2_self =
+                            p2.identity_key_hex != null && p2.identity_key_hex.equalsIgnoreCase(finalSelf_pubkey);
+                    if (p1_self && !p2_self)
+                    {
+                            return -1;
+                    }
+                    if (!p1_self && p2_self)
+                    {
+                            return 1;
+                    }
+                    if (p1_self && p2_self)
+                    {
+                            return 0;
+                    }
+
+                    // --- TIER 2: Online before Offline (0=NONE, 1=TCP, 2=UDP) ---
+                    boolean p1_online = (p1.connection_status != 0);
+                    boolean p2_online = (p2.connection_status != 0);
+                    if (p1_online && !p2_online)
+                    {
+                            return -1;
+                    }
+                    if (!p1_online && p2_online)
+                    {
+                            return 1;
+                    }
+
+                    // --- TIER 3: Role order (FOUNDER=0, MOD=1, USER=2, OBSERVER=3) ---
+                    if (p1.role != p2.role)
+                    {
+                        return Integer.compare(p1.role, p2.role);
+                    }
+
+                    // --- TIER 4: Alphabetical by nickname ---
+                    String name1 = p1.nickname != null ? p1.nickname : "";
+                    String name2 = p2.nickname != null ? p2.nickname : "";
+                    return name1.compareToIgnoreCase(name2);
+                }
+            });
+        }
+        catch (Exception ignored)
+        {
+        }
     }
 
     @Override
