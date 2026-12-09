@@ -30,13 +30,9 @@ public class PowerReceiver extends BroadcastReceiver
     @Override
     public void onReceive(Context context, Intent intent)
     {
-        int status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
-        boolean isCharging =
-                status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL;
+        intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1);  // kept for side effects (was assigned to unused variable "status")
 
-        int chargePlug = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1);
-        boolean usbCharge = chargePlug == BatteryManager.BATTERY_PLUGGED_USB;
-        boolean acCharge = chargePlug == BatteryManager.BATTERY_PLUGGED_AC;
+        intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1);  // kept for side effects (was assigned to unused variable "chargePlug")
 
         if (intent.getAction() == Intent.ACTION_POWER_CONNECTED)
         {
