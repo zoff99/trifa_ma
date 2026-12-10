@@ -4632,6 +4632,7 @@ public class MainActivity extends AppCompatActivity
         // ACK new Notification token --------------------------
         try
         {
+            // FLOW push | in | ui | pending new token found -> dialog asks user to use it (yes/no)
             if (get_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK) != null)
             {
                 // ok we have a new token, show the user a dialog to ask if we should use it
@@ -4642,6 +4643,7 @@ public class MainActivity extends AppCompatActivity
                                                                                      {
                                                                                          try
                                                                                          {
+                                                                                             // FLOW push | in | db | user declined new token -> drop pending ACK token
                                                                                              del_g_opts(
                                                                                                      NOTIFICATION_TOKEN_DB_KEY_NEED_ACK);
                                                                                          }
@@ -4660,15 +4662,18 @@ public class MainActivity extends AppCompatActivity
                             {
                                 try
                                 {
+                                    // FLOW push | in | db | user accepted new token -> activate it, clear pending ACK
                                     String new_token = get_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK);
                                     set_g_opts(NOTIFICATION_TOKEN_DB_KEY, new_token);
                                     del_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK);
                                     if (PREF__use_push_service)
                                     {
                                         // now send token to all friends
+                                        // FLOW push | out | proc | accepted new token -> send own push URL to all friends
                                         send_pushurl_to_all_friends();
                                     }
                                     // now send token to my relay
+                                    // FLOW toxproxy | out | proc | accepted new token -> send push token to own relay
                                     send_pushtoken_to_relay();
                                 }
                                 catch (Exception e)
