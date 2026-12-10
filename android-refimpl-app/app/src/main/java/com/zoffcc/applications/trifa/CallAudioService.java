@@ -477,13 +477,10 @@ public class CallAudioService extends Service
             mute_title = context_gas_static.getString(R.string.call_action_unmute);
         }
 
-        GoogleMaterial.Icon speaker_icon = GoogleMaterial.Icon.gmd_volume_off;
+        boolean speaker_is_on = false;
         try
         {
-            if (Callstate.get().audio_speaker)
-            {
-                speaker_icon = GoogleMaterial.Icon.gmd_volume_up;
-            }
+            speaker_is_on = Callstate.get().audio_speaker;
         }
         catch (Throwable e)
         {
@@ -492,8 +489,7 @@ public class CallAudioService extends Service
 
         Bitmap mute_bitmap = drawableToBitmap(
                 new IconicsDrawable(context_gas_static).icon(mute_icon).color(icon_color).sizeDp(VALUE_24));
-        Bitmap speaker_bitmap = drawableToBitmap(
-                new IconicsDrawable(context_gas_static).icon(speaker_icon).color(icon_color).sizeDp(VALUE_24));
+        Bitmap speaker_bitmap = make_speaker_bitmap(speaker_is_on, icon_color);
         Bitmap hangup_bitmap = drawableToBitmap(
                 new IconicsDrawable(context_gas_static).icon(GoogleMaterial.Icon.gmd_call_end).color(
                         Color.WHITE).sizeDp(VALUE_24));
@@ -968,6 +964,35 @@ public class CallAudioService extends Service
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /**
+     * Icon of the speaker button in the notification. It shows what is
+     * selected right now:
+     *   loudspeaker -> speaker with sound waves
+     *   earpiece    -> phone handset
+     */
+    private static Bitmap make_speaker_bitmap(boolean speaker_is_on, int icon_color)
+    {
+        try
+        {
+            if (speaker_is_on)
+            {
+                return drawableToBitmap(new IconicsDrawable(context_gas_static).icon(
+                        GoogleMaterial.Icon.gmd_volume_up).color(icon_color).sizeDp(VALUE_24));
+            }
+
+            Drawable handset = ContextCompat.getDrawable(context_gas_static, R.drawable.call_ic_earpiece);
+            handset = handset.mutate();
+            handset.setTint(icon_color);
+            return drawableToBitmap(handset);
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+            return drawableToBitmap(new IconicsDrawable(context_gas_static).icon(
+                    GoogleMaterial.Icon.gmd_volume_up).color(icon_color).sizeDp(VALUE_24));
         }
     }
 
