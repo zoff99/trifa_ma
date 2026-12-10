@@ -1329,6 +1329,7 @@ public class MainActivity extends AppCompatActivity
         PREF__notification_show_content = settings.getBoolean("notification_show_content", false);
         PREF__notification = settings.getBoolean("notifications_new_message", true);
         PREF__software_echo_cancel = settings.getBoolean("software_echo_cancel", false);
+        PREF__use_software_aec = settings.getBoolean("use_software_aec", false);
         PREF__X_persistent_peerlist = settings.getBoolean("X_persistent_peerlist", true);
         PREF__fps_half = settings.getBoolean("fps_half", false);
         PREF__h264_encoder_use_intra_refresh = settings.getBoolean("h264_encoder_use_intra_refresh", true);
@@ -4028,6 +4029,7 @@ public class MainActivity extends AppCompatActivity
         PREF__notification_show_content = settings.getBoolean("notification_show_content", false);
         PREF__notification = settings.getBoolean("notifications_new_message", true);
         PREF__software_echo_cancel = settings.getBoolean("software_echo_cancel", false);
+        PREF__use_software_aec = settings.getBoolean("use_software_aec", false);
         PREF__X_persistent_peerlist = settings.getBoolean("X_persistent_peerlist", true);
         PREF__fps_half = settings.getBoolean("fps_half", false);
         PREF__h264_encoder_use_intra_refresh = settings.getBoolean("h264_encoder_use_intra_refresh", true);
