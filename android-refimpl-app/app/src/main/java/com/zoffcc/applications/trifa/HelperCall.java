@@ -1084,8 +1084,13 @@ public class HelperCall
             final long bottom_friend = bottom.friend_number;
             final int top_gain = top.play_gain_percent;
             final int bottom_gain = bottom.play_gain_percent;
+            // loudspeaker or earpiece is a setting of the phone, not of one
+            // call, so both calls must keep the value that is used now
+            final boolean speaker_is_on = top.audio_speaker;
 
             Callstate.promote_to_primary(1);
+            top.audio_speaker = speaker_is_on;
+            bottom.audio_speaker = speaker_is_on;
             native_set_call_slot(bottom_friend, 0);
             native_set_call_slot(top_friend, 1);
 
