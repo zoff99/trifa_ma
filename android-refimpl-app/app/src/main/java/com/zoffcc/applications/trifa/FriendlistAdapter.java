@@ -318,8 +318,76 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     @Override
     public String getSectionText(int position)
     {
-        // set fastscroller bluble text
-        return " ";
+        // fast scroller bubble: show the name of the row at the scroll position.
+        // the main list is ordered by activity (pinned, online, last online),
+        // not alphabetically, so a name helps more than an initial letter.
+        try
+        {
+            final CombinedFriendsAndConferences item = this.friendlistitems.get(position);
+            if (item == null)
+            {
+                return " ";
+            }
+
+            String name = null;
+            if (item.is_friend == COMBINED_IS_FRIEND)
+            {
+                if (item.friend_item != null)
+                {
+                    // same precedence as the row itself: alias first, then name
+                    name = item.friend_item.alias_name;
+                    if (name == null || name.trim().length() == 0)
+                    {
+                        name = item.friend_item.name;
+                    }
+                }
+            }
+            else if (item.is_friend == COMBINED_IS_GROUP)
+            {
+                if (item.group_item != null)
+                {
+                    name = item.group_item.name;
+                }
+            }
+            else if (item.is_friend == COMBINED_IS_CONFERENCE)
+            {
+                if (item.conference_item != null)
+                {
+                    name = item.conference_item.name;
+                }
+            }
+
+            if (name == null)
+            {
+                return " ";
+            }
+
+            name = name.trim();
+            if (name.length() == 0)
+            {
+                return " ";
+            }
+
+            // keep the bubble small: cut long names and mark them with "..."
+            final int max_chars = 14;
+            if (name.length() > max_chars)
+            {
+                int cut = max_chars;
+                // do not cut in the middle of an emoji (surrogate pair)
+                if (Character.isHighSurrogate(name.charAt(cut - 1)))
+                {
+                    cut = cut - 1;
+                }
+                return name.substring(0, cut) + "...";
+            }
+
+            return name;
+        }
+        catch (Exception e)
+        {
+            // a bubble must never crash scrolling (e.g. position out of range)
+            return " ";
+        }
     }
 
     public void setFilter(String filter)
