@@ -86,6 +86,7 @@ import static com.zoffcc.applications.nativeaudio.NativeAudio.get_vu_in;
 import static com.zoffcc.applications.nativeaudio.NativeAudio.get_vu_out;
 import static com.zoffcc.applications.nativeaudio.NativeAudio.set_aec_active;
 import static com.zoffcc.applications.nativeaudio.NativeAudio.set_rnnoise_active;
+import static com.zoffcc.applications.nativeaudio.NativeAudio.set_rnnoise_playback_active;
 import static com.zoffcc.applications.nativeaudio.NativeAudio.set_rec_preset;
 import static com.zoffcc.applications.trifa.CameraWrapper.camera_preview_call_back_ts_first_frame;
 import static com.zoffcc.applications.trifa.CameraWrapper.getRotation;
@@ -4950,6 +4951,17 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             try
             {
                 set_rnnoise_active(ns_on ? 1 : 0);
+            }
+            catch (Throwable t)
+            {
+                t.printStackTrace();
+            }
+
+            // the same toggle also controls rnnoise on the incoming audio,
+            // otherwise the playback path keeps running with its flag at 0
+            try
+            {
+                set_rnnoise_playback_active(ns_on ? 1 : 0);
             }
             catch (Throwable t)
             {
