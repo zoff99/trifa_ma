@@ -1490,10 +1490,13 @@ static void rnnoise_process_playback_buffer(int16_t *pcm, int sample_count)
     while ((offset + FRAME_SIZE) <= sample_count)
     {
         int i = 0;
-        // convert int16 (-32768..32767) to float (-1.0 .. 1.0)
+        // RNNoise expects float samples in the int16 range (-32768..32767),
+        // NOT normalized to -1.0..1.0. The mic path and RNNoise's own
+        // examples feed raw int16 values. Dividing by 32768 here made the
+        // model see near-silence and pass everything through unchanged.
         for (i = 0; i < FRAME_SIZE; i++)
         {
-            buf[i] = (float) pcm[offset + i] / 32768.0f;
+            buf[i] = (float) pcm[offset + i];
         }
 
         rnnoise_process_frame(RNNoise_playback_sts, buf, buf);
@@ -1501,7 +1504,7 @@ static void rnnoise_process_playback_buffer(int16_t *pcm, int sample_count)
         // convert back to int16, clamping so we can never overflow
         for (i = 0; i < FRAME_SIZE; i++)
         {
-            float v = buf[i] * 32768.0f;
+            float v = buf[i];
             if (v < (float) INT16_MIN)
             {
                 v = (float) INT16_MIN;
