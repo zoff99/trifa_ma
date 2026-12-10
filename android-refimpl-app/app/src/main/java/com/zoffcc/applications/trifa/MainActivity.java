@@ -602,7 +602,7 @@ public class MainActivity extends AppCompatActivity
     // 120 is also valid!!
     static int FRAME_SIZE_FIXED = 40; // this is only for recording audio!
     static int PREF__X_audio_recording_frame_size = FRAME_SIZE_FIXED; // !! 120 seems to work also !!
-    static boolean PREF__use_software_aec = true;
+    static boolean PREF__use_software_aec = false;
     static boolean PREF__allow_screen_off_in_audio_call = true;
     static boolean PREF__use_H264_hw_encoding = true;
     static String PREF__camera_get_preview_format = "YV12"; // "YV12"; // "NV21";
