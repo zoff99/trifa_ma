@@ -4204,13 +4204,21 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     {
                         if (!dh._Detect())
                         {
-                            if (PREF__use_software_aec)
+                            try
                             {
-                                set_aec_active(0); // --ACTIVE--
+                                if (PREF__use_software_aec)
+                                {
+                                    set_aec_active(1); // --ACTIVE--
+                                }
+                                else
+                                {
+                                    set_aec_active(0);
+                                }
                             }
-                            else
+                            catch (Throwable t)
                             {
-                                set_aec_active(0);
+                                // Native audio may not be ready yet; never crash call setup.
+                                t.printStackTrace();
                             }
                             AudioManager manager = (AudioManager) context_s.getSystemService(Context.AUDIO_SERVICE);
                             set_audio_to_loudspeaker(manager);

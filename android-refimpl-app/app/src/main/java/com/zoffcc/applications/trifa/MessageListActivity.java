@@ -2250,13 +2250,21 @@ public class MessageListActivity extends AppCompatActivity
                     if (Callstate.get().state == 0)
                     {
                         Log.i(TAG, "CALL:start:(2.1):show activity");
-                        if (PREF__use_software_aec)
+                        try
                         {
-                            set_aec_active(0); // --ACTIVE--
+                            if (PREF__use_software_aec)
+                            {
+                                set_aec_active(1); // --ACTIVE--
+                            }
+                            else
+                            {
+                                set_aec_active(0);
+                            }
                         }
-                        else
+                        catch (Throwable t)
                         {
-                            set_aec_active(0);
+                            // Native audio may not be ready yet; never crash call setup.
+                            t.printStackTrace();
                         }
 
                         Callstate.get().begin_new_call(CallEvents.next_number());
