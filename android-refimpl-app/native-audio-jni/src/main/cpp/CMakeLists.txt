@@ -49,6 +49,9 @@ add_library(native-audio-jni SHARED
         native-audio-jni.c
         )
 
+# Keep it optimized even in debug builds
+target_compile_options(native-audio-jni PRIVATE -O3)
+
 # Include libraries needed for native-audio-jni lib
 target_link_libraries(native-audio-jni
         android
@@ -56,3 +59,4 @@ target_link_libraries(native-audio-jni
         rnnoiselib1
         log
         OpenSLES)
+

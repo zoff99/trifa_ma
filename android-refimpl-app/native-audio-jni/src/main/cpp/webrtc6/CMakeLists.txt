@@ -112,3 +112,6 @@ add_library(
         STATIC
         ${SOURCE}
 )
+
+# Keep it optimized even in debug builds
+target_compile_options(aec2 PRIVATE -O3)
