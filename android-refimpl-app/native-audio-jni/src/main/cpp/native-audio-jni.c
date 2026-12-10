@@ -97,6 +97,12 @@ bool filteraudio_used = false;
 
 int16_t *pcm_buf_resampled;
 int16_t *pcm_buf_out_resampled;
+// 16 kHz copy of the NSx-filtered playback buffer, kept so the AEC
+// far-end feed can reuse it instead of downsampling 48 kHz again.
+// pcm_buf_play_nsx_16k_samples counts the valid samples for the
+// CURRENT playback buffer; 0 means "not available, downsample instead".
+int16_t *pcm_buf_play_nsx_16k = NULL;
+int pcm_buf_play_nsx_16k_samples = 0;
 #endif
 
 #include "rnnoise1/include/rnnoise.h"
@@ -1047,6 +1053,7 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_createBufferQueueAudio
 
         pcm_buf_resampled = calloc(1, sizeof(int16_t) * samples_per_frame_for_48000_40ms);
         pcm_buf_out_resampled = calloc(1, sizeof(int16_t) * samples_per_frame_for_48000_40ms);
+        pcm_buf_play_nsx_16k = calloc(1, sizeof(int16_t) * samples_per_frame_for_48000_40ms);
 
         // ----------------------------------------------------------
         // Noise Suppression
@@ -1588,6 +1595,17 @@ static void nsx_process_playback_buffer(int16_t *pcm, int sample_count)
     // 16 kHz -> 48 kHz, back into the original buffer
     upsample_16000_to_48000_basic(buf_16k_out, pcm, samples_16k);
 
+    // keep the 16 kHz result so the AEC far-end feed in PlayPCM16 can
+    // reuse it instead of downsampling the 48 kHz buffer a second time
+    if (pcm_buf_play_nsx_16k != NULL)
+    {
+        if (samples_16k <= samples_per_frame_for_48000_40ms)
+        {
+            memcpy(pcm_buf_play_nsx_16k, buf_16k_out, sizeof(int16_t) * samples_16k);
+            pcm_buf_play_nsx_16k_samples = samples_16k;
+        }
+    }
+
     free(buf_16k_in);
     free(buf_16k_out);
 
@@ -1650,6 +1668,9 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env,
 
     if (nextSize > 0)
     {
+        // the retained 16 kHz NSx result is only valid for THIS buffer
+        pcm_buf_play_nsx_16k_samples = 0;
+
         // Noise suppression on the incoming audio, before any volume change.
         // nextSize is bytes, so divide by 2 to get the int16 sample count.
         //
@@ -1793,32 +1814,70 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env,
                                                                          sizeof(int16_t) *
                                                                          (num_samples_play /
                                                                           3));
-                    // downsample to 16khz
-                    downsample_48000_to_16000_basic(pcm_buf_play, pcm_buf_play_resampled,
-                                                    num_samples_play);
-
-                    const int split_factor = 4;
-                    const int sample_count_split = (num_samples_play / split_factor);
-                    const int sample_count_split_downsampled = sample_count_split / 3;
-#ifdef WEBRTC_DEBUGGING
-                    printf("WebRtcAecm_BufferFarend:samples=%d split_factor=%d sample_count_split=%d sample_count_split_downsampled=%d\n",
-                       (int32_t) num_samples_play, split_factor, sample_count_split,
-                       sample_count_split_downsampled);
-#endif
-                    for (int x = 0; x < split_factor; x++)
+                    if (pcm_buf_play_resampled != NULL)
                     {
-                        int32_t res = WebRtcAecm_BufferFarend(
-                                webrtc_aecmInst,
-                                (int16_t *) pcm_buf_play_resampled +
-                                (x * sample_count_split_downsampled),
-                                sample_count_split_downsampled);
-                        // suppress unused var
-                        (void) res;
+                        if (pcm_buf_play_nsx_16k_samples == (num_samples_play / 3))
+                        {
+                            // The NSx step already produced this exact audio at
+                            // 16 kHz. Reuse it instead of downsampling the buffer
+                            // we just upsampled to 48 kHz a second time.
+                            memcpy(pcm_buf_play_resampled, pcm_buf_play_nsx_16k,
+                                   sizeof(int16_t) * (num_samples_play / 3));
+
+                            // The speaker buffer got the volume damping applied
+                            // at 48 kHz; apply the SAME damping here so the
+                            // reference matches what the speaker really plays.
+                            // Linear resampling and a simple gain commute, so
+                            // this is equivalent to damping the 48 kHz buffer.
+                            if ((native_audio_play_volume_percent_c < 100) && (native_audio_play_volume_percent_c > 0))
+                            {
+                                const int num_samples_play_16k = num_samples_play / 3;
+                                for (int j = 0; j < num_samples_play_16k; j++)
+                                {
+                                    int32_t tmp = (int16_t) ((int32_t) pcm_buf_play_resampled[j] / (int32_t) damping_factor);
+                                    if (tmp < INT16_MIN)
+                                    {
+                                        tmp = INT16_MIN;
+                                    }
+                                    else if (tmp > INT16_MAX)
+                                    {
+                                        tmp = INT16_MAX;
+                                    }
+                                    pcm_buf_play_resampled[j] = (int16_t) tmp;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            // no retained 16 kHz result (RNNoise engine, NS off,
+                            // or other buffer size): downsample to 16khz as before
+                            downsample_48000_to_16000_basic(pcm_buf_play, pcm_buf_play_resampled,
+                                                            num_samples_play);
+                        }
+
+                        const int split_factor = 4;
+                        const int sample_count_split = (num_samples_play / split_factor);
+                        const int sample_count_split_downsampled = sample_count_split / 3;
 #ifdef WEBRTC_DEBUGGING
-                        printf("WebRtcAecm_BufferFarend:res=%d\n", res);
+                        printf("WebRtcAecm_BufferFarend:samples=%d split_factor=%d sample_count_split=%d sample_count_split_downsampled=%d\n",
+                           (int32_t) num_samples_play, split_factor, sample_count_split,
+                           sample_count_split_downsampled);
 #endif
+                        for (int x = 0; x < split_factor; x++)
+                        {
+                            int32_t res = WebRtcAecm_BufferFarend(
+                                    webrtc_aecmInst,
+                                    (int16_t *) pcm_buf_play_resampled +
+                                    (x * sample_count_split_downsampled),
+                                    sample_count_split_downsampled);
+                            // suppress unused var
+                            (void) res;
+#ifdef WEBRTC_DEBUGGING
+                            printf("WebRtcAecm_BufferFarend:res=%d\n", res);
+#endif
+                        }
+                        free(pcm_buf_play_resampled);
                     }
-                    free(pcm_buf_play_resampled);
                 }
             }
 #endif
@@ -2267,6 +2326,9 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_shutdownEngine(JNIEnv 
         pcm_buf_resampled = NULL;
         free(pcm_buf_out_resampled);
         pcm_buf_out_resampled = NULL;
+        free(pcm_buf_play_nsx_16k);
+        pcm_buf_play_nsx_16k = NULL;
+        pcm_buf_play_nsx_16k_samples = 0;
         ma_resampler_uninit(&miniaudio_downsample_resampler, NULL);
         ma_resampler_uninit(&miniaudio_upsample_resampler, NULL);
 #endif
