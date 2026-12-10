@@ -95,7 +95,6 @@ bool filteraudio_used = false;
 #include "webrtc6/webrtc/modules/audio_processing/agc/legacy/digital_agc.h"
 #include "webrtc6/webrtc/modules/audio_processing/agc/legacy/gain_control.h"
 
-int16_t *pcm_buf_resampled;
 int16_t *pcm_buf_out_resampled;
 // 16 kHz copy of the NSx-filtered playback buffer, kept so the AEC
 // far-end feed can reuse it instead of downsampling 48 kHz again.
@@ -1051,7 +1050,6 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_createBufferQueueAudio
         //
         // ----------------------------------------------------------
 
-        pcm_buf_resampled = calloc(1, sizeof(int16_t) * samples_per_frame_for_48000_40ms);
         pcm_buf_out_resampled = calloc(1, sizeof(int16_t) * samples_per_frame_for_48000_40ms);
         pcm_buf_play_nsx_16k = calloc(1, sizeof(int16_t) * samples_per_frame_for_48000_40ms);
 
@@ -2322,8 +2320,6 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_shutdownEngine(JNIEnv 
         }
         WebRtcAgc_Free(agcInst);
         agcInst = NULL;
-        free(pcm_buf_resampled);
-        pcm_buf_resampled = NULL;
         free(pcm_buf_out_resampled);
         pcm_buf_out_resampled = NULL;
         free(pcm_buf_play_nsx_16k);
