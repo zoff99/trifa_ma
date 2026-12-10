@@ -6999,6 +6999,7 @@ public class MainActivity extends AppCompatActivity
 
                         if (HelperRelay.is_own_relay(f.tox_public_key_string))
                         {
+                            // FLOW toxproxy | out | proc | own relay came online -> (re)send push token to relay
                             send_pushtoken_to_relay();
                         }
                     }
@@ -7059,6 +7060,7 @@ public class MainActivity extends AppCompatActivity
                     {
                         if (!is_any_relay(f.tox_public_key_string))
                         {
+                            // FLOW push | out | proc | friend came online -> (re)send own push URL to friend
                             send_pushurl_to_friend(f.tox_public_key_string);
                         }
                     }
