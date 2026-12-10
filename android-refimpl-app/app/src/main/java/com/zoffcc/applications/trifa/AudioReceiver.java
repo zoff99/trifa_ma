@@ -140,6 +140,21 @@ public class AudioReceiver extends Thread
                     // native audio may not be ready; OFF is the safe default
                     t.printStackTrace();
                 }
+
+                // Select the noise suppression engine for the incoming
+                // audio (0 = RNNoise, 1 = WebRTC NSx). The choice lives
+                // in NativeAudio.playback_ns_engine, so switching engines
+                // is a one line change there. If this call fails, the
+                // native default (RNNoise) stays active.
+                try
+                {
+                    NativeAudio.set_playback_ns_engine(NativeAudio.playback_ns_engine);
+                }
+                catch (Throwable t)
+                {
+                    // native audio may not be ready; keep the native default
+                    t.printStackTrace();
+                }
             }
         }
         catch (Exception e)
