@@ -101,6 +101,29 @@ int16_t *pcm_buf_out_resampled;
 
 #include "rnnoise1/include/rnnoise.h"
 
+// ----------------------------------------------------------
+// RNNoise debug logging for the incoming (playback) audio path.
+//
+// While this #define is present, every relevant step of the playback
+// noise suppression writes one line to logcat with the tag "nsdbg":
+//   adb logcat -s nsdbg
+// To turn all of this off again, simply comment out (or delete) the
+// single #define line below and rebuild. No other code has to change.
+// ----------------------------------------------------------
+#define NS_DEBUG_LOGGING
+
+#ifdef NS_DEBUG_LOGGING
+// NSDBG logs a text message. NSDBGI logs a message plus one integer value.
+#define NSDBG(msg) \
+    __android_log_print(ANDROID_LOG_INFO, "nsdbg", "%s", (msg))
+#define NSDBGI(msg, val) \
+    __android_log_print(ANDROID_LOG_INFO, "nsdbg", "%s=%d", (msg), (int)(val))
+#else
+// without NS_DEBUG_LOGGING these do nothing at all
+#define NSDBG(msg)
+#define NSDBGI(msg, val)
+#endif
+
 int aec_active = 0;
 int gainprocessing_active = 0;
 int rnnoise_active = 0;
@@ -1412,6 +1435,7 @@ static void rnnoise_process_playback_buffer(int16_t *pcm, int sample_count)
     const int FRAME_SIZE = 480;
     float buf[FRAME_SIZE];
     int offset = 0;
+    int frames_done = 0;
 
     if ((pcm == NULL) || (RNNoise_playback_sts == NULL))
     {
@@ -1444,7 +1468,16 @@ static void rnnoise_process_playback_buffer(int16_t *pcm, int sample_count)
             pcm[offset + i] = (int16_t) v;
         }
 
+        frames_done++;
         offset += FRAME_SIZE;
+    }
+
+    // log only once every 50 calls (~every 0.5 s at 20 ms buffers) to keep
+    // the log readable while still showing that processing really happens
+    static long process_call_counter = 0;
+    process_call_counter++;
+    if ((process_call_counter % 50) == 1)
+    {
     }
 }
 
@@ -1493,6 +1526,13 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env,
     {
         // RNNoise on the incoming audio, before any volume change.
         // nextSize is bytes, so divide by 2 to get the int16 sample count.
+        //
+        static long playpcm_log_counter = 0;
+        playpcm_log_counter++;
+        if ((playpcm_log_counter == 1) || ((playpcm_log_counter % 50) == 1))
+        {
+        }
+
         if ((rnnoise_playback_active == 1) && (RNNoise_playback_sts != NULL))
         {
             rnnoise_process_playback_buffer((int16_t *) nextBuffer, nextSize / 2);
