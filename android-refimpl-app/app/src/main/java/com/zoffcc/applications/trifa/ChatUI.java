@@ -1248,9 +1248,9 @@ final class ChatUI
         if (!text)
         {
             // Text rows get 2dp above/below from msg_swipe_surface. File rows
-            // lack that surface, so give outgoing files the same gap instead
-            // of letting them sit flush against the previous row.
-            final int vertical = outgoing ? dp(c, 2) : 0;
+            // lack that surface, so give every file row the same gap instead
+            // of letting incoming files sit flush against the previous row.
+            final int vertical = dp(c, 2);
             container.setPadding(container.getPaddingLeft(), vertical, container.getPaddingRight(), vertical);
         }
         // File rows retain their original nested controls; their outer row supplies alignment.
