@@ -2419,6 +2419,29 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1rnnoise_1playback_1act
     NSDBGI("jni state ptr_low16 at set time", ((uintptr_t) RNNoise_playback_sts) & 0xffff);
 }
 
+// select which noise suppression engine runs on the incoming (playback)
+// audio: 0 = RNNoise, 1 = WebRTC NSx. Invalid values are ignored so a
+// bad call can never leave the selector in a broken state.
+void
+Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1playback_1ns_1engine(JNIEnv *env, jclass clazz,
+                                                                      jint engine)
+{
+    if ((engine == PLAYBACK_NS_ENGINE_RNNOISE) || (engine == PLAYBACK_NS_ENGINE_NSX))
+    {
+        playback_ns_engine = (int) engine;
+        __android_log_print(ANDROID_LOG_INFO, LOGTAG,
+                            "set_playback_ns_engine:playback_ns_engine=%d",
+                            playback_ns_engine);
+        NSDBGI("jni set_playback_ns_engine called, value", engine);
+    }
+    else
+    {
+        __android_log_print(ANDROID_LOG_INFO, LOGTAG,
+                            "set_playback_ns_engine:IGNORED invalid value=%d",
+                            (int) engine);
+    }
+}
+
 jint
 Java_com_zoffcc_applications_nativeaudio_NativeAudio_get_1aec_1active(JNIEnv *env, jclass clazz)
 {
