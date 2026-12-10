@@ -2150,6 +2150,14 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1rnnoise_1active(JNIEnv
     __android_log_print(ANDROID_LOG_INFO, LOGTAG, "set_rnnoise_active:rnnoise_active=%d", rnnoise_active);
 }
 
+void
+Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1rnnoise_1playback_1active(JNIEnv *env, jclass clazz,
+                                                                      jint active)
+{
+    rnnoise_playback_active = (int) active;
+    __android_log_print(ANDROID_LOG_INFO, LOGTAG, "set_rnnoise_playback_active:rnnoise_playback_active=%d", rnnoise_playback_active);
+}
+
 jint
 Java_com_zoffcc_applications_nativeaudio_NativeAudio_get_1aec_1active(JNIEnv *env, jclass clazz)
 {
