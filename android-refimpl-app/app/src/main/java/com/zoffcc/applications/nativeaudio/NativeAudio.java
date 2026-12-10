@@ -247,6 +247,18 @@ public class NativeAudio
     // same rnnoise filter, but for the incoming (playback) audio path
     public static native void set_rnnoise_playback_active(int active);
 
+    // which noise suppression engine runs on the incoming (playback)
+    // audio path: 0 = RNNoise, 1 = WebRTC NSx
+    public static final int PLAYBACK_NS_ENGINE_RNNOISE = 0;
+    public static final int PLAYBACK_NS_ENGINE_NSX = 1;
+
+    // the engine actually used; applied once when the audio player is
+    // created (see AudioReceiver). Change this one value to switch the
+    // playback noise suppression between RNNoise and WebRTC NSx.
+    public static int playback_ns_engine = PLAYBACK_NS_ENGINE_NSX;
+
+    public static native void set_playback_ns_engine(int engine);
+
     public static native void set_rec_preset(boolean with_loud_speaker);
 
     public static native int get_aec_active();
