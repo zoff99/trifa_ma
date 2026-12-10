@@ -119,6 +119,27 @@ public class AudioReceiver extends Thread
 
                 NativeAudio.createBufferQueueAudioPlayer(sampleRate, channels, NativeAudio.n_audio_in_buffer_max_count,
                                                          PREF__X_eac_delay_ms);
+
+                // The playback rnnoise state is created together with the
+                // audio player above, so apply the noise suppression
+                // preference here too. If it is not applied now, the flag
+                // stays 0 and incoming audio is played back unfiltered.
+                try
+                {
+                    if (MainActivity.PREF__rnnoise_active)
+                    {
+                        NativeAudio.set_rnnoise_playback_active(1);
+                    }
+                    else
+                    {
+                        NativeAudio.set_rnnoise_playback_active(0);
+                    }
+                }
+                catch (Throwable t)
+                {
+                    // native audio may not be ready; OFF is the safe default
+                    t.printStackTrace();
+                }
             }
         }
         catch (Exception e)
