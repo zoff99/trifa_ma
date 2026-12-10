@@ -136,6 +136,7 @@ public class MyTokenReceiver extends BroadcastReceiver
                                         setFullScreenIntent(fullScreenPendingIntent, true);
 
                                 Notification incomingMsgNotification = notificationBuilder.build();
+                                // FLOW push | in | ui | 'new token' notification -> open app so user can ACK the token
                                 nm3.notify(CHANGE_TOKEN_NOTIFICATION_ID, incomingMsgNotification);
                                 Log.i(TAG, "notify");
                             }
@@ -213,6 +214,7 @@ public class MyTokenReceiver extends BroadcastReceiver
 
                 try
                 {
+                    // FLOW push | in | db | store new token as pending ACK -> NotificationTokenNeedACK
                     set_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK, tokenReceived);
                 }
                 catch (Exception e)
