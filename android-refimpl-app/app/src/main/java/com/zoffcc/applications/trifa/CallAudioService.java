@@ -39,6 +39,7 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.media.AudioAttributes;
+import android.media.AudioDeviceInfo;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.os.Build;
@@ -75,6 +76,12 @@ public class CallAudioService extends Service
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int VALUE_24 = 24;
+
+    // where the sound of the call is played (see get_audio_route())
+    static final int AUDIO_ROUTE_EARPIECE = 0;
+    static final int AUDIO_ROUTE_SPEAKER = 1;
+    static final int AUDIO_ROUTE_HEADSET = 2;
+    static final int AUDIO_ROUTE_BLUETOOTH = 3;
     private static final float VALUE_0_05F = 0.05f;
     private static final int VALUE_256 = 256;
     private static final float VALUE_256F = 256f;
@@ -477,19 +484,11 @@ public class CallAudioService extends Service
             mute_title = context_gas_static.getString(R.string.call_action_unmute);
         }
 
-        boolean speaker_is_on = false;
-        try
-        {
-            speaker_is_on = Callstate.get().audio_speaker;
-        }
-        catch (Throwable e)
-        {
-            e.printStackTrace();
-        }
+        final int audio_route = get_audio_route();
 
         Bitmap mute_bitmap = drawableToBitmap(
                 new IconicsDrawable(context_gas_static).icon(mute_icon).color(icon_color).sizeDp(VALUE_24));
-        Bitmap speaker_bitmap = make_speaker_bitmap(speaker_is_on, icon_color);
+        Bitmap speaker_bitmap = make_speaker_bitmap(audio_route, icon_color);
         Bitmap hangup_bitmap = drawableToBitmap(
                 new IconicsDrawable(context_gas_static).icon(GoogleMaterial.Icon.gmd_call_end).color(
                         Color.WHITE).sizeDp(VALUE_24));
@@ -968,25 +967,100 @@ public class CallAudioService extends Service
     }
 
     /**
+     * Where the sound of the call is played right now. The answer comes from
+     * Android itself, not from a saved flag, so it is also right after the
+     * user plugs in a headset, after a Bluetooth device connects, or when
+     * the phone refused to switch.
+     */
+    static int get_audio_route()
+    {
+        try
+        {
+            AudioManager manager = (AudioManager) context_gas_static.getSystemService(Context.AUDIO_SERVICE);
+
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S)
+            {
+                AudioDeviceInfo device = manager.getCommunicationDevice();
+                if (device != null)
+                {
+                    return audio_route_of_device_type(device.getType());
+                }
+            }
+            else
+            {
+                // old Android: only speakerphone on or off can be asked
+                if (manager.isSpeakerphoneOn())
+                {
+                    return AUDIO_ROUTE_SPEAKER;
+                }
+                return AUDIO_ROUTE_EARPIECE;
+            }
+        }
+        catch (Throwable e)
+        {
+            e.printStackTrace();
+        }
+
+        // Android did not tell us: use the flag that we saved ourselves
+        if (Callstate.get().audio_speaker)
+        {
+            return AUDIO_ROUTE_SPEAKER;
+        }
+        return AUDIO_ROUTE_EARPIECE;
+    }
+
+    /** Sorts the many Android audio device types into our four routes. */
+    private static int audio_route_of_device_type(int device_type)
+    {
+        switch (device_type)
+        {
+            case AudioDeviceInfo.TYPE_BUILTIN_SPEAKER:
+                return AUDIO_ROUTE_SPEAKER;
+            case AudioDeviceInfo.TYPE_WIRED_HEADSET:
+            case AudioDeviceInfo.TYPE_WIRED_HEADPHONES:
+            case AudioDeviceInfo.TYPE_USB_HEADSET:
+                return AUDIO_ROUTE_HEADSET;
+            case AudioDeviceInfo.TYPE_BLUETOOTH_SCO:
+            case AudioDeviceInfo.TYPE_BLUETOOTH_A2DP:
+            case AudioDeviceInfo.TYPE_BLE_HEADSET:
+            case AudioDeviceInfo.TYPE_HEARING_AID:
+                return AUDIO_ROUTE_BLUETOOTH;
+            default:
+                // the earpiece and anything we do not know
+                return AUDIO_ROUTE_EARPIECE;
+        }
+    }
+
+    /**
      * Icon of the speaker button in the notification. It shows what is
      * selected right now:
      *   loudspeaker -> speaker with sound waves
      *   earpiece    -> phone handset
+     *   headset     -> headset
+     *   bluetooth   -> bluetooth audio
      */
-    private static Bitmap make_speaker_bitmap(boolean speaker_is_on, int icon_color)
+    private static Bitmap make_speaker_bitmap(int audio_route, int icon_color)
     {
         try
         {
-            if (speaker_is_on)
+            if (audio_route == AUDIO_ROUTE_EARPIECE)
             {
-                return drawableToBitmap(new IconicsDrawable(context_gas_static).icon(
-                        GoogleMaterial.Icon.gmd_volume_up).color(icon_color).sizeDp(VALUE_24));
+                Drawable handset = ContextCompat.getDrawable(context_gas_static, R.drawable.call_ic_earpiece);
+                handset = handset.mutate();
+                handset.setTint(icon_color);
+                return drawableToBitmap(handset);
             }
 
-            Drawable handset = ContextCompat.getDrawable(context_gas_static, R.drawable.call_ic_earpiece);
-            handset = handset.mutate();
-            handset.setTint(icon_color);
-            return drawableToBitmap(handset);
+            GoogleMaterial.Icon icon = GoogleMaterial.Icon.gmd_volume_up;
+            if (audio_route == AUDIO_ROUTE_HEADSET)
+            {
+                icon = GoogleMaterial.Icon.gmd_headset;
+            }
+            else if (audio_route == AUDIO_ROUTE_BLUETOOTH)
+            {
+                icon = GoogleMaterial.Icon.gmd_bluetooth_audio;
+            }
+            return drawableToBitmap(new IconicsDrawable(context_gas_static).icon(icon).color(icon_color).sizeDp(VALUE_24));
         }
         catch (Throwable e)
         {
