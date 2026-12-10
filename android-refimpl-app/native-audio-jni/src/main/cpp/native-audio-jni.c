@@ -127,8 +127,15 @@ int16_t *pcm_buf_out_resampled;
 int aec_active = 0;
 int gainprocessing_active = 0;
 int rnnoise_active = 0;
-// when 1, RNNoise is also run over the incoming (playback) audio in PlayPCM16()
+// when 1, noise suppression is run over the incoming (playback) audio
+// in PlayPCM16(); playback_ns_engine below selects WHICH filter runs
 int rnnoise_playback_active = 0;
+// which noise suppression engine runs on the incoming (playback) audio:
+// 0 = RNNoise (default, unchanged behaviour), 1 = WebRTC NSx.
+// Java selects the engine with set_playback_ns_engine().
+#define PLAYBACK_NS_ENGINE_RNNOISE 0
+#define PLAYBACK_NS_ENGINE_NSX 1
+int playback_ns_engine = PLAYBACK_NS_ENGINE_RNNOISE;
 int audio_aec_delay = 80;
 
 /*---------------------------------------------------------------------------*/
@@ -203,6 +210,9 @@ const int samples_per_frame_for_48000_40ms = 1920;
 #ifdef WEBRTC_AEC
 void *webrtc_aecmInst = NULL;
 NsxHandle *nsxInst = NULL;
+// separate NSx instance for the incoming (playback) audio path,
+// so microphone and playback noise suppression never share filter memory
+NsxHandle *nsx_playback_Inst = NULL;
 // -----------------------
 void *agcInst = NULL;
 // -----------------------
@@ -1053,6 +1063,33 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_createBufferQueueAudio
         __android_log_print(ANDROID_LOG_INFO, LOGTAG,
                             "WebRtcNsx_set_policy:res=%d",
                             res3);
+        //
+        // ----------------------------------------------------------
+
+        // ----------------------------------------------------------
+        // Noise Suppression for the incoming (playback) audio path.
+        // A second, separate NSx instance so microphone and playback
+        // never share filter memory.
+        //
+        nsx_playback_Inst = WebRtcNsx_Create();
+        if (nsx_playback_Inst == NULL)
+        {
+            // no state -> the playback NSx step is skipped later on
+            __android_log_print(ANDROID_LOG_INFO, LOGTAG,
+                                "ERROR:WebRtcNsx_Create playback");
+        }
+        else
+        {
+            int res_play_nsx = WebRtcNsx_Init(nsx_playback_Inst, sampleRate / 3); // only at 16kHz MONO
+            __android_log_print(ANDROID_LOG_INFO, LOGTAG,
+                                "WebRtcNsx_Init playback:res=%d",
+                                res_play_nsx);
+            // mode: 0 Mild, 1 Medium, 2 Aggressive (same as microphone)
+            int res_play_policy = WebRtcNsx_set_policy(nsx_playback_Inst, 2);
+            __android_log_print(ANDROID_LOG_INFO, LOGTAG,
+                                "WebRtcNsx_set_policy playback:res=%d",
+                                res_play_policy);
+        }
         //
         // ----------------------------------------------------------
 
@@ -2116,6 +2153,13 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_shutdownEngine(JNIEnv 
         webrtc_aecmInst = NULL;
         WebRtcNsx_Free(nsxInst);
         nsxInst = NULL;
+        // WebRtcNsx_Free dereferences its handle, so only free the
+        // playback instance when it was really created
+        if (nsx_playback_Inst != NULL)
+        {
+            WebRtcNsx_Free(nsx_playback_Inst);
+            nsx_playback_Inst = NULL;
+        }
         WebRtcAgc_Free(agcInst);
         agcInst = NULL;
         free(pcm_buf_resampled);
