@@ -1525,6 +1525,88 @@ static void rnnoise_process_playback_buffer(int16_t *pcm, int sample_count)
     }
 }
 
+#ifdef WEBRTC_AEC
+// run WebRTC NSx over a mono PCM16 buffer at 48000 Hz (incoming audio)
+//
+// pcm          : samples to denoise, modified in place
+// sample_count : number of int16 samples in the buffer
+//
+// NSx only works on 10 ms frames at 8 or 16 kHz (160 samples at
+// 16 kHz), so the buffer is downsampled to 16 kHz, filtered frame by
+// frame, then upsampled back to 48 kHz. Any leftover samples at the
+// end that do not fill a whole 10 ms frame are left untouched.
+//
+// This is plain C, so there is no try/catch; instead every risky
+// access is guarded by NULL checks and the flags at the caller.
+static void nsx_process_playback_buffer(int16_t *pcm, int sample_count)
+{
+    // one NSx frame: 160 samples = 10 ms at 16 kHz = 480 samples at 48 kHz
+    const int NSX_FRAME_SIZE_16K = 160;
+    const int NSX_FRAME_SIZE_48K = 480;
+
+    if ((pcm == NULL) || (nsx_playback_Inst == NULL))
+    {
+        NSDBG("nsx process_buffer EARLY RETURN pcm or state NULL");
+        return;
+    }
+
+    // how many whole 10 ms frames fit into this buffer?
+    const int frame_count = sample_count / NSX_FRAME_SIZE_48K;
+    if (frame_count < 1)
+    {
+        return;
+    }
+
+    const int samples_48k = frame_count * NSX_FRAME_SIZE_48K;
+    const int samples_16k = frame_count * NSX_FRAME_SIZE_16K;
+    int frames_done = 0;
+
+    // scratch buffers for the 16 kHz domain, freed again on every exit
+    int16_t *buf_16k_in = (int16_t *) calloc(1, sizeof(int16_t) * samples_16k);
+    int16_t *buf_16k_out = (int16_t *) calloc(1, sizeof(int16_t) * samples_16k);
+    if ((buf_16k_in == NULL) || (buf_16k_out == NULL))
+    {
+        NSDBG("nsx process_buffer EARLY RETURN calloc failed");
+        free(buf_16k_in);
+        free(buf_16k_out);
+        return;
+    }
+
+    // 48 kHz -> 16 kHz, same helper the AEC far-end feed already uses
+    downsample_48000_to_16000_basic(pcm, buf_16k_in, samples_48k);
+
+    // filter one 10 ms frame at a time
+    for (int f = 0; f < frame_count; f++)
+    {
+        const int offset_16k = f * NSX_FRAME_SIZE_16K;
+        short const *const in_frames[] = { buf_16k_in + offset_16k, 0 };
+        short *const out_frames[] = { buf_16k_out + offset_16k, 0 };
+        WebRtcNsx_Process(nsx_playback_Inst, in_frames, 1, out_frames);
+        frames_done++;
+    }
+
+    // 16 kHz -> 48 kHz, back into the original buffer
+    upsample_16000_to_48000_basic(buf_16k_out, pcm, samples_16k);
+
+    free(buf_16k_in);
+    free(buf_16k_out);
+
+    // keep the compiler happy when NS_DEBUG_LOGGING is switched off
+    (void) frames_done;
+
+    // log only once every 50 calls, same pattern as the rnnoise path
+    static long nsx_process_call_counter = 0;
+    nsx_process_call_counter++;
+    if ((nsx_process_call_counter % 50) == 1)
+    {
+        NSDBGI("nsx process_buffer calls seen", nsx_process_call_counter);
+        NSDBGI("nsx process_buffer samples_in", sample_count);
+        NSDBGI("nsx process_buffer frames_done", frames_done);
+        NSDBGI("nsx process_buffer tail_samples_left", sample_count - samples_48k);
+    }
+}
+#endif
+
 jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env, jclass clazz, jint bufnum)
 {
     // Fast-path rejection BEFORE locking (simple int read, no OpenSL ES access)
@@ -1568,7 +1650,7 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env,
 
     if (nextSize > 0)
     {
-        // RNNoise on the incoming audio, before any volume change.
+        // Noise suppression on the incoming audio, before any volume change.
         // nextSize is bytes, so divide by 2 to get the int16 sample count.
         //
         // Throttled debug log: once at the first call, then every 50th call.
@@ -1580,12 +1662,31 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env,
             NSDBGI("PlayPCM16 bufnum", bufnum);
             NSDBGI("PlayPCM16 nextSize bytes", nextSize);
             NSDBGI("PlayPCM16 rnnoise_playback_active", rnnoise_playback_active);
+            NSDBGI("PlayPCM16 playback_ns_engine", playback_ns_engine);
             NSDBGI("PlayPCM16 playback_state_ptr_low16", ((uintptr_t) RNNoise_playback_sts) & 0xffff);
         }
 
-        if ((rnnoise_playback_active == 1) && (RNNoise_playback_sts != NULL))
+        // rnnoise_playback_active is the master ON/OFF switch for the
+        // incoming audio noise suppression; playback_ns_engine picks
+        // WHICH filter runs: WebRTC NSx or RNNoise.
+        if (rnnoise_playback_active == 1)
         {
-            rnnoise_process_playback_buffer((int16_t *) nextBuffer, nextSize / 2);
+            if (playback_ns_engine == PLAYBACK_NS_ENGINE_NSX)
+            {
+#ifdef WEBRTC_AEC
+                if (nsx_playback_Inst != NULL)
+                {
+                    nsx_process_playback_buffer((int16_t *) nextBuffer, nextSize / 2);
+                }
+#endif
+            }
+            else
+            {
+                if (RNNoise_playback_sts != NULL)
+                {
+                    rnnoise_process_playback_buffer((int16_t *) nextBuffer, nextSize / 2);
+                }
+            }
         }
 
         // Volume adjustment (operates on local buffer pointer, no OpenSL ES access)
