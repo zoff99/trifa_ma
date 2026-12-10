@@ -1396,6 +1396,58 @@ static int overrun_warning_count = 0;
 static int min_queue_depth = 999;
 static int max_queue_depth = 0;
 
+// run RNNoise over a mono PCM16 buffer at 48000 Hz (the incoming audio path)
+//
+// pcm          : samples to denoise, modified in place
+// sample_count : number of int16 samples in the buffer
+//
+// RNNoise works on frames of 480 samples. Any leftover samples at the end
+// that do not fill a whole frame are left untouched.
+//
+// This is plain C, so there is no try/catch; instead every risky access is
+// guarded by NULL checks and the rnnoise_playback_active flag at the caller.
+static void rnnoise_process_playback_buffer(int16_t *pcm, int sample_count)
+{
+    // one RNNoise frame: 480 samples = 10 ms at 48 kHz
+    const int FRAME_SIZE = 480;
+    float buf[FRAME_SIZE];
+    int offset = 0;
+
+    if ((pcm == NULL) || (RNNoise_playback_sts == NULL))
+    {
+        return;
+    }
+
+    while ((offset + FRAME_SIZE) <= sample_count)
+    {
+        int i = 0;
+        // convert int16 (-32768..32767) to float (-1.0 .. 1.0)
+        for (i = 0; i < FRAME_SIZE; i++)
+        {
+            buf[i] = (float) pcm[offset + i] / 32768.0f;
+        }
+
+        rnnoise_process_frame(RNNoise_playback_sts, buf, buf);
+
+        // convert back to int16, clamping so we can never overflow
+        for (i = 0; i < FRAME_SIZE; i++)
+        {
+            float v = buf[i] * 32768.0f;
+            if (v < (float) INT16_MIN)
+            {
+                v = (float) INT16_MIN;
+            }
+            else if (v > (float) INT16_MAX)
+            {
+                v = (float) INT16_MAX;
+            }
+            pcm[offset + i] = (int16_t) v;
+        }
+
+        offset += FRAME_SIZE;
+    }
+}
+
 jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env, jclass clazz, jint bufnum)
 {
     // Fast-path rejection BEFORE locking (simple int read, no OpenSL ES access)
@@ -1439,6 +1491,13 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env,
 
     if (nextSize > 0)
     {
+        // RNNoise on the incoming audio, before any volume change.
+        // nextSize is bytes, so divide by 2 to get the int16 sample count.
+        if ((rnnoise_playback_active == 1) && (RNNoise_playback_sts != NULL))
+        {
+            rnnoise_process_playback_buffer((int16_t *) nextBuffer, nextSize / 2);
+        }
+
         // Volume adjustment (operates on local buffer pointer, no OpenSL ES access)
         float damping_factor = 1;
         // ------------ change PCM volume here ------------
