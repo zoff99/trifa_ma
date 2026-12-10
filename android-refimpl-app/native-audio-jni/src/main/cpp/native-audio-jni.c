@@ -1144,10 +1144,12 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_createBufferQueueAudio
         if (RNNoise_playback_sts == NULL)
         {
             __android_log_print(ANDROID_LOG_INFO, LOGTAG, "ERROR:RNNoise:rnnoise_create playback");
+            NSDBG("create_playback_state FAILED (NULL)");
         }
         else
         {
             __android_log_print(ANDROID_LOG_INFO, LOGTAG, "OK:RNNoise:rnnoise_create playback");
+            NSDBGI("create_playback_state OK ptr_low16", ((uintptr_t) RNNoise_playback_sts) & 0xffff);
         }
         // rnnoise_set_param(RNNoise_sts, RNNOISE_PARAM_MAX_ATTENUATION, RNNoise_max_attenuation);
         // rnnoise_set_param(RNNoise_sts, RNNOISE_PARAM_SAMPLE_RATE, sampleRate);
@@ -1439,6 +1441,7 @@ static void rnnoise_process_playback_buffer(int16_t *pcm, int sample_count)
 
     if ((pcm == NULL) || (RNNoise_playback_sts == NULL))
     {
+        NSDBG("process_buffer EARLY RETURN pcm or state NULL");
         return;
     }
 
@@ -1478,6 +1481,10 @@ static void rnnoise_process_playback_buffer(int16_t *pcm, int sample_count)
     process_call_counter++;
     if ((process_call_counter % 50) == 1)
     {
+        NSDBGI("process_buffer calls seen", process_call_counter);
+        NSDBGI("process_buffer samples_in", sample_count);
+        NSDBGI("process_buffer frames_done", frames_done);
+        NSDBGI("process_buffer tail_samples_left", sample_count - offset);
     }
 }
 
@@ -1527,10 +1534,16 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env,
         // RNNoise on the incoming audio, before any volume change.
         // nextSize is bytes, so divide by 2 to get the int16 sample count.
         //
+        // Throttled debug log: once at the first call, then every 50th call.
         static long playpcm_log_counter = 0;
         playpcm_log_counter++;
         if ((playpcm_log_counter == 1) || ((playpcm_log_counter % 50) == 1))
         {
+            NSDBGI("PlayPCM16 calls seen", playpcm_log_counter);
+            NSDBGI("PlayPCM16 bufnum", bufnum);
+            NSDBGI("PlayPCM16 nextSize bytes", nextSize);
+            NSDBGI("PlayPCM16 rnnoise_playback_active", rnnoise_playback_active);
+            NSDBGI("PlayPCM16 playback_state_ptr_low16", ((uintptr_t) RNNoise_playback_sts) & 0xffff);
         }
 
         if ((rnnoise_playback_active == 1) && (RNNoise_playback_sts != NULL))
@@ -2118,6 +2131,7 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_shutdownEngine(JNIEnv 
         {
             rnnoise_destroy(RNNoise_playback_sts);
             RNNoise_playback_sts = NULL;
+            NSDBG("shutdownEngine destroyed playback state");
         }
 
 #ifdef USE_WEIGHTS_FILE
@@ -2196,6 +2210,10 @@ Java_com_zoffcc_applications_nativeaudio_NativeAudio_set_1rnnoise_1playback_1act
 {
     rnnoise_playback_active = (int) active;
     __android_log_print(ANDROID_LOG_INFO, LOGTAG, "set_rnnoise_playback_active:rnnoise_playback_active=%d", rnnoise_playback_active);
+    // this line MUST appear in logcat when Java calls the setter;
+    // if it never appears, the Java side is not calling through.
+    NSDBGI("jni set_rnnoise_playback_active called, value", active);
+    NSDBGI("jni state ptr_low16 at set time", ((uintptr_t) RNNoise_playback_sts) & 0xffff);
 }
 
 jint
