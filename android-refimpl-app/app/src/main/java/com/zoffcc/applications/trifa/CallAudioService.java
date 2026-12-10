@@ -1073,6 +1073,8 @@ public class CallAudioService extends Service
     /**
      * Toggle between loudspeaker and earpiece, using the same audio routing
      * helpers the call screen and the proximity sensor use.
+     * Sound on the loudspeaker goes to the earpiece. Sound anywhere else
+     * (earpiece, headset, bluetooth) goes to the loudspeaker.
      */
     static void do_speaker()
     {
@@ -1080,7 +1082,8 @@ public class CallAudioService extends Service
         {
             AudioManager manager = (AudioManager) context_gas_static.getSystemService(Context.AUDIO_SERVICE);
 
-            if (Callstate.get().audio_speaker)
+            // decide from where the sound really goes, not from a saved flag
+            if (get_audio_route() == AUDIO_ROUTE_SPEAKER)
             {
                 set_audio_to_ear(manager);
             }
