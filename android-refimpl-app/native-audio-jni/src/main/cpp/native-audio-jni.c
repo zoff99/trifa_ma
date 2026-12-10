@@ -104,6 +104,8 @@ int16_t *pcm_buf_out_resampled;
 int aec_active = 0;
 int gainprocessing_active = 0;
 int rnnoise_active = 0;
+// when 1, RNNoise is also run over the incoming (playback) audio in PlayPCM16()
+int rnnoise_playback_active = 0;
 int audio_aec_delay = 80;
 
 /*---------------------------------------------------------------------------*/
@@ -182,6 +184,9 @@ NsxHandle *nsxInst = NULL;
 void *agcInst = NULL;
 // -----------------------
 DenoiseState *RNNoise_sts = NULL;
+// separate RNNoise state for the incoming (playback) audio path,
+// so microphone and playback noise suppression never share filter memory
+DenoiseState *RNNoise_playback_sts = NULL;
 RNNModel *RNNoise_model = NULL;
 // -----------------------
 #define MINIAUDIO_IMPLEMENTATION
@@ -1109,6 +1114,18 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_createBufferQueueAudio
         {
             __android_log_print(ANDROID_LOG_INFO, LOGTAG, "OK:RNNoise:rnnoise_create");
         }
+        // ----------------------------------------------------------
+        // RNNoise - Noise Reduction for the incoming (playback) audio path
+        //
+        RNNoise_playback_sts = rnnoise_create(RNNoise_model);
+        if (RNNoise_playback_sts == NULL)
+        {
+            __android_log_print(ANDROID_LOG_INFO, LOGTAG, "ERROR:RNNoise:rnnoise_create playback");
+        }
+        else
+        {
+            __android_log_print(ANDROID_LOG_INFO, LOGTAG, "OK:RNNoise:rnnoise_create playback");
+        }
         // rnnoise_set_param(RNNoise_sts, RNNOISE_PARAM_MAX_ATTENUATION, RNNoise_max_attenuation);
         // rnnoise_set_param(RNNoise_sts, RNNOISE_PARAM_SAMPLE_RATE, sampleRate);
         //
@@ -1998,6 +2015,11 @@ void Java_com_zoffcc_applications_nativeaudio_NativeAudio_shutdownEngine(JNIEnv 
 #endif
         rnnoise_destroy(RNNoise_sts);
         RNNoise_sts = NULL;
+        if (RNNoise_playback_sts != NULL)
+        {
+            rnnoise_destroy(RNNoise_playback_sts);
+            RNNoise_playback_sts = NULL;
+        }
 
 #ifdef USE_WEIGHTS_FILE
         if (RNNoise_model != NULL)
