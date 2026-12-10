@@ -1480,50 +1480,6 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env,
             {
                 pthread_mutex_unlock(&play_buffer_queued_count_mutex);
             }
-
-            if (filteraudio_used)
-            {
-#ifdef WEBRTC_AEC
-                if (aec_active == 1)
-                {
-                    if (nextSize == (samples_per_frame_for_48000_40ms * 2))
-                    {
-                        const int num_samples_play = nextSize / 2;
-                        int16_t *pcm_buf_play = (int16_t *) nextBuffer;
-                        int16_t *pcm_buf_play_resampled = (int16_t *) calloc(1,
-                                                                             sizeof(int16_t) *
-                                                                             (num_samples_play /
-                                                                              3));
-                        // downsample to 16khz
-                        downsample_48000_to_16000_basic(pcm_buf_play, pcm_buf_play_resampled,
-                                                        num_samples_play);
-
-                        const int split_factor = 4;
-                        const int sample_count_split = (num_samples_play / split_factor);
-                        const int sample_count_split_downsampled = sample_count_split / 3;
-#ifdef WEBRTC_DEBUGGING
-                        printf("WebRtcAecm_BufferFarend:samples=%d split_factor=%d sample_count_split=%d sample_count_split_downsampled=%d\n",
-                           (int32_t) num_samples_play, split_factor, sample_count_split,
-                           sample_count_split_downsampled);
-#endif
-                        for (int x = 0; x < split_factor; x++)
-                        {
-                            int32_t res = WebRtcAecm_BufferFarend(
-                                    webrtc_aecmInst,
-                                    (int16_t *) pcm_buf_play_resampled +
-                                    (x * sample_count_split_downsampled),
-                                    sample_count_split_downsampled);
-                            // suppress unused var
-                            (void) res;
-#ifdef WEBRTC_DEBUGGING
-                            printf("WebRtcAecm_BufferFarend:res=%d\n", res);
-#endif
-                        }
-                        free(pcm_buf_play_resampled);
-                    }
-                }
-#endif
-            }
             // NOTE: mutex is already unlocked here, do NOT unlock again below
         }
         else
@@ -1545,6 +1501,60 @@ jint Java_com_zoffcc_applications_nativeaudio_NativeAudio_PlayPCM16(JNIEnv *env,
             {
                 pthread_mutex_unlock(&play_buffer_queued_count_mutex);
             }
+        }
+
+        // Feed the echo canceller's far-end reference on EVERY playback
+        // buffer, not only on the first one. The far-end signal is a copy
+        // of what we send to the speaker; AECM compares it against the mic
+        // signal to work out which part of the mic audio is echo. Feeding
+        // it only once (the old cold-start-only behaviour) let the
+        // reference run dry after ~40 ms, so echo cancellation stopped.
+        //
+        // Both branches above already unlocked the mutex, and this block
+        // only touches DSP buffers (no OpenSL ES interface), so it is safe
+        // to run here without holding the lock.
+        if (filteraudio_used)
+        {
+#ifdef WEBRTC_AEC
+            if (aec_active == 1)
+            {
+                if (nextSize == (samples_per_frame_for_48000_40ms * 2))
+                {
+                    const int num_samples_play = nextSize / 2;
+                    int16_t *pcm_buf_play = (int16_t *) nextBuffer;
+                    int16_t *pcm_buf_play_resampled = (int16_t *) calloc(1,
+                                                                         sizeof(int16_t) *
+                                                                         (num_samples_play /
+                                                                          3));
+                    // downsample to 16khz
+                    downsample_48000_to_16000_basic(pcm_buf_play, pcm_buf_play_resampled,
+                                                    num_samples_play);
+
+                    const int split_factor = 4;
+                    const int sample_count_split = (num_samples_play / split_factor);
+                    const int sample_count_split_downsampled = sample_count_split / 3;
+#ifdef WEBRTC_DEBUGGING
+                    printf("WebRtcAecm_BufferFarend:samples=%d split_factor=%d sample_count_split=%d sample_count_split_downsampled=%d\n",
+                       (int32_t) num_samples_play, split_factor, sample_count_split,
+                       sample_count_split_downsampled);
+#endif
+                    for (int x = 0; x < split_factor; x++)
+                    {
+                        int32_t res = WebRtcAecm_BufferFarend(
+                                webrtc_aecmInst,
+                                (int16_t *) pcm_buf_play_resampled +
+                                (x * sample_count_split_downsampled),
+                                sample_count_split_downsampled);
+                        // suppress unused var
+                        (void) res;
+#ifdef WEBRTC_DEBUGGING
+                        printf("WebRtcAecm_BufferFarend:res=%d\n", res);
+#endif
+                    }
+                    free(pcm_buf_play_resampled);
+                }
+            }
+#endif
         }
     }
     else
