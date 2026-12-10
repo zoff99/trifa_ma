@@ -244,6 +244,9 @@ public class NativeAudio
 
     public static native void set_rnnoise_active(int active);
 
+    // same rnnoise filter, but for the incoming (playback) audio path
+    public static native void set_rnnoise_playback_active(int active);
+
     public static native void set_rec_preset(boolean with_loud_speaker);
 
     public static native int get_aec_active();
