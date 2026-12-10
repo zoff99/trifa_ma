@@ -47,7 +47,7 @@ public class MyTokenReceiver extends BroadcastReceiver
 
     static int CHANGE_TOKEN_NOTIFICATION_ID = 886679;
 
-    // FLOW push | in | proc | incoming push token (ntfy/UP) -> store + send to relay
+    // FLOW push | in | proc | incoming new/updated push token (ntfy/UP) -> store as pending user ACK
     @Override
     public void onReceive(Context context, Intent intent2)
     {
