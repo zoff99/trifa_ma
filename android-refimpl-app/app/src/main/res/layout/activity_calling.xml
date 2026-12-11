@@ -857,8 +857,8 @@
 
                     <View
                         android:id="@+id/call_toggle_aec_dot"
-                        android:layout_width="8dp"
-                        android:layout_height="8dp"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
                         android:layout_gravity="top|end"
                         android:layout_marginTop="4dp"
                         android:layout_marginEnd="4dp"
@@ -902,8 +902,8 @@
 
                     <View
                         android:id="@+id/call_toggle_ns_dot"
-                        android:layout_width="8dp"
-                        android:layout_height="8dp"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
                         android:layout_gravity="top|end"
                         android:layout_marginTop="4dp"
                         android:layout_marginEnd="4dp"
