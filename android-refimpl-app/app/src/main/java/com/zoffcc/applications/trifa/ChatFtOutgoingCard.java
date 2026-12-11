@@ -71,9 +71,11 @@ final class ChatFtOutgoingCard
     /**
      * Reads the display name of an attachment. For Storage-Access-Framework
      * files the real name is asked from the DocumentFile, otherwise the
-     * name is taken from the full path. Falls back to the message text.
+     * name is taken from the full path. Falls back to the file_name column
+     * of the Filetransfer row, and to "file" when nothing is known. The
+     * message text is never used as a name.
      */
-    static String filename_of(Context context, String fullpath, boolean storage_frame_work, String fallback)
+    static String filename_of(Context context, String fullpath, boolean storage_frame_work, long filetransfer_id)
     {
         try
         {
@@ -103,7 +105,24 @@ final class ChatFtOutgoingCard
         {
             e.printStackTrace();
         }
-        return "" + fallback;
+
+        // structured fallback: the name stored with the file transfer
+        try
+        {
+            if (filetransfer_id != -1)
+            {
+                final Filetransfer ft = (Filetransfer) orma.selectFromFiletransfer().idEq(filetransfer_id).get(0);
+                if (ft != null && ft.file_name != null && ft.file_name.length() > 0)
+                {
+                    return ft.file_name;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return "file";
     }
 
     /** Guesses the MIME type of an attachment, never throws. */

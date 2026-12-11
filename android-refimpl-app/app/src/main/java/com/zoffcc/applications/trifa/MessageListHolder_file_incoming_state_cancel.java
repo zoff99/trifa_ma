@@ -112,7 +112,7 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
         final Message message = m;
 
         // file row: name + "TYPE - size" + type icon
-        final String filename = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath, false, message.text);
+        final String filename = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath, false, message.filetransfer_id);
         final String mime = ChatFtOutgoingCard.mime_of(context, message.filename_fullpath, false, filename);
         final long filesize = ChatFtOutgoingCard.filesize_of(message.filetransfer_id, 0, message.filename_fullpath, false);
         ChatFtOutgoingCard.bind_file_row(textView, ft_file_meta, ft_file_icon, filename, mime, filesize);
