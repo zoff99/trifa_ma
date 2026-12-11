@@ -870,9 +870,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
+                    android:shadowColor="#E6000000"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="2"
                     android:text="@string/call_aec_label"
-                    android:textColor="@color/call_text_meta"
-                    android:textSize="10sp"
+                    android:textColor="@color/call_text_primary"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
             <LinearLayout
@@ -915,9 +919,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
+                    android:shadowColor="#E6000000"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="2"
                     android:text="@string/call_ns_label"
-                    android:textColor="@color/call_text_meta"
-                    android:textSize="10sp"
+                    android:textColor="@color/call_text_primary"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>

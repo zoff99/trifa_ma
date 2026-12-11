@@ -4914,8 +4914,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
             if (label != null)
             {
-                int label_color = ContextCompat.getColor(label.getContext(),
-                                                         on ? R.color.call_text_primary : R.color.call_text_meta);
+                // The label is always bright; circle and dot show the state.
+                int label_color = ContextCompat.getColor(label.getContext(), R.color.call_text_primary);
                 label.setTextColor(label_color);
             }
         }
