@@ -3406,6 +3406,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                     amode_save_menu_item.setVisible(false);
                 }
 
+                ToolbarActionMode.update_share_menu_visibility(amode);
+
                 if (selected_group_messages.size() == 1)
                 {
                     amode_info_menu_item.setVisible(true);
@@ -3458,6 +3460,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         amode_save_menu_item.setVisible(false);
                     }
+
+                    ToolbarActionMode.update_share_menu_visibility(amode);
 
 
                     if (selected_group_messages.size() == 1)
@@ -3535,6 +3539,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                         {
                             amode_save_menu_item.setVisible(false);
                         }
+
+                        ToolbarActionMode.update_share_menu_visibility(amode);
 
 
                         if (selected_group_messages.size() == 1)

@@ -26,7 +26,12 @@ import android.net.Uri;
 import android.webkit.MimeTypeMap;
 import android.widget.Toast;
 
+import com.zoffcc.applications.sorm.GroupMessage;
+import com.zoffcc.applications.sorm.Message;
+
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 import androidx.core.content.FileProvider;
 
@@ -194,5 +199,161 @@ public class HelperShare
             }
         }
         return fallback_mime;
+    }
+
+    // One selected chat file to share. direction is the TRIFA_FT_DIRECTION
+    // value, so incoming and outgoing files are handled like in the gallery.
+    public static class FileToShare
+    {
+        public String filename_fullpath = null;
+        public int direction = 0;
+    }
+
+    /**
+     * Share one or more files via the system chooser. A single file uses
+     * the same ACTION_SEND intent as the gallery; several files use one
+     * ACTION_SEND_MULTIPLE intent that carries all URIs.
+     */
+    public static void share_files(Activity activity, List<FileToShare> files, String chooser_title)
+    {
+        try
+        {
+            if (files == null || files.isEmpty())
+            {
+                return;
+            }
+
+            if (files.size() == 1)
+            {
+                FileToShare f = files.get(0);
+                share_file(activity, f.filename_fullpath, null, f.direction,
+                           "application/octet-stream", chooser_title);
+                return;
+            }
+
+            // Several files: collect all shareable URIs first.
+            ArrayList<Uri> uris = new ArrayList<>();
+            for (FileToShare f : files)
+            {
+                ShareUriAndType share = build_share_uri(activity, f.filename_fullpath, null, f.direction,
+                                                        "application/octet-stream");
+                if (share.uri != null)
+                {
+                    uris.add(share.uri);
+                }
+            }
+
+            if (uris.isEmpty())
+            {
+                Toast.makeText(activity, "Cannot share: File not found or inaccessible",
+                               Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Intent shareIntent = new Intent(Intent.ACTION_SEND_MULTIPLE);
+            // Mixed file types: let the receiving app decide per file.
+            shareIntent.setType("*/*");
+            shareIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+
+            // ClipData must list every URI so the system can grant access to all of them
+            ClipData clip = ClipData.newRawUri("", uris.get(0));
+            for (int i = 1; i < uris.size(); i++)
+            {
+                clip.addItem(new ClipData.Item(uris.get(i)));
+            }
+            shareIntent.setClipData(clip);
+            shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+            Intent chooser = Intent.createChooser(shareIntent, chooser_title);
+            chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            activity.startActivity(chooser);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Toast.makeText(activity, "Error sharing files: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /**
+     * Share the files currently selected in the friend chat message list.
+     * Only file messages are shared; other selected rows are ignored.
+     */
+    public static void share_selected_messages(Activity activity)
+    {
+        try
+        {
+            List<FileToShare> files = new ArrayList<>();
+            for (Long message_id : MainActivity.selected_messages)
+            {
+                try
+                {
+                    Message m = TrifaToxService.orma.selectFromMessage().idEq(message_id).get(0);
+                    if (m.TRIFA_MESSAGE_TYPE == TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_FILE.value)
+                    {
+                        FileToShare f = new FileToShare();
+                        f.filename_fullpath = m.filename_fullpath;
+                        f.direction = m.direction;
+                        files.add(f);
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            String title = "Share Files";
+            if (files.size() == 1)
+            {
+                title = "Share File";
+            }
+            share_files(activity, files, title);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Share the files currently selected in the group chat message list.
+     * Only file messages are shared; other selected rows are ignored.
+     */
+    public static void share_selected_group_messages(Activity activity)
+    {
+        try
+        {
+            List<FileToShare> files = new ArrayList<>();
+            for (Long message_id : MainActivity.selected_group_messages)
+            {
+                try
+                {
+                    GroupMessage m = TrifaToxService.orma.selectFromGroupMessage().idEq(message_id).get(0);
+                    if (m.TRIFA_MESSAGE_TYPE == TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_FILE.value)
+                    {
+                        FileToShare f = new FileToShare();
+                        f.filename_fullpath = m.filename_fullpath;
+                        f.direction = m.direction;
+                        files.add(f);
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            String title = "Share Files";
+            if (files.size() == 1)
+            {
+                title = "Share File";
+            }
+            share_files(activity, files, title);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 }

@@ -107,6 +107,41 @@ public class ToolbarActionMode implements ActionMode.Callback
         }
     }
 
+    // show the share action when all selected rows are files (incoming or
+    // outgoing). only TEXT and FILE messages are selectable, so "no text
+    // selected" means every selected row is a file. conferences carry text
+    // only, so the item stays hidden there.
+    public static void update_share_menu_visibility(ActionMode mode)
+    {
+        try
+        {
+            if (mode == null)
+            {
+                return;
+            }
+            MenuItem item = mode.getMenu().findItem(R.id.action_share);
+            if (item == null)
+            {
+                return;
+            }
+
+            boolean visible = false;
+            if (MainActivity.message_list_activity != null)
+            {
+                visible = (!selected_messages.isEmpty()) && selected_messages_text_only.isEmpty();
+            }
+            else if (MainActivity.group_message_list_activity != null)
+            {
+                visible = (!selected_group_messages.isEmpty()) && selected_group_messages_text_only.isEmpty();
+            }
+            item.setVisible(visible);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "update_share_menu_visibility:" + e.getMessage());
+        }
+    }
+
     public static void update_fullscreen_menu_visibility(ActionMode mode)
     {
         try
@@ -177,6 +212,7 @@ public class ToolbarActionMode implements ActionMode.Callback
 
         action_active = false;
         update_reply_menu_visibility(mode);
+        update_share_menu_visibility(mode);
         return true;
     }
 
@@ -257,6 +293,21 @@ public class ToolbarActionMode implements ActionMode.Callback
                     action_active = false;
                 }
 
+                mode.finish(); // Finish action mode
+                break;
+
+            case R.id.action_share:
+                // sharing does not consume the selection: let the action mode
+                // cleanup clear it, so no rows stay highlighted
+                action_active = false;
+                if (MainActivity.message_list_activity != null)
+                {
+                    HelperShare.share_selected_messages(MainActivity.message_list_activity);
+                }
+                else if (MainActivity.group_message_list_activity != null)
+                {
+                    HelperShare.share_selected_group_messages(MainActivity.group_message_list_activity);
+                }
                 mode.finish(); // Finish action mode
                 break;
 

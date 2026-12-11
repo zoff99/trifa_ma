@@ -2556,6 +2556,8 @@ public class MessageListActivity extends AppCompatActivity
                     amode_save_menu_item.setVisible(false);
                 }
 
+                ToolbarActionMode.update_share_menu_visibility(amode);
+
                 if (selected_messages.size() == 1)
                 {
                     amode_info_menu_item.setVisible(true);
@@ -2607,6 +2609,8 @@ public class MessageListActivity extends AppCompatActivity
                     {
                         amode_save_menu_item.setVisible(false);
                     }
+
+                    ToolbarActionMode.update_share_menu_visibility(amode);
 
                     if (selected_messages.size() == 1)
                     {
@@ -2681,6 +2685,8 @@ public class MessageListActivity extends AppCompatActivity
                         {
                             amode_save_menu_item.setVisible(false);
                         }
+
+                        ToolbarActionMode.update_share_menu_visibility(amode);
 
                         if (selected_messages.size() == 1)
                         {
