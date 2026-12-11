@@ -41,6 +41,10 @@
     <color name="call_volume_handle_bg">#E60F1418</color>
     <color name="call_volume_handle_icon">#C7D2DA</color>
     <!-- AEC / NS rail toggles: green dot = on, gray dot = off -->
+    <!-- OFF circle: nearly opaque dark fill plus a bright ring, so the
+         toggle stays clearly visible over live video. -->
+    <color name="call_audio_off_bg">#F0171E24</color>
+    <color name="call_audio_off_border">#B3FFFFFF</color>
     <color name="call_audio_on_bg">#1F2FBF71</color>
     <color name="call_audio_on_border">#732FBF71</color>
     <color name="call_audio_dot_on">#2FBF71</color>
