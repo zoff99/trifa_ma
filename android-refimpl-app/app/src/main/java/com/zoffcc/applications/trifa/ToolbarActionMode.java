@@ -36,6 +36,7 @@ import static com.zoffcc.applications.trifa.HelperConference.copy_selected_confe
 import static com.zoffcc.applications.trifa.HelperConference.copy_selected_group_messages;
 import static com.zoffcc.applications.trifa.HelperConference.delete_selected_conference_messages;
 import static com.zoffcc.applications.trifa.HelperConference.delete_selected_group_messages;
+import static com.zoffcc.applications.trifa.HelperGroup.save_selected_group_messages;
 import static com.zoffcc.applications.trifa.HelperMessage.copy_selected_messages;
 import static com.zoffcc.applications.trifa.HelperMessage.delete_selected_messages;
 import static com.zoffcc.applications.trifa.HelperMessage.save_selected_messages;
@@ -287,11 +288,10 @@ public class ToolbarActionMode implements ActionMode.Callback
                 }
                 else
                 {
-                    // group chat view
-                    // TODO: write me
-                    // nothing consumes the selection here: let the action mode
-                    // cleanup clear it, so no rows stay highlighted
-                    action_active = false;
+                    // group chat view: the SAF export consumes the selection
+                    // and clears it when the export finishes or is cancelled
+                    action_active = true;
+                    save_selected_group_messages(context);
                 }
 
                 mode.finish(); // Finish action mode

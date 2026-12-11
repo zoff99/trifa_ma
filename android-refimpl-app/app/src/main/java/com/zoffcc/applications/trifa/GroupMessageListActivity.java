@@ -340,6 +340,10 @@ public class GroupMessageListActivity extends AppCompatActivity
     static Bitmap ngc_video_frame_image = null;
     static Bitmap ngc_own_video_frame_image = null;
     static boolean attachemnt_instead_of_send = true;
+    // folder picker for the file export (diskette icon in the selection toolbar)
+    static final int FILE_EXPORT_REQUEST_CODE = 8011;
+    static final String FILE_EXPORT_PREFS_KEY = "chat_file_export_dir";
+    static DocumentExporter file_exporter = null;
     static ActionMode amode = null;
     static MenuItem amode_save_menu_item = null;
     static MenuItem amode_info_menu_item = null;
@@ -5117,6 +5121,14 @@ public class GroupMessageListActivity extends AppCompatActivity
         super.onActivityResult(requestCode, resultCode, data);
 
         Log.i(TAG, "onActivityResult:tox_group_invite_friend:start");
+        if (requestCode == FILE_EXPORT_REQUEST_CODE)
+        {
+            // folder picker result for the file export (diskette icon)
+            if (file_exporter != null)
+            {
+                file_exporter.handleActivityResult(requestCode, resultCode, data);
+            }
+        }
         if ((requestCode == MessageListActivity.MEDIAPICK_ID_001) && (resultCode == RESULT_OK) && (data != null))
         {
             try

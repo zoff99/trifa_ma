@@ -19,6 +19,7 @@
 
 package com.zoffcc.applications.trifa;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -34,8 +35,10 @@ import com.zoffcc.applications.sorm.GroupPeerDB;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
@@ -3130,6 +3133,64 @@ public class HelperGroup
             {
                 return "-1";
             }
+        }
+    }
+
+    /**
+     * Export the incoming files selected in the group chat message list
+     * with the SAF document exporter, same as the friend chat diskette
+     * action. The destination folder is shared with the friend chat, so
+     * the folder picker only appears once for both.
+     */
+    static void save_selected_group_messages(Context c)
+    {
+        try
+        {
+            Activity activity = MainActivity.group_message_list_activity;
+            if (activity == null)
+            {
+                return;
+            }
+
+            // Collect the selected incoming files. Group messages carry the
+            // VFS path directly, there is no FileDB entry for them.
+            List<HelperFileExport.ExportFile> files = new ArrayList<>();
+            for (Long message_id : MainActivity.selected_group_messages_incoming_file)
+            {
+                try
+                {
+                    GroupMessage m = orma.selectFromGroupMessage().idEq(message_id).get(0);
+                    HelperFileExport.ExportFile f = new HelperFileExport.ExportFile();
+                    f.vfs_path = m.filename_fullpath;
+                    if (f.vfs_path == null || f.vfs_path.isEmpty())
+                    {
+                        // path_name already ends with a slash for group files
+                        f.vfs_path = m.path_name + m.file_name;
+                    }
+                    f.file_name = m.file_name;
+                    files.add(f);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            // The exporter remembers the destination folder, so the folder
+            // picker only appears the first time (same as the maintenance
+            // exports).
+            if (GroupMessageListActivity.file_exporter == null)
+            {
+                GroupMessageListActivity.file_exporter = new DocumentExporter(activity,
+                                                                               GroupMessageListActivity.FILE_EXPORT_PREFS_KEY,
+                                                                               GroupMessageListActivity.FILE_EXPORT_REQUEST_CODE);
+            }
+            HelperFileExport.export_files(activity, GroupMessageListActivity.file_exporter, files);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "save_selected_group_messages:EE:" + e.getMessage());
         }
     }
 }
