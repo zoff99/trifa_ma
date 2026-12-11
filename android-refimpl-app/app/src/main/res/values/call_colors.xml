@@ -45,8 +45,10 @@
          toggle stays clearly visible over live video. -->
     <color name="call_audio_off_bg">#F0171E24</color>
     <color name="call_audio_off_border">#B3FFFFFF</color>
-    <color name="call_audio_on_bg">#1F2FBF71</color>
-    <color name="call_audio_on_border">#732FBF71</color>
+    <!-- ON circle: solid green fill plus a white ring, matching the
+         "active = solid fill" look of the bottom call buttons. -->
+    <color name="call_audio_on_bg">#FF2FBF71</color>
+    <color name="call_audio_on_border">#FFFFFFFF</color>
     <color name="call_audio_dot_on">#2FBF71</color>
     <color name="call_audio_dot_off">#6B7780</color>
     <!-- Aspect ratio toggle: blue icon = "fit whole picture" mode is on.
