@@ -52,6 +52,8 @@ import static com.zoffcc.applications.trifa.HelperGroup.tox_group_peer_get_name_
 import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_after;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_prev;
+import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_INCOMING;
+import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_FILE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MESSAGE_TYPE.TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
@@ -1363,18 +1365,36 @@ public class HelperMessage
                 return;
             }
 
-            // Collect the selected incoming files: VFS source path plus the
-            // name the exported file should get in the destination folder.
+            // Collect the selected files: where each one is read from plus
+            // the name the exported copy should get in the destination
+            // folder. Received files live in the encrypted VFS (FileDB
+            // entry), sent files at their SAF URI or local path.
             List<HelperFileExport.ExportFile> files = new ArrayList<>();
-            for (Long message_id : MainActivity.selected_messages_incoming_file)
+            for (Long message_id : MainActivity.selected_messages)
             {
                 try
                 {
                     Message m = orma.selectFromMessage().idEq(message_id).get(0);
-                    FileDB file_ = (FileDB) orma.selectFromFileDB().idEq(m.filedb_id).get(0);
+                    if (m.TRIFA_MESSAGE_TYPE != TRIFA_MSG_FILE.value)
+                    {
+                        // only file messages can be exported
+                        continue;
+                    }
+
                     HelperFileExport.ExportFile f = new HelperFileExport.ExportFile();
-                    f.vfs_path = file_.path_name + "/" + file_.file_name;
-                    f.file_name = file_.file_name;
+                    if (m.direction == TRIFA_FT_DIRECTION_INCOMING.value)
+                    {
+                        // received file: read it from the encrypted VFS
+                        FileDB file_ = (FileDB) orma.selectFromFileDB().idEq(m.filedb_id).get(0);
+                        f.vfs_path = file_.path_name + "/" + file_.file_name;
+                        f.file_name = file_.file_name;
+                    }
+                    else
+                    {
+                        // sent file: read it from its SAF URI or local path
+                        HelperFileExport.set_outgoing_source(f, m.filename_fullpath);
+                        f.file_name = outgoing_file_name(m);
+                    }
                     files.add(f);
                 }
                 catch (Exception e)
@@ -1399,6 +1419,29 @@ public class HelperMessage
             e.printStackTrace();
             Log.i(TAG, "save_selected_messages:EE2:" + e.getMessage());
         }
+    }
+
+    // The export name of a sent file comes from the file_name column of
+    // its Filetransfer row, never from the message text. Fall back to
+    // the last part of the stored path when the row is missing.
+    private static String outgoing_file_name(Message m)
+    {
+        try
+        {
+            if (m.filetransfer_id != -1)
+            {
+                Filetransfer ft = (Filetransfer) orma.selectFromFiletransfer().idEq(m.filetransfer_id).get(0);
+                if (ft.file_name != null && !ft.file_name.isEmpty())
+                {
+                    return ft.file_name;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return HelperFileExport.name_from_path(m.filename_fullpath);
     }
 
     static boolean get_message_in_db_sent_push_is_read(final String friend_pubkey, final long sent_timestamp)
