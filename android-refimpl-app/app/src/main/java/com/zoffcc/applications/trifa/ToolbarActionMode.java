@@ -280,7 +280,8 @@ public class ToolbarActionMode implements ActionMode.Callback
             case R.id.action_save:
                 if ((selected_group_messages.isEmpty()) && (MainActivity.group_message_list_activity == null))
                 {
-                    // normal chat view: the save AsyncTask consumes the selection
+                    // normal chat view: the SAF export consumes the selection
+                    // and clears it when the export finishes or is cancelled
                     action_active = true;
                     save_selected_messages(context);
                 }

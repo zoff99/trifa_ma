@@ -164,6 +164,10 @@ public class MessageListActivity extends AppCompatActivity
     long friendnum = -1;
     long friendnum_prev = -1;
     static final int MEDIAPICK_ID_001 = 8002;
+    // folder picker for the file export (diskette icon in the selection toolbar)
+    static final int FILE_EXPORT_REQUEST_CODE = 8010;
+    static final String FILE_EXPORT_PREFS_KEY = "chat_file_export_dir";
+    static DocumentExporter file_exporter = null;
     //
     static com.vanniktech.emoji.EmojiEditText ml_new_message = null;
     com.vanniktech.emoji.EmojiPopup emojiPopup = null;
@@ -1920,6 +1924,14 @@ public class MessageListActivity extends AppCompatActivity
             }
             // InputStream inputStream = context.getContentResolver().openInputStream(data.getData());
             //Now you can do whatever you want with your inpustream, save it as file, upload to a server, decode a bitmap...
+        }
+        else if (requestCode == FILE_EXPORT_REQUEST_CODE)
+        {
+            // folder picker result for the file export (diskette icon)
+            if (file_exporter != null)
+            {
+                file_exporter.handleActivityResult(requestCode, resultCode, data);
+            }
         }
     }
 

@@ -19,6 +19,7 @@
 
 package com.zoffcc.applications.trifa;
 
+import android.app.Activity;
 import android.app.ProgressDialog;
 import android.content.ClipData;
 import android.content.Context;
@@ -29,11 +30,13 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.zoffcc.applications.sorm.ConferenceMessage;
+import com.zoffcc.applications.sorm.FileDB;
 import com.zoffcc.applications.sorm.Filetransfer;
 import com.zoffcc.applications.sorm.GroupMessage;
 import com.zoffcc.applications.sorm.Message;
 
 import java.nio.ByteBuffer;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
@@ -1352,29 +1355,44 @@ public class HelperMessage
 
     static void save_selected_messages(Context c)
     {
-        ProgressDialog progressDialog2 = null;
-
         try
         {
-            try
+            Activity activity = MainActivity.message_list_activity;
+            if (activity == null)
             {
-                progressDialog2 = ProgressDialog.show(c, "", "exporting Messages ...");
-                progressDialog2.setCanceledOnTouchOutside(false);
-                progressDialog2.setOnCancelListener(new DialogInterface.OnCancelListener()
-                {
-                    @Override
-                    public void onCancel(DialogInterface dialog)
-                    {
-                    }
-                });
-            }
-            catch (Exception e3)
-            {
-                e3.printStackTrace();
-                Log.i(TAG, "save_selected_messages:EE1:" + e3.getMessage());
+                return;
             }
 
-            new MainActivity.save_selected_messages_asynchtask(c, progressDialog2).execute();
+            // Collect the selected incoming files: VFS source path plus the
+            // name the exported file should get in the destination folder.
+            List<HelperFileExport.ExportFile> files = new ArrayList<>();
+            for (Long message_id : MainActivity.selected_messages_incoming_file)
+            {
+                try
+                {
+                    Message m = orma.selectFromMessage().idEq(message_id).get(0);
+                    FileDB file_ = (FileDB) orma.selectFromFileDB().idEq(m.filedb_id).get(0);
+                    HelperFileExport.ExportFile f = new HelperFileExport.ExportFile();
+                    f.vfs_path = file_.path_name + "/" + file_.file_name;
+                    f.file_name = file_.file_name;
+                    files.add(f);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            // The exporter remembers the destination folder, so the folder
+            // picker only appears the first time (same as the maintenance
+            // exports).
+            if (MessageListActivity.file_exporter == null)
+            {
+                MessageListActivity.file_exporter = new DocumentExporter(activity,
+                                                                          MessageListActivity.FILE_EXPORT_PREFS_KEY,
+                                                                          MessageListActivity.FILE_EXPORT_REQUEST_CODE);
+            }
+            HelperFileExport.export_files(activity, MessageListActivity.file_exporter, files);
         }
         catch (Exception e)
         {
