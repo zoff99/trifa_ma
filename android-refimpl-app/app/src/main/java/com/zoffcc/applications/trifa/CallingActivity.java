@@ -4881,9 +4881,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     }
 
     /**
-     * Paint one toggle: green dot + green tint + bright icon when ON,
-     * gray dot + neutral tile + dimmed icon when OFF. State is never
-     * shown by color alone.
+     * Paint one toggle: solid green circle + dark icon + green dot
+     * when ON, dark circle + bright icon + gray dot when OFF. State
+     * is never shown by color alone.
      */
     static void apply_audio_toggle_state(View button, ImageView icon, View dot, TextView label, boolean on)
     {
@@ -4899,8 +4899,17 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
             if (icon != null)
             {
-                int icon_color = ContextCompat.getColor(icon.getContext(),
-                                                        on ? R.color.call_text_primary : R.color.call_text_meta);
+                // ON: dark icon on the solid green circle.
+                // OFF: bright icon on the dark circle.
+                int icon_color;
+                if (on)
+                {
+                    icon_color = ContextCompat.getColor(icon.getContext(), R.color.call_btn_active_icon);
+                }
+                else
+                {
+                    icon_color = ContextCompat.getColor(icon.getContext(), R.color.call_btn_neutral_icon);
+                }
                 icon.setColorFilter(icon_color);
             }
             if (label != null)
