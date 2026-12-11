@@ -38,10 +38,7 @@ import com.bumptech.glide.request.RequestOptions;
 import com.zoffcc.applications.sorm.Filetransfer;
 import com.zoffcc.applications.sorm.Message;
 
-import java.net.URLConnection;
-
 import androidx.appcompat.app.AlertDialog;
-import androidx.documentfile.provider.DocumentFile;
 import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.HelperFiletransfer.format_speed;
@@ -112,30 +109,10 @@ public class MessageListHolder_file_outgoing_state_resume extends RecyclerView.V
         date_time.setText(long_date_time_format(message.sent_timestamp));
 
         // --------- file name and type ---------
-        String filename = "" + message.text;
-        String mimeType = null;
-        try
-        {
-            if (message.storage_frame_work)
-            {
-                Uri uri = Uri.parse(message.filename_fullpath);
-                DocumentFile documentFile = DocumentFile.fromSingleUri(context, uri);
-                String fileName = documentFile.getName();
-                if (fileName != null && fileName.length() > 0)
-                {
-                    filename = fileName;
-                }
-                mimeType = URLConnection.guessContentTypeFromName(filename.toLowerCase());
-            }
-            else
-            {
-                mimeType = URLConnection.guessContentTypeFromName(message.filename_fullpath.toLowerCase());
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        String filename = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath,
+                                                         message.storage_frame_work, message.filetransfer_id);
+        String mimeType = ChatFtOutgoingCard.mime_of(context, message.filename_fullpath,
+                                                     message.storage_frame_work, filename);
 
         textView.setText(filename);
         ft_file_icon.setImageResource(ChatUI.ftTypeIcon(mimeType, filename));

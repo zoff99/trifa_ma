@@ -103,7 +103,8 @@ public class MessageListHolder_file_incoming_state_resume extends RecyclerView.V
         // --------- file name and type ---------
         // The file is still arriving, so there is no local thumbnail yet:
         // always show the original line-art placeholder icon tile.
-        final String filename = "" + message.text;
+        final String filename = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath,
+                                                               false, message.filetransfer_id);
         String mimeType = null;
         try
         {
