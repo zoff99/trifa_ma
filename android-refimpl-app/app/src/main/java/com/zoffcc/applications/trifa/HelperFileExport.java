@@ -31,8 +31,9 @@ import java.io.OutputStream;
 import java.util.List;
 
 /**
- * Export selected chat files from the encrypted VFS into a folder the
- * user picks with the Storage Access Framework (DocumentExporter).
+ * Export selected chat files into a folder the user picks with the
+ * Storage Access Framework (DocumentExporter). Received files are read
+ * from the encrypted VFS, sent files from their SAF URI or local path.
  * The folder is remembered, so the picker only appears the first time.
  * Used by the save (diskette) action of the friend and group chat lists.
  */
@@ -43,12 +44,75 @@ public class HelperFileExport
     // copy buffer size, same as the other export helpers
     private static final int BUFFER_SIZE = 8192;
 
-    // One selected file to export: where it lives inside the encrypted
-    // VFS and which name it should get in the destination folder.
+    // One selected file to export. Exactly ONE of the three source
+    // fields is set: vfs_path for a received file inside the encrypted
+    // VFS, content_uri for a sent file picked via SAF, local_path for a
+    // sent file that lives at a real path on disk. file_name is the name
+    // the exported copy gets in the destination folder.
     public static class ExportFile
     {
         public String vfs_path = null;
+        public String content_uri = null;
+        public String local_path = null;
         public String file_name = null;
+    }
+
+    /**
+     * Set the source of a sent (outgoing) file. filename_fullpath is
+     * either a SAF / content URI string or a real local file path,
+     * exactly like in HelperShare. When it is empty no source is set,
+     * and the export skips the file later.
+     */
+    public static void set_outgoing_source(ExportFile file, String filename_fullpath)
+    {
+        try
+        {
+            if (filename_fullpath == null || filename_fullpath.isEmpty())
+            {
+                return;
+            }
+
+            if (filename_fullpath.startsWith("content://") || filename_fullpath.startsWith("file://"))
+            {
+                file.content_uri = filename_fullpath;
+            }
+            else
+            {
+                file.local_path = filename_fullpath;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Fallback export name: the last part of a path or URI string
+     * (everything after the final '/'). Returns "exported_file" when
+     * nothing usable is there, so the name is never empty.
+     */
+    public static String name_from_path(String path)
+    {
+        try
+        {
+            if (path != null && !path.isEmpty())
+            {
+                // lastIndexOf returns -1 when there is no '/', and
+                // substring(0) then simply returns the whole string
+                int last_slash = path.lastIndexOf('/');
+                String name = path.substring(last_slash + 1);
+                if (!name.isEmpty())
+                {
+                    return name;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return "exported_file";
     }
 
     /**
@@ -130,7 +194,8 @@ public class HelperFileExport
         }
     }
 
-    // background thread: copy every file from the VFS into the selected folder.
+    // background thread: copy every file from its source (VFS, SAF URI
+    // or local path) into the selected folder.
     // returns how many files were exported successfully.
     private static int copy_files(Activity activity, DocumentExporter exporter, List<ExportFile> files)
     {
@@ -141,9 +206,10 @@ public class HelperFileExport
             OutputStream out = null;
             try
             {
-                info.guardianproject.iocipher.File vfs_file = new info.guardianproject.iocipher.File(file.vfs_path);
-                if (!vfs_file.exists())
+                in = open_input_stream(activity, file);
+                if (in == null)
                 {
+                    // source missing or file does not exist: skip it
                     continue;
                 }
 
@@ -153,8 +219,12 @@ public class HelperFileExport
                     continue;
                 }
 
-                in = new info.guardianproject.iocipher.FileInputStream(vfs_file);
                 out = activity.getContentResolver().openOutputStream(dest);
+                if (out == null)
+                {
+                    continue;
+                }
+
                 byte[] buffer = new byte[BUFFER_SIZE];
                 int length;
                 while ((length = in.read(buffer)) > 0)
@@ -195,6 +265,44 @@ public class HelperFileExport
             }
         }
         return exported;
+    }
+
+    // Open the source of one export file for reading. Returns null when
+    // the file does not exist or no source is set, so the caller simply
+    // skips it. Errors are thrown to the caller, which catches them per
+    // file, so one bad file cannot stop the whole export.
+    private static InputStream open_input_stream(Activity activity, ExportFile file) throws Exception
+    {
+        if (file.vfs_path != null)
+        {
+            // received file: read from the encrypted VFS
+            info.guardianproject.iocipher.File vfs_file = new info.guardianproject.iocipher.File(file.vfs_path);
+            if (!vfs_file.exists())
+            {
+                return null;
+            }
+            return new info.guardianproject.iocipher.FileInputStream(vfs_file);
+        }
+
+        if (file.content_uri != null)
+        {
+            // sent file: read through the Storage Access Framework
+            return activity.getContentResolver().openInputStream(Uri.parse(file.content_uri));
+        }
+
+        if (file.local_path != null)
+        {
+            // sent file: read from a real path on disk
+            java.io.File local_file = new java.io.File(file.local_path);
+            if (!local_file.exists())
+            {
+                return null;
+            }
+            return new java.io.FileInputStream(local_file);
+        }
+
+        // no source set: nothing to read
+        return null;
     }
 
     // UI thread: dismiss the progress dialog, tell the user the result and
