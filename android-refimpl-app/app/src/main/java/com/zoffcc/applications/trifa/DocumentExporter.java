@@ -11,7 +11,10 @@ import android.os.Looper;
 
 import androidx.documentfile.provider.DocumentFile;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -117,6 +120,86 @@ public class DocumentExporter
         catch (Exception e)
         {
             return null;
+        }
+    }
+
+    /**
+     * Like createFileUri, but NEVER overwrites an existing file. When the
+     * name is already taken, the new file gets a date-time suffix, and if
+     * that is taken too, hex counters until the name is free. Used by the
+     * chat file export. MUST be called on a background thread, exactly
+     * like createFileUri.
+     *
+     * @return The Uri of the created file, or null if failed.
+     */
+    public Uri createFileUriUnique(String fileName, String mimeType)
+    {
+        if (!hasUsableTree(treeUri))
+        {
+            return null;
+        }
+
+        try
+        {
+            DocumentFile directoryFile = DocumentFile.fromTreeUri(activity, treeUri);
+            if (directoryFile == null)
+            {
+                return null;
+            }
+
+            String unique_name = make_unique_name(directoryFile, fileName);
+            DocumentFile newFile = directoryFile.createFile(mimeType, unique_name);
+            return newFile != null ? newFile.getUri() : null;
+        }
+        catch (Exception e)
+        {
+            return null;
+        }
+    }
+
+    // Find a free name in the directory, never touching existing files.
+    // The plain name is used when it is free. Otherwise the export date
+    // and time are appended (photo_20261211-153000.jpg), and if that is
+    // taken too, hex counters (_1, _2, ... _a, _b, ... _10, ...) until
+    // the name is free. Every counter value is a new name, so the loop
+    // always ends.
+    private static String make_unique_name(DocumentFile directory, String fileName)
+    {
+        // split off the extension so it stays at the end of the name
+        String base = fileName;
+        String extension = "";
+        int last_dot = fileName.lastIndexOf('.');
+        if (last_dot > 0)
+        {
+            base = fileName.substring(0, last_dot);
+            extension = fileName.substring(last_dot);
+        }
+
+        // the plain name is fine when nothing else uses it
+        if (directory.findFile(fileName) == null)
+        {
+            return fileName;
+        }
+
+        // name taken: append the export date and time
+        String timestamp = new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(new Date());
+        String stamped = base + "_" + timestamp;
+        String candidate = stamped + extension;
+        if (directory.findFile(candidate) == null)
+        {
+            return candidate;
+        }
+
+        // still taken: count up in hex until the name is free
+        int counter = 1;
+        while (true)
+        {
+            candidate = stamped + "_" + Integer.toHexString(counter) + extension;
+            if (directory.findFile(candidate) == null)
+            {
+                return candidate;
+            }
+            counter++;
         }
     }
 

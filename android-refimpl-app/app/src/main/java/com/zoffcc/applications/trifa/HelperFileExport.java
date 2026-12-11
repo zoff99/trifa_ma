@@ -35,6 +35,8 @@ import java.util.List;
  * Storage Access Framework (DocumentExporter). Received files are read
  * from the encrypted VFS, sent files from their SAF URI or local path.
  * The folder is remembered, so the picker only appears the first time.
+ * Existing files are never overwritten: a colliding name gets a
+ * date-time suffix, then hex counters until it is free.
  * Used by the save (diskette) action of the friend and group chat lists.
  */
 public class HelperFileExport
@@ -213,7 +215,9 @@ public class HelperFileExport
                     continue;
                 }
 
-                Uri dest = exporter.createFileUri(file.file_name, guess_mime_type(file.file_name));
+                // never overwrite: a taken name gets a date-time suffix,
+                // then hex counters until it is free (createFileUriUnique)
+                Uri dest = exporter.createFileUriUnique(file.file_name, guess_mime_type(file.file_name));
                 if (dest == null)
                 {
                     continue;
