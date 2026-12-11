@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Call audio toggles (AEC / NS). SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- Dark chip behind the AEC / NS captions: the same near-opaque fill and
+     bright border as the OFF toggle circle, so the white caption text is
+     readable over any video frame. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/call_audio_off_bg" />
+    <stroke android:width="1dp" android:color="@color/call_audio_off_border" />
+    <corners android:radius="8dp" />
+</shape>
