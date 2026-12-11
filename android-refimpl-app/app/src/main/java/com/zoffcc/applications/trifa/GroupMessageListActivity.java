@@ -3401,7 +3401,9 @@ public class GroupMessageListActivity extends AppCompatActivity
                 selected_group_messages.remove(message_.id);
                 selected_group_messages_text_only.remove(message_.id);
                 selected_group_messages_incoming_file.remove(message_.id);
-                if (selected_group_messages_incoming_file.size() == selected_group_messages.size())
+                // show save when all selected rows are files, incoming or
+                // outgoing (same test as the share action)
+                if ((!selected_group_messages.isEmpty()) && selected_group_messages_text_only.isEmpty())
                 {
                     amode_save_menu_item.setVisible(true);
                 }
@@ -3456,7 +3458,9 @@ public class GroupMessageListActivity extends AppCompatActivity
                         }
                     }
 
-                    if (selected_group_messages_incoming_file.size() == selected_group_messages.size())
+                    // show save when all selected rows are files, incoming or
+                    // outgoing (same test as the share action)
+                    if ((!selected_group_messages.isEmpty()) && selected_group_messages_text_only.isEmpty())
                     {
                         amode_save_menu_item.setVisible(true);
                     }
@@ -3535,7 +3539,9 @@ public class GroupMessageListActivity extends AppCompatActivity
                             }
                         }
 
-                        if (selected_group_messages_incoming_file.size() == selected_group_messages.size())
+                        // show save when all selected rows are files, incoming or
+                        // outgoing (same test as the share action)
+                        if ((!selected_group_messages.isEmpty()) && selected_group_messages_text_only.isEmpty())
                         {
                             amode_save_menu_item.setVisible(true);
                         }

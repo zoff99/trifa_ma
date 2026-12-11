@@ -3152,22 +3152,43 @@ public class HelperGroup
                 return;
             }
 
-            // Collect the selected incoming files. Group messages carry the
-            // VFS path directly, there is no FileDB entry for them.
+            // Collect the selected files. Received group files carry their
+            // VFS path directly (no FileDB entry), sent group files live at
+            // a real local path or SAF URI in filename_fullpath.
             List<HelperFileExport.ExportFile> files = new ArrayList<>();
-            for (Long message_id : MainActivity.selected_group_messages_incoming_file)
+            for (Long message_id : MainActivity.selected_group_messages)
             {
                 try
                 {
                     GroupMessage m = orma.selectFromGroupMessage().idEq(message_id).get(0);
-                    HelperFileExport.ExportFile f = new HelperFileExport.ExportFile();
-                    f.vfs_path = m.filename_fullpath;
-                    if (f.vfs_path == null || f.vfs_path.isEmpty())
+                    if (m.TRIFA_MESSAGE_TYPE != TRIFA_MSG_FILE.value)
                     {
-                        // path_name already ends with a slash for group files
-                        f.vfs_path = m.path_name + m.file_name;
+                        // only file messages can be exported
+                        continue;
                     }
-                    f.file_name = m.file_name;
+
+                    HelperFileExport.ExportFile f = new HelperFileExport.ExportFile();
+                    if (m.direction == TRIFA_FT_DIRECTION_INCOMING.value)
+                    {
+                        // received file: read it from the encrypted VFS
+                        f.vfs_path = m.filename_fullpath;
+                        if (f.vfs_path == null || f.vfs_path.isEmpty())
+                        {
+                            // path_name already ends with a slash for group files
+                            f.vfs_path = m.path_name + m.file_name;
+                        }
+                        f.file_name = m.file_name;
+                    }
+                    else
+                    {
+                        // sent file: read it from its SAF URI or local path
+                        HelperFileExport.set_outgoing_source(f, m.filename_fullpath);
+                        f.file_name = m.file_name;
+                        if (f.file_name == null || f.file_name.isEmpty())
+                        {
+                            f.file_name = HelperFileExport.name_from_path(m.filename_fullpath);
+                        }
+                    }
                     files.add(f);
                 }
                 catch (Exception e)
