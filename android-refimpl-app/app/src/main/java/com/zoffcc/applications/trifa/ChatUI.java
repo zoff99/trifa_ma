@@ -130,10 +130,8 @@ final class ChatUI
     static void setup(final AppCompatActivity a, final int kind, final SearchView search)
     {
         a.getSupportActionBar().setDisplayShowTitleEnabled(false);
-        if (kind == FRIEND)
-        {
-            a.getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
+        // No back arrow in the header: it took space from the name. The
+        // system back button and the back gesture still close the chat.
         a.getWindow().setStatusBarColor(color(a.findViewById(R.id.toolbar), night(a) ? R.color.chat_header_dark : R.color.chat_header));
         final View bar = a.findViewById(R.id.chat_search_bar);
         search.setIconifiedByDefault(false);
