@@ -28,6 +28,10 @@ import android.graphics.drawable.Drawable;
 import android.util.Log;
 import android.view.MenuItem;
 import android.text.format.DateUtils;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -638,14 +642,44 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
             {
                 f_last_online_timestamp.setText(R.string.chat_just_now);
             }
+            else if (now - fl.last_online_timestamp_real < DateUtils.DAY_IN_MILLIS)
+            {
+                // "5 min. ago", "2 hr. ago"
+                f_last_online_timestamp.setText(ChatUI.shortTimeAgo(fl.last_online_timestamp_real, now));
+            }
             else
             {
-                f_last_online_timestamp.setText(ChatUI.shortTimeAgo(fl.last_online_timestamp_real, now));
+                f_last_online_timestamp.setText(shortDate(fl.last_online_timestamp_real, now));
             }
         }
         else
         {
             f_last_online_timestamp.setText("");
+        }
+    }
+
+    /**
+     * Short date with the 3 letter month name, in the user's language and
+     * order, for example "3 Dec". The year is only added for an older year
+     * ("3 Dec 25"), so the text stays short.
+     */
+    private static String shortDate(long timeMillis, long nowMillis)
+    {
+        try
+        {
+            final Calendar then = Calendar.getInstance();
+            then.setTimeInMillis(timeMillis);
+            final Calendar today = Calendar.getInstance();
+            today.setTimeInMillis(nowMillis);
+
+            final String skeleton = (then.get(Calendar.YEAR) == today.get(Calendar.YEAR)) ? "dMMM" : "dMMMyy";
+            final String pattern = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), skeleton);
+            return new SimpleDateFormat(pattern, Locale.getDefault()).format(new Date(timeMillis));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            return ChatUI.shortTimeAgo(timeMillis, nowMillis).toString();
         }
     }
 
