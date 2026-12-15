@@ -164,8 +164,6 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
             ft_preview_image.setVisibility(View.GONE);
             try_to_open_incoming_encrypted_file(message, ft_preview_container);
         }
-
-        bind_export_and_share(message);
     }
 
     /** Shows the inline audio player and loads the waveform off the UI thread. */

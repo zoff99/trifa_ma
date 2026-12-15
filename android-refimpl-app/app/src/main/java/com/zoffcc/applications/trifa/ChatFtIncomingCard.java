@@ -37,7 +37,7 @@ import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
  *   STATE_ACCEPT   -> "Accept this file?" hint + Decline/Accept pill buttons
  *   STATE_PAUSED   -> "Paused" + progress track + small round cancel button
  *   STATE_CANCELED -> dimmed file row, struck name, red "Canceled" label
- *   STATE_RECEIVED -> green check + "Received" label + export/share actions
+ *   STATE_RECEIVED -> file row and the time only
  *
  * All methods are static and only touch views, so they are safe to call
  * from any of the incoming file-transfer holders.
@@ -63,8 +63,7 @@ final class ChatFtIncomingCard
      * transfers and restores the normal look for all other states.
      *
      * For STATE_RECEIVED the caller still decides whether to show the audio
-     * player or an image thumbnail; this method only reveals the status row
-     * and the export/share action bar.
+     * player or an image thumbnail; this method only keeps the time row.
      */
     static void show_state(View itemView, int state)
     {
@@ -140,12 +139,11 @@ final class ChatFtIncomingCard
             }
             else if (state == STATE_RECEIVED)
             {
-                status_icon.setVisibility(View.VISIBLE);
-                status_icon.setImageResource(R.drawable.chat_ic_check);
-                status_icon.setColorFilter(ChatUI.color(itemView.getContext(), R.color.chat_ft_icon));
+                // No "Received" text, no check mark and no save or share
+                // buttons. The status stays visible but empty, so the time
+                // is pushed to the right edge.
                 status.setVisibility(View.VISIBLE);
-                status.setText(R.string.chat_ft_received);
-                export_bar.setVisibility(View.VISIBLE);
+                status.setText("");
             }
         }
         catch (Exception e)
