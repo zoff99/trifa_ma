@@ -177,6 +177,33 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
         return null;
     }
 
+    /**
+     * Tells if a finished file still uses the old 1.0.3 bubble.
+     * Only images and audio files do. All other files (video, pdf, ...)
+     * use the new card.
+     */
+    private boolean finished_file_keeps_old_bubble(Message my_msg)
+    {
+        try
+        {
+            final String filename = ChatFtOutgoingCard.filename_of(this.context, my_msg.filename_fullpath,
+                                                                   my_msg.storage_frame_work,
+                                                                   my_msg.filetransfer_id);
+            final String mime = ChatFtOutgoingCard.mime_of(this.context, my_msg.filename_fullpath,
+                                                           my_msg.storage_frame_work, filename);
+            if (mime == null)
+            {
+                return false;
+            }
+            return mime.startsWith("image/") || mime.startsWith("audio/");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
     @Override
     public int getItemViewType(int position)
     {
@@ -191,9 +218,10 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
                 if (my_msg.state == TOX_FILE_CONTROL_CANCEL.value)
                 {
                     // ------- STATE: CANCEL / FINISHED -------------
-                    // A finished incoming file (filedb_id != -1) uses the
-                    // original 1.0.3 bubble; a canceled one keeps the new card.
-                    if (my_msg.filedb_id != -1)
+                    // A finished image or audio file (filedb_id != -1) keeps
+                    // the original 1.0.3 bubble. Every other finished file and
+                    // every canceled file uses the new card.
+                    if ((my_msg.filedb_id != -1) && finished_file_keeps_old_bubble(my_msg))
                     {
                         return Message_model.FILE_INCOMING_STATE_FINISHED;
                     }
