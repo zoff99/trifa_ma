@@ -5,6 +5,13 @@
     <color name="chat_header_dark">#172725</color>
     <color name="chat_on_header">#FFFFFF</color>
     <color name="chat_on_header_secondary">#D0E5E1</color>
+    <!-- Presence text colors on the chat header. They keep a contrast of at
+         least 4.5 on both the day header (#125C56) and the night header
+         (#172725), so one value works for both themes. -->
+    <color name="chat_presence_online">#69F0AE</color>
+    <color name="chat_presence_away">#FFD54F</color>
+    <color name="chat_presence_busy">#FFB4AB</color>
+    <color name="chat_presence_offline">#C3D6D2</color>
     <color name="chat_canvas">#ECE5DD</color>
     <color name="chat_canvas_dark">#0B141A</color>
     <color name="chat_incoming">#FFFFFF</color>
@@ -54,6 +61,9 @@
     <string name="chat_avatar">Conversation avatar</string>
     <string name="chat_online">Online</string>
     <string name="chat_offline">Offline</string>
+    <string name="chat_last_seen">last seen %1$s</string>
+    <string name="chat_last_seen_just_now">last seen just now</string>
+    <string name="chat_never_seen">never seen online</string>
     <string name="chat_away">Away</string>
     <string name="chat_busy">Busy</string>
     <string name="chat_today">Today</string>
