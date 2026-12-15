@@ -46,7 +46,7 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
  *   STATE_WAITING  -> "Waiting for friend to accept" + small cancel button
  *   STATE_PAUSED   -> "Paused" + progress track + small cancel button
  *   STATE_CANCELED -> dimmed file row, struck name, red "Canceled" label
- *   STATE_SENT     -> green check + "Sent" label
+ *   STATE_SENT     -> file row and the time only
  *
  * All methods are static and only touch views, so they are safe to call
  * from any of the outgoing file-transfer holders.
@@ -307,11 +307,10 @@ final class ChatFtOutgoingCard
             }
             else if (state == STATE_SENT)
             {
-                status_icon.setVisibility(View.VISIBLE);
-                status_icon.setImageResource(R.drawable.chat_ic_check);
-                status_icon.setColorFilter(ChatUI.color(itemView.getContext(), R.color.chat_ft_icon));
+                // No "Sent" text and no check mark. The status stays visible
+                // but empty, so the time is pushed to the right edge.
                 status.setVisibility(View.VISIBLE);
-                status.setText(R.string.chat_ft_sent);
+                status.setText("");
             }
         }
         catch (Exception e)
