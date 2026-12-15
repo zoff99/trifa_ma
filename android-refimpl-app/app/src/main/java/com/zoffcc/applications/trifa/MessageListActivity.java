@@ -295,8 +295,9 @@ public class MessageListActivity extends AppCompatActivity
         ml_status_icon = (ImageView) findViewById(R.id.ml_status_icon);
         ml_phone_icon = (ImageButton) findViewById(R.id.ml_phone_icon);
         ml_video_icon = (ImageButton) findViewById(R.id.ml_video_icon);
-        ml_phone_icon.setOnClickListener(v -> start_audio_call_to_friend(v));
-        ml_video_icon.setOnClickListener(v -> start_video_call_to_friend(v));
+        // ask first, so a call is never started by an accidental tap
+        ml_phone_icon.setOnClickListener(v -> confirm_call_to_friend(v, true));
+        ml_video_icon.setOnClickListener(v -> confirm_call_to_friend(v, false));
         ml_attach_button_01 = (ImageButton) findViewById(R.id.ml_button_01);
         ml_button_recaudio = (ImageButton) findViewById(R.id.ml_button_recaudio);
         ml_button_recaudio.setBackgroundResource(R.drawable.chat_send_bg);
@@ -2164,6 +2165,55 @@ public class MessageListActivity extends AppCompatActivity
 
     /** Which call button was pressed last: true for audio only. */
     private static boolean wanted_audio_only = false;
+
+    /**
+     * Ask "Call Alice?" before a call is started. Only the "Call" button
+     * starts the call, cancel or a tap outside does nothing.
+     */
+    void confirm_call_to_friend(final View view, final boolean audio_only)
+    {
+        try
+        {
+            final String friend_name = HelperFriend.get_friend_name_from_num(friendnum);
+            final int title = audio_only ? R.string.chat_call_audio_title : R.string.chat_call_video_title;
+            final int message = audio_only ? R.string.chat_call_audio_message : R.string.chat_call_video_message;
+            final int icon = audio_only ? R.drawable.chat_ic_phone : R.drawable.chat_ic_video;
+
+            final android.graphics.drawable.Drawable icon_drawable = ContextCompat.getDrawable(this, icon).mutate();
+            icon_drawable.setTint(ContextCompat.getColor(this, R.color.chat_accent));
+
+            new androidx.appcompat.app.AlertDialog.Builder(this).
+                    setIcon(icon_drawable).
+                    setTitle(getString(title, friend_name)).
+                    setMessage(message).
+                    setPositiveButton(R.string.chat_call_start, (dialog, which) ->
+                    {
+                        if (audio_only)
+                        {
+                            start_audio_call_to_friend(view);
+                        }
+                        else
+                        {
+                            start_video_call_to_friend(view);
+                        }
+                    }).
+                    setNegativeButton(android.R.string.cancel, null).
+                    show();
+        }
+        catch (Exception e)
+        {
+            // never leave the user without a call button: start directly
+            e.printStackTrace();
+            if (audio_only)
+            {
+                start_audio_call_to_friend(view);
+            }
+            else
+            {
+                start_video_call_to_friend(view);
+            }
+        }
+    }
 
     public void start_audio_call_to_friend(View view)
     {

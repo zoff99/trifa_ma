@@ -66,6 +66,11 @@
     <string name="chat_last_seen">last seen %1$s</string>
     <string name="chat_last_seen_just_now">last seen just now</string>
     <string name="chat_never_seen">never seen online</string>
+    <string name="chat_call_audio_title">Call %1$s?</string>
+    <string name="chat_call_audio_message">Start an audio call with this friend.</string>
+    <string name="chat_call_video_title">Video call %1$s?</string>
+    <string name="chat_call_video_message">Start a video call. Your camera will be switched on.</string>
+    <string name="chat_call_start">Call</string>
     <string name="chat_away">Away</string>
     <string name="chat_busy">Busy</string>
     <string name="chat_today">Today</string>
