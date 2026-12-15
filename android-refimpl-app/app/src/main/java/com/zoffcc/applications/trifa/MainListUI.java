@@ -46,6 +46,9 @@ final class MainListUI
     // Status message and time grow at half that rate, within these factors.
     private static final float OTHER_SCALE_MIN = 0.85f;
     private static final float OTHER_SCALE_MAX = 1.5f;
+    // The list uses the size of the step below the chosen one, because the
+    // chat text sizes are too big for a list row (1 = one step lower).
+    private static final int FONT_STEP_OFFSET = 1;
 
     private MainListUI()
     {
@@ -188,16 +191,16 @@ final class MainListUI
     }
 
     /**
-     * How much bigger (or smaller) the chosen "Font size" step is, compared
-     * to the default step. 1.0 means default. This is the same size table
-     * the chat messages use.
+     * How much bigger (or smaller) the list text is, compared to the
+     * default step. 1.0 means the size of the default step. This is the
+     * same size table the chat messages use, shifted down by FONT_STEP_OFFSET.
      */
     private static float fontSizeRatio()
     {
         try
         {
             final int[] sizes = TRIFAGlobals.MESSAGE_TEXT_SIZE;
-            int index = MainActivity.PREF__global_font_size;
+            int index = MainActivity.PREF__global_font_size - FONT_STEP_OFFSET;
             if (index < 0)
             {
                 index = 0;
@@ -216,8 +219,8 @@ final class MainListUI
     }
 
     /**
-     * Size of the friend / group name in sp: 16 sp at the default step,
-     * growing with the font setting, but never below 13 or above 26 sp.
+     * Size of the friend / group name in sp: 16 sp times the ratio above,
+     * but never below 13 or above 26 sp.
      */
     static float nameTextSizeSp()
     {
