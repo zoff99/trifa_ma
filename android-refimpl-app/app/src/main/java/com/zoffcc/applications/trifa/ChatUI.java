@@ -127,11 +127,45 @@ final class ChatUI
         return ContextCompat.getColor(c, night(c) ? R.color.chat_read_dark : R.color.chat_read);
     }
 
+    /**
+     * The group chat header has a menu (hamburger) button on the left, which
+     * already leaves some space. Pull the avatar closer to it, so the gap
+     * between the button and the round icon is small.
+     */
+    static void tightenHeaderAvatarGap(final Activity a)
+    {
+        try
+        {
+            final View avatar = a.findViewById(R.id.chat_avatar);
+            final View avatar_frame = (View) avatar.getParent();
+            final View header = (View) avatar_frame.getParent();
+
+            // no extra space left of the avatar ...
+            final ViewGroup.MarginLayoutParams frame_lp = (ViewGroup.MarginLayoutParams) avatar_frame.getLayoutParams();
+            frame_lp.setMarginStart(a.getResources().getDimensionPixelSize(R.dimen.chat_header_avatar_margin_start_group));
+            avatar_frame.setLayoutParams(frame_lp);
+
+            // ... and the whole header moves back a little. This is done on the
+            // header, not on the avatar, because a view is cut off at the edge of its parent.
+            final ViewGroup.MarginLayoutParams header_lp = (ViewGroup.MarginLayoutParams) header.getLayoutParams();
+            header_lp.setMarginStart(a.getResources().getDimensionPixelSize(R.dimen.chat_header_group_shift_start));
+            header.setLayoutParams(header_lp);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     static void setup(final AppCompatActivity a, final int kind, final SearchView search)
     {
         a.getSupportActionBar().setDisplayShowTitleEnabled(false);
         // No back arrow in the header: it took space from the name. The
         // system back button and the back gesture still close the chat.
+        if (kind == GROUP)
+        {
+            tightenHeaderAvatarGap(a);
+        }
         a.getWindow().setStatusBarColor(color(a.findViewById(R.id.toolbar), night(a) ? R.color.chat_header_dark : R.color.chat_header));
         final View bar = a.findViewById(R.id.chat_search_bar);
         search.setIconifiedByDefault(false);

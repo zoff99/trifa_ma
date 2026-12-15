@@ -53,6 +53,11 @@
     <dimen name="chat_action_size">44dp</dimen>
     <!-- Space left of the avatar in the chat header (no back arrow there). -->
     <dimen name="chat_header_avatar_margin_start">12dp</dimen>
+    <!-- Group chat header: the menu (hamburger) button already leaves about
+         16dp of space. The whole header moves back to the left a little and
+         the avatar needs no extra space of its own. -->
+    <dimen name="chat_header_group_shift_start">-8dp</dimen>
+    <dimen name="chat_header_avatar_margin_start_group">0dp</dimen>
     <string name="chat_input_hint">Message</string>
     <string name="chat_search">Search messages</string>
     <string name="chat_media_gallery">Media gallery</string>
