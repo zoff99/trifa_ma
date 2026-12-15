@@ -664,6 +664,9 @@ public class GroupMessageListActivity extends AppCompatActivity
         setupVideoQualityButtonListener();
 
         ml_phone_icon.setVisibility(View.GONE);
+        // The video button is hidden for now, it may be needed again later.
+        // To bring it back, delete the next line.
+        ml_video_icon.setVisibility(View.GONE);
         ml_status_icon.setVisibility(View.INVISIBLE);
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
