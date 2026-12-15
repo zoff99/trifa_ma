@@ -76,6 +76,13 @@ final class ChatUI
     private static final int VALUE_92 = 92;
     private static final int VALUE_11 = 11;
 
+    // Header presence line: dot in front of the online text, and how much
+    // the avatar and the name fade while the friend is offline.
+    private static final String PRESENCE_DOT = "\u25CF ";
+    private static final float PRESENCE_ALPHA_FULL = 1.0f;
+    private static final float PRESENCE_ALPHA_AVATAR_OFFLINE = 0.55f;
+    private static final float PRESENCE_ALPHA_NAME_OFFLINE = 0.75f;
+
     static final int FRIEND = 0;
     static final int CONFERENCE = 1;
     static final int GROUP = 2;
@@ -340,26 +347,44 @@ final class ChatUI
     static void friendPresence(Activity a, boolean online, int toxUserStatus, long lastOnlineMillis)
     {
         String text;
+        int color = R.color.chat_presence_offline;
         if (online)
         {
             int label = R.string.chat_online;
+            color = R.color.chat_presence_online;
             if (toxUserStatus == 1)
             {
                 label = R.string.chat_away;
+                color = R.color.chat_presence_away;
             }
             else if (toxUserStatus == 2)
             {
                 label = R.string.chat_busy;
+                color = R.color.chat_presence_busy;
             }
-            text = a.getString(label);
+            text = PRESENCE_DOT + a.getString(label);
         }
         else
         {
             text = lastSeenText(a, lastOnlineMillis);
         }
-        TextView subtitle = a.findViewById(R.id.chat_subtitle);
-        subtitle.setText(text);
-        subtitle.setVisibility(View.VISIBLE);
+
+        try
+        {
+            TextView subtitle = a.findViewById(R.id.chat_subtitle);
+            subtitle.setText(text);
+            subtitle.setTextColor(ContextCompat.getColor(a, color));
+            subtitle.setTypeface(null, online ? Typeface.BOLD : Typeface.NORMAL);
+            subtitle.setVisibility(View.VISIBLE);
+
+            // An offline friend looks "switched off": dimmed avatar and name
+            a.findViewById(R.id.chat_avatar).setAlpha(online ? PRESENCE_ALPHA_FULL : PRESENCE_ALPHA_AVATAR_OFFLINE);
+            a.findViewById(R.id.chat_title).setAlpha(online ? PRESENCE_ALPHA_FULL : PRESENCE_ALPHA_NAME_OFFLINE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
