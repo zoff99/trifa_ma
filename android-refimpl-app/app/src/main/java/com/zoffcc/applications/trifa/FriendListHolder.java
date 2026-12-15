@@ -27,6 +27,7 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.util.Log;
 import android.view.MenuItem;
+import android.text.format.DateUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -56,7 +57,6 @@ import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_ke
 import static com.zoffcc.applications.trifa.HelperGeneric.del_g_opts;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 import static com.zoffcc.applications.trifa.HelperGeneric.is_nightmode_active;
-import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
 import static com.zoffcc.applications.trifa.HelperGeneric.update_savedata_file_wrapper;
 import static com.zoffcc.applications.trifa.HelperRelay.get_pushurl_for_friend;
 import static com.zoffcc.applications.trifa.HelperRelay.get_relay_for_friend;
@@ -623,15 +623,25 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     {
         if (fl.last_online_timestamp_real == LAST_ONLINE_TIMSTAMP_ONLINE_NOW)
         {
-            f_last_online_timestamp.setText("now");
+            // online: the green dot on the avatar says it, no text needed
+            f_last_online_timestamp.setText("");
         }
         else if (fl.last_online_timestamp_real == LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
         {
-            f_last_online_timestamp.setText("never");
+            f_last_online_timestamp.setText(R.string.chat_never_seen);
         }
         else if (fl.last_online_timestamp_real > LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
         {
-            f_last_online_timestamp.setText("" + long_date_time_format(fl.last_online_timestamp_real));
+            // short text like "2 hr. ago", so it does not cut off the name
+            final long now = System.currentTimeMillis();
+            if (now - fl.last_online_timestamp_real < DateUtils.MINUTE_IN_MILLIS)
+            {
+                f_last_online_timestamp.setText(R.string.chat_just_now);
+            }
+            else
+            {
+                f_last_online_timestamp.setText(ChatUI.shortTimeAgo(fl.last_online_timestamp_real, now));
+            }
         }
         else
         {

@@ -386,6 +386,16 @@ final class ChatUI
     }
 
     /**
+     * Short relative time like "2 hr. ago", "yesterday" or a date, in the
+     * user's language. Used by the chat header and the main list.
+     */
+    static CharSequence shortTimeAgo(long timeMillis, long nowMillis)
+    {
+        return DateUtils.getRelativeTimeSpanString(timeMillis, nowMillis, DateUtils.MINUTE_IN_MILLIS,
+                DateUtils.FORMAT_ABBREV_RELATIVE);
+    }
+
+    /**
      * Text for the chat header while the friend is offline, for example
      * "Seen 2 hr. ago". If the time is not known, only "Offline"
      * is shown. The database can still hold the "online now" marker for
@@ -410,9 +420,7 @@ final class ChatUI
                 return a.getString(R.string.chat_last_seen_just_now);
             }
 
-            // short form like "2 hr. ago", "yesterday" or a date, in the user's language
-            CharSequence ago = DateUtils.getRelativeTimeSpanString(lastOnlineMillis, now, DateUtils.MINUTE_IN_MILLIS,
-                    DateUtils.FORMAT_ABBREV_RELATIVE);
+            CharSequence ago = shortTimeAgo(lastOnlineMillis, now);
             return a.getString(R.string.chat_last_seen, ago);
         }
         catch (Exception e)

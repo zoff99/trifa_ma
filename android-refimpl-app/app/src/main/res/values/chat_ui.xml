@@ -66,6 +66,7 @@
     <string name="chat_last_seen">Seen %1$s</string>
     <string name="chat_last_seen_just_now">Seen just now</string>
     <string name="chat_never_seen">Never seen</string>
+    <string name="chat_just_now">Just now</string>
     <string name="chat_call_audio_title">Call %1$s?</string>
     <string name="chat_call_audio_message">Start an audio call with this friend.</string>
     <string name="chat_call_video_title">Video call %1$s?</string>
