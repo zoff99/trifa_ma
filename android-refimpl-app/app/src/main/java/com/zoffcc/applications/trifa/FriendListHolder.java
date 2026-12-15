@@ -642,10 +642,17 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
             {
                 f_last_online_timestamp.setText(R.string.chat_just_now);
             }
+            else if (now - fl.last_online_timestamp_real < DateUtils.HOUR_IN_MILLIS)
+            {
+                // "5m"
+                final int minutes = (int) ((now - fl.last_online_timestamp_real) / DateUtils.MINUTE_IN_MILLIS);
+                f_last_online_timestamp.setText(context.getString(R.string.chat_time_minutes, minutes));
+            }
             else if (now - fl.last_online_timestamp_real < DateUtils.DAY_IN_MILLIS)
             {
-                // "5 min. ago", "2 hr. ago"
-                f_last_online_timestamp.setText(ChatUI.shortTimeAgo(fl.last_online_timestamp_real, now));
+                // "2h"
+                final int hours = (int) ((now - fl.last_online_timestamp_real) / DateUtils.HOUR_IN_MILLIS);
+                f_last_online_timestamp.setText(context.getString(R.string.chat_time_hours, hours));
             }
             else
             {
@@ -661,7 +668,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     /**
      * Short date with the 3 letter month name, in the user's language and
      * order, for example "3 Dec". The year is only added for an older year
-     * ("3 Dec 25"), so the text stays short.
+     * ("3 Dec 2025"), so the text stays short.
      */
     private static String shortDate(long timeMillis, long nowMillis)
     {
@@ -672,7 +679,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
             final Calendar today = Calendar.getInstance();
             today.setTimeInMillis(nowMillis);
 
-            final String skeleton = (then.get(Calendar.YEAR) == today.get(Calendar.YEAR)) ? "dMMM" : "dMMMyy";
+            final String skeleton = (then.get(Calendar.YEAR) == today.get(Calendar.YEAR)) ? "dMMM" : "dMMMy";
             final String pattern = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), skeleton);
             return new SimpleDateFormat(pattern, Locale.getDefault()).format(new Date(timeMillis));
         }
