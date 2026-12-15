@@ -387,7 +387,7 @@ final class ChatUI
 
     /**
      * Text for the chat header while the friend is offline, for example
-     * "last seen 2 hours ago". If the time is not known, only "Offline"
+     * "Seen 2 hr. ago". If the time is not known, only "Offline"
      * is shown. The database can still hold the "online now" marker for
      * a friend that just went offline, which is also treated as unknown.
      */
@@ -410,8 +410,9 @@ final class ChatUI
                 return a.getString(R.string.chat_last_seen_just_now);
             }
 
-            // "2 hours ago", "yesterday" or a date, in the user's language
-            CharSequence ago = DateUtils.getRelativeTimeSpanString(lastOnlineMillis, now, DateUtils.MINUTE_IN_MILLIS);
+            // short form like "2 hr. ago", "yesterday" or a date, in the user's language
+            CharSequence ago = DateUtils.getRelativeTimeSpanString(lastOnlineMillis, now, DateUtils.MINUTE_IN_MILLIS,
+                    DateUtils.FORMAT_ABBREV_RELATIVE);
             return a.getString(R.string.chat_last_seen, ago);
         }
         catch (Exception e)

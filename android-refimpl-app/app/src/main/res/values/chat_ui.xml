@@ -63,9 +63,9 @@
     <string name="chat_avatar">Conversation avatar</string>
     <string name="chat_online">Online</string>
     <string name="chat_offline">Offline</string>
-    <string name="chat_last_seen">last seen %1$s</string>
-    <string name="chat_last_seen_just_now">last seen just now</string>
-    <string name="chat_never_seen">never seen online</string>
+    <string name="chat_last_seen">Seen %1$s</string>
+    <string name="chat_last_seen_just_now">Seen just now</string>
+    <string name="chat_never_seen">Never seen</string>
     <string name="chat_call_audio_title">Call %1$s?</string>
     <string name="chat_call_audio_message">Start an audio call with this friend.</string>
     <string name="chat_call_video_title">Video call %1$s?</string>
