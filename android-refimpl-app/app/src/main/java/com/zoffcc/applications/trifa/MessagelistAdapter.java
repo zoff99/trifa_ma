@@ -258,9 +258,10 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
                 if (my_msg.state == TOX_FILE_CONTROL_CANCEL.value)
                 {
                     // ------- STATE: CANCEL / FINISHED -------------
-                    // A finished outgoing file (filedb_id != -1) uses the
-                    // original 1.0.3 bubble; a canceled one keeps the new card.
-                    if (my_msg.filedb_id != -1)
+                    // A finished image or audio file (filedb_id != -1) keeps
+                    // the original 1.0.3 bubble. Every other finished file and
+                    // every canceled file uses the new card.
+                    if ((my_msg.filedb_id != -1) && finished_file_keeps_old_bubble(my_msg))
                     {
                         return Message_model.FILE_OUTGOING_STATE_FINISHED;
                     }
