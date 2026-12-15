@@ -1447,6 +1447,7 @@ public class MessageListActivity extends AppCompatActivity
 
                 boolean online = false;
                 int tox_user_status = 0;
+                long last_online_millis = TRIFAGlobals.LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE;
                 try
                 {
                     if (friendnum >= 0)
@@ -1456,6 +1457,10 @@ public class MessageListActivity extends AppCompatActivity
                         // that may still be reachable while the friend is offline.
                         online = f != null && f.TOX_CONNECTION_real != 0;
                         tox_user_status = f == null ? 0 : f.TOX_USER_STATUS;
+                        if (f != null)
+                        {
+                            last_online_millis = f.last_online_timestamp_real;
+                        }
                     }
                 }
                 catch (Exception e)
@@ -1488,7 +1493,7 @@ public class MessageListActivity extends AppCompatActivity
                 // Always keep the subtitle visible, even if the friend row could
                 // not be read yet. This prevents the first layout from showing
                 // an empty/gone presence line before the first callback arrives.
-                ChatUI.friendPresence(MessageListActivity.this, online, tox_user_status);
+                ChatUI.friendPresence(MessageListActivity.this, online, tox_user_status, last_online_millis);
             }
         };
 

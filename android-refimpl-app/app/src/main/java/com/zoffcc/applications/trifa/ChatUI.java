@@ -337,11 +337,12 @@ final class ChatUI
         HelperGeneric.fill_friend_avatar_icon(m, a, avatar);
     }
 
-    static void friendPresence(Activity a, boolean online, int toxUserStatus)
+    static void friendPresence(Activity a, boolean online, int toxUserStatus, long lastOnlineMillis)
     {
-        int label = R.string.chat_offline;
+        String text;
         if (online)
         {
+            int label = R.string.chat_online;
             if (toxUserStatus == 1)
             {
                 label = R.string.chat_away;
@@ -350,14 +351,51 @@ final class ChatUI
             {
                 label = R.string.chat_busy;
             }
-            else
-            {
-                label = R.string.chat_online;
-            }
+            text = a.getString(label);
+        }
+        else
+        {
+            text = lastSeenText(a, lastOnlineMillis);
         }
         TextView subtitle = a.findViewById(R.id.chat_subtitle);
-        subtitle.setText(label);
+        subtitle.setText(text);
         subtitle.setVisibility(View.VISIBLE);
+    }
+
+    /**
+     * Text for the chat header while the friend is offline, for example
+     * "last seen 2 hours ago". If the time is not known, only "Offline"
+     * is shown. The database can still hold the "online now" marker for
+     * a friend that just went offline, which is also treated as unknown.
+     */
+    static String lastSeenText(Activity a, long lastOnlineMillis)
+    {
+        try
+        {
+            if (lastOnlineMillis == TRIFAGlobals.LAST_ONLINE_TIMSTAMP_ONLINE_NOW)
+            {
+                return a.getString(R.string.chat_offline);
+            }
+            if (lastOnlineMillis <= TRIFAGlobals.LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
+            {
+                return a.getString(R.string.chat_never_seen);
+            }
+
+            final long now = System.currentTimeMillis();
+            if (now - lastOnlineMillis < DateUtils.MINUTE_IN_MILLIS)
+            {
+                return a.getString(R.string.chat_last_seen_just_now);
+            }
+
+            // "2 hours ago", "yesterday" or a date, in the user's language
+            CharSequence ago = DateUtils.getRelativeTimeSpanString(lastOnlineMillis, now, DateUtils.MINUTE_IN_MILLIS);
+            return a.getString(R.string.chat_last_seen, ago);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            return a.getString(R.string.chat_offline);
+        }
     }
 
     // The message input grows with the "font size" setting, but only within
