@@ -791,4 +791,10 @@
         <item quantity="one">Delete this file (%2$s) permanently? Chats that show it can not open it any more.</item>
         <item quantity="other">Delete %1$d files (%2$s) permanently? Chats that show them can not open them any more.</item>
     </plurals>
+    <string name="vfs_act_view">View</string>
+    <string name="vfs_act_share">Share …</string>
+    <string name="vfs_act_export">Export to folder</string>
+    <string name="vfs_act_delete">Delete</string>
+    <string name="vfs_share_chooser">Share this file</string>
+    <string name="vfs_no_app_found">No app found to open this file</string>
 </resources>

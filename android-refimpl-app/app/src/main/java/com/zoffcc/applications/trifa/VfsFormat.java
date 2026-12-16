@@ -8,6 +8,8 @@
  */
 package com.zoffcc.applications.trifa;
 
+import android.webkit.MimeTypeMap;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -26,6 +28,7 @@ final class VfsFormat
     private static final String DATE_FORMAT_OTHER_YEAR = "MMM dd, yyyy";
     private static final String YEAR_FORMAT = "yyyy";
     private static final String MONTH_FORMAT = "MMM yyyy";
+    private static final String MIME_TYPE_UNKNOWN = "application/octet-stream";
 
     private static final String[] EXT_VIDEO = {"mp4", "mkv", "webm", "mov", "avi", "3gp", "m4v"};
     private static final String[] EXT_IMAGE = {"jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "svg"};
@@ -191,5 +194,30 @@ final class VfsFormat
             e.printStackTrace();
         }
         return "";
+    }
+
+    /**
+     * MIME type from the file extension, "application/octet-stream" if unknown.
+     */
+    static String mime_type_for_name(String name)
+    {
+        try
+        {
+            final int dot = name.lastIndexOf('.');
+            if (dot > 0)
+            {
+                final String ext = name.substring(dot + 1).toLowerCase(Locale.ROOT);
+                final String mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
+                if (mime != null)
+                {
+                    return mime;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return MIME_TYPE_UNKNOWN;
     }
 }

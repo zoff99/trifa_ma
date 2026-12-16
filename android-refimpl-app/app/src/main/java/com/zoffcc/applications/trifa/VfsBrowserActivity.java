@@ -9,7 +9,10 @@
 package com.zoffcc.applications.trifa;
 
 import android.app.ProgressDialog;
+import android.content.ActivityNotFoundException;
 import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -23,6 +26,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.l4digital.fastscroll.FastScrollRecyclerView;
 
 import java.util.ArrayList;
@@ -42,6 +46,10 @@ import java.util.List;
 public class VfsBrowserActivity extends AppCompatActivity
 {
     private static final String ROOT_PATH = "/";
+
+    // the export folder is remembered under this key
+    private static final String EXPORT_PREFS_KEY = "vfs_browser_export_dir";
+    private static final int EXPORT_REQUEST_CODE = 8020;
 
     private static final int TAB_FOLDERS = 0;
     private static final int TAB_LARGEST = 1;
@@ -89,6 +97,7 @@ public class VfsBrowserActivity extends AppCompatActivity
     private boolean scanning = false;
     private VfsDeleter deleter = null;
     private ProgressDialog delete_dialog = null;
+    private DocumentExporter file_exporter = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
@@ -294,6 +303,10 @@ public class VfsBrowserActivity extends AppCompatActivity
         {
             load_dir(entry.path);
         }
+        else
+        {
+            show_file_actions(entry);
+        }
     }
 
     private void handle_entry_long_click(VfsEntry entry)
@@ -302,6 +315,148 @@ public class VfsBrowserActivity extends AppCompatActivity
         if (!entry.is_dir)
         {
             toggle_selection(entry);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // action sheet of one file
+    // ------------------------------------------------------------------
+
+    private void show_file_actions(final VfsEntry entry)
+    {
+        final BottomSheetDialog sheet = new BottomSheetDialog(this);
+        final View content = getLayoutInflater().inflate(R.layout.vfs_action_sheet, null);
+        sheet.setContentView(content);
+
+        ((TextView) content.findViewById(R.id.vfs_sheet_title)).setText(entry.display_name);
+        final String date = VfsFormat.format_date(entry.mtime);
+        String meta = VfsFormat.format_size(entry.size);
+        if (date.length() > 0)
+        {
+            meta = meta + " \u2022 " + date;
+        }
+        ((TextView) content.findViewById(R.id.vfs_sheet_meta)).setText(meta);
+
+        content.findViewById(R.id.vfs_act_view).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                sheet.dismiss();
+                view_file(entry);
+            }
+        });
+        content.findViewById(R.id.vfs_act_share).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                sheet.dismiss();
+                share_file(entry);
+            }
+        });
+        content.findViewById(R.id.vfs_act_export).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                sheet.dismiss();
+                export_file(entry);
+            }
+        });
+        content.findViewById(R.id.vfs_act_delete).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                sheet.dismiss();
+                final List<VfsEntry> one = new ArrayList<>();
+                one.add(entry);
+                confirm_delete(one);
+            }
+        });
+
+        sheet.show();
+    }
+
+    private static Uri content_uri_for(VfsEntry entry)
+    {
+        // the content provider of the app reads the file out of the VFS
+        return Uri.parse(IOCipherContentProvider.FILES_URI + entry.path);
+    }
+
+    private void view_file(VfsEntry entry)
+    {
+        try
+        {
+            final Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setDataAndType(content_uri_for(entry), VfsFormat.mime_type_for_name(entry.name));
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(intent);
+        }
+        catch (ActivityNotFoundException e)
+        {
+            Toast.makeText(this, R.string.vfs_no_app_found, Toast.LENGTH_SHORT).show();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    private void share_file(VfsEntry entry)
+    {
+        try
+        {
+            final Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType(VfsFormat.mime_type_for_name(entry.name));
+            intent.putExtra(Intent.EXTRA_STREAM, content_uri_for(entry));
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(intent, getString(R.string.vfs_share_chooser)));
+        }
+        catch (ActivityNotFoundException e)
+        {
+            Toast.makeText(this, R.string.vfs_no_app_found, Toast.LENGTH_SHORT).show();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Copy the file to the export folder. The folder is asked once and
+     * remembered. The copy runs in the background (HelperFileExport).
+     */
+    private void export_file(VfsEntry entry)
+    {
+        try
+        {
+            if (file_exporter == null)
+            {
+                file_exporter = new DocumentExporter(this, EXPORT_PREFS_KEY, EXPORT_REQUEST_CODE);
+            }
+            final HelperFileExport.ExportFile file = new HelperFileExport.ExportFile();
+            file.vfs_path = entry.path;
+            file.file_name = entry.name;
+            final List<HelperFileExport.ExportFile> files = new ArrayList<>();
+            files.add(file);
+            HelperFileExport.export_files(this, file_exporter, files);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data)
+    {
+        super.onActivityResult(requestCode, resultCode, data);
+        if ((requestCode == EXPORT_REQUEST_CODE) && (file_exporter != null))
+        {
+            // result of the folder picker
+            file_exporter.handleActivityResult(requestCode, resultCode, data);
         }
     }
 
