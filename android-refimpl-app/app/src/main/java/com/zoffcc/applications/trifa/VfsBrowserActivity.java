@@ -77,9 +77,9 @@ public class VfsBrowserActivity extends AppCompatActivity
     // the SQL box starts with this statement
     private static final String SQL_DEFAULT_STATEMENT = "ANALYZE";
 
-    // the compact menu entry is shown greyed out and can not be tapped, because
-    // compact (VACUUM) can run out of memory on a big storage and kill the app.
-    // set this to true to use it again.
+    // the compact menu entry is not shown at all, because compact (VACUUM) can
+    // run out of memory on a big storage and kill the app.
+    // set this to true to show and use it again.
     private static final boolean COMPACT_MENU_ENABLED = false;
 
     // below this the compact is "probably not worth it" (100 MB)
@@ -1525,9 +1525,10 @@ public class VfsBrowserActivity extends AppCompatActivity
     {
         final PopupMenu menu = new PopupMenu(this, anchor);
         menu.getMenu().add(Menu.NONE, MENU_ID_RESCAN, Menu.NONE, R.string.vfs_menu_rescan);
-        final MenuItem compact_item = menu.getMenu().add(Menu.NONE, MENU_ID_COMPACT, Menu.NONE,
-                                                         R.string.vfs_menu_compact);
-        compact_item.setEnabled(COMPACT_MENU_ENABLED);
+        if (COMPACT_MENU_ENABLED)
+        {
+            menu.getMenu().add(Menu.NONE, MENU_ID_COMPACT, Menu.NONE, R.string.vfs_menu_compact);
+        }
         menu.getMenu().add(Menu.NONE, MENU_ID_SQL, Menu.NONE, R.string.vfs_menu_sql);
         menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener()
         {
