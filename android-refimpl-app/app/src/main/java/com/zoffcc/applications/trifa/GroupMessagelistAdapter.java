@@ -300,6 +300,19 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
             {
                 ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
                                 m2.sent_timestamp, m2.direction != 0);
+                // same sender as the message above: stay close, otherwise a bit more space
+                final GroupMessage previous_message = (position > 0) ? get_item(position - 1) : null;
+                boolean new_sender = false;
+                if (previous_message != null)
+                {
+                    new_sender = (previous_message.direction != m2.direction);
+                    if ((!new_sender) && (m2.direction == 0))
+                    {
+                        new_sender = (m2.tox_group_peer_pubkey == null) ||
+                                     (!m2.tox_group_peer_pubkey.equals(previous_message.tox_group_peer_pubkey));
+                    }
+                }
+                ChatUI.bindSenderGap(holder.itemView, new_sender);
             }
         }
         catch (Exception e)

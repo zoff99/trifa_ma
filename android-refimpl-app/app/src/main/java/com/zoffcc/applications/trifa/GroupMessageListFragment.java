@@ -638,6 +638,65 @@ public class GroupMessageListFragment extends Fragment
     }
 
     // FLOW msg-group | in | ui | reload group message list from DB
+    /** Called after the message list was filled, so the activity can update tabs and counts. */
+    static Runnable on_list_loaded = null;
+
+    /** Offset from the top of the list when a message is scrolled into view, in dp. */
+    private static final int SCROLL_TO_MESSAGE_OFFSET_DP = 80;
+
+    /** Delay before the second try when the message was not loaded yet, in ms. */
+    private static final int SCROLL_TO_MESSAGE_RETRY_MS = 700;
+
+    /** Scrolls the list so that the group message with this id is visible. */
+    void scroll_to_message(final long message_id)
+    {
+        scroll_to_message(message_id, true);
+    }
+
+    private void scroll_to_message(final long message_id, final boolean may_load_all)
+    {
+        try
+        {
+            for (int i = 0; i < adapter.getItemCount(); i++)
+            {
+                final com.zoffcc.applications.sorm.GroupMessage m = adapter.get_item(i);
+                if ((m != null) && (m.id == message_id))
+                {
+                    final int position = i;
+                    is_at_bottom = false;
+                    listingsView.post(new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            ((LinearLayoutManager) listingsView.getLayoutManager()).scrollToPositionWithOffset(
+                                    position, ChatUI.dp(getContext(), SCROLL_TO_MESSAGE_OFFSET_DP));
+                        }
+                    });
+                    return;
+                }
+            }
+            if (may_load_all)
+            {
+                // the message is older than the loaded part of the chat
+                load_all_messages = true;
+                update_all_messages(true, PREF__messageview_paging);
+                listingsView.postDelayed(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        scroll_to_message(message_id, false);
+                    }
+                }, SCROLL_TO_MESSAGE_RETRY_MS);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     void update_all_messages(boolean always, boolean paging)
     {
         Log.i(TAG, "update_all_messages");
@@ -693,6 +752,17 @@ public class GroupMessageListFragment extends Fragment
                 HelperGeneric.incmsgflow_log(TAG, "group/update_all: select rows=" + ((ml != null) ? ml.size() : -1));
                 perf_t = SystemClock.elapsedRealtime();
                 adapter.add_list_clear(ml);
+                try
+                {
+                    if (on_list_loaded != null)
+                    {
+                        on_list_loaded.run();
+                    }
+                }
+                catch (Exception e_hook)
+                {
+                    e_hook.printStackTrace();
+                }
                 HelperGeneric.perf_log(TAG, "group/load:add_list_clear +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
                 HelperGeneric.perf_log_first_layout(TAG, "group/load", listingsView, perf_t0);

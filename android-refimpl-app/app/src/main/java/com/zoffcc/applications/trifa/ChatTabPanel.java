@@ -107,6 +107,8 @@ public class ChatTabPanel
         String meta = "";
         String who = "";
         String mime = null;
+        /** Group chat only: the GroupMessage this entry stands for (item.message is a copy of it). */
+        com.zoffcc.applications.sorm.GroupMessage group_message = null;
         /** Where the file is: ChatVoiceWaveformExtractor.SOURCE_VFS, _SAF or _FILE. */
         int source = ChatVoiceWaveformExtractor.SOURCE_VFS;
         String date = "";
@@ -138,6 +140,108 @@ public class ChatTabPanel
     private final ChatTabVoicePlayer voice_player;
     private int load_generation = 0;
     private int shown_tab = MessageListFragment.TAB_ALL;
+
+    /** Group chat: the group id. null = friend chat. */
+    private String group_id = null;
+
+    /** Makes this panel show the files of a group chat instead of a friend chat. */
+    void set_group(String new_group_id)
+    {
+        group_id = new_group_id;
+    }
+
+    // ------------------------------------------------------------------
+    // group chat support: group files are turned into Message copies, so
+    // the lists, sizes and "open" code work the same for both chats
+    // ------------------------------------------------------------------
+
+    /** File messages of a group, oldest first. */
+    static List<com.zoffcc.applications.sorm.GroupMessage> query_group_files(String group_id)
+    {
+        final List<com.zoffcc.applications.sorm.GroupMessage> result = new ArrayList<>();
+        try
+        {
+            final List<com.zoffcc.applications.sorm.GroupMessage> all = orma.selectFromGroupMessage().
+                    group_identifierEq(group_id).
+                    TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
+                    orderBySent_timestampAsc().
+                    toList();
+            for (com.zoffcc.applications.sorm.GroupMessage gm : all)
+            {
+                if ((gm.filename_fullpath != null) && (gm.filename_fullpath.length() > 0))
+                {
+                    result.add(gm);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    /** A Message copy of a group file message (only the fields the panel uses). */
+    static Message message_from_group(com.zoffcc.applications.sorm.GroupMessage gm)
+    {
+        final Message m = new Message();
+        m.id = gm.id;
+        m.direction = gm.direction;
+        m.TRIFA_MESSAGE_TYPE = gm.TRIFA_MESSAGE_TYPE;
+        m.filename_fullpath = gm.filename_fullpath;
+        m.storage_frame_work = gm.storage_frame_work;
+        m.filetransfer_id = -1;
+        m.filedb_id = -1;
+        m.tox_friendpubkey = gm.tox_group_peer_pubkey;
+        m.sent_timestamp = gm.sent_timestamp;
+        m.rcvd_timestamp = gm.rcvd_timestamp;
+        m.msg_version = 1;
+        return m;
+    }
+
+    /** True while messages are selected in this chat (friend or group). */
+    private boolean select_mode_active()
+    {
+        if (group_id != null)
+        {
+            return (GroupMessageListActivity.amode != null) || (!MainActivity.selected_group_messages.isEmpty());
+        }
+        return ChatSelectDecoration.select_mode_active();
+    }
+
+    private boolean is_selected(Item item)
+    {
+        if (group_id != null)
+        {
+            return MainActivity.selected_group_messages.contains(item.message.id);
+        }
+        return MainActivity.selected_messages.contains(item.message.id);
+    }
+
+    /** Tap while selecting: select or unselect the entry. */
+    private void toggle_selection(Item item)
+    {
+        final boolean selected = is_selected(item);
+        if (group_id != null)
+        {
+            GroupMessageListActivity.onClick_message_helper(null, selected, item.group_message);
+            refresh_selection();
+            return;
+        }
+        MessageListActivity.onClick_message_helper(null, selected, item.message);
+    }
+
+    /** Long press: start selecting with this entry. */
+    private void start_selection(Item item)
+    {
+        if (group_id != null)
+        {
+            GroupMessageListActivity.onLongClick_message_helper(activity, null, false, item.group_message);
+            refresh_selection();
+            return;
+        }
+        MessageListActivity.onLongClick_message_helper(activity, null, false, item.message);
+    }
 
     ChatTabPanel(Activity activity, Listener listener)
     {
@@ -219,7 +323,7 @@ public class ChatTabPanel
             {
                 try
                 {
-                    final List<Item> items = build_items(app_context, tab, friendnum);
+                    final List<Item> items = build_items(app_context, tab, friendnum, group_id);
                     activity.runOnUiThread(new Runnable()
                     {
                         @Override
@@ -446,10 +550,24 @@ public class ChatTabPanel
      * Sizes are 0 and the summary shows no total yet; load_details() fills
      * them in a bit later.
      */
-    private static List<Item> build_items(Context context, int tab, long friendnum)
+    private static List<Item> build_items(Context context, int tab, long friendnum, String group_id)
     {
         final List<Item> items = new ArrayList<>();
-        final List<Message> files = query_finished_files(tox_friend_get_public_key__wrapper(friendnum));
+        // group chat: the group file messages as Message copies, plus who sent them
+        final List<Message> files = new ArrayList<>();
+        final java.util.Map<Long, com.zoffcc.applications.sorm.GroupMessage> group_messages = new java.util.HashMap<>();
+        if (group_id != null)
+        {
+            for (com.zoffcc.applications.sorm.GroupMessage gm : query_group_files(group_id))
+            {
+                files.add(message_from_group(gm));
+                group_messages.put(gm.id, gm);
+            }
+        }
+        else
+        {
+            files.addAll(query_finished_files(tox_friend_get_public_key__wrapper(friendnum)));
+        }
         // newest first
         Collections.reverse(files);
 
@@ -474,15 +592,23 @@ public class ChatTabPanel
             {
                 continue;
             }
-            if ((m.direction == 0) && (friend_name == null))
+            final com.zoffcc.applications.sorm.GroupMessage group_message = group_messages.get(m.id);
+            if ((group_message == null) && (m.direction == 0) && (friend_name == null))
             {
                 friend_name = get_friend_name_from_pubkey(m.tox_friendpubkey);
             }
-            final String who = (m.direction != 0) ? you : friend_name;
+            String who = (m.direction != 0) ? you : friend_name;
+            if ((group_message != null) && (m.direction == 0))
+            {
+                // group: sender name and short key (names can be the same)
+                who = ((group_message.tox_group_peername != null) ? group_message.tox_group_peername : "") +
+                      " \u00B7 " + ChatUI.shortPeerId(group_message.tox_group_peer_pubkey);
+            }
             final long timestamp = ChatUI.messageTimestamp(m);
 
             final Item item = new Item();
             item.message = m;
+            item.group_message = group_message;
             item.filename = filename;
             item.mime = mime;
             // quick guess of the storage: received files are encrypted,
@@ -836,10 +962,9 @@ public class ChatTabPanel
     {
         try
         {
-            if (ChatSelectDecoration.select_mode_active())
+            if (select_mode_active())
             {
-                final boolean selected = MainActivity.selected_messages.contains(item.message.id);
-                MessageListActivity.onClick_message_helper(null, selected, item.message);
+                toggle_selection(item);
                 return;
             }
             if (item.kind == ChatUI.FT_KIND_AUDIO)
@@ -881,14 +1006,13 @@ public class ChatTabPanel
     {
         try
         {
-            if (ChatSelectDecoration.select_mode_active())
+            if (select_mode_active())
             {
-                final boolean selected = MainActivity.selected_messages.contains(item.message.id);
-                MessageListActivity.onClick_message_helper(null, selected, item.message);
+                toggle_selection(item);
                 return;
             }
             voice_player.stop();
-            MessageListActivity.onLongClick_message_helper(activity, null, false, item.message);
+            start_selection(item);
         }
         catch (Exception e)
         {
@@ -930,7 +1054,7 @@ public class ChatTabPanel
             {
                 try
                 {
-                    final List<Item> items = build_items(app_context, tab, friendnum);
+                    final List<Item> items = build_items(app_context, tab, friendnum, group_id);
                     activity.runOnUiThread(new Runnable()
                     {
                         @Override
@@ -1196,8 +1320,8 @@ public class ChatTabPanel
         /** Tap, long press and the select circle of one entry. */
         private void bind_touch(final View view, final Item item)
         {
-            final boolean select_mode = ChatSelectDecoration.select_mode_active();
-            final boolean selected = select_mode && MainActivity.selected_messages.contains(item.message.id);
+            final boolean select_mode = select_mode_active();
+            final boolean selected = select_mode && is_selected(item);
             final ImageView mark = view.findViewById(R.id.chat_tab_select_mark);
             if (mark != null)
             {

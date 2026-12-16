@@ -520,6 +520,7 @@ public class ToolbarActionMode implements ActionMode.Callback
             }
             // also the select circles and the Media, Files and Voice lists
             MessageListFragment.refresh_selection_marks();
+            GroupMessageListActivity.refresh_group_tab_panel(false);
         }
         catch (Exception e)
         {
@@ -564,6 +565,7 @@ public class ToolbarActionMode implements ActionMode.Callback
                     GroupMessageListActivity.amode = null;
                     GroupMessageListActivity.amode_save_menu_item = null;
                     GroupMessageListActivity.amode_info_menu_item = null;
+                    GroupMessageListActivity.refresh_group_tab_panel(false);
                 }
             }
             catch (Exception ignored)

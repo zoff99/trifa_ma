@@ -11318,6 +11318,8 @@ public class MainActivity extends AppCompatActivity
         protected void onPostExecute(String result)
         {
             selected_group_messages.clear();
+            // group chat tabs: remove the select look, load the list and counts again
+            GroupMessageListActivity.refresh_group_tab_panel(true);
 
             try
             {

@@ -75,6 +75,8 @@ final class ChatUI
     private static final int VALUE_160 = 160;
     private static final int VALUE_92 = 92;
     private static final int VALUE_11 = 11;
+    /** The short key and "private" on a private message line are drawn a bit smaller. */
+    private static final float VALUE_PRIVATE_META_SIZE = 0.85f;
 
     // Header presence line: dot in front of the online text, and how much
     // the avatar and the name fade while the friend is offline.
@@ -853,28 +855,36 @@ final class ChatUI
             bubble.addView(header, 0);
         }
         header.setVisibility(View.VISIBLE);
+        // design C: private messages are sand cards (one tint for all peers).
+        // In dark mode the sand is bright, so text and names use the light palette.
+        final boolean dark = night(c);
+        final int privPeerColor = dark ? senderColor(c, pubkey, true) : senderColor(c, pubkey);
+        final int privMeta = color(c, R.color.chat_private_meta);
+        final int privText = color(c, R.color.chat_private_text);
         final LinearLayout chip = (LinearLayout) header.findViewWithTag("pm_chip");
-        if (!night(c))
-        {
-            final GradientDrawable chipBg = new GradientDrawable();
-            chipBg.setShape(GradientDrawable.RECTANGLE);
-            chipBg.setCornerRadius(dp(c, VALUE_9));
-            chipBg.setColor(color(c, R.color.chat_peer_chip));
-            chip.setBackground(chipBg);
-            chip.setPadding(dp(c, VALUE_7), dp(c, 2), dp(c, VALUE_7), dp(c, VALUE_3));
-        }
-        else
-        {
-            chip.setBackground(null);
-            chip.setPadding(0, 0, 0, 0);
-        }
-        ((ImageView) chip.findViewWithTag("pm_lock")).setColorFilter(peerColor);
+        chip.setBackground(null);
+        chip.setPadding(0, 0, 0, 0);
+        ((ImageView) chip.findViewWithTag("pm_lock")).setColorFilter(privPeerColor);
         final TextView toView = (TextView) chip.findViewWithTag("pm_to");
         toView.setVisibility(outgoing ? View.VISIBLE : View.GONE);
-        toView.setTextColor(meta);
+        toView.setTextColor(privMeta);
         final TextView nameView = (TextView) chip.findViewWithTag("pm_name");
-        nameView.setText(name + " / " + shortId);
-        nameView.setTextColor(peerColor);
+        // "Name · abc123" (+ " · private" on incoming): name in the peer color
+        final android.text.SpannableStringBuilder label = new android.text.SpannableStringBuilder(name);
+        label.setSpan(new android.text.style.ForegroundColorSpan(privPeerColor), 0, name.length(),
+                      android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        final int metaStart = label.length();
+        label.append(" \u00B7 ").append(shortId);
+        if (!outgoing)
+        {
+            label.append(" \u00B7 ").append(c.getString(R.string.chat_private_label));
+        }
+        label.setSpan(new android.text.style.ForegroundColorSpan(privMeta), metaStart, label.length(),
+                      android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        label.setSpan(new android.text.style.RelativeSizeSpan(VALUE_PRIVATE_META_SIZE), metaStart, label.length(),
+                      android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        nameView.setText(label);
+        nameView.setMaxWidth(dp(c, VALUE_220) + dp(c, VALUE_92));
         final String clickPubkey = pubkey;
         final String clickGroupId = m.group_identifier;
         final long clickMsgId = m.id;
@@ -886,50 +896,31 @@ final class ChatUI
             }
         });
 
-        // A short message like "hello" must not shrink the bubble below the
-        // width the recipient chip needs: pin a minimum bubble width derived
-        // from the actual chip content (lock + "To " + name / shortid).
-        // Applies to incoming private bubbles as well as outgoing ones.
-        final float labelW = Math.min(nameView.getPaint().measureText(name + " / " + shortId), dp(c, 220));
-        float minW = dp(c, VALUE_17) + labelW; // lock 12dp + 5dp margin
-        if (outgoing)
+        // sand bubble; incoming keeps the stripe in the sender's (normal) color
+        bubble.setBackground(ChatGroupStyle.bubble(c, outgoing,
+                                                   color(c, outgoing ? R.color.chat_private_out : R.color.chat_private_in),
+                                                   outgoing ? 0 : senderColor(c, pubkey)));
+        final TextView body = row.findViewById(R.id.m_text);
+        if (body != null)
         {
-            minW += toView.getPaint().measureText(c.getString(R.string.chat_private_to)) + dp(c, VALUE_4);
+            body.setTextColor(privText);
         }
-        if (!night(c))
+        final TextView date = row.findViewById(R.id.date_time);
+        if (date != null)
         {
-            minW += dp(c, VALUE_14); // chip horizontal padding (day)
+            date.setTextColor(privMeta);
         }
-        minW += dp(c, VALUE_18); // bubble horizontal padding
-        final int screenCap = c.getResources().getDisplayMetrics().widthPixels - dp(c, 64);
-        bubble.setMinimumWidth(Math.min((int) Math.ceil(minW), screenCap));
+        final ImageView tick = row.findViewById(R.id.m_icon);
+        if ((tick != null) && outgoing)
+        {
+            tick.setColorFilter(privMeta);
+        }
 
-        if (bar == null)
+        // the old side bar is not used any more
+        if (bar != null)
         {
-            bar = new View(c);
-            bar.setTag("pm_bar");
-            final int idx = container.indexOfChild(bubble);
-            container.addView(bar, outgoing ? idx + 1 : idx);
+            bar.setVisibility(View.GONE);
         }
-        bar.setVisibility(View.VISIBLE);
-        final GradientDrawable barBg = new GradientDrawable();
-        barBg.setShape(GradientDrawable.RECTANGLE);
-        barBg.setCornerRadius(dp(c, 2));
-        barBg.setColor(peerColor);
-        bar.setBackground(barBg);
-        final LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(dp(c, 4),
-                ViewGroup.LayoutParams.MATCH_PARENT);
-        barLp.topMargin = dp(c, VALUE_6);
-        barLp.bottomMargin = dp(c, VALUE_6);
-        if (outgoing)
-        {
-            barLp.leftMargin = dp(c, 2);
-        }
-        else
-        {
-            barLp.rightMargin = dp(c, 2);
-        }
-        bar.setLayoutParams(barLp);
 
         // The in-bubble header replaces the legacy peer name row.
         final View peerRow = row.findViewById(R.id.layout_peer_name_container);
@@ -1503,13 +1494,18 @@ final class ChatUI
      */
     static void bindGroupGap(View row, boolean outgoing, boolean has_previous, boolean previous_outgoing)
     {
+        bindSenderGap(row, has_previous && (outgoing != previous_outgoing));
+    }
+
+    /**
+     * Group chat version: a new sender (other person or other direction)
+     * gets the extra space above, messages of the same sender stay close.
+     */
+    static void bindSenderGap(View row, boolean new_sender)
+    {
         try
         {
-            int extra = 0;
-            if (has_previous && (outgoing != previous_outgoing))
-            {
-                extra = dp(row.getContext(), GROUP_GAP_EXTRA_DP);
-            }
+            final int extra = new_sender ? dp(row.getContext(), GROUP_GAP_EXTRA_DP) : 0;
             row.setPadding(row.getPaddingLeft(), extra, row.getPaddingRight(), row.getPaddingBottom());
         }
         catch (Exception e)
@@ -1598,7 +1594,16 @@ final class ChatUI
                 : row.findViewById(R.id.text_block_group) != null ? row.findViewById(R.id.text_block_group) : row.findViewById(R.id.m_container);
         if (bubble != null)
         {
-            bubble.setBackgroundResource(outgoing ? R.drawable.chat_bubble_outgoing : R.drawable.chat_bubble_incoming);
+            if (multiUser && (!outgoing) && (peerPubkey != null) && (!"-1".equals(peerPubkey)))
+            {
+                // group chat: incoming bubble with a stripe in the sender's color
+                bubble.setBackground(ChatGroupStyle.bubble(c, false, ChatGroupStyle.incoming_color(c),
+                                                           senderColor(c, peerPubkey)));
+            }
+            else
+            {
+                bubble.setBackgroundResource(outgoing ? R.drawable.chat_bubble_outgoing : R.drawable.chat_bubble_incoming);
+            }
             bubble.setPadding(dp(c, VALUE_9), dp(c, VALUE_6), dp(c, VALUE_9), dp(c, VALUE_5));
             bubble.setMinimumHeight(0);
             if (bubble.getLayoutParams() instanceof LinearLayout.LayoutParams)
@@ -1671,7 +1676,14 @@ final class ChatUI
             }
             peer.setTypeface(peerTypeface);
             peer.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
-            if (!night(c))
+            if (multiUser)
+            {
+                // group chat: plain "Name · abc123" line, no chip
+                peer.setBackground(null);
+                peer.setPadding(0, 0, 0, dp(c, 2));
+                ChatGroupStyle.style_peer_label(peer, peerPubkey, senderColor(c, peerPubkey), metadataColor(c));
+            }
+            else if (!night(c))
             {
                 GradientDrawable chip = new GradientDrawable();
                 chip.setShape(GradientDrawable.RECTANGLE);
@@ -1694,6 +1706,15 @@ final class ChatUI
                 // receipts. Hide sent/read checkmarks on file bubbles.
                 icon.setVisibility(View.GONE);
                 icon.setContentDescription(null);
+            }
+            else if ((!outgoing) && multiUser && (date != null))
+            {
+                // group chat: a dot before the time says how the message came:
+                // teal = directly, amber = synced through other peers (with count)
+                icon.setVisibility(View.GONE);
+                date.setText(ChatGroupStyle.delivery_time(c, time(c, timestamp), synced, confirmations));
+                date.setContentDescription(synced ? c.getString(R.string.chat_sync_confirmations, confirmations)
+                                                  : null);
             }
             else if (!outgoing)
             {
@@ -1799,6 +1820,17 @@ final class ChatUI
      * Stable sender color keyed by the peer public key (never the display name),
      * so a peer keeps the same color when their name changes.
      */
+    /** Sender color from the light palette, also in dark mode (for text on the bright private cards). */
+    static int senderColor(Context c, String peerPubkey, boolean light_palette)
+    {
+        if (!light_palette)
+        {
+            return senderColor(c, peerPubkey);
+        }
+        final String key = peerPubkey == null ? "" : peerPubkey.trim().toLowerCase(Locale.ROOT);
+        return SENDER_LIGHT[Math.floorMod(key.hashCode(), SENDER_LIGHT.length)];
+    }
+
     static int senderColor(Context c, String peerPubkey)
     {
         final String key = peerPubkey == null ? "" : peerPubkey.trim().toLowerCase(Locale.ROOT);

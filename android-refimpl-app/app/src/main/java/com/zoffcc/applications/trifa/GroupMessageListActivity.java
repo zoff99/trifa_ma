@@ -266,6 +266,13 @@ public class GroupMessageListActivity extends AppCompatActivity
 
     private static final String TAG = "trifa.GrpMsgLstActivity";
     static String group_id = "-1";
+
+    // ---- chat tabs (All / Media / Files / Voice), like in the friend chat ----
+    ChatTabs chat_tabs = null;
+    ChatTabPanel chat_tab_panel = null;
+    Runnable list_loaded_hook = null;
+    final java.util.concurrent.atomic.AtomicInteger tab_counts_generation =
+            new java.util.concurrent.atomic.AtomicInteger(0);
     String group_id_prev = "-1";
 
     // Concept A: recipient for a private message sent from the NGC composer.
@@ -457,7 +464,50 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
+        list_loaded_hook = new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                runOnUiThread(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        on_group_list_loaded();
+                    }
+                });
+            }
+        };
+        GroupMessageListFragment.on_list_loaded = list_loaded_hook;
+
         setContentView(R.layout.activity_group_message_list);
+
+        chat_tabs = new ChatTabs(findViewById(R.id.chat_tabs), new ChatTabs.Listener()
+        {
+            @Override
+            public void on_tab_selected(int tab)
+            {
+                select_group_tab(tab);
+            }
+        });
+        chat_tab_panel = new ChatTabPanel(this, new ChatTabPanel.Listener()
+        {
+            @Override
+            public void on_jump_to_message(long message_id)
+            {
+                try
+                {
+                    reset_group_tabs_to_all();
+                    MainActivity.group_message_list_fragment.scroll_to_message(message_id);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+        chat_tab_panel.set_group(group_id);
         HelperGeneric.perf_log(TAG, "group/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
@@ -2493,11 +2543,175 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
+    /** Shows one tab: All shows the chat, the other tabs show their own list. */
+    private void select_group_tab(int tab)
+    {
+        try
+        {
+            // a selection belongs to the view it was made in
+            if (amode != null)
+            {
+                amode.finish();
+            }
+            if (tab == MessageListFragment.TAB_ALL)
+            {
+                reset_group_tabs_to_all();
+                return;
+            }
+            chat_tabs.select(tab);
+            chat_tab_panel.set_group(group_id);
+            chat_tab_panel.show_tab(tab, -1);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Goes back to the normal chat view (All tab). */
+    private void reset_group_tabs_to_all()
+    {
+        try
+        {
+            if (chat_tabs != null)
+            {
+                chat_tabs.select(MessageListFragment.TAB_ALL);
+            }
+            if ((chat_tab_panel != null) && chat_tab_panel.is_showing_tab())
+            {
+                chat_tab_panel.hide();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** The group message list was filled: update the counts and the shown tab list. */
+    private void on_group_list_loaded()
+    {
+        try
+        {
+            load_group_tab_counts();
+            if ((chat_tab_panel != null) && chat_tab_panel.is_showing_tab())
+            {
+                chat_tab_panel.reload_quietly(-1);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Redraws the shown tab list after the selection changed. With reload
+     * (after a delete) the list and the tab counts are loaded again.
+     */
+    static void refresh_group_tab_panel(boolean reload)
+    {
+        try
+        {
+            final GroupMessageListActivity a = MainActivity.group_message_list_activity;
+            if ((a != null) && (a.chat_tab_panel != null))
+            {
+                a.chat_tab_panel.refresh_selection();
+                // only files can be selected in the tabs: "Copy" (text) makes no sense there
+                if (amode != null)
+                {
+                    final android.view.MenuItem copy = amode.getMenu().findItem(R.id.action_copy);
+                    if (copy != null)
+                    {
+                        copy.setVisible(!a.chat_tab_panel.is_showing_tab());
+                    }
+                }
+                if (reload)
+                {
+                    if (a.chat_tab_panel.is_showing_tab())
+                    {
+                        a.chat_tab_panel.reload_quietly(-1);
+                    }
+                    a.load_group_tab_counts();
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Counts the Media, Files and Voice messages of this group in the
+     * background and puts the numbers on the tabs.
+     */
+    private void load_group_tab_counts()
+    {
+        final String gid = group_id;
+        if ((gid == null) || gid.equals("-1"))
+        {
+            // group not known yet: keep the grey pills, do not show 0
+            return;
+        }
+        final int generation = tab_counts_generation.incrementAndGet();
+        final Context app_context = getApplicationContext();
+        new Thread(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                try
+                {
+                    final int[] counts = new int[4];
+                    for (GroupMessage gm : ChatTabPanel.query_group_files(gid))
+                    {
+                        counts[MessageListFragment.tab_of_file_message(app_context,
+                                                                       ChatTabPanel.message_from_group(gm))]++;
+                    }
+                    runOnUiThread(new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            // only the newest count may be shown, an older one may be stale
+                            if ((chat_tabs != null) && (generation == tab_counts_generation.get()))
+                            {
+                                chat_tabs.set_counts(counts[MessageListFragment.TAB_MEDIA],
+                                                     counts[MessageListFragment.TAB_FILES],
+                                                     counts[MessageListFragment.TAB_VOICE]);
+                            }
+                        }
+                    });
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        }, "group_tab_counts").start();
+    }
+
+    @Override
+    protected void onDestroy()
+    {
+        // only remove our own hook, a newer group chat screen may have set its own already
+        if (GroupMessageListFragment.on_list_loaded == list_loaded_hook)
+        {
+            GroupMessageListFragment.on_list_loaded = null;
+        }
+        super.onDestroy();
+    }
+
     @Override
     protected void onPause()
     {
         Log.i(TAG, "onPause");
         super.onPause();
+        if (chat_tab_panel != null)
+        {
+            chat_tab_panel.stop_playing();
+        }
 
         ml_button_recaudio.setImageResource(R.drawable.chat_ic_mic);
         ml_button_recaudio.setBackgroundResource(R.drawable.chat_send_bg);
@@ -2624,6 +2838,13 @@ public class GroupMessageListActivity extends AppCompatActivity
             group_id = group_id_prev;
             // Log.i(TAG, "onResume:001:conf_id=" + conf_id);
         }
+
+        // the group id is known only now: tell the tab panel and load the tab counts
+        if (chat_tab_panel != null)
+        {
+            chat_tab_panel.set_group(group_id);
+        }
+        load_group_tab_counts();
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
@@ -3524,6 +3745,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         amode = MainActivity.group_message_list_activity.startSupportActionMode(
                                 new ToolbarActionMode(context));
+                        // same select bar look as in the friend chat (header color, Material close)
+                        ChatUI.styleActionMode(MainActivity.group_message_list_activity);
                         amode_save_menu_item = amode.getMenu().findItem(R.id.action_save);
                         amode_info_menu_item = amode.getMenu().findItem(R.id.action_info);
                         ChatUI.select(v, true);
@@ -3712,6 +3935,41 @@ public class GroupMessageListActivity extends AppCompatActivity
         // TODO: write me
     }
 
+    /** Online dot shown on the right of a participant row. */
+    private static final String PEER_ONLINE_DOT = "\u25CF";
+
+    /** Role characters used in the participant list names (see ToxVars.Tox_Group_Role.value_char). */
+    private static final String PEER_ROLE_CHARS = "FMu_x";
+
+    /**
+     * Splits a participant list name like "F Alice :3: abcdef" into
+     * { role char, display name }. Names without a role give "" as role.
+     */
+    static String[] split_peer_list_name(String name)
+    {
+        String role = "";
+        String display = (name == null) ? "" : name;
+        try
+        {
+            if ((display.length() > 2) && (display.charAt(1) == ' ') &&
+                (PEER_ROLE_CHARS.indexOf(display.charAt(0)) >= 0))
+            {
+                role = display.substring(0, 1);
+                display = display.substring(2);
+            }
+            final int number_start = display.lastIndexOf(" :");
+            if (number_start > 0)
+            {
+                display = display.substring(0, number_start);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return new String[]{role, display};
+    }
+
     synchronized void add_group_user(final String peer_pubkey, final long peernum, String name, int connection_status, boolean self, boolean notification_silent)
     {
         try
@@ -3728,21 +3986,22 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                         try
                         {
-                            int badge_color = R.color.md_green_700;
+                            // a dot on the right: teal = online, grey = offline
+                            int dot_color = ChatUI.color(GroupMessageListActivity.this, R.color.chat_delivery_direct);
                             if (connection_status == ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value)
                             {
-                                badge_color = R.color.md_red_700;
+                                dot_color = ChatUI.color(GroupMessageListActivity.this, R.color.chat_ft_track);
                             }
-                            else if (connection_status == ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP.value)
-                            {
-                                badge_color = R.color.md_orange_700;
-                            }
+                            // the list builds names like "F Alice :3: abcdef" (role, name, peer
+                            // number, key); the row shows name, short key and role separately
+                            final String[] role_and_name = split_peer_list_name(name);
 
                             new_item = new ConferenceCustomDrawerPeerItem(have_avatar_for_pubkey,
                                                                           peer_pubkey).withIdentifier(
-                                    peernum).withName(name).withBadge("" + peernum).withBadgeStyle(
-                                    new BadgeStyle().withTextColor(Color.WHITE).withColorRes(
-                                            badge_color)).withOnDrawerItemClickListener(
+                                    peernum).withName(name).withBadge(PEER_ONLINE_DOT).withBadgeStyle(
+                                    new BadgeStyle().withTextColor(dot_color).withColor(
+                                            Color.TRANSPARENT)).withGroupPeer(role_and_name[1], role_and_name[0]).
+                                    withOnDrawerItemClickListener(
                                     new Drawer.OnDrawerItemClickListener()
                                     {
                                         @Override

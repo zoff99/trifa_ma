@@ -32,6 +32,7 @@ import android.widget.TextView;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.amulyakhare.textdrawable.TextDrawable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -295,16 +296,19 @@ final class GroupPrivatePeerPicker
     {
         final int peer_color = ChatUI.senderColor(a, e.pubkey);
 
+        // round avatar in the peer color with the first letter of the name
         final ImageView avatar = row.findViewById(R.id.gpp_avatar);
-        final GradientDrawable avatar_bg = new GradientDrawable();
-        avatar_bg.setShape(GradientDrawable.OVAL);
-        avatar_bg.setColor(peer_color);
-        avatar.setBackground(avatar_bg);
-        // chat_ic_face has no outer ring of its own, so the face fills the
-        // round peer-colored background instead of floating inside it.
-        avatar.setImageResource(R.drawable.chat_ic_face);
-        avatar.setColorFilter(HelperGeneric.isColorDarkBrightness(peer_color) ?
-                              Color.WHITE : Color.parseColor("#DE000000"));
+        avatar.setBackground(null);
+        avatar.setPadding(0, 0, 0, 0);
+        avatar.clearColorFilter();
+        String letter = "?";
+        if ((e.name != null) && (e.name.trim().length() > 0))
+        {
+            letter = e.name.trim().substring(0, 1).toUpperCase(java.util.Locale.ROOT);
+        }
+        avatar.setImageDrawable(TextDrawable.builder().beginConfig().
+                textColor(HelperGeneric.isColorDarkBrightness(peer_color) ? Color.WHITE : Color.parseColor("#DE000000")).
+                bold().endConfig().buildRound(letter, peer_color));
 
         final TextView name = row.findViewById(R.id.gpp_name);
         name.setText(e.name);
@@ -316,7 +320,7 @@ final class GroupPrivatePeerPicker
         final View dot = row.findViewById(R.id.gpp_status_dot);
         final GradientDrawable dot_bg = new GradientDrawable();
         dot_bg.setShape(GradientDrawable.OVAL);
-        dot_bg.setColor(ChatUI.color(a, R.color.chat_accent));
+        dot_bg.setColor(ChatUI.color(a, R.color.chat_delivery_direct));
         dot.setBackground(dot_bg);
 
         final TextView status = row.findViewById(R.id.gpp_status);

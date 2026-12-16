@@ -31,6 +31,19 @@
     <color name="chat_surface">#FFFFFF</color>
     <color name="chat_sheet_card">#F1F6F5</color>
     <color name="chat_accent_text">#168574</color>
+    <!-- Group chat: private messages (one sand tint for all peers) and the
+         delivery dot (direct / synced through other peers). -->
+    <color name="chat_private_in">#F9E8C4</color>
+    <color name="chat_private_out">#F0D9A8</color>
+    <color name="chat_private_text">#17231F</color>
+    <color name="chat_private_meta">#586B63</color>
+    <color name="chat_delivery_direct">#2A9D8F</color>
+    <color name="chat_delivery_synced">#E0A93B</color>
+    <!-- Group roles in the participants list. -->
+    <color name="chat_role_founder_bg">#FFE8A3</color>
+    <color name="chat_role_founder_fg">#7A5200</color>
+    <color name="chat_role_moderator_bg">#D6E6FF</color>
+    <color name="chat_role_moderator_fg">#1E4FA0</color>
     <!-- Swipe to reply ring: teal and the icon color on teal. -->
     <color name="chat_swipe_accent">#168574</color>
     <color name="chat_swipe_on_accent">#FFFFFF</color>
@@ -188,6 +201,11 @@
     <string name="chat_ft_preview">File preview</string>
     <string name="chat_private_to">To </string>
     <string name="chat_private_message">Private message</string>
+    <string name="chat_private_label">private</string>
+    <string name="chat_role_founder">Founder</string>
+    <string name="chat_role_moderator">Moderator</string>
+    <string name="chat_role_user">User</string>
+    <string name="chat_role_observer">Observer</string>
     <string name="chat_private_send_failed">Private message could not be sent</string>
     <string name="chat_private_pick_peer">Send a private message</string>
     <string name="chat_private_pick_title">Send private message to\u2026</string>
