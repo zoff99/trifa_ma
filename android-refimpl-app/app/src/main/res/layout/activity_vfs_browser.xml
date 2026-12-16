@@ -141,6 +141,20 @@
             android:tint="@color/main_list_metadata" />
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/vfs_search_all"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?android:attr/selectableItemBackground"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="10dp"
+        android:textColor="@color/main_list_accent"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
     <LinearLayout
         android:id="@+id/vfs_summary_card"
         android:layout_width="match_parent"

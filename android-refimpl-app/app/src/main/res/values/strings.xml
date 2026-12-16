@@ -797,4 +797,9 @@
     <string name="vfs_act_delete">Delete</string>
     <string name="vfs_share_chooser">Share this file</string>
     <string name="vfs_no_app_found">No app found to open this file</string>
+    <string name="vfs_search_all">Search all folders for “%1$s”</string>
+    <string name="vfs_search_all_path">Search results for “%1$s” in all folders</string>
+    <string name="vfs_searching">Searching … %1$d found</string>
+    <string name="vfs_search_stopped">Search stopped at %1$d results</string>
+    <string name="vfs_nothing_found">Nothing found</string>
 </resources>

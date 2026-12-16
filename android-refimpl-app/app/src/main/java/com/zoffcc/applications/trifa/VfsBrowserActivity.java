@@ -14,6 +14,12 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -32,6 +38,7 @@ import com.l4digital.fastscroll.FastScrollRecyclerView;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Browser of the encrypted storage (VFS).
@@ -50,6 +57,11 @@ public class VfsBrowserActivity extends AppCompatActivity
     // the export folder is remembered under this key
     private static final String EXPORT_PREFS_KEY = "vfs_browser_export_dir";
     private static final int EXPORT_REQUEST_CODE = 8020;
+
+    // the list is filtered this long after the last typed letter
+    private static final long SEARCH_DELAY_MS = 250L;
+    // "search all folders" is offered from this many letters
+    private static final int SEARCH_ALL_MIN_CHARS = 2;
 
     private static final int TAB_FOLDERS = 0;
     private static final int TAB_LARGEST = 1;
@@ -75,6 +87,9 @@ public class VfsBrowserActivity extends AppCompatActivity
     private VfsBrowserAdapter adapter;
     private View select_bar;
     private TextView select_count_text;
+    private View search_row;
+    private EditText search_edit;
+    private TextView search_all_link;
 
     // state
     // selected files (path -> entry), in the order they were selected
@@ -99,6 +114,19 @@ public class VfsBrowserActivity extends AppCompatActivity
     private ProgressDialog delete_dialog = null;
     private DocumentExporter file_exporter = null;
 
+    // search: the typed text filters the shown list, "search all folders"
+    // reads every folder in the background
+    private String search_query = "";
+    private boolean ignore_search_text_change = false;
+    private final Handler search_handler = new Handler(Looper.getMainLooper());
+    private VfsSearcher searcher = null;
+    // counts the searches; answers of an older search are ignored
+    private int search_generation = 0;
+    private boolean search_all_mode = false;
+    private boolean search_all_running = false;
+    private boolean search_all_truncated = false;
+    private List<VfsEntry> search_all_results = new ArrayList<>();
+
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
@@ -118,6 +146,9 @@ public class VfsBrowserActivity extends AppCompatActivity
         list_view = findViewById(R.id.vfs_list);
         select_bar = findViewById(R.id.vfs_select_bar);
         select_count_text = findViewById(R.id.vfs_select_count);
+        search_row = findViewById(R.id.vfs_search_row);
+        search_edit = findViewById(R.id.vfs_search_edit);
+        search_all_link = findViewById(R.id.vfs_search_all);
 
         adapter = new VfsBrowserAdapter(this, selected_entries.keySet(), new VfsBrowserAdapter.Listener()
         {
@@ -159,6 +190,10 @@ public class VfsBrowserActivity extends AppCompatActivity
         if (deleter != null)
         {
             deleter.cancel();
+        }
+        if (searcher != null)
+        {
+            searcher.cancel();
         }
         if (delete_dialog != null)
         {
@@ -211,6 +246,55 @@ public class VfsBrowserActivity extends AppCompatActivity
             public void onClick(View v)
             {
                 show_more_menu(v);
+            }
+        });
+
+        findViewById(R.id.vfs_search_btn).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                open_search();
+            }
+        });
+
+        findViewById(R.id.vfs_search_close).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                close_search();
+            }
+        });
+
+        search_all_link.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                start_search_all();
+            }
+        });
+
+        search_edit.addTextChangedListener(new TextWatcher()
+        {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after)
+            {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count)
+            {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s)
+            {
+                if (!ignore_search_text_change)
+                {
+                    search_text_changed(s.toString());
+                }
             }
         });
 
@@ -267,6 +351,10 @@ public class VfsBrowserActivity extends AppCompatActivity
         {
             clear_selection();
         }
+        else if (search_row.getVisibility() == View.VISIBLE)
+        {
+            close_search();
+        }
         else if ((current_tab == TAB_FOLDERS) && (!current_dir.equals(ROOT_PATH)))
         {
             load_dir(parent_of(current_dir));
@@ -316,6 +404,172 @@ public class VfsBrowserActivity extends AppCompatActivity
         {
             toggle_selection(entry);
         }
+    }
+
+    // ------------------------------------------------------------------
+    // search
+    // ------------------------------------------------------------------
+
+    private void open_search()
+    {
+        search_row.setVisibility(View.VISIBLE);
+        search_edit.requestFocus();
+        final InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null)
+        {
+            imm.showSoftInput(search_edit, InputMethodManager.SHOW_IMPLICIT);
+        }
+    }
+
+    /**
+     * Hide the search, forget the text and show the full list again.
+     */
+    private void close_search()
+    {
+        final boolean was_open = (search_row.getVisibility() == View.VISIBLE);
+        final boolean had_results = search_all_mode;
+
+        search_handler.removeCallbacksAndMessages(null);
+        if (searcher != null)
+        {
+            searcher.cancel();
+        }
+        search_generation++;
+        search_all_mode = false;
+        search_all_running = false;
+        search_all_results = new ArrayList<>();
+        search_query = "";
+
+        ignore_search_text_change = true;
+        search_edit.setText("");
+        ignore_search_text_change = false;
+        search_row.setVisibility(View.GONE);
+        search_all_link.setVisibility(View.GONE);
+
+        if (was_open)
+        {
+            final InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (imm != null)
+            {
+                imm.hideSoftInputFromWindow(search_edit.getWindowToken(), 0);
+            }
+            update_path_text();
+            apply_current_list();
+            update_status_row();
+        }
+        else if (had_results)
+        {
+            apply_current_list();
+        }
+    }
+
+    /**
+     * The text changed: filter the shown list a moment after the last letter.
+     */
+    private void search_text_changed(final String text)
+    {
+        // a new text ends the search in all folders
+        if (search_all_mode)
+        {
+            if (searcher != null)
+            {
+                searcher.cancel();
+            }
+            search_generation++;
+            search_all_mode = false;
+            search_all_running = false;
+            search_all_results = new ArrayList<>();
+            update_path_text();
+            update_status_row();
+        }
+
+        search_handler.removeCallbacksAndMessages(null);
+        search_handler.postDelayed(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                search_query = text.trim();
+                update_search_all_link();
+                apply_current_list();
+            }
+        }, SEARCH_DELAY_MS);
+    }
+
+    private void update_search_all_link()
+    {
+        if ((current_tab == TAB_FOLDERS) && (!search_all_mode) && (search_query.length() >= SEARCH_ALL_MIN_CHARS))
+        {
+            search_all_link.setText(getString(R.string.vfs_search_all, search_query));
+            search_all_link.setVisibility(View.VISIBLE);
+        }
+        else
+        {
+            search_all_link.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * Look into all folders for the typed text. Can take very long,
+     * so it runs in the background, shows the hits so far and can be cancelled.
+     */
+    private void start_search_all()
+    {
+        if (search_query.length() < SEARCH_ALL_MIN_CHARS)
+        {
+            return;
+        }
+        clear_selection();
+        if (searcher != null)
+        {
+            searcher.cancel();
+        }
+
+        final int generation = ++search_generation;
+        search_all_mode = true;
+        search_all_running = true;
+        search_all_truncated = false;
+        search_all_results = new ArrayList<>();
+        search_all_link.setVisibility(View.GONE);
+        path_text.setText(getString(R.string.vfs_search_all_path, search_query));
+
+        searcher = new VfsSearcher(new VfsSearcher.Listener()
+        {
+            @Override
+            public void on_results(List<VfsEntry> results, boolean finished, boolean truncated)
+            {
+                if ((!search_all_mode) || (generation != search_generation))
+                {
+                    return;
+                }
+                search_all_results = results;
+                search_all_running = !finished;
+                search_all_truncated = truncated;
+                apply_current_list();
+                update_status_row();
+            }
+        });
+        searcher.start(search_query);
+        apply_current_list();
+        update_status_row();
+    }
+
+    private List<VfsEntry> filter_by_search(List<VfsEntry> source)
+    {
+        if (search_query.length() == 0)
+        {
+            return new ArrayList<>(source);
+        }
+        final String needle = search_query.toLowerCase(Locale.ROOT);
+        final List<VfsEntry> out = new ArrayList<>();
+        for (VfsEntry entry : source)
+        {
+            if (entry.display_name.toLowerCase(Locale.ROOT).contains(needle))
+            {
+                out.add(entry);
+            }
+        }
+        return out;
     }
 
     // ------------------------------------------------------------------
@@ -665,6 +919,7 @@ public class VfsBrowserActivity extends AppCompatActivity
     private void show_tab(int tab)
     {
         clear_selection();
+        close_search();
         current_tab = tab;
         tab_folders.setSelected(tab == TAB_FOLDERS);
         tab_largest.setSelected(tab == TAB_LARGEST);
@@ -726,6 +981,7 @@ public class VfsBrowserActivity extends AppCompatActivity
     private void load_dir(String path)
     {
         clear_selection();
+        close_search();
         if (dir_loader != null)
         {
             dir_loader.cancel();
@@ -884,9 +1140,15 @@ public class VfsBrowserActivity extends AppCompatActivity
         empty_text.setText(R.string.vfs_empty);
 
         final List<VfsEntry> shown;
-        if (current_tab == TAB_FOLDERS)
+        if (search_all_mode)
         {
-            shown = new ArrayList<>(folder_entries);
+            shown = new ArrayList<>(search_all_results);
+            VfsSort.sort(shown, folder_sort_by, folder_sort_ascending, false);
+            adapter.set_items(shown, true, false, folder_sort_by);
+        }
+        else if (current_tab == TAB_FOLDERS)
+        {
+            shown = filter_by_search(folder_entries);
             VfsSort.sort(shown, folder_sort_by, folder_sort_ascending, true);
             adapter.set_items(shown, false, false, folder_sort_by);
         }
@@ -894,7 +1156,7 @@ public class VfsBrowserActivity extends AppCompatActivity
         {
             if (scan_snapshot != null)
             {
-                shown = new ArrayList<>(scan_snapshot.largest);
+                shown = filter_by_search(scan_snapshot.largest);
             }
             else
             {
@@ -904,9 +1166,21 @@ public class VfsBrowserActivity extends AppCompatActivity
             adapter.set_items(shown, true, true, largest_sort_by);
         }
 
-        final boolean still_loading = (current_tab == TAB_FOLDERS) ? dir_loading : scanning;
+        final boolean still_loading;
+        if (search_all_mode)
+        {
+            still_loading = search_all_running;
+        }
+        else
+        {
+            still_loading = (current_tab == TAB_FOLDERS) ? dir_loading : scanning;
+        }
         if (shown.isEmpty() && (!still_loading))
         {
+            if (search_query.length() > 0)
+            {
+                empty_text.setText(R.string.vfs_nothing_found);
+            }
             empty_text.setVisibility(View.VISIBLE);
         }
         else
@@ -917,7 +1191,21 @@ public class VfsBrowserActivity extends AppCompatActivity
 
     private void update_status_row()
     {
-        if ((current_tab == TAB_FOLDERS) && dir_loading)
+        if (search_all_mode && search_all_running)
+        {
+            status_text.setText(getString(R.string.vfs_searching, search_all_results.size()));
+            status_row.setVisibility(View.VISIBLE);
+        }
+        else if (search_all_mode && search_all_truncated)
+        {
+            status_text.setText(getString(R.string.vfs_search_stopped, search_all_results.size()));
+            status_row.setVisibility(View.VISIBLE);
+        }
+        else if (search_all_mode)
+        {
+            status_row.setVisibility(View.GONE);
+        }
+        else if ((current_tab == TAB_FOLDERS) && dir_loading)
         {
             status_text.setText(dir_loading_text);
             status_row.setVisibility(View.VISIBLE);
@@ -935,7 +1223,14 @@ public class VfsBrowserActivity extends AppCompatActivity
 
     private void cancel_current_loading()
     {
-        if (current_tab == TAB_LARGEST)
+        if (search_all_mode)
+        {
+            if (searcher != null)
+            {
+                searcher.cancel();
+            }
+        }
+        else if (current_tab == TAB_LARGEST)
         {
             if (scanner != null)
             {
