@@ -72,6 +72,10 @@ public class VfsBrowserActivity extends AppCompatActivity
     private static final int MENU_ID_SORT_DATE = 3;
     private static final int MENU_ID_RESCAN = 10;
     private static final int MENU_ID_COMPACT = 11;
+    private static final int MENU_ID_SQL = 12;
+
+    // the SQL box starts with this statement
+    private static final String SQL_DEFAULT_STATEMENT = "ANALYZE";
 
     // the compact menu entry is shown greyed out and can not be tapped, because
     // compact (VACUUM) can run out of memory on a big storage and kill the app.
@@ -1451,6 +1455,72 @@ public class VfsBrowserActivity extends AppCompatActivity
         apply_current_list();
     }
 
+    /**
+     * Dialog where a SQL statement can be typed and run on the database
+     * of the storage, for example "ANALYZE". The result is shown in the
+     * dialog.
+     */
+    private void show_sql_dialog()
+    {
+        final View content = getLayoutInflater().inflate(R.layout.vfs_sql_dialog, null);
+        final EditText sql_input = content.findViewById(R.id.vfs_sql_input);
+        final TextView sql_status = content.findViewById(R.id.vfs_sql_status);
+        final TextView sql_result = content.findViewById(R.id.vfs_sql_result);
+        sql_input.setText(SQL_DEFAULT_STATEMENT);
+
+        final AlertDialog dialog = new AlertDialog.Builder(this).
+                setTitle(R.string.vfs_sql_title).
+                setView(content).
+                setNegativeButton(R.string.vfs_sql_close, null).
+                setPositiveButton(R.string.vfs_sql_run, null).
+                create();
+        dialog.show();
+
+        // set the click listener after show(), so the dialog stays open after "Run"
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                final String sql = sql_input.getText().toString().trim();
+                if (sql.length() == 0)
+                {
+                    Toast.makeText(VfsBrowserActivity.this, R.string.vfs_sql_empty, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (VfsSqlRunner.is_running())
+                {
+                    Toast.makeText(VfsBrowserActivity.this, R.string.vfs_sql_busy, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                sql_status.setText(R.string.vfs_sql_running);
+                sql_result.setText("");
+                VfsSqlRunner.start(sql, new VfsSqlRunner.Listener()
+                {
+                    @Override
+                    public void on_finished(boolean success, String text, long elapsed_ms)
+                    {
+                        // the dialog may be gone already, the views are still safe to change
+                        if (!success)
+                        {
+                            sql_status.setText(getString(R.string.vfs_sql_failed, elapsed_ms));
+                        }
+                        else if (text.length() == 0)
+                        {
+                            sql_status.setText(getString(R.string.vfs_sql_done_no_rows, elapsed_ms));
+                        }
+                        else
+                        {
+                            sql_status.setText(getString(R.string.vfs_sql_done, elapsed_ms));
+                        }
+                        sql_result.setText(text);
+                    }
+                });
+            }
+        });
+    }
+
     private void show_more_menu(View anchor)
     {
         final PopupMenu menu = new PopupMenu(this, anchor);
@@ -1458,6 +1528,7 @@ public class VfsBrowserActivity extends AppCompatActivity
         final MenuItem compact_item = menu.getMenu().add(Menu.NONE, MENU_ID_COMPACT, Menu.NONE,
                                                          R.string.vfs_menu_compact);
         compact_item.setEnabled(COMPACT_MENU_ENABLED);
+        menu.getMenu().add(Menu.NONE, MENU_ID_SQL, Menu.NONE, R.string.vfs_menu_sql);
         menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener()
         {
             @Override
@@ -1472,6 +1543,10 @@ public class VfsBrowserActivity extends AppCompatActivity
                 else if ((item.getItemId() == MENU_ID_COMPACT) && (COMPACT_MENU_ENABLED))
                 {
                     confirm_compact();
+                }
+                else if (item.getItemId() == MENU_ID_SQL)
+                {
+                    show_sql_dialog();
                 }
                 return true;
             }

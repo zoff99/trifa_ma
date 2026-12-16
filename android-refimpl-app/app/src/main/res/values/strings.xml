@@ -816,4 +816,16 @@
     <string name="vfs_compact_failed_message">The storage could not be compacted. Nothing was changed. Check that the phone has enough free space and try again.</string>
     <string name="vfs_compact_busy">Another job (for example an export) is running. Try again later.</string>
     <string name="vfs_ok">OK</string>
+    <string name="vfs_menu_sql">Run SQL …</string>
+    <string name="vfs_sql_title">Run SQL</string>
+    <string name="vfs_sql_warning">Advanced: wrong SQL can damage the encrypted storage. Statements like ANALYZE can take a long time. Keep the app open.</string>
+    <string name="vfs_sql_hint">SQL statement</string>
+    <string name="vfs_sql_run">Run</string>
+    <string name="vfs_sql_close">Close</string>
+    <string name="vfs_sql_empty">Enter a SQL statement first.</string>
+    <string name="vfs_sql_busy">Another SQL statement is still running.</string>
+    <string name="vfs_sql_running">Running …</string>
+    <string name="vfs_sql_done">Done in %1$d ms</string>
+    <string name="vfs_sql_done_no_rows">Done in %1$d ms (no result rows)</string>
+    <string name="vfs_sql_failed">Failed after %1$d ms</string>
 </resources>
