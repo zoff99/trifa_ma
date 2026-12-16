@@ -24,19 +24,25 @@
         android:textColor="@color/chat_text"
         android:textSize="17sp" />
 
-    <com.l4digital.fastscroll.FastScrollRecyclerView
-        android:id="@+id/chat_peer_panel_list"
+    <!-- the fast scroller needs a FrameLayout as the direct parent of the list -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingBottom="8dp"
-        app:bubbleColor="@color/fast_scroller_color"
-        app:bubbleSize="normal"
-        app:bubbleTextColor="#ffffff"
-        app:bubbleTextSize="20sp"
-        app:handleColor="@color/fast_scroller_color"
-        app:hideScrollbar="true"
-        app:showTrack="false"
-        app:trackColor="@color/fast_scroller_color" />
+        android:layout_weight="1">
+
+        <com.l4digital.fastscroll.FastScrollRecyclerView
+            android:id="@+id/chat_peer_panel_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp"
+            app:bubbleColor="@color/fast_scroller_color"
+            app:bubbleSize="normal"
+            app:bubbleTextColor="#ffffff"
+            app:bubbleTextSize="20sp"
+            app:handleColor="@color/fast_scroller_color"
+            app:hideScrollbar="true"
+            app:showTrack="false"
+            app:trackColor="@color/fast_scroller_color" />
+    </FrameLayout>
 </LinearLayout>
