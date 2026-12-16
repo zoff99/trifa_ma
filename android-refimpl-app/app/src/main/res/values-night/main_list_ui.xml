@@ -11,4 +11,8 @@
     <color name="main_list_badge">#20A18A</color>
     <color name="main_list_badge_text">#FFFFFF</color>
     <color name="main_list_selected_tint">#3320A18A</color>
+    <color name="main_list_bar_bg">#1A2926</color>
+    <color name="main_list_bar_divider">#3A4F49</color>
+    <color name="main_list_delete_bg">#EF9A9A</color>
+    <color name="main_list_delete_text">#3B0A0A</color>
 </resources>

@@ -737,4 +737,16 @@
     <string name="main_select_close_desc">Cancel selection</string>
     <string name="main_select_all_desc">Select all</string>
     <string name="main_select_more_desc">More</string>
+    <string name="main_select_delete">Delete</string>
+    <string name="main_select_delete_msgs">Delete messages &amp; files only</string>
+    <plurals name="main_select_confirm_delete">
+        <item quantity="one">Delete this chat including all messages and files?</item>
+        <item quantity="other">Delete %1$d chats including all messages and files?</item>
+    </plurals>
+    <plurals name="main_select_confirm_delete_msgs">
+        <item quantity="one">Delete all messages and files of this chat? The chat itself is kept.</item>
+        <item quantity="other">Delete all messages and files of %1$d chats? The chats themselves are kept.</item>
+    </plurals>
+    <string name="main_select_confirm_cancel">Cancel</string>
+    <string name="main_select_confirm_yes">Yes</string>
 </resources>

@@ -367,6 +367,59 @@
             android:visibility="gone" />
     </LinearLayout>
 
+    <!-- Bottom action bar of the selection mode (delete actions). -->
+    <LinearLayout
+        android:id="@+id/main_select_bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/main_list_bottom_bar_bg"
+        android:elevation="8dp"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="16dp"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/main_select_btn_msgs"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/main_list_btn_outline_bg"
+            android:minHeight="0dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:text="@string/main_select_delete_msgs"
+            android:textAllCaps="false"
+            android:textColor="@color/main_list_accent"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/main_select_btn_delete"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/main_list_btn_delete_bg"
+            android:drawableStart="@drawable/ic_main_trash"
+            android:drawablePadding="8dp"
+            android:gravity="center"
+            android:minHeight="0dp"
+            android:paddingStart="24dp"
+            android:paddingTop="0dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="0dp"
+            android:text="@string/main_select_delete"
+            android:textAllCaps="false"
+            android:textColor="@color/main_list_delete_text"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
 </RelativeLayout>
 
 

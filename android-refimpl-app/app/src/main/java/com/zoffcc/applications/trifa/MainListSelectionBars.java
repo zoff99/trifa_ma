@@ -9,8 +9,12 @@
 package com.zoffcc.applications.trifa;
 
 import android.app.Activity;
+import android.content.DialogInterface;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
+
+import androidx.appcompat.app.AlertDialog;
 
 /**
  * Owns the views of the selection mode of the main list and keeps them
@@ -19,15 +23,25 @@ import android.widget.TextView;
  */
 final class MainListSelectionBars implements MainListSelection.Listener
 {
+    // height of the bottom bar in dp (the same value as in activity_main.xml),
+    // the list gets this much bottom margin so the bar does not cover rows
+    private static final int BOTTOM_BAR_HEIGHT_DP = 72;
+
     private final Activity activity;
     private final View top_bar;
     private final TextView count_text;
+    private final View bottom_bar;
+    private final View messages_only_button;
+    private final View list_container;
 
     MainListSelectionBars(Activity activity)
     {
         this.activity = activity;
         this.top_bar = activity.findViewById(R.id.main_select_bar);
         this.count_text = activity.findViewById(R.id.main_select_count);
+        this.bottom_bar = activity.findViewById(R.id.main_select_bottom_bar);
+        this.messages_only_button = activity.findViewById(R.id.main_select_btn_msgs);
+        this.list_container = activity.findViewById(R.id.drawer_container);
 
         activity.findViewById(R.id.main_select_close).setOnClickListener(new View.OnClickListener()
         {
@@ -47,6 +61,24 @@ final class MainListSelectionBars implements MainListSelection.Listener
             }
         });
 
+        messages_only_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                confirm_and_delete(true);
+            }
+        });
+
+        activity.findViewById(R.id.main_select_btn_delete).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                confirm_and_delete(false);
+            }
+        });
+
         MainListSelection.set_listener(this);
     }
 
@@ -56,6 +88,7 @@ final class MainListSelectionBars implements MainListSelection.Listener
         try
         {
             update_top_bar();
+            update_bottom_bar();
             redraw_list_rows();
         }
         catch (Exception e)
@@ -75,6 +108,84 @@ final class MainListSelectionBars implements MainListSelection.Listener
         {
             top_bar.setVisibility(View.GONE);
         }
+    }
+
+    private void update_bottom_bar()
+    {
+        final boolean active = MainListSelection.is_active();
+
+        if (active)
+        {
+            bottom_bar.setVisibility(View.VISIBLE);
+        }
+        else
+        {
+            bottom_bar.setVisibility(View.GONE);
+        }
+
+        // groups and conferences have no "messages & files only" action,
+        // so the button is hidden (not greyed out) and "Delete" gets the full width
+        if (MainListSelection.has_group_or_conference())
+        {
+            messages_only_button.setVisibility(View.GONE);
+        }
+        else
+        {
+            messages_only_button.setVisibility(View.VISIBLE);
+        }
+
+        set_list_bottom_margin(active);
+    }
+
+    private void set_list_bottom_margin(boolean bar_is_visible)
+    {
+        int margin_px = 0;
+        if (bar_is_visible)
+        {
+            margin_px = (int) (BOTTOM_BAR_HEIGHT_DP * activity.getResources().getDisplayMetrics().density);
+        }
+
+        final ViewGroup.LayoutParams lp = list_container.getLayoutParams();
+        if (lp instanceof ViewGroup.MarginLayoutParams)
+        {
+            ((ViewGroup.MarginLayoutParams) lp).bottomMargin = margin_px;
+            list_container.setLayoutParams(lp);
+        }
+    }
+
+    /**
+     * Ask once for all selected rows, then run the delete action.
+     */
+    private void confirm_and_delete(final boolean messages_and_files_only)
+    {
+        final int count = MainListSelection.count();
+        if (count < 1)
+        {
+            return;
+        }
+
+        final String message;
+        if (messages_and_files_only)
+        {
+            message = activity.getResources().getQuantityString(R.plurals.main_select_confirm_delete_msgs, count, count);
+        }
+        else
+        {
+            message = activity.getResources().getQuantityString(R.plurals.main_select_confirm_delete, count, count);
+        }
+
+        final AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+        builder.setMessage(message);
+        builder.setNegativeButton(R.string.main_select_confirm_cancel, null);
+        builder.setPositiveButton(R.string.main_select_confirm_yes, new DialogInterface.OnClickListener()
+        {
+            @Override
+            public void onClick(DialogInterface dialog, int which)
+            {
+                MainListDelete.run_for_selection(messages_and_files_only);
+            }
+        });
+        builder.create().show();
     }
 
     private void select_all_visible_rows()
