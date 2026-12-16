@@ -992,7 +992,16 @@ public class ChatTabPanel
     {
         final Intent intent = new Intent(activity, ImageviewerActivity.class);
         intent.putExtra("image_filename", item.message.filename_fullpath);
-        intent.putExtra("friend_pubkey", item.message.tox_friendpubkey);
+        if (item.group_message != null)
+        {
+            // group chat: the viewer needs the group id to swipe through the group's images,
+            // the same extra the image in the group chat bubble uses
+            intent.putExtra("group_identifier", item.group_message.group_identifier);
+        }
+        else
+        {
+            intent.putExtra("friend_pubkey", item.message.tox_friendpubkey);
+        }
         if (item.source == ChatVoiceWaveformExtractor.SOURCE_SAF)
         {
             // same extra as the outgoing image bubble uses
