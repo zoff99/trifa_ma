@@ -817,6 +817,19 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         return keys;
     }
 
+    // position of the visible row with this key, or -1 if it is not visible
+    public int position_of_key(String key)
+    {
+        for (int i = 0; i < this.friendlistitems.size(); i++)
+        {
+            if (item_key(this.friendlistitems.get(i)).equals(key))
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
     // the list entries for the given keys. looks in all_items, so selected
     // rows that are hidden by the search filter are found too.
     public List<CombinedFriendsAndConferences> items_for_keys(List<String> keys)

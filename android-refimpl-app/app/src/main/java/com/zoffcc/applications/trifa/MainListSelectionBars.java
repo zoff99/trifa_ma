@@ -15,6 +15,9 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
 
 /**
  * Owns the views of the selection mode of the main list and keeps them
@@ -30,6 +33,7 @@ final class MainListSelectionBars implements MainListSelection.Listener
     private final Activity activity;
     private final View top_bar;
     private final TextView count_text;
+    private final View more_button;
     private final View bottom_bar;
     private final View messages_only_button;
     private final View list_container;
@@ -39,6 +43,7 @@ final class MainListSelectionBars implements MainListSelection.Listener
         this.activity = activity;
         this.top_bar = activity.findViewById(R.id.main_select_bar);
         this.count_text = activity.findViewById(R.id.main_select_count);
+        this.more_button = activity.findViewById(R.id.main_select_more);
         this.bottom_bar = activity.findViewById(R.id.main_select_bottom_bar);
         this.messages_only_button = activity.findViewById(R.id.main_select_btn_msgs);
         this.list_container = activity.findViewById(R.id.drawer_container);
@@ -58,6 +63,15 @@ final class MainListSelectionBars implements MainListSelection.Listener
             public void onClick(View v)
             {
                 select_all_visible_rows();
+            }
+        });
+
+        more_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                show_menu_of_single_item(true);
             }
         });
 
@@ -102,11 +116,81 @@ final class MainListSelectionBars implements MainListSelection.Listener
         if (MainListSelection.is_active())
         {
             count_text.setText(activity.getString(R.string.main_select_count, MainListSelection.count()));
+
+            // the item menu only makes sense for exactly one selected row
+            if (MainListSelection.count() == 1)
+            {
+                more_button.setVisibility(View.VISIBLE);
+            }
+            else
+            {
+                more_button.setVisibility(View.GONE);
+            }
             top_bar.setVisibility(View.VISIBLE);
         }
         else
         {
             top_bar.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * The "more" menu (info, create group, leave, ...) of the one selected
+     * row. The row holder builds the menu, we only find the holder.
+     * If the row was scrolled out of view, scroll to it and try once more.
+     */
+    private void show_menu_of_single_item(final boolean may_retry)
+    {
+        try
+        {
+            final List<String> keys = MainListSelection.keys();
+            if ((keys.size() != 1) || (MainActivity.friend_list_fragment == null)
+                || (MainActivity.friend_list_fragment.adapter == null))
+            {
+                return;
+            }
+
+            final int position = MainActivity.friend_list_fragment.adapter.position_of_key(keys.get(0));
+            if (position < 0)
+            {
+                return;
+            }
+
+            final RecyclerView list_view = MainActivity.friend_list_fragment.listingsView;
+            final RecyclerView.ViewHolder holder = list_view.findViewHolderForAdapterPosition(position);
+            if (holder == null)
+            {
+                if (may_retry)
+                {
+                    list_view.scrollToPosition(position);
+                    more_button.post(new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            show_menu_of_single_item(false);
+                        }
+                    });
+                }
+                return;
+            }
+
+            if (holder instanceof FriendListHolder)
+            {
+                ((FriendListHolder) holder).show_item_menu(more_button, false);
+            }
+            else if (holder instanceof ConferenceListHolder)
+            {
+                ((ConferenceListHolder) holder).show_item_menu(more_button, false);
+            }
+            else if (holder instanceof GroupListHolder)
+            {
+                ((GroupListHolder) holder).show_item_menu(more_button, false);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
