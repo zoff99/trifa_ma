@@ -748,17 +748,20 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
     /**
      * Fills the date header cache for the whole list.
      * <p>
-     * Making the header text ("Today", "12 Dec 2026") is slow: with 2500
-     * messages it took about 300 ms when it was done for every row. Rows of
-     * the same local day always have the same text, so the text is only
-     * made when the day number changes (once per day in the chat).
+     * Making the header text ("Today", "12 Dec 2026") is slow, so it is not
+     * made here at all. Rows of the same local day always have the same
+     * text, so a row on the same day as the row above gets "no header"
+     * (null) right away, with a cheap day number compare.
+     * <p>
+     * The first row of each day is left out of the cache. Its text is made
+     * later by getPrecomputedDateHeader(), only when the row is shown.
      */
     private void recompute_all_date_headers()
     {
         date_header_cache.clear();
         final java.util.TimeZone time_zone = java.util.TimeZone.getDefault();
-        String prev = null;
         long prev_day = 0;
+        boolean prev_day_known = false;
         for (int i = 0; i < this.messagelistitems.size(); i++)
         {
             long day = 0;
@@ -772,31 +775,23 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
             }
             catch (Exception e)
             {
-                // no day number for this row: fall back to making the text
+                // no day number for this row: it is left out of the cache (text made later)
             }
 
-            if ((i > 0) && (day_known) && (day == prev_day))
+            if ((i > 0) && (day_known) && (prev_day_known) && (day == prev_day))
             {
                 // same day as the row above: same text, so no header here
                 date_header_cache.put(i, null);
-                continue;
             }
-
-            String h = getDateHeaderText(i);
-            date_header_cache.put(i, ((i == 0) || (!h.equals(prev))) ? h : null);
-            prev = h;
             prev_day = day;
-            if (!day_known)
-            {
-                // make sure the next row is not compared with a wrong day number
-                prev_day = Long.MIN_VALUE;
-            }
+            prev_day_known = day_known;
         }
     }
 
     /**
      * Date header to show at this position, or null if none.
-     * Precomputed once when the list is (re)loaded; invalidated positions fall back to on-demand computation.
+     * recompute_all_date_headers() stores "no header" for most rows when the list is (re)loaded;
+     * all other positions (first row of a day, invalidated rows) are computed here on demand and remembered.
      */
     public String getPrecomputedDateHeader(int position)
     {
