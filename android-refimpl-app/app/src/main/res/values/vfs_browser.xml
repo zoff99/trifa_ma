@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VFS browser (encrypted storage browser) -->
+    <color name="vfs_kind_video">#E5734A</color>
+    <color name="vfs_kind_image">#8E5CD9</color>
+    <color name="vfs_kind_audio">#2A9D8F</color>
+    <color name="vfs_kind_doc">#D64545</color>
+    <color name="vfs_kind_other">#7B8B94</color>
+    <color name="vfs_kind_folder">#E0A93B</color>
+    <color name="vfs_card_bg">#F1F6F5</color>
+</resources>

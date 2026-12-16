@@ -749,4 +749,22 @@
     </plurals>
     <string name="main_select_confirm_cancel">Cancel</string>
     <string name="main_select_confirm_yes">Yes</string>
+    <string name="vfs_title">Encrypted storage</string>
+    <string name="vfs_back_desc">Back</string>
+    <string name="vfs_search_desc">Search</string>
+    <string name="vfs_sort_desc">Sort</string>
+    <string name="vfs_more_desc">More</string>
+    <string name="vfs_select_close_desc">Cancel selection</string>
+    <string name="vfs_select_all_desc">Select all</string>
+    <string name="vfs_select_delete_desc">Delete</string>
+    <string name="vfs_search_hint">Search by name</string>
+    <string name="vfs_search_close_desc">Close search</string>
+    <string name="vfs_total_unknown">…</string>
+    <string name="vfs_legend_video">Video</string>
+    <string name="vfs_legend_image">Images</string>
+    <string name="vfs_legend_audio">Audio</string>
+    <string name="vfs_legend_doc">Docs</string>
+    <string name="vfs_tab_folders">Folders</string>
+    <string name="vfs_tab_largest">Largest 200</string>
+    <string name="vfs_cancel">Cancel</string>
 </resources>
