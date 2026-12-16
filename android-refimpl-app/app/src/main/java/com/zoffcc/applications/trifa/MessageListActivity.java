@@ -3053,6 +3053,27 @@ public class MessageListActivity extends AppCompatActivity
         return is_selected;
     }
 
+    /**
+     * Called when deleting selected messages has finished: removes the
+     * select look, reloads the shown tab list, and updates the counts and
+     * the empty chat card.
+     */
+    static void on_messages_deleted()
+    {
+        try
+        {
+            if (message_list_activity != null)
+            {
+                MessageListFragment.refresh_selection_marks();
+                message_list_activity.update_list_overlays();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** Redraws the Media, Files or Voice list after the selection changed. */
     static void refresh_tab_panel_selection()
     {
@@ -3061,6 +3082,15 @@ public class MessageListActivity extends AppCompatActivity
             if ((message_list_activity != null) && (message_list_activity.chat_tab_panel != null))
             {
                 message_list_activity.chat_tab_panel.refresh_selection();
+                // only files can be selected in the tabs: "Copy" (text) makes no sense there
+                if (amode != null)
+                {
+                    final MenuItem copy = amode.getMenu().findItem(R.id.action_copy);
+                    if (copy != null)
+                    {
+                        copy.setVisible(!message_list_activity.chat_tab_panel.is_showing_tab());
+                    }
+                }
             }
         }
         catch (Exception e)

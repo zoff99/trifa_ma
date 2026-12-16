@@ -10829,6 +10829,11 @@ public class MainActivity extends AppCompatActivity
             selected_messages.clear();
             selected_messages_incoming_file.clear();
             selected_messages_text_only.clear();
+            if (update_message_list)
+            {
+                // friend chat: clear the select look, reload the tab list and counts
+                MessageListActivity.on_messages_deleted();
+            }
 
             try
             {

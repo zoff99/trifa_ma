@@ -518,6 +518,8 @@ public class ToolbarActionMode implements ActionMode.Callback
                 // need to redraw all items again here, to remove the selections
                 MainActivity.message_list_fragment.adapter.redraw_all_items();
             }
+            // also the select circles and the Media, Files and Voice lists
+            MessageListFragment.refresh_selection_marks();
         }
         catch (Exception e)
         {
