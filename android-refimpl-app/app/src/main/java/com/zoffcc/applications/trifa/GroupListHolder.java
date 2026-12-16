@@ -418,6 +418,16 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
     public boolean onLongClick(final View v)
     {
         Log.i(TAG, "onLongClick");
+        return show_item_menu(v, true);
+    }
+
+    /**
+     * The item menu (info, create group, leave, ...).
+     * include_delete_items = false hides the delete entries, because
+     * the selection bar already has the delete buttons.
+     */
+    public boolean show_item_menu(final View v, final boolean include_delete_items)
+    {
 
         final GroupDB f2 = this.group;
 
@@ -454,6 +464,11 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
             }
         });
         menu.inflate(R.menu.menu_grouplist_item);
+
+        if (!include_delete_items)
+        {
+            menu.getMenu().removeItem(R.id.item_delete);
+        }
 
         menu.show();
 

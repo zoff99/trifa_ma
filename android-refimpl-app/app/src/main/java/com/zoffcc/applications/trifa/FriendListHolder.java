@@ -1127,6 +1127,16 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     public boolean onLongClick(final View v)
     {
         Log.i(TAG, "onLongClick");
+        return show_item_menu(v, true);
+    }
+
+    /**
+     * The item menu (info, create group, leave, ...).
+     * include_delete_items = false hides the delete entries, because
+     * the selection bar already has the delete buttons.
+     */
+    public boolean show_item_menu(final View v, final boolean include_delete_items)
+    {
 
         final FriendList f2 = this.friendlist;
 
@@ -1317,6 +1327,14 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         {
             add_toxproxy_item.setVisible(true);
         }
+        if (!include_delete_items)
+        {
+            menu.getMenu().removeItem(R.id.item_dummy01);
+            menu.getMenu().removeItem(R.id.item_delete_messages_files);
+            menu.getMenu().removeItem(R.id.item_dummy02);
+            menu.getMenu().removeItem(R.id.item_delete);
+        }
+
         menu.show();
 
         return true;

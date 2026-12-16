@@ -387,6 +387,16 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
     public boolean onLongClick(final View v)
     {
         Log.i(TAG, "onLongClick");
+        return show_item_menu(v, true);
+    }
+
+    /**
+     * The item menu (info, create group, leave, ...).
+     * include_delete_items = false hides the delete entries, because
+     * the selection bar already has the delete buttons.
+     */
+    public boolean show_item_menu(final View v, final boolean include_delete_items)
+    {
 
         final ConferenceDB f2 = this.conference;
 
@@ -434,6 +444,11 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+
+        if (!include_delete_items)
+        {
+            menu.getMenu().removeItem(R.id.item_delete);
         }
 
         menu.show();
