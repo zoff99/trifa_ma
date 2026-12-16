@@ -848,6 +848,14 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         Log.i(TAG, "onClick");
         try
         {
+            // while rows are selected, a tap selects or unselects the row
+            // (the bell included) and does not open the chat
+            if (MainListSelection.is_active())
+            {
+                MainListUI.toggle_row_selection("friend:" + this.friendlist.tox_public_key_string);
+                return;
+            }
+
             if (v.equals(f_notification) || v.equals(f_notification_area))
             {
                 AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());

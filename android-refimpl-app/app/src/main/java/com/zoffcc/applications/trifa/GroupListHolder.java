@@ -368,6 +368,14 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         Log.i(TAG, "onClick");
         try
         {
+            // while rows are selected, a tap selects or unselects the row
+            // (the bell included) and does not open the chat
+            if (MainListSelection.is_active())
+            {
+                MainListUI.toggle_row_selection("group:" + this.group.group_identifier);
+                return;
+            }
+
             if (v.equals(f_notification) || v.equals(f_notification_area))
             {
                 // Ask first, exactly like the bell on a friend entry.
