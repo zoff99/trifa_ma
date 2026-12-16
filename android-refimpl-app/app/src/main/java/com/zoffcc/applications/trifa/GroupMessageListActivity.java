@@ -1006,8 +1006,11 @@ public class GroupMessageListActivity extends AppCompatActivity
     // ---- extracted from onCreate ----
     private void buildGroupDrawer(Toolbar toolbar)
     {
+        // the app theme paints every drawer white with black text, also in dark mode. the
+        // participants panel uses the chat surface color (white / dark green) instead
         group_message_drawer = new DrawerBuilder().withActivity(this).withAccountHeader(
-                group_message_drawer_header).withInnerShadow(false).withRootView(
+                group_message_drawer_header).withSliderBackgroundColor(
+                ChatUI.color(this, R.color.chat_surface)).withInnerShadow(false).withRootView(
                 R.id.drawer_container).withShowDrawerOnFirstLaunch(false).withActionBarDrawerToggleAnimated(
                 true).withActionBarDrawerToggle(true).withToolbar(toolbar).withTranslucentStatusBar(
                 false).withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener()
@@ -4094,6 +4097,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 withName(getString(R.string.chat_participants) + "   " +
                                          getString(R.string.chat_participants_counts, participants_online,
                                                    participants_offline)).
+                                withTextColor(ChatUI.textColor(GroupMessageListActivity.this)).
                                 withDivider(false));
                     }
                     catch (Exception e2)
@@ -4213,6 +4217,11 @@ public class GroupMessageListActivity extends AppCompatActivity
                             else if (notification_silent)
                             {
                                 new_item.withTextColor(Color.parseColor("#d7b442"));
+                            }
+                            else
+                            {
+                                // the theme text color is black, also in dark mode
+                                new_item.withTextColor(ChatUI.textColor(GroupMessageListActivity.this));
                             }
                         }
                         catch (Exception e)
