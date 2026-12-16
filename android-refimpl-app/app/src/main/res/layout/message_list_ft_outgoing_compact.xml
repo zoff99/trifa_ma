@@ -36,6 +36,7 @@
 
                     <!-- file row: icon tile + name + size + small cancel button -->
                     <LinearLayout
+                        android:id="@+id/ft_file_row"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
@@ -111,6 +112,22 @@
                             android:tint="@color/chat_ft_cancel"
                             android:visibility="gone" />
                     </LinearLayout>
+
+                    <!-- finished image: one large picture instead of the file row (blueprint sheet 07) -->
+                    <ImageView
+                        android:id="@+id/ft_big_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/chat_ft_big_image_height"
+                        android:contentDescription="@string/chat_ft_preview"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+
+                    <!-- finished audio: only the player instead of the file row, above the time row -->
+                    <com.zoffcc.applications.trifa.ChatVoicePlayerView
+                        android:id="@+id/ft_audio_player"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone" />
 
                     <!-- progress track, only used while a paused transfer has progress -->
                     <ProgressBar
@@ -251,14 +268,6 @@
                             android:textColor="@color/chat_metadata"
                             android:textSize="11sp" />
                     </LinearLayout>
-
-                    <!-- audio player for finished audio files -->
-                    <com.zoffcc.applications.trifa.ChatVoicePlayerView
-                        android:id="@+id/ft_audio_player"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:visibility="gone" />
                 </LinearLayout>
             </LinearLayout>
 

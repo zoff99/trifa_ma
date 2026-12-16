@@ -69,6 +69,8 @@ final class ChatFtIncomingCard
     {
         try
         {
+            // file row visible, no large picture (a finished image or audio file changes this later)
+            ChatFtOutgoingCard.reset_big_content(itemView);
             TextView name = itemView.findViewById(R.id.m_text);
             TextView meta = itemView.findViewById(R.id.ft_file_meta);
             View ask_hint = itemView.findViewById(R.id.ft_ask_hint);

@@ -31,6 +31,7 @@ import androidx.documentfile.provider.DocumentFile;
 import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
+import static com.zoffcc.applications.trifa.MainActivity.selected_messages;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
@@ -395,6 +396,8 @@ final class ChatFtOutgoingCard
     {
         try
         {
+            // file row visible, no large picture (a finished image or audio file changes this later)
+            ChatFtOutgoingCard.reset_big_content(itemView);
             TextView name = itemView.findViewById(R.id.m_text);
             TextView meta = itemView.findViewById(R.id.ft_file_meta);
             View ask_hint = itemView.findViewById(R.id.ft_ask_hint);
@@ -546,6 +549,146 @@ final class ChatFtOutgoingCard
                     skipMemoryCache(false).
                     priority(Priority.LOW).
                     into(preview);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // finished image / audio: large picture or player instead of the file row
+    // (blueprint sheet 07: "Received: image", "Sent: audio", ...)
+    // ------------------------------------------------------------------
+
+    /** Corner radius of the large picture, in dp. */
+    private static final int BIG_IMAGE_CORNER_DP = 12;
+
+    /**
+     * Puts a card back into its normal look: file row visible, no large
+     * picture. show_state() calls this, so a recycled row starts clean.
+     */
+    static void reset_big_content(View itemView)
+    {
+        try
+        {
+            final View file_row = itemView.findViewById(R.id.ft_file_row);
+            if (file_row != null)
+            {
+                file_row.setVisibility(View.VISIBLE);
+            }
+            final ImageView big_image = itemView.findViewById(R.id.ft_big_image);
+            if (big_image != null)
+            {
+                big_image.setOnClickListener(null);
+                big_image.setOnLongClickListener(null);
+                big_image.setVisibility(View.GONE);
+                // stop a load that is still running for the message shown before
+                GlideApp.with(big_image.getContext()).clear(big_image);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Hides the file row (name, type, size), for finished audio files that show only the player. */
+    static void hide_file_row(View itemView)
+    {
+        try
+        {
+            final View file_row = itemView.findViewById(R.id.ft_file_row);
+            if (file_row != null)
+            {
+                file_row.setVisibility(View.GONE);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Shows a finished image as one large picture instead of the file row.
+     * <p>
+     * A tap opens the full-screen viewer, or, while messages are being
+     * selected, selects this message like a tap on the bubble. A long press
+     * starts the selection like a long press on the bubble.
+     *
+     * @param image_source what Glide loads: an iocipher File (received, encrypted),
+     *                     a java.io.File or a content Uri (sent)
+     * @param bubble       the bubble view that the tap / long press listeners expect
+     */
+    static void show_big_image(View itemView, Object image_source, final Intent viewer_intent, final View bubble,
+                               final View.OnClickListener bubble_click,
+                               final View.OnLongClickListener bubble_long_click)
+    {
+        try
+        {
+            final ImageView big_image = itemView.findViewById(R.id.ft_big_image);
+            if (big_image == null)
+            {
+                return;
+            }
+            hide_file_row(itemView);
+            big_image.setVisibility(View.VISIBLE);
+
+            big_image.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    try
+                    {
+                        if (!selected_messages.isEmpty())
+                        {
+                            // select mode: a tap selects or unselects, it does not open
+                            bubble_click.onClick(bubble);
+                        }
+                        else
+                        {
+                            v.getContext().startActivity(viewer_intent);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+            });
+            big_image.setOnLongClickListener(new View.OnLongClickListener()
+            {
+                @Override
+                public boolean onLongClick(View v)
+                {
+                    try
+                    {
+                        return bubble_long_click.onLongClick(bubble);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                    return false;
+                }
+            });
+
+            // crop to fill the picture area first, then round the corners of what is shown
+            final RequestOptions glide_options = new RequestOptions().transform(
+                    new com.bumptech.glide.load.resource.bitmap.CenterCrop(),
+                    new RoundedCorners((int) dp2px(BIG_IMAGE_CORNER_DP)));
+
+            GlideApp.
+                    with(big_image.getContext()).
+                    load(image_source).
+                    apply(glide_options).
+                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                    skipMemoryCache(false).
+                    priority(Priority.NORMAL).
+                    placeholder(R.drawable.round_loading_animation).
+                    into(big_image);
         }
         catch (Exception e)
         {
