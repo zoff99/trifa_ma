@@ -1,116 +1,63 @@
-/**
- * [TRIfA], Java part of Tox Reference Implementation for Android
- * Copyright (C) 2023 Zoff <zoff@zoff.cc>
- * <p>
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * version 2 as published by the Free Software Foundation.
- * <p>
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- * <p>
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the
- * Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
- * Boston, MA  02110-1301, USA.
- */
-
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
-import android.graphics.Color;
-import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.util.Log;
-import android.util.TypedValue;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.bumptech.glide.Priority;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
-import com.luseen.autolinklibrary.AutoLinkMode;
-import com.luseen.autolinklibrary.EmojiTextViewLinks;
-import com.mikepenz.google_material_typeface_library.GoogleMaterial;
-import com.mikepenz.iconics.IconicsDrawable;
 import com.zoffcc.applications.sorm.GroupMessage;
 
-import java.io.File;
-import java.net.URLConnection;
-
-import androidx.appcompat.app.AlertDialog;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import static com.zoffcc.applications.trifa.GroupMessageListFragment.group_search_messages_text;
-import static com.zoffcc.applications.trifa.HelperFiletransfer.try_to_open_incoming_encrypted_file;
-import static com.zoffcc.applications.trifa.HelperFiletransfer.try_to_share_incoming_encrypted_file;
-import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
-import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
 import static com.zoffcc.applications.trifa.HelperGeneric.string_is_in_list;
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_peer_get_name__wrapper;
 import static com.zoffcc.applications.trifa.Identicon.bytesToHex;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__allow_open_encrypted_file_via_intent;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__global_font_size;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__toxirc_muted_peers;
-import static com.zoffcc.applications.trifa.MainActivity.SD_CARD_FILES_EXPORT_DIR;
 import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
 import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_TEXT_SIZE;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_TEXT_SIZE_FT_NORMAL;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TOXIRC_NGC_PUBKEY;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TOXIRC_TOKTOK_GROUPID;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TOXIRC_TOKTOK_IRC_USER_PUBKEY;
 import static com.zoffcc.applications.trifa.TrifaToxService.MESSAGE_AUDIO_EXECUTOR;
 
 /**
- * Incoming group file bubble. Uses the same finished-file layout and binding
- * flow as the one-on-one chat (MessageListHolder_file_incoming_state_finished),
- * plus the group-only peer name chip, group export path and group click helpers.
+ * Received group file, shown as the same file card as in the friend chat
+ * (layout message_list_ft_incoming_compact):
+ * <ul>
+ *   <li>image: one large picture, tap opens the viewer (swipe through the group's images)</li>
+ *   <li>audio: only the player</li>
+ *   <li>any other file: icon tile, name, type and size, tap on the tile opens the file</li>
+ * </ul>
+ * Group only: the sender name with the short public key above the card
+ * (when the sender changes), and the group selection helpers. The color
+ * stripe of the sender is painted by ChatUI.decorate in the adapter.
  */
 public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
+    private static final String TAG = "trifa.GrpFileInHolder";
 
-    // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_150 = 150;
-    private static final int VALUE_60 = 60;
-    private static final int VALUE_6 = 6;
+    /** Used by correct_pubkey() (toxirc names). */
     private static final int VALUE_3 = 3;
-
-    private static final String TAG = "trifa.MessageListHolder";
+    /** Length of the short public key after the peer name. */
+    private static final int VALUE_6 = 6;
 
     private GroupMessage message_;
-    private Context context;
+    private final Context context;
 
-    ImageButton button_ok;
-    ImageButton button_cancel;
-    com.daimajia.numberprogressbar.NumberProgressBar ft_progressbar;
-    ViewGroup ft_preview_container;
-    ViewGroup ft_export_button_container;
-    ViewGroup ft_buttons_container;
-    ImageButton ft_preview_image;
-    ImageButton ft_export_button;
-    ImageButton ft_share_button;
-    EmojiTextViewLinks textView;
-    ImageView imageView;
-    de.hdodenhof.circleimageview.CircleImageView img_avatar;
-    TextView date_time;
-    ViewGroup layout_message_container;
-    ViewGroup rounded_bg_container;
+    private final TextView textView;
+    private final TextView ft_file_meta;
+    private final ImageView ft_file_icon;
+    private final ImageButton ft_preview_image;
+    private final ViewGroup ft_preview_container;
+    private final ChatVoicePlayerView ft_audio_player;
+    private final ViewGroup layout_message_container;
+    private final TextView peer_name_text;
     boolean is_selected = false;
-    TextView message_text_date_string;
-    ViewGroup message_text_date;
-    ChatVoicePlayerView ft_audio_player;
-    ViewGroup layout_peer_name_container;
-    TextView peer_name_text;
 
     public GroupMessageListHolder_file_incoming_state_cancel(View itemView, Context c)
     {
@@ -118,26 +65,14 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
 
         this.context = c;
 
-        button_ok = (ImageButton) itemView.findViewById(R.id.ft_button_ok);
-        button_cancel = (ImageButton) itemView.findViewById(R.id.ft_button_cancel);
-        ft_progressbar = (com.daimajia.numberprogressbar.NumberProgressBar) itemView.findViewById(R.id.ft_progressbar);
-        ft_preview_container = (ViewGroup) itemView.findViewById(R.id.ft_preview_container);
-        ft_buttons_container = (ViewGroup) itemView.findViewById(R.id.ft_buttons_container);
-        ft_preview_image = (ImageButton) itemView.findViewById(R.id.ft_preview_image);
-        rounded_bg_container = (ViewGroup) itemView.findViewById(R.id.ft_incoming_rounded_bg);
-        textView = (EmojiTextViewLinks) itemView.findViewById(R.id.m_text);
-        imageView = (ImageView) itemView.findViewById(R.id.m_icon);
-        img_avatar = (de.hdodenhof.circleimageview.CircleImageView) itemView.findViewById(R.id.img_avatar);
-        date_time = (TextView) itemView.findViewById(R.id.date_time);
-        layout_message_container = (ViewGroup) itemView.findViewById(R.id.layout_message_container);
-        message_text_date_string = (TextView) itemView.findViewById(R.id.message_text_date_string);
-        message_text_date = (ViewGroup) itemView.findViewById(R.id.message_text_date);
-        ft_export_button_container = (ViewGroup) itemView.findViewById(R.id.ft_export_button_container);
-        ft_export_button = (ImageButton) itemView.findViewById(R.id.ft_export_button);
-        ft_share_button = (ImageButton) itemView.findViewById(R.id.ft_share_button);
+        textView = itemView.findViewById(R.id.m_text);
+        ft_file_meta = itemView.findViewById(R.id.ft_file_meta);
+        ft_file_icon = itemView.findViewById(R.id.ft_file_icon);
+        ft_preview_image = itemView.findViewById(R.id.ft_preview_image);
+        ft_preview_container = itemView.findViewById(R.id.ft_preview_container);
         ft_audio_player = itemView.findViewById(R.id.ft_audio_player);
-        layout_peer_name_container = (ViewGroup) itemView.findViewById(R.id.layout_peer_name_container);
-        peer_name_text = (TextView) itemView.findViewById(R.id.peer_name_text);
+        layout_message_container = itemView.findViewById(R.id.layout_message_container);
+        peer_name_text = itemView.findViewById(R.id.peer_name_text);
     }
 
     public void bindMessageList(GroupMessage m)
@@ -149,521 +84,112 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         }
 
         message_ = m;
+        final GroupMessage message = m;
 
-        ft_audio_player.setVisibility(View.GONE);
-        ft_preview_image.getLayoutParams().height = (int) dp2px(VALUE_150);
-
-        try
-        {
-            rounded_bg_container.setBackground(ContextCompat.getDrawable(context, R.drawable.rounded_orange_bg));
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        is_selected = false;
-        if (selected_group_messages.isEmpty())
-        {
-            is_selected = false;
-        }
-        else
-        {
-            is_selected = selected_group_messages.contains(m.id);
-        }
-
-        if (is_selected)
-        {
-            layout_message_container.setBackgroundColor(Color.GRAY);
-        }
-        else
-        {
-            layout_message_container.setBackgroundColor(Color.TRANSPARENT);
-        }
-
-        resize_viewgroup(ft_preview_container, VALUE_150);
-        resize_view(ft_preview_image, VALUE_150);
-        reset_preview_width();
-
-        // --------- message date header (show only if different from previous message) ---------
-        message_text_date.setVisibility(View.GONE);
-        int my_position = this.getAdapterPosition();
-        bindDateHeader(my_position);
-
+        // selection state (the row tint itself is painted by ChatUI.decorate)
+        is_selected = !selected_group_messages.isEmpty() && selected_group_messages.contains(message.id);
         itemView.setOnClickListener(this);
         itemView.setOnLongClickListener(this);
-
         layout_message_container.setOnClickListener(onclick_listener);
         layout_message_container.setOnLongClickListener(onlongclick_listener);
 
-        date_time.setText(long_date_time_format(m.sent_timestamp));
+        // stop any audio from a previously bound (recycled) row
+        ft_audio_player.setTag(null);
 
-        textView.addAutoLinkMode(AutoLinkMode.MODE_URL, AutoLinkMode.MODE_EMAIL, AutoLinkMode.MODE_HASHTAG,
-                                 AutoLinkMode.MODE_MENTION);
+        // ---- sender name with short key, only when the sender changes ----
+        bind_sender(message);
 
-        button_ok.setVisibility(View.GONE);
-        button_cancel.setVisibility(View.GONE);
-        ft_progressbar.setVisibility(View.GONE);
-        ft_buttons_container.setVisibility(View.GONE);
-        textView.setVisibility(View.VISIBLE);
-        imageView.setVisibility(View.VISIBLE);
-
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
-
-        // --------- peer name (group only, show only if different from previous message) ---------
-        String message__text = m.text;
-        if (m.private_message == 1)
+        // ---- file row: name + "TYPE - size" + type icon ----
+        String filename = message.file_name;
+        if ((filename == null) || (filename.length() == 0))
         {
-            message__text = "Private Message:\n" + m.text;
+            filename = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath, message.storage_frame_work,
+                                                      -1);
         }
+        final String mime = ChatFtOutgoingCard.mime_of(context, message.filename_fullpath,
+                                                       message.storage_frame_work, filename);
+        // group messages store the size on the message, so this needs no database
+        final long filesize = ChatFtOutgoingCard.filesize_of(-1, message.filesize, message.filename_fullpath,
+                                                             message.storage_frame_work);
+        ChatFtOutgoingCard.bind_file_row(textView, ft_file_meta, ft_file_icon, filename, mime, filesize);
 
-        String message__tox_peername = m.tox_group_peername;
-        String message__tox_peerpubkey = m.tox_group_peer_pubkey;
+        // a group file is always complete when it shows up in the chat
+        ChatFtIncomingCard.show_state(itemView, ChatFtIncomingCard.STATE_RECEIVED);
 
-        name_test_pk res = correct_pubkey(m);
-        if (res.changed)
+        final boolean is_image = (mime != null) && mime.startsWith("image/");
+        // MediaDataSource (needed for the audio player) requires Android M+
+        final boolean is_audio = (mime != null) && mime.startsWith("audio/") &&
+                                 (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M);
+
+        if (is_image && VFS_ENCRYPT)
         {
-            try
-            {
-                message__tox_peername = res.tox_peername;
-                message__text = res.text;
-                if (m.private_message == 1)
-                {
-                    message__text = "Private Message:\n" + res.text;
-                }
-                message__tox_peerpubkey = res.tox_peerpubkey;
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
+            // one large picture instead of the file row, tap opens the full-screen viewer.
+            // the group id lets the viewer swipe through all images of this group
+            final Intent viewer_intent = new Intent(context, ImageviewerActivity.class);
+            viewer_intent.putExtra("image_filename", message.filename_fullpath);
+            viewer_intent.putExtra("group_identifier", message.group_identifier);
+            ChatFtOutgoingCard.show_big_image(itemView,
+                                              new info.guardianproject.iocipher.File(message.filename_fullpath),
+                                              viewer_intent, layout_message_container, onclick_listener,
+                                              onlongclick_listener, true);
         }
-
-        bindPeerName(m, message__tox_peername, message__tox_peerpubkey);
-        peer_name_text.setVisibility(View.GONE);
-        bindPeerNameVisibility(my_position);
-
-        bindFinishedFileText(message__text);
-
-        bindFinishedFileOkBody(m);
-    }
-
-    // ---- extracted from bindMessageList ----
-    private void bindDateHeader(int my_position)
-    {
-        if (my_position != RecyclerView.NO_POSITION)
+        else if (is_audio && VFS_ENCRYPT)
         {
-            try
-            {
-                if (MainActivity.group_message_list_fragment != null)
-                {
-                    if (MainActivity.group_message_list_fragment.adapter != null)
-                    {
-                        if (my_position < 1)
-                        {
-                            showDateHeader(my_position);
-                        }
-                        else
-                        {
-                            if (!MainActivity.group_message_list_fragment.adapter.getDateHeaderText(my_position).equals(
-                                    MainActivity.group_message_list_fragment.adapter.getDateHeaderText(my_position - 1)))
-                            {
-                                showDateHeader(my_position);
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    // ---- extracted from bindDateHeader ----
-    private void showDateHeader(int my_position)
-    {
-        message_text_date_string.setText(
-                MainActivity.group_message_list_fragment.adapter.getDateHeaderText(my_position));
-        message_text_date.setVisibility(View.VISIBLE);
-    }
-
-    // ---- extracted from bindMessageList ----
-    private void bindFinishedFileText(String message__text)
-    {
-        if ((group_search_messages_text == null) || (group_search_messages_text.length() == 0))
-        {
-            textView.setAutoLinkText(message__text + "\n OK");
+            // only the player, no file row
+            ChatFtOutgoingCard.hide_file_row(itemView);
+            bind_audio(message);
         }
         else
         {
-            textView.setAutoLinkTextHighlight(message__text + "\n OK", group_search_messages_text);
-        }
-
-        if (MESSAGE_TEXT_SIZE[PREF__global_font_size] > MESSAGE_TEXT_SIZE_FT_NORMAL)
-        {
-            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE_FT_NORMAL);
+            // video or any other file: type icon, tap on the tile opens the file
+            ft_file_icon.setVisibility(View.VISIBLE);
+            ft_preview_image.setVisibility(View.GONE);
+            bind_tile_opens_file(message);
         }
     }
 
-    // ---- extracted from bindMessageList ----
-    private void bindFinishedFileOkBody(GroupMessage m)
+    /** Shows the inline audio player and loads the waveform off the UI thread. */
+    private void bind_audio(final GroupMessage message)
     {
-        boolean is_image = false;
-        boolean is_video = false;
-        boolean is_audio = false;
         try
         {
-            String mimeType = URLConnection.guessContentTypeFromName(m.filename_fullpath.toLowerCase());
-            if (mimeType.startsWith("image/"))
-            {
-                is_image = true;
-            }
-        }
-        catch (Exception e)
-        {
-            // e.printStackTrace();
-        }
-
-        if (!is_image)
-        {
-            try
-            {
-                String mimeType = URLConnection.guessContentTypeFromName(m.filename_fullpath.toLowerCase());
-                if (mimeType.startsWith("video/"))
-                {
-                    is_video = true;
-                }
-
-                if (mimeType.startsWith("audio/"))
-                {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
-                    {
-                        // since we need MediaDataSource which is only available on Android M and higher
-                        is_audio = true;
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                // e.printStackTrace();
-            }
-        }
-
-        bindFinishedFilePreviewByType(m, is_image, is_video, is_audio);
-
-        ft_export_button_container.setVisibility(View.VISIBLE);
-        ft_export_button.setVisibility(View.VISIBLE);
-        ft_share_button.setVisibility(View.GONE);
-
-        // group files have no FileDB entry, so the exported-state check of the
-        // one-on-one holder does not apply here
-        ft_export_button.setImageResource(android.R.drawable.ic_menu_save);
-
-        if (PREF__allow_open_encrypted_file_via_intent)
-        {
-            ft_share_button.setVisibility(View.VISIBLE);
-        }
-        else
-        {
-            ft_share_button.setVisibility(View.GONE);
-        }
-
-        bindExportTouch(m);
-        bindShareTouch();
-
-        ft_preview_container.setVisibility(View.VISIBLE);
-        ft_preview_image.setVisibility(View.VISIBLE);
-    }
-
-    // ---- extracted from bindFinishedFileOkBody ----
-    private void bindFinishedFilePreviewByType(GroupMessage m, boolean is_image, boolean is_video, boolean is_audio)
-    {
-        if (is_image)
-        {
-            ft_preview_image.setImageResource(R.drawable.round_loading_animation);
-
-            textView.setVisibility(View.GONE);
-            imageView.setVisibility(View.GONE);
-
-            // fixed 150dp height in a full-bubble-width box; fitCenter then
-            // shows the whole photo at its correct aspect ratio, centered,
-            // exactly like the one-on-one incoming finished bubble
-            ft_preview_image.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            resize_viewgroup(ft_preview_container, VALUE_150);
-            resize_view(ft_preview_image, VALUE_150);
-
-            // let the image measure its own aspect-correct width at the fixed
-            // height, so the bubble wraps the photo instead of spanning the screen
-            try
-            {
-                ft_preview_image.setAdjustViewBounds(true);
-
-                LinearLayout.LayoutParams container_params = (LinearLayout.LayoutParams) ft_preview_container.getLayoutParams();
-                container_params.width = LinearLayout.LayoutParams.WRAP_CONTENT;
-                ft_preview_container.setLayoutParams(container_params);
-
-                LinearLayout.LayoutParams image_params = (LinearLayout.LayoutParams) ft_preview_image.getLayoutParams();
-                image_params.width = LinearLayout.LayoutParams.WRAP_CONTENT;
-                ft_preview_image.setLayoutParams(image_params);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            if (VFS_ENCRYPT)
-            {
-                ft_preview_image.setOnTouchListener(new View.OnTouchListener()
-                {
-                    @Override
-                    public boolean onTouch(View v, MotionEvent event)
-                    {
-                        if (event.getAction() == MotionEvent.ACTION_UP)
-                        {
-                            try
-                            {
-                                Intent intent = new Intent(v.getContext(), ImageviewerActivity.class);
-                                intent.putExtra("image_filename", message_.filename_fullpath);
-                                intent.putExtra("group_identifier", message_.group_identifier);
-                                v.getContext().startActivity(intent);
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                                Log.i(TAG, "open_attachment_intent:EE:" + e.getMessage());
-                            }
-                        }
-                        else
-                        {
-                        }
-                        return true;
-                    }
-                });
-
-                info.guardianproject.iocipher.File f2 = new info.guardianproject.iocipher.File(
-                        m.filename_fullpath);
-                try
-                {
-                    // no override() and no centerCrop(): decode at the preview
-                    // view size and let fitCenter keep the whole photo
-                    GlideApp.
-                            with(context).
-                            load(f2).
-                            diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                            skipMemoryCache(false).
-                            priority(Priority.LOW).
-                            placeholder(R.drawable.round_loading_animation).
-                            into(ft_preview_image);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        }
-        else if (is_video)  // ---- a video ----
-        {
-            try
-            {
-                final Drawable d4 = new IconicsDrawable(context).
-                        icon(GoogleMaterial.Icon.gmd_ondemand_video).
-                        backgroundColor(Color.TRANSPARENT).
-                        color(Color.parseColor("#AA000000")).sizeDp(50);
-
-                resize_viewgroup(ft_preview_container, VALUE_60);
-                resize_view(ft_preview_image, VALUE_60);
-
-                GlideApp.
-                        with(context).
-                        load(d4).
-                        diskCacheStrategy(DiskCacheStrategy.NONE).
-                        skipMemoryCache(false).
-                        priority(Priority.LOW).
-                        into(ft_preview_image);
-
-                try_to_open_incoming_encrypted_file(m, ft_preview_image);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-        }
-        else if (is_audio) // ---- an audio file ----
-        {
-            textView.setVisibility(View.GONE);
-            imageView.setVisibility(View.GONE);
-
-            ft_progressbar.setVisibility(View.GONE);
-            ft_buttons_container.setVisibility(View.GONE);
-            button_ok.setVisibility(View.GONE);
-            button_cancel.setVisibility(View.GONE);
-
-            ft_preview_container.setVisibility(View.VISIBLE);
-            ft_preview_image.setVisibility(View.GONE);
-
             ft_audio_player.setVisibility(View.VISIBLE);
 
-            // the voice player is taller than the old preview strip;
-            // let the preview container wrap it instead of clipping
-            try
+            final String audio_path = message.filename_fullpath;
+            final ChatVoicePlayerView player = ft_audio_player;
+
+            // the tag prevents stale updates when the row is recycled
+            player.setTag(audio_path);
+            player.resetToIdleState();
+
+            MESSAGE_AUDIO_EXECUTOR.execute(new Runnable()
             {
-                final ViewGroup.LayoutParams audio_params = ft_preview_container.getLayoutParams();
-                audio_params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-                ft_preview_container.setLayoutParams(audio_params);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-            resize_view(ft_preview_image, 1);
-
-            // Defer heavy init to background, only update UI reference
-            final String audioPath = m.filename_fullpath;
-            final ChatVoicePlayerView playerRef = ft_audio_player;
-
-            // Tag prevents stale updates when ViewHolder is recycled
-            playerRef.setTag(audioPath);
-
-            // Show lightweight placeholder state immediately
-            playerRef.resetToIdleState();
-
-            if (VFS_ENCRYPT)
-            {
-                // Offload to background thread
-                MESSAGE_AUDIO_EXECUTOR.execute(() ->
+                @Override
+                public void run()
                 {
                     try
                     {
-                        // Only proceed if this ViewHolder hasn't been recycled
-                        if (audioPath.equals(playerRef.getTag()))
+                        if (audio_path.equals(player.getTag()))
                         {
-                            playerRef.refreshPlayer(audioPath);
-                            playerRef.refreshVisualizer();
-
-                            // Post UI update back to main thread
-                            playerRef.post(() ->
+                            player.refreshPlayer(audio_path);
+                            player.refreshVisualizer();
+                            player.post(new Runnable()
                             {
-                                if (audioPath.equals(playerRef.getTag()))
+                                @Override
+                                public void run()
                                 {
-                                    playerRef.onDataReady();
+                                    if (audio_path.equals(player.getTag()))
+                                    {
+                                        player.onDataReady();
+                                    }
                                 }
                             });
                         }
                     }
                     catch (Exception e)
                     {
-                        Log.e(TAG, "Group audio init failed", e);
+                        Log.e(TAG, "audio init failed", e);
                     }
-                });
-            }
-        }
-        else // ---- not an image or a video ----
-        {
-            final Drawable d3 = new IconicsDrawable(this.context).
-                    icon(GoogleMaterial.Icon.gmd_attachment).
-                    backgroundColor(Color.TRANSPARENT).
-                    color(Color.parseColor("#AA000000")).sizeDp(50);
-
-            resize_viewgroup(ft_preview_container, VALUE_60);
-            resize_view(ft_preview_image, VALUE_60);
-
-            GlideApp.
-                    with(context).
-                    load(d3).
-                    diskCacheStrategy(DiskCacheStrategy.NONE).
-                    skipMemoryCache(false).
-                    priority(Priority.LOW).
-                    placeholder(R.drawable.round_loading_animation).
-                    into(ft_preview_image);
-
-            try_to_open_incoming_encrypted_file(m, ft_preview_image);
-        }
-    }
-
-    // ---- extracted from bindFinishedFileOkBody ----
-    private void bindShareTouch()
-    {
-        ft_share_button.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                if (event.getAction() == MotionEvent.ACTION_UP)
-                {
-                    try
-                    {
-                        try_to_share_incoming_encrypted_file(message_, v.getContext());
-                    }
-                    catch (Exception ignored)
-                    {
-                    }
-                }
-                return true;
-            }
-        });
-    }
-
-    // ---- extracted from bindFinishedFileOkBody ----
-    private void bindExportTouch(GroupMessage m)
-    {
-        try
-        {
-            ft_export_button.setOnTouchListener(new View.OnTouchListener()
-            {
-                @Override
-                public boolean onTouch(View v, MotionEvent event)
-                {
-                    if (event.getAction() == MotionEvent.ACTION_UP)
-                    {
-                        try
-                        {
-                            new AlertDialog.Builder(v.getContext()).setIcon(R.mipmap.ic_launcher).setTitle(
-                                    "Export File to unencrypted Storage?").setCancelable(true).setNeutralButton("Export", new DialogInterface.OnClickListener()
-                            {
-                                @Override
-                                public void onClick(DialogInterface dialog, int which)
-                                {
-                                    try
-                                    {
-                                        final String export_dst_pathname =
-                                                SD_CARD_FILES_EXPORT_DIR + "/" + m.group_identifier + "/";
-                                        try
-                                        {
-                                            File dir = new File(export_dst_pathname);
-                                            dir.mkdirs();
-                                        }
-                                        catch (Exception e)
-                                        {
-                                            e.printStackTrace();
-                                        }
-
-                                        new MainActivity.save_selected_group_message_custom_asynchtask(v.getContext(),
-                                                                                                       m.path_name,
-                                                                                                       m.file_name,
-                                                                                                       export_dst_pathname,
-                                                                                                       v).execute();
-                                    }
-                                    catch (Exception e)
-                                    {
-                                        e.printStackTrace();
-                                    }
-                                }
-                            }).setNegativeButton("Cancel", new DialogInterface.OnClickListener()
-                            {
-                                @Override
-                                public void onClick(DialogInterface dialog, int id)
-                                {
-                                }
-                            }).show();
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-                    }
-                    return true;
                 }
             });
         }
@@ -673,7 +199,64 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         }
     }
 
-    // ---- group peer name chip ----
+    /**
+     * Tap on the icon tile opens the file (same dialog as in the tab lists).
+     * While messages are selected, the tap selects instead.
+     */
+    private void bind_tile_opens_file(final GroupMessage message)
+    {
+        ft_preview_container.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    if (!selected_group_messages.isEmpty())
+                    {
+                        onclick_listener.onClick(layout_message_container);
+                    }
+                    else
+                    {
+                        HelperFiletransfer.open_file_message(v.getContext(), ChatTabPanel.message_from_group(message));
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+        ft_preview_container.setOnLongClickListener(onlongclick_listener);
+    }
+
+    /** Sender name "Name / abc123" (restyled to "Name · abc123" by ChatUI.decorate). */
+    private void bind_sender(GroupMessage m)
+    {
+        try
+        {
+            String peername = m.tox_group_peername;
+            String peerpubkey = m.tox_group_peer_pubkey;
+            final name_test_pk res = correct_pubkey(m);
+            if (res.changed)
+            {
+                peername = res.tox_peername;
+                peerpubkey = res.tox_peerpubkey;
+            }
+            bindPeerName(m, peername, peerpubkey);
+            peer_name_text.setVisibility(View.GONE);
+            bindPeerNameVisibility(this.getAdapterPosition());
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // peer name and toxirc name fix: unchanged from the old group file bubble
+    // ------------------------------------------------------------------
+
     private void bindPeerName(GroupMessage m, String message__tox_peername, String message__tox_peerpubkey)
     {
         try
@@ -704,7 +287,6 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
                 }
             }
 
-            layout_peer_name_container.setVisibility(View.VISIBLE);
             try
             {
                 if (message__tox_peerpubkey.compareTo("-1") == 0)
@@ -919,9 +501,17 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
     @Override
     public void onClick(View v)
     {
-        // Log.i(TAG, "onClick");
+        // the bubble has its own listener (onclick_listener)
     }
 
+    @Override
+    public boolean onLongClick(final View v)
+    {
+        // the bubble has its own listener (onlongclick_listener)
+        return true;
+    }
+
+    /** Stops the audio player when the row leaves the screen. */
     void DetachedFromWindow(boolean release)
     {
         ft_audio_player.setTag(null);
@@ -937,14 +527,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         }
     }
 
-    @Override
-    public boolean onLongClick(final View v)
-    {
-        // Log.i(TAG, "onLongClick");
-        return true;
-    }
-
-    private View.OnClickListener onclick_listener = new View.OnClickListener()
+    private final View.OnClickListener onclick_listener = new View.OnClickListener()
     {
         @Override
         public void onClick(final View v)
@@ -953,7 +536,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         }
     };
 
-    private View.OnLongClickListener onlongclick_listener = new View.OnLongClickListener()
+    private final View.OnLongClickListener onlongclick_listener = new View.OnLongClickListener()
     {
         @Override
         public boolean onLongClick(final View v)
@@ -964,64 +547,4 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
             return res.ret_value;
         }
     };
-
-    // Non-image rows keep the full-width preview; the image branch switches
-    // to wrap_content so the bubble can wrap the photo's aspect width.
-    private void reset_preview_width()
-    {
-        try
-        {
-            ft_preview_image.setAdjustViewBounds(false);
-
-            LinearLayout.LayoutParams container_params = (LinearLayout.LayoutParams) ft_preview_container.getLayoutParams();
-            container_params.width = LinearLayout.LayoutParams.MATCH_PARENT;
-            ft_preview_container.setLayoutParams(container_params);
-
-            LinearLayout.LayoutParams image_params = (LinearLayout.LayoutParams) ft_preview_image.getLayoutParams();
-            image_params.width = LinearLayout.LayoutParams.MATCH_PARENT;
-            ft_preview_image.setLayoutParams(image_params);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    private void resize_viewgroup(ViewGroup vg, int height_in_dp)
-    {
-        try
-        {
-            float pixels = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, height_in_dp,
-                                                     vg.getResources().getDisplayMetrics());
-            LinearLayout.LayoutParams params3 = (LinearLayout.LayoutParams) vg.getLayoutParams();
-            if (params3.height != (int) pixels)
-            {
-                params3.height = (int) pixels;
-                vg.setLayoutParams(params3);
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    private void resize_view(View vg, int height_in_dp)
-    {
-        try
-        {
-            float pixels = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, height_in_dp,
-                                                     vg.getResources().getDisplayMetrics());
-            LinearLayout.LayoutParams params3 = (LinearLayout.LayoutParams) vg.getLayoutParams();
-            if (params3.height != (int) pixels)
-            {
-                params3.height = (int) pixels;
-                vg.setLayoutParams(params3);
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
 }

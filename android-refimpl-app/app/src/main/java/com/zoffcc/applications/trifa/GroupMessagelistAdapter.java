@@ -124,8 +124,8 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
                 return new GroupMessageListHolder_text_outgoing_read(view, this.context);
 
             case Message_model.FILE_INCOMING_STATE_CANCEL:
-                // same finished-file bubble as the one-on-one chat
-                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_incoming_finished,
+                // the same file card as in the friend chat
+                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_incoming_compact,
                                                                         parent, false);
                 return new GroupMessageListHolder_file_incoming_state_cancel(view, this.context);
 
