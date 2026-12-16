@@ -214,6 +214,229 @@ public class ChatMessageSheet
     }
 
     // ------------------------------------------------------------------
+    // group chat versions
+    // ------------------------------------------------------------------
+
+    /** Sender of a group message as "Name · abc123" (names can be the same), or "You". */
+    private static String group_who(Context context, com.zoffcc.applications.sorm.GroupMessage m)
+    {
+        if (m.direction != 0)
+        {
+            return context.getString(R.string.chat_you);
+        }
+        final String name = (m.tox_group_peername != null) ? m.tox_group_peername : "";
+        return name + " \u00B7 " + ChatUI.shortPeerId(m.tox_group_peer_pubkey);
+    }
+
+    private static long group_file_size(Context context, com.zoffcc.applications.sorm.GroupMessage m)
+    {
+        if (m.filesize > 0)
+        {
+            return m.filesize;
+        }
+        return ChatFtOutgoingCard.filesize_of_message(context, ChatTabPanel.message_from_group(m));
+    }
+
+    private static void fill_group_preview(Context context, View content, com.zoffcc.applications.sorm.GroupMessage m,
+                                           boolean is_file)
+    {
+        String title = m.text;
+        final String time = ChatUI.time(context, m.sent_timestamp);
+        String meta = group_who(context, m) + " \u00B7 " + time;
+        if (is_file)
+        {
+            title = ChatFtOutgoingCard.filename_of(context, m.filename_fullpath, m.storage_frame_work, -1);
+            meta = group_who(context, m) + " \u00B7 " + ChatUI.ftSize(group_file_size(context, m)) + " \u00B7 " + time;
+        }
+        ((TextView) content.findViewById(R.id.chat_sheet_preview_title)).setText(title);
+        ((TextView) content.findViewById(R.id.chat_sheet_preview_meta)).setText(meta);
+    }
+
+    /** Selects the group message in the select bar, then runs one select bar button. */
+    private static void group_select_and_run(Context context, View row_view,
+                                             com.zoffcc.applications.sorm.GroupMessage message, int action_id)
+    {
+        GroupMessageListActivity.onLongClick_message_helper(context, row_view, false, message);
+        GroupMessageListActivity.run_action_mode_item(action_id);
+    }
+
+    /** Opens the action sheet for one group message (same actions as in the friend chat). */
+    static void show_group(final Context context, final View row_view, final com.zoffcc.applications.sorm.GroupMessage message)
+    {
+        try
+        {
+            final boolean is_file = (message.TRIFA_MESSAGE_TYPE == TRIFA_MSG_FILE.value);
+            final BottomSheetDialog dialog = new BottomSheetDialog(context);
+            final View content = LayoutInflater.from(context).inflate(R.layout.chat_message_sheet, null);
+            final LinearLayout rows = content.findViewById(R.id.chat_sheet_rows);
+            fill_group_preview(context, content, message, is_file);
+
+            if (is_file)
+            {
+                add_action(context, dialog, rows, R.drawable.chat_ic_export, R.string.chat_sheet_export, false,
+                           new Runnable()
+                           {
+                               @Override
+                               public void run()
+                               {
+                                   group_select_and_run(context, row_view, message, R.id.action_save);
+                               }
+                           });
+                add_action(context, dialog, rows, R.drawable.chat_ic_share, R.string.chat_sheet_share, false,
+                           new Runnable()
+                           {
+                               @Override
+                               public void run()
+                               {
+                                   group_select_and_run(context, row_view, message, R.id.action_share);
+                               }
+                           });
+            }
+            else
+            {
+                add_action(context, dialog, rows, R.drawable.chat_ic_reply, R.string.chat_sheet_reply, false,
+                           new Runnable()
+                           {
+                               @Override
+                               public void run()
+                               {
+                                   GroupMessageListActivity.add_quote_group_message_text(message.text);
+                               }
+                           });
+                add_action(context, dialog, rows, R.drawable.chat_ic_copy, R.string.chat_sheet_copy, false,
+                           new Runnable()
+                           {
+                               @Override
+                               public void run()
+                               {
+                                   copy_text(context, message.text);
+                               }
+                           });
+            }
+            add_action(context, dialog, rows, R.drawable.chat_ic_select, R.string.chat_sheet_select, false,
+                       new Runnable()
+                       {
+                           @Override
+                           public void run()
+                           {
+                               GroupMessageListActivity.onLongClick_message_helper(context, row_view, false, message);
+                           }
+                       });
+            add_action(context, dialog, rows, R.drawable.chat_ic_info, R.string.chat_sheet_info, false,
+                       new Runnable()
+                       {
+                           @Override
+                           public void run()
+                           {
+                               show_group_info(context, message);
+                           }
+                       });
+            add_action(context, dialog, rows, R.drawable.chat_ic_delete, R.string.chat_sheet_delete, true,
+                       new Runnable()
+                       {
+                           @Override
+                           public void run()
+                           {
+                               group_select_and_run(context, row_view, message, R.id.action_delete);
+                           }
+                       });
+
+            dialog.setContentView(content);
+            dialog.show();
+            make_sheet_background_transparent(content);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Info sheet for one group message. */
+    static void show_group_info(final Context context, final com.zoffcc.applications.sorm.GroupMessage message)
+    {
+        try
+        {
+            final boolean is_file = (message.TRIFA_MESSAGE_TYPE == TRIFA_MSG_FILE.value);
+            final boolean outgoing = (message.direction != 0);
+            final BottomSheetDialog dialog = new BottomSheetDialog(context);
+            final View content = LayoutInflater.from(context).inflate(R.layout.chat_message_sheet, null);
+            final LinearLayout rows = content.findViewById(R.id.chat_sheet_rows);
+
+            fill_group_preview(context, content, message, is_file);
+            // the Info sheet always shows the whole file name or text, never cut
+            final TextView preview_title = content.findViewById(R.id.chat_sheet_preview_title);
+            preview_title.setMaxLines(Integer.MAX_VALUE);
+            preview_title.setEllipsize(null);
+            // the name can be selected and copied (long press on it)
+            preview_title.setTextIsSelectable(true);
+
+            add_info_row(context, rows, outgoing ? R.string.chat_info_sent : R.string.chat_info_received,
+                         long_date_time_format_or_empty(message.sent_timestamp));
+            if (!outgoing)
+            {
+                add_info_row(context, rows, R.string.chat_info_from, group_who(context, message));
+                // how the message came: directly, or synced through other peers
+                final String via;
+                if (message.was_synced)
+                {
+                    via = (message.sync_confirmations > 0) ?
+                          context.getString(R.string.chat_info_via_synced, message.sync_confirmations) :
+                          context.getString(R.string.chat_info_via_synced_unknown);
+                }
+                else
+                {
+                    via = context.getString(R.string.chat_info_via_direct);
+                }
+                add_info_row(context, rows, R.string.chat_info_via, via);
+            }
+            if (message.private_message == 1)
+            {
+                final String peer = outgoing ? message.sent_privately_to_tox_group_peer_pubkey :
+                                    message.tox_group_peer_pubkey;
+                String name = null;
+                try
+                {
+                    name = HelperGroup.tox_group_peer_get_name__wrapper(message.group_identifier, peer);
+                }
+                catch (Exception ignored)
+                {
+                }
+                if ((name == null) || name.equals("-1"))
+                {
+                    name = (message.tox_group_peername != null) ? message.tox_group_peername : "";
+                }
+                add_info_row(context, rows, R.string.chat_info_private,
+                             outgoing ? (name + " \u00B7 " + ChatUI.shortPeerId(peer)) :
+                             context.getString(R.string.chat_info_private_to_you));
+            }
+            if (is_file)
+            {
+                final String filename = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath,
+                                                                       message.storage_frame_work, -1);
+                final String mime = ChatFtOutgoingCard.mime_of(context, message.filename_fullpath,
+                                                               message.storage_frame_work, filename);
+                add_info_row(context, rows, R.string.chat_info_type,
+                             context.getString(R.string.chat_info_type_file, ChatUI.ftTypeLabel(mime, filename)));
+                add_info_row(context, rows, R.string.chat_info_size, ChatUI.ftSize(group_file_size(context, message)));
+            }
+            else
+            {
+                final int length = (message.text != null) ? message.text.length() : 0;
+                add_info_row(context, rows, R.string.chat_info_type,
+                             context.getString(R.string.chat_info_type_text, length));
+            }
+
+            dialog.setContentView(content);
+            dialog.show();
+            make_sheet_background_transparent(content);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // ------------------------------------------------------------------
     // helpers
     // ------------------------------------------------------------------
 

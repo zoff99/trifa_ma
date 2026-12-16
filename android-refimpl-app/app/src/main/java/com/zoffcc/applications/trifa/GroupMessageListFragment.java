@@ -244,6 +244,7 @@ public class GroupMessageListFragment extends Fragment
 
         listingsView.addOnScrollListener(mScrollListener);
         listingsView.setAdapter(adapter);
+        listingsView.addItemDecoration(new ChatSelectDecoration(getContext(), adapter));
 
         // swipe right on a text message (incoming or own) to quote (reply to) it.
         // same reveal-layer pattern as the friendlist pin/unpin swipe.
@@ -638,6 +639,23 @@ public class GroupMessageListFragment extends Fragment
     }
 
     // FLOW msg-group | in | ui | reload group message list from DB
+    /** Redraws the select mode circles and moves the rows in or out. */
+    static void refresh_selection_marks()
+    {
+        try
+        {
+            final GroupMessageListFragment fragment = MainActivity.group_message_list_fragment;
+            if ((fragment != null) && (fragment.listingsView != null))
+            {
+                fragment.listingsView.invalidateItemDecorations();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** Called after the message list was filled, so the activity can update tabs and counts. */
     static Runnable on_list_loaded = null;
 

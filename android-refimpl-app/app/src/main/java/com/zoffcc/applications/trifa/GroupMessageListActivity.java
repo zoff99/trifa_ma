@@ -271,6 +271,16 @@ public class GroupMessageListActivity extends AppCompatActivity
     ChatTabs chat_tabs = null;
     ChatTabPanel chat_tab_panel = null;
     Runnable list_loaded_hook = null;
+    /** Online and offline peer counts, for the heading of the participants list. */
+    long participants_online = 0;
+    long participants_offline = 0;
+    View chat_search_counter = null;
+    TextView chat_search_counter_text = null;
+    /** Number of search hits and the hit the user is looking at (1 based). */
+    int search_hit_count = 0;
+    int search_hit_index = 0;
+    /** Offset from the top of the list when a search hit is scrolled into view, in dp. */
+    private static final int SEARCH_HIT_OFFSET_DP = 80;
     final java.util.concurrent.atomic.AtomicInteger tab_counts_generation =
             new java.util.concurrent.atomic.AtomicInteger(0);
     String group_id_prev = "-1";
@@ -352,6 +362,24 @@ public class GroupMessageListActivity extends AppCompatActivity
     static final String FILE_EXPORT_PREFS_KEY = "chat_file_export_dir";
     static DocumentExporter file_exporter = null;
     static ActionMode amode = null;
+    /** The callback of the select bar, so the message sheet can run its buttons. */
+    static ToolbarActionMode amode_callback = null;
+
+    /** Runs one button of the select action bar (used by the message sheet). */
+    static void run_action_mode_item(int item_id)
+    {
+        try
+        {
+            if ((amode != null) && (amode_callback != null))
+            {
+                amode_callback.onActionItemClicked(amode, amode.getMenu().findItem(item_id));
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
     static MenuItem amode_save_menu_item = null;
     static MenuItem amode_info_menu_item = null;
     static boolean oncreate_finished = false;
@@ -508,6 +536,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             }
         });
         chat_tab_panel.set_group(group_id);
+        bind_group_search_counter();
         HelperGeneric.perf_log(TAG, "group/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
@@ -1487,6 +1516,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                 else
                 {
                     // C: debounce keystrokes; run the search once typing pauses
+                    reset_group_tabs_to_all();
+                    show_group_search_searching();
                     final String debounce_query = query;
                     search_debounce_runnable = new Runnable()
                     {
@@ -1972,6 +2003,9 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                             if (peer_count > -1)
                             {
+                                // kept for the heading of the participants list
+                                participants_online = peer_count;
+                                participants_offline = frozen_peer_count;
                                 ChatUI.setHeader(GroupMessageListActivity.this, f_name, getString(R.string.GroupActivityActive) + " " + peer_count +
                                         " \u00B7 " + getString(R.string.GroupActivityOffline) + " " + frozen_peer_count);
                             }
@@ -2588,6 +2622,141 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
+    // ------------------------------------------------------------------
+    // search counter, "no result" state and empty chat card
+    // ------------------------------------------------------------------
+
+    private void bind_group_search_counter()
+    {
+        chat_search_counter = findViewById(R.id.chat_search_counter);
+        chat_search_counter_text = (TextView) findViewById(R.id.chat_search_counter_text);
+        findViewById(R.id.chat_search_prev).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                go_to_group_search_hit(search_hit_index - 1);
+            }
+        });
+        findViewById(R.id.chat_search_next).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                go_to_group_search_hit(search_hit_index + 1);
+            }
+        });
+    }
+
+    /** Position of the first real message in the list (the paging row is skipped). */
+    private int first_group_message_position()
+    {
+        final GroupMessagelistAdapter adapter = MainActivity.group_message_list_fragment.adapter;
+        for (int i = 0; i < adapter.getItemCount(); i++)
+        {
+            final int type = adapter.getItemViewType(i);
+            if ((type != Message_model.PAGING_OLDER) && (type != Message_model.PAGING_NEWER))
+            {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    /** Moves to another search hit (1 based) and scrolls to it. */
+    private void go_to_group_search_hit(int hit)
+    {
+        try
+        {
+            if ((hit < 1) || (hit > search_hit_count))
+            {
+                return;
+            }
+            search_hit_index = hit;
+            show_group_search_counter();
+            final int position = first_group_message_position() + hit - 1;
+            GroupMessageListFragment.is_at_bottom = false;
+            ((androidx.recyclerview.widget.LinearLayoutManager) MainActivity.group_message_list_fragment.
+                    listingsView.getLayoutManager()).scrollToPositionWithOffset(position,
+                                                                                ChatUI.dp(this, SEARCH_HIT_OFFSET_DP));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    private void show_group_search_counter()
+    {
+        chat_search_counter_text.setText(getString(R.string.chat_search_counter, search_hit_index, search_hit_count)
+                                         + " " + getString(R.string.chat_search_counter_suffix));
+        chat_search_counter.setVisibility(View.VISIBLE);
+    }
+
+    /** Shows "Searching ..." until the list of hits is loaded. */
+    private void show_group_search_searching()
+    {
+        if (chat_search_counter != null)
+        {
+            chat_search_counter_text.setText(R.string.chat_search_searching);
+            chat_search_counter.setVisibility(View.VISIBLE);
+        }
+    }
+
+    /**
+     * Called every time the message list was filled. Shows the search
+     * counter, the "no messages found" state or the empty chat card.
+     */
+    private void update_group_list_overlays()
+    {
+        try
+        {
+            if ((chat_tab_panel == null) || (chat_search_counter == null))
+            {
+                return;
+            }
+            final GroupMessagelistAdapter adapter = MainActivity.group_message_list_fragment.adapter;
+            int count = adapter.getItemCount() - first_group_message_position();
+            if (count < 0)
+            {
+                count = 0;
+            }
+            final boolean searching = (group_search_messages_text != null) && (group_search_messages_text.length() > 0);
+            if (searching)
+            {
+                if (count == 0)
+                {
+                    chat_search_counter.setVisibility(View.GONE);
+                    chat_tab_panel.show_message_over_list(R.drawable.chat_ic_empty_search,
+                                                          getString(R.string.chat_search_none_title),
+                                                          getString(R.string.chat_search_none_text,
+                                                                    group_search_messages_text), false);
+                    return;
+                }
+                search_hit_count = count;
+                search_hit_index = count;
+                show_group_search_counter();
+                chat_tab_panel.hide();
+                return;
+            }
+            chat_search_counter.setVisibility(View.GONE);
+            if (count == 0)
+            {
+                chat_tab_panel.show_message_over_list(R.drawable.chat_ic_empty_chat,
+                                                      getString(R.string.chat_empty_title),
+                                                      getString(R.string.chat_group_empty_text), true);
+            }
+            else
+            {
+                chat_tab_panel.hide();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** The group message list was filled: update the counts and the shown tab list. */
     private void on_group_list_loaded()
     {
@@ -2597,7 +2766,9 @@ public class GroupMessageListActivity extends AppCompatActivity
             if ((chat_tab_panel != null) && chat_tab_panel.is_showing_tab())
             {
                 chat_tab_panel.reload_quietly(-1);
+                return;
             }
+            update_group_list_overlays();
         }
         catch (Exception e)
         {
@@ -3712,12 +3883,22 @@ public class GroupMessageListActivity extends AppCompatActivity
                         amode.setTitle(MainActivity.context_s.getString(R.string.chat_selected, selected_group_messages.size()));
                     }
                 }
+                else
+                {
+                    // nothing is selected: a tap opens the message sheet
+                    // (the tab lists call this without a row view)
+                    if (v != null)
+                    {
+                        ChatMessageSheet.show_group(v.getContext(), v, message_);
+                    }
+                }
             }
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+        GroupMessageListFragment.refresh_selection_marks();
         return is_selected;
     }
 
@@ -3743,10 +3924,12 @@ public class GroupMessageListActivity extends AppCompatActivity
                 {
                     try
                     {
-                        amode = MainActivity.group_message_list_activity.startSupportActionMode(
-                                new ToolbarActionMode(context));
+                        final ToolbarActionMode callback = new ToolbarActionMode(context);
+                        amode = MainActivity.group_message_list_activity.startSupportActionMode(callback);
+                        amode_callback = callback;
                         // same select bar look as in the friend chat (header color, Material close)
                         ChatUI.styleActionMode(MainActivity.group_message_list_activity);
+                        ChatUI.dimComposer(MainActivity.group_message_list_activity, true);
                         amode_save_menu_item = amode.getMenu().findItem(R.id.action_save);
                         amode_info_menu_item = amode.getMenu().findItem(R.id.action_info);
                         ChatUI.select(v, true);
@@ -3794,6 +3977,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                         {
                             amode.setTitle(MainActivity.context_s.getString(R.string.chat_selected, selected_group_messages.size()));
                         }
+                        GroupMessageListFragment.refresh_selection_marks();
                         ret.ret_value = true;
                         return ret;
                     }
@@ -3905,6 +4089,12 @@ public class GroupMessageListActivity extends AppCompatActivity
                     {
                         lookup_peer_listnum_pubkey.clear();
                         group_message_drawer.removeAllItems();
+                        // heading: "Participants  5 online · 12 offline"
+                        group_message_drawer.addItem(new com.mikepenz.materialdrawer.model.SectionDrawerItem().
+                                withName(getString(R.string.chat_participants) + "   " +
+                                         getString(R.string.chat_participants_counts, participants_online,
+                                                   participants_offline)).
+                                withDivider(false));
                     }
                     catch (Exception e2)
                     {

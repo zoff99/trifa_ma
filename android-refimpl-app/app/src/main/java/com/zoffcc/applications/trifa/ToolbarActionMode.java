@@ -337,8 +337,18 @@ public class ToolbarActionMode implements ActionMode.Callback
                     }
                     else
                     {
-                        // group chat view
-                        show_select_group_message_info(context);
+                        // group chat view: one message gets the Info sheet
+                        if (MainActivity.selected_group_messages.size() == 1)
+                        {
+                            final long info_id = MainActivity.selected_group_messages.iterator().next();
+                            final com.zoffcc.applications.sorm.GroupMessage info_message =
+                                    TrifaToxService.orma.selectFromGroupMessage().idEq(info_id).get(0);
+                            ChatMessageSheet.show_group_info(context, info_message);
+                        }
+                        else
+                        {
+                            show_select_group_message_info(context);
+                        }
                     }
                 }
                 else
@@ -521,6 +531,7 @@ public class ToolbarActionMode implements ActionMode.Callback
             // also the select circles and the Media, Files and Voice lists
             MessageListFragment.refresh_selection_marks();
             GroupMessageListActivity.refresh_group_tab_panel(false);
+            GroupMessageListFragment.refresh_selection_marks();
         }
         catch (Exception e)
         {
@@ -566,6 +577,11 @@ public class ToolbarActionMode implements ActionMode.Callback
                     GroupMessageListActivity.amode_save_menu_item = null;
                     GroupMessageListActivity.amode_info_menu_item = null;
                     GroupMessageListActivity.refresh_group_tab_panel(false);
+                    GroupMessageListFragment.refresh_selection_marks();
+                    if (MainActivity.group_message_list_activity != null)
+                    {
+                        ChatUI.dimComposer(MainActivity.group_message_list_activity, false);
+                    }
                 }
             }
             catch (Exception ignored)

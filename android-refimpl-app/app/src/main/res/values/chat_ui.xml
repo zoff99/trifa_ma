@@ -136,6 +136,13 @@
     <string name="chat_info_via">Delivered via</string>
     <string name="chat_info_type">Type</string>
     <string name="chat_info_size">Size</string>
+    <string name="chat_info_from">From</string>
+    <string name="chat_info_private">Private</string>
+    <string name="chat_info_private_to_you">Only to you</string>
+    <string name="chat_info_via_synced">Synced through %1$d peers</string>
+    <string name="chat_info_via_synced_unknown">Synced through other peers</string>
+    <string name="chat_group_empty_text">Say hello to the group. Messages are end-to-end encrypted.</string>
+    <string name="chat_participants_counts">%1$d online \u00B7 %2$d offline</string>
     <string name="chat_info_via_direct">Direct connection</string>
     <string name="chat_info_via_relay">Offline relay</string>
     <string name="chat_info_via_push">Push notification</string>

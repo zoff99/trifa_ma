@@ -19,7 +19,10 @@ import androidx.recyclerview.widget.RecyclerView;
  */
 public class ChatSelectDecoration extends RecyclerView.ItemDecoration
 {
-    private final MessagelistAdapter adapter;
+    /** The adapter of the list: MessagelistAdapter (friend) or GroupMessagelistAdapter (group). */
+    private final RecyclerView.Adapter adapter;
+    /** true = group chat (group selection lists), false = friend chat. */
+    private final boolean group;
     private final int gutter;
     private final int mark_size;
     private final Drawable mark_on;
@@ -28,7 +31,19 @@ public class ChatSelectDecoration extends RecyclerView.ItemDecoration
 
     ChatSelectDecoration(Context context, MessagelistAdapter adapter)
     {
+        this(context, adapter, false);
+    }
+
+    /** Group chat version. */
+    ChatSelectDecoration(Context context, GroupMessagelistAdapter adapter)
+    {
+        this(context, adapter, true);
+    }
+
+    private ChatSelectDecoration(Context context, RecyclerView.Adapter adapter, boolean group)
+    {
         this.adapter = adapter;
+        this.group = group;
         gutter = context.getResources().getDimensionPixelSize(R.dimen.chat_select_gutter);
         mark_size = context.getResources().getDimensionPixelSize(R.dimen.chat_select_mark);
         mark_on = context.getDrawable(R.drawable.chat_ic_select_on).mutate();
@@ -38,10 +53,33 @@ public class ChatSelectDecoration extends RecyclerView.ItemDecoration
         tint.setColor(ChatUI.color(context, R.color.chat_selection));
     }
 
-    /** True while the user is selecting messages. */
+    /** True while the user is selecting messages (friend chat). */
     static boolean select_mode_active()
     {
         return (MessageListActivity.amode != null) || (!MainActivity.selected_messages.isEmpty());
+    }
+
+    /** True while the user is selecting messages (group chat). */
+    static boolean group_select_mode_active()
+    {
+        return (GroupMessageListActivity.amode != null) || (!MainActivity.selected_group_messages.isEmpty());
+    }
+
+    private boolean mode_active()
+    {
+        return group ? group_select_mode_active() : select_mode_active();
+    }
+
+    /** Is the message in this row selected? */
+    private boolean row_selected(int position)
+    {
+        if (group)
+        {
+            final com.zoffcc.applications.sorm.GroupMessage m = ((GroupMessagelistAdapter) adapter).get_item(position);
+            return (m != null) && MainActivity.selected_group_messages.contains(m.id);
+        }
+        final com.zoffcc.applications.sorm.Message m = ((MessagelistAdapter) adapter).get_message_item(position);
+        return (m != null) && MainActivity.selected_messages.contains(m.id);
     }
 
     /** Message rows can be selected, the paging rows can not. */
@@ -61,7 +99,7 @@ public class ChatSelectDecoration extends RecyclerView.ItemDecoration
         out.set(0, 0, 0, 0);
         try
         {
-            if (select_mode_active() && is_message_row(parent.getChildAdapterPosition(view)))
+            if (mode_active() && is_message_row(parent.getChildAdapterPosition(view)))
             {
                 out.left = gutter;
             }
@@ -77,7 +115,7 @@ public class ChatSelectDecoration extends RecyclerView.ItemDecoration
     {
         try
         {
-            if (!select_mode_active())
+            if (!mode_active())
             {
                 return;
             }
@@ -89,8 +127,7 @@ public class ChatSelectDecoration extends RecyclerView.ItemDecoration
                 {
                     continue;
                 }
-                final com.zoffcc.applications.sorm.Message m = adapter.get_message_item(position);
-                final boolean selected = (m != null) && MainActivity.selected_messages.contains(m.id);
+                final boolean selected = row_selected(position);
                 final int top = child.getTop();
                 final int bottom = child.getBottom();
                 if (selected)
