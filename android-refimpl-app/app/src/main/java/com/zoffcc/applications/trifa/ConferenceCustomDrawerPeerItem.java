@@ -69,6 +69,15 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
     String group_display_name = null;
     String group_role_char = "";
 
+    /** Group participants only: color of the online dot on the right (0 = no dot handling). */
+    int group_dot_color = 0;
+
+    ConferenceCustomDrawerPeerItem withGroupDotColor(int dot_color)
+    {
+        this.group_dot_color = dot_color;
+        return this;
+    }
+
     /** Makes this item a group participant row: "Name · abc123", role badge below, letter avatar. */
     ConferenceCustomDrawerPeerItem withGroupPeer(String display_name, String role_char)
     {
@@ -101,6 +110,16 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
                 label.setSpan(new android.text.style.RelativeSizeSpan(SHORT_ID_SIZE), meta_start, label.length(),
                               android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 name_view.setText(label);
+            }
+
+            // online dot: the drawer paints a badge background behind the dot (a transparent
+            // color counts as "not set" and gives a dark box in dark mode), so remove it
+            final android.widget.TextView badge_view = item_view.findViewById(
+                    com.mikepenz.materialdrawer.R.id.material_drawer_badge);
+            if ((badge_view != null) && (group_dot_color != 0))
+            {
+                badge_view.setBackground(null);
+                badge_view.setTextColor(group_dot_color);
             }
 
             // role below the name: badge for founder, moderator and observer

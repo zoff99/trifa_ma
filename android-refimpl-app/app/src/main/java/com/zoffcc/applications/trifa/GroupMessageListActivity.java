@@ -4195,6 +4195,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                     peernum).withName(name).withBadge(PEER_ONLINE_DOT).withBadgeStyle(
                                     new BadgeStyle().withTextColor(dot_color).withColor(
                                             Color.TRANSPARENT)).withGroupPeer(role_and_name[1], role_and_name[0]).
+                                    withGroupDotColor(dot_color).
                                     withOnDrawerItemClickListener(
                                     new Drawer.OnDrawerItemClickListener()
                                     {
