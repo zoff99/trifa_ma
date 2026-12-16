@@ -1,0 +1,1164 @@
+package com.zoffcc.applications.trifa;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.os.SystemClock;
+import android.preference.PreferenceManager;
+import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
+
+import org.hamcrest.BaseMatcher;
+import org.hamcrest.Description;
+import org.hamcrest.Matcher;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Collection;
+
+import androidx.appcompat.app.AppCompatDelegate;
+
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.espresso.Espresso;
+import androidx.test.espresso.NoMatchingViewException;
+import androidx.test.espresso.UiController;
+import androidx.test.espresso.ViewAction;
+import androidx.test.espresso.ViewInteraction;
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.filters.LargeTest;
+import androidx.test.rule.GrantPermissionRule;
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
+import androidx.test.runner.screenshot.Screenshot;
+
+import static androidx.test.InstrumentationRegistry.getTargetContext;
+import static androidx.test.core.graphics.BitmapStorage.writeToTestStorage;
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.Espresso.openContextualActionModeOverflowMenu;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.longClick;
+import static androidx.test.espresso.action.ViewActions.replaceText;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.RootMatchers.isDialog;
+import static androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom;
+import static androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withParent;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static androidx.test.espresso.screenshot.ViewInteractionCapture.captureToBitmap;
+import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static androidx.test.runner.lifecycle.Stage.RESUMED;
+import static com.zoffcc.applications.trifa.MainActivity.PREF__auto_accept_all_upto;
+import static com.zoffcc.applications.trifa.MainActivity.PREF__window_security;
+import static com.zoffcc.applications.trifa.TrifaToxService.orma;
+import static org.hamcrest.CoreMatchers.allOf;
+
+/**
+ * Screenshot tour of the new friend chat and group chat design.
+ * <p>
+ * This is a copy of JavaFriendTester (same startup, login and waiting for
+ * the test friend), but instead of the video call it walks through the
+ * chat screens and takes a screenshot of each feature: tabs, search,
+ * message sheet, info sheet, select mode, the group peer panel, private
+ * messages and dark mode.
+ * <p>
+ * Every step runs inside step(...). A step that fails is logged and the
+ * test goes on with the next one, so one changed view id does not lose all
+ * the other screenshots. Screenshots are named "design_NNN_what.png".
+ * <p>
+ * The group chat needs no second device: the test creates a private group
+ * and writes a few example messages of made-up peers into the database.
+ * The peer panel is filled with made-up peers too, to show all roles.
+ */
+@RunWith(AndroidJUnit4.class)
+@LargeTest
+public class JavaDesignScreenshots
+{
+    private static final String TAG = "TEST004";
+    //
+    private static final String MOCK_PASSWORD = "öWOIA>C9iq2v<q0230i2q4$&%$/S3p95ig0_92";
+    @Rule
+    public ActivityScenarioRule<StartMainActivityWrapper> rule = new ActivityScenarioRule<>(
+            StartMainActivityWrapper.class);
+    //
+    @Rule
+    public GrantPermissionRule grantPermissionRule = GrantPermissionRule.grant(Manifest.permission.CAMERA,
+                                                                               Manifest.permission.RECORD_AUDIO,
+                                                                               Manifest.permission.WRITE_EXTERNAL_STORAGE);
+    private static Activity currentActivity = null;
+
+    @Test
+    public void Test_Design_Screenshots()
+    {
+        Log.i(TAG, "Test_Design_Screenshots");
+        ActivityScenario<StartMainActivityWrapper> scenario = rule.getScenario();
+
+        String cur_act = getActivityInstance().getLocalClassName();
+        Log.i(TAG, "ACT:" + cur_act);
+
+        boolean showing_app = false;
+        int app_showing_cycles = 0;
+        while (!showing_app)
+        {
+            if (app_showing_cycles > 120)
+            {
+                Log.i(TAG, "App did not load (" + cur_act + ")");
+                cause_error(1);
+            }
+            cur_act = getActivityInstance().getLocalClassName();
+            if (cur_act.equals("com.zoffcc.applications.trifa.CheckPasswordActivity"))
+            {
+                showing_app = true;
+            }
+            else if (cur_act.equals("com.zoffcc.applications.trifa.SetPasswordActivity"))
+            {
+                showing_app = true;
+            }
+            else
+            {
+                app_showing_cycles++;
+            }
+            wait_(1, "until app is showing");
+        }
+
+        setSharedPrefs();
+        PREF__window_security = false;
+        Log.i(TAG, "PREF__window_security:002=" + PREF__window_security);
+        PREF__auto_accept_all_upto = true;
+
+        screenshot("001");
+
+        if (cur_act.equals("com.zoffcc.applications.trifa.CheckPasswordActivity"))
+        {
+            onView(withId(R.id.password_1_c)).perform(replaceText(MOCK_PASSWORD));
+            screenshot("002a");
+            onView(withId(R.id.set_button_2)).perform(click());
+        }
+        else if (cur_act.equals("com.zoffcc.applications.trifa.SetPasswordActivity"))
+        {
+            onView(withId(R.id.password_1)).perform(replaceText(MOCK_PASSWORD));
+            onView(withId(R.id.password_2)).perform(replaceText(MOCK_PASSWORD));
+            screenshot("002b");
+            onView(withId(R.id.set_button)).perform(click());
+        }
+        else
+        {
+            cause_error(2);
+        }
+
+        Log.i(TAG, "checking for AlertDialog");
+
+        try
+        {
+            onView(withId(android.R.id.button2)).check(matches(isDisplayed()));
+
+        /*
+        For an AlertDialog, the id assigned for each button is:
+        POSITIVE: android.R.id.button1
+        NEGATIVE: android.R.id.button2
+        NEUTRAL: android.R.id.button3
+        */
+            // click NO on Dialog asking to disable battery optimisations for app
+            onView(withId(android.R.id.button2)).inRoot(isDialog()).check(matches(isDisplayed())).perform(click());
+            Log.i(TAG, "AlertDialog: \"NO\" button clicked");
+
+        }
+        catch (NoMatchingViewException e)
+        {
+            //view not displayed logic
+            Log.i(TAG, "checking for AlertDialog:View does not show, that is ok");
+        }
+
+        boolean tox_online = false;
+        while (!tox_online)
+        {
+            tox_online = MainActivity.tox_self_get_connection_status() != 0;
+            // HINT: wait for tox to get online
+            wait_(1, "for tox to get online");
+        }
+
+        setSharedPrefs();
+        PREF__window_security = false;
+        Log.i(TAG, "PREF__window_security:001=" + PREF__window_security);
+        PREF__auto_accept_all_upto = true;
+
+        // HINT: after we are online give it another 5 seconds
+        wait_(5);
+
+        // HINT: we are online here ----------------------
+        final String mytoxid = MainActivity.get_my_toxid();
+        Log.i(TAG, "my_toxid:" + mytoxid);
+        testwrite("001", mytoxid);
+
+        long loops = 0;
+        final long max_loops = 120;
+        int count_friends = orma.selectFromFriendList().count();
+        while (count_friends < 2)
+        {
+            wait_(2);
+            loops++;
+            if (loops > max_loops)
+            {
+                Log.i(TAG, "ERROR: waiting too long for friend");
+                break;
+            }
+            count_friends = orma.selectFromFriendList().count();
+        }
+        Log.i(TAG, "FRIEND(S) FOUND: num friends=" + count_friends);
+
+        wait_(WAIT_FRIEND_ONLINE_SECONDS, "for the friend to come online");
+        shot("main_list");
+
+        tour_friend_chat();
+        tour_group_chat();
+        tour_dark_mode();
+
+        Log.i(TAG, "design screenshot tour finished");
+    }
+
+    // ------------------------------------------------------------------
+    // constants
+    // ------------------------------------------------------------------
+
+    /** Waiting times, in seconds. */
+    private static final long WAIT_FRIEND_ONLINE_SECONDS = 12;
+    private static final long WAIT_SHORT_SECONDS = 1;
+    private static final long WAIT_UI_SECONDS = 2;
+    /** The tab lists show sizes and totals about 1.5 s after the list (ChatTabPanel.DETAILS_DELAY_MS). */
+    private static final long WAIT_TAB_DETAILS_SECONDS = 4;
+    private static final long WAIT_THEME_CHANGE_SECONDS = 4;
+    /** Waiting for the files of the test friend: 120 tries, 2 seconds apart. */
+    private static final long FILE_WAIT_MAX_LOOPS = 120;
+    private static final long FILE_WAIT_LOOP_SECONDS = 2;
+
+    /** Text typed into the search box. All example messages below contain it. */
+    private static final String SEARCH_WORD = "design";
+
+    /** Name of the group the test creates. */
+    private static final String TEST_GROUP_NAME = "Design Tour";
+    private static final String TEST_GROUP_SELF_NAME = "Tester";
+
+    /** Made-up group peers: public key (64 hex chars) and name. */
+    private static final String PEER_ALICE_KEY = "A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1B2C3";
+    private static final String PEER_BOB_KEY = "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B24F9E07";
+    private static final String PEER_CAROL_KEY = "C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C0FFEE";
+    private static final String PEER_DAVE_KEY = "D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4A5E1";
+    private static final String PEER_EVE_KEY = "E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E5E7E7E9";
+    /** Key of the "own" row in the example peer panel. */
+    private static final String PEER_SELF_KEY = "F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F6F65E1F";
+    private static final String PEER_ALICE_NAME = "Alice";
+    private static final String PEER_BOB_NAME = "Bob the builder of very long peer names";
+    private static final String PEER_CAROL_NAME = "Carol";
+    private static final String PEER_DAVE_NAME = "Dave";
+    private static final String PEER_EVE_NAME = "Eve";
+
+    /** Example messages are spaced one minute apart, the newest one is "now". */
+    private static final long EXAMPLE_MESSAGE_STEP_MS = 60L * 1000L;
+    private static final int SYNC_CONFIRMATIONS_EXAMPLE = 3;
+
+    /** Screenshot counter, gives the files an order: design_001_..., design_002_... */
+    private static int shot_number = 0;
+
+    /** Id of the group the test created (null = creating it failed). */
+    private static String test_group_id = null;
+
+    // ------------------------------------------------------------------
+    // small helpers of this tour
+    // ------------------------------------------------------------------
+
+    /** One step of the tour. Has the same shape as Runnable, but may throw. */
+    private interface Step
+    {
+        void run() throws Exception;
+    }
+
+    /**
+     * Runs one step. If it fails (view not found, ...) the error is logged
+     * and the tour goes on, so the other screenshots are still taken.
+     */
+    private static void step(final String name, final Step step)
+    {
+        Log.i(TAG, "STEP: " + name);
+        try
+        {
+            step.run();
+        }
+        catch (Throwable e)
+        {
+            Log.i(TAG, "STEP FAILED: " + name + " E:" + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Takes a screenshot of the whole screen. The whole screen is needed
+     * because menus, bottom sheets and dialogs are separate windows that a
+     * screenshot of the activity alone would not show.
+     */
+    private static void shot(final String what)
+    {
+        shot_number++;
+        screenshot_full(String.format(java.util.Locale.US, "design_%03d_%s", shot_number, what));
+    }
+
+    /** Closes a bottom sheet, menu or dialog, or leaves the select mode. */
+    private static void back()
+    {
+        try
+        {
+            Espresso.pressBack();
+        }
+        catch (Throwable e)
+        {
+            Log.i(TAG, "back: E:" + e.getMessage());
+        }
+        wait_(WAIT_SHORT_SECONDS);
+    }
+
+    /** Taps the entry with this text in an open popup menu or bottom sheet. */
+    private static void tap_text(final int string_res_id)
+    {
+        onView(first(withText(string_res_id))).perform(click());
+        wait_(WAIT_SHORT_SECONDS);
+    }
+
+    /** Types into the search box of the chat (R.id of the SearchView is different for friend and group). */
+    private static void type_search(final int search_view_id, final String text)
+    {
+        onView(allOf(withId(androidx.appcompat.R.id.search_src_text),
+                     isDescendantOfA(withId(search_view_id)))).perform(replaceText(text));
+        Espresso.closeSoftKeyboard();
+        wait_(WAIT_UI_SECONDS);
+    }
+
+    /** Sends one text message with the composer of the open chat. */
+    private static void send_text(final String text)
+    {
+        onView(withId(R.id.ml_new_message)).perform(replaceText(text));
+        onView(withId(R.id.ml_button_01)).perform(click());
+        wait_(WAIT_SHORT_SECONDS);
+    }
+
+    /** Opens the three-dot menu of the chat header. */
+    private static void open_chat_menu()
+    {
+        onView(withId(R.id.chat_more)).perform(click());
+        wait_(WAIT_SHORT_SECONDS);
+    }
+
+    /** The tabs and what their screenshot is called. */
+    private static final int[] TAB_IDS = {R.id.chat_tab_media, R.id.chat_tab_files, R.id.chat_tab_voice};
+    private static final String[] TAB_NAMES = {"media", "files", "voice"};
+
+    /** Opens Media, Files and Voice one after the other and takes a screenshot of each. */
+    private static void tour_tabs(final String prefix)
+    {
+        for (int i = 0; i < TAB_IDS.length; i++)
+        {
+            final int tab_id = TAB_IDS[i];
+            final String tab_name = TAB_NAMES[i];
+            step(prefix + " tab " + tab_name, new Step()
+            {
+                @Override
+                public void run()
+                {
+                    onView(withId(tab_id)).perform(click());
+                    wait_(WAIT_TAB_DETAILS_SECONDS, "for the tab list and its sizes");
+                    shot(prefix + "_tab_" + tab_name);
+                }
+            });
+        }
+        step(prefix + " back to tab all", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(withId(R.id.chat_tab_all)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // friend chat
+    // ------------------------------------------------------------------
+
+    private void tour_friend_chat()
+    {
+        step("friend: open chat", new Step()
+        {
+            @Override
+            public void run()
+            {
+                // the top item in the main list is the test friend
+                onView(first(withId(R.id.f_name))).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                Espresso.closeSoftKeyboard();
+            }
+        });
+
+        step("friend: wait for the files of the test friend", new Step()
+        {
+            @Override
+            public void run()
+            {
+                long loops = 0;
+                int count_files = orma.selectFromFileDB().path_nameLike("mp3").count();
+                while ((count_files < 1) && (loops < FILE_WAIT_MAX_LOOPS))
+                {
+                    wait_(FILE_WAIT_LOOP_SECONDS);
+                    loops++;
+                    count_files = orma.selectFromFileDB().path_nameLike("mp3").count();
+                }
+                Log.i(TAG, "FT(S) FOUND: num files=" + count_files);
+            }
+        });
+
+        step("friend: send text messages", new Step()
+        {
+            @Override
+            public void run()
+            {
+                send_text("Hello, this is the new " + SEARCH_WORD);
+                send_text("Second message, same sender, so it sits close to the first");
+                send_text("A link: https://github.com/zoff99/trifa_ma and a third " + SEARCH_WORD + " message");
+                Espresso.closeSoftKeyboard();
+                wait_(WAIT_UI_SECONDS);
+                shot("friend_chat");
+            }
+        });
+
+        step("friend: header menu", new Step()
+        {
+            @Override
+            public void run()
+            {
+                open_chat_menu();
+                shot("friend_header_menu");
+                back();
+            }
+        });
+
+        step("friend: message sheet (tap on a message)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(first(withId(R.id.m_text))).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("friend_message_sheet");
+            }
+        });
+
+        step("friend: info sheet", new Step()
+        {
+            @Override
+            public void run()
+            {
+                tap_text(R.string.chat_sheet_info);
+                shot("friend_info_sheet");
+                back();
+            }
+        });
+
+        step("friend: select mode (long press on a message)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(first(withId(R.id.m_text))).perform(longClick());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("friend_select_mode");
+                back();
+            }
+        });
+
+        step("friend: search", new Step()
+        {
+            @Override
+            public void run()
+            {
+                open_chat_menu();
+                tap_text(R.string.chat_search);
+                type_search(R.id.search_view_messages, SEARCH_WORD);
+                shot("friend_search_hits");
+            }
+        });
+
+        step("friend: search with no hit", new Step()
+        {
+            @Override
+            public void run()
+            {
+                type_search(R.id.search_view_messages, "zzz-no-such-text-zzz");
+                shot("friend_search_no_hit");
+                onView(withId(R.id.chat_search_close)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+            }
+        });
+
+        tour_tabs("friend");
+
+        step("friend: files tab, select mode (long press on a file)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(withId(R.id.chat_tab_voice)).perform(click());
+                wait_(WAIT_TAB_DETAILS_SECONDS);
+                // the test friend sends mp3 files, so the Voice tab has rows
+                onView(first(withText(org.hamcrest.CoreMatchers.containsString("mp3")))).perform(longClick());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("friend_tab_select_mode");
+                back();
+                onView(withId(R.id.chat_tab_all)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+            }
+        });
+
+        step("friend: leave chat", new Step()
+        {
+            @Override
+            public void run()
+            {
+                Espresso.closeSoftKeyboard();
+                back();
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // group chat
+    // ------------------------------------------------------------------
+
+    /** Creates a private group like the app does (MainActivity, "create_group"). */
+    private static String create_test_group()
+    {
+        final long group_num = MainActivity.tox_group_new(
+                ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PRIVATE.value, TEST_GROUP_NAME,
+                TEST_GROUP_SELF_NAME);
+        Log.i(TAG, "create_test_group: group_num=" + group_num);
+        if (group_num < 0)
+        {
+            return null;
+        }
+        final ByteBuffer group_id_buffer = ByteBuffer.allocateDirect(TRIFAGlobals.GROUP_ID_LENGTH * 2);
+        if (MainActivity.tox_group_get_chat_id(group_num, group_id_buffer) != 0)
+        {
+            return null;
+        }
+        final byte[] group_id_bytes = new byte[TRIFAGlobals.GROUP_ID_LENGTH];
+        group_id_buffer.get(group_id_bytes, 0, TRIFAGlobals.GROUP_ID_LENGTH);
+        final String group_id = HelperGeneric.bytes_to_hex(group_id_bytes).toLowerCase();
+        HelperGroup.add_group_wrapper(0, group_num, group_id, MainActivity.tox_group_get_privacy_state(group_num));
+        HelperGroup.set_group_active(group_id);
+        return group_id;
+    }
+
+    /** Writes one example text message of the group into the database. */
+    private static void add_group_message(final String group_id, final String peer_key, final String peer_name,
+                                          final boolean outgoing, final String text, final boolean is_private,
+                                          final String private_to_key, final int sync_confirmations,
+                                          final long timestamp)
+    {
+        final com.zoffcc.applications.sorm.GroupMessage m = new com.zoffcc.applications.sorm.GroupMessage();
+        m.is_new = false;
+        m.tox_group_peer_pubkey = peer_key;
+        m.tox_group_peername = peer_name;
+        m.direction = outgoing ? 1 : 0;
+        m.TOX_MESSAGE_TYPE = 0;
+        m.read = true;
+        m.private_message = is_private ? 1 : 0;
+        m.sent_privately_to_tox_group_peer_pubkey = private_to_key;
+        m.group_identifier = group_id;
+        m.TRIFA_MESSAGE_TYPE = TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_TYPE_TEXT.value;
+        m.sent_timestamp = timestamp;
+        m.rcvd_timestamp = timestamp;
+        m.text = text;
+        m.message_id_tox = "";
+        m.was_synced = (sync_confirmations > 0);
+        m.sync_confirmations = sync_confirmations;
+        m.TRIFA_SYNC_TYPE = TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NONE.value;
+        m.tox_group_peer_role = -1;
+        HelperGroup.insert_into_group_message_db(m, false);
+    }
+
+    /** A short conversation that shows stripes, sender grouping, delivery dots and private bubbles. */
+    private static void add_example_group_messages(final String group_id)
+    {
+        final long group_num = HelperGroup.tox_group_by_groupid__wrapper(group_id);
+        final String self_key = MainActivity.tox_group_self_get_public_key(group_num);
+        final String[][] lines = {
+                // who, text, kind ("" = normal, "private_in", "private_out", "synced", "out")
+                {"alice", "Release is up, please test the new " + SEARCH_WORD, ""},
+                {"alice", "Same sender again: no name, small gap", ""},
+                {"bob", "Works fine here, this one came in by sync", "synced"},
+                {"self", "Thanks! Which phone is it?", "out"},
+                {"carol", "Can you send me the debug log?", "private_in"},
+                {"self", "Sure, sending it now", "private_out"},
+                {"dave", "Last " + SEARCH_WORD + " message from Dave", ""},
+                };
+        long timestamp = System.currentTimeMillis() - (lines.length * EXAMPLE_MESSAGE_STEP_MS);
+        for (String[] line : lines)
+        {
+            final String who = line[0];
+            final String text = line[1];
+            final String kind = line[2];
+            String key = self_key;
+            String name = null;
+            if (who.equals("alice"))
+            {
+                key = PEER_ALICE_KEY;
+                name = PEER_ALICE_NAME;
+            }
+            else if (who.equals("bob"))
+            {
+                key = PEER_BOB_KEY;
+                name = PEER_BOB_NAME;
+            }
+            else if (who.equals("carol"))
+            {
+                key = PEER_CAROL_KEY;
+                name = PEER_CAROL_NAME;
+            }
+            else if (who.equals("dave"))
+            {
+                key = PEER_DAVE_KEY;
+                name = PEER_DAVE_NAME;
+            }
+            final boolean outgoing = who.equals("self");
+            final boolean is_private = kind.startsWith("private");
+            String private_to_key = null;
+            if (kind.equals("private_out"))
+            {
+                private_to_key = PEER_CAROL_KEY;
+            }
+            int sync_confirmations = 0;
+            if (kind.equals("synced"))
+            {
+                sync_confirmations = SYNC_CONFIRMATIONS_EXAMPLE;
+            }
+            add_group_message(group_id, key, name, outgoing, text, is_private, private_to_key, sync_confirmations,
+                              timestamp);
+            timestamp = timestamp + EXAMPLE_MESSAGE_STEP_MS;
+        }
+    }
+
+    /**
+     * Fills the peer panel with made-up peers, to show every role, the
+     * "New" badge, a long name, own row, a muted peer and offline peers.
+     * The real list has only ourselves, because nobody else is in the group.
+     */
+    private static void fill_peer_panel_with_examples()
+    {
+        getInstrumentation().runOnMainSync(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                final ChatPeerPanel panel = MainActivity.group_message_list_activity.group_peer_panel;
+                final int online_count = 4;
+                final int offline_count = 2;
+                panel.clear(online_count, offline_count);
+                // pubkey, name, role, online, self, muted, new
+                panel.add_peer(PEER_ALICE_KEY, PEER_ALICE_NAME, ChatPeerPanel.ROLE_FOUNDER, true, false, false, false);
+                panel.add_peer(PEER_BOB_KEY, PEER_BOB_NAME, ChatPeerPanel.ROLE_MODERATOR, true, false, false, false);
+                panel.add_peer(PEER_CAROL_KEY, PEER_CAROL_NAME, ChatPeerPanel.ROLE_USER, true, false, false, true);
+                panel.add_peer(PEER_SELF_KEY, TEST_GROUP_SELF_NAME, ChatPeerPanel.ROLE_USER, true, true, false, false);
+                panel.add_peer(PEER_EVE_KEY, PEER_EVE_NAME, ChatPeerPanel.ROLE_OBSERVER, false, false, true, true);
+                panel.add_peer(PEER_DAVE_KEY, PEER_DAVE_NAME, "", false, false, false, false);
+            }
+        });
+    }
+
+    private void tour_group_chat()
+    {
+        step("group: create group and example messages", new Step()
+        {
+            @Override
+            public void run()
+            {
+                test_group_id = create_test_group();
+                Log.i(TAG, "test group id=" + test_group_id);
+                add_example_group_messages(test_group_id);
+            }
+        });
+
+        if (test_group_id == null)
+        {
+            Log.i(TAG, "no test group: the group part of the tour is skipped");
+            return;
+        }
+
+        step("group: open chat", new Step()
+        {
+            @Override
+            public void run()
+            {
+                final Activity activity = getActivityInstance();
+                final Intent intent = new Intent(activity, GroupMessageListActivity.class);
+                intent.putExtra("group_id", test_group_id);
+                activity.startActivity(intent);
+                wait_(WAIT_UI_SECONDS);
+                Espresso.closeSoftKeyboard();
+                wait_(WAIT_SHORT_SECONDS);
+                shot("group_chat");
+            }
+        });
+
+        step("group: header menu", new Step()
+        {
+            @Override
+            public void run()
+            {
+                open_chat_menu();
+                shot("group_header_menu");
+                back();
+            }
+        });
+
+        step("group: peer panel (real list)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                open_chat_menu();
+                tap_text(R.string.chat_participants);
+                wait_(WAIT_SHORT_SECONDS);
+                shot("group_peer_panel_real");
+            }
+        });
+
+        step("group: peer panel (example peers, all roles)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                fill_peer_panel_with_examples();
+                wait_(WAIT_SHORT_SECONDS);
+                shot("group_peer_panel_examples");
+                back();
+            }
+        });
+
+        step("group: message sheet (tap on a message)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(first(withId(R.id.m_text))).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("group_message_sheet");
+            }
+        });
+
+        step("group: info sheet", new Step()
+        {
+            @Override
+            public void run()
+            {
+                tap_text(R.string.chat_sheet_info);
+                shot("group_info_sheet");
+                back();
+            }
+        });
+
+        step("group: select mode (long press on a message)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(first(withId(R.id.m_text))).perform(longClick());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("group_select_mode");
+                back();
+            }
+        });
+
+        step("group: private message peer picker", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(withId(R.id.ml_button_private)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                // nobody else is online in the test group, so this shows the empty picker
+                shot("group_private_peer_picker");
+                back();
+            }
+        });
+
+        step("group: search", new Step()
+        {
+            @Override
+            public void run()
+            {
+                open_chat_menu();
+                tap_text(R.string.chat_search);
+                type_search(R.id.group_search_view_messages, SEARCH_WORD);
+                shot("group_search_hits");
+            }
+        });
+
+        step("group: search with no hit", new Step()
+        {
+            @Override
+            public void run()
+            {
+                type_search(R.id.group_search_view_messages, "zzz-no-such-text-zzz");
+                shot("group_search_no_hit");
+                onView(withId(R.id.chat_search_close)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+            }
+        });
+
+        // the test group has no files, so these show the empty tab lists
+        tour_tabs("group");
+    }
+
+    // ------------------------------------------------------------------
+    // dark mode (last, because it restarts the screens)
+    // ------------------------------------------------------------------
+
+    private static void set_night_mode(final int mode)
+    {
+        getInstrumentation().runOnMainSync(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                AppCompatDelegate.setDefaultNightMode(mode);
+            }
+        });
+        wait_(WAIT_THEME_CHANGE_SECONDS, "for the screens to restart with the new theme");
+    }
+
+    private void tour_dark_mode()
+    {
+        step("dark: switch on, group chat", new Step()
+        {
+            @Override
+            public void run()
+            {
+                set_night_mode(AppCompatDelegate.MODE_NIGHT_YES);
+                Espresso.closeSoftKeyboard();
+                wait_(WAIT_SHORT_SECONDS);
+                shot("dark_group_chat");
+            }
+        });
+
+        step("dark: group peer panel (example peers)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                open_chat_menu();
+                tap_text(R.string.chat_participants);
+                fill_peer_panel_with_examples();
+                wait_(WAIT_SHORT_SECONDS);
+                shot("dark_group_peer_panel");
+                back();
+            }
+        });
+
+        step("dark: group message sheet", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(first(withId(R.id.m_text))).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("dark_group_message_sheet");
+                back();
+            }
+        });
+
+        step("dark: friend chat", new Step()
+        {
+            @Override
+            public void run()
+            {
+                // leave the group chat, then open the test friend from the main list
+                back();
+                wait_(WAIT_UI_SECONDS);
+                shot("dark_main_list");
+                onView(first(withId(R.id.f_name))).perform(click());
+                wait_(WAIT_UI_SECONDS);
+                Espresso.closeSoftKeyboard();
+                wait_(WAIT_SHORT_SECONDS);
+                shot("dark_friend_chat");
+            }
+        });
+
+        step("dark: friend message sheet", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(first(withId(R.id.m_text))).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("dark_friend_message_sheet");
+                back();
+            }
+        });
+
+        step("dark: friend voice tab", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(withId(R.id.chat_tab_voice)).perform(click());
+                wait_(WAIT_TAB_DETAILS_SECONDS);
+                shot("dark_friend_tab_voice");
+            }
+        });
+
+        step("dark: switch off again", new Step()
+        {
+            @Override
+            public void run()
+            {
+                set_night_mode(AppCompatDelegate.MODE_NIGHT_NO);
+            }
+        });
+    }
+
+    // 1. Add this helper method to your test class
+    public static <T> Matcher<T> first(final Matcher<T> matcher) {
+        return new BaseMatcher<T>() {
+            boolean isFirst = true;
+
+            @Override
+            public boolean matches(final Object item) {
+                if (isFirst && matcher.matches(item)) {
+                    isFirst = false;
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public void describeTo(final Description description) {
+                description.appendText("should return first matching item");
+            }
+        };
+    }
+
+
+    private static void testwrite(final String num, final String text)
+    {
+        final String file_with_path = currentActivity.getExternalFilesDir(null).getAbsolutePath() + "/" + num + ".txt";
+        try
+        {
+            java.io.File file = new java.io.File(file_with_path);
+            java.io.FileOutputStream fileOutput = new java.io.FileOutputStream(file);
+            java.io.OutputStreamWriter outputStreamWriter = new java.io.OutputStreamWriter(fileOutput);
+            outputStreamWriter.write(text);
+            outputStreamWriter.flush();
+            fileOutput.getFD().sync();
+            outputStreamWriter.close();
+            Log.i(TAG, "testwrite:write text: "+ file_with_path);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "testwrite:ERROR writing text: "+ file_with_path + " E:" + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+
+    private static void screenshot_full(final String num)
+    {
+        try
+        {
+            writeToTestStorage(Screenshot.capture().getBitmap(), "test_" + num);
+            Log.i(TAG, "capture full screenshot: "+ "test_" + num + ".png");
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "ERROR on capturing full screenshot: "+ "test_" + num + ".png" + " E:" + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    private static void screenshot(final String num)
+    {
+        try
+        {
+            writeToTestStorage(captureToBitmap(onView(isRoot())), "test_" + num);
+            Log.i(TAG, "capture screenshot: "+ "test_" + num + ".png");
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "ERROR on ca pturing screenshot: "+ "test_" + num + ".png" + " E:" + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    private static void wait_(final long seconds)
+    {
+        wait_(seconds, null);
+    }
+
+    private static void wait_(final long seconds, String custom_message_addon)
+    {
+        if (custom_message_addon != null)
+        {
+            Log.i(TAG, "sleeping " + seconds + " seconds " + custom_message_addon);
+        }
+        else
+        {
+            Log.i(TAG, "sleeping " + seconds + " seconds");
+        }
+        SystemClock.sleep(seconds * 1000);
+        Log.i(TAG, "sleeping ended");
+    }
+
+    private static Matcher<View> getElementFromMatchAtPosition(final Matcher<View> matcher, final int position)
+    {
+        return new BaseMatcher<View>()
+        {
+            int counter = 0;
+
+            @Override
+            public boolean matches(final Object item)
+            {
+                if (matcher.matches(item))
+                {
+                    if (counter == position)
+                    {
+                        counter++;
+                        return true;
+                    }
+                    counter++;
+                }
+                return false;
+            }
+
+            @Override
+            public void describeTo(final Description description)
+            {
+                description.appendText("Element at hierarchy position " + position);
+            }
+        };
+    }
+
+    private static void cause_error(int errnum)
+    {
+        Log.i(TAG, "___ERROR_at_TESTS___:" + errnum);
+        if (errnum == 1)
+        {
+            onView(withId(R.id.bugButton1)).perform(replaceText(MOCK_PASSWORD));
+        }
+        else if (errnum == 2)
+        {
+            onView(withId(R.id.bugButton2)).perform(replaceText(MOCK_PASSWORD));
+        }
+        else if (errnum == 3)
+        {
+            onView(withId(R.id.bugButton3)).perform(replaceText(MOCK_PASSWORD));
+        }
+        else
+        {
+            onView(withId(R.id.bugButton)).perform(replaceText(MOCK_PASSWORD));
+        }
+    }
+
+    public void setSharedPrefs()
+    {
+        SharedPreferences sharedPreferences =
+                PreferenceManager.getDefaultSharedPreferences(getInstrumentation().getTargetContext());
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putBoolean("window_security", false);
+        editor.commit();
+        Log.i(TAG, "Setting up shared prefs");
+    }
+
+    @Before
+    public void setUp() throws Exception
+    {
+        Log.i(TAG, "setUp");
+    }
+
+    @After
+    public void tearDown() throws Exception
+    {
+        Log.i(TAG, "tearDown");
+    }
+
+    public Activity getActivityInstance()
+    {
+        getInstrumentation().runOnMainSync(new Runnable()
+        {
+            public void run()
+            {
+                Collection resumedActivities = ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(
+                        RESUMED);
+                if (resumedActivities.iterator().hasNext())
+                {
+                    currentActivity = (Activity) resumedActivities.iterator().next();
+                }
+            }
+        });
+
+        return currentActivity;
+    }
+
+    public void grant_permissions()
+    {
+        // ----- persmission -----
+        ArrayList<String> permissions = new ArrayList<>();
+        permissions.add(Manifest.permission.CAMERA);
+        permissions.add(Manifest.permission.RECORD_AUDIO);
+        permissions.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        for (int i = 0; i < permissions.size(); i++)
+        {
+            String command = String.format("pm grant %s %s", getTargetContext().getPackageName(), permissions.get(i));
+            getInstrumentation().getUiAutomation().executeShellCommand(command);
+            // wait a bit until the command is finished
+            SystemClock.sleep(2000);
+        }
+        // ----- persmission -----
+    }
+
+    public String getViewInteractionText(ViewInteraction matcher)
+    {
+        final String[] text = new String[1];
+        ViewAction va = new ViewAction()
+        {
+            @Override
+            public Matcher<View> getConstraints()
+            {
+                return isAssignableFrom(TextView.class);
+            }
+
+            @Override
+            public String getDescription()
+            {
+                return "Text of the view";
+            }
+
+            @Override
+            public void perform(UiController uiController, View view)
+            {
+                TextView tv = (TextView) view;
+                text[0] = tv.getText().toString();
+            }
+        };
+
+        matcher.perform(va);
+        return text[0];
+    }
+}
