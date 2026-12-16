@@ -56,6 +56,8 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
     private final List<com.zoffcc.applications.sorm.Message> messagelistitems;
     // HINT: precomputed per-position date headers (null value = no header shown at this position)
     private final SparseArray<String> date_header_cache = new SparseArray<>();
+    /** Milliseconds of one day, for the day number in recompute_all_date_headers(). */
+    private static final long MILLIS_PER_DAY = 24L * 60L * 60L * 1000L;
     // HINT: lazy per-position cache for the "text consists only of emojis" check
     private final SparseArray<Boolean> only_emojis_cache = new SparseArray<>();
     private Context context;
@@ -743,15 +745,52 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
         }
     }
 
+    /**
+     * Fills the date header cache for the whole list.
+     * <p>
+     * Making the header text ("Today", "12 Dec 2026") is slow: with 2500
+     * messages it took about 300 ms when it was done for every row. Rows of
+     * the same local day always have the same text, so the text is only
+     * made when the day number changes (once per day in the chat).
+     */
     private void recompute_all_date_headers()
     {
         date_header_cache.clear();
+        final java.util.TimeZone time_zone = java.util.TimeZone.getDefault();
         String prev = null;
+        long prev_day = 0;
         for (int i = 0; i < this.messagelistitems.size(); i++)
         {
+            long day = 0;
+            boolean day_known = false;
+            try
+            {
+                final long timestamp = messageTimestamp(i);
+                // number of the local calendar day (the offset includes summer time)
+                day = Math.floorDiv(timestamp + time_zone.getOffset(timestamp), MILLIS_PER_DAY);
+                day_known = true;
+            }
+            catch (Exception e)
+            {
+                // no day number for this row: fall back to making the text
+            }
+
+            if ((i > 0) && (day_known) && (day == prev_day))
+            {
+                // same day as the row above: same text, so no header here
+                date_header_cache.put(i, null);
+                continue;
+            }
+
             String h = getDateHeaderText(i);
             date_header_cache.put(i, ((i == 0) || (!h.equals(prev))) ? h : null);
             prev = h;
+            prev_day = day;
+            if (!day_known)
+            {
+                // make sure the next row is not compared with a wrong day number
+                prev_day = Long.MIN_VALUE;
+            }
         }
     }
 
