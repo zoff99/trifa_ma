@@ -58,6 +58,8 @@ public class ChatTabPanel
      * much later, so the images show up before the database gets busy, in ms.
      */
     private static final int DETAILS_DELAY_MS = 1500;
+    /** Size of the array of count_finished_files_per_tab(): one slot per tab (All, Media, Files, Voice). */
+    private static final int TAB_COUNT_SLOTS = 4;
 
     /** Wait this long before decoding a voice row, so rows that fly by are skipped, in ms. */
     private static final int VOICE_LOAD_DELAY_MS = 250;
@@ -297,6 +299,47 @@ public class ChatTabPanel
             e.printStackTrace();
         }
         return result;
+    }
+
+    /**
+     * Counts the finished files of a friend per tab. Returns an array that
+     * is indexed with MessageListFragment.TAB_MEDIA, TAB_FILES and TAB_VOICE.
+     * <p>
+     * This is the cheap version for the numbers on the tabs: one database
+     * query that filters and does not sort, and the tab of a file comes
+     * from its path alone (the same rule the tab lists use in build_items),
+     * so there is no other database or storage access per file.
+     */
+    static int[] count_finished_files_per_tab(String friend_pubkey)
+    {
+        final int[] counts = new int[TAB_COUNT_SLOTS];
+        try
+        {
+            final List<Message> files = orma.selectFromMessage().
+                    tox_friendpubkeyEq(friend_pubkey).
+                    TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
+                    stateEq(TOX_FILE_CONTROL_CANCEL.value).
+                    filedb_idNotEq(-1).
+                    toList();
+            for (Message m : files)
+            {
+                final String filename = quick_filename(m.filename_fullpath);
+                String mime = null;
+                try
+                {
+                    mime = java.net.URLConnection.guessContentTypeFromName(filename.toLowerCase(Locale.US));
+                }
+                catch (Exception ignored)
+                {
+                }
+                counts[tab_of_kind(ChatUI.ftKind(mime, filename))]++;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return counts;
     }
 
     // ------------------------------------------------------------------

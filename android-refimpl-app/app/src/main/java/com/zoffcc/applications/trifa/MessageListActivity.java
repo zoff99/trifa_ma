@@ -750,7 +750,6 @@ public class MessageListActivity extends AppCompatActivity
             return;
         }
         final int generation = tab_counts_generation.incrementAndGet();
-        final Context app_context = getApplicationContext();
         new Thread(new Runnable()
         {
             @Override
@@ -758,13 +757,8 @@ public class MessageListActivity extends AppCompatActivity
             {
                 try
                 {
-                    final List<com.zoffcc.applications.sorm.Message> files = ChatTabPanel.query_finished_files(
+                    final int[] counts = ChatTabPanel.count_finished_files_per_tab(
                             tox_friend_get_public_key__wrapper(fn));
-                    final int[] counts = new int[4];
-                    for (com.zoffcc.applications.sorm.Message m : files)
-                    {
-                        counts[MessageListFragment.tab_of_file_message(app_context, m)]++;
-                    }
                     runOnUiThread(new Runnable()
                     {
                         @Override
