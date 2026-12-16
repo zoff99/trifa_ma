@@ -707,7 +707,7 @@ public class ChatVoicePlayerView extends LinearLayout
         time_view.setText(format_time(position_ms) + " / " + format_time(duration_ms));
     }
 
-    private static String format_time(long ms)
+    static String format_time(long ms)
     {
         long total_seconds = ms / VALUE_1000;
         final long hours = total_seconds / 3600;

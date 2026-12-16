@@ -86,12 +86,14 @@ public class MessageListFragment extends Fragment
     private int messages_count_at_last_load = -1;
     static boolean show_only_files = false;
 
-    /** Chat tabs: which kind of messages the list shows. */
+    /** Called after the message list was filled, so the activity can update its overlays. */
+    static Runnable on_list_loaded = null;
+
+    /** Chat tabs: All, Media, Files, Voice. */
     static final int TAB_ALL = 0;
     static final int TAB_MEDIA = 1;
     static final int TAB_FILES = 2;
     static final int TAB_VOICE = 3;
-    static int filter_tab = TAB_ALL;
 
     /**
      * Tells which tab a file message belongs to: images and videos are
@@ -120,25 +122,6 @@ public class MessageListFragment extends Fragment
             e.printStackTrace();
         }
         return TAB_FILES;
-    }
-
-    /** Keeps only the file messages that belong to the selected tab. */
-    static List<com.zoffcc.applications.sorm.Message> filter_by_tab(Context context,
-                                                                     List<com.zoffcc.applications.sorm.Message> all)
-    {
-        if ((all == null) || (filter_tab == TAB_ALL))
-        {
-            return all;
-        }
-        final List<com.zoffcc.applications.sorm.Message> kept = new ArrayList<>();
-        for (com.zoffcc.applications.sorm.Message m : all)
-        {
-            if (tab_of_file_message(context, m) == filter_tab)
-            {
-                kept.add(m);
-            }
-        }
-        return kept;
     }
     static String search_messages_text = null;
     FloatingActionButton unread_messages_notice_button = null;
@@ -462,7 +445,6 @@ public class MessageListFragment extends Fragment
                                 orderBySent_timestampAsc().
                                 orderBySent_timestamp_msAsc().
                                 toList();
-                        data_values = filter_by_tab(getContext(), data_values);
                     }
                     else
                     {
@@ -774,6 +756,17 @@ public class MessageListFragment extends Fragment
             HelperGeneric.incmsgflow_log(TAG, "friend/update_all: select rows=" + ((ml != null) ? ml.size() : -1));
             perf_t = SystemClock.elapsedRealtime();
             adapter.add_list_clear(ml);
+            try
+            {
+                if (on_list_loaded != null)
+                {
+                    on_list_loaded.run();
+                }
+            }
+            catch (Exception e_hook)
+            {
+                e_hook.printStackTrace();
+            }
             HelperGeneric.perf_log(TAG, "friend/load:add_list_clear +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
             HelperGeneric.perf_log_first_layout(TAG, "friend/load", listingsView, perf_t0);
@@ -851,6 +844,62 @@ public class MessageListFragment extends Fragment
 
     }
 
+    /** Offset from the top of the list when a message is scrolled into view, in dp. */
+    private static final int SCROLL_TO_MESSAGE_OFFSET_DP = 80;
+
+    /** Delay before the second try when the message was not loaded yet, in ms. */
+    private static final int SCROLL_TO_MESSAGE_RETRY_MS = 700;
+
+    /** Scrolls the list so that the message with this id is visible. */
+    void scroll_to_message(final long message_id)
+    {
+        scroll_to_message(message_id, true);
+    }
+
+    private void scroll_to_message(final long message_id, final boolean may_load_all)
+    {
+        try
+        {
+            for (int i = 0; i < adapter.getItemCount(); i++)
+            {
+                final com.zoffcc.applications.sorm.Message m = adapter.get_message_item(i);
+                if ((m != null) && (m.id == message_id))
+                {
+                    final int position = i;
+                    is_at_bottom = false;
+                    listingsView.post(new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            ((LinearLayoutManager) listingsView.getLayoutManager()).scrollToPositionWithOffset(
+                                    position, ChatUI.dp(getContext(), SCROLL_TO_MESSAGE_OFFSET_DP));
+                        }
+                    });
+                    return;
+                }
+            }
+            if (may_load_all)
+            {
+                // the message is older than the loaded part of the chat
+                load_all_messages = true;
+                update_all_messages(false, true, PREF__messageview_paging);
+                listingsView.postDelayed(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        scroll_to_message(message_id, false);
+                    }
+                }, SCROLL_TO_MESSAGE_RETRY_MS);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     private List<com.zoffcc.applications.sorm.Message> get_messages()
     {
         final long perf_t0 = SystemClock.elapsedRealtime();
@@ -910,7 +959,6 @@ public class MessageListFragment extends Fragment
                     orderBySent_timestampAsc().
                     orderBySent_timestamp_msAsc().
                     toList();
-            ml = filter_by_tab(getContext(), ml);
         }
         else
         {
@@ -950,22 +998,12 @@ public class MessageListFragment extends Fragment
         int c = 0;
         if (show_only_files)
         {
-            if (filter_tab != TAB_ALL)
-            {
-                c = filter_by_tab(getContext(), orma.selectFromMessage().
-                        tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
-                        TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
-                        toList()).size();
-            }
-            else
-            {
-                c = orma.selectFromMessage().
-                        tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
-                        TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
-                        orderBySent_timestampAsc().
-                        orderBySent_timestamp_msAsc().
-                        count();
-            }
+            c = orma.selectFromMessage().
+                    tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
+                    TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
+                    orderBySent_timestampAsc().
+                    orderBySent_timestamp_msAsc().
+                    count();
         }
         else
         {

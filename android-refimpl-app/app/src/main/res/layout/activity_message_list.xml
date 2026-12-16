@@ -3,12 +3,6 @@
  <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:background="@drawable/chat_header_bg" app:contentInsetStart="0dp" app:contentInsetStartWithNavigation="0dp" app:contentInsetEnd="0dp" app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
   <include layout="@layout/chat_header"/>
  </androidx.appcompat.widget.Toolbar>
- <LinearLayout android:id="@+id/chat_tabs" android:layout_width="match_parent" android:layout_height="@dimen/chat_tab_height" android:orientation="horizontal" android:background="@drawable/chat_tab_bar_bg">
-  <TextView android:id="@+id/chat_tab_all" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
-  <TextView android:id="@+id/chat_tab_media" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
-  <TextView android:id="@+id/chat_tab_files" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
-  <TextView android:id="@+id/chat_tab_voice" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
- </LinearLayout>
  <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
   <com.zoffcc.applications.trifa.CustomSpinner android:id="@+id/spinner_filter_msgs" android:layout_width="0dp" android:layout_height="0dp"/>
   <ImageButton android:id="@+id/gallery_btn" android:layout_width="0dp" android:layout_height="0dp"/>
@@ -25,11 +19,23 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
  </LinearLayout>
+ <LinearLayout android:id="@+id/chat_tabs" android:layout_width="match_parent" android:layout_height="@dimen/chat_tab_height" android:orientation="horizontal" android:background="@drawable/chat_tab_bar_bg">
+  <TextView android:id="@+id/chat_tab_all" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
+  <TextView android:id="@+id/chat_tab_media" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
+  <TextView android:id="@+id/chat_tab_files" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
+  <TextView android:id="@+id/chat_tab_voice" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/chat_search_counter" android:layout_width="match_parent" android:layout_height="@dimen/chat_search_counter_height" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="10dp" android:background="@drawable/chat_tab_bar_bg" android:visibility="gone">
+  <TextView android:id="@+id/chat_search_counter_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/chat_metadata" android:textSize="12.5sp"/>
+  <ImageButton android:id="@+id/chat_search_prev" android:layout_width="40dp" android:layout_height="match_parent" android:background="?attr/selectableItemBackgroundBorderless" app:srcCompat="@drawable/chat_ic_arrow_up" app:tint="@color/chat_accent" android:contentDescription="@string/chat_search_previous"/>
+  <ImageButton android:id="@+id/chat_search_next" android:layout_width="40dp" android:layout_height="match_parent" android:background="?attr/selectableItemBackgroundBorderless" app:srcCompat="@drawable/chat_ic_arrow_down" app:tint="@color/chat_accent" android:contentDescription="@string/chat_search_next"/>
+ </LinearLayout>
  <FrameLayout android:id="@+id/chat_content_container" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
   <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
 
    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
     <fragment android:id="@+id/ml_fragment" android:name="com.zoffcc.applications.trifa.MessageListFragment" android:layout_width="match_parent" android:layout_height="match_parent" tools:layout="@layout/message_list_layout"/>
+    <include layout="@layout/chat_tab_panel"/>
     <LinearLayout android:id="@+id/audio_rec_popup_container" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:background="#E6172725" android:visibility="gone">
    <ImageButton android:id="@+id/audio_rec_popup_button" android:layout_width="96dp" android:layout_height="96dp" android:padding="24dp" android:background="@drawable/chat_send_bg" app:srcCompat="@drawable/chat_ic_mic" app:tint="@android:color/white" android:contentDescription="@string/chat_record"/>
    <TextView android:id="@+id/audio_rec_popup_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="20dp" android:textSize="32sp" android:textColor="@android:color/white"/>
