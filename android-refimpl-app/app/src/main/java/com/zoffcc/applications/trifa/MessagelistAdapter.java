@@ -180,6 +180,13 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
     }
 
     /**
+     * false = the old 1.0.3 bubble is never chosen: finished images and audio
+     * files use the new card like every other file (test switch, see the two
+     * places in getItemViewType). true = the behaviour before this switch.
+     */
+    private static final boolean OLD_BUBBLE_FOR_FINISHED_IMAGE_AND_AUDIO = false;
+
+    /**
      * Tells if a finished file still uses the old 1.0.3 bubble.
      * Only images and audio files do. All other files (video, pdf, ...)
      * use the new card.
@@ -223,7 +230,8 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
                     // A finished image or audio file (filedb_id != -1) keeps
                     // the original 1.0.3 bubble. Every other finished file and
                     // every canceled file uses the new card.
-                    if ((my_msg.filedb_id != -1) && finished_file_keeps_old_bubble(my_msg))
+                    if ((OLD_BUBBLE_FOR_FINISHED_IMAGE_AND_AUDIO) && (my_msg.filedb_id != -1) &&
+                        finished_file_keeps_old_bubble(my_msg))
                     {
                         return Message_model.FILE_INCOMING_STATE_FINISHED;
                     }
@@ -263,7 +271,8 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
                     // A finished image or audio file (filedb_id != -1) keeps
                     // the original 1.0.3 bubble. Every other finished file and
                     // every canceled file uses the new card.
-                    if ((my_msg.filedb_id != -1) && finished_file_keeps_old_bubble(my_msg))
+                    if ((OLD_BUBBLE_FOR_FINISHED_IMAGE_AND_AUDIO) && (my_msg.filedb_id != -1) &&
+                        finished_file_keeps_old_bubble(my_msg))
                     {
                         return Message_model.FILE_OUTGOING_STATE_FINISHED;
                     }
