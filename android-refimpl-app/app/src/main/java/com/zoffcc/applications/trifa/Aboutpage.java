@@ -352,12 +352,6 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
             el2.setIntent(link2);
             aboutPage.addItem(el2);
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("id.zelory:compressor");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/zetbaitsu/Compressor"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
-            //  --------------------------------
             //  --------- used libs ------------
 
             setContentView(aboutPage.create());
