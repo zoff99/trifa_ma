@@ -82,6 +82,10 @@ public class VfsBrowserActivity extends AppCompatActivity
     // set this to true to show and use it again.
     private static final boolean COMPACT_MENU_ENABLED = false;
 
+    // the "run SQL" menu entry is not shown at all for now.
+    // set this to true to show and use it again.
+    private static final boolean SQL_MENU_ENABLED = false;
+
     // below this the compact is "probably not worth it" (100 MB)
     private static final long COMPACT_LITTLE_BYTES = 100L * 1024L * 1024L;
 
@@ -1529,7 +1533,10 @@ public class VfsBrowserActivity extends AppCompatActivity
         {
             menu.getMenu().add(Menu.NONE, MENU_ID_COMPACT, Menu.NONE, R.string.vfs_menu_compact);
         }
-        menu.getMenu().add(Menu.NONE, MENU_ID_SQL, Menu.NONE, R.string.vfs_menu_sql);
+        if (SQL_MENU_ENABLED)
+        {
+            menu.getMenu().add(Menu.NONE, MENU_ID_SQL, Menu.NONE, R.string.vfs_menu_sql);
+        }
         menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener()
         {
             @Override
@@ -1545,7 +1552,7 @@ public class VfsBrowserActivity extends AppCompatActivity
                 {
                     confirm_compact();
                 }
-                else if (item.getItemId() == MENU_ID_SQL)
+                else if ((item.getItemId() == MENU_ID_SQL) && (SQL_MENU_ENABLED))
                 {
                     show_sql_dialog();
                 }
