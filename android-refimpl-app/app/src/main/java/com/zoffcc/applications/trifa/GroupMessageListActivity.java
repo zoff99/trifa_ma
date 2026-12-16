@@ -70,14 +70,6 @@ import com.google.speech.levelmeter.BarLevelDrawable;
 import com.mikepenz.fontawesome_typeface_library.FontAwesome;
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.IconicsDrawable;
-import com.mikepenz.materialdrawer.AccountHeader;
-import com.mikepenz.materialdrawer.AccountHeaderBuilder;
-import com.mikepenz.materialdrawer.Drawer;
-import com.mikepenz.materialdrawer.DrawerBuilder;
-import com.mikepenz.materialdrawer.holder.BadgeStyle;
-import com.mikepenz.materialdrawer.model.ProfileDrawerItem;
-import com.mikepenz.materialdrawer.model.interfaces.IDrawerItem;
-import com.mikepenz.materialdrawer.model.interfaces.IProfile;
 import com.vanniktech.emoji.EmojiPopup;
 import com.vanniktech.emoji.listeners.OnEmojiBackspaceClickListener;
 import com.vanniktech.emoji.listeners.OnEmojiPopupDismissListener;
@@ -107,7 +99,9 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.ActionMode;
 import androidx.appcompat.widget.SearchView;
+import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.widget.Toolbar;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.core.content.ContextCompat;
 import androidx.documentfile.provider.DocumentFile;
 
@@ -409,9 +403,7 @@ public class GroupMessageListActivity extends AppCompatActivity
 
 
     // main drawer ----------
-    Drawer group_message_drawer = null;
-    AccountHeader group_message_drawer_header = null;
-    ProfileDrawerItem group_message_profile_item = null;
+    ChatPeerPanel group_peer_panel = null;
     // long peers_in_list_next_num = 0;
     // main drawer ----------
 
@@ -553,22 +545,8 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
-        final Drawable drawer_header_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_group).color(
-                getResources().getColor(R.color.md_dark_primary_text)).sizeDp(100);
-
-        group_message_profile_item = new ProfileDrawerItem().withName("Userlist").withIcon(drawer_header_icon);
-
-        // Create the AccountHeader
-        buildGroupDrawerHeader();
-
-        //        PrimaryDrawerItem item1 = new PrimaryDrawerItem().withIdentifier(1).
-        //                withIdentifier(1L).
-        //                withName("User1").
-        //                withIcon(GoogleMaterial.Icon.gmd_face);
-
-
-        // create the drawer and remember the `Drawer` result object
-        buildGroupDrawer(toolbar);
+        // the participants side panel (our own component) and its menu button
+        buildGroupPeerPanel(toolbar);
 
 
         HelperGeneric.perf_log(TAG, "group/act:onCreate:drawer+header +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
@@ -1004,52 +982,34 @@ public class GroupMessageListActivity extends AppCompatActivity
     }
 
     // ---- extracted from onCreate ----
-    private void buildGroupDrawer(Toolbar toolbar)
+    private void buildGroupPeerPanel(Toolbar toolbar)
     {
-        // the app theme paints every drawer white with black text, also in dark mode. the
-        // participants panel uses the chat surface color (white / dark green) instead
-        // no account header: the design starts directly with the "Participants" heading
-        group_message_drawer = new DrawerBuilder().withActivity(this).withSliderBackgroundColor(
-                ChatUI.color(this, R.color.chat_surface)).withInnerShadow(false).withRootView(
-                R.id.drawer_container).withShowDrawerOnFirstLaunch(false).withActionBarDrawerToggleAnimated(
-                true).withActionBarDrawerToggle(true).withToolbar(toolbar).withTranslucentStatusBar(
-                false).withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener()
+        try
         {
-            @Override
-            public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
+            final DrawerLayout drawer_layout = findViewById(R.id.chat_peer_drawer);
+            group_peer_panel = new ChatPeerPanel(this, drawer_layout, new ChatPeerPanel.PeerClickListener()
             {
-                Log.i(TAG, "drawer:item=" + position);
-                if (position == 1)
+                @Override
+                public void on_peer_click(String peer_pubkey)
                 {
-                    // profile
-                    try
-                    {
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
+                    Intent intent = new Intent(GroupMessageListActivity.this, GroupPeerInfoActivity.class);
+                    intent.putExtra("peer_pubkey", peer_pubkey);
+                    intent.putExtra("group_id", group_id);
+                    startActivity(intent);
                 }
-                return true;
-            }
-        }).build();
-    }
+            });
 
-    // ---- extracted from onCreate ----
-    private void buildGroupDrawerHeader()
-    {
-        group_message_drawer_header = new AccountHeaderBuilder().withActivity(
-                this).withSelectionListEnabledForSingleProfile(false).withTextColor(
-                getResources().getColor(R.color.md_dark_primary_text)).withHeaderBackground(
-                R.color.colorHeader).withCompactStyle(true).addProfiles(
-                group_message_profile_item).withOnAccountHeaderListener(new AccountHeader.OnAccountHeaderListener()
+            // the menu button (three lines) in the toolbar opens and closes the panel
+            final ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer_layout, toolbar,
+                                                                           R.string.chat_participants,
+                                                                           R.string.chat_participants);
+            drawer_layout.addDrawerListener(toggle);
+            toggle.syncState();
+        }
+        catch (Exception e)
         {
-            @Override
-            public boolean onProfileChanged(View view, IProfile profile, boolean currentProfile)
-            {
-                return false;
-            }
-        }).build();
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----
@@ -4003,9 +3963,9 @@ public class GroupMessageListActivity extends AppCompatActivity
     @Override
     public void onBackPressed()
     {
-        if (group_message_drawer.isDrawerOpen())
+        if ((group_peer_panel != null) && (group_peer_panel.is_open()))
         {
-            group_message_drawer.closeDrawer();
+            group_peer_panel.close();
         }
         else if (findViewById(R.id.chat_search_bar).getVisibility() == View.VISIBLE)
             {
@@ -4091,14 +4051,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                     try
                     {
                         lookup_peer_listnum_pubkey.clear();
-                        group_message_drawer.removeAllItems();
-                        // heading: "Participants  5 online · 12 offline"
-                        group_message_drawer.addItem(new com.mikepenz.materialdrawer.model.SectionDrawerItem().
-                                withName(getString(R.string.chat_participants) + "   " +
-                                         getString(R.string.chat_participants_counts, participants_online,
-                                                   participants_offline)).
-                                withTextColor(ChatUI.textColor(GroupMessageListActivity.this)).
-                                withDivider(false));
+                        // empties the list and sets the heading "Participants  5 online · 12 offline"
+                        group_peer_panel.clear(participants_online, participants_offline);
                     }
                     catch (Exception e2)
                     {
@@ -4128,9 +4082,6 @@ public class GroupMessageListActivity extends AppCompatActivity
     {
         // TODO: write me
     }
-
-    /** Online dot shown on the right of a participant row. */
-    private static final String PEER_ONLINE_DOT = "\u25CF";
 
     /** Role characters used in the participant list names (see ToxVars.Tox_Group_Role.value_char). */
     private static final String PEER_ROLE_CHARS = "FMu_x";
@@ -4175,82 +4126,12 @@ public class GroupMessageListActivity extends AppCompatActivity
                 {
                     try
                     {
-                        ConferenceCustomDrawerPeerItem new_item = null;
-                        boolean have_avatar_for_pubkey = false;
-
-                        try
-                        {
-                            // a dot on the right: teal = online, grey = offline
-                            int dot_color = ChatUI.color(GroupMessageListActivity.this, R.color.chat_delivery_direct);
-                            if (connection_status == ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value)
-                            {
-                                dot_color = ChatUI.color(GroupMessageListActivity.this, R.color.chat_ft_track);
-                            }
-                            // the list builds names like "F Alice :3: abcdef" (role, name, peer
-                            // number, key); the row shows name, short key and role separately
-                            final String[] role_and_name = split_peer_list_name(name);
-
-                            new_item = new ConferenceCustomDrawerPeerItem(have_avatar_for_pubkey,
-                                                                          peer_pubkey).withIdentifier(
-                                    peernum).withName(name).withBadge(PEER_ONLINE_DOT).withBadgeStyle(
-                                    new BadgeStyle().withTextColor(dot_color).withColor(
-                                            Color.TRANSPARENT)).withGroupPeer(role_and_name[1], role_and_name[0]).
-                                    withGroupDotColor(dot_color).
-                                    withOnDrawerItemClickListener(
-                                    new Drawer.OnDrawerItemClickListener()
-                                    {
-                                        @Override
-                                        public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
-                                        {
-                                            Intent intent = new Intent(view.getContext(),
-                                                                       GroupPeerInfoActivity.class);
-                                            intent.putExtra("peer_pubkey", peer_pubkey);
-                                            intent.putExtra("group_id", group_id);
-                                            view.getContext().startActivity(intent);
-                                            return true;
-                                        }
-                                    });
-
-                            if (self)
-                            {
-                                new_item.withTextColor(Color.parseColor("#FF5733"));
-                            }
-                            else if (notification_silent)
-                            {
-                                new_item.withTextColor(Color.parseColor("#d7b442"));
-                            }
-                            else
-                            {
-                                // the theme text color is black, also in dark mode
-                                new_item.withTextColor(ChatUI.textColor(GroupMessageListActivity.this));
-                            }
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                            new_item = new ConferenceCustomDrawerPeerItem(false, null).withIdentifier(
-                                    peernum).withName(name).withIcon(
-                                    GoogleMaterial.Icon.gmd_face).withOnDrawerItemClickListener(
-                                    new Drawer.OnDrawerItemClickListener()
-                                    {
-                                        @Override
-                                        public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
-                                        {
-                                            /*
-                                            Intent intent = new Intent(view.getContext(),
-                                                                       ConferencePeerInfoActivity.class);
-                                            intent.putExtra("peer_pubkey", peer_pubkey);
-                                            intent.putExtra("group_id", group_id);
-                                            intent.putExtra("offline", offline);
-                                            view.getContext().startActivity(intent);
-                                            */
-                                            return true;
-                                        }
-                                    });
-                        }
-
-                        // Log.i(TAG, "conference_message_drawer.addItem:1:" + name3 + ":" + peernum);
-                        group_message_drawer.addItem(new_item);
+                        // the list builds names like "F Alice :3: abcdef" (role, name, peer
+                        // number, key); the row shows name, short key and role separately
+                        final String[] role_and_name = split_peer_list_name(name);
+                        final boolean online = (connection_status != ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value);
+                        group_peer_panel.add_peer(peer_pubkey, role_and_name[1], role_and_name[0], online, self,
+                                                  notification_silent);
                     }
                     catch (Exception e2)
                     {

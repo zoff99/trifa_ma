@@ -18,6 +18,8 @@
             app:layout_constraintTop_toTopOf="parent" />
  </LinearLayout>
  <FrameLayout android:id="@+id/drawer_container" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+  <!-- first child = the chat, second child = the participants panel (slides in from the left) -->
+  <androidx.drawerlayout.widget.DrawerLayout android:id="@+id/chat_peer_drawer" android:layout_width="match_parent" android:layout_height="match_parent">
   <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
    <include layout="@layout/chat_group_video"/>
    <LinearLayout android:id="@+id/chat_tabs" android:layout_width="match_parent" android:layout_height="@dimen/chat_tab_height" android:orientation="horizontal" android:background="@drawable/chat_tab_bar_bg">
@@ -50,5 +52,7 @@
    </LinearLayout>
    <include layout="@layout/chat_composer"/>
   </LinearLayout>
+  <include layout="@layout/chat_peer_panel"/>
+  </androidx.drawerlayout.widget.DrawerLayout>
  </FrameLayout>
 </LinearLayout>

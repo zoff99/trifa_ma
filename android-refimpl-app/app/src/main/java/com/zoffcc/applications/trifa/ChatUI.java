@@ -222,7 +222,10 @@ final class ChatUI
                     case VALUE_5:
                         if (kind == GROUP)
                         {
-                            MainActivity.group_message_list_activity.group_message_drawer.openDrawer();
+                            if (MainActivity.group_message_list_activity.group_peer_panel != null)
+                            {
+                                MainActivity.group_message_list_activity.group_peer_panel.open();
+                            }
                         }
                         else
                         {
