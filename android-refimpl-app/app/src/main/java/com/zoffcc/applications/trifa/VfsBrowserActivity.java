@@ -1,0 +1,640 @@
+/*
+ * VFS browser (encrypted storage browser).
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * This program is free software; you may redistribute and/or modify it under
+ * the GNU General Public License, version 2 or (at your option) any later version.
+ * Distributed without ANY WARRANTY; see LICENSE-zzGPLv2 and LICENSE-GPLv3.
+ */
+package com.zoffcc.applications.trifa;
+
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.PopupMenu;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+
+import com.l4digital.fastscroll.FastScrollRecyclerView;
+
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Browser of the encrypted storage (VFS).
+ *
+ * Tab "Folders": the folders and files, sortable by name, size or date.
+ * Tab "Largest 200": the 200 largest files of the whole storage.
+ *
+ * The VFS can hold many GB and thousands of files, so nothing is read on
+ * the main thread: the folder is read by VfsDirLoader and the totals and the
+ * largest files by VfsScanner. Both report progress and can be cancelled.
+ */
+public class VfsBrowserActivity extends AppCompatActivity
+{
+    private static final String ROOT_PATH = "/";
+
+    private static final int TAB_FOLDERS = 0;
+    private static final int TAB_LARGEST = 1;
+
+    // ids of the entries in the popup menus
+    private static final int MENU_ID_SORT_NAME = 1;
+    private static final int MENU_ID_SORT_SIZE = 2;
+    private static final int MENU_ID_SORT_DATE = 3;
+    private static final int MENU_ID_RESCAN = 10;
+
+    // views
+    private TextView total_text;
+    private TextView total_files_text;
+    private TextView scan_text;
+    private android.widget.LinearLayout type_bar;
+    private TextView tab_folders;
+    private TextView tab_largest;
+    private TextView path_text;
+    private View status_row;
+    private TextView status_text;
+    private TextView empty_text;
+    private FastScrollRecyclerView list_view;
+    private VfsBrowserAdapter adapter;
+
+    // state
+    private final Set<String> selected_paths = new LinkedHashSet<>();
+    private int current_tab = TAB_FOLDERS;
+    private String current_dir = ROOT_PATH;
+    private List<VfsEntry> folder_entries = new ArrayList<>();
+    private VfsScanner.Snapshot scan_snapshot = null;
+
+    // sorting of the two lists (the folder list starts by name, the largest list by size)
+    private int folder_sort_by = VfsSort.BY_NAME;
+    private boolean folder_sort_ascending = true;
+    private int largest_sort_by = VfsSort.BY_SIZE;
+    private boolean largest_sort_ascending = false;
+
+    private VfsDirLoader dir_loader = null;
+    private boolean dir_loading = false;
+    private String dir_loading_text = "";
+    private VfsScanner scanner = null;
+    private boolean scanning = false;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState)
+    {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_vfs_browser);
+
+        total_text = findViewById(R.id.vfs_total_text);
+        total_files_text = findViewById(R.id.vfs_total_files);
+        scan_text = findViewById(R.id.vfs_scan_text);
+        type_bar = findViewById(R.id.vfs_type_bar);
+        tab_folders = findViewById(R.id.vfs_tab_folders);
+        tab_largest = findViewById(R.id.vfs_tab_largest);
+        path_text = findViewById(R.id.vfs_path);
+        status_row = findViewById(R.id.vfs_status_row);
+        status_text = findViewById(R.id.vfs_status_text);
+        empty_text = findViewById(R.id.vfs_empty);
+        list_view = findViewById(R.id.vfs_list);
+
+        adapter = new VfsBrowserAdapter(this, selected_paths, new VfsBrowserAdapter.Listener()
+        {
+            @Override
+            public void on_entry_click(VfsEntry entry)
+            {
+                handle_entry_click(entry);
+            }
+
+            @Override
+            public void on_entry_long_click(VfsEntry entry)
+            {
+                handle_entry_long_click(entry);
+            }
+        });
+        list_view.setLayoutManager(new LinearLayoutManager(this));
+        list_view.setAdapter(adapter);
+
+        setup_click_listeners();
+
+        show_tab(TAB_FOLDERS);
+        start_scan_or_use_last_result();
+        load_dir(ROOT_PATH);
+    }
+
+    @Override
+    protected void onDestroy()
+    {
+        super.onDestroy();
+        // the user left: stop all the background reading
+        if (dir_loader != null)
+        {
+            dir_loader.cancel();
+        }
+        if (scanner != null)
+        {
+            scanner.cancel();
+        }
+    }
+
+    private void setup_click_listeners()
+    {
+        findViewById(R.id.vfs_back).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                handle_back();
+            }
+        });
+
+        tab_folders.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                show_tab(TAB_FOLDERS);
+            }
+        });
+
+        tab_largest.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                show_tab(TAB_LARGEST);
+            }
+        });
+
+        findViewById(R.id.vfs_sort_btn).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                show_sort_menu(v);
+            }
+        });
+
+        findViewById(R.id.vfs_more_btn).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                show_more_menu(v);
+            }
+        });
+
+        findViewById(R.id.vfs_status_cancel).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                cancel_current_loading();
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // back button and navigation
+    // ------------------------------------------------------------------
+
+    @Override
+    public void onBackPressed()
+    {
+        handle_back();
+    }
+
+    private void handle_back()
+    {
+        if ((current_tab == TAB_FOLDERS) && (!current_dir.equals(ROOT_PATH)))
+        {
+            load_dir(parent_of(current_dir));
+        }
+        else
+        {
+            finish();
+        }
+    }
+
+    private static String parent_of(String path)
+    {
+        final int slash = path.lastIndexOf('/');
+        if (slash <= 0)
+        {
+            return ROOT_PATH;
+        }
+        return path.substring(0, slash);
+    }
+
+    private void handle_entry_click(VfsEntry entry)
+    {
+        if (entry.is_dir)
+        {
+            load_dir(entry.path);
+        }
+    }
+
+    private void handle_entry_long_click(VfsEntry entry)
+    {
+    }
+
+    // ------------------------------------------------------------------
+    // tabs
+    // ------------------------------------------------------------------
+
+    private void show_tab(int tab)
+    {
+        current_tab = tab;
+        tab_folders.setSelected(tab == TAB_FOLDERS);
+        tab_largest.setSelected(tab == TAB_LARGEST);
+
+        final int active = ContextCompat.getColor(this, R.color.main_list_accent);
+        final int inactive = ContextCompat.getColor(this, R.color.main_list_metadata);
+        if (tab == TAB_FOLDERS)
+        {
+            tab_folders.setTextColor(active);
+            tab_largest.setTextColor(inactive);
+        }
+        else
+        {
+            tab_folders.setTextColor(inactive);
+            tab_largest.setTextColor(active);
+        }
+
+        update_path_text();
+        apply_current_list();
+        update_status_row();
+    }
+
+    private void update_path_text()
+    {
+        if (current_tab == TAB_FOLDERS)
+        {
+            path_text.setText(readable_path(current_dir));
+        }
+        else
+        {
+            path_text.setText(R.string.vfs_largest_path);
+        }
+    }
+
+    /**
+     * The path with friend names instead of the long public keys.
+     */
+    private static String readable_path(String path)
+    {
+        if (path.equals(ROOT_PATH))
+        {
+            return ROOT_PATH;
+        }
+        final StringBuilder out = new StringBuilder();
+        for (String segment : path.split("/"))
+        {
+            if (segment.length() > 0)
+            {
+                out.append('/').append(VfsNames.display_name_for_dir(segment));
+            }
+        }
+        return out.toString();
+    }
+
+    // ------------------------------------------------------------------
+    // folder list
+    // ------------------------------------------------------------------
+
+    private void load_dir(String path)
+    {
+        if (dir_loader != null)
+        {
+            dir_loader.cancel();
+        }
+
+        current_dir = path;
+        folder_entries = new ArrayList<>();
+        dir_loading = true;
+        dir_loading_text = getString(R.string.vfs_loading_dir_start);
+
+        update_path_text();
+        apply_current_list();
+        update_status_row();
+
+        dir_loader = new VfsDirLoader(new VfsDirLoader.Listener()
+        {
+            @Override
+            public void on_progress(int done, int total)
+            {
+                dir_loading_text = getString(R.string.vfs_loading_dir, done, total);
+                update_status_row();
+            }
+
+            @Override
+            public void on_loaded(String dir_path, List<VfsEntry> entries)
+            {
+                dir_loading = false;
+                folder_entries = entries;
+                apply_current_list();
+                update_status_row();
+            }
+
+            @Override
+            public void on_error(String dir_path)
+            {
+                dir_loading = false;
+                folder_entries = new ArrayList<>();
+                apply_current_list();
+                update_status_row();
+                empty_text.setText(R.string.vfs_dir_error);
+            }
+        });
+        dir_loader.start(path);
+    }
+
+    // ------------------------------------------------------------------
+    // storage scan (total size, file types, largest files)
+    // ------------------------------------------------------------------
+
+    private void start_scan_or_use_last_result()
+    {
+        final VfsScanner.Snapshot last = VfsScanner.get_last_result();
+        if (last != null)
+        {
+            scan_snapshot = last;
+            scanning = false;
+            show_summary(last);
+            return;
+        }
+        start_scan();
+    }
+
+    private void start_scan()
+    {
+        if (scanner != null)
+        {
+            scanner.cancel();
+        }
+        scan_snapshot = null;
+        scanning = true;
+        scanner = new VfsScanner(new VfsScanner.Listener()
+        {
+            @Override
+            public void on_snapshot(VfsScanner.Snapshot snapshot)
+            {
+                scan_snapshot = snapshot;
+                scanning = !snapshot.finished;
+                show_summary(snapshot);
+                if (current_tab == TAB_LARGEST)
+                {
+                    apply_current_list();
+                }
+                update_status_row();
+            }
+        });
+        scanner.start();
+        show_summary(null);
+        update_status_row();
+    }
+
+    private void show_summary(VfsScanner.Snapshot snapshot)
+    {
+        if (snapshot == null)
+        {
+            total_text.setText(R.string.vfs_total_unknown);
+            total_files_text.setText("");
+            type_bar.removeAllViews();
+            scan_text.setText(R.string.vfs_scan_start);
+            scan_text.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        total_text.setText(VfsFormat.format_size(snapshot.total_bytes));
+        total_files_text.setText(getString(R.string.vfs_total_files, snapshot.file_count));
+        show_type_bar(snapshot);
+
+        if (snapshot.finished && snapshot.cancelled)
+        {
+            scan_text.setText(R.string.vfs_scan_partial);
+            scan_text.setVisibility(View.VISIBLE);
+        }
+        else if (!snapshot.finished)
+        {
+            scan_text.setText(getString(R.string.vfs_scan_running, snapshot.file_count));
+            scan_text.setVisibility(View.VISIBLE);
+        }
+        else
+        {
+            scan_text.setVisibility(View.GONE);
+        }
+    }
+
+    private void show_type_bar(VfsScanner.Snapshot snapshot)
+    {
+        type_bar.removeAllViews();
+        if (snapshot.total_bytes <= 0L)
+        {
+            return;
+        }
+
+        final int[] kinds = {VfsEntry.KIND_VIDEO, VfsEntry.KIND_IMAGE, VfsEntry.KIND_AUDIO, VfsEntry.KIND_DOC, VfsEntry.KIND_OTHER};
+        final int gap_px = (int) (2f * getResources().getDisplayMetrics().density);
+
+        for (int kind : kinds)
+        {
+            final long bytes = snapshot.bytes_per_kind[kind];
+            if (bytes <= 0L)
+            {
+                continue;
+            }
+            final View segment = new View(this);
+            segment.setBackgroundColor(VfsBrowserAdapter.kind_color(this, kind));
+            final android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(0,
+                    android.widget.LinearLayout.LayoutParams.MATCH_PARENT, (float) bytes);
+            lp.setMarginEnd(gap_px);
+            type_bar.addView(segment, lp);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // which list is shown
+    // ------------------------------------------------------------------
+
+    private void apply_current_list()
+    {
+        empty_text.setText(R.string.vfs_empty);
+
+        final List<VfsEntry> shown;
+        if (current_tab == TAB_FOLDERS)
+        {
+            shown = new ArrayList<>(folder_entries);
+            VfsSort.sort(shown, folder_sort_by, folder_sort_ascending, true);
+            adapter.set_items(shown, false, false, folder_sort_by);
+        }
+        else
+        {
+            if (scan_snapshot != null)
+            {
+                shown = new ArrayList<>(scan_snapshot.largest);
+            }
+            else
+            {
+                shown = new ArrayList<>();
+            }
+            VfsSort.sort(shown, largest_sort_by, largest_sort_ascending, false);
+            adapter.set_items(shown, true, true, largest_sort_by);
+        }
+
+        final boolean still_loading = (current_tab == TAB_FOLDERS) ? dir_loading : scanning;
+        if (shown.isEmpty() && (!still_loading))
+        {
+            empty_text.setVisibility(View.VISIBLE);
+        }
+        else
+        {
+            empty_text.setVisibility(View.GONE);
+        }
+    }
+
+    private void update_status_row()
+    {
+        if ((current_tab == TAB_FOLDERS) && dir_loading)
+        {
+            status_text.setText(dir_loading_text);
+            status_row.setVisibility(View.VISIBLE);
+        }
+        else if ((current_tab == TAB_LARGEST) && scanning)
+        {
+            status_text.setText(R.string.vfs_largest_scanning);
+            status_row.setVisibility(View.VISIBLE);
+        }
+        else
+        {
+            status_row.setVisibility(View.GONE);
+        }
+    }
+
+    private void cancel_current_loading()
+    {
+        if (current_tab == TAB_LARGEST)
+        {
+            if (scanner != null)
+            {
+                scanner.cancel();
+            }
+        }
+        else if (!current_dir.equals(ROOT_PATH))
+        {
+            // stop reading this folder and go back to the one above
+            load_dir(parent_of(current_dir));
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // popup menus
+    // ------------------------------------------------------------------
+
+    private void show_sort_menu(View anchor)
+    {
+        final PopupMenu menu = new PopupMenu(this, anchor);
+        final int by = (current_tab == TAB_FOLDERS) ? folder_sort_by : largest_sort_by;
+        final boolean ascending = (current_tab == TAB_FOLDERS) ? folder_sort_ascending : largest_sort_ascending;
+
+        add_sort_item(menu, MENU_ID_SORT_NAME, R.string.vfs_sort_name, by == VfsSort.BY_NAME, ascending);
+        add_sort_item(menu, MENU_ID_SORT_SIZE, R.string.vfs_sort_size, by == VfsSort.BY_SIZE, ascending);
+        add_sort_item(menu, MENU_ID_SORT_DATE, R.string.vfs_sort_date, by == VfsSort.BY_DATE, ascending);
+
+        menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener()
+        {
+            @Override
+            public boolean onMenuItemClick(MenuItem item)
+            {
+                final int id = item.getItemId();
+                if (id == MENU_ID_SORT_NAME)
+                {
+                    choose_sort(VfsSort.BY_NAME);
+                }
+                else if (id == MENU_ID_SORT_SIZE)
+                {
+                    choose_sort(VfsSort.BY_SIZE);
+                }
+                else if (id == MENU_ID_SORT_DATE)
+                {
+                    choose_sort(VfsSort.BY_DATE);
+                }
+                return true;
+            }
+        });
+        menu.show();
+    }
+
+    private void add_sort_item(PopupMenu menu, int id, int title_res, boolean is_current, boolean ascending)
+    {
+        String title = getString(title_res);
+        if (is_current)
+        {
+            if (ascending)
+            {
+                title = title + " ▲";
+            }
+            else
+            {
+                title = title + " ▼";
+            }
+        }
+        menu.getMenu().add(Menu.NONE, id, Menu.NONE, title);
+    }
+
+    /**
+     * Same sort again: reverse the order. A new sort starts with its
+     * natural order (name A-Z, size and date biggest / newest first).
+     */
+    private void choose_sort(int by)
+    {
+        if (current_tab == TAB_FOLDERS)
+        {
+            if (folder_sort_by == by)
+            {
+                folder_sort_ascending = !folder_sort_ascending;
+            }
+            else
+            {
+                folder_sort_by = by;
+                folder_sort_ascending = (by == VfsSort.BY_NAME);
+            }
+        }
+        else
+        {
+            if (largest_sort_by == by)
+            {
+                largest_sort_ascending = !largest_sort_ascending;
+            }
+            else
+            {
+                largest_sort_by = by;
+                largest_sort_ascending = (by == VfsSort.BY_NAME);
+            }
+        }
+        apply_current_list();
+    }
+
+    private void show_more_menu(View anchor)
+    {
+        final PopupMenu menu = new PopupMenu(this, anchor);
+        menu.getMenu().add(Menu.NONE, MENU_ID_RESCAN, Menu.NONE, R.string.vfs_menu_rescan);
+        menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener()
+        {
+            @Override
+            public boolean onMenuItemClick(MenuItem item)
+            {
+                if (item.getItemId() == MENU_ID_RESCAN)
+                {
+                    VfsScanner.invalidate_last_result();
+                    start_scan();
+                    load_dir(current_dir);
+                }
+                return true;
+            }
+        });
+        menu.show();
+    }
+}

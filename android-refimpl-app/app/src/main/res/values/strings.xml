@@ -768,4 +768,18 @@
     <string name="vfs_tab_largest">Largest 200</string>
     <string name="vfs_cancel">Cancel</string>
     <string name="vfs_row_folder">Folder</string>
+    <string name="vfs_total_files">in %1$d files</string>
+    <string name="vfs_scan_start">Scanning storage …</string>
+    <string name="vfs_scan_running">Scanning storage … %1$d files so far</string>
+    <string name="vfs_scan_partial">Scan stopped, the numbers are not complete</string>
+    <string name="vfs_loading_dir_start">Reading folder …</string>
+    <string name="vfs_loading_dir">Reading folder … %1$d of %2$d</string>
+    <string name="vfs_dir_error">This folder can not be read</string>
+    <string name="vfs_empty">No files here</string>
+    <string name="vfs_largest_path">The 200 largest files of all folders</string>
+    <string name="vfs_largest_scanning">Scanning … this list changes while the storage is read</string>
+    <string name="vfs_sort_name">Name</string>
+    <string name="vfs_sort_size">Size</string>
+    <string name="vfs_sort_date">Date</string>
+    <string name="vfs_menu_rescan">Scan storage again</string>
 </resources>

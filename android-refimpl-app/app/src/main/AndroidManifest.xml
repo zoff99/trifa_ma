@@ -300,6 +300,12 @@
         </activity>
 
         <activity
+            android:name=".VfsBrowserActivity"
+            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
+            android:label="@string/vfs_title">
+        </activity>
+
+        <activity
             android:name=".NetProfiler"
             android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden">
         </activity>
