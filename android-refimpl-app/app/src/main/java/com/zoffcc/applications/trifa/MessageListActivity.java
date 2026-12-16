@@ -201,6 +201,27 @@ public class MessageListActivity extends AppCompatActivity
     CustomSpinner spinner_filter_msgs = null;
     ChatTabs chat_tabs = null;
     ChatTabPanel chat_tab_panel = null;
+    /** Wait this long before the first tab count, so the message list is on screen first. */
+    private static final long TAB_COUNTS_FIRST_DELAY_MS = 1500;
+    /** Later tab counts (new file, delete) wait only this long. */
+    private static final long TAB_COUNTS_DELAY_MS = 300;
+    private boolean tab_counts_started_once = false;
+    private final Handler tab_counts_handler = new Handler(Looper.getMainLooper());
+    private final Runnable tab_counts_runnable = new Runnable()
+    {
+        @Override
+        public void run()
+        {
+            try
+            {
+                start_chat_tab_counts();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+    };
     final java.util.concurrent.atomic.AtomicInteger tab_counts_generation = new java.util.concurrent.atomic.AtomicInteger(0);
     View chat_search_counter = null;
     TextView chat_search_counter_text = null;
@@ -700,6 +721,28 @@ public class MessageListActivity extends AppCompatActivity
      */
     private void load_chat_tab_counts()
     {
+        try
+        {
+            // several requests in a row (screen resumed, list loaded) become one count
+            long delay_ms = TAB_COUNTS_DELAY_MS;
+            if (!tab_counts_started_once)
+            {
+                // opening the chat: let the message list load and show first
+                delay_ms = TAB_COUNTS_FIRST_DELAY_MS;
+            }
+            tab_counts_handler.removeCallbacks(tab_counts_runnable);
+            tab_counts_handler.postDelayed(tab_counts_runnable, delay_ms);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Starts the background count now. Only called by tab_counts_runnable. */
+    private void start_chat_tab_counts()
+    {
+        tab_counts_started_once = true;
         final long fn = friendnum;
         if (fn == -1)
         {
@@ -1403,6 +1446,7 @@ public class MessageListActivity extends AppCompatActivity
         {
             MessageListFragment.on_list_loaded = null;
         }
+        tab_counts_handler.removeCallbacks(tab_counts_runnable);
         super.onDestroy();
     }
 
