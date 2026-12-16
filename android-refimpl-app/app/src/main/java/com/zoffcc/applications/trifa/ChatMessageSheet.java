@@ -143,6 +143,8 @@ public class ChatMessageSheet
             final TextView preview_title = content.findViewById(R.id.chat_sheet_preview_title);
             preview_title.setMaxLines(Integer.MAX_VALUE);
             preview_title.setEllipsize(null);
+            // the name can be selected and copied (long press on it)
+            preview_title.setTextIsSelectable(true);
             if (outgoing)
             {
                 ((TextView) content.findViewById(R.id.chat_sheet_preview_meta)).setText(
