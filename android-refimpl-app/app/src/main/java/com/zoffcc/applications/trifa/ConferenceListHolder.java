@@ -387,7 +387,10 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
     public boolean onLongClick(final View v)
     {
         Log.i(TAG, "onLongClick");
-        return show_item_menu(v, true);
+
+        // a long press starts the selection mode (or selects one more row)
+        MainListUI.toggle_row_selection("conference:" + this.conference.conference_identifier);
+        return true;
     }
 
     /**

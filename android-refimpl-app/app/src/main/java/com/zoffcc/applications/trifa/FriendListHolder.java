@@ -1127,7 +1127,10 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     public boolean onLongClick(final View v)
     {
         Log.i(TAG, "onLongClick");
-        return show_item_menu(v, true);
+
+        // a long press starts the selection mode (or selects one more row)
+        MainListUI.toggle_row_selection("friend:" + this.friendlist.tox_public_key_string);
+        return true;
     }
 
     /**

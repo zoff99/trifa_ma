@@ -418,7 +418,10 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
     public boolean onLongClick(final View v)
     {
         Log.i(TAG, "onLongClick");
-        return show_item_menu(v, true);
+
+        // a long press starts the selection mode (or selects one more row)
+        MainListUI.toggle_row_selection("group:" + this.group.group_identifier);
+        return true;
     }
 
     /**
