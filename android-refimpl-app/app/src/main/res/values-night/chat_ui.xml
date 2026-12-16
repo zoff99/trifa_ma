@@ -26,4 +26,6 @@
     <color name="chat_surface">#1A2926</color>
     <color name="chat_sheet_card">#223733</color>
     <color name="chat_accent_text">#3FBFA8</color>
+    <color name="chat_swipe_accent">#20A18A</color>
+    <color name="chat_swipe_on_accent">#06201B</color>
 </resources>

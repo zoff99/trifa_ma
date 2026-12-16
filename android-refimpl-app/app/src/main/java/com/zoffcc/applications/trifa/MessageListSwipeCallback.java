@@ -3,14 +3,11 @@ package com.zoffcc.applications.trifa;
 import android.graphics.Canvas;
 import android.util.Log;
 import android.view.View;
-import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
-import static com.zoffcc.applications.trifa.TRIFAGlobals.SWIPE_ICON_ANIM_MS;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.SWIPE_REPLY_ICON_ARMED_SCALE;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.SWIPE_REPLY_THRESHOLD;
 
 /**
@@ -253,16 +250,15 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
         }
     }
 
-    // move the row content with the finger and show the reply reveal behind it.
-    // once the swipe passes the commit threshold the icon "arms": bright amber
-    // highlight + big grow to 150% ("release to quote"). going back under the
-    // threshold calms it down again.
+    // move the row content with the finger and show the reply ring next to it.
+    // the ring fills up while dragging; when the swipe passes the commit
+    // threshold it is full and turns into a filled teal circle ("release to
+    // reply"). going back under the threshold empties it again.
     //
     // active = true while the finger is down (we translate the surface).
     // active = false during the snap-back recover animation: ItemTouchHelper
     // feeds us the interpolated dX (release offset -> 0); we slide the surface
-    // back over the stationary reveal and keep the reveal visible until
-    // clearView() hides it.
+    // back and keep the ring visible until clearView() hides it.
     private void apply_swipe_visuals(View row, float dX, boolean active)
     {
         View surface = row.findViewById(R.id.msg_swipe_surface);
@@ -272,11 +268,11 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
             return;
         }
 
-        ImageView reply_icon = (ImageView) row.findViewById(R.id.swipe_reveal_reply_icon);
+        ChatReplyRingView reply_ring = (ChatReplyRingView) row.findViewById(R.id.swipe_reveal_reply_icon);
 
         if (!active)
         {
-            // recover animation: slide the content back to place. the reveal
+            // recover animation: slide the content back to place. the ring
             // stays put (and visible) underneath until clearView() resets it.
             surface.setTranslationX(dX);
             return;
@@ -290,52 +286,22 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
             return;
         }
 
-        reveal.setBackgroundResource(R.drawable.swipe_reveal_reply_bg);
-        if (reply_icon != null)
-        {
-            reply_icon.setVisibility(View.VISIBLE);
-        }
-
-        // has the swipe crossed the commit threshold?
-        boolean armed = false;
+        // how far is the swipe, compared to the commit threshold?
+        float progress = 0f;
         if (row.getWidth() > 0)
         {
-            armed = (dX >= (row.getWidth() * SWIPE_REPLY_THRESHOLD));
+            progress = dX / (row.getWidth() * SWIPE_REPLY_THRESHOLD);
         }
+        swipe_armed = (progress >= 1f);
 
-        // only animate on the actual crossing, not on every draw frame
-        if (armed != swipe_armed)
+        if (reply_ring != null)
         {
-            swipe_armed = armed;
-            if (reply_icon != null)
-            {
-                int color = getResources_color(row, R.color.swipe_icon_idle);
-                float scale = 1.0f;
-                if (armed)
-                {
-                    color = getResources_color(row, R.color.swipe_reply_icon_armed);
-                    scale = SWIPE_REPLY_ICON_ARMED_SCALE;
-                }
-                reply_icon.setColorFilter(color);
-                reply_icon.animate().scaleX(scale).scaleY(scale).setDuration(SWIPE_ICON_ANIM_MS).start();
-            }
+            reply_ring.setVisibility(View.VISIBLE);
+            reply_ring.setProgress(progress);
         }
     }
 
-    // calm idle look for the reply icon: soft white, normal size.
-    // also cancels a grow/shrink animation that might still be running.
-    private void set_icon_idle(ImageView icon)
-    {
-        if (icon != null)
-        {
-            icon.animate().cancel();
-            icon.setColorFilter(getResources_color(icon, R.color.swipe_icon_idle));
-            icon.setScaleX(1.0f);
-            icon.setScaleY(1.0f);
-        }
-    }
-
-    // put the row back to its normal look: content in place, reveal hidden
+    // put the row back to its normal look: content in place, ring hidden
     private void reset_swipe_visuals(View row)
     {
         View surface = row.findViewById(R.id.msg_swipe_surface);
@@ -348,18 +314,12 @@ public class MessageListSwipeCallback extends ItemTouchHelper.SimpleCallback
         {
             reveal.setBackground(null);
         }
-        ImageView reply_icon = row.findViewById(R.id.swipe_reveal_reply_icon);
-        set_icon_idle(reply_icon);
-        if (reply_icon != null)
+        ChatReplyRingView reply_ring = row.findViewById(R.id.swipe_reveal_reply_icon);
+        if (reply_ring != null)
         {
-            reply_icon.setVisibility(View.GONE);
+            reply_ring.setProgress(0f);
+            reply_ring.setVisibility(View.GONE);
         }
         swipe_armed = false;
-    }
-
-    // small helper so this class does not need a Context of its own
-    private static int getResources_color(View v, int color_res_id)
-    {
-        return v.getResources().getColor(color_res_id);
     }
 }

@@ -31,6 +31,9 @@
     <color name="chat_surface">#FFFFFF</color>
     <color name="chat_sheet_card">#F1F6F5</color>
     <color name="chat_accent_text">#168574</color>
+    <!-- Swipe to reply ring: teal and the icon color on teal. -->
+    <color name="chat_swipe_accent">#168574</color>
+    <color name="chat_swipe_on_accent">#FFFFFF</color>
     <color name="chat_read">#3579F3</color>
     <color name="chat_read_dark">#70BBE6</color>
     <color name="chat_selection">#38168574</color>
@@ -67,6 +70,7 @@
     <!-- Select mode: room for the circle left of every message. -->
     <dimen name="chat_select_gutter">40dp</dimen>
     <dimen name="chat_select_mark">22dp</dimen>
+    <dimen name="chat_swipe_ring">38dp</dimen>
     <dimen name="chat_tab_height">44dp</dimen>
     <dimen name="chat_tab_indicator_height">3dp</dimen>
     <dimen name="chat_tab_placeholder_width">14dp</dimen>

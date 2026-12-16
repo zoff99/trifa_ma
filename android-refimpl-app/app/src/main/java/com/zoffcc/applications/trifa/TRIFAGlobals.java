@@ -78,7 +78,6 @@ public class TRIFAGlobals
     final static float SWIPE_REPLY_THRESHOLD = 0.25f;
     // the reply icon grows even larger than the friendlist swipe icons when
     // armed, so the "release to quote" moment is unmistakable.
-    final static float SWIPE_REPLY_ICON_ARMED_SCALE = 1.5f; // armed reply icon: 150% of normal
 
     static volatile boolean HAVE_INTERNET_CONNECTIVITY = true;
     final static int TOX_BOOTSTRAP_MIN_INTERVAL_SECS = 60; // 60 seconds
