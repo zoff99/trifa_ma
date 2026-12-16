@@ -38,8 +38,9 @@ import androidx.recyclerview.widget.RecyclerView;
  * <p>
  * How to use it:
  * 1) new ChatPeerPanel(activity, drawer_layout, listener)
- * 2) clear(online, offline) empties the list and sets the heading
- * 3) add_peer(...) adds one row at the end
+ * 2) clear(online, offline) starts a new list and sets the heading counts
+ * 3) add_peer(...) adds one row at the end of the new list
+ * The new list is shown in one step, shortly after the last call.
  * All methods must be called on the UI thread.
  */
 public class ChatPeerPanel
@@ -61,6 +62,13 @@ public class ChatPeerPanel
 
     /** The short public key and the counts are drawn smaller than the name. */
     private static final float SMALL_TEXT_SIZE = 0.80f;
+
+    /**
+     * A new peer list arrives as clear() followed by many add_peer() calls.
+     * The visible list is only swapped when no call came for this long, so
+     * the list is never empty in between and keeps its scroll position.
+     */
+    private static final long SHOW_NEW_LIST_DELAY_MS = 150;
 
     /** Role badge sizes, in dp. */
     private static final int BADGE_RADIUS_DP = 20;
@@ -96,7 +104,35 @@ public class ChatPeerPanel
     private final TextView heading;
     private final PeerAdapter adapter;
     private final PeerClickListener click_listener;
-    private final List<Peer> peers = new ArrayList<Peer>();
+    /** The rows on screen. */
+    private List<Peer> peers = new ArrayList<Peer>();
+    /** The rows of the list that is being built right now (null = none). */
+    private List<Peer> incoming_peers = null;
+    private long incoming_online_count = 0;
+    private long incoming_offline_count = 0;
+
+    private final Runnable show_incoming_list = new Runnable()
+    {
+        @Override
+        public void run()
+        {
+            try
+            {
+                if (incoming_peers == null)
+                {
+                    return;
+                }
+                peers = incoming_peers;
+                incoming_peers = null;
+                adapter.notifyDataSetChanged();
+                set_heading(incoming_online_count, incoming_offline_count);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+    };
 
     ChatPeerPanel(Activity activity, DrawerLayout drawer, PeerClickListener click_listener)
     {
@@ -160,14 +196,25 @@ public class ChatPeerPanel
     // content
     // ------------------------------------------------------------------
 
-    /** Removes all rows and sets the heading "Participants  5 online · 12 offline". */
+    /** Waits a moment for more calls, then shows the new list in one step. */
+    private void schedule_show_incoming_list()
+    {
+        panel.removeCallbacks(show_incoming_list);
+        panel.postDelayed(show_incoming_list, SHOW_NEW_LIST_DELAY_MS);
+    }
+
+    /**
+     * Starts a new, empty list with the given counts for the heading. The
+     * old rows stay on screen until the new list is complete.
+     */
     void clear(long online_count, long offline_count)
     {
         try
         {
-            peers.clear();
-            adapter.notifyDataSetChanged();
-            set_heading(online_count, offline_count);
+            incoming_peers = new ArrayList<Peer>();
+            incoming_online_count = online_count;
+            incoming_offline_count = offline_count;
+            schedule_show_incoming_list();
         }
         catch (Exception e)
         {
@@ -192,8 +239,13 @@ public class ChatPeerPanel
             peer.online = online;
             peer.self = self;
             peer.muted = muted;
-            peers.add(peer);
-            adapter.notifyItemInserted(peers.size() - 1);
+            if (incoming_peers == null)
+            {
+                // add without clear() before: continue with a copy of the rows on screen
+                incoming_peers = new ArrayList<Peer>(peers);
+            }
+            incoming_peers.add(peer);
+            schedule_show_incoming_list();
         }
         catch (Exception e)
         {
@@ -421,6 +473,11 @@ public class ChatPeerPanel
         {
             try
             {
+                // the fast scroller can ask for a row that is gone (list got shorter)
+                if ((position < 0) || (position >= peers.size()))
+                {
+                    return "";
+                }
                 return first_letter(peers.get(position).name);
             }
             catch (Exception e)
