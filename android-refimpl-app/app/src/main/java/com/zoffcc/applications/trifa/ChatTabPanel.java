@@ -52,6 +52,13 @@ public class ChatTabPanel
     private static final int ITEM_VOICE = 4;
     private static final int ITEM_SORT = 5;
 
+    /**
+     * The list is shown first with quick data only (name, type, date).
+     * The slower details (real size, real name, storage) are gathered this
+     * much later, so the images show up before the database gets busy, in ms.
+     */
+    private static final int DETAILS_DELAY_MS = 1500;
+
     /** Wait this long before decoding a voice row, so rows that fly by are skipped, in ms. */
     private static final int VOICE_LOAD_DELAY_MS = 250;
 
@@ -105,6 +112,8 @@ public class ChatTabPanel
         String date = "";
         String date_time = "";
         long timestamp = 0;
+        /** Summary card only: false while the sizes are still being gathered. */
+        boolean details_known = false;
         int kind = ChatUI.FT_KIND_OTHER;
         String filename = "";
         long size_total = 0;
@@ -222,6 +231,7 @@ public class ChatTabPanel
                                 return;
                             }
                             show_items(tab, items);
+                            schedule_details(generation, tab, items);
                         }
                     });
                 }
@@ -385,6 +395,57 @@ public class ChatTabPanel
     // building the entries (runs in the background thread)
     // ------------------------------------------------------------------
 
+    /**
+     * Quick file name from the path alone, no database or storage access.
+     * For a content:// uri this is the last part of the decoded uri; the
+     * real name is set later by load_details().
+     */
+    private static String quick_filename(String path)
+    {
+        try
+        {
+            if (path == null)
+            {
+                return "";
+            }
+            String clean = path;
+            if (clean.startsWith("content://"))
+            {
+                clean = android.net.Uri.decode(clean);
+            }
+            final int slash = clean.lastIndexOf('/');
+            if ((slash >= 0) && (slash < clean.length() - 1))
+            {
+                return clean.substring(slash + 1);
+            }
+            return clean;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return "";
+    }
+
+    /** Tab of a file kind: images and videos are media, audio is voice, the rest are files. */
+    private static int tab_of_kind(int kind)
+    {
+        if (kind == ChatUI.FT_KIND_AUDIO)
+        {
+            return MessageListFragment.TAB_VOICE;
+        }
+        if ((kind == ChatUI.FT_KIND_IMAGE) || (kind == ChatUI.FT_KIND_VIDEO))
+        {
+            return MessageListFragment.TAB_MEDIA;
+        }
+        return MessageListFragment.TAB_FILES;
+    }
+
+    /**
+     * Phase 1: builds the list from quick data only (one database query).
+     * Sizes are 0 and the summary shows no total yet; load_details() fills
+     * them in a bit later.
+     */
     private static List<Item> build_items(Context context, int tab, long friendnum)
     {
         final List<Item> items = new ArrayList<>();
@@ -392,41 +453,59 @@ public class ChatTabPanel
         // newest first
         Collections.reverse(files);
 
+        // all messages of this chat are from the same friend: look the name up once
+        String friend_name = null;
+        final String you = context.getString(R.string.chat_you);
+
         final List<Item> rows = new ArrayList<>();
         for (Message m : files)
         {
-            if (MessageListFragment.tab_of_file_message(context, m) != tab)
+            final String filename = quick_filename(m.filename_fullpath);
+            String mime = null;
+            try
+            {
+                mime = java.net.URLConnection.guessContentTypeFromName(filename.toLowerCase(Locale.US));
+            }
+            catch (Exception ignored)
+            {
+            }
+            final int kind = ChatUI.ftKind(mime, filename);
+            if (tab_of_kind(kind) != tab)
             {
                 continue;
             }
-            final String filename = ChatFtOutgoingCard.filename_of(context, m.filename_fullpath,
-                                                                   m.storage_frame_work, m.filetransfer_id);
-            final String mime = ChatFtOutgoingCard.mime_of(context, m.filename_fullpath, m.storage_frame_work,
-                                                           filename);
-            final long size = ChatFtOutgoingCard.filesize_of_message(context, m);
+            if ((m.direction == 0) && (friend_name == null))
+            {
+                friend_name = get_friend_name_from_pubkey(m.tox_friendpubkey);
+            }
+            final String who = (m.direction != 0) ? you : friend_name;
             final long timestamp = ChatUI.messageTimestamp(m);
-            final String who = (m.direction != 0) ? context.getString(R.string.chat_you) :
-                               get_friend_name_from_pubkey(m.tox_friendpubkey);
 
             final Item item = new Item();
             item.message = m;
             item.filename = filename;
             item.mime = mime;
-            try
+            // quick guess of the storage: received files are encrypted,
+            // content:// is the storage framework, the rest are normal files
+            if ((m.filename_fullpath != null) && m.filename_fullpath.startsWith("content://"))
             {
-                item.source = ChatVoiceWaveformExtractor.sourceOf(m.filename_fullpath);
+                item.source = ChatVoiceWaveformExtractor.SOURCE_SAF;
             }
-            catch (Exception e)
+            else if (m.direction == 0)
             {
-                e.printStackTrace();
+                item.source = ChatVoiceWaveformExtractor.SOURCE_VFS;
             }
-            item.kind = ChatUI.ftKind(mime, filename);
+            else
+            {
+                item.source = ChatVoiceWaveformExtractor.SOURCE_FILE;
+            }
+            item.kind = kind;
             item.title = filename;
-            item.size_total = size;
+            item.size_total = 0;
             item.date = short_date(context, timestamp, false);
             item.date_time = short_date(context, timestamp, true);
             item.who = who;
-            item.meta = ChatUI.ftSize(size) + " \u00B7 " + who;
+            item.meta = who;
             item.type = (tab == MessageListFragment.TAB_MEDIA) ? ITEM_THUMB :
                         (tab == MessageListFragment.TAB_VOICE) ? ITEM_VOICE : ITEM_FILE;
             // the month is kept in "count" for the grid sections
@@ -444,14 +523,8 @@ public class ChatTabPanel
         // bar with one colored part per file kind
         final Item summary = new Item();
         summary.type = ITEM_SUMMARY;
-        for (Item row : rows)
-        {
-            summary.count++;
-            summary.size_total += row.size_total;
-            final int color = ChatUI.ftTypeColor(row.mime, row.filename);
-            final Long before = summary.segments.get(color);
-            summary.segments.put(color, ((before != null) ? before : 0L) + row.size_total);
-        }
+        // the total and the colored bar come later, from load_details()
+        summary.count = rows.size();
         final int summary_label;
         if (tab == MessageListFragment.TAB_MEDIA)
         {
@@ -496,6 +569,166 @@ public class ChatTabPanel
             items.add(row);
         }
         return items;
+    }
+
+    /** Slow details of one row, gathered by load_details(). */
+    private static class Details
+    {
+        String filename;
+        String mime;
+        int source;
+        long size;
+    }
+
+    /**
+     * Phase 2 (background thread): real name, type, storage and size of
+     * every row. This asks the database and the storage for each file.
+     */
+    private static List<Details> load_details(Context context, List<Item> items)
+    {
+        final List<Details> result = new ArrayList<>();
+        for (Item item : items)
+        {
+            if (item.message == null)
+            {
+                result.add(null);
+                continue;
+            }
+            final Details d = new Details();
+            final Message m = item.message;
+            try
+            {
+                d.filename = ChatFtOutgoingCard.filename_of(context, m.filename_fullpath, m.storage_frame_work,
+                                                            m.filetransfer_id);
+                d.mime = ChatFtOutgoingCard.mime_of(context, m.filename_fullpath, m.storage_frame_work,
+                                                    d.filename);
+                d.source = ChatVoiceWaveformExtractor.sourceOf(m.filename_fullpath);
+                d.size = ChatFtOutgoingCard.filesize_of_message(context, m);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                d.filename = item.filename;
+                d.mime = item.mime;
+                d.source = item.source;
+                d.size = 0;
+            }
+            result.add(d);
+        }
+        return result;
+    }
+
+    /**
+     * Starts phase 2 a bit later (DETAILS_DELAY_MS), so the first images
+     * are on screen before the database gets busy. The result is dropped
+     * when another tab was opened in the meantime.
+     */
+    private void schedule_details(final int generation, final int tab, final List<Item> items)
+    {
+        final Context app_context = activity.getApplicationContext();
+        list_view.postDelayed(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                if (generation != load_generation)
+                {
+                    return;
+                }
+                new Thread(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        try
+                        {
+                            final List<Details> details = load_details(app_context, items);
+                            activity.runOnUiThread(new Runnable()
+                            {
+                                @Override
+                                public void run()
+                                {
+                                    if (generation == load_generation)
+                                    {
+                                        apply_details(tab, items, details);
+                                    }
+                                }
+                            });
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                }, "chat_tab_panel_details").start();
+            }
+        }, DETAILS_DELAY_MS);
+    }
+
+    /** Puts the details into the rows and fills the summary card (UI thread). */
+    private void apply_details(int tab, List<Item> items, List<Details> details)
+    {
+        try
+        {
+            Item summary = null;
+            long total = 0;
+            final java.util.LinkedHashMap<Integer, Long> segments = new java.util.LinkedHashMap<>();
+            for (int i = 0; i < items.size(); i++)
+            {
+                final Item item = items.get(i);
+                if (item.type == ITEM_SUMMARY)
+                {
+                    summary = item;
+                }
+                final Details d = details.get(i);
+                if (d == null)
+                {
+                    continue;
+                }
+                item.filename = d.filename;
+                item.title = d.filename;
+                item.mime = d.mime;
+                item.source = d.source;
+                item.size_total = d.size;
+                item.meta = ChatUI.ftSize(d.size) + " \u00B7 " + item.who;
+                total += d.size;
+                final int color = ChatUI.ftTypeColor(d.mime, d.filename);
+                final Long before = segments.get(color);
+                segments.put(color, ((before != null) ? before : 0L) + d.size);
+            }
+            if (summary != null)
+            {
+                summary.size_total = total;
+                summary.segments = segments;
+                summary.details_known = true;
+            }
+            if ((tab != MessageListFragment.TAB_MEDIA) && (sort_mode != SORT_NEWEST))
+            {
+                // sorted by size: the sizes are known only now
+                final List<Item> head = new ArrayList<>();
+                final List<Item> rows = new ArrayList<>();
+                for (Item item : items)
+                {
+                    if ((item.type == ITEM_FILE) || (item.type == ITEM_VOICE))
+                    {
+                        rows.add(item);
+                    }
+                    else
+                    {
+                        head.add(item);
+                    }
+                }
+                sort_rows(rows);
+                head.addAll(rows);
+                adapter.set_items(head);
+                return;
+            }
+            adapter.notifyDataSetChanged();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /** Sorts the Files or Voice rows in the order the user picked. */
@@ -714,6 +947,7 @@ public class ChatTabPanel
                             else
                             {
                                 adapter.set_items(items);
+                                schedule_details(generation, tab, items);
                             }
                         }
                     });
@@ -1012,7 +1246,9 @@ public class ChatTabPanel
 
         private void bind_summary(View view, Item item)
         {
-            ((TextView) view.findViewById(R.id.chat_tab_summary_size)).setText(ChatUI.ftSize(item.size_total));
+            // the total is gathered a bit later: show "…" until it is known
+            ((TextView) view.findViewById(R.id.chat_tab_summary_size)).setText(
+                    item.details_known ? ChatUI.ftSize(item.size_total) : "\u2026");
             ((TextView) view.findViewById(R.id.chat_tab_summary_text)).setText(item.summary_text);
             // the colored parts of the bar are as wide as the size they stand for
             final LinearLayout bar = view.findViewById(R.id.chat_tab_summary_bar);
