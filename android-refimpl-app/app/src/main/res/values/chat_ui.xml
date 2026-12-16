@@ -242,4 +242,12 @@
     <style name="Widget.Support.CoordinatorLayout" parent="android:Widget">
         <item name="statusBarBackground">@color/md_black_1000</item>
     </style>
+
+    <!-- Group participants side panel (ChatPeerPanel). -->
+    <dimen name="chat_peer_panel_width">290dp</dimen>
+    <dimen name="chat_peer_row_height">56dp</dimen>
+    <dimen name="chat_peer_avatar_size">34dp</dimen>
+    <dimen name="chat_peer_dot_size">9dp</dimen>
+    <string name="chat_peer_online">online</string>
+    <string name="chat_peer_offline">offline</string>
 </resources>

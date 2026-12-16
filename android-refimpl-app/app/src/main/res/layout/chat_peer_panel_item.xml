@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One participant row of the group side panel: avatar, name + short key, role, online dot. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/chat_peer_row_height"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="6dp">
+
+    <ImageView
+        android:id="@+id/chat_peer_avatar"
+        android:layout_width="@dimen/chat_peer_avatar_size"
+        android:layout_height="@dimen/chat_peer_avatar_size"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/chat_peer_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/chat_text"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/chat_peer_role"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:textColor="@color/chat_metadata"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/chat_peer_dot"
+        android:layout_width="@dimen/chat_peer_dot_size"
+        android:layout_height="@dimen/chat_peer_dot_size"
+        android:layout_marginStart="10dp" />
+</LinearLayout>
