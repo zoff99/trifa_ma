@@ -31,6 +31,13 @@ public class ChatGroupStyle
     /** Size of the delivery dot, in dp. */
     private static final int DOT_DP = 7;
 
+    /**
+     * How strong the peer color stripe is: the peer color is mixed with the
+     * bubble color. 1.0 = full peer color, 0.0 = only the bubble color.
+     */
+    private static final float STRIPE_STRENGTH_LIGHT = 0.55f;
+    private static final float STRIPE_STRENGTH_DARK = 0.50f;
+
     /** The short public key is drawn a bit smaller than the name. */
     private static final float SHORT_ID_SIZE = 0.85f;
 
@@ -63,6 +70,13 @@ public class ChatGroupStyle
         final LayerDrawable layers = new LayerDrawable(new Drawable[]{stripe, fill});
         layers.setLayerInset(1, ChatUI.dp(c, STRIPE_DP), 0, 0, 0);
         return layers;
+    }
+
+    /** Stripe color: the peer color mixed with the bubble color, so it is not too bright. */
+    static int stripe_color(Context c, int peer_color, int bubble_color)
+    {
+        final float strength = ChatUI.night(c) ? STRIPE_STRENGTH_DARK : STRIPE_STRENGTH_LIGHT;
+        return androidx.core.graphics.ColorUtils.blendARGB(bubble_color, peer_color, strength);
     }
 
     /** Normal (not private) incoming bubble color for the current theme. */

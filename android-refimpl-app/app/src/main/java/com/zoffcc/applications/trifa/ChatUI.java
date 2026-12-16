@@ -897,9 +897,9 @@ final class ChatUI
         });
 
         // sand bubble; incoming keeps the stripe in the sender's (normal) color
-        bubble.setBackground(ChatGroupStyle.bubble(c, outgoing,
-                                                   color(c, outgoing ? R.color.chat_private_out : R.color.chat_private_in),
-                                                   outgoing ? 0 : senderColor(c, pubkey)));
+        final int privFill = color(c, outgoing ? R.color.chat_private_out : R.color.chat_private_in);
+        bubble.setBackground(ChatGroupStyle.bubble(c, outgoing, privFill,
+                                                   outgoing ? 0 : ChatGroupStyle.stripe_color(c, senderColor(c, pubkey), privFill)));
         final TextView body = row.findViewById(R.id.m_text);
         if (body != null)
         {
@@ -1597,8 +1597,9 @@ final class ChatUI
             if (multiUser && (!outgoing) && (peerPubkey != null) && (!"-1".equals(peerPubkey)))
             {
                 // group chat: incoming bubble with a stripe in the sender's color
-                bubble.setBackground(ChatGroupStyle.bubble(c, false, ChatGroupStyle.incoming_color(c),
-                                                           senderColor(c, peerPubkey)));
+                final int fill = ChatGroupStyle.incoming_color(c);
+                bubble.setBackground(ChatGroupStyle.bubble(c, false, fill,
+                                                           ChatGroupStyle.stripe_color(c, senderColor(c, peerPubkey), fill)));
             }
             else
             {
