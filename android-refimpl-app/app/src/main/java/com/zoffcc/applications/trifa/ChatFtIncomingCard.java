@@ -8,23 +8,13 @@
  */
 package com.zoffcc.applications.trifa;
 
-import android.content.Context;
-import android.content.Intent;
 import android.graphics.Paint;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-
-import com.bumptech.glide.Priority;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
-import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
-import com.bumptech.glide.request.RequestOptions;
-
-import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 
 /**
  * Shared binding helpers for the incoming file-transfer card
@@ -63,7 +53,7 @@ final class ChatFtIncomingCard
      * transfers and restores the normal look for all other states.
      *
      * For STATE_RECEIVED the caller still decides whether to show the audio
-     * player or an image thumbnail; this method only keeps the time row.
+     * player or the large picture; this method only keeps the time row.
      */
     static void show_state(View itemView, int state)
     {
@@ -147,60 +137,6 @@ final class ChatFtIncomingCard
                 status.setVisibility(View.VISIBLE);
                 status.setText("");
             }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    /**
-     * Loads a thumbnail of a received (encrypted VFS) image into the small
-     * icon tile and opens the image viewer when it is tapped. The caller
-     * builds the viewer intent because it needs the friend pubkey extra.
-     */
-    static void bind_received_thumbnail(Context context, ImageButton preview, ImageView file_icon,
-                                        String vfs_fullpath, final Intent viewer_intent)
-    {
-        try
-        {
-            preview.setVisibility(View.VISIBLE);
-            file_icon.setVisibility(View.GONE);
-
-            preview.setOnTouchListener(new View.OnTouchListener()
-            {
-                @Override
-                public boolean onTouch(View v, MotionEvent event)
-                {
-                    if (event.getAction() == MotionEvent.ACTION_UP)
-                    {
-                        try
-                        {
-                            v.getContext().startActivity(viewer_intent);
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-                    }
-                    return true;
-                }
-            });
-
-            info.guardianproject.iocipher.File vfs_file = new info.guardianproject.iocipher.File(vfs_fullpath);
-
-            final RequestOptions glide_options = new RequestOptions().centerCrop().optionalTransform(
-                    new RoundedCorners((int) dp2px(12)));
-
-            GlideApp.
-                    with(context).
-                    load(vfs_file).
-                    apply(glide_options).
-                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                    skipMemoryCache(false).
-                    priority(Priority.LOW).
-                    placeholder(R.drawable.round_loading_animation).
-                    into(preview);
         }
         catch (Exception e)
         {
