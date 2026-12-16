@@ -31,6 +31,7 @@ import androidx.documentfile.provider.DocumentFile;
 import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
+import static com.zoffcc.applications.trifa.MainActivity.PREF__global_font_size;
 import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages;
 import static com.zoffcc.applications.trifa.MainActivity.selected_messages;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
@@ -354,12 +355,59 @@ final class ChatFtOutgoingCard
         }
     }
 
+    // ------------------------------------------------------------------
+    // text size of the file name and the "TYPE - size" line, the same in every card
+    // ------------------------------------------------------------------
+
+    /**
+     * File name size in sp, one value per step of the text size setting
+     * (PREF__global_font_size 0..6, text messages use 9, 11, 15, 20, 25, 30, 45).
+     * Follows the setting, but grows slower, so a file name still fits.
+     */
+    private static final int[] FILE_NAME_TEXT_SIZE_SP = {12, 13, 15, 17, 19, 21, 23};
+    /** The "TYPE - size" line is this much smaller than the file name, in sp. */
+    private static final int FILE_META_SMALLER_SP = 3;
+    /** The "TYPE - size" line is never smaller than this, in sp. */
+    private static final int FILE_META_MIN_SP = 10;
+
+    /** Sets the text size of the file name and the "TYPE - size" line from the text size setting. */
+    static void apply_text_size(TextView name_view, TextView meta_view)
+    {
+        try
+        {
+            int step = PREF__global_font_size;
+            if (step < 0)
+            {
+                step = 0;
+            }
+            if (step >= FILE_NAME_TEXT_SIZE_SP.length)
+            {
+                step = FILE_NAME_TEXT_SIZE_SP.length - 1;
+            }
+            final int name_sp = FILE_NAME_TEXT_SIZE_SP[step];
+            final int meta_sp = Math.max(FILE_META_MIN_SP, name_sp - FILE_META_SMALLER_SP);
+            if (name_view != null)
+            {
+                name_view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, name_sp);
+            }
+            if (meta_view != null)
+            {
+                meta_view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, meta_sp);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** Fills the file row: name, "TYPE - size" meta line and type icon. */
     static void bind_file_row(TextView name_view, TextView meta_view, ImageView icon_view,
                               String filename, String mime, long filesize)
     {
         try
         {
+            apply_text_size(name_view, meta_view);
             name_view.setText(filename);
             ChatUI.ftBindIcon(icon_view, mime, filename);
             bind_file_meta(meta_view, filename, mime, filesize);

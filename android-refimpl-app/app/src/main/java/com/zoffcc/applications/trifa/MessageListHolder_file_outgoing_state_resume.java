@@ -115,6 +115,7 @@ public class MessageListHolder_file_outgoing_state_resume extends RecyclerView.V
                                                      message.storage_frame_work, filename);
 
         textView.setText(filename);
+        ChatFtOutgoingCard.apply_text_size(textView, ft_file_meta);
         ChatUI.ftBindIcon(ft_file_icon, mimeType, filename);
 
         final boolean is_image = mimeType != null && mimeType.startsWith("image/");

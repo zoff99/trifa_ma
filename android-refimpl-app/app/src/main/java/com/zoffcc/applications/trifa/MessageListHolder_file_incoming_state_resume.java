@@ -116,6 +116,7 @@ public class MessageListHolder_file_incoming_state_resume extends RecyclerView.V
         }
 
         textView.setText(filename);
+        ChatFtOutgoingCard.apply_text_size(textView, ft_file_meta);
         ChatUI.ftBindIcon(ft_file_icon, mimeType, filename);
 
         // --------- progress, percent, speed ---------
