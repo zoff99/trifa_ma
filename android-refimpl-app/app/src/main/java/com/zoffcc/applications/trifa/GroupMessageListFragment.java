@@ -842,19 +842,14 @@ public class GroupMessageListFragment extends Fragment
             // HINT: applies to the default view only (not to search results)
             if ((PREF__messageview_paging) && (!load_all_messages) && (no_search))
             {
-                int count_messages;
-                if (PREF__conference_show_system_messages)
+                // both callers have just counted the messages into messages_count_at_last_load
+                // (the same count query), so use that number. counting 35222 messages a
+                // second time took 17 ms (PERF log "group/query:count")
+                int count_messages = messages_count_at_last_load;
+                if (count_messages < 0)
                 {
-                    count_messages = orma.selectFromGroupMessage().
-                            group_identifierEq(current_group_id.toLowerCase()).
-                            count();
-                }
-                else
-                {
-                    count_messages = orma.selectFromGroupMessage().
-                            group_identifierEq(current_group_id.toLowerCase()).
-                            tox_group_peer_pubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                            count();
+                    // no number yet: count now
+                    count_messages = get_messages_count_full();
                 }
 
                 HelperGeneric.perf_log(TAG, "group/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
