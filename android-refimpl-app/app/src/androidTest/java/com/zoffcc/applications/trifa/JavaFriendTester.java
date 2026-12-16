@@ -239,6 +239,13 @@ public class JavaFriendTester
         // we are connected with "friend" and we are in the 1-on-1 chat with "friend"
         // now press the video call button
         onView(withId(R.id.ml_video_icon)).perform(click());
+
+        // the app asks "Call <friend>?" first. only the positive
+        // button ("Call") really starts the video call
+        wait_(1);
+        screenshot("005b");
+        onView(withId(android.R.id.button1)).inRoot(isDialog()).check(matches(isDisplayed())).perform(click());
+        Log.i(TAG, "AlertDialog: \"Call\" button clicked");
         screenshot("006");
         wait_(15);
 
