@@ -1340,7 +1340,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             {
                 try
                 {
-                    Intent intent = new Intent(getBaseContext(), IOBrowser.class);
+                    Intent intent = new Intent(getBaseContext(), VfsBrowserActivity.class);
                     startActivity(intent);
                 }
                 catch (Exception e)
