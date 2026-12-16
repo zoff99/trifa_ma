@@ -54,7 +54,7 @@ final class MainListUI
     {
     }
 
-    static void decorate(View row, int type)
+    static void decorate(View row, int type, boolean selected)
     {
         if (row == null)
         {
@@ -80,10 +80,31 @@ final class MainListUI
         }
         if (line != null)
         {
-            line.setBackgroundColor(Color.TRANSPARENT);
+            if (selected)
+            {
+                line.setBackgroundColor(color(c, R.color.main_list_selected_tint));
+            }
+            else
+            {
+                line.setBackgroundColor(Color.TRANSPARENT);
+            }
             line.setElevation(0f);
             line.setPadding(dp(c, VALUE_20), dp(c, VALUE_8), dp(c, VALUE_20), dp(c, VALUE_8));
             selectable(line);
+        }
+
+        // the accent circle with a check mark covers the avatar of selected rows
+        final View select_check = row.findViewById(R.id.f_select_check);
+        if (select_check != null)
+        {
+            if (selected)
+            {
+                select_check.setVisibility(View.VISIBLE);
+            }
+            else
+            {
+                select_check.setVisibility(View.GONE);
+            }
         }
 
         final TextView name = row.findViewById(R.id.f_name);

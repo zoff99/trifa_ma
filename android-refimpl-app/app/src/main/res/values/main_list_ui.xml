@@ -11,4 +11,5 @@
     <color name="main_list_accent">#168574</color>
     <color name="main_list_badge">#168574</color>
     <color name="main_list_badge_text">#FFFFFF</color>
+    <color name="main_list_selected_tint">#21168574</color>
 </resources>

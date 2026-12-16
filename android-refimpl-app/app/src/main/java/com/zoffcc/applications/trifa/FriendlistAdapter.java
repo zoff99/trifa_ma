@@ -185,7 +185,7 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
                     break;
             }
 
-            MainListUI.decorate(holder.itemView, type);
+            MainListUI.decorate(holder.itemView, type, MainListSelection.is_selected(item_key(fl2)));
         }
         catch (Exception e)
         {

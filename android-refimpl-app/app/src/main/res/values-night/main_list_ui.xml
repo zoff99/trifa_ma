@@ -10,4 +10,5 @@
     <color name="main_list_accent">#20A18A</color>
     <color name="main_list_badge">#20A18A</color>
     <color name="main_list_badge_text">#FFFFFF</color>
+    <color name="main_list_selected_tint">#3320A18A</color>
 </resources>

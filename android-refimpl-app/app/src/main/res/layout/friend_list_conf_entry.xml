@@ -64,6 +64,16 @@
                 app:civ_border_width="0dp" />
 
             <ImageView
+                android:id="@+id/f_select_check"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/main_list_select_check_bg"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/chat_ic_check"
+                android:visibility="gone" />
+
+            <ImageView
                 android:id="@+id/f_status_icon"
                 android:layout_width="12dp"
                 android:layout_height="12dp"
