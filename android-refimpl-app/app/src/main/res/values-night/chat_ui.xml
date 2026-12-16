@@ -22,4 +22,5 @@
     <!-- Touch ripple overlays for the file-transfer action buttons. -->
     <color name="chat_ft_ripple">#4070BBE6</color>
     <color name="chat_ft_ripple_on_filled">#40000000</color>
+    <color name="chat_selection">#5720A18A</color>
 </resources>

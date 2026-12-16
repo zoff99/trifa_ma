@@ -12,6 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.l4digital.fastscroll.FastScroller;
 import com.zoffcc.applications.sorm.Message;
 
 import java.text.SimpleDateFormat;
@@ -84,6 +85,7 @@ public class ChatTabPanel
         String who = "";
         String mime = null;
         String date = "";
+        String date_time = "";
         int kind = ChatUI.FT_KIND_OTHER;
         String filename = "";
         long size_total = 0;
@@ -382,9 +384,10 @@ public class ChatTabPanel
             item.kind = ChatUI.ftKind(mime, filename);
             item.title = filename;
             item.size_total = size;
-            item.date = ChatUI.date(context, timestamp);
+            item.date = short_date(context, timestamp, false);
+            item.date_time = short_date(context, timestamp, true);
             item.who = who;
-            item.meta = ChatUI.ftSize(size) + " \u2022 " + who;
+            item.meta = ChatUI.ftSize(size) + " \u00B7 " + who;
             item.type = (tab == MessageListFragment.TAB_MEDIA) ? ITEM_THUMB :
                         (tab == MessageListFragment.TAB_VOICE) ? ITEM_VOICE : ITEM_FILE;
             // the month is kept in "count" for the grid sections
@@ -433,6 +436,45 @@ public class ChatTabPanel
         return items;
     }
 
+    /**
+     * Short date like the blueprint: "Today", "Yesterday", "Dec 10", or
+     * "Dec 10, 2025" in another year. With_time adds the time for today.
+     */
+    private static String short_date(Context context, long millis, boolean with_time)
+    {
+        try
+        {
+            final java.util.Calendar day = java.util.Calendar.getInstance();
+            day.setTimeInMillis(millis);
+            final java.util.Calendar today = java.util.Calendar.getInstance();
+            if (ChatUI.sameDay(day, today))
+            {
+                final String label = context.getString(R.string.chat_today);
+                return with_time ? (label + " " + ChatUI.time(context, millis)) : label;
+            }
+            today.add(java.util.Calendar.DAY_OF_YEAR, -1);
+            if (ChatUI.sameDay(day, today))
+            {
+                return context.getString(R.string.chat_yesterday);
+            }
+            int flags = android.text.format.DateUtils.FORMAT_SHOW_DATE | android.text.format.DateUtils.FORMAT_ABBREV_MONTH;
+            if (day.get(java.util.Calendar.YEAR) == today.get(java.util.Calendar.YEAR))
+            {
+                flags = flags | android.text.format.DateUtils.FORMAT_NO_YEAR;
+            }
+            else
+            {
+                flags = flags | android.text.format.DateUtils.FORMAT_SHOW_YEAR;
+            }
+            return android.text.format.DateUtils.formatDateTime(context, millis, flags);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return "";
+    }
+
     // ------------------------------------------------------------------
     // tapping an entry
     // ------------------------------------------------------------------
@@ -462,7 +504,29 @@ public class ChatTabPanel
     // ------------------------------------------------------------------
 
     private class PanelAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
+            implements FastScroller.SectionIndexer
     {
+        /** Bubble text of the fast scroller: the date of the entry. */
+        @Override
+        public CharSequence getSectionText(int position)
+        {
+            try
+            {
+                for (int i = position; i < items.size(); i++)
+                {
+                    if (items.get(i).message != null)
+                    {
+                        return items.get(i).date;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            return "";
+        }
+
         private List<Item> items = new ArrayList<>();
 
         void set_items(List<Item> new_items)
@@ -619,7 +683,7 @@ public class ChatTabPanel
 
         private void bind_voice(final View view, final Item item)
         {
-            ((TextView) view.findViewById(R.id.chat_tab_voice_meta)).setText(item.who + " \u2022 " + item.date);
+            ((TextView) view.findViewById(R.id.chat_tab_voice_meta)).setText(item.who + " \u00B7 " + item.date_time);
             final ChatVoiceWaveformView wave = view.findViewById(R.id.chat_tab_voice_wave);
             final TextView duration = view.findViewById(R.id.chat_tab_voice_duration);
             final String path = item.message.filename_fullpath;

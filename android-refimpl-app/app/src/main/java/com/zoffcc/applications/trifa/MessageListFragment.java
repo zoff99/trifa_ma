@@ -307,6 +307,7 @@ public class MessageListFragment extends Fragment
 
         listingsView.addOnScrollListener(mScrollListener);
         listingsView.setAdapter(adapter);
+        listingsView.addItemDecoration(new ChatSelectDecoration(getContext(), adapter));
 
         // swipe right on a text message (incoming or own) to quote (reply to) it.
         // same reveal-layer pattern as the friendlist pin/unpin swipe.
@@ -842,6 +843,23 @@ public class MessageListFragment extends Fragment
         MainActivity.message_list_dirty_while_away = false;
         HelperGeneric.incmsgflow_log(TAG, "friend/update_all: done dirty=false");
 
+    }
+
+    /** Redraws the select mode circles and moves the rows in or out. */
+    static void refresh_selection_marks()
+    {
+        try
+        {
+            final MessageListFragment fragment = MainActivity.message_list_fragment;
+            if ((fragment != null) && (fragment.listingsView != null))
+            {
+                fragment.listingsView.invalidateItemDecorations();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /** Offset from the top of the list when a message is scrolled into view, in dp. */

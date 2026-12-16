@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tab list row: thin divider at the bottom and a touch ripple. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/chat_ft_ripple">
+    <item>
+        <layer-list>
+            <item android:gravity="bottom" android:height="1dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/chat_ft_track" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

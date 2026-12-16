@@ -1413,6 +1413,87 @@ final class ChatUI
         return m.sent_timestamp;
     }
 
+    /** Text size of the "N selected" title in select mode, in sp. */
+    private static final int SELECT_TITLE_SP = 18;
+
+    /** Alpha of the composer while messages are selected. */
+    private static final float SELECT_COMPOSER_ALPHA = 0.5f;
+
+    /**
+     * Gives the select action bar the chat header look: header color, as
+     * high as the header, Material close icon and a bold white title.
+     * The action bar views belong to AppCompat, so they are found by name.
+     */
+    static void styleActionMode(final Activity a)
+    {
+        a.getWindow().getDecorView().post(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                try
+                {
+                    final View bar = a.findViewById(a.getResources().getIdentifier("action_mode_bar", "id",
+                                                                                   a.getPackageName()));
+                    if (bar == null)
+                    {
+                        return;
+                    }
+                    bar.setBackgroundResource(R.drawable.chat_header_bg);
+                    final View toolbar = a.findViewById(R.id.toolbar);
+                    if ((toolbar != null) && (toolbar.getHeight() > 0))
+                    {
+                        try
+                        {
+                            bar.getClass().getMethod("setContentHeight", int.class).invoke(bar, toolbar.getHeight());
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                    final View close = bar.findViewById(a.getResources().getIdentifier("action_mode_close_button",
+                                                                                       "id", a.getPackageName()));
+                    if (close instanceof ImageView)
+                    {
+                        ((ImageView) close).setImageResource(R.drawable.chat_ic_close);
+                        ((ImageView) close).setImageTintList(
+                                android.content.res.ColorStateList.valueOf(color(a, R.color.chat_on_header)));
+                    }
+                    final View title = bar.findViewById(a.getResources().getIdentifier("action_bar_title", "id",
+                                                                                       a.getPackageName()));
+                    if (title instanceof TextView)
+                    {
+                        ((TextView) title).setTextColor(color(a, R.color.chat_on_header));
+                        ((TextView) title).setTypeface(Typeface.DEFAULT_BOLD);
+                        ((TextView) title).setTextSize(TypedValue.COMPLEX_UNIT_SP, SELECT_TITLE_SP);
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /** Dims the composer while messages are selected. */
+    static void dimComposer(Activity a, boolean dimmed)
+    {
+        try
+        {
+            final View composer = a.findViewById(R.id.emoji_bar);
+            if (composer != null)
+            {
+                composer.setAlpha(dimmed ? SELECT_COMPOSER_ALPHA : 1f);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** Extra space above the first bubble of a group, on top of the 4dp gap. */
     private static final int GROUP_GAP_EXTRA_DP = 6;
 

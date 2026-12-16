@@ -525,6 +525,12 @@ public class ToolbarActionMode implements ActionMode.Callback
                 clear_all_message_selections();
             }
 
+            // friend chat: leave the select look (circles, dimmed composer)
+            if (MainActivity.message_list_activity != null)
+            {
+                ChatUI.dimComposer(MainActivity.message_list_activity, false);
+            }
+
             try
             {
                 if (amode != null)
@@ -533,6 +539,7 @@ public class ToolbarActionMode implements ActionMode.Callback
                     amode_save_menu_item = null;
                     amode_info_menu_item = null;
                 }
+                MessageListFragment.refresh_selection_marks();
             }
             catch (Exception ignored)
             {

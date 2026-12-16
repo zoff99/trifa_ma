@@ -8,11 +8,19 @@
     android:clickable="true"
     android:visibility="gone">
 
-    <androidx.recyclerview.widget.RecyclerView
+    <com.l4digital.fastscroll.FastScrollRecyclerView
         android:id="@+id/chat_tab_list"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:clipToPadding="false" />
+        android:clipToPadding="false"
+        app:bubbleColor="@color/fast_scroller_color"
+        app:bubbleSize="normal"
+        app:bubbleTextColor="#ffffff"
+        app:bubbleTextSize="20sp"
+        app:handleColor="@color/fast_scroller_color"
+        app:hideScrollbar="true"
+        app:showTrack="false"
+        app:trackColor="@color/fast_scroller_color" />
 
     <LinearLayout
         android:id="@+id/chat_tab_skeleton"

@@ -3016,6 +3016,7 @@ public class MessageListActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
+        MessageListFragment.refresh_selection_marks();
         return is_selected;
     }
 
@@ -3060,6 +3061,8 @@ public class MessageListActivity extends AppCompatActivity
                         final ToolbarActionMode callback = new ToolbarActionMode(context);
                         amode = message_list_activity.startSupportActionMode(callback);
                         amode_callback = callback;
+                        ChatUI.styleActionMode(message_list_activity);
+                        ChatUI.dimComposer(message_list_activity, true);
                         amode_save_menu_item = amode.getMenu().findItem(R.id.action_save);
                         amode_info_menu_item = amode.getMenu().findItem(R.id.action_info);
                         ChatUI.select(v, true);
@@ -3105,6 +3108,7 @@ public class MessageListActivity extends AppCompatActivity
                         {
                             amode.setTitle(MainActivity.context_s.getString(R.string.chat_selected, selected_messages.size()));
                         }
+                        MessageListFragment.refresh_selection_marks();
                         ret.ret_value = true;
                         return ret;
                     }

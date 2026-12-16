@@ -28,7 +28,7 @@
     <color name="chat_accent">#168574</color>
     <color name="chat_read">#3579F3</color>
     <color name="chat_read_dark">#70BBE6</color>
-    <color name="chat_selection">#3320A18A</color>
+    <color name="chat_selection">#38168574</color>
     <color name="chat_date_bg">#E2EAE5</color>
     <color name="chat_date_bg_dark">#2B403A</color>
     <color name="chat_composer">#F2F0EB</color>
@@ -56,8 +56,12 @@
     <dimen name="chat_sheet_radius">22dp</dimen>
     <dimen name="chat_sheet_preview_bar">3dp</dimen>
     <dimen name="chat_tab_list_row_icon">44dp</dimen>
+    <dimen name="chat_tab_voice_play">36dp</dimen>
     <dimen name="chat_tab_progress_height">3dp</dimen>
     <dimen name="chat_search_counter_height">36dp</dimen>
+    <!-- Select mode: room for the circle left of every message. -->
+    <dimen name="chat_select_gutter">40dp</dimen>
+    <dimen name="chat_select_mark">22dp</dimen>
     <dimen name="chat_tab_height">44dp</dimen>
     <dimen name="chat_tab_indicator_height">3dp</dimen>
     <dimen name="chat_tab_placeholder_width">14dp</dimen>

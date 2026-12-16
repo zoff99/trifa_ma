@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:background="@drawable/chat_tab_row_bg"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="14dp"
@@ -12,12 +12,12 @@
 
     <ImageView
         android:id="@+id/chat_tab_voice_play"
-        android:layout_width="@dimen/chat_tab_list_row_icon"
-        android:layout_height="@dimen/chat_tab_list_row_icon"
+        android:layout_width="@dimen/chat_tab_voice_play"
+        android:layout_height="@dimen/chat_tab_voice_play"
         android:layout_marginEnd="12dp"
         android:background="@drawable/chat_voice_play_bg"
         android:importantForAccessibility="no"
-        android:padding="10dp"
+        android:padding="7dp"
         app:srcCompat="@drawable/chat_ic_play"
         app:tint="@android:color/white" />
 
