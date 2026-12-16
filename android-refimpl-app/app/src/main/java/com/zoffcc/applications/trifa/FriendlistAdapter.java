@@ -403,7 +403,7 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
 
     // stable identity of a row across list rebuilds: type + public key / conference id / group id.
     // the separator row has its own fixed key (there is at most one).
-    private static String item_key(CombinedFriendsAndConferences item)
+    static String item_key(CombinedFriendsAndConferences item)
     {
         if (item == null)
         {
@@ -783,6 +783,53 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     public static boolean same_item(CombinedFriendsAndConferences a, CombinedFriendsAndConferences b)
     {
         return item_key(a).equals(item_key(b));
+    }
+
+    // ---- multi select helpers (the selection itself lives in MainListSelection) ----
+
+    // rebind all visible rows, so they show the current selection state
+    public void refresh_selection_look()
+    {
+        try
+        {
+            if (this.friendlistitems.size() > 0)
+            {
+                this.notifyItemRangeChanged(0, this.friendlistitems.size(), CHANGE_PAYLOAD);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // keys of all rows the user can currently see, without the separator
+    public List<String> visible_item_keys()
+    {
+        final List<String> keys = new ArrayList<>(this.friendlistitems.size());
+        for (CombinedFriendsAndConferences item : this.friendlistitems)
+        {
+            if ((item != null) && (item.is_friend != COMBINED_IS_SEPARATOR))
+            {
+                keys.add(item_key(item));
+            }
+        }
+        return keys;
+    }
+
+    // the list entries for the given keys. looks in all_items, so selected
+    // rows that are hidden by the search filter are found too.
+    public List<CombinedFriendsAndConferences> items_for_keys(List<String> keys)
+    {
+        final List<CombinedFriendsAndConferences> found = new ArrayList<>();
+        for (CombinedFriendsAndConferences item : this.all_items)
+        {
+            if ((item != null) && keys.contains(item_key(item)))
+            {
+                found.add(item);
+            }
+        }
+        return found;
     }
 
     // swipe pin/unpin step 1: temporarily remove the swiped row from the visible list.
