@@ -73,6 +73,11 @@ public class VfsBrowserActivity extends AppCompatActivity
     private static final int MENU_ID_RESCAN = 10;
     private static final int MENU_ID_COMPACT = 11;
 
+    // the compact menu entry is shown greyed out and can not be tapped, because
+    // compact (VACUUM) can run out of memory on a big storage and kill the app.
+    // set this to true to use it again.
+    private static final boolean COMPACT_MENU_ENABLED = false;
+
     // below this the compact is "probably not worth it" (100 MB)
     private static final long COMPACT_LITTLE_BYTES = 100L * 1024L * 1024L;
 
@@ -1450,7 +1455,9 @@ public class VfsBrowserActivity extends AppCompatActivity
     {
         final PopupMenu menu = new PopupMenu(this, anchor);
         menu.getMenu().add(Menu.NONE, MENU_ID_RESCAN, Menu.NONE, R.string.vfs_menu_rescan);
-        menu.getMenu().add(Menu.NONE, MENU_ID_COMPACT, Menu.NONE, R.string.vfs_menu_compact);
+        final MenuItem compact_item = menu.getMenu().add(Menu.NONE, MENU_ID_COMPACT, Menu.NONE,
+                                                         R.string.vfs_menu_compact);
+        compact_item.setEnabled(COMPACT_MENU_ENABLED);
         menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener()
         {
             @Override
@@ -1462,7 +1469,7 @@ public class VfsBrowserActivity extends AppCompatActivity
                     start_scan();
                     load_dir(current_dir);
                 }
-                else if (item.getItemId() == MENU_ID_COMPACT)
+                else if ((item.getItemId() == MENU_ID_COMPACT) && (COMPACT_MENU_ENABLED))
                 {
                     confirm_compact();
                 }
