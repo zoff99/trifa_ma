@@ -25,6 +25,7 @@ final class VfsFormat
     private static final String DATE_FORMAT_THIS_YEAR = "MMM dd";
     private static final String DATE_FORMAT_OTHER_YEAR = "MMM dd, yyyy";
     private static final String YEAR_FORMAT = "yyyy";
+    private static final String MONTH_FORMAT = "MMM yyyy";
 
     private static final String[] EXT_VIDEO = {"mp4", "mkv", "webm", "mov", "avi", "3gp", "m4v"};
     private static final String[] EXT_IMAGE = {"jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "svg"};
@@ -164,6 +165,26 @@ final class VfsFormat
                 return new SimpleDateFormat(DATE_FORMAT_THIS_YEAR, Locale.getDefault()).format(date);
             }
             return new SimpleDateFormat(DATE_FORMAT_OTHER_YEAR, Locale.getDefault()).format(date);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return "";
+    }
+
+    /**
+     * "Dec 2026" for the fast scroll bubble when sorted by date, "" if unknown.
+     */
+    static String format_month(long mtime_ms)
+    {
+        if (mtime_ms <= 0L)
+        {
+            return "";
+        }
+        try
+        {
+            return new SimpleDateFormat(MONTH_FORMAT, Locale.getDefault()).format(new Date(mtime_ms));
         }
         catch (Exception e)
         {

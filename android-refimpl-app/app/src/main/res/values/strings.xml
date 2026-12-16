@@ -767,4 +767,5 @@
     <string name="vfs_tab_folders">Folders</string>
     <string name="vfs_tab_largest">Largest 200</string>
     <string name="vfs_cancel">Cancel</string>
+    <string name="vfs_row_folder">Folder</string>
 </resources>
