@@ -38,7 +38,7 @@ import androidx.recyclerview.widget.RecyclerView;
  * <p>
  * How to use it:
  * 1) new ChatPeerPanel(activity, drawer_layout, listener)
- * 2) clear(online, offline) starts a new list and sets the heading counts
+ * 2) clear(online, offline) starts a new list and sets the heading "45 (10)"
  * 3) add_peer(...) adds one row at the end of the new list
  * The new list is shown in one step, shortly after the last call.
  * All methods must be called on the UI thread.
@@ -60,7 +60,7 @@ public class ChatPeerPanel
     /** Text on the avatar: white on dark colors, almost black on bright colors. */
     private static final int AVATAR_TEXT_DARK = 0xDE000000;
 
-    /** The short public key and the counts are drawn smaller than the name. */
+    /** The short public key is drawn smaller than the name. */
     private static final float SMALL_TEXT_SIZE = 0.80f;
 
     /**
@@ -253,19 +253,18 @@ public class ChatPeerPanel
         }
     }
 
+    /** Heading "45 (10)": online peers in bold, offline peers in grey brackets. */
     private void set_heading(long online_count, long offline_count)
     {
-        final SpannableStringBuilder text = new SpannableStringBuilder(
-                activity.getString(R.string.chat_participants));
+        final SpannableStringBuilder text = new SpannableStringBuilder(String.valueOf(online_count));
         text.setSpan(new StyleSpan(Typeface.BOLD), 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        final int counts_start = text.length();
-        text.append("  ").append(
-                activity.getString(R.string.chat_participants_counts, online_count, offline_count));
-        text.setSpan(new ForegroundColorSpan(ChatUI.color(activity, R.color.chat_metadata)), counts_start,
+        final int offline_start = text.length();
+        text.append(" (").append(String.valueOf(offline_count)).append(")");
+        text.setSpan(new ForegroundColorSpan(ChatUI.color(activity, R.color.chat_metadata)), offline_start,
                      text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        text.setSpan(new RelativeSizeSpan(SMALL_TEXT_SIZE), counts_start, text.length(),
-                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         heading.setText(text);
+        heading.setContentDescription(
+                activity.getString(R.string.chat_participants_counts, online_count, offline_count));
     }
 
     // ------------------------------------------------------------------
