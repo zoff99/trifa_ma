@@ -1,0 +1,49 @@
+#! /bin/sh
+
+files='
+design_screen_android_29_001_main_list.png
+design_screen_android_29_002_friend_chat.png
+design_screen_android_29_003_friend_header_menu.png
+design_screen_android_29_004_friend_message_sheet.png
+design_screen_android_29_005_friend_info_sheet.png
+design_screen_android_29_006_friend_select_mode.png
+design_screen_android_29_007_friend_search_hits.png
+design_screen_android_29_008_friend_search_no_hit.png
+design_screen_android_29_009_friend_tab_media.png
+design_screen_android_29_010_friend_tab_files.png
+design_screen_android_29_011_friend_tab_voice.png
+design_screen_android_29_012_group_chat.png
+design_screen_android_29_013_group_header_menu.png
+design_screen_android_29_014_group_peer_panel_real.png
+design_screen_android_29_015_group_peer_panel_examples.png
+design_screen_android_29_016_group_private_peer_picker.png
+design_screen_android_29_017_group_search_hits.png
+design_screen_android_29_018_group_search_no_hit.png
+design_screen_android_29_019_group_tab_media.png
+design_screen_android_29_020_group_tab_files.png
+design_screen_android_29_021_group_tab_voice.png
+design_screen_android_29_022_dark_group_chat.png
+design_screen_android_29_023_dark_group_peer_panel.png
+design_screen_android_29_024_dark_main_list.png
+design_screen_android_29_025_dark_friend_chat.png
+design_screen_android_29_026_dark_friend_tab_voice.png
+'
+
+
+
+url_pre='https://github.com/zoff99/trifa_ma/releases/download/nightly/'
+
+_HOME2_=$(dirname $0)
+export _HOME2_
+_HOME_=$(cd $_HOME2_;pwd)
+export _HOME_
+
+basedir="$_HOME_""/../"
+
+cd "$basedir"
+
+for i in $files; do
+    echo $i
+    wget "$url_pre""$i" -O "./fastlane/metadata/android/en-US/images/phoneScreenshots/555_""$i"
+done
+
