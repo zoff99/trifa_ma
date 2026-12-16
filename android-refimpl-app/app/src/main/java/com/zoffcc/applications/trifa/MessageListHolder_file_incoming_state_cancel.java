@@ -170,15 +170,19 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
 
         if (is_image && VFS_ENCRYPT)
         {
-            // thumbnail in the icon tile, tap opens the full-screen viewer
+            // one large picture instead of the file row, tap opens the full-screen viewer
             Intent viewer_intent = new Intent(context, ImageviewerActivity.class);
             viewer_intent.putExtra("image_filename", message.filename_fullpath);
             viewer_intent.putExtra("friend_pubkey", message.tox_friendpubkey);
-            ChatFtIncomingCard.bind_received_thumbnail(context, ft_preview_image, ft_file_icon,
-                                                       message.filename_fullpath, viewer_intent);
+            ChatFtOutgoingCard.show_big_image(itemView,
+                                              new info.guardianproject.iocipher.File(message.filename_fullpath),
+                                              viewer_intent, layout_message_container, onclick_listener,
+                                              onlongclick_listener);
         }
         else if (is_audio && VFS_ENCRYPT)
         {
+            // only the player, no file row
+            ChatFtOutgoingCard.hide_file_row(itemView);
             bind_received_audio(message);
         }
         else

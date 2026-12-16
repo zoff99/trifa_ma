@@ -178,8 +178,9 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
 
             if (is_audio)
             {
-                // inline audio player, same as before but inside the new card
+                // only the player, no file row
                 bindMessageList_repeatedBlock1();
+                ChatFtOutgoingCard.hide_file_row(itemView);
 
                 ft_audio_player.setVisibility(View.VISIBLE);
                 ft_audio_player.refreshPlayer(message.filename_fullpath);
@@ -187,7 +188,7 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
             }
             else if (is_image)
             {
-                // tappable thumbnail in the icon tile
+                // one large picture instead of the file row, tap opens the full-screen viewer
                 Intent viewer_intent = new Intent(context, ImageviewerActivity.class);
                 viewer_intent.putExtra("image_filename", message.storage_frame_work ?
                         Uri.parse(message.filename_fullpath).toString() : message.filename_fullpath);
@@ -196,9 +197,18 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
                 {
                     viewer_intent.putExtra("storage_frame_work", "1");
                 }
-                ChatFtOutgoingCard.bind_thumbnail(context, ft_preview_image, ft_file_icon, mime,
-                                                  message.filename_fullpath, message.storage_frame_work,
-                                                  viewer_intent);
+                Object image_source;
+                if (message.storage_frame_work)
+                {
+                    image_source = Uri.parse(message.filename_fullpath);
+                }
+                else
+                {
+                    image_source = new java.io.File(message.filename_fullpath);
+                }
+                bindMessageList_repeatedBlock1();
+                ChatFtOutgoingCard.show_big_image(itemView, image_source, viewer_intent, layout_message_container,
+                                                  onclick_listener, onlongclick_listener);
             }
             else
             {
