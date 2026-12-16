@@ -128,7 +128,7 @@ dependencyVerification {
         'com.github.piasy:rxandroidaudio:1.7.0:rxandroidaudio-1.7.0.aar:70f93bd866b5dff068744211a441c463196a323a84e0fce5aa917fe9d8228ccc',
         'com.github.zoff99:pkgs_ToxAndroidRefImpl:1.0.219:pkgs_ToxAndroidRefImpl-1.0.219.aar:fbdd841bb0725d5d06009dfae6ae50c7b69ac3afb76209aee5becf8624b88e8c',
         'com.github.zoff99:pkgs_armchaAutoLinkTextView:0.3.0:pkgs_armchaAutoLinkTextView-0.3.0.aar:31e292b56159e6de8e57ccfdbf78add69827493d72238b8c17699d2a08c7486c',
-        'com.github.zoff99:pkgs_guardianprojectIOCipher:1.0.39:pkgs_guardianprojectIOCipher-1.0.39.aar:7bb688f7f167339b17dcf5642f3b8456f93dfb955c1df2f53db87fffe92c8dfd',
+        'com.github.zoff99:pkgs_guardianprojectIOCipher:1.0.40:pkgs_guardianprojectIOCipher-1.0.40.aar:4d9e8634e3686b131fea7adab21f7a604824d85e0007acc337837b35e07e6518',
         'com.github.zoff99:pkgs_hotchemiPermissionsdispatcher-processor:3.2.0:pkgs_hotchemiPermissionsdispatcher-processor-3.2.0.jar:f7374192b263a94f63186dee91cb954c9369122519e4f08e055b72969699b52d',
         'com.github.zoff99:pkgs_hotchemiPermissionsdispatcher:3.2.0:pkgs_hotchemiPermissionsdispatcher-3.2.0.aar:40191c8c726445dcab4fa2a4ef7a7e76186ef154dc385fe07520944fe4720089',
         'com.github.zoff99:pkgs_zoffccAndroidJDBC:1.0.32:pkgs_zoffccAndroidJDBC-1.0.32.aar:2cd06b312e516796192ce880470eae784d81a6bd90d271552b2ee1d5790bfe3b',
