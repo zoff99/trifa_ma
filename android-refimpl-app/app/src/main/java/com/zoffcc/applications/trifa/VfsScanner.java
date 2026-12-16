@@ -54,6 +54,26 @@ final class VfsScanner
         List<VfsEntry> largest = new ArrayList<>();
         boolean finished = false;
         boolean cancelled = false;
+
+        /**
+         * A file was deleted: take it out of the numbers and the list
+         * without scanning everything again. The list of the largest
+         * files then has less than LARGEST_COUNT entries until the next scan.
+         */
+        void remove_file(String path, long size, int kind)
+        {
+            total_bytes -= size;
+            file_count -= 1L;
+            bytes_per_kind[kind] -= size;
+            for (int i = 0; i < largest.size(); i++)
+            {
+                if (largest.get(i).path.equals(path))
+                {
+                    largest.remove(i);
+                    break;
+                }
+            }
+        }
     }
 
     interface Listener
