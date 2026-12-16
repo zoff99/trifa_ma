@@ -837,8 +837,7 @@ final class ChatUI
                     ViewGroup.LayoutParams.WRAP_CONTENT);
             toLp.rightMargin = dp(c, VALUE_4);
             chip.addView(toView, toLp);
-            // One combined "name / shortid" label, styled exactly like
-            // the peer name label of regular group messages.
+            // the name: the only part that may get shorter ("...") when there is no room
             final TextView nameView = new TextView(c);
             nameView.setTag("pm_name");
             nameView.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
@@ -851,7 +850,15 @@ final class ChatUI
             nameView.setMaxLines(1);
             nameView.setEllipsize(android.text.TextUtils.TruncateAt.END);
             nameView.setMaxWidth(dp(c, VALUE_220));
+            // weight 1: if the row is too wide, only the name shrinks
             chip.addView(nameView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                             ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            // " · abc123" (+ " · private"): never shortened, names can be the same
+            final TextView keyView = new TextView(c);
+            keyView.setTag("pm_key");
+            keyView.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
+            keyView.setMaxLines(1);
+            chip.addView(keyView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                              ViewGroup.LayoutParams.WRAP_CONTENT));
             header.addView(chip, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                              ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -875,26 +882,25 @@ final class ChatUI
         toView.setVisibility(outgoing ? View.VISIBLE : View.GONE);
         toView.setTextColor(privMeta);
         final TextView nameView = (TextView) chip.findViewWithTag("pm_name");
-        // "Name · abc123" (+ " · private" on incoming): name in the peer color
-        final android.text.SpannableStringBuilder label = new android.text.SpannableStringBuilder(name);
-        label.setSpan(new android.text.style.ForegroundColorSpan(privPeerColor), 0, name.length(),
-                      android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        final int metaStart = label.length();
-        label.append(" \u00B7 ").append(shortId);
+        final TextView keyView = (TextView) chip.findViewWithTag("pm_key");
+        // "Name" in the peer color, then " · abc123" (+ " · private" on incoming) in grey
+        nameView.setText(name);
+        nameView.setTextColor(privPeerColor);
+        final android.text.SpannableStringBuilder key_label = new android.text.SpannableStringBuilder();
+        key_label.append(" \u00B7 ").append(shortId);
         if (!outgoing)
         {
-            label.append(" \u00B7 ").append(c.getString(R.string.chat_private_label));
+            key_label.append(" \u00B7 ").append(c.getString(R.string.chat_private_label));
         }
-        label.setSpan(new android.text.style.ForegroundColorSpan(privMeta), metaStart, label.length(),
-                      android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        label.setSpan(new android.text.style.RelativeSizeSpan(VALUE_PRIVATE_META_SIZE), metaStart, label.length(),
-                      android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        nameView.setText(label);
-        nameView.setMaxWidth(dp(c, VALUE_220) + dp(c, VALUE_92));
+        key_label.setSpan(new android.text.style.RelativeSizeSpan(VALUE_PRIVATE_META_SIZE), 0, key_label.length(),
+                          android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        keyView.setText(key_label);
+        keyView.setTextColor(privMeta);
         final String clickPubkey = pubkey;
         final String clickGroupId = m.group_identifier;
         final long clickMsgId = m.id;
-        nameView.setOnClickListener(v ->
+        // the whole name line (name and key) opens the peer info
+        chip.setOnClickListener(v ->
         {
             if (!MainActivity.selected_group_messages.contains(clickMsgId))
             {
