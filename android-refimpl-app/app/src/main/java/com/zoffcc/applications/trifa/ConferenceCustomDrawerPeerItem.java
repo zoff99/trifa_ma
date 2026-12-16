@@ -108,8 +108,19 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
                     com.mikepenz.materialdrawer.R.id.material_drawer_description);
             if (role_view != null)
             {
-                role_view.setVisibility(View.VISIBLE);
-                role_view.setText(role_label(c, density));
+                final CharSequence role_text = role_label(c, density);
+                if (role_text == null)
+                {
+                    // role not known (for example an offline peer we have no data for)
+                    role_view.setVisibility(View.GONE);
+                }
+                else
+                {
+                    role_view.setVisibility(View.VISIBLE);
+                    role_view.setText(role_text);
+                    // the theme text color is not made for the dark panel
+                    role_view.setTextColor(ChatUI.metadataColor(c));
+                }
             }
 
             // round avatar with the first letter, in the peer color
@@ -134,7 +145,7 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
         }
     }
 
-    /** The role as text with a colored badge (plain text for a normal user). */
+    /** The role as text with a colored badge (plain text for a normal user, null if unknown). */
     private CharSequence role_label(Context c, float density)
     {
         final int text_res;
@@ -160,10 +171,15 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
             text_res = R.string.chat_role_observer;
             role_icon = c.getDrawable(R.drawable.chat_ic_role_observer).mutate();
         }
+        else if ("u".equals(group_role_char))
+        {
+            // normal user: plain grey text, no badge
+            return c.getString(R.string.chat_role_user);
+        }
         else
         {
-            // normal user (or unknown): plain grey text, no badge
-            return c.getString(R.string.chat_role_user);
+            // unknown role: show nothing instead of guessing
+            return null;
         }
         final android.text.SpannableString text = new android.text.SpannableString(c.getString(text_res));
         text.setSpan(new ChatRoleBadgeSpan(bg, fg, role_icon, density), 0, text.length(),
