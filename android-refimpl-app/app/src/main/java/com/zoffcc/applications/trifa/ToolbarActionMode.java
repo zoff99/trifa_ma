@@ -322,8 +322,18 @@ public class ToolbarActionMode implements ActionMode.Callback
                 {
                     if ((selected_group_messages.isEmpty()) && (MainActivity.group_message_list_activity == null))
                     {
-                        // normal chat view
-                        show_select_message_info(context);
+                        // normal chat view: one message gets the Info sheet
+                        if (MainActivity.selected_messages.size() == 1)
+                        {
+                            final long info_id = MainActivity.selected_messages.iterator().next();
+                            final Message info_message = TrifaToxService.orma.selectFromMessage().
+                                    idEq(info_id).get(0);
+                            ChatMessageSheet.show_info(context, info_message);
+                        }
+                        else
+                        {
+                            show_select_message_info(context);
+                        }
                     }
                     else
                     {

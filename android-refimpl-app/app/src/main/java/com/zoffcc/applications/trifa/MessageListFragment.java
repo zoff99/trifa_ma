@@ -855,6 +855,7 @@ public class MessageListFragment extends Fragment
             {
                 fragment.listingsView.invalidateItemDecorations();
             }
+            MessageListActivity.refresh_tab_panel_selection();
         }
         catch (Exception e)
         {

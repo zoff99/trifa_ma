@@ -28,6 +28,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.HelperFriend.get_friend_name_from_pubkey;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_get_public_key__wrapper;
+import static com.zoffcc.applications.trifa.MainActivity.PREF__allow_open_encrypted_file_via_intent;
 import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_CONTROL.TOX_FILE_CONTROL_CANCEL;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_FILE;
@@ -62,6 +63,10 @@ public class ChatTabPanel
     /** Size of a grid thumbnail in dp (only used as a load limit). */
     private static final int THUMB_LOAD_DP = 150;
 
+    /** Summary bar: corner radius and gap between the colored parts, in dp. */
+    private static final int SUMMARY_BAR_RADIUS_DP = 4;
+    private static final int SUMMARY_BAR_GAP_DP = 2;
+
     /** Corner radius of a grid tile in dp. */
     private static final int THUMB_RADIUS_DP = 6;
 
@@ -89,8 +94,9 @@ public class ChatTabPanel
         int kind = ChatUI.FT_KIND_OTHER;
         String filename = "";
         long size_total = 0;
-        long size_video = 0;
-        long size_image = 0;
+        String summary_text = "";
+        /** Summary bar: bytes per tile color, in the order they appear. */
+        java.util.LinkedHashMap<Integer, Long> segments = new java.util.LinkedHashMap<>();
         int count = 0;
     }
 
@@ -106,6 +112,7 @@ public class ChatTabPanel
     private final TextView empty_text;
     private final View progress;
     private final PanelAdapter adapter = new PanelAdapter();
+    private final ChatTabVoicePlayer voice_player;
     private int load_generation = 0;
     private int shown_tab = MessageListFragment.TAB_ALL;
 
@@ -123,6 +130,15 @@ public class ChatTabPanel
         empty_text = activity.findViewById(R.id.chat_tab_empty_text);
         progress = activity.findViewById(R.id.chat_tab_progress);
         list_view.setAdapter(adapter);
+        voice_player = new ChatTabVoicePlayer(activity, new ChatTabVoicePlayer.Listener()
+        {
+            @Override
+            public void on_player_changed()
+            {
+                // redraw so the play icon and the progress follow the player
+                adapter.notifyDataSetChanged();
+            }
+        });
     }
 
     // ------------------------------------------------------------------
@@ -163,6 +179,7 @@ public class ChatTabPanel
     /** Shows the panel for one tab (Media, Files or Voice) and loads it. */
     void show_tab(final int tab, final long friendnum)
     {
+        voice_player.stop();
         shown_tab = tab;
         load_generation++;
         final int generation = load_generation;
@@ -205,6 +222,7 @@ public class ChatTabPanel
     /** Hides the panel again (back to the message list). */
     void hide()
     {
+        voice_player.stop();
         load_generation++;
         panel.setVisibility(View.GONE);
         empty_view.setVisibility(View.GONE);
@@ -395,28 +413,46 @@ public class ChatTabPanel
             rows.add(item);
         }
 
-        if (tab != MessageListFragment.TAB_MEDIA)
+        if (rows.isEmpty())
         {
             return rows;
         }
 
-        // media: summary card first, then one section per month
+        // every tab starts with a summary card: total size, count, and a
+        // bar with one colored part per file kind
         final Item summary = new Item();
         summary.type = ITEM_SUMMARY;
         for (Item row : rows)
         {
             summary.count++;
             summary.size_total += row.size_total;
-            if (row.kind == ChatUI.FT_KIND_VIDEO)
-            {
-                summary.size_video += row.size_total;
-            }
-            else
-            {
-                summary.size_image += row.size_total;
-            }
+            final int color = ChatUI.ftTypeColor(row.mime, row.filename);
+            final Long before = summary.segments.get(color);
+            summary.segments.put(color, ((before != null) ? before : 0L) + row.size_total);
         }
+        final int summary_label;
+        if (tab == MessageListFragment.TAB_MEDIA)
+        {
+            summary_label = R.string.chat_tab_media_summary;
+        }
+        else if (tab == MessageListFragment.TAB_FILES)
+        {
+            summary_label = R.string.chat_tab_files_summary;
+        }
+        else
+        {
+            summary_label = R.string.chat_tab_voice_summary;
+        }
+        summary.summary_text = context.getString(summary_label, summary.count);
         items.add(summary);
+
+        if (tab != MessageListFragment.TAB_MEDIA)
+        {
+            items.addAll(rows);
+            return items;
+        }
+
+        // media: one grid section per month
 
         final SimpleDateFormat month_format = new SimpleDateFormat("MMMM yyyy", Locale.getDefault());
         String last_month = null;
@@ -479,10 +515,27 @@ public class ChatTabPanel
     // tapping an entry
     // ------------------------------------------------------------------
 
-    private void open_item(Item item)
+    /**
+     * Tap on an entry: voice plays or pauses, images open the viewer,
+     * other files open in another app. Without a way to open the file,
+     * the tap jumps to the message in the chat.
+     * While messages are selected, a tap selects or unselects instead.
+     */
+    private void on_item_tap(View view, Item item)
     {
         try
         {
+            if (ChatSelectDecoration.select_mode_active())
+            {
+                final boolean selected = MainActivity.selected_messages.contains(item.message.id);
+                MessageListActivity.onClick_message_helper(null, selected, item.message);
+                return;
+            }
+            if (item.kind == ChatUI.FT_KIND_AUDIO)
+            {
+                voice_player.toggle(item.message.filename_fullpath);
+                return;
+            }
             if ((item.kind == ChatUI.FT_KIND_IMAGE) && VFS_ENCRYPT)
             {
                 final Intent intent = new Intent(activity, ImageviewerActivity.class);
@@ -491,12 +544,108 @@ public class ChatTabPanel
                 activity.startActivity(intent);
                 return;
             }
+            final boolean in_vfs = (ChatVoiceWaveformExtractor.sourceOf(item.message.filename_fullpath)
+                                    == ChatVoiceWaveformExtractor.SOURCE_VFS);
+            if (in_vfs && PREF__allow_open_encrypted_file_via_intent)
+            {
+                HelperFiletransfer.open_incoming_encrypted_file(activity, item.message);
+                return;
+            }
             listener.on_jump_to_message(item.message.id);
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    /** Long press on an entry: start selecting, like in the chat. */
+    private void on_item_long_press(Item item)
+    {
+        try
+        {
+            if (ChatSelectDecoration.select_mode_active())
+            {
+                final boolean selected = MainActivity.selected_messages.contains(item.message.id);
+                MessageListActivity.onClick_message_helper(null, selected, item.message);
+                return;
+            }
+            voice_player.stop();
+            MessageListActivity.onLongClick_message_helper(activity, null, false, item.message);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Redraws the entries after the selection changed. */
+    void refresh_selection()
+    {
+        try
+        {
+            adapter.notifyDataSetChanged();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Loads the shown tab again without the skeleton, for example after
+     * messages were deleted or a new file arrived.
+     */
+    void reload_quietly(final long friendnum)
+    {
+        if (!is_showing_tab())
+        {
+            return;
+        }
+        load_generation++;
+        final int generation = load_generation;
+        final int tab = shown_tab;
+        final Context app_context = activity.getApplicationContext();
+        new Thread(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                try
+                {
+                    final List<Item> items = build_items(app_context, tab, friendnum);
+                    activity.runOnUiThread(new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            if ((generation != load_generation) || (!is_showing_tab()))
+                            {
+                                return;
+                            }
+                            if (items.isEmpty())
+                            {
+                                show_items(tab, items);
+                            }
+                            else
+                            {
+                                adapter.set_items(items);
+                            }
+                        }
+                    });
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        }, "chat_tab_panel_reload").start();
+    }
+
+    /** Stops a playing voice message (tab change, screen left). */
+    void stop_playing()
+    {
+        voice_player.stop();
     }
 
     // ------------------------------------------------------------------
@@ -607,17 +756,82 @@ public class ChatTabPanel
             }
         }
 
+        /** Tap, long press and the select circle of one entry. */
+        private void bind_touch(final View view, final Item item)
+        {
+            final boolean select_mode = ChatSelectDecoration.select_mode_active();
+            final boolean selected = select_mode && MainActivity.selected_messages.contains(item.message.id);
+            final ImageView mark = view.findViewById(R.id.chat_tab_select_mark);
+            if (mark != null)
+            {
+                mark.setVisibility(select_mode ? View.VISIBLE : View.GONE);
+                mark.setImageResource(selected ? R.drawable.chat_ic_select_on : R.drawable.chat_ic_select_off);
+                mark.setImageTintList(android.content.res.ColorStateList.valueOf(
+                        selected ? ChatUI.color(activity, R.color.chat_accent) :
+                        ((item.type == ITEM_THUMB) ? android.graphics.Color.WHITE :
+                         ChatUI.color(activity, R.color.chat_metadata))));
+            }
+            final View thumb_tint = view.findViewById(R.id.chat_tab_thumb_tint);
+            if (thumb_tint != null)
+            {
+                thumb_tint.setVisibility(selected ? View.VISIBLE : View.GONE);
+            }
+            if ((item.type == ITEM_FILE) || (item.type == ITEM_VOICE))
+            {
+                // a selected row is tinted, the others show their divider
+                if (selected)
+                {
+                    view.setBackgroundColor(ChatUI.color(activity, R.color.chat_selection));
+                }
+                else
+                {
+                    view.setBackgroundResource(R.drawable.chat_tab_row_bg);
+                }
+            }
+            view.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    on_item_tap(view, item);
+                }
+            });
+            view.setOnLongClickListener(new View.OnLongClickListener()
+            {
+                @Override
+                public boolean onLongClick(View v)
+                {
+                    on_item_long_press(item);
+                    return true;
+                }
+            });
+        }
+
         private void bind_summary(View view, Item item)
         {
             ((TextView) view.findViewById(R.id.chat_tab_summary_size)).setText(ChatUI.ftSize(item.size_total));
-            ((TextView) view.findViewById(R.id.chat_tab_summary_text)).setText(
-                    activity.getString(R.string.chat_tab_media_summary, item.count));
-            // the two colored parts of the bar are as wide as the size they stand for
-            final float video = Math.max(1f, (float) item.size_video);
-            final float image = Math.max(1f, (float) item.size_image);
-            ((LinearLayout.LayoutParams) view.findViewById(R.id.chat_tab_summary_video).getLayoutParams()).weight = video;
-            ((LinearLayout.LayoutParams) view.findViewById(R.id.chat_tab_summary_image).getLayoutParams()).weight = image;
-            view.findViewById(R.id.chat_tab_summary_bar).requestLayout();
+            ((TextView) view.findViewById(R.id.chat_tab_summary_text)).setText(item.summary_text);
+            // the colored parts of the bar are as wide as the size they stand for
+            final LinearLayout bar = view.findViewById(R.id.chat_tab_summary_bar);
+            bar.removeAllViews();
+            boolean first = true;
+            for (java.util.Map.Entry<Integer, Long> segment : item.segments.entrySet())
+            {
+                final View part = new View(activity);
+                final android.graphics.drawable.GradientDrawable shape =
+                        new android.graphics.drawable.GradientDrawable();
+                shape.setCornerRadius(ChatUI.dp(activity, SUMMARY_BAR_RADIUS_DP));
+                shape.setColor(segment.getKey());
+                part.setBackground(shape);
+                final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1f, (float) segment.getValue()));
+                if (!first)
+                {
+                    params.setMarginStart(ChatUI.dp(activity, SUMMARY_BAR_GAP_DP));
+                }
+                bar.addView(part, params);
+                first = false;
+            }
         }
 
         private void bind_thumb(View view, final Item item)
@@ -655,14 +869,7 @@ public class ChatTabPanel
                 kind_icon.setImageTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE));
                 kind_icon.setVisibility(View.VISIBLE);
             }
-            view.setOnClickListener(new View.OnClickListener()
-            {
-                @Override
-                public void onClick(View v)
-                {
-                    open_item(item);
-                }
-            });
+            bind_touch(view, item);
         }
 
         private void bind_file(View view, final Item item)
@@ -671,14 +878,7 @@ public class ChatTabPanel
             ((TextView) view.findViewById(R.id.chat_tab_file_name)).setText(item.title);
             ((TextView) view.findViewById(R.id.chat_tab_file_meta)).setText(item.meta);
             ((TextView) view.findViewById(R.id.chat_tab_file_date)).setText(item.date);
-            view.setOnClickListener(new View.OnClickListener()
-            {
-                @Override
-                public void onClick(View v)
-                {
-                    open_item(item);
-                }
-            });
+            bind_touch(view, item);
         }
 
         private void bind_voice(final View view, final Item item)
@@ -688,50 +888,50 @@ public class ChatTabPanel
             final TextView duration = view.findViewById(R.id.chat_tab_voice_duration);
             final String path = item.message.filename_fullpath;
 
-            // start empty, the real wave and duration come from the extractor
-            view.setTag(path);
-            wave.setPeaks(null);
-            wave.setPlayed(0f);
-            duration.setText(R.string.chat_voice_time_unknown);
-            ChatVoiceWaveformExtractor.loadAsync(activity, path, new ChatVoiceWaveformExtractor.Callback()
+            // a row that shows a new voice message starts empty; the real wave
+            // and the duration come from the extractor (it caches them)
+            final boolean new_path = (path == null) || (!path.equals(view.getTag()));
+            if (new_path)
             {
-                @Override
-                public void onReady(ChatVoiceWaveformExtractor.WaveformData data)
+                view.setTag(path);
+                wave.setPeaks(null);
+                duration.setText(R.string.chat_voice_time_unknown);
+                ChatVoiceWaveformExtractor.loadAsync(activity, path, new ChatVoiceWaveformExtractor.Callback()
                 {
-                    // the row may show another voice message by now
-                    if ((data == null) || (path == null) || (!path.equals(view.getTag())))
+                    @Override
+                    public void onReady(ChatVoiceWaveformExtractor.WaveformData data)
                     {
-                        return;
+                        // the row may show another voice message by now
+                        if ((data == null) || (path == null) || (!path.equals(view.getTag())))
+                        {
+                            return;
+                        }
+                        wave.setPeaks(data.peaks);
+                        if (data.duration_ms > 0)
+                        {
+                            duration.setText(ChatVoicePlayerView.format_time(data.duration_ms));
+                        }
                     }
-                    wave.setPeaks(data.peaks);
-                    if (data.duration_ms > 0)
-                    {
-                        duration.setText(ChatVoicePlayerView.format_time(data.duration_ms));
-                    }
-                }
-            });
+                });
+            }
 
-            // the wave would eat the tap for scrubbing: here a tap opens the message
+            // play button shows pause while this row plays, the wave shows the progress
+            final ImageView play = view.findViewById(R.id.chat_tab_voice_play);
+            play.setImageResource(voice_player.is_playing(path) ? R.drawable.chat_ic_pause : R.drawable.chat_ic_play);
+            wave.setPlayed(voice_player.played_fraction(path));
+
+            // the wave would eat the tap for scrubbing: here it acts like a tap on the row
             wave.setOnTouchListener(new View.OnTouchListener()
             {
                 @Override
                 public boolean onTouch(View v, MotionEvent event)
                 {
-                    if (event.getAction() == MotionEvent.ACTION_UP)
-                    {
-                        view.performClick();
-                    }
+                    // hand the touch to the row, so tap and long press work there too
+                    view.onTouchEvent(event);
                     return true;
                 }
             });
-            view.setOnClickListener(new View.OnClickListener()
-            {
-                @Override
-                public void onClick(View v)
-                {
-                    open_item(item);
-                }
-            });
+            bind_touch(view, item);
         }
     }
 }

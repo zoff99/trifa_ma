@@ -11,6 +11,14 @@
     android:paddingBottom="9dp">
 
     <ImageView
+        android:id="@+id/chat_tab_select_mark"
+        android:layout_width="@dimen/chat_select_mark"
+        android:layout_height="@dimen/chat_select_mark"
+        android:layout_marginEnd="10dp"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+    <ImageView
         android:id="@+id/chat_tab_voice_play"
         android:layout_width="@dimen/chat_tab_voice_play"
         android:layout_height="@dimen/chat_tab_voice_play"

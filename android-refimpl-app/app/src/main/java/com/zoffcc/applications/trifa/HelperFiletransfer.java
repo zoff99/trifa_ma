@@ -1557,212 +1557,231 @@ public class HelperFiletransfer
 
                         try
                         {
-                            final Context context = v.getContext();
-
-                            // 1. Validate context
-                            if (context == null)
-                            {
-                                Log.e(TAG, "OpenFile: Context is null, cannot open file.");
-                                return true;
-                            }
-
-                            // 2. Extract fields safely using instanceof
-                            String filename_fullpath = null;
-
-                            try
-                            {
-                                if (msgObj instanceof com.zoffcc.applications.sorm.Message)
-                                {
-                                    filename_fullpath = ((com.zoffcc.applications.sorm.Message) msgObj).filename_fullpath;
-                                }
-                                else if (msgObj instanceof com.zoffcc.applications.sorm.GroupMessage)
-                                {
-                                    filename_fullpath = ((com.zoffcc.applications.sorm.GroupMessage) msgObj).filename_fullpath;
-                                }
-                                else
-                                {
-                                    Log.e(TAG, "OpenFile: Unknown message object type.");
-                                    return true;
-                                }
-                            }
-                            catch (Exception e)
-                            {
-                                Log.e(TAG, "OpenFile: Error extracting fields from message object", e);
-                                return true;
-                            }
-
-                            // 3. Validate that we actually have a path
-                            if (filename_fullpath == null || filename_fullpath.isEmpty())
-                            {
-                                Toast.makeText(context, "File path is missing.", Toast.LENGTH_SHORT).show();
-                                return true;
-                            }
-
-                            // 4. Build the VFS URI strictly for INCOMING files
-                            final android.net.Uri uri;
-                            try
-                            {
-                                String baseUriStr = IOCipherContentProvider.FILES_URI.toString();
-                                if (!baseUriStr.endsWith("/"))
-                                {
-                                    baseUriStr += "/";
-                                }
-
-                                String pathStr = filename_fullpath;
-                                if (pathStr.startsWith("/"))
-                                {
-                                    pathStr = pathStr.substring(1);
-                                }
-
-                                // CRITICAL FIX: Remove ANY double slashes inside the path itself
-                                pathStr = pathStr.replaceAll("/+", "/");
-
-                                String finalUriStr = baseUriStr + pathStr;
-                                uri = android.net.Uri.parse(finalUriStr);
-                            }
-                            catch (Exception e)
-                            {
-                                Log.e(TAG, "OpenFile: Failed to build clean VFS URI", e);
-                                Toast.makeText(context, "Invalid file URI.", Toast.LENGTH_SHORT).show();
-                                return true;
-                            }
-
-                            // 5. Extract clean filename for the Dialog title
-                            String filename_without_path = filename_fullpath;
-                            try
-                            {
-                                int lastSlash = Math.max(filename_fullpath.lastIndexOf('/'), filename_fullpath.lastIndexOf('\\'));
-                                if (lastSlash >= 0 && lastSlash < filename_fullpath.length() - 1)
-                                {
-                                    filename_without_path = filename_fullpath.substring(lastSlash + 1);
-                                }
-                            }
-                            catch (Exception ignored)
-                            {
-                            }
-
-                            // 6. Detect MIME type so the system knows which app to open
-                            String mimeType = "application/octet-stream";
-                            try
-                            {
-                                String resolvedType = context.getContentResolver().getType(uri);
-                                if (resolvedType != null && !resolvedType.isEmpty())
-                                {
-                                    mimeType = resolvedType;
-                                }
-                                else
-                                {
-                                    int lastDotIndex = filename_without_path.lastIndexOf('.');
-                                    if (lastDotIndex > 0)
-                                    {
-                                        String ext = filename_without_path.substring(lastDotIndex + 1).toLowerCase();
-                                        android.webkit.MimeTypeMap myMime = android.webkit.MimeTypeMap.getSingleton();
-                                        String detectedMimeType = myMime.getMimeTypeFromExtension(ext);
-                                        if (detectedMimeType != null)
-                                        {
-                                            mimeType = detectedMimeType;
-                                        }
-                                    }
-                                }
-                            }
-                            catch (Exception e)
-                            {
-                                Log.e(TAG, "OpenFile: Error detecting MIME type, using fallback.", e);
-                            }
-
-                            final String finalMimeType = mimeType;
-                            final String finalFilename = filename_without_path;
-
-                            // 7. Show confirmation dialog before opening
-                            try
-                            {
-                                new android.app.AlertDialog.Builder(context)
-                                        .setIcon(android.R.drawable.ic_menu_view) // Safe standard icon
-                                        .setTitle(finalFilename)
-                                        .setNeutralButton("View", new android.content.DialogInterface.OnClickListener()
-                                        {
-                                            @Override
-                                            public void onClick(android.content.DialogInterface dialog, int which)
-                                            {
-                                                try
-                                                {
-                                                    android.content.Intent viewIntent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
-                                                    viewIntent.setDataAndType(uri, finalMimeType);
-                                                    viewIntent.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-                                                    // CRITICAL FIX: Attach ClipData so permissions are granted reliably
-                                                    viewIntent.setClipData(android.content.ClipData.newRawUri("", uri));
-
-                                                    // Ensure we start it as a new task if context is not an Activity
-                                                    if (!(context instanceof android.app.Activity))
-                                                    {
-                                                        viewIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-                                                    }
-
-                                                    // Let the Android system handle the resolution natively.
-                                                    // If a default app is set, it opens directly. If multiple apps exist,
-                                                    // the system shows the native "Open with" dialog (with "Just once" / "Always").
-                                                    context.startActivity(viewIntent);
-                                                }
-                                                catch (android.content.ActivityNotFoundException e)
-                                                {
-                                                    Toast.makeText(context, "No app found to open this file type.",
-                                                                   Toast.LENGTH_LONG).show();
-                                                }
-                                                catch (Exception e)
-                                                {
-                                                    Log.e(TAG, "OpenFile: Failed to start view intent", e);
-                                                    Toast.makeText(context, "Error opening file.",
-                                                                   Toast.LENGTH_SHORT).show();
-                                                }
-                                            }
-                                        })
-                                        .setNegativeButton("Cancel", null)
-                                        .show();
-                            }
-                            catch (Exception e)
-                            {
-                                // Fallback: If AlertDialog fails (e.g., bad context window token), try to open directly
-                                Log.e(TAG, "OpenFile: Dialog failed, attempting direct open.", e);
-                                try
-                                {
-                                    android.content.Intent viewIntent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
-                                    viewIntent.setDataAndType(uri, finalMimeType);
-                                    viewIntent.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                                    viewIntent.setClipData(android.content.ClipData.newRawUri("", uri));
-
-                                    if (!(context instanceof android.app.Activity))
-                                    {
-                                        viewIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    }
-
-                                    context.startActivity(viewIntent);
-                                }
-                                catch (Exception ex)
-                                {
-                                    Toast.makeText(context, "Cannot open file.", Toast.LENGTH_SHORT).show();
-                                }
-                            }
+                            open_incoming_encrypted_file(v.getContext(), msgObj);
                         }
                         catch (Exception e)
                         {
-                            // Ultimate fallback catch to guarantee this method NEVER crashes the app
-                            Log.e(TAG, "OpenFile: CRITICAL: Unhandled exception in try_to_open_file", e);
-                            try
-                            {
-                                if (v.getContext() != null)
-                                {
-                                    Toast.makeText(v.getContext(), "Critical error opening file.", Toast.LENGTH_SHORT).show();
-                                }
-                            }
-                            catch (Exception ignored)
-                            {
-                            }
+                            e.printStackTrace();
                         }
                     }
                     return true;
                 }
             });
+        }
+    }
+
+    /**
+     * Asks and then opens an incoming file of the encrypted storage in
+     * another app. Used by the chat bubbles and by the Media and Files tabs.
+     * Does nothing when opening encrypted files is switched off.
+     */
+    public static void open_incoming_encrypted_file(final Context context, final Object msgObj)
+    {
+        if (!PREF__allow_open_encrypted_file_via_intent)
+        {
+            return;
+        }
+        try
+        {
+            // 1. Validate context
+            if (context == null)
+            {
+                Log.e(TAG, "OpenFile: Context is null, cannot open file.");
+                return;
+            }
+
+            // 2. Extract fields safely using instanceof
+            String filename_fullpath = null;
+
+            try
+            {
+                if (msgObj instanceof com.zoffcc.applications.sorm.Message)
+                {
+                    filename_fullpath = ((com.zoffcc.applications.sorm.Message) msgObj).filename_fullpath;
+                }
+                else if (msgObj instanceof com.zoffcc.applications.sorm.GroupMessage)
+                {
+                    filename_fullpath = ((com.zoffcc.applications.sorm.GroupMessage) msgObj).filename_fullpath;
+                }
+                else
+                {
+                    Log.e(TAG, "OpenFile: Unknown message object type.");
+                    return;
+                }
+            }
+            catch (Exception e)
+            {
+                Log.e(TAG, "OpenFile: Error extracting fields from message object", e);
+                return;
+            }
+
+            // 3. Validate that we actually have a path
+            if (filename_fullpath == null || filename_fullpath.isEmpty())
+            {
+                Toast.makeText(context, "File path is missing.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // 4. Build the VFS URI strictly for INCOMING files
+            final android.net.Uri uri;
+            try
+            {
+                String baseUriStr = IOCipherContentProvider.FILES_URI.toString();
+                if (!baseUriStr.endsWith("/"))
+                {
+                    baseUriStr += "/";
+                }
+
+                String pathStr = filename_fullpath;
+                if (pathStr.startsWith("/"))
+                {
+                    pathStr = pathStr.substring(1);
+                }
+
+                // CRITICAL FIX: Remove ANY double slashes inside the path itself
+                pathStr = pathStr.replaceAll("/+", "/");
+
+                String finalUriStr = baseUriStr + pathStr;
+                uri = android.net.Uri.parse(finalUriStr);
+            }
+            catch (Exception e)
+            {
+                Log.e(TAG, "OpenFile: Failed to build clean VFS URI", e);
+                Toast.makeText(context, "Invalid file URI.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // 5. Extract clean filename for the Dialog title
+            String filename_without_path = filename_fullpath;
+            try
+            {
+                int lastSlash = Math.max(filename_fullpath.lastIndexOf('/'), filename_fullpath.lastIndexOf('\\'));
+                if (lastSlash >= 0 && lastSlash < filename_fullpath.length() - 1)
+                {
+                    filename_without_path = filename_fullpath.substring(lastSlash + 1);
+                }
+            }
+            catch (Exception ignored)
+            {
+            }
+
+            // 6. Detect MIME type so the system knows which app to open
+            String mimeType = "application/octet-stream";
+            try
+            {
+                String resolvedType = context.getContentResolver().getType(uri);
+                if (resolvedType != null && !resolvedType.isEmpty())
+                {
+                    mimeType = resolvedType;
+                }
+                else
+                {
+                    int lastDotIndex = filename_without_path.lastIndexOf('.');
+                    if (lastDotIndex > 0)
+                    {
+                        String ext = filename_without_path.substring(lastDotIndex + 1).toLowerCase();
+                        android.webkit.MimeTypeMap myMime = android.webkit.MimeTypeMap.getSingleton();
+                        String detectedMimeType = myMime.getMimeTypeFromExtension(ext);
+                        if (detectedMimeType != null)
+                        {
+                            mimeType = detectedMimeType;
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Log.e(TAG, "OpenFile: Error detecting MIME type, using fallback.", e);
+            }
+
+            final String finalMimeType = mimeType;
+            final String finalFilename = filename_without_path;
+
+            // 7. Show confirmation dialog before opening
+            try
+            {
+                new android.app.AlertDialog.Builder(context)
+                        .setIcon(android.R.drawable.ic_menu_view) // Safe standard icon
+                        .setTitle(finalFilename)
+                        .setNeutralButton("View", new android.content.DialogInterface.OnClickListener()
+                        {
+                            @Override
+                            public void onClick(android.content.DialogInterface dialog, int which)
+                            {
+                                try
+                                {
+                                    android.content.Intent viewIntent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
+                                    viewIntent.setDataAndType(uri, finalMimeType);
+                                    viewIntent.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                                    // CRITICAL FIX: Attach ClipData so permissions are granted reliably
+                                    viewIntent.setClipData(android.content.ClipData.newRawUri("", uri));
+
+                                    // Ensure we start it as a new task if context is not an Activity
+                                    if (!(context instanceof android.app.Activity))
+                                    {
+                                        viewIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    }
+
+                                    // Let the Android system handle the resolution natively.
+                                    // If a default app is set, it opens directly. If multiple apps exist,
+                                    // the system shows the native "Open with" dialog (with "Just once" / "Always").
+                                    context.startActivity(viewIntent);
+                                }
+                                catch (android.content.ActivityNotFoundException e)
+                                {
+                                    Toast.makeText(context, "No app found to open this file type.",
+                                                   Toast.LENGTH_LONG).show();
+                                }
+                                catch (Exception e)
+                                {
+                                    Log.e(TAG, "OpenFile: Failed to start view intent", e);
+                                    Toast.makeText(context, "Error opening file.",
+                                                   Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                        })
+                        .setNegativeButton("Cancel", null)
+                        .show();
+            }
+            catch (Exception e)
+            {
+                // Fallback: If AlertDialog fails (e.g., bad context window token), try to open directly
+                Log.e(TAG, "OpenFile: Dialog failed, attempting direct open.", e);
+                try
+                {
+                    android.content.Intent viewIntent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
+                    viewIntent.setDataAndType(uri, finalMimeType);
+                    viewIntent.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    viewIntent.setClipData(android.content.ClipData.newRawUri("", uri));
+
+                    if (!(context instanceof android.app.Activity))
+                    {
+                        viewIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                    }
+
+                    context.startActivity(viewIntent);
+                }
+                catch (Exception ex)
+                {
+                    Toast.makeText(context, "Cannot open file.", Toast.LENGTH_SHORT).show();
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            // Ultimate fallback catch to guarantee this method NEVER crashes the app
+            Log.e(TAG, "OpenFile: CRITICAL: Unhandled exception in try_to_open_file", e);
+            try
+            {
+                if (context != null)
+                {
+                    Toast.makeText(context, "Critical error opening file.", Toast.LENGTH_SHORT).show();
+                }
+            }
+            catch (Exception ignored)
+            {
+            }
         }
     }
 }

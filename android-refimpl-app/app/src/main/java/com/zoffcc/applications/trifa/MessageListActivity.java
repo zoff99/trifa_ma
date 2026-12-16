@@ -201,6 +201,7 @@ public class MessageListActivity extends AppCompatActivity
     CustomSpinner spinner_filter_msgs = null;
     ChatTabs chat_tabs = null;
     ChatTabPanel chat_tab_panel = null;
+    final java.util.concurrent.atomic.AtomicInteger tab_counts_generation = new java.util.concurrent.atomic.AtomicInteger(0);
     View chat_search_counter = null;
     TextView chat_search_counter_text = null;
 
@@ -491,8 +492,17 @@ public class MessageListActivity extends AppCompatActivity
         {
             if (tab == MessageListFragment.TAB_ALL)
             {
+                if ((amode != null) && (chat_tab_panel != null) && chat_tab_panel.is_showing_tab())
+                {
+                    amode.finish();
+                }
                 reset_tabs_to_all();
                 return;
+            }
+            // a selection belongs to the view it was made in
+            if (amode != null)
+            {
+                amode.finish();
             }
             // clear the search first
             messageSearchView.setQuery("", false);
@@ -627,8 +637,15 @@ public class MessageListActivity extends AppCompatActivity
     {
         try
         {
-            if ((chat_tab_panel == null) || (chat_tab_panel.is_showing_tab()))
+            // messages changed (new file, deleted, ...): update the tab counts
+            load_chat_tab_counts();
+            if (chat_tab_panel == null)
             {
+                return;
+            }
+            if (chat_tab_panel.is_showing_tab())
+            {
+                chat_tab_panel.reload_quietly(friendnum);
                 return;
             }
             final MessagelistAdapter adapter = MainActivity.message_list_fragment.adapter;
@@ -684,6 +701,12 @@ public class MessageListActivity extends AppCompatActivity
     private void load_chat_tab_counts()
     {
         final long fn = friendnum;
+        if (fn == -1)
+        {
+            // friend not known yet: keep the grey pills, do not show 0
+            return;
+        }
+        final int generation = tab_counts_generation.incrementAndGet();
         final Context app_context = getApplicationContext();
         new Thread(new Runnable()
         {
@@ -704,7 +727,8 @@ public class MessageListActivity extends AppCompatActivity
                         @Override
                         public void run()
                         {
-                            if (chat_tabs != null)
+                            // only the newest count may be shown, an older one may be stale
+                            if ((chat_tabs != null) && (generation == tab_counts_generation.get()))
                             {
                                 chat_tabs.set_counts(counts[MessageListFragment.TAB_MEDIA],
                                                      counts[MessageListFragment.TAB_FILES],
@@ -1397,6 +1421,10 @@ public class MessageListActivity extends AppCompatActivity
     @Override
     protected void onPause()
     {
+        if (chat_tab_panel != null)
+        {
+            chat_tab_panel.stop_playing();
+        }
         try
         {
             Log.i(TAG, "is_at_bottom=" + MainActivity.message_list_fragment.is_at_bottom);
@@ -1449,9 +1477,6 @@ public class MessageListActivity extends AppCompatActivity
         ChatUI.applyComposerFontSize(this);
         final long perf_t0 = SystemClock.elapsedRealtime();
 
-        // tab counts may have changed while we were away
-        load_chat_tab_counts();
-
         // Log.i(TAG, "onResume:001:friendnum=" + friendnum);
 
         if (friendnum == -1)
@@ -1459,6 +1484,10 @@ public class MessageListActivity extends AppCompatActivity
             friendnum = friendnum_prev;
             // Log.i(TAG, "onResume:001:friendnum(-->friendnum_prev)=" + friendnum);
         }
+
+        // tab counts may have changed while we were away. This must run
+        // after friendnum is known, with -1 every count would be 0
+        load_chat_tab_counts();
 
         change_msg_notification(NOTIFICATION_EDIT_ACTION_REMOVE.value, tox_friend_get_public_key__wrapper(friendnum), null, null);
 
@@ -3008,7 +3037,11 @@ public class MessageListActivity extends AppCompatActivity
                 else
                 {
                     // nothing is selected: a tap opens the message sheet
-                    ChatMessageSheet.show(v.getContext(), v, message_);
+                    // (the tab lists call this without a row view)
+                    if (v != null)
+                    {
+                        ChatMessageSheet.show(v.getContext(), v, message_);
+                    }
                 }
             }
         }
@@ -3018,6 +3051,22 @@ public class MessageListActivity extends AppCompatActivity
         }
         MessageListFragment.refresh_selection_marks();
         return is_selected;
+    }
+
+    /** Redraws the Media, Files or Voice list after the selection changed. */
+    static void refresh_tab_panel_selection()
+    {
+        try
+        {
+            if ((message_list_activity != null) && (message_list_activity.chat_tab_panel != null))
+            {
+                message_list_activity.chat_tab_panel.refresh_selection();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /** Runs one button of the select action bar (used by the message sheet). */

@@ -28,4 +28,20 @@
         android:importantForAccessibility="no"
         app:srcCompat="@drawable/chat_ic_play"
         app:tint="@android:color/white" />
+
+    <View
+        android:id="@+id/chat_tab_thumb_tint"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/chat_selection"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/chat_tab_select_mark"
+        android:layout_width="@dimen/chat_select_mark"
+        android:layout_height="@dimen/chat_select_mark"
+        android:layout_gravity="top|start"
+        android:layout_margin="5dp"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
 </com.zoffcc.applications.trifa.ChatSquareLayout>

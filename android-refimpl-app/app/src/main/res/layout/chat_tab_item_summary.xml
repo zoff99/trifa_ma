@@ -36,24 +36,11 @@
             android:textSize="12sp" />
     </LinearLayout>
 
+    <!-- one colored part per file kind, filled in by the code -->
     <LinearLayout
         android:id="@+id/chat_tab_summary_bar"
         android:layout_width="0dp"
         android:layout_height="7dp"
         android:layout_weight="1"
-        android:orientation="horizontal">
-
-        <View
-            android:id="@+id/chat_tab_summary_video"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="@drawable/chat_summary_bar_left" />
-
-        <View
-            android:id="@+id/chat_tab_summary_image"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginStart="2dp"
-            android:background="@drawable/chat_summary_bar_right" />
-    </LinearLayout>
+        android:orientation="horizontal" />
 </LinearLayout>
