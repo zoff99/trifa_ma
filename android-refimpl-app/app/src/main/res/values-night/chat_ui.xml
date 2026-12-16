@@ -23,4 +23,7 @@
     <color name="chat_ft_ripple">#4070BBE6</color>
     <color name="chat_ft_ripple_on_filled">#40000000</color>
     <color name="chat_selection">#5720A18A</color>
+    <color name="chat_surface">#1A2926</color>
+    <color name="chat_sheet_card">#223733</color>
+    <color name="chat_accent_text">#3FBFA8</color>
 </resources>

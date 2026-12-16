@@ -108,7 +108,7 @@ public class ChatTabs
                     }
                 }
                 view.setText(text);
-                view.setTextColor(ChatUI.color(context, selected ? R.color.chat_accent : R.color.chat_metadata));
+                view.setTextColor(ChatUI.color(context, selected ? R.color.chat_accent_text : R.color.chat_metadata));
                 view.setTypeface(Typeface.DEFAULT, selected ? Typeface.BOLD : Typeface.NORMAL);
                 view.setBackgroundResource(R.drawable.chat_tab_selected);
                 view.getBackground().setAlpha(selected ? 255 : 0);

@@ -3,7 +3,6 @@ package com.zoffcc.applications.trifa;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
-import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -119,8 +118,8 @@ public class ChatMessageSheet
                        });
 
             dialog.setContentView(content);
-            make_sheet_background_transparent(content);
             dialog.show();
+            make_sheet_background_transparent(content);
         }
         catch (Exception e)
         {
@@ -196,8 +195,8 @@ public class ChatMessageSheet
             }
 
             dialog.setContentView(content);
-            make_sheet_background_transparent(content);
             dialog.show();
+            make_sheet_background_transparent(content);
         }
         catch (Exception e)
         {
@@ -238,7 +237,7 @@ public class ChatMessageSheet
                                    int label, boolean is_delete, final Runnable action)
     {
         final View row = LayoutInflater.from(context).inflate(R.layout.chat_sheet_action, rows, false);
-        final int color = ChatUI.color(context, is_delete ? R.color.chat_ft_cancel : R.color.chat_accent);
+        final int color = ChatUI.color(context, is_delete ? R.color.chat_ft_cancel : R.color.chat_accent_text);
         final ImageView icon_view = row.findViewById(R.id.chat_sheet_action_icon);
         icon_view.setImageResource(icon);
         icon_view.setImageTintList(android.content.res.ColorStateList.valueOf(color));
@@ -294,16 +293,36 @@ public class ChatMessageSheet
         }
     }
 
-    /** The sheet draws its own round corners, so the dialog frame must not paint behind it. */
-    private static void make_sheet_background_transparent(View content)
+    /**
+     * The sheet draws its own round corners and colors (light and dark).
+     * The Material bottom sheet frame paints a white background of its own
+     * when it is laid out, so before every draw the frame is made
+     * transparent again (only if it got a background).
+     */
+    private static void make_sheet_background_transparent(final View content)
     {
         try
         {
-            final ViewGroup parent = (ViewGroup) content.getParent();
-            if (parent != null)
+            content.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener()
             {
-                parent.setBackgroundColor(Color.TRANSPARENT);
-            }
+                @Override
+                public boolean onPreDraw()
+                {
+                    try
+                    {
+                        final ViewGroup parent = (ViewGroup) content.getParent();
+                        if ((parent != null) && (parent.getBackground() != null))
+                        {
+                            parent.setBackground(null);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                    return true;
+                }
+            });
         }
         catch (Exception e)
         {

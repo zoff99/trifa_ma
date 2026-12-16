@@ -27,8 +27,8 @@
  </LinearLayout>
  <LinearLayout android:id="@+id/chat_search_counter" android:layout_width="match_parent" android:layout_height="@dimen/chat_search_counter_height" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="10dp" android:background="@drawable/chat_tab_bar_bg" android:visibility="gone">
   <TextView android:id="@+id/chat_search_counter_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/chat_metadata" android:textSize="12.5sp"/>
-  <ImageButton android:id="@+id/chat_search_prev" android:layout_width="40dp" android:layout_height="match_parent" android:background="?attr/selectableItemBackgroundBorderless" app:srcCompat="@drawable/chat_ic_arrow_up" app:tint="@color/chat_accent" android:contentDescription="@string/chat_search_previous"/>
-  <ImageButton android:id="@+id/chat_search_next" android:layout_width="40dp" android:layout_height="match_parent" android:background="?attr/selectableItemBackgroundBorderless" app:srcCompat="@drawable/chat_ic_arrow_down" app:tint="@color/chat_accent" android:contentDescription="@string/chat_search_next"/>
+  <ImageButton android:id="@+id/chat_search_prev" android:layout_width="40dp" android:layout_height="match_parent" android:background="?attr/selectableItemBackgroundBorderless" app:srcCompat="@drawable/chat_ic_arrow_up" app:tint="@color/chat_accent_text" android:contentDescription="@string/chat_search_previous"/>
+  <ImageButton android:id="@+id/chat_search_next" android:layout_width="40dp" android:layout_height="match_parent" android:background="?attr/selectableItemBackgroundBorderless" app:srcCompat="@drawable/chat_ic_arrow_down" app:tint="@color/chat_accent_text" android:contentDescription="@string/chat_search_next"/>
  </LinearLayout>
  <FrameLayout android:id="@+id/chat_content_container" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
   <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">

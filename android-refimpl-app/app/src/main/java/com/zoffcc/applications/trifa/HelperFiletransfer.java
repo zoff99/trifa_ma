@@ -1665,6 +1665,36 @@ public class HelperFiletransfer
             {
             }
 
+            // 6. + 7. ask, then open it in another app
+            show_open_file_dialog(context, uri, filename_without_path);
+        }
+        catch (Exception e)
+        {
+            // Ultimate fallback catch to guarantee this method NEVER crashes the app
+            Log.e(TAG, "OpenFile: CRITICAL: Unhandled exception in try_to_open_file", e);
+            try
+            {
+                if (context != null)
+                {
+                    Toast.makeText(context, "Critical error opening file.", Toast.LENGTH_SHORT).show();
+                }
+            }
+            catch (Exception ignored)
+            {
+            }
+        }
+    }
+
+    /**
+     * Shows the "View / Cancel" dialog for a file and opens it in another
+     * app. Used for all kinds of files: encrypted (incoming), storage
+     * framework and normal files (outgoing).
+     */
+    static void show_open_file_dialog(final Context context, final android.net.Uri uri,
+                                      final String filename_without_path)
+    {
+        try
+        {
             // 6. Detect MIME type so the system knows which app to open
             String mimeType = "application/octet-stream";
             try
@@ -1770,18 +1800,58 @@ public class HelperFiletransfer
         }
         catch (Exception e)
         {
-            // Ultimate fallback catch to guarantee this method NEVER crashes the app
-            Log.e(TAG, "OpenFile: CRITICAL: Unhandled exception in try_to_open_file", e);
-            try
+            Log.e(TAG, "OpenFile: show_open_file_dialog failed", e);
+        }
+    }
+
+    /**
+     * Opens the file of a file message in another app, whatever storage it
+     * is in:
+     * - incoming files are in the encrypted storage
+     * - outgoing files are storage framework (content://) or normal files
+     * Encrypted files follow the "open encrypted files" setting.
+     */
+    static void open_file_message(final Context context, final com.zoffcc.applications.sorm.Message m)
+    {
+        try
+        {
+            final String path = m.filename_fullpath;
+            if ((path == null) || path.isEmpty())
             {
-                if (context != null)
+                Toast.makeText(context, "File path is missing.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            final int source = ChatVoiceWaveformExtractor.sourceOf(path);
+            if (source == ChatVoiceWaveformExtractor.SOURCE_VFS)
+            {
+                if (!PREF__allow_open_encrypted_file_via_intent)
                 {
-                    Toast.makeText(context, "Critical error opening file.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, R.string.chat_open_encrypted_off, Toast.LENGTH_LONG).show();
+                    return;
                 }
+                open_incoming_encrypted_file(context, m);
+                return;
             }
-            catch (Exception ignored)
+            final String filename = ChatFtOutgoingCard.filename_of(context, path, m.storage_frame_work,
+                                                                   m.filetransfer_id);
+            final android.net.Uri uri;
+            if (source == ChatVoiceWaveformExtractor.SOURCE_SAF)
             {
+                // storage framework: the content:// uri can be opened directly
+                uri = android.net.Uri.parse(path);
             }
+            else
+            {
+                // normal file: hand it out through our file provider
+                uri = FileProvider.getUriForFile(context, TRIFAGlobals.EXT2_PROVIDER_AUTHORITY,
+                                                 new java.io.File(path));
+            }
+            show_open_file_dialog(context, uri, filename);
+        }
+        catch (Exception e)
+        {
+            Log.e(TAG, "OpenFile: open_file_message failed", e);
+            Toast.makeText(context, "Cannot open file.", Toast.LENGTH_SHORT).show();
         }
     }
 }

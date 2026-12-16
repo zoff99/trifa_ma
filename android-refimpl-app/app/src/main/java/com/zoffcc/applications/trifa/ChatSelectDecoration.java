@@ -32,7 +32,7 @@ public class ChatSelectDecoration extends RecyclerView.ItemDecoration
         gutter = context.getResources().getDimensionPixelSize(R.dimen.chat_select_gutter);
         mark_size = context.getResources().getDimensionPixelSize(R.dimen.chat_select_mark);
         mark_on = context.getDrawable(R.drawable.chat_ic_select_on).mutate();
-        mark_on.setTint(ChatUI.color(context, R.color.chat_accent));
+        mark_on.setTint(ChatUI.color(context, R.color.chat_accent_text));
         mark_off = context.getDrawable(R.drawable.chat_ic_select_off).mutate();
         mark_off.setTint(ChatUI.color(context, R.color.chat_metadata));
         tint.setColor(ChatUI.color(context, R.color.chat_selection));

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Bottom sheet with round top corners. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="@color/chat_incoming" />
+    <solid android:color="@color/chat_surface" />
     <corners android:topLeftRadius="@dimen/chat_sheet_radius" android:topRightRadius="@dimen/chat_sheet_radius" />
 </shape>

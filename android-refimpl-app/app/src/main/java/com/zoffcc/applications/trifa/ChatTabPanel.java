@@ -28,8 +28,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.HelperFriend.get_friend_name_from_pubkey;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_get_public_key__wrapper;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__allow_open_encrypted_file_via_intent;
-import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_CONTROL.TOX_FILE_CONTROL_CANCEL;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_FILE;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
@@ -89,6 +87,8 @@ public class ChatTabPanel
         String meta = "";
         String who = "";
         String mime = null;
+        /** Where the file is: ChatVoiceWaveformExtractor.SOURCE_VFS, _SAF or _FILE. */
+        int source = ChatVoiceWaveformExtractor.SOURCE_VFS;
         String date = "";
         String date_time = "";
         int kind = ChatUI.FT_KIND_OTHER;
@@ -399,6 +399,14 @@ public class ChatTabPanel
             item.message = m;
             item.filename = filename;
             item.mime = mime;
+            try
+            {
+                item.source = ChatVoiceWaveformExtractor.sourceOf(m.filename_fullpath);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
             item.kind = ChatUI.ftKind(mime, filename);
             item.title = filename;
             item.size_total = size;
@@ -536,27 +544,33 @@ public class ChatTabPanel
                 voice_player.toggle(item.message.filename_fullpath);
                 return;
             }
-            if ((item.kind == ChatUI.FT_KIND_IMAGE) && VFS_ENCRYPT)
+            if (item.kind == ChatUI.FT_KIND_IMAGE)
             {
-                final Intent intent = new Intent(activity, ImageviewerActivity.class);
-                intent.putExtra("image_filename", item.message.filename_fullpath);
-                intent.putExtra("friend_pubkey", item.message.tox_friendpubkey);
-                activity.startActivity(intent);
+                open_image(item);
                 return;
             }
-            final boolean in_vfs = (ChatVoiceWaveformExtractor.sourceOf(item.message.filename_fullpath)
-                                    == ChatVoiceWaveformExtractor.SOURCE_VFS);
-            if (in_vfs && PREF__allow_open_encrypted_file_via_intent)
-            {
-                HelperFiletransfer.open_incoming_encrypted_file(activity, item.message);
-                return;
-            }
-            listener.on_jump_to_message(item.message.id);
+            // every other file opens in another app: encrypted (incoming),
+            // storage framework and normal files (outgoing) the same way
+            HelperFiletransfer.open_file_message(activity, item.message);
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    /** Opens an image in the image viewer, for all three kinds of storage. */
+    private void open_image(Item item)
+    {
+        final Intent intent = new Intent(activity, ImageviewerActivity.class);
+        intent.putExtra("image_filename", item.message.filename_fullpath);
+        intent.putExtra("friend_pubkey", item.message.tox_friendpubkey);
+        if (item.source == ChatVoiceWaveformExtractor.SOURCE_SAF)
+        {
+            // same extra as the outgoing image bubble uses
+            intent.putExtra("storage_frame_work", "1");
+        }
+        activity.startActivity(intent);
     }
 
     /** Long press on an entry: start selecting, like in the chat. */
@@ -767,7 +781,7 @@ public class ChatTabPanel
                 mark.setVisibility(select_mode ? View.VISIBLE : View.GONE);
                 mark.setImageResource(selected ? R.drawable.chat_ic_select_on : R.drawable.chat_ic_select_off);
                 mark.setImageTintList(android.content.res.ColorStateList.valueOf(
-                        selected ? ChatUI.color(activity, R.color.chat_accent) :
+                        selected ? ChatUI.color(activity, R.color.chat_accent_text) :
                         ((item.type == ITEM_THUMB) ? android.graphics.Color.WHITE :
                          ChatUI.color(activity, R.color.chat_metadata))));
             }
@@ -842,15 +856,28 @@ public class ChatTabPanel
             final boolean is_video = (item.kind == ChatUI.FT_KIND_VIDEO);
             play.setVisibility(is_video ? View.VISIBLE : View.GONE);
             kind_icon.setImageResource(ChatUI.ftTypeIcon(item.mime, item.filename));
-            if ((item.kind == ChatUI.FT_KIND_IMAGE) && VFS_ENCRYPT)
+            if (item.kind == ChatUI.FT_KIND_IMAGE)
             {
-                // images show the real picture, loaded from the encrypted storage
+                // images show the real picture, from wherever the file is
                 view.setBackgroundResource(R.drawable.chat_thumb_bg);
                 kind_icon.setVisibility(View.GONE);
                 image.setVisibility(View.VISIBLE);
                 final int load_size = ChatUI.dp(activity, THUMB_LOAD_DP);
+                final Object model;
+                if (item.source == ChatVoiceWaveformExtractor.SOURCE_SAF)
+                {
+                    model = android.net.Uri.parse(item.message.filename_fullpath);
+                }
+                else if (item.source == ChatVoiceWaveformExtractor.SOURCE_FILE)
+                {
+                    model = new java.io.File(item.message.filename_fullpath);
+                }
+                else
+                {
+                    model = new info.guardianproject.iocipher.File(item.message.filename_fullpath);
+                }
                 GlideApp.with(activity).
-                        load(new info.guardianproject.iocipher.File(item.message.filename_fullpath)).
+                        load(model).
                         diskCacheStrategy(DiskCacheStrategy.RESOURCE).
                         override(load_size, load_size).
                         centerCrop().
