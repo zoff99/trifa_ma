@@ -10646,6 +10646,10 @@ public class MainActivity extends AppCompatActivity
         boolean update_message_list = false;
         boolean update_friend_list = false;
         String dialog_text = "";
+        // own copy of the message ids: selected_messages is a shared list
+        // and is changed again (clear + add) by the next delete call, while
+        // this task is still running in the background
+        private final List<Long> messages_to_delete;
 
         delete_selected_messages_asynchtask(Context c, ProgressDialog progressDialog2, boolean update_message_list, boolean update_friend_list, String dialog_text)
         {
@@ -10654,20 +10658,21 @@ public class MainActivity extends AppCompatActivity
             this.update_message_list = update_message_list;
             this.update_friend_list = update_friend_list;
             this.dialog_text = dialog_text;
+            this.messages_to_delete = new ArrayList<Long>(selected_messages);
         }
 
         @Override
         protected String doInBackground(Void... voids)
         {
             // sort ascending (lowest ID on top)
-            Collections.sort(selected_messages, new Comparator<Long>()
+            Collections.sort(messages_to_delete, new Comparator<Long>()
             {
                 public int compare(Long o1, Long o2)
                 {
                     return o1.compareTo(o2);
                 }
             });
-            Iterator i = selected_messages.iterator();
+            Iterator i = messages_to_delete.iterator();
 
             while (i.hasNext())
             {
