@@ -259,6 +259,99 @@ final class ChatFtOutgoingCard
         return Math.max(size, 0);
     }
 
+    // ------------------------------------------------------------------
+    // file size without blocking the UI thread
+    // ------------------------------------------------------------------
+
+    /** How many file sizes are remembered (message id -> size in bytes). */
+    private static final int FILESIZE_CACHE_ENTRIES = 500;
+    /** Returned by cached_filesize() when the size is not known yet. */
+    static final long FILESIZE_NOT_CACHED = -1;
+
+    private static final android.util.LruCache<Long, Long> filesize_cache =
+            new android.util.LruCache<Long, Long>(FILESIZE_CACHE_ENTRIES);
+    /** One background thread for all size lookups, so they run one after the other. */
+    private static final java.util.concurrent.ExecutorService filesize_executor =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
+    private static final android.os.Handler filesize_ui_handler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+
+    /** Gets the result of load_filesize_async(), on the UI thread. */
+    interface FilesizeListener
+    {
+        void on_filesize(long message_id, long filesize);
+    }
+
+    /** The remembered size of a file message, or FILESIZE_NOT_CACHED. Never blocks. */
+    static long cached_filesize(long message_id)
+    {
+        try
+        {
+            final Long size = filesize_cache.get(message_id);
+            if (size != null)
+            {
+                return size;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return FILESIZE_NOT_CACHED;
+    }
+
+    /**
+     * Looks up the size of a file message in a background thread (see
+     * filesize_of_message), remembers it and then calls the listener on
+     * the UI thread. Use this while drawing list rows.
+     */
+    static void load_filesize_async(final Context context, final com.zoffcc.applications.sorm.Message m,
+                                    final FilesizeListener listener)
+    {
+        try
+        {
+            final Context app_context = context.getApplicationContext();
+            filesize_executor.execute(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    try
+                    {
+                        final long size = filesize_of_message(app_context, m);
+                        if (size > 0)
+                        {
+                            filesize_cache.put(m.id, size);
+                        }
+                        filesize_ui_handler.post(new Runnable()
+                        {
+                            @Override
+                            public void run()
+                            {
+                                try
+                                {
+                                    listener.on_filesize(m.id, size);
+                                }
+                                catch (Exception e)
+                                {
+                                    e.printStackTrace();
+                                }
+                            }
+                        });
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** Fills the file row: name, "TYPE - size" meta line and type icon. */
     static void bind_file_row(TextView name_view, TextView meta_view, ImageView icon_view,
                               String filename, String mime, long filesize)
@@ -267,6 +360,19 @@ final class ChatFtOutgoingCard
         {
             name_view.setText(filename);
             ChatUI.ftBindIcon(icon_view, mime, filename);
+            bind_file_meta(meta_view, filename, mime, filesize);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Fills only the "TYPE - size" meta line (size 0 = type only). */
+    static void bind_file_meta(TextView meta_view, String filename, String mime, long filesize)
+    {
+        try
+        {
             String meta = ChatUI.ftTypeLabel(mime, filename);
             if (filesize > 0)
             {

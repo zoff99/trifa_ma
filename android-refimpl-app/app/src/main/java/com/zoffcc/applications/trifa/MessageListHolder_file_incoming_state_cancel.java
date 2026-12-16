@@ -114,8 +114,32 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
         // file row: name + "TYPE - size" + type icon
         final String filename = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath, false, message.filetransfer_id);
         final String mime = ChatFtOutgoingCard.mime_of(context, message.filename_fullpath, false, filename);
-        final long filesize = ChatFtOutgoingCard.filesize_of_message(context, message);
-        ChatFtOutgoingCard.bind_file_row(textView, ft_file_meta, ft_file_icon, filename, mime, filesize);
+        // the size lookup needs the database (and sometimes the storage), so it must not
+        // run here while the row is drawn: use the remembered size, or load it in the
+        // background and fill it in when it arrives
+        final long cached_filesize = ChatFtOutgoingCard.cached_filesize(message.id);
+        if (cached_filesize != ChatFtOutgoingCard.FILESIZE_NOT_CACHED)
+        {
+            ChatFtOutgoingCard.bind_file_row(textView, ft_file_meta, ft_file_icon, filename, mime, cached_filesize);
+        }
+        else
+        {
+            // size 0 = the meta line shows only the type for now
+            ChatFtOutgoingCard.bind_file_row(textView, ft_file_meta, ft_file_icon, filename, mime, 0);
+            ChatFtOutgoingCard.load_filesize_async(context, message, new ChatFtOutgoingCard.FilesizeListener()
+            {
+                @Override
+                public void on_filesize(long message_id, long filesize)
+                {
+                    // the row may show another message by now (recycled): then do nothing
+                    if ((message_ != null) && (message_.id == message_id))
+                    {
+                        // only the meta line: the icon may be a thumbnail by now
+                        ChatFtOutgoingCard.bind_file_meta(ft_file_meta, filename, mime, filesize);
+                    }
+                }
+            });
+        }
 
         // selection state (the row tint itself is painted by ChatUI.decorate)
         is_selected = !selected_messages.isEmpty() && selected_messages.contains(message.id);
