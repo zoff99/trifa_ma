@@ -208,7 +208,7 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
                 }
                 bindMessageList_repeatedBlock1();
                 ChatFtOutgoingCard.show_big_image(itemView, image_source, viewer_intent, layout_message_container,
-                                                  onclick_listener, onlongclick_listener);
+                                                  onclick_listener, onlongclick_listener, false);
             }
             else
             {

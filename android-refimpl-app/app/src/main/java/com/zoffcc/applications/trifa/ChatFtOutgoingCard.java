@@ -31,6 +31,7 @@ import androidx.documentfile.provider.DocumentFile;
 import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
+import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages;
 import static com.zoffcc.applications.trifa.MainActivity.selected_messages;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
@@ -620,10 +621,11 @@ final class ChatFtOutgoingCard
      * @param image_source what Glide loads: an iocipher File (received, encrypted),
      *                     a java.io.File or a content Uri (sent)
      * @param bubble       the bubble view that the tap / long press listeners expect
+     * @param group_chat   true in a group chat: it keeps its own list of selected messages
      */
     static void show_big_image(View itemView, Object image_source, final Intent viewer_intent, final View bubble,
                                final View.OnClickListener bubble_click,
-                               final View.OnLongClickListener bubble_long_click)
+                               final View.OnLongClickListener bubble_long_click, final boolean group_chat)
     {
         try
         {
@@ -642,7 +644,16 @@ final class ChatFtOutgoingCard
                 {
                     try
                     {
-                        if (!selected_messages.isEmpty())
+                        boolean select_mode;
+                        if (group_chat)
+                        {
+                            select_mode = !selected_group_messages.isEmpty();
+                        }
+                        else
+                        {
+                            select_mode = !selected_messages.isEmpty();
+                        }
+                        if (select_mode)
                         {
                             // select mode: a tap selects or unselects, it does not open
                             bubble_click.onClick(bubble);

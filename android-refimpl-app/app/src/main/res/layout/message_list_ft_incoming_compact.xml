@@ -35,6 +35,14 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
+                    <!-- group chat only: sender name and short key, styled by ChatUI.decorate -->
+                    <TextView
+                        android:id="@+id/peer_name_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:visibility="gone" />
+
                     <!-- file row: icon tile + name + size + small cancel button -->
                     <LinearLayout
                         android:id="@+id/ft_file_row"

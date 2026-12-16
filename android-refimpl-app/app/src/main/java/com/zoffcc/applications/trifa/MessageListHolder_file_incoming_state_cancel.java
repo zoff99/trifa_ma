@@ -177,7 +177,7 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
             ChatFtOutgoingCard.show_big_image(itemView,
                                               new info.guardianproject.iocipher.File(message.filename_fullpath),
                                               viewer_intent, layout_message_container, onclick_listener,
-                                              onlongclick_listener);
+                                              onlongclick_listener, false);
         }
         else if (is_audio && VFS_ENCRYPT)
         {
