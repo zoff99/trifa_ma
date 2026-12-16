@@ -52,12 +52,6 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
     private static final int VALUE_6 = 6;
     private static final int VALUE_10 = 10;
 
-    /** The short public key is drawn a bit smaller than the name. */
-    private static final float SHORT_ID_SIZE = 0.85f;
-
-    /** Dark mode only: how far the avatar color is pulled toward the panel color (0..1). */
-    private static final float AVATAR_DIM_NIGHT = 0.35f;
-
     ImageView icon = null;
     String peer_pubkey = null;
     boolean have_avatar_for_pubkey = false;
@@ -66,154 +60,6 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
     {
         this.peer_pubkey = peer_pubkey;
         this.have_avatar_for_pubkey = have_avatar_for_pubkey;
-    }
-
-    /** Group participants only: the name to show and the role ("F", "M", "u", "_" or ""). */
-    String group_display_name = null;
-    String group_role_char = "";
-
-    /** Group participants only: color of the online dot on the right (0 = no dot handling). */
-    int group_dot_color = 0;
-
-    ConferenceCustomDrawerPeerItem withGroupDotColor(int dot_color)
-    {
-        this.group_dot_color = dot_color;
-        return this;
-    }
-
-    /** Makes this item a group participant row: "Name · abc123", role badge below, letter avatar. */
-    ConferenceCustomDrawerPeerItem withGroupPeer(String display_name, String role_char)
-    {
-        this.group_display_name = display_name;
-        this.group_role_char = (role_char == null) ? "" : role_char;
-        return this;
-    }
-
-    /** Draws the group participant row (sheet 10, participants panel). */
-    private void bind_group_peer(View item_view)
-    {
-        try
-        {
-            final Context c = item_view.getContext();
-            final float density = c.getResources().getDisplayMetrics().density;
-
-            // "Name · abc123": the short key, because names can be the same
-            final android.widget.TextView name_view = item_view.findViewById(
-                    com.mikepenz.materialdrawer.R.id.material_drawer_name);
-            if (name_view != null)
-            {
-                final android.text.SpannableStringBuilder label =
-                        new android.text.SpannableStringBuilder(group_display_name);
-                label.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, label.length(),
-                              android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                final int meta_start = label.length();
-                label.append(" \u00B7 ").append(ChatUI.shortPeerId(peer_pubkey));
-                label.setSpan(new android.text.style.ForegroundColorSpan(ChatUI.metadataColor(c)), meta_start,
-                              label.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                label.setSpan(new android.text.style.RelativeSizeSpan(SHORT_ID_SIZE), meta_start, label.length(),
-                              android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                name_view.setText(label);
-            }
-
-            // online dot: the drawer paints a badge background behind the dot (a transparent
-            // color counts as "not set" and gives a dark box in dark mode), so remove it
-            final android.widget.TextView badge_view = item_view.findViewById(
-                    com.mikepenz.materialdrawer.R.id.material_drawer_badge);
-            if ((badge_view != null) && (group_dot_color != 0))
-            {
-                badge_view.setBackground(null);
-                badge_view.setTextColor(group_dot_color);
-            }
-
-            // role below the name: badge for founder, moderator and observer
-            final android.widget.TextView role_view = item_view.findViewById(
-                    com.mikepenz.materialdrawer.R.id.material_drawer_description);
-            if (role_view != null)
-            {
-                final CharSequence role_text = role_label(c, density);
-                if (role_text == null)
-                {
-                    // role not known (for example an offline peer we have no data for)
-                    role_view.setVisibility(View.GONE);
-                }
-                else
-                {
-                    role_view.setVisibility(View.VISIBLE);
-                    role_view.setText(role_text);
-                    // the theme text color is not made for the dark panel
-                    role_view.setTextColor(ChatUI.metadataColor(c));
-                }
-            }
-
-            // round avatar with the first letter, in the peer color
-            if ((!have_avatar_for_pubkey) && (icon != null))
-            {
-                int peer_color = ChatUI.senderColor(c, peer_pubkey);
-                if (ChatUI.night(c))
-                {
-                    // the bright dark-mode peer colors are too loud in the panel: dim them
-                    peer_color = androidx.core.graphics.ColorUtils.blendARGB(peer_color,
-                                                                             ChatUI.color(c, R.color.chat_surface),
-                                                                             AVATAR_DIM_NIGHT);
-                }
-                String letter = "?";
-                if (group_display_name.trim().length() > 0)
-                {
-                    letter = group_display_name.trim().substring(0, 1).toUpperCase(java.util.Locale.ROOT);
-                }
-                icon.setBackground(null);
-                icon.setImageDrawable(com.amulyakhare.textdrawable.TextDrawable.builder().beginConfig().
-                        textColor(HelperGeneric.isColorDarkBrightness(peer_color) ? Color.WHITE :
-                                  Color.parseColor("#DE000000")).
-                        bold().endConfig().buildRound(letter, peer_color));
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    /** The role as text with a colored badge (plain text for a normal user, null if unknown). */
-    private CharSequence role_label(Context c, float density)
-    {
-        final int text_res;
-        int bg = 0;
-        int fg = ChatUI.metadataColor(c);
-        Drawable role_icon = null;
-        if ("F".equals(group_role_char))
-        {
-            text_res = R.string.chat_role_founder;
-            bg = ChatUI.color(c, R.color.chat_role_founder_bg);
-            fg = ChatUI.color(c, R.color.chat_role_founder_fg);
-            role_icon = c.getDrawable(R.drawable.chat_ic_role_founder).mutate();
-        }
-        else if ("M".equals(group_role_char))
-        {
-            text_res = R.string.chat_role_moderator;
-            bg = ChatUI.color(c, R.color.chat_role_moderator_bg);
-            fg = ChatUI.color(c, R.color.chat_role_moderator_fg);
-            role_icon = c.getDrawable(R.drawable.chat_ic_role_moderator).mutate();
-        }
-        else if ("_".equals(group_role_char))
-        {
-            text_res = R.string.chat_role_observer;
-            role_icon = c.getDrawable(R.drawable.chat_ic_role_observer).mutate();
-        }
-        else if ("u".equals(group_role_char))
-        {
-            // normal user: plain grey text, no badge
-            return c.getString(R.string.chat_role_user);
-        }
-        else
-        {
-            // unknown role: show nothing instead of guessing
-            return null;
-        }
-        final android.text.SpannableString text = new android.text.SpannableString(c.getString(text_res));
-        text.setSpan(new ChatRoleBadgeSpan(bg, fg, role_icon, density), 0, text.length(),
-                     android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        return text;
     }
 
     @Override
@@ -328,11 +174,6 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
             {
                 e.printStackTrace();
             }
-        }
-
-        if (group_display_name != null)
-        {
-            bind_group_peer(viewHolder.itemView);
         }
     }
 }
