@@ -855,7 +855,10 @@ final class ChatUI
                              ViewGroup.LayoutParams.WRAP_CONTENT));
             header.addView(chip, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                              ViewGroup.LayoutParams.WRAP_CONTENT));
-            bubble.addView(header, 0);
+            // wrap_content is needed: without layout params a vertical LinearLayout makes the
+            // header match_parent, and the bubble then ignores its width and cuts the name
+            bubble.addView(header, 0, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                                                                    ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         header.setVisibility(View.VISIBLE);
         // design C: private messages are sand cards (one tint for all peers).
