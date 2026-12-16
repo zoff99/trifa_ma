@@ -392,6 +392,7 @@
             android:minHeight="0dp"
             android:paddingTop="0dp"
             android:paddingBottom="0dp"
+            android:maxLines="1"
             android:text="@string/main_select_delete_msgs"
             android:textAllCaps="false"
             android:textColor="@color/main_list_accent"
