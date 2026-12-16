@@ -179,6 +179,11 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         itemView.setOnClickListener(this);
         itemView.setOnLongClickListener(this);
 
+        // a tap on the avatar opens the info page instead of the chat;
+        // a long press there still starts the selection like on the row
+        avatar.setOnClickListener(this);
+        avatar.setOnLongClickListener(this);
+
         bindRowTapToggle();
 
         bindFirstIpAddress(fl);
@@ -842,6 +847,22 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
+    /** Opens the friend info page (tap on the avatar). */
+    private void open_info_page(View v)
+    {
+        try
+        {
+            final long friend_num = tox_friend_by_public_key__wrapper(this.friendlist.tox_public_key_string);
+            final Intent intent = new Intent(v.getContext(), FriendInfoActivity.class);
+            intent.putExtra("friendnum", friend_num);
+            v.getContext().startActivity(intent);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     @Override
     public void onClick(View v)
     {
@@ -853,6 +874,12 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
             if (MainListSelection.is_active())
             {
                 MainListUI.toggle_row_selection("friend:" + this.friendlist.tox_public_key_string);
+                return;
+            }
+
+            if (v.equals(avatar))
+            {
+                open_info_page(v);
                 return;
             }
 

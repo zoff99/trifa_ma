@@ -140,6 +140,11 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         itemView.setOnClickListener(this);
         itemView.setOnLongClickListener(this);
 
+        // a tap on the avatar opens the info page instead of the chat;
+        // a long press there still starts the selection like on the row
+        avatar.setOnClickListener(this);
+        avatar.setOnLongClickListener(this);
+
         try
         {
             // Tapping anywhere in the right part of the row toggles the
@@ -362,6 +367,21 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         }
     }
 
+    /** Opens the group info page (tap on the round icon). */
+    private void open_info_page(View v)
+    {
+        try
+        {
+            final Intent intent = new Intent(v.getContext(), GroupInfoActivity.class);
+            intent.putExtra("group_id", this.group.group_identifier);
+            v.getContext().startActivity(intent);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     @Override
     public void onClick(View v)
     {
@@ -373,6 +393,12 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
             if (MainListSelection.is_active())
             {
                 MainListUI.toggle_row_selection("group:" + this.group.group_identifier);
+                return;
+            }
+
+            if (v.equals(avatar))
+            {
+                open_info_page(v);
                 return;
             }
 
