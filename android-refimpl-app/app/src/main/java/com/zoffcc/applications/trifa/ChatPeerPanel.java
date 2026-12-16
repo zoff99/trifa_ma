@@ -38,7 +38,7 @@ import androidx.recyclerview.widget.RecyclerView;
  * <p>
  * How to use it:
  * 1) new ChatPeerPanel(activity, drawer_layout, listener)
- * 2) clear(online, offline) starts a new list and sets the heading "45 (10)"
+ * 2) clear(online, offline) starts a new list and sets the heading "Peers: 45 (10)"
  * 3) add_peer(...) adds one row at the end of the new list
  * The new list is shown in one step, shortly after the last call.
  * All methods must be called on the UI thread.
@@ -253,11 +253,15 @@ public class ChatPeerPanel
         }
     }
 
-    /** Heading "45 (10)": online peers in bold, offline peers in grey brackets. */
+    /** Heading "Peers: 45 (10)": online peers in bold, offline peers in grey brackets. */
     private void set_heading(long online_count, long offline_count)
     {
-        final SpannableStringBuilder text = new SpannableStringBuilder(String.valueOf(online_count));
-        text.setSpan(new StyleSpan(Typeface.BOLD), 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        final SpannableStringBuilder text = new SpannableStringBuilder(
+                activity.getString(R.string.chat_peer_panel_label));
+        text.append(" ");
+        final int online_start = text.length();
+        text.append(String.valueOf(online_count));
+        text.setSpan(new StyleSpan(Typeface.BOLD), online_start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         final int offline_start = text.length();
         text.append(" (").append(String.valueOf(offline_count)).append(")");
         text.setSpan(new ForegroundColorSpan(ChatUI.color(activity, R.color.chat_metadata)), offline_start,
