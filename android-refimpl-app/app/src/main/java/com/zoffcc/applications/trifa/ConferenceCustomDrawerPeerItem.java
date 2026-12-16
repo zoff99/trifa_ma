@@ -55,6 +55,9 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
     /** The short public key is drawn a bit smaller than the name. */
     private static final float SHORT_ID_SIZE = 0.85f;
 
+    /** Dark mode only: how far the avatar color is pulled toward the panel color (0..1). */
+    private static final float AVATAR_DIM_NIGHT = 0.35f;
+
     ImageView icon = null;
     String peer_pubkey = null;
     boolean have_avatar_for_pubkey = false;
@@ -145,7 +148,14 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
             // round avatar with the first letter, in the peer color
             if ((!have_avatar_for_pubkey) && (icon != null))
             {
-                final int peer_color = ChatUI.senderColor(c, peer_pubkey);
+                int peer_color = ChatUI.senderColor(c, peer_pubkey);
+                if (ChatUI.night(c))
+                {
+                    // the bright dark-mode peer colors are too loud in the panel: dim them
+                    peer_color = androidx.core.graphics.ColorUtils.blendARGB(peer_color,
+                                                                             ChatUI.color(c, R.color.chat_surface),
+                                                                             AVATAR_DIM_NIGHT);
+                }
                 String letter = "?";
                 if (group_display_name.trim().length() > 0)
                 {
