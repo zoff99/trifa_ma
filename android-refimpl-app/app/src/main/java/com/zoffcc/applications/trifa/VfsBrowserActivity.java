@@ -8,13 +8,17 @@
  */
 package com.zoffcc.applications.trifa;
 
+import android.app.ProgressDialog;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.PopupMenu;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -22,9 +26,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.l4digital.fastscroll.FastScrollRecyclerView;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Browser of the encrypted storage (VFS).
@@ -62,9 +65,12 @@ public class VfsBrowserActivity extends AppCompatActivity
     private TextView empty_text;
     private FastScrollRecyclerView list_view;
     private VfsBrowserAdapter adapter;
+    private View select_bar;
+    private TextView select_count_text;
 
     // state
-    private final Set<String> selected_paths = new LinkedHashSet<>();
+    // selected files (path -> entry), in the order they were selected
+    private final LinkedHashMap<String, VfsEntry> selected_entries = new LinkedHashMap<>();
     private int current_tab = TAB_FOLDERS;
     private String current_dir = ROOT_PATH;
     private List<VfsEntry> folder_entries = new ArrayList<>();
@@ -81,6 +87,8 @@ public class VfsBrowserActivity extends AppCompatActivity
     private String dir_loading_text = "";
     private VfsScanner scanner = null;
     private boolean scanning = false;
+    private VfsDeleter deleter = null;
+    private ProgressDialog delete_dialog = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
@@ -99,8 +107,10 @@ public class VfsBrowserActivity extends AppCompatActivity
         status_text = findViewById(R.id.vfs_status_text);
         empty_text = findViewById(R.id.vfs_empty);
         list_view = findViewById(R.id.vfs_list);
+        select_bar = findViewById(R.id.vfs_select_bar);
+        select_count_text = findViewById(R.id.vfs_select_count);
 
-        adapter = new VfsBrowserAdapter(this, selected_paths, new VfsBrowserAdapter.Listener()
+        adapter = new VfsBrowserAdapter(this, selected_entries.keySet(), new VfsBrowserAdapter.Listener()
         {
             @Override
             public void on_entry_click(VfsEntry entry)
@@ -136,6 +146,15 @@ public class VfsBrowserActivity extends AppCompatActivity
         if (scanner != null)
         {
             scanner.cancel();
+        }
+        if (deleter != null)
+        {
+            deleter.cancel();
+        }
+        if (delete_dialog != null)
+        {
+            delete_dialog.dismiss();
+            delete_dialog = null;
         }
     }
 
@@ -186,6 +205,33 @@ public class VfsBrowserActivity extends AppCompatActivity
             }
         });
 
+        findViewById(R.id.vfs_select_close).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                clear_selection();
+            }
+        });
+
+        findViewById(R.id.vfs_select_all).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                select_all_files();
+            }
+        });
+
+        findViewById(R.id.vfs_select_delete).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                confirm_delete(new ArrayList<>(selected_entries.values()));
+            }
+        });
+
         findViewById(R.id.vfs_status_cancel).setOnClickListener(new View.OnClickListener()
         {
             @Override
@@ -208,7 +254,11 @@ public class VfsBrowserActivity extends AppCompatActivity
 
     private void handle_back()
     {
-        if ((current_tab == TAB_FOLDERS) && (!current_dir.equals(ROOT_PATH)))
+        if (!selected_entries.isEmpty())
+        {
+            clear_selection();
+        }
+        else if ((current_tab == TAB_FOLDERS) && (!current_dir.equals(ROOT_PATH)))
         {
             load_dir(parent_of(current_dir));
         }
@@ -230,6 +280,16 @@ public class VfsBrowserActivity extends AppCompatActivity
 
     private void handle_entry_click(VfsEntry entry)
     {
+        if (!selected_entries.isEmpty())
+        {
+            // while files are selected, a tap selects or unselects the file
+            if (!entry.is_dir)
+            {
+                toggle_selection(entry);
+            }
+            return;
+        }
+
         if (entry.is_dir)
         {
             load_dir(entry.path);
@@ -238,6 +298,209 @@ public class VfsBrowserActivity extends AppCompatActivity
 
     private void handle_entry_long_click(VfsEntry entry)
     {
+        // only files can be selected, folders are only for navigation
+        if (!entry.is_dir)
+        {
+            toggle_selection(entry);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // selection
+    // ------------------------------------------------------------------
+
+    private void toggle_selection(VfsEntry entry)
+    {
+        if (selected_entries.containsKey(entry.path))
+        {
+            selected_entries.remove(entry.path);
+        }
+        else
+        {
+            selected_entries.put(entry.path, entry);
+        }
+        update_selection_bar();
+        adapter.refresh_rows();
+    }
+
+    private void select_all_files()
+    {
+        for (VfsEntry entry : adapter.get_items())
+        {
+            if (!entry.is_dir)
+            {
+                selected_entries.put(entry.path, entry);
+            }
+        }
+        update_selection_bar();
+        adapter.refresh_rows();
+    }
+
+    private void clear_selection()
+    {
+        if (selected_entries.isEmpty())
+        {
+            return;
+        }
+        selected_entries.clear();
+        update_selection_bar();
+        adapter.refresh_rows();
+    }
+
+    private void update_selection_bar()
+    {
+        if (selected_entries.isEmpty())
+        {
+            select_bar.setVisibility(View.GONE);
+        }
+        else
+        {
+            select_count_text.setText(getString(R.string.vfs_selected_count, selected_entries.size()));
+            select_bar.setVisibility(View.VISIBLE);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // delete
+    // ------------------------------------------------------------------
+
+    /**
+     * Ask once, then delete the files in the background.
+     */
+    private void confirm_delete(final List<VfsEntry> entries)
+    {
+        if (entries.isEmpty())
+        {
+            return;
+        }
+
+        long total_bytes = 0L;
+        for (VfsEntry entry : entries)
+        {
+            total_bytes += entry.size;
+        }
+
+        final String message = getResources().getQuantityString(R.plurals.vfs_confirm_delete, entries.size(),
+                                                                entries.size(), VfsFormat.format_size(total_bytes));
+        new AlertDialog.Builder(this).
+                setMessage(message).
+                setNegativeButton(R.string.vfs_cancel, null).
+                setPositiveButton(R.string.vfs_delete, new DialogInterface.OnClickListener()
+                {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which)
+                    {
+                        run_delete(entries);
+                    }
+                }).
+                show();
+    }
+
+    private void run_delete(final List<VfsEntry> entries)
+    {
+        final int total = entries.size();
+        final List<String> paths = new ArrayList<>();
+        for (VfsEntry entry : entries)
+        {
+            paths.add(entry.path);
+        }
+
+        delete_dialog = new ProgressDialog(this);
+        delete_dialog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
+        delete_dialog.setMessage(getString(R.string.vfs_deleting));
+        delete_dialog.setMax(total);
+        delete_dialog.setCancelable(false);
+        delete_dialog.setButton(DialogInterface.BUTTON_NEGATIVE, getString(R.string.vfs_cancel), new DialogInterface.OnClickListener()
+        {
+            @Override
+            public void onClick(DialogInterface dialog, int which)
+            {
+                if (deleter != null)
+                {
+                    deleter.cancel();
+                }
+            }
+        });
+        delete_dialog.show();
+
+        deleter = new VfsDeleter(new VfsDeleter.Listener()
+        {
+            @Override
+            public void on_progress(int done, int total_files)
+            {
+                if (delete_dialog != null)
+                {
+                    delete_dialog.setProgress(done);
+                }
+            }
+
+            @Override
+            public void on_finished(List<String> deleted_paths, int failed, boolean cancelled)
+            {
+                finish_delete(entries, deleted_paths);
+            }
+        });
+        deleter.start(paths);
+    }
+
+    private void finish_delete(List<VfsEntry> requested, List<String> deleted_paths)
+    {
+        try
+        {
+            if (delete_dialog != null)
+            {
+                delete_dialog.dismiss();
+                delete_dialog = null;
+            }
+
+            // take the deleted files out of the lists and the numbers
+            for (VfsEntry entry : requested)
+            {
+                if (!deleted_paths.contains(entry.path))
+                {
+                    continue;
+                }
+                // the file can be in the folder list and in the largest list
+                for (int i = 0; i < folder_entries.size(); i++)
+                {
+                    if (folder_entries.get(i).path.equals(entry.path))
+                    {
+                        folder_entries.remove(i);
+                        break;
+                    }
+                }
+                if (scan_snapshot != null)
+                {
+                    scan_snapshot.remove_file(entry.path, entry.size, entry.kind);
+                }
+            }
+
+            selected_entries.clear();
+            update_selection_bar();
+            show_summary(scan_snapshot);
+            apply_current_list();
+
+            final int not_deleted = requested.size() - deleted_paths.size();
+            if (not_deleted == 0)
+            {
+                Toast.makeText(this, getString(R.string.vfs_delete_done, deleted_paths.size()), Toast.LENGTH_SHORT).show();
+            }
+            else
+            {
+                Toast.makeText(this, getString(R.string.vfs_delete_done_partial, deleted_paths.size(), not_deleted),
+                               Toast.LENGTH_LONG).show();
+            }
+
+            // a scan that was running may still count the deleted files
+            if (scanning)
+            {
+                start_scan();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ------------------------------------------------------------------
@@ -246,6 +509,7 @@ public class VfsBrowserActivity extends AppCompatActivity
 
     private void show_tab(int tab)
     {
+        clear_selection();
         current_tab = tab;
         tab_folders.setSelected(tab == TAB_FOLDERS);
         tab_largest.setSelected(tab == TAB_LARGEST);
@@ -306,6 +570,7 @@ public class VfsBrowserActivity extends AppCompatActivity
 
     private void load_dir(String path)
     {
+        clear_selection();
         if (dir_loader != null)
         {
             dir_loader.cancel();

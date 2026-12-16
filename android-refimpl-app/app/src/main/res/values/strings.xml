@@ -782,4 +782,13 @@
     <string name="vfs_sort_size">Size</string>
     <string name="vfs_sort_date">Date</string>
     <string name="vfs_menu_rescan">Scan storage again</string>
+    <string name="vfs_selected_count">%1$d selected</string>
+    <string name="vfs_delete">Delete</string>
+    <string name="vfs_deleting">Deleting files …</string>
+    <string name="vfs_delete_done">%1$d deleted</string>
+    <string name="vfs_delete_done_partial">%1$d deleted, %2$d not deleted</string>
+    <plurals name="vfs_confirm_delete">
+        <item quantity="one">Delete this file (%2$s) permanently? Chats that show it can not open it any more.</item>
+        <item quantity="other">Delete %1$d files (%2$s) permanently? Chats that show them can not open them any more.</item>
+    </plurals>
 </resources>
