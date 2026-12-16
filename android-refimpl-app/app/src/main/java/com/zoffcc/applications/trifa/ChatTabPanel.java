@@ -52,6 +52,9 @@ public class ChatTabPanel
     private static final int ITEM_VOICE = 4;
     private static final int ITEM_SORT = 5;
 
+    /** Wait this long before decoding a voice row, so rows that fly by are skipped, in ms. */
+    private static final int VOICE_LOAD_DELAY_MS = 250;
+
     /** Sort order of the Files and Voice lists. The tap on the sort button goes to the next one. */
     private static final int SORT_NEWEST = 0;
     private static final int SORT_LARGEST = 1;
@@ -874,6 +877,88 @@ public class ChatTabPanel
             });
         }
 
+        /** A cached row comes back on screen without a new bind: load its wave if needed. */
+        @Override
+        public void onViewAttachedToWindow(RecyclerView.ViewHolder holder)
+        {
+            super.onViewAttachedToWindow(holder);
+            if (holder.getItemViewType() == ITEM_VOICE)
+            {
+                schedule_voice_load(holder.itemView);
+            }
+        }
+
+        /**
+         * Loads the wave and duration of a voice row a moment later, and
+         * only if the row is still on screen and still shows the same voice
+         * message. Rows that fly by while scrolling are skipped, so only the
+         * voice files that are really visible get decoded.
+         *
+         * Tags on the row: getTag() = file path,
+         * R.id.chat_tab_voice_duration = Boolean "already loaded",
+         * R.id.chat_tab_voice_play = the waiting load (to cancel it).
+         */
+        private void schedule_voice_load(final View view)
+        {
+            try
+            {
+                final String path = (String) view.getTag();
+                if ((path == null) || Boolean.TRUE.equals(view.getTag(R.id.chat_tab_voice_duration)))
+                {
+                    return;
+                }
+                final Runnable waiting = (Runnable) view.getTag(R.id.chat_tab_voice_play);
+                if (waiting != null)
+                {
+                    view.removeCallbacks(waiting);
+                }
+                final ChatVoiceWaveformView wave = view.findViewById(R.id.chat_tab_voice_wave);
+                final TextView duration = view.findViewById(R.id.chat_tab_voice_duration);
+                final Runnable load = new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        view.setTag(R.id.chat_tab_voice_play, null);
+                        if ((!view.isAttachedToWindow()) || (!path.equals(view.getTag())))
+                        {
+                            // scrolled away or shows another message now
+                            return;
+                        }
+                        ChatVoiceWaveformExtractor.loadAsync(activity, path, new ChatVoiceWaveformExtractor.Callback()
+                        {
+                            @Override
+                            public void onReady(ChatVoiceWaveformExtractor.WaveformData data)
+                            {
+                                // the row may show another voice message by now
+                                if (!path.equals(view.getTag()))
+                                {
+                                    return;
+                                }
+                                // also a failed load counts as done, so it is not tried again and again
+                                view.setTag(R.id.chat_tab_voice_duration, Boolean.TRUE);
+                                if (data == null)
+                                {
+                                    return;
+                                }
+                                wave.setPeaks(data.peaks);
+                                if (data.duration_ms > 0)
+                                {
+                                    duration.setText(ChatVoicePlayerView.format_time(data.duration_ms));
+                                }
+                            }
+                        });
+                    }
+                };
+                view.setTag(R.id.chat_tab_voice_play, load);
+                view.postDelayed(load, VOICE_LOAD_DELAY_MS);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
         /** Tap, long press and the select circle of one entry. */
         private void bind_touch(final View view, final Item item)
         {
@@ -1020,30 +1105,16 @@ public class ChatTabPanel
             final String path = item.message.filename_fullpath;
 
             // a row that shows a new voice message starts empty; the real wave
-            // and the duration come from the extractor (it caches them)
+            // and the duration come from the extractor (it caches them), but
+            // only for rows that are really on screen, see schedule_voice_load()
             final boolean new_path = (path == null) || (!path.equals(view.getTag()));
             if (new_path)
             {
                 view.setTag(path);
                 wave.setPeaks(null);
                 duration.setText(R.string.chat_voice_time_unknown);
-                ChatVoiceWaveformExtractor.loadAsync(activity, path, new ChatVoiceWaveformExtractor.Callback()
-                {
-                    @Override
-                    public void onReady(ChatVoiceWaveformExtractor.WaveformData data)
-                    {
-                        // the row may show another voice message by now
-                        if ((data == null) || (path == null) || (!path.equals(view.getTag())))
-                        {
-                            return;
-                        }
-                        wave.setPeaks(data.peaks);
-                        if (data.duration_ms > 0)
-                        {
-                            duration.setText(ChatVoicePlayerView.format_time(data.duration_ms));
-                        }
-                    }
-                });
+                view.setTag(R.id.chat_tab_voice_duration, Boolean.FALSE);
+                schedule_voice_load(view);
             }
 
             // play button shows pause while this row plays, the wave shows the progress
