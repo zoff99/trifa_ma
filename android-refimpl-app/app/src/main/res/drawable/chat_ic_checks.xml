@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Original TRIfAma read-receipt artwork. SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- Material Icons "done_all" (filled), Apache License 2.0. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="32dp"
+    android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="32"
+    android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Concept 2F: bold rounded full checks with wide, clean separation. -->
     <path
-        android:pathData="M3.35,13.5 L6.75,16.9 L15.55,7.1"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="2.7"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
-    <path
-        android:pathData="M16.55,13.5 L19.95,16.9 L28.75,7.1"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="2.7"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:pathData="m18 7-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41 6 19l1.41-1.41L1.83 12 .41 13.41z"
+        android:fillColor="#FFFFFFFF" />
 </vector>

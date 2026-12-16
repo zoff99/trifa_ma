@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grey pill shown instead of a tab count while the count is loading. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/chat_ft_track" />
+    <corners android:radius="3dp" />
+    <size android:width="@dimen/chat_tab_placeholder_width" android:height="@dimen/chat_tab_placeholder_height" />
+</shape>

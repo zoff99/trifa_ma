@@ -85,6 +85,61 @@ public class MessageListFragment extends Fragment
     // C: full message count at the last load; used by onResume to detect whether anything changed while away
     private int messages_count_at_last_load = -1;
     static boolean show_only_files = false;
+
+    /** Chat tabs: which kind of messages the list shows. */
+    static final int TAB_ALL = 0;
+    static final int TAB_MEDIA = 1;
+    static final int TAB_FILES = 2;
+    static final int TAB_VOICE = 3;
+    static int filter_tab = TAB_ALL;
+
+    /**
+     * Tells which tab a file message belongs to: images and videos are
+     * media, audio is voice, everything else is a file.
+     */
+    static int tab_of_file_message(Context context, com.zoffcc.applications.sorm.Message m)
+    {
+        try
+        {
+            final String filename = ChatFtOutgoingCard.filename_of(context, m.filename_fullpath,
+                                                                   m.storage_frame_work, m.filetransfer_id);
+            final String mime = ChatFtOutgoingCard.mime_of(context, m.filename_fullpath,
+                                                           m.storage_frame_work, filename);
+            final int kind = ChatUI.ftKind(mime, filename);
+            if (kind == ChatUI.FT_KIND_AUDIO)
+            {
+                return TAB_VOICE;
+            }
+            if ((kind == ChatUI.FT_KIND_IMAGE) || (kind == ChatUI.FT_KIND_VIDEO))
+            {
+                return TAB_MEDIA;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return TAB_FILES;
+    }
+
+    /** Keeps only the file messages that belong to the selected tab. */
+    static List<com.zoffcc.applications.sorm.Message> filter_by_tab(Context context,
+                                                                     List<com.zoffcc.applications.sorm.Message> all)
+    {
+        if ((all == null) || (filter_tab == TAB_ALL))
+        {
+            return all;
+        }
+        final List<com.zoffcc.applications.sorm.Message> kept = new ArrayList<>();
+        for (com.zoffcc.applications.sorm.Message m : all)
+        {
+            if (tab_of_file_message(context, m) == filter_tab)
+            {
+                kept.add(m);
+            }
+        }
+        return kept;
+    }
     static String search_messages_text = null;
     FloatingActionButton unread_messages_notice_button = null;
 
@@ -407,6 +462,7 @@ public class MessageListFragment extends Fragment
                                 orderBySent_timestampAsc().
                                 orderBySent_timestamp_msAsc().
                                 toList();
+                        data_values = filter_by_tab(getContext(), data_values);
                     }
                     else
                     {
@@ -854,6 +910,7 @@ public class MessageListFragment extends Fragment
                     orderBySent_timestampAsc().
                     orderBySent_timestamp_msAsc().
                     toList();
+            ml = filter_by_tab(getContext(), ml);
         }
         else
         {
@@ -893,12 +950,22 @@ public class MessageListFragment extends Fragment
         int c = 0;
         if (show_only_files)
         {
-            c = orma.selectFromMessage().
-                    tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
-                    TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
-                    orderBySent_timestampAsc().
-                    orderBySent_timestamp_msAsc().
-                    count();
+            if (filter_tab != TAB_ALL)
+            {
+                c = filter_by_tab(getContext(), orma.selectFromMessage().
+                        tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
+                        TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
+                        toList()).size();
+            }
+            else
+            {
+                c = orma.selectFromMessage().
+                        tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
+                        TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
+                        orderBySent_timestampAsc().
+                        orderBySent_timestamp_msAsc().
+                        count();
+            }
         }
         else
         {

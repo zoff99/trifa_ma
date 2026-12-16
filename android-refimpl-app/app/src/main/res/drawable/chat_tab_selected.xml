@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Selected chat tab: accent underline at the bottom. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="bottom" android:height="@dimen/chat_tab_indicator_height">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/chat_accent" />
+        </shape>
+    </item>
+</layer-list>

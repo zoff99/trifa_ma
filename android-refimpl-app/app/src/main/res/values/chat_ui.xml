@@ -16,8 +16,8 @@
     <color name="chat_canvas_dark">#0B141A</color>
     <color name="chat_incoming">#FFFFFF</color>
     <color name="chat_incoming_dark">#202C33</color>
-    <color name="chat_outgoing">#D9FDD3</color>
-    <color name="chat_outgoing_dark">#005C4B</color>
+    <color name="chat_outgoing">#D5EEE9</color>
+    <color name="chat_outgoing_dark">#1F4A42</color>
     <color name="chat_text">#17231F</color>
     <color name="chat_text_dark">#EDF5F2</color>
     <color name="chat_metadata">#586B63</color>
@@ -49,8 +49,13 @@
     <!-- Touch ripple overlays for the file-transfer action buttons. -->
     <color name="chat_ft_ripple">#33168574</color>
     <color name="chat_ft_ripple_on_filled">#40FFFFFF</color>
-    <dimen name="chat_bubble_radius">14dp</dimen>
+    <dimen name="chat_bubble_radius">16dp</dimen>
     <dimen name="chat_action_size">44dp</dimen>
+    <!-- Chat tabs under the header: All / Media / Files / Voice. -->
+    <dimen name="chat_tab_height">44dp</dimen>
+    <dimen name="chat_tab_indicator_height">3dp</dimen>
+    <dimen name="chat_tab_placeholder_width">14dp</dimen>
+    <dimen name="chat_tab_placeholder_height">6dp</dimen>
     <!-- Space left of the avatar in the chat header (no back arrow there). -->
     <dimen name="chat_header_avatar_margin_start">12dp</dimen>
     <!-- Group chat header: the menu (hamburger) button already leaves about
@@ -58,11 +63,14 @@
          the avatar needs no extra space of its own. -->
     <dimen name="chat_header_group_shift_start">-8dp</dimen>
     <dimen name="chat_header_avatar_margin_start_group">0dp</dimen>
+    <string name="chat_tab_all">All</string>
+    <string name="chat_tab_media">Media</string>
+    <string name="chat_tab_files">Files</string>
+    <string name="chat_tab_voice">Voice</string>
+    <string name="chat_tab_with_count">%1$s %2$d</string>
     <string name="chat_input_hint">Message</string>
     <string name="chat_search">Search messages</string>
     <string name="chat_media_gallery">Media gallery</string>
-    <string name="chat_all_messages">All messages</string>
-    <string name="chat_only_files">Only files</string>
     <string name="chat_participants">Participants</string>
     <string name="chat_more_options">More options</string>
     <string name="chat_avatar">Conversation avatar</string>

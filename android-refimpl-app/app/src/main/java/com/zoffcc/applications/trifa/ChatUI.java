@@ -196,8 +196,6 @@ final class ChatUI
             if (kind == FRIEND)
             {
                 menu.getMenu().add(0, 2, 1, R.string.chat_media_gallery);
-                menu.getMenu().add(0, VALUE_3, 2, R.string.chat_all_messages);
-                menu.getMenu().add(0, VALUE_4, VALUE_3, R.string.chat_only_files);
             }
             else
             {
@@ -219,8 +217,6 @@ final class ChatUI
                 {
                     case 1: openSearch.run(); return true;
                     case 2: a.findViewById(kind == FRIEND ? R.id.gallery_btn : R.id.group_gallery_btn).performClick(); return true;
-                    case VALUE_3: ((CustomSpinner) a.findViewById(R.id.spinner_filter_msgs)).setSelection(0); return true;
-                    case VALUE_4: ((CustomSpinner) a.findViewById(R.id.spinner_filter_msgs)).setSelection(1); return true;
                     case VALUE_5:
                         if (kind == GROUP)
                         {
@@ -1011,29 +1007,191 @@ final class ChatUI
         return "File";
     }
 
-    /** Matching original line-art icon for the file type tile. */
+    /** Kind of a file, used to pick the tile color and the Material icon. */
+    static final int FT_KIND_VIDEO = 0;
+    static final int FT_KIND_IMAGE = 1;
+    static final int FT_KIND_AUDIO = 2;
+    static final int FT_KIND_PDF = 3;
+    static final int FT_KIND_DOC = 4;
+    static final int FT_KIND_SHEET = 5;
+    static final int FT_KIND_SLIDES = 6;
+    static final int FT_KIND_ARCHIVE = 7;
+    static final int FT_KIND_APK = 8;
+    static final int FT_KIND_CODE = 9;
+    static final int FT_KIND_OTHER = 10;
+
+    /** Solid tile colors per file kind (same in light and dark mode). */
+    private static final int FT_COLOR_VIDEO = 0xFFE5734A;
+    private static final int FT_COLOR_IMAGE = 0xFF8E5CD9;
+    private static final int FT_COLOR_AUDIO = 0xFF2A9D8F;
+    private static final int FT_COLOR_PDF = 0xFFD64545;
+    private static final int FT_COLOR_DOC = 0xFF4A7BD6;
+    private static final int FT_COLOR_ARCHIVE = 0xFFE0A93B;
+    private static final int FT_COLOR_OTHER = 0xFF7B8B94;
+
+    /** Corner radius of the file tile in dp. */
+    private static final int FT_TILE_RADIUS_DP = 12;
+
+    /** File name extensions that belong to a kind. */
+    private static final String[] FT_EXT_DOC = {"txt", "md", "doc", "docx", "odt", "rtf"};
+    private static final String[] FT_EXT_SHEET = {"xls", "xlsx", "ods", "csv"};
+    private static final String[] FT_EXT_SLIDES = {"ppt", "pptx", "odp"};
+    private static final String[] FT_EXT_ARCHIVE = {"zip", "rar", "7z", "tar", "gz", "bz2", "xz"};
+    private static final String[] FT_EXT_APK = {"apk"};
+    private static final String[] FT_EXT_CODE = {"json", "xml", "html", "js", "java", "py", "c", "cpp", "kt", "sh"};
+
+    private static boolean ftExtIn(String filename, String[] list)
+    {
+        try
+        {
+            final int dot = filename.lastIndexOf('.');
+            if (dot < 0 || dot >= filename.length() - 1)
+            {
+                return false;
+            }
+            final String ext = filename.substring(dot + 1).toLowerCase(Locale.US);
+            for (String candidate : list)
+            {
+                if (candidate.equals(ext))
+                {
+                    return true;
+                }
+            }
+        }
+        catch (Exception ignored)
+        {
+        }
+        return false;
+    }
+
+    /** Finds the file kind from mime type first, then from the file name. */
+    static int ftKind(String mime, String filename)
+    {
+        if (mime != null)
+        {
+            if (mime.startsWith("video/"))
+            {
+                return FT_KIND_VIDEO;
+            }
+            if (mime.startsWith("image/"))
+            {
+                return FT_KIND_IMAGE;
+            }
+            if (mime.startsWith("audio/"))
+            {
+                return FT_KIND_AUDIO;
+            }
+            if (mime.equals("application/pdf"))
+            {
+                return FT_KIND_PDF;
+            }
+        }
+        if (filename == null)
+        {
+            return FT_KIND_OTHER;
+        }
+        if (ftExtIn(filename, FT_EXT_SHEET))
+        {
+            return FT_KIND_SHEET;
+        }
+        if (ftExtIn(filename, FT_EXT_SLIDES))
+        {
+            return FT_KIND_SLIDES;
+        }
+        if (ftExtIn(filename, FT_EXT_ARCHIVE))
+        {
+            return FT_KIND_ARCHIVE;
+        }
+        if (ftExtIn(filename, FT_EXT_APK))
+        {
+            return FT_KIND_APK;
+        }
+        if (ftExtIn(filename, FT_EXT_CODE))
+        {
+            return FT_KIND_CODE;
+        }
+        if ((mime != null && mime.startsWith("text/")) || ftExtIn(filename, FT_EXT_DOC))
+        {
+            return FT_KIND_DOC;
+        }
+        return FT_KIND_OTHER;
+    }
+
+    /** Material icon for the file type tile. */
     static int ftTypeIcon(String mime, String filename)
     {
-        final String label = ftTypeLabel(mime, filename);
-        if ("PDF".equals(label))
+        switch (ftKind(mime, filename))
         {
-            return R.drawable.chat_ic_ft_pdf;
+            case FT_KIND_VIDEO:
+                return R.drawable.chat_ic_ft_video;
+            case FT_KIND_IMAGE:
+                return R.drawable.chat_ic_ft_image;
+            case FT_KIND_AUDIO:
+                return R.drawable.chat_ic_ft_audio;
+            case FT_KIND_PDF:
+                return R.drawable.chat_ic_ft_pdf;
+            case FT_KIND_DOC:
+                return R.drawable.chat_ic_ft_doc;
+            case FT_KIND_SHEET:
+                return R.drawable.chat_ic_ft_sheet;
+            case FT_KIND_SLIDES:
+                return R.drawable.chat_ic_ft_slides;
+            case FT_KIND_ARCHIVE:
+                return R.drawable.chat_ic_ft_archive;
+            case FT_KIND_APK:
+                return R.drawable.chat_ic_ft_apk;
+            case FT_KIND_CODE:
+                return R.drawable.chat_ic_ft_code;
+            default:
+                return R.drawable.chat_ic_ft_file;
         }
-        if ("Image".equals(label))
+    }
+
+    /** Solid tile color for the file type. */
+    static int ftTypeColor(String mime, String filename)
+    {
+        switch (ftKind(mime, filename))
         {
-            return R.drawable.chat_ic_ft_image;
+            case FT_KIND_VIDEO:
+                return FT_COLOR_VIDEO;
+            case FT_KIND_IMAGE:
+                return FT_COLOR_IMAGE;
+            case FT_KIND_AUDIO:
+                return FT_COLOR_AUDIO;
+            case FT_KIND_PDF:
+                return FT_COLOR_PDF;
+            case FT_KIND_DOC:
+            case FT_KIND_SHEET:
+            case FT_KIND_SLIDES:
+                return FT_COLOR_DOC;
+            case FT_KIND_ARCHIVE:
+                return FT_COLOR_ARCHIVE;
+            default:
+                return FT_COLOR_OTHER;
         }
-        return R.drawable.chat_ic_ft_file;
+    }
 
-
-
-
-
-
-
-
-
-
+    /**
+     * Shows the file type on a tile: a white Material icon on a solid tile
+     * in the color of the file kind. The tile is the parent view of the icon.
+     */
+    static void ftBindIcon(ImageView icon_view, String mime, String filename)
+    {
+        try
+        {
+            icon_view.setImageResource(ftTypeIcon(mime, filename));
+            icon_view.setImageTintList(android.content.res.ColorStateList.valueOf(Color.WHITE));
+            final View tile = (View) icon_view.getParent();
+            final GradientDrawable shape = new GradientDrawable();
+            shape.setShape(GradientDrawable.RECTANGLE);
+            shape.setCornerRadius(dp(icon_view.getContext(), FT_TILE_RADIUS_DP));
+            shape.setColor(ftTypeColor(mime, filename));
+            tile.setBackground(shape);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     static String time(Context c, long millis)
@@ -1255,6 +1413,30 @@ final class ChatUI
         return m.sent_timestamp;
     }
 
+    /** Extra space above the first bubble of a group, on top of the 4dp gap. */
+    private static final int GROUP_GAP_EXTRA_DP = 6;
+
+    /**
+     * Bubbles of the same sender sit 4dp apart. When the sender changes,
+     * the new group gets some extra space above it (10dp in total).
+     */
+    static void bindGroupGap(View row, boolean outgoing, boolean has_previous, boolean previous_outgoing)
+    {
+        try
+        {
+            int extra = 0;
+            if (has_previous && (outgoing != previous_outgoing))
+            {
+                extra = dp(row.getContext(), GROUP_GAP_EXTRA_DP);
+            }
+            row.setPadding(row.getPaddingLeft(), extra, row.getPaddingRight(), row.getPaddingBottom());
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     static void bindDate(View row, String current, String previous, long timestamp, boolean outgoing)
     {
         View header = row.findViewById(R.id.message_text_date);
@@ -1310,6 +1492,13 @@ final class ChatUI
                 body.setTextColor(metadataColor(c));
             }
             return;
+        }
+        // Export and share live in the select action bar and the message
+        // sheet now. Finished files no longer show buttons inside the bubble.
+        final View exportBar = row.findViewById(R.id.ft_export_button_container);
+        if (exportBar != null)
+        {
+            exportBar.setVisibility(View.GONE);
         }
         final TextView date = row.findViewById(R.id.date_time);
         final ImageView icon = row.findViewById(R.id.m_icon);

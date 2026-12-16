@@ -71,6 +71,7 @@ import com.zoffcc.applications.sorm.Message;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import androidx.annotation.Px;
 import androidx.appcompat.app.AppCompatActivity;
@@ -120,6 +121,7 @@ import static com.zoffcc.applications.trifa.MainActivity.selected_messages_text_
 import static com.zoffcc.applications.trifa.MainActivity.tox_self_set_typing;
 import static com.zoffcc.applications.trifa.MessageListFragment.search_messages_text;
 import static com.zoffcc.applications.trifa.MessageListFragment.show_only_files;
+import static com.zoffcc.applications.trifa.MessageListFragment.filter_tab;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.FT_OUTGOING_FILESIZE_BYTE_USE_STORAGE_FRAMEWORK;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.FT_OUTGOING_FILESIZE_FRIEND_MAX_TOTAL;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.GLOBAL_AUDIO_BITRATE;
@@ -197,6 +199,7 @@ public class MessageListActivity extends AppCompatActivity
     static MenuItem amode_info_menu_item = null;
     static boolean oncreate_finished = false;
     CustomSpinner spinner_filter_msgs = null;
+    ChatTabs chat_tabs = null;
     SearchView messageSearchView = null;
 
     Handler mla_handler = null;
@@ -223,6 +226,7 @@ public class MessageListActivity extends AppCompatActivity
         {
             // reset search and filter flags, sooner
             show_only_files = false;
+            filter_tab = MessageListFragment.TAB_ALL;
             search_messages_text = null;
         }
         catch (Exception e)
@@ -258,6 +262,14 @@ public class MessageListActivity extends AppCompatActivity
         setupGalleryBtnClickListener();
 
         spinner_filter_msgs = (CustomSpinner) findViewById(R.id.spinner_filter_msgs);
+        chat_tabs = new ChatTabs(findViewById(R.id.chat_tabs), new ChatTabs.Listener()
+        {
+            @Override
+            public void on_tab_selected(int tab)
+            {
+                select_chat_tab(tab);
+            }
+        });
         ArrayList<String> own_online_status_string_values = new ArrayList<String>(Arrays.asList("all", "files"));
         ArrayAdapter<String> myAdapter = new FilterMsgsSpinnerAdapter(this, R.layout.own_status_spinner_item,
                                                                       own_online_status_string_values);
@@ -270,6 +282,7 @@ public class MessageListActivity extends AppCompatActivity
             messageSearchView.setQuery("", false);
             messageSearchView.setIconified(true);
             show_only_files = false;
+            filter_tab = MessageListFragment.TAB_ALL;
             search_messages_text = null;
         }
         catch (Exception e)
@@ -435,6 +448,73 @@ public class MessageListActivity extends AppCompatActivity
         }
     }
 
+    /** Shows only the messages of one tab (All / Media / Files / Voice). */
+    private void select_chat_tab(int tab)
+    {
+        try
+        {
+            // clear the search first, it resets the filter flags
+            messageSearchView.setQuery("", false);
+            messageSearchView.setIconified(true);
+            filter_tab = tab;
+            show_only_files = (tab != MessageListFragment.TAB_ALL);
+            search_messages_text = null;
+            chat_tabs.select(tab);
+            MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Counts the Media, Files and Voice messages of this chat in the
+     * background and puts the numbers on the tabs. Counting can be slow in
+     * a big chat, so the tabs show a grey pill until the numbers are known.
+     */
+    private void load_chat_tab_counts()
+    {
+        final long fn = friendnum;
+        final Context app_context = getApplicationContext();
+        new Thread(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                try
+                {
+                    final List<com.zoffcc.applications.sorm.Message> files = orma.selectFromMessage().
+                            tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(fn)).
+                            TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
+                            toList();
+                    final int[] counts = new int[4];
+                    for (com.zoffcc.applications.sorm.Message m : files)
+                    {
+                        counts[MessageListFragment.tab_of_file_message(app_context, m)]++;
+                    }
+                    runOnUiThread(new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            if (chat_tabs != null)
+                            {
+                                chat_tabs.set_counts(counts[MessageListFragment.TAB_MEDIA],
+                                                     counts[MessageListFragment.TAB_FILES],
+                                                     counts[MessageListFragment.TAB_VOICE]);
+                            }
+                        }
+                    });
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        }, "chat_tab_counts").start();
+    }
+
     // ---- extracted from onCreate ----
     private void bindMessageFilterSpinner(ArrayAdapter<String> myAdapter)
     {
@@ -455,6 +535,7 @@ public class MessageListActivity extends AppCompatActivity
                             messageSearchView.setQuery("", false);
                             messageSearchView.setIconified(true);
                             show_only_files = false;
+            filter_tab = MessageListFragment.TAB_ALL;
                             search_messages_text = null;
                             MainActivity.message_list_fragment.update_all_messages(false, false,
                                                                                    PREF__messageview_paging);
@@ -958,6 +1039,11 @@ public class MessageListActivity extends AppCompatActivity
                     {
                         // all messages
                         show_only_files = false;
+            filter_tab = MessageListFragment.TAB_ALL;
+            if (chat_tabs != null)
+            {
+                chat_tabs.select(MessageListFragment.TAB_ALL);
+            }
                         search_messages_text = null;
                         MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
                     }
@@ -972,6 +1058,11 @@ public class MessageListActivity extends AppCompatActivity
                     {
                         // all messages and search string
                         show_only_files = false;
+            filter_tab = MessageListFragment.TAB_ALL;
+            if (chat_tabs != null)
+            {
+                chat_tabs.select(MessageListFragment.TAB_ALL);
+            }
                         search_messages_text = query;
                         MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
                     }
@@ -1000,6 +1091,11 @@ public class MessageListActivity extends AppCompatActivity
                     {
                         // all messages
                         show_only_files = false;
+            filter_tab = MessageListFragment.TAB_ALL;
+            if (chat_tabs != null)
+            {
+                chat_tabs.select(MessageListFragment.TAB_ALL);
+            }
                         MessageListFragment.search_messages_text = null;
                         MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
                     }
@@ -1021,6 +1117,11 @@ public class MessageListActivity extends AppCompatActivity
                             {
                                 // all messages and search string
                                 show_only_files = false;
+            filter_tab = MessageListFragment.TAB_ALL;
+            if (chat_tabs != null)
+            {
+                chat_tabs.select(MessageListFragment.TAB_ALL);
+            }
                                 MessageListFragment.search_messages_text = debounce_query;
                                 MainActivity.message_list_fragment.update_all_messages(false, false, PREF__messageview_paging);
                             }
@@ -1145,6 +1246,9 @@ public class MessageListActivity extends AppCompatActivity
         // the font size setting may have changed while we were away
         ChatUI.applyComposerFontSize(this);
         final long perf_t0 = SystemClock.elapsedRealtime();
+
+        // tab counts may have changed while we were away
+        load_chat_tab_counts();
 
         // Log.i(TAG, "onResume:001:friendnum=" + friendnum);
 

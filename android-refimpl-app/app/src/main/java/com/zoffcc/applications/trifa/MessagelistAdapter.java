@@ -481,6 +481,9 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
             {
                 ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
                                 (m2.direction != 0 || m2.msg_version == 1 ? m2.sent_timestamp : m2.rcvd_timestamp), m2.direction != 0);
+                final Message previous_message = (position > 0) ? get_message_item(position - 1) : null;
+                ChatUI.bindGroupGap(holder.itemView, m2.direction != 0, previous_message != null,
+                                    (previous_message != null) && (previous_message.direction != 0));
             }
         }
         catch (Exception e)

@@ -202,7 +202,7 @@ final class ChatFtOutgoingCard
         try
         {
             name_view.setText(filename);
-            icon_view.setImageResource(ChatUI.ftTypeIcon(mime, filename));
+            ChatUI.ftBindIcon(icon_view, mime, filename);
             String meta = ChatUI.ftTypeLabel(mime, filename);
             if (filesize > 0)
             {

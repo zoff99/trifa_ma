@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Original TRIfAma artwork. SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- Material Icons "image" (filled), Apache License 2.0. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:pathData="M4,5.5 L20,5.5 L20,18.5 L4,18.5 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="1.8"
-        android:strokeLineJoin="round" />
-    <path
-        android:pathData="M4,16 L9,11.5 L13,15 L15.5,12.5 L20,16.5"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="1.8"
-        android:strokeLineJoin="round" />
-    <path
-        android:pathData="M15.2,9.3 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0"
+        android:pathData="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"
         android:fillColor="#FFFFFFFF" />
 </vector>

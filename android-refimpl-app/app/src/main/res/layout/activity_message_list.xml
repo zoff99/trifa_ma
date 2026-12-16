@@ -3,6 +3,12 @@
  <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:background="@drawable/chat_header_bg" app:contentInsetStart="0dp" app:contentInsetStartWithNavigation="0dp" app:contentInsetEnd="0dp" app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
   <include layout="@layout/chat_header"/>
  </androidx.appcompat.widget.Toolbar>
+ <LinearLayout android:id="@+id/chat_tabs" android:layout_width="match_parent" android:layout_height="@dimen/chat_tab_height" android:orientation="horizontal" android:background="@drawable/chat_tab_bar_bg">
+  <TextView android:id="@+id/chat_tab_all" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
+  <TextView android:id="@+id/chat_tab_media" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
+  <TextView android:id="@+id/chat_tab_files" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
+  <TextView android:id="@+id/chat_tab_voice" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
+ </LinearLayout>
  <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
   <com.zoffcc.applications.trifa.CustomSpinner android:id="@+id/spinner_filter_msgs" android:layout_width="0dp" android:layout_height="0dp"/>
   <ImageButton android:id="@+id/gallery_btn" android:layout_width="0dp" android:layout_height="0dp"/>
