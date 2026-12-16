@@ -1573,14 +1573,9 @@ public class HelperFiletransfer
     /**
      * Asks and then opens an incoming file of the encrypted storage in
      * another app. Used by the chat bubbles and by the Media and Files tabs.
-     * Does nothing when opening encrypted files is switched off.
      */
     public static void open_incoming_encrypted_file(final Context context, final Object msgObj)
     {
-        if (!PREF__allow_open_encrypted_file_via_intent)
-        {
-            return;
-        }
         try
         {
             // 1. Validate context
@@ -1809,7 +1804,6 @@ public class HelperFiletransfer
      * is in:
      * - incoming files are in the encrypted storage
      * - outgoing files are storage framework (content://) or normal files
-     * Encrypted files follow the "open encrypted files" setting.
      */
     static void open_file_message(final Context context, final com.zoffcc.applications.sorm.Message m)
     {
@@ -1824,11 +1818,6 @@ public class HelperFiletransfer
             final int source = ChatVoiceWaveformExtractor.sourceOf(path);
             if (source == ChatVoiceWaveformExtractor.SOURCE_VFS)
             {
-                if (!PREF__allow_open_encrypted_file_via_intent)
-                {
-                    Toast.makeText(context, R.string.chat_open_encrypted_off, Toast.LENGTH_LONG).show();
-                    return;
-                }
                 open_incoming_encrypted_file(context, m);
                 return;
             }
