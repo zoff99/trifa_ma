@@ -80,17 +80,19 @@ final class MainListUI
         }
         if (line != null)
         {
+            line.setBackgroundColor(Color.TRANSPARENT);
+            line.setElevation(0f);
+            line.setPadding(dp(c, VALUE_20), dp(c, VALUE_8), dp(c, VALUE_20), dp(c, VALUE_8));
             if (selected)
             {
+                // selectable() would replace this color with the ripple
+                // background, so the tint is only set on selected rows
                 line.setBackgroundColor(color(c, R.color.main_list_selected_tint));
             }
             else
             {
-                line.setBackgroundColor(Color.TRANSPARENT);
+                selectable(line);
             }
-            line.setElevation(0f);
-            line.setPadding(dp(c, VALUE_20), dp(c, VALUE_8), dp(c, VALUE_20), dp(c, VALUE_8));
-            selectable(line);
         }
 
         // the accent circle with a check mark covers the avatar of selected rows
