@@ -43,7 +43,6 @@ import java.util.Locale;
 import java.util.Random;
 
 import androidx.annotation.NonNull;
-import id.zelory.compressor.Compressor;
 
 import static com.zoffcc.applications.trifa.CombinedFriendsAndConferences.COMBINED_IS_CONFERENCE;
 import static com.zoffcc.applications.trifa.CombinedFriendsAndConferences.COMBINED_IS_GROUP;
@@ -1511,6 +1510,108 @@ public class HelperGroup
         data_buf.put((byte)0x0);
     }
 
+    /** Max height used when shrink_image_file() only gives a max width (the old library default). */
+    private static final int SHRINK_DEFAULT_MAX_HEIGHT = 816;
+    /** Folder below the app cache dir for the shrunk copy (the old library used the same name). */
+    private static final String SHRINK_CACHE_DIR = "images";
+    /** EXIF orientation values and the rotation in degrees that makes the picture upright. */
+    private static final int EXIF_ROTATE_90 = 6;
+    private static final int EXIF_ROTATE_180 = 3;
+    private static final int EXIF_ROTATE_270 = 8;
+    private static final float DEGREES_90 = 90f;
+    private static final float DEGREES_180 = 180f;
+    private static final float DEGREES_270 = 270f;
+
+    /**
+     * Writes a smaller copy of an image into the app cache dir and returns it.
+     * The original file is not changed.
+     * <p>
+     * This replaces "new Compressor(c)...compressToFile(file)" of the
+     * id.zelory:compressor 2.x library, which no longer exists in 3.x (3.x
+     * can only be called from Kotlin coroutines). It does the same steps:
+     * 1) load the image scaled down by 2, 4, 8, ... while it stays larger
+     * than max_width x max_height, 2) turn it upright (EXIF orientation),
+     * 3) save it with the wanted format and quality.
+     */
+    static java.io.File compress_image_to_cache_file(Context c, java.io.File image_file, int max_width,
+                                                     int max_height, int quality,
+                                                     Bitmap.CompressFormat format) throws java.io.IOException
+    {
+        // 1) find the image size without loading the pixels
+        final android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        android.graphics.BitmapFactory.decodeFile(image_file.getAbsolutePath(), options);
+
+        // scale down by a power of 2 while both sides stay at least as large as wanted
+        int sample_size = 1;
+        if ((options.outHeight > max_height) || (options.outWidth > max_width))
+        {
+            final int half_height = options.outHeight / 2;
+            final int half_width = options.outWidth / 2;
+            while (((half_height / sample_size) >= max_height) && ((half_width / sample_size) >= max_width))
+            {
+                sample_size = sample_size * 2;
+            }
+        }
+        options.inSampleSize = sample_size;
+        options.inJustDecodeBounds = false;
+        Bitmap bitmap = android.graphics.BitmapFactory.decodeFile(image_file.getAbsolutePath(), options);
+        if (bitmap == null)
+        {
+            throw new java.io.IOException("can not decode image: " + image_file.getAbsolutePath());
+        }
+
+        // 2) turn the picture upright
+        final android.media.ExifInterface exif = new android.media.ExifInterface(image_file.getAbsolutePath());
+        final int orientation = exif.getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION, 0);
+        final android.graphics.Matrix matrix = new android.graphics.Matrix();
+        if (orientation == EXIF_ROTATE_90)
+        {
+            matrix.postRotate(DEGREES_90);
+        }
+        else if (orientation == EXIF_ROTATE_180)
+        {
+            matrix.postRotate(DEGREES_180);
+        }
+        else if (orientation == EXIF_ROTATE_270)
+        {
+            matrix.postRotate(DEGREES_270);
+        }
+        final Bitmap upright = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix,
+                                                   true);
+        if (upright != bitmap)
+        {
+            bitmap.recycle();
+        }
+
+        // 3) save it into the cache dir, under the same file name
+        final java.io.File out_dir = new java.io.File(c.getCacheDir(), SHRINK_CACHE_DIR);
+        out_dir.mkdirs();
+        final java.io.File out_file = new java.io.File(out_dir, image_file.getName());
+        java.io.FileOutputStream out_stream = null;
+        try
+        {
+            out_stream = new java.io.FileOutputStream(out_file);
+            upright.compress(format, quality, out_stream);
+            out_stream.flush();
+        }
+        finally
+        {
+            if (out_stream != null)
+            {
+                try
+                {
+                    out_stream.close();
+                }
+                catch (Exception ignored)
+                {
+                }
+            }
+            upright.recycle();
+        }
+        return out_file;
+    }
+
     static void shrink_image_file(Context c, MessageListActivity.outgoing_file_wrapped ofw)
     {
         try
@@ -1530,24 +1631,13 @@ public class HelperGroup
             {
                 if (quality == 0)
                 {
-                    // @formatter:off
-                    ff2 = new Compressor(c).
-                            setMaxWidth(max_width).
-                            setMaxHeight(max_width).
-                            setQuality(quality).
-                            setCompressFormat(Bitmap.CompressFormat.PNG).
-                            compressToFile(ff1);
-                    // @formatter:on
+                    ff2 = compress_image_to_cache_file(c, ff1, max_width, max_width, quality,
+                                                       Bitmap.CompressFormat.PNG);
                 }
                 else
                 {
-                    // @formatter:off
-                    ff2 = new Compressor(c).
-                            setMaxWidth(max_width).
-                            setQuality(quality).
-                            setCompressFormat(Bitmap.CompressFormat.WEBP).
-                            compressToFile(ff1);
-                    // @formatter:on
+                    ff2 = compress_image_to_cache_file(c, ff1, max_width, SHRINK_DEFAULT_MAX_HEIGHT, quality,
+                                                       Bitmap.CompressFormat.WEBP);
                 }
                 new_len = ff2.length();
                 Log.i(TAG, "shrink_image_file:fsize_after=" +
