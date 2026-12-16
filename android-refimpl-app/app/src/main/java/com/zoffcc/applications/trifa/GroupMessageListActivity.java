@@ -2395,6 +2395,29 @@ public class GroupMessageListActivity extends AppCompatActivity
         long new_tag_expiry = Long.MAX_VALUE;
         final long now_ms = System.currentTimeMillis();
 
+        // all saved peers of this group in ONE query (pubkey -> row). asking the database once
+        // per peer took 41 ms for 147 peers on the UI thread (PERF log "peers:db-enrich")
+        java.util.Map<String, GroupPeerDB> peers_from_db = null;
+        try
+        {
+            final List<GroupPeerDB> all_peers_from_db = orma.selectFromGroupPeerDB().group_identifierEq(
+                    group_id).toList();
+            peers_from_db = new java.util.HashMap<String, GroupPeerDB>();
+            for (GroupPeerDB p : all_peers_from_db)
+            {
+                // keep the first row of a pubkey, like the old ".toList().get(0)" per peer
+                if ((p.tox_group_peer_pubkey != null) && (!peers_from_db.containsKey(p.tox_group_peer_pubkey)))
+                {
+                    peers_from_db.put(p.tox_group_peer_pubkey, p);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            // the one-query way failed: null = ask per peer below, as before
+            peers_from_db = null;
+        }
+
         // 3. Iterate the sorted snapshot to build the UI list
         for (MainActivity.MidPeerEntry entry : sorted_mid_peers)
         {
@@ -2416,14 +2439,21 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                 // Enrich with local DB data (e.g. notification settings, "_NEW_" tag)
                 GroupPeerDB peer_from_db = null;
-                try
+                if (peers_from_db != null)
                 {
-                    peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(
-                            group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
+                    peer_from_db = peers_from_db.get(peer_pubkey_temp);
                 }
-                catch (Exception e)
+                else
                 {
-                    // DB miss, ignore
+                    try
+                    {
+                        peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(
+                                group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
+                    }
+                    catch (Exception e)
+                    {
+                        // DB miss, ignore
+                    }
                 }
 
                 if (peer_from_db != null)
