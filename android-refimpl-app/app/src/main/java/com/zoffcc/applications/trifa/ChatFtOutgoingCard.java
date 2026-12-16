@@ -195,6 +195,70 @@ final class ChatFtOutgoingCard
         return 0;
     }
 
+    /**
+     * File size of a file message, for all kinds of storage.
+     *
+     * A finished transfer has no Filetransfer row any more, and a received
+     * file lives in the encrypted storage, so filesize_of() alone gives 0
+     * for received files. This also asks the FileDB row, the encrypted
+     * storage and the storage framework.
+     */
+    static long filesize_of_message(Context context, com.zoffcc.applications.sorm.Message m)
+    {
+        long size = filesize_of(m.filetransfer_id, 0, m.filename_fullpath, m.storage_frame_work);
+        if (size > 0)
+        {
+            return size;
+        }
+        // 1) the FileDB row keeps the size of a finished file
+        if (m.filedb_id != -1)
+        {
+            try
+            {
+                final com.zoffcc.applications.sorm.FileDB file_db =
+                        (com.zoffcc.applications.sorm.FileDB) orma.selectFromFileDB().idEq(m.filedb_id).get(0);
+                if ((file_db != null) && (file_db.filesize > 0))
+                {
+                    return file_db.filesize;
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+        // 2) the real length of the file
+        try
+        {
+            if (m.filename_fullpath == null)
+            {
+                return 0;
+            }
+            if (m.storage_frame_work)
+            {
+                final DocumentFile document = DocumentFile.fromSingleUri(context, Uri.parse(m.filename_fullpath));
+                if (document != null)
+                {
+                    size = document.length();
+                }
+            }
+            else if (MainActivity.VFS_ENCRYPT)
+            {
+                final info.guardianproject.iocipher.File vfs_file =
+                        new info.guardianproject.iocipher.File(m.filename_fullpath);
+                if (vfs_file.exists())
+                {
+                    size = vfs_file.length();
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return Math.max(size, 0);
+    }
+
     /** Fills the file row: name, "TYPE - size" meta line and type icon. */
     static void bind_file_row(TextView name_view, TextView meta_view, ImageView icon_view,
                               String filename, String mime, long filesize)

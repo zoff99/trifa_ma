@@ -139,6 +139,10 @@ public class ChatMessageSheet
             final LinearLayout rows = content.findViewById(R.id.chat_sheet_rows);
 
             fill_preview(context, content, message, is_file);
+            // the Info sheet always shows the whole file name or text, never cut
+            final TextView preview_title = content.findViewById(R.id.chat_sheet_preview_title);
+            preview_title.setMaxLines(Integer.MAX_VALUE);
+            preview_title.setEllipsize(null);
             if (outgoing)
             {
                 ((TextView) content.findViewById(R.id.chat_sheet_preview_meta)).setText(
@@ -186,6 +190,9 @@ public class ChatMessageSheet
                                                                message.storage_frame_work, filename);
                 add_info_row(context, rows, R.string.chat_info_type,
                              context.getString(R.string.chat_info_type_file, ChatUI.ftTypeLabel(mime, filename)));
+                // size for every file kind (images and audio included)
+                add_info_row(context, rows, R.string.chat_info_size,
+                             ChatUI.ftSize(ChatFtOutgoingCard.filesize_of_message(context, message)));
             }
             else
             {
@@ -220,8 +227,7 @@ public class ChatMessageSheet
         {
             title = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath, message.storage_frame_work,
                                                    message.filetransfer_id);
-            final long size = ChatFtOutgoingCard.filesize_of(message.filetransfer_id, 0, message.filename_fullpath,
-                                                             message.storage_frame_work);
+            final long size = ChatFtOutgoingCard.filesize_of_message(context, message);
             meta = who + " • " + ChatUI.ftSize(size) + " • " + time;
         }
         else

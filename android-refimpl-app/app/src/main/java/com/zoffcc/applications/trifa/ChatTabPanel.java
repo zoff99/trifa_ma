@@ -389,8 +389,7 @@ public class ChatTabPanel
                                                                    m.storage_frame_work, m.filetransfer_id);
             final String mime = ChatFtOutgoingCard.mime_of(context, m.filename_fullpath, m.storage_frame_work,
                                                            filename);
-            final long size = ChatFtOutgoingCard.filesize_of(m.filetransfer_id, 0, m.filename_fullpath,
-                                                             m.storage_frame_work);
+            final long size = ChatFtOutgoingCard.filesize_of_message(context, m);
             final long timestamp = ChatUI.messageTimestamp(m);
             final String who = (m.direction != 0) ? context.getString(R.string.chat_you) :
                                get_friend_name_from_pubkey(m.tox_friendpubkey);
