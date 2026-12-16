@@ -87,6 +87,9 @@
     <string name="chat_tab_media_summary">%1$d photos and videos</string>
     <string name="chat_tab_files_summary">%1$d files</string>
     <string name="chat_tab_voice_summary">%1$d voice messages</string>
+    <string name="chat_tab_sort_newest">Newest first</string>
+    <string name="chat_tab_sort_largest">Largest first</string>
+    <string name="chat_tab_sort_smallest">Smallest first</string>
     <string name="chat_tab_empty_media_title">No photos or videos yet</string>
     <string name="chat_tab_empty_media_text">Photos and videos you send or receive in this chat appear here.</string>
     <string name="chat_tab_empty_files_title">No files yet</string>

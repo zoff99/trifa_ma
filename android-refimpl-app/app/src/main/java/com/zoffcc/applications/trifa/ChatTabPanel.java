@@ -50,6 +50,16 @@ public class ChatTabPanel
     private static final int ITEM_THUMB = 2;
     private static final int ITEM_FILE = 3;
     private static final int ITEM_VOICE = 4;
+    private static final int ITEM_SORT = 5;
+
+    /** Sort order of the Files and Voice lists. The tap on the sort button goes to the next one. */
+    private static final int SORT_NEWEST = 0;
+    private static final int SORT_LARGEST = 1;
+    private static final int SORT_SMALLEST = 2;
+    private static final int SORT_MODES = 3;
+
+    /** Sort order the user picked, kept while the app runs. */
+    private static int sort_mode = SORT_NEWEST;
 
     /** Number of columns of the media grid. */
     private static final int MEDIA_COLUMNS = 3;
@@ -91,6 +101,7 @@ public class ChatTabPanel
         int source = ChatVoiceWaveformExtractor.SOURCE_VFS;
         String date = "";
         String date_time = "";
+        long timestamp = 0;
         int kind = ChatUI.FT_KIND_OTHER;
         String filename = "";
         long size_total = 0;
@@ -417,6 +428,7 @@ public class ChatTabPanel
                         (tab == MessageListFragment.TAB_VOICE) ? ITEM_VOICE : ITEM_FILE;
             // the month is kept in "count" for the grid sections
             item.count = (int) (timestamp / 1000L);
+            item.timestamp = timestamp;
             rows.add(item);
         }
 
@@ -455,6 +467,10 @@ public class ChatTabPanel
 
         if (tab != MessageListFragment.TAB_MEDIA)
         {
+            final Item sort_row = new Item();
+            sort_row.type = ITEM_SORT;
+            items.add(sort_row);
+            sort_rows(rows);
             items.addAll(rows);
             return items;
         }
@@ -477,6 +493,58 @@ public class ChatTabPanel
             items.add(row);
         }
         return items;
+    }
+
+    /** Sorts the Files or Voice rows in the order the user picked. */
+    private static void sort_rows(List<Item> rows)
+    {
+        Collections.sort(rows, new java.util.Comparator<Item>()
+        {
+            @Override
+            public int compare(Item a, Item b)
+            {
+                if (sort_mode == SORT_LARGEST)
+                {
+                    return Long.compare(b.size_total, a.size_total);
+                }
+                if (sort_mode == SORT_SMALLEST)
+                {
+                    return Long.compare(a.size_total, b.size_total);
+                }
+                // newest first
+                return Long.compare(b.timestamp, a.timestamp);
+            }
+        });
+    }
+
+    /** Tap on the sort button: next sort order, the list is sorted again right away. */
+    private void on_sort_tap()
+    {
+        try
+        {
+            sort_mode = (sort_mode + 1) % SORT_MODES;
+            final List<Item> head = new ArrayList<>();
+            final List<Item> rows = new ArrayList<>();
+            for (Item item : adapter.items)
+            {
+                if ((item.type == ITEM_FILE) || (item.type == ITEM_VOICE))
+                {
+                    rows.add(item);
+                }
+                else
+                {
+                    head.add(item);
+                }
+            }
+            sort_rows(rows);
+            head.addAll(rows);
+            adapter.set_items(head);
+            list_view.scrollToPosition(0);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -678,6 +746,11 @@ public class ChatTabPanel
                 {
                     if (items.get(i).message != null)
                     {
+                        // the bubble shows what the list is sorted by
+                        if ((sort_mode != SORT_NEWEST) && (items.get(i).type != ITEM_THUMB))
+                        {
+                            return ChatUI.ftSize(items.get(i).size_total);
+                        }
                         return items.get(i).date;
                     }
                 }
@@ -722,6 +795,9 @@ public class ChatTabPanel
                 case ITEM_SECTION:
                     layout = R.layout.chat_tab_item_section;
                     break;
+                case ITEM_SORT:
+                    layout = R.layout.chat_tab_item_sort;
+                    break;
                 case ITEM_THUMB:
                     layout = R.layout.chat_tab_item_thumb;
                     break;
@@ -752,6 +828,9 @@ public class ChatTabPanel
                     case ITEM_SECTION:
                         ((TextView) view).setText(item.title);
                         break;
+                    case ITEM_SORT:
+                        bind_sort(view);
+                        break;
                     case ITEM_THUMB:
                         bind_thumb(view, item);
                         break;
@@ -767,6 +846,32 @@ public class ChatTabPanel
             {
                 e.printStackTrace();
             }
+        }
+
+        private void bind_sort(View view)
+        {
+            final int label;
+            if (sort_mode == SORT_LARGEST)
+            {
+                label = R.string.chat_tab_sort_largest;
+            }
+            else if (sort_mode == SORT_SMALLEST)
+            {
+                label = R.string.chat_tab_sort_smallest;
+            }
+            else
+            {
+                label = R.string.chat_tab_sort_newest;
+            }
+            ((TextView) view.findViewById(R.id.chat_tab_sort_text)).setText(label);
+            view.findViewById(R.id.chat_tab_sort_button).setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    on_sort_tap();
+                }
+            });
         }
 
         /** Tap, long press and the select circle of one entry. */
