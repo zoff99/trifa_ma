@@ -4715,7 +4715,12 @@ public class MainActivity extends AppCompatActivity
     @Override
     public void onBackPressed()
     {
-        if (main_drawer.isDrawerOpen())
+        if (MainListSelection.is_active())
+        {
+            // Back leaves the selection mode first
+            MainListSelection.clear();
+        }
+        else if (main_drawer.isDrawerOpen())
         {
             main_drawer.closeDrawer();
         }
