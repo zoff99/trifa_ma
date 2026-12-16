@@ -92,6 +92,8 @@ public class ChatPeerPanel
         boolean online = false;
         boolean self = false;
         boolean muted = false;
+        /** Joined the group a short time ago: gets the "New" badge. */
+        boolean is_new = false;
     }
 
     private final Activity activity;
@@ -223,8 +225,10 @@ public class ChatPeerPanel
      *
      * @param role_char "F", "M", "u" or "_" (see the ROLE_ constants). Anything
      *                  else means the role is not known: no role line is shown.
+     * @param is_new    true shows the "New" badge next to the role.
      */
-    void add_peer(String pubkey, String name, String role_char, boolean online, boolean self, boolean muted)
+    void add_peer(String pubkey, String name, String role_char, boolean online, boolean self, boolean muted,
+                  boolean is_new)
     {
         try
         {
@@ -235,6 +239,7 @@ public class ChatPeerPanel
             peer.online = online;
             peer.self = self;
             peer.muted = muted;
+            peer.is_new = is_new;
             if (incoming_peers == null)
             {
                 // add without clear() before: continue with a copy of the rows on screen
@@ -374,6 +379,19 @@ public class ChatPeerPanel
         }
     }
 
+    /** The "New" badge next to the role, only for peers that joined a short time ago. */
+    private void bind_new(TextView new_view, Peer peer)
+    {
+        if (!peer.is_new)
+        {
+            new_view.setVisibility(View.GONE);
+            return;
+        }
+        final Context c = new_view.getContext();
+        show_badge(new_view, R.string.chat_peer_new, R.drawable.chat_ic_new_peer,
+                   ChatUI.color(c, R.color.chat_peer_new_bg), ChatUI.color(c, R.color.chat_accent_text), false);
+    }
+
     private void show_badge(TextView role_view, int text_res, int icon_res, int fill_color, int text_color,
                             boolean dashed_outline)
     {
@@ -448,6 +466,7 @@ public class ChatPeerPanel
         final TextView name;
         final TextView key;
         final TextView role;
+        final TextView new_badge;
         final View dot;
 
         PeerHolder(View item_view)
@@ -457,6 +476,7 @@ public class ChatPeerPanel
             name = item_view.findViewById(R.id.chat_peer_name);
             key = item_view.findViewById(R.id.chat_peer_key);
             role = item_view.findViewById(R.id.chat_peer_role);
+            new_badge = item_view.findViewById(R.id.chat_peer_new);
             dot = item_view.findViewById(R.id.chat_peer_dot);
         }
     }
@@ -500,6 +520,7 @@ public class ChatPeerPanel
                 bind_avatar(holder.avatar, peer);
                 bind_name(holder.name, holder.key, peer);
                 bind_role(holder.role, peer);
+                bind_new(holder.new_badge, peer);
                 bind_dot(holder.dot, peer);
                 holder.itemView.setOnClickListener(new View.OnClickListener()
                 {

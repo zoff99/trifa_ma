@@ -4086,13 +4086,21 @@ public class GroupMessageListActivity extends AppCompatActivity
     /** Role characters used in the participant list names (see ToxVars.Tox_Group_Role.value_char). */
     private static final String PEER_ROLE_CHARS = "FMu_x";
 
+    /** Put in front of the name of a peer that joined a short time ago (see "_NEW_ " + peer_name). */
+    private static final String PEER_NEW_PREFIX = "_NEW_ ";
+    /** Third value of split_peer_list_name() when the peer is new. */
+    static final String PEER_IS_NEW = "new";
+
     /**
-     * Splits a participant list name like "F Alice :3: abcdef" into
-     * { role char, display name }. Names without a role give "" as role.
+     * Splits a participant list name like "F _NEW_ Alice :3: abcdef" into
+     * { role char, display name, new marker }. Names without a role give ""
+     * as role. The new marker is PEER_IS_NEW or "", and the "_NEW_ " text is
+     * removed from the display name.
      */
     static String[] split_peer_list_name(String name)
     {
         String role = "";
+        String is_new = "";
         String display = (name == null) ? "" : name;
         try
         {
@@ -4101,6 +4109,11 @@ public class GroupMessageListActivity extends AppCompatActivity
             {
                 role = display.substring(0, 1);
                 display = display.substring(2);
+            }
+            if (display.startsWith(PEER_NEW_PREFIX))
+            {
+                is_new = PEER_IS_NEW;
+                display = display.substring(PEER_NEW_PREFIX.length());
             }
             final int number_start = display.lastIndexOf(" :");
             if (number_start > 0)
@@ -4112,7 +4125,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
-        return new String[]{role, display};
+        return new String[]{role, display, is_new};
     }
 
     synchronized void add_group_user(final String peer_pubkey, final long peernum, String name, int connection_status, boolean self, boolean notification_silent)
@@ -4130,8 +4143,9 @@ public class GroupMessageListActivity extends AppCompatActivity
                         // number, key); the row shows name, short key and role separately
                         final String[] role_and_name = split_peer_list_name(name);
                         final boolean online = (connection_status != ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value);
+                        final boolean is_new = PEER_IS_NEW.equals(role_and_name[2]);
                         group_peer_panel.add_peer(peer_pubkey, role_and_name[1], role_and_name[0], online, self,
-                                                  notification_silent);
+                                                  notification_silent, is_new);
                     }
                     catch (Exception e2)
                     {
