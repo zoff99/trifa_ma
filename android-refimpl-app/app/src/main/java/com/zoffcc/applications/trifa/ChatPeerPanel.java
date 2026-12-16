@@ -9,7 +9,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
-import android.text.style.RelativeSizeSpan;
 import android.text.style.StyleSpan;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -59,9 +58,6 @@ public class ChatPeerPanel
     private static final float AVATAR_DIM_NIGHT = 0.35f;
     /** Text on the avatar: white on dark colors, almost black on bright colors. */
     private static final int AVATAR_TEXT_DARK = 0xDE000000;
-
-    /** The short public key is drawn smaller than the name. */
-    private static final float SMALL_TEXT_SIZE = 0.80f;
 
     /**
      * A new peer list arrives as clear() followed by many add_peer() calls.
@@ -280,8 +276,11 @@ public class ChatPeerPanel
         return Math.round(value * c.getResources().getDisplayMetrics().density);
     }
 
-    /** "Name · abc123": bold name, smaller grey short key (names can be the same). */
-    private void bind_name(TextView name_view, Peer peer)
+    /**
+     * Bold name and, in its own text view, the grey short key " \u00B7 abc123"
+     * (names can be the same). A long name is shortened, the key never is.
+     */
+    private void bind_name(TextView name_view, TextView key_view, Peer peer)
     {
         final Context c = name_view.getContext();
         int name_color = ChatUI.color(c, R.color.chat_text);
@@ -293,17 +292,9 @@ public class ChatPeerPanel
         {
             name_color = COLOR_MUTED_NAME;
         }
-
-        final SpannableStringBuilder label = new SpannableStringBuilder(peer.name);
-        label.setSpan(new StyleSpan(Typeface.BOLD), 0, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        label.setSpan(new ForegroundColorSpan(name_color), 0, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        final int key_start = label.length();
-        label.append(" · ").append(ChatUI.shortPeerId(peer.pubkey));
-        label.setSpan(new ForegroundColorSpan(ChatUI.color(c, R.color.chat_metadata)), key_start, label.length(),
-                      Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        label.setSpan(new RelativeSizeSpan(SMALL_TEXT_SIZE), key_start, label.length(),
-                      Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        name_view.setText(label);
+        name_view.setText(peer.name);
+        name_view.setTextColor(name_color);
+        key_view.setText(" \u00B7 " + ChatUI.shortPeerId(peer.pubkey));
     }
 
     /** Round avatar with the first letter of the name, in the peer color. */
@@ -455,6 +446,7 @@ public class ChatPeerPanel
     {
         final ImageView avatar;
         final TextView name;
+        final TextView key;
         final TextView role;
         final View dot;
 
@@ -463,6 +455,7 @@ public class ChatPeerPanel
             super(item_view);
             avatar = item_view.findViewById(R.id.chat_peer_avatar);
             name = item_view.findViewById(R.id.chat_peer_name);
+            key = item_view.findViewById(R.id.chat_peer_key);
             role = item_view.findViewById(R.id.chat_peer_role);
             dot = item_view.findViewById(R.id.chat_peer_dot);
         }
@@ -505,7 +498,7 @@ public class ChatPeerPanel
             {
                 final Peer peer = peers.get(position);
                 bind_avatar(holder.avatar, peer);
-                bind_name(holder.name, peer);
+                bind_name(holder.name, holder.key, peer);
                 bind_role(holder.role, peer);
                 bind_dot(holder.dot, peer);
                 holder.itemView.setOnClickListener(new View.OnClickListener()

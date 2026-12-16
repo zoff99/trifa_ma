@@ -27,14 +27,33 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/chat_peer_name"
-            android:layout_width="match_parent"
+        <!-- name + short key. the row is only as wide as its content, and only the name has a
+             weight: when there is not enough room the name gets shorter ("...") and the key
+             keeps its full width -->
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="@color/chat_text"
-            android:textSize="15sp" />
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chat_peer_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/chat_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/chat_peer_key"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textColor="@color/chat_metadata"
+                android:textSize="12sp" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/chat_peer_role"
