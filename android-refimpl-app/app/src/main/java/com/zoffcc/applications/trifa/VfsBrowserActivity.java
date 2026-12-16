@@ -71,6 +71,10 @@ public class VfsBrowserActivity extends AppCompatActivity
     private static final int MENU_ID_SORT_SIZE = 2;
     private static final int MENU_ID_SORT_DATE = 3;
     private static final int MENU_ID_RESCAN = 10;
+    private static final int MENU_ID_COMPACT = 11;
+
+    // below this the compact is "probably not worth it" (100 MB)
+    private static final long COMPACT_LITTLE_BYTES = 100L * 1024L * 1024L;
 
     // views
     private TextView total_text;
@@ -113,6 +117,7 @@ public class VfsBrowserActivity extends AppCompatActivity
     private VfsDeleter deleter = null;
     private ProgressDialog delete_dialog = null;
     private DocumentExporter file_exporter = null;
+    private ProgressDialog compact_dialog = null;
 
     // search: the typed text filters the shown list, "search all folders"
     // reads every folder in the background
@@ -194,6 +199,12 @@ public class VfsBrowserActivity extends AppCompatActivity
         if (searcher != null)
         {
             searcher.cancel();
+        }
+        if (compact_dialog != null)
+        {
+            // the compact itself goes on in the background and frees the tox thread at its end
+            compact_dialog.dismiss();
+            compact_dialog = null;
         }
         if (delete_dialog != null)
         {
@@ -570,6 +581,109 @@ public class VfsBrowserActivity extends AppCompatActivity
             }
         }
         return out;
+    }
+
+    // ------------------------------------------------------------------
+    // compact the storage
+    // ------------------------------------------------------------------
+
+    /**
+     * Ask first: compact can take several minutes. The dialog says how
+     * much it can probably free (storage file size minus the size of all files).
+     */
+    private void confirm_compact()
+    {
+        if (VfsCompactor.is_running() || VfsCompactor.is_tox_thread_halted_by_someone_else())
+        {
+            Toast.makeText(this, R.string.vfs_compact_busy, Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        final long container_bytes = VfsCompactor.container_size_bytes(this);
+
+        final String estimate_text;
+        if ((scan_snapshot != null) && scan_snapshot.finished && (!scan_snapshot.cancelled))
+        {
+            final long reclaimable = VfsCompactor.estimate_reclaimable_bytes(container_bytes, scan_snapshot.total_bytes);
+            if (reclaimable < COMPACT_LITTLE_BYTES)
+            {
+                estimate_text = getString(R.string.vfs_compact_estimate_little, VfsFormat.format_size(reclaimable));
+            }
+            else
+            {
+                estimate_text = getString(R.string.vfs_compact_estimate, VfsFormat.format_size(reclaimable));
+            }
+        }
+        else
+        {
+            estimate_text = getString(R.string.vfs_compact_estimate_unknown);
+        }
+
+        final String message = getString(R.string.vfs_compact_intro) + "\n\n" + estimate_text + "\n\n" +
+                               getString(R.string.vfs_compact_needs, VfsFormat.format_size(container_bytes));
+
+        new AlertDialog.Builder(this).
+                setTitle(R.string.vfs_compact_title).
+                setMessage(message).
+                setNegativeButton(R.string.vfs_cancel, null).
+                setPositiveButton(R.string.vfs_compact_start, new DialogInterface.OnClickListener()
+                {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which)
+                    {
+                        run_compact();
+                    }
+                }).
+                show();
+    }
+
+    private void run_compact()
+    {
+        // a dialog that can not be closed: the compact can not be stopped halfway
+        compact_dialog = new ProgressDialog(this);
+        compact_dialog.setMessage(getString(R.string.vfs_compact_running));
+        compact_dialog.setIndeterminate(true);
+        compact_dialog.setCancelable(false);
+        compact_dialog.show();
+
+        VfsCompactor.start(this, new VfsCompactor.Listener()
+        {
+            @Override
+            public void on_finished(boolean success, long bytes_before, long bytes_after, String error_text)
+            {
+                finish_compact(success, bytes_before, bytes_after, error_text);
+            }
+        });
+    }
+
+    private void finish_compact(boolean success, long bytes_before, long bytes_after, String error_text)
+    {
+        try
+        {
+            if (compact_dialog != null)
+            {
+                compact_dialog.dismiss();
+                compact_dialog = null;
+            }
+
+            if (success)
+            {
+                Toast.makeText(this, getString(R.string.vfs_compact_done, VfsFormat.format_size(bytes_before),
+                                               VfsFormat.format_size(bytes_after)), Toast.LENGTH_LONG).show();
+            }
+            else
+            {
+                new AlertDialog.Builder(this).
+                        setTitle(R.string.vfs_compact_failed_title).
+                        setMessage(R.string.vfs_compact_failed_message).
+                        setPositiveButton(R.string.vfs_ok, null).
+                        show();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ------------------------------------------------------------------
@@ -1336,6 +1450,7 @@ public class VfsBrowserActivity extends AppCompatActivity
     {
         final PopupMenu menu = new PopupMenu(this, anchor);
         menu.getMenu().add(Menu.NONE, MENU_ID_RESCAN, Menu.NONE, R.string.vfs_menu_rescan);
+        menu.getMenu().add(Menu.NONE, MENU_ID_COMPACT, Menu.NONE, R.string.vfs_menu_compact);
         menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener()
         {
             @Override
@@ -1346,6 +1461,10 @@ public class VfsBrowserActivity extends AppCompatActivity
                     VfsScanner.invalidate_last_result();
                     start_scan();
                     load_dir(current_dir);
+                }
+                else if (item.getItemId() == MENU_ID_COMPACT)
+                {
+                    confirm_compact();
                 }
                 return true;
             }
