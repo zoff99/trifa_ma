@@ -1008,8 +1008,8 @@ public class GroupMessageListActivity extends AppCompatActivity
     {
         // the app theme paints every drawer white with black text, also in dark mode. the
         // participants panel uses the chat surface color (white / dark green) instead
-        group_message_drawer = new DrawerBuilder().withActivity(this).withAccountHeader(
-                group_message_drawer_header).withSliderBackgroundColor(
+        // no account header: the design starts directly with the "Participants" heading
+        group_message_drawer = new DrawerBuilder().withActivity(this).withSliderBackgroundColor(
                 ChatUI.color(this, R.color.chat_surface)).withInnerShadow(false).withRootView(
                 R.id.drawer_container).withShowDrawerOnFirstLaunch(false).withActionBarDrawerToggleAnimated(
                 true).withActionBarDrawerToggle(true).withToolbar(toolbar).withTranslucentStatusBar(
