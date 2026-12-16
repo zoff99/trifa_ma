@@ -1512,8 +1512,11 @@ public class HelperGroup
 
     /** Max height used when shrink_image_file() only gives a max width (the old library default). */
     private static final int SHRINK_DEFAULT_MAX_HEIGHT = 816;
-    /** Folder below the app cache dir for the shrunk copy (the old library used the same name). */
-    private static final String SHRINK_CACHE_DIR = "images";
+    /**
+     * Folder below the app cache dir for the shrunk copy. Only shrink_image_file() uses this
+     * folder, so everything in it can be deleted (see delete_shrink_cache_files).
+     */
+    private static final String SHRINK_CACHE_DIR = "group_image_shrink";
     /** EXIF orientation values and the rotation in degrees that makes the picture upright. */
     private static final int EXIF_ROTATE_90 = 6;
     private static final int EXIF_ROTATE_180 = 3;
@@ -1589,11 +1592,16 @@ public class HelperGroup
         out_dir.mkdirs();
         final java.io.File out_file = new java.io.File(out_dir, image_file.getName());
         java.io.FileOutputStream out_stream = null;
+        boolean saved = false;
         try
         {
             out_stream = new java.io.FileOutputStream(out_file);
-            upright.compress(format, quality, out_stream);
+            if (!upright.compress(format, quality, out_stream))
+            {
+                throw new java.io.IOException("can not encode image: " + image_file.getAbsolutePath());
+            }
             out_stream.flush();
+            saved = true;
         }
         finally
         {
@@ -1608,12 +1616,53 @@ public class HelperGroup
                 }
             }
             upright.recycle();
+            if (!saved)
+            {
+                // never leave a half written copy of the image in the cache dir
+                if ((out_file.exists()) && (!out_file.delete()))
+                {
+                    Log.i(TAG, "compress_image_to_cache_file:could not delete " + out_file.getAbsolutePath());
+                }
+            }
         }
         return out_file;
     }
 
-    static void shrink_image_file(Context c, MessageListActivity.outgoing_file_wrapped ofw)
+    /**
+     * Deletes every file in the shrink cache folder. The shrunk copies are
+     * unencrypted images, so none may stay behind, whatever went wrong.
+     */
+    private static void delete_shrink_cache_files(Context c)
     {
+        try
+        {
+            final java.io.File shrink_dir = new java.io.File(c.getCacheDir(), SHRINK_CACHE_DIR);
+            final java.io.File[] files = shrink_dir.listFiles();
+            if (files == null)
+            {
+                // the folder does not exist (yet): nothing to delete
+                return;
+            }
+            for (java.io.File f : files)
+            {
+                if (!f.delete())
+                {
+                    Log.i(TAG, "delete_shrink_cache_files:could not delete " + f.getAbsolutePath());
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "delete_shrink_cache_files:EE001:" + e.getMessage());
+        }
+    }
+
+    // synchronized: only one image is shrunk at a time, so one call can not delete the
+    // cache file of another call
+    static synchronized void shrink_image_file(Context c, MessageListActivity.outgoing_file_wrapped ofw)
+    {
+        // leftovers of an earlier run that was killed in the middle
+        delete_shrink_cache_files(c);
         try
         {
             java.io.File ff1 = new java.io.File(ofw.filepath_wrapped + "/" + ofw.filename_wrapped);
@@ -1733,6 +1782,11 @@ public class HelperGroup
         {
             Log.i(TAG, "shrink_image_file:compressToFile:EE003:" + e.getMessage());
             e.printStackTrace();
+        }
+        finally
+        {
+            // whatever happened above (also an error): no shrunk copy stays in the cache dir
+            delete_shrink_cache_files(c);
         }
     }
 
