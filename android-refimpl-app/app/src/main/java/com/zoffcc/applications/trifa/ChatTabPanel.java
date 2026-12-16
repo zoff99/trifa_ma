@@ -1503,9 +1503,16 @@ public class ChatTabPanel
         private void bind_file(View view, final Item item)
         {
             ChatUI.ftBindIcon((ImageView) view.findViewById(R.id.chat_tab_file_icon), item.mime, item.filename);
-            ((TextView) view.findViewById(R.id.chat_tab_file_name)).setText(item.title);
-            ((TextView) view.findViewById(R.id.chat_tab_file_meta)).setText(item.meta);
-            ((TextView) view.findViewById(R.id.chat_tab_file_date)).setText(item.date);
+            final TextView name_view = view.findViewById(R.id.chat_tab_file_name);
+            final TextView meta_view = view.findViewById(R.id.chat_tab_file_meta);
+            final TextView date_view = view.findViewById(R.id.chat_tab_file_date);
+            // same text sizes as the file card in the chat
+            ChatFtOutgoingCard.apply_text_size(name_view, meta_view);
+            date_view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP,
+                                  ChatFtOutgoingCard.file_meta_text_size_sp());
+            name_view.setText(item.title);
+            meta_view.setText(item.meta);
+            date_view.setText(item.date);
             bind_touch(view, item);
         }
 

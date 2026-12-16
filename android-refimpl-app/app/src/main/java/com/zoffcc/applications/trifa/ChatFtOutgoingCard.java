@@ -370,22 +370,34 @@ final class ChatFtOutgoingCard
     /** The "TYPE - size" line is never smaller than this, in sp. */
     private static final int FILE_META_MIN_SP = 10;
 
+    /** File name size in sp for the current text size setting. */
+    static int file_name_text_size_sp()
+    {
+        int step = PREF__global_font_size;
+        if (step < 0)
+        {
+            step = 0;
+        }
+        if (step >= FILE_NAME_TEXT_SIZE_SP.length)
+        {
+            step = FILE_NAME_TEXT_SIZE_SP.length - 1;
+        }
+        return FILE_NAME_TEXT_SIZE_SP[step];
+    }
+
+    /** Size in sp of the "TYPE - size" line (and other small text next to a file name). */
+    static int file_meta_text_size_sp()
+    {
+        return Math.max(FILE_META_MIN_SP, file_name_text_size_sp() - FILE_META_SMALLER_SP);
+    }
+
     /** Sets the text size of the file name and the "TYPE - size" line from the text size setting. */
     static void apply_text_size(TextView name_view, TextView meta_view)
     {
         try
         {
-            int step = PREF__global_font_size;
-            if (step < 0)
-            {
-                step = 0;
-            }
-            if (step >= FILE_NAME_TEXT_SIZE_SP.length)
-            {
-                step = FILE_NAME_TEXT_SIZE_SP.length - 1;
-            }
-            final int name_sp = FILE_NAME_TEXT_SIZE_SP[step];
-            final int meta_sp = Math.max(FILE_META_MIN_SP, name_sp - FILE_META_SMALLER_SP);
+            final int name_sp = file_name_text_size_sp();
+            final int meta_sp = file_meta_text_size_sp();
             if (name_view != null)
             {
                 name_view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, name_sp);
