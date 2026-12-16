@@ -275,18 +275,15 @@ final class MainListUI
     }
 
     /**
-     * Select or unselect one row (by its list key) and redraw the rows.
+     * Select or unselect one row (by its list key).
      * Used by the row holders on a click while selection mode is active.
      */
     static void toggle_row_selection(String key)
     {
         try
         {
+            // the selection bars (listener) redraw the rows
             MainListSelection.toggle(key);
-            if ((MainActivity.friend_list_fragment != null) && (MainActivity.friend_list_fragment.adapter != null))
-            {
-                MainActivity.friend_list_fragment.adapter.refresh_selection_look();
-            }
         }
         catch (Exception e)
         {

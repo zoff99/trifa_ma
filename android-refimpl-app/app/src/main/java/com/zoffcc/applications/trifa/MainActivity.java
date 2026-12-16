@@ -425,6 +425,8 @@ public class MainActivity extends AppCompatActivity
     static int NOTIFICATION_ID = 293821038;
     static int WATCHDOG_NOTIFICATION_ID = 696935351;
     static volatile FriendListFragment friend_list_fragment = null;
+    // keeps the selection bars alive (the selection state only holds a listener)
+    static MainListSelectionBars main_list_selection_bars = null;
     static volatile MessageListFragment message_list_fragment = null;
     static volatile MessageListActivity message_list_activity = null;
     static volatile ConferenceMessageListFragment conference_message_list_fragment = null;
@@ -1088,6 +1090,9 @@ public class MainActivity extends AppCompatActivity
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
+
+        // top and bottom bar of the multi select mode of the main list
+        main_list_selection_bars = new MainListSelectionBars(this);
 
         // Keep the OS status bar the same color as the main list header,
         // instead of the old blue theme colorPrimaryDark.

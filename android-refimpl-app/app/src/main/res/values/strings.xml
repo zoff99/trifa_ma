@@ -733,4 +733,8 @@
     <string name="call_label_muted">Muted</string>
     <string name="call_label_end">End</string>
     <string name="call_label_accept">Accept</string>
+    <string name="main_select_count">%1$d selected</string>
+    <string name="main_select_close_desc">Cancel selection</string>
+    <string name="main_select_all_desc">Select all</string>
+    <string name="main_select_more_desc">More</string>
 </resources>

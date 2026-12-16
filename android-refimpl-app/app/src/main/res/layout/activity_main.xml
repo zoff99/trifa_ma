@@ -319,6 +319,54 @@
         </FrameLayout>
     </FrameLayout>
 
+    <!-- Selection bar: covers the toolbar while rows of the list are selected. -->
+    <LinearLayout
+        android:id="@+id/main_select_bar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:layout_alignTop="@id/toolbar"
+        android:background="@color/main_list_header"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <ImageButton
+            android:id="@+id/main_select_close"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/main_select_close_desc"
+            android:src="@drawable/chat_ic_close" />
+
+        <TextView
+            android:id="@+id/main_select_count"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingLeft="8dp"
+            android:textColor="@color/main_list_on_header"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/main_select_all"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/main_select_all_desc"
+            android:src="@drawable/ic_main_select_all" />
+
+        <ImageButton
+            android:id="@+id/main_select_more"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/main_select_more_desc"
+            android:src="@drawable/chat_ic_more"
+            android:visibility="gone" />
+    </LinearLayout>
+
 </RelativeLayout>
 
 
