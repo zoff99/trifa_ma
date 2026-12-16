@@ -130,7 +130,7 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
                 return new GroupMessageListHolder_file_incoming_state_cancel(view, this.context);
 
             case Message_model.FILE_OUTGOING_STATE_CANCEL:
-                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_outgoing_finished,
+                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.message_list_ft_outgoing_compact,
                                                                         parent, false);
                 return new GroupMessageListHolder_file_outgoing_state_finished(view, this.context);
 

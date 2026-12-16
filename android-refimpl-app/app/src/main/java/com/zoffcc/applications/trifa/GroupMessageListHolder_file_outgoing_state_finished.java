@@ -1,384 +1,185 @@
 package com.zoffcc.applications.trifa;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Color;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.bumptech.glide.Priority;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
-import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
-import com.bumptech.glide.request.RequestOptions;
-import com.luseen.autolinklibrary.EmojiTextViewLinks;
-import com.mikepenz.google_material_typeface_library.GoogleMaterial;
-import com.mikepenz.iconics.IconicsDrawable;
 import com.zoffcc.applications.sorm.GroupMessage;
 
-import java.net.URLConnection;
-
-import androidx.core.content.ContextCompat;
-import androidx.documentfile.provider.DocumentFile;
 import androidx.recyclerview.widget.RecyclerView;
 
-import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
-import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__global_font_size;
 import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_TEXT_SIZE;
 
+/**
+ * Sent group file, shown as the same file card as in the friend chat
+ * (layout message_list_ft_outgoing_compact):
+ * <ul>
+ *   <li>image: one large picture, tap opens the viewer (swipe through the group's images)</li>
+ *   <li>audio: only the player</li>
+ *   <li>any other file: icon tile, name, type and size, tap on the tile opens the file</li>
+ * </ul>
+ * Group files are sent in one piece, so there is no progress or cancel state.
+ */
 public class GroupMessageListHolder_file_outgoing_state_finished extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
-
-    // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_150 = 150;
-    private static final int VALUE_20 = 20;
-
-    private static final String TAG = "trifa.MessageListHolder";
+    private static final String TAG = "trifa.GrpFileOutHolder";
 
     private GroupMessage message_;
-    private Context context;
+    private final Context context;
 
-    ImageButton button_ok;
-    ImageButton button_cancel;
-    com.daimajia.numberprogressbar.NumberProgressBar ft_progressbar;
-    ViewGroup ft_preview_container;
-    ViewGroup ft_buttons_container;
-    ImageButton ft_preview_image;
-    EmojiTextViewLinks textView;
-    ImageView imageView;
-    de.hdodenhof.circleimageview.CircleImageView img_avatar;
-    TextView date_time;
-    ViewGroup layout_message_container;
-    ViewGroup rounded_bg_container;
+    private final TextView textView;
+    private final TextView ft_file_meta;
+    private final ImageView ft_file_icon;
+    private final ImageButton ft_preview_image;
+    private final ViewGroup ft_preview_container;
+    private final ChatVoicePlayerView ft_audio_player;
+    private final ViewGroup layout_message_container;
     boolean is_selected = false;
-    TextView message_text_date_string;
-    ViewGroup message_text_date;
-    ChatVoicePlayerView ft_audio_player;
 
     public GroupMessageListHolder_file_outgoing_state_finished(View itemView, Context c)
     {
         super(itemView);
 
-        // Log.i(TAG, "MessageListHolder");
-
         this.context = c;
 
-        button_ok = (ImageButton) itemView.findViewById(R.id.ft_button_ok);
-        button_cancel = (ImageButton) itemView.findViewById(R.id.ft_button_cancel);
-        ft_progressbar = (com.daimajia.numberprogressbar.NumberProgressBar) itemView.findViewById(R.id.ft_progressbar);
-        ft_preview_container = (ViewGroup) itemView.findViewById(R.id.ft_preview_container);
-        ft_buttons_container = (ViewGroup) itemView.findViewById(R.id.ft_buttons_container);
-        ft_preview_image = (ImageButton) itemView.findViewById(R.id.ft_preview_image);
-        rounded_bg_container = (ViewGroup) itemView.findViewById(R.id.ft_outgoing_rounded_bg);
-        textView = (EmojiTextViewLinks) itemView.findViewById(R.id.m_text);
-        imageView = (ImageView) itemView.findViewById(R.id.m_icon);
-        img_avatar = (de.hdodenhof.circleimageview.CircleImageView) itemView.findViewById(R.id.img_avatar);
-        date_time = (TextView) itemView.findViewById(R.id.date_time);
-        layout_message_container = (ViewGroup) itemView.findViewById(R.id.layout_message_container);
-        message_text_date_string = (TextView) itemView.findViewById(R.id.message_text_date_string);
-        message_text_date = (ViewGroup) itemView.findViewById(R.id.message_text_date);
+        textView = itemView.findViewById(R.id.m_text);
+        ft_file_meta = itemView.findViewById(R.id.ft_file_meta);
+        ft_file_icon = itemView.findViewById(R.id.ft_file_icon);
+        ft_preview_image = itemView.findViewById(R.id.ft_preview_image);
+        ft_preview_container = itemView.findViewById(R.id.ft_preview_container);
         ft_audio_player = itemView.findViewById(R.id.ft_audio_player);
+        layout_message_container = itemView.findViewById(R.id.layout_message_container);
     }
 
-    @SuppressLint("ClickableViewAccessibility")
     public void bindMessageList(GroupMessage m)
     {
-        // Log.i(TAG, "bindMessageList");
-
         if (m == null)
         {
-            // TODO: should never be null!!
-            // only afer a crash
+            // only after a crash
             m = new GroupMessage();
         }
 
         message_ = m;
+        final GroupMessage message = m;
 
-        ft_audio_player.setVisibility(View.GONE);
-        ft_preview_image.getLayoutParams().height = (int)dp2px(VALUE_150);
-
-        int drawable_id = R.drawable.rounded_blue_bg;
-        bindOutgoingFileBackground(drawable_id);
-
-        is_selected = false;
-        if (selected_group_messages.isEmpty())
-        {
-            is_selected = false;
-        }
-        else
-        {
-            is_selected = selected_group_messages.contains(m.id);
-        }
-
-        if (is_selected)
-        {
-            layout_message_container.setBackgroundColor(Color.GRAY);
-        }
-        else
-        {
-            layout_message_container.setBackgroundColor(Color.TRANSPARENT);
-        }
-
+        // selection state (the row tint itself is painted by ChatUI.decorate)
+        is_selected = !selected_group_messages.isEmpty() && selected_group_messages.contains(message.id);
         itemView.setOnClickListener(this);
         itemView.setOnLongClickListener(this);
-
         layout_message_container.setOnClickListener(onclick_listener);
         layout_message_container.setOnLongClickListener(onlongclick_listener);
 
-        date_time.setText(long_date_time_format(m.sent_timestamp));
-
-        textView.setVisibility(View.VISIBLE);
-        imageView.setVisibility(View.VISIBLE);
-
-        final GroupMessage message = m;
-
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
-
-        // TODO: show preview and "click" to open/delete file
-        textView.setAutoLinkText("" + message.text + "\n OK");
-
-        boolean is_image = false;
-        boolean is_video = false;
-        boolean is_audio = false;
-        try
+        // ---- file row: name + "TYPE - size" + type icon ----
+        String filename = message.file_name;
+        if ((filename == null) || (filename.length() == 0))
         {
-            String mimeType = null;
-            if (message.storage_frame_work)
-            {
-                Uri uri = Uri.parse(message.filename_fullpath);
-                DocumentFile documentFile = DocumentFile.fromSingleUri(context, uri);
-                String fileName = documentFile.getName();
-                mimeType = URLConnection.guessContentTypeFromName(fileName.toLowerCase());
-            }
-            else
-            {
-                mimeType = URLConnection.guessContentTypeFromName(message.filename_fullpath.toLowerCase());
-            }
-
-            if (mimeType.startsWith("image/"))
-            {
-                is_image = true;
-            }
-
-            if (mimeType.startsWith("audio/"))
-            {
-                is_audio = true;
-            }
+            filename = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath, message.storage_frame_work,
+                                                      -1);
         }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        final String mime = ChatFtOutgoingCard.mime_of(context, message.filename_fullpath,
+                                                       message.storage_frame_work, filename);
+        // group messages store the size on the message, so this needs no database
+        final long filesize = ChatFtOutgoingCard.filesize_of(-1, message.filesize, message.filename_fullpath,
+                                                             message.storage_frame_work);
+        ChatFtOutgoingCard.bind_file_row(textView, ft_file_meta, ft_file_icon, filename, mime, filesize);
 
-        if (!is_image)
-        {
-            try
-            {
-                String mimeType = URLConnection.guessContentTypeFromName(message.filename_fullpath.toLowerCase());
-                if (mimeType.startsWith("video/"))
-                {
-                    is_video = true;
-                }
-            }
-            catch (Exception e)
-            {
-                // e.printStackTrace();
-            }
-        }
+        // a group file is sent in one piece, so it is always "sent" here
+        ChatFtOutgoingCard.show_state(itemView, ChatFtOutgoingCard.STATE_SENT);
+        ft_audio_player.setVisibility(View.GONE);
 
-        // set default image
-        ft_preview_image.setImageResource(R.drawable.round_loading_animation);
+        final boolean is_image = (mime != null) && mime.startsWith("image/");
+        final boolean is_audio = (mime != null) && mime.startsWith("audio/");
 
-        bindOutgoingFilePreviewByType(message, is_image, is_video, is_audio);
-
-        ft_preview_container.setVisibility(View.VISIBLE);
-        ft_preview_image.setVisibility(View.VISIBLE);
-        ft_progressbar.setVisibility(View.GONE);
-        ft_buttons_container.setVisibility(View.GONE);
-
-        HelperGeneric.fill_own_avatar_icon(context, img_avatar);
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
-    }
-
-    // ---- extracted from bindMessageList ----
-    private void bindOutgoingFilePreviewByType(GroupMessage message, boolean is_image, boolean is_video, boolean is_audio)
-    {
         if (is_image)
         {
-            ft_preview_image.setImageResource(R.drawable.round_loading_animation);
-
-            textView.setVisibility(View.GONE);
-            imageView.setVisibility(View.GONE);
-
-            ft_preview_image.setOnTouchListener(new View.OnTouchListener()
-            {
-                @Override
-                public boolean onTouch(View v, MotionEvent event)
-                {
-                    if (event.getAction() == MotionEvent.ACTION_UP)
-                    {
-                        try
-                        {
-                            if (message.storage_frame_work)
-                            {
-                                Uri uri = Uri.parse(message.filename_fullpath);
-                                DocumentFile documentFile = DocumentFile.fromSingleUri(context, uri);
-                                documentFile.getName();  // kept for side effects (was assigned to unused variable "fileName")
-
-                                Intent intent = new Intent(v.getContext(), ImageviewerActivity.class);
-                                intent.putExtra("image_filename", uri.toString());
-                                intent.putExtra("group_identifier", message.group_identifier);
-                                intent.putExtra("storage_frame_work", "1");
-                                v.getContext().startActivity(intent);
-                            }
-                            else
-                            {
-                                Intent intent = new Intent(v.getContext(), ImageviewerActivity.class);
-                                intent.putExtra("image_filename", message.filename_fullpath);
-                                intent.putExtra("group_identifier", message.group_identifier);
-                                v.getContext().startActivity(intent);
-                            }
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                            Log.i(TAG, "open_attachment_intent:EE:" + e.getMessage());
-                        }
-                    }
-                    else
-                    {
-                    }
-                    return true;
-                }
-            });
-
+            // one large picture instead of the file row, tap opens the full-screen viewer.
+            // the group id lets the viewer swipe through all images of this group
+            final Intent viewer_intent = new Intent(context, ImageviewerActivity.class);
+            viewer_intent.putExtra("group_identifier", message.group_identifier);
+            Object image_source;
             if (message.storage_frame_work)
             {
-                try
-                {
-                    new RequestOptions().fitCenter().optionalTransform(
-                            new RoundedCorners((int) dp2px(VALUE_20)));  // kept for side effects (was assigned to unused variable "glide_options")
-
-                    GlideApp.
-                            with(context).
-                            load(Uri.parse(message.filename_fullpath)).
-                            diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                            skipMemoryCache(false).
-                            priority(Priority.LOW).
-                            placeholder(R.drawable.round_loading_animation).
-                            into(ft_preview_image);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
+                final Uri uri = Uri.parse(message.filename_fullpath);
+                viewer_intent.putExtra("image_filename", uri.toString());
+                viewer_intent.putExtra("storage_frame_work", "1");
+                image_source = uri;
             }
             else
             {
-                java.io.File f2 = new java.io.File(message.filename_fullpath);
-                try
-                {
-                    new RequestOptions().fitCenter().optionalTransform(
-                            new RoundedCorners((int) dp2px(VALUE_20)));  // kept for side effects (was assigned to unused variable "glide_options")
-
-                    GlideApp.
-                            with(context).
-                            load(f2).
-                            diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                            skipMemoryCache(false).
-                            priority(Priority.LOW).
-                            placeholder(R.drawable.round_loading_animation).
-                            into(ft_preview_image);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
+                viewer_intent.putExtra("image_filename", message.filename_fullpath);
+                image_source = new java.io.File(message.filename_fullpath);
             }
-        }
-        else if (is_audio) // ---- an audio file ----
-        {
-            textView.setVisibility(View.GONE);
-            imageView.setVisibility(View.GONE);
-
-            ft_progressbar.setVisibility(View.GONE);
-            ft_buttons_container.setVisibility(View.GONE);
-            button_ok.setVisibility(View.GONE);
-            button_cancel.setVisibility(View.GONE);
-
-            ft_preview_container.setVisibility(View.VISIBLE);
             ft_preview_image.setVisibility(View.GONE);
-            ft_preview_image.getLayoutParams().height = 2;
-
+            ChatFtOutgoingCard.show_big_image(itemView, image_source, viewer_intent, layout_message_container,
+                                              onclick_listener, onlongclick_listener, true);
+        }
+        else if (is_audio)
+        {
+            // only the player, no file row
+            ChatFtOutgoingCard.hide_file_row(itemView);
             ft_audio_player.setVisibility(View.VISIBLE);
             ft_audio_player.refreshPlayer(message.filename_fullpath);
             ft_audio_player.refreshVisualizer();
         }
-        else if (is_video)  // ---- a video ----
+        else
         {
-            final Drawable d4 = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_ondemand_video).
-                    backgroundColor(Color.TRANSPARENT).
-                    color(Color.parseColor("#AA000000")).sizeDp(50);
-
-            ft_preview_image.setImageDrawable(d4);
-        }
-        else // ---- not an image or a video or an audio ----
-        {
-            final Drawable d3 = new IconicsDrawable(this.context).
-                    icon(GoogleMaterial.Icon.gmd_attachment).
-                    backgroundColor(Color.TRANSPARENT).
-                    color(Color.parseColor("#AA000000")).sizeDp(50);
-
-            ft_preview_image.setImageDrawable(d3);
+            // video or any other file: type icon, tap on the tile opens the file
+            ft_file_icon.setVisibility(View.VISIBLE);
+            ft_preview_image.setVisibility(View.GONE);
+            bind_tile_opens_file(message);
         }
     }
 
-    // ---- extracted from bindMessageList ----
-    private void bindOutgoingFileBackground(int drawable_id)
+    /**
+     * Tap on the icon tile opens the file (same dialog as in the tab lists).
+     * While messages are selected, the tap selects instead.
+     */
+    private void bind_tile_opens_file(final GroupMessage message)
     {
-        try
+        ft_preview_container.setOnClickListener(new View.OnClickListener()
         {
-            final int sdk = android.os.Build.VERSION.SDK_INT;
-            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
+            @Override
+            public void onClick(View v)
             {
-                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
+                try
+                {
+                    if (!selected_group_messages.isEmpty())
+                    {
+                        onclick_listener.onClick(layout_message_container);
+                    }
+                    else
+                    {
+                        HelperFiletransfer.open_file_message(v.getContext(), ChatTabPanel.message_from_group(message));
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
-            else
-            {
-                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
-            }
-        }
-        catch (Exception e)
-        {
-            final int sdk = android.os.Build.VERSION.SDK_INT;
-            if (sdk < android.os.Build.VERSION_CODES.JELLY_BEAN)
-            {
-                rounded_bg_container.setBackgroundDrawable(ContextCompat.getDrawable(context, drawable_id));
-            }
-            else
-            {
-                rounded_bg_container.setBackground(ContextCompat.getDrawable(context, drawable_id));
-            }
-        }
+        });
+        ft_preview_container.setOnLongClickListener(onlongclick_listener);
     }
 
     @Override
     public void onClick(View v)
     {
-        // Log.i(TAG, "onClick");
+        // the bubble has its own listener (onclick_listener)
     }
 
+    @Override
+    public boolean onLongClick(final View v)
+    {
+        // the bubble has its own listener (onlongclick_listener)
+        return true;
+    }
+
+    /** Stops the audio player when the row leaves the screen. */
     void DetachedFromWindow(boolean release)
     {
         ft_audio_player.onPause();
@@ -388,14 +189,7 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
         }
     }
 
-    @Override
-    public boolean onLongClick(final View v)
-    {
-        // Log.i(TAG, "onLongClick");
-        return true;
-    }
-
-    private View.OnClickListener onclick_listener = new View.OnClickListener()
+    private final View.OnClickListener onclick_listener = new View.OnClickListener()
     {
         @Override
         public void onClick(final View v)
@@ -404,14 +198,13 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
         }
     };
 
-    private View.OnLongClickListener onlongclick_listener = new View.OnLongClickListener()
+    private final View.OnLongClickListener onlongclick_listener = new View.OnLongClickListener()
     {
         @Override
         public boolean onLongClick(final View v)
         {
             GroupMessageListActivity.long_click_message_return res =
-                    GroupMessageListActivity.onLongClick_message_helper(context, v, is_selected,
-                                                                                           message_);
+                    GroupMessageListActivity.onLongClick_message_helper(context, v, is_selected, message_);
             is_selected = res.is_selected;
             return res.ret_value;
         }
