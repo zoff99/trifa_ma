@@ -30,7 +30,9 @@
                 android:background="@drawable/chat_bubble_incoming"
                 android:orientation="vertical">
 
+                <!-- card content: 280dp, made narrower by ChatUI.decorate on small screens -->
                 <LinearLayout
+                    android:id="@+id/ft_card_inner"
                     android:layout_width="280dp"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
