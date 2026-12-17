@@ -58,6 +58,7 @@
                     android:id="@+id/call_status_expanded"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
                     android:text="@string/call_notification_ongoing"
                     android:maxLines="1"
                     android:textSize="13sp"
