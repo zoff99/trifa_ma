@@ -33,7 +33,7 @@ import androidx.recyclerview.widget.RecyclerView;
 /**
  * The participants side panel of the group chat (our own component, no
  * drawer library). It slides in from the left and shows one row per peer:
- * letter avatar, "Name · abc123", the role and an online dot.
+ * letter avatar, "Name · abc123", the role and a connection dot.
  * <p>
  * How to use it:
  * 1) new ChatPeerPanel(activity, drawer_layout, listener)
@@ -76,6 +76,8 @@ public class ChatPeerPanel
     private static final int BADGE_DASH_DP = 3;
     private static final int BADGE_DASH_GAP_DP = 2;
     private static final int BADGE_STROKE_DP = 1;
+    /** Line width of the hollow orange ring that marks a TCP peer. */
+    private static final int DOT_TCP_RING_DP = 2;
 
     /** Called when the user taps a participant row. */
     interface PeerClickListener
@@ -89,7 +91,8 @@ public class ChatPeerPanel
         String pubkey = "";
         String name = "";
         String role_char = "";
-        boolean online = false;
+        /** ToxVars.TOX_CONNECTION value: NONE (offline), TCP or UDP. */
+        int connection_status = ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value;
         boolean self = false;
         boolean muted = false;
         /** Joined the group a short time ago: gets the "New" badge. */
@@ -225,10 +228,11 @@ public class ChatPeerPanel
      *
      * @param role_char "F", "M", "u" or "_" (see the ROLE_ constants). Anything
      *                  else means the role is not known: no role line is shown.
+     * @param connection_status ToxVars.TOX_CONNECTION value (NONE, TCP or UDP).
      * @param is_new    true shows the "New" badge next to the role.
      */
-    void add_peer(String pubkey, String name, String role_char, boolean online, boolean self, boolean muted,
-                  boolean is_new)
+    void add_peer(String pubkey, String name, String role_char, int connection_status, boolean self,
+                  boolean muted, boolean is_new)
     {
         try
         {
@@ -236,7 +240,7 @@ public class ChatPeerPanel
             peer.pubkey = (pubkey == null) ? "" : pubkey;
             peer.name = (name == null) ? "" : name;
             peer.role_char = (role_char == null) ? "" : role_char;
-            peer.online = online;
+            peer.connection_status = connection_status;
             peer.self = self;
             peer.muted = muted;
             peer.is_new = is_new;
@@ -437,20 +441,32 @@ public class ChatPeerPanel
         role_view.setCompoundDrawablesRelative(icon, null, null, null);
     }
 
-    /** Round dot on the right: teal = online, faint grey = offline. */
+    /**
+     * Connection dot on the right:
+     * UDP = filled green dot, TCP = hollow orange ring, offline = grey dot.
+     * Shape and color both differ, so UDP and TCP can be told apart
+     * without seeing colors.
+     */
     private void bind_dot(View dot_view, Peer peer)
     {
         final Context c = dot_view.getContext();
         final GradientDrawable dot = new GradientDrawable();
         dot.setShape(GradientDrawable.OVAL);
-        if (peer.online)
+        if (peer.connection_status == ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value)
         {
-            dot.setColor(ChatUI.color(c, R.color.chat_delivery_direct));
-            dot_view.setContentDescription(c.getString(R.string.chat_peer_online));
+            dot.setColor(ChatUI.color(c, R.color.chat_peer_conn_udp));
+            dot_view.setContentDescription(c.getString(R.string.chat_peer_online_udp));
+        }
+        else if (peer.connection_status == ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP.value)
+        {
+            // hollow ring: no fill, only an orange outline
+            dot.setColor(Color.TRANSPARENT);
+            dot.setStroke(dp(c, DOT_TCP_RING_DP), ChatUI.color(c, R.color.chat_peer_conn_tcp));
+            dot_view.setContentDescription(c.getString(R.string.chat_peer_online_tcp));
         }
         else
         {
-            dot.setColor(ChatUI.color(c, R.color.chat_ft_track));
+            dot.setColor(ChatUI.color(c, R.color.chat_peer_conn_none));
             dot_view.setContentDescription(c.getString(R.string.chat_peer_offline));
         }
         dot_view.setBackground(dot);

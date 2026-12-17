@@ -258,7 +258,6 @@
     <color name="chat_peer_conn_none">#C9D0CE</color>
     <string name="chat_peer_new">New</string>
     <string name="chat_peer_panel_label">Peers:</string>
-    <string name="chat_peer_online">online</string>
     <string name="chat_peer_offline">offline</string>
     <string name="chat_peer_online_udp">online (UDP)</string>
     <string name="chat_peer_online_tcp">online (TCP)</string>

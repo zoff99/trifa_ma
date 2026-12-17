@@ -4172,9 +4172,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                         // the list builds names like "F Alice :3: abcdef" (role, name, peer
                         // number, key); the row shows name, short key and role separately
                         final String[] role_and_name = split_peer_list_name(name);
-                        final boolean online = (connection_status != ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value);
                         final boolean is_new = PEER_IS_NEW.equals(role_and_name[2]);
-                        group_peer_panel.add_peer(peer_pubkey, role_and_name[1], role_and_name[0], online, self,
+                        group_peer_panel.add_peer(peer_pubkey, role_and_name[1], role_and_name[0], connection_status, self,
                                                   notification_silent, is_new);
                     }
                     catch (Exception e2)
