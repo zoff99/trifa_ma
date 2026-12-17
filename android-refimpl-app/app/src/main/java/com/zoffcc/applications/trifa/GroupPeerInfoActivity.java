@@ -76,9 +76,6 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     private static final int VALUE_20 = 20;
 
     static final String TAG = "trifa.GrpPeerInfoActy";
-    /** Protocol names for "Online (%1$s)"; they are not translated. */
-    private static final String PROTOCOL_NAME_UDP = "UDP";
-    private static final String PROTOCOL_NAME_TCP = "TCP";
     ImageView profile_icon = null;
     TextView peer_toxid = null;
     TextView peer_name = null;
@@ -689,14 +686,14 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             final boolean udp = (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value);
             final boolean tcp = (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP.value);
             final boolean online = udp || tcp;
-            String label = getString(R.string.chat_offline);
+            int label = R.string.chat_offline;
             if (udp)
             {
-                label = getString(R.string.info_online_via, PROTOCOL_NAME_UDP);
+                label = R.string.info_online_udp;
             }
             else if (tcp)
             {
-                label = getString(R.string.info_online_via, PROTOCOL_NAME_TCP);
+                label = R.string.info_online_tcp;
             }
             int color = getResources().getColor(online ? R.color.info_online : R.color.info_meta);
             pi_presence_text.setText(label);
