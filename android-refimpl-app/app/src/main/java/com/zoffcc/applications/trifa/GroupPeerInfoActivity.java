@@ -58,6 +58,7 @@ import static com.zoffcc.applications.trifa.HelperGroup.tox_group_by_groupid__wr
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_peer_get_name__wrapper;
 import static com.zoffcc.applications.trifa.HelperGroup.update_group_in_groupmessagelist;
 import static com.zoffcc.applications.trifa.HelperGroup.update_group_peer_in_db;
+import static com.zoffcc.applications.trifa.MainActivity.tox_group_get_peer_connection_ip;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mod_kick_peer;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_get_connection_status;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mod_set_role;
@@ -92,6 +93,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     private AppCompatButton group_peerrole_set_button = null;
     View pi_presence_dot = null;
     TextView pi_presence_text = null;
+    TextView pi_ipaddr_text = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
@@ -187,11 +189,13 @@ public class GroupPeerInfoActivity extends AppCompatActivity
 
         pi_presence_dot = findViewById(R.id.pi_presence_dot);
         pi_presence_text = (TextView) findViewById(R.id.pi_presence_text);
+        pi_ipaddr_text = (TextView) findViewById(R.id.pi_ipaddr_text);
 
         ImageView copy_pubkey = (ImageView) findViewById(R.id.pi_copy_pubkey);
         copy_pubkey.setOnClickListener(v -> copy_to_clipboard(peer_pubkey));
 
         update_presence();
+        update_ip_address();
 
         final Drawable d1 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
                 getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
@@ -683,12 +687,43 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         }
     }
 
+    /**
+     * Shows the peer's IP address and port, like the friend info page does.
+     * Empty when the peer is offline or the address is not known.
+     */
+    private void update_ip_address()
+    {
+        try
+        {
+            pi_ipaddr_text.setText("");
+            final long group_num = tox_group_by_groupid__wrapper(group_id);
+            final long peer_num = get_group_peernum_from_peer_pubkey(group_id, peer_pubkey);
+            if (peer_num < 0)
+            {
+                // peer is not in the live peer list -> no address
+                return;
+            }
+            final String ip_str = tox_group_get_peer_connection_ip(group_num, peer_num);
+            if (ip_str == null)
+            {
+                return;
+            }
+            // the native text can end with \0 bytes and a last newline
+            pi_ipaddr_text.setText(ip_str.replaceAll("\0", "").trim());
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "update_ip_address:" + e.getMessage());
+        }
+    }
+
     @Override
     protected void onResume()
     {
         super.onResume();
         // the peer may have gone offline (or come back) while we were away
         update_presence();
+        update_ip_address();
         // and the notification state may have been changed elsewhere
         update_notification_button();
     }
