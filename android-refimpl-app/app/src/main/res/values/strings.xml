@@ -811,7 +811,7 @@
     <string name="vfs_compact_needs">It can take several minutes and needs free phone space of about the size of the storage file (%1$s). Keep the app open.</string>
     <string name="vfs_compact_start">Compact</string>
     <string name="vfs_compact_running">Compacting storage ...\nKeep the app open.\nThis can take several minutes.</string>
-    <string name="vfs_compact_done">Storage compacted: %1$s → %2$s</string>
+    <string name="vfs_compact_done">Storage compacted: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Compact failed</string>
     <string name="vfs_compact_failed_message">The storage could not be compacted. Nothing was changed. Check that the phone has enough free space and try again.</string>
     <string name="vfs_compact_busy">Another job (for example an export) is running. Try again later.</string>
