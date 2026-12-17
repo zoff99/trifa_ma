@@ -251,8 +251,15 @@
     <dimen name="chat_peer_avatar_size">34dp</dimen>
     <dimen name="chat_peer_dot_size">9dp</dimen>
     <color name="chat_peer_new_bg">#1A168574</color>
+    <!-- Group peer list: connection dot (UDP = filled green dot,
+         TCP = hollow orange ring, offline = grey dot). -->
+    <color name="chat_peer_conn_udp">#1FA34A</color>
+    <color name="chat_peer_conn_tcp">#F08C00</color>
+    <color name="chat_peer_conn_none">#C9D0CE</color>
     <string name="chat_peer_new">New</string>
     <string name="chat_peer_panel_label">Peers:</string>
     <string name="chat_peer_online">online</string>
     <string name="chat_peer_offline">offline</string>
+    <string name="chat_peer_online_udp">online (UDP)</string>
+    <string name="chat_peer_online_tcp">online (TCP)</string>
 </resources>
