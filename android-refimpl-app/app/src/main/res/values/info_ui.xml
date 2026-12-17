@@ -26,7 +26,6 @@
     <color name="info_role_founder">#B26A00</color>
     <color name="info_role_moderator">#1565C0</color>
     <color name="info_online">#2E9E5B</color>
-
     <!-- Peer notification toggle (Design B): the muted state uses amber so it
          can never be confused with the teal "notifications on" state, and red
          stays reserved for the destructive "Kick peer" button. -->
@@ -34,123 +33,8 @@
     <color name="info_muted_soft">#FBF0DE</color>
     <!-- text/icon color on a filled accent button -->
     <color name="info_on_accent">#FFFFFF</color>
-
     <dimen name="info_card_radius">16dp</dimen>
     <dimen name="info_block_radius">10dp</dimen>
     <dimen name="info_btn_radius">12dp</dimen>
     <dimen name="info_avatar">144dp</dimen>
-
-    <!-- Section / field labels -->
-    <string name="info_friend_title">Friend Info</string>
-    <string name="info_peer_title">Peer Info</string>
-    <string name="info_identity">Identity</string>
-    <string name="info_connection">Connection</string>
-    <string name="info_preferences">Preferences</string>
-    <string name="info_manage">Manage</string>
-    <string name="info_tox_pubkey">Tox Pubkey</string>
-    <string name="info_ip_address">IP address</string>
-    <string name="info_relay_pubkey">Relay pubkey</string>
-    <string name="info_push_url">Push URL</string>
-    <string name="info_capabilities">Capabilities</string>
-    <string name="info_first_joined">First joined</string>
-    <string name="info_group_role">Group role</string>
-    <string name="info_current_role">Current role</string>
-    <string name="info_set_new_role">Set new role</string>
-    <string name="info_apply_role">Apply</string>
-    <string name="info_notifications">Notifications</string>
-    <string name="info_peer_notifications">Peer notifications</string>
-    <string name="info_kick_peer">Kick peer from group</string>
-    <string name="info_cancel">Cancel</string>
-    <string name="info_remove">Remove</string>
-    <string name="info_remove_relay_confirm_title">Remove relay?</string>
-    <string name="info_remove_relay_confirm_text">This friend will no longer use this relay to reach you while you are offline.</string>
-    <string name="info_last_online">Last online: %1$s</string>
-    <string name="info_last_online_never">never</string>
-    <string name="info_remove_pushurl_confirm_title">Remove push URL?</string>
-    <string name="info_remove_pushurl_confirm_text">This friend can no longer wake up your device with push notifications.</string>
-    <string name="info_remove_own_relay_confirm_title">Remove own relay?</string>
-    <string name="info_remove_own_relay_confirm_text">Your friends will no longer use this relay to reach you while you are offline.</string>
-    <string name="info_remove_own_pushurl_confirm_title">Remove push URL?</string>
-    <string name="info_remove_own_pushurl_confirm_text">Your device can no longer be woken up with push notifications.</string>
-    <string name="info_role_founder">Founder</string>
-    <string name="info_role_moderator">Moderator</string>
-    <string name="info_role_user">User</string>
-    <string name="info_role_observer">Observer</string>
-    <string name="info_role_unknown">Unknown role</string>
-    <string name="info_role_changed">Role changed to %1$s</string>
-    <string name="info_role_change_failed">Could not change the role</string>
-    <string name="info_role_select_first">Please select a role first</string>
-    <string name="info_peer_offline">This peer is offline right now</string>
-    <string name="info_kick">Kick</string>
-    <string name="info_kick_confirm_title">Kick peer?</string>
-    <string name="info_kick_confirm_text">%1$s will be removed from this group.</string>
-    <string name="info_peer_kicked">Peer kicked</string>
-    <string name="info_kick_failed">Could not kick the peer</string>
-    <string name="info_mute_peer">Mute peer</string>
-    <string name="info_notify_state_on">Notifications on</string>
-    <string name="info_notify_state_muted">Muted</string>
-    <string name="info_notify_hint_on">You get notified about this peer</string>
-    <string name="info_notify_hint_muted">No notifications from this peer</string>
-    <string name="info_unmute_peer">Unmute peer</string>
-    <string name="info_mute">Mute</string>
-    <string name="info_unmute">Unmute</string>
-    <string name="info_mute_confirm_title">Mute peer?</string>
-    <string name="info_mute_confirm_text">You will no longer be notified about messages from %1$s.</string>
-    <string name="info_unmute_confirm_title">Unmute peer?</string>
-    <string name="info_unmute_confirm_text">You will get notifications for messages from %1$s again.</string>
-    <string name="info_notifications_muted">Notifications muted</string>
-    <string name="info_notifications_on">Notifications enabled</string>
-    <string name="info_group_title">Group Info</string>
-    <string name="info_conference_title">Conference Info</string>
-    <string name="info_conference_kind">Conference</string>
-    <string name="info_group_id">Group ID</string>
-    <string name="info_conference_id">Conference ID</string>
-    <string name="info_my_peer_pubkey">My peer pubkey</string>
-    <string name="info_status">Status</string>
-    <string name="info_my_role">My role</string>
-    <string name="info_connection_state">Connection</string>
-    <!-- group peer info and friend info: status with the connection type -->
-    <string name="info_online_udp">Online (UDP)</string>
-    <string name="info_online_tcp">Online (TCP)</string>
-    <!-- friend info only: away / busy with the connection type -->
-    <string name="info_away_udp">Away (UDP)</string>
-    <string name="info_away_tcp">Away (TCP)</string>
-    <string name="info_busy_udp">Busy (UDP)</string>
-    <string name="info_busy_tcp">Busy (TCP)</string>
-    <string name="info_reconnect">Reconnect</string>
-    <string name="info_group_settings">Group settings</string>
-    <string name="info_group_name">Group name</string>
-    <string name="info_my_name_in_group">My name in this group</string>
-    <string name="info_peer_limit">Peer limit</string>
-    <string name="info_voice">Voice</string>
-    <string name="info_voice_state">Who can post to the Group</string>
-    <string name="info_statistics">Statistics</string>
-    <string name="info_dump_offline_peers">Debug: dump saved offline peers</string>
-    <string name="info_close">Close</string>
-    <string name="info_proxy_title">Your Toxproxy</string>
-    <string name="info_proxy_none_title">No Toxproxy set up</string>
-    <string name="info_proxy_udp">Connected UDP</string>
-    <string name="info_proxy_tcp">Connected TCP</string>
-    <string name="info_proxy_offline">Offline</string>
-    <string name="info_proxy_hint">Your own toxproxy keeps messages from your friends and groups while you are offline and delivers them when you come back online.</string>
-    <string name="info_proxy_none_hint">You have not set up your own toxproxy yet. Without it, messages that arrive while you are offline will get lost. To set one up, open the right click on the toxproxy you setup and choose Add as toxproxy. Do not chose a regular friend as toxproxy!</string>
-    <string name="info_copy">Copy</string>
-    <string name="info_copied">Copied to clipboard</string>
-
-    <!-- Own profile page (ProfileActivity), Design A. The own identity is a
-         full ToxID (pubkey + nospam + checksum), not just a pubkey, and the
-         own profile page keeps a scannable QR code. -->
-    <string name="info_profile_title">My Profile</string>
-    <string name="info_tox_id">ToxID</string>
-    <string name="info_nick">Nick</string>
-    <string name="info_change_avatar">Change avatar</string>
-    <string name="info_remove_avatar">Remove avatar</string>
-    <string name="info_nospam">NoSpam</string>
-    <string name="info_new_nospam">New NoSpam</string>
-    <string name="info_relay_push">Relay &amp; push</string>
-    <string name="info_network">Network</string>
-    <string name="info_active_connections">Active connections</string>
-    <string name="info_qr_code">ToxID QR code</string>
-    <string name="info_toxid_copied">ToxID copied to clipboard</string>
-    <string name="profile_avatar_picker_failed">Could not open the image picker</string>
 </resources>
