@@ -784,10 +784,7 @@
     <string name="vfs_deleting">Deleting files ...</string>
     <string name="vfs_delete_done">%1$d deleted</string>
     <string name="vfs_delete_done_partial">%1$d deleted, %2$d not deleted</string>
-    <plurals name="vfs_confirm_delete">
-        <item quantity="one">Delete this file (%2$s) permanently? Chats that show it can not open it any more.</item>
-        <item quantity="other">Delete %1$d files (%2$s) permanently? Chats that show them can not open them any more.</item>
-    </plurals>
+    <string name="vfs_confirm_delete">Delete permanently? Chats that show a deleted file can not open it any more.</string>
     <string name="vfs_act_view">View</string>
     <string name="vfs_act_share">Share ...</string>
     <string name="vfs_act_export">Export to folder</string>

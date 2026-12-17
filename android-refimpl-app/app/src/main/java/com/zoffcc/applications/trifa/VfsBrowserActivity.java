@@ -910,16 +910,9 @@ public class VfsBrowserActivity extends AppCompatActivity
             return;
         }
 
-        long total_bytes = 0L;
-        for (VfsEntry entry : entries)
-        {
-            total_bytes += entry.size;
-        }
-
-        final String message = getResources().getQuantityString(R.plurals.vfs_confirm_delete, entries.size(),
-                                                                entries.size(), VfsFormat.format_size(total_bytes));
+        // the same text for 1 or many files: no count, no size
         new AlertDialog.Builder(this).
-                setMessage(message).
+                setMessage(R.string.vfs_confirm_delete).
                 setNegativeButton(R.string.vfs_cancel, null).
                 setPositiveButton(R.string.vfs_delete, new DialogInterface.OnClickListener()
                 {
