@@ -118,7 +118,7 @@
     <string name="chat_empty_title">No messages yet</string>
     <string name="chat_empty_text">Say hello to %1$s. Messages are end-to-end encrypted.</string>
     <string name="chat_search_none_title">No messages found</string>
-    <string name="chat_search_none_text">Nothing matches \u201c%1$s\u201d in this chat.</string>
+    <string name="chat_search_none_text">Nothing matches \"%1$s\" in this chat.</string>
     <string name="chat_search_searching">Searching ...</string>
     <string name="chat_search_counter">%1$d of %2$d</string>
     <string name="chat_search_counter_suffix">results in this chat</string>
