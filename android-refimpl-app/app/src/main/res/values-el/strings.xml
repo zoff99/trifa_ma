@@ -285,4 +285,361 @@
     <string name="pref_description_speakerphone_tweak">Εάν η εφαρμογή δεν μεταβεί στο ηχείο σε μια κλήση, τότε προσπαθήστε να ενεργοποιήσετε αυτή την διόρθωση.</string>
     <string name="MainActivity_setup_push_tip_title">Ρύθμιση Ειδοποιήσεων Push</string>
     <string name="layout___capabilities">Δυνατότητες:</string>
+    <string name="layout___full_export">Πλήρης εξαγωγή (όλα σε zip)</string>
+    <string name="layout___full_import">Πλήρης εισαγωγή (επαναφορά όλων από zip)</string>
+    <string name="full_import_confirm_title">Πλήρης εισαγωγή</string>
+    <string name="full_import_confirm_message">Σίγουρα θέλετε να εισαγάγετε όλα τα δεδομένα;\n\nΟΛΑ όσα υπάρχουν τώρα στο TRIfA θα ΧΑΘΟΥΝ και θα αντικατασταθούν από τα δεδομένα του αρχείου zip!\n\nΒεβαιωθείτε ότι έχετε αντίγραφο ασφαλείας των τρεχόντων δεδομένων.</string>
+    <string name="full_import_confirm2_title">Εισαγωγή - ΤΕΛΙΚΗ ΠΡΟΕΙΔ.</string>
+    <string name="full_import_confirm2_message">Είστε απολύτως σίγουροι; Όλοι οι τρέχοντες φίλοι, συνομιλίες, ομάδες, αρχεία και ρυθμίσεις θα αντικατασταθούν. Δεν αναιρείται!</string>
+    <string name="full_import_confirm_ok">Ναι, εισαγωγή όλων</string>
+    <string name="full_import_confirm2_ok">Ναι, είμαι σίγουρος</string>
+    <string name="full_import_password_title">Κωδικός εισαγωγής</string>
+    <string name="full_import_password_message">Αν το αρχείο zip έχει κωδικό, πληκτρολογήστε τον. Αλλιώς κάντε εισαγωγή χωρίς κωδικό.</string>
+    <string name="full_import_password_skip">Εισαγωγή χωρίς κωδικό</string>
+    <string name="full_import_password_ok">Εισαγωγή</string>
+    <string name="full_import_error_generic">Σφάλμα: %1$s</string>
+    <string name="full_import_error_encrypted">Το αρχείο zip έχει κωδικό. Πληκτρολογήστε τον κωδικό.</string>
+    <string name="full_import_error_invalid">Το αρχείο zip δεν είναι έγκυρη πλήρης εξαγωγή TRIfA (λείπουν απαραίτητα αρχεία).</string>
+    <string name="full_import_error_title">Εισαγωγή ΑΠΕΤΥΧΕ</string>
+    <string name="full_import_success_title">Εισαγωγή OK</string>
+    <string name="full_import_success_message">Όλα τα δεδομένα εισήχθησαν. Το TRIfA θα επανεκκινηθεί τώρα.</string>
+    <string name="full_import_notification_channel">Πλήρης εισαγωγή</string>
+    <string name="full_import_notification_running_title">Πλήρης εισαγωγή TRIfA</string>
+    <string name="full_import_notification_running_text">Εισαγωγή όλων των δεδομένων. Μπορεί να πάρει πολύ χρόνο. Το Tox είναι σταματημένο όσο γίνεται η επαναφορά.</string>
+    <string name="full_import_notification_validating_text">Έλεγχος: %1$s\nΔιαβάστηκαν: %2$s</string>
+    <string name="full_import_notification_restoring_text">Επαναφορά: %1$s\nΓράφτηκαν: %2$s</string>
+    <string name="full_import_notification_stopping_tox_text">Διακοπή Tox πριν την επαναφορά...</string>
+    <string name="full_import_notification_applying_settings_text">Εφαρμογή εισηγμένων ρυθμίσεων...</string>
+    <string name="full_import_notification_error_text">Σφάλμα εισαγωγής: %1$s\n\nΤο TRIfA επανεκκινείται.</string>
+    <string name="full_export_confirm_title">Πλήρης εξαγωγή</string>
+    <string name="full_export_confirm_message">Σίγουρα θέλετε να εξαγάγετε όλα τα δεδομένα;\n\nΕξάγονται οι βάσεις δεδομένων, τα αρχεία αποθήκευσης Tox και όλες οι ρυθμίσεις σε ένα αρχείο zip. Το Tox είναι σταματημένο κατά την εξαγωγή. Μπορεί να πάρει πολύ χρόνο.</string>
+    <string name="full_export_password_title">Κωδικός εξαγωγής (προαιρ.)</string>
+    <string name="full_export_password_message">Προστατέψτε το αρχείο zip με κωδικό (AES-256) ή παραλείψτε για εξαγωγή χωρίς κωδικό.</string>
+    <string name="full_export_password_hint">Κωδικός πρόσβασης</string>
+    <string name="full_export_password_skip">Χωρίς κωδικό</string>
+    <string name="full_export_password_ok">Εξαγωγή</string>
+    <string name="full_export_folder_error">Εξαγωγή ακυρώθηκε: %1$s</string>
+    <string name="full_export_error_generic">Σφάλμα εξαγωγής: %1$s</string>
+    <string name="full_export_error_no_space">Δεν υπάρχει αρκετός χώρος για την εξαγωγή</string>
+    <string name="full_export_error_saf_create">Δεν ήταν δυνατή η δημιουργία zip στον φάκελο</string>
+    <string name="full_export_notification_channel">Πλήρης εξαγωγή</string>
+    <string name="full_export_notification_running_title">Πλήρης εξαγωγή TRIfA</string>
+    <string name="full_export_notification_running_text">Εξαγωγή όλων των δεδομένων. Το Tox είναι σταματημένο μέχρι το τέλος της εξαγωγής. Μπορεί να πάρει πολύ χρόνο.</string>
+    <string name="full_export_notification_preparing_text">Προετοιμασία εξαγωγής...</string>
+    <string name="full_export_notification_exporting_text">Εξαγωγή αρχείου %1$d/%2$d: %3$s\nΔιαβάστηκαν: %4$s</string>
+    <string name="full_export_notification_settings_text">Εγγραφή ρυθμίσεων...</string>
+    <string name="full_export_notification_finishing_text">Ολοκλήρωση zip...</string>
+    <string name="full_export_notification_success_title">Η εξαγωγή ολοκληρώθηκε</string>
+    <string name="full_export_notification_success_text">Το zip αποθηκεύτηκε στον φάκελο: %1$s - πατήστε για άνοιγμα</string>
+    <string name="full_export_notification_error_title">Εξαγωγή ΑΠΕΤΥΧΕ</string>
+    <string name="full_export_notification_error_text">Η εξαγωγή ακυρώθηκε και τα μερικά αρχεία διαγράφηκαν. %1$s</string>
+    <string name="main_search_hint">Αναζήτηση</string>
+    <string name="main_search_open_desc">Αναζήτηση φίλων</string>
+    <string name="main_search_close_desc">Κλείσιμο αναζ.</string>
+    <string name="title_activity_export">Εξαγωγή</string>
+    <string-array name="spinner_own_status_array">
+        <item>Συνδεδεμένος</item>
+        <item>Εκτός</item>
+        <item>Απασχολημένος</item>
+    </string-array>
+    <string name="settings_section_appearance">Εμφάνιση</string>
+    <string name="settings_section_appearance_summary">Θέμα, μέγεθος κειμένου και πυκνότητα λίστας φίλων</string>
+    <string name="settings_section_notifications">Ειδοποιήσεις</string>
+    <string name="settings_section_notifications_summary">Ειδοποιήσεις μηνυμάτων</string>
+    <string name="settings_section_push">Παράδοση push (εξοικονόμηση μπαταρίας)</string>
+    <string name="settings_section_push_summary">Εξωτερικοί διακομιστές push: εξοικονομούν μπαταρία, διαρρέουν μεταδεδομένα</string>
+    <string name="settings_section_chats_files">Συνομιλίες και αρχεία</string>
+    <string name="settings_section_chats_files_summary">Φόρτωση μηνυμάτων, αυτόματη αποδοχή και κοινοποίηση</string>
+    <string name="settings_section_privacy_security">Απόρρητο και ασφάλεια</string>
+    <string name="settings_section_privacy_security_summary">Προστασία πληκτρολογίου, οθόνης και αποθήκευσης</string>
+    <string name="settings_section_network">Δίκτυο</string>
+    <string name="settings_section_network_summary">Σύνδεση Tox, Tor και κόμβοι bootstrap</string>
+    <string name="settings_section_background">Παρασκήνιο και εκκίνηση</string>
+    <string name="settings_section_background_summary">Εκκίνηση με τη συσκευή και εξοικονόμηση μπαταρίας</string>
+    <string name="settings_section_voice_calls">Φωνητικές κλήσεις</string>
+    <string name="settings_section_voice_calls_summary">Ποιότητα ήχου, μικρόφωνο και ηχώ</string>
+    <string name="settings_section_video_calls">Βιντεοκλήσεις</string>
+    <string name="settings_section_video_calls_summary">Κάμερα, κωδικοποίηση και καρέ</string>
+    <string name="settings_search_hint">Αναζ. ρυθμίσεων</string>
+    <string name="settings_search_clear">Καθαρισμός</string>
+    <string name="settings_search_no_results">Καμία ρύθμιση δεν ταιριάζει</string>
+    <string-array name="pref_dark_mode_titles">
+        <item>Όπως το σύστημα</item>
+        <item>Σκούρο</item>
+        <item>Φωτεινό</item>
+    </string-array>
+    <string-array name="pref_higher_video_quality_titles">
+        <item>αργή σύνδεση\n(250 kb/s)</item>
+        <item>κανονική σύνδεση\n(2500 kb/s)</item>
+        <item>γρήγορη σύνδεση\n(3500 kb/s)</item>
+    </string-array>
+    <string-array name="pref_global_font_size_titles">
+        <item>πολύ μικρό</item>
+        <item>μικρό</item>
+        <item>προεπιλ.: κανονικό</item>
+        <item>μεγάλο</item>
+        <item>μεγαλύτερο</item>
+        <item>πολύ μεγάλο</item>
+        <item>τεράστιο</item>
+    </string-array>
+    <string-array name="pref_camera_get_preview_format_titles">
+        <item>προεπιλ.: YV12</item>
+        <item>κάποια κινητά: NV21</item>
+    </string-array>
+    <string name="pref_title_use_H264_hw_encoding">Κωδικοποίηση H264 υλικού</string>
+    <string name="pref_description_use_H264_hw_encoding">Χρήση επιτάχυνσης υλικού για κωδικοποίηση βίντεο H264</string>
+    <string name="pref_title_mic_gain_factor_toggle">Μείωση έντασης μικροφ.</string>
+    <string name="pref_description_mic_gain_factor_toggle">Αν το μικρόφωνό σας είναι πολύ δυνατό ή ευαίσθητο, ενεργοποιήστε το ώστε ο ρυθμιστής ενίσχυσης παραπάνω να χαμηλώνει την ένταση αντί να την ανεβάζει.</string>
+    <string name="pref_title_gainprocessing_active">Αυτόματη ενίσχυση</string>
+    <string name="pref_description_gainprocessing_active">Ρυθμίζει αυτόματα την ένταση του μικροφώνου για σταθερό ήχο. Αν οι κλήσεις έχουν προβλήματα ήχου, δοκιμάστε να το απενεργοποιήσετε.</string>
+    <string name="pref_title_rnnoise_active">Μείωση θορύβου (RNNoise)</string>
+    <string name="pref_description_rnnoise_active">Μειώνει τον θόρυβο παρασκηνίου (πληκτρολόγιο, ανεμιστήρες, δρόμος) με RNNoise ώστε η φωνή σας να ακούγεται πιο καθαρά.</string>
+    <string-array name="pref_higher_audio_quality_titles">
+        <item>χαμηλή\n(6 kb/s)</item>
+        <item>κανονική\n(32 kb/s)</item>
+        <item>υψηλή\n(64 kb/s)</item>
+    </string-array>
+    <string name="stats_export_tooltip">Εξαγωγή γραφήματος ως εικόνα</string>
+    <string name="pref_title_message_paging_num_msgs_per_page">Μηνύματα ανά συνομιλία</string>
+    <string name="pref_description_message_paging_num_msgs_per_page">Ανοίξτε συνομιλίες πιο γρήγορα φορτώνοντας μόνο τα N νεότερα μηνύματα. Το 0 φορτώνει όλα. Όταν υπάρχουν παλαιότερα, εμφανίζεται κουμπί φόρτωσης όλων.</string>
+    <string name="pref_title_notification_show_content">Περιεχόμενο ειδοποιήσεων</string>
+    <string name="pref_description_notification_show_content">Εμφάνιση αποστολέα και κειμένου στις ειδοποιήσεις. Απενεργοποιήστε για απόκρυψη στην οθόνη κλειδώματος.</string>
+    <string name="pref_title_allow_push_server_ntfy">Διακομιστής push ntfy.sh</string>
+    <string name="pref_description_allow_push_server_ntfy">Χρήση του ntfy.sh για παράδοση push.\n\nΠροειδοποίηση: το ntfy.sh δεν έχει λογαριασμούς ή πιστοποίηση. Όποιος μάθει το token push σας μπορεί να εγγραφεί και να βλέπει πότε λαμβάνετε push (μεταδεδομένα χρόνου). Ενεργοποιήστε μόνο αν το αποδέχεστε.</string>
+    <string name="pref_title_allow_push_server_sunup">Διακομιστής push Mozilla sunup</string>
+    <string name="pref_description_allow_push_server_sunup">Χρήση του διακομιστή Mozilla sunup για παράδοση push.\n\nΠροειδοποίηση: το sunup δεν έχει λογαριασμούς ή πιστοποίηση. Όποιος μάθει το token push σας μπορεί να εγγραφεί και να βλέπει πότε λαμβάνετε push (μεταδεδομένα χρόνου). Ενεργοποιήστε μόνο αν το αποδέχεστε.</string>
+    <string name="pref_title_allow_open_encrypted_file_via_intent">Άνοιγμα κρυπτ. αρχείων από άλλες εφαρμογές</string>
+    <string name="pref_description_allow_open_encrypted_file_via_intent">Επιτρέψτε σε άλλες εφαρμογές να ανοίγουν αρχεία απευθείας από την κρυπτογραφημένη αποθήκευση του TRIfA.\n\nΠροειδοποίηση: μια κακόβουλη εφαρμογή θα μπορούσε έτσι να διαβάσει άλλα αρχεία της κρυπτογραφημένης αποθήκευσης. Ενεργοποιήστε μόνο αν το χρειάζεστε.</string>
+    <string-array name="pref_incoming_video_aspect_mode_titles">
+        <item>Τρέχουσα πλήρης οθόνη (μπορεί να τεντώσει/κόψει)</item>
+        <item>Σωστές αναλογίες (μαύρες λωρίδες)</item>
+    </string-array>
+    <string name="pref_title_incoming_video_aspect_mode">Αναλογίες εισερχόμενου βίντεο</string>
+    <string name="pref_description_incoming_video_aspect_mode">Η τρέχουσα πλήρης οθόνη κρατά την υπάρχουσα συμπεριφορά, που μπορεί να τεντώσει ή να κόψει την εικόνα. Οι σωστές αναλογίες δείχνουν όλο το βίντεο και προσθέτουν μαύρες λωρίδες όταν χρειάζεται.</string>
+    <string name="pref_title_use_surface_incoming_video">Εγγενής απόδοση εισερχόμενου βίντεο (πειραματικό)</string>
+    <string name="pref_description_use_surface_incoming_video">Προβολή του ληφθέντος βίντεο απευθείας σε επιφάνεια αντί για bitmap. Ισχύει από την επόμενη κλήση. Το ζουμ με δύο δάχτυλα χρησιμοποιεί τον κανονικό renderer. Απενεργοποιήστε αν το εισερχόμενο βίντεο δεν εμφανίζεται σωστά.</string>
+    <string name="pref_title_allow_enable_ngc_features">NGC - Νέες ομαδ. συνομιλίες</string>
+    <string name="pref_description_enable_ngc_features">!! Πειραματικό !!\nΔεν λειτουργεί πλήρως!!</string>
+    <string-array name="pref_sync_frequency_titles">
+        <item>15 λεπτά</item>
+        <item>30 λεπτά</item>
+        <item>1 ώρα</item>
+        <item>3 ώρες</item>
+        <item>6 ώρες</item>
+        <item>Ποτέ</item>
+    </string-array>
+    <string-array name="pref_min_audio_samplingrate_out_titles">
+        <item>Αυτόματα</item>
+        <item>8000 Hz</item>
+        <item>16000 Hz</item>
+        <item>48000 Hz</item>
+    </string-array>
+    <string-array name="list_preference_entries">
+        <item>Στοιχείο 1</item>
+        <item>Στοιχείο 2</item>
+        <item>Στοιχείο 3</item>
+    </string-array>
+    <string name="join_public_group_activity_warning">Προειδοποίηση:\nη συμμετοχή σε δημόσια ομάδα με ID ομάδας δεν λειτουργεί ακόμα αξιόπιστα!!</string>
+    <string name="invite_friend_success">Λάβατε αίτημα φιλίας</string>
+    <string name="invite_join_group_success">Λάβατε πρόσκληση σε ομάδα</string>
+    <string name="invite_join_conference_success">Λάβατε πρόσκληση σε ομάδα συνδιάσκεψης</string>
+    <string name="FriendListHolder_toggle_notification_silent_title">Ειδοποιήσεις</string>
+    <string name="FriendListHolder_toggle_notification_silent_message">Θέλετε να αλλάξετε τη σίγαση ειδοποιήσεων για αυτόν τον φίλο;</string>
+    <string name="MessageListHolder_file_incoming_cancel_ft_title">Ακύρωση μεταφοράς</string>
+    <string name="MessageListHolder_file_incoming_cancel_ft_message">Θέλετε να ακυρώσετε αυτή τη μεταφορά αρχείου;</string>
+    <string name="MessageListHolder_file_outgoing_cancel_ft_title">Ακύρωση μεταφοράς</string>
+    <string name="MessageListHolder_file_outgoing_cancel_ft_message">Θέλετε να ακυρώσετε αυτή τη μεταφορά αρχείου;</string>
+    <string name="MainActivity_manually_logged_out_true">ενεργοποίηση</string>
+    <string name="MainActivity_manually_logged_out_false">αποσύνδεση</string>
+    <string name="MainActivity_join_trifa_groupchat">Ομάδα Info</string>
+    <string name="main_list_toggle_notification_title">Ειδοποιήσεις</string>
+    <string name="main_list_toggle_notification_conference">Θέλετε να αλλάξετε τη σίγαση ειδοποιήσεων για αυτή τη συνδιάσκεψη;</string>
+    <string name="main_list_toggle_notification_group">Θέλετε να αλλάξετε τη σίγαση ειδοποιήσεων για αυτή την ομάδα;</string>
+    <string name="MainActivity_battery_optimization_title">Βελτιστ. μπαταρίας</string>
+    <string name="MainActivity_exact_alarm_title">Ξυπνητήρια και υπενθ.</string>
+    <string name="MainActivity_exact_alarm_message">Το TRIfA χρησιμοποιεί ξυπνητήρι για να βγαίνει από τη λειτουργία εξοικονόμησης μπαταρίας, ώστε να συνεχίζετε να λαμβάνετε μηνύματα. Επιτρέψτε στο TRIfA να ορίζει ξυπνητήρια και υπενθυμίσεις.</string>
+    <string name="incoming_call_notification_title_default">Εισερχόμενη κλήση</string>
+    <string name="incoming_call_notification_text_audio">Εισερχ. κλήση ήχου Tox</string>
+    <string name="incoming_call_notification_text_video">Εισερχ. βιντεοκλήση Tox</string>
+    <string name="call_action_mute">Σίγαση</string>
+    <string name="call_action_unmute">Ήχος</string>
+    <string name="call_action_speaker">Ηχείο</string>
+    <string name="call_action_hangup">Τερματισμός</string>
+    <string name="call_notification_ongoing">Κλήση σε εξέλιξη</string>
+    <string name="MessageListActivity_longpress_to_record_audiomsg">παρατεταμένο πάτημα για φωνητικό μήνυμα</string>
+    <string name="incoming_filetransfer_size_too_large">Το εισερχόμενο αρχείο είναι πολύ μεγάλο. Μόνο αρχεία έως 2 GB μπορούν να ληφθούν.</string>
+    <string name="layout___peer_first_join_date">Πρώτη συμμετοχή:</string>
+    <string name="layout___group_peerlimit">Όριο μελών</string>
+    <string name="layout___group_message_stats">Μηνύματα ομάδας:</string>
+    <string name="layout___friend_message_stats">Μηνύματα:</string>
+    <string name="layout___conf_message_stats">Μηνύματα συνδιάσκεψης:</string>
+    <string name="layout___group_peerlimit2">Όριο μελών:</string>
+    <string name="layout___ipaddress">IP:</string>
+    <string name="layout___convert_outgoing_paths">Μετατροπή διαδρομών εξερχόμενων αρχείων σε TRIfAma</string>
+    <string name="outgoing_path_migration_confirm_title">Μετατροπή διαδρομών αρχείων</string>
+    <string name="outgoing_path_migration_confirm_message">Αλλάζει τις αποθηκευμένες διαδρομές εξερχόμενων αρχείων για φίλους και ομάδες από\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nσε\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nΤα αρχεία δεν μετακινούνται ούτε μετονομάζονται. Οι συνδιασκέψεις δεν αλλάζουν.</string>
+    <string name="outgoing_path_migration_running">Μετατροπή διαδρομών...</string>
+    <string name="outgoing_path_migration_result_title">Οι διαδρομές μετατράπηκαν</string>
+    <string name="outgoing_path_migration_result_message">Ενημερωμένες γραμμές βάσης:\n\nΑρχεία φίλων: %1$d\nΜηνύματα φίλων: %2$d\nΜηνύματα ομάδων: %3$d\n\nΣύνολο: %4$d</string>
+    <string name="outgoing_path_migration_nothing">Καμία διαδρομή δεν χρειάστηκε μετατροπή.</string>
+    <string name="outgoing_path_migration_error_title">Η μετατροπή απέτυχε</string>
+    <string name="outgoing_path_migration_error_message">Αδύνατη η μετατροπή των διαδρομών: %1$s</string>
+    <string name="layout___toxprofiler_start">Tox Profiler</string>
+    <string name="layout___audio_roundtrip_test_start">Τεστ καθυστέρησης ήχου</string>
+    <string name="layout___report_issue">αναφορά σφάλματος</string>
+    <string name="layout___share_crash_report">κοινοποίηση αναφοράς σφάλματος (!ίσως περιέχει ιδιωτικά δεδομένα!)</string>
+    <string name="layout___reveal_passwords">εμφάνιση κωδικών και εξαγωγή</string>
+    <string name="layout___delete_group_system_msgs">Διαγραφή μηνυμάτων συστήματος</string>
+    <string name="layout___load_network_connections">φόρτωση συνδέσεων δικτύου</string>
+    <string name="layout___delete_messages_files_only">Διαγραφή μόνο μηνυμάτων και αρχείων</string>
+    <string name="layout___fullscreen">Πλήρης οθόνη</string>
+    <string name="message_fullscreen_activity_name">Μήνυμα</string>
+    <string name="layout___share">Κοινοποίηση</string>
+    <string name="delete_messages_confirm_title">Διαγραφή μηνυμάτων;</string>
+    <string name="delete_messages_confirm_text">Διαγραφή της επιλογής; Δεν αναιρείται.</string>
+    <string name="call_quality_low">Ποιότητα βίντεο: χαμηλή</string>
+    <string name="call_quality_medium">Ποιότητα βίντεο: μέτρια</string>
+    <string name="call_quality_high">Ποιότητα βίντεο: υψηλή</string>
+    <string name="call_quality_change_failed">Αδύνατη η αλλαγή ποιότητας</string>
+    <string name="call_aspect_fill">Το εισερχόμενο βίντεο γεμίζει την οθόνη. Πατήστε για όλη την εικόνα.</string>
+    <string name="call_aspect_fit">Το εισερχόμενο βίντεο δείχνει όλη την εικόνα. Πατήστε για γέμισμα οθόνης.</string>
+    <string name="call_aspect_fill_toast">Βίντεο: γέμισμα οθόνης</string>
+    <string name="call_aspect_fit_toast">Βίντεο: όλη η εικόνα</string>
+    <string name="call_mute">Σίγαση μικροφώνου</string>
+    <string name="call_unmute">Ήχος μικροφώνου</string>
+    <string name="call_switch_camera">Αλλαγή κάμερας</string>
+    <string name="call_end">Τέλος</string>
+    <string name="call_add">Νέα κλήση</string>
+    <string name="call_add_title">Στην κλήση</string>
+    <string name="call_add_nobody">Κανένας άλλος φίλος δεν είναι συνδεδεμένος.</string>
+    <string name="call_add_failed">Αδύνατη η έναρξη κλήσης</string>
+    <string name="call_add_cancel">Άκυρο</string>
+    <string name="call_second_title">Δεύτερη κλήση</string>
+    <string name="call_second_incoming">Κλήση από %1$s</string>
+    <string name="call_second_incoming_video">Εισερχ. βιντεοκλήση</string>
+    <string name="call_second_incoming_audio">Εισερχ. κλήση ήχου</string>
+    <string name="call_second_accept">Αποδοχή</string>
+    <string name="call_second_decline">Απόρριψη</string>
+    <string name="call_second_end">Τέλος αυτής</string>
+    <string name="call_second_mute">Σίγαση αυτής</string>
+    <string name="call_second_unmute">Ήχος σε αυτή</string>
+    <string name="call_second_muted">σίγαση</string>
+    <string name="call_swap_calls">Εναλλαγή κλήσεων</string>
+    <string name="call_swap_calls_short">Εναλλαγή</string>
+    <string name="call_accept">Αποδοχή</string>
+    <string name="call_drag_to_answer">Σύρετε: απάντηση</string>
+    <string name="call_drag_to_decline">Σύρετε: απόρριψη</string>
+    <string name="call_audio">Κλήση ήχου</string>
+    <string name="call_video">Βιντεοκλήση</string>
+    <string name="call_waiting_title">Αναμονή να συνδεθεί ο φίλος...</string>
+    <string name="call_camera_front">Μπροστά κάμερα</string>
+    <string name="call_camera_rear">Πίσω κάμερα</string>
+    <string name="call_audio_you">Ένταση μικροφώνου σας</string>
+    <string name="call_audio_friend">Ένταση ήχου φίλου</string>
+    <string name="call_toggle_self_preview">Εμφάνιση ή απόκρυψη βίντεό σας</string>
+    <string name="call_debug_title">Στατιστικά</string>
+    <string name="call_debug_toggle">Εμφάνιση/απόκρυψη στατιστικών</string>
+    <string name="call_volume_open">Άνοιγμα έντασης εισερχ.</string>
+    <string name="call_volume_slider">Ένταση εισερχόμενου ήχου σε ποσοστό</string>
+    <string name="call_aec_label">AEC</string>
+    <string name="call_ns_label">NS</string>
+    <string name="call_aec_toggle">Ακύρωση ηχούς</string>
+    <string name="call_ns_toggle">Μείωση θορύβου</string>
+    <string name="call_label_camera">Κάμερα</string>
+    <string name="call_label_quality">Ποιότητα</string>
+    <string name="call_label_mute">Σίγαση</string>
+    <string name="call_label_muted">Σίγαση</string>
+    <string name="call_label_end">Τέλος</string>
+    <string name="call_label_accept">Αποδοχή</string>
+    <string name="main_select_count">Επιλέχθηκαν %1$d</string>
+    <string name="main_select_close_desc">Ακύρωση επιλογής</string>
+    <string name="main_select_all_desc">Επιλογή όλων</string>
+    <string name="main_select_more_desc">Άλλα</string>
+    <string name="main_select_delete">Διαγραφή</string>
+    <string name="main_select_delete_msgs">Εκκαθάριση</string>
+    <plurals name="main_select_confirm_delete">
+        <item quantity="one">Διαγραφή αυτής της συνομιλίας με όλα τα μηνύματα και αρχεία;</item>
+        <item quantity="other">Διαγραφή %1$d συνομιλιών με όλα τα μηνύματα και αρχεία;</item>
+    </plurals>
+    <plurals name="main_select_confirm_delete_msgs">
+        <item quantity="one">Διαγραφή όλων των μηνυμάτων και αρχείων αυτής της συνομιλίας; Η συνομιλία μένει.</item>
+        <item quantity="other">Διαγραφή όλων των μηνυμάτων και αρχείων %1$d συνομιλιών; Οι συνομιλίες μένουν.</item>
+    </plurals>
+    <string name="main_select_confirm_cancel">Άκυρο</string>
+    <string name="main_select_confirm_yes">Ναι</string>
+    <string name="vfs_title">Κρυπτ. αποθήκευση</string>
+    <string name="vfs_back_desc">Πίσω</string>
+    <string name="vfs_search_desc">Αναζήτηση</string>
+    <string name="vfs_sort_desc">Ταξιν.</string>
+    <string name="vfs_more_desc">Άλλα</string>
+    <string name="vfs_select_close_desc">Ακύρωση επιλογής</string>
+    <string name="vfs_select_all_desc">Επιλογή όλων</string>
+    <string name="vfs_select_delete_desc">Διαγραφή</string>
+    <string name="vfs_search_hint">Αναζήτηση ονόματος</string>
+    <string name="vfs_search_close_desc">Κλείσιμο αναζ.</string>
+    <string name="vfs_legend_video">Βίντεο</string>
+    <string name="vfs_legend_image">Εικόνες</string>
+    <string name="vfs_legend_audio">Ήχος</string>
+    <string name="vfs_legend_doc">Έγγραφα</string>
+    <string name="vfs_tab_folders">Φάκελοι</string>
+    <string name="vfs_tab_largest">200 μεγαλύτερα</string>
+    <string name="vfs_cancel">Άκυρο</string>
+    <string name="vfs_row_folder">Φάκελος</string>
+    <string name="vfs_total_files">σε %1$d αρχεία</string>
+    <string name="vfs_scan_start">Σάρωση αποθήκευσης...</string>
+    <string name="vfs_scan_running">Σάρωση αποθήκευσης... %1$d αρχεία μέχρι τώρα</string>
+    <string name="vfs_scan_partial">Η σάρωση σταμάτησε, οι αριθμοί δεν είναι πλήρεις</string>
+    <string name="vfs_loading_dir_start">Ανάγνωση φακέλου...</string>
+    <string name="vfs_loading_dir">Ανάγνωση φακέλου... %1$d από %2$d</string>
+    <string name="vfs_dir_error">Ο φάκελος δεν διαβάζεται</string>
+    <string name="vfs_empty">Κανένα αρχείο</string>
+    <string name="vfs_largest_path">Τα 200 μεγαλύτερα αρχεία όλων των φακέλων</string>
+    <string name="vfs_largest_scanning">Σάρωση... η λίστα αλλάζει όσο διαβάζεται η αποθήκευση</string>
+    <string name="vfs_sort_name">\'Ονομα</string>
+    <string name="vfs_sort_size">Μέγεθος</string>
+    <string name="vfs_sort_date">Ημ/νία</string>
+    <string name="vfs_menu_rescan">Νέα σάρωση</string>
+    <string name="vfs_selected_count">Επιλέχθηκαν %1$d</string>
+    <string name="vfs_delete">Διαγραφή</string>
+    <string name="vfs_deleting">Διαγραφή αρχείων...</string>
+    <string name="vfs_delete_done">Διαγράφηκαν %1$d</string>
+    <string name="vfs_delete_done_partial">Διαγράφηκαν %1$d, όχι %2$d</string>
+    <string name="vfs_confirm_delete">Οριστική διαγραφή; Οι συνομιλίες που δείχνουν διαγραμμένο αρχείο δεν θα μπορούν πια να το ανοίξουν.</string>
+    <string name="vfs_act_view">Προβολή</string>
+    <string name="vfs_act_share">Κοινοποίηση...</string>
+    <string name="vfs_act_export">Εξαγωγή σε φάκελο</string>
+    <string name="vfs_act_delete">Διαγραφή</string>
+    <string name="vfs_share_chooser">Κοινοποίηση αρχείου</string>
+    <string name="vfs_no_app_found">Καμία εφαρμογή για το αρχείο</string>
+    <string name="vfs_search_all">Αναζήτηση \"%1$s\" παντού</string>
+    <string name="vfs_search_all_path">Αποτελέσματα για \"%1$s\" σε όλους τους φακέλους</string>
+    <string name="vfs_searching">Αναζήτηση... βρέθηκαν %1$d</string>
+    <string name="vfs_search_stopped">Η αναζήτηση σταμάτησε στα %1$d</string>
+    <string name="vfs_nothing_found">Δεν βρέθηκε τίποτα</string>
+    <string name="vfs_menu_compact">Συμπίεση χώρου...</string>
+    <string name="vfs_compact_title">Συμπίεση κρυπτ. αποθήκευσης;</string>
+    <string name="vfs_compact_intro">Ξαναγράφει όλο το αρχείο αποθήκευσης για να ελευθερωθεί ο χώρος των διαγραμμένων αρχείων.</string>
+    <string name="vfs_compact_estimate">Μπορούν να ελευθερωθούν περίπου %1$s (εκτίμηση).</string>
+    <string name="vfs_compact_estimate_little">Μπορούν να ελευθερωθούν περίπου %1$s (εκτίμηση). Η συμπίεση μάλλον δεν αξίζει τώρα.</string>
+    <string name="vfs_compact_estimate_unknown">Η εκτίμηση δεν είναι έτοιμη: η σάρωση συνεχίζεται.</string>
+    <string name="vfs_compact_needs">Μπορεί να πάρει μερικά λεπτά και χρειάζεται ελεύθερο χώρο περίπου όσο το αρχείο αποθήκευσης (%1$s). Κρατήστε την εφαρμογή ανοιχτή.</string>
+    <string name="vfs_compact_start">Συμπίεση</string>
+    <string name="vfs_compact_running">Συμπίεση αποθήκευσης...\nΚρατήστε την εφαρμογή ανοιχτή.\nΜπορεί να πάρει μερικά λεπτά.</string>
+    <string name="vfs_compact_done">Συμπιέστηκε: %1$s - %2$s</string>
+    <string name="vfs_compact_failed_title">Σφάλμα συμπίεσης</string>
+    <string name="vfs_compact_failed_message">Η αποθήκευση δεν συμπιέστηκε. Δεν άλλαξε τίποτα. Ελέγξτε ότι το κινητό έχει αρκετό ελεύθερο χώρο και δοκιμάστε ξανά.</string>
+    <string name="vfs_compact_busy">Εκτελείται άλλη εργασία (π.χ. εξαγωγή). Δοκιμάστε αργότερα.</string>
+    <string name="vfs_ok">OK</string>
+    <string name="vfs_menu_sql">Εκτέλεση SQL...</string>
+    <string name="vfs_sql_title">Εκτέλεση SQL</string>
+    <string name="vfs_sql_warning">Για προχωρημένους: λάθος SQL μπορεί να χαλάσει την κρυπτογραφημένη αποθήκευση. Εντολές όπως ANALYZE αργούν. Κρατήστε την εφαρμογή ανοιχτή.</string>
+    <string name="vfs_sql_hint">Εντολή SQL</string>
+    <string name="vfs_sql_run">Εκτέλ.</string>
+    <string name="vfs_sql_close">Κλείσιμο</string>
+    <string name="vfs_sql_empty">Γράψτε πρώτα μια εντολή SQL.</string>
+    <string name="vfs_sql_busy">Άλλη εντολή SQL εκτελείται ακόμα.</string>
+    <string name="vfs_sql_running">Εκτελείται...</string>
+    <string name="vfs_sql_done">Έτοιμο σε %1$d ms</string>
+    <string name="vfs_sql_done_no_rows">Έτοιμο σε %1$d ms (χωρίς γραμμές)</string>
+    <string name="vfs_sql_failed">Σφάλμα μετά από %1$d ms</string>
 </resources>
