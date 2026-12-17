@@ -33,11 +33,6 @@
     <string name="pref_description_software_echo_cancel">Usar cancelación de eco de software</string>
     <string name="pref_title_higher_video_quality">Calidad de video</string>
     <string name="pref_description_higher_video_quality">Utilice una mejor calidad de video. \n¡Cambiar necesita reiniciar!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>bajo ancho de banda \n(250 kb /s)</item>
-        <item>ancho de banda normal \n(2500 kb /s)</item>
-        <item>alto ancho de banda \n(3500 kb /s)</item>
-    </string-array>
     <string name="pref_title_camera_get_preview_format">Formato de vista previa de la cámara</string>
     <string name="pref_description_camera_get_preview_format">El formato de vista previa de la cámara parece tener un formato incorrecto en algunos teléfonos</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -85,14 +80,6 @@
     </string-array>
     <string name="pref_header_data_sync">Datos</string>
     <string name="pref_title_sync_frequency">Frecuencia de sincronización</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minutos</item>
-        <item>30 minutos</item>
-        <item>1 hora</item>
-        <item>3 horas</item>
-        <item>6 horas</item>
-        <item>Nunca</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Velocidad de muestreo de audio</string>
     <string name="pref_description_min_audio_samplingrate_out">La configuración predeterminada es 48000 Hz</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -119,11 +106,6 @@
         <item>40</item>
         <item>60 60</item>
         <item>120</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Entrada 1</item>
-        <item>Entrada 2</item>
-        <item>Entrada 3</item>
     </string-array>
     <string name="pref_title_system_sync_settings">Configuraciones de sincronización del sistema</string>
     <string name="pref_header_notifications">Notificaciones</string>

@@ -124,11 +124,6 @@
     <string name="pref_description_software_echo_cancel">ソフトウェアのエコー除去を使う</string>
     <string name="pref_title_higher_video_quality">ビデオ品質</string>
     <string name="pref_description_higher_video_quality">より良いビデオ品質を使う。\n変更には再起動が必要！</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>低い帯域\n(250 kb/s)</item>
-        <item>普通の帯域\n(2500 kb/s)</item>
-        <item>高い帯域\n(3500 kb/s)</item>
-    </string-array>
     <string name="pref_title_video_cam_resolution">カメラ解像度</string>
     <string name="pref_description_video_cam_resolution">送信ビデオの解像度。高いほどきれいですが、データと CPU を多く使います。</string>
     <string name="pref_title_global_font_size">文字サイズ</string>
@@ -243,14 +238,6 @@
     <string name="pref_title_add_friends_to_messages">メッセージに友達を追加</string>
     <string name="pref_header_data_sync">データと同期</string>
     <string name="pref_title_sync_frequency">同期の頻度</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 分</item>
-        <item>30 分</item>
-        <item>1 時間</item>
-        <item>3 時間</item>
-        <item>6 時間</item>
-        <item>しない</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">サンプルレート</string>
     <string name="pref_description_min_audio_samplingrate_out">サンプルレート 48000 Hz が標準で、ほとんどの端末で動作します。</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -263,11 +250,6 @@
     <string name="pref_description_X_audio_recording_frame_size">取り込む音声フレームごとのサイズ。標準: 40 ms。</string>
     <string name="pref_title_X_battery_saving_timeout">省電力の間隔（試験的）</string>
     <string name="pref_description_X_battery_saving_timeout">省電力モードで確認の間に Tox が眠る時間。標準: 15 分。</string>
-    <string-array name="list_preference_entries">
-        <item>項目 1</item>
-        <item>項目 2</item>
-        <item>項目 3</item>
-    </string-array>
     <string name="pref_title_system_sync_settings">システム同期設定</string>
     <string name="pref_header_notifications">通知</string>
     <string name="pref_title_new_message_notifications">新着メッセージの通知</string>

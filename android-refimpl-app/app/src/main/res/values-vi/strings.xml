@@ -123,11 +123,6 @@
     <string name="pref_description_software_echo_cancel">Dùng khử tiếng vọng bằng phần mềm</string>
     <string name="pref_title_higher_video_quality">Chất lượng video</string>
     <string name="pref_description_higher_video_quality">Dùng chất lượng video tốt hơn.\nCần KHỞI ĐỘNG LẠI!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>băng thông thấp\n(250 kb/s)</item>
-        <item>băng thông thường\n(2500 kb/s)</item>
-        <item>băng thông cao\n(3500 kb/s)</item>
-    </string-array>
     <string name="pref_title_video_cam_resolution">Độ phân giải camera</string>
     <string name="pref_description_video_cam_resolution">Độ phân giải cho video gửi đi. Cao hơn đẹp hơn nhưng tốn dữ liệu và CPU hơn.</string>
     <string name="pref_title_global_font_size">Cỡ chữ</string>
@@ -242,14 +237,6 @@
     <string name="pref_title_add_friends_to_messages">Thêm bạn vào tin nhắn</string>
     <string name="pref_header_data_sync">Dữ liệu &amp; đồng bộ</string>
     <string name="pref_title_sync_frequency">Tần suất đồng bộ</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 phút</item>
-        <item>30 phút</item>
-        <item>1 giờ</item>
-        <item>3 giờ</item>
-        <item>6 giờ</item>
-        <item>Không bao giờ</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Tần số lấy mẫu</string>
     <string name="pref_description_min_audio_samplingrate_out">Tần số lấy mẫu 48000 Hz là mặc định và hợp với hầu hết thiết bị.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -262,11 +249,6 @@
     <string name="pref_description_X_audio_recording_frame_size">Kích thước mỗi khung âm thanh ghi được. Mặc định: 40 ms.</string>
     <string name="pref_title_X_battery_saving_timeout">Chu kỳ tiết kiệm pin (thử nghiệm)</string>
     <string name="pref_description_X_battery_saving_timeout">Thời gian Tox ngủ giữa các lần kiểm tra ở chế độ tiết kiệm pin. Mặc định: 15 phút.</string>
-    <string-array name="list_preference_entries">
-        <item>Mục 1</item>
-        <item>Mục 2</item>
-        <item>Mục 3</item>
-    </string-array>
     <string name="pref_title_system_sync_settings">Cài đặt đồng bộ hệ thống</string>
     <string name="pref_header_notifications">Thông báo</string>
     <string name="pref_title_new_message_notifications">Thông báo tin nhắn mới</string>

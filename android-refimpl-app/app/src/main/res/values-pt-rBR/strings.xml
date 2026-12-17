@@ -421,11 +421,6 @@
         <item>Escuro</item>
         <item>Claro</item>
     </string-array>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>banda baixa\n(250 kb/s)</item>
-        <item>banda normal\n(2500 kb/s)</item>
-        <item>banda alta\n(3500 kb/s)</item>
-    </string-array>
     <string-array name="pref_global_font_size_titles">
         <item>muito pequena</item>
         <item>pequena</item>
@@ -452,24 +447,11 @@
     <string name="pref_description_incoming_video_aspect_mode">Tela cheia atual mantém o comportamento existente, que pode esticar ou cortar a imagem. Proporção correta mostra o vídeo inteiro e adiciona faixas pretas quando necessário.</string>
     <string name="pref_title_use_surface_incoming_video">Renderização nativa do vídeo recebido (experimental)</string>
     <string name="pref_description_use_surface_incoming_video">Mostrar o vídeo recebido direto em uma superfície em vez de usar bitmaps. Vale a partir da próxima chamada. O zoom com pinça usa o renderizador padrão. Desligue se o vídeo recebido não aparecer corretamente.</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minutos</item>
-        <item>30 minutos</item>
-        <item>1 hora</item>
-        <item>3 horas</item>
-        <item>6 horas</item>
-        <item>Nunca</item>
-    </string-array>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Auto</item>
         <item>8000 Hz</item>
         <item>16000 Hz</item>
         <item>48000 Hz</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Item 1</item>
-        <item>Item 2</item>
-        <item>Item 3</item>
     </string-array>
     <string name="main_list_toggle_notification_title">Notificações</string>
     <string name="main_list_toggle_notification_conference">Quer ativar ou silenciar as notificações desta conferência?</string>

@@ -123,11 +123,6 @@
     <string name="pref_description_software_echo_cancel">Software-echo-onderdrukking gebruiken</string>
     <string name="pref_title_higher_video_quality">Videokwaliteit</string>
     <string name="pref_description_higher_video_quality">Betere videokwaliteit gebruiken.\nWijziging vereist HERSTART!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>lage bandbreedte\n(250 kb/s)</item>
-        <item>normale bandbreedte\n(2500 kb/s)</item>
-        <item>hoge bandbreedte\n(3500 kb/s)</item>
-    </string-array>
     <string name="pref_title_video_cam_resolution">Camera-resolutie</string>
     <string name="pref_description_video_cam_resolution">Resolutie voor uitgaande video. Hoger ziet er beter uit maar gebruikt meer data en CPU.</string>
     <string name="pref_title_global_font_size">Lettergrootte</string>
@@ -242,14 +237,6 @@
     <string name="pref_title_add_friends_to_messages">Vrienden aan berichten</string>
     <string name="pref_header_data_sync">Data en sync</string>
     <string name="pref_title_sync_frequency">Sync-frequentie</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minuten</item>
-        <item>30 minuten</item>
-        <item>1 uur</item>
-        <item>3 uur</item>
-        <item>6 uur</item>
-        <item>Nooit</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Audio-samplerate</string>
     <string name="pref_description_min_audio_samplingrate_out">Audio-samplerate 48000 Hz is de standaard en werkt voor de meeste toestellen.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -262,11 +249,6 @@
     <string name="pref_description_X_audio_recording_frame_size">Grootte van elk opgenomen audioframe. Standaard: 40 ms.</string>
     <string name="pref_title_X_battery_saving_timeout">Interval batterijbesparing (exp.)</string>
     <string name="pref_description_X_battery_saving_timeout">Hoe lang Tox slaapt tussen controles in de batterijbesparingsmodus. Standaard: 15 minuten.</string>
-    <string-array name="list_preference_entries">
-        <item>Item 1</item>
-        <item>Item 2</item>
-        <item>Item 3</item>
-    </string-array>
     <string name="pref_title_system_sync_settings">Systeem-sync-instellingen</string>
     <string name="pref_header_notifications">Meldingen</string>
     <string name="pref_title_new_message_notifications">Meldingen nieuwe berichten</string>

@@ -46,11 +46,6 @@
 
     <string name="pref_title_higher_video_quality">Videó minőség</string>
     <string name="pref_description_higher_video_quality">Használjon jobb videominőséget. \nMódosításra van szüksége RESTART!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>alacsony sávszélesség \n(250 kb /s)</item>
-        <item>normál sávszélesség \n(2500 kb /s)</item>
-        <item>nagy sávszélesség \n(3500 kb /s)</item>
-    </string-array>
 
     <string name="pref_title_camera_get_preview_format">Kamera előnézeti formátum</string>
     <string name="pref_description_camera_get_preview_format">A fényképezőgép előnézeti formátuma egyes telefonokon rossz formátumúnak tűnik</string>
@@ -117,14 +112,6 @@
     <string name="pref_header_data_sync">Adat</string>
 
     <string name="pref_title_sync_frequency">Szinkronizálási frekvencia</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 perc</item>
-        <item>30 perc</item>
-        <item>1 óra</item>
-        <item>3 óra</item>
-        <item>6 óra</item>
-        <item>Soha</item>
-    </string-array>
 
 
     <string name="pref_title_min_audio_samplingrate_out">Audio mintavétel</string>
@@ -158,11 +145,6 @@
         <item>120</item>
     </string-array>
 
-    <string-array name="list_preference_entries">
-        <item>1. bejegyzés</item>
-        <item>2. bejegyzés</item>
-        <item>3. bejegyzés</item>
-    </string-array>
 
 
 

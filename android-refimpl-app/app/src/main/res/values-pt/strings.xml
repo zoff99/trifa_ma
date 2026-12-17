@@ -395,11 +395,6 @@
         <item>Escuro</item>
         <item>Claro</item>
     </string-array>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>largura baixa\n(250 kb/s)</item>
-        <item>largura normal\n(2500 kb/s)</item>
-        <item>largura alta\n(3500 kb/s)</item>
-    </string-array>
     <string-array name="pref_global_font_size_titles">
         <item>muito pequena</item>
         <item>pequena</item>
@@ -437,24 +432,11 @@
     <string name="pref_description_incoming_video_aspect_mode">Ecrã inteiro atual mantém o comportamento existente, que pode esticar ou cortar a imagem. Proporção correta mostra o vídeo inteiro e acrescenta barras pretas se necessário.</string>
     <string name="pref_title_use_surface_incoming_video">Renderização nativa do vídeo recebido (experimental)</string>
     <string name="pref_description_use_surface_incoming_video">Mostrar o vídeo recebido diretamente numa superfície em vez de usar bitmaps. Aplica-se à próxima chamada. O zoom com dois dedos usa o renderizador normal. Desligue se o vídeo recebido não aparecer bem.</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minutos</item>
-        <item>30 minutos</item>
-        <item>1 hora</item>
-        <item>3 horas</item>
-        <item>6 horas</item>
-        <item>Nunca</item>
-    </string-array>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Auto</item>
         <item>8000 Hz</item>
         <item>16000 Hz</item>
         <item>48000 Hz</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Item 1</item>
-        <item>Item 2</item>
-        <item>Item 3</item>
     </string-array>
     <string name="MainActivity_manually_logged_out_true">ativar</string>
     <string name="MainActivity_manually_logged_out_false">sair</string>

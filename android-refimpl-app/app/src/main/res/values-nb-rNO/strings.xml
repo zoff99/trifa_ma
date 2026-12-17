@@ -161,11 +161,6 @@
     <string name="pref_title_software_echo_cancel">Ekkodemping</string>
     <string name="pref_description_software_echo_cancel">Bruk programvare-ekkodemping</string>
     <string name="pref_description_higher_video_quality">Bruk bedre videokvalitet.\nEndring krever OMSTART!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>lav båndbredde\n(250 kb/s)</item>
-        <item>normal båndbredde\n(2500 kb/s)</item>
-        <item>høy båndbredde\n(3500 kb/s)</item>
-    </string-array>
     <string name="pref_description_video_cam_resolution">Oppløsning for utgående video. Høyere ser bedre ut, men bruker mer data og CPU.</string>
     <string-array name="pref_global_font_size_titles">
         <item>svært liten</item>
@@ -276,14 +271,6 @@
     <string name="pref_title_add_friends_to_messages">Legg venner til meldinger</string>
     <string name="pref_header_data_sync">Data og synk</string>
     <string name="pref_title_sync_frequency">Synkfrekvens</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minutter</item>
-        <item>30 minutter</item>
-        <item>1 time</item>
-        <item>3 timer</item>
-        <item>6 timer</item>
-        <item>Aldri</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Lydsamplingsrate</string>
     <string name="pref_description_min_audio_samplingrate_out">Lydsamplingsrate 48000 Hz er standard og virker på de fleste enheter.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -296,11 +283,6 @@
     <string name="pref_description_X_audio_recording_frame_size">Størrelsen på hver innspilte lydramme. Standard: 40 ms.</string>
     <string name="pref_title_X_battery_saving_timeout">Batterisparingsintervall (eksp.)</string>
     <string name="pref_description_X_battery_saving_timeout">Hvor lenge Tox sover mellom sjekker i batterisparemodus. Standard: 15 minutter.</string>
-    <string-array name="list_preference_entries">
-        <item>Element 1</item>
-        <item>Element 2</item>
-        <item>Element 3</item>
-    </string-array>
     <string name="pref_title_system_sync_settings">Systemsynkinnstillinger</string>
     <string name="pref_header_notifications">Varsler</string>
     <string name="pref_title_new_message_notifications">Varsler om nye meldinger</string>

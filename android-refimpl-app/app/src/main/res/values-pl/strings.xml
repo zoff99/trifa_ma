@@ -398,11 +398,6 @@
         <item>Ciemny</item>
         <item>Jasny</item>
     </string-array>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>słabe łącze\n(250 kb/s)</item>
-        <item>normalne łącze\n(2500 kb/s)</item>
-        <item>szybkie łącze\n(3500 kb/s)</item>
-    </string-array>
     <string-array name="pref_global_font_size_titles">
         <item>bardzo mały</item>
         <item>mały</item>
@@ -440,24 +435,11 @@
     <string name="pref_description_incoming_video_aspect_mode">Obecny pełny ekran zachowuje dotychczasowe działanie, które może rozciągać lub przycinać obraz. Właściwe proporcje pokazują całe wideo i w razie potrzeby dodają czarne pasy.</string>
     <string name="pref_title_use_surface_incoming_video">Natywne wyświetlanie odbieranego wideo (eksperym.)</string>
     <string name="pref_description_use_surface_incoming_video">Wyświetlaj odebrane wideo bezpośrednio na powierzchni zamiast przez bitmapy. Działa od następnej rozmowy. Powiększanie palcami używa zwykłego renderera. Wyłącz, jeśli odbierane wideo wyświetla się źle.</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minut</item>
-        <item>30 minut</item>
-        <item>1 godzina</item>
-        <item>3 godziny</item>
-        <item>6 godzin</item>
-        <item>Nigdy</item>
-    </string-array>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Auto</item>
         <item>8000 Hz</item>
         <item>16000 Hz</item>
         <item>48000 Hz</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Pozycja 1</item>
-        <item>Pozycja 2</item>
-        <item>Pozycja 3</item>
     </string-array>
     <string name="MainActivity_manually_logged_out_true">włącz</string>
     <string name="MainActivity_manually_logged_out_false">wyloguj</string>

@@ -204,11 +204,6 @@
         <item>Темна</item>
         <item>Світла</item>
     </string-array>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>слабкий канал\n(250 kb/s)</item>
-        <item>звичайний канал\n(2500 kb/s)</item>
-        <item>швидкий канал\n(3500 kb/s)</item>
-    </string-array>
     <string-array name="pref_global_font_size_titles">
         <item>дуже малий</item>
         <item>малий</item>
@@ -276,24 +271,11 @@
     <string name="pref_description_toxirc_muted_peers_01">Заглушений 1 (порожньо, якщо не треба)</string>
     <string name="pref_description_toxirc_muted_peers_02">Заглушений 2 (порожньо, якщо не треба)</string>
     <string name="pref_description_toxirc_muted_peers_03">Заглушений 3 (порожньо, якщо не треба)</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 хвилин</item>
-        <item>30 хвилин</item>
-        <item>1 година</item>
-        <item>3 години</item>
-        <item>6 годин</item>
-        <item>Ніколи</item>
-    </string-array>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Авто</item>
         <item>8000 Hz</item>
         <item>16000 Hz</item>
         <item>48000 Hz</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Пункт 1</item>
-        <item>Пункт 2</item>
-        <item>Пункт 3</item>
     </string-array>
     <string name="add_friend_activity_add">Додати друга</string>
     <string name="add_group_activity_help">Створити нову приватну групу (лише за запрошенням) з указаною назвою.</string>

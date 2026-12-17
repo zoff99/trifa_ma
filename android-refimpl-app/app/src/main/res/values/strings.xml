@@ -143,16 +143,6 @@
 
     <string name="pref_title_higher_video_quality">Video Quality</string>
     <string name="pref_description_higher_video_quality">Use better Video quality.\nChange needs RESTART!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>low bandwidth\n(250 kb/s)</item>
-        <item>normal bandwidth\n(2500 kb/s)</item>
-        <item>high bandwidth\n(3500 kb/s)</item>
-    </string-array>
-    <string-array name="pref_higher_video_quality_values">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-    </string-array>
 
     <string name="pref_title_video_cam_resolution">Camera resolution</string>
     <string name="pref_description_video_cam_resolution">Resolution used for outgoing video. Higher looks better but uses more data and CPU.</string>
@@ -322,22 +312,6 @@
     <string name="pref_header_data_sync">Data &#038; sync</string>
 
     <string name="pref_title_sync_frequency">Sync frequency</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minutes</item>
-        <item>30 minutes</item>
-        <item>1 hour</item>
-        <item>3 hours</item>
-        <item>6 hours</item>
-        <item>Never</item>
-    </string-array>
-    <string-array name="pref_sync_frequency_values">
-        <item>15</item>
-        <item>30</item>
-        <item>60</item>
-        <item>180</item>
-        <item>360</item>
-        <item>-1</item>
-    </string-array>
 
 
     <string name="pref_title_min_audio_samplingrate_out">Audio sample rate</string>
@@ -371,19 +345,8 @@
         <item>120</item>
     </string-array>
 
-    <string-array name="list_preference_entries">
-        <item>Entry 1</item>
-        <item>Entry 2</item>
-        <item>Entry 3</item>
-    </string-array>
 
-    <string-array name="list_preference_entry_values">
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
 
-    <string-array name="multi_select_list_preference_default_value" />
 
     <string name="pref_title_system_sync_settings">System sync settings</string>
 

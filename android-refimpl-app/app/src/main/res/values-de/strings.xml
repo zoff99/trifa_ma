@@ -37,11 +37,6 @@
     <string name="pref_description_software_echo_cancel">Verwenden Sie die Software Echounterdrückung</string>
     <string name="pref_title_higher_video_quality">Videoqualität</string>
     <string name="pref_description_higher_video_quality">Verwenden Sie eine bessere Videoqualität. \nÄndern muss neu gestartet werden!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>niedrige Bandbreite \n(250 kb /s)</item>
-        <item>normale Bandbreite \n(2500 kb /s)</item>
-        <item>hohe Bandbreite \n(3500 kb /s)</item>
-    </string-array>
     <string name="pref_title_camera_get_preview_format">Kamera-Vorschau-Format</string>
     <string name="pref_description_camera_get_preview_format">Das Kamera-Vorschau-Format scheint auf einigen Handys im falschen Format zu sein</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -82,14 +77,6 @@
     <string name="pref_title_add_friends_to_messages">Fügen Sie Nachrichten zu Freunden hinzu</string>
     <string name="pref_header_data_sync">Daten &amp; Synchronisation</string>
     <string name="pref_title_sync_frequency">Synchronisations-Häufigkeit</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 Minuten</item>
-        <item>30 Minuten</item>
-        <item>1 Stunde</item>
-        <item>3 Stunden</item>
-        <item>6 Stunden</item>
-        <item>noch nie</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Audio-Abtastrate</string>
     <string name="pref_description_min_audio_samplingrate_out">Die Standardeinstellung ist 48000 Hz</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -116,11 +103,6 @@
         <item>40</item>
         <item>60</item>
         <item>120</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Eintrag 1</item>
-        <item>Eintrag 2</item>
-        <item>Eintrag 3</item>
     </string-array>
     <string name="pref_title_system_sync_settings">System-Synchronisierungseinstellungen</string>
     <string name="pref_header_notifications">Benachrichtigungen</string>

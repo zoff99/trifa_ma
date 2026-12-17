@@ -391,11 +391,6 @@
         <item>Tamsi</item>
         <item>Šviesi</item>
     </string-array>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>lėtas ryšys\n(250 kb/s)</item>
-        <item>normalus ryšys\n(2500 kb/s)</item>
-        <item>greitas ryšys\n(3500 kb/s)</item>
-    </string-array>
     <string-array name="pref_global_font_size_titles">
         <item>labai mažas</item>
         <item>mažas</item>
@@ -435,24 +430,11 @@
     <string name="pref_description_incoming_video_aspect_mode">Dabartinis visas ekranas palieka ankstesnį elgesį, kuris gali ištempti ar apkirpti vaizdą. Teisingos proporcijos rodo visą vaizdą ir prireikus prideda juodas juostas.</string>
     <string name="pref_title_use_surface_incoming_video">Natyvus gaunamo vaizdo rodymas (eksperimentinis)</string>
     <string name="pref_description_use_surface_incoming_video">Rodyti gautą vaizdą tiesiai paviršiuje, o ne per bitmap. Galioja nuo kito skambučio. Didinimas pirštais naudoja įprastą atvaizdavimą. Išjunkite, jei gaunamas vaizdas rodomas netinkamai.</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minučių</item>
-        <item>30 minučių</item>
-        <item>1 valanda</item>
-        <item>3 valandos</item>
-        <item>6 valandos</item>
-        <item>Niekada</item>
-    </string-array>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Auto</item>
         <item>8000 Hz</item>
         <item>16000 Hz</item>
         <item>48000 Hz</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Įrašas 1</item>
-        <item>Įrašas 2</item>
-        <item>Įrašas 3</item>
     </string-array>
     <string name="MainActivity_manually_logged_out_true">aktyvuoti</string>
     <string name="MainActivity_manually_logged_out_false">atsijungti</string>

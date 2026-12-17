@@ -33,11 +33,6 @@
     <string name="pref_description_software_echo_cancel">استخدم إلغاء صدى البرنامج</string>
     <string name="pref_title_higher_video_quality">جودة الفيديو</string>
     <string name="pref_description_higher_video_quality">استخدام جودة فيديو أفضل. \nالتغيير يحتاج إلى RESTART!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>نطاق ترددي منخفض \n(250 كيلو بايت /ثانية)</item>
-        <item>عرض النطاق العادي \n(2500 كيلو بايت /ثانية)</item>
-        <item>نطاق ترددي مرتفع \n(3500 كيلو بايت /ثانية)</item>
-    </string-array>
     <string name="pref_title_camera_get_preview_format">تنسيق معاينة الكاميرا</string>
     <string name="pref_description_camera_get_preview_format">يبدو أن تنسيق معاينة الكاميرا بتنسيق خاطئ على بعض الهواتف</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -85,14 +80,6 @@
     </string-array>
     <string name="pref_header_data_sync">البيانات</string>
     <string name="pref_title_sync_frequency">تردد المزامنة</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 دقيقة</item>
-        <item>30 دقيقة</item>
-        <item>ساعة واحدة</item>
-        <item>3 ساعات</item>
-        <item>6 ساعات</item>
-        <item>أبدا</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">معدل أخذ عينات الصوت</string>
     <string name="pref_description_min_audio_samplingrate_out">الإعداد الافتراضي هو 48000 هرتز</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -119,11 +106,6 @@
         <item>40</item>
         <item>60</item>
         <item>120</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>الإدخال 1</item>
-        <item>الإدخال 2</item>
-        <item>الدخول 3</item>
     </string-array>
     <string name="pref_title_system_sync_settings">إعدادات مزامنة النظام</string>
     <string name="pref_header_notifications">إشعارات</string>

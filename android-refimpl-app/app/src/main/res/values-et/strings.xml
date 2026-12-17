@@ -123,11 +123,6 @@
     <string name="pref_description_software_echo_cancel">Kasuta tarkvaralist kajasummutust</string>
     <string name="pref_title_higher_video_quality">Video kvaliteet</string>
     <string name="pref_description_higher_video_quality">Kasuta paremat videokvaliteeti.\nMuudatus vajab TAASKÄIVITUST!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>madal ribalaius\n(250 kb/s)</item>
-        <item>tavaline ribalaius\n(2500 kb/s)</item>
-        <item>kõrge ribalaius\n(3500 kb/s)</item>
-    </string-array>
     <string name="pref_title_video_cam_resolution">Kaamera eraldusvõime</string>
     <string name="pref_description_video_cam_resolution">Väljuva video eraldusvõime. Kõrgem näeb parem välja, kuid kasutab rohkem andmeid ja protsessorit.</string>
     <string name="pref_title_global_font_size">Fondi suurus</string>
@@ -242,14 +237,6 @@
     <string name="pref_title_add_friends_to_messages">Lisa sõbrad sõnumitesse</string>
     <string name="pref_header_data_sync">Andmed ja sünk</string>
     <string name="pref_title_sync_frequency">Sünkimise sagedus</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minutit</item>
-        <item>30 minutit</item>
-        <item>1 tund</item>
-        <item>3 tundi</item>
-        <item>6 tundi</item>
-        <item>Mitte kunagi</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Helisagedus</string>
     <string name="pref_description_min_audio_samplingrate_out">Helisagedus 48000 Hz on vaikimisi ja töötab enamikus seadmetes.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -262,11 +249,6 @@
     <string name="pref_description_X_audio_recording_frame_size">Iga salvestatud helikaadri suurus. Vaikimisi: 40 ms.</string>
     <string name="pref_title_X_battery_saving_timeout">Akusäästu intervall (katseline)</string>
     <string name="pref_description_X_battery_saving_timeout">Kui kaua Tox akusäästurežiimis kontrollide vahel magab. Vaikimisi: 15 minutit.</string>
-    <string-array name="list_preference_entries">
-        <item>Kirje 1</item>
-        <item>Kirje 2</item>
-        <item>Kirje 3</item>
-    </string-array>
     <string name="pref_title_system_sync_settings">Süsteemi sünkimisseaded</string>
     <string name="pref_header_notifications">Teavitused</string>
     <string name="pref_title_new_message_notifications">Uute sõnumite teavitused</string>

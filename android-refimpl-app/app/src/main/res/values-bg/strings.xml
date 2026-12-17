@@ -389,11 +389,6 @@
         <item>Тъмна</item>
         <item>Светла</item>
     </string-array>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>слаба връзка\n(250 kb/s)</item>
-        <item>нормална връзка\n(2500 kb/s)</item>
-        <item>бърза връзка\n(3500 kb/s)</item>
-    </string-array>
     <string-array name="pref_global_font_size_titles">
         <item>много малък</item>
         <item>малък</item>
@@ -421,24 +416,11 @@
     <string name="pref_description_incoming_video_aspect_mode">Текущ цял екран запазва досегашното поведение, което може да разтегли или изреже картината. Правилни пропорции показва цялото видео и добавя черни ленти при нужда.</string>
     <string name="pref_title_use_surface_incoming_video">Нативно показване на входящо видео (експериментално)</string>
     <string name="pref_description_use_surface_incoming_video">Показва полученото видео директно върху повърхност вместо с bitmap-и. Важи от следващия разговор. Мащабът с пръсти ползва стандартния рендер. Изключете, ако входящото видео не се показва правилно.</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 минути</item>
-        <item>30 минути</item>
-        <item>1 час</item>
-        <item>3 часа</item>
-        <item>6 часа</item>
-        <item>Никога</item>
-    </string-array>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Авто</item>
         <item>8000 Hz</item>
         <item>16000 Hz</item>
         <item>48000 Hz</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Запис 1</item>
-        <item>Запис 2</item>
-        <item>Запис 3</item>
     </string-array>
     <string name="main_list_toggle_notification_title">Известия</string>
     <string name="main_list_toggle_notification_conference">Да се включат или заглушат известията за тази конференция?</string>

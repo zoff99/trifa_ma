@@ -34,11 +34,6 @@
     <string name="pref_title_higher_video_quality">Качество видео</string>
     <string name="pref_description_higher_video_quality">Использовать улучшенное качество видео.
 \nТребуется перезапуск!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>низкая пропускная способность \n(250 кбит /с)</item>
-        <item>нормальная пропускная способность \n(2500 кбит /с)</item>
-        <item>высокая пропускная способность \n(3500 кбит /с)</item>
-    </string-array>
     <string name="pref_title_camera_get_preview_format">Формат предварительного просмотра камеры</string>
     <string name="pref_description_camera_get_preview_format">Формат предварительного просмотра камеры на некоторых телефонах неверен</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -95,14 +90,6 @@
     </string-array>
     <string name="pref_header_data_sync">Данные и синхронизация</string>
     <string name="pref_title_sync_frequency">Частота синхронизации</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 минут</item>
-        <item>30 минут</item>
-        <item>1 час</item>
-        <item>3 часа</item>
-        <item>6 часов</item>
-        <item>Никогда</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Частота дискретизации звука</string>
     <string name="pref_description_min_audio_samplingrate_out">Значение по умолчанию 48000 Гц</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -129,11 +116,6 @@
         <item>40</item>
         <item>60</item>
         <item>120</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Вступление 1</item>
-        <item>Вступление 2</item>
-        <item>Вступление 3</item>
     </string-array>
     <string name="pref_title_system_sync_settings">Настройки системной синхронизации</string>
     <string name="pref_header_notifications">Уведомления</string>

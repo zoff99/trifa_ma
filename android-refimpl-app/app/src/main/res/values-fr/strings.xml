@@ -34,11 +34,6 @@
     <string name="pref_title_higher_video_quality">Qualité vidéo</string>
     <string name="pref_description_higher_video_quality">Utilisez une meilleure qualité vidéo.
 \nLe changement doit redémarrer !</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>faible bande passante \n(250 kb /s)</item>
-        <item>bande passante normale \n(2500 kb /s)</item>
-        <item>bande passante élevée \n(3500 kb /s)</item>
-    </string-array>
     <string name="pref_title_camera_get_preview_format">Format d\'aperçu de la caméra</string>
     <string name="pref_description_camera_get_preview_format">Le format d\'aperçu de l\'appareil photo semble être au mauvais format sur certains téléphones</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -95,14 +90,6 @@
     </string-array>
     <string name="pref_header_data_sync">Les données</string>
     <string name="pref_title_sync_frequency">Fréquence de synchronisation</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minutes</item>
-        <item>30 minutes</item>
-        <item>1 heure</item>
-        <item>3 heures</item>
-        <item>6 heures</item>
-        <item>Jamais</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Taux d\'échantillonnage audio</string>
     <string name="pref_description_min_audio_samplingrate_out">Le réglage par défaut est 48000 Hz</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -129,11 +116,6 @@
         <item>40</item>
         <item>60</item>
         <item>120</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Entrée 1</item>
-        <item>Entrée 2</item>
-        <item>Entrée 3</item>
     </string-array>
     <string name="pref_title_system_sync_settings">Paramètres de synchronisation du système</string>
     <string name="pref_header_notifications">Notifications</string>

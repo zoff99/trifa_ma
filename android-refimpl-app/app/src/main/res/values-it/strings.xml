@@ -33,11 +33,6 @@
     <string name="pref_description_software_echo_cancel">Utilizzare la cancellazione dell\'eco del software</string>
     <string name="pref_title_higher_video_quality">Qualità video</string>
     <string name="pref_description_higher_video_quality">Usa una qualità video migliore. \nIl cambio necessita di RIAVVIO!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>larghezza di banda ridotta \n(250 kb /s)</item>
-        <item>larghezza di banda normale \n(2500 kb /s)</item>
-        <item>elevata larghezza di banda \n(3500 kb /s)</item>
-    </string-array>
     <string name="pref_title_camera_get_preview_format">Formato anteprima fotocamera</string>
     <string name="pref_description_camera_get_preview_format">Il formato di anteprima della fotocamera sembra essere nel formato sbagliato su alcuni telefoni</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -85,14 +80,6 @@
     </string-array>
     <string name="pref_header_data_sync">Dati</string>
     <string name="pref_title_sync_frequency">Frequenza di sincronizzazione</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minuti</item>
-        <item>30 minuti</item>
-        <item>1 ora</item>
-        <item>3 ore</item>
-        <item>6 ore</item>
-        <item>Mai</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Frequenza di campionamento audio</string>
     <string name="pref_description_min_audio_samplingrate_out">L\'impostazione predefinita è 48000 Hz</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -119,11 +106,6 @@
         <item>40</item>
         <item>60</item>
         <item>120</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Ingresso 1</item>
-        <item>Ingresso 2</item>
-        <item>Ingresso 3</item>
     </string-array>
     <string name="pref_title_system_sync_settings">Impostazioni di sincronizzazione del sistema</string>
     <string name="pref_header_notifications">notifiche</string>

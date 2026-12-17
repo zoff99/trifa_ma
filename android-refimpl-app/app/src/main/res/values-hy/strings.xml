@@ -161,11 +161,6 @@
         <item>Բաց</item>
     </string-array>
     <string name="pref_description_video_uv_reversed">Փոխանակել տեսախցիկի տեսանյութի U/V գունային հարթությունները։ Օգտագործեք միայն, եթե ուղարկվող տեսանյութի գույները սխալ են կամ փոխված։</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>ցածր թողունակություն\n(250 kb/s)</item>
-        <item>սովորական թողունակ.\n(2500 kb/s)</item>
-        <item>բարձր թողունակություն\n(3500 kb/s)</item>
-    </string-array>
     <string name="pref_title_video_cam_resolution">Տեսախցիկի լուծաչափ</string>
     <string-array name="pref_global_font_size_titles">
         <item>շատ փոքր</item>
@@ -248,14 +243,6 @@
     <string name="pref_title_add_friends_to_messages">Ավելացնել ընկերներ հաղ.</string>
     <string name="pref_header_data_sync">Տվյալներ, համաժամ.</string>
     <string name="pref_title_sync_frequency">Համաժամ. հաճախ.</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 րոպե</item>
-        <item>30 րոպե</item>
-        <item>1 ժամ</item>
-        <item>3 ժամ</item>
-        <item>6 ժամ</item>
-        <item>Երբեք</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Ձայնի հաճախականություն</string>
     <string name="pref_description_min_audio_samplingrate_out">Ձայնի նմուշառման հաճախականությունը 48000 Hz լռելյայն է և աշխատում է սարքերի մեծ մասում։</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -268,11 +255,6 @@
     <string name="pref_description_X_audio_recording_frame_size">Յուրաքանչյուր ձայնագրված կադրի չափը։ Լռելյայն՝ 40 ms։</string>
     <string name="pref_title_X_battery_saving_timeout">Մարտկոցի խնայման միջակայք (փորձ.)</string>
     <string name="pref_description_X_battery_saving_timeout">Որքան է Tox-ը քնում ստուգումների միջև մարտկոցի խնայման ռեժիմում։ Լռելյայն՝ 15 րոպե։</string>
-    <string-array name="list_preference_entries">
-        <item>Տարր 1</item>
-        <item>Տարր 2</item>
-        <item>Տարր 3</item>
-    </string-array>
     <string name="pref_title_system_sync_settings">Համակարգի համաժամեցում</string>
     <string name="pref_header_notifications">Ծանուցումներ</string>
     <string name="pref_title_new_message_notifications">Նոր հաղորդագրությունների ծանուց.</string>

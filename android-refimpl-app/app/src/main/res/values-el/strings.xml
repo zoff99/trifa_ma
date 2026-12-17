@@ -368,11 +368,6 @@
         <item>Σκούρο</item>
         <item>Φωτεινό</item>
     </string-array>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>αργή σύνδεση\n(250 kb/s)</item>
-        <item>κανονική σύνδεση\n(2500 kb/s)</item>
-        <item>γρήγορη σύνδεση\n(3500 kb/s)</item>
-    </string-array>
     <string-array name="pref_global_font_size_titles">
         <item>πολύ μικρό</item>
         <item>μικρό</item>
@@ -420,24 +415,11 @@
     <string name="pref_description_use_surface_incoming_video">Προβολή του ληφθέντος βίντεο απευθείας σε επιφάνεια αντί για bitmap. Ισχύει από την επόμενη κλήση. Το ζουμ με δύο δάχτυλα χρησιμοποιεί τον κανονικό renderer. Απενεργοποιήστε αν το εισερχόμενο βίντεο δεν εμφανίζεται σωστά.</string>
     <string name="pref_title_allow_enable_ngc_features">NGC - Νέες ομαδ. συνομιλίες</string>
     <string name="pref_description_enable_ngc_features">!! Πειραματικό !!\nΔεν λειτουργεί πλήρως!!</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 λεπτά</item>
-        <item>30 λεπτά</item>
-        <item>1 ώρα</item>
-        <item>3 ώρες</item>
-        <item>6 ώρες</item>
-        <item>Ποτέ</item>
-    </string-array>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Αυτόματα</item>
         <item>8000 Hz</item>
         <item>16000 Hz</item>
         <item>48000 Hz</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Στοιχείο 1</item>
-        <item>Στοιχείο 2</item>
-        <item>Στοιχείο 3</item>
     </string-array>
     <string name="join_public_group_activity_warning">Προειδοποίηση:\nη συμμετοχή σε δημόσια ομάδα με ID ομάδας δεν λειτουργεί ακόμα αξιόπιστα!!</string>
     <string name="invite_friend_success">Λάβατε αίτημα φιλίας</string>

@@ -33,11 +33,6 @@
     <string name="pref_description_software_echo_cancel">सॉफ्टवेयर इको कैंसिलेशन का उपयोग करें</string>
     <string name="pref_title_higher_video_quality">वीडियो की गुणवत्ता</string>
     <string name="pref_description_higher_video_quality">बेहतर वीडियो गुणवत्ता का उपयोग करें। \nपरिवर्तन की आवश्यकता है!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>कम बैंडविड्थ \n(250 kb /s)</item>
-        <item>सामान्य बैंडविड्थ \n(2500 kb /s)</item>
-        <item>उच्च बैंडविड्थ \n(3500 kb /s)</item>
-    </string-array>
     <string name="pref_title_camera_get_preview_format">कैमरा पूर्वावलोकन प्रारूप</string>
     <string name="pref_description_camera_get_preview_format">कैमरा प्रीव्यू फॉर्मेट कुछ फोन्स में गलत फॉर्मेट में लगता है</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -86,14 +81,6 @@
     </string-array>
     <string name="pref_header_data_sync">डेटा</string>
     <string name="pref_title_sync_frequency">सिंक आवृत्ति</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 मिनट</item>
-        <item>30 मिनिट</item>
-        <item>1 घंटा</item>
-        <item>3 घंटे</item>
-        <item>6 घंटे</item>
-        <item>कभी नहीँ</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">ऑडियो नमूनाकरण</string>
     <string name="pref_description_min_audio_samplingrate_out">डिफ़ॉल्ट सेटिंग 48000 हर्ट्ज है</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -120,11 +107,6 @@
         <item>40</item>
         <item>60</item>
         <item>120</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>प्रवेश १</item>
-        <item>प्रवेश २</item>
-        <item>प्रवेश ३</item>
     </string-array>
     <string name="pref_title_system_sync_settings">सिस्टम सिंक सेटिंग्स</string>
     <string name="pref_header_notifications">सूचनाएं</string>

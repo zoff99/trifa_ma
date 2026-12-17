@@ -39,11 +39,6 @@
     <string name="pref_description_software_echo_cancel">使用软件消除回声</string>
     <string name="pref_title_higher_video_quality">视频质量</string>
     <string name="pref_description_higher_video_quality">使用更好的视频质量。\n更改需重启！</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>低带宽\n(250 kb/s)</item>
-        <item>正常带宽\n(2500 kb/s)</item>
-        <item>高带宽\n(3500 kb/s)</item>
-    </string-array>
     <string name="pref_title_video_cam_resolution">相机分辨率</string>
     <string name="pref_description_video_cam_resolution">视频通话使用何种分辨率</string>
     <string-array name="pref_video_cam_resolution_titles">
@@ -95,14 +90,6 @@
     <string name="pref_title_add_friends_to_messages">向消息添加好友</string>
     <string name="pref_header_data_sync">数据 &amp; 同步</string>
     <string name="pref_title_sync_frequency">同步频率</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 分钟</item>
-        <item>30 分钟</item>
-        <item>1 小时</item>
-        <item>3 小时</item>
-        <item>6 小时</item>
-        <item>从不</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">音频采样率</string>
     <string name="pref_description_min_audio_samplingrate_out">默认设置为 48000 Hz</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -129,11 +116,6 @@
         <item>40</item>
         <item>60</item>
         <item>120</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>项目 1</item>
-        <item>项目 2</item>
-        <item>项目 3</item>
     </string-array>
     <string name="pref_title_system_sync_settings">系统同步设置</string>
     <string name="pref_header_notifications">通知</string>

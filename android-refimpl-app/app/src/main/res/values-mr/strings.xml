@@ -130,11 +130,6 @@
     <string name="pref_description_video_uv_reversed">कॅमेरा व्हिडिओचे U/V रंग प्लेन बदला. फक्त जाणारा व्हिडिओ चुकीच्या किंवा बदललेल्या रंगात दिसत असल्यास वापरा.</string>
     <string name="pref_title_software_echo_cancel">प्रतिध्वनी रद्द</string>
     <string name="pref_description_software_echo_cancel">सॉफ्टवेअर प्रतिध्वनी रद्द वापरा</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>कमी बँडविड्थ\n(250 kb/s)</item>
-        <item>सामान्य बँडविड्थ\n(2500 kb/s)</item>
-        <item>जास्त बँडविड्थ\n(3500 kb/s)</item>
-    </string-array>
     <string name="pref_title_video_cam_resolution">कॅमेरा रिझोल्यूशन</string>
     <string name="pref_description_video_cam_resolution">जाणाऱ्या व्हिडिओचे रिझोल्यूशन. जास्त चांगले दिसते पण जास्त डेटा आणि CPU वापरते.</string>
     <string-array name="pref_global_font_size_titles">
@@ -244,14 +239,6 @@
     <string name="pref_title_add_friends_to_messages">संदेशांमध्ये मित्र जोडा</string>
     <string name="pref_header_data_sync">डेटा आणि सिंक</string>
     <string name="pref_title_sync_frequency">सिंक वारंवारता</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 मिनिटे</item>
-        <item>30 मिनिटे</item>
-        <item>1 तास</item>
-        <item>3 तास</item>
-        <item>6 तास</item>
-        <item>कधीच नाही</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">ऑडिओ सॅम्पल दर</string>
     <string name="pref_description_min_audio_samplingrate_out">ऑडिओ सॅम्पल दर 48000 Hz डीफॉल्ट आहे आणि बहुतेक उपकरणांवर चालतो.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -264,11 +251,6 @@
     <string name="pref_description_X_audio_recording_frame_size">प्रत्येक रेकॉर्ड ऑडिओ फ्रेमचा आकार. डीफॉल्ट: 40 ms.</string>
     <string name="pref_title_X_battery_saving_timeout">बॅटरी बचत अंतराल (प्रायोगिक)</string>
     <string name="pref_description_X_battery_saving_timeout">बॅटरी बचत मोडमध्ये तपासण्यांदरम्यान Tox किती वेळ झोपते. डीफॉल्ट: 15 मिनिटे.</string>
-    <string-array name="list_preference_entries">
-        <item>नोंद 1</item>
-        <item>नोंद 2</item>
-        <item>नोंद 3</item>
-    </string-array>
     <string name="pref_title_system_sync_settings">सिस्टम सिंक सेटिंग्ज</string>
     <string name="pref_header_notifications">सूचना</string>
     <string name="pref_title_new_message_notifications">नवीन संदेश सूचना</string>

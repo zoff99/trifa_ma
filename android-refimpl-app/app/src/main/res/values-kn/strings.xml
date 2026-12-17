@@ -39,11 +39,6 @@
     <string name="pref_description_software_echo_cancel">ಸಾಫ್ಟ್‌ವೇರ್ ಎಕೋ ರದ್ದತಿ ಬಳಸಿ</string>
     <string name="pref_title_higher_video_quality">ವೀಡಿಯೊ ಗುಣಮಟ್ಟ</string>
     <string name="pref_description_higher_video_quality">ಉತ್ತಮ ವೀಡಿಯೊ ಗುಣಮಟ್ಟವನ್ನು ಬಳಸಿ. Change n ಬದಲಾವಣೆಗೆ RESTART ಅಗತ್ಯವಿದೆ!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>ಕಡಿಮೆ bandwidth\n(250 kb/s)</item>
-        <item>ಸಾಮಾನ್ಯ bandwidth\n(2500 kb/s)</item>
-        <item>ಹೆಚ್ಚು bandwidth\n(3500 kb/s)</item>
-    </string-array>
     <string name="pref_title_video_cam_resolution">ಕ್ಯಾಮೆರಾ ರೆಸಲ್ಯೂಶನ್</string>
     <string name="pref_description_video_cam_resolution">ವೀಡಿಯೊ ಕರೆ ಮಾಡಲು ಯಾವ ರೆಸಲ್ಯೂಶನ್ ಬಳಸಬೇಕು</string>
     <string-array name="pref_video_cam_resolution_titles">
@@ -95,14 +90,6 @@
     <string name="pref_title_add_friends_to_messages">Add friends to messages</string>
     <string name="pref_header_data_sync">Data &amp; sync</string>
     <string name="pref_title_sync_frequency">Sync frequency</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 minutes</item>
-        <item>30 minutes</item>
-        <item>1 hour</item>
-        <item>3 hours</item>
-        <item>6 hours</item>
-        <item>Never</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Audio Samplingrate</string>
     <string name="pref_description_min_audio_samplingrate_out">Default setting is 48000 Hz</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -129,11 +116,6 @@
         <item>40</item>
         <item>60</item>
         <item>120</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Entry 1</item>
-        <item>Entry 2</item>
-        <item>Entry 3</item>
     </string-array>
     <string name="pref_title_system_sync_settings">System sync settings</string>
     <string name="pref_header_notifications">Notifications</string>

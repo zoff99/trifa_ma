@@ -33,11 +33,6 @@
     <string name="pref_description_software_echo_cancel">از لغو اکو نرم افزار استفاده کنید</string>
     <string name="pref_title_higher_video_quality">کیفیت فیلم</string>
     <string name="pref_description_higher_video_quality">از کیفیت فیلم بهتر استفاده کنید. \nتغییر نیاز به مجدد دارد!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>پهنای باند کم \n(250 کیلوبایت در ثانیه)</item>
-        <item>پهنای باند معمولی \n(2500 kb /s)</item>
-        <item>پهنای باند بالا \n(3500 kb /s)</item>
-    </string-array>
     <string name="pref_title_camera_get_preview_format">قالب پیش نمایش دوربین</string>
     <string name="pref_description_camera_get_preview_format">به نظر می رسد فرمت پیش نمایش دوربین در برخی از گوشی ها با فرمت اشتباه است</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -85,14 +80,6 @@
     </string-array>
     <string name="pref_header_data_sync">داده ها</string>
     <string name="pref_title_sync_frequency">فرکانس همگام سازی</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 دقیقه</item>
-        <item>30 دقیقه</item>
-        <item>1 ساعت</item>
-        <item>3 ساعت</item>
-        <item>6 ساعت</item>
-        <item>هرگز</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">نمونه گیری صوتی</string>
     <string name="pref_description_min_audio_samplingrate_out">تنظیم پیش فرض 48000 هرتز است</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -119,11 +106,6 @@
         <item>40</item>
         <item>60</item>
         <item>120</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>ورودی 1</item>
-        <item>ورودی 2</item>
-        <item>ورود 3</item>
     </string-array>
     <string name="pref_title_system_sync_settings">تنظیمات همگام سازی سیستم</string>
     <string name="pref_header_notifications">اطلاعیه</string>

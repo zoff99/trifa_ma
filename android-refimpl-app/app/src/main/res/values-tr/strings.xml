@@ -38,11 +38,6 @@
     <string name="pref_title_higher_video_quality">Video Kalitesi</string>
     <string name="pref_description_higher_video_quality">Daha iyi Video kalitesi kullan.
 \nDeğişiklik YENİDEN BAŞLATMA gerektirir!</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>düşük bant genişliği \n(250 kb /s)</item>
-        <item>normal bant genişliği \n(2500 kb /s)</item>
-        <item>yüksek bant genişliği \n(3500 kb /s)</item>
-    </string-array>
     <string name="pref_title_camera_get_preview_format">Kamera Ön İzleme Biçimi</string>
     <string name="pref_description_camera_get_preview_format">Kamera Ön İzleme Biçimi bazı telefonlarda yanlış biçimde görünüyor</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -91,14 +86,6 @@
     <string name="pref_title_add_friends_to_messages">Arkadaşlarınızı mesajlara ekleyin</string>
     <string name="pref_header_data_sync">Veri ve eşzamanlama</string>
     <string name="pref_title_sync_frequency">Eşzamanlama sıklığı</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 dakika</item>
-        <item>30 dakika</item>
-        <item>1 saat</item>
-        <item>3 saat</item>
-        <item>6 saat</item>
-        <item>Asla</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">Ses Örnekleme Hızı</string>
     <string name="pref_description_min_audio_samplingrate_out">Öntanımlı ayar 48000 Hz</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -125,11 +112,6 @@
         <item>40</item>
         <item>60</item>
         <item>120</item>
-    </string-array>
-    <string-array name="list_preference_entries">
-        <item>Giriş 1</item>
-        <item>Giriş 2</item>
-        <item>Giriş 3</item>
     </string-array>
     <string name="pref_title_system_sync_settings">Sistem eşzamanlama ayarları</string>
     <string name="pref_header_notifications">Bildirimler</string>

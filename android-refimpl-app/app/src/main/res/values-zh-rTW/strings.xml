@@ -123,11 +123,6 @@
     <string name="pref_description_software_echo_cancel">使用軟體回音消除</string>
     <string name="pref_title_higher_video_quality">視訊品質</string>
     <string name="pref_description_higher_video_quality">使用較好的視訊品質。\n變更後需重新啟動！</string>
-    <string-array name="pref_higher_video_quality_titles">
-        <item>低頻寬\n(250 kb/s)</item>
-        <item>一般頻寬\n(2500 kb/s)</item>
-        <item>高頻寬\n(3500 kb/s)</item>
-    </string-array>
     <string name="pref_title_video_cam_resolution">相機解析度</string>
     <string name="pref_description_video_cam_resolution">送出視訊的解析度。越高畫質越好，但會使用更多資料和 CPU。</string>
     <string name="pref_title_global_font_size">字型大小</string>
@@ -242,14 +237,6 @@
     <string name="pref_title_add_friends_to_messages">將好友加入訊息</string>
     <string name="pref_header_data_sync">資料與同步</string>
     <string name="pref_title_sync_frequency">同步頻率</string>
-    <string-array name="pref_sync_frequency_titles">
-        <item>15 分鐘</item>
-        <item>30 分鐘</item>
-        <item>1 小時</item>
-        <item>3 小時</item>
-        <item>6 小時</item>
-        <item>永不</item>
-    </string-array>
     <string name="pref_title_min_audio_samplingrate_out">音訊取樣率</string>
     <string name="pref_description_min_audio_samplingrate_out">音訊取樣率 48000 Hz 為預設值，適用於大多數裝置。</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -262,11 +249,6 @@
     <string name="pref_description_X_audio_recording_frame_size">每個擷取的音訊影格大小。預設：40 ms。</string>
     <string name="pref_title_X_battery_saving_timeout">省電間隔（實驗性）</string>
     <string name="pref_description_X_battery_saving_timeout">省電模式中 Tox 在檢查之間休眠的時間。預設：15 分鐘。</string>
-    <string-array name="list_preference_entries">
-        <item>項目 1</item>
-        <item>項目 2</item>
-        <item>項目 3</item>
-    </string-array>
     <string name="pref_title_system_sync_settings">系統同步設定</string>
     <string name="pref_header_notifications">通知</string>
     <string name="pref_title_new_message_notifications">新訊息通知</string>
