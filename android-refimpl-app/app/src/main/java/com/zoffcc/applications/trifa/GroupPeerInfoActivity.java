@@ -685,17 +685,20 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             final int connection = get_peer_connection_status();
             final boolean udp = (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value);
             final boolean tcp = (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP.value);
-            final boolean online = udp || tcp;
+            // offline = grey, UDP = green, TCP = orange (as in the peer list)
             int label = R.string.chat_offline;
+            int color_res = R.color.info_meta;
             if (udp)
             {
                 label = R.string.info_online_udp;
+                color_res = R.color.info_online;
             }
             else if (tcp)
             {
                 label = R.string.info_online_tcp;
+                color_res = R.color.chat_peer_conn_tcp;
             }
-            int color = getResources().getColor(online ? R.color.info_online : R.color.info_meta);
+            int color = getResources().getColor(color_res);
             pi_presence_text.setText(label);
             pi_presence_text.setTextColor(color);
             if (pi_presence_dot.getBackground() != null)
