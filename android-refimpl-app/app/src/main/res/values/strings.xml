@@ -125,11 +125,6 @@
         <item>Dark</item>
         <item>Light</item>
     </string-array>
-    <string-array name="pref_dark_mode_values">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-    </string-array>
 
     <string name="pref_title_auto_accept_image">Auto-accept images</string>
     <string name="pref_description_auto_accept_image">Automatically download incoming images and photos up to 12 MB.</string>
@@ -166,11 +161,6 @@
         <item>1280x720</item>
         <item>1920x1080</item>
     </string-array>
-    <string-array name="pref_video_cam_resolution_values">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-    </string-array>
 
     <string name="pref_title_global_font_size">Font size</string>
     <string name="pref_description_global_font_size">Select Font Size</string>
@@ -183,25 +173,12 @@
         <item>very large</item>
         <item>extremly large</item>
     </string-array>
-    <string-array name="pref_global_font_size_values">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
-        <item>6</item>
-    </string-array>
 
     <string name="pref_title_camera_get_preview_format">Camera preview format</string>
     <string name="pref_description_camera_get_preview_format">Change the camera preview pixel format. Only needed if the preview looks wrong (for example corrupted colors) on your phone.</string>
     <string-array name="pref_camera_get_preview_format_titles">
         <item>default: YV12</item>
         <item>some phones: NV21</item>
-    </string-array>
-    <string-array name="pref_camera_get_preview_format_values">
-        <item>YV12</item>
-        <item>NV21</item>
     </string-array>
 
     <string name="pref_title_use_H264_hw_encoding">H264 Hardware Encoding</string>
@@ -225,11 +202,6 @@
         <item>low\n(6 kb/s)</item>
         <item>normal\n(32 kb/s)</item>
         <item>high\n(64 kb/s)</item>
-    </string-array>
-    <string-array name="pref_higher_audio_quality_values">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
 
     <string name="stats_export_tooltip">Export chart as high-res image</string>
@@ -309,10 +281,6 @@
         <item>Current full-screen (may stretch/crop)</item>
         <item>Correct aspect ratio (letterbox)</item>
     </string-array>
-    <string-array name="pref_incoming_video_aspect_mode_values">
-        <item>current</item>
-        <item>correct</item>
-    </string-array>
     <string name="pref_title_incoming_video_aspect_mode">Incoming video aspect ratio</string>
     <string name="pref_description_incoming_video_aspect_mode">Current full-screen keeps the existing behavior, which may stretch or crop the picture. Correct aspect ratio fits the whole video and adds black bars when needed.</string>
 
@@ -380,12 +348,6 @@
         <item>16000 Hz</item>
         <item>48000 Hz</item>
     </string-array>
-    <string-array name="pref_min_audio_samplingrate_out_values">
-        <item>Auto</item>
-        <item>8000</item>
-        <item>16000</item>
-        <item>48000</item>
-    </string-array>
 
 
     <string name="pref_title_X_audio_recording_frame_size">Audio recording frame size (experimental)</string>
@@ -396,25 +358,10 @@
         <item>40</item>
         <item>20</item>
     </string-array>
-    <string-array name="X_audio_recording_frame_size_values">
-        <item>120</item>
-        <item>60</item>
-        <item>40</item>
-        <item>20</item>
-    </string-array>
 
     <string name="pref_title_X_battery_saving_timeout">Battery saving interval (experimental)</string>
     <string name="pref_description_X_battery_saving_timeout">How long Tox sleeps between checks in battery saving mode. Default: 15 minutes.</string>
     <string-array name="X_battery_saving_timeout_titles">
-        <item>5</item>
-        <item>10</item>
-        <item>15</item>
-        <item>20</item>
-        <item>40</item>
-        <item>60</item>
-        <item>120</item>
-    </string-array>
-    <string-array name="X_battery_saving_timeout_values">
         <item>5</item>
         <item>10</item>
         <item>15</item>
