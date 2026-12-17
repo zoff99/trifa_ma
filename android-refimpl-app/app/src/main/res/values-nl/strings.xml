@@ -80,11 +80,6 @@
     <string name="title_activity_grouppeerinfo">Groepslid-info</string>
     <string name="title_activity_maintenance">Onderhoud</string>
     <string name="title_activity_export">Exporteren</string>
-    <string-array name="spinner_own_status_array">
-        <item>Online</item>
-        <item>Afwezig</item>
-        <item>Bezet</item>
-    </string-array>
     <string name="settings_section_appearance">Weergave</string>
     <string name="settings_section_appearance_summary">Thema, tekstgrootte en dichtheid van de vriendenlijst</string>
     <string name="settings_section_notifications">Meldingen</string>

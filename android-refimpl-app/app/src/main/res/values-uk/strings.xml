@@ -173,11 +173,6 @@
     <string name="title_activity_groupinfo">Про групу</string>
     <string name="title_activity_grouppeerinfo">Учасник групи</string>
     <string name="title_activity_export">Експорт</string>
-    <string-array name="spinner_own_status_array">
-        <item>У мережі</item>
-        <item>Відійшов</item>
-        <item>Зайнятий</item>
-    </string-array>
     <string name="settings_section_appearance">Вигляд</string>
     <string name="settings_section_appearance_summary">Тема, розмір тексту і щільність списку друзів</string>
     <string name="settings_section_notifications">Сповіщення</string>

@@ -78,11 +78,6 @@
     <string name="title_activity_share">mở bằng TRIfAma</string>
     <string name="title_activity_maintenance">Bảo trì</string>
     <string name="title_activity_export">Xuất</string>
-    <string-array name="spinner_own_status_array">
-        <item>Trực tuyến</item>
-        <item>Vắng mặt</item>
-        <item>Bận</item>
-    </string-array>
     <string name="settings_toolbar_title">Cài đặt</string>
     <string name="settings_section_appearance">Giao diện</string>
     <string name="settings_section_appearance_summary">Chủ đề, cỡ chữ và mật độ danh sách bạn bè</string>

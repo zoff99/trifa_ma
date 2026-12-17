@@ -19,11 +19,6 @@
     <string name="title_activity_check_password">输入密码</string>
     <string name="title_activity_share">通过 TRIfA 打开</string>
     <string name="title_activity_maintenance">管理</string>
-    <string-array name="spinner_own_status_array">
-        <item>在线</item>
-        <item>离开</item>
-        <item>忙碌</item>
-    </string-array>
     <string name="settings_toolbar_title">设置</string>
     <!-- Strings related to Settings -->
     <!-- Strings related to Settings -->

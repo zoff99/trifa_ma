@@ -337,11 +337,6 @@
     <string name="main_search_open_desc">Αναζήτηση φίλων</string>
     <string name="main_search_close_desc">Κλείσιμο αναζ.</string>
     <string name="title_activity_export">Εξαγωγή</string>
-    <string-array name="spinner_own_status_array">
-        <item>Συνδεδεμένος</item>
-        <item>Εκτός</item>
-        <item>Απασχολημένος</item>
-    </string-array>
     <string name="settings_section_appearance">Εμφάνιση</string>
     <string name="settings_section_appearance_summary">Θέμα, μέγεθος κειμένου και πυκνότητα λίστας φίλων</string>
     <string name="settings_section_notifications">Ειδοποιήσεις</string>

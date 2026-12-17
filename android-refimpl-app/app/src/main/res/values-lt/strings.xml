@@ -360,11 +360,6 @@
     <string name="main_search_open_desc">Ieškoti draugų</string>
     <string name="main_search_close_desc">Uždaryti paiešką</string>
     <string name="title_activity_export">Eksportuoti</string>
-    <string-array name="spinner_own_status_array">
-        <item>Prisijungės /-usi</item>
-        <item>Pasišalinęs /-usi</item>
-        <item>Užsimėmęs /-usi</item>
-    </string-array>
     <string name="settings_section_appearance">Išvaizda</string>
     <string name="settings_section_appearance_summary">Tema, teksto dydis ir draugų sąrašo tankis</string>
     <string name="settings_section_notifications">Pranešimai</string>

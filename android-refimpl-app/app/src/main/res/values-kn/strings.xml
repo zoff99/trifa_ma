@@ -19,11 +19,6 @@
     <string name="title_activity_check_password">Enter ಪಾಸ್-ವರ್ಡ್</string>
     <string name="title_activity_share">open with TRIfA</string>
     <string name="title_activity_maintenance">ನಿರ್ವಹಣೆ</string>
-    <string-array name="spinner_own_status_array">
-        <item>ಆನ್‌ಲೈನ್</item>
-        <item>ದೂರವಿರುವೆ</item>
-        <item>ಕೆಲಸದಲ್ಲಿ ನಿರತನಾಗಿರುವೆ</item>
-    </string-array>
     <string name="settings_toolbar_title">Settings</string>
     <!-- Strings related to Settings -->
     <!-- Strings related to Settings -->

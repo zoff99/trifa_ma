@@ -120,11 +120,6 @@
     <string name="main_search_open_desc">Søk etter venner</string>
     <string name="main_search_close_desc">Lukk søk</string>
     <string name="title_activity_export">Eksporter</string>
-    <string-array name="spinner_own_status_array">
-        <item>Pålogget</item>
-        <item>Borte</item>
-        <item>Opptatt</item>
-    </string-array>
     <string name="settings_section_appearance">Utseende</string>
     <string name="settings_section_appearance_summary">Tema, tekststørrelse og tetthet i vennelisten</string>
     <string name="settings_section_notifications">Varsler</string>

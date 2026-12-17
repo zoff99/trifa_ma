@@ -78,11 +78,6 @@
     <string name="title_activity_share">ava TRIfAmaga</string>
     <string name="title_activity_maintenance">Hooldus</string>
     <string name="title_activity_export">Ekspordi</string>
-    <string-array name="spinner_own_status_array">
-        <item>Võrgus</item>
-        <item>Eemal</item>
-        <item>Hõivatud</item>
-    </string-array>
     <string name="settings_toolbar_title">Seaded</string>
     <string name="settings_section_appearance">Välimus</string>
     <string name="settings_section_appearance_summary">Teema, teksti suurus ja sõbraloendi tihedus</string>

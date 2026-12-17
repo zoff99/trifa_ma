@@ -390,11 +390,6 @@
     <string name="main_search_hint">Buscar</string>
     <string name="main_search_open_desc">Buscar amigos</string>
     <string name="main_search_close_desc">Fechar busca</string>
-    <string-array name="spinner_own_status_array">
-        <item>Conectado</item>
-        <item>Ausente</item>
-        <item>Ocupado</item>
-    </string-array>
     <string name="settings_section_appearance">Aparência</string>
     <string name="settings_section_appearance_summary">Tema, tamanho do texto e densidade da lista de amigos</string>
     <string name="settings_section_notifications">Notificações</string>

@@ -353,11 +353,6 @@
     <string name="main_search_hint">தேடு</string>
     <string name="main_search_open_desc">நண்பர்களைத் தேடு</string>
     <string name="main_search_close_desc">தேடலை மூடு</string>
-    <string-array name="spinner_own_status_array">
-        <item>ஆன்லைனில்</item>
-        <item>தொலைவில்</item>
-        <item>பிசியாக</item>
-    </string-array>
     <string name="settings_section_appearance">தோற்றம்</string>
     <string name="settings_section_appearance_summary">தீம், எழுத்து அளவு, நண்பர் பட்டியல் அடர்த்தி</string>
     <string name="settings_section_notifications">அறிவிப்புகள்</string>

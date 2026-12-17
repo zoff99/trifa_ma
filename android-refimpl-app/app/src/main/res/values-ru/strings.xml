@@ -18,11 +18,6 @@
     <string name="title_activity_check_password">Введите пароль</string>
     <string name="title_activity_share">открыть в TRIfA</string>
     <string name="title_activity_maintenance">Техническое обслуживание</string>
-    <string-array name="spinner_own_status_array">
-        <item>онлайн</item>
-        <item>Прочь</item>
-        <item>Занятый</item>
-    </string-array>
     <string name="settings_toolbar_title">Настройки</string>
     <string name="pref_header_general">Общие</string>
     <string name="pref_title_auto_accept_image">автоматически принимать изображения</string>

@@ -358,11 +358,6 @@
     <string name="main_search_hint">Търсене</string>
     <string name="main_search_open_desc">Търси приятели</string>
     <string name="main_search_close_desc">Затвори търсене</string>
-    <string-array name="spinner_own_status_array">
-        <item>На линия</item>
-        <item>Отсъства</item>
-        <item>Зает</item>
-    </string-array>
     <string name="settings_section_appearance">Външен вид</string>
     <string name="settings_section_appearance_summary">Тема, размер на текста и плътност на списъка</string>
     <string name="settings_section_notifications">Известия</string>

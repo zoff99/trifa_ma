@@ -79,11 +79,6 @@
     <string name="title_activity_share">TRIfAma で開く</string>
     <string name="title_activity_maintenance">メンテナンス</string>
     <string name="title_activity_export">エクスポート</string>
-    <string-array name="spinner_own_status_array">
-        <item>オンライン</item>
-        <item>離席中</item>
-        <item>取込み中</item>
-    </string-array>
     <string name="settings_toolbar_title">設定</string>
     <string name="settings_section_appearance">外観</string>
     <string name="settings_section_appearance_summary">テーマ、文字サイズ、友達リストの密度</string>

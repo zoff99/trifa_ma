@@ -129,11 +129,6 @@
     <string name="title_activity_groupinfo">Խմբի տվյալներ</string>
     <string name="title_activity_grouppeerinfo">Խմբի մասնակից</string>
     <string name="title_activity_export">Արտահանել</string>
-    <string-array name="spinner_own_status_array">
-        <item>Առցանց</item>
-        <item>Բացակա</item>
-        <item>Զբաղված</item>
-    </string-array>
     <string name="settings_section_appearance">Տեսք</string>
     <string name="settings_section_appearance_summary">Թեմա, տեքստի չափ և ընկերների ցուցակի խտություն</string>
     <string name="settings_section_notifications">Ծանուցումներ</string>

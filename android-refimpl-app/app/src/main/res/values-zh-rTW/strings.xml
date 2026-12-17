@@ -80,11 +80,6 @@
     <string name="main_search_close_desc">關閉搜尋</string>
     <string name="title_activity_grouppeerinfo">群組成員資訊</string>
     <string name="title_activity_export">匯出</string>
-    <string-array name="spinner_own_status_array">
-        <item>上線</item>
-        <item>離開</item>
-        <item>忙碌</item>
-    </string-array>
     <string name="settings_section_appearance">外觀</string>
     <string name="settings_section_appearance_summary">主題、文字大小和好友清單密度</string>
     <string name="settings_section_notifications">通知</string>

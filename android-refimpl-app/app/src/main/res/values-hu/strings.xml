@@ -22,11 +22,6 @@
     <string name="title_activity_maintenance">Karbantartás</string>
 
 
-    <string-array name="spinner_own_status_array">
-        <item>Online</item>
-        <item>El</item>
-        <item>Elfoglalt</item>
-    </string-array>
 
     <string name="settings_toolbar_title">Beállítások</string>
 

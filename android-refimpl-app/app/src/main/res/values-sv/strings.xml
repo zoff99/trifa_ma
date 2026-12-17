@@ -20,11 +20,6 @@
     <string name="title_activity_check_password">Skriv in lösenord</string>
     <string name="title_activity_share">öppet med TRIfA</string>
     <string name="title_activity_maintenance">Underhåll</string>
-    <string-array name="spinner_own_status_array">
-        <item>Uppkopplad</item>
-        <item>Bort</item>
-        <item>Upptagen</item>
-    </string-array>
     <string name="settings_toolbar_title">inställningar</string>
     <string name="pref_header_general">Allmän</string>
     <string name="pref_title_auto_accept_image">automatiskt acceptera bilder</string>

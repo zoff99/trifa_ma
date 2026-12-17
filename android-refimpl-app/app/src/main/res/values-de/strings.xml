@@ -20,11 +20,6 @@
     <string name="title_activity_check_password">Passwort eingeben</string>
     <string name="title_activity_share">mit TRIfA öffnen</string>
     <string name="title_activity_maintenance">Instandhaltung</string>
-    <string-array name="spinner_own_status_array">
-        <item>Online</item>
-        <item>Weg</item>
-        <item>Beschäftigt</item>
-    </string-array>
     <string name="settings_toolbar_title">Einstellungen</string>
     <string name="pref_header_general">Allgemeines</string>
     <string name="pref_title_auto_accept_image">Bilder automatisch akzeptieren</string>

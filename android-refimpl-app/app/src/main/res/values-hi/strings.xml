@@ -18,11 +18,6 @@
     <string name="title_activity_check_password">पास वर्ड दर्ज करें</string>
     <string name="title_activity_share">TRIfA के साथ खोले</string>
     <string name="title_activity_maintenance">रखरखाव</string>
-    <string-array name="spinner_own_status_array">
-        <item>ऑनलाइन</item>
-        <item>दूर</item>
-        <item>व्यस्त</item>
-    </string-array>
     <string name="settings_toolbar_title">समायोजन</string>
     <string name="pref_header_general">सामान्य</string>
     <string name="pref_title_auto_accept_image">ऑटो स्वीकार छवि</string>

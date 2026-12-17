@@ -95,11 +95,6 @@
     <string name="main_search_open_desc">मित्र शोधा</string>
     <string name="main_search_close_desc">शोध बंद करा</string>
     <string name="title_activity_export">निर्यात</string>
-    <string-array name="spinner_own_status_array">
-        <item>ऑनलाइन</item>
-        <item>दूर</item>
-        <item>व्यस्त</item>
-    </string-array>
     <string name="settings_section_appearance">स्वरूप</string>
     <string name="settings_section_appearance_summary">थीम, मजकूर आकार आणि मित्र यादीची घनता</string>
     <string name="settings_section_notifications">सूचना</string>
