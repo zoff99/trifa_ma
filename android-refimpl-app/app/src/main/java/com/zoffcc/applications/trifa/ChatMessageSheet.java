@@ -453,11 +453,11 @@ public class ChatMessageSheet
             title = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath, message.storage_frame_work,
                                                    message.filetransfer_id);
             final long size = ChatFtOutgoingCard.filesize_of_message(context, message);
-            meta = who + " • " + ChatUI.ftSize(size) + " • " + time;
+            meta = who + " \u2022 " + ChatUI.ftSize(size) + " \u2022 " + time;
         }
         else
         {
-            meta = who + " • " + time;
+            meta = who + " \u2022 " + time;
         }
         ((TextView) content.findViewById(R.id.chat_sheet_preview_title)).setText(title);
         ((TextView) content.findViewById(R.id.chat_sheet_preview_meta)).setText(meta);

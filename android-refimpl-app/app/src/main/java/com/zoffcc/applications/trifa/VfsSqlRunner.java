@@ -35,7 +35,7 @@ final class VfsSqlRunner
 
     // cut the result text here, so a huge result does not fill the screen
     private static final int MAX_RESULT_CHARS = 20000;
-    private static final String RESULT_CUT_TEXT = "\n… (cut)";
+    private static final String RESULT_CUT_TEXT = "\n... (cut)";
 
     // the first words of statements that return rows
     private static final String[] ROW_STATEMENTS = new String[]{"select", "pragma", "explain", "with"};

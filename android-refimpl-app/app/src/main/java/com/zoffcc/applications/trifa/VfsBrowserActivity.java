@@ -1409,11 +1409,11 @@ public class VfsBrowserActivity extends AppCompatActivity
         {
             if (ascending)
             {
-                title = title + " ▲";
+                title = title + " \u25B2";
             }
             else
             {
-                title = title + " ▼";
+                title = title + " \u25BC";
             }
         }
         menu.getMenu().add(Menu.NONE, id, Menu.NONE, title);

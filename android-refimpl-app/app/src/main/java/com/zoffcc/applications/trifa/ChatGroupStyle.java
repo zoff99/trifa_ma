@@ -113,7 +113,7 @@ public class ChatGroupStyle
             if ((short_id.length() > 0) && (!"-1".equals(pubkey)))
             {
                 final int start = text.length();
-                text.append(" · ").append(short_id);
+                text.append(" \u00B7 ").append(short_id);
                 text.setSpan(new ForegroundColorSpan(meta_color), start, text.length(),
                              Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 text.setSpan(new RelativeSizeSpan(SHORT_ID_SIZE), start, text.length(),
