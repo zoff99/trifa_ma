@@ -76,6 +76,9 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     private static final int VALUE_20 = 20;
 
     static final String TAG = "trifa.GrpPeerInfoActy";
+    /** Protocol names for "Online (%1$s)"; they are not translated. */
+    private static final String PROTOCOL_NAME_UDP = "UDP";
+    private static final String PROTOCOL_NAME_TCP = "TCP";
     ImageView profile_icon = null;
     TextView peer_toxid = null;
     TextView peer_name = null;
@@ -677,7 +680,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     }
 
     // reflect the peer's real connection status in the hero:
-    // "Online · UDP", "Online · TCP" or "Offline"
+    // "Online (UDP)", "Online (TCP)" or "Offline"
     private void update_presence()
     {
         try
@@ -686,14 +689,14 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             final boolean udp = (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value);
             final boolean tcp = (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP.value);
             final boolean online = udp || tcp;
-            int label = R.string.chat_offline;
+            String label = getString(R.string.chat_offline);
             if (udp)
             {
-                label = R.string.info_online_udp;
+                label = getString(R.string.info_online_via, PROTOCOL_NAME_UDP);
             }
             else if (tcp)
             {
-                label = R.string.info_online_tcp;
+                label = getString(R.string.info_online_via, PROTOCOL_NAME_TCP);
             }
             int color = getResources().getColor(online ? R.color.info_online : R.color.info_meta);
             pi_presence_text.setText(label);

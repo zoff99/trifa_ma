@@ -33,7 +33,7 @@ import androidx.recyclerview.widget.RecyclerView;
 /**
  * The participants side panel of the group chat (our own component, no
  * drawer library). It slides in from the left and shows one row per peer:
- * letter avatar, "Name · abc123", the role and a connection dot.
+ * letter avatar, name, short key, the role and a connection dot.
  * <p>
  * How to use it:
  * 1) new ChatPeerPanel(activity, drawer_layout, listener)
