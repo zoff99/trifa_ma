@@ -18,7 +18,7 @@
     <string name="title_activity_aboutpage">Névjegy</string>
     <string name="title_activity_set_password">Állítson be jelszót</string>
     <string name="title_activity_check_password">Írd be a jelszót</string>
-    <string name="title_activity_share">nyissa meg a TRIfA-val</string>
+    <string name="title_activity_share">megnyitás a TRIfAma alkalmazással</string>
     <string name="title_activity_maintenance">Karbantartás</string>
 
 
@@ -30,11 +30,11 @@
     
     <string name="pref_header_general">Általános</string>
 
-    <string name="pref_title_auto_accept_image">automatikus kép elfogadása</string>
-    <string name="pref_description_auto_accept_image">automatikusan elfogadja a képeket és a fényképeket legfeljebb 3 MB-os méretben</string>
+    <string name="pref_title_auto_accept_image">Képek automatikus fogadása</string>
+    <string name="pref_description_auto_accept_image">A bejövő képek és fotók automatikus letöltése 12 MB-ig.</string>
 
-    <string name="pref_title_video_uv_reversed">fordított UV a videóban</string>
-    <string name="pref_description_video_uv_reversed">Fordítsa meg az UV síkok sorrendjét a kamera videóban</string>
+    <string name="pref_title_video_uv_reversed">Videó UV-síkok cseréje</string>
+    <string name="pref_description_video_uv_reversed">Felcseréli a kameravideó U/V színsíkjait. Csak akkor használja, ha a küldött videó színei hibásak vagy felcseréltek a telefonján.</string>
 
     <string name="pref_title_software_echo_cancel">Visszhang törlés</string>
     <string name="pref_description_software_echo_cancel">Használja a szoftver visszhang törlését</string>
@@ -42,60 +42,60 @@
     <string name="pref_title_higher_video_quality">Videó minőség</string>
     <string name="pref_description_higher_video_quality">Használjon jobb videominőséget. \nMódosításra van szüksége RESTART!</string>
 
-    <string name="pref_title_camera_get_preview_format">Kamera előnézeti formátum</string>
-    <string name="pref_description_camera_get_preview_format">A fényképezőgép előnézeti formátuma egyes telefonokon rossz formátumúnak tűnik</string>
+    <string name="pref_title_camera_get_preview_format">Kamera előnézeti formátuma</string>
+    <string name="pref_description_camera_get_preview_format">Módosítja a kamera előnézetének pixelformátumát. Csak akkor kell, ha az előnézet hibásan jelenik meg (például sérült színek) a telefonján.</string>
     <string-array name="pref_camera_get_preview_format_titles">
         <item>alapértelmezés: YV12</item>
         <item>néhány telefon: NV21</item>
     </string-array>
 
     <string name="pref_title_higher_audio_quality">Hangminőség</string>
-    <string name="pref_description_higher_audio_quality">Használjon jobb hangminőséget. \nMódosításhoz RESTART kell!</string>
+    <string name="pref_description_higher_audio_quality">A jobb minőség jobban szól, de több adatot használ.\n\nÚjraindítás szükséges.</string>
     <string-array name="pref_higher_audio_quality_titles">
         <item>alacsony \n(6 kb /s)</item>
         <item>normál \n(32 kb /s)</item>
         <item>magas \n(64 kb /s)</item>
     </string-array>
 
-    <string name="pref_title_udp_enabled">engedélyezze az UDP-t</string>
-    <string name="pref_description_udp_enabled">a legtöbb mobil eszköznél az UDP sokkal több internetes forgalmat fog okozni. \nMódosításhoz RESTART kell! \nA alapértelmezett beállítás KI van kapcsolva</string>
+    <string name="pref_title_udp_enabled">UDP engedélyezése</string>
+    <string name="pref_description_udp_enabled">UDP használata a Tox-kapcsolatokhoz. Mobilon ez általában érezhetően több adatforgalmat jelent. Alapértelmezés: ki.\n\nÚjraindítás szükséges.</string>
 
-    <string name="pref_title_orbot_enabled">engedélyezze a Tor Proxy alkalmazást</string>
-    <string name="pref_description_orbot_enabled">Ennek használatához telepítenie kell az Orbotot. \nA változáshoz RESTART kell!</string>
+    <string name="pref_title_orbot_enabled">Forgalom Toron át (Orbot)</string>
+    <string name="pref_description_orbot_enabled">A Tox-forgalom küldése a Tor-hálózaton keresztül az Orbottal (telepítve kell lennie), így az IP-címe rejtve marad a partnerek és a bootstrap csomópontok elől.\n\nÚjraindítás szükséges.</string>
 
-    <string name="pref_title_fps_half">alsó fps</string>
-    <string name="pref_description_fps_half">Video framerate 1/2: tehát 12 kép /mp, a 25 kép /mp helyett</string>
+    <string name="pref_title_fps_half">Fél képkockasebesség</string>
+    <string name="pref_description_fps_half">Videó küldése fél képkockasebességgel (25 helyett kb. 12 fps) az adatforgalom és a CPU kímélése érdekében.</string>
 
-    <string name="pref_title_set_fps">set fps</string>
-    <string name="pref_description_set_fps">próbáljon meg beállítani a 15 kép /mp-es videó képkocka sebességet, mert ez egyes telefonok összeomlását okozhatja</string>
+    <string name="pref_title_set_fps">Korlátozás 15 fps-re</string>
+    <string name="pref_description_set_fps">Megpróbálja 15 fps-re korlátozni a videót. Egyes telefonokon összeomolhat; csak szükség esetén kapcsolja be.</string>
 
     <string name="pref_title_display_name">Megjelenítendő név</string>
     <string name="pref_default_display_name">John Smith</string>
 
-    <string name="pref_title_conference_show_system_messages">Rendszerüzenetek</string>
-    <string name="pref_description_conference_show_system_messages">a rendszerüzenetek megjelenítése a konferenciákon</string>
+    <string name="pref_title_conference_show_system_messages">Konferencia rendszerüzenetei</string>
+    <string name="pref_description_conference_show_system_messages">Belépések/kilépések és más rendszerüzenetek megjelenítése konferencia- (csoport-) csevegésekben.</string>
 
     <string name="pref_title_local_discovery_enabled">LAN felfedezés</string>
-    <string name="pref_description_local_discovery_enabled">használja a helyi LAN csomópontjait a rendszerindításhoz</string>
+    <string name="pref_description_local_discovery_enabled">Tox-csomópontok keresése és használata a helyi hálózaton a bootstraphez. Csak LAN-os vagy offline környezetben hasznos.</string>
 
-    <string name="pref_title_U_keep_nospam">tartsa a NoSpam-ot</string>
-    <string name="pref_description_U_keep_nospam">tartsa a NoSpam értéket. Ez nem biztonságos, csak akkor aktiválja, ha tudja, mit csinál!</string>
+    <string name="pref_title_U_keep_nospam">NoSpam megtartása (nem biztonságos)</string>
+    <string name="pref_description_U_keep_nospam">Ugyanaz a NoSpam-érték marad.\n\nNem biztonságos: gyengíti a spam elleni védelmet. Csak akkor kapcsolja be, ha érti a következményeket.</string>
 
-    <string name="pref_title_allow_screen_off_in_audio_call">Kapcsolja ki a képernyőt</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Ha problémákat tapasztal a képernyő kikapcsolásakor az audiohívásban, kapcsolja ki ezt</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">Kikapcsolt képernyő hívás közben</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">A képernyő kikapcsolhat hanghívás közben az akkumulátor kímélése érdekében. Ha a hívások kikapcsolt képernyővel hibásan működnek, tiltsa le.</string>
 
 
     <string name="pref_title_X_use_native_audio_play">Natív audiorendszer</string>
-    <string name="pref_description_X_use_native_audio_play">!! Kísérleti !! \nHasználja a natív hangot a hang lejátszásához</string>
+    <string name="pref_description_X_use_native_audio_play">!! Kísérleti !!\nNatív hang használata a lejátszáshoz</string>
 
-    <string name="pref_title_X_battery_saving_mode">Akkumulátor megtakarítási mód</string>
-    <string name="pref_description_X_battery_saving_mode">!! Kísérleti jellegű! \na kicsit több energiát takarít meg, de az üzenet továbbküldése és fogadása tovább tart. \nValószínűleg más rossz hatások is!</string>
+    <string name="pref_title_X_battery_saving_mode">Energiatakarékos mód (kísérleti)</string>
+    <string name="pref_description_X_battery_saving_mode">Kicsit kíméli az akkumulátort, mert a Tox alszik az ellenőrzések között.\n\nHátrány: az üzenetek lassabban mennek el és érkeznek meg, és más mellékhatások is lehetnek. Kísérleti.</string>
 
-    <string name="pref_title_X_misc_button_enabled">Misc. Gomb</string>
-    <string name="pref_description_X_misc_button_enabled">!! Kísérleti !! \rögzített üzenet küldéséhez nyomjon meg egy gombot a Hívás képernyőn</string>
+    <string name="pref_title_X_misc_button_enabled">Gyorsüzenet gomb (kísérleti)</string>
+    <string name="pref_description_X_misc_button_enabled">A hívásképernyőn egy gombot mutat, amely egy rögzített üzenetet küld. Kísérleti.</string>
 
-    <string name="pref_title_X_eac_delay_ms">AEC késleltetés</string>
-    <string name="pref_description_X_eac_delay_ms">!! Kísérleti !! \nAEC késleltetés ms-ban</string>
+    <string name="pref_title_X_eac_delay_ms">Visszhangszűrés késleltetése (kísérleti)</string>
+    <string name="pref_description_X_eac_delay_ms">A késleltetés (ms-ben), amellyel a visszhangszűrő összehangolja a hangszóró és a mikrofon jelét. Csak akkor módosítsa, ha visszhangot hall és ismeri az eszköze helyes értékét. Alapértelmezés: 80 ms.</string>
 
     <string name="pref_title_add_friends_to_messages">Vegye fel barátait az üzenetekbe</string>
     <string-array name="pref_example_list_titles">
@@ -109,8 +109,8 @@
     <string name="pref_title_sync_frequency">Szinkronizálási frekvencia</string>
 
 
-    <string name="pref_title_min_audio_samplingrate_out">Audio mintavétel</string>
-    <string name="pref_description_min_audio_samplingrate_out">Az alapértelmezett beállítás 48000 Hz</string>
+    <string name="pref_title_min_audio_samplingrate_out">Hang mintavételi frekvenciája</string>
+    <string name="pref_description_min_audio_samplingrate_out">A 48000 Hz-es mintavételi frekvencia az alapértelmezett, és a legtöbb eszközön működik.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Automatikus</item>
         <item>8000 Hz</item>
@@ -119,8 +119,8 @@
     </string-array>
 
 
-    <string name="pref_title_X_audio_recording_frame_size">Az audiokódolás keretes méretű</string>
-    <string name="pref_description_X_audio_recording_frame_size">Az alapértelmezett beállítás 40 ms</string>
+    <string name="pref_title_X_audio_recording_frame_size">Hangfelvétel keretmérete (kísérleti)</string>
+    <string name="pref_description_X_audio_recording_frame_size">Minden rögzített hangkeret mérete. Alapértelmezés: 40 ms.</string>
     <string-array name="X_audio_recording_frame_size_titles">
         <item>120</item>
         <item>60</item>
@@ -128,8 +128,8 @@
         <item>20</item>
     </string-array>
 
-    <string name="pref_title_X_battery_saving_timeout">Offline idő elemmegtakarítás módban</string>
-    <string name="pref_description_X_battery_saving_timeout">Az alapértelmezett beállítás 15 perc</string>
+    <string name="pref_title_X_battery_saving_timeout">Energiatakarékos időköz (kísérleti)</string>
+    <string name="pref_description_X_battery_saving_timeout">Mennyi ideig alszik a Tox az ellenőrzések között energiatakarékos módban. Alapértelmezés: 15 perc.</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>

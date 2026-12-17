@@ -16,57 +16,57 @@
     <string name="title_activity_aboutpage">Informazioni</string>
     <string name="title_activity_set_password">Impostare la password</string>
     <string name="title_activity_check_password">Inserire la password</string>
-    <string name="title_activity_share">aperto con TRIfA</string>
+    <string name="title_activity_share">apri con TRIfAma</string>
     <string name="title_activity_maintenance">Manutenzione</string>
     <string name="settings_toolbar_title">impostazioni</string>
     <string name="pref_header_general">Generale</string>
-    <string name="pref_title_auto_accept_image">accetta automaticamente l\'immagine</string>
-    <string name="pref_description_auto_accept_image">accetta automaticamente immagini e foto di dimensioni fino a 12 MByte</string>
-    <string name="pref_title_video_uv_reversed">UV inverso in video</string>
-    <string name="pref_description_video_uv_reversed">Invertire l\'ordine dei piani UV nel video della videocamera</string>
+    <string name="pref_title_auto_accept_image">Accetta immagini in automatico</string>
+    <string name="pref_description_auto_accept_image">Scarica automaticamente immagini e foto ricevute fino a 12 MB.</string>
+    <string name="pref_title_video_uv_reversed">Scambia piani UV video</string>
+    <string name="pref_description_video_uv_reversed">Scambia i piani colore U/V del video della fotocamera. Usalo solo se il video inviato ha colori sbagliati o invertiti sul tuo telefono.</string>
     <string name="pref_title_software_echo_cancel">Eliminazione dell\'eco</string>
     <string name="pref_description_software_echo_cancel">Utilizzare la cancellazione dell\'eco del software</string>
     <string name="pref_title_higher_video_quality">Qualità video</string>
     <string name="pref_description_higher_video_quality">Usa una qualità video migliore. \nIl cambio necessita di RIAVVIO!</string>
     <string name="pref_title_camera_get_preview_format">Formato anteprima fotocamera</string>
-    <string name="pref_description_camera_get_preview_format">Il formato di anteprima della fotocamera sembra essere nel formato sbagliato su alcuni telefoni</string>
+    <string name="pref_description_camera_get_preview_format">Cambia il formato pixel dell\'anteprima della fotocamera. Serve solo se l\'anteprima appare sbagliata (per esempio colori rovinati) sul tuo telefono.</string>
     <string-array name="pref_camera_get_preview_format_titles">
         <item>impostazione predefinita: YV12</item>
         <item>alcuni telefoni: NV21</item>
     </string-array>
     <string name="pref_title_higher_audio_quality">Qualità audio</string>
-    <string name="pref_description_higher_audio_quality">Usa una migliore qualità audio. \nIl cambio ha bisogno di RIAVVIO!</string>
+    <string name="pref_description_higher_audio_quality">Una qualità più alta suona meglio ma usa più dati.\n\nRichiede il riavvio.</string>
     <string-array name="pref_higher_audio_quality_titles">
         <item>basso \n(6 kb /s)</item>
         <item>normale \n(32 kb /s)</item>
         <item>alto \n(64 kb /s)</item>
     </string-array>
-    <string name="pref_title_udp_enabled">abilita UDP</string>
-    <string name="pref_description_udp_enabled">per la maggior parte dei dispositivi mobili UDP causerà molto più traffico Internet. \nIl cambio ha bisogno di RIAVVIO! \nL\'impostazione predefinita è OFF</string>
-    <string name="pref_title_orbot_enabled">abilitare Tor Proxy</string>
-    <string name="pref_description_orbot_enabled">Devi usare Orbot per usare questo. \nIl cambio ha bisogno di RIAVVIO!</string>
-    <string name="pref_title_fps_half">fps più bassi</string>
-    <string name="pref_description_fps_half">Video Framerate 1/2: quindi 12 fps invece di 25 fps</string>
-    <string name="pref_title_set_fps">imposta fps</string>
-    <string name="pref_description_set_fps">prova a impostare framerate video a 15 fps, questo potrebbe bloccarsi su alcuni telefoni</string>
+    <string name="pref_title_udp_enabled">Attiva UDP</string>
+    <string name="pref_description_udp_enabled">Usa UDP per le connessioni Tox. Sul cellulare di solito significa un consumo di dati molto maggiore. Disattivato di default.\n\nRichiede il riavvio.</string>
+    <string name="pref_title_orbot_enabled">Traffico tramite Tor (Orbot)</string>
+    <string name="pref_description_orbot_enabled">Invia il traffico Tox nella rete Tor tramite Orbot (deve essere installato), nascondendo il tuo IP a contatti e nodi bootstrap.\n\nRichiede il riavvio.</string>
+    <string name="pref_title_fps_half">Metà frame rate</string>
+    <string name="pref_description_fps_half">Invia il video a metà frame rate (circa 12 invece di 25 fps) per risparmiare dati e CPU.</string>
+    <string name="pref_title_set_fps">Limita a 15 fps</string>
+    <string name="pref_description_set_fps">Prova a limitare il video a 15 fps. Può bloccarsi su alcuni telefoni; attivalo solo se serve.</string>
     <string name="pref_title_display_name">Nome da visualizzare</string>
     <string name="pref_default_display_name">John Smith</string>
-    <string name="pref_title_conference_show_system_messages">Messaggi di sistema</string>
-    <string name="pref_description_conference_show_system_messages">mostra i messaggi di sistema nelle conferenze</string>
+    <string name="pref_title_conference_show_system_messages">Messaggi di sistema conferenze</string>
+    <string name="pref_description_conference_show_system_messages">Mostra ingressi/uscite e altri avvisi di sistema nelle chat di conferenza (gruppo).</string>
     <string name="pref_title_local_discovery_enabled">Rilevazione LAN</string>
-    <string name="pref_description_local_discovery_enabled">utilizzare i nodi sulla LAN locale per il bootstrap</string>
-    <string name="pref_title_U_keep_nospam">mantenere NoSpam</string>
-    <string name="pref_description_U_keep_nospam">mantenere il valore NoSpam. Questo non è sicuro, attivalo solo se sai cosa stai facendo!</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">Spegni lo schermo</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Se si verificano problemi con lo spegnimento dello schermo in una chiamata audio, impostarlo su off</string>
+    <string name="pref_description_local_discovery_enabled">Trova e usa nodi Tox nella rete locale per il bootstrap. Utile per reti solo LAN o senza Internet.</string>
+    <string name="pref_title_U_keep_nospam">Mantieni NoSpam (non sicuro)</string>
+    <string name="pref_description_U_keep_nospam">Mantieni fisso lo stesso valore NoSpam.\n\nNon sicuro: riduce la protezione dallo spam. Attivalo solo se ne capisci le conseguenze.</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">Schermo spento nelle chiamate</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">Lascia spegnere lo schermo durante una chiamata vocale per risparmiare batteria. Se le chiamate non funzionano bene a schermo spento, disattivalo.</string>
     <string name="pref_title_X_use_native_audio_play">Sistema audio nativo</string>
-    <string name="pref_description_X_use_native_audio_play">!! Sperimentale !! \nUtilizzare audio nativo per riprodurre l\'audio</string>
-    <string name="pref_title_X_battery_saving_mode">Modalità risparmio batteria</string>
-    <string name="pref_description_X_battery_saving_mode">!! Sperimentale !! \nquesto farà risparmiare un po \'più di batteria, ma il messaggio richiederà più tempo per inviare e ricevere. \n Probabilmente anche altri effetti negativi!</string>
-    <string name="pref_title_X_misc_button_enabled">Varie. Pulsante</string>
-    <string name="pref_description_X_misc_button_enabled">!! Sperimentale !! \naggiungi un pulsante nella schermata di chiamata per inviare un messaggio fisso</string>
-    <string name="pref_title_X_eac_delay_ms">Ritardo AEC</string>
-    <string name="pref_description_X_eac_delay_ms">!! Ritardo sperimentale !! \nAEC in ms</string>
+    <string name="pref_description_X_use_native_audio_play">!! Sperimentale !!\nUsa l\'audio nativo per la riproduzione</string>
+    <string name="pref_title_X_battery_saving_mode">Risparmio batteria (sperimentale)</string>
+    <string name="pref_description_X_battery_saving_mode">Risparmia un po\' di batteria lasciando dormire Tox tra un controllo e l\'altro.\n\nSvantaggio: i messaggi partono e arrivano più lentamente e ci possono essere altri effetti. Sperimentale.</string>
+    <string name="pref_title_X_misc_button_enabled">Pulsante messaggio rapido (sperimentale)</string>
+    <string name="pref_description_X_misc_button_enabled">Mostra nella schermata di chiamata un pulsante che invia un messaggio fisso. Sperimentale.</string>
+    <string name="pref_title_X_eac_delay_ms">Ritardo cancellazione eco (sperimentale)</string>
+    <string name="pref_description_X_eac_delay_ms">Ritardo (in ms) usato dalla cancellazione dell\'eco per allineare i segnali di altoparlante e microfono. Cambialo solo se hai problemi di eco e conosci il valore giusto per il tuo dispositivo. Predefinito: 80 ms.</string>
     <string name="pref_title_add_friends_to_messages">Aggiungi amici ai messaggi</string>
     <string-array name="pref_example_list_titles">
         <item>Sempre</item>
@@ -75,24 +75,24 @@
     </string-array>
     <string name="pref_header_data_sync">Dati</string>
     <string name="pref_title_sync_frequency">Frequenza di sincronizzazione</string>
-    <string name="pref_title_min_audio_samplingrate_out">Frequenza di campionamento audio</string>
-    <string name="pref_description_min_audio_samplingrate_out">L\'impostazione predefinita è 48000 Hz</string>
+    <string name="pref_title_min_audio_samplingrate_out">Frequenza di campionamento</string>
+    <string name="pref_description_min_audio_samplingrate_out">La frequenza di campionamento 48000 Hz è quella predefinita e funziona sulla maggior parte dei dispositivi.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Auto</item>
         <item>8000 Hz</item>
         <item>16000 Hz</item>
         <item>48000 Hz</item>
     </string-array>
-    <string name="pref_title_X_audio_recording_frame_size">Dimensione del frame di ricodificazione audio</string>
-    <string name="pref_description_X_audio_recording_frame_size">L\'impostazione predefinita è 40 ms</string>
+    <string name="pref_title_X_audio_recording_frame_size">Dimensione frame registrazione (sperimentale)</string>
+    <string name="pref_description_X_audio_recording_frame_size">Dimensione di ogni frame audio registrato. Predefinito: 40 ms.</string>
     <string-array name="X_audio_recording_frame_size_titles">
         <item>120</item>
         <item>60</item>
         <item>40</item>
         <item>20</item>
     </string-array>
-    <string name="pref_title_X_battery_saving_timeout">Tempo offline in modalità Risparmio batteria</string>
-    <string name="pref_description_X_battery_saving_timeout">L\'impostazione predefinita è 15 minuti</string>
+    <string name="pref_title_X_battery_saving_timeout">Intervallo risparmio batteria (sperimentale)</string>
+    <string name="pref_description_X_battery_saving_timeout">Quanto dorme Tox tra un controllo e l\'altro in risparmio batteria. Predefinito: 15 minuti.</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -202,26 +202,23 @@
     <string name="layout___online">in linea</string>
     <string name="layout___copy">copia</string>
     <string name="layout___export">Esportare</string>
-    <string name="pref_title_force_udp_only">forzare la modalità UDP</string>
-    <string name="pref_description_mic_gain_factor">Impostare un guadagno più alto se il microfono registra con un volume basso</string>
-    <string name="pref_title_mic_gain_factor">Guadagno del microfono</string>
+    <string name="pref_title_force_udp_only">Forza solo UDP</string>
+    <string name="pref_description_mic_gain_factor">Amplifica il microfono se gli altri ti sentono troppo piano. Aumenta solo quanto serve.</string>
+    <string name="pref_title_mic_gain_factor">Guadagno microfono</string>
     <string name="pref_description_global_font_size">Selezionare la dimensione del carattere</string>
-    <string name="pref_title_global_font_size">Dimensione del carattere</string>
-    <string name="pref_description_video_cam_resolution">Quale risoluzione utilizzare per le videochiamate</string>
-    <string name="pref_title_video_cam_resolution">Risoluzione della telecamera</string>
-    <string name="pref_description_auto_accept_video">auto accettare video fino a 40 MByte di dimensione</string>
-    <string name="pref_title_auto_accept_video">accettare automaticamente i video</string>
+    <string name="pref_title_global_font_size">Dimensione carattere</string>
+    <string name="pref_description_video_cam_resolution">Risoluzione del video inviato. Più alta è più bella ma usa più dati e CPU.</string>
+    <string name="pref_title_video_cam_resolution">Risoluzione fotocamera</string>
+    <string name="pref_description_auto_accept_video">Scarica automaticamente i video ricevuti fino a 40 MB.</string>
+    <string name="pref_title_auto_accept_video">Accetta video in automatico</string>
     <string name="conference_audio_activity_player_name">Lettore di audioconferenza</string>
-    <string name="pref_description_X_audio_play_buffer_custom">!! Sperimentale!!
-\nBuffer di riproduzione audio in byte, impostato a 0 per disabilitare l\'impostazione personalizzata</string>
-    <string name="pref_title_X_audio_play_buffer_custom">Buffer di riproduzione audio</string>
-    <string name="pref_description_X_tox_set_do_not_sync_av">!! Sperimentale !!
-\nNon sincronizza video o audio. Usa questa impostazione se hai problemi con la videocall, come ultima risorsa.</string>
-    <string name="pref_title_X_tox_set_do_not_sync_av">NON sincronizzare AV</string>
-    <string name="pref_title_h264_encoder_use_intra_refresh">Aggiornamento intra H264</string>
-    <string name="pref_description_h264_encoder_use_intra_refresh">Il codificatore H264 dovrebbe utilizzare frame di aggiornamento intra</string>
-    <string name="pref_description_force_udp_only">questo forzerà la modalità solo UDP, alcuni contatti potrebbero non essere raggiungibili con questa impostazione attivata
-\nIl cambiamento ha bisogno di RESTART!</string>
+    <string name="pref_description_X_audio_play_buffer_custom">Imposta la dimensione del buffer di riproduzione audio (in byte) per correggere audio a scatti o in ritardo nelle chiamate. 0 usa il valore automatico. Cambialo solo se hai problemi di riproduzione.</string>
+    <string name="pref_title_X_audio_play_buffer_custom">Buffer riproduzione audio (sperimentale)</string>
+    <string name="pref_description_X_tox_set_do_not_sync_av">Smetti di sincronizzare i flussi audio e video. Ultima soluzione se le videochiamate falliscono sempre. Sperimentale.</string>
+    <string name="pref_title_X_tox_set_do_not_sync_av">Non sincronizzare audio/video (sperimentale)</string>
+    <string name="pref_title_h264_encoder_use_intra_refresh">Intra-refresh H264</string>
+    <string name="pref_description_h264_encoder_use_intra_refresh">Usa l\'intra-refresh al posto dei keyframe completi per il video H264. Può ridurre gli scatti con connessione debole; lascialo attivo salvo problemi video.</string>
+    <string name="pref_description_force_udp_only">Usa solo UDP, senza ripiego sui relay TCP. Alcuni contatti potrebbero non essere raggiungibili. Usalo solo se sai che ti serve.\n\nRichiede il riavvio.</string>
     <string name="layout___migdb_do_not_close">NON CHIUDERE questa schermata</string>
     <string name="layout___migdb_text">Spostare database</string>
     <string name="wrong_credentials_error">Credenziali sbagliate</string>
@@ -231,25 +228,23 @@
     <string name="MainActivity_new_noti_token_dialog_text">Nuovo token di notifica ricevuto. Usare questo Token\?</string>
     <string name="MainActivity_new_noti_token_dialog_title">Token</string>
     <string name="MainActivity_yes_button">si</string>
-    <string name="pref_description_auto_accept_all_upto">accettare automaticamente tutti i file fino a 200 MByte di dimensioni</string>
-    <string name="pref_title_auto_accept_all_upto">accettare automaticamente tutti i file</string>
-    <string name="pref_description_start_on_boot">avvia l\'applicazione dopo il boot.
-\nGoogle non lo permette più a partire da Android 10</string>
-    <string name="pref_title_start_on_boot">avviare al boot</string>
+    <string name="pref_description_auto_accept_all_upto">Scarica automaticamente i file ricevuti di qualsiasi tipo fino a 200 MB.</string>
+    <string name="pref_title_auto_accept_all_upto">Accetta tutti i file in automatico</string>
+    <string name="pref_description_start_on_boot">Avvia TRIfA automaticamente all\'accensione del telefono.\n\nDa Android 10 in poi devi anche consentire \"Mostra sopra altre app\" per TRIfA; una finestra lo spiega quando lo attivi.</string>
+    <string name="pref_title_start_on_boot">Avvia all\'accensione</string>
     <string name="pref_description_compact_chatlist">Visualizza il messaggio di chat più compatto risparmiando spazio</string>
     <string name="pref_title_compact_chatlist">Lista chat compatta</string>
     <string name="pref_title_use_push_service">Usa servizio push</string>
     <string name="title_activity_conferenceinfo">Informazioni sulla conferenza</string>
     <string name="pref_title_use_incognito_keyboard2">Tastiera in incognito</string>
-    <string name="pref_description_use_incognito_keyboard2">Attivare per indicare alla tastiera di non imparare dalle parole immesse</string>
-    <string name="pref_title_window_security">Preveni gli screenshot</string>
-    <string name="pref_description_window_security">Abilitando questa impostazione aggiunge FLAG_SECURE alle attività.
-\nPreviene screenshot e registrazioni allo schermo e le preview di contenuti</string>
+    <string name="pref_description_use_incognito_keyboard2">Chiedi alla tastiera di non imparare né salvare le parole che digiti. Non tutte le tastiere lo rispettano.</string>
+    <string name="pref_title_window_security">Blocca screenshot</string>
+    <string name="pref_description_window_security">Nascondi i contenuti di TRIfA da screenshot, registrazioni dello schermo e anteprima delle app recenti (Android FLAG_SECURE).</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Rimuovere l\'immagine del profilo</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Vuoi rimuovere la tua immagine del profilo\?</string>
     <string name="layout___capabilities">Capacità:</string>
     <string name="layout___export_tox_encrypted_chats_unsecure">Esporta chat criptate *non sicuro*</string>
-    <string name="pref_title_download_push_msg_app">Scarica l\'app Push Message</string>
+    <string name="pref_title_download_push_msg_app">Scarica l\'app Tox Push Message</string>
     <string name="pref_title_toxirc_muted_peers_01">Utenti disattivati di Toxirc Bridge</string>
     <string name="pref_description_toxirc_muted_peers_01">Utente 1 silenziato (lasciare vuoto se non usato)</string>
     <string name="pref_description_toxirc_muted_peers_02">Utente 2 silenziato (lasciare vuoto se non usato)</string>
@@ -263,43 +258,40 @@
     <string name="layout___friends_pushurl">URL push degli amici:</string>
     <string name="layout___remove_friends_pushurl">rimuovi l\'URL push di amici</string>
     <string name="layout___export_tox_encrypted_files_unsecure">Esporta file criptati *non sicuro*</string>
-    <string name="pref_description_use_push_service">ATTENZIONE: Questo userà Google FCM o Unified Push per salvare batteria e larghezza di banda.
-\nL\'app farà connessioni HTTPS direttamente ad alcuni server PUSH (non via Tox).
-\nAttiva questo solo se accetti questo.
-\nQuesta funzionalità ha bisogno che l\'app Tox Message App sia installata.</string>
-    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">condividere file</string>
+    <string name="pref_description_use_push_service">Risparmia batteria e dati ricevendo push di risveglio (Google FCM o UnifiedPush) invece di tenere Tox sempre connesso.\n\nSvantaggio: TRIfA comunica con server push via HTTPS, fuori da Tox, e questo può rivelare quando ricevi messaggi. Serve l\'app Tox Push Message installata. Attivalo solo se lo accetti.</string>
+    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Ricevi file condivisi</string>
     <string name="layout___remove_own_pushurl">Rimuovi URL Push</string>
     <string name="layout___own_pushurl">URL push:</string>
-    <string name="pref_title_speakerphone_tweak">Correzione degli altoparlanti per le chiamate</string>
+    <string name="pref_title_speakerphone_tweak">Correzione vivavoce</string>
     <string name="MainActivity_setup_push_tip_title">Impostare la notifica push</string>
     <string name="MainActivity_setup_push_tip_text">Non hai installato l\'app di notifica push e non hai impostato la notifica push. TRIfA funzionerà completamente senza Push Notification, ma deve essere costantemente online per ricevere messaggi. Con Push Notification puoi risparmiare batteria e larghezza di banda Internet.
 \n
 \nVuoi vedere come puoi impostare la notifica push ora\?</string>
-    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Condividi file a TRIfa attraverso l\'intento di condivisione.</string>
-    <string name="pref_description_speakerphone_tweak">Se l\'app non cambia altoparlante in chiamata, allora attiva questa fix.</string>
-    <string name="pref_title_message_paging_num_msgs_per_page">Paging dei messaggi</string>
+    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Consenti ad altre app di condividere file con TRIfA dal menu di condivisione di Android.</string>
+    <string name="pref_description_speakerphone_tweak">Soluzione per i telefoni che non passano al vivavoce durante una chiamata. Attivalo solo se hai questo problema.</string>
+    <string name="pref_title_message_paging_num_msgs_per_page">Messaggi caricati per chat</string>
     <string name="add_public_group_activity_name">Crea gruppo pubblico</string>
     <string name="join_public_activity_name">Entra nel gruppo pubblico</string>
     <string name="group_message_list_activity_name">Gruppo</string>
     <string name="title_activity_groupinfo">Info gruppo</string>
     <string name="title_activity_grouppeerinfo">Peerinfo Gruppo</string>
     <string name="add_group_activity_name">Crea gruppo privato</string>
-    <string name="pref_title_allow_open_encrypted_file_via_intent">aprire i file dalla memoria crittografata</string>
+    <string name="pref_title_allow_open_encrypted_file_via_intent">Apri file cifrati con altre app</string>
     <string name="pref_title_allow_enable_ngc_features">NGC - Nuove chat di gruppo</string>
-    <string name="pref_title_custom_bootstrap_nodes">Utilizzare nodi Bootstrap personalizzati</string>
-    <string name="pref_description_allow_open_encrypted_file_via_intent">aprire i file direttamente dall\'archiviazione crittografata tramite Intent. Questo può essere potenzialmente pericoloso, perché altre app dannose potrebbero aprire altri file nell\'archivio crittografato di TRIfA.</string>
+    <string name="pref_title_custom_bootstrap_nodes">Nodo bootstrap personalizzato</string>
+    <string name="pref_description_allow_open_encrypted_file_via_intent">Consenti ad altre app di aprire file direttamente dall\'archivio cifrato di TRIfA.\n\nAttenzione: un\'app malevola potrebbe usarlo per leggere altri file del tuo archivio cifrato. Attivalo solo se serve.</string>
     <string name="FriendListHolder_toggle_notification_silent_title">attiva/disattiva Notifica</string>
     <string name="add_friend_success">Hai aggiunto un nuovo amico</string>
     <string name="layout___load_network_connections">caricare le connessioni di rete</string>
     <string name="layout___add_friend">Aggiungi amico</string>
     <string name="layout___create_new_private_group">Creare un nuovo gruppo privato</string>
-    <string name="pref_title_mic_gain_factor_toggle">Guadagno del microfono per abbassare il volume</string>
-    <string name="pref_description_message_paging_num_msgs_per_page">Imposta il numero di messaggi da mostrare per pagina. 0 significa nessuna paginazione</string>
-    <string name="pref_description_mic_gain_factor_toggle">Se il microfono registra con troppa sensibilità, abilitare questa impostazione e il fattore di guadagno del microfono abbasserà effettivamente il volume del microfono</string>
-    <string name="pref_title_allow_push_server_ntfy">Consenti il server ntfy.sh</string>
+    <string name="pref_title_mic_gain_factor_toggle">Riduci volume microfono</string>
+    <string name="pref_description_message_paging_num_msgs_per_page">Apri le chat più in fretta caricando solo gli ultimi N messaggi. 0 carica tutto. Se ci sono messaggi più vecchi compare un pulsante per caricarli tutti.</string>
+    <string name="pref_description_mic_gain_factor_toggle">Se il microfono è troppo forte o sensibile, attiva questa opzione: il cursore del guadagno qui sopra abbasserà il volume invece di alzarlo.</string>
+    <string name="pref_title_allow_push_server_ntfy">Consenti server push ntfy.sh</string>
     <string name="pref_description_enable_ngc_features">!! Sperimentale!!
 \nQuesto NON funziona completamente !!</string>
-    <string name="pref_description_allow_push_server_ntfy">ATTENZIONE: si consenti al server ntfy.sh di ricevere notifiche push, questo potrebbe far trapelare i tuoi metadati di timestamp quando ricevi notifiche push, se un amico si iscrive con il tuo token push. ntfy.sh NON ha password e NESSUNA autenticazione. Sei stato avvertito.</string>
+    <string name="pref_description_allow_push_server_ntfy">Usa ntfy.sh per le notifiche push.\n\nAttenzione: ntfy.sh non ha account né autenticazione. Chi conosce il tuo token push può iscriversi e vedere quando ricevi push (metadati temporali). Attivalo solo se lo accetti.</string>
     <string name="add_public_group_success">Hai creato un gruppo pubblico</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Vuoi annullare questo trasferimento di file\?</string>
     <string name="incoming_filetransfer_size_too_large">Dimensione del file in arrivo troppo grande. Possono essere ricevuti solo file fino a 2 GByte.</string>
@@ -340,23 +332,23 @@
     <string name="layout___friend_message_stats">Messaggi:</string>
     <string name="layout___delete_group_system_msgs">Eliminare i messaggi di sistema</string>
     <string name="layout___group_message_stats">Messaggi in Gruppo:</string>
-    <string name="pref_title_notification_show_content">Mostrare il contenuto delle notifiche</string>
-    <string name="pref_description_notification_show_content">Visualizzare il testo dei messaggi e il sender nelle notifiche</string>
+    <string name="pref_title_notification_show_content">Mostra contenuto notifiche</string>
+    <string name="pref_description_notification_show_content">Mostra mittente e testo del messaggio nelle notifiche. Disattiva per nascondere i contenuti sulla schermata di blocco.</string>
     <string name="layout___ipaddress">IP:</string>
     <string name="MainActivity_manually_logged_out_true">attivare</string>
     <string name="MainActivity_manually_logged_out_false">Disconnettersi</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">Tenere premuto per registrare un messaggio audio</string>
     <string name="title_activity_export">Esportare</string>
-    <string name="pref_title_gainprocessing_active">Guadagno dal microfono</string>
-    <string name="pref_description_gainprocessing_active">regola automaticamente il guadagno del microfono per rendere il suono più forte.\nSe si verificano problemi durante le chiamate, provare a disattivare questa opzione</string>
-    <string name="pref_title_rnnoise_active">Rumore di sfondo</string>
-    <string name="pref_description_rnnoise_active">Rimuovere il rumore di fondo con RNNoise</string>
+    <string name="pref_title_gainprocessing_active">Controllo automatico guadagno</string>
+    <string name="pref_description_gainprocessing_active">Regola automaticamente il volume del microfono per un suono uniforme. Se le chiamate hanno problemi audio, disattivalo.</string>
+    <string name="pref_title_rnnoise_active">Soppressione rumore (RNNoise)</string>
+    <string name="pref_description_rnnoise_active">Riduci il rumore di fondo (tastiera, ventole, strada) con RNNoise per rendere la tua voce più chiara.</string>
     <string name="layout___report_issue">segnalare un bug o un problema</string>
     <string name="layout___reveal_passwords">rivelare password ed esportare</string>
     <string name="pref_title_use_H264_hw_encoding">H264 codifica hardware</string>
     <string name="pref_description_use_H264_hw_encoding">Utilizzare l\'accelerazione hardware per la codifica video H264</string>
-    <string name="pref_title_allow_push_server_sunup">Abilita il server Mozilla Sunup</string>
-    <string name="pref_description_allow_push_server_sunup">ATTENZIONE: se autorizzi il server Mozilla Sunup a inviare notifiche push, i tuoi metadati relativi ai timestamp potrebbero essere divulgati quando ricevi tali notifiche, nel caso in cui un amico si iscriva utilizzando il tuo token push. Mozilla Sunup NON prevede password né autenticazione. Sei stato avvisato.</string>
+    <string name="pref_title_allow_push_server_sunup">Consenti server push Mozilla sunup</string>
+    <string name="pref_description_allow_push_server_sunup">Usa il server Mozilla sunup per le notifiche push.\n\nAttenzione: sunup non ha account né autenticazione. Chi conosce il tuo token push può iscriversi e vedere quando ricevi push (metadati temporali). Attivalo solo se lo accetti.</string>
     <string name="layout___share_crash_report">Condividi il rapporto sull\'incidente (!potrebbe contenere dati personali!)</string>
     <string name="stats_export_tooltip">Esporta grafico come immagine ad alta risoluzione</string>
     <string name="layout___toxprofiler_start">Profilatore di Tox</string>

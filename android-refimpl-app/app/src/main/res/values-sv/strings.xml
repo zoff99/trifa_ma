@@ -18,78 +18,78 @@
     <string name="title_activity_aboutpage">Om</string>
     <string name="title_activity_set_password">Välj lösenord</string>
     <string name="title_activity_check_password">Skriv in lösenord</string>
-    <string name="title_activity_share">öppet med TRIfA</string>
+    <string name="title_activity_share">öppna med TRIfAma</string>
     <string name="title_activity_maintenance">Underhåll</string>
     <string name="settings_toolbar_title">inställningar</string>
     <string name="pref_header_general">Allmän</string>
-    <string name="pref_title_auto_accept_image">automatiskt acceptera bilder</string>
-    <string name="pref_description_auto_accept_image">automatiskt acceptera bilder och foton upp till 3 MByte i storlek</string>
-    <string name="pref_title_auto_accept_video">automatiskt acceptera videor</string>
-    <string name="pref_description_auto_accept_video">automatiskt acceptera videor upp till 10 MByte i storlek</string>
-    <string name="pref_title_video_uv_reversed">omvänd UV i Video</string>
-    <string name="pref_description_video_uv_reversed">Omvänd ordning på UV-plan i kameravideo</string>
+    <string name="pref_title_auto_accept_image">Ta emot bilder automatiskt</string>
+    <string name="pref_description_auto_accept_image">Ladda ner inkommande bilder och foton upp till 12 MB automatiskt.</string>
+    <string name="pref_title_auto_accept_video">Ta emot videor automatiskt</string>
+    <string name="pref_description_auto_accept_video">Ladda ner inkommande videor upp till 40 MB automatiskt.</string>
+    <string name="pref_title_video_uv_reversed">Byt videons UV-plan</string>
+    <string name="pref_description_video_uv_reversed">Byter plats på kameravideons U/V-färgplan. Använd bara om skickad video har fel eller omkastade färger på din telefon.</string>
     <string name="pref_title_software_echo_cancel">Echo Cancellation</string>
     <string name="pref_description_software_echo_cancel">Använd mjukvaror Echo Cancellation</string>
     <string name="pref_title_higher_video_quality">Videokvalitét</string>
     <string name="pref_description_higher_video_quality">Använd bättre videokvalitet. \nÄndra behov ÅTERSTART!</string>
-    <string name="pref_title_camera_get_preview_format">Förhandsvisningsformat för kamera</string>
-    <string name="pref_description_camera_get_preview_format">Förhandsvisningsformat för kameran verkar ha fel format på vissa telefoner</string>
+    <string name="pref_title_camera_get_preview_format">Kamerans förhandsvisningsformat</string>
+    <string name="pref_description_camera_get_preview_format">Ändrar pixelformatet för kamerans förhandsvisning. Behövs bara om förhandsvisningen ser fel ut (till exempel trasiga färger) på din telefon.</string>
     <string-array name="pref_camera_get_preview_format_titles">
         <item>standard: YV12</item>
         <item>vissa telefoner: NV21</item>
     </string-array>
-    <string name="pref_title_higher_audio_quality">Ljudkvalité</string>
-    <string name="pref_description_higher_audio_quality">Använd bättre ljudkvalitet. \nÄndra behov ÅTERSTART!</string>
+    <string name="pref_title_higher_audio_quality">Ljudkvalitet</string>
+    <string name="pref_description_higher_audio_quality">Högre kvalitet låter bättre men använder mer data.\n\nKräver omstart.</string>
     <string-array name="pref_higher_audio_quality_titles">
         <item>låg \n(6 kb /s)</item>
         <item>normal \n(32 kb /s)</item>
         <item>hög \n(64 kb /s)</item>
     </string-array>
-    <string name="pref_title_udp_enabled">aktivera UDP</string>
-    <string name="pref_description_udp_enabled">för de flesta mobila enheter kommer UDP att orsaka mycket mer internettrafik. \nÄndra behov ÅTERSTART! \nFelinställningen är AV</string>
-    <string name="pref_title_orbot_enabled">aktivera Tor Proxy</string>
-    <string name="pref_description_orbot_enabled">Du måste installera Orbot för att kunna använda detta. \nÄndra behov ÅTERSTART!</string>
-    <string name="pref_title_fps_half">lägre fps</string>
-    <string name="pref_description_fps_half">Video Framerate 1/2: så 12fps istället för 25fps</string>
-    <string name="pref_title_set_fps">ställa in fps</string>
-    <string name="pref_description_set_fps">försök att ställa in 15fps videoram, detta kan krascha på vissa telefoner</string>
-    <string name="pref_title_conference_show_system_messages">Systemmeddelanden</string>
-    <string name="pref_description_conference_show_system_messages">visa systemmeddelanden i konferenser</string>
+    <string name="pref_title_udp_enabled">Aktivera UDP</string>
+    <string name="pref_description_udp_enabled">Använd UDP för Tox-anslutningar. På mobilen innebär det oftast märkbart mer dataanvändning. Av som standard.\n\nKräver omstart.</string>
+    <string name="pref_title_orbot_enabled">Trafik via Tor (Orbot)</string>
+    <string name="pref_description_orbot_enabled">Skicka Tox-trafik genom Tor-nätverket via Orbot (måste vara installerat), så döljs din IP för kontakter och bootstrap-noder.\n\nKräver omstart.</string>
+    <string name="pref_title_fps_half">Halv bildfrekvens</string>
+    <string name="pref_description_fps_half">Skicka video med halv bildfrekvens (cirka 12 i stället för 25 fps) för att spara data och CPU.</string>
+    <string name="pref_title_set_fps">Begränsa till 15 fps</string>
+    <string name="pref_description_set_fps">Försöker begränsa videon till 15 fps. Kan krascha på vissa telefoner; aktivera bara vid behov.</string>
+    <string name="pref_title_conference_show_system_messages">Systemmeddelanden i konferenser</string>
+    <string name="pref_description_conference_show_system_messages">Visa anslutningar/avhopp och andra systemmeddelanden i konferenschattar (grupp).</string>
     <string name="pref_title_local_discovery_enabled">LAN-upptäckt</string>
-    <string name="pref_description_local_discovery_enabled">använd noder på lokalt LAN för att starta upp</string>
-    <string name="pref_title_U_keep_nospam">behåll NoSpam</string>
-    <string name="pref_description_U_keep_nospam">behålla NoSpam-värde. Det här är inte säkert, aktivera bara om du vet vad du gör!</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">Stäng av skärmen</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Om du får problem med att stänga av skärmen i en Audiocall ställer du in den till</string>
+    <string name="pref_description_local_discovery_enabled">Hitta och använd Tox-noder i ditt lokala nätverk för bootstrap. Användbart för rena LAN- eller offlinemiljöer.</string>
+    <string name="pref_title_U_keep_nospam">Behåll NoSpam (osäkert)</string>
+    <string name="pref_description_U_keep_nospam">Behåll samma NoSpam-värde.\n\nOsäkert: det försvagar skyddet mot spam. Aktivera bara om du förstår följderna.</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">Tillåt skärm av i samtal</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">Låt skärmen släckas under röstsamtal för att spara batteri. Om samtal fungerar dåligt med släckt skärm, stäng av detta.</string>
     <string name="pref_title_X_use_native_audio_play">Native Audio System</string>
-    <string name="pref_description_X_use_native_audio_play">!! Experimentell !! \nAnvänd Native Audio för att spela ljud</string>
-    <string name="pref_title_X_battery_saving_mode">Batterisparläge</string>
-    <string name="pref_description_X_battery_saving_mode">!! Experimentellt !! \nDetta sparar lite mer batteri, men meddelandet tar längre tid att skicka och ta emot. \n Troligtvis några andra dåliga effekter också!</string>
-    <string name="pref_title_X_misc_button_enabled">Övrigt. Knapp</string>
-    <string name="pref_description_X_misc_button_enabled">!! Expermimental !! \lägg till en knapp på samtalskärmen för att skicka ett fast meddelande</string>
-    <string name="pref_title_X_eac_delay_ms">AEC försening</string>
-    <string name="pref_description_X_eac_delay_ms">!! Experimentell !! \nAEC-försening i ms</string>
+    <string name="pref_description_X_use_native_audio_play">!! Experimentellt !!\nAnvänd inbyggt ljud för uppspelning</string>
+    <string name="pref_title_X_battery_saving_mode">Batterisparläge (experimentellt)</string>
+    <string name="pref_description_X_battery_saving_mode">Sparar lite batteri genom att låta Tox sova mellan kontrollerna.\n\nNackdel: meddelanden skickas och kommer fram långsammare, och det kan finnas andra bieffekter. Experimentellt.</string>
+    <string name="pref_title_X_misc_button_enabled">Snabbmeddelandeknapp (experimentellt)</string>
+    <string name="pref_description_X_misc_button_enabled">Visar en knapp på samtalsskärmen som skickar ett fast meddelande. Experimentellt.</string>
+    <string name="pref_title_X_eac_delay_ms">Fördröjning för ekoborttagning (experimentellt)</string>
+    <string name="pref_description_X_eac_delay_ms">Fördröjningen (i ms) som ekoborttagningen använder för att matcha högtalar- och mikrofonsignalen. Ändra bara om du har ekoproblem och vet rätt värde för din enhet. Standard: 80 ms.</string>
     <string name="pref_title_add_friends_to_messages">Lägg till vänner i meddelanden</string>
     <string name="pref_header_data_sync">Data</string>
     <string name="pref_title_sync_frequency">Synkroniseringsfrekvens</string>
-    <string name="pref_title_min_audio_samplingrate_out">Audio Samplingrate</string>
-    <string name="pref_description_min_audio_samplingrate_out">Standardinställningen är 48000 Hz</string>
+    <string name="pref_title_min_audio_samplingrate_out">Ljudets samplingsfrekvens</string>
+    <string name="pref_description_min_audio_samplingrate_out">Samplingsfrekvensen 48000 Hz är standard och fungerar på de flesta enheter.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Auto</item>
         <item>8000 Hz</item>
         <item>16000 Hz</item>
         <item>48000 Hz</item>
     </string-array>
-    <string name="pref_title_X_audio_recording_frame_size">Audiorecoding Framesize</string>
-    <string name="pref_description_X_audio_recording_frame_size">Standardinställningen är 40 ms</string>
+    <string name="pref_title_X_audio_recording_frame_size">Ramstorlek vid inspelning (experimentellt)</string>
+    <string name="pref_description_X_audio_recording_frame_size">Storleken på varje inspelad ljudram. Standard: 40 ms.</string>
     <string-array name="X_audio_recording_frame_size_titles">
         <item>120</item>
         <item>60</item>
         <item>40</item>
         <item>20</item>
     </string-array>
-    <string name="pref_title_X_battery_saving_timeout">Offline Time i Batterysavings-läge</string>
-    <string name="pref_description_X_battery_saving_timeout">Standardinställningen är 15 minuter</string>
+    <string name="pref_title_X_battery_saving_timeout">Batterisparintervall (experimentellt)</string>
+    <string name="pref_description_X_battery_saving_timeout">Hur länge Tox sover mellan kontrollerna i batterisparläge. Standard: 15 minuter.</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -201,7 +201,7 @@
     <string name="layout___export">Exportera</string>
     <!-- Generated by Automatic String Resource Translation -->
     <!--          https://asrt.gluege.boerde.de             -->
-    <string name="pref_title_video_cam_resolution">Kamera upplösning</string>
+    <string name="pref_title_video_cam_resolution">Kameraupplösning</string>
     <string name="layout___full_export">Full export (allt som zip)</string>
     <string name="layout___full_import">Full import (återställ allt från zip)</string>
     <string name="full_import_confirm_title">Full import</string>

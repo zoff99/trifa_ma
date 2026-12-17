@@ -16,57 +16,57 @@
     <string name="title_activity_aboutpage">در باره</string>
     <string name="title_activity_set_password">گذاشتن رمز عبور</string>
     <string name="title_activity_check_password">رمز عبور را وارد کنید</string>
-    <string name="title_activity_share">با TRIfA باز کنید</string>
+    <string name="title_activity_share">باز کردن با TRIfAma</string>
     <string name="title_activity_maintenance">نگهداری</string>
     <string name="settings_toolbar_title">تنظیمات</string>
     <string name="pref_header_general">عمومی</string>
-    <string name="pref_title_auto_accept_image">تصوير پذيرفتن خودکار</string>
-    <string name="pref_description_auto_accept_image">تصاویر و تصاویر را حداکثر 3 مگابایت به صورت خودکار بپذیرید</string>
-    <string name="pref_title_video_uv_reversed">UV معکوس در ویدئو</string>
-    <string name="pref_description_video_uv_reversed">ترتیب هواپیماهای UV در فیلم دوربین را معکوس کنید</string>
+    <string name="pref_title_auto_accept_image">پذیرش خودکار تصاویر</string>
+    <string name="pref_description_auto_accept_image">بارگیری خودکار تصاویر و عکس‌های دریافتی تا ۱۲ مگابایت.</string>
+    <string name="pref_title_video_uv_reversed">جابه‌جایی صفحه‌های UV ویدیو</string>
+    <string name="pref_description_video_uv_reversed">صفحه‌های رنگی U/V ویدیوی دوربین را جابه‌جا می‌کند. فقط وقتی استفاده کنید که رنگ‌های ویدیوی ارسالی در گوشی شما اشتباه یا جابه‌جا است.</string>
     <string name="pref_title_software_echo_cancel">لغو اکو</string>
     <string name="pref_description_software_echo_cancel">از لغو اکو نرم افزار استفاده کنید</string>
     <string name="pref_title_higher_video_quality">کیفیت فیلم</string>
     <string name="pref_description_higher_video_quality">از کیفیت فیلم بهتر استفاده کنید. \nتغییر نیاز به مجدد دارد!</string>
-    <string name="pref_title_camera_get_preview_format">قالب پیش نمایش دوربین</string>
-    <string name="pref_description_camera_get_preview_format">به نظر می رسد فرمت پیش نمایش دوربین در برخی از گوشی ها با فرمت اشتباه است</string>
+    <string name="pref_title_camera_get_preview_format">قالب پیش‌نمایش دوربین</string>
+    <string name="pref_description_camera_get_preview_format">قالب پیکسل پیش‌نمایش دوربین را تغییر می‌دهد. فقط وقتی لازم است که پیش‌نمایش در گوشی شما اشتباه دیده شود (مثلا رنگ‌های خراب).</string>
     <string-array name="pref_camera_get_preview_format_titles">
         <item>پیش فرض: YV12</item>
         <item>برخی از تلفن ها: NV21</item>
     </string-array>
     <string name="pref_title_higher_audio_quality">کیفیت صدا</string>
-    <string name="pref_description_higher_audio_quality">از کیفیت صوتی بهتری استفاده کنید. \تغییر نیاز به تنظیم مجدد دارد!</string>
+    <string name="pref_description_higher_audio_quality">کیفیت بالاتر بهتر شنیده می‌شود ولی داده بیشتری مصرف می‌کند.\n\nنیاز به راه‌اندازی دوباره.</string>
     <string-array name="pref_higher_audio_quality_titles">
         <item>کم \n(6 کیلوبایت در ثانیه)</item>
         <item>عادی \n(32 کیلوبایت بر ثانیه)</item>
         <item>بالا \n(64 کیلوبایت در ثانیه)</item>
     </string-array>
-    <string name="pref_title_udp_enabled">UDP را فعال کنید</string>
-    <string name="pref_description_udp_enabled">برای اکثر دستگاه های تلفن همراه UDP باعث ترافیک اینترنت بیشتری خواهد شد. \nتغییر نیاز به RESTART دارد! \nتنظیم پیش فرض خاموش است</string>
-    <string name="pref_title_orbot_enabled">Tor Proxy را فعال کنید</string>
-    <string name="pref_description_orbot_enabled">برای استفاده از این ، باید Orbot را نصب کنید. \nتغییر نیاز به RESTART دارد!</string>
-    <string name="pref_title_fps_half">فریم در ثانیه</string>
-    <string name="pref_description_fps_half">فیلم فریم 1/2: بنابراین 12fps به جای 25fps</string>
-    <string name="pref_title_set_fps">تنظیم فریم در ثانیه</string>
-    <string name="pref_description_set_fps">سعی کنید ویدیوی 15 فریم در ثانیه را فریمرفت تنظیم کنید ، این ممکن است در برخی از تلفن ها خراب شود</string>
+    <string name="pref_title_udp_enabled">فعال‌سازی UDP</string>
+    <string name="pref_description_udp_enabled">استفاده از UDP برای اتصال‌های Tox. در موبایل معمولا یعنی مصرف داده به‌طور محسوس بیشتر. پیش‌فرض: خاموش.\n\nنیاز به راه‌اندازی دوباره.</string>
+    <string name="pref_title_orbot_enabled">ترافیک از طریق Tor (Orbot)</string>
+    <string name="pref_description_orbot_enabled">ارسال ترافیک Tox از شبکه Tor با Orbot (باید نصب باشد)، تا IP شما از مخاطبان و گره‌های راه‌انداز پنهان بماند.\n\nنیاز به راه‌اندازی دوباره.</string>
+    <string name="pref_title_fps_half">نصف نرخ فریم</string>
+    <string name="pref_description_fps_half">ارسال ویدیو با نصف نرخ فریم (حدود ۱۲ به جای ۲۵ فریم در ثانیه) برای صرفه‌جویی در داده و پردازنده.</string>
+    <string name="pref_title_set_fps">محدود به 15 fps</string>
+    <string name="pref_description_set_fps">تلاش برای محدود کردن ویدیو به 15 fps. ممکن است در برخی گوشی‌ها از کار بیفتد؛ فقط در صورت نیاز فعال کنید.</string>
     <string name="pref_title_display_name">نام نمایش</string>
     <string name="pref_default_display_name">جان اسمیت</string>
-    <string name="pref_title_conference_show_system_messages">پیام های سیستم</string>
-    <string name="pref_description_conference_show_system_messages">نمایش پیام های سیستم در کنفرانس ها</string>
+    <string name="pref_title_conference_show_system_messages">پیام‌های سیستمی کنفرانس</string>
+    <string name="pref_description_conference_show_system_messages">نمایش ورود/خروج و دیگر اعلان‌های سیستمی در گفتگوهای کنفرانس (گروه).</string>
     <string name="pref_title_local_discovery_enabled">کشف شبکه</string>
-    <string name="pref_description_local_discovery_enabled">برای راه اندازي از گره ها در LAN محلي استفاده كنيد</string>
-    <string name="pref_title_U_keep_nospam">NoSpam را نگه دارید</string>
-    <string name="pref_description_U_keep_nospam">مقدار NoSpam را حفظ کنید. این بی خطر نیست ، فقط اگر می دانید چه می کنید فعال کنید!</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">صفحه را خاموش کنید</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">اگر با خاموش کردن صفحه در Audiocall مشکلی دارید ، این را خاموش کنید</string>
+    <string name="pref_description_local_discovery_enabled">یافتن و استفاده از گره‌های Tox در شبکه محلی برای راه‌اندازی. مفید برای شبکه‌های فقط LAN یا بدون اینترنت.</string>
+    <string name="pref_title_U_keep_nospam">نگه داشتن NoSpam (ناامن)</string>
+    <string name="pref_description_U_keep_nospam">مقدار NoSpam ثابت بماند.\n\nناامن: این کار محافظت در برابر هرزنامه را ضعیف می‌کند. فقط اگر پیامدها را می‌دانید فعال کنید.</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">خاموش شدن صفحه در تماس</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">اجازه دهید صفحه در تماس صوتی خاموش شود تا باتری ذخیره شود. اگر با خاموش شدن صفحه تماس‌ها مشکل دارند، این را غیرفعال کنید.</string>
     <string name="pref_title_X_use_native_audio_play">سیستم صوتی بومی</string>
-    <string name="pref_description_X_use_native_audio_play">!! Expermimental !! \nبرای پخش صدا از صدای بومی استفاده کنید</string>
-    <string name="pref_title_X_battery_saving_mode">حالت پس انداز باتری</string>
-    <string name="pref_description_X_battery_saving_mode">!! Expermimental !! \nاین باتری کمی بیشتر صرفه جویی می کند ، اما ارسال و دریافت این پیام مدت زمان بیشتری خواهد برد. \nاحتمالاً برخی از اثرات بد دیگر نیز وجود دارد!</string>
-    <string name="pref_title_X_misc_button_enabled">متفرقه دکمه</string>
-    <string name="pref_description_X_misc_button_enabled">!! برای ارسال پیام ثابت دکمه ای را در صفحه تماس بگیرید</string>
-    <string name="pref_title_X_eac_delay_ms">تأخیر AEC</string>
-    <string name="pref_description_X_eac_delay_ms">!! اکسپرسیمنتال! \nتأخیر در مکاتبات کارایی</string>
+    <string name="pref_description_X_use_native_audio_play">!! آزمایشی !!\nاستفاده از صدای بومی برای پخش</string>
+    <string name="pref_title_X_battery_saving_mode">حالت صرفه‌جویی باتری (آزمایشی)</string>
+    <string name="pref_description_X_battery_saving_mode">با خواباندن Tox بین بررسی‌ها کمی در مصرف باتری صرفه‌جویی می‌کند.\n\nعیب: پیام‌ها کندتر فرستاده و دریافت می‌شوند و ممکن است عوارض دیگری هم داشته باشد. آزمایشی.</string>
+    <string name="pref_title_X_misc_button_enabled">دکمه پیام سریع (آزمایشی)</string>
+    <string name="pref_description_X_misc_button_enabled">در صفحه تماس دکمه‌ای نشان می‌دهد که یک پیام ثابت می‌فرستد. آزمایشی.</string>
+    <string name="pref_title_X_eac_delay_ms">تأخیر حذف پژواک (آزمایشی)</string>
+    <string name="pref_description_X_eac_delay_ms">تأخیری (به میلی‌ثانیه) که حذف‌کننده پژواک برای هم‌تراز کردن سیگنال بلندگو و میکروفون به کار می‌برد. فقط اگر مشکل پژواک دارید و مقدار درست دستگاه خود را می‌دانید تغییر دهید. پیش‌فرض: 80 ms.</string>
     <string name="pref_title_add_friends_to_messages">دوستان را به پیام ها اضافه کنید</string>
     <string-array name="pref_example_list_titles">
         <item>همیشه</item>
@@ -75,24 +75,24 @@
     </string-array>
     <string name="pref_header_data_sync">داده ها</string>
     <string name="pref_title_sync_frequency">فرکانس همگام سازی</string>
-    <string name="pref_title_min_audio_samplingrate_out">نمونه گیری صوتی</string>
-    <string name="pref_description_min_audio_samplingrate_out">تنظیم پیش فرض 48000 هرتز است</string>
+    <string name="pref_title_min_audio_samplingrate_out">نرخ نمونه‌برداری صدا</string>
+    <string name="pref_description_min_audio_samplingrate_out">نرخ نمونه‌برداری 48000 Hz پیش‌فرض است و روی بیشتر دستگاه‌ها کار می‌کند.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>خودکار</item>
         <item>8000 هرتز</item>
         <item>16000 هرتز</item>
         <item>48000 هرتز</item>
     </string-array>
-    <string name="pref_title_X_audio_recording_frame_size">فریم های صوتی Audiorecoding</string>
-    <string name="pref_description_X_audio_recording_frame_size">تنظیم پیش فرض 40 ms است</string>
+    <string name="pref_title_X_audio_recording_frame_size">اندازه فریم ضبط صدا (آزمایشی)</string>
+    <string name="pref_description_X_audio_recording_frame_size">اندازه هر فریم صوتی ضبط‌شده. پیش‌فرض: 40 ms.</string>
     <string-array name="X_audio_recording_frame_size_titles">
         <item>120</item>
         <item>60</item>
         <item>40</item>
         <item>20</item>
     </string-array>
-    <string name="pref_title_X_battery_saving_timeout">زمان آفلاین در حالت Batterysavings</string>
-    <string name="pref_description_X_battery_saving_timeout">تنظیم پیش فرض 15 دقیقه است</string>
+    <string name="pref_title_X_battery_saving_timeout">فاصله صرفه‌جویی باتری (آزمایشی)</string>
+    <string name="pref_description_X_battery_saving_timeout">مدت خواب Tox بین بررسی‌ها در حالت صرفه‌جویی باتری. پیش‌فرض: ۱۵ دقیقه.</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -211,30 +211,30 @@
     <string name="title_activity_groupinfo">اطلاعات گروه</string>
     <string name="title_activity_grouppeerinfo">اطلاعات همتایان گروه</string>
     <string name="title_activity_export">صادر کردن</string>
-    <string name="pref_title_auto_accept_video">پذیرش خودکار ویدیو ها</string>
-    <string name="pref_description_auto_accept_video">پذیرش خودکار ویدیو ها با اندازه حداکثر ۴۰ مگابایت</string>
-    <string name="pref_title_auto_accept_all_upto">پذیرش خودکار همه فایل ها</string>
-    <string name="pref_description_auto_accept_all_upto">پذیرش خودکار همه فایل ها با حداکثر اندازه ۲۰۰ مگابایت</string>
-    <string name="pref_title_video_cam_resolution">رزولوشن دوربین</string>
-    <string name="pref_description_video_cam_resolution">از چه رزولوشنی برای تماس ویدیویی استفاده شود</string>
-    <string name="pref_title_global_font_size">اندازه فونت</string>
+    <string name="pref_title_auto_accept_video">پذیرش خودکار ویدیوها</string>
+    <string name="pref_description_auto_accept_video">بارگیری خودکار ویدیوهای دریافتی تا ۴۰ مگابایت.</string>
+    <string name="pref_title_auto_accept_all_upto">پذیرش خودکار همه فایل‌ها</string>
+    <string name="pref_description_auto_accept_all_upto">بارگیری خودکار فایل‌های دریافتی از هر نوع تا ۲۰۰ مگابایت.</string>
+    <string name="pref_title_video_cam_resolution">وضوح دوربین</string>
+    <string name="pref_description_video_cam_resolution">وضوح ویدیوی ارسالی. بالاتر بهتر دیده می‌شود ولی داده و پردازنده بیشتری مصرف می‌کند.</string>
+    <string name="pref_title_global_font_size">اندازه قلم</string>
     <string name="pref_description_global_font_size">انتخاب اندازه فونت</string>
     <string name="pref_title_use_H264_hw_encoding">رمزگذاری سخت افزاری H.264</string>
     <string name="pref_description_use_H264_hw_encoding">استفاده از شتاب دهنده سخت افزاری برای رمزگذاری ویدیویی H.264</string>
-    <string name="pref_description_mic_gain_factor">اگر صدای ضبط‌شده توسط میکروفون شما ضعیف است، مقدار Gain را روی سطح بالاتری تنظیم کنید.</string>
-    <string name="pref_description_mic_gain_factor_toggle">اگر میکروفون شما با حساسیت بیش از حد ضبط می‌کند، این تنظیم را فعال کنید؛ در این صورت، «ضریب بهره میکروفون» (Mic Gain Factor) عملاً بلندی صدای میکروفون را کاهش خواهد داد.</string>
-    <string name="pref_description_gainprocessing_active">برای افزایش بلندی صدا، بهره (Gain) میکروفون را به‌صورت نیمه‌خودکار تنظیم کنید. اگر هنگام تماس مشکلی پیش آمد، سعی کنید این گزینه را غیرفعال کنید.</string>
-    <string name="pref_title_rnnoise_active">نویز پیش زمینه</string>
-    <string name="pref_description_rnnoise_active">حذف نویز پیش زمینه با RNNoise</string>
-    <string name="pref_title_force_udp_only">حالت UDP اجباری</string>
-    <string name="pref_description_force_udp_only">این کار حالت فقط UDP را اجباری می‌کند؛ با فعال بودن این تنظیم، ممکن است دسترسی به برخی مخاطبین امکان‌پذیر نباشد. اعمال تغییرات نیازمند راه‌اندازی مجدد (Restart) است!</string>
-    <string name="pref_title_h264_encoder_use_intra_refresh">رفرش داخلی H264</string>
-    <string name="pref_description_h264_encoder_use_intra_refresh">رمزگذاری H.264 باید از فریم های رفرش داخلی استفاده کند</string>
-    <string name="pref_title_start_on_boot">شروع هنگام بالا آمدن سیستم (Boot)</string>
-    <string name="pref_description_start_on_boot">اجرای برنامه پس از بوت شدن دستگاه.\nگوگل از اندروید ۱۰ به بعد دیگر اجازه انجام این کار را نمی‌دهد.</string>
-    <string name="pref_title_use_incognito_keyboard2">کیبورد ناشناس</string>
-    <string name="pref_description_use_incognito_keyboard2">آن را فعال کنید تا به کیبورد بگویید کلمات واردشده توسط شما را یاد نگیرد.</string>
-    <string name="pref_description_allow_push_server_sunup">هشدار: به سرور Mozilla sunup اجازه دهید تا اعلان‌های فوری را دریافت کند، اگر دوستی با توکن اعلان فوری شما مشترک شود، ممکن است هنگام دریافت اعلان‌های فوری، فراداده‌های مربوط به مهرهای زمانی شما فاش شود. Mozilla sunup هیچ رمز عبور و احراز هویتی ندارد. به شما هشدار داده شده است.</string>
+    <string name="pref_description_mic_gain_factor">اگر دیگران صدای شما را خیلی آرام می‌شنوند میکروفون را تقویت کنید. فقط به اندازه لازم افزایش دهید.</string>
+    <string name="pref_description_mic_gain_factor_toggle">اگر میکروفون شما خیلی بلند یا حساس است این را روشن کنید تا لغزنده تقویت بالا به جای بلند کردن، صدا را کم کند.</string>
+    <string name="pref_description_gainprocessing_active">تنظیم خودکار بلندی میکروفون تا صدای شما یکنواخت باشد. اگر تماس‌ها مشکل صدا دارند، این را خاموش کنید.</string>
+    <string name="pref_title_rnnoise_active">کاهش نویز (RNNoise)</string>
+    <string name="pref_description_rnnoise_active">کاهش نویز پس‌زمینه (صفحه‌کلید، پنکه، خیابان) با RNNoise تا صدای شما واضح‌تر شود.</string>
+    <string name="pref_title_force_udp_only">اجبار فقط UDP</string>
+    <string name="pref_description_force_udp_only">فقط UDP، بدون استفاده از رله TCP. ممکن است برخی مخاطبان در دسترس نباشند. فقط اگر می‌دانید لازم است استفاده کنید.\n\nنیاز به راه‌اندازی دوباره.</string>
+    <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra-refresh</string>
+    <string name="pref_description_h264_encoder_use_intra_refresh">استفاده از intra-refresh به جای فریم‌های کلیدی کامل برای ویدیوی H264. ممکن است لرزش را در اتصال ضعیف کم کند؛ اگر مشکل ویدیو ندارید روشن بگذارید.</string>
+    <string name="pref_title_start_on_boot">اجرا هنگام روشن شدن</string>
+    <string name="pref_description_start_on_boot">اجرای خودکار TRIfA پس از روشن شدن گوشی.\n\nدر Android 10 و جدیدتر باید اجازه \"نمایش روی برنامه‌های دیگر\" را هم به TRIfA بدهید؛ هنگام فعال‌سازی یک پنجره این را توضیح می‌دهد.</string>
+    <string name="pref_title_use_incognito_keyboard2">صفحه‌کلید ناشناس</string>
+    <string name="pref_description_use_incognito_keyboard2">از صفحه‌کلید می‌خواهد کلمات تایپ‌شده را یاد نگیرد و ذخیره نکند. همه صفحه‌کلیدها این را رعایت نمی‌کنند.</string>
+    <string name="pref_description_allow_push_server_sunup">استفاده از سرور Mozilla sunup برای تحویل پوش.\n\nهشدار: sunup حساب کاربری و احراز هویت ندارد. هر کسی که توکن پوش شما را بداند می‌تواند مشترک شود و ببیند چه زمانی پوش دریافت می‌کنید (فراداده زمانی). فقط اگر این را می‌پذیرید فعال کنید.</string>
     <string name="layout___full_export">خروجی کامل (همه در zip)</string>
     <string name="layout___full_import">ورود کامل (بازیابی همه از zip)</string>
     <string name="full_import_confirm_title">ورود کامل</string>

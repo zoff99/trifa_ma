@@ -1,28 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pref_description_video_uv_reversed">Apversti UV plokščių tvarką kameros vaizde</string>
+    <string name="pref_description_video_uv_reversed">Sukeičia kameros vaizdo U/V spalvų plokštumas. Naudokite tik jei siunčiamo vaizdo spalvos jūsų telefone neteisingos ar sukeistos.</string>
     <string name="title_activity_conferencepeerinfo">Bendro informacija</string>
-    <string name="pref_title_X_battery_saving_mode">Baterijos taupymo režimas</string>
-    <string name="pref_description_force_udp_only">Tai priverstinai įjungs tik UDP režimą, kai kurie kontaktai gali būti nepasiekiami, kai įjungtas šis režimas
-\nPokyčiui pritaikyti reikia PALEISTI IŠ NAUJO!</string>
-    <string name="pref_title_force_udp_only">Priverstinai naudoti UDP režimą</string>
-    <string name="pref_description_udp_enabled">Daugeliui mobilių prietaisų UDP padidins interneto srautą.
-\nPokyčiui pritaikyti reikia PALEISTI IŠ NAUJO
-\nNumatytasis režimas IŠJUNGTA</string>
+    <string name="pref_title_X_battery_saving_mode">Baterijos taupymas (eksperimentinis)</string>
+    <string name="pref_description_force_udp_only">Naudoti tik UDP, be atsarginių TCP retransliatorių. Kai kurie kontaktai gali tapti nepasiekiami. Naudokite tik jei žinote, kad to reikia.\n\nReikia paleisti iš naujo.</string>
+    <string name="pref_title_force_udp_only">Tik UDP</string>
+    <string name="pref_description_udp_enabled">Naudoti UDP Tox ryšiams. Mobiliajame tai paprastai reiškia gerokai daugiau duomenų. Pagal numatymą išjungta.\n\nReikia paleisti iš naujo.</string>
     <string name="title_activity_calling">Skambinti</string>
-    <string name="pref_title_mic_gain_factor">Mikrofono stiprumas</string>
+    <string name="pref_title_mic_gain_factor">Mikrofono stiprinimas</string>
     <string name="title_activity_crash">Triktis</string>
     <string name="layout___peer_name">Bendro vardas</string>
     <string name="layout___relay_pubkey">Relay viešasis raktas:</string>
     <string name="layout___remove_own_relay">Pašalinti savo Relay</string>
     <string name="layout___friends_relay_pubkey">Draugų Relay viešas raktas:</string>
     <string name="layout___remove_friends_relay">Pašalinti Draugų Relay</string>
-    <string name="pref_description_X_audio_play_buffer_custom">!! Bandoma !!
-\nGarso grotuvo buferis bitais, nustatykite į 0, kad išjungtumėte reguliavimą</string>
-    <string name="pref_description_local_discovery_enabled">Naudotis mazgus vietiniame LAN, kad prijungti bootstrap</string>
-    <string name="pref_description_h264_encoder_use_intra_refresh">H264 enkoderis turėtų naudoti intra atnaujinimo kadrus</string>
-    <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra atnaujinimas</string>
-    <string name="pref_title_video_uv_reversed">Apversti vaizdo įrašo UV</string>
+    <string name="pref_description_X_audio_play_buffer_custom">Nustatyti garso atkūrimo buferio dydį (baitais), kad būtų pataisytas trūkinėjantis ar vėluojantis skambučių garsas. 0 naudoja automatinę reikšmę. Keiskite tik jei kyla atkūrimo problemų.</string>
+    <string name="pref_description_local_discovery_enabled">Rasti ir naudoti Tox mazgus vietiniame tinkle paleidimui. Naudinga tik LAN arba be interneto.</string>
+    <string name="pref_description_h264_encoder_use_intra_refresh">Naudoti intra-refresh vietoje pilnų pagrindinių kadrų H264 vaizdui. Gali sumažinti trūkčiojimą esant silpnam ryšiui; palikite įjungtą, nebent kyla vaizdo problemų.</string>
+    <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra-refresh</string>
+    <string name="pref_title_video_uv_reversed">Sukeisti vaizdo UV plokštumas</string>
     <string name="layout___export">Eksportuoti</string>
     <string name="layout___copy">Kopijuoti</string>
     <string name="layout___online">Prisijungės /-usi</string>
@@ -123,69 +119,62 @@
     <string name="pref_title_new_message_notifications">Naujų žinučių pranešimai</string>
     <string name="pref_header_notifications">Pranešimai</string>
     <string name="pref_title_system_sync_settings">Sistemos sinchronizavimo nustatymai</string>
-    <string name="pref_description_X_battery_saving_timeout">Numatyta reikšmė yra 15 minučių</string>
-    <string name="pref_title_X_battery_saving_timeout">Laiko nustatymas, baterijos taupymo režime neprisijungus</string>
-    <string name="pref_description_X_audio_recording_frame_size">Numatytas dydis yra 40 ms</string>
-    <string name="pref_title_X_audio_recording_frame_size">Garso įrašymo dažnio dydis</string>
-    <string name="pref_description_min_audio_samplingrate_out">Numatytoji reikšmė 48000 Hz</string>
-    <string name="pref_title_min_audio_samplingrate_out">Garso pavyzdžių dažnis</string>
+    <string name="pref_description_X_battery_saving_timeout">Kiek laiko Tox miega tarp patikrinimų baterijos taupymo režimu. Numatyta: 15 minučių.</string>
+    <string name="pref_title_X_battery_saving_timeout">Baterijos taupymo intervalas (eksperimentinis)</string>
+    <string name="pref_description_X_audio_recording_frame_size">Kiekvieno įrašomo garso kadro dydis. Numatyta: 40 ms.</string>
+    <string name="pref_title_X_audio_recording_frame_size">Įrašymo kadro dydis (eksperimentinis)</string>
+    <string name="pref_description_min_audio_samplingrate_out">Numatytasis 48000 Hz diskretizavimo dažnis tinka daugumai įrenginių.</string>
+    <string name="pref_title_min_audio_samplingrate_out">Garso diskretizavimo dažnis</string>
     <string name="pref_title_sync_frequency">Sinchronizavimo dažnis</string>
     <string name="pref_header_data_sync">Duomenys ir sinchronizavimas</string>
     <string name="pref_title_add_friends_to_messages">Pridėti draugų prie žinučių</string>
-    <string name="pref_title_X_audio_play_buffer_custom">Garso grotuvo buferis</string>
-    <string name="pref_description_X_eac_delay_ms">!! Bandoma !!
-\nAEC užlaikymas ms</string>
-    <string name="pref_title_X_eac_delay_ms">AEC užlaikymas</string>
-    <string name="pref_description_X_tox_set_do_not_sync_av">!! Bandoma !!
-\nNesinchronizuoti Vaizdo ar Garso. Įjungti tik paskutiniu atveju, kai turite vaizdo skambučio problemų.</string>
-    <string name="pref_title_X_tox_set_do_not_sync_av">NEsinchronizuoti AV</string>
-    <string name="pref_description_X_misc_button_enabled">!! Bandoma !!
-\nPridėti mygtuką skambinimo lange, fiksuotos žinutės siuntimui</string>
-    <string name="pref_title_X_misc_button_enabled">Kt. Mygtukas</string>
-    <string name="pref_description_X_battery_saving_mode">!! Bandoma !!
-\nTai mažiau iškraus bateriją, tačiau užtruks ilgiau siųsti ir gauti žinutes.
-\nGali būti ir kitų blogų efektų!</string>
+    <string name="pref_title_X_audio_play_buffer_custom">Garso atkūrimo buferis (eksperimentinis)</string>
+    <string name="pref_description_X_eac_delay_ms">Delsa (ms), kurią aido slopintuvas naudoja garsiakalbio ir mikrofono signalams suderinti. Keiskite tik jei girdite aidą ir žinote tinkamą reikšmę savo įrenginiui. Numatyta: 80 ms.</string>
+    <string name="pref_title_X_eac_delay_ms">Aido slopinimo delsa (eksperimentinis)</string>
+    <string name="pref_description_X_tox_set_do_not_sync_av">Nebesinchronizuoti garso ir vaizdo srautų. Paskutinė išeitis, jei vaizdo skambučiai vis nepavyksta. Eksperimentinis.</string>
+    <string name="pref_title_X_tox_set_do_not_sync_av">Nesinchronizuoti garso/vaizdo (eksperimentinis)</string>
+    <string name="pref_description_X_misc_button_enabled">Rodo skambučio ekrane mygtuką, kuris siunčia nustatytą žinutę. Eksperimentinis.</string>
+    <string name="pref_title_X_misc_button_enabled">Greitos žinutės mygtukas (eksperimentinis)</string>
+    <string name="pref_description_X_battery_saving_mode">Šiek tiek taupo bateriją, leisdamas Tox miegoti tarp patikrinimų.\n\nTrūkumas: žinutės siunčiamos ir ateina lėčiau, gali būti ir kitų pasekmių. Eksperimentinis.</string>
     <string name="pref_description_X_use_native_audio_play">!! Bandoma !!
 \nNaudoti vietinę garso išvestį garsui leisti</string>
     <string name="pref_title_X_use_native_audio_play">Vietinė garso sistema</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Jei yra problemų su ekrano išsijunginėju skambučio metu, išjunkite</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">Išjungti ekraną</string>
-    <string name="pref_description_U_keep_nospam">Išlaikyti NoSpam reikšmę. Nesaugu, įjunkite tik jei žinote ką darote!</string>
-    <string name="pref_title_U_keep_nospam">Išlaikyti NoSpam</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">Leisti ekranui užgesti balso skambučio metu, kad būtų taupoma baterija. Jei skambučiai veikia blogai užgesus ekranui, išjunkite.</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">Leisti išjungti ekraną skambučio metu</string>
+    <string name="pref_description_U_keep_nospam">Išlaikyti tą pačią NoSpam reikšmę.\n\nNesaugu: tai silpnina apsaugą nuo šlamšto. Įjunkite tik jei suprantate pasekmes.</string>
+    <string name="pref_title_U_keep_nospam">Išlaikyti NoSpam (nesaugu)</string>
     <string name="pref_title_local_discovery_enabled">LAN radimas</string>
-    <string name="pref_description_conference_show_system_messages">Rodyti sistemos pranešimus konferencijose</string>
-    <string name="pref_title_conference_show_system_messages">Sistemos pranešimai</string>
-    <string name="pref_description_set_fps">Bandyti nustatyti 15kps vaizdo kadrų dažnį, dėl to programa gali neveikti kai kuriuose telefonuose</string>
-    <string name="pref_title_set_fps">Nustatyti kps</string>
-    <string name="pref_description_fps_half">Vaizdo kadrų dažnis 1/2 : 12kps, vietoje 25kps</string>
-    <string name="pref_title_fps_half">Mažiau kps (kadrų per sekundę)</string>
-    <string name="pref_description_orbot_enabled">Norint naudoti, privalote įdiegti Orbot.
-\nPokyčiui pritaikyti reikia PALEISTI IŠ NAUJO!</string>
-    <string name="pref_title_orbot_enabled">Leisti Tor tarpininkavimą</string>
-    <string name="pref_title_udp_enabled">Leisti UDP</string>
-    <string name="pref_description_higher_audio_quality">Naudoti geresnę garso kokybę.
-\nPokyčiui pritaikyti būtina PALEISTI IŠ NAUJO!</string>
+    <string name="pref_description_conference_show_system_messages">Rodyti prisijungimus/išėjimus ir kitus sistemos pranešimus konferencijų (grupių) pokalbiuose.</string>
+    <string name="pref_title_conference_show_system_messages">Konferencijų sistemos pranešimai</string>
+    <string name="pref_description_set_fps">Bandoma riboti vaizdą iki 15 kadrų/s. Kai kuriuose telefonuose gali strigti; įjunkite tik jei reikia.</string>
+    <string name="pref_title_set_fps">Riboti iki 15 kadrų/s</string>
+    <string name="pref_description_fps_half">Siųsti vaizdą perpus mažesniu kadrų dažniu (apie 12 vietoj 25 kadrų/s), kad būtų taupomi duomenys ir procesorius.</string>
+    <string name="pref_title_fps_half">Pusė kadrų dažnio</string>
+    <string name="pref_description_orbot_enabled">Siųsti Tox srautą per Tor tinklą naudojant Orbot (turi būti įdiegtas), slepiant jūsų IP nuo kontaktų ir pradinių mazgų.\n\nReikia paleisti iš naujo.</string>
+    <string name="pref_title_orbot_enabled">Srautas per Tor (Orbot)</string>
+    <string name="pref_title_udp_enabled">Įjungti UDP</string>
+    <string name="pref_description_higher_audio_quality">Aukštesnė kokybė skamba geriau, bet naudoja daugiau duomenų.\n\nReikia paleisti iš naujo.</string>
     <string name="pref_title_higher_audio_quality">Garso kokybė</string>
-    <string name="pref_description_mic_gain_factor">Nustatyti didesnį stiprumą, jei jūsų mikrofonas įrašo žemu garsu</string>
-    <string name="pref_description_camera_get_preview_format">Parodomasis kameros formatas kai kuriuose telefonuose gali būti netikslus</string>
-    <string name="pref_title_camera_get_preview_format">Parodomasis kameros formatas</string>
+    <string name="pref_description_mic_gain_factor">Sustiprinti mikrofoną, jei kiti jus girdi per tyliai. Didinkite tik kiek reikia.</string>
+    <string name="pref_description_camera_get_preview_format">Pakeičia kameros peržiūros pikselių formatą. Reikia tik jei peržiūra jūsų telefone atrodo neteisingai (pvz., sugadintos spalvos).</string>
+    <string name="pref_title_camera_get_preview_format">Kameros peržiūros formatas</string>
     <string name="pref_description_global_font_size">Pasirinkti šrifto dydį</string>
     <string name="pref_title_global_font_size">Šrifto dydis</string>
-    <string name="pref_description_video_cam_resolution">Kokią raišką naudoti vaizdo skambučiams</string>
+    <string name="pref_description_video_cam_resolution">Siunčiamo vaizdo raiška. Didesnė atrodo geriau, bet naudoja daugiau duomenų ir procesoriaus.</string>
     <string name="pref_title_video_cam_resolution">Kameros raiška</string>
     <string name="pref_description_higher_video_quality">Naudoti geresnę vaizdo kokybę
 \nPokyčiui pritaikyti būtina PALEISTI IŠ NAUJO!</string>
     <string name="pref_title_higher_video_quality">Vaizdo kokybė</string>
     <string name="pref_description_software_echo_cancel">Naudoti programinės įrangos aido blokavimą</string>
     <string name="pref_title_software_echo_cancel">Aido blokavimas</string>
-    <string name="pref_description_auto_accept_video">Automatiškai priimti vaizdo įrašus iki 40 MBaitų dydžio</string>
+    <string name="pref_description_auto_accept_video">Automatiškai atsisiųsti gaunamus vaizdo įrašus iki 40 MB.</string>
     <string name="pref_title_auto_accept_video">Automatiškai priimti vaizdo įrašus</string>
-    <string name="pref_description_auto_accept_image">Automatiškai priimti paveikslėlius ir nuotraukas iki 12 MBaitų dydžio</string>
+    <string name="pref_description_auto_accept_image">Automatiškai atsisiųsti gaunamus paveikslėlius ir nuotraukas iki 12 MB.</string>
     <string name="pref_title_auto_accept_image">Automatiškai priimti paveikslėlius</string>
     <string name="pref_header_general">Bendri</string>
     <string name="settings_toolbar_title">Nustatymai</string>
     <string name="title_activity_maintenance">Palaikymas</string>
-    <string name="title_activity_share">Atverti su TRIfA</string>
+    <string name="title_activity_share">atverti su TRIfAma</string>
     <string name="title_activity_check_password">Įveskite slaptažodį</string>
     <string name="title_activity_set_password">Nustatyti slaptažodį</string>
     <string name="title_activity_aboutpage">Apie</string>
@@ -214,34 +203,29 @@
     <string name="pref_title_toxirc_muted_peers_01">Toxirc Bridge nutildyti vartotojai</string>
     <string name="pref_description_compact_chatlist">Pateikite susirašinėjimus kompaktiškiau taupydami vietą</string>
     <string name="pref_title_compact_chatlist">Suglaudinti susirašinėjimų sąrašą</string>
-    <string name="pref_description_window_security">Įgalinus šį nustatymą, prie veiklų bus pridėta FLAG_SECURE.
-\nTai apsaugos nuo ekrano nuotraukų darymo, ekrano vaizdo įrašinėjimo bei turinio rodymo \"Naujausieji\" peržiūroje</string>
-    <string name="pref_title_window_security">neleisti daryti ekrano nuotraukų</string>
-    <string name="pref_description_start_on_boot">startuoti aplikaciją po įrenginio paleidimo.
-\nGoogle to nebeleidžia pradedant nuo Android 10</string>
-    <string name="pref_title_start_on_boot">startuoti paleidus įrenginį</string>
+    <string name="pref_description_window_security">Slėpti TRIfA turinį ekrano kopijose, ekrano įrašuose ir naujausių programų peržiūroje (Android FLAG_SECURE).</string>
+    <string name="pref_title_window_security">Blokuoti ekrano kopijas</string>
+    <string name="pref_description_start_on_boot">Automatiškai paleisti TRIfA įjungus telefoną.\n\nAndroid 10 ir naujesnėse versijose taip pat reikia leisti TRIfA \"Rodyti virš kitų programų\"; įjungiant tai paaiškins langas.</string>
+    <string name="pref_title_start_on_boot">Paleisti įjungus</string>
     <string name="layout___migdb_do_not_close">NEUŽDARYKITE šio ekrano</string>
     <string name="messages_search_default_text">ieškoti ...</string>
     <string name="MainActivity_yes_button">taip</string>
-    <string name="pref_description_auto_accept_all_upto">Automatiškai priimti visus failus iki 200 MBaitų dydžio</string>
+    <string name="pref_description_auto_accept_all_upto">Automatiškai atsisiųsti gaunamus bet kokio tipo failus iki 200 MB.</string>
     <string name="pref_title_auto_accept_all_upto">Automatiškai priimti visus failus</string>
-    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">bendrinti failus su TRIfA per bendrinimo ketinimą.</string>
-    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">dalytis failais</string>
+    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Leisti kitoms programoms bendrinti failus su TRIfA per Android bendrinimo meniu.</string>
+    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Gauti bendrinamus failus</string>
     <string name="layout___own_pushurl">Push URL:</string>
     <string name="layout___remove_own_pushurl">pašalinti Push URL</string>
     <string name="layout___friends_pushurl">Draugo Push URL:</string>
     <string name="layout___remove_friends_pushurl">pašalinti draugo Push URL</string>
-    <string name="pref_description_use_push_service">ĮSPĖJIMAS: siekiant taupyti bateriją ir pralaidumą, bus naudojamas Google FCM arba Unified Push.
-\nPrograma tiesiogiai (ne per Tox) užmegs HTTPS: ryšius su kai kuriais PUSH serveriais.
-\nAktyvuokite tai tik tuo atveju, jei su tuo sutinkate.
-\nŠiai funkcijai reikalinga įdiegta Tox Push Message programa.</string>
-    <string name="pref_title_use_push_service">Naudoti Push paslaugą</string>
-    <string name="pref_title_download_push_msg_app">Atsisiųsti Push žinučių programėlę</string>
+    <string name="pref_description_use_push_service">Taupyti bateriją ir duomenis gaunant pažadinimo pranešimus (Google FCM arba UnifiedPush), o ne laikant Tox nuolat prisijungusį.\n\nTrūkumas: TRIfA jungiasi prie push serverių per HTTPS ne per Tox, todėl gali paaiškėti, kada gaunate žinutes. Reikia įdiegtos programos Tox Push Message. Įjunkite tik jei su tuo sutinkate.</string>
+    <string name="pref_title_use_push_service">Naudoti push paslaugą</string>
+    <string name="pref_title_download_push_msg_app">Gauti programą Tox Push Message</string>
     <string name="layout___conf_title">Pavadinimas:</string>
     <string name="layout___conf_id">Konferencijos ID:</string>
     <string name="title_activity_conferenceinfo">Konferencijos informacija</string>
-    <string name="pref_title_speakerphone_tweak">Garsiakalbio pataisymas skambučiams</string>
-    <string name="pref_description_speakerphone_tweak">Jei skambučio metu programėlė neperjungiama į garsiakalbį, pabandykite įjungti šią pataisą.</string>
+    <string name="pref_title_speakerphone_tweak">Garsiakalbio pataisa</string>
+    <string name="pref_description_speakerphone_tweak">Sprendimas telefonams, kurie skambučio metu neperjungia į garsiakalbį. Įjunkite tik jei turite šią problemą.</string>
     <string name="pref_title_use_camera_x">Fono pašalinimas</string>
     <string name="pref_description_use_camera_x">!! Eksperimentinis !!
 \nVaizdo skambučiuose naudokite „CameraX“ ir pašalinkite foną
@@ -249,7 +233,7 @@
     <string name="join_public_activity_name">Prisijungti prie viešos grupės</string>
     <string name="add_public_group_activity_name">Sukurti viešą grupę</string>
     <string name="title_activity_groupinfo">Grupės informacija</string>
-    <string name="pref_title_use_incognito_keyboard2">inkognito klaviatūra</string>
+    <string name="pref_title_use_incognito_keyboard2">Inkognito klaviatūra</string>
     <string name="add_group_activity_name">Sukurti privačią grupę</string>
     <string name="group_message_list_activity_name">Grupė</string>
     <string name="invite_friend_success">Gavote prašymą draugauti</string>
@@ -262,13 +246,13 @@
     <string name="layout___group_mypubjkey2">Mano viešasis raktas:</string>
     <string name="FriendListHolder_toggle_notification_silent_title">Perjungti pranešimą</string>
     <string name="FriendListHolder_toggle_notification_silent_message">Ar norite perjungti šio draugo pranešimų garsą\?</string>
-    <string name="pref_title_message_paging_num_msgs_per_page">Žinučių kiekis puslapyje</string>
-    <string name="pref_title_allow_push_server_ntfy">Leisti ntfy.sh serverį</string>
+    <string name="pref_title_message_paging_num_msgs_per_page">Įkeliamos žinutės pokalbyje</string>
+    <string name="pref_title_allow_push_server_ntfy">Leisti ntfy.sh push serverį</string>
     <string name="pref_title_allow_enable_ngc_features">NGC – nauji grupiniai pokalbiai</string>
     <string name="pref_description_enable_ngc_features">!! Eksperimentinis !!
 \nTai NE pilnai veikia!!</string>
-    <string name="pref_description_message_paging_num_msgs_per_page">Nustatyti žinučių, kurios bus rodomos viename puslapyje, skaičių. 0 reiškia, kad puslapiai nebus rodomi</string>
-    <string name="pref_description_allow_push_server_ntfy">ĮSPĖJIMAS: leidimas ntfy.sh serveriui gauti tiesioginius pranešimus, gali nutekėti jūsų laiko žymų metaduomenys, kai gaunate tiesioginius pranešimus, jei draugas užsiprenumeruoja su jūsų tiesioginiu prieigos raktu. ntfy.sh neturi slaptažodžių ir jame NĖRA autentifikavimo. jūs buvote įspėti.</string>
+    <string name="pref_description_message_paging_num_msgs_per_page">Atverti pokalbius greičiau įkeliant tik naujausias N žinučių. 0 įkelia viską. Jei yra senesnių žinučių, atsiranda mygtukas joms visoms įkelti.</string>
+    <string name="pref_description_allow_push_server_ntfy">Naudoti ntfy.sh push pranešimams.\n\nĮspėjimas: ntfy.sh neturi paskyrų ir autentifikavimo. Kas sužinos jūsų push žetoną, gali jį prenumeruoti ir matyti, kada gaunate pranešimus (laiko metaduomenys). Įjunkite tik jei su tuo sutinkate.</string>
     <string name="join_public_group_joined">Jūs prisijungėte prie viešos grupės</string>
     <string name="add_public_group_failed">Nepavyko sukurti viešos grupės</string>
     <string name="add_group_activity_add">Sukurti grupę</string>
@@ -284,14 +268,14 @@
     <string name="add_private_group_failed">Nepavyko sukurti privačios grupės</string>
     <string name="add_private_group_success">Sukūrėte privačią grupę</string>
     <string name="layout___group_myname2">mano vardas grupėje:</string>
-    <string name="pref_title_custom_bootstrap_nodes">Naudoti pasirinktinius įkrovos mazgus</string>
+    <string name="pref_title_custom_bootstrap_nodes">Savas pradinis mazgas</string>
     <string name="layout___add_friend">Pridėti draugą</string>
     <string name="add_friend_success">Pridėjote naują draugą</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Ar norite atšaukti šį failų perdavimą\?</string>
     <string name="add_friend_failed">pridėti draugo nepavyko</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">atšaukti failų perdavimą</string>
     <string name="title_activity_grouppeerinfo">Grupės bendro informacija</string>
-    <string name="pref_description_allow_open_encrypted_file_via_intent">atidaryti failus tiesiai iš užšifruotos saugyklos naudodami „Intent“. Tai gali būti pavojinga, nes kitos kenkėjiškos programos gali atidaryti kitus failus šifruotoje TRIfA saugykloje.</string>
+    <string name="pref_description_allow_open_encrypted_file_via_intent">Leisti kitoms programoms atverti failus tiesiai iš TRIfA šifruotos saugyklos.\n\nĮspėjimas: kenkėjiška programa galėtų taip perskaityti kitus jūsų šifruotos saugyklos failus. Įjunkite tik jei reikia.</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">atšaukti failų perdavimą</string>
     <string name="MainActivity_setup_push_tip_title">Nustatyti tiesioginį pranešimą</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Pašalinti profilio nuotrauką</string>
@@ -299,14 +283,13 @@
     <string name="add_group_activity_help">Sukurti naują privačią (tik su pakvietimu) grupę su nurodytu grupės pavadinimu.</string>
     <string name="join_public_group_activity_help">Prisijungti prie viešos grupės su nurodytu grupės ID.</string>
     <string name="add_public_group_activity_help">Sukurti naują viešą grupę su nurodytu grupės pavadinimu.</string>
-    <string name="pref_title_allow_open_encrypted_file_via_intent">atidaryti failus iš užšifruotos saugyklos</string>
+    <string name="pref_title_allow_open_encrypted_file_via_intent">Atverti šifruotus failus kitose programose</string>
     <string name="invite_join_group_success">Buvote pakviestas į grupę</string>
     <string name="invite_join_conference_success">Jūs buvote pakviesti į konferencijų grupę</string>
-    <string name="pref_description_use_incognito_keyboard2">įjungti, kad nurodytumėte klaviatūrai nesimokyti iš įvestų žodžių</string>
+    <string name="pref_description_use_incognito_keyboard2">Prašyti klaviatūros nesimokyti ir nesaugoti rašomų žodžių. Ne visos klaviatūros to paiso.</string>
     <string name="layout___capabilities">Galimybės:</string>
     <string name="layout___load_network_connections">įkelti tinklo ryšius</string>
-    <string name="join_public_group_activity_warning">Įspėjimas:
-\nprisijungimas prie viešos grupės per grupės ID dar neveikia!!</string>
+    <string name="join_public_group_activity_warning">Įspėjimas:\nprisijungimas prie viešos grupės pagal grupės ID dar veikia nepatikimai!!</string>
     <string name="layout___audio_roundtrip_test_start">Garso delsos testas</string>
     <string name="layout___full_export">Pilnas eksportas (viskas į zip)</string>
     <string name="layout___full_import">Pilnas importas (atkurti viską iš zip)</string>

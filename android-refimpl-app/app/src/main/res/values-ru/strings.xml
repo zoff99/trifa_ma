@@ -16,67 +16,59 @@
     <string name="title_activity_aboutpage">О программе</string>
     <string name="title_activity_set_password">Установка пароля</string>
     <string name="title_activity_check_password">Введите пароль</string>
-    <string name="title_activity_share">открыть в TRIfA</string>
+    <string name="title_activity_share">открыть в TRIfAma</string>
     <string name="title_activity_maintenance">Техническое обслуживание</string>
     <string name="settings_toolbar_title">Настройки</string>
     <string name="pref_header_general">Общие</string>
-    <string name="pref_title_auto_accept_image">автоматически принимать изображения</string>
-    <string name="pref_description_auto_accept_image">автоматически принимать изображения и фотографии размером до 12 МБ</string>
-    <string name="pref_title_video_uv_reversed">поменять UV в видео</string>
-    <string name="pref_description_video_uv_reversed">Обратный порядок плоскостей UV в видео камеры</string>
+    <string name="pref_title_auto_accept_image">Автоприём изображений</string>
+    <string name="pref_description_auto_accept_image">Автоматически загружать входящие изображения и фото до 12 МБ.</string>
+    <string name="pref_title_video_uv_reversed">Поменять UV-плоскости видео</string>
+    <string name="pref_description_video_uv_reversed">Меняет местами цветовые плоскости U/V видео с камеры. Используйте, только если исходящее видео на вашем телефоне имеет неверные или перепутанные цвета.</string>
     <string name="pref_title_software_echo_cancel">Эхоподавление</string>
     <string name="pref_description_software_echo_cancel">Использовать программное эхоподавление</string>
     <string name="pref_title_higher_video_quality">Качество видео</string>
     <string name="pref_description_higher_video_quality">Использовать улучшенное качество видео.
 \nТребуется перезапуск!</string>
-    <string name="pref_title_camera_get_preview_format">Формат предварительного просмотра камеры</string>
-    <string name="pref_description_camera_get_preview_format">Формат предварительного просмотра камеры на некоторых телефонах неверен</string>
+    <string name="pref_title_camera_get_preview_format">Формат превью камеры</string>
+    <string name="pref_description_camera_get_preview_format">Изменяет формат пикселей превью камеры. Нужно, только если превью на вашем телефоне выглядит неправильно (например, искажённые цвета).</string>
     <string-array name="pref_camera_get_preview_format_titles">
         <item>по умолчанию: YV12</item>
         <item>некоторые телефоны: NV21</item>
     </string-array>
     <string name="pref_title_higher_audio_quality">Качество звука</string>
-    <string name="pref_description_higher_audio_quality">Использовать улучшенное качество звука.
-\nТребуется перезапуск!</string>
+    <string name="pref_description_higher_audio_quality">Более высокое качество звучит лучше, но расходует больше трафика.\n\nТребуется перезапуск.</string>
     <string-array name="pref_higher_audio_quality_titles">
         <item>низкий \n(6 кбит /с)</item>
         <item>нормальный \n(32 кбит /с)</item>
         <item>высокая \n(64 кбит /с)</item>
     </string-array>
-    <string name="pref_title_udp_enabled">включить UDP</string>
-    <string name="pref_description_udp_enabled">на большинстве мобильных устройств UDP потребляет больше интернет-трафика.
-\nТребуется перезапуск!
-\nПо умолчанию выключено</string>
-    <string name="pref_title_orbot_enabled">включить Tor-прокси</string>
-    <string name="pref_description_orbot_enabled">Для использования этой опции нужно установить Orbot.
-\nТребуется перезапуск!</string>
-    <string name="pref_title_fps_half">снизить количество кадров в секунду</string>
-    <string name="pref_description_fps_half">Снизить частоту кадров вдвое: 12 кадров в секунду вместо 25 кадров в секунду</string>
-    <string name="pref_title_set_fps">установить количество кадров в секунду</string>
-    <string name="pref_description_set_fps">попробуйте выставить 15 кадров в секунду. На некоторых телефонах это может привести к сбою</string>
+    <string name="pref_title_udp_enabled">Включить UDP</string>
+    <string name="pref_description_udp_enabled">Использовать UDP для соединений Tox. На мобильных это обычно заметно увеличивает расход трафика. По умолчанию выключено.\n\nТребуется перезапуск.</string>
+    <string name="pref_title_orbot_enabled">Трафик через Tor (Orbot)</string>
+    <string name="pref_description_orbot_enabled">Направлять трафик Tox через сеть Tor с помощью Orbot (должен быть установлен), скрывая ваш IP от контактов и начальных узлов.\n\nТребуется перезапуск.</string>
+    <string name="pref_title_fps_half">Половина частоты кадров</string>
+    <string name="pref_description_fps_half">Отправлять видео с половинной частотой кадров (около 12 вместо 25 к/с), чтобы экономить трафик и процессор.</string>
+    <string name="pref_title_set_fps">Ограничить до 15 к/с</string>
+    <string name="pref_description_set_fps">Пытаться ограничить видео до 15 к/с. На некоторых телефонах возможен сбой; включайте только при необходимости.</string>
     <string name="pref_title_display_name">Показать имя</string>
     <string name="pref_default_display_name">Джон Смит</string>
-    <string name="pref_title_conference_show_system_messages">Системные сообщения</string>
-    <string name="pref_description_conference_show_system_messages">Показывать системные сообщения в конференциях</string>
+    <string name="pref_title_conference_show_system_messages">Системные сообщения конференций</string>
+    <string name="pref_description_conference_show_system_messages">Показывать входы/выходы и другие системные уведомления в конференциях (группах).</string>
     <string name="pref_title_local_discovery_enabled">Обнаружение в локальной сети</string>
-    <string name="pref_description_local_discovery_enabled">использовать начальные узлы из локальной сети</string>
-    <string name="pref_title_U_keep_nospam">сохранить NoSpam</string>
-    <string name="pref_description_U_keep_nospam">сохранить значение NoSpam. Это небезопасно! Активируйте только если вы знаете, что делаете!</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">Выключить экран</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Если у вас возникли проблемы с отключением экрана при аудиозвонках, отключите эту функцию</string>
+    <string name="pref_description_local_discovery_enabled">Находить и использовать узлы Tox в локальной сети для начальной загрузки. Полезно в сетях только LAN или без интернета.</string>
+    <string name="pref_title_U_keep_nospam">Сохранять NoSpam (небезопасно)</string>
+    <string name="pref_description_U_keep_nospam">Сохранять одно и то же значение NoSpam.\n\nНебезопасно: это ослабляет защиту от спама. Включайте, только если понимаете последствия.</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">Выключение экрана в звонке</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">Разрешить экрану гаснуть во время голосового звонка, чтобы экономить батарею. Если звонки при выключенном экране работают плохо, отключите.</string>
     <string name="pref_title_X_use_native_audio_play">Родная аудиосистема</string>
     <string name="pref_description_X_use_native_audio_play">!! Экспериментальная функция !!
 \nИспользовать родную аудиосистему для воспроизведения звука</string>
-    <string name="pref_title_X_battery_saving_mode">Режим экономии заряда батареи</string>
-    <string name="pref_description_X_battery_saving_mode">!! Экспериментальная функция !!
-\nСэкономить чуть больше батареи за счёт замедленного обмена сообщениями.
-\nВозможны другие побочные эффекты!</string>
-    <string name="pref_title_X_misc_button_enabled">Кнопка «Разное»</string>
-    <string name="pref_description_X_misc_button_enabled">!! Экспериментальная функция !!
-\nдобавить на экран звонков кнопку для отправки фиксированного сообщения</string>
-    <string name="pref_title_X_eac_delay_ms">Задержка AEC</string>
-    <string name="pref_description_X_eac_delay_ms">!! Экспериментальная функция !!
-\nЗадержка AEC в мс</string>
+    <string name="pref_title_X_battery_saving_mode">Экономия батареи (эксперимент.)</string>
+    <string name="pref_description_X_battery_saving_mode">Немного экономит батарею: Tox спит между проверками.\n\nМинус: сообщения отправляются и приходят медленнее, возможны и другие побочные эффекты. Экспериментально.</string>
+    <string name="pref_title_X_misc_button_enabled">Кнопка быстрого сообщения (эксперимент.)</string>
+    <string name="pref_description_X_misc_button_enabled">Показывать на экране звонка кнопку, отправляющую заданное сообщение. Экспериментально.</string>
+    <string name="pref_title_X_eac_delay_ms">Задержка эхоподавления (эксперимент.)</string>
+    <string name="pref_description_X_eac_delay_ms">Задержка (в мс), с которой эхоподавитель согласует сигналы динамика и микрофона. Меняйте, только если есть эхо и вы знаете нужное значение для своего устройства. По умолчанию: 80 мс.</string>
     <string name="pref_title_add_friends_to_messages">Добавить друзей в сообщения</string>
     <string-array name="pref_example_list_titles">
         <item>Всегда</item>
@@ -85,24 +77,24 @@
     </string-array>
     <string name="pref_header_data_sync">Данные и синхронизация</string>
     <string name="pref_title_sync_frequency">Частота синхронизации</string>
-    <string name="pref_title_min_audio_samplingrate_out">Частота дискретизации звука</string>
-    <string name="pref_description_min_audio_samplingrate_out">Значение по умолчанию 48000 Гц</string>
+    <string name="pref_title_min_audio_samplingrate_out">Частота дискретизации</string>
+    <string name="pref_description_min_audio_samplingrate_out">Частота дискретизации 48000 Гц используется по умолчанию и подходит большинству устройств.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Авто</item>
         <item>8000 Гц</item>
         <item>16000 Гц</item>
         <item>48000 Гц</item>
     </string-array>
-    <string name="pref_title_X_audio_recording_frame_size">Размер кадра звукозаписи</string>
-    <string name="pref_description_X_audio_recording_frame_size">По умолчанию установлено значение 40 мс</string>
+    <string name="pref_title_X_audio_recording_frame_size">Размер кадра записи (эксперимент.)</string>
+    <string name="pref_description_X_audio_recording_frame_size">Размер каждого записываемого аудиокадра. По умолчанию: 40 мс.</string>
     <string-array name="X_audio_recording_frame_size_titles">
         <item>120</item>
         <item>60</item>
         <item>40</item>
         <item>20</item>
     </string-array>
-    <string name="pref_title_X_battery_saving_timeout">Автономное время в режиме экономии батареи</string>
-    <string name="pref_description_X_battery_saving_timeout">По умолчанию установлено 15 минут</string>
+    <string name="pref_title_X_battery_saving_timeout">Интервал экономии батареи (эксперимент.)</string>
+    <string name="pref_description_X_battery_saving_timeout">Сколько Tox спит между проверками в режиме экономии батареи. По умолчанию: 15 минут.</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -217,25 +209,22 @@
     <string name="layout___online">В сети</string>
     <string name="layout___copy">Копировать</string>
     <string name="layout___export">Экспорт</string>
-    <string name="pref_description_X_audio_play_buffer_custom">!! Экспериментальная функция !!
-\nБуфер воспроизведения звука в байтах, установите значение 0, чтобы вернуть значение по умолчанию</string>
-    <string name="pref_title_X_audio_play_buffer_custom">Буфер воспроизведения аудио</string>
-    <string name="pref_description_X_tox_set_do_not_sync_av">!! Экспериментальная функция !!
-\nНе синхронизировать аудио и видео. Используйте эту настройку в крайнем случае, если у вас есть проблемы с видеозвонками.</string>
-    <string name="pref_title_X_tox_set_do_not_sync_av">не синхронизировать аудио и видео</string>
-    <string name="pref_description_h264_encoder_use_intra_refresh">Кодировщик H264 должен использовать кадры внутреннего обновления</string>
-    <string name="pref_title_h264_encoder_use_intra_refresh">H264 внутреннее обновление</string>
-    <string name="pref_description_force_udp_only">принудительно использовать только UDP. При включении этой настройки некоторые контакты могут стать недоступными
-\nТребуется перезапуск!</string>
-    <string name="pref_title_force_udp_only">принудительный режим UDP</string>
-    <string name="pref_description_mic_gain_factor">Увеличьте усиление, если ваш микрофон слишком тихий</string>
+    <string name="pref_description_X_audio_play_buffer_custom">Задать размер буфера воспроизведения звука (в байтах), чтобы исправить прерывистый или запаздывающий звук в звонках. 0 означает автоматическое значение. Меняйте только при проблемах воспроизведения.</string>
+    <string name="pref_title_X_audio_play_buffer_custom">Буфер воспроизведения (эксперимент.)</string>
+    <string name="pref_description_X_tox_set_do_not_sync_av">Не синхронизировать аудио- и видеопотоки. Крайняя мера, если видеозвонки постоянно не работают. Экспериментально.</string>
+    <string name="pref_title_X_tox_set_do_not_sync_av">Не синхронизировать аудио/видео (эксперимент.)</string>
+    <string name="pref_description_h264_encoder_use_intra_refresh">Использовать intra-refresh вместо полных ключевых кадров для видео H264. Может уменьшить рывки при слабом соединении; оставьте включённым, если нет проблем с видео.</string>
+    <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra-refresh</string>
+    <string name="pref_description_force_udp_only">Использовать только UDP, без запасных TCP-ретрансляторов. Некоторые контакты могут стать недоступны. Включайте, только если знаете, что это нужно.\n\nТребуется перезапуск.</string>
+    <string name="pref_title_force_udp_only">Только UDP</string>
+    <string name="pref_description_mic_gain_factor">Усилить микрофон, если вас слышат слишком тихо. Увеличивайте только по необходимости.</string>
     <string name="pref_title_mic_gain_factor">Усиление микрофона</string>
     <string name="pref_description_global_font_size">Выбрать размер шрифта</string>
     <string name="pref_title_global_font_size">Размер шрифта</string>
-    <string name="pref_description_video_cam_resolution">Какое разрешение использовать для видеозвонков</string>
+    <string name="pref_description_video_cam_resolution">Разрешение исходящего видео. Чем выше, тем лучше картинка, но больше расход трафика и процессора.</string>
     <string name="pref_title_video_cam_resolution">Разрешение камеры</string>
-    <string name="pref_description_auto_accept_video">автоматически принимать видео размером до 40 МБ</string>
-    <string name="pref_title_auto_accept_video">автоматически принимать видео</string>
+    <string name="pref_description_auto_accept_video">Автоматически загружать входящие видео до 40 МБ.</string>
+    <string name="pref_title_auto_accept_video">Автоприём видео</string>
     <string name="conference_audio_activity_player_name">Проигрыватель аудиоконференций</string>
     <string name="layout___migdb_do_not_close">НЕ закрывайте этот экран</string>
     <string name="layout___migdb_text">Перенос файлов базы данных</string>
@@ -243,18 +232,16 @@
     <string name="MainActivity_new_noti_token_dialog_text">Получен новый токен уведомления. Использовать этот токен\?</string>
     <string name="MainActivity_new_noti_token_dialog_title">Токен</string>
     <string name="MainActivity_yes_button">да</string>
-    <string name="pref_description_auto_accept_all_upto">автоматически принимать все файлы размером до 200 МБ</string>
-    <string name="pref_title_auto_accept_all_upto">автоматически принимать все файлы</string>
+    <string name="pref_description_auto_accept_all_upto">Автоматически загружать входящие файлы любого типа до 200 МБ.</string>
+    <string name="pref_title_auto_accept_all_upto">Автоприём всех файлов</string>
     <string name="title_activity_wrong_credentials">Неверные учетные данные</string>
     <string name="wrong_credentials_error">Неверные учетные данные</string>
     <string name="layout___iobrowser_start">просмотреть зашифрованное хранилище</string>
-    <string name="pref_description_start_on_boot">запуск приложения после загрузки.
-\nНачиная с Android 10, Google отобрал эту возможность</string>
-    <string name="pref_title_start_on_boot">запускать при загрузке</string>
-    <string name="pref_title_window_security">запретить скриншоты</string>
+    <string name="pref_description_start_on_boot">Автоматически запускать TRIfA после включения телефона.\n\nНа Android 10 и новее нужно также разрешить TRIfA \"Поверх других приложений\"; при включении появится пояснение.</string>
+    <string name="pref_title_start_on_boot">Запуск при включении</string>
+    <string name="pref_title_window_security">Запретить скриншоты</string>
     <string name="title_activity_groupinfo">Информация о группе</string>
-    <string name="pref_description_window_security">Включение этой настройки добавит флаг FLAG_SECURE всем активити.
-\nЭто не позволит сделать скриншот программы, записать её на видео и увидеть миниатюру с содержимым в списке последних программ</string>
+    <string name="pref_description_window_security">Скрывать содержимое TRIfA на скриншотах, записи экрана и в превью недавних приложений (Android FLAG_SECURE).</string>
     <string name="add_public_group_activity_help">Создать открытую группу с указанным названием.</string>
     <string name="join_public_group_activity_help">Присоединиться к открытой группе с указанным Group ID.</string>
     <string name="join_public_group_failed">Не удалось присоединиться к открытой группе</string>
@@ -271,24 +258,24 @@
     <string name="layout___group_id">Group ID</string>
     <string name="layout___group_mypubjkey2">Мой публичный ключ:</string>
     <string name="layout___join_public_group">Присоединиться к открытой группе</string>
-    <string name="pref_title_speakerphone_tweak">Исправление для громкоговорителя при звонках</string>
-    <string name="pref_description_speakerphone_tweak">Если приложение не переключается на громкоговоритель при аудиозвонках, попробуйте включить эту опцию.</string>
+    <string name="pref_title_speakerphone_tweak">Исправление громкой связи</string>
+    <string name="pref_description_speakerphone_tweak">Обход для телефонов, которые не переключаются на громкую связь во время звонка. Включайте, только если у вас есть эта проблема.</string>
     <string name="add_public_group_failed">Не удалось создать открытую группу</string>
     <string name="add_public_group_success">Вы создали открытую группу</string>
     <string name="layout___create_new_public_group">Создать новую открытую группу</string>
     <string name="layout___conf_id">ID конференции:</string>
     <string name="add_group_activity_name">Создать частную группу</string>
     <string name="group_message_list_activity_name">Группа</string>
-    <string name="pref_title_use_incognito_keyboard2">клавиатура в режиме инкогнито</string>
-    <string name="pref_description_use_incognito_keyboard2">клавиатура не будет обучаться и обрабатывать вводимые слова</string>
-    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">поделиться файлами</string>
+    <string name="pref_title_use_incognito_keyboard2">Режим инкогнито клавиатуры</string>
+    <string name="pref_description_use_incognito_keyboard2">Просить клавиатуру не запоминать вводимые слова. Не все клавиатуры это соблюдают.</string>
+    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Получать файлы из других приложений</string>
     <string name="layout___capabilities">Возможности:</string>
     <string name="layout___conf_title">Название:</string>
     <string name="add_group_activity_help">Создать частную (доступную только по приглашению) группу с указанным названием.</string>
     <string name="title_activity_conferenceinfo">Информация о конференции</string>
     <string name="add_public_group_activity_name">Создать открытую группу</string>
     <string name="join_public_activity_name">Присоединиться к открытой группе</string>
-    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">добавляет возможность отправить файлы в TRIfA через функцию Android \"Поделиться\".</string>
+    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Разрешить другим приложениям передавать файлы в TRIfA через меню \"Поделиться\" Android.</string>
     <string name="pref_title_use_camera_x">Удаление фона</string>
     <string name="pref_description_use_camera_x">!! Экспериментальная функция !!
 \nИспользовать CameraX и Remove background в видеозвонках
@@ -298,12 +285,9 @@
     <string name="layout___add_friend">Добавить друга</string>
     <string name="layout___export_tox_encrypted_files_unsecure">экспортировать зашифрованные файлы *небезопасно*</string>
     <string name="layout___create_new_private_group">Создать новую частную группу</string>
-    <string name="pref_title_download_push_msg_app">Скачать Tox Push Message App</string>
-    <string name="pref_title_use_push_service">Использовать PUSH сервис</string>
-    <string name="pref_description_use_push_service">Внимание: Это задействует Google FCM или Unified Push, чтоб сохранить заряд батареи и интернет трафик.
-\nЭто приложение установит HTTPS соединение к некоторым PUSH серверам напрямую (не через Tox).
-\nАктивируйте, если Вы понимаете, что это такое.
-\nЭта функция требует установки приложения Tox Push Message App.</string>
+    <string name="pref_title_download_push_msg_app">Установить Tox Push Message</string>
+    <string name="pref_title_use_push_service">Использовать push-сервис</string>
+    <string name="pref_description_use_push_service">Экономить батарею и трафик с помощью push-пробуждений (Google FCM или UnifiedPush) вместо постоянного подключения Tox.\n\nМинус: TRIfA обращается к push-серверам по HTTPS вне Tox, что может выдать, когда вы получаете сообщения. Нужно установить приложение Tox Push Message. Включайте, только если вас это устраивает.</string>
     <string name="title_activity_grouppeerinfo">Информация о пирах группы</string>
     <string name="pref_description_compact_chatlist">Отображать сообщения чата более компактно</string>
     <string name="layout___remove_friends_pushurl">удалить дружественную PUSH ссылку</string>
@@ -315,24 +299,24 @@
     <string name="ProfileActivity_delete_avatar_dialog_title">Удалить картинку профиля</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Вы хотите удалить картинку своего профиля\?</string>
     <string name="layout___remove_own_pushurl">удалить Push URL</string>
-    <string name="pref_title_allow_open_encrypted_file_via_intent">Открыть файл с зашифрованного хранилища</string>
-    <string name="pref_description_allow_open_encrypted_file_via_intent">Открыть файл прямо с шифрованного хранилища через Интернет. Это может быть потенциально опасно, вредоносное приложение может открыть другие файлы внутри хранилища TRIfA.</string>
+    <string name="pref_title_allow_open_encrypted_file_via_intent">Открывать зашифрованные файлы в других приложениях</string>
+    <string name="pref_description_allow_open_encrypted_file_via_intent">Разрешить другим приложениям открывать файлы прямо из зашифрованного хранилища TRIfA.\n\nВнимание: вредоносное приложение может так прочитать другие файлы из вашего зашифрованного хранилища. Включайте только при необходимости.</string>
     <string name="layout___own_pushurl">PUSH ссылка:</string>
     <string name="layout___friends_pushurl">Дружественная PUSH ссылка:</string>
-    <string name="pref_description_message_paging_num_msgs_per_page">Установить отображаемое число сообщений на странице. 0 отключает постраничное отображение</string>
-    <string name="pref_title_message_paging_num_msgs_per_page">Постраничное отображение сообщений</string>
-    <string name="pref_title_allow_push_server_ntfy">Дать доступ серверу ntfy.sh</string>
-    <string name="pref_title_notification_show_content">Показывать содержимое уведомлений</string>
-    <string name="pref_description_notification_show_content">Отображать текст и отправителя сообщения в уведомлениях</string>
-    <string name="pref_description_allow_push_server_ntfy">Внимание: Дача ntfy.sh серверу доступа к пуш уведомлениям может привести к утечке ваших метаданных о временных метках при получении пуш уведомлений, если ваш друг подпишется к серверу с вашим пуш токеном. У ntfy.sh нет НИКАКОЙ аутентификации. Вы были предупреждены.</string>
-    <string name="pref_title_custom_bootstrap_nodes">Использовать пользовательские начальные узлы</string>
-    <string name="pref_description_mic_gain_factor_toggle">Если ваш микрофон слишком чувствительный, включите эту настройку, чтобы отрегулировать коэффициент усиления микрофона</string>
+    <string name="pref_description_message_paging_num_msgs_per_page">Открывать чаты быстрее, загружая только N последних сообщений. 0 загружает всё. Если есть более старые сообщения, появится кнопка для загрузки всех.</string>
+    <string name="pref_title_message_paging_num_msgs_per_page">Сообщений загружать в чат</string>
+    <string name="pref_title_allow_push_server_ntfy">Разрешить push-сервер ntfy.sh</string>
+    <string name="pref_title_notification_show_content">Текст в уведомлениях</string>
+    <string name="pref_description_notification_show_content">Показывать отправителя и текст сообщения в уведомлениях. Отключите, чтобы скрыть содержимое на экране блокировки.</string>
+    <string name="pref_description_allow_push_server_ntfy">Использовать ntfy.sh для доставки push.\n\nВнимание: у ntfy.sh нет учётных записей и аутентификации. Любой, кто узнает ваш push-токен, может подписаться и видеть, когда вы получаете push (метаданные времени). Включайте, только если вас это устраивает.</string>
+    <string name="pref_title_custom_bootstrap_nodes">Свой начальный узел</string>
+    <string name="pref_description_mic_gain_factor_toggle">Если микрофон слишком громкий или чувствительный, включите это: ползунок усиления выше будет уменьшать громкость, а не увеличивать.</string>
     <string name="title_activity_export">Экспорт</string>
-    <string name="pref_title_mic_gain_factor_toggle">Усиление микрофона для более низкой громкости</string>
-    <string name="pref_title_gainprocessing_active">Усиление микрофона</string>
-    <string name="pref_description_gainprocessing_active">настроить усиление микрофона в полуавтоматическом режиме, чтобы сделать звук громче.\nЕсли во время звонков возникают проблемы, попробуйте отключить эту опцию</string>
-    <string name="pref_title_rnnoise_active">Фоновый шум</string>
-    <string name="pref_description_rnnoise_active">Убрать фоновый шум при помощи RNNoise</string>
+    <string name="pref_title_mic_gain_factor_toggle">Уменьшить громкость микрофона</string>
+    <string name="pref_title_gainprocessing_active">Автоматическая регулировка усиления</string>
+    <string name="pref_description_gainprocessing_active">Автоматически подстраивать громкость микрофона, чтобы звук был ровным. Если в звонках проблемы со звуком, отключите.</string>
+    <string name="pref_title_rnnoise_active">Шумоподавление (RNNoise)</string>
+    <string name="pref_description_rnnoise_active">Уменьшать фоновый шум (клавиатура, вентиляторы, улица) с помощью RNNoise, чтобы голос звучал чище.</string>
     <string name="pref_title_allow_enable_ngc_features">NGC - Новые Групповые Чаты</string>
     <string name="pref_description_enable_ngc_features">!! Экспериментально !!\nЭто работает НЕ полностью!!</string>
     <string name="pref_description_toxirc_muted_peers_01">Беззвучный Пользователь 1 (оставьте пустым если не используется)</string>

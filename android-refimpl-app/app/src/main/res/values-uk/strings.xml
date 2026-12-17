@@ -12,79 +12,69 @@
     <string name="message_list_activity_name">Розмова</string>
     <string name="add_friend_activity_name">Додати друга</string>
     <string name="pref_title_higher_audio_quality">Якість звуку</string>
-    <string name="pref_description_mic_gain_factor">Якщо ваш співрозмовник погано вас чує, збільшить цей параметр</string>
-    <string name="pref_title_mic_gain_factor">Підсилення мікрофону</string>
+    <string name="pref_description_mic_gain_factor">Підсилити мікрофон, якщо вас чують надто тихо. Збільшуйте лише за потреби.</string>
+    <string name="pref_title_mic_gain_factor">Підсилення мікрофона</string>
     <string name="pref_description_global_font_size">Виберіть розмір шрифту</string>
     <string name="pref_title_global_font_size">Розмір шрифту</string>
-    <string name="pref_title_video_cam_resolution">Роздільна здатність камери</string>
+    <string name="pref_title_video_cam_resolution">Роздільність камери</string>
     <string name="pref_description_higher_video_quality">Вікористовуйте кращу якість Відеозв\'язку.
 \nЗміна потребує перезавантаження застосунку!</string>
     <string name="pref_title_higher_video_quality">Якість зображення</string>
-    <string name="pref_title_auto_accept_all_upto">автоматично приймати усі файли</string>
-    <string name="pref_description_auto_accept_video">автоматично приймати Відео файли розміром до 20 мегабайтів</string>
-    <string name="pref_title_auto_accept_video">автоматично приймати відео</string>
-    <string name="pref_title_auto_accept_image">автоматично приймати зображення</string>
+    <string name="pref_title_auto_accept_all_upto">Автоприйом усіх файлів</string>
+    <string name="pref_description_auto_accept_video">Автоматично завантажувати вхідні відео до 40 МБ.</string>
+    <string name="pref_title_auto_accept_video">Автоприйом відео</string>
+    <string name="pref_title_auto_accept_image">Автоприйом зображень</string>
     <string name="pref_header_general">Головні</string>
     <string name="settings_toolbar_title">Налаштування</string>
     <string name="title_activity_maintenance">Обслуговування</string>
-    <string name="title_activity_share">відкрити з TRIfA</string>
+    <string name="title_activity_share">відкрити в TRIfAma</string>
     <string name="title_activity_check_password">Ввести пароль</string>
     <string name="title_activity_set_password">Встановити пароль</string>
     <string name="title_activity_aboutpage">Про</string>
     <string name="title_activity_conferencepeerinfo">Інформація піра</string>
     <string name="title_activity_friendinfo">Детально про друга</string>
     <string name="title_activity_crash">Збій</string>
-    <string name="pref_description_X_tox_set_do_not_sync_av">!! Експериментально !!
-\nНе синхронізуйте відео або аудіо. Використовуйте це налаштування, якщо у вас є проблеми з відеодзвінками, як крайній засіб.</string>
-    <string name="pref_title_X_tox_set_do_not_sync_av">не синхронізувати Звук і Зображення</string>
-    <string name="pref_description_X_misc_button_enabled">!! Експериментально !!
-\nдодайте кнопку на екрані дзвінка, щоб надіслати фіксоване повідомлення</string>
-    <string name="pref_title_X_misc_button_enabled">Кнопка «Інше»</string>
-    <string name="pref_description_X_battery_saving_mode">!! Експериментально !!
-\nце заощадить трохи більше батареї, але надсилання та отримання повідомлення триватиме довше.
-\nМожливо, є й інші погані наслідки!</string>
-    <string name="pref_title_X_battery_saving_mode">Режим економії заряду акумулятора</string>
+    <string name="pref_description_X_tox_set_do_not_sync_av">Не синхронізувати аудіо- та відеопотоки. Крайній захід, якщо відеодзвінки постійно не працюють. Експериментально.</string>
+    <string name="pref_title_X_tox_set_do_not_sync_av">Не синхронізувати аудіо/відео (експерим.)</string>
+    <string name="pref_description_X_misc_button_enabled">Показувати на екрані дзвінка кнопку, що надсилає задане повідомлення. Експериментально.</string>
+    <string name="pref_title_X_misc_button_enabled">Кнопка швидкого повідомлення (експерим.)</string>
+    <string name="pref_description_X_battery_saving_mode">Трохи заощаджує батарею: Tox спить між перевірками.\n\nМінус: повідомлення надсилаються і приходять повільніше, можливі й інші побічні ефекти. Експериментально.</string>
+    <string name="pref_title_X_battery_saving_mode">Економія батареї (експерим.)</string>
     <string name="pref_description_X_use_native_audio_play">!! Експериментально !!
 \nВикористовуйте рідне аудіо для відтворення звуку</string>
     <string name="pref_title_X_use_native_audio_play">Власна аудіосистема</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Якщо у вас виникають проблеми з вимкненням екрана в аудіовиклику, вимкніть це</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">Вимкнути екран</string>
-    <string name="pref_description_U_keep_nospam">зберегти значення NoSpam. Це не безпечно, активуйте лише якщо ви знаєте, що робите!</string>
-    <string name="pref_title_U_keep_nospam">Зберегти NoSpam</string>
-    <string name="pref_description_local_discovery_enabled">використовувати початкові вузли із локальної мережі</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">Дозволити екрану гаснути під час голосового дзвінка, щоб заощадити батарею. Якщо дзвінки з вимкненим екраном працюють погано, вимкніть.</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">Вимкнення екрана під час дзвінка</string>
+    <string name="pref_description_U_keep_nospam">Зберігати те саме значення NoSpam.\n\nНебезпечно: це послаблює захист від спаму. Вмикайте, лише якщо розумієте наслідки.</string>
+    <string name="pref_title_U_keep_nospam">Зберігати NoSpam (небезпечно)</string>
+    <string name="pref_description_local_discovery_enabled">Знаходити й використовувати вузли Tox у локальній мережі для початкового завантаження. Корисно в мережах лише LAN або без інтернету.</string>
     <string name="pref_title_local_discovery_enabled">Пошук у локальній мережі</string>
-    <string name="pref_description_video_uv_reversed">Зворотний порядок площин UV у відео камери</string>
-    <string name="pref_title_video_uv_reversed">зворотне UV у відео</string>
-    <string name="pref_description_conference_show_system_messages">показувати системні повідомлення на конференціях</string>
-    <string name="pref_title_conference_show_system_messages">Системні повідомлення</string>
-    <string name="pref_description_set_fps">спробуйте встановити частоту кадрів 15 кадрів в секунду, це може зірватися на деяких телефонах</string>
-    <string name="pref_title_set_fps">встановити fps</string>
-    <string name="pref_description_start_on_boot">запустити програму після завантаження пристрою.
-\nGoogle більше не дозволяє це, починаючи з Android 10</string>
-    <string name="pref_title_start_on_boot">запуск під час завантаження пристрою</string>
-    <string name="pref_description_h264_encoder_use_intra_refresh">Кодер H264 повинен використовувати кадри внутрішнього оновлення</string>
-    <string name="pref_title_h264_encoder_use_intra_refresh">H264 внутрішнє оновлення</string>
-    <string name="pref_description_fps_half">Частота кадрів відео 1/2: так 12 кадрів в секунду замість 25 кадрів в секунду</string>
-    <string name="pref_title_fps_half">зменшити кількість кадрів у секунду</string>
-    <string name="pref_description_orbot_enabled">Для використання опції встановіть додаток Orbot.
-\nПотрібен пепезапуск додатку!</string>
-    <string name="pref_title_orbot_enabled">увімкнути Tor-проксі</string>
-    <string name="pref_description_force_udp_only">примусово використоввувати UDP, деякі контакти можуть бути недоступні із таким налаштуванням
-\nЗміна потребує перезавантаження додатку!</string>
-    <string name="pref_description_camera_get_preview_format">Здається, формат попереднього перегляду камери на деяких телефонах неправильний</string>
-    <string name="pref_title_force_udp_only">примусовий режим UDP</string>
-    <string name="pref_description_udp_enabled">для більшості мобільних пристроїв UDP збільшить обсяг Інтернет-трафіку.
-\nЗміна параметру потребує перезавантаження додатку!
-\nНалаштування за замовчуванням вимкнено</string>
-    <string name="pref_title_udp_enabled">увімкнути UDP</string>
-    <string name="pref_description_higher_audio_quality">Використовуйте кращу якість звуку.
-\nДля зміни потрібно перезавантажити додаток!</string>
-    <string name="pref_title_camera_get_preview_format">Формат попереднього перегляду камери</string>
-    <string name="pref_description_video_cam_resolution">Яку роздільну здатність використовувати для відеодзвінка</string>
+    <string name="pref_description_video_uv_reversed">Міняє місцями колірні площини U/V відео з камери. Використовуйте, лише якщо вихідне відео на вашому телефоні має неправильні або переплутані кольори.</string>
+    <string name="pref_title_video_uv_reversed">Поміняти UV-площини відео</string>
+    <string name="pref_description_conference_show_system_messages">Показувати входи/виходи та інші системні сповіщення в конференціях (групах).</string>
+    <string name="pref_title_conference_show_system_messages">Системні повідомлення конференцій</string>
+    <string name="pref_description_set_fps">Намагатися обмежити відео до 15 к/с. На деяких телефонах можливий збій; вмикайте лише за потреби.</string>
+    <string name="pref_title_set_fps">Обмежити до 15 к/с</string>
+    <string name="pref_description_start_on_boot">Автоматично запускати TRIfA після ввімкнення телефона.\n\nНа Android 10 і новіших також треба дозволити TRIfA \"Поверх інших додатків\"; під час увімкнення з\'явиться пояснення.</string>
+    <string name="pref_title_start_on_boot">Запуск при ввімкненні</string>
+    <string name="pref_description_h264_encoder_use_intra_refresh">Використовувати intra-refresh замість повних ключових кадрів для відео H264. Може зменшити ривки при слабкому з\'єднанні; залиште увімкненим, якщо немає проблем з відео.</string>
+    <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra-refresh</string>
+    <string name="pref_description_fps_half">Надсилати відео з половинною частотою кадрів (близько 12 замість 25 к/с), щоб заощадити трафік і процесор.</string>
+    <string name="pref_title_fps_half">Половина частоти кадрів</string>
+    <string name="pref_description_orbot_enabled">Спрямовувати трафік Tox через мережу Tor за допомогою Orbot (має бути встановлено), приховуючи ваш IP від контактів і початкових вузлів.\n\nПотрібен перезапуск.</string>
+    <string name="pref_title_orbot_enabled">Трафік через Tor (Orbot)</string>
+    <string name="pref_description_force_udp_only">Використовувати лише UDP, без запасних TCP-ретрансляторів. Деякі контакти можуть стати недоступні. Вмикайте, лише якщо знаєте, що це потрібно.\n\nПотрібен перезапуск.</string>
+    <string name="pref_description_camera_get_preview_format">Змінює формат пікселів попереднього перегляду камери. Потрібно, лише якщо перегляд на вашому телефоні виглядає неправильно (наприклад, спотворені кольори).</string>
+    <string name="pref_title_force_udp_only">Лише UDP</string>
+    <string name="pref_description_udp_enabled">Використовувати UDP для з\'єднань Tox. На мобільному це зазвичай помітно збільшує витрату трафіку. Типово вимкнено.\n\nПотрібен перезапуск.</string>
+    <string name="pref_title_udp_enabled">Увімкнути UDP</string>
+    <string name="pref_description_higher_audio_quality">Вища якість звучить краще, але витрачає більше трафіку.\n\nПотрібен перезапуск.</string>
+    <string name="pref_title_camera_get_preview_format">Формат попереднього перегляду</string>
+    <string name="pref_description_video_cam_resolution">Роздільність вихідного відео. Що вища, то краща картинка, але більша витрата трафіку і процесора.</string>
     <string name="pref_description_software_echo_cancel">Використовувати програмне ехоподавлення</string>
     <string name="pref_title_software_echo_cancel">Ехоподавлення</string>
-    <string name="pref_description_auto_accept_all_upto">автоматично приймати всі файли розміром до 200 MByte</string>
-    <string name="pref_description_auto_accept_image">автоматично приймати зображення та світлини розміром до 12 МБайт</string>
+    <string name="pref_description_auto_accept_all_upto">Автоматично завантажувати вхідні файли будь-якого типу до 200 МБ.</string>
+    <string name="pref_description_auto_accept_image">Автоматично завантажувати вхідні зображення і фото до 12 МБ.</string>
     <string name="MainActivity_add_to_batt_opt">Будь ласка, додайте TRIfA до списку винятків для оптимізації батареї!</string>
     <string name="layout___set_password_or_skip">Встановіть пароль або пропустіть.
 \n
@@ -99,21 +89,19 @@
     <string name="pref_title_new_message_notifications">Сповіщення про нові повідомлення</string>
     <string name="pref_header_notifications">Сповіщення</string>
     <string name="pref_title_system_sync_settings">Налаштування системної синхронізації</string>
-    <string name="pref_description_X_battery_saving_timeout">Налаштування за замовчуванням - 15 хвилин</string>
-    <string name="pref_title_X_battery_saving_timeout">Автономний час у режимі економії заряду акумулятора</string>
-    <string name="pref_description_X_audio_recording_frame_size">Налаштування за замовчуванням - 40 мс</string>
-    <string name="pref_title_X_audio_recording_frame_size">Розмір аудіофрейму</string>
-    <string name="pref_description_min_audio_samplingrate_out">Налаштування за замовчуванням - 48000 Гц</string>
-    <string name="pref_title_min_audio_samplingrate_out">Частота дискретизації звуку</string>
+    <string name="pref_description_X_battery_saving_timeout">Скільки Tox спить між перевірками в режимі економії батареї. Типово: 15 хвилин.</string>
+    <string name="pref_title_X_battery_saving_timeout">Інтервал економії батареї (експерим.)</string>
+    <string name="pref_description_X_audio_recording_frame_size">Розмір кожного записаного аудіокадру. Типово: 40 мс.</string>
+    <string name="pref_title_X_audio_recording_frame_size">Розмір кадру запису (експерим.)</string>
+    <string name="pref_description_min_audio_samplingrate_out">Частота дискретизації 48000 Гц є типовою і підходить більшості пристроїв.</string>
+    <string name="pref_title_min_audio_samplingrate_out">Частота дискретизації</string>
     <string name="pref_title_sync_frequency">Частота синхронізації</string>
     <string name="pref_header_data_sync">Дані та синхронізація</string>
     <string name="pref_title_add_friends_to_messages">Додавання друзів до повідомлень</string>
-    <string name="pref_description_X_audio_play_buffer_custom">!! Експериментально !!
-\nБуфер відтворення звуку в байтах, встановлений на 0, щоб вимкнути власні настройки</string>
-    <string name="pref_title_X_audio_play_buffer_custom">Буфер відтворення аудіо</string>
-    <string name="pref_description_X_eac_delay_ms">!! Експериментально !!
-\nЗатримка AEC в мс</string>
-    <string name="pref_title_X_eac_delay_ms">Затримка AEC</string>
+    <string name="pref_description_X_audio_play_buffer_custom">Задати розмір буфера відтворення звуку (у байтах), щоб виправити уривчастий або запізнілий звук у дзвінках. 0 означає автоматичне значення. Змінюйте лише за проблем із відтворенням.</string>
+    <string name="pref_title_X_audio_play_buffer_custom">Буфер відтворення (експерим.)</string>
+    <string name="pref_description_X_eac_delay_ms">Затримка (у мс), з якою ехоподавлювач узгоджує сигнали динаміка і мікрофона. Змінюйте, лише якщо є відлуння і ви знаєте потрібне значення для свого пристрою. Типово: 80 мс.</string>
+    <string name="pref_title_X_eac_delay_ms">Затримка ехоподавлення (експерим.)</string>
     <string name="layout___full_export">Повний експорт (усе в zip)</string>
     <string name="layout___full_import">Повний імпорт (відновити все з zip)</string>
     <string name="full_import_confirm_title">Повний імпорт</string>

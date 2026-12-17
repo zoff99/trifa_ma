@@ -16,7 +16,7 @@
     <string name="title_activity_aboutpage">關於</string>
     <string name="title_activity_set_password">設置密碼</string>
     <string name="title_activity_check_password">輸入密碼</string>
-    <string name="title_activity_share">用TRIfA打開</string>
+    <string name="title_activity_share">用 TRIfAma 打開</string>
     <string name="title_activity_maintenance">管理</string>
     <string name="pref_header_general">通用</string>
     <string name="add_friend_activity_name">添加好友</string>

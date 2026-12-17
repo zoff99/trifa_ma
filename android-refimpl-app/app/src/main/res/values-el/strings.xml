@@ -1,71 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pref_description_allow_screen_off_in_audio_call">Εάν αντιμετωπίζετε προβλήματα με την απενεργοποίηση της οθόνης σε μια ακουστική κλήση, ρυθμίστε το σε off</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">Απενεργοποίηση οθόνης</string>
-    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">μοιραστείτε αρχεία στο TRIfA μέσω της πρόθεσης κοινής χρήσης.</string>
-    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">κοινοποίηση αρχείων</string>
-    <string name="pref_description_U_keep_nospam">κρατήστε την τιμή NoSpam. Αυτό δεν είναι ασφαλές, ενεργοποιήστε το μόνο αν ξέρετε τι κάνετε!</string>
-    <string name="pref_title_U_keep_nospam">NoSpam</string>
-    <string name="pref_description_local_discovery_enabled">χρήση κόμβων στο τοπικό LAN για εκκίνηση</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">Η οθόνη μπορεί να σβήνει σε φωνητική κλήση για εξοικονόμηση μπαταρίας. Αν οι κλήσεις έχουν πρόβλημα με σβηστή οθόνη, απενεργοποιήστε το.</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">Σβηστή οθόνη σε κλήσεις</string>
+    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Επιτρέπει σε άλλες εφαρμογές να μοιράζονται αρχεία στο TRIfA μέσω του μενού κοινής χρήσης του Android.</string>
+    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Λήψη κοινόχρηστων αρχείων</string>
+    <string name="pref_description_U_keep_nospam">Διατήρηση της ίδιας τιμής NoSpam.\n\nΜη ασφαλές: αυτό αποδυναμώνει την προστασία από spam. Ενεργοποιήστε το μόνο αν καταλαβαίνετε τις συνέπειες.</string>
+    <string name="pref_title_U_keep_nospam">Διατήρηση NoSpam (μη ασφαλές)</string>
+    <string name="pref_description_local_discovery_enabled">Εύρεση και χρήση κόμβων Tox στο τοπικό δίκτυο για εκκίνηση. Χρήσιμο σε δίκτυα μόνο LAN ή χωρίς internet.</string>
     <string name="pref_title_local_discovery_enabled">Ανακάλυψη LAN δικτύου</string>
-    <string name="pref_description_conference_show_system_messages">εμφάνιση μηνυμάτων συστήματος σε διασκέψεις</string>
-    <string name="pref_title_conference_show_system_messages">Μηνύματα συστήματος</string>
-    <string name="pref_description_set_fps">προσπαθήστε να ορίσετε 15fps ρυθμό καρέ βίντεο, αυτό μπορεί να επιφέρει σφάλμα σε ορισμένα τηλέφωνα</string>
-    <string name="pref_title_set_fps">ορισμός fps</string>
-    <string name="pref_description_use_push_service">ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Αυτό θα χρησιμοποιήσει το Google FCM ή το Unified Push για εξοικονόμηση μπαταρίας και εύρους ζώνης.
-\nΗ εφαρμογή θα πραγματοποιεί συνδέσεις HTTPS: σε ορισμένους διακομιστές PUSH απευθείας (όχι μέσω Tox).
-\nΕνεργοποιήστε το μόνο αν το αποδέχεστε αυτό.
-\nΑυτή η λειτουργία χρειάζεται την εφαρμογή Tox Push Message App εγκατεστημένη.</string>
-    <string name="pref_title_use_push_service">Χρήση της υπηρεσίας Push</string>
+    <string name="pref_description_conference_show_system_messages">Εμφάνιση εισόδων/αποχωρήσεων και άλλων ειδοποιήσεων συστήματος σε συνομιλίες διάσκεψης (ομάδας).</string>
+    <string name="pref_title_conference_show_system_messages">Μηνύματα συστήματος διασκέψεων</string>
+    <string name="pref_description_set_fps">Προσπαθεί να περιορίσει το βίντεο στα 15 fps. Μπορεί να κολλήσει σε κάποια τηλέφωνα, ενεργοποιήστε το μόνο αν χρειάζεται.</string>
+    <string name="pref_title_set_fps">Όριο στα 15 fps</string>
+    <string name="pref_description_use_push_service">Εξοικονόμηση μπαταρίας και δεδομένων με push αφύπνισης (Google FCM ή UnifiedPush) αντί το Tox να είναι πάντα συνδεδεμένο.\n\nΜειονέκτημα: το TRIfA επικοινωνεί με διακομιστές push μέσω HTTPS, εκτός Tox, κάτι που μπορεί να δείξει πότε λαμβάνετε μηνύματα. Χρειάζεται η εφαρμογή Tox Push Message. Ενεργοποιήστε το μόνο αν το αποδέχεστε.</string>
+    <string name="pref_title_use_push_service">Χρήση υπηρεσίας push</string>
     <string name="pref_description_compact_chatlist">Εμφάνιση Chatmessage πιο συμπαγής εξοικονόμηση χώρου</string>
     <string name="pref_title_compact_chatlist">Συμπτύξτε τη λίστα συνομιλίας</string>
-    <string name="pref_description_window_security">Η ενεργοποίηση αυτής της ρύθμισης προσθέτει το FLAG_SECURE στις Δραστηριότητες.
-\nΑποτρέπει τα στιγμιότυπα οθόνης και την καταγραφή οθόνης και την προβολή περιεχομένου στην προεπισκόπηση ανακλήσεων</string>
-    <string name="pref_title_window_security">Αποτροπή λήψης στιγμιότυπου οθόνης</string>
-    <string name="pref_description_start_on_boot">έναρξη της εφαρμογής μετά την εκκίνηση.
-\nΗ Google δεν το επιτρέπει πλέον αυτό ξεκινώντας από το Android 10</string>
-    <string name="pref_title_start_on_boot">εκκίνηση κατά την εκκίνηση</string>
-    <string name="pref_description_h264_encoder_use_intra_refresh">Ο κωδικοποιητής H264 θα πρέπει να χρησιμοποιεί πλαίσια ανανέωσης εντός του χώρου</string>
-    <string name="pref_title_h264_encoder_use_intra_refresh">H264 εσωτερική ανανέωση</string>
-    <string name="pref_description_fps_half">Ταχύτητα καρέ βίντεο 1/2 : 12fps αντί για 25fps</string>
-    <string name="pref_title_fps_half">χαμηλότερα fps</string>
-    <string name="pref_description_orbot_enabled">Πρέπει να εγκαταστήσετε το Orbot για να το χρησιμοποιήσετε.
-\nΗ αλλαγή χρειάζεται επανεκκίνηση!</string>
-    <string name="pref_title_orbot_enabled">ενεργοποιήστε το διακομιστή μεσολάβησης Tor</string>
-    <string name="pref_description_force_udp_only">αυτό θα επιβάλει τη λειτουργία μόνο UDP, ορισμένες επαφές μπορεί να μην είναι προσβάσιμες με αυτή τη ρύθμιση ενεργοποιημένη
-\nΗ αλλαγή χρειάζεται επανεκκίνηση!</string>
-    <string name="pref_title_force_udp_only">επιβολή λειτουργίας UDP</string>
-    <string name="pref_description_udp_enabled">για τις περισσότερες κινητές συσκευές το UDP θα προκαλέσει πολύ μεγαλύτερη κίνηση στο διαδίκτυο.
-\nΗ αλλαγή χρειάζεται RESTART!
-\nΗ προεπιλεγμένη ρύθμιση είναι OFF</string>
-    <string name="pref_title_udp_enabled">ενεργοποίηση UDP</string>
-    <string name="pref_description_higher_audio_quality">Χρησιμοποιήστε καλύτερη ποιότητα ήχου.
-\nΗ αλλαγή χρειάζεται επανεκκίνηση!</string>
+    <string name="pref_description_window_security">Απόκρυψη του περιεχομένου του TRIfA από στιγμιότυπα, εγγραφές οθόνης και την προεπισκόπηση πρόσφατων εφαρμογών (Android FLAG_SECURE).</string>
+    <string name="pref_title_window_security">Αποκλεισμός στιγμιότυπων οθόνης</string>
+    <string name="pref_description_start_on_boot">Αυτόματη εκκίνηση του TRIfA όταν ανοίγει το τηλέφωνο.\n\nΣε Android 10 και νεότερα πρέπει επίσης να επιτρέψετε \"Εμφάνιση πάνω από άλλες εφαρμογές\" για το TRIfA, ένα παράθυρο το εξηγεί όταν το ενεργοποιείτε.</string>
+    <string name="pref_title_start_on_boot">Εκκίνηση στο άνοιγμα</string>
+    <string name="pref_description_h264_encoder_use_intra_refresh">Χρήση intra-refresh αντί για πλήρη καρέ-κλειδιά στο βίντεο H264. Μπορεί να μειώσει τα κολλήματα σε αδύναμη σύνδεση, αφήστε το ενεργό εκτός αν έχετε πρόβλημα βίντεο.</string>
+    <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra-refresh</string>
+    <string name="pref_description_fps_half">Αποστολή βίντεο με μισό ρυθμό καρέ (περίπου 12 αντί για 25 fps) για εξοικονόμηση δεδομένων και CPU.</string>
+    <string name="pref_title_fps_half">Μισός ρυθμός καρέ</string>
+    <string name="pref_description_orbot_enabled">Αποστολή της κίνησης Tox μέσω του δικτύου Tor με το Orbot (πρέπει να είναι εγκατεστημένο), κρύβοντας την IP σας από επαφές και κόμβους εκκίνησης.\n\nΑπαιτεί επανεκκίνηση.</string>
+    <string name="pref_title_orbot_enabled">Κίνηση μέσω Tor (Orbot)</string>
+    <string name="pref_description_force_udp_only">Χρήση μόνο UDP, χωρίς εφεδρικά relay TCP. Κάποιες επαφές μπορεί να γίνουν μη προσβάσιμες. Χρησιμοποιήστε το μόνο αν ξέρετε ότι το χρειάζεστε.\n\nΑπαιτεί επανεκκίνηση.</string>
+    <string name="pref_title_force_udp_only">Μόνο UDP</string>
+    <string name="pref_description_udp_enabled">Χρήση UDP για τις συνδέσεις Tox. Στο κινητό αυτό συνήθως σημαίνει αισθητά περισσότερα δεδομένα. Απενεργοποιημένο από προεπιλογή.\n\nΑπαιτεί επανεκκίνηση.</string>
+    <string name="pref_title_udp_enabled">Ενεργοποίηση UDP</string>
+    <string name="pref_description_higher_audio_quality">Υψηλότερη ποιότητα ακούγεται καλύτερα αλλά χρησιμοποιεί περισσότερα δεδομένα.\n\nΑπαιτεί επανεκκίνηση.</string>
     <string name="pref_title_higher_audio_quality">Ποιότητα ήχου</string>
-    <string name="pref_description_mic_gain_factor">Ρυθμίστε υψηλότερο Gain αν το μικρόφωνό σας καταγράφει με χαμηλή ένταση</string>
-    <string name="pref_title_mic_gain_factor">Κέρδος μικροφώνου</string>
-    <string name="pref_description_camera_get_preview_format">Η μορφή προεπισκόπησης της κάμερας φαίνεται να είναι σε λάθος μορφή σε ορισμένα τηλέφωνα</string>
+    <string name="pref_description_mic_gain_factor">Ενίσχυση του μικροφώνου αν οι άλλοι σας ακούνε πολύ σιγά. Αυξήστε μόνο όσο χρειάζεται.</string>
+    <string name="pref_title_mic_gain_factor">Ενίσχυση μικροφώνου</string>
+    <string name="pref_description_camera_get_preview_format">Αλλάζει τη μορφή εικονοστοιχείων της προεπισκόπησης κάμερας. Χρειάζεται μόνο αν η προεπισκόπηση φαίνεται λάθος (π.χ. αλλοιωμένα χρώματα) στο τηλέφωνό σας.</string>
     <string name="pref_title_camera_get_preview_format">Μορφή προεπισκόπησης κάμερας</string>
     <string name="pref_description_global_font_size">Επιλέξτε μέγεθος γραμματοσειράς</string>
     <string name="pref_title_global_font_size">Μέγεθος γραμματοσειράς</string>
-    <string name="pref_description_video_cam_resolution">Ποια ανάλυση να χρησιμοποιήσετε για βιντεοκλήσεις</string>
+    <string name="pref_description_video_cam_resolution">Ανάλυση του εξερχόμενου βίντεο. Υψηλότερη φαίνεται καλύτερα αλλά χρησιμοποιεί περισσότερα δεδομένα και CPU.</string>
     <string name="pref_title_video_cam_resolution">Ανάλυση κάμερας</string>
     <string name="pref_description_higher_video_quality">Χρησιμοποιήστε καλύτερη ποιότητα βίντεο.
 \nΗ αλλαγή χρειάζεται Επανεκκίνηση!</string>
     <string name="pref_title_higher_video_quality">Ποιότητα βίντεο</string>
     <string name="pref_description_software_echo_cancel">Χρήση ακύρωσης ηχούς λογισμικού</string>
     <string name="pref_title_software_echo_cancel">Ακύρωση ηχούς</string>
-    <string name="pref_description_video_uv_reversed">Αντιστρέψτε τη σειρά των επιπέδων UV στο βίντεο της κάμερας</string>
-    <string name="pref_title_video_uv_reversed">αντίστροφη UV σε βίντεο</string>
-    <string name="pref_description_auto_accept_all_upto">αυτόματη αποδοχή όλων των αρχείων μεγέθους έως 200 MByte</string>
-    <string name="pref_title_auto_accept_all_upto">αυτόματη αποδοχή όλων των αρχείων</string>
-    <string name="pref_description_auto_accept_video">αυτόματη αποδοχή βίντεο μεγέθους έως 40 MByte</string>
-    <string name="pref_title_auto_accept_video">αυτόματη αποδοχή βίντεο</string>
-    <string name="pref_description_auto_accept_image">αυτόματη αποδοχή εικόνων και φωτογραφιών έως 12 MByte σε μέγεθος</string>
-    <string name="pref_title_auto_accept_image">αυτόματη αποδοχή εικόνων</string>
+    <string name="pref_description_video_uv_reversed">Εναλλάσσει τα χρωματικά επίπεδα U/V του βίντεο της κάμερας. Χρησιμοποιήστε το μόνο αν το εξερχόμενο βίντεο έχει λάθος ή ανάποδα χρώματα στο τηλέφωνό σας.</string>
+    <string name="pref_title_video_uv_reversed">Εναλλαγή επιπέδων UV βίντεο</string>
+    <string name="pref_description_auto_accept_all_upto">Αυτόματη λήψη εισερχόμενων αρχείων κάθε τύπου έως 200 MB.</string>
+    <string name="pref_title_auto_accept_all_upto">Αυτόματη αποδοχή όλων των αρχείων</string>
+    <string name="pref_description_auto_accept_video">Αυτόματη λήψη εισερχόμενων βίντεο έως 40 MB.</string>
+    <string name="pref_title_auto_accept_video">Αυτόματη αποδοχή βίντεο</string>
+    <string name="pref_description_auto_accept_image">Αυτόματη λήψη εισερχόμενων εικόνων και φωτογραφιών έως 12 MB.</string>
+    <string name="pref_title_auto_accept_image">Αυτόματη αποδοχή εικόνων</string>
     <string name="pref_header_general">Γενικά</string>
     <string name="title_activity_maintenance">Συντήρηση</string>
-    <string name="title_activity_share">άνοιγμα με το TRIfA</string>
+    <string name="title_activity_share">άνοιγμα με το TRIfAma</string>
     <string name="title_activity_check_password">Εισαγωγή κωδικού πρόσβασης</string>
     <string name="title_activity_set_password">Ορίστε κωδικό</string>
     <string name="title_activity_aboutpage">Σχετικά με</string>
@@ -177,12 +167,12 @@
     <string name="pref_title_new_message_notifications">Ειδοποιήσεις νέων μηνυμάτων</string>
     <string name="pref_header_notifications">Ειδοποιήσεις</string>
     <string name="pref_title_system_sync_settings">Ρυθμίσεις συγχρονισμού συστήματος</string>
-    <string name="pref_description_X_battery_saving_timeout">Η προεπιλεγμένη ρύθμιση είναι 15 λεπτά</string>
-    <string name="pref_title_X_battery_saving_timeout">Χρόνος εκτός σύνδεσης σε λειτουργία εξοικονόμησης μπαταριών</string>
-    <string name="pref_description_X_audio_recording_frame_size">Η προεπιλεγμένη ρύθμιση είναι 40 ms</string>
-    <string name="pref_title_X_audio_recording_frame_size">Πλαίσιο ακουστικής ανάκρουσης</string>
-    <string name="pref_description_min_audio_samplingrate_out">Η προεπιλεγμένη ρύθμιση είναι 48000 Hz</string>
-    <string name="pref_title_min_audio_samplingrate_out">Ρυθμός δειγματοληψίας ήχου</string>
+    <string name="pref_description_X_battery_saving_timeout">Πόσο κοιμάται το Tox ανάμεσα στους ελέγχους στη λειτουργία εξοικονόμησης. Προεπιλογή: 15 λεπτά.</string>
+    <string name="pref_title_X_battery_saving_timeout">Διάστημα εξοικονόμησης μπαταρίας (πειραματικό)</string>
+    <string name="pref_description_X_audio_recording_frame_size">Μέγεθος κάθε καρέ ήχου που καταγράφεται. Προεπιλογή: 40 ms.</string>
+    <string name="pref_title_X_audio_recording_frame_size">Μέγεθος καρέ εγγραφής (πειραματικό)</string>
+    <string name="pref_description_min_audio_samplingrate_out">Ο ρυθμός δειγματοληψίας 48000 Hz είναι η προεπιλογή και λειτουργεί στις περισσότερες συσκευές.</string>
+    <string name="pref_title_min_audio_samplingrate_out">Ρυθμός δειγματοληψίας</string>
     <string name="pref_title_sync_frequency">Συχνότητα συγχρονισμού</string>
     <string name="pref_header_data_sync">Δεδομένα &amp; συγχρονισμός</string>
     <string name="pref_title_add_friends_to_messages">Προσθήκη φίλων σε μηνύματα</string>
@@ -190,22 +180,16 @@
     <string name="pref_description_toxirc_muted_peers_02">Χρήστης 2 σε σίγαση (αφήστε κενό αν δεν χρησιμοποιηθεί)</string>
     <string name="pref_description_toxirc_muted_peers_01">Χρήστης σε σίγαση 1 (αφήστε κενό αν δεν χρησιμοποιηθεί)</string>
     <string name="pref_title_toxirc_muted_peers_01">Σίγαση χρηστών Toxirc Bridge</string>
-    <string name="pref_description_X_audio_play_buffer_custom">!! Πειραματικό !!
-\nΑπομονωτής αναπαραγωγής ήχου σε bytes, ορίστε το 0 για να απενεργοποιήσετε την προσαρμοσμένη ρύθμιση</string>
-    <string name="pref_title_X_audio_play_buffer_custom">Buffer αναπαραγωγής ήχου</string>
-    <string name="pref_description_X_eac_delay_ms">!! Πειραματικό !!
-\nΚαθυστέρηση AEC σε ms</string>
-    <string name="pref_title_X_eac_delay_ms">Καθυστέρηση AEC</string>
-    <string name="pref_description_X_tox_set_do_not_sync_av">!! Πειραματικό !!
-\nΜην συγχρονίζετε βίντεο ή ήχο. Χρησιμοποιήστε αυτή τη ρύθμιση εάν έχετε προβλήματα με την κλήση βίντεο, ως έσχατη λύση.</string>
-    <string name="pref_title_X_tox_set_do_not_sync_av">ΜΗ συγχρονίσετε το AV</string>
-    <string name="pref_description_X_misc_button_enabled">!! Πειραματικό !!
-\nπροσθέστε ένα κουμπί στην οθόνη κλήσης για να στείλετε ένα σταθερό μήνυμα</string>
-    <string name="pref_title_X_misc_button_enabled">Διάφορα</string>
-    <string name="pref_description_X_battery_saving_mode">!! Πειραματικό !!
-\nαυτό θα εξοικονομήσει λίγο περισσότερη μπαταρία, αλλά η αποστολή και η λήψη μηνυμάτων θα διαρκέσει περισσότερο.
-\nΠιθανώς και κάποια άλλα κακά αποτελέσματα!</string>
-    <string name="pref_title_X_battery_saving_mode">Λειτουργία εξοικονόμησης μπαταρίας</string>
+    <string name="pref_description_X_audio_play_buffer_custom">Ορισμός μεγέθους buffer αναπαραγωγής ήχου (σε bytes) για να διορθωθεί κομμένος ή καθυστερημένος ήχος κλήσης. Το 0 χρησιμοποιεί την αυτόματη τιμή. Αλλάξτε το μόνο αν έχετε πρόβλημα αναπαραγωγής.</string>
+    <string name="pref_title_X_audio_play_buffer_custom">Buffer αναπαραγωγής ήχου (πειραματικό)</string>
+    <string name="pref_description_X_eac_delay_ms">Καθυστέρηση (σε ms) που χρησιμοποιεί η ακύρωση ηχούς για να ευθυγραμμίσει τα σήματα ηχείου και μικροφώνου. Αλλάξτε την μόνο αν έχετε ηχώ και ξέρετε τη σωστή τιμή για τη συσκευή σας. Προεπιλογή: 80 ms.</string>
+    <string name="pref_title_X_eac_delay_ms">Καθυστέρηση ακύρωσης ηχούς (πειραματικό)</string>
+    <string name="pref_description_X_tox_set_do_not_sync_av">Διακοπή συγχρονισμού των ροών ήχου και βίντεο. Τελευταία λύση αν οι βιντεοκλήσεις αποτυγχάνουν συνεχώς. Πειραματικό.</string>
+    <string name="pref_title_X_tox_set_do_not_sync_av">Χωρίς συγχρονισμό ήχου/βίντεο (πειραματικό)</string>
+    <string name="pref_description_X_misc_button_enabled">Εμφανίζει στην οθόνη κλήσης ένα κουμπί που στέλνει ένα σταθερό μήνυμα. Πειραματικό.</string>
+    <string name="pref_title_X_misc_button_enabled">Κουμπί γρήγορου μηνύματος (πειραματικό)</string>
+    <string name="pref_description_X_battery_saving_mode">Εξοικονομεί λίγη μπαταρία αφήνοντας το Tox να κοιμάται ανάμεσα στους ελέγχους.\n\nΜειονέκτημα: τα μηνύματα στέλνονται και φτάνουν πιο αργά και μπορεί να υπάρχουν άλλες παρενέργειες. Πειραματικό.</string>
+    <string name="pref_title_X_battery_saving_mode">Εξοικονόμηση μπαταρίας (πειραματικό)</string>
     <string name="pref_description_X_use_native_audio_play">!! Πειραματικό !!
 \nΧρήση εγγενούς ήχου για αναπαραγωγή ήχου</string>
     <string name="pref_title_X_use_native_audio_play">Σύστημα εγγενούς ήχου</string>
@@ -237,7 +221,7 @@
 \nκωδικός πρόσβασης θα δημιουργηθεί αυτόματα
 \nΔεν υπάρχει επιλογή ανάκτησης!</string>
     <string name="group_message_list_activity_name">Ομάδα</string>
-    <string name="pref_title_custom_bootstrap_nodes">Χρησιμοποιήστε προσαρμοσμένους κόμβους bootstrap</string>
+    <string name="pref_title_custom_bootstrap_nodes">Προσαρμοσμένος κόμβος εκκίνησης</string>
     <string name="pref_description_use_camera_x">!! Πειραματικό !!
 \nΧρησιμοποιήστε το CameraΧ και αφαιρέστε το φόντο σε βιντεοκλήσεις
 \nΑυτό μπορεί να μην λειτουργήσει πλήρως, παρακαλώ να είστε προσεκτικοί και να μην εξαρτηθείτε σε αυτή την λειτουργία πάντα!</string>
@@ -251,8 +235,8 @@
     <string name="join_public_activity_name">Συμμετοχή σε δημόσια ομάδα</string>
     <string name="layout___conf_title">Τίτλος:</string>
     <string name="title_activity_groupinfo">Πληροφορίες ομάδας</string>
-    <string name="pref_description_use_incognito_keyboard2">Ενεργοποιήστε το για να ενημερώσετε το πληκτρολόγιο ώστε να μην μαθαίνει από τις καταχωρημένες σας λέξεις</string>
-    <string name="pref_title_download_push_msg_app">Λήψη εφαρμογής μηνυμάτων ώθησης</string>
+    <string name="pref_description_use_incognito_keyboard2">Ζητά από το πληκτρολόγιο να μη μαθαίνει και να μην αποθηκεύει τις λέξεις που πληκτρολογείτε. Δεν το τηρούν όλα τα πληκτρολόγια.</string>
+    <string name="pref_title_download_push_msg_app">Λήψη εφαρμογής Tox Push Message</string>
     <string name="pref_title_use_camera_x">Αφαίρεση φόντου</string>
     <string name="add_group_activity_help">Δημιουργήστε μια νέα ιδιωτική (μόνο με πρόσκληση) ομάδα με ένα δεδομένο όνομα ομάδας.</string>
     <string name="add_private_group_failed">Η δημιουργία ιδιωτικής ομάδας απέτυχε</string>
@@ -261,7 +245,7 @@
     <string name="layout___create_new_private_group">Δημιουργήστε νέα ιδιωτική ομάδα</string>
     <string name="layout___create_new_public_group">Δημιουργήστε νέα δημόσια ομάδα</string>
     <string name="title_activity_grouppeerinfo">Πληροφορίες ατόμου ομάδας</string>
-    <string name="pref_title_use_incognito_keyboard2">Ανωνυμία πληκτρολογίου</string>
+    <string name="pref_title_use_incognito_keyboard2">Πληκτρολόγιο ανώνυμης περιήγησης</string>
     <string name="add_public_group_activity_help">Δημιουργήστε μια νέα δημόσια ομάδα με ένα δεδομένο όνομα ομάδας.</string>
     <string name="join_public_group_activity_help">Εγγραφείτε σε μια δημόσια ομάδα με το δεδομένο αναγνωριστικό ομάδας.</string>
     <string name="add_group_activity_add">Δημιουργία ομάδας</string>
@@ -281,8 +265,8 @@
     <string name="layout___group_myname2">Το όνομά μου στην ομάδα:</string>
     <string name="layout___add_friend">Προσθήκη φίλου</string>
     <string name="layout___join_public_group">Εγγραφείτε σε μια δημόσια ομάδα</string>
-    <string name="pref_title_speakerphone_tweak">Διόρθωση μεγαφώνου για κλήσεις</string>
-    <string name="pref_description_speakerphone_tweak">Εάν η εφαρμογή δεν μεταβεί στο ηχείο σε μια κλήση, τότε προσπαθήστε να ενεργοποιήσετε αυτή την διόρθωση.</string>
+    <string name="pref_title_speakerphone_tweak">Διόρθωση ανοιχτής ακρόασης</string>
+    <string name="pref_description_speakerphone_tweak">Λύση για τηλέφωνα που δεν γυρίζουν στο ηχείο κατά την κλήση. Ενεργοποιήστε το μόνο αν έχετε αυτό το πρόβλημα.</string>
     <string name="MainActivity_setup_push_tip_title">Ρύθμιση Ειδοποιήσεων Push</string>
     <string name="layout___capabilities">Δυνατότητες:</string>
     <string name="layout___full_export">Πλήρης εξαγωγή (όλα σε zip)</string>

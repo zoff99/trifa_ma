@@ -16,57 +16,57 @@
     <string name="title_activity_aboutpage">حول</string>
     <string name="title_activity_set_password">ضبط كلمة السر</string>
     <string name="title_activity_check_password">أدخل كلمة المرور</string>
-    <string name="title_activity_share">مفتوح مع TRIfA</string>
+    <string name="title_activity_share">فتح باستخدام TRIfAma</string>
     <string name="title_activity_maintenance">اعمال صيانة</string>
     <string name="settings_toolbar_title">الإعدادات</string>
     <string name="pref_header_general">عام</string>
-    <string name="pref_title_auto_accept_image">قبول تلقائي للصورة</string>
-    <string name="pref_description_auto_accept_image">قبول تلقائي للصور والصور التي يصل حجمها إلى 12 ميغابايت</string>
-    <string name="pref_title_video_uv_reversed">عكس الأشعة فوق البنفسجية في الفيديو</string>
-    <string name="pref_description_video_uv_reversed">اعكس ترتيب الطائرات فوق البنفسجية في فيديو الكاميرا</string>
+    <string name="pref_title_auto_accept_image">قبول الصور تلقائيا</string>
+    <string name="pref_description_auto_accept_image">تنزيل الصور الواردة تلقائيا حتى 12 ميغابايت.</string>
+    <string name="pref_title_video_uv_reversed">تبديل مستويات UV للفيديو</string>
+    <string name="pref_description_video_uv_reversed">يبدل مستويات الألوان U/V لفيديو الكاميرا. استخدمه فقط إذا كانت ألوان الفيديو المرسل خاطئة أو مقلوبة على هاتفك.</string>
     <string name="pref_title_software_echo_cancel">إلغاء الصدى</string>
     <string name="pref_description_software_echo_cancel">استخدم إلغاء صدى البرنامج</string>
     <string name="pref_title_higher_video_quality">جودة الفيديو</string>
     <string name="pref_description_higher_video_quality">استخدام جودة فيديو أفضل. \nالتغيير يحتاج إلى RESTART!</string>
     <string name="pref_title_camera_get_preview_format">تنسيق معاينة الكاميرا</string>
-    <string name="pref_description_camera_get_preview_format">يبدو أن تنسيق معاينة الكاميرا بتنسيق خاطئ على بعض الهواتف</string>
+    <string name="pref_description_camera_get_preview_format">يغير تنسيق البكسل لمعاينة الكاميرا. مطلوب فقط إذا ظهرت المعاينة بشكل خاطئ (مثل ألوان تالفة) على هاتفك.</string>
     <string-array name="pref_camera_get_preview_format_titles">
         <item>الافتراضي: YV12</item>
         <item>بعض الهواتف: NV21</item>
     </string-array>
     <string name="pref_title_higher_audio_quality">جودة الصوت</string>
-    <string name="pref_description_higher_audio_quality">استخدام جودة صوت أفضل. \nالتغيير يحتاج إلى RESTART!</string>
+    <string name="pref_description_higher_audio_quality">الجودة الأعلى صوتها أفضل لكنها تستهلك بيانات أكثر.\n\nيتطلب إعادة التشغيل.</string>
     <string-array name="pref_higher_audio_quality_titles">
         <item>منخفض \n(6 كيلو بايت /ثانية)</item>
         <item>عادي \n(32 كيلو بايت /ثانية)</item>
         <item>عالي \n(64 كيلو بايت /ثانية)</item>
     </string-array>
-    <string name="pref_title_udp_enabled">تمكين UDP</string>
-    <string name="pref_description_udp_enabled">بالنسبة لمعظم الأجهزة المحمولة ، سيتسبب UDP في حركة مرور على الإنترنت أكثر بكثير. \nالتغيير يحتاج إلى RESTART! \nإعداد الإعداد الافتراضي متوقف</string>
-    <string name="pref_title_orbot_enabled">تمكين Tor Proxy</string>
-    <string name="pref_description_orbot_enabled">تحتاج إلى تثبيت Orbot لاستخدام هذا. \nالتغيير يحتاج إلى RESTART!</string>
-    <string name="pref_title_fps_half">إطارات في الثانية أقل</string>
-    <string name="pref_description_fps_half">Video Framerate 1/2: حتى 12 إطارًا في الثانية بدلاً من 25 إطارًا في الثانية</string>
-    <string name="pref_title_set_fps">تعيين إطارا في الثانية</string>
-    <string name="pref_description_set_fps">حاول ضبط معدل إطارات الفيديو بمعدل 15 إطارًا في الثانية ، وقد يتعطل هذا في بعض الهواتف</string>
+    <string name="pref_title_udp_enabled">تفعيل UDP</string>
+    <string name="pref_description_udp_enabled">استخدام UDP لاتصالات Tox. على الهاتف يعني هذا عادة استهلاكا أكبر بكثير للبيانات. معطل افتراضيا.\n\nيتطلب إعادة التشغيل.</string>
+    <string name="pref_title_orbot_enabled">توجيه الاتصال عبر Tor (Orbot)</string>
+    <string name="pref_description_orbot_enabled">إرسال حركة Tox عبر شبكة Tor باستخدام Orbot (يجب أن يكون مثبتا)، مما يخفي عنوان IP الخاص بك عن جهات الاتصال وعقد الإقلاع.\n\nيتطلب إعادة التشغيل.</string>
+    <string name="pref_title_fps_half">نصف معدل الإطارات</string>
+    <string name="pref_description_fps_half">إرسال الفيديو بنصف معدل الإطارات (حوالي 12 بدلا من 25 إطارا/ث) لتوفير البيانات والمعالج.</string>
+    <string name="pref_title_set_fps">حد 15 إطارا/ث</string>
+    <string name="pref_description_set_fps">محاولة تحديد الفيديو بـ 15 إطارا/ث. قد يتعطل على بعض الهواتف؛ فعّله فقط عند الحاجة.</string>
     <string name="pref_title_display_name">اسم العرض</string>
     <string name="pref_default_display_name">جون سميث</string>
-    <string name="pref_title_conference_show_system_messages">رسائل النظام</string>
-    <string name="pref_description_conference_show_system_messages">إظهار رسائل النظام في المؤتمرات</string>
+    <string name="pref_title_conference_show_system_messages">رسائل النظام في المؤتمرات</string>
+    <string name="pref_description_conference_show_system_messages">إظهار الانضمام/المغادرة وإشعارات النظام الأخرى في محادثات المؤتمرات (المجموعات).</string>
     <string name="pref_title_local_discovery_enabled">اكتشاف LAN</string>
-    <string name="pref_description_local_discovery_enabled">استخدام العقد على LAN المحلية للتشغيل</string>
-    <string name="pref_title_U_keep_nospam">الاحتفاظ بـ NoSpam</string>
-    <string name="pref_description_U_keep_nospam">الحفاظ على قيمة NoSpam. هذا ليس آمنًا ، قم بالتنشيط فقط إذا كنت تعرف ما تفعله!</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">قم بإيقاف تشغيل الشاشة</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">إذا واجهت مشاكل مع إيقاف تشغيل الشاشة في Audiocall ، فاضبط هذا على</string>
+    <string name="pref_description_local_discovery_enabled">البحث عن عقد Tox في شبكتك المحلية واستخدامها للإقلاع. مفيد للشبكات المحلية فقط أو بدون إنترنت.</string>
+    <string name="pref_title_U_keep_nospam">الاحتفاظ بـ NoSpam (غير آمن)</string>
+    <string name="pref_description_U_keep_nospam">إبقاء قيمة NoSpam نفسها ثابتة.\n\nغير آمن: هذا يضعف الحماية من الرسائل المزعجة. فعّله فقط إذا كنت تفهم العواقب.</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">السماح بإطفاء الشاشة أثناء المكالمات</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">السماح بإطفاء الشاشة أثناء المكالمة الصوتية لتوفير البطارية. إذا ساءت المكالمات عند إطفاء الشاشة، عطّل هذا الخيار.</string>
     <string name="pref_title_X_use_native_audio_play">نظام الصوت الأصلي</string>
-    <string name="pref_description_X_use_native_audio_play">!! تجريبي !! \nاستخدم الصوت الأصلي لتشغيل الصوت</string>
-    <string name="pref_title_X_battery_saving_mode">وضع توفير البطارية</string>
-    <string name="pref_description_X_battery_saving_mode">!! تجريبي !! \nسيوفر هذا قدرًا أكبر قليلاً من طاقة البطارية ، لكن الرسالة ستستغرق وقتًا أطول في الإرسال والاستقبال. \nربما هناك بعض التأثيرات السيئة الأخرى أيضًا!</string>
-    <string name="pref_title_X_misc_button_enabled">متفرقات. زر</string>
-    <string name="pref_description_X_misc_button_enabled">!! تجريبي !! \nإضافة زر على شاشة الاتصال لإرسال رسالة ثابتة</string>
-    <string name="pref_title_X_eac_delay_ms">تأخير AEC</string>
-    <string name="pref_description_X_eac_delay_ms">!! تجريبي !! \nتأخير AEC بالميلي ثانية</string>
+    <string name="pref_description_X_use_native_audio_play">!! تجريبي !!\nاستخدام الصوت الأصلي للتشغيل</string>
+    <string name="pref_title_X_battery_saving_mode">وضع توفير البطارية (تجريبي)</string>
+    <string name="pref_description_X_battery_saving_mode">يوفر بعض البطارية بجعل Tox ينام بين عمليات الفحص.\n\nالعيب: ترسل الرسائل وتصل ببطء أكبر، وقد توجد آثار جانبية أخرى. تجريبي.</string>
+    <string name="pref_title_X_misc_button_enabled">زر الرسالة السريعة (تجريبي)</string>
+    <string name="pref_description_X_misc_button_enabled">يعرض في شاشة المكالمة زرا يرسل رسالة ثابتة محددة مسبقا. تجريبي.</string>
+    <string name="pref_title_X_eac_delay_ms">تأخير إلغاء الصدى (تجريبي)</string>
+    <string name="pref_description_X_eac_delay_ms">التأخير (بالمللي ثانية) الذي يستخدمه مزيل الصدى لمطابقة إشارتي السماعة والميكروفون. غيّره فقط إذا كانت لديك مشكلة صدى وتعرف القيمة الصحيحة لجهازك. الافتراضي: 80 مللي ثانية.</string>
     <string name="pref_title_add_friends_to_messages">أضف أصدقاء إلى الرسائل</string>
     <string-array name="pref_example_list_titles">
         <item>دائما</item>
@@ -76,23 +76,23 @@
     <string name="pref_header_data_sync">البيانات</string>
     <string name="pref_title_sync_frequency">تردد المزامنة</string>
     <string name="pref_title_min_audio_samplingrate_out">معدل أخذ عينات الصوت</string>
-    <string name="pref_description_min_audio_samplingrate_out">الإعداد الافتراضي هو 48000 هرتز</string>
+    <string name="pref_description_min_audio_samplingrate_out">معدل أخذ العينات 48000 هرتز هو الافتراضي ويعمل على معظم الأجهزة.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>تلقاءي</item>
         <item>8000 هرتز</item>
         <item>16000 هرتز</item>
         <item>48000 هرتز</item>
     </string-array>
-    <string name="pref_title_X_audio_recording_frame_size">ترميز Audiorecoding</string>
-    <string name="pref_description_X_audio_recording_frame_size">الإعداد الافتراضي هو 40 مللي ثانية</string>
+    <string name="pref_title_X_audio_recording_frame_size">حجم إطار التسجيل (تجريبي)</string>
+    <string name="pref_description_X_audio_recording_frame_size">حجم كل إطار صوتي مسجل. الافتراضي: 40 مللي ثانية.</string>
     <string-array name="X_audio_recording_frame_size_titles">
         <item>120</item>
         <item>60</item>
         <item>40</item>
         <item>20</item>
     </string-array>
-    <string name="pref_title_X_battery_saving_timeout">الوقت دون اتصال في وضع Batterysavings</string>
-    <string name="pref_description_X_battery_saving_timeout">الإعداد الافتراضي هو 15 دقيقة</string>
+    <string name="pref_title_X_battery_saving_timeout">فترة توفير البطارية (تجريبي)</string>
+    <string name="pref_description_X_battery_saving_timeout">المدة التي ينامها Tox بين عمليات الفحص في وضع توفير البطارية. الافتراضي: 15 دقيقة.</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -204,26 +204,23 @@
     <string name="layout___export">تصدير</string>
     <string name="pref_description_global_font_size">اختر حجم الخط</string>
     <string name="pref_title_global_font_size">حجم الخط</string>
-    <string name="pref_description_video_cam_resolution">أبعاد الفيديو المستعملة في المكالمات</string>
-    <string name="pref_title_video_cam_resolution">أبعاد الكاميرا</string>
-    <string name="pref_description_auto_accept_video">قبول تلقائي لمقاطع فيديو يصل حجمها إلى 40 ميغابايت</string>
-    <string name="pref_title_auto_accept_video">إقبل الفيديوهات تلقائيا</string>
+    <string name="pref_description_video_cam_resolution">دقة الفيديو المرسل. الأعلى أوضح لكنها تستهلك بيانات ومعالجا أكثر.</string>
+    <string name="pref_title_video_cam_resolution">دقة الكاميرا</string>
+    <string name="pref_description_auto_accept_video">تنزيل مقاطع الفيديو الواردة تلقائيا حتى 40 ميغابايت.</string>
+    <string name="pref_title_auto_accept_video">قبول الفيديو تلقائيا</string>
     <string name="conference_audio_activity_player_name">مشغل المؤتمر الصوتي</string>
     <string name="layout___migdb_do_not_close">عدم إغلاق هذه الشاشة</string>
     <string name="layout___migdb_text">ترحيل ملفات قاعدة البيانات</string>
-    <string name="pref_description_X_audio_play_buffer_custom">!! التجريبيه!!
-\nالمخزن المؤقت لتشغيل الصوت بالبايت ، مضبوط على 0 لتعطيل الإعداد المخصص</string>
-    <string name="pref_title_X_audio_play_buffer_custom">المخزن المؤقت لتشغيل الصوت</string>
-    <string name="pref_description_X_tox_set_do_not_sync_av">!!التجريبيه !!
-\nلا تقم بمزامنة الفيديو أو الصوت. استخدم هذا الإعداد إذا كانت لديك مشاكل في مكالمة الفيديو ، كحل أخير.</string>
-    <string name="pref_title_X_tox_set_do_not_sync_av">لا تزامن AV</string>
-    <string name="pref_description_h264_encoder_use_intra_refresh">يجب أن تستخدم أداة ترميز H264 إطارات التحديث الداخلية</string>
-    <string name="pref_title_h264_encoder_use_intra_refresh">تحديث داخلي H264</string>
-    <string name="pref_description_force_udp_only">هذا سوف يفرض وضع UDP فقط، قد لا يكون الوصول إلى بعض جهات الاتصال مع هذا الإعداد قيد التشغيل
-\nتغيير احتياجات إعادة تشغيل!</string>
-    <string name="pref_title_force_udp_only">فرض وضع UDP</string>
-    <string name="pref_description_mic_gain_factor">قم بتعيين ربح أعلى إذا كان الميكروفون الخاص بك يسجل بصوت منخفض</string>
-    <string name="pref_title_mic_gain_factor">كسب الميكروفون</string>
+    <string name="pref_description_X_audio_play_buffer_custom">تحديد حجم مخزن تشغيل الصوت المؤقت (بالبايت) لإصلاح صوت المكالمة المتقطع أو المتأخر. 0 يستخدم القيمة التلقائية. غيّره فقط إذا كانت لديك مشاكل في التشغيل.</string>
+    <string name="pref_title_X_audio_play_buffer_custom">مخزن تشغيل الصوت (تجريبي)</string>
+    <string name="pref_description_X_tox_set_do_not_sync_av">إيقاف مزامنة تدفقي الصوت والفيديو. حل أخير إذا ظلت مكالمات الفيديو تفشل. تجريبي.</string>
+    <string name="pref_title_X_tox_set_do_not_sync_av">عدم مزامنة الصوت/الفيديو (تجريبي)</string>
+    <string name="pref_description_h264_encoder_use_intra_refresh">استخدام intra-refresh بدلا من الإطارات المفتاحية الكاملة لفيديو H264. قد يقلل التقطع في الاتصالات الضعيفة؛ اتركه مفعلا ما لم تكن لديك مشاكل في الفيديو.</string>
+    <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra-refresh</string>
+    <string name="pref_description_force_udp_only">استخدام UDP فقط، دون الرجوع إلى مرحّلات TCP. قد يتعذر الوصول إلى بعض جهات الاتصال. استخدمه فقط إذا كنت تعرف أنك تحتاجه.\n\nيتطلب إعادة التشغيل.</string>
+    <string name="pref_title_force_udp_only">فرض UDP فقط</string>
+    <string name="pref_description_mic_gain_factor">تضخيم الميكروفون إذا كان الآخرون يسمعونك بصوت منخفض جدا. زد فقط بقدر الحاجة.</string>
+    <string name="pref_title_mic_gain_factor">تضخيم الميكروفون</string>
     <string name="wrong_credentials_error">أوراق اعتماد خاطئة</string>
     <string name="title_activity_wrong_credentials">أوراق اعتماد خاطئة</string>
     <string name="layout___iobrowser_start">استعراض التخزين المشفر</string>
@@ -231,26 +228,22 @@
     <string name="MainActivity_new_noti_token_dialog_text">تم استلام رمز إعلام جديد. استخدم هذا الرمز؟</string>
     <string name="MainActivity_new_noti_token_dialog_title">رمز</string>
     <string name="MainActivity_yes_button">نعم</string>
-    <string name="pref_description_auto_accept_all_upto">قبول تلقائي لجميع الملفات التي يصل حجمها إلى 200 ميغا بايت</string>
-    <string name="pref_title_auto_accept_all_upto">قبول تلقائي لجميع الملفات</string>
-    <string name="pref_description_start_on_boot">بدء تشغيل التطبيق بعد التمهيد.
-\nجوجل لا يسمح هذا بعد الآن بدءا من الروبوت 10</string>
-    <string name="pref_title_start_on_boot">بدء التشغيل على التمهيد</string>
+    <string name="pref_description_auto_accept_all_upto">تنزيل الملفات الواردة من أي نوع تلقائيا حتى 200 ميغابايت.</string>
+    <string name="pref_title_auto_accept_all_upto">قبول كل الملفات تلقائيا</string>
+    <string name="pref_description_start_on_boot">تشغيل TRIfA تلقائيا بعد إقلاع الهاتف.\n\nعلى Android 10 والأحدث يجب أيضا السماح بـ \"الظهور فوق التطبيقات الأخرى\" لـ TRIfA؛ تشرح نافذة ذلك عند التفعيل.</string>
+    <string name="pref_title_start_on_boot">التشغيل عند الإقلاع</string>
     <string name="pref_description_compact_chatlist">عرض رسالة الدردشة أكثر ضغطًا مما يوفر مساحة</string>
     <string name="pref_title_compact_chatlist">قائمة الدردشة المضغوطة</string>
     <string name="invite_friend_success">لقد تلقيت طلب صداقة</string>
     <string name="layout___create_new_public_group">إنشاء مجموعة عامة جديدة</string>
     <string name="layout___join_public_group">انضم إلى مجموعة عامة</string>
-    <string name="pref_title_speakerphone_tweak">إصلاح مكبر الصوت للمكالمات</string>
-    <string name="pref_description_allow_open_encrypted_file_via_intent">فتح الملفات مباشرة من التخزين المشفر عبر Intent. قد يكون هذا خطيرًا ، لأن التطبيقات الضارة الأخرى يمكن أن تفتح ملفات أخرى في وحدة التخزين المشفرة في TRIfA.</string>
-    <string name="pref_title_mic_gain_factor_toggle">كسب الميكروفون لخفض مستوى الصوت</string>
-    <string name="pref_description_mic_gain_factor_toggle">إذا كان الميكروفون الخاص بك يسجل بحساسية كبيرة جدًا ، فقم بتمكين هذا الإعداد وسيقوم عامل كسب الميكروفون في الواقع بخفض مستوى صوت الميكروفون</string>
-    <string name="pref_description_use_push_service">تحذير: سيستخدم هذا Google FCM أو Unified Push لحفظ البطارية والنطاق الترددي.
-\nسيجعل التطبيق HTTPS: اتصالات ببعض خوادم PUSH مباشرة (وليس عبر Tox).
-\nقم بتنشيط هذا فقط إذا قبلت ذلك.
-\nتحتاج هذه الميزة إلى تثبيت تطبيق Tox Push Message.</string>
-    <string name="pref_title_download_push_msg_app">تحميل تطبيقة جوجل الخاصة بخدمة push</string>
-    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">مشاركة الملفات على TRIfA عبر Share Intent.</string>
+    <string name="pref_title_speakerphone_tweak">إصلاح مكبر الصوت</string>
+    <string name="pref_description_allow_open_encrypted_file_via_intent">السماح للتطبيقات الأخرى بفتح الملفات مباشرة من التخزين المشفر لـ TRIfA.\n\nتحذير: قد يستخدم تطبيق ضار هذا لقراءة ملفات أخرى في تخزينك المشفر. فعّله فقط عند الحاجة.</string>
+    <string name="pref_title_mic_gain_factor_toggle">خفض صوت الميكروفون</string>
+    <string name="pref_description_mic_gain_factor_toggle">إذا كان الميكروفون عاليا أو حساسا جدا، فعّل هذا ليخفض شريط التضخيم أعلاه الصوت بدلا من رفعه.</string>
+    <string name="pref_description_use_push_service">وفّر البطارية والبيانات باستقبال إشعارات إيقاظ (Google FCM أو UnifiedPush) بدلا من إبقاء Tox متصلا دائما.\n\nالعيب: يتصل TRIfA بخوادم الإشعارات عبر HTTPS خارج Tox، مما قد يكشف متى تصلك الرسائل. يحتاج إلى تثبيت تطبيق Tox Push Message. فعّله فقط إذا كنت تقبل ذلك.</string>
+    <string name="pref_title_download_push_msg_app">الحصول على تطبيق Tox Push Message</string>
+    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">السماح للتطبيقات الأخرى بمشاركة الملفات مع TRIfA من قائمة المشاركة في Android.</string>
     <string name="add_private_group_success">لقد قمت بإنشاء مجموعة خاصة</string>
     <string name="pref_title_use_camera_x">إزالة الخلفية</string>
     <string name="pref_description_enable_ngc_features">!! تجريبي !!
@@ -272,14 +265,14 @@
     <string name="FriendListHolder_toggle_notification_silent_message">هل تريد تبديل صمت الإشعارات لهذا الصديق؟</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">هل تريد ازالة صورة حسابك؟</string>
     <string name="layout___own_pushurl">دفع URL:</string>
-    <string name="pref_title_message_paging_num_msgs_per_page">ترحيل الرسائل</string>
-    <string name="pref_description_message_paging_num_msgs_per_page">قم بتعيين عدد الرسائل المراد عرضها في كل صفحة. 0 يعني عدم وجود ترحيل</string>
-    <string name="pref_title_allow_push_server_ntfy">السماح بخادم ntfy.sh</string>
-    <string name="pref_description_allow_push_server_ntfy">تحذير: اسمح لخادم ntfy.sh بدفع الإشعارات ، فقد يؤدي ذلك إلى تسريب البيانات الوصفية للطوابع الزمنية عند تلقي إشعارات الدفع ، إذا اشترك أحد الأصدقاء برمز الدفع الخاص بك. ntfy.sh ليس لديه كلمات مرور ولا مصادقة. لقد تم تحذيرك.</string>
-    <string name="pref_description_speakerphone_tweak">إذا لم يتحول التطبيق إلى مكبر الصوت في مكالمة ، فحاول تنشيط هذا الإصلاح.</string>
+    <string name="pref_title_message_paging_num_msgs_per_page">الرسائل المحملة لكل محادثة</string>
+    <string name="pref_description_message_paging_num_msgs_per_page">افتح المحادثات أسرع بتحميل أحدث N رسالة فقط. 0 يحمّل كل شيء. يظهر زر لتحميل كل الرسائل عند وجود رسائل أقدم.</string>
+    <string name="pref_title_allow_push_server_ntfy">السماح بخادم الإشعارات ntfy.sh</string>
+    <string name="pref_description_allow_push_server_ntfy">استخدام ntfy.sh لتوصيل الإشعارات.\n\nتحذير: ntfy.sh بلا حسابات ولا مصادقة. أي شخص يعرف رمز الإشعارات الخاص بك يمكنه الاشتراك ورؤية متى تتلقى الإشعارات (بيانات توقيت). فعّله فقط إذا كنت تقبل ذلك.</string>
+    <string name="pref_description_speakerphone_tweak">حل للهواتف التي لا تتحول إلى مكبر الصوت أثناء المكالمة. فعّله فقط إذا كانت لديك هذه المشكلة.</string>
     <string name="incoming_filetransfer_size_too_large">حجم الملف الوارد كبير جدًا. يمكن استلام الملفات التي تصل إلى 2 غيغابايت فقط.</string>
     <string name="layout___group_name">اسم المجموعة</string>
-    <string name="pref_title_window_security">منع لقطات تصوير الشاشة</string>
+    <string name="pref_title_window_security">منع لقطات الشاشة</string>
     <string name="title_activity_groupinfo">معلومات المجموعة</string>
     <string name="layout___create_new_private_group">إنشاء مجموعة خاصة جديدة</string>
     <string name="layout___audio_roundtrip_test_start">اختبار الكمون الصوتي</string>
@@ -294,23 +287,22 @@
 \nقد لا يعمل هذا بشكل كامل حتى الآن ، يرجى توخي الحذر وعدم الاعتماد على هذا للعمل دائمًا!</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">ازالة صورة حسابك</string>
     <string name="title_activity_grouppeerinfo">مجموعة الأقران</string>
-    <string name="pref_description_window_security">اختار المنع يضع علامة امان للتطبيقات
-\nهذا يمنع تصوير وتسجيل الشاشة</string>
+    <string name="pref_description_window_security">إخفاء محتوى TRIfA من لقطات الشاشة وتسجيل الشاشة ومعاينة التطبيقات الأخيرة (Android FLAG_SECURE).</string>
     <string name="join_public_activity_name">انضم إلى المجموعة العامة</string>
     <string name="layout___export_tox_encrypted_chats_unsecure">تصدير المحادثات المشفرة *غير آمن*</string>
     <string name="MainActivity_setup_push_tip_text">لم تقم بتثبيت تطبيق Push Notification وإعداد إعلام Push Notification. ستعمل TRIfA بشكل كامل بدون إشعار الدفع ، ولكن يجب أن تكون متصلاً بالإنترنت باستمرار لتلقي الرسائل. مع التنبيه الفوري يمكنك حفظ البطارية وعرض النطاق الترددي للإنترنت.
 \n
 \nهل تريد أن ترى كيف يمكنك إعداد إشعارات الدفع الآن؟</string>
     <string name="layout___group_myname2">اسمي في المجموعة:</string>
-    <string name="pref_title_use_incognito_keyboard2">لوحة مفاتيح غبية</string>
+    <string name="pref_title_use_incognito_keyboard2">لوحة مفاتيح خفية</string>
     <string name="layout___add_friend">أضف صديق</string>
-    <string name="pref_description_use_incognito_keyboard2">اختر هذه اللوحة اذا اردت منع لوحة المفاتيح من ان تتعلم من كلماتك</string>
-    <string name="pref_title_use_push_service">استعما خدمة push من جوجل</string>
+    <string name="pref_description_use_incognito_keyboard2">يطلب من لوحة المفاتيح ألا تتعلم الكلمات التي تكتبها أو تحفظها. لا تلتزم كل لوحات المفاتيح بذلك.</string>
+    <string name="pref_title_use_push_service">استخدام خدمة الإشعارات</string>
     <string name="pref_title_toxirc_muted_peers_01">تم كتم المستخدمين Toxirc Bridge</string>
     <string name="pref_description_toxirc_muted_peers_01">مستخدم كتم الصوت 1 (اتركه فارغا إذا لم يتم استخدامه)</string>
     <string name="layout___group_mypubjkey2">مفتاحي العام:</string>
-    <string name="pref_title_custom_bootstrap_nodes">استخدم عقد Bootstrap المخصصة</string>
-    <string name="pref_title_allow_open_encrypted_file_via_intent">فتح الملفات من التخزين المشفر</string>
+    <string name="pref_title_custom_bootstrap_nodes">عقدة إقلاع مخصصة</string>
+    <string name="pref_title_allow_open_encrypted_file_via_intent">فتح الملفات المشفرة بتطبيقات أخرى</string>
     <string name="add_group_activity_help">قم بإنشاء مجموعة خاصة جديدة (بدعوة فقط) باسم مجموعة محدد.</string>
     <string name="add_public_group_activity_help">أنشئ مجموعة عامة جديدة باسم مجموعة محدد.</string>
     <string name="add_group_activity_add">إنشاء مجموعة</string>
@@ -322,7 +314,7 @@
     <string name="layout___group_name2">اسم المجموعة:</string>
     <string name="layout___capabilities">الامكانيات:</string>
     <string name="pref_description_toxirc_muted_peers_02">مستخدم كتم الصوت 2 (اتركه فارغا إذا لم يتم استخدامه)</string>
-    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">مشاركة الملفات</string>
+    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">استقبال الملفات المشاركة</string>
     <string name="add_private_group_failed">فشل إنشاء مجموعة خاصة</string>
     <string name="layout___conf_title">العنوان:</string>
     <string name="layout___friends_pushurl">أصدقاء دفع URL:</string>
@@ -335,7 +327,7 @@
     <string name="layout___remove_friends_pushurl">إزالة الأصدقاء دفع URL</string>
     <string name="layout___peer_first_join_date">تاريخ التسجيل الأول:</string>
     <string name="MainActivity_join_trifa_groupchat">الانضمام إلى مجموعة المعلومات</string>
-    <string name="pref_title_notification_show_content">وحدة الإخطار</string>
+    <string name="pref_title_notification_show_content">إظهار محتوى الإشعارات</string>
     <string name="layout___full_export">تصدير كامل (الكل في zip)</string>
     <string name="layout___full_import">استيراد كامل (استعادة الكل من zip)</string>
     <string name="full_import_confirm_title">استيراد كامل</string>

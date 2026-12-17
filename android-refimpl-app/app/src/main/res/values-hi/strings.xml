@@ -16,58 +16,58 @@
     <string name="title_activity_aboutpage">संबंधित विषय(About)</string>
     <string name="title_activity_set_password">पासवर्ड सेट करें</string>
     <string name="title_activity_check_password">पास वर्ड दर्ज करें</string>
-    <string name="title_activity_share">TRIfA के साथ खोले</string>
+    <string name="title_activity_share">TRIfAma से खोलें</string>
     <string name="title_activity_maintenance">रखरखाव</string>
     <string name="settings_toolbar_title">समायोजन</string>
     <string name="pref_header_general">सामान्य</string>
-    <string name="pref_title_auto_accept_image">ऑटो स्वीकार छवि</string>
-    <string name="pref_description_auto_accept_image">आकार में १२ मेगाबाइट तक की छवियों और तस्वीरों को स्वतः स्वीकार करें</string>
-    <string name="pref_title_video_uv_reversed">वीडियो में उल्टा यूवी</string>
-    <string name="pref_description_video_uv_reversed">कैमरा वीडियो में यूवी विमानों के क्रम को उलट दें</string>
+    <string name="pref_title_auto_accept_image">छवियाँ अपने आप स्वीकारें</string>
+    <string name="pref_description_auto_accept_image">आने वाली 12 MB तक की छवियाँ और फ़ोटो अपने आप डाउनलोड करें।</string>
+    <string name="pref_title_video_uv_reversed">वीडियो UV प्लेन बदलें</string>
+    <string name="pref_description_video_uv_reversed">कैमरा वीडियो के U/V रंग प्लेन आपस में बदलता है। केवल तभी उपयोग करें जब आपके फ़ोन पर भेजे गए वीडियो के रंग गलत या उलटे हों।</string>
     <string name="pref_title_software_echo_cancel">गूंज रद्दीकरण</string>
     <string name="pref_description_software_echo_cancel">सॉफ्टवेयर इको कैंसिलेशन का उपयोग करें</string>
     <string name="pref_title_higher_video_quality">वीडियो की गुणवत्ता</string>
     <string name="pref_description_higher_video_quality">बेहतर वीडियो गुणवत्ता का उपयोग करें। \nपरिवर्तन की आवश्यकता है!</string>
-    <string name="pref_title_camera_get_preview_format">कैमरा पूर्वावलोकन प्रारूप</string>
-    <string name="pref_description_camera_get_preview_format">कैमरा प्रीव्यू फॉर्मेट कुछ फोन्स में गलत फॉर्मेट में लगता है</string>
+    <string name="pref_title_camera_get_preview_format">कैमरा प्रीव्यू फ़ॉर्मेट</string>
+    <string name="pref_description_camera_get_preview_format">कैमरा प्रीव्यू का पिक्सेल फ़ॉर्मेट बदलता है। केवल तभी ज़रूरी है जब आपके फ़ोन पर प्रीव्यू गलत दिखे (जैसे खराब रंग)।</string>
     <string-array name="pref_camera_get_preview_format_titles">
         <item>डिफ़ॉल्ट: YV12</item>
         <item>कुछ फोन: NV21</item>
     </string-array>
-    <string name="pref_title_higher_audio_quality">ध्वनि गुणवत्ता</string>
-    <string name="pref_description_higher_audio_quality">बेहतर ऑडियो गुणवत्ता का उपयोग करें। \nपरिवर्तन की आवश्यकता है!</string>
+    <string name="pref_title_higher_audio_quality">ऑडियो गुणवत्ता</string>
+    <string name="pref_description_higher_audio_quality">ज़्यादा गुणवत्ता बेहतर सुनाई देती है, पर ज़्यादा डेटा लेती है।\n\nरीस्टार्ट ज़रूरी है।</string>
     <string-array name="pref_higher_audio_quality_titles">
         <item>कम \n(6 kb /s)</item>
         <item>सामान्य \n(32 kb /s)</item>
         <item>उच्च \n(64 kb /s)</item>
     </string-array>
-    <string name="pref_title_udp_enabled">यूडीपी सक्षम करें</string>
-    <string name="pref_description_udp_enabled">अधिकांश मोबाइल उपकरणों के लिए UDP अधिक इंटरनेट ट्रैफ़िक का कारण बनेगी। \nपरिवर्तन की आवश्यकता RESTART! \nDefault सेटिंग है</string>
-    <string name="pref_title_orbot_enabled">टोर प्रॉक्सी को सक्षम करें</string>
-    <string name="pref_description_orbot_enabled">इसका उपयोग करने के लिए आपको Orbot इंस्टॉल करना होगा। \nपरिवर्तन की आवश्यकता है RESTART!</string>
-    <string name="pref_title_fps_half">कम एफपीएस</string>
-    <string name="pref_description_fps_half">वीडियो Framerate 1/2: तो 25fps के बजाय 12fps</string>
-    <string name="pref_title_set_fps">एफपीएस सेट करें</string>
-    <string name="pref_description_set_fps">15fps वीडियो फ़्रैमरेट सेट करने का प्रयास करें, इससे कुछ फ़ोन क्रैश हो सकते हैं</string>
+    <string name="pref_title_udp_enabled">UDP चालू करें</string>
+    <string name="pref_description_udp_enabled">Tox कनेक्शन के लिए UDP का उपयोग करें। मोबाइल पर इसका मतलब आमतौर पर काफ़ी ज़्यादा डेटा खर्च होता है। डिफ़ॉल्ट रूप से बंद।\n\nरीस्टार्ट ज़रूरी है।</string>
+    <string name="pref_title_orbot_enabled">Tor से ट्रैफ़िक भेजें (Orbot)</string>
+    <string name="pref_description_orbot_enabled">Orbot (इंस्टॉल होना चाहिए) के ज़रिए Tox ट्रैफ़िक को Tor नेटवर्क से भेजें, जिससे आपका IP संपर्कों और बूटस्ट्रैप नोड्स से छिपा रहे।\n\nरीस्टार्ट ज़रूरी है।</string>
+    <string name="pref_title_fps_half">आधा फ़्रेमरेट</string>
+    <string name="pref_description_fps_half">डेटा और CPU बचाने के लिए वीडियो आधे फ़्रेमरेट पर भेजें (25 की जगह लगभग 12 fps)।</string>
+    <string name="pref_title_set_fps">15 fps तक सीमित करें</string>
+    <string name="pref_description_set_fps">वीडियो को 15 fps तक सीमित करने की कोशिश करता है। कुछ फ़ोन पर क्रैश हो सकता है; केवल ज़रूरत हो तो चालू करें।</string>
     <string name="pref_title_display_name">प्रदर्शित होने वाला नाम</string>
     <string name="pref_default_display_name">जॉन स्मिथ</string>
-    <string name="pref_title_conference_show_system_messages">सिस्टम संदेश</string>
-    <string name="pref_description_conference_show_system_messages">सम्मेलनों में सिस्टम संदेश दिखाएं</string>
+    <string name="pref_title_conference_show_system_messages">कॉन्फ़्रेंस सिस्टम संदेश</string>
+    <string name="pref_description_conference_show_system_messages">कॉन्फ़्रेंस (ग्रुप) चैट में जुड़ना/छोड़ना और अन्य सिस्टम सूचनाएँ दिखाएँ।</string>
     <string name="pref_title_local_discovery_enabled">लैन खोज</string>
-    <string name="pref_description_local_discovery_enabled">बूट करने के लिए स्थानीय लैन पर नोड्स का उपयोग करें</string>
-    <string name="pref_title_U_keep_nospam">NoSpam रखें</string>
-    <string name="pref_description_U_keep_nospam">NoSpam मान रखें। यह सुरक्षित नहीं है, केवल सक्रिय करें यदि आप जानते हैं कि आप क्या कर रहे हैं!</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">स्क्रीन बंद करें</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">यदि आप ऑडीओकल में स्क्रीन को बंद करने में परेशानी का अनुभव करते हैं, तो इसे बंद कर दें</string>
+    <string name="pref_description_local_discovery_enabled">बूटस्ट्रैप के लिए अपने लोकल नेटवर्क में Tox नोड्स ढूँढें और उपयोग करें। केवल LAN या ऑफ़लाइन सेटअप के लिए उपयोगी।</string>
+    <string name="pref_title_U_keep_nospam">NoSpam रखें (असुरक्षित)</string>
+    <string name="pref_description_U_keep_nospam">एक ही NoSpam मान स्थिर रखें।\n\nअसुरक्षित: इससे स्पैम सुरक्षा कमज़ोर होती है। केवल तभी चालू करें जब आप परिणाम समझते हों।</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">कॉल में स्क्रीन बंद होने दें</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">बैटरी बचाने के लिए वॉइस कॉल के दौरान स्क्रीन बंद होने दें। अगर स्क्रीन बंद होने पर कॉल ठीक न चलें, तो इसे बंद करें।</string>
     <string name="pref_title_X_use_native_audio_play">देशी ऑडियो सिस्टम</string>
     <string name="pref_description_X_use_native_audio_play">!! प्रायोगिक !!
 \nध्वनि सुनने के लिए मूल ऑडियो का उपयोग करें</string>
-    <string name="pref_title_X_battery_saving_mode">बैटरी बचत प्रणाली</string>
-    <string name="pref_description_X_battery_saving_mode">!! प्रायोगिक !! \nthis थोड़ी अधिक बैटरी बचाएगा, लेकिन संदेश भेजने और प्राप्त करने में अधिक समय लगेगा। \nकुछ अन्य बुरे प्रभाव भी!</string>
-    <string name="pref_title_X_misc_button_enabled">विविध। बटन</string>
-    <string name="pref_description_X_misc_button_enabled">!! प्रायोगिक !! \nएक निश्चित संदेश भेजने के लिए कॉलिंग स्क्रीन पर एक बटन</string>
-    <string name="pref_title_X_eac_delay_ms">एईसी देरी</string>
-    <string name="pref_description_X_eac_delay_ms">!! प्रायोगिक !! \nएमएस में देरी</string>
+    <string name="pref_title_X_battery_saving_mode">बैटरी बचत मोड (प्रायोगिक)</string>
+    <string name="pref_description_X_battery_saving_mode">जाँचों के बीच Tox को सोने देकर कुछ बैटरी बचाता है।\n\nनुकसान: संदेश धीरे भेजे और पाए जाते हैं, और अन्य दुष्प्रभाव भी हो सकते हैं। प्रायोगिक।</string>
+    <string name="pref_title_X_misc_button_enabled">त्वरित संदेश बटन (प्रायोगिक)</string>
+    <string name="pref_description_X_misc_button_enabled">कॉल स्क्रीन पर एक बटन दिखाता है जो एक तय संदेश भेजता है। प्रायोगिक।</string>
+    <string name="pref_title_X_eac_delay_ms">इको कैंसलेशन देरी (प्रायोगिक)</string>
+    <string name="pref_description_X_eac_delay_ms">वह देरी (ms में) जिससे इको कैंसलर स्पीकर और माइक्रोफ़ोन सिग्नल मिलाता है। केवल तभी बदलें जब इको की समस्या हो और आप अपने डिवाइस का सही मान जानते हों। डिफ़ॉल्ट: 80 ms।</string>
     <string name="pref_title_add_friends_to_messages">मित्रों को संदेशों में जोड़ें</string>
     <string-array name="pref_example_list_titles">
         <item>हमेशा</item>
@@ -76,24 +76,24 @@
     </string-array>
     <string name="pref_header_data_sync">डेटा</string>
     <string name="pref_title_sync_frequency">सिंक आवृत्ति</string>
-    <string name="pref_title_min_audio_samplingrate_out">ऑडियो नमूनाकरण</string>
-    <string name="pref_description_min_audio_samplingrate_out">डिफ़ॉल्ट सेटिंग 48000 हर्ट्ज है</string>
+    <string name="pref_title_min_audio_samplingrate_out">ऑडियो सैंपल रेट</string>
+    <string name="pref_description_min_audio_samplingrate_out">48000 Hz ऑडियो सैंपल रेट डिफ़ॉल्ट है और ज़्यादातर डिवाइस पर काम करता है।</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>ऑटो</item>
         <item>8000 हर्ट्ज</item>
         <item>16000 हर्ट्ज</item>
         <item>48000 हर्ट्ज</item>
     </string-array>
-    <string name="pref_title_X_audio_recording_frame_size">ऑडिओरकोडिंग फ्रेमलाइज</string>
-    <string name="pref_description_X_audio_recording_frame_size">डिफ़ॉल्ट सेटिंग 40 एमएस है</string>
+    <string name="pref_title_X_audio_recording_frame_size">ऑडियो रिकॉर्डिंग फ़्रेम आकार (प्रायोगिक)</string>
+    <string name="pref_description_X_audio_recording_frame_size">हर रिकॉर्ड किए गए ऑडियो फ़्रेम का आकार। डिफ़ॉल्ट: 40 ms।</string>
     <string-array name="X_audio_recording_frame_size_titles">
         <item>120</item>
         <item>60</item>
         <item>40</item>
         <item>20</item>
     </string-array>
-    <string name="pref_title_X_battery_saving_timeout">ऑफलाइन समय Batterysavings मोड में</string>
-    <string name="pref_description_X_battery_saving_timeout">डिफ़ॉल्ट सेटिंग 15 मिनट की है</string>
+    <string name="pref_title_X_battery_saving_timeout">बैटरी बचत अंतराल (प्रायोगिक)</string>
+    <string name="pref_description_X_battery_saving_timeout">बैटरी बचत मोड में Tox जाँचों के बीच कितनी देर सोता है। डिफ़ॉल्ट: 15 मिनट।</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -204,29 +204,26 @@
     <string name="layout___copy">प्रतिलिपि</string>
     <string name="layout___export">निर्यात</string>
     <string name="title_activity_conferenceinfo">सम्मेलन की जानकारी</string>
-    <string name="pref_title_auto_accept_video">स्वत: चलचित्र स्वीकार करें</string>
-    <string name="pref_title_global_font_size">अक्षर का आकार</string>
-    <string name="pref_description_h264_encoder_use_intra_refresh">H264 एन्कोडर को इंट्रा रीफ़्रेश फ़्रेम का उपयोग करना चाहिए (H264 encoder should use intra refresh frames)</string>
-    <string name="pref_description_X_audio_play_buffer_custom">!! प्रायोगिक !!
-\nऑडियो प्ले बफर बाइट्स में, कस्टम सेटिंग को बंद करने के लिए 0 पर सेट करें</string>
-    <string name="pref_title_X_audio_play_buffer_custom">ऑडियो प्ले बफर</string>
+    <string name="pref_title_auto_accept_video">वीडियो अपने आप स्वीकारें</string>
+    <string name="pref_title_global_font_size">फ़ॉन्ट आकार</string>
+    <string name="pref_description_h264_encoder_use_intra_refresh">H264 वीडियो के लिए पूरे कीफ़्रेम की जगह intra-refresh का उपयोग करें। कमज़ोर कनेक्शन पर रुकावट कम कर सकता है; वीडियो समस्या न हो तो चालू रखें।</string>
+    <string name="pref_description_X_audio_play_buffer_custom">अटकती या देर से आती कॉल आवाज़ ठीक करने के लिए ऑडियो प्लेबैक बफ़र का आकार (बाइट में) तय करें। 0 अपने आप वाला डिफ़ॉल्ट उपयोग करता है। केवल प्लेबैक समस्या हो तो बदलें।</string>
+    <string name="pref_title_X_audio_play_buffer_custom">ऑडियो प्लेबैक बफ़र (प्रायोगिक)</string>
     <string name="pref_title_use_camera_x">पृष्ठभूमि हटाएं</string>
     <string name="pref_description_use_camera_x">!! प्रायोगिक !!
 \nकैमराएक्स (CameraX) का उपयोग करें और वीडियो कॉल में पृष्ठभूमि हटाएं
 \nयह अभी पूरी तरह से काम नहीं कर सकता है, कृपया सावधान रहें और हमेशा काम करने के लिए इस पर निर्भर न रहें!</string>
     <string name="pref_description_toxirc_muted_peers_03">म्यूट किया गया उपयोगकर्ता 3 (उपयोग न होने पर खाली छोड़ दें)</string>
-    <string name="pref_title_use_push_service">(push service)पुश सर्विस का उपयोग करें</string>
-    <string name="pref_description_window_security">इस सेटिंग को सक्षम करने से गतिविधियों में FLAG_SECURE जुड़ जाता है।
-\nयह स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग को रोकता है और हाल के पूर्वावलोकन में सामग्री दिखाता है</string>
-    <string name="pref_title_window_security">स्क्रीनशॉट लेनेसे रोकें</string>
+    <string name="pref_title_use_push_service">पुश सेवा का उपयोग करें</string>
+    <string name="pref_description_window_security">स्क्रीनशॉट, स्क्रीन रिकॉर्डिंग और हाल के ऐप प्रीव्यू में TRIfA की सामग्री छिपाएँ (Android FLAG_SECURE)।</string>
+    <string name="pref_title_window_security">स्क्रीनशॉट रोकें</string>
     <string name="title_activity_groupinfo">समूह की जानकारी</string>
-    <string name="pref_title_start_on_boot">(Boot)बूट पर शुरू करें</string>
-    <string name="pref_description_start_on_boot">बूट के बाद एप्लिकेशन को प्रारंभ करें।
-\nGoogle अब Android 10 के साथ इसकी अनुमति नहीं देता है</string>
-    <string name="pref_description_video_cam_resolution">चलचित्र संपर्क के लिए किस विभेदन का उपयोग करें</string>
+    <string name="pref_title_start_on_boot">चालू होने पर शुरू करें</string>
+    <string name="pref_description_start_on_boot">फ़ोन चालू होने के बाद TRIfA अपने आप शुरू करें।\n\nAndroid 10 और नए पर आपको TRIfA के लिए \"दूसरे ऐप के ऊपर दिखाएँ\" की अनुमति भी देनी होगी; चालू करने पर एक डायलॉग यह समझाता है।</string>
+    <string name="pref_description_video_cam_resolution">भेजे गए वीडियो का रेज़ोल्यूशन। ज़्यादा बेहतर दिखता है, पर ज़्यादा डेटा और CPU लेता है।</string>
     <string name="pref_description_global_font_size">अक्षर का आकार चुनें</string>
-    <string name="pref_title_download_push_msg_app">(Push Message App)पुश मैसेज एप डाउनलोड करें</string>
-    <string name="pref_title_use_incognito_keyboard2">गुप्त कुंजीपटल</string>
+    <string name="pref_title_download_push_msg_app">Tox Push Message ऐप पाएँ</string>
+    <string name="pref_title_use_incognito_keyboard2">गुप्त कीबोर्ड</string>
     <string name="pref_title_toxirc_muted_peers_01">Toxirc ब्रिज म्यूट किए गए उपयोगकर्ता</string>
     <string name="pref_description_toxirc_muted_peers_02">म्यूट किया गया उपयोगकर्ता 2 (उपयोग न होने पर खाली छोड़ दें)</string>
     <string name="join_public_group_joined">आप सार्वजनिक समूह में शामिल हो गए हैं</string>
@@ -247,18 +244,15 @@
     <string name="layout___join_public_group">सार्वजनिक समूह में शामिल हों</string>
     <string name="layout___create_new_public_group">नया सार्वजनिक समूह बनाएं</string>
     <string name="layout___migdb_do_not_close">इस स्क्रीन को बंद न करें</string>
-    <string name="pref_title_auto_accept_all_upto">स्वत: सभी फाइलों को स्वीकार करें</string>
-    <string name="pref_title_custom_bootstrap_nodes">कस्टम बूटस्ट्रैप नोड्स (Custom Bootstrap nodes) का उपयोग करें</string>
-    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">फ़ाइलें साझा करें</string>
+    <string name="pref_title_auto_accept_all_upto">सभी फ़ाइलें अपने आप स्वीकारें</string>
+    <string name="pref_title_custom_bootstrap_nodes">अपना बूटस्ट्रैप नोड</string>
+    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">शेयर की गई फ़ाइलें पाएँ</string>
     <string name="title_activity_grouppeerinfo">समूह सहकर्मी की जानकारी</string>
     <string name="pref_description_toxirc_muted_peers_01">म्यूट किया गया उपयोगकर्ता 1 (उपयोग न होने पर खाली छोड़ दें)</string>
-    <string name="pref_title_allow_open_encrypted_file_via_intent">एन्क्रिप्टेड स्टोरेज (Encrypted Storage) से फाइलें खोलें</string>
-    <string name="pref_description_allow_open_encrypted_file_via_intent">Intent के माध्यम से सीधे एन्क्रिप्टेड स्टोरेज से फाइलें खोलें। यह संभावित रूप से खतरनाक हो सकता है, क्योंकि अन्य दुर्भावनापूर्ण ऐप्स (malicious apps) TRIfA के एन्क्रिप्टेड स्टोरेज में अन्य फाइलें खोल सकते हैं।</string>
-    <string name="pref_description_use_push_service">चेतावनी: यह बैटरी और बैंडविड्थ बचाने के लिए Google FCM या यूनिफाइड पुश का उपयोग करेगा।
-\nऐप HTTPS: कुछ PUSH सर्वर से सीधे कनेक्शन बनाएगा (Tox के माध्यम से नहीं)।
-\nइसे तभी सक्रिय करें जब आप इसे स्वीकार करते हैं।
-\nइस सुविधा के लिए Tox Push Message App इंस्टॉल होना चाहिए।</string>
-    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Share Intent के माध्यम से TRIfA को फ़ाइलें साझा करें।</string>
+    <string name="pref_title_allow_open_encrypted_file_via_intent">एन्क्रिप्टेड फ़ाइलें दूसरे ऐप में खोलें</string>
+    <string name="pref_description_allow_open_encrypted_file_via_intent">दूसरे ऐप को TRIfA के एन्क्रिप्टेड स्टोरेज से सीधे फ़ाइलें खोलने दें।\n\nचेतावनी: कोई हानिकारक ऐप इससे आपके एन्क्रिप्टेड स्टोरेज की दूसरी फ़ाइलें पढ़ सकता है। केवल ज़रूरत हो तो चालू करें।</string>
+    <string name="pref_description_use_push_service">Tox को हमेशा जुड़ा रखने के बजाय वेक-अप पुश (Google FCM या UnifiedPush) पाकर बैटरी और डेटा बचाएँ।\n\nनुकसान: TRIfA, Tox के बाहर HTTPS से पुश सर्वर से बात करता है, जिससे पता चल सकता है कि आपको संदेश कब मिलते हैं। Tox Push Message ऐप इंस्टॉल होना चाहिए। केवल तभी चालू करें जब आप इसे स्वीकार करें।</string>
+    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">दूसरे ऐप को Android शेयर मेनू से TRIfA में फ़ाइलें शेयर करने दें।</string>
     <string name="add_public_group_activity_help">दिए गए समूह नाम के साथ एक नया सार्वजनिक समूह बनाएं।</string>
     <string name="join_public_group_failed">सार्वजनिक समूह में शामिल होना विफल रहा</string>
     <string name="FriendListHolder_toggle_notification_silent_title">अधिसूचना टॉगल (toggle) करें</string>
@@ -271,33 +265,31 @@
     <string name="layout___add_friend">मित्र जोड़ें</string>
     <string name="join_public_activity_name">सार्वजनिक समूह में शामिल हों</string>
     <string name="add_public_group_activity_name">सार्वजनिक समूह बनाएं</string>
-    <string name="pref_title_force_udp_only">बाध्य UDP तरीका</string>
+    <string name="pref_title_force_udp_only">केवल UDP अनिवार्य करें</string>
     <string name="layout___friends_pushurl">Friends Push URL:</string>
     <string name="MainActivity_setup_push_tip_text">आपने पुश नोटिफिकेशन ऐप इंस्टॉल नहीं किया है और पुश नोटिफिकेशन सेटअप नहीं किया है। TRIfA पुश अधिसूचना के बिना पूरी तरह से काम करेगा, लेकिन संदेश प्राप्त करने के लिए इसे लगातार ऑनलाइन रहने की आवश्यकता है। पुश अधिसूचना के साथ आप बैटरी और इंटरनेट बैंडविड्थ बचा सकते हैं।
 \n
 \nक्या आप देखना चाहते हैं कि अब आप पुश अधिसूचना कैसे सेटअप कर सकते हैं\?</string>
     <string name="FriendListHolder_toggle_notification_silent_message">क्या आप इस मित्र के लिए नोटिफिकेशन साइलेंस को टॉगल करना चाहते हैं\?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">फ़ाइल स्थानांतरण रद्द करें</string>
-    <string name="pref_title_speakerphone_tweak">संपर्क के लिए स्पीकर ठीक करें</string>
+    <string name="pref_title_speakerphone_tweak">स्पीकरफ़ोन सुधार</string>
     <string name="MainActivity_setup_push_tip_title">Push Notification स्थापित करे</string>
     <string name="add_group_activity_name">निजी समूह बनाएं</string>
     <string name="group_message_list_activity_name">समूह</string>
     <string name="conference_audio_activity_player_name">ध्वनि सम्मेलन वादक</string>
-    <string name="pref_description_auto_accept_video">आकार में 40 मेगाबाइट तक के वीडियो स्वतः स्वीकार करें</string>
-    <string name="pref_description_auto_accept_all_upto">२०० मेगाबाइट आकार तक की सभी फाइलों को स्वतः स्वीकार करें</string>
-    <string name="pref_title_video_cam_resolution">छायाचित्रक का विभेदन</string>
-    <string name="pref_title_mic_gain_factor">ध्वनिग्राही प्राप्ति की मर्यादा</string>
-    <string name="pref_description_mic_gain_factor">यदि आपका ध्वनिग्राही कम आवाज के साथ पंजीकृत करता है तो उच्च प्राप्ति निर्धारित करें</string>
-    <string name="pref_description_force_udp_only">यह केवल यूडीपी मोड को बाध्य करेगा, कुछ संपर्क इस सेटिंग के चालू होने पर पहुंच योग्य नहीं हो सकते हैं
-\n परिवर्तन को पुनरारंभ करने की आवश्यकता है!</string>
-    <string name="pref_description_use_incognito_keyboard2">कीबोर्ड को यह बताने के लिए चालू करें कि आपके दर्ज किए गए शब्दों से न सीखें</string>
-    <string name="pref_title_h264_encoder_use_intra_refresh">H264 अंतः आंतर पुनश्चर्या</string>
+    <string name="pref_description_auto_accept_video">आने वाले 40 MB तक के वीडियो अपने आप डाउनलोड करें।</string>
+    <string name="pref_description_auto_accept_all_upto">किसी भी प्रकार की आने वाली 200 MB तक की फ़ाइलें अपने आप डाउनलोड करें।</string>
+    <string name="pref_title_video_cam_resolution">कैमरा रेज़ोल्यूशन</string>
+    <string name="pref_title_mic_gain_factor">माइक्रोफ़ोन गेन</string>
+    <string name="pref_description_mic_gain_factor">अगर दूसरों को आपकी आवाज़ बहुत धीमी सुनाई देती है तो माइक्रोफ़ोन बढ़ाएँ। केवल ज़रूरत भर बढ़ाएँ।</string>
+    <string name="pref_description_force_udp_only">केवल UDP का उपयोग करें, TCP रिले का सहारा नहीं। कुछ संपर्कों तक पहुँचना संभव न हो। केवल तभी उपयोग करें जब आपको पता हो कि ज़रूरत है।\n\nरीस्टार्ट ज़रूरी है।</string>
+    <string name="pref_description_use_incognito_keyboard2">कीबोर्ड से कहें कि आपके टाइप किए शब्द न सीखे और न सहेजे। सभी कीबोर्ड इसका पालन नहीं करते।</string>
+    <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra-refresh</string>
     <string name="pref_title_compact_chatlist">संक्षिप्त चैट सूची</string>
     <string name="pref_description_compact_chatlist">यह चैट संदेश को अधिक कॉम्पैक्ट सेविंग स्पेस में प्रदर्शित करता है</string>
-    <string name="pref_description_speakerphone_tweak">यदि ऐप कॉल में स्पीकर पर स्विच नहीं करता है, तो इस फिक्स को सक्रिय करने का प्रयास करें।</string>
-    <string name="pref_title_X_tox_set_do_not_sync_av">AV सिंक न करें</string>
-    <string name="pref_description_X_tox_set_do_not_sync_av">!! प्रायोगिक !!
-\nवीडियो या ऑडियो को सिंक न करें। यदि आपको वीडियो कॉल की समस्या है, तो अंतिम उपाय के रूप में इस सेटिंग का उपयोग करें।</string>
+    <string name="pref_description_speakerphone_tweak">उन फ़ोन के लिए उपाय जो कॉल के दौरान स्पीकर पर नहीं जाते। केवल यह समस्या हो तो चालू करें।</string>
+    <string name="pref_title_X_tox_set_do_not_sync_av">ऑडियो/वीडियो सिंक न करें (प्रायोगिक)</string>
+    <string name="pref_description_X_tox_set_do_not_sync_av">ऑडियो और वीडियो स्ट्रीम का सिंक बंद करें। अगर वीडियो कॉल बार-बार विफल हों तो आख़िरी उपाय। प्रायोगिक।</string>
     <string name="add_group_activity_help">दिए गए समूह नाम के साथ, एक नया निजी (केवल आमंत्रित) समूह बनाएं।</string>
     <string name="add_group_activity_add">समूह बनाएँ</string>
     <string name="layout___iobrowser_start">एन्क्रिप्टेड स्टोरेज ब्राउज़ करें</string>

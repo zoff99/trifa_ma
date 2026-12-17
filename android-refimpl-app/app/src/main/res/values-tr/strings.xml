@@ -18,87 +18,79 @@
     <string name="title_activity_aboutpage">Hakkında</string>
     <string name="title_activity_set_password">Parola Ayarla</string>
     <string name="title_activity_check_password">Parola Girin</string>
-    <string name="title_activity_share">TRIfA ile aç</string>
+    <string name="title_activity_share">TRIfAma ile aç</string>
     <string name="title_activity_maintenance">Bakım</string>
     <string name="settings_toolbar_title">Ayarlar</string>
     <string name="pref_header_general">Genel</string>
-    <string name="pref_title_auto_accept_image">görüntüleri otomatik kabul et</string>
-    <string name="pref_description_auto_accept_image">boyutu 12 megabayta kadar olan görüntüleri ve fotoğrafları otomatik olarak kabul et</string>
-    <string name="pref_title_auto_accept_video">videoları otomatik kabul et</string>
-    <string name="pref_description_auto_accept_video">boyutu 40 megabayta kadar olan videoları otomatik olarak kabul et</string>
-    <string name="pref_title_video_uv_reversed">Videoda ters UV</string>
-    <string name="pref_description_video_uv_reversed">Kamera videosundaki UV düzlemlerinin sırasını ters çevir</string>
+    <string name="pref_title_auto_accept_image">Resimleri otomatik kabul et</string>
+    <string name="pref_description_auto_accept_image">Gelen resim ve fotoğrafları 12 MB\'a kadar otomatik indir.</string>
+    <string name="pref_title_auto_accept_video">Videoları otomatik kabul et</string>
+    <string name="pref_description_auto_accept_video">Gelen videoları 40 MB\'a kadar otomatik indir.</string>
+    <string name="pref_title_video_uv_reversed">Video UV düzlemlerini değiştir</string>
+    <string name="pref_description_video_uv_reversed">Kamera videosunun U/V renk düzlemlerini yer değiştirir. Yalnızca giden video telefonunuzda yanlış veya karışık renkler gösteriyorsa kullanın.</string>
     <string name="pref_title_software_echo_cancel">Yankı giderme</string>
     <string name="pref_description_software_echo_cancel">Yazılımsal Yankı Giderme Kullan</string>
     <string name="pref_title_higher_video_quality">Video Kalitesi</string>
     <string name="pref_description_higher_video_quality">Daha iyi Video kalitesi kullan.
 \nDeğişiklik YENİDEN BAŞLATMA gerektirir!</string>
-    <string name="pref_title_camera_get_preview_format">Kamera Ön İzleme Biçimi</string>
-    <string name="pref_description_camera_get_preview_format">Kamera Ön İzleme Biçimi bazı telefonlarda yanlış biçimde görünüyor</string>
+    <string name="pref_title_camera_get_preview_format">Kamera önizleme biçimi</string>
+    <string name="pref_description_camera_get_preview_format">Kamera önizlemesinin piksel biçimini değiştirir. Yalnızca önizleme telefonunuzda yanlış görünüyorsa (örneğin bozuk renkler) gerekir.</string>
     <string-array name="pref_camera_get_preview_format_titles">
         <item>varsayılan: YV12</item>
         <item>bazı telefonlar: NV21</item>
     </string-array>
-    <string name="pref_title_higher_audio_quality">Ses Kalitesi</string>
-    <string name="pref_description_higher_audio_quality">Daha iyi Ses kalitesi kullan.
-\nDeğişiklik YENİDEN BAŞLATMA gerektirir!</string>
+    <string name="pref_title_higher_audio_quality">Ses kalitesi</string>
+    <string name="pref_description_higher_audio_quality">Daha yüksek kalite daha iyi duyulur ama daha fazla veri kullanır.\n\nYeniden başlatma gerekir.</string>
     <string-array name="pref_higher_audio_quality_titles">
         <item>düşük \n(6 kb /s)</item>
         <item>normal \n(32 kb /s)</item>
         <item>yüksek \n(64 kb /s)</item>
     </string-array>
     <string name="pref_title_udp_enabled">UDP\'yi etkinleştir</string>
-    <string name="pref_description_udp_enabled">çoğu mobil aygıt için UDP çok daha fazla internet trafiğine neden olacaktır.
-\nDeğişiklik YENİDEN BAŞLATMA gerektirir!
-\nÖntanımlı ayar KAPALI</string>
-    <string name="pref_title_orbot_enabled">Tor Proxy\'yi etkinleştir</string>
-    <string name="pref_description_orbot_enabled">Bunu kullanmak için Orbot\'u kurmanız gerekiyor.
-\nDeğişiklik YENİDEN BAŞLATMA gerektirir!</string>
-    <string name="pref_title_fps_half">düşük fps</string>
-    <string name="pref_description_fps_half">Video Kare Hızı 1/2: 25fps yerine 12fps</string>
-    <string name="pref_title_set_fps">FPS ayarla</string>
-    <string name="pref_description_set_fps">15fps video kare hızı ayarlamaya çalış, bu bazı telefonlarda çökebilir</string>
-    <string name="pref_title_conference_show_system_messages">Sistem Mesajları</string>
-    <string name="pref_description_conference_show_system_messages">Konferanslarda Sistem Mesajlarını Göster</string>
+    <string name="pref_description_udp_enabled">Tox bağlantıları için UDP kullan. Mobilde bu genellikle belirgin şekilde daha fazla veri kullanımı demektir. Varsayılan: kapalı.\n\nYeniden başlatma gerekir.</string>
+    <string name="pref_title_orbot_enabled">Trafiği Tor üzerinden (Orbot)</string>
+    <string name="pref_description_orbot_enabled">Tox trafiğini Orbot ile (yüklü olmalı) Tor ağı üzerinden gönder; IP\'niz kişilerden ve önyükleme düğümlerinden gizlenir.\n\nYeniden başlatma gerekir.</string>
+    <string name="pref_title_fps_half">Yarım kare hızı</string>
+    <string name="pref_description_fps_half">Veri ve işlemci tasarrufu için videoyu yarım kare hızında gönder (25 yerine yaklaşık 12 fps).</string>
+    <string name="pref_title_set_fps">15 fps ile sınırla</string>
+    <string name="pref_description_set_fps">Videoyu 15 fps ile sınırlamaya çalışır. Bazı telefonlarda çökebilir; yalnızca gerekirse etkinleştirin.</string>
+    <string name="pref_title_conference_show_system_messages">Konferans sistem mesajları</string>
+    <string name="pref_description_conference_show_system_messages">Konferans (grup) sohbetlerinde katılma/ayrılma ve diğer sistem bildirimlerini göster.</string>
     <string name="pref_title_local_discovery_enabled">LAN keşfi</string>
-    <string name="pref_description_local_discovery_enabled">önyükleme yapmak için yerel LAN\'daki düğümleri kullan</string>
-    <string name="pref_title_U_keep_nospam">NoSpam\'ı sakla</string>
-    <string name="pref_description_U_keep_nospam">NoSpam değerini koru. Bu güvenli değildir, yalnızca ne yaptığınızı biliyorsanız etkinleştirin!</string>
-    <string name="pref_title_allow_screen_off_in_audio_call">Ekranı kapat</string>
-    <string name="pref_description_allow_screen_off_in_audio_call">Sesli Aramada ekran kapanırken sorun yaşıyorsanız bunu kapalı olarak ayarlayın</string>
+    <string name="pref_description_local_discovery_enabled">Önyükleme için yerel ağınızdaki Tox düğümlerini bul ve kullan. Yalnızca LAN veya çevrim dışı kurulumlar için yararlı.</string>
+    <string name="pref_title_U_keep_nospam">NoSpam\'ı koru (güvensiz)</string>
+    <string name="pref_description_U_keep_nospam">Aynı NoSpam değerini sabit tut.\n\nGüvensiz: bu, spam korumasını zayıflatır. Yalnızca sonuçlarını anlıyorsanız etkinleştirin.</string>
+    <string name="pref_title_allow_screen_off_in_audio_call">Aramada ekran kapanabilir</string>
+    <string name="pref_description_allow_screen_off_in_audio_call">Pil tasarrufu için sesli arama sırasında ekranın kapanmasına izin ver. Ekran kapalıyken aramalar sorun çıkarırsa bunu kapatın.</string>
     <string name="pref_title_X_use_native_audio_play">Yerel Ses Sistemi</string>
-    <string name="pref_description_X_use_native_audio_play">!! Deneysel !! \nSes Çalmak için Yerel Sesi Kullanın</string>
-    <string name="pref_title_X_battery_saving_mode">Pil Tasarruf Modu</string>
-    <string name="pref_description_X_battery_saving_mode">!! Deneysel !!
-\nBu daha fazla pil tasarrufu sağlayacaktır, ancak mesajın gönderilmesi ve alınması daha uzun sürecektir.
-\nMuhtemelen diğer bazı kötü etkileri de var!</string>
-    <string name="pref_title_X_misc_button_enabled">Çeşitli Düğmesi</string>
-    <string name="pref_description_X_misc_button_enabled">!! Deneysel !!
-\nSabit bir mesaj göndermek için arama ekranına bir düğme ekle</string>
-    <string name="pref_title_X_eac_delay_ms">AEC gecikmesi</string>
-    <string name="pref_description_X_eac_delay_ms">!! Deneysel !!
-\nms cinsinden AEC gecikmesi</string>
+    <string name="pref_description_X_use_native_audio_play">!! Deneysel !!\nSes çalmak için yerel ses sistemini kullan</string>
+    <string name="pref_title_X_battery_saving_mode">Pil tasarruf modu (deneysel)</string>
+    <string name="pref_description_X_battery_saving_mode">Tox\'un kontroller arasında uyumasına izin vererek biraz pil tasarrufu sağlar.\n\nDezavantaj: mesajlar daha yavaş gönderilir ve ulaşır, başka yan etkiler de olabilir. Deneysel.</string>
+    <string name="pref_title_X_misc_button_enabled">Hızlı mesaj düğmesi (deneysel)</string>
+    <string name="pref_description_X_misc_button_enabled">Arama ekranında sabit bir mesaj gönderen bir düğme gösterir. Deneysel.</string>
+    <string name="pref_title_X_eac_delay_ms">Yankı giderme gecikmesi (deneysel)</string>
+    <string name="pref_description_X_eac_delay_ms">Yankı gidericinin hoparlör ve mikrofon sinyallerini hizalamak için kullandığı gecikme (ms). Yalnızca yankı sorununuz varsa ve cihazınız için doğru değeri biliyorsanız değiştirin. Varsayılan: 80 ms.</string>
     <string name="pref_title_add_friends_to_messages">Arkadaşlarınızı mesajlara ekleyin</string>
     <string name="pref_header_data_sync">Veri ve eşzamanlama</string>
     <string name="pref_title_sync_frequency">Eşzamanlama sıklığı</string>
-    <string name="pref_title_min_audio_samplingrate_out">Ses Örnekleme Hızı</string>
-    <string name="pref_description_min_audio_samplingrate_out">Öntanımlı ayar 48000 Hz</string>
+    <string name="pref_title_min_audio_samplingrate_out">Ses örnekleme hızı</string>
+    <string name="pref_description_min_audio_samplingrate_out">48000 Hz ses örnekleme hızı varsayılandır ve çoğu cihazda çalışır.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Oto</item>
         <item>8000 Hz</item>
         <item>16000 Hz</item>
         <item>48000 Hz</item>
     </string-array>
-    <string name="pref_title_X_audio_recording_frame_size">Ses kodlama çerçeve boyutu</string>
-    <string name="pref_description_X_audio_recording_frame_size">Öntanımlı ayar 40 ms</string>
+    <string name="pref_title_X_audio_recording_frame_size">Ses kayıt kare boyutu (deneysel)</string>
+    <string name="pref_description_X_audio_recording_frame_size">Kaydedilen her ses karesinin boyutu. Varsayılan: 40 ms.</string>
     <string-array name="X_audio_recording_frame_size_titles">
         <item>120</item>
         <item>60</item>
         <item>40</item>
         <item>20</item>
     </string-array>
-    <string name="pref_title_X_battery_saving_timeout">Pil tasarrufu modunda çevrim dışı süre</string>
-    <string name="pref_description_X_battery_saving_timeout">Öntanımlı ayar 15 dakika</string>
+    <string name="pref_title_X_battery_saving_timeout">Pil tasarrufu aralığı (deneysel)</string>
+    <string name="pref_description_X_battery_saving_timeout">Pil tasarruf modunda Tox\'un kontroller arasında ne kadar uyuduğu. Varsayılan: 15 dakika.</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
@@ -215,23 +207,20 @@
     <string name="layout___export">Dışa aktar</string>
     <!-- Generated by Automatic String Resource Translation -->
     <!--          https://asrt.gluege.boerde.de             -->
-    <string name="pref_description_X_audio_play_buffer_custom">!! Deneysel !!
-\nBayt cinsinden ses çalma arabelleği, özel ayarı devre dışı bırakmak için 0\'a ayarlayın</string>
-    <string name="pref_title_X_audio_play_buffer_custom">Ses çalma arabelleği</string>
-    <string name="pref_description_X_tox_set_do_not_sync_av">!! Deneysel !!
-\nVideo veya sesi eşzamanlama. Video görüşmesinde sorun yaşıyorsanız, son çare olarak bu ayarı kullanın.</string>
-    <string name="pref_title_X_tox_set_do_not_sync_av">AV eşzamanlama YAPMA</string>
-    <string name="pref_description_h264_encoder_use_intra_refresh">H264 kodlayıcı, intra yenileme çerçevelerini kullanmalıdır</string>
-    <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra yenileme</string>
-    <string name="pref_description_force_udp_only">bu sadece UDP modunu zorlayacaktır, bu ayar açıkken bazı kişilere ulaşılamayabilir
-\nDeğişiklik YENİDEN BAŞLATMA gerektirir!</string>
-    <string name="pref_title_force_udp_only">UDP modunu zorla</string>
-    <string name="pref_description_mic_gain_factor">Mikrofonunuz düşük ses seviyesinde kayıt yapıyorsa daha yüksek bir kazanç ayarlayın</string>
-    <string name="pref_title_mic_gain_factor">Mikrofon Kazancı</string>
+    <string name="pref_description_X_audio_play_buffer_custom">Kesik veya gecikmeli arama sesini düzeltmek için ses çalma arabelleği boyutunu (bayt) ayarla. 0 otomatik varsayılanı kullanır. Yalnızca çalma sorunlarınız varsa değiştirin.</string>
+    <string name="pref_title_X_audio_play_buffer_custom">Ses çalma arabelleği (deneysel)</string>
+    <string name="pref_description_X_tox_set_do_not_sync_av">Ses ve video akışlarını senkronize etmeyi durdur. Görüntülü aramalar sürekli başarısız olursa son çare. Deneysel.</string>
+    <string name="pref_title_X_tox_set_do_not_sync_av">Ses/videoyu senkronize etme (deneysel)</string>
+    <string name="pref_description_h264_encoder_use_intra_refresh">H264 videoda tam anahtar kareler yerine intra-refresh kullan. Zayıf bağlantılarda takılmayı azaltabilir; video sorununuz yoksa açık bırakın.</string>
+    <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra-refresh</string>
+    <string name="pref_description_force_udp_only">TCP röle yedeği olmadan yalnızca UDP kullan. Bazı kişilere ulaşılamayabilir. Yalnızca gerektiğini biliyorsanız kullanın.\n\nYeniden başlatma gerekir.</string>
+    <string name="pref_title_force_udp_only">Yalnızca UDP\'yi zorla</string>
+    <string name="pref_description_mic_gain_factor">Diğerleri sizi çok kısık duyuyorsa mikrofonunuzu yükseltin. Yalnızca gerektiği kadar artırın.</string>
+    <string name="pref_title_mic_gain_factor">Mikrofon kazancı</string>
     <string name="pref_description_global_font_size">Yazı Boyutunu Seçin</string>
-    <string name="pref_title_global_font_size">Yazı Boyutu</string>
-    <string name="pref_description_video_cam_resolution">Görüntülü görüşme için hangi çözünürlük kullanılmalı</string>
-    <string name="pref_title_video_cam_resolution">Kamera Çözünürlüğü</string>
+    <string name="pref_title_global_font_size">Yazı boyutu</string>
+    <string name="pref_description_video_cam_resolution">Giden video çözünürlüğü. Daha yüksek daha iyi görünür ama daha fazla veri ve işlemci kullanır.</string>
+    <string name="pref_title_video_cam_resolution">Kamera çözünürlüğü</string>
     <string name="conference_audio_activity_player_name">Sesli Konferans Oynatıcısı</string>
     <string name="layout___migdb_do_not_close">Bu ekranı KAPATMAYIN</string>
     <string name="layout___migdb_text">Veri tabanı dosyalarını taşıma</string>
@@ -239,49 +228,44 @@
     <string name="MainActivity_new_noti_token_dialog_text">Yeni bildirim belirteci alındı. Bu belirteç kullanılsın mı\?</string>
     <string name="MainActivity_new_noti_token_dialog_title">Belirteç</string>
     <string name="MainActivity_yes_button">evet</string>
-    <string name="pref_description_auto_accept_all_upto">boyutu 200 megabayta kadar olan tüm dosyaları otomatik olarak kabul et</string>
-    <string name="pref_title_auto_accept_all_upto">tüm dosyaları otomatik olarak kabul et</string>
+    <string name="pref_description_auto_accept_all_upto">Her türden gelen dosyaları 200 MB\'a kadar otomatik indir.</string>
+    <string name="pref_title_auto_accept_all_upto">Tüm dosyaları otomatik kabul et</string>
     <string name="wrong_credentials_error">Yanlış Kimlik Bilgileri</string>
     <string name="title_activity_wrong_credentials">Yanlış Kimlik Bilgileri</string>
     <string name="layout___iobrowser_start">şifrelenmiş depolamaya göz at</string>
-    <string name="pref_description_start_on_boot">önyüklemeden sonra uygulamayı başlat.
-\nGoogle, Android 10\'dan itibaren artık buna izin vermiyor</string>
-    <string name="pref_title_start_on_boot">önyüklemede başlat</string>
+    <string name="pref_description_start_on_boot">Telefon açıldıktan sonra TRIfA\'yı otomatik başlat.\n\nAndroid 10 ve sonrasında TRIfA için \"Diğer uygulamaların üzerinde göster\" izni de vermelisiniz; etkinleştirdiğinizde bir pencere bunu açıklar.</string>
+    <string name="pref_title_start_on_boot">Açılışta başlat</string>
     <string name="pref_description_compact_chatlist">Alandan kazanmak için sohbet listesini daha sıkı bir şekilde görüntüleyin</string>
     <string name="pref_title_compact_chatlist">Sohbet Listesini Sıkıştır</string>
     <string name="layout___export_tox_encrypted_chats_unsecure">şifreli sohbetleri dışa aktar *güvenli değil*</string>
     <string name="layout___export_tox_encrypted_files_unsecure">şifreli dosyaları dışa aktar *güvenli değil*</string>
-    <string name="pref_description_window_security">Bu ayarın etkinleştirilmesi, Etkinliklere FLAG_SECURE ekler.
-\nEkran görüntülerini, ekran kaydını ve içeriğin son uygulamalar ön izlemesinde gösterilmesini engeller</string>
-    <string name="pref_title_window_security">ekran görüntülerini engelle</string>
+    <string name="pref_description_window_security">TRIfA içeriğini ekran görüntülerinde, ekran kayıtlarında ve son uygulamalar önizlemesinde gizle (Android FLAG_SECURE).</string>
+    <string name="pref_title_window_security">Ekran görüntülerini engelle</string>
     <string name="pref_description_toxirc_muted_peers_03">Sesi Kapatılan Kullanıcı 3 (kullanılmıyorsa boş bırakın)</string>
     <string name="pref_description_toxirc_muted_peers_02">Sesi Kapatılan Kullanıcı 2 (kullanılmıyorsa boş bırakın)</string>
     <string name="pref_description_toxirc_muted_peers_01">Sesi Kapatılan Kullanıcı 1 (kullanılmıyorsa boş bırakın)</string>
     <string name="pref_title_toxirc_muted_peers_01">Toxirc Köprüsü Sesi Kapatılan Kullanıcılar</string>
-    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Dosyaları paylaşma amacı ile TRIFA\'ya paylaşın.</string>
-    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Dosyaları paylaş</string>
-    <string name="pref_title_use_push_service">Push Hizmeti Kullan</string>
-    <string name="pref_description_use_push_service">UYARI: Bu, Pil ve Bant genişliğinden tasarruf etmek için Google FCM veya Unified Push kullanacaktır.
-\nUygulama bazı PUSH sunucularına doğrudan HTTPS: bağlantıları yapacaktır (Tox aracılığıyla değil).
-\nBunu yalnızca kabul ediyorsanız etkinleştirin.
-\nBu özellik, Tox Push Mesajı Uygulamasının kurulu olmasını gerektirir.</string>
+    <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Diğer uygulamaların Android paylaşım menüsüyle TRIfA\'ya dosya paylaşmasına izin ver.</string>
+    <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Paylaşılan dosyaları al</string>
+    <string name="pref_title_use_push_service">Anında bildirim hizmetini kullan</string>
+    <string name="pref_description_use_push_service">Tox\'u sürekli bağlı tutmak yerine uyandırma bildirimleri (Google FCM veya UnifiedPush) alarak pil ve veri tasarrufu yapın.\n\nDezavantaj: TRIfA, Tox dışında HTTPS ile anında bildirim sunucularıyla konuşur; bu, ne zaman mesaj aldığınızı açığa çıkarabilir. Tox Push Message uygulamasının yüklü olması gerekir. Yalnızca bunu kabul ediyorsanız etkinleştirin.</string>
     <string name="layout___own_pushurl">Push URL\'si:</string>
     <string name="layout___remove_own_pushurl">Push URL\'sini kaldır</string>
     <string name="layout___friends_pushurl">Arkadaşlar Push URL\'si:</string>
     <string name="layout___remove_friends_pushurl">Arkadaşlar Push URL\'sini kaldır</string>
-    <string name="pref_title_download_push_msg_app">Push Mesajı Uygulamasını İndir</string>
+    <string name="pref_title_download_push_msg_app">Tox Push Message uygulamasını al</string>
     <string name="layout___conf_title">Başlık:</string>
     <string name="layout___conf_id">Konferans kimliği:</string>
     <string name="title_activity_conferenceinfo">Konferans bilgisi</string>
-    <string name="pref_title_speakerphone_tweak">Aramalar için hoparlör düzeltmesi</string>
-    <string name="pref_description_speakerphone_tweak">Uygulama arama sırasında hoparlöre geçmezse, bu düzeltmeyi etkinleştirmeyi deneyin.</string>
+    <string name="pref_title_speakerphone_tweak">Hoparlör düzeltmesi</string>
+    <string name="pref_description_speakerphone_tweak">Arama sırasında hoparlöre geçmeyen telefonlar için geçici çözüm. Yalnızca bu sorununuz varsa etkinleştirin.</string>
     <string name="pref_title_use_camera_x">Arka planı kaldır</string>
     <string name="pref_description_use_camera_x">!! Deneysel !!
 \nGörüntülü görüşmelerde CameraX kullan ve arka planı kaldır
 \nBu henüz tam olarak çalışmayabilir, lütfen dikkatli olun ve bunun her zaman işe yarayacağına güvenmeyin!</string>
     <string name="layout___capabilities">Yetenekler:</string>
-    <string name="pref_title_use_incognito_keyboard2">Gizli Klavye</string>
-    <string name="pref_description_use_incognito_keyboard2">klavyenin girdiğiniz kelimelerden öğrenmemesini belirtmek için açın</string>
+    <string name="pref_title_use_incognito_keyboard2">Gizli klavye</string>
+    <string name="pref_description_use_incognito_keyboard2">Klavyeden yazdığınız kelimeleri öğrenmemesini ve saklamamasını iste. Her klavye buna uymaz.</string>
     <string name="MainActivity_setup_push_tip_title">Anında Bildirim Kurulumu</string>
     <string name="MainActivity_setup_push_tip_text">Anında Bildirim Uygulamasını kurmadınız ve Anında Bildirimi ayarlamadınız. TRIfA, Anında Bildirim olmadan tamamen çalışacaktır, ancak mesajları alabilmek için sürekli çevrim içi olması gerekir. Anında Bildirim ile pil ve internet bant genişliğinden tasarruf edebilirsiniz.
 \n
@@ -316,7 +300,7 @@
     <string name="add_public_group_success">Herkese açık bir grup oluşturdunuz</string>
     <string name="add_friend_failed">Arkadaş eklenemedi</string>
     <string name="layout___group_myname2">Gruptaki adım:</string>
-    <string name="pref_title_custom_bootstrap_nodes">Özel önyükleme düğümleri kullan</string>
+    <string name="pref_title_custom_bootstrap_nodes">Özel önyükleme düğümü</string>
     <string name="title_activity_grouppeerinfo">Grup Eş Bilgisi</string>
     <string name="FriendListHolder_toggle_notification_silent_title">Bildirimi değiştir</string>
     <string name="FriendListHolder_toggle_notification_silent_message">Bu arkadaş için bildirim sessizliğini değiştirmek istiyor musunuz\?</string>
@@ -324,16 +308,16 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Bu dosya aktarımını iptal etmek istiyor musunuz\?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Bu dosya aktarımını iptal etmek istiyor musunuz\?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">Dosya aktarımını iptal et</string>
-    <string name="pref_title_allow_open_encrypted_file_via_intent">dosyaları şifreli depolama alanından aç</string>
-    <string name="pref_description_allow_open_encrypted_file_via_intent">Intent aracılığıyla doğrudan şifrelenen depolama alanından dosya aç. Bu tehlikeli olabilir çünkü diğer kötü amaçlı uygulamalar TRIfA\'nın şifrelenen depolama alanındaki diğer dosyaları açabilir.</string>
+    <string name="pref_title_allow_open_encrypted_file_via_intent">Şifreli dosyaları diğer uygulamalarla aç</string>
+    <string name="pref_description_allow_open_encrypted_file_via_intent">Diğer uygulamaların TRIfA\'nın şifreli deposundaki dosyaları doğrudan açmasına izin ver.\n\nUyarı: kötü amaçlı bir uygulama bunu şifreli deponuzdaki diğer dosyaları okumak için kullanabilir. Yalnızca gerekirse etkinleştirin.</string>
     <string name="pref_title_allow_enable_ngc_features">NGC - Yeni Grup Sohbetleri</string>
-    <string name="pref_title_allow_push_server_ntfy">ntfy.sh Sunucusuna İzin Ver</string>
-    <string name="pref_description_allow_push_server_ntfy">UYARI: Anlık bildirimler için ntfy.sh sunucusuna izin verin. Bu, bir arkadaşınız anlık bildirim belirtecinizle abone olursa, anlık bildirimler aldığınızda zaman damgalarının üst verilerini sızdırabilir. ntfy.sh parola ve kimlik doğrulamasına sahip DEĞİLDİR. Uyarıldınız.</string>
+    <string name="pref_title_allow_push_server_ntfy">ntfy.sh bildirim sunucusuna izin ver</string>
+    <string name="pref_description_allow_push_server_ntfy">Anında bildirim için ntfy.sh kullan.\n\nUyarı: ntfy.sh\'ın hesabı veya kimlik doğrulaması yoktur. Bildirim belirtecinizi öğrenen herkes abone olup ne zaman bildirim aldığınızı görebilir (zaman meta verisi). Yalnızca bunu kabul ediyorsanız etkinleştirin.</string>
     <string name="pref_description_enable_ngc_features">!! Deneysel !!
 \nBu tam olarak çalışmıyor!!</string>
     <string name="incoming_filetransfer_size_too_large">Gelen dosya boyutu çok büyük. Yalnızca 2 GByte\'a kadar olan dosyalar alınabilir.</string>
-    <string name="pref_title_message_paging_num_msgs_per_page">Mesaj Sayfalama</string>
-    <string name="pref_description_message_paging_num_msgs_per_page">Sayfa başına gösterilecek mesaj sayısını ayarlayın. 0, sayfalama yok anlamına gelir</string>
+    <string name="pref_title_message_paging_num_msgs_per_page">Sohbet başına yüklenen mesaj</string>
+    <string name="pref_description_message_paging_num_msgs_per_page">Yalnızca en yeni N mesajı yükleyerek sohbetleri daha hızlı açın. 0 hepsini yükler. Daha eski mesajlar varsa tümünü yükleme düğmesi görünür.</string>
     <string name="invite_friend_success">Bir arkadaşlık isteği aldınız</string>
     <string name="invite_join_group_success">Bir gruba davet edildiniz</string>
     <string name="invite_join_conference_success">Bir konferans grubuna davet edildiniz</string>
@@ -341,8 +325,8 @@
     <string name="join_public_group_activity_warning">Uyarı:
 \nGrup kimliği aracılığıyla bir Genel Gruba katılmak henüz güvenilir bir şekilde çalışmıyor!!</string>
     <string name="layout___audio_roundtrip_test_start">Ses Gecikme Testi</string>
-    <string name="pref_title_mic_gain_factor_toggle">Sesi azaltmak için mikrofon kazancı</string>
-    <string name="pref_description_mic_gain_factor_toggle">Mikrofonunuz çok fazla hassasiyetle kayıt yapıyorsa, bu ayarı etkinleştirin ve mikrofon kazanç çarpanı mikrofonun ses seviyesini düşürsün</string>
+    <string name="pref_title_mic_gain_factor_toggle">Mikrofon sesini azalt</string>
+    <string name="pref_description_mic_gain_factor_toggle">Mikrofonunuz çok yüksek veya hassassa bunu açın; yukarıdaki kazanç kaydırıcısı sesi artırmak yerine azaltır.</string>
     <string name="MainActivity_join_trifa_groupchat">Bilgi Grubuna Katıl</string>
     <string name="layout___peer_first_join_date">İlk Katılım Tarihi:</string>
     <string name="layout___conf_message_stats">Konferanstaki Mesajlar:</string>
@@ -352,8 +336,8 @@
     <string name="layout___delete_group_system_msgs">Sistem Mesajlarını Sil</string>
     <string name="layout___group_message_stats">Gruptaki Mesajlar:</string>
     <string name="layout___ipaddress">IP:</string>
-    <string name="pref_description_notification_show_content">Bildirimlerde Mesaj Metnini ve Göndereni Göster</string>
-    <string name="pref_title_notification_show_content">Bildirim İçeriğini Göster</string>
+    <string name="pref_description_notification_show_content">Bildirimlerde göndereni ve mesaj metnini göster. Kilit ekranında içeriği gizlemek için kapatın.</string>
+    <string name="pref_title_notification_show_content">Bildirim içeriğini göster</string>
     <string name="MainActivity_manually_logged_out_true">etkinleştir</string>
     <string name="MainActivity_manually_logged_out_false">oturumu kapat</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">Sesli mesaj kaydetmek için uzun basın</string>

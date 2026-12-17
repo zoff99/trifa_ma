@@ -2,7 +2,7 @@
 <resources>
     <string name="pref_title_video_cam_resolution">Kameraoppløsning</string>
     <string name="pref_title_sound">Lyd</string>
-    <string name="pref_title_global_font_size">Skritstørrelse</string>
+    <string name="pref_title_global_font_size">Skriftstørrelse</string>
     <string name="add_friend_activity_add">Legg til venn</string>
     <string name="MainActivity_no_button">nei</string>
     <string name="conference_audio_activity_player_name">Lydkonferansespiller</string>
@@ -20,7 +20,7 @@
     <string name="title_activity_check_password">Skriv inn passord</string>
     <string name="title_activity_conferenceinfo">Info om konferanse</string>
     <string name="title_activity_aboutpage">Om</string>
-    <string name="pref_title_window_security">Forhindre skjermavbildninger</string>
+    <string name="pref_title_window_security">Blokker skjermbilder</string>
     <string name="layout___delete">Slett</string>
     <string name="layout___copy">Kopier</string>
     <string name="layout___status">Status:</string>
@@ -44,7 +44,7 @@
     <string name="pref_header_general">Generelt</string>
     <string name="layout___group_name2">Gruppenavn:</string>
     <string name="title_activity_set_password">Sett passord</string>
-    <string name="pref_title_auto_accept_image">auto-godkjenn bilder</string>
+    <string name="pref_title_auto_accept_image">Godta bilder automatisk</string>
     <string name="join_public_activity_name">Ta del i offentlig gruppe</string>
     <string name="cancel">Avbryt</string>
     <string name="pref_ringtone_silent">Stille</string>
@@ -64,7 +64,7 @@
     <string name="set_password_message_password_invalid">Passordet er for kort</string>
     <string name="join_group_activity_join">Ta del i gruppe</string>
     <string name="MainActivity_button_ok">OK</string>
-    <string name="title_activity_share">åpne med TRIfA</string>
+    <string name="title_activity_share">åpne med TRIfAma</string>
     <string name="layout___info">Info</string>
     <string name="title_activity_calling">Anrop</string>
     <string name="layout___skip">hopp over</string>
