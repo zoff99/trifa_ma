@@ -126,7 +126,7 @@
     <string name="Aboutpage_5b">Издание:</string>
     <string name="Aboutpage_6">Какво е Tox\?</string>
     <string name="AddFriendActivity_3">Неправилен Tox ID</string>
-    <string name="AddFriendActivity_4">НямаTox ID</string>
+    <string name="AddFriendActivity_4">Няма Tox ID</string>
     <string name="CallingActivity_0">Закъснение на видеото:</string>
     <string name="CallingActivity_23">Закъснение на видеото:</string>
     <string name="ConferenceAudioActivity_10">Списък на събеседниците</string>

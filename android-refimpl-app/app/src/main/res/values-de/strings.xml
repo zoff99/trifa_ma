@@ -69,7 +69,7 @@
     <string name="pref_description_X_misc_button_enabled">!! Experimentell !! \nDie Schaltfläche auf dem Anrufbildschirm hinzufügen, um eine feste Nachricht zu senden</string>
     <string name="pref_title_X_eac_delay_ms">AEC Verzögerung</string>
     <string name="pref_description_X_eac_delay_ms">!! Experimentelle !! \nAEC Verzögerung in ms</string>
-    <string name="pref_title_add_friends_to_messages">Fügen Sie Nachrichten zu Freunden hinzu</string>
+    <string name="pref_title_add_friends_to_messages">Freunde zu Nachrichten hinzufügen</string>
     <string name="pref_header_data_sync">Daten &amp; Synchronisation</string>
     <string name="pref_title_sync_frequency">Synchronisations-Häufigkeit</string>
     <string name="pref_title_min_audio_samplingrate_out">Audio-Abtastrate</string>
@@ -93,7 +93,7 @@
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
         <item>10</item>
-        <item>fünfzehn</item>
+        <item>15</item>
         <item>20</item>
         <item>40</item>
         <item>60</item>
@@ -140,7 +140,7 @@
     <string name="Aboutpage_5a">TRIfA ein Tox Client für Android</string>
     <string name="Aboutpage_5b">Version:</string>
     <string name="Aboutpage_6">Was ist Tox?</string>
-    <string name="Aboutpage_8">gebrauchte Bibliotheken:</string>
+    <string name="Aboutpage_8">verwendete Bibliotheken:</string>
     <string name="AddFriendActivity_3">falsche ToxID</string>
     <string name="AddFriendActivity_4">Keine ToxID</string>
     <string name="CallingActivity_0">Videoverzögerung:</string>

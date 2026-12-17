@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="add_friend_activity_name">ನಿನ್ನ ಗೆಳೆಯನನ್ನು ಸೇರಿಸು</string>
-    <string name="message_list_activity_name">ಮಾತಾಡು</string>
+    <string name="message_list_activity_name">ಚಾಟ್</string>
     <string name="conference_message_list_activity_name">ಪದ ಮಿಲನ</string>
     <string name="conference_audio_activity_name">ದನಿ ಮಿಲನ</string>
     <string name="conference_audio_activity_player_name">ದನಿ ಮಿಲನ ಚಲನೆ</string>
@@ -9,7 +9,7 @@
     <string name="set_password_message_password_invalid">ಪಾಸ್-ವರ್ಡ್ ತೀರ ಚಿಕ್ಕದು</string>
     <string name="set_password_message_password_dont_match">ಪಾಸ್-ವರ್ಡ್  ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತಿಲ್ಲ</string>
     <string name="title_activity_calling">ಕರೆ</string>
-    <string name="title_activity_profile">ಜಾತಕ</string>
+    <string name="title_activity_profile">ಪ್ರೊಫೈಲ್</string>
     <string name="title_activity_settings">ಸಂಯೋಜನೆ</string>
     <string name="title_activity_crash">ಕುಸಿತ</string>
     <string name="title_activity_friendinfo">ಗೆಳೆಯನ ವಿಚಾರ</string>
@@ -129,7 +129,7 @@
     <!-- Java Source texts -->
     <!-- Java Source texts -->
     <!-- Java Source texts -->
-    <string name="MainActivity_profile">ಜಾತಕ</string>
+    <string name="MainActivity_profile">ಪ್ರೊಫೈಲ್</string>
     <string name="MainActivity_settings">ಸಂಯೋಜನೆ</string>
     <string name="MainActivity_logout_login">ಲಾಗ್ ಔಟ್/ಲಾಗಿನ್ ಮಾಡಿ</string>
     <string name="MainActivity_maint">ನಿರ್ವಹಣೆ</string>
@@ -223,7 +223,7 @@
     <string name="layout___add_as_toxproxy">add as ToxProxy</string>
     <string name="layout___peer_name">peer name</string>
     <string name="layout___online">Online</string>
-    <string name="layout___copy">ನಕಲಿ ಮಾಡು</string>
+    <string name="layout___copy">ನಕಲಿಸು</string>
     <string name="layout___export">ರಫ್ತು</string>
     <!-- Layout texts -->
     <!-- Layout texts -->
@@ -231,11 +231,11 @@
     <string name="pref_title_X_tox_set_do_not_sync_av">AV ಅನ್ನು ಸಿಂಕ್ ಮಾಡಬೇಡಿ</string>
     <string name="pref_title_toxirc_muted_peers_01">ಟಾಕ್ಸಿರ್ಕ್ ಬ್ರಿಡ್ಜ್ ಮ್ಯೂಟ್ ಮಾಡಿದ ಬಳಕೆದಾರರು</string>
     <string name="title_activity_conferenceinfo">ಕಾನ್ಫರೆನ್ಸ್ ಮಾಹಿತಿ</string>
-    <string name="pref_description_toxirc_muted_peers_02">ಮ್ಯೂಟ್ ಮಾಡಿದ ಬಳಕೆದಾರ 1 (ಬಳಸದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ)</string>
+    <string name="pref_description_toxirc_muted_peers_02">ಮ್ಯೂಟ್ ಮಾಡಿದ ಬಳಕೆದಾರ 2 (ಬಳಸದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ)</string>
     <string name="add_public_group_activity_name">ಸಾರ್ವಜನಿಕ ಗುಂಪನ್ನು ರಚಿಸಿ</string>
     <string name="join_public_activity_name">ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರಿಕೊಳ್ಳಿ</string>
     <string name="pref_title_start_on_boot">ಬೂಟ್ ನಲ್ಲಿ ಪ್ರಾರಂಭಿಸಿ</string>
-    <string name="messages_search_default_text">ಹುಡುಕಿ Kannada ...</string>
+    <string name="messages_search_default_text">ಹುಡುಕಿ ...</string>
     <string name="layout___group_id">ಗುಂಪು ID</string>
     <string name="layout___friends_pushurl">ಸ್ನೇಹಿತರ ಪುಶ್ URL:</string>
     <string name="pref_description_window_security">ಈ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುವುದರಿಂದ ಚಟುವಟಿಕೆಗಳಿಗೆ FLAG_SECURE ಸೇರಿಸುತ್ತದೆ.
@@ -259,7 +259,7 @@
     <string name="layout___group_name2">ಸಮೂಹ ಹೆಸರು:</string>
     <string name="layout___iobrowser_start">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಸಂಗ್ರಹಣೆಯನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ</string>
     <string name="layout___export_tox_encrypted_files_unsecure">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ *ಅಸುರಕ್ಷಿತ*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ *ಅಸುರಕ್ಷಿತ*</string>
+    <string name="layout___export_tox_encrypted_chats_unsecure">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ *ಅಸುರಕ್ಷಿತ*</string>
     <string name="layout___create_new_public_group">ಹೊಸ ಸಾರ್ವಜನಿಕ ಸಮೂಹ ರಚಿಸಿ</string>
     <string name="layout___join_public_group">ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರಿಕೊಳ್ಳಿ</string>
     <string name="FriendListHolder_toggle_notification_silent_title">ಅಧಿಸೂಚನೆಯನ್ನು ಟಾಗಲ್ ಮಾಡಿ</string>
@@ -327,7 +327,7 @@
     <string name="pref_title_use_camera_x">ಹಿನ್ನೆಲೆ ತೆಗೆದುಹಾಕಿ</string>
     <string name="pref_title_X_audio_play_buffer_custom">ಆಡಿಯೋ ಪ್ಲೇ ಬಫರ್</string>
     <string name="pref_description_toxirc_muted_peers_01">ಮ್ಯೂಟ್ ಮಾಡಿದ ಬಳಕೆದಾರ 1 (ಬಳಸದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ)</string>
-    <string name="pref_description_toxirc_muted_peers_03">ಮ್ಯೂಟ್ ಮಾಡಿದ ಬಳಕೆದಾರ 1 (ಬಳಸದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ)</string>
+    <string name="pref_description_toxirc_muted_peers_03">ಮ್ಯೂಟ್ ಮಾಡಿದ ಬಳಕೆದಾರ 3 (ಬಳಸದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ)</string>
     <string name="join_public_group_failed">ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರುವುದು ವಿಫಲವಾಗಿದೆ</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">ಫೈಲ್ ವರ್ಗಾವಣೆ ರದ್ದುಗೊಳಿಸಿ</string>
     <string name="MainActivity_new_noti_token_dialog_text">ಹೊಸ ಅಧಿಸೂಚನೆ ಟೋಕನ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ. ಈ ಟೋಕನ್ ಬಳಸುವುದೇ\?</string>

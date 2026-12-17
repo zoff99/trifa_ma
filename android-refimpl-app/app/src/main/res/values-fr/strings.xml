@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="add_friend_activity_name">Ajouter un ami</string>
-    <string name="message_list_activity_name">Bavarder</string>
+    <string name="message_list_activity_name">Discussion</string>
     <string name="conference_message_list_activity_name">Conférence texte</string>
     <string name="conference_audio_activity_name">Conférence audio</string>
     <string name="set_password_message_empty">Le mot de passe est vide</string>
@@ -105,7 +105,7 @@
     <string name="pref_description_X_battery_saving_timeout">Le réglage par défaut est de 15 minutes</string>
     <string-array name="X_battery_saving_timeout_titles">
         <item>5</item>
-        <item>dix</item>
+        <item>10</item>
         <item>15</item>
         <item>20</item>
         <item>40</item>
@@ -127,9 +127,9 @@
     <string name="MainActivity_logout_login">Déconnexion /Connexion</string>
     <string name="MainActivity_maint">Entretien</string>
     <string name="MainActivity_about">À propos de</string>
-    <string name="MainActivity_exit">Sortie</string>
+    <string name="MainActivity_exit">Quitter</string>
     <string name="MainActivity_available">Disponible</string>
-    <string name="MainActivity_away">Un moyen</string>
+    <string name="MainActivity_away">Absent</string>
     <string name="MainActivity_busy">Occupé</string>
     <string name="MainActivity_no_button">non</string>
     <string name="MainActivity_ok_take_me_there_button">OK, emmène-moi là-bas</string>
@@ -206,8 +206,8 @@
     <string name="layout___password">Mot de passe</string>
     <string name="layout___password_again">Mot de passe à nouveau</string>
     <string name="layout___set_password">Définir le mot de passe</string>
-    <string name="layout___skip">sauter</string>
-    <string name="layout___leave">Laisser</string>
+    <string name="layout___skip">Passer</string>
+    <string name="layout___leave">Quitter</string>
     <string name="layout___delete">Supprimer</string>
     <string name="layout___info">Info</string>
     <string name="layout___create_text_group">Créer un groupe de texte</string>

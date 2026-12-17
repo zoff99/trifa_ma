@@ -165,7 +165,7 @@
     <string name="CallingActivity_0">视频延迟：</string>
     <string name="CallingActivity_23">视频延迟：</string>
     <string name="ConferenceAudioActivity_10">用户列表</string>
-    <string name="ConferenceAudioActivity_17">推送到聊天</string>
+    <string name="ConferenceAudioActivity_17">按住说话</string>
     <string name="ConferenceAudioActivity_18">正在聊天 ...</string>
     <string name="GroupActivityActive">在线：</string>
     <string name="GroupActivityOffline">离线:</string>
@@ -180,7 +180,7 @@
     <string name="layout___enter_pass_longtext">输入密码\n没有恢复选项！</string>
     <string name="layout___unlock">解锁</string>
     <string name="layout___name">姓名</string>
-    <string name="layout___push_to_talk">推送到聊天</string>
+    <string name="layout___push_to_talk">按住说话</string>
     <string name="layout___nick">昵称：</string>
     <string name="layout___pubkey">公钥：</string>
     <string name="layout___status">状态：</string>

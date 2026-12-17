@@ -69,9 +69,9 @@
     <string name="title_activity_check_password">Εισαγωγή κωδικού πρόσβασης</string>
     <string name="title_activity_set_password">Ορίστε κωδικό</string>
     <string name="title_activity_aboutpage">Σχετικά με</string>
-    <string name="title_activity_conferencepeerinfo">πληροφορίες σημείου</string>
+    <string name="title_activity_conferencepeerinfo">Πληροφορίες μέλους</string>
     <string name="title_activity_friendinfo">πληροφορίες φίλου</string>
-    <string name="title_activity_crash">κατάρρευση συστήματος</string>
+    <string name="title_activity_crash">Σφάλμα</string>
     <string name="title_activity_settings">Ρυθμίσεις</string>
     <string name="title_activity_profile">λογαριασμός</string>
     <string name="title_activity_calling">Κλήση</string>
@@ -88,10 +88,10 @@
     <string name="layout___new_random_nospam">νέα Τυχαία NOSPAM</string>
     <string name="layout___own_pushurl">Διεύθυνση URL ώθησης:</string>
     <string name="layout___remove_own_pushurl">Κατάργηση διεύθυνσης URL ώθησης</string>
-    <string name="layout___relay_pubkey">Ώθηση relay:</string>
+    <string name="layout___relay_pubkey">Δημόσιο κλειδί relay:</string>
     <string name="layout___remove_own_relay">αφαιρέστε το δικό σας Relay</string>
     <string name="layout___click_image_to_change_your_avatar">κάντε κλικ στην Εικόνα για να αλλάξετε το Avatar σας</string>
-    <string name="layout___im_port_tox_savadata_unsecure">Θύρα άμεσων μηνυμάτων TOX SAVEDATA *MΗ ΑΣΦΑΛΉ*</string>
+    <string name="layout___im_port_tox_savadata_unsecure">εισαγωγή αποθηκευμένων δεδομένων tox *μη ασφαλές*</string>
     <string name="layout___export_tox_encrypted_chats_unsecure">εξαγωγή κρυπτογραφημένων συνομιλιών *μη ασφαλής*</string>
     <string name="layout___export_tox_encrypted_files_unsecure">εξαγωγή κρυπτογραφημένων αρχείων *μη ασφαλής*</string>
     <string name="layout___export_tox_savedata_unsecure">Εξαγωγή tox savedata *μη ασφαλές*</string>
@@ -105,7 +105,7 @@
     <string name="layout___run_analyze_on_sql_database">εκτελέστε ANALYZE στη βάση δεδομένων Sql</string>
     <string name="layout___run_vacuum_on_sql_database">Εκτέλεση VACUUM σε βάση δεδομένων SQL</string>
     <string name="layout___set_app_language">ρυθμίστε τη γλώσσα της εφαρμογής</string>
-    <string name="layout___clear_glide_cache">διαγράψτε την προσωρινή μνήμη ολίσθησης</string>
+    <string name="layout___clear_glide_cache">εκκαθάριση cache του Glide</string>
     <string name="layout___waiting_for_orbot">Σύνδεση δικτύου Όρμποτ...</string>
     <string name="layout___friends_pushurl">Φίλοι Push URL:</string>
     <string name="layout___remove_friends_pushurl">Κατάργηση διεύθυνσης URL ώθησης φίλων</string>
@@ -113,7 +113,7 @@
     <string name="layout___remove_friends_relay">κατάργηση αναμετάδοσης φίλων</string>
     <string name="layout___alias">Ψευδώνυμο</string>
     <string name="layout___status">Κατάσταση:</string>
-    <string name="layout___pubkey">Πλήκτρο καθυστέρησης:</string>
+    <string name="layout___pubkey">Δημόσιο κλειδί:</string>
     <string name="layout___nick">Ψευδώνυμο:</string>
     <string name="layout___push_to_talk">Πίεση πλήκτρου για ομιλία</string>
     <string name="layout___name">\'Ονομα</string>

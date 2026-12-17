@@ -10,7 +10,7 @@
     <string name="title_activity_calling">कॉल</string>
     <string name="title_activity_profile">प्रोफ़ाइल</string>
     <string name="title_activity_settings">समायोजन</string>
-    <string name="title_activity_crash">दुर्घटना</string>
+    <string name="title_activity_crash">क्रैश</string>
     <string name="title_activity_friendinfo">मित्र की जानकारी</string>
     <string name="title_activity_conferencepeerinfo">सहकर्मी की जानकारी</string>
     <string name="title_activity_aboutpage">संबंधित विषय(About)</string>
@@ -141,7 +141,7 @@
     <string name="Aboutpage_0">TRIfA क्रैशलॉग</string>
     <string name="Aboutpage_2">ईमेल के माध्यम से क्रैश रिपोर्ट भेजें</string>
     <string name="Aboutpage_4">क्रैश की जानकारी पढ़ने ...</string>
-    <string name="Aboutpage_5a">TRIfA Android के लिए एक विषाक्त ग्राहक</string>
+    <string name="Aboutpage_5a">TRIfA - Android के लिए Tox क्लाइंट</string>
     <string name="Aboutpage_5b">संस्करण:</string>
     <string name="Aboutpage_6">टॉक्स क्या है?</string>
     <string name="Aboutpage_8">प्रयुक्त पुस्तकालय:</string>
@@ -150,7 +150,7 @@
     <string name="CallingActivity_0">वीडियो विलंब:</string>
     <string name="CallingActivity_23">वीडियो विलंब:</string>
     <string name="ConferenceAudioActivity_10">उपयोगकर्ता सूची</string>
-    <string name="ConferenceAudioActivity_17">बात करने के लिए धक्का</string>
+    <string name="ConferenceAudioActivity_17">बोलने के लिए दबाएं</string>
     <string name="ConferenceAudioActivity_18">बात कर रहे ...</string>
     <string name="GroupActivityActive">सक्रिय:</string>
     <string name="GroupActivityOffline">ऑफ़लाइन:</string>
@@ -159,7 +159,7 @@
     <string name="layout___enter_pass_longtext">पासवर्ड दर्ज करें \nकोई पुनर्प्राप्ति विकल्प नहीं है!</string>
     <string name="layout___unlock">अनलॉक</string>
     <string name="layout___name">नाम</string>
-    <string name="layout___push_to_talk">बात करने के लिए धक्का</string>
+    <string name="layout___push_to_talk">बोलने के लिए दबाएं</string>
     <string name="layout___nick">निक:</string>
     <string name="layout___pubkey">Pubkey:</string>
     <string name="layout___status">स्थिति:</string>
@@ -177,10 +177,10 @@
     <string name="layout___reset_bootstrapnodes_to_default">डिफ़ॉल्ट पर बूटस्ट्रैपोड्स रीसेट करें</string>
     <string name="layout___test_notification_sound">परीक्षण अधिसूचना ध्वनि</string>
     <string name="layout___test_ringtone_sound">रिंगटोन्स ध्वनि का परीक्षण करें</string>
-    <string name="layout___export_tox_savedata_unsecure">एक्सपोर्ट टॉक्सिक सेवेटा * असुरक्षित *</string>
+    <string name="layout___export_tox_savedata_unsecure">tox सेव डेटा निर्यात करें *असुरक्षित*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IM- पोर्ट TOX SAVADATA * UNSECURE *</string>
     <string name="layout___click_image_to_change_your_avatar">अपने अवतार को बदलने के लिए छवि पर क्लिक करें</string>
-    <string name="layout___remove_own_relay">खुद को हटा दें</string>
+    <string name="layout___remove_own_relay">अपना रिले हटाएं</string>
     <string name="layout___relay_pubkey">रिले पबकी:</string>
     <string name="layout___new_random_nospam">नया रैंडम NOSPAM</string>
     <string name="layout___own_pubkey">खुद की पब्बी:</string>

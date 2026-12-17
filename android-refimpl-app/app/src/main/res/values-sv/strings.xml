@@ -15,7 +15,7 @@
     <string name="title_activity_crash">Krascha</string>
     <string name="title_activity_friendinfo">Friendinfo</string>
     <string name="title_activity_conferencepeerinfo">Peerinfo</string>
-    <string name="title_activity_aboutpage">Handla om</string>
+    <string name="title_activity_aboutpage">Om</string>
     <string name="title_activity_set_password">Välj lösenord</string>
     <string name="title_activity_check_password">Skriv in lösenord</string>
     <string name="title_activity_share">öppet med TRIfA</string>
@@ -75,7 +75,7 @@
     <string name="pref_title_min_audio_samplingrate_out">Audio Samplingrate</string>
     <string name="pref_description_min_audio_samplingrate_out">Standardinställningen är 48000 Hz</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
-        <item>Bil</item>
+        <item>Auto</item>
         <item>8000 Hz</item>
         <item>16000 Hz</item>
         <item>48000 Hz</item>
@@ -113,10 +113,10 @@
     <string name="MainActivity_settings">inställningar</string>
     <string name="MainActivity_logout_login">Logga ut /in</string>
     <string name="MainActivity_maint">Underhåll</string>
-    <string name="MainActivity_about">Handla om</string>
-    <string name="MainActivity_exit">Utgång</string>
+    <string name="MainActivity_about">Om</string>
+    <string name="MainActivity_exit">Avsluta</string>
     <string name="MainActivity_available">Tillgängliga</string>
-    <string name="MainActivity_away">Bort</string>
+    <string name="MainActivity_away">Borta</string>
     <string name="MainActivity_busy">Upptagen</string>
     <string name="MainActivity_no_button">Nej</string>
     <string name="MainActivity_ok_take_me_there_button">OK, ta mig dit</string>
@@ -140,7 +140,7 @@
     <string name="Aboutpage_5a">TRIfA en Tox-klient för Android</string>
     <string name="Aboutpage_5b">Version:</string>
     <string name="Aboutpage_6">Vad är Tox?</string>
-    <string name="Aboutpage_8">begagnade bibliotek:</string>
+    <string name="Aboutpage_8">använda bibliotek:</string>
     <string name="AddFriendActivity_3">felaktig ToxID</string>
     <string name="AddFriendActivity_4">Ingen ToxID</string>
     <string name="CallingActivity_0">Fördröjning av video:</string>
@@ -163,7 +163,7 @@
     <string name="layout___remove_friends_relay">ta bort Friends Relay</string>
     <string name="layout___friends_relay_pubkey">Friends Relay Pubkey:</string>
     <string name="layout___waiting_for_orbot">väntar på Orbot ...</string>
-    <string name="layout___clear_glide_cache">rensa glidcache</string>
+    <string name="layout___clear_glide_cache">rensa Glide-cache</string>
     <string name="layout___set_app_language">ställa in Appspråk</string>
     <string name="layout___run_vacuum_on_sql_database">kör VACUUM i Sql-databas</string>
     <string name="layout___run_analyze_on_sql_database">kör ANALYZE på Sql-databasen</string>
@@ -174,7 +174,7 @@
     <string name="layout___test_notification_sound">test Meddelande ljud</string>
     <string name="layout___test_ringtone_sound">testa ringsignalljud</string>
     <string name="layout___export_tox_savedata_unsecure">exportera tox Savata * osäker *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * UNECECURE *</string>
+    <string name="layout___im_port_tox_savadata_unsecure">importera tox-sparad data *OSÄKERT*</string>
     <string name="layout___click_image_to_change_your_avatar">klicka på Bild för att ändra din Avatar</string>
     <string name="layout___remove_own_relay">ta bort eget relä</string>
     <string name="layout___relay_pubkey">Relä Pubkey:</string>
@@ -188,7 +188,7 @@
     <string name="layout___password">Lösenord</string>
     <string name="layout___password_again">Lösenord igen</string>
     <string name="layout___set_password">Välj lösenord</string>
-    <string name="layout___skip">hoppa</string>
+    <string name="layout___skip">hoppa över</string>
     <string name="layout___leave">Lämna</string>
     <string name="layout___delete">Radera</string>
     <string name="layout___info">Info</string>

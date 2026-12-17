@@ -4,7 +4,7 @@
     <string name="layout___copy">Copiar</string>
     <string name="layout___online">Conectado</string>
     <string name="layout___peer_name">nome do par</string>
-    <string name="layout___add_as_toxproxy">Adicionar como TorProxy</string>
+    <string name="layout___add_as_toxproxy">Adicionar como ToxProxy</string>
     <string name="layout___create_audio_group">Criar Grupo de Áudio</string>
     <string name="layout___create_text_group">Criar Grupo de Texto</string>
     <string name="layout___info">Informações</string>

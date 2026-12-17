@@ -3,7 +3,7 @@
     <string name="conference_audio_activity_player_name">Helikonverentside mängija</string>
     <string name="conference_audio_activity_name">Helikonverents</string>
     <string name="conference_message_list_activity_name">Tekstikonverents</string>
-    <string name="message_list_activity_name">Kõne</string>
+    <string name="message_list_activity_name">Vestlus</string>
     <string name="add_friend_activity_name">Lisa sõber</string>
     <string name="layout___full_export">Täielik eksport (kõik zip-i)</string>
     <string name="layout___full_import">Täielik import (taasta kõik zip-ist)</string>

@@ -24,8 +24,8 @@
     <string name="layout___delete">Slett</string>
     <string name="layout___copy">Kopier</string>
     <string name="layout___status">Status:</string>
-    <string name="message_list_activity_name">Sludring</string>
-    <string name="MainActivity_new_noti_token_dialog_title">Symbol</string>
+    <string name="message_list_activity_name">Chat</string>
+    <string name="MainActivity_new_noti_token_dialog_title">Token</string>
     <string name="MainActivity_yes_button">ja</string>
     <string name="title_activity_conferencepeerinfo">Info om likemann</string>
     <string name="MainActivity_exit">Avslutt</string>

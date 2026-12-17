@@ -10,7 +10,7 @@
     <string name="title_activity_calling">زنگ زدن</string>
     <string name="title_activity_profile">مشخصات</string>
     <string name="title_activity_settings">تنظیمات</string>
-    <string name="title_activity_crash">تصادف در</string>
+    <string name="title_activity_crash">خرابی برنامه</string>
     <string name="title_activity_friendinfo">Friendinfo</string>
     <string name="title_activity_conferencepeerinfo">Peerinfo</string>
     <string name="title_activity_aboutpage">در باره</string>
@@ -109,7 +109,7 @@
     <string name="pref_ringtone_silent">بی صدا</string>
     <string name="pref_title_vibrate">لرزش</string>
     <string name="pref_title_sound">صدا</string>
-    <string name="add_friend_activity_help">شناسه سم دوست را در کادر نوشتاری در بالا جایگذاری کنید یا روی ضربه بزنید     دکمه کد QR برای اسکن کد دوست با دوربین.</string>
+    <string name="add_friend_activity_help">شناسه Tox دوست خود را در کادر متن بالا جای‌گذاری کنید یا روی دکمه کد QR بزنید تا کد دوست را با دوربین اسکن کنید.</string>
     <string name="add_friend_activity_add">اضافه کردن دوست</string>
     <string name="cancel">لغو</string>
     <string name="MainActivity_profile">مشخصات</string>
@@ -119,7 +119,7 @@
     <string name="MainActivity_about">در باره</string>
     <string name="MainActivity_exit">خروج</string>
     <string name="MainActivity_available">در دسترس</string>
-    <string name="MainActivity_away">دور</string>
+    <string name="MainActivity_away">غایب</string>
     <string name="MainActivity_busy">مشغول</string>
     <string name="MainActivity_no_button">نه</string>
     <string name="MainActivity_ok_take_me_there_button">خوب ، من را آنجا ببر</string>
@@ -159,7 +159,7 @@
     <string name="layout___unlock">باز کردن</string>
     <string name="layout___name">نام</string>
     <string name="layout___push_to_talk">فشار به صحبت کردن</string>
-    <string name="layout___nick">بریدگی کوچک:</string>
+    <string name="layout___nick">نام مستعار:</string>
     <string name="layout___pubkey">Pubkey:</string>
     <string name="layout___status">وضعیت:</string>
     <string name="layout___alias">نام مستعار</string>
@@ -177,7 +177,7 @@
     <string name="layout___test_notification_sound">تست صدای اعلان</string>
     <string name="layout___test_ringtone_sound">تست صدای زنگ</string>
     <string name="layout___export_tox_savedata_unsecure">صادرات توکس ذخیره شده * ناامن *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">درگاه IM TOX SAVADATA * عدم اطمینان *</string>
+    <string name="layout___im_port_tox_savadata_unsecure">وارد کردن داده ذخیره شده tox *ناامن*</string>
     <string name="layout___click_image_to_change_your_avatar">روی تصویر کلیک کنید تا آواتار خود را تغییر دهید</string>
     <string name="layout___remove_own_relay">رله خود را حذف کنید</string>
     <string name="layout___relay_pubkey">رله Pubkey:</string>
@@ -191,7 +191,7 @@
     <string name="layout___password">کلمه عبور</string>
     <string name="layout___password_again">رمز عبور دوباره</string>
     <string name="layout___set_password">گذاشتن رمز عبور</string>
-    <string name="layout___skip">جست و خیز</string>
+    <string name="layout___skip">رد شدن</string>
     <string name="layout___leave">ترک کردن</string>
     <string name="layout___delete">حذف</string>
     <string name="layout___info">اطلاعات</string>
@@ -200,7 +200,7 @@
     <string name="layout___add_as_toxproxy">به عنوان ToxProxy اضافه کنید</string>
     <string name="layout___peer_name">نام همسالان</string>
     <string name="layout___online">برخط</string>
-    <string name="layout___copy">کپی 🀄</string>
+    <string name="layout___copy">کپی</string>
     <string name="layout___export">صادرات</string>
     <string name="add_group_activity_name">ایجاد گروه خصوصی</string>
     <string name="add_public_group_activity_name">ایجاد گروه عمومی</string>

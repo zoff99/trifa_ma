@@ -132,7 +132,7 @@
     <string name="MainActivity_away">Отошёл</string>
     <string name="MainActivity_busy">Занят</string>
     <string name="MainActivity_no_button">нет</string>
-    <string name="MainActivity_ok_take_me_there_button">Хорошо, примите меня туда</string>
+    <string name="MainActivity_ok_take_me_there_button">Хорошо, перейти</string>
     <string name="MainActivity_info_dialog_title">ИНФОРМАЦИЯ</string>
     <string name="MainActivity_add_to_batt_opt">Пожалуйста, добавьте TRIfA в список исключений экономии батареи!</string>
     <string name="MainActivity_friend_is_typing">друг печатает …</string>
@@ -174,10 +174,10 @@
     <string name="layout___pubkey">Публичный ключ:</string>
     <string name="layout___status">Состояние:</string>
     <string name="layout___alias">Псевдоним</string>
-    <string name="layout___remove_friends_relay">удалить эстафету друзей</string>
-    <string name="layout___friends_relay_pubkey">Эстафета друзей публичного ключа:</string>
+    <string name="layout___remove_friends_relay">удалить ретранслятор друга</string>
+    <string name="layout___friends_relay_pubkey">Публичный ключ ретранслятора друга:</string>
     <string name="layout___waiting_for_orbot">ожидание Orbot …</string>
-    <string name="layout___clear_glide_cache">очистить скользящий кэш</string>
+    <string name="layout___clear_glide_cache">очистить кэш Glide</string>
     <string name="layout___set_app_language">установить язык приложения</string>
     <string name="layout___run_vacuum_on_sql_database">запустить VACUUM по базе данных SQL</string>
     <string name="layout___run_analyze_on_sql_database">запустить ANALYZE по базе данных SQL</string>
@@ -191,7 +191,7 @@
     <string name="layout___im_port_tox_savadata_unsecure">импорт сохранённых данных Tox *небезопасно*</string>
     <string name="layout___click_image_to_change_your_avatar">нажмите на изображение, чтобы изменить свой аватар</string>
     <string name="layout___remove_own_relay">удалить собственный релей</string>
-    <string name="layout___relay_pubkey">Эстафета публичного ключа:</string>
+    <string name="layout___relay_pubkey">Публичный ключ ретранслятора:</string>
     <string name="layout___new_random_nospam">новый случайный NOSPAM</string>
     <string name="layout___own_pubkey">Собственный публичный ключ:</string>
     <string name="layout___copy_toxid">скопировать ToxID</string>
@@ -207,7 +207,7 @@
     <string name="layout___password_again">Подтверждение пароля</string>
     <string name="layout___set_password">Установить пароль</string>
     <string name="layout___skip">пропустить</string>
-    <string name="layout___leave">Оставить</string>
+    <string name="layout___leave">Покинуть</string>
     <string name="layout___delete">Удалить</string>
     <string name="layout___info">Информация</string>
     <string name="layout___create_text_group">Создать текстовую группу</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="add_friend_activity_name">Aggiungi amico</string>
-    <string name="message_list_activity_name">Chiacchierare</string>
+    <string name="message_list_activity_name">Chat</string>
     <string name="conference_message_list_activity_name">Conferenza di testo</string>
     <string name="conference_audio_activity_name">Conferenza audio</string>
     <string name="set_password_message_empty">La password è vuota</string>
@@ -10,10 +10,10 @@
     <string name="title_activity_calling">Chiamata</string>
     <string name="title_activity_profile">Profilo</string>
     <string name="title_activity_settings">impostazioni</string>
-    <string name="title_activity_crash">schianto</string>
+    <string name="title_activity_crash">Arresto anomalo</string>
     <string name="title_activity_friendinfo">Informazioni sul amico</string>
     <string name="title_activity_conferencepeerinfo">Informazioni sul pare</string>
-    <string name="title_activity_aboutpage">Di</string>
+    <string name="title_activity_aboutpage">Informazioni</string>
     <string name="title_activity_set_password">Impostare la password</string>
     <string name="title_activity_check_password">Inserire la password</string>
     <string name="title_activity_share">aperto con TRIfA</string>
@@ -116,10 +116,10 @@
     <string name="MainActivity_settings">impostazioni</string>
     <string name="MainActivity_logout_login">Logout /Login</string>
     <string name="MainActivity_maint">Manutenzione</string>
-    <string name="MainActivity_about">Di</string>
-    <string name="MainActivity_exit">Uscita</string>
+    <string name="MainActivity_about">Informazioni</string>
+    <string name="MainActivity_exit">Esci</string>
     <string name="MainActivity_available">A disposizione</string>
-    <string name="MainActivity_away">Lontano</string>
+    <string name="MainActivity_away">Assente</string>
     <string name="MainActivity_busy">Occupato</string>
     <string name="MainActivity_no_button">no</string>
     <string name="MainActivity_ok_take_me_there_button">OK, portami lì</string>
@@ -177,7 +177,7 @@
     <string name="layout___test_notification_sound">test Suono di notifica</string>
     <string name="layout___test_ringtone_sound">prova il suono della suoneria</string>
     <string name="layout___export_tox_savedata_unsecure">esporta tox savedata * non sicuro *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">Porta IM TOX SAVADATA * UNSECURE *</string>
+    <string name="layout___im_port_tox_savadata_unsecure">importa i dati salvati di tox *non sicuro*</string>
     <string name="layout___click_image_to_change_your_avatar">fai clic su Immagine per cambiare il tuo avatar</string>
     <string name="layout___remove_own_relay">rimuovere il proprio relè</string>
     <string name="layout___relay_pubkey">Relè Pubkey:</string>
@@ -192,7 +192,7 @@
     <string name="layout___password_again">Password di nuovo</string>
     <string name="layout___set_password">Impostare la password</string>
     <string name="layout___skip">Salta</string>
-    <string name="layout___leave">Partire</string>
+    <string name="layout___leave">Esci</string>
     <string name="layout___delete">Elimina</string>
     <string name="layout___info">Informazioni</string>
     <string name="layout___create_text_group">Crea gruppo di testo</string>
@@ -313,7 +313,7 @@
     <string name="layout___join_public_group">Partecipare a un gruppo pubblico</string>
     <string name="add_friend_failed">l\'aggiunta di un amico non è riuscita</string>
     <string name="join_public_group_failed">L\'adesione al gruppo pubblico è fallita</string>
-    <string name="add_private_group_failed">La creazione di un gruppo pubblico è fallita</string>
+    <string name="add_private_group_failed">La creazione di un gruppo privato è fallita</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">annullare il trasferimento di file</string>
     <string name="join_group_activity_join">Unirsi al gruppo</string>
     <string name="add_group_activity_help">Crea un nuovo gruppo privato (solo su invito) con un determinato nome di gruppo.</string>

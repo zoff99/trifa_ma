@@ -10,7 +10,7 @@
     <string name="title_activity_calling">مكالمة</string>
     <string name="title_activity_profile">الملف الشخصي</string>
     <string name="title_activity_settings">الإعدادات</string>
-    <string name="title_activity_crash">يصطدم</string>
+    <string name="title_activity_crash">تعطل</string>
     <string name="title_activity_friendinfo">معلومات صديق</string>
     <string name="title_activity_conferencepeerinfo">معلومات الأقران</string>
     <string name="title_activity_aboutpage">حول</string>
@@ -19,7 +19,7 @@
     <string name="title_activity_share">مفتوح مع TRIfA</string>
     <string name="title_activity_maintenance">اعمال صيانة</string>
     <string name="settings_toolbar_title">الإعدادات</string>
-    <string name="pref_header_general">جنرال لواء</string>
+    <string name="pref_header_general">عام</string>
     <string name="pref_title_auto_accept_image">قبول تلقائي للصورة</string>
     <string name="pref_description_auto_accept_image">قبول تلقائي للصور والصور التي يصل حجمها إلى 12 ميغابايت</string>
     <string name="pref_title_video_uv_reversed">عكس الأشعة فوق البنفسجية في الفيديو</string>
@@ -119,7 +119,7 @@
     <string name="MainActivity_about">حول</string>
     <string name="MainActivity_exit">خروج</string>
     <string name="MainActivity_available">متاح</string>
-    <string name="MainActivity_away">بعيدا</string>
+    <string name="MainActivity_away">غائب</string>
     <string name="MainActivity_busy">مشغول</string>
     <string name="MainActivity_no_button">لا</string>
     <string name="MainActivity_ok_take_me_there_button">حسنا ، خذني هناك</string>
@@ -143,7 +143,7 @@
     <string name="Aboutpage_5a">TRIfA عميل Tox لنظام Android</string>
     <string name="Aboutpage_5b">الإصدار:</string>
     <string name="Aboutpage_6">ما هو التوكس؟</string>
-    <string name="Aboutpage_8">المكتبات المستعملة:</string>
+    <string name="Aboutpage_8">المكتبات المستخدمة:</string>
     <string name="AddFriendActivity_3">ToxID غير صحيح</string>
     <string name="AddFriendActivity_4">لا يوجد ToxID</string>
     <string name="CallingActivity_0">تأخير الفيديو:</string>
@@ -159,7 +159,7 @@
     <string name="layout___unlock">الغاء القفل</string>
     <string name="layout___name">اسم</string>
     <string name="layout___push_to_talk">اضغط للتحدث</string>
-    <string name="layout___nick">نيك:</string>
+    <string name="layout___nick">الاسم المستعار:</string>
     <string name="layout___pubkey">المفتاح العمومي:</string>
     <string name="layout___status">الحالة:</string>
     <string name="layout___alias">الاسم المستعار</string>
@@ -176,7 +176,7 @@
     <string name="layout___reset_bootstrapnodes_to_default">إعادة تعيين Bootstrapnodes إلى الافتراضي</string>
     <string name="layout___test_notification_sound">اختبار صوت الإخطار</string>
     <string name="layout___test_ringtone_sound">اختبار صوت نغمة الرنين</string>
-    <string name="layout___export_tox_savedata_unsecure">تصدير ساماتا المحفوظة * غير آمنة *</string>
+    <string name="layout___export_tox_savedata_unsecure">تصدير بيانات tox المحفوظة *غير آمن*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * غير آمن *</string>
     <string name="layout___click_image_to_change_your_avatar">انقر فوق الصورة لتغيير الصورة الرمزية الخاصة بك</string>
     <string name="layout___remove_own_relay">إزالة التتابع الخاصة</string>
@@ -297,8 +297,7 @@
     <string name="pref_description_window_security">اختار المنع يضع علامة امان للتطبيقات
 \nهذا يمنع تصوير وتسجيل الشاشة</string>
     <string name="join_public_activity_name">انضم إلى المجموعة العامة</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">تصدير تلمحلدثات المشفرة
-\n\"غير آمن\"</string>
+    <string name="layout___export_tox_encrypted_chats_unsecure">تصدير المحادثات المشفرة *غير آمن*</string>
     <string name="MainActivity_setup_push_tip_text">لم تقم بتثبيت تطبيق Push Notification وإعداد إعلام Push Notification. ستعمل TRIfA بشكل كامل بدون إشعار الدفع ، ولكن يجب أن تكون متصلاً بالإنترنت باستمرار لتلقي الرسائل. مع التنبيه الفوري يمكنك حفظ البطارية وعرض النطاق الترددي للإنترنت.
 \n
 \nهل تريد أن ترى كيف يمكنك إعداد إشعارات الدفع الآن؟</string>
@@ -309,7 +308,7 @@
     <string name="pref_title_use_push_service">استعما خدمة push من جوجل</string>
     <string name="pref_title_toxirc_muted_peers_01">تم كتم المستخدمين Toxirc Bridge</string>
     <string name="pref_description_toxirc_muted_peers_01">مستخدم كتم الصوت 1 (اتركه فارغا إذا لم يتم استخدامه)</string>
-    <string name="layout___group_mypubjkey2">بلدي بابكي:</string>
+    <string name="layout___group_mypubjkey2">مفتاحي العام:</string>
     <string name="pref_title_custom_bootstrap_nodes">استخدم عقد Bootstrap المخصصة</string>
     <string name="pref_title_allow_open_encrypted_file_via_intent">فتح الملفات من التخزين المشفر</string>
     <string name="add_group_activity_help">قم بإنشاء مجموعة خاصة جديدة (بدعوة فقط) باسم مجموعة محدد.</string>
