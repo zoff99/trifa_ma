@@ -78,6 +78,14 @@ final class ChatUI
     /** The short key and "private" on a private message line are drawn a bit smaller. */
     private static final float VALUE_PRIVATE_META_SIZE = 0.85f;
 
+    // File bubbles: the card content is 280dp wide (layout id ft_card_inner).
+    // On small screens it must get narrower, or the right side (with the time)
+    // is cut off. These are the parts of the screen width the card can not use.
+    private static final int FILE_CARD_MAX_WIDTH_DP = 280;
+    private static final int FILE_BUBBLE_EDGE_MARGIN_DP = 8;
+    private static final int FILE_BUBBLE_FAR_MARGIN_DP = 48;
+    private static final int FILE_BUBBLE_PADDING_DP = 9;
+
     // Header presence line: dot in front of the online text, and how much
     // the avatar and the name fade while the friend is offline.
     private static final String PRESENCE_DOT = "\u25CF ";
@@ -734,6 +742,50 @@ final class ChatUI
     static int dp(Context c, int value)
     {
         return Math.round(c.getResources().getDisplayMetrics().density * value);
+    }
+
+    /**
+     * Makes the content of a file bubble (ft_card_inner) narrower when the
+     * screen is too small for 280dp. Without this the bubble cuts off the
+     * right side of the card, and with it the time.
+     * <p>
+     * Usable width = screen width - margin on both sides - bubble padding on both sides.
+     * The card gets 280dp, or the usable width if that is smaller.
+     */
+    static void fit_file_card_width(Context c, View row)
+    {
+        try
+        {
+            final View card = row.findViewById(R.id.ft_card_inner);
+            if (card == null)
+            {
+                // not a file bubble
+                return;
+            }
+
+            final int screen_width = c.getResources().getDisplayMetrics().widthPixels;
+            final int not_usable = dp(c, FILE_BUBBLE_EDGE_MARGIN_DP)
+                                   + dp(c, FILE_BUBBLE_FAR_MARGIN_DP)
+                                   + (2 * dp(c, FILE_BUBBLE_PADDING_DP));
+            final int usable_width = screen_width - not_usable;
+
+            int card_width = dp(c, FILE_CARD_MAX_WIDTH_DP);
+            if ((usable_width > 0) && (usable_width < card_width))
+            {
+                card_width = usable_width;
+            }
+
+            final ViewGroup.LayoutParams params = card.getLayoutParams();
+            if ((params != null) && (params.width != card_width))
+            {
+                params.width = card_width;
+                card.setLayoutParams(params);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /** Open the group peer info screen for a peer label click. */
@@ -1644,6 +1696,9 @@ final class ChatUI
             // of letting incoming files sit flush against the previous row.
             final int vertical = dp(c, 2);
             container.setPadding(container.getPaddingLeft(), vertical, container.getPaddingRight(), vertical);
+
+            // keep the whole file card on the screen (small screens)
+            fit_file_card_width(c, row);
         }
         // File rows retain their original nested controls; their outer row supplies alignment.
         final View alignment = row.findViewById(R.id.layout2) != null ? row.findViewById(R.id.layout2) : row.findViewById(R.id.layout1);
