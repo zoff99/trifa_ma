@@ -17,6 +17,11 @@
 #      named strings.xml.
 #   2. A strings.xml file contains only those texts: no <color>, <dimen>,
 #      <style>, <integer>, <bool>, <attr>, <declare-styleable>, ... at all.
+#   3. The one exception to rule 1 is values/donottranslate.xml (English
+#      folder only): it holds texts/values that must NEVER be translated,
+#      for example the setting-value lists. Every entry there must have
+#      translatable="false", and the file must not exist in any other
+#      folder (values-de, values-night, ...).
 #
 # How it works (plain bash, no other tools needed for the check):
 #   Each file is read line by line. Comments (<!-- ... -->) and CDATA blocks
@@ -55,6 +60,9 @@ Usage: check_translations_in_correct_files.sh [-h] [path ...]
 Checks the Android resource folders (res/values*/) under android-refimpl-app:
   1. texts (<string>, <string-array>, <plurals>) are only in strings.xml
   2. strings.xml files contain only texts (no colors, styles, dimens, ...)
+  3. values/donottranslate.xml may hold texts that must not be translated;
+     each entry needs translatable="false", and the file is not allowed in
+     any other folder
 
 With no path arguments, all tracked res/values*/*.xml files are checked.
 With path arguments, only those files or directories are checked.
@@ -129,12 +137,14 @@ is_text_entry() {
 }
 
 # ---------------------------------------------------------------------------
-# check_entry FILE IN_STRINGS_XML LINE TAGTEXT
+# check_entry FILE MODE LINE TAGTEXT
 #   Called for every entry directly inside <resources>.
+#   MODE is "strings" (a strings.xml), "donottranslate" (values/donottranslate.xml)
+#   or "other" (any other file, for example chat_ui.xml or colors.xml).
 # ---------------------------------------------------------------------------
 check_entry() {
     local file=$1
-    local in_strings_xml=$2
+    local mode=$2
     local line=$3
     local tagtext=$4
     local tagname=${tagtext%%[[:space:]/]*}
@@ -145,15 +155,30 @@ check_entry() {
         name=${BASH_REMATCH[1]}
     fi
 
+    if [[ $mode == "donottranslate" ]]
+    then
+        # only texts/values that must never be translated, each one marked
+        if ! is_text_entry "$tagtext"
+        then
+            printf '%s:%d: <%s name="%s"> is not a text; it does not belong in donottranslate.xml\n' "$file" "$line" "$tagname" "$name"
+            problems=$((problems + 1))
+        elif [[ ! $tagtext =~ [[:space:]]translatable=\"false\" ]]
+        then
+            printf '%s:%d: <%s name="%s"> needs translatable="false" in donottranslate.xml\n' "$file" "$line" "$tagname" "$name"
+            problems=$((problems + 1))
+        fi
+        return
+    fi
+
     if is_text_entry "$tagtext"
     then
-        if (( in_strings_xml == 0 ))
+        if [[ $mode != "strings" ]]
         then
             printf '%s:%d: <%s name="%s"> is a text; move it to strings.xml\n' "$file" "$line" "$tagname" "$name"
             problems=$((problems + 1))
         fi
     else
-        if (( in_strings_xml == 1 ))
+        if [[ $mode == "strings" ]]
         then
             printf '%s:%d: <%s name="%s"> is not a text; it does not belong in strings.xml\n' "$file" "$line" "$tagname" "$name"
             problems=$((problems + 1))
@@ -167,7 +192,8 @@ check_entry() {
 # ---------------------------------------------------------------------------
 check_file() {
     local file=$1
-    local in_strings_xml=0
+    local mode='other'     # strings / donottranslate / other (see check_entry)
+    local folder
     local line_no=0
     local depth=0          # 0 = outside <resources>, 1 = inside <resources>
     local in_comment=0     # inside <!-- ... -->
@@ -176,9 +202,21 @@ check_file() {
     local tag_line=0       # line where tag_buf started
     local line rest tagtext tagname
 
+    folder=${file%/*}
+    folder=${folder##*/}
+
     if [[ ${file##*/} == "strings.xml" ]]
     then
-        in_strings_xml=1
+        mode='strings'
+    elif [[ ${file##*/} == "donottranslate.xml" ]]
+    then
+        if [[ $folder != "values" ]]
+        then
+            printf '%s:1: donottranslate.xml is only allowed in the English values folder, not in %s\n' "$file" "$folder"
+            problems=$((problems + 1))
+            return
+        fi
+        mode='donottranslate'
     fi
 
     while IFS= read -r line || [[ -n $line ]]
@@ -274,7 +312,7 @@ check_file() {
             tagname=${tagtext%%[[:space:]/]*}
             if (( depth == 1 ))
             then
-                check_entry "$file" "$in_strings_xml" "$tag_line" "$tagtext"
+                check_entry "$file" "$mode" "$tag_line" "$tagtext"
             fi
 
             # remove trailing spaces, then check for a self-closing tag "<x ... />"
@@ -306,5 +344,5 @@ then
     echo "FAIL: $problems problem(s)"
     exit 1
 fi
-echo 'OK: texts are only in strings.xml, and strings.xml contains only texts'
+echo 'OK: texts are only in strings.xml (or values/donottranslate.xml), and strings.xml contains only texts'
 exit 0
