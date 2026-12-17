@@ -673,10 +673,7 @@
 
     <!-- delete selected messages confirmation dialog -->
     <string name="delete_messages_confirm_title">Delete messages?</string>
-    <plurals name="delete_messages_confirm_text">
-        <item quantity="one">Delete %d selected message? This cannot be undone.</item>
-        <item quantity="other">Delete %d selected messages? This cannot be undone.</item>
-    </plurals>
+    <string name="delete_messages_confirm_text">Delete the selection? This cannot be undone.</string>
 
     <string name="call_quality_low">Video quality: low</string>
     <string name="call_quality_medium">Video quality: medium</string>

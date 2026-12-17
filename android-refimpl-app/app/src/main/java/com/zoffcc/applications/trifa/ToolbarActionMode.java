@@ -409,7 +409,8 @@ public class ToolbarActionMode implements ActionMode.Callback
 
             AlertDialog.Builder builder = new AlertDialog.Builder(context);
             builder.setTitle(R.string.delete_messages_confirm_title);
-            builder.setMessage(context.getResources().getQuantityString(R.plurals.delete_messages_confirm_text, count, count));
+            // the same text for 1 or many: the count is shown in the selection bar
+            builder.setMessage(R.string.delete_messages_confirm_text);
             builder.setCancelable(true);
             builder.setPositiveButton(R.string.layout___delete, new DialogInterface.OnClickListener()
             {
