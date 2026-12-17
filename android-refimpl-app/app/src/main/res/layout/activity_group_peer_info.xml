@@ -135,6 +135,21 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- ===== Connection card (same as on the friend info page) ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/info_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView style="@style/InfoSection" android:text="@string/info_connection" />
+
+                <TextView style="@style/InfoLabel" android:text="@string/info_ip_address" />
+                <TextView android:id="@+id/pi_ipaddr_text" style="@style/InfoMono" />
+            </LinearLayout>
+
             <!-- ===== Group role card ===== -->
             <LinearLayout
                 android:layout_width="match_parent"
