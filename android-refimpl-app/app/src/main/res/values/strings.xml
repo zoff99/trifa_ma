@@ -756,7 +756,7 @@
     <string name="vfs_select_delete_desc">Delete</string>
     <string name="vfs_search_hint">Search by name</string>
     <string name="vfs_search_close_desc">Close search</string>
-    <string name="vfs_total_unknown">…</string>
+    <string name="vfs_total_unknown">...</string>
     <string name="vfs_legend_video">Video</string>
     <string name="vfs_legend_image">Images</string>
     <string name="vfs_legend_audio">Audio</string>
