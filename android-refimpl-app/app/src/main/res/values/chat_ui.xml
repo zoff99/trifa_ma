@@ -208,7 +208,7 @@
     <string name="chat_ft_share">Share file</string>
     <string name="chat_ft_cancel_transfer">Cancel file transfer</string>
     <string name="chat_ft_preview">File preview</string>
-    <string name="chat_private_to">To </string>
+    <string name="chat_private_to">To</string>
     <string name="chat_private_message">Private message</string>
     <string name="chat_private_label">private</string>
     <string name="chat_role_founder">Founder</string>
