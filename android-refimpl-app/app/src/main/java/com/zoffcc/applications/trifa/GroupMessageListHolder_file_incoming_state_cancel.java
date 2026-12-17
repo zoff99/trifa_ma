@@ -230,7 +230,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         ft_preview_container.setOnLongClickListener(onlongclick_listener);
     }
 
-    /** Sender name "Name / abc123" (restyled to "Name · abc123" by ChatUI.decorate). */
+    /** Sender name "Name / abc123" (restyled to "Name <middle dot> abc123" by ChatUI.decorate). */
     private void bind_sender(GroupMessage m)
     {
         try

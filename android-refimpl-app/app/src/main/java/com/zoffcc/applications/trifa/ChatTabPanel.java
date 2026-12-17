@@ -1422,7 +1422,7 @@ public class ChatTabPanel
 
         private void bind_summary(View view, Item item)
         {
-            // the total is gathered a bit later: show "…" until it is known
+            // the total is gathered a bit later: show "..." until it is known
             ((TextView) view.findViewById(R.id.chat_tab_summary_size)).setText(
                     item.details_known ? ChatUI.ftSize(item.size_total) : "\u2026");
             ((TextView) view.findViewById(R.id.chat_tab_summary_text)).setText(item.summary_text);

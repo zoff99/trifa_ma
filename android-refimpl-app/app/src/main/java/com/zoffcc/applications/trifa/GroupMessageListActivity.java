@@ -4081,7 +4081,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                     try
                     {
                         lookup_peer_listnum_pubkey.clear();
-                        // empties the list and sets the heading "Participants  5 online · 12 offline"
+                        // empties the list and sets the heading "Peers: 5 (12)"
                         group_peer_panel.clear(participants_online, participants_offline);
                     }
                     catch (Exception e2)

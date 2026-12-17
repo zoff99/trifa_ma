@@ -217,7 +217,7 @@ public class ChatMessageSheet
     // group chat versions
     // ------------------------------------------------------------------
 
-    /** Sender of a group message as "Name · abc123" (names can be the same), or "You". */
+    /** Sender of a group message as "Name <middle dot> abc123" (names can be the same), or "You". */
     private static String group_who(Context context, com.zoffcc.applications.sorm.GroupMessage m)
     {
         if (m.direction != 0)

@@ -15,7 +15,7 @@ import android.widget.TextView;
 /**
  * Look of the group chat (design C, sheet 10):
  * - incoming bubbles have a stripe in the sender's color on the left
- * - the sender line is "Name · abc123" (name in the peer color, short key in grey)
+ * - the sender line is "Name <middle dot> abc123" (name in the peer color, short key in grey)
  * - incoming messages show a small dot before the time: teal = received
  *   directly, amber = synced through other peers (with the count)
  * - private messages use one sand color for all peers
@@ -86,7 +86,7 @@ public class ChatGroupStyle
     }
 
     /**
-     * Writes "Name · abc123" into the label. The holders write the label as
+     * Writes "Name <middle dot> abc123" into the label. The holders write the label as
      * "Name / abc123" (or "Name" only); this keeps the text and only styles it.
      */
     static void style_peer_label(TextView label, String pubkey, int name_color, int meta_color)
@@ -128,7 +128,7 @@ public class ChatGroupStyle
     }
 
     /**
-     * Time line of an incoming group message: "[count] ● 10:01".
+     * Time line of an incoming group message: "[count] <dot> 10:01".
      * Teal dot = received directly, amber dot = synced through other peers.
      */
     static CharSequence delivery_time(Context c, String time, boolean synced, int confirmations)

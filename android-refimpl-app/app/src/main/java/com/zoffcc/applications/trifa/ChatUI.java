@@ -853,7 +853,7 @@ final class ChatUI
             // weight 1: if the row is too wide, only the name shrinks
             chip.addView(nameView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                              ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            // " · abc123" (+ " · private"): never shortened, names can be the same
+            // " <middle dot> abc123" (+ " <middle dot> private"): never shortened, names can be the same
             final TextView keyView = new TextView(c);
             keyView.setTag("pm_key");
             keyView.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
@@ -883,7 +883,7 @@ final class ChatUI
         toView.setTextColor(privMeta);
         final TextView nameView = (TextView) chip.findViewWithTag("pm_name");
         final TextView keyView = (TextView) chip.findViewWithTag("pm_key");
-        // "Name" in the peer color, then " · abc123" (+ " · private" on incoming) in grey
+        // "Name" in the peer color, then " <middle dot> abc123" (+ " <middle dot> private" on incoming) in grey
         nameView.setText(name);
         nameView.setTextColor(privPeerColor);
         final android.text.SpannableStringBuilder key_label = new android.text.SpannableStringBuilder();
@@ -1691,7 +1691,7 @@ final class ChatUI
             peer.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
             if (multiUser)
             {
-                // group chat: plain "Name · abc123" line, no chip
+                // group chat: plain "Name <middle dot> abc123" line, no chip
                 peer.setBackground(null);
                 peer.setPadding(0, 0, 0, dp(c, 2));
                 ChatGroupStyle.style_peer_label(peer, peerPubkey, senderColor(c, peerPubkey), metadataColor(c));
