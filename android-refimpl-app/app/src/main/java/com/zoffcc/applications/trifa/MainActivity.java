@@ -5469,6 +5469,12 @@ public class MainActivity extends AppCompatActivity
 
     public static native int tox_group_peer_get_connection_status(long group_number, long peer_id);
 
+    /**
+     * IP address and port of a group peer, one "ip port" per line
+     * (direct UDP connection, or the TCP relays). Empty when not known.
+     */
+    public static native String tox_group_get_peer_connection_ip(long group_number, long peer_id);
+
     public static native int tox_group_invite_friend(long group_number, long friend_number);
 
     public static native int tox_group_is_connected(long group_number);
