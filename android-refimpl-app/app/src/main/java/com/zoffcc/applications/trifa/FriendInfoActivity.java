@@ -557,26 +557,49 @@ public class FriendInfoActivity extends AppCompatActivity
     {
         try
         {
-            boolean online = (f != null) && (f.TOX_CONNECTION_real != 0);
+            final int connection = (f == null) ? ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value
+                                               : f.TOX_CONNECTION_real;
+            final boolean udp = (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value);
+            final boolean tcp = (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP.value);
+            final boolean online = udp || tcp;
             int status = (f == null) ? 0 : f.TOX_USER_STATUS;
-            int label;
-            if (!online)
+            // label: status and connection type, e.g. "Away (TCP)"
+            // color: offline = grey, UDP = green, TCP = orange (as in the peer list)
+            int label = R.string.chat_offline;
+            int color_res = R.color.info_meta;
+            if (udp)
             {
-                label = R.string.chat_offline;
+                color_res = R.color.info_online;
+                if (status == 1)
+                {
+                    label = R.string.info_away_udp;
+                }
+                else if (status == 2)
+                {
+                    label = R.string.info_busy_udp;
+                }
+                else
+                {
+                    label = R.string.info_online_udp;
+                }
             }
-            else if (status == 1)
+            else if (tcp)
             {
-                label = R.string.chat_away;
+                color_res = R.color.chat_peer_conn_tcp;
+                if (status == 1)
+                {
+                    label = R.string.info_away_tcp;
+                }
+                else if (status == 2)
+                {
+                    label = R.string.info_busy_tcp;
+                }
+                else
+                {
+                    label = R.string.info_online_tcp;
+                }
             }
-            else if (status == 2)
-            {
-                label = R.string.chat_busy;
-            }
-            else
-            {
-                label = R.string.chat_online;
-            }
-            int color = getResources().getColor(online ? R.color.info_online : R.color.info_meta);
+            int color = getResources().getColor(color_res);
             fi_presence_text.setText(label);
             fi_presence_text.setTextColor(color);
             if (fi_presence_dot.getBackground() != null)
