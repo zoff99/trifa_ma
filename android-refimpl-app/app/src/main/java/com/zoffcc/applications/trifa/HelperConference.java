@@ -613,24 +613,23 @@ public class HelperConference
         return TOX_CONFERENCE_TYPE_TEXT.value;
     }
 
+    /**
+     * Short conference id for the UI (for example "#A1B2C3" in the list):
+     * the FIRST 6 chars of the conference id. Only for showing, never for checks.
+     */
     static String conference_identifier_short(String conference_identifier, boolean uppercase_result)
     {
         try
         {
-            //            return conference_identifier.substring(0, 2) +
-            //                    //
-            //                    ".." +
-            //                    //
-            //                    conference_identifier.substring(conference_identifier.length() - 5, conference_identifier.length());
+            final String short_id = HelperGeneric.pubkey_short_for_ui(conference_identifier,
+                                                                      HelperGeneric.PUBKEY_SHORT_UI_ID_LEN);
             if (uppercase_result)
             {
-                return (conference_identifier.substring(conference_identifier.length() - VALUE_6,
-                                                        conference_identifier.length())).toUpperCase(Locale.ENGLISH);
+                return short_id.toUpperCase(Locale.ENGLISH);
             }
             else
             {
-                return conference_identifier.substring(conference_identifier.length() - VALUE_6,
-                                                       conference_identifier.length());
+                return short_id;
             }
         }
         catch (Exception e)
