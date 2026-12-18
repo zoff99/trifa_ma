@@ -518,55 +518,68 @@ public class HelperGeneric
             }
         }
 
-        ConferenceMessage m = new ConferenceMessage();
-        m.is_new = do_badge_update;
-        // m.tox_friendnum = friend_number;
-        m.tox_peerpubkey = peer_pubkey;
-        m.direction = 0; // msg received
-        m.TOX_MESSAGE_TYPE = 0;
-        m.read = false;
-        m.tox_peername = null;
-        m.conference_identifier = conf_id;
-        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
-        m.sent_timestamp = sent_timestamp_in_ms;
-        m.rcvd_timestamp = System.currentTimeMillis();
-        m.text = message;
-        m.message_id_tox = message_id;
-        m.was_synced = true;
+        save_synced_conference_message(peer_pubkey, message, sent_timestamp_in_ms, message_id, do_notification, do_badge_update, conf_id, conference_name);
+    }
 
+    /** Part of conference_message_add_from_sync(): saves a synced conference message. */
+    private static void save_synced_conference_message(final String peer_pubkey, final String message, final long sent_timestamp_in_ms, final String message_id, final boolean do_notification, final boolean do_badge_update, final String conf_id, final String conference_name)
+    {
         try
         {
-            m.tox_peername = HelperConference.tox_conference_peer_get_name__wrapper(m.conference_identifier,
-                                                                                    m.tox_peerpubkey);
+            ConferenceMessage m = new ConferenceMessage();
+            m.is_new = do_badge_update;
+            // m.tox_friendnum = friend_number;
+            m.tox_peerpubkey = peer_pubkey;
+            m.direction = 0; // msg received
+            m.TOX_MESSAGE_TYPE = 0;
+            m.read = false;
+            m.tox_peername = null;
+            m.conference_identifier = conf_id;
+            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
+            m.sent_timestamp = sent_timestamp_in_ms;
+            m.rcvd_timestamp = System.currentTimeMillis();
+            m.text = message;
+            m.message_id_tox = message_id;
+            m.was_synced = true;
+
+            try
+            {
+                m.tox_peername = HelperConference.tox_conference_peer_get_name__wrapper(m.conference_identifier,
+                                                                                        m.tox_peerpubkey);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            if (MainActivity.conference_message_list_activity != null)
+            {
+                if (MainActivity.conference_message_list_activity.get_current_conf_id().equals(conf_id))
+                {
+                    HelperConference.insert_into_conference_message_db(m, true);
+                }
+                else
+                {
+                    HelperConference.insert_into_conference_message_db(m, false);
+                }
+            }
+            else
+            {
+                HelperConference.insert_into_conference_message_db(m, false);  // kept for side effects (was assigned to unused variable "new_msg_id")
+                // Log.i(TAG, "conference_message_add_from_sync:new_msg_id=" + new_msg_id);
+            }
+
+            // HelperConference.update_single_conference_in_friendlist_view(conf_temp);
+            HelperFriend.add_all_friends_clear_wrapper(0);
+
+            if (do_notification)
+            {
+                change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.conference_identifier, conference_name, m.text);
+            }
         }
         catch (Exception e)
         {
             e.printStackTrace();
-        }
-
-        if (MainActivity.conference_message_list_activity != null)
-        {
-            if (MainActivity.conference_message_list_activity.get_current_conf_id().equals(conf_id))
-            {
-                HelperConference.insert_into_conference_message_db(m, true);
-            }
-            else
-            {
-                HelperConference.insert_into_conference_message_db(m, false);
-            }
-        }
-        else
-        {
-            HelperConference.insert_into_conference_message_db(m, false);  // kept for side effects (was assigned to unused variable "new_msg_id")
-            // Log.i(TAG, "conference_message_add_from_sync:new_msg_id=" + new_msg_id);
-        }
-
-        // HelperConference.update_single_conference_in_friendlist_view(conf_temp);
-        HelperFriend.add_all_friends_clear_wrapper(0);
-
-        if (do_notification)
-        {
-            change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.conference_identifier, conference_name, m.text);
         }
     }
 
@@ -615,6 +628,23 @@ public class HelperGeneric
 
         if (went_online)
         {
+            update_friend_online_state(a_TOX_CONNECTION, f, friend_number_);
+
+            HelperFriend.add_all_friends_clear_wrapper(0);
+        }
+        else // went offline -------------------
+        {
+            // check for combined online status of (friend + possible relay)
+            int status_new = a_TOX_CONNECTION;
+            update_friend_combined_state(f, status_new, friend_number_);
+        }
+    }
+
+    /** Part of update_friend_connection_status_helper(): updates the online state of a friend in the database. */
+    private static void update_friend_online_state(final int a_TOX_CONNECTION, final FriendList f, final long friend_number_)
+    {
+        try
+        {
             // Log.i(TAG, "friend_connection_status:friend status seems: ONLINE");
             f.last_online_timestamp = LAST_ONLINE_TIMSTAMP_ONLINE_NOW;
             HelperFriend.update_friend_in_db_last_online_timestamp(f);
@@ -636,13 +666,18 @@ public class HelperGeneric
             {
                 e.printStackTrace();
             }
-
-            HelperFriend.add_all_friends_clear_wrapper(0);
         }
-        else // went offline -------------------
+        catch (Exception e)
         {
-            // check for combined online status of (friend + possible relay)
-            int status_new = a_TOX_CONNECTION;
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of update_friend_connection_status_helper(): updates the combined (relay) state and the icon. */
+    private static void update_friend_combined_state(final FriendList f, final int status_new, final long friend_number_)
+    {
+        try
+        {
             int combined_connection_status_ = get_combined_connection_status(f.tox_public_key_string, status_new);
             // Log.i(TAG, "friend_connection_status:friend status combined con status:" + combined_connection_status_);
 
@@ -692,6 +727,10 @@ public class HelperGeneric
 
                 HelperFriend.update_single_friend_in_friendlist_view(f);
             }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -2725,59 +2764,7 @@ public class HelperGeneric
                             // add FT message to UI
                             Message m = new Message();
 
-                            if (!do_badge_update)
-                            {
-                                Log.i(TAG, "noti_and_badge:004a:");
-                                m.is_new = false;
-                            }
-                            else
-                            {
-                                Log.i(TAG, "noti_and_badge:004b:");
-                                m.is_new = true;
-                            }
-
-                            m.tox_friendpubkey = original_sender_pubkey;
-                            m.direction = 0; // msg received
-                            m.TOX_MESSAGE_TYPE = 0;
-                            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
-                            m.filetransfer_id = -1;
-                            m.filedb_id = -1;
-                            m.state = TOX_FILE_CONTROL_RESUME.value;
-                            m.ft_accepted = false;
-                            m.ft_outgoing_started = false;
-                            m.ft_outgoing_queued = false;
-                            m.sent_timestamp = (ts_sec * VALUE_1000); // sent time as unix timestamp -> convert to milliseconds
-                            m.sent_timestamp_ms = ts_ms; // "ms" part of timestamp (could be just an increasing number)
-                            m.rcvd_timestamp = pin_timestamp;
-                            m.rcvd_timestamp_ms = 0;
-                            m.text = friend_message_text_utf8;
-                            m.msg_version = 1;
-                            m.msg_id_hash = msg_id_as_hex_string;
-                            m.sent_push = 0;
-                            Log.i(TAG,
-                                  "receive_incoming_message:TOX_FILE_KIND_MESSAGEV2_SEND:" + long_date_time_format(m.rcvd_timestamp));
-
-                            if (MainActivity.message_list_activity != null)
-                            {
-                                if (MainActivity.message_list_activity.get_current_friendnum() == friend_number_real_sender)
-                                {
-                                    HelperMessage.insert_into_message_db(m, true);
-                                }
-                                else
-                                {
-                                    HelperMessage.insert_into_message_db(m, false);
-                                }
-                            }
-                            else
-                            {
-                                HelperMessage.insert_into_message_db(m, false);
-                            }
-
-                            // send message receipt v2 to the relay
-                            // Log.i(TAG, "receive_incoming_message:ACK2:" + get_friend_name_from_num(friend_number_real_sender) + " " +
-                            //           msg_id_as_hex_string);
-                            HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number_real_sender, msg_type, msg_id_buffer,
-                                                                            (pin_timestamp / VALUE_1000));
+                            save_relayed_message(msg_type, friend_message_text_utf8, original_sender_pubkey, friend_number_real_sender, do_badge_update, msg_id_buffer, ts_sec, ts_ms, msg_id_as_hex_string, pin_timestamp, m);
 
                             String friendname = null;
                             try
@@ -2816,6 +2803,71 @@ public class HelperGeneric
                                 change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.tox_friendpubkey, friendname, m.text);
                             }
                         }
+    }
+
+    /** Part of handleMsgV2Relayed(): saves a message that came through a relay. */
+    private static void save_relayed_message(final int msg_type, final String friend_message_text_utf8, final String original_sender_pubkey, final long friend_number_real_sender, final boolean do_badge_update, final ByteBuffer msg_id_buffer, final long ts_sec, final long ts_ms, final String msg_id_as_hex_string, final long pin_timestamp, final Message m)
+    {
+        try
+        {
+            if (!do_badge_update)
+            {
+                Log.i(TAG, "noti_and_badge:004a:");
+                m.is_new = false;
+            }
+            else
+            {
+                Log.i(TAG, "noti_and_badge:004b:");
+                m.is_new = true;
+            }
+
+            m.tox_friendpubkey = original_sender_pubkey;
+            m.direction = 0; // msg received
+            m.TOX_MESSAGE_TYPE = 0;
+            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
+            m.filetransfer_id = -1;
+            m.filedb_id = -1;
+            m.state = TOX_FILE_CONTROL_RESUME.value;
+            m.ft_accepted = false;
+            m.ft_outgoing_started = false;
+            m.ft_outgoing_queued = false;
+            m.sent_timestamp = (ts_sec * VALUE_1000); // sent time as unix timestamp -> convert to milliseconds
+            m.sent_timestamp_ms = ts_ms; // "ms" part of timestamp (could be just an increasing number)
+            m.rcvd_timestamp = pin_timestamp;
+            m.rcvd_timestamp_ms = 0;
+            m.text = friend_message_text_utf8;
+            m.msg_version = 1;
+            m.msg_id_hash = msg_id_as_hex_string;
+            m.sent_push = 0;
+            Log.i(TAG,
+                  "receive_incoming_message:TOX_FILE_KIND_MESSAGEV2_SEND:" + long_date_time_format(m.rcvd_timestamp));
+
+            if (MainActivity.message_list_activity != null)
+            {
+                if (MainActivity.message_list_activity.get_current_friendnum() == friend_number_real_sender)
+                {
+                    HelperMessage.insert_into_message_db(m, true);
+                }
+                else
+                {
+                    HelperMessage.insert_into_message_db(m, false);
+                }
+            }
+            else
+            {
+                HelperMessage.insert_into_message_db(m, false);
+            }
+
+            // send message receipt v2 to the relay
+            // Log.i(TAG, "receive_incoming_message:ACK2:" + get_friend_name_from_num(friend_number_real_sender) + " " +
+            //           msg_id_as_hex_string);
+            HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number_real_sender, msg_type, msg_id_buffer,
+                                                            (pin_timestamp / VALUE_1000));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from handleMsgV2Relay (then branch) ----
@@ -2866,55 +2918,7 @@ public class HelperGeneric
         // add FT message to UI
         Message m = new Message();
 
-        if (!do_badge_update)
-        {
-            Log.i(TAG, "noti_and_badge:004a:");
-            m.is_new = false;
-        }
-        else
-        {
-            Log.i(TAG, "noti_and_badge:004b:");
-            m.is_new = true;
-        }
-
-        m.tox_friendpubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
-        m.direction = 0; // msg received
-        m.TOX_MESSAGE_TYPE = 0;
-        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
-        m.filetransfer_id = -1;
-        m.filedb_id = -1;
-        m.state = TOX_FILE_CONTROL_RESUME.value;
-        m.ft_accepted = false;
-        m.ft_outgoing_started = false;
-        m.ft_outgoing_queued = false;
-        m.sent_timestamp = (ts_sec * VALUE_1000); // sent time as unix timestamp -> convert to milliseconds
-        m.sent_timestamp_ms = ts_ms; // "ms" part of timestamp (could be just an increasing number)
-        m.rcvd_timestamp = pin_timestamp;
-        m.rcvd_timestamp_ms = 0;
-        m.text = friend_message_text_utf8;
-        m.msg_version = 1;
-        m.msg_id_hash = msg_id_as_hex_string;
-        m.sent_push = 0;
-        // Log.i(TAG, "TOX_FILE_KIND_MESSAGEV2_SEND:" + long_date_time_format(m.rcvd_timestamp));
-
-        if (MainActivity.message_list_activity != null)
-        {
-            if (MainActivity.message_list_activity.get_current_friendnum() == friend_number)
-            {
-                HelperMessage.insert_into_message_db(m, true);
-            }
-            else
-            {
-                HelperMessage.insert_into_message_db(m, false);
-            }
-        }
-        else
-        {
-            HelperMessage.insert_into_message_db(m, false);
-        }
-
-        HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number, msg_type, msg_id_buffer,
-                                                        (pin_timestamp / VALUE_1000));
+        save_direct_message(msg_type, friend_number, friend_message_text_utf8, do_badge_update, msg_id_buffer, ts_sec, ts_ms, msg_id_as_hex_string, pin_timestamp, m);
         String friendname = null;
         try
         {
@@ -2953,6 +2957,67 @@ public class HelperGeneric
         }
     }
 
+    /** Part of handleMsgV2Direct(): saves a message that came directly. */
+    private static void save_direct_message(final int msg_type, final long friend_number, final String friend_message_text_utf8, final boolean do_badge_update, final ByteBuffer msg_id_buffer, final long ts_sec, final long ts_ms, final String msg_id_as_hex_string, final long pin_timestamp, final Message m)
+    {
+        try
+        {
+            if (!do_badge_update)
+            {
+                Log.i(TAG, "noti_and_badge:004a:");
+                m.is_new = false;
+            }
+            else
+            {
+                Log.i(TAG, "noti_and_badge:004b:");
+                m.is_new = true;
+            }
+
+            m.tox_friendpubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
+            m.direction = 0; // msg received
+            m.TOX_MESSAGE_TYPE = 0;
+            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
+            m.filetransfer_id = -1;
+            m.filedb_id = -1;
+            m.state = TOX_FILE_CONTROL_RESUME.value;
+            m.ft_accepted = false;
+            m.ft_outgoing_started = false;
+            m.ft_outgoing_queued = false;
+            m.sent_timestamp = (ts_sec * VALUE_1000); // sent time as unix timestamp -> convert to milliseconds
+            m.sent_timestamp_ms = ts_ms; // "ms" part of timestamp (could be just an increasing number)
+            m.rcvd_timestamp = pin_timestamp;
+            m.rcvd_timestamp_ms = 0;
+            m.text = friend_message_text_utf8;
+            m.msg_version = 1;
+            m.msg_id_hash = msg_id_as_hex_string;
+            m.sent_push = 0;
+            // Log.i(TAG, "TOX_FILE_KIND_MESSAGEV2_SEND:" + long_date_time_format(m.rcvd_timestamp));
+
+            if (MainActivity.message_list_activity != null)
+            {
+                if (MainActivity.message_list_activity.get_current_friendnum() == friend_number)
+                {
+                    HelperMessage.insert_into_message_db(m, true);
+                }
+                else
+                {
+                    HelperMessage.insert_into_message_db(m, false);
+                }
+            }
+            else
+            {
+                HelperMessage.insert_into_message_db(m, false);
+            }
+
+            HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number, msg_type, msg_id_buffer,
+                                                            (pin_timestamp / VALUE_1000));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     // ---- extracted from receive_incoming_message (then branch) ----
     private static void handleMsgV1Text(int tox_message_type, long friend_number, String friend_message_text_utf8, byte[] msgV3hash_bin, long message_timestamp)
     {
@@ -2987,28 +3052,7 @@ public class HelperGeneric
             return;
         }
 
-        if (msgV3hash_bin != null)
-        {
-            int got_messages_mirrored = orma.selectFromMessage().tox_friendpubkeyEq(
-                    HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).directionEq(1).msg_idv3_hashEq(
-                    msgV3hash_hex_string).count();
-
-            //Log.i(TAG, "update_friend_msgv3_capability:got_messages_mirrored=" + got_messages_mirrored + " hash1=" +
-            //           msgV3hash_bin + " " + msgV3hash_hex_string);
-            if (got_messages_mirrored > 0)
-            {
-                update_friend_msgv3_capability(friend_number, 0);
-            }
-            else
-            {
-                update_friend_msgv3_capability(friend_number, 1);
-            }
-        }
-        else
-        {
-            // Log.i(TAG, "update_friend_msgv3_capability:hash0=" + msgV3hash_bin + " " + msgV3hash_hex_string);
-            update_friend_msgv3_capability(friend_number, 0);
-        }
+        update_msgv3_capability(friend_number, msgV3hash_bin, msgV3hash_hex_string);
 
         // if message list for this friend is open, then don't do notification and "new" badge
         boolean do_notification = true;
@@ -3029,38 +3073,7 @@ public class HelperGeneric
 
         Message m = new Message();
 
-        if (!do_badge_update)
-        {
-            Log.i(TAG, "noti_and_badge:004a:");
-            m.is_new = false;
-        }
-        else
-        {
-            Log.i(TAG, "noti_and_badge:004b:");
-            m.is_new = true;
-        }
-
-        // m.tox_friendnum = friend_number;
-        m.tox_friendpubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
-        m.direction = 0; // msg received
-        m.TOX_MESSAGE_TYPE = 0;
-        m.read = false;
-        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
-        m.rcvd_timestamp = System.currentTimeMillis();
-        m.rcvd_timestamp_ms = 0;
-        if (message_timestamp > 0)
-        {
-            m.sent_timestamp = message_timestamp * VALUE_1000;
-        }
-        else
-        {
-            m.sent_timestamp = System.currentTimeMillis();
-        }
-        m.sent_timestamp_ms = 0;
-        m.text = friend_message_text_utf8;
-        m.msg_version = 0;
-        m.msg_idv3_hash = msgV3hash_hex_string;
-        m.sent_push = 0;
+        save_v1_message(friend_number, friend_message_text_utf8, message_timestamp, msgV3hash_hex_string, do_badge_update, m);
 
         long db_result = -1;
 
@@ -3129,6 +3142,84 @@ public class HelperGeneric
         }
     }
 
+    /** Part of handleMsgV1Text(): remembers that the friend can do msgV3. */
+    private static void update_msgv3_capability(final long friend_number, final byte[] msgV3hash_bin, final String msgV3hash_hex_string)
+    {
+        try
+        {
+            if (msgV3hash_bin != null)
+            {
+                int got_messages_mirrored = orma.selectFromMessage().tox_friendpubkeyEq(
+                        HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).directionEq(1).msg_idv3_hashEq(
+                        msgV3hash_hex_string).count();
+
+                //Log.i(TAG, "update_friend_msgv3_capability:got_messages_mirrored=" + got_messages_mirrored + " hash1=" +
+                //           msgV3hash_bin + " " + msgV3hash_hex_string);
+                if (got_messages_mirrored > 0)
+                {
+                    update_friend_msgv3_capability(friend_number, 0);
+                }
+                else
+                {
+                    update_friend_msgv3_capability(friend_number, 1);
+                }
+            }
+            else
+            {
+                // Log.i(TAG, "update_friend_msgv3_capability:hash0=" + msgV3hash_bin + " " + msgV3hash_hex_string);
+                update_friend_msgv3_capability(friend_number, 0);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of handleMsgV1Text(): saves a msgV1 text message. */
+    private static void save_v1_message(final long friend_number, final String friend_message_text_utf8, final long message_timestamp, final String msgV3hash_hex_string, final boolean do_badge_update, final Message m)
+    {
+        try
+        {
+            if (!do_badge_update)
+            {
+                Log.i(TAG, "noti_and_badge:004a:");
+                m.is_new = false;
+            }
+            else
+            {
+                Log.i(TAG, "noti_and_badge:004b:");
+                m.is_new = true;
+            }
+
+            // m.tox_friendnum = friend_number;
+            m.tox_friendpubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
+            m.direction = 0; // msg received
+            m.TOX_MESSAGE_TYPE = 0;
+            m.read = false;
+            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
+            m.rcvd_timestamp = System.currentTimeMillis();
+            m.rcvd_timestamp_ms = 0;
+            if (message_timestamp > 0)
+            {
+                m.sent_timestamp = message_timestamp * VALUE_1000;
+            }
+            else
+            {
+                m.sent_timestamp = System.currentTimeMillis();
+            }
+            m.sent_timestamp_ms = 0;
+            m.text = friend_message_text_utf8;
+            m.msg_version = 0;
+            m.msg_idv3_hash = msgV3hash_hex_string;
+            m.sent_push = 0;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     static void import_toxsave_file_unsecure(final Context context)
     {
         MainActivity.global_stop_tox();
@@ -3149,66 +3240,7 @@ public class HelperGeneric
             return;
         }
 
-        Log.i(TAG, "Waiting for ToxThread to stop ...");
-        try
-        {
-            while(true)
-            {
-                // HINT: wait for tox thread to stop ...
-                //noinspection BusyWait
-                Thread.sleep(SLEEP_MS_50);
-                if (!((stop_tox_fg_done) && (!is_tox_started)))
-                {
-                    continue;
-                }
-                Log.i(TAG, "ToxThread has ended");
-                break;
-
-            }
-        }
-        catch (Exception ignored)
-        {
-        }
-
-        //
-        orma.deleteFromFriendList().execute();
-        orma.deleteFromConferenceDB().execute();
-        orma.deleteFromGroupDB().execute();
-        //
-        orma.deleteFromMessage();
-        orma.deleteFromConferenceMessage();
-        orma.deleteFromGroupMessage();
-        //
-        orma.deleteFromConferencePeerCacheDB();
-        orma.deleteFromFileDB();
-        orma.deleteFromFiletransfer();
-        orma.deleteFromRelayListDB();
-        //
-
-        File f_dst = new File(MainActivity.app_files_directory + "/" + "savedata.tox");
-        try
-        {
-            ls_file(f_src);
-            ls_file(f_dst);
-
-            // write toxsave data
-            io_file_copy(f_src, f_dst);
-
-            ls_file(f_dst);
-
-            try
-            {
-                // delete unencrypted import file
-                f_src.delete();
-            }
-            catch (Exception ignored)
-            {
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        stop_tox_and_clear_db(f_src);
 
         final AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setTitle("Import Tox ToxSaveFile");
@@ -3249,6 +3281,78 @@ public class HelperGeneric
         if (main_handler_s != null)
         {
             main_handler_s.post(myRunnable);
+        }
+    }
+
+    /** Part of import_toxsave_file_unsecure(): stops tox and empties the tables before the import. */
+    private static void stop_tox_and_clear_db(final File f_src)
+    {
+        try
+        {
+            Log.i(TAG, "Waiting for ToxThread to stop ...");
+            try
+            {
+                while(true)
+                {
+                    // HINT: wait for tox thread to stop ...
+                    //noinspection BusyWait
+                    Thread.sleep(SLEEP_MS_50);
+                    if (!((stop_tox_fg_done) && (!is_tox_started)))
+                    {
+                        continue;
+                    }
+                    Log.i(TAG, "ToxThread has ended");
+                    break;
+
+                }
+            }
+            catch (Exception ignored)
+            {
+            }
+
+            //
+            orma.deleteFromFriendList().execute();
+            orma.deleteFromConferenceDB().execute();
+            orma.deleteFromGroupDB().execute();
+            //
+            orma.deleteFromMessage();
+            orma.deleteFromConferenceMessage();
+            orma.deleteFromGroupMessage();
+            //
+            orma.deleteFromConferencePeerCacheDB();
+            orma.deleteFromFileDB();
+            orma.deleteFromFiletransfer();
+            orma.deleteFromRelayListDB();
+            //
+
+            File f_dst = new File(MainActivity.app_files_directory + "/" + "savedata.tox");
+            try
+            {
+                ls_file(f_src);
+                ls_file(f_dst);
+
+                // write toxsave data
+                io_file_copy(f_src, f_dst);
+
+                ls_file(f_dst);
+
+                try
+                {
+                    // delete unencrypted import file
+                    f_src.delete();
+                }
+                catch (Exception ignored)
+                {
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -3485,6 +3589,28 @@ public class HelperGeneric
 
         if (cat != null)
         {
+            log_sleep_prevented(now, cat, fields);
+            return false;
+        }
+        else
+        {
+            // ---------- Sleep is ALLOWED ----------
+            if (last_prevented_sleep_reason != null)
+            {
+                String ring_entry = "ALLOWED: prev=" + last_prevented_sleep_reason;
+                battery_saving_can_sleep_repeatedBlock1(ring_entry);
+                last_prevented_sleep_reason = null;
+                last_log_battery_savings_criteria_ts = now;
+            }
+            return true;
+        }
+    }
+
+    /** Part of battery_saving_can_sleep(): logs why battery saving sleep is prevented. */
+    private static void log_sleep_prevented(final long now, final String cat, final String fields)
+    {
+        try
+        {
             // ---------- Sleep is PREVENTED ----------
             // Compare ONLY the category, NOT the detail string (which contains changing ms values and sub-reasons)
             boolean reason_changed = (last_prevented_sleep_reason == null) ||
@@ -3517,19 +3643,10 @@ public class HelperGeneric
                 battery_sleep_log_add(ring_entry);
                 last_log_battery_savings_criteria_ts = now;
             }
-            return false;
         }
-        else
+        catch (Exception e)
         {
-            // ---------- Sleep is ALLOWED ----------
-            if (last_prevented_sleep_reason != null)
-            {
-                String ring_entry = "ALLOWED: prev=" + last_prevented_sleep_reason;
-                battery_saving_can_sleep_repeatedBlock1(ring_entry);
-                last_prevented_sleep_reason = null;
-                last_log_battery_savings_criteria_ts = now;
-            }
-            return true;
+            e.printStackTrace();
         }
     }
 
@@ -3754,73 +3871,79 @@ public class HelperGeneric
                 return;
             }
 
-            Bitmap source = ((BitmapDrawable) currentState).getBitmap();
-
-            // Everything is drawn into a fixed size working bitmap, so the
-            // glow and the dot always have the same proportions, no matter
-            // how big the source image is.
-            //
-            // Sizes are in "working pixels" of that 256x256 bitmap:
-            //   canvas_size  whole bitmap
-            //   icon_size    the app icon, centered, with a margin left for
-            //                the glow so the glow is not cut off
-            //   dot_radius   the status dot in the lower right corner
-            final int canvas_size = 256;
-            final int icon_size = 208;
-            final int icon_left = (canvas_size - icon_size) / 2;
-            final int icon_top = (canvas_size - icon_size) / 2;
-            final int dot_radius = 26;
-            final int dot_center_x = canvas_size - dot_radius - 14;
-            final int dot_center_y = canvas_size - dot_radius - 14;
-
-            Bitmap result = Bitmap.createBitmap(canvas_size, canvas_size, Bitmap.Config.ARGB_8888);
-
-            // DENSITY_NONE means "these are plain pixels, do not scale them
-            // for the screen density". Without it Android may scale the
-            // bitmap again when it is put into the ImageView, which made the
-            // icon far too big for the top bar.
-            result.setDensity(Bitmap.DENSITY_NONE);
-
-            Canvas canvas = new Canvas(result);
-
-            // --- 1. soft glow around the icon -------------------------------
-            Bitmap alpha = Bitmap.createScaledBitmap(source.extractAlpha(), icon_size, icon_size, true);
-            Paint glow_paint = new Paint();
-            float glow_radius = VALUE_12F;
-            if (is_nightmode_active(c))
-            {
-                // on a dark background the glow has to be a bit wider
-                glow_radius = VALUE_16F;
-            }
-            glow_paint.setMaskFilter(new BlurMaskFilter(glow_radius, BlurMaskFilter.Blur.OUTER));
-            glow_paint.setColor(blur_color);
-            // drawing it twice makes the glow clearly visible without
-            // turning it into a hard outline
-            canvas.drawBitmap(alpha, icon_left, icon_top, glow_paint);
-            canvas.drawBitmap(alpha, icon_left, icon_top, glow_paint);
-
-            // --- 2. the app icon itself -------------------------------------
-            Bitmap icon = Bitmap.createScaledBitmap(source, icon_size, icon_size, true);
-            canvas.drawBitmap(icon, icon_left, icon_top, null);
-
-            // --- 3. small status dot in the corner --------------------------
-            // The outline uses the header color, so the dot is separated
-            // from the icon on the light and on the dark theme.
-            Paint dot_outline = new Paint(Paint.ANTI_ALIAS_FLAG);
-            dot_outline.setStyle(Paint.Style.FILL);
-            dot_outline.setColor(ContextCompat.getColor(c, R.color.main_list_header));
-            canvas.drawCircle(dot_center_x, dot_center_y, dot_radius + VALUE_7, dot_outline);
-
-            Paint dot_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            dot_paint.setStyle(Paint.Style.FILL);
-            dot_paint.setColor(blur_color);
-            canvas.drawCircle(dot_center_x, dot_center_y, dot_radius, dot_paint);
-
-            view.setImageBitmap(result);
+            draw_icon_glow(view, c, blur_color, currentState);
         }
         catch (Exception e)
         {
         }
+    }
+
+    /** Part of draw_main_top_icon__real(): draws the icon with its glow and dot. */
+    private static void draw_icon_glow(final ImageView view, final Context c, final int blur_color, final Drawable currentState) throws Exception
+    {
+        Bitmap source = ((BitmapDrawable) currentState).getBitmap();
+
+        // Everything is drawn into a fixed size working bitmap, so the
+        // glow and the dot always have the same proportions, no matter
+        // how big the source image is.
+        //
+        // Sizes are in "working pixels" of that 256x256 bitmap:
+        //   canvas_size  whole bitmap
+        //   icon_size    the app icon, centered, with a margin left for
+        //                the glow so the glow is not cut off
+        //   dot_radius   the status dot in the lower right corner
+        final int canvas_size = 256;
+        final int icon_size = 208;
+        final int icon_left = (canvas_size - icon_size) / 2;
+        final int icon_top = (canvas_size - icon_size) / 2;
+        final int dot_radius = 26;
+        final int dot_center_x = canvas_size - dot_radius - 14;
+        final int dot_center_y = canvas_size - dot_radius - 14;
+
+        Bitmap result = Bitmap.createBitmap(canvas_size, canvas_size, Bitmap.Config.ARGB_8888);
+
+        // DENSITY_NONE means "these are plain pixels, do not scale them
+        // for the screen density". Without it Android may scale the
+        // bitmap again when it is put into the ImageView, which made the
+        // icon far too big for the top bar.
+        result.setDensity(Bitmap.DENSITY_NONE);
+
+        Canvas canvas = new Canvas(result);
+
+        // --- 1. soft glow around the icon -------------------------------
+        Bitmap alpha = Bitmap.createScaledBitmap(source.extractAlpha(), icon_size, icon_size, true);
+        Paint glow_paint = new Paint();
+        float glow_radius = VALUE_12F;
+        if (is_nightmode_active(c))
+        {
+            // on a dark background the glow has to be a bit wider
+            glow_radius = VALUE_16F;
+        }
+        glow_paint.setMaskFilter(new BlurMaskFilter(glow_radius, BlurMaskFilter.Blur.OUTER));
+        glow_paint.setColor(blur_color);
+        // drawing it twice makes the glow clearly visible without
+        // turning it into a hard outline
+        canvas.drawBitmap(alpha, icon_left, icon_top, glow_paint);
+        canvas.drawBitmap(alpha, icon_left, icon_top, glow_paint);
+
+        // --- 2. the app icon itself -------------------------------------
+        Bitmap icon = Bitmap.createScaledBitmap(source, icon_size, icon_size, true);
+        canvas.drawBitmap(icon, icon_left, icon_top, null);
+
+        // --- 3. small status dot in the corner --------------------------
+        // The outline uses the header color, so the dot is separated
+        // from the icon on the light and on the dark theme.
+        Paint dot_outline = new Paint(Paint.ANTI_ALIAS_FLAG);
+        dot_outline.setStyle(Paint.Style.FILL);
+        dot_outline.setColor(ContextCompat.getColor(c, R.color.main_list_header));
+        canvas.drawCircle(dot_center_x, dot_center_y, dot_radius + VALUE_7, dot_outline);
+
+        Paint dot_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        dot_paint.setStyle(Paint.Style.FILL);
+        dot_paint.setColor(blur_color);
+        canvas.drawCircle(dot_center_x, dot_center_y, dot_radius, dot_paint);
+
+        view.setImageBitmap(result);
     }
 
     static void draw_main_top_icon(ImageView view, Context c, int blur_color, boolean is_fg)
