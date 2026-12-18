@@ -775,4 +775,23 @@ public class ToolbarActionMode implements ActionMode.Callback
             e.printStackTrace();
         }
     }
+
+    /**
+     * Runs one button of the select action bar, as if the user had tapped it.
+     * Does nothing when the action bar is not open. Used by the message sheet.
+     */
+    static void run_item(final ActionMode mode, final ToolbarActionMode callback, final int item_id)
+    {
+        try
+        {
+            if ((mode != null) && (callback != null))
+            {
+                callback.onActionItemClicked(mode, mode.getMenu().findItem(item_id));
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
 }
