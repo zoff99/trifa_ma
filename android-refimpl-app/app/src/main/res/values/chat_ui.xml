@@ -79,7 +79,6 @@
     <dimen name="chat_sheet_radius">22dp</dimen>
     <dimen name="chat_sheet_preview_bar">3dp</dimen>
     <dimen name="chat_tab_list_row_icon">44dp</dimen>
-    <dimen name="chat_tab_voice_play">36dp</dimen>
     <dimen name="chat_tab_progress_height">3dp</dimen>
     <dimen name="chat_search_counter_height">36dp</dimen>
     <!-- Select mode: room for the circle left of every message. -->
