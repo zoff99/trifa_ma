@@ -143,74 +143,7 @@ public class ConferenceMessageListHolder_text_outgoing_read extends RecyclerView
 
     public void bindMessageList(ConferenceMessage m)
     {
-        message_ = m;
-
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
-
-        is_selected = false;
-        if (selected_messages.isEmpty())
-        {
-            is_selected = false;
-        }
-        else
-        {
-            is_selected = selected_messages.contains(m.id);
-        }
-
-        if (is_selected)
-        {
-            layout_message_container.setBackgroundColor(Color.GRAY);
-        }
-        else
-        {
-            layout_message_container.setBackgroundColor(Color.TRANSPARENT);
-        }
-
-        layout_message_container.setOnClickListener(onclick_listener);
-        layout_message_container.setOnLongClickListener(onlongclick_listener);
-
-
-
-
-
-
-
-        if (is_only_emojis_cached_local(m.text))
-        {
-            // text consits only of emojis -> increase size
-            textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
-        }
-        else
-        {
-            textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_SIZE[PREF__global_font_size]));
-        }
-
-        if ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0))
-        {
-            textView.setAutoLinkText(m.text);
-        }
-        else
-        {
-            textView.setAutoLinkTextHighlight(m.text, conf_search_messages_text);
-        }
-
-        date_time.setText(long_date_time_format(m.sent_timestamp));
-
-        if (!m.read)
-        {
-            // not yet read
-            imageView.setImageResource(R.drawable.circle_red);
-        }
-        else
-        {
-            // msg read by other party
-            imageView.setImageResource(R.drawable.circle_green);
-        }
-
-
-
-
-        HelperGeneric.fill_own_avatar_icon(context, img_avatar);
+        bind_outgoing_text(m);
 
         // --------- timestamp (show only if different from previous message) ---------
         // --------- timestamp (show only if different from previous message) ---------
@@ -262,6 +195,86 @@ public class ConferenceMessageListHolder_text_outgoing_read extends RecyclerView
         // --------- timestamp (show only if different from previous message) ---------
 
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    /** Part of bindMessageList(): shows the text of an outgoing message. */
+    private void bind_outgoing_text(final ConferenceMessage m)
+    {
+        try
+        {
+            message_ = m;
+
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
+
+            is_selected = false;
+            if (selected_messages.isEmpty())
+            {
+                is_selected = false;
+            }
+            else
+            {
+                is_selected = selected_messages.contains(m.id);
+            }
+
+            if (is_selected)
+            {
+                layout_message_container.setBackgroundColor(Color.GRAY);
+            }
+            else
+            {
+                layout_message_container.setBackgroundColor(Color.TRANSPARENT);
+            }
+
+            layout_message_container.setOnClickListener(onclick_listener);
+            layout_message_container.setOnLongClickListener(onlongclick_listener);
+
+
+
+
+
+
+
+            if (is_only_emojis_cached_local(m.text))
+            {
+                // text consits only of emojis -> increase size
+                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
+            }
+            else
+            {
+                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_SIZE[PREF__global_font_size]));
+            }
+
+            if ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0))
+            {
+                textView.setAutoLinkText(m.text);
+            }
+            else
+            {
+                textView.setAutoLinkTextHighlight(m.text, conf_search_messages_text);
+            }
+
+            date_time.setText(long_date_time_format(m.sent_timestamp));
+
+            if (!m.read)
+            {
+                // not yet read
+                imageView.setImageResource(R.drawable.circle_red);
+            }
+            else
+            {
+                // msg read by other party
+                imageView.setImageResource(R.drawable.circle_green);
+            }
+
+
+
+
+            HelperGeneric.fill_own_avatar_icon(context, img_avatar);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
