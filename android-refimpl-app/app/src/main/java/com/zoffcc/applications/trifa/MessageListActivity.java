@@ -1840,19 +1840,10 @@ public class MessageListActivity extends AppCompatActivity
     @Override
     public boolean dispatchKeyEvent(KeyEvent event)
     {
-        if (event.getAction() == KeyEvent.ACTION_DOWN)
+        if (ChatUI.is_send_key_event(event))
         {
-            switch (event.getKeyCode())
-            {
-                case KeyEvent.KEYCODE_ENTER:
-                case KeyEvent.KEYCODE_NUMPAD_ENTER:
-                    if (!event.isShiftPressed())
-                    {
-                        // Log.i(TAG, "dispatchKeyEvent:KEYCODE_ENTER");
-                        send_message_onclick(null);
-                        return true;
-                    }
-            }
+            send_message_onclick(null);
+            return true;
         }
         if (!(event.getKeyCode() == KeyEvent.KEYCODE_BACK && findViewById(R.id.chat_search_bar).getVisibility() == View.VISIBLE))
         {
