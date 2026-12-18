@@ -62,8 +62,7 @@ public class MessageListHolder_paging extends RecyclerView.ViewHolder implements
     {
         message_ = m;
         is_selected = false;
-        ChatPagingRow.bind(context, textView, textView_container, layout_message_container, onclick_listener, m.text,
-                           m.tox_friendpubkey);
+        ChatPagingRow.bind_card(textView, textView_container, onclick_listener, m.text);
     }
 
     @Override

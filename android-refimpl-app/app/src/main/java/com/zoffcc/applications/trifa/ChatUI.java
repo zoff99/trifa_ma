@@ -1665,20 +1665,8 @@ final class ChatUI
             {
                 header.setVisibility(View.GONE);
             }
-            if (container instanceof LinearLayout)
-            {
-                ((LinearLayout) container).setGravity(android.view.Gravity.CENTER);
-            }
-            View pagingBubble = row.findViewById(R.id.m_container);
-            if (pagingBubble != null)
-            {
-                pagingBubble.setBackgroundResource(R.drawable.chat_date_bg);
-                pagingBubble.setPadding(dp(c, VALUE_12), dp(c, VALUE_6), dp(c, VALUE_12), dp(c, VALUE_6));
-            }
-            if (body != null)
-            {
-                body.setTextColor(metadataColor(c));
-            }
+            // the "load all messages" card gets its look from its layout
+            // (message_list_paging_older.xml), nothing is restyled here
             return;
         }
         // Export and share live in the select action bar and the message

@@ -60,8 +60,7 @@ public class GroupMessageListHolder_paging extends RecyclerView.ViewHolder imple
     {
         message_ = m;
         is_selected = false;
-        ChatPagingRow.bind(context, textView, textView_container, layout_message_container, onclick_listener, m.text,
-                           m.tox_group_peer_pubkey);
+        ChatPagingRow.bind_card(textView, textView_container, onclick_listener, m.text);
     }
 
     @Override
