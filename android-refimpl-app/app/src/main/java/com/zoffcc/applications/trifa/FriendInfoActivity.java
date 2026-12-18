@@ -21,8 +21,6 @@ package com.zoffcc.applications.trifa;
 
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
@@ -39,7 +37,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.IconicsDrawable;
@@ -186,9 +183,9 @@ public class FriendInfoActivity extends AppCompatActivity
             ImageView copy_pubkey = (ImageView) findViewById(R.id.fi_copy_pubkey);
             ImageView copy_relay = (ImageView) findViewById(R.id.fi_copy_relay);
             ImageView copy_push = (ImageView) findViewById(R.id.fi_copy_push);
-            copy_pubkey.setOnClickListener(v -> copy_to_clipboard(friend_pubkey));
-            copy_relay.setOnClickListener(v -> copy_to_clipboard(get_relay_for_friend(friend_pubkey)));
-            copy_push.setOnClickListener(v -> copy_to_clipboard(get_pushurl_for_friend(friend_pubkey)));
+            copy_pubkey.setOnClickListener(v -> ClipboardHelper.copy_text(FriendInfoActivity.this, friend_pubkey));
+            copy_relay.setOnClickListener(v -> ClipboardHelper.copy_text(FriendInfoActivity.this, get_relay_for_friend(friend_pubkey)));
+            copy_push.setOnClickListener(v -> ClipboardHelper.copy_text(FriendInfoActivity.this, get_pushurl_for_friend(friend_pubkey)));
 
             mytoxid.setText("*error*");
             mynick.setText("*error*");
@@ -557,24 +554,6 @@ public class FriendInfoActivity extends AppCompatActivity
         catch (Exception e)
         {
             e.printStackTrace();
-        }
-    }
-
-    private void copy_to_clipboard(String text)
-    {
-        try
-        {
-            if (text == null)
-            {
-                return;
-            }
-            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-            cm.setPrimaryClip(ClipData.newPlainText("tox", text));
-            Toast.makeText(this, R.string.info_copied, Toast.LENGTH_SHORT).show();
-        }
-        catch (Exception e)
-        {
-            Log.i(TAG, "copy_to_clipboard:" + e.getMessage());
         }
     }
 
