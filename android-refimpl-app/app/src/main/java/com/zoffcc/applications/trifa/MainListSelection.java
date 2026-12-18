@@ -32,7 +32,6 @@ final class MainListSelection
         void onSelectionChanged();
     }
 
-    private static final String KEY_PREFIX_FRIEND = "friend:";
     private static final String KEY_PREFIX_GROUP = "group:";
     private static final String KEY_PREFIX_CONFERENCE = "conference:";
 
