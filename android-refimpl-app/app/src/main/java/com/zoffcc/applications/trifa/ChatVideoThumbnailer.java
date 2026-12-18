@@ -36,6 +36,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -43,7 +44,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
 /**
- * Small thumbnails (one frame) of video files, for the Media tab only.
+ * Small thumbnails (one frame) of video files, for the Media tab and the
+ * video bubbles in a chat. Each of them asks for its own size, so a video
+ * can have one thumbnail per size.
  * <p>
  * Made to be safe with big, broken or hostile video files:
  * <ul>
@@ -95,6 +98,15 @@ public final class ChatVideoThumbnailer
     /** At most this many callers wait for the same thumbnail, so the list can never grow without end. */
     private static final int MAX_WAITING_CALLERS = 8;
 
+    /** Stands between the size and the path in a key, see key_of(). */
+    private static final String KEY_SEPARATOR = ":";
+
+    /**
+     * At most this many different thumbnail sizes are remembered (the app
+     * uses two). With more than that the cache starts over.
+     */
+    private static final int MAX_KNOWN_SIZES = 4;
+
     /** Told on the UI thread when a thumbnail is ready. */
     public interface Callback
     {
@@ -109,15 +121,19 @@ public final class ChatVideoThumbnailer
 
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
-    /** Thumbnails in RAM, by file path. Only used on the UI thread. */
+    /** Thumbnails in RAM, by size and file path (see key_of()). Only used on the UI thread. */
     private static LruCache<String, Bitmap> cache = null;
+
+    /** The thumbnail sizes that were asked for so far. Only used on the UI thread. */
+    private static final TreeSet<Integer> known_sizes = new TreeSet<>();
 
     /** Files that gave no thumbnail (error or time out). Only used on the UI thread. */
     private static final Set<String> failed = new HashSet<>();
 
     /**
-     * Files waiting or being decoded right now, each with the callers that
-     * wait for it. Only used on the UI thread.
+     * Thumbnails waiting or being decoded right now, by size and file path
+     * (see key_of()), each with the callers that wait for it. Only used on
+     * the UI thread.
      */
     private static final Map<String, ArrayList<Callback>> pending = new HashMap<>();
 
@@ -145,14 +161,60 @@ public final class ChatVideoThumbnailer
         return (Build.VERSION.SDK_INT >= MIN_API) && (!switched_off);
     }
 
-    /** The thumbnail from the RAM cache, or null. */
-    static Bitmap cached(String path)
+    /** The name of one thumbnail in the cache: its size, then the file path. */
+    private static String key_of(String path, int size_px)
+    {
+        return size_px + KEY_SEPARATOR + path;
+    }
+
+    /** The thumbnail of exactly this size from the RAM cache, or null. */
+    static Bitmap cached(String path, int size_px)
     {
         if ((path == null) || (cache == null))
         {
             return null;
         }
-        return cache.get(path);
+        return cache.get(key_of(path, size_px));
+    }
+
+    /** The biggest thumbnail of this video in the RAM cache, whatever its size, or null. */
+    static Bitmap cached(String path)
+    {
+        try
+        {
+            for (Integer size_px : known_sizes.descendingSet())
+            {
+                final Bitmap bitmap = cached(path, size_px);
+                if (bitmap != null)
+                {
+                    return bitmap;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    /** Notes a size that is asked for, so that cached(path) finds its thumbnails. */
+    private static void remember_size(int size_px)
+    {
+        if (known_sizes.contains(size_px))
+        {
+            return;
+        }
+        if (known_sizes.size() >= MAX_KNOWN_SIZES)
+        {
+            // should never happen (the app uses two sizes): start over, never grow without end
+            known_sizes.clear();
+            if (cache != null)
+            {
+                cache.evictAll();
+            }
+        }
+        known_sizes.add(size_px);
     }
 
     /** True if this file gave no thumbnail before (it is not tried again). */
@@ -202,7 +264,8 @@ public final class ChatVideoThumbnailer
             {
                 return;
             }
-            final ArrayList<Callback> already_waiting = pending.get(path);
+            final String key = key_of(path, size_px);
+            final ArrayList<Callback> already_waiting = pending.get(key);
             if (already_waiting != null)
             {
                 // the same video shows in two places: one frame is made, both are told
@@ -212,17 +275,18 @@ public final class ChatVideoThumbnailer
                 }
                 return;
             }
-            final Bitmap ready = cached(path);
+            final Bitmap ready = cached(path, size_px);
             if (ready != null)
             {
                 callback.on_thumbnail(path, ready);
                 return;
             }
+            remember_size(size_px);
             final Context app_context = context.getApplicationContext();
             init(app_context);
             final ArrayList<Callback> waiting = new ArrayList<>();
             waiting.add(callback);
-            pending.put(path, waiting);
+            pending.put(key, waiting);
             control.execute(new Runnable()
             {
                 @Override
@@ -348,24 +412,25 @@ public final class ChatVideoThumbnailer
                 @Override
                 public void run()
                 {
-                    finish_job(path, bitmap, mark_failed);
+                    finish_job(path, size_px, bitmap, mark_failed);
                 }
             });
         }
     }
 
     /** Runs on the UI thread: stores the thumbnail and tells everybody who waits for it. */
-    private static void finish_job(String path, Bitmap bitmap, boolean mark_failed)
+    private static void finish_job(String path, int size_px, Bitmap bitmap, boolean mark_failed)
     {
         ArrayList<Callback> waiting = null;
         try
         {
-            waiting = pending.remove(path);
+            final String key = key_of(path, size_px);
+            waiting = pending.remove(key);
             if (bitmap != null)
             {
                 if (cache != null)
                 {
-                    cache.put(path, bitmap);
+                    cache.put(key, bitmap);
                 }
             }
             else if (mark_failed)
