@@ -214,95 +214,7 @@ final class GroupImageSendConfirm
         }
 
         final List<View> rows = new ArrayList<>();
-        for (final image_entry e : entries)
-        {
-            final View row = inflater.inflate(R.layout.group_image_send_row, list, false);
-            final TextView name = row.findViewById(R.id.gis_name);
-            final TextView meta = row.findViewById(R.id.gis_meta);
-
-            name.setText(e.name);
-            name.setTextColor(ChatUI.color(a, R.color.chat_text));
-
-            String meta_text = human_size(a, e.size);
-            if ((e.mime != null) && (e.mime.length() > 0))
-            {
-                meta_text = meta_text + " \u00B7 " + e.mime;
-            }
-            meta.setText(meta_text);
-            meta.setTextColor(ChatUI.metadataColor(a));
-
-            list.addView(row);
-            rows.add(row);
-        }
-
-        dialog.setContentView(content);
-        final View sheet = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
-        if (sheet != null)
-        {
-            sheet.setBackground(ContextCompat.getDrawable(a, R.drawable.group_private_sheet_bg));
-            final BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(sheet);
-            behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
-            behavior.setSkipCollapsed(true);
-        }
-
-        // Keep the list scrolling inside the sheet, exactly like the peer picker.
-        ViewCompat.setNestedScrollingEnabled(scroll, false);
-        scroll.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent event)
-            {
-                v.getParent().requestDisallowInterceptTouchEvent(true);
-                return false;
-            }
-        });
-
-        final boolean[] handled = new boolean[] { false };
-
-        cancel.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                if (handled[0])
-                {
-                    return;
-                }
-                handled[0] = true;
-                dialog.dismiss();
-                if (onCancel != null)
-                {
-                    onCancel.run();
-                }
-            }
-        });
-
-        send.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                if (handled[0])
-                {
-                    return;
-                }
-                handled[0] = true;
-                dialog.dismiss();
-                onConfirm.run();
-            }
-        });
-
-        dialog.setOnCancelListener(d ->
-        {
-            if (!handled[0])
-            {
-                handled[0] = true;
-                if (onCancel != null)
-                {
-                    onCancel.run();
-                }
-            }
-        });
+        bind_sheet_buttons(a, entries, onConfirm, onCancel, dialog, inflater, content, list, scroll, cancel, send, rows);
 
         // Load the original image URIs through Glide only when the row is visible.
         final Runnable load_visible = new Runnable()
@@ -388,6 +300,120 @@ final class GroupImageSendConfirm
             }
             load_visible.run();
         });
+    }
+
+    /** Part of show_sheet(): sets up the send and cancel buttons of the sheet. */
+    private static void bind_sheet_buttons(final AppCompatActivity a, final List<image_entry> entries, final Runnable onConfirm, final Runnable onCancel, final BottomSheetDialog dialog, final LayoutInflater inflater, final View content, final LinearLayout list, final ScrollView scroll, final TextView cancel, final TextView send, final List<View> rows)
+    {
+        try
+        {
+            fill_sheet_image_list(a, entries, dialog, inflater, content, list, scroll, rows);
+
+            final boolean[] handled = new boolean[] { false };
+
+            cancel.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    if (handled[0])
+                    {
+                        return;
+                    }
+                    handled[0] = true;
+                    dialog.dismiss();
+                    if (onCancel != null)
+                    {
+                        onCancel.run();
+                    }
+                }
+            });
+
+            send.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    if (handled[0])
+                    {
+                        return;
+                    }
+                    handled[0] = true;
+                    dialog.dismiss();
+                    onConfirm.run();
+                }
+            });
+
+            dialog.setOnCancelListener(d ->
+            {
+                if (!handled[0])
+                {
+                    handled[0] = true;
+                    if (onCancel != null)
+                    {
+                        onCancel.run();
+                    }
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of show_sheet(): fills the list of images and their sizes. */
+    private static void fill_sheet_image_list(final AppCompatActivity a, final List<image_entry> entries, final BottomSheetDialog dialog, final LayoutInflater inflater, final View content, final LinearLayout list, final ScrollView scroll, final List<View> rows)
+    {
+        try
+        {
+            for (final image_entry e : entries)
+            {
+                final View row = inflater.inflate(R.layout.group_image_send_row, list, false);
+                final TextView name = row.findViewById(R.id.gis_name);
+                final TextView meta = row.findViewById(R.id.gis_meta);
+
+                name.setText(e.name);
+                name.setTextColor(ChatUI.color(a, R.color.chat_text));
+
+                String meta_text = human_size(a, e.size);
+                if ((e.mime != null) && (e.mime.length() > 0))
+                {
+                    meta_text = meta_text + " \u00B7 " + e.mime;
+                }
+                meta.setText(meta_text);
+                meta.setTextColor(ChatUI.metadataColor(a));
+
+                list.addView(row);
+                rows.add(row);
+            }
+
+            dialog.setContentView(content);
+            final View sheet = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+            if (sheet != null)
+            {
+                sheet.setBackground(ContextCompat.getDrawable(a, R.drawable.group_private_sheet_bg));
+                final BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(sheet);
+                behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+                behavior.setSkipCollapsed(true);
+            }
+
+            // Keep the list scrolling inside the sheet, exactly like the peer picker.
+            ViewCompat.setNestedScrollingEnabled(scroll, false);
+            scroll.setOnTouchListener(new View.OnTouchListener()
+            {
+                @Override
+                public boolean onTouch(View v, MotionEvent event)
+                {
+                    v.getParent().requestDisallowInterceptTouchEvent(true);
+                    return false;
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private static String human_size(final AppCompatActivity a, final long bytes)
