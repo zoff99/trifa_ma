@@ -185,6 +185,13 @@ public class ChatTabPanel
     private final TextView empty_text;
     private final View progress;
     private final PanelAdapter adapter = new PanelAdapter();
+    /** Files tab search: the bar, the text field, the "2 / 23" count and the clear button. */
+    private final View search_bar;
+    private final android.widget.EditText search_input;
+    private final TextView search_count;
+    private final View search_clear;
+    /** What the user typed in the Files tab search, "" = show all files. */
+    private String search_query = "";
     private int load_generation = 0;
     private int shown_tab = MessageListFragment.TAB_ALL;
 
@@ -303,6 +310,11 @@ public class ChatTabPanel
         empty_title = activity.findViewById(R.id.chat_tab_empty_title);
         empty_text = activity.findViewById(R.id.chat_tab_empty_text);
         progress = activity.findViewById(R.id.chat_tab_progress);
+        search_bar = activity.findViewById(R.id.chat_tab_search_bar);
+        search_input = activity.findViewById(R.id.chat_tab_search_input);
+        search_count = activity.findViewById(R.id.chat_tab_search_count);
+        search_clear = activity.findViewById(R.id.chat_tab_search_clear);
+        bind_search();
         // stable ids: a list update keeps each row on its own view, so a
         // voice message that plays is not stopped by a redraw
         adapter.setHasStableIds(true);
@@ -432,6 +444,7 @@ public class ChatTabPanel
     void show_tab(final int tab, final long friendnum)
     {
         stop_voice_players();
+        clear_search();
         shown_tab = tab;
         load_generation++;
         final int generation = load_generation;
@@ -477,6 +490,7 @@ public class ChatTabPanel
     {
         stop_voice_players();
         free_video_thumbnails();
+        clear_search();
         load_generation++;
         panel.setVisibility(View.GONE);
         empty_view.setVisibility(View.GONE);
@@ -508,6 +522,7 @@ public class ChatTabPanel
     void show_message_over_list(int icon, String title, String text, boolean as_card)
     {
         load_generation++;
+        clear_search();
         shown_tab = MessageListFragment.TAB_ALL;
         panel.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         panel.setVisibility(View.VISIBLE);
@@ -529,11 +544,146 @@ public class ChatTabPanel
     }
 
     // ------------------------------------------------------------------
+    // Files tab search
+    // ------------------------------------------------------------------
+
+    /** Typing filters the Files tab, the clear button empties the field. */
+    private void bind_search()
+    {
+        search_input.addTextChangedListener(new android.text.TextWatcher()
+        {
+            @Override
+            public void beforeTextChanged(CharSequence text, int start, int count, int after)
+            {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence text, int start, int before, int count)
+            {
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable text)
+            {
+                try
+                {
+                    search_query = text.toString().trim().toLowerCase(Locale.ROOT);
+                    search_clear.setVisibility((text.length() > 0) ? View.VISIBLE : View.GONE);
+                    adapter.refilter();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+        search_input.setOnEditorActionListener(new TextView.OnEditorActionListener()
+        {
+            @Override
+            public boolean onEditorAction(TextView view, int action_id, android.view.KeyEvent event)
+            {
+                // "search" on the keyboard: the list is already filtered, just close the keyboard
+                hide_keyboard();
+                return true;
+            }
+        });
+        search_clear.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View view)
+            {
+                search_input.setText("");
+            }
+        });
+    }
+
+    /** Empties the search and hides its bar (other tab, or panel closed). */
+    private void clear_search()
+    {
+        try
+        {
+            hide_keyboard();
+            search_query = "";
+            if (search_input.length() > 0)
+            {
+                search_input.setText("");
+            }
+            search_count.setVisibility(View.GONE);
+            search_bar.setVisibility(View.GONE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    private void hide_keyboard()
+    {
+        try
+        {
+            final android.view.inputmethod.InputMethodManager imm =
+                    (android.view.inputmethod.InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null)
+            {
+                imm.hideSoftInputFromWindow(search_input.getWindowToken(), 0);
+            }
+            search_input.clearFocus();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Files tab with search text: keeps the summary and sort rows and the
+     * files whose name contains the text (upper or lower case does not
+     * matter). Everything else is returned as it is. Also updates the
+     * "2 / 23" count next to the search field.
+     */
+    private List<Item> filter_items(List<Item> all)
+    {
+        if ((shown_tab != MessageListFragment.TAB_FILES) || search_query.isEmpty())
+        {
+            search_count.setVisibility(View.GONE);
+            return all;
+        }
+        final List<Item> result = new ArrayList<>();
+        int files_all = 0;
+        int files_found = 0;
+        for (Item item : all)
+        {
+            if (item.type != ITEM_FILE)
+            {
+                // summary and sort rows stay, the summary shows all files
+                result.add(item);
+                continue;
+            }
+            files_all++;
+            String name = item.filename;
+            if ((name == null) || name.isEmpty())
+            {
+                name = item.title;
+            }
+            if ((name != null) && name.toLowerCase(Locale.ROOT).contains(search_query))
+            {
+                result.add(item);
+                files_found++;
+            }
+        }
+        // plain numbers, the same in every language
+        search_count.setText(files_found + " / " + files_all);
+        search_count.setVisibility(View.VISIBLE);
+        return result;
+    }
+
+    // ------------------------------------------------------------------
     // loading and empty states
     // ------------------------------------------------------------------
 
     private void show_loading(int tab)
     {
+        search_bar.setVisibility(View.GONE);
         list_view.setVisibility(View.GONE);
         empty_view.setVisibility(View.GONE);
         progress.setVisibility(View.VISIBLE);
@@ -577,6 +727,8 @@ public class ChatTabPanel
         {
             progress.setVisibility(View.GONE);
             skeleton.setVisibility(View.GONE);
+            // the search bar is only there when the Files tab has files
+            search_bar.setVisibility(((tab == MessageListFragment.TAB_FILES) && (!items.isEmpty())) ? View.VISIBLE : View.GONE);
             if (items.isEmpty())
             {
                 list_view.setVisibility(View.GONE);
@@ -1099,7 +1251,8 @@ public class ChatTabPanel
             sort_mode = (sort_mode + 1) % SORT_MODES;
             final List<Item> head = new ArrayList<>();
             final List<Item> rows = new ArrayList<>();
-            for (Item item : adapter.items)
+            // all entries, also the ones the Files search hides right now
+            for (Item item : adapter.all_items)
             {
                 if ((item.type == ITEM_FILE) || (item.type == ITEM_VOICE))
                 {
@@ -1314,7 +1467,7 @@ public class ChatTabPanel
                             else
                             {
                                 // keep the sizes that are already known
-                                copy_known_details(adapter.items, items);
+                                copy_known_details(adapter.all_items, items);
                                 if (tab != MessageListFragment.TAB_MEDIA)
                                 {
                                     adapter.set_items(sorted_list(items));
@@ -1406,11 +1559,22 @@ public class ChatTabPanel
             return "";
         }
 
+        /** What the list shows: all_items without the files the search hides. */
         private List<Item> items = new ArrayList<>();
+        /** All entries of the tab, before the Files search. */
+        private List<Item> all_items = new ArrayList<>();
 
         void set_items(List<Item> new_items)
         {
-            items = new_items;
+            all_items = new_items;
+            items = filter_items(new_items);
+            notifyDataSetChanged();
+        }
+
+        /** The search text changed: shows the matching files again. */
+        void refilter()
+        {
+            items = filter_items(all_items);
             notifyDataSetChanged();
         }
 
