@@ -2099,29 +2099,7 @@ public class HelperGeneric
             try
             {
                 RandomAccessFile raf = new RandomAccessFile(file_name_with_path, "r");
-                FileChannel inChannel = raf.getChannel();
-                MappedByteBuffer buffer = inChannel.map(FileChannel.MapMode.READ_ONLY, position, file_chunk_length);
-
-                // Log.i(TAG, "read_chunk_from_SD_file:" + buffer.limit() + " <-> " + file_chunk_length);
-                buffer.get(out);
-
-                try
-                {
-                    inChannel.close();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    raf.close();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
+                read_chunk(position, file_chunk_length, out, raf);
             }
             catch (Exception e)
             {
@@ -2195,6 +2173,34 @@ public class HelperGeneric
         }
 
         return out;
+    }
+
+    /** Part of read_chunk_from_SD_file(): reads one chunk of the file. */
+    private static void read_chunk(final long position, final long file_chunk_length, final byte[] out, final RandomAccessFile raf) throws Exception
+    {
+        FileChannel inChannel = raf.getChannel();
+        MappedByteBuffer buffer = inChannel.map(FileChannel.MapMode.READ_ONLY, position, file_chunk_length);
+
+        // Log.i(TAG, "read_chunk_from_SD_file:" + buffer.limit() + " <-> " + file_chunk_length);
+        buffer.get(out);
+
+        try
+        {
+            inChannel.close();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        try
+        {
+            raf.close();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     static void write_chunk_to_VFS_file(String file_name_with_path, long position, long file_chunk_length, final byte[] data)
@@ -2559,24 +2565,37 @@ public class HelperGeneric
             }
             else
             {
-                if (res == -VALUE_9991)
-                {
-                    result.msg_num = -1;
-                }
-                else
-                {
-                    result.msg_num = res;
-                }
-
-                result.msg_v2 = true;
-                result.msg_hash_hex = "";
-                result.raw_message_buf_hex = "";
-                if (need_call_push_url)
-                {
-                    friend_call_push_url(f.tox_public_key_string, System.currentTimeMillis());
-                }
+                call_push_if_needed(f, need_call_push_url, result, res);
                 return result;
             }
+        }
+    }
+
+    /** Part of tox_friend_send_message_wrapper(): calls the push url of the friend when needed. */
+    private static void call_push_if_needed(final FriendList f, final boolean need_call_push_url, final MainActivity.send_message_result result, final long res)
+    {
+        try
+        {
+            if (res == -VALUE_9991)
+            {
+                result.msg_num = -1;
+            }
+            else
+            {
+                result.msg_num = res;
+            }
+
+            result.msg_v2 = true;
+            result.msg_hash_hex = "";
+            result.raw_message_buf_hex = "";
+            if (need_call_push_url)
+            {
+                friend_call_push_url(f.tox_public_key_string, System.currentTimeMillis());
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -5059,51 +5078,7 @@ public class HelperGeneric
                     }
                 }
 
-                Log.i(TAG, "append_logger_msg:3:msg=" + logmsg);
-
-                long pin_timestamp = System.currentTimeMillis();
-                Message m = new Message();
-
-                m.is_new = false;
-                m.tox_friendpubkey = log_friend_pubkey;
-                m.direction = 0; // msg received
-                m.TOX_MESSAGE_TYPE = 0;
-                m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
-                m.filetransfer_id = -1;
-                m.filedb_id = -1;
-                m.state = TOX_FILE_CONTROL_CANCEL.value;
-                m.ft_accepted = false;
-                m.ft_outgoing_started = false;
-                m.ft_outgoing_queued = false;
-                m.sent_timestamp = pin_timestamp;
-                m.sent_timestamp_ms = 0;
-                m.rcvd_timestamp = pin_timestamp;
-                m.rcvd_timestamp_ms = 0;
-                m.text = logmsg;
-                m.msg_version = 0;
-                m.resend_count = 0;
-                m.sent_push = 0;
-                m.msg_idv3_hash = "";
-                m.msg_id_hash = "";
-                m.raw_msgv2_bytes = "";
-
-                long row_id = -VALUE_99;
-                if (MainActivity.message_list_activity != null)
-                {
-                    final long friend_number_ = tox_friend_by_public_key__wrapper(log_friend_pubkey);
-                    if (MainActivity.message_list_activity.get_current_friendnum() == friend_number_)
-                    {
-                        row_id = HelperMessage.insert_into_message_db(m, true);
-                    }
-                    else
-                    {
-                        row_id = HelperMessage.insert_into_message_db(m, false);
-                    }
-                }
-                else
-                {
-                    row_id = HelperMessage.insert_into_message_db(m, false);
-                }
+                save_logger_message(logmsg, log_friend_pubkey);
                 // Log.i(TAG, "append_logger_msg:row_id=" + row_id);
             }
             catch(Exception e)
@@ -5113,6 +5088,56 @@ public class HelperGeneric
         else
         {
             Log.i(TAG, "append_logger_msg:3:msg=" + logmsg);
+        }
+    }
+
+    /** Part of append_logger_msg(): saves a log line as a message. */
+    private static void save_logger_message(final String logmsg, final String log_friend_pubkey) throws Exception
+    {
+        Log.i(TAG, "append_logger_msg:3:msg=" + logmsg);
+
+        long pin_timestamp = System.currentTimeMillis();
+        Message m = new Message();
+
+        m.is_new = false;
+        m.tox_friendpubkey = log_friend_pubkey;
+        m.direction = 0; // msg received
+        m.TOX_MESSAGE_TYPE = 0;
+        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
+        m.filetransfer_id = -1;
+        m.filedb_id = -1;
+        m.state = TOX_FILE_CONTROL_CANCEL.value;
+        m.ft_accepted = false;
+        m.ft_outgoing_started = false;
+        m.ft_outgoing_queued = false;
+        m.sent_timestamp = pin_timestamp;
+        m.sent_timestamp_ms = 0;
+        m.rcvd_timestamp = pin_timestamp;
+        m.rcvd_timestamp_ms = 0;
+        m.text = logmsg;
+        m.msg_version = 0;
+        m.resend_count = 0;
+        m.sent_push = 0;
+        m.msg_idv3_hash = "";
+        m.msg_id_hash = "";
+        m.raw_msgv2_bytes = "";
+
+        long row_id = -VALUE_99;
+        if (MainActivity.message_list_activity != null)
+        {
+            final long friend_number_ = tox_friend_by_public_key__wrapper(log_friend_pubkey);
+            if (MainActivity.message_list_activity.get_current_friendnum() == friend_number_)
+            {
+                row_id = HelperMessage.insert_into_message_db(m, true);
+            }
+            else
+            {
+                row_id = HelperMessage.insert_into_message_db(m, false);
+            }
+        }
+        else
+        {
+            row_id = HelperMessage.insert_into_message_db(m, false);
         }
     }
 
@@ -5460,45 +5485,7 @@ public class HelperGeneric
                                             MainActivity.video_buffer_2.put(global_sps_pps_nal_unit_bytes);
                                             data_length = data_length + global_sps_pps_nal_unit_bytes.length;
                                         }
-                                        send_sps_pps_every_x_frames_current = 0;
-
-                                        if (set_vdelay_every_x_frames_current >= set_vdelay_every_x_frames)
-                                        {
-                                            set_vdelay_every_x_frames_current = 0;
-
-                                            video_frame_age_values[video_frame_age_values_cur_index] = (int) (
-                                                    System.currentTimeMillis() - video_frame_age);
-                                            video_frame_age_values_cur_index++;
-                                            if (video_frame_age_values_cur_index >=
-                                                video_frame_age_values_cur_index_count)
-                                            {
-                                                video_frame_age_values_cur_index = 0;
-                                            }
-
-                                            video_frame_age_mean = 0;
-                                            for (int kk = 0; kk < video_frame_age_values_cur_index_count; kk++)
-                                            {
-                                                video_frame_age_mean =
-                                                        video_frame_age_mean + video_frame_age_values[kk];
-                                            }
-
-                                            video_frame_age_mean = video_frame_age_mean / 10;
-
-                                            if (1 == 1)
-                                            {
-                                                toxav_option_set(friendnum,
-                                                                 TOXAV_CLIENT_VIDEO_CAPTURE_DELAY_MS.value,
-                                                                 video_frame_age_mean + Callstate.get().delay_add);
-                                            }
-                                            else
-                                            {
-                                                toxav_option_set(friendnum,
-                                                                 TOXAV_CLIENT_VIDEO_CAPTURE_DELAY_MS.value,
-                                                                 Callstate.get().java_video_encoder_delay);
-                                            }
-                                        }
-
-                                        set_vdelay_every_x_frames_current++;
+                                        set_bitrate_options();
 
                                     }
 
@@ -5511,45 +5498,7 @@ public class HelperGeneric
                                 // Log.i(TAG,
                                 //      "H264:video_frame_age=" + (System.currentTimeMillis() - video_frame_age));
 
-                                if (Callstate.get().java_video_encoder_delay_set == 0)
-                                {
-                                    Callstate.get().java_video_encoder_delay = (System.currentTimeMillis() -
-                                                                          Callstate.get().java_video_encoder_delay_start_ts);
-
-
-                                    if ((Callstate.get().java_video_encoder_delay < 3) ||
-                                        (Callstate.get().java_video_encoder_delay > 300))
-                                    {
-                                        Callstate.get().java_video_encoder_delay = 120;
-                                    }
-
-                                    Callstate.get().java_video_encoder_delay_set = 1;
-                                    //Log.i(TAG,
-                                    //      "java_video_encoder_delay=" + Callstate.java_video_encoder_delay + " ms");
-                                }
-
-                                //Log.i(TAG, "java_video_encoder_delay=" +
-                                //           (int) (System.currentTimeMillis() - video_frame_age) + " ms");
-
-
-                                Callstate.get().delay_add = (int) (System.currentTimeMillis() - h264_out_data.pts);
-                                if ((Callstate.get().delay_add < 1) || (Callstate.get().delay_add > 25))
-                                {
-                                    Callstate.get().delay_add = 10;
-                                }
-
-                                //Log.i(TAG, "V:AGE:" + Callstate.delay_add + " : " + video_frame_age + " : " +
-                                //           ((int) (System.currentTimeMillis() - video_frame_age)));
-                                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                                {
-                                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread2:calling toxav_video_send_frame_h264_age w=" + frame_width_px + " h=" + frame_height_px + " data_length=" + data_length + " age=" + ((int) (System.currentTimeMillis() - video_frame_age) + Callstate.get().delay_add));
-                                }
-                                // Log.i(TAG, "toxav_video_send_frame_h264_age:--START--");
-                                // long s_time_send = System.currentTimeMillis();
-                                send_video_h264_age_to_all_calls(friendnum, frame_width_px,
-                                        frame_height_px, data_length,
-                                        (int) (System.currentTimeMillis() - video_frame_age) +
-                                        Callstate.get().delay_add);
+                                send_encoded_video(h264_out_data, data_length);
 
                                 // Log.i(TAG, "toxav_video_send_frame_h264_age:--END--:" + (System.currentTimeMillis() - s_time_send) + "ms");
                             }
@@ -5567,6 +5516,94 @@ public class HelperGeneric
                     {
                         // e.printStackTrace();
                     }
+                }
+
+                /** Part of run(): sends an encoded video packet in a call. */
+                private void send_encoded_video(final CallingActivity.h264_encoder_output_data h264_out_data, final long data_length) throws Exception
+                {
+                    if (Callstate.get().java_video_encoder_delay_set == 0)
+                    {
+                        Callstate.get().java_video_encoder_delay = (System.currentTimeMillis() -
+                                                              Callstate.get().java_video_encoder_delay_start_ts);
+
+
+                        if ((Callstate.get().java_video_encoder_delay < 3) ||
+                            (Callstate.get().java_video_encoder_delay > 300))
+                        {
+                            Callstate.get().java_video_encoder_delay = 120;
+                        }
+
+                        Callstate.get().java_video_encoder_delay_set = 1;
+                        //Log.i(TAG,
+                        //      "java_video_encoder_delay=" + Callstate.java_video_encoder_delay + " ms");
+                    }
+
+                    //Log.i(TAG, "java_video_encoder_delay=" +
+                    //           (int) (System.currentTimeMillis() - video_frame_age) + " ms");
+
+
+                    Callstate.get().delay_add = (int) (System.currentTimeMillis() - h264_out_data.pts);
+                    if ((Callstate.get().delay_add < 1) || (Callstate.get().delay_add > 25))
+                    {
+                        Callstate.get().delay_add = 10;
+                    }
+
+                    //Log.i(TAG, "V:AGE:" + Callstate.delay_add + " : " + video_frame_age + " : " +
+                    //           ((int) (System.currentTimeMillis() - video_frame_age)));
+                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                    {
+                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "toxav_video_send_frame_uv_reversed_wrapper:new_thread2:calling toxav_video_send_frame_h264_age w=" + frame_width_px + " h=" + frame_height_px + " data_length=" + data_length + " age=" + ((int) (System.currentTimeMillis() - video_frame_age) + Callstate.get().delay_add));
+                    }
+                    // Log.i(TAG, "toxav_video_send_frame_h264_age:--START--");
+                    // long s_time_send = System.currentTimeMillis();
+                    send_video_h264_age_to_all_calls(friendnum, frame_width_px,
+                            frame_height_px, data_length,
+                            (int) (System.currentTimeMillis() - video_frame_age) +
+                            Callstate.get().delay_add);
+                }
+
+                /** Part of run(): sets the video bitrate options. */
+                private void set_bitrate_options() throws Exception
+                {
+                    send_sps_pps_every_x_frames_current = 0;
+
+                    if (set_vdelay_every_x_frames_current >= set_vdelay_every_x_frames)
+                    {
+                        set_vdelay_every_x_frames_current = 0;
+
+                        video_frame_age_values[video_frame_age_values_cur_index] = (int) (
+                                System.currentTimeMillis() - video_frame_age);
+                        video_frame_age_values_cur_index++;
+                        if (video_frame_age_values_cur_index >=
+                            video_frame_age_values_cur_index_count)
+                        {
+                            video_frame_age_values_cur_index = 0;
+                        }
+
+                        video_frame_age_mean = 0;
+                        for (int kk = 0; kk < video_frame_age_values_cur_index_count; kk++)
+                        {
+                            video_frame_age_mean =
+                                    video_frame_age_mean + video_frame_age_values[kk];
+                        }
+
+                        video_frame_age_mean = video_frame_age_mean / 10;
+
+                        if (1 == 1)
+                        {
+                            toxav_option_set(friendnum,
+                                             TOXAV_CLIENT_VIDEO_CAPTURE_DELAY_MS.value,
+                                             video_frame_age_mean + Callstate.get().delay_add);
+                        }
+                        else
+                        {
+                            toxav_option_set(friendnum,
+                                             TOXAV_CLIENT_VIDEO_CAPTURE_DELAY_MS.value,
+                                             Callstate.get().java_video_encoder_delay);
+                        }
+                    }
+
+                    set_vdelay_every_x_frames_current++;
                 }
             };
             new_thread2.start();
