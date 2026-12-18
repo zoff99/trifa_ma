@@ -160,49 +160,62 @@ public class MyExternReceiver extends BroadcastReceiver
                 }
 
 
+                handle_push_wakeup();
+            }
+
+            /** Part of run(): wakes up tox for a push message. */
+            private void handle_push_wakeup()
+            {
                 try
                 {
-                    Log.i(TAG, "MyExternReceiver:" + "onReceive");
-
-                    append_logger_msg(TAG + "::" + "need_wakeup_now trigger 002");
-                    // Pass the exact reason to the trigger method
-                    // FLOW push | in | proc | trigger TrifaToxService wakeup to sync tox
-                    trigger_proper_wakeup_outside_tox_service_thread("PUSH_NTFY");
-
-                    global_last_activity_for_battery_savings_ts = System.currentTimeMillis();
-                    global_last_activity_for_battery_savings_reason = "PUSH_NTFY";
-
-                    // FLOW push | in | proc | record incoming push (flood detection)
-                    record_push_notification("PUSH_NTFY");
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    Thread.sleep(10 * 1000); // keep wakelock for 10 seconds
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    if (extern_wakeup_lock.isHeld())
+                    try
                     {
-                        Log.i(TAG, "releasing wakelock");
-                        extern_wakeup_lock.release();
+                        Log.i(TAG, "MyExternReceiver:" + "onReceive");
+
+                        append_logger_msg(TAG + "::" + "need_wakeup_now trigger 002");
+                        // Pass the exact reason to the trigger method
+                        // FLOW push | in | proc | trigger TrifaToxService wakeup to sync tox
+                        trigger_proper_wakeup_outside_tox_service_thread("PUSH_NTFY");
+
+                        global_last_activity_for_battery_savings_ts = System.currentTimeMillis();
+                        global_last_activity_for_battery_savings_reason = "PUSH_NTFY";
+
+                        // FLOW push | in | proc | record incoming push (flood detection)
+                        record_push_notification("PUSH_NTFY");
                     }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    try
+                    {
+                        Thread.sleep(10 * 1000); // keep wakelock for 10 seconds
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    try
+                    {
+                        if (extern_wakeup_lock.isHeld())
+                        {
+                            Log.i(TAG, "releasing wakelock");
+                            extern_wakeup_lock.release();
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    extern_wakeup_lock = null;
                 }
                 catch (Exception e)
                 {
                     e.printStackTrace();
                 }
-
-                extern_wakeup_lock = null;
             }
         };
         t.start();
