@@ -307,52 +307,7 @@ public class AudioRecording extends Thread
                         if (push_to_talk_active)
                         {
                             _recBuffer.rewind();
-                            NativeAudio.n_rec_audio_buffer[bufnum_].rewind();
-                            _recBuffer.put(NativeAudio.n_rec_audio_buffer[bufnum_]);
-
-                            // FLOW av-audio | out | nat | toxav_group_send_audio
-                            int audio_group_send_res = toxav_group_send_audio(
-                                    tox_conference_by_confid__wrapper(ConferenceAudioActivity.conf_id),
-                                    (long) ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);
-
-                            if (audio_group_send_res != global_audio_group_send_res)
-                            {
-                                if (push_to_talk_active)
-                                {
-                                    if (audio_group_send_res == 0)
-                                    {
-                                        try
-                                        {
-                                            update_group_audio_send_icon(1);
-                                        }
-                                        catch (Exception e2)
-                                        {
-                                        }
-                                        global_audio_group_send_res = audio_group_send_res;
-                                    }
-                                    else
-                                    {
-                                        try
-                                        {
-                                            update_group_audio_send_icon(2);
-                                        }
-                                        catch (Exception e2)
-                                        {
-                                        }
-                                        global_audio_group_send_res = audio_group_send_res;
-                                    }
-                                }
-                                else
-                                {
-                                    try
-                                    {
-                                        update_group_audio_send_icon(0);
-                                    }
-                                    catch (Exception e2)
-                                    {
-                                    }
-                                }
-                            }
+                            send_group_audio_frame();
                         }
                     }
                     else if (Callstate.get().audio_ngc_group_active)
@@ -378,55 +333,13 @@ public class AudioRecording extends Thread
                         //  --------------- we are testing audio Latency ---------------
                         float cur_recording_level = NativeAudio.get_vu_in();
 
-                        NativeAudio.n_rec_audio_buffer[bufnum_].rewind();
-                        final String hex_string_bytes = bytesToHex(NativeAudio.n_rec_audio_buffer[bufnum_].array(),
-                                                                   NativeAudio.n_rec_audio_buffer[bufnum_].arrayOffset(),
-                                                                   NativeAudio.n_rec_audio_buffer[bufnum_].limit());
-
-                        if (cur_recording_level > -2)
-                        {
-                            long ms_latency = SystemClock.uptimeMillis() - AudioRoundtripActivity.d1;
-                            if ((ms_latency > VALUE_30) && (!measured_audio_latency_set))
-                            {
-                                Log.i(TAG, "LatencyTestThread:--recording--:level=" + cur_recording_level +
-                                           " latency in ms=" + ms_latency + " bufnum=" + bufnum_ + " data=" +
-                                           hex_string_bytes);
-                                measured_audio_latency = ms_latency;
-                                measured_audio_latency_set = true;
-                            }
-                        }
+                        log_recording_level(cur_recording_level);
                         //  --------------- we are testing audio Latency ---------------
                     }
                     else // audio or video call
                     {
                         _recBuffer.rewind();
-                        NativeAudio.n_rec_audio_buffer[bufnum_].rewind();
-                        _recBuffer.put(NativeAudio.n_rec_audio_buffer[bufnum_]);
-
-                        // Log.i(TAG,
-                        //       "toxav_audio_send_frame:002:native:Callstate.friend_pubkey=" + Callstate.friend_pubkey +
-                        //       " fnum=" + tox_friend_by_public_key__wrapper(Callstate.friend_pubkey));
-                        // One microphone, but every active call gets the same
-                        // PCM frame. With a single call this is exactly the
-                        // one send that was here before.
-                        for (final Callstate audio_call : Callstate.SLOT)
-                        {
-                            if ((audio_call.state == 0) || (audio_call.friend_number < 0))
-                            {
-                                continue;
-                            }
-
-                            if (audio_call.accepted_call != 1)
-                            {
-                                // still ringing, no microphone for it yet
-                                continue;
-                            }
-
-                            // FLOW av-audio | out | nat | toxav_audio_send_frame
-                            audio_send_res = toxav_audio_send_frame(
-                                    audio_call.friend_number,
-                                    ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);
-                        }
+                        send_call_audio_frame();
 
                     }
 
@@ -446,6 +359,111 @@ public class AudioRecording extends Thread
                 Log.i(TAG, "send_audio_frame_to_toxcore_from_native:EE6:" + e.getMessage());
             }
 
+        }
+
+        /** Part of run(): sends the recorded audio to the conference. */
+        private void send_group_audio_frame() throws Exception
+        {
+            NativeAudio.n_rec_audio_buffer[bufnum_].rewind();
+            _recBuffer.put(NativeAudio.n_rec_audio_buffer[bufnum_]);
+
+            // FLOW av-audio | out | nat | toxav_group_send_audio
+            int audio_group_send_res = toxav_group_send_audio(
+                    tox_conference_by_confid__wrapper(ConferenceAudioActivity.conf_id),
+                    (long) ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);
+
+            if (audio_group_send_res != global_audio_group_send_res)
+            {
+                if (push_to_talk_active)
+                {
+                    if (audio_group_send_res == 0)
+                    {
+                        try
+                        {
+                            update_group_audio_send_icon(1);
+                        }
+                        catch (Exception e2)
+                        {
+                        }
+                        global_audio_group_send_res = audio_group_send_res;
+                    }
+                    else
+                    {
+                        try
+                        {
+                            update_group_audio_send_icon(2);
+                        }
+                        catch (Exception e2)
+                        {
+                        }
+                        global_audio_group_send_res = audio_group_send_res;
+                    }
+                }
+                else
+                {
+                    try
+                    {
+                        update_group_audio_send_icon(0);
+                    }
+                    catch (Exception e2)
+                    {
+                    }
+                }
+            }
+        }
+
+        /** Part of run(): sends the recorded audio to the friend in a call. */
+        private void send_call_audio_frame() throws Exception
+        {
+            NativeAudio.n_rec_audio_buffer[bufnum_].rewind();
+            _recBuffer.put(NativeAudio.n_rec_audio_buffer[bufnum_]);
+
+            // Log.i(TAG,
+            //       "toxav_audio_send_frame:002:native:Callstate.friend_pubkey=" + Callstate.friend_pubkey +
+            //       " fnum=" + tox_friend_by_public_key__wrapper(Callstate.friend_pubkey));
+            // One microphone, but every active call gets the same
+            // PCM frame. With a single call this is exactly the
+            // one send that was here before.
+            for (final Callstate audio_call : Callstate.SLOT)
+            {
+                if ((audio_call.state == 0) || (audio_call.friend_number < 0))
+                {
+                    continue;
+                }
+
+                if (audio_call.accepted_call != 1)
+                {
+                    // still ringing, no microphone for it yet
+                    continue;
+                }
+
+                // FLOW av-audio | out | nat | toxav_audio_send_frame
+                audio_send_res = toxav_audio_send_frame(
+                        audio_call.friend_number,
+                        ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);
+            }
+        }
+
+        /** Part of run(): logs the recording level for the latency test. */
+        private void log_recording_level(final float cur_recording_level) throws Exception
+        {
+            NativeAudio.n_rec_audio_buffer[bufnum_].rewind();
+            final String hex_string_bytes = bytesToHex(NativeAudio.n_rec_audio_buffer[bufnum_].array(),
+                                                       NativeAudio.n_rec_audio_buffer[bufnum_].arrayOffset(),
+                                                       NativeAudio.n_rec_audio_buffer[bufnum_].limit());
+
+            if (cur_recording_level > -2)
+            {
+                long ms_latency = SystemClock.uptimeMillis() - AudioRoundtripActivity.d1;
+                if ((ms_latency > VALUE_30) && (!measured_audio_latency_set))
+                {
+                    Log.i(TAG, "LatencyTestThread:--recording--:level=" + cur_recording_level +
+                               " latency in ms=" + ms_latency + " bufnum=" + bufnum_ + " data=" +
+                               hex_string_bytes);
+                    measured_audio_latency = ms_latency;
+                    measured_audio_latency_set = true;
+                }
+            }
         }
     }
 }
