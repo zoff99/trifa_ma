@@ -24,92 +24,9 @@ class HeadsetStateReceiver extends BroadcastReceiver
     {
         try
         {
-            if (isInitialStickyBroadcast())
-            {
-                Log.i(TAG, "AUDIOROUTE:onReceive:headset:isInitialStickyBroadcast");
-            }
+            log_headset_intent(intent);
 
-            Log.i(TAG, "AUDIOROUTE:onReceive:" + intent + " isBluetoothConnected=" + isBluetoothConnected());
-
-            Bundle bundle = intent.getExtras();
-            if (bundle != null)
-            {
-                for (String key : bundle.keySet())
-                {
-                    Log.i(TAG, "AUDIOROUTE:onReceive:intent_dump:" + key + " : " +
-                               (bundle.get(key) != null ? bundle.get(key) : "NULL"));
-                }
-            }
-
-            if ((CallingActivity.activity_state == 1) || (ConferenceAudioActivity.activity_state == 1) ||
-                (ConfGroupAudioService.activity_state == 1) || (CallAudioService.activity_state == 1))
-            {
-                if (intent.getAction().equals("android.intent.action.HEADSET_PLUG"))
-                {
-                    Log.i(TAG,
-                          "AUDIOROUTE:onReceive:" + intent + " state=" + intent.getIntExtra("state", -1) + " name=" +
-                          intent.getStringExtra("name") + " mic=" + intent.getIntExtra("microphone", -1));
-
-                    if (intent.getIntExtra("state", -1) == 1)
-                    {
-                        // headset plugged in
-                        Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
-                        set_audio_to_headset(audio_manager_s);
-                        Callstate.get().audio_device = 1;
-                        try
-                        {
-                            update_audio_device_icon();
-                        }
-                        catch (Exception e2)
-                        {
-                        }
-                        try
-                        {
-                            update_group_audio_device_icon();
-                        }
-                        catch (Exception e2)
-                        {
-                        }
-                    }
-                    else if (intent.getIntExtra("state", -1) == 0)
-                    {
-                        // headset unplugged
-                        Log.i(TAG, "AUDIOROUTE:onReceive:headset:unplugged");
-                        Callstate.get().audio_device = 0;
-                        try
-                        {
-                            update_audio_device_icon();
-                        }
-                        catch (Exception e2)
-                        {
-                        }
-                        try
-                        {
-                            update_group_audio_device_icon();
-                        }
-                        catch (Exception e2)
-                        {
-                        }
-
-                        if ((ConferenceAudioActivity.activity_state == 1) ||
-                            (ConfGroupAudioService.activity_state == 1))
-                        {
-                            set_audio_to_loudspeaker(audio_manager_s);
-                        }
-                        else
-                        {
-                            if (Callstate.get().audio_speaker)
-                            {
-                                set_audio_to_loudspeaker(audio_manager_s);
-                            }
-                            else
-                            {
-                                set_audio_to_ear(audio_manager_s);
-                            }
-                        }
-                    }
-                }
-            }
+            route_audio_for_headset(intent);
         }
         catch (Exception e)
         {
@@ -127,6 +44,101 @@ class HeadsetStateReceiver extends BroadcastReceiver
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** Part of onReceive(): logs the headset broadcast details. */
+    private void log_headset_intent(final Intent intent) throws Exception
+    {
+        if (isInitialStickyBroadcast())
+        {
+            Log.i(TAG, "AUDIOROUTE:onReceive:headset:isInitialStickyBroadcast");
+        }
+
+        Log.i(TAG, "AUDIOROUTE:onReceive:" + intent + " isBluetoothConnected=" + isBluetoothConnected());
+
+        Bundle bundle = intent.getExtras();
+        if (bundle != null)
+        {
+            for (String key : bundle.keySet())
+            {
+                Log.i(TAG, "AUDIOROUTE:onReceive:intent_dump:" + key + " : " +
+                           (bundle.get(key) != null ? bundle.get(key) : "NULL"));
+            }
+        }
+    }
+
+    /** Part of onReceive(): switches the audio output when a headset changes. */
+    private void route_audio_for_headset(final Intent intent) throws Exception
+    {
+        if ((CallingActivity.activity_state == 1) || (ConferenceAudioActivity.activity_state == 1) ||
+            (ConfGroupAudioService.activity_state == 1) || (CallAudioService.activity_state == 1))
+        {
+            if (intent.getAction().equals("android.intent.action.HEADSET_PLUG"))
+            {
+                Log.i(TAG,
+                      "AUDIOROUTE:onReceive:" + intent + " state=" + intent.getIntExtra("state", -1) + " name=" +
+                      intent.getStringExtra("name") + " mic=" + intent.getIntExtra("microphone", -1));
+
+                if (intent.getIntExtra("state", -1) == 1)
+                {
+                    // headset plugged in
+                    Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
+                    set_audio_to_headset(audio_manager_s);
+                    Callstate.get().audio_device = 1;
+                    try
+                    {
+                        update_audio_device_icon();
+                    }
+                    catch (Exception e2)
+                    {
+                    }
+                    try
+                    {
+                        update_group_audio_device_icon();
+                    }
+                    catch (Exception e2)
+                    {
+                    }
+                }
+                else if (intent.getIntExtra("state", -1) == 0)
+                {
+                    // headset unplugged
+                    Log.i(TAG, "AUDIOROUTE:onReceive:headset:unplugged");
+                    Callstate.get().audio_device = 0;
+                    try
+                    {
+                        update_audio_device_icon();
+                    }
+                    catch (Exception e2)
+                    {
+                    }
+                    try
+                    {
+                        update_group_audio_device_icon();
+                    }
+                    catch (Exception e2)
+                    {
+                    }
+
+                    if ((ConferenceAudioActivity.activity_state == 1) ||
+                        (ConfGroupAudioService.activity_state == 1))
+                    {
+                        set_audio_to_loudspeaker(audio_manager_s);
+                    }
+                    else
+                    {
+                        if (Callstate.get().audio_speaker)
+                        {
+                            set_audio_to_loudspeaker(audio_manager_s);
+                        }
+                        else
+                        {
+                            set_audio_to_ear(audio_manager_s);
+                        }
+                    }
+                }
+            }
         }
     }
 
