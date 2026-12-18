@@ -646,19 +646,6 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         return false;
     }
 
-    public void move_item_to_end(CombinedFriendsAndConferences item)
-    {
-        try
-        {
-            this.all_items.remove(item);
-            this.all_items.add(item);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
     private boolean isPinned(CombinedFriendsAndConferences item)
     {
         if (item == null)
