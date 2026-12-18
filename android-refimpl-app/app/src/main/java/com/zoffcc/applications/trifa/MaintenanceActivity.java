@@ -212,195 +212,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_maintenance);
+        on_create_setup_views(savedInstanceState);
 
-        FullImportLog.info("MaintenanceActivity.onCreate: activity=" + FullImportLog.describe_activity(this) +
-                           " saved_instance_state_present=" + (savedInstanceState != null) +
-                           " full_import_importer=" + FullImportLog.object_id(full_import_importer));
+        setup_maintenance_buttons();
 
-        button_clear_glide_cache = (Button) findViewById(R.id.button_clear_glide_cache);
-        button_set_app_language = (Button) findViewById(R.id.button_set_app_language);
-        button_sql_vacuum = (Button) findViewById(R.id.button_sql_vacuum);
-        button_sql_analyze = (Button) findViewById(R.id.button_sql_analyze);
-        button_convert_outgoing_paths = (Button) findViewById(R.id.button_convert_outgoing_paths);
-        button_fav_emoji_reset = (Button) findViewById(R.id.button_fav_emoji_reset);
-        button_avatar_icons_delete = (Button) findViewById(R.id.button_avatar_icons_delete);
-        button_update_nodelist = (Button) findViewById(R.id.button_update_nodelist);
-        button_reset_nodelist = (Button) findViewById(R.id.button_reset_nodelist);
-        button_test_notification = (Button) findViewById(R.id.button_test_notification);
-        button_test_ringtone = (Button) findViewById(R.id.button_test_ringtone);
-        button_netprofiler_start = (Button) findViewById(R.id.button_netprofiler_start);
-        button_iobrowser_start = (Button) findViewById(R.id.button_iobrowser_start);
-        button_audio_roundtrip_test_start = (Button) findViewById(R.id.button_audio_roundtrip_test_start);
-        button_export_savedata = (Button) findViewById(R.id.button_export_savedata);
-        button_export_encrypted_files = (Button) findViewById(R.id.button_export_encrypted_files);
-        button_export_encrypted_chats = (Button) findViewById(R.id.button_export_encrypted_chats);
-        button_import_savedata = (Button) findViewById(R.id.button_import_savedata);
-        button_full_export = (Button) findViewById(R.id.button_full_export);
-        button_full_import = (Button) findViewById(R.id.button_full_import);
-        button_report_issue = (Button) findViewById(R.id.button_report_issue);
-        reveal_passwords = (Button) findViewById(R.id.reveal_passwords);
-        share_crash_report = (Button) findViewById(R.id.share_crash_report);
-        text_sqlstats = (TextView) findViewById(R.id.text_sqlstats);
-        debug_output = (TextView) findViewById(R.id.debug_output);
-
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-
-        setupIobrowserStartClickListener();
-
-        setupNetprofilerStartClickListener();
-
-        setupAudioRoundtripTestStartClickListener();
-
-        setupSetAppLanguageClickListener();
-
-        setupClearGlideCacheClickListener();
-
-        setupSqlVacuumClickListener();
-
-        setupSqlAnalyzeClickListener();
-
-        setupConvertOutgoingPathsClickListener();
-
-        setupFavEmojiResetClickListener();
-
-
-        setupAvatarIconsDeleteClickListener();
-
-        setupUpdateNodelistClickListener();
-
-        final Context this_context = this;
-        final Activity this_activity = this;
-
-        setupExportSavedataClickListener(this_activity);
-
-        setupReportIssueClickListener(this_context);
-
-        setupExportEncryptedFilesClickListener(this_context);
-
-        setupExportEncryptedChatsClickListener(this_context);
-
-        setupFullImportClickListener(this_context, this_activity);
-
-        setupFullExportClickListener(this_context, this_activity);
-
-        setupImportSavedataClickListener(this_context);
-
-        setupShareCrashReportClickListener();
-
-        setupRevealPasswordsClickListener(this_context);
-
-        setupResetNodelistClickListener();
-
-
-        setupTestNotificationClickListener();
-
-        setupTestRingtoneClickListener();
-
-        String debug__sqlite_user_version = "unknown";
-        try
-        {
-            debug__sqlite_user_version = orma.run_query_for_single_result("PRAGMA user_version");
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-        Log.i(TAG, "DB:user_version=" + debug__sqlite_user_version);
-
-        String debug__sqlite_version = "unknown";
-        try
-        {
-            debug__sqlite_version = orma.run_query_for_single_result("SELECT sqlite_version()");
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        String debug__cipher_version = "unknown";
-        try
-        {
-            debug__cipher_version = orma.run_query_for_single_result("PRAGMA cipher_version");
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        String debug__cipher_provider = "unknown";
-        try
-        {
-            debug__cipher_provider = orma.run_query_for_single_result("PRAGMA cipher_provider");
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        String debug__cipher_provider_version = "unknown";
-        try
-        {
-            debug__cipher_provider_version = orma.run_query_for_single_result("PRAGMA cipher_provider_version");
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        debug_output_clear();
-        //
-        debug_output_append("--- IOCipher ---");
-        debug_output_append("iocipherjni_version=" + vfs.iocipherJNIVersion());
-        debug_output_append("iocipher_version=" + vfs.iocipherVersion());
-        debug_output_append("sqlfs_version=" + vfs.sqlfsVersion());
-        //
-        debug_output_append("");
-        debug_output_append("--- sorma2 ---");
-        debug_output_append("sorma_version=" + OrmaDatabase.getVersion());
-        debug_output_append("cipher_version=" + debug__cipher_version);
-        debug_output_append("sqlite_version=" + debug__sqlite_version);
-        debug_output_append("cipher_provider=" + debug__cipher_provider);
-        debug_output_append("cipher_provider_version=" + debug__cipher_provider_version);
-        //
-        debug_output_append("");
-        debug_output_append("--- ToxAV ---");
-        debug_output_append("libavutil_version=" + libavutil_version());
-        debug_output_append("libopus_version=" + libopus_version());
-        debug_output_append("libvpx_version=" + libvpx_version());
-        //
-        debug_output_append("");
-        debug_output_append("--- Tox ---");
-        debug_output_append("libsodium_version=" + libsodium_version());
-        debug_output_append("JNI_commit=" + MainActivity.getNativeLibGITHASH());
-        debug_output_append("c-toxcore_commit=" + MainActivity.getNativeLibTOXGITHASH());
-        //
-        debug_output_append("");
-        debug_output_append("--- Last App Exit ---");
-        try
-        {
-            debug_output_append(getLastExitReasonMessage());
-        }
-        catch(Exception e)
-        {
-            debug_output_append("error getting info");
-        }
-        //
-        debug_output_append("");
-        debug_output_append("--- other info ---");
-        debug_output_append("audio_pkt_incoming=" + debug__audio_pkt_incoming);
-        debug_output_append("audio_frame_played=" + debug__audio_frame_played);
-        debug_output_append("audio_play_buf_count_max=" + debug__audio_play_buf_count_max);
-        debug_output_append("audio_play_buf01=" + debug__audio_play_buf01);
-        debug_output_append("audio_play_buf02=" + debug__audio_play_buf02);
-        debug_output_append("audio_play_buf03=" + debug__audio_play_buf03);
-        debug_output_append("audio_play_buf04=" + debug__audio_play_buf04);
-        debug_output_append("audio_play_buf05=" + debug__audio_play_buf05);
-        debug_output_append("audio_play_buf06=" + debug__audio_play_buf06);
-        debug_output_append("audio_play_factor=" + debug__audio_play_factor);
-        debug_output_append("audio_play_iter=" + debug__audio_play_iter);
+        show_debug_versions();
+        show_last_exit_reason();
 
         String num_msgs = "*ERROR*";
         try
@@ -422,76 +239,324 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             e.printStackTrace();
         }
 
-        String num_groupmsgs = "*ERROR*";
+        show_storage_sizes(num_msgs, num_confmsgs);
+    }
+
+    /** Part of onCreate(): finds the views and sets up the first buttons. */
+    private void on_create_setup_views(final Bundle savedInstanceState)
+    {
         try
         {
-            num_groupmsgs = "" + orma.selectFromGroupMessage().count();
+            super.onCreate(savedInstanceState);
+            setContentView(R.layout.activity_maintenance);
+
+            FullImportLog.info("MaintenanceActivity.onCreate: activity=" + FullImportLog.describe_activity(this) +
+                               " saved_instance_state_present=" + (savedInstanceState != null) +
+                               " full_import_importer=" + FullImportLog.object_id(full_import_importer));
+
+            button_clear_glide_cache = (Button) findViewById(R.id.button_clear_glide_cache);
+            button_set_app_language = (Button) findViewById(R.id.button_set_app_language);
+            button_sql_vacuum = (Button) findViewById(R.id.button_sql_vacuum);
+            button_sql_analyze = (Button) findViewById(R.id.button_sql_analyze);
+            button_convert_outgoing_paths = (Button) findViewById(R.id.button_convert_outgoing_paths);
+            button_fav_emoji_reset = (Button) findViewById(R.id.button_fav_emoji_reset);
+            button_avatar_icons_delete = (Button) findViewById(R.id.button_avatar_icons_delete);
+            button_update_nodelist = (Button) findViewById(R.id.button_update_nodelist);
+            button_reset_nodelist = (Button) findViewById(R.id.button_reset_nodelist);
+            button_test_notification = (Button) findViewById(R.id.button_test_notification);
+            button_test_ringtone = (Button) findViewById(R.id.button_test_ringtone);
+            button_netprofiler_start = (Button) findViewById(R.id.button_netprofiler_start);
+            button_iobrowser_start = (Button) findViewById(R.id.button_iobrowser_start);
+            button_audio_roundtrip_test_start = (Button) findViewById(R.id.button_audio_roundtrip_test_start);
+            button_export_savedata = (Button) findViewById(R.id.button_export_savedata);
+            button_export_encrypted_files = (Button) findViewById(R.id.button_export_encrypted_files);
+            button_export_encrypted_chats = (Button) findViewById(R.id.button_export_encrypted_chats);
+            button_import_savedata = (Button) findViewById(R.id.button_import_savedata);
+            button_full_export = (Button) findViewById(R.id.button_full_export);
+            button_full_import = (Button) findViewById(R.id.button_full_import);
+            button_report_issue = (Button) findViewById(R.id.button_report_issue);
+            reveal_passwords = (Button) findViewById(R.id.reveal_passwords);
+            share_crash_report = (Button) findViewById(R.id.share_crash_report);
+            text_sqlstats = (TextView) findViewById(R.id.text_sqlstats);
+            debug_output = (TextView) findViewById(R.id.debug_output);
+
+            Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+
+            setupIobrowserStartClickListener();
+
+            setupNetprofilerStartClickListener();
+
+            setupAudioRoundtripTestStartClickListener();
+
+            setupSetAppLanguageClickListener();
+
+            setupClearGlideCacheClickListener();
+
+            setupSqlVacuumClickListener();
+
+            setupSqlAnalyzeClickListener();
+
+            setupConvertOutgoingPathsClickListener();
+
+            setupFavEmojiResetClickListener();
+
+
+            setupAvatarIconsDeleteClickListener();
+
+            setupUpdateNodelistClickListener();
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
 
-        String num_dbfriends = "*ERROR*";
+    /** Part of onCreate(): sets up the export, import and report buttons. */
+    private void setup_maintenance_buttons()
+    {
         try
         {
-            num_dbfriends = "" + orma.selectFromFriendList().count();
+            final Context this_context = this;
+            final Activity this_activity = this;
+
+            setupExportSavedataClickListener(this_activity);
+
+            setupReportIssueClickListener(this_context);
+
+            setupExportEncryptedFilesClickListener(this_context);
+
+            setupExportEncryptedChatsClickListener(this_context);
+
+            setupFullImportClickListener(this_context, this_activity);
+
+            setupFullExportClickListener(this_context, this_activity);
+
+            setupImportSavedataClickListener(this_context);
+
+            setupShareCrashReportClickListener();
+
+            setupRevealPasswordsClickListener(this_context);
+
+            setupResetNodelistClickListener();
+
+
+            setupTestNotificationClickListener();
+
+            setupTestRingtoneClickListener();
+
+            String debug__sqlite_user_version = "unknown";
+            try
+            {
+                debug__sqlite_user_version = orma.run_query_for_single_result("PRAGMA user_version");
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            Log.i(TAG, "DB:user_version=" + debug__sqlite_user_version);
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
 
-        String num_dbconfs = "*ERROR*";
+    /** Part of onCreate(): shows the database and library versions. */
+    private void show_debug_versions()
+    {
         try
         {
-            num_dbconfs = "" + orma.selectFromConferenceDB().count();
+            String debug__sqlite_version = "unknown";
+            try
+            {
+                debug__sqlite_version = orma.run_query_for_single_result("SELECT sqlite_version()");
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            String debug__cipher_version = "unknown";
+            try
+            {
+                debug__cipher_version = orma.run_query_for_single_result("PRAGMA cipher_version");
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            String debug__cipher_provider = "unknown";
+            try
+            {
+                debug__cipher_provider = orma.run_query_for_single_result("PRAGMA cipher_provider");
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            String debug__cipher_provider_version = "unknown";
+            try
+            {
+                debug__cipher_provider_version = orma.run_query_for_single_result("PRAGMA cipher_provider_version");
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            debug_output_clear();
+            //
+            debug_output_append("--- IOCipher ---");
+            debug_output_append("iocipherjni_version=" + vfs.iocipherJNIVersion());
+            debug_output_append("iocipher_version=" + vfs.iocipherVersion());
+            debug_output_append("sqlfs_version=" + vfs.sqlfsVersion());
+            //
+            debug_output_append("");
+            debug_output_append("--- sorma2 ---");
+            debug_output_append("sorma_version=" + OrmaDatabase.getVersion());
+            debug_output_append("cipher_version=" + debug__cipher_version);
+            debug_output_append("sqlite_version=" + debug__sqlite_version);
+            debug_output_append("cipher_provider=" + debug__cipher_provider);
+            debug_output_append("cipher_provider_version=" + debug__cipher_provider_version);
+            //
+            debug_output_append("");
+            debug_output_append("--- ToxAV ---");
+            debug_output_append("libavutil_version=" + libavutil_version());
+            debug_output_append("libopus_version=" + libopus_version());
+            debug_output_append("libvpx_version=" + libvpx_version());
+            //
+            debug_output_append("");
+            debug_output_append("--- Tox ---");
+            debug_output_append("libsodium_version=" + libsodium_version());
+            debug_output_append("JNI_commit=" + MainActivity.getNativeLibGITHASH());
+            debug_output_append("c-toxcore_commit=" + MainActivity.getNativeLibTOXGITHASH());
+            //
+            debug_output_append("");
+            debug_output_append("--- Last App Exit ---");
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
 
-        String num_dbgroups = "*ERROR*";
+    /** Part of onCreate(): shows why the app ended last time. */
+    private void show_last_exit_reason()
+    {
         try
         {
-            num_dbgroups = "" + orma.selectFromGroupDB().count();
+            try
+            {
+                debug_output_append(getLastExitReasonMessage());
+            }
+            catch(Exception e)
+            {
+                debug_output_append("error getting info");
+            }
+            //
+            debug_output_append("");
+            debug_output_append("--- other info ---");
+            debug_output_append("audio_pkt_incoming=" + debug__audio_pkt_incoming);
+            debug_output_append("audio_frame_played=" + debug__audio_frame_played);
+            debug_output_append("audio_play_buf_count_max=" + debug__audio_play_buf_count_max);
+            debug_output_append("audio_play_buf01=" + debug__audio_play_buf01);
+            debug_output_append("audio_play_buf02=" + debug__audio_play_buf02);
+            debug_output_append("audio_play_buf03=" + debug__audio_play_buf03);
+            debug_output_append("audio_play_buf04=" + debug__audio_play_buf04);
+            debug_output_append("audio_play_buf05=" + debug__audio_play_buf05);
+            debug_output_append("audio_play_buf06=" + debug__audio_play_buf06);
+            debug_output_append("audio_play_factor=" + debug__audio_play_factor);
+            debug_output_append("audio_play_iter=" + debug__audio_play_iter);
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
 
-        String vfs_size = "*ERROR*";
+    /** Part of onCreate(): shows message counts and file sizes. */
+    private void show_storage_sizes(final String num_msgs, final String num_confmsgs)
+    {
         try
         {
-            String dbFile = getDir("vfs", MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_VFS_NAME;
-            File database_dir = new File(new File(dbFile).getParent());
-            vfs_size = files_and_sizes_in_dir(database_dir);
+            String num_groupmsgs = "*ERROR*";
+            try
+            {
+                num_groupmsgs = "" + orma.selectFromGroupMessage().count();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
 
+            String num_dbfriends = "*ERROR*";
+            try
+            {
+                num_dbfriends = "" + orma.selectFromFriendList().count();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            String num_dbconfs = "*ERROR*";
+            try
+            {
+                num_dbconfs = "" + orma.selectFromConferenceDB().count();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            String num_dbgroups = "*ERROR*";
+            try
+            {
+                num_dbgroups = "" + orma.selectFromGroupDB().count();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            String vfs_size = "*ERROR*";
+            try
+            {
+                String dbFile = getDir("vfs", MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_VFS_NAME;
+                File database_dir = new File(new File(dbFile).getParent());
+                vfs_size = files_and_sizes_in_dir(database_dir);
+
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            String dbmain_size = "*ERROR*";
+            try
+            {
+                String dbs_path = getDir("dbs", MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_DB_NAME;
+                File database_dir = new File(new File(dbs_path).getParent());
+                dbmain_size = files_and_sizes_in_dir(database_dir);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            text_sqlstats.setText("Database:\n" + "Messages: " + num_msgs + "\nConference Messages: " + num_confmsgs +
+                                  "\nGroup Messages: " + num_groupmsgs + "\nFriends: " + num_dbfriends + "\nConferences: " +
+                                  num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
+
+            maint_handler_s = maint_handler;
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
-
-        String dbmain_size = "*ERROR*";
-        try
-        {
-            String dbs_path = getDir("dbs", MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_DB_NAME;
-            File database_dir = new File(new File(dbs_path).getParent());
-            dbmain_size = files_and_sizes_in_dir(database_dir);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        text_sqlstats.setText("Database:\n" + "Messages: " + num_msgs + "\nConference Messages: " + num_confmsgs +
-                              "\nGroup Messages: " + num_groupmsgs + "\nFriends: " + num_dbfriends + "\nConferences: " +
-                              num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
-
-        maint_handler_s = maint_handler;
     }
 
     // ---- extracted from onCreate ----
@@ -1473,33 +1538,46 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 break;
         }
 
-        // 2. Add App Process State at time of death
-        message.append("\nApp Visibility State: ");
-        if (importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND)
-        {
-            message.append("Foreground (Active on screen)\n");
-        }
-        else if (importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_BACKGROUND)
-        {
-            message.append("Background (Running hidden)\n");
-        }
-        else if (importance >= ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED)
-        {
-            message.append("Cached (Suspended memory state)\n");
-        }
-        else
-        {
-            message.append("Code ").append(importance).append("\n");
-        }
-
-        // 3. Append raw truncated System Description if it exists
-        if (systemDescription != null && !systemDescription.isEmpty())
-        {
-            message.append("\nSystem Note: ").append(systemDescription).append("\n");
-        }
+        add_process_state(importance, systemDescription, message);
 
 
         return message.toString();
+    }
+
+    /** Part of getLastExitReasonMessage(): adds the process state and system description. */
+    private void add_process_state(final int importance, final String systemDescription, final StringBuilder message)
+    {
+        try
+        {
+            // 2. Add App Process State at time of death
+            message.append("\nApp Visibility State: ");
+            if (importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND)
+            {
+                message.append("Foreground (Active on screen)\n");
+            }
+            else if (importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_BACKGROUND)
+            {
+                message.append("Background (Running hidden)\n");
+            }
+            else if (importance >= ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED)
+            {
+                message.append("Cached (Suspended memory state)\n");
+            }
+            else
+            {
+                message.append("Code ").append(importance).append("\n");
+            }
+
+            // 3. Append raw truncated System Description if it exists
+            if (systemDescription != null && !systemDescription.isEmpty())
+            {
+                message.append("\nSystem Note: ").append(systemDescription).append("\n");
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     public static int getTombstoneCount(Context c)
@@ -1826,23 +1904,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                         }
                     }
 
-                    try
-                    {
-                        if ((num_tcp > 1) && (num_udp > 1))
-                        {
-                            // HINT: we added at least 2 UDP and 2 TCP nodes
-                            // delete previous nodes from DB
-                            for (Long bn_old__id : BootstrapNodeEntryDB_ids)
-                            {
-                                orma.deleteFromBootstrapNodeEntryDB().idEq((long) bn_old__id).execute();
-                            }
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        Log.i(TAG, "onConnected:EE6:" + e.getMessage());
-                        e.printStackTrace();
-                    }
+                    replace_bootstrap_nodes(BootstrapNodeEntryDB_ids, num_udp, num_tcp);
                 }
                 catch (IOException e)
                 {
@@ -1859,6 +1921,28 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 }
                 catch(Exception e2)
                 {
+                }
+            }
+
+            /** Part of run(): deletes the old nodes after new ones were added. */
+            private void replace_bootstrap_nodes(final List<Long> BootstrapNodeEntryDB_ids, final int num_udp, final int num_tcp) throws Exception
+            {
+                try
+                {
+                    if ((num_tcp > 1) && (num_udp > 1))
+                    {
+                        // HINT: we added at least 2 UDP and 2 TCP nodes
+                        // delete previous nodes from DB
+                        for (Long bn_old__id : BootstrapNodeEntryDB_ids)
+                        {
+                            orma.deleteFromBootstrapNodeEntryDB().idEq((long) bn_old__id).execute();
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    Log.i(TAG, "onConnected:EE6:" + e.getMessage());
+                    e.printStackTrace();
                 }
             }
         }.start();
@@ -2369,56 +2453,62 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                 return;
                             }
 
-                            // Step D: Copy the file contents from the hardcoded path to the SAF Uri
-                            InputStream in = null;
-                            OutputStream out = null;
-                            try
-                            {
-                                in = new FileInputStream(tempFile);
-                                out = activity.getContentResolver().openOutputStream(destUri);
-
-                                byte[] buffer = new byte[BUFFER_SIZE_8192];
-                                int bytesRead;
-                                while ((bytesRead = in.read(buffer)) != -1)
-                                {
-                                    out.write(buffer, 0, bytesRead);
-                                }
-                                out.flush();
-
-                                // Step E: SUCCESS! Clean up the temporary unencrypted file immediately
-                                tempFile.delete();
-
-                                showSuccess(activity, "Savedata exported successfully.");
-                            }
-                            finally
-                            {
-                                // Ensure streams are closed even if an exception occurs
-                                if (in != null)
-                                {
-                                    try
-                                    {
-                                        in.close();
-                                    }
-                                    catch (Exception ignored)
-                                    {
-                                    }
-                                }
-                                if (out != null)
-                                {
-                                    try
-                                    {
-                                        out.close();
-                                    }
-                                    catch (Exception ignored)
-                                    {
-                                    }
-                                }
-                            }
+                            copy_export_to_uri(tempFile, destUri);
                         }
                         catch (final Exception e)
                         {
                             e.printStackTrace();
                             showError(activity, "Export failed: " + e.getMessage());
+                        }
+                    }
+
+                    /** Part of run(): copies the export file to the place the user picked. */
+                    private void copy_export_to_uri(final File tempFile, final Uri destUri) throws Exception
+                    {
+                        // Step D: Copy the file contents from the hardcoded path to the SAF Uri
+                        InputStream in = null;
+                        OutputStream out = null;
+                        try
+                        {
+                            in = new FileInputStream(tempFile);
+                            out = activity.getContentResolver().openOutputStream(destUri);
+
+                            byte[] buffer = new byte[BUFFER_SIZE_8192];
+                            int bytesRead;
+                            while ((bytesRead = in.read(buffer)) != -1)
+                            {
+                                out.write(buffer, 0, bytesRead);
+                            }
+                            out.flush();
+
+                            // Step E: SUCCESS! Clean up the temporary unencrypted file immediately
+                            tempFile.delete();
+
+                            showSuccess(activity, "Savedata exported successfully.");
+                        }
+                        finally
+                        {
+                            // Ensure streams are closed even if an exception occurs
+                            if (in != null)
+                            {
+                                try
+                                {
+                                    in.close();
+                                }
+                                catch (Exception ignored)
+                                {
+                                }
+                            }
+                            if (out != null)
+                            {
+                                try
+                                {
+                                    out.close();
+                                }
+                                catch (Exception ignored)
+                                {
+                                }
+                            }
                         }
                     }
                 }).start();
@@ -2505,120 +2595,9 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
             try
             {
-                File export_dir = new File(export_dir_string);
-                export_dir.mkdirs();
+                export_friend_chats(export_dir_string);
 
-                List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
-                    is_relayEq(false).
-                    orderByTox_public_key_stringAsc().
-                    toList();
-                // Log.i(TAG, "export_friends:" + fl.size());
-                for (com.zoffcc.applications.sorm.FriendList f : fl)
-                {
-                    String dirpath = export_dir_string + "/" + f.tox_public_key_string + "_" +
-                                     filter_out_specials_from_filepath_stricter(f.name);
-                    // Log.i(TAG, "friend:xxx:F:" + dirpath);
-                    new File(dirpath).mkdirs();
-
-                    List<com.zoffcc.applications.sorm.Message> ml = orma.selectFromMessage().tox_friendpubkeyEq(f.tox_public_key_string).toList();
-                    // Log.i(TAG, "export_messages_count:" + ml.size() + " friend=" + f.tox_public_key_string);
-                    long counter = 0;
-                    for (Message m : ml)
-                    {
-                        counter++;
-                        // Log.i(TAG, "export_message:" + m.text + " friend=" + f.tox_public_key_string);
-
-                        long ts = 0;
-                        String msg_type_state = "";
-                        if (m.direction == 0)
-                        {
-                            // incoming msg
-                            ts = m.rcvd_timestamp;
-                            msg_type_state = "I_";
-                        }
-                        else
-                        {
-                            // outgoing msg
-                            ts = m.sent_timestamp;
-                            if (m.read)
-                            {
-                                msg_type_state = "OR";
-                            }
-                            else
-                            {
-                                msg_type_state = "OU";
-                            }
-                        }
-                        String msg_path = dirpath + "/" + long_date_time_format_for_filename(ts) + "_" + String.format("%03d", counter) + "_" + msg_type_state + ".txt";
-                        // Log.i(TAG, "friend:xxx:F:M:" + msg_path);
-
-                        try
-                        {
-                            PrintWriter pr = new PrintWriter(msg_path, "UTF-8");
-                            pr.print(m.text);
-                            pr.close();
-                        }
-                        catch (Exception e)
-                        {
-                        }
-                    }
-                }
-
-                List<com.zoffcc.applications.sorm.ConferenceDB> cl = orma.selectFromConferenceDB().kindEq(
-                        TOX_CONFERENCE_TYPE_TEXT.value).orderByConference_identifierAsc().toList();
-                long counter = 0;
-                for (ConferenceDB conf : cl)
-                {
-                    counter++;
-                    String dirpath = export_dir_string + "/" + conf.conference_identifier + "_" +
-                                     filter_out_specials_from_filepath_stricter(conf.name);
-                    // Log.i(TAG, "friend:xxx:C:" + dirpath);
-                    new File(dirpath).mkdirs();
-
-                    List<com.zoffcc.applications.sorm.ConferenceMessage> cml = orma.selectFromConferenceMessage().conference_identifierEq(
-                            conf.conference_identifier).toList();
-                    for (ConferenceMessage cm : cml)
-                    {
-                        long ts = 0;
-                        String msg_type_state = "";
-                        if (cm.direction == 0)
-                        {
-                            // incoming msg
-                            ts = cm.rcvd_timestamp;
-                            msg_type_state = "I_";
-                        }
-                        else
-                        {
-                            // outgoing msg
-                            ts = cm.sent_timestamp;
-                            if (cm.read)
-                            {
-                                msg_type_state = "OR";
-                            }
-                            else
-                            {
-                                msg_type_state = "OU";
-                            }
-                        }
-                        String msg_path = dirpath + "/" + long_date_time_format_for_filename(ts) + "_" + String.format("%03d", counter) + "_" + msg_type_state + "_" +
-                                          cm.tox_peerpubkey + "_" + filter_out_specials_from_filepath_stricter(cm.tox_peername) + ".txt";
-                        // Log.i(TAG, "friend:xxx:C:M:" + msg_path);
-
-                        try
-                        {
-                            PrintWriter pr = new PrintWriter(msg_path, "UTF-8");
-                            pr.print(cm.text);
-                            pr.close();
-                        }
-                        catch (Exception e)
-                        {
-                        }
-                    }
-                }
-
-                // now dump the DB to file in SQL format -------------
-                // now dump the DB to file in SQL format -------------
-                final String dbs_path = c.getDir("dbs", MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_DB_NAME;
+                export_conference_chats(export_dir_string);
                 final String sql_export_filename = export_dir_string + "/" + "export.sqlite";
 
                 try
@@ -2647,6 +2626,129 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             }
 
             return null;
+        }
+
+        /** Part of doInBackground(): exports the chats of all friends. */
+        private void export_friend_chats(final String export_dir_string) throws Exception
+        {
+            File export_dir = new File(export_dir_string);
+            export_dir.mkdirs();
+
+            List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
+                is_relayEq(false).
+                orderByTox_public_key_stringAsc().
+                toList();
+            // Log.i(TAG, "export_friends:" + fl.size());
+            for (com.zoffcc.applications.sorm.FriendList f : fl)
+            {
+                String dirpath = export_dir_string + "/" + f.tox_public_key_string + "_" +
+                                 filter_out_specials_from_filepath_stricter(f.name);
+                // Log.i(TAG, "friend:xxx:F:" + dirpath);
+                new File(dirpath).mkdirs();
+
+                List<com.zoffcc.applications.sorm.Message> ml = orma.selectFromMessage().tox_friendpubkeyEq(f.tox_public_key_string).toList();
+                // Log.i(TAG, "export_messages_count:" + ml.size() + " friend=" + f.tox_public_key_string);
+                long counter = 0;
+                for (Message m : ml)
+                {
+                    counter++;
+                    // Log.i(TAG, "export_message:" + m.text + " friend=" + f.tox_public_key_string);
+
+                    long ts = 0;
+                    String msg_type_state = "";
+                    if (m.direction == 0)
+                    {
+                        // incoming msg
+                        ts = m.rcvd_timestamp;
+                        msg_type_state = "I_";
+                    }
+                    else
+                    {
+                        // outgoing msg
+                        ts = m.sent_timestamp;
+                        if (m.read)
+                        {
+                            msg_type_state = "OR";
+                        }
+                        else
+                        {
+                            msg_type_state = "OU";
+                        }
+                    }
+                    String msg_path = dirpath + "/" + long_date_time_format_for_filename(ts) + "_" + String.format("%03d", counter) + "_" + msg_type_state + ".txt";
+                    // Log.i(TAG, "friend:xxx:F:M:" + msg_path);
+
+                    try
+                    {
+                        PrintWriter pr = new PrintWriter(msg_path, "UTF-8");
+                        pr.print(m.text);
+                        pr.close();
+                    }
+                    catch (Exception e)
+                    {
+                    }
+                }
+            }
+        }
+
+        /** Part of doInBackground(): exports the chats of all conferences. */
+        private void export_conference_chats(final String export_dir_string) throws Exception
+        {
+            List<com.zoffcc.applications.sorm.ConferenceDB> cl = orma.selectFromConferenceDB().kindEq(
+                    TOX_CONFERENCE_TYPE_TEXT.value).orderByConference_identifierAsc().toList();
+            long counter = 0;
+            for (ConferenceDB conf : cl)
+            {
+                counter++;
+                String dirpath = export_dir_string + "/" + conf.conference_identifier + "_" +
+                                 filter_out_specials_from_filepath_stricter(conf.name);
+                // Log.i(TAG, "friend:xxx:C:" + dirpath);
+                new File(dirpath).mkdirs();
+
+                List<com.zoffcc.applications.sorm.ConferenceMessage> cml = orma.selectFromConferenceMessage().conference_identifierEq(
+                        conf.conference_identifier).toList();
+                for (ConferenceMessage cm : cml)
+                {
+                    long ts = 0;
+                    String msg_type_state = "";
+                    if (cm.direction == 0)
+                    {
+                        // incoming msg
+                        ts = cm.rcvd_timestamp;
+                        msg_type_state = "I_";
+                    }
+                    else
+                    {
+                        // outgoing msg
+                        ts = cm.sent_timestamp;
+                        if (cm.read)
+                        {
+                            msg_type_state = "OR";
+                        }
+                        else
+                        {
+                            msg_type_state = "OU";
+                        }
+                    }
+                    String msg_path = dirpath + "/" + long_date_time_format_for_filename(ts) + "_" + String.format("%03d", counter) + "_" + msg_type_state + "_" +
+                                      cm.tox_peerpubkey + "_" + filter_out_specials_from_filepath_stricter(cm.tox_peername) + ".txt";
+                    // Log.i(TAG, "friend:xxx:C:M:" + msg_path);
+
+                    try
+                    {
+                        PrintWriter pr = new PrintWriter(msg_path, "UTF-8");
+                        pr.print(cm.text);
+                        pr.close();
+                    }
+                    catch (Exception e)
+                    {
+                    }
+                }
+            }
+
+            // now dump the DB to file in SQL format -------------
+            // now dump the DB to file in SQL format -------------
+            final String dbs_path = c.getDir("dbs", MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_DB_NAME;
         }
 
         @Override
