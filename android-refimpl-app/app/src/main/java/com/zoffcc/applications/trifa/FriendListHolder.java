@@ -512,32 +512,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                         e.printStackTrace();
                     }
 
-                    if ((f1 != null) && (new_avatar_pathname != null))
-                    {
-                        if (f1.length() > 0)
-                        {
-                            // Log.i(TAG, "AVATAR_GLIDE:" + ":" + fl.name + ":" + new_avatar_filename);
-
-                            final RequestOptions glide_options = new RequestOptions().fitCenter();
-                            GlideApp.
-                                    with(avatar.getContext()).
-                                    load(f1).
-                                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                                    signature(new com.bumptech.glide.signature.StringSignatureZ(
-                                            "_avatar_" + new_avatar_pathname + "/" + FRIEND_AVATAR_FILENAME + "_" +
-                                            fl.avatar_update_timestamp)).
-                                    placeholder(d_lock).
-                                    priority(Priority.HIGH).
-                                    skipMemoryCache(false).
-                                    apply(glide_options).
-                                    into(avatar);
-                        }
-                        else
-                        {
-                            // ok still nothing, show that default "lock" icon
-                            avatar.setImageDrawable(d_lock);
-                        }
-                    }
+                    load_avatar_or_lock(fl, d_lock, f1, new_avatar_pathname);
                     // -- ok, now try to show the avtar icon again --
 
                     // no avatar icon? create and use Identicon ------------
@@ -557,32 +532,69 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                     e.printStackTrace();
                 }
 
-                if ((f1 != null) && (fl.avatar_pathname != null))
-                {
-                    java.io.FileInputStream fis = new java.io.FileInputStream(f1);
-
-                    byte[] byteArray = new byte[(int) f1.length()];
-                    fis.read(byteArray, 0, (int) f1.length());
-                    fis.close();
-
-                    final RequestOptions glide_options = new RequestOptions().fitCenter();
-                    GlideApp.
-                            with(context).
-                            load(byteArray).
-                            placeholder(d_lock).
-                            diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                            signature(new com.bumptech.glide.signature.StringSignatureZ(
-                                    "_avatar_" + fl.avatar_pathname + "/" + fl.avatar_filename + "_" +
-                                    fl.avatar_update_timestamp)).
-                            skipMemoryCache(false).
-                            apply(glide_options).
-                            into(avatar);
-                }
+                load_avatar_from_file(fl, d_lock, f1);
             }
         }
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** Part of bindAvatarWithLock(): loads the avatar, or shows the lock icon. */
+    private void load_avatar_or_lock(final FriendList fl, final Drawable d_lock, final info.guardianproject.iocipher.File f1, final String new_avatar_pathname) throws Exception
+    {
+        if ((f1 != null) && (new_avatar_pathname != null))
+        {
+            if (f1.length() > 0)
+            {
+                // Log.i(TAG, "AVATAR_GLIDE:" + ":" + fl.name + ":" + new_avatar_filename);
+
+                final RequestOptions glide_options = new RequestOptions().fitCenter();
+                GlideApp.
+                        with(avatar.getContext()).
+                        load(f1).
+                        diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                        signature(new com.bumptech.glide.signature.StringSignatureZ(
+                                "_avatar_" + new_avatar_pathname + "/" + FRIEND_AVATAR_FILENAME + "_" +
+                                fl.avatar_update_timestamp)).
+                        placeholder(d_lock).
+                        priority(Priority.HIGH).
+                        skipMemoryCache(false).
+                        apply(glide_options).
+                        into(avatar);
+            }
+            else
+            {
+                // ok still nothing, show that default "lock" icon
+                avatar.setImageDrawable(d_lock);
+            }
+        }
+    }
+
+    /** Part of bindAvatarWithLock(): loads the avatar from a normal file. */
+    private void load_avatar_from_file(final FriendList fl, final Drawable d_lock, final java.io.File f1) throws Exception
+    {
+        if ((f1 != null) && (fl.avatar_pathname != null))
+        {
+            java.io.FileInputStream fis = new java.io.FileInputStream(f1);
+
+            byte[] byteArray = new byte[(int) f1.length()];
+            fis.read(byteArray, 0, (int) f1.length());
+            fis.close();
+
+            final RequestOptions glide_options = new RequestOptions().fitCenter();
+            GlideApp.
+                    with(context).
+                    load(byteArray).
+                    placeholder(d_lock).
+                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                    signature(new com.bumptech.glide.signature.StringSignatureZ(
+                            "_avatar_" + fl.avatar_pathname + "/" + fl.avatar_filename + "_" +
+                            fl.avatar_update_timestamp)).
+                    skipMemoryCache(false).
+                    apply(glide_options).
+                    into(avatar);
         }
     }
 
@@ -1188,26 +1200,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
                             // conference was created, now invite the selected friend
                             long friend_num_temp_safety2 = tox_friend_by_public_key__wrapper(f2.tox_public_key_string);
-                            if (friend_num_temp_safety2 > 0)
-                            {
-                                int res_conf_invite = tox_conference_invite(friend_num_temp_safety2, res_conf_new);
-                                if (res_conf_invite < 1)
-                                {
-                                    Log.d(TAG, "onMenuItemClick:info:tox_conference_invite:ERR:" + res_conf_invite);
-                                }
-                                else
-                                {
-                                    // invite also my ToxProxy -------------
-                                    if (have_own_relay())
-                                    {
-                                        invite_to_conference_own_relay(res_conf_new);
-                                    }
-                                    // invite also my ToxProxy -------------
-                                    add_conference_wrapper(friend_num_temp_safety2, res_conf_new, "",
-                                                           TOX_CONFERENCE_TYPE_TEXT.value, false);
-                                    HelperGeneric.update_savedata_file_wrapper();
-                                }
-                            }
+                            invite_own_proxy(res_conf_new, friend_num_temp_safety2);
                         }
                         break;
                     case R.id.item_create_av_conference:
@@ -1215,22 +1208,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                         if (res_conf_av_new >= 0)
                         {
                             update_savedata_file_wrapper();
-                            // conference was created, now invite the selected friend
-                            long friend_num_temp_safety2 = tox_friend_by_public_key__wrapper(f2.tox_public_key_string);
-                            if (friend_num_temp_safety2 > 0)
-                            {
-                                int res_conf_invite = tox_conference_invite(friend_num_temp_safety2, res_conf_av_new);
-                                if (res_conf_invite < 1)
-                                {
-                                    Log.d(TAG, "onMenuItemClick:info:AV:tox_conference_invite:ERR:" + res_conf_invite);
-                                }
-                                else
-                                {
-                                    add_conference_wrapper(friend_num_temp_safety2, res_conf_av_new, "",
-                                                           TOX_CONFERENCE_TYPE_AV.value, false);
-                                    HelperGeneric.update_savedata_file_wrapper();
-                                }
-                            }
+                            invite_friend_to_av_conference(res_conf_av_new);
                         }
                         break;
                     case R.id.item_add_toxproxy:
@@ -1256,69 +1234,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                             {
                                 // removing the log friend
                                 del_g_opts(LOGFRIEND_ON_STARTUP_DONE_DB_KEY);
-                                del_g_opts(LOGFRIEND_TOXID_DB_KEY);
-                                try
-                                {
-                                    long friend_num_temp = tox_friend_by_public_key__wrapper(f2.tox_public_key_string);
-
-                                    Log.i(TAG, "onMenuItemClick:1:fn=" + friend_num_temp);
-
-                                    // delete friends files -------
-                                    Log.i(TAG, "onMenuItemClick:1.c:fnum=" + friend_num_temp);
-                                    delete_friend_all_files(f2.tox_public_key_string);
-                                    // delete friend  files -------
-
-                                    // delete friends FTs -------
-                                    Log.i(TAG, "onMenuItemClick:1.d:fnum=" + friend_num_temp);
-                                    delete_friend_all_filetransfers(f2.tox_public_key_string);
-                                    // delete friend  FTs -------
-
-                                    // delete friends messages -------
-                                    Log.i(TAG, "onMenuItemClick:1.b:fnum=" + friend_num_temp);
-                                    delete_friend_all_messages(f2.tox_public_key_string);
-                                    // delete friend  messages -------
-
-                                    // delete friend -------
-                                    // Log.i(TAG, "onMenuItemClick:1.a:pubkey=" + f2.tox_public_key_string);
-                                    delete_friend(f2.tox_public_key_string);
-                                    // delete friend -------
-
-                                    // delete friend - tox ----
-                                    Log.i(TAG, "onMenuItemClick:4");
-                                    if (friend_num_temp > -1)
-                                    {
-                                        int res = tox_friend_delete(friend_num_temp);
-                                        cache_pubkey_fnum.clear();
-                                        cache_fnum_pubkey.clear();
-                                        update_savedata_file_wrapper(); // save toxcore datafile (friend removed)
-                                        Log.i(TAG, "onMenuItemClick:5:res=" + res);
-                                    }
-                                    // delete friend - tox ----
-
-                                    // load all friends into data list ---
-                                    Log.i(TAG, "onMenuItemClick:6");
-                                    try
-                                    {
-                                        if (friend_list_fragment != null)
-                                        {
-                                            // reload friendlist
-                                            // TODO: only remove 1 item, don't clear all!! this can crash
-                                            friend_list_fragment.add_all_friends_clear(0);
-                                        }
-                                    }
-                                    catch (Exception e)
-                                    {
-                                        e.printStackTrace();
-                                    }
-
-                                    Log.i(TAG, "onMenuItemClick:7");
-                                    // load all friends into data list ---
-                                }
-                                catch (Exception e)
-                                {
-                                    e.printStackTrace();
-                                    Log.i(TAG, "onMenuItemClick:8:EE:" + e.getMessage());
-                                }
+                                delete_friend_and_files();
                             }
                             else
                             {
@@ -1333,6 +1249,134 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                         break;
                 }
                 return true;
+            }
+
+            /** Part of onMenuItemClick(): deletes the friend and all its files. */
+            private void delete_friend_and_files() throws Exception
+            {
+                del_g_opts(LOGFRIEND_TOXID_DB_KEY);
+                try
+                {
+                    long friend_num_temp = tox_friend_by_public_key__wrapper(f2.tox_public_key_string);
+
+                    Log.i(TAG, "onMenuItemClick:1:fn=" + friend_num_temp);
+
+                    // delete friends files -------
+                    Log.i(TAG, "onMenuItemClick:1.c:fnum=" + friend_num_temp);
+                    delete_friend_all_files(f2.tox_public_key_string);
+                    // delete friend  files -------
+
+                    // delete friends FTs -------
+                    Log.i(TAG, "onMenuItemClick:1.d:fnum=" + friend_num_temp);
+                    delete_friend_all_filetransfers(f2.tox_public_key_string);
+                    // delete friend  FTs -------
+
+                    // delete friends messages -------
+                    Log.i(TAG, "onMenuItemClick:1.b:fnum=" + friend_num_temp);
+                    delete_friend_all_messages(f2.tox_public_key_string);
+                    // delete friend  messages -------
+
+                    // delete friend -------
+                    // Log.i(TAG, "onMenuItemClick:1.a:pubkey=" + f2.tox_public_key_string);
+                    delete_friend(f2.tox_public_key_string);
+                    // delete friend -------
+
+                    // delete friend - tox ----
+                    Log.i(TAG, "onMenuItemClick:4");
+                    if (friend_num_temp > -1)
+                    {
+                        int res = tox_friend_delete(friend_num_temp);
+                        cache_pubkey_fnum.clear();
+                        cache_fnum_pubkey.clear();
+                        update_savedata_file_wrapper(); // save toxcore datafile (friend removed)
+                        Log.i(TAG, "onMenuItemClick:5:res=" + res);
+                    }
+                    // delete friend - tox ----
+
+                    // load all friends into data list ---
+                    Log.i(TAG, "onMenuItemClick:6");
+                    try
+                    {
+                        if (friend_list_fragment != null)
+                        {
+                            // reload friendlist
+                            // TODO: only remove 1 item, don't clear all!! this can crash
+                            friend_list_fragment.add_all_friends_clear(0);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    Log.i(TAG, "onMenuItemClick:7");
+                    // load all friends into data list ---
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                    Log.i(TAG, "onMenuItemClick:8:EE:" + e.getMessage());
+                }
+            }
+
+            /** Part of onMenuItemClick(): also invites the own ToxProxy into the conference. */
+            private void invite_own_proxy(final int res_conf_new, final long friend_num_temp_safety2)
+            {
+                try
+                {
+                    if (friend_num_temp_safety2 > 0)
+                    {
+                        int res_conf_invite = tox_conference_invite(friend_num_temp_safety2, res_conf_new);
+                        if (res_conf_invite < 1)
+                        {
+                            Log.d(TAG, "onMenuItemClick:info:tox_conference_invite:ERR:" + res_conf_invite);
+                        }
+                        else
+                        {
+                            // invite also my ToxProxy -------------
+                            if (have_own_relay())
+                            {
+                                invite_to_conference_own_relay(res_conf_new);
+                            }
+                            // invite also my ToxProxy -------------
+                            add_conference_wrapper(friend_num_temp_safety2, res_conf_new, "",
+                                                   TOX_CONFERENCE_TYPE_TEXT.value, false);
+                            HelperGeneric.update_savedata_file_wrapper();
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            /** Part of onMenuItemClick(): invites the friend into the new audio conference. */
+            private void invite_friend_to_av_conference(final long res_conf_av_new)
+            {
+                try
+                {
+                    // conference was created, now invite the selected friend
+                    long friend_num_temp_safety2 = tox_friend_by_public_key__wrapper(f2.tox_public_key_string);
+                    if (friend_num_temp_safety2 > 0)
+                    {
+                        int res_conf_invite = tox_conference_invite(friend_num_temp_safety2, res_conf_av_new);
+                        if (res_conf_invite < 1)
+                        {
+                            Log.d(TAG, "onMenuItemClick:info:AV:tox_conference_invite:ERR:" + res_conf_invite);
+                        }
+                        else
+                        {
+                            add_conference_wrapper(friend_num_temp_safety2, res_conf_av_new, "",
+                                                   TOX_CONFERENCE_TYPE_AV.value, false);
+                            HelperGeneric.update_savedata_file_wrapper();
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
         });
 
