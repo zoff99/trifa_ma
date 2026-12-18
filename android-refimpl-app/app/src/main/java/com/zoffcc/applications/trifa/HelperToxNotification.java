@@ -122,6 +122,48 @@ public class HelperToxNotification
         notificationIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent pendingIntent = PendingIntent.getActivity(c, 0, notificationIntent, PendingIntent.FLAG_IMMUTABLE);
 
+        String title = connection_state_title(a_TOXCONNECTION, message, battery_saving_mode_active);
+
+        // ------ post the notification, but only if something changed ------
+        // The "signature" contains everything the user can see:
+        // - the connection state (it selects the small icon)
+        // - the title text (it already contains online/offline,
+        //   bootstrapping, Tor proxy, battery saving and manual logout)
+        // If both are identical to the last posted notification, there is
+        // nothing to update, so we do not call notify() at all.
+        final String signature = a_TOXCONNECTION + "|" + title;
+
+        synchronized (NOTIFICATION_LOCK)
+        {
+            if (signature.equals(last_posted_signature))
+            {
+                // same content as last time -> do not re-post
+                Log.i(TAG, "tox_notification_change:unchanged, skip notify");
+                return;
+            }
+
+            try
+            {
+                nmn2.notify(ONGOING_NOTIFICATION_ID, build_notification(c, pendingIntent, a_TOXCONNECTION, title));
+
+                // remember the new content only AFTER notify() succeeded.
+                // if notify() throws, the next update will try again.
+                last_posted_signature = signature;
+            }
+            catch (Exception e)
+            {
+                // posting can fail, for example when the app is not allowed
+                // to post notifications. do not crash, just log it.
+                Log.i(TAG, "tox_notification_change:notify failed:" + e.getMessage());
+            }
+        }
+
+        Log.i(TAG, "tox_notification_change:end");
+    }
+
+    /** Part of tox_notification_change(): returns the notification title for the connection state. */
+    private static String connection_state_title(final int a_TOXCONNECTION, final String message, final boolean battery_saving_mode_active)
+    {
         String title;
         if ((manually_logged_out) || (a_TOXCONNECTION == CONNECTION_STATUS_MANUAL_LOGOUT))
         {
@@ -167,42 +209,7 @@ public class HelperToxNotification
         {
             title = "Tox Service: ONLINE [UDP] " + message;
         }
-
-        // ------ post the notification, but only if something changed ------
-        // The "signature" contains everything the user can see:
-        // - the connection state (it selects the small icon)
-        // - the title text (it already contains online/offline,
-        //   bootstrapping, Tor proxy, battery saving and manual logout)
-        // If both are identical to the last posted notification, there is
-        // nothing to update, so we do not call notify() at all.
-        final String signature = a_TOXCONNECTION + "|" + title;
-
-        synchronized (NOTIFICATION_LOCK)
-        {
-            if (signature.equals(last_posted_signature))
-            {
-                // same content as last time -> do not re-post
-                Log.i(TAG, "tox_notification_change:unchanged, skip notify");
-                return;
-            }
-
-            try
-            {
-                nmn2.notify(ONGOING_NOTIFICATION_ID, build_notification(c, pendingIntent, a_TOXCONNECTION, title));
-
-                // remember the new content only AFTER notify() succeeded.
-                // if notify() throws, the next update will try again.
-                last_posted_signature = signature;
-            }
-            catch (Exception e)
-            {
-                // posting can fail, for example when the app is not allowed
-                // to post notifications. do not crash, just log it.
-                Log.i(TAG, "tox_notification_change:notify failed:" + e.getMessage());
-            }
-        }
-
-        Log.i(TAG, "tox_notification_change:end");
+        return title;
     }
 
     private static Notification build_notification(Context c, PendingIntent pendingIntent, int a_TOXCONNECTION, String title)
