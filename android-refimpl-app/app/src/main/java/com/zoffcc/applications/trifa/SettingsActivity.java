@@ -80,6 +80,8 @@ public class SettingsActivity extends AppCompatActivity
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final float VALUE_0_70F = 0.70f;
+    // Android documentation about starting activities from the background (shown in the boot help dialog)
+    private static final String ANDROID_BACKGROUND_STARTS_URL = "https://developer.android.com/guide/components/activities/background-starts";
     private static final int VALUE_0XFF4CAF50 = 0xFF4CAF50;
     private static final int VALUE_0XFFF44336 = 0xFFF44336;
     private static final int VALUE_0XFF9E9E9E = 0xFF9E9E9E;
@@ -244,7 +246,7 @@ public class SettingsActivity extends AppCompatActivity
         titleView.setText(title);
 
         TextView likeView = item.findViewById(R.id.scenario_likelihood);
-        likeView.setText("Likelihood: " + likelihood);
+        likeView.setText(UiFormat.text(R.string.peerlist_likelihood) + " " + likelihood);
         likeView.setTextColor(severityColor);
 
         TextView effectView = item.findViewById(R.id.scenario_effect);
@@ -321,7 +323,7 @@ public class SettingsActivity extends AppCompatActivity
     @NonNull
     private static SharedPreferences change_custombootstrapnode_summary_text(Preference pref_custom_bootstrap_nodes)
     {
-        pref_custom_bootstrap_nodes.setSummary("using default bootstrap nodes.");
+        pref_custom_bootstrap_nodes.setSummary(R.string.pref_bootstrap_default);
 
         final SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(
                 pref_custom_bootstrap_nodes.getContext());
@@ -350,14 +352,14 @@ public class SettingsActivity extends AppCompatActivity
         if (udp_valid)
         {
             pref_custom_bootstrap_nodes.setSummary(
-                    "using custom bootstrapnode:\nfor UDP: " + bs_udp_ip + ":" + bs_udp_port + "\nKEY: " +
+                    UiFormat.text(R.string.pref_bootstrap_custom_udp) + " " + bs_udp_ip + ":" + bs_udp_port + "\nKEY: " +
                     bs_udp_keyhex);
         }
 
         if (tcp_valid)
         {
             pref_custom_bootstrap_nodes.setSummary(
-                    "using custom bootstrapnode:\nfor TCP: " + bs_tcp_ip + ":" + bs_tcp_port + "\nKEY: " +
+                    UiFormat.text(R.string.pref_bootstrap_custom_tcp) + " " + bs_tcp_ip + ":" + bs_tcp_port + "\nKEY: " +
                     bs_tcp_keyhex);
         }
         return settings;
@@ -410,7 +412,7 @@ public class SettingsActivity extends AppCompatActivity
 
             // ---- download push message app (chooser) ----
             Preference pref_download_push_msg_app = findPreference("download_push_msg_app");
-            pref_download_push_msg_app.setSummary("Download the Tox Push Message App for TRIfAma");
+            pref_download_push_msg_app.setSummary(R.string.pref_push_app_summary);
 
             bindDownloadPushMsgListener(pref_download_push_msg_app);
 
@@ -584,7 +586,7 @@ public class SettingsActivity extends AppCompatActivity
                                     {
                                     }
                                 }
-                            }).setNegativeButton("Cancel",
+                            }).setNegativeButton(R.string.cancel,
                             new DialogInterface.OnClickListener()
                             {
                                 public void onClick(DialogInterface dialog, int id)
@@ -610,7 +612,7 @@ public class SettingsActivity extends AppCompatActivity
                     String[] destinations = {"Github"};
 
                     AlertDialog.Builder builder = new AlertDialog.Builder(preference.getContext());
-                    builder.setTitle("Download from:");
+                    builder.setTitle(R.string.pref_download_from);
                     builder.setItems(destinations, new DialogInterface.OnClickListener()
                     {
                         @Override
@@ -642,24 +644,15 @@ public class SettingsActivity extends AppCompatActivity
                             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q)
                             {
                                 AlertDialog.Builder builder = new AlertDialog.Builder(preference.getContext());
-                                builder.setTitle("Android 10 and up");
-                                // @formatter:off
-                                builder.setMessage(
-                                        "\n"+
-                                        "Starting with Android 10 you must enable a setting that the App can start on Boot and display the Password Screen.\n"+
-                                        "Go to Android App Settings for TRIfA and select:\n\n"+
-                                        "     \"Display over other apps\"\n\n"+
-                                        "then enable\n\n"+
-                                        "     \"Allow display over other apps\""+
-                                        "\n\n"+
-                                        "Sorry for the inconvenience, Google Android does not allow it any other way.\n\n"+
-                                        "See:\n\n"+
-                                        "https://developer.android.com/guide/components/activities/background-starts\n\n"+
-                                        "for more details.\n"
-                                );
-                                // @formatter:on
+                                builder.setTitle(R.string.pref_boot_android10_title);
+                                final String boot_help_text = "\n" +
+                                                              getString(R.string.pref_boot_android10_message) +
+                                                              "\n\n" +
+                                                              getString(R.string.pref_boot_android10_see) +
+                                                              "\n\n" + ANDROID_BACKGROUND_STARTS_URL + "\n";
+                                builder.setMessage(boot_help_text);
 
-                                builder.setPositiveButton("OK", null);
+                                builder.setPositiveButton(android.R.string.ok, null);
                                 AlertDialog dialog = builder.create();
                                 dialog.show();
                             }
@@ -688,7 +681,7 @@ public class SettingsActivity extends AppCompatActivity
                         if (isChecked)
                         {
                             AlertDialog.Builder builder = new AlertDialog.Builder(preference.getContext());
-                            builder.setTitle("Persistent Peerlist");
+                            builder.setTitle(R.string.peerlist_dialog_title);
 
                             try
                             {
@@ -714,32 +707,22 @@ public class SettingsActivity extends AppCompatActivity
                             LinearLayout container = dialogView.findViewById(R.id.scenarios_container);
 
                             addWarningScenario(container,
-                                               "Everyday use: friends, family, hobby groups",
-                                               "Negligible",
+                                               getString(R.string.peerlist_s1_title),
+                                               getString(R.string.peerlist_s1_likelihood),
                                                VALUE_0XFF4CAF50, // Green
-                                               "This feature provides undeniable proof that your PeerID was in the group. " +
-                                               "Without it, someone can only say 'I saw them there'. With it, they have " +
-                                               "proof they can show to others. For most people, this changes nothing.");
+                                               getString(R.string.peerlist_s1_body));
 
                             addWarningScenario(container,
-                                               "Activism, journalism, support group",
-                                               "Think carefully",
+                                               getString(R.string.peerlist_s2_title),
+                                               getString(R.string.peerlist_s2_likelihood),
                                                VALUE_0XFFF44336, // Red
-                                               "In sensitive groups, the danger is someone reporting on you. " +
-                                               "Normally, an infiltrator can only say 'I saw them in the chat' " +
-                                               "(which you can deny). With this feature, they get a mathematical " +
-                                               "proof they can hand to others: 'Here is undeniable proof this PeerID " +
-                                               "was in this group.'");
+                                               getString(R.string.peerlist_s2_body));
 
                             addWarningScenario(container,
-                                               "State actor or high-risk target",
-                                               "Changes nothing",
+                                               getString(R.string.peerlist_s3_title),
+                                               getString(R.string.peerlist_s3_likelihood),
                                                VALUE_0XFF9E9E9E, // Grey
-                                               "If a powerful adversary is targeting you, they don't need this " +
-                                               "feature to prove your PeerID is in a group. They likely already have " +
-                                               "spyware on your phone, can read your screen, and can see your " +
-                                               "messages. This feature doesn't make you safer, but it also " +
-                                               "doesn't give them anything they didn't already have.");
+                                               getString(R.string.peerlist_s3_body));
 
                             builder.setView(dialogView);
                             builder.setCancelable(true);
