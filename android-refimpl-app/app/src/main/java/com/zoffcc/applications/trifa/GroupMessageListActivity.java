@@ -43,7 +43,6 @@ import android.hardware.camera2.CaptureRequest;
 import android.hardware.camera2.params.StreamConfigurationMap;
 import android.media.Image;
 import android.media.ImageReader;
-import android.media.MediaRecorder;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -119,7 +118,6 @@ import static com.zoffcc.applications.trifa.HelperGeneric.bytebuffer_to_hexstrin
 import static com.zoffcc.applications.trifa.HelperGeneric.display_toast;
 import static com.zoffcc.applications.trifa.HelperGeneric.do_fade_anim_on_fab;
 import static com.zoffcc.applications.trifa.ByteHex.fourbytes_of_long_to_hex;
-import static com.zoffcc.applications.trifa.VfsFiles.get_uniq_tmp_filename;
 import static com.zoffcc.applications.trifa.UiFormat.seconds_time_format_or_empty;
 import static com.zoffcc.applications.trifa.AudioRouting.set_calling_audio_mode;
 import static com.zoffcc.applications.trifa.HelperGeneric.update_savedata_file_wrapper;
@@ -148,7 +146,6 @@ import static com.zoffcc.applications.trifa.MainActivity.PREF__ngc_video_frame_d
 import static com.zoffcc.applications.trifa.MainActivity.PREF__ngc_video_max_quantizer;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__use_incognito_keyboard;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__window_security;
-import static com.zoffcc.applications.trifa.MainActivity.SD_CARD_TMP_DIR;
 import static com.zoffcc.applications.trifa.MainActivity.SelectFriendSingleActivity_ID;
 import static com.zoffcc.applications.trifa.MainActivity.android_tox_callback_group_mid_peer_list_changed_cb;
 import static com.zoffcc.applications.trifa.MainActivity.audio_out_buffer_mult;
@@ -1268,94 +1265,10 @@ public class GroupMessageListActivity extends AppCompatActivity
                         {
                             Log.i(TAG, "onCreate:record_audio:start");
                             AudioRecorder mAudioRecorder = AudioRecorder.getInstance();
-                            String audio_rec_filename = SD_CARD_TMP_DIR + "/" + group_id + "_" + System.nanoTime();
-                            String audio_rec_filename_uniq_part = get_uniq_tmp_filename(audio_rec_filename, 1000);
-                            audio_rec_filename_final =
-                                    audio_rec_filename + "_" + audio_rec_filename_uniq_part + ".file.m4a";
-                            File f = new File(audio_rec_filename_final);
-                            boolean file_exists = true;
-                            try
+                            audio_rec_filename_final = ChatVoiceRecordStart.start(GroupMessageListActivity.this, mAudioRecorder, group_id);
+                            if (audio_rec_filename_final == null)
                             {
-                                file_exists = f.exists();
-                            }
-                            catch (Exception e)
-                            {
-                                ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
-                                set_recording_pop_visibilty_s(false);
-                                ml_is_recording = false;
-                                ml_is_rec_ok = false;
-                                return;
-                            }
-
-                            long count = 0;
-                            while (file_exists)
-                            {
-                                audio_rec_filename = SD_CARD_TMP_DIR + "/" + group_id + "_" + System.nanoTime();
-                                audio_rec_filename_uniq_part = get_uniq_tmp_filename(audio_rec_filename, 1000);
-                                audio_rec_filename_final =
-                                        audio_rec_filename + "_" + audio_rec_filename_uniq_part + ".file.m4a";
-                                f = new File(audio_rec_filename_final);
-                                try
-                                {
-                                    file_exists = f.exists();
-                                }
-                                catch (Exception e)
-                                {
-                                    ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
-                                    set_recording_pop_visibilty_s(false);
-                                    ml_is_recording = false;
-                                    ml_is_rec_ok = false;
-                                    return;
-                                }
-
-                                try
-                                {
-                                    Thread.sleep(50);
-                                }
-                                catch (Exception e)
-                                {
-                                }
-                                count++;
-
-                                if (!(count > 50))
-                                {
-                                    continue;
-                                }
-                                // HINT: just in case of an endless loop, we return here
-                                ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
-                                set_recording_pop_visibilty_s(false);
-                                ml_is_recording = false;
-                                ml_is_rec_ok = false;
-                                return;
-
-                            }
-
-                            File mAudioFile = new File(audio_rec_filename_final);
-                            // Log.i(TAG, "onCreate:record_audio:file=" + audio_rec_filename_final);
-                            boolean rec_prepare_result = mAudioRecorder.prepareRecord(MediaRecorder.AudioSource.MIC,
-                                                                                       MediaRecorder.OutputFormat.MPEG_4,
-                                                                                       MediaRecorder.AudioEncoder.AAC, 44100, 20000,
-                                                                                       // HINT: do NOT use higher bitrate. or the file will be too large for NGC FT
-                                                                                       mAudioFile);
-                            if (!rec_prepare_result)
-                            {
-                                Log.i(TAG, "onCreate:record_audio:prepare failed");
-                                ChatUI.audioToast(GroupMessageListActivity.this,
-                                                  GroupMessageListActivity.this.getString(R.string.chat_audio_start_failed));
-                                ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
-                                set_recording_pop_visibilty_s(false);
-                                ml_is_recording = false;
-                                ml_is_rec_ok = false;
-                                return;
-                            }
-
-                            boolean rec_start_result = mAudioRecorder.startRecord();
-                            if (!rec_start_result)
-                            {
-                                // HINT: some problem on starting the recording
-                                Log.i(TAG, "onCreate:record_audio:start failed");
-                                ChatUI.audioToast(GroupMessageListActivity.this,
-                                                  GroupMessageListActivity.this.getString(R.string.chat_audio_start_failed));
+                                // could not start: back to the normal look, nothing is sent
                                 ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
                                 set_recording_pop_visibilty_s(false);
                                 ml_is_recording = false;
