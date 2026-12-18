@@ -44,7 +44,6 @@ import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.AlphaAnimation;
 import android.webkit.MimeTypeMap;
 import android.widget.ImageView;
 import android.widget.RemoteViews;
@@ -1579,18 +1578,6 @@ public class HelperGeneric
         }
     }
 
-    /**
-     * This method converts device specific pixels to density independent pixels.
-     *
-     * @param px A value in px (pixels) unit. Which we need to convert into db
-     * @return A float value to represent dp equivalent to px value
-     */
-    public static float px2dp(float px)
-    {
-        float dp = px / ((float) MainActivity.metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT);
-        return dp;
-    }
-
     public static void update_fps()
     {
         if ((MainActivity.last_updated_fps + MainActivity.update_fps_every_ms) < System.currentTimeMillis())
@@ -1725,23 +1712,6 @@ public class HelperGeneric
         }
 
         return seconds < 0 ? "-" + positive : positive;
-    }
-
-    public static ByteBuffer string_to_bytebuffer(String input_chars, int output_number_of_bytes)
-    {
-        try
-        {
-            ByteBuffer ret = ByteBuffer.allocateDirect(output_number_of_bytes);
-            ret.rewind();
-            ret.put(input_chars.getBytes());
-            return ret;
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        return null;
     }
 
     public static ByteBuffer hexstring_to_bytebuffer(String in)
@@ -1997,21 +1967,6 @@ public class HelperGeneric
     {
         com.bumptech.glide.load.Key ret = new StringObjectKey(in);
         return ret;
-    }
-
-    public static Bitmap getResizedBitmap(Bitmap bm, int newHeight, int newWidth)
-    {
-        int width = bm.getWidth();
-        int height = bm.getHeight();
-        float scaleWidth = ((float) newWidth) / width;
-        float scaleHeight = ((float) newHeight) / height;
-        // create a matrix for the manipulation
-        Matrix matrix = new Matrix();
-        // resize the bit map
-        matrix.postScale(scaleWidth, scaleHeight);
-        // recreate the new Bitmap
-        Bitmap resizedBitmap = Bitmap.createBitmap(bm, 0, 0, width, height, matrix, false);
-        return resizedBitmap;
     }
 
     public static PackageInfo get_my_pkg_info()
@@ -2386,14 +2341,6 @@ public class HelperGeneric
         }
     }
 
-    public static boolean isColorLight(int color)
-    {
-        float[] hsv = new float[VALUE_3];
-        Color.colorToHSV(color, hsv);
-        // System.out.println("HSV="+hsv[0]+" "+hsv[1]+" "+hsv[2]);
-        return !(hsv[2] < VALUE_0_5);
-    }
-
     public static float getColorLuminance(int color)
     {
         double gamma = VALUE_2_2;
@@ -2402,26 +2349,6 @@ public class HelperGeneric
         double b = Math.pow((Color.blue(color) / VALUE_255_0), gamma);
 
         return (float) ((VALUE_0_2126 * r) + (VALUE_0_7152 * g) + (VALUE_0_0722 * b));
-    }
-
-    public static boolean isColorDarkLum(int color)
-    {
-        if (getColorLuminance(color) <= VALUE_0_5)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
-
-    public static double getColorDarkBrightness(int color)
-    {
-        double luminosity = Math.sqrt(Math.pow(Color.red(color), 2) * VALUE_0_299 + Math.pow(Color.green(color), 2) * VALUE_0_587 +
-                                      Math.pow(Color.blue(color), 2) * VALUE_0_114);
-
-        return luminosity;
     }
 
     public static boolean isColorDarkBrightness(int color)
@@ -3578,46 +3505,6 @@ public class HelperGeneric
  // still allowed to sleep
     }
 
-    static boolean battery_saving_can_sleep_old__XXX_UNUSED()
-    {
-        if ((last_log_battery_savings_criteria_ts + VALUE_60000) < System.currentTimeMillis())
-        {
-            last_log_battery_savings_criteria_ts = System.currentTimeMillis();
-            Log.i(TAG, "battery_saving_can_sleep:global_self_connection_status:" + global_self_connection_status +
-                       " global_showing_messageview=" + global_showing_messageview + " global_showing_anygroupview=" +
-                       global_showing_anygroupview + " Callstate.state=" + Callstate.get().state +
-                       " Callstate.audio_group_active=" + Callstate.get().audio_group_active +
-                       " global_self_last_went_online_timestamp=" + global_self_last_went_online_timestamp +
-                       " global_self_last_went_online_timestamp2=" +
-                       (System.currentTimeMillis() - global_self_last_went_online_timestamp) +
-                       " global_last_activity_for_battery_savings_ts=" + global_last_activity_for_battery_savings_ts +
-                       " global_last_activity_for_battery_savings_ts2=" +
-                       (System.currentTimeMillis() - global_last_activity_for_battery_savings_ts) +
-                       " SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE=" +
-                       SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE + " System.currentTimeMillis()=" +
-                       System.currentTimeMillis());
-        }
-
-        if ((!global_showing_messageview) && (!global_showing_anygroupview) && (Callstate.get().state == 0) &&
-            (!Callstate.get().audio_group_active))
-        {
-            if (global_self_last_went_online_timestamp != -1)
-            {
-                if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) <
-                    System.currentTimeMillis())
-                {
-                    if ((global_last_activity_for_battery_savings_ts +
-                         SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) < System.currentTimeMillis())
-                    {
-                        return true;
-                    }
-                }
-            }
-        }
-
-        return false;
-    }
-
     static boolean battery_saving_can_sleep()
     {
         // never enter battery saving sleep while the tox thread is halted
@@ -4124,17 +4011,6 @@ public class HelperGeneric
     }
 
     /**
-     * Validate the given IPv4 or IPv6 address and netmask.
-     *
-     * @param address the IP address as a String.
-     * @return true if a valid address with netmask, false otherwise
-     */
-    public static boolean IPisValidWithNetMask(String address)
-    {
-        return isValidIPv4WithNetmask(address) || isValidIPv6WithNetmask(address);
-    }
-
-    /**
      * Validate the given IPv4 address.
      *
      * @param address the IP address as a String.
@@ -4580,33 +4456,6 @@ public class HelperGeneric
 
                 scaleDown.start();
             }
-        }
-        catch (Exception ignored)
-        {
-        }
-    }
-
-    public static void set_fade_anim_on_fab(final FloatingActionButton fab, boolean fade_in)
-    {
-        try
-        {
-            int fade_ms = FAB_SCROLL_TO_BOTTOM_FADEOUT_MS;
-            int start = 1;
-            int end = 0;
-
-            if (fade_in)
-            {
-                fade_ms = FAB_SCROLL_TO_BOTTOM_FADEIN_MS;
-                start = 0;
-                end = 1;
-            }
-
-            final AlphaAnimation anim_fade_out = new AlphaAnimation(start, end);
-            anim_fade_out.setDuration(fade_ms);
-            anim_fade_out.setStartOffset(fade_ms);
-            anim_fade_out.setFillAfter(false);
-
-            fab.setAnimation(anim_fade_out);
         }
         catch (Exception ignored)
         {
@@ -5079,50 +4928,6 @@ public class HelperGeneric
             }
         }
         Log.i(TAG, "stop_audio_system:DONE");
-    }
-
-    static public File saveBitmapToFile(File file, final int REQUIRED_SIZE)
-    {
-        try
-        {
-
-            // BitmapFactory options to downsize the image
-            BitmapFactory.Options o = new BitmapFactory.Options();
-            o.inJustDecodeBounds = true;
-            o.inSampleSize = VALUE_6;
-            // factor of downsizing the image
-
-            java.io.FileInputStream inputStream = new java.io.FileInputStream(file);
-            BitmapFactory.decodeStream(inputStream, null, o);
-            inputStream.close();
-
-            // Find the correct scale value. It should be the power of 2.
-            int scale = 1;
-            while(o.outWidth / scale / 2 >= REQUIRED_SIZE &&
-                  o.outHeight / scale / 2 >= REQUIRED_SIZE)
-            {
-                scale *= 2;
-            }
-
-            BitmapFactory.Options o2 = new BitmapFactory.Options();
-            o2.inSampleSize = scale;
-            inputStream = new java.io.FileInputStream(file);
-
-            Bitmap selectedBitmap = BitmapFactory.decodeStream(inputStream, null, o2);
-            inputStream.close();
-
-            // here i override the original image file
-            file.createNewFile();
-            java.io.FileOutputStream outputStream = new java.io.FileOutputStream(file);
-
-            selectedBitmap.compress(Bitmap.CompressFormat.JPEG, VALUE_80 , outputStream);
-
-            return file;
-        }
-        catch (Exception e)
-        {
-            return null;
-        }
     }
 
     static public String trfia_sync_type_to_str(int sync_type)
