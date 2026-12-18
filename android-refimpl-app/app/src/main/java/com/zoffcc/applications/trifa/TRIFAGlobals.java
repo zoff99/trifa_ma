@@ -102,7 +102,6 @@ public class TRIFAGlobals
     public static final String STD_FILEPROVIDER_AUTHORITY = MY_PACKAGE_NAME + ".std_fileprovider";
     public static final String EXT2_PROVIDER_AUTHORITY = MY_PACKAGE_NAME + ".ext2_provider";
     public static final String EXT1_FILEPROVIDER_AUTHORITY = MY_PACKAGE_NAME + ".ext1_fileprovider";
-    public static final int CONFERENCE_COOKIE_LENGTH = 35;
     public static final int CONFERENCE_ID_LENGTH = 32;
     public static final int GROUP_ID_LENGTH = 32;
 
@@ -163,7 +162,6 @@ public class TRIFAGlobals
     final static String FRIEND_AVATAR_FILENAME = "_____xyz____avatar.png";
 
     final static long AVATAR_INCOMING_MAX_BYTE_SIZE = 1 * 1024 * 1024; // limit incoming avatars at 1MByte size
-    final static long AVATAR_SELF_MAX_BYTE_SIZE = 1 * 1024 * 1024; // limit incoming avatars at 1MByte size
 
     final static long FT_OUTGOING_FILESIZE_BYTE_USE_STORAGE_FRAMEWORK =
             2 * 1024 * MiByte_BYTES; // above this size we need Storage Framework for outgoing FTs
@@ -178,7 +176,6 @@ public class TRIFAGlobals
     static final String LOG_FRIEND_INIT_NAME = "internal logger";
     static String LOG_FRIEND_TOXID = null;
 
-    final static int HIGHER_GLOBAL_VIDEO_BITRATE = 2500;
     final static int NORMAL_GLOBAL_VIDEO_BITRATE = 1200;
     final static int LOWER_GLOBAL_VIDEO_BITRATE = 250;
 
@@ -197,7 +194,6 @@ public class TRIFAGlobals
     static int GLOBAL_VIDEO_BITRATE = NORMAL_GLOBAL_VIDEO_BITRATE; // this works nice: 2500;
     static int GLOBAL_AUDIO_BITRATE = LOWER_GLOBAL_AUDIO_BITRATE; // allowed values: (xx>=6) && (xx<=510)
 
-    static final int MESSAGE_PAGING_LAST_PAGE_MARGIN = 40;
     static final String MESSAGE_PAGING_SHOW_OLDER_HASH = "00000000000000001";
     static final String MESSAGE_PAGING_SHOW_NEWER_HASH = "00000000000000002";
     static final String MESSAGE_PAGING_LOAD_ALL_HASH = "00000000000000003";
@@ -217,8 +213,6 @@ public class TRIFAGlobals
     final static int NGC_AUDIO_PCM_BUFFER_BYTES = 3840;
     final static int NGC_AUDIO_PCM_BUFFER_SAMPLES = 5760;
 
-    final static int VIDEO_DECODER_BUFFER_DELAY = 0; // 50; // delay video and audio playback this many milliseconds
-    final static int DECODER_VIDEO_ADD_DELAY_MS = 0; // -80; // additionally delay audio playback this many milliseconds
 
     final static int VIDEO_ENCODER_MAX_QUANTIZER_LOW = 63;
     final static int VIDEO_ENCODER_MAX_QUANTIZER_MED = 45;
@@ -239,14 +233,11 @@ public class TRIFAGlobals
     final static String GLOBAL_PLAY_DELAY_SETTING_NAME = "video_play_delay_ms4";
 
     static final int CAMPREVIEW_NUM_BUFFERS = 4;
-    static final float CAM_REMOVE_BACKGROUND_CONFIDENCE_THRESHOLD = 0.90f;
 
     static final String ORBOT_PROXY_HOST = "127.0.0.1";
     static final long ORBOT_PROXY_PORT = 9050;
 
     static final String GENERIC_TOR_USERAGENT = "Mozilla/5.0 (Windows NT 6.1; rv:60.0) Gecko/20100101 Firefox/60.0";
-    static final int PUSH_URL_TRIGGER_AGAIN_MAX_COUNT = 8;
-    static final int PUSH_URL_TRIGGER_AGAIN_SECONDS = 21;
     static final int PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_prev = 100;
     static final int PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_after = 1000;
 
@@ -273,7 +264,6 @@ public class TRIFAGlobals
     static final long UPDATE_MESSAGE_PROGRESS_AFTER_BYTES_SMALL_FILES = 8L * MAX_FILE_DATA_SIZE;
     static final long UPDATE_MESSAGE_PROGRESS_SMALL_FILE_IS_LESS_THAN_BYTES = 250000L; // less than this in bytes is a small file
 
-    static final int FILE_PICK_METHOD = 2;
     static final String TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY = "-1";
     static final int TRIFA_SYSTEM_MESSAGE_PEER_CHATCOLOR = Color.parseColor("#C35838"); // red-ish
 
@@ -282,13 +272,11 @@ public class TRIFAGlobals
     static final int FL_NOTIFICATION_ICON_SIZE_DP_SELECTED = 90;
     static final int FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED = 15;
 
-    static final String TOX_SERVICE_NOTIFICATION_TEXT_COLOR = "#3498DB"; // blue-ish
 
     static final int VIDEO_CODEC_VP8 = 0;
     static final int VIDEO_CODEC_H264 = 1;
     static final int VIDEO_CODEC_H265 = 2;
 
-    static final int MAX_LEN_TOXENCRYPTSAVE_PASSPHRASE = 256;
     static final int LEN_TRIFA_AUTOGEN_PASSWORD = 32;
     static final int LEN_TRIFA_MANUAL_PASSWORD_MIN_LEN = 7;
 
