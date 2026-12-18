@@ -27,10 +27,8 @@ package com.zoffcc.applications.trifa;
 
 import android.Manifest;
 import android.annotation.TargetApi;
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -56,60 +54,6 @@ public class PowerSaverHelper
     public enum DozeState
     {
         NORMAL_INTERACTIVE, DOZE_TURNED_ON_IDLE, NORMAL_NON_INTERACTIVE, ERROR_GETTING_STATE, IRRELEVANT_OLD_ANDROID_API, UNKNOWN_TOO_OLD_ANDROID_API_FOR_CHECKING
-    }
-
-    @NonNull
-    public static DozeState getDozeState(@NonNull Context context)
-    {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP)
-        {
-            return DozeState.IRRELEVANT_OLD_ANDROID_API;
-        }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
-        {
-            return DozeState.UNKNOWN_TOO_OLD_ANDROID_API_FOR_CHECKING;
-        }
-        final PowerManager pm = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
-        if (pm == null)
-        {
-            return DozeState.ERROR_GETTING_STATE;
-        }
-        return pm.isDeviceIdleMode() ? DozeState.DOZE_TURNED_ON_IDLE : pm.isInteractive() ? DozeState.NORMAL_INTERACTIVE : DozeState.NORMAL_NON_INTERACTIVE;
-
-
-
-
-
-
-
-
-
-
-    }
-
-    @NonNull
-    public static PowerSaveState getPowerSaveState(@NonNull Context context)
-    {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP)
-        {
-            return PowerSaveState.IRRELEVANT_OLD_ANDROID_API;
-        }
-        final PowerManager pm = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
-        if (pm == null)
-        {
-            return PowerSaveState.ERROR_GETTING_STATE;
-        }
-        return pm.isPowerSaveMode() ? PowerSaveState.ON : PowerSaveState.OFF;
-
-
-
-
-
-
-
-
-
-
     }
 
 
@@ -179,22 +123,6 @@ packageName) ? WhiteListedInBatteryOptimizations.WHITE_LISTED : WhiteListedInBat
                 break;
         }
         return intent;
-    }
-
-    /**
-     * registers a receiver to listen to power-save events. returns true iff succeeded to register the broadcastReceiver.
-     */
-    @TargetApi(Build.VERSION_CODES.M)
-    public static boolean registerPowerSaveReceiver(@NonNull Context context, @NonNull BroadcastReceiver receiver)
-    {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
-        {
-            return false;
-        }
-        IntentFilter filter = new IntentFilter();
-        filter.addAction(PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED);
-        context.registerReceiver(receiver, filter);
-        return true;
     }
 
 
