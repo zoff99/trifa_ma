@@ -247,10 +247,6 @@ public class HelperRelay
                         tox_conference_invite(tox_friend_by_public_key__wrapper(relay_public_key_string),
                                                         conf.tox_conference_number);  // kept for side effects (was assigned to unused variable "res")
 
-                        // Log.i(TAG,
-                        //       "invite_to_all_conferences_own_relay:confnum=" + conf.tox_conference_number + " res=" +
-                        //       res);
-
                     }
                 }
             }
