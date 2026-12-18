@@ -40,35 +40,7 @@ public class StartMainActivityWrapper extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
-        super.onCreate(savedInstanceState);
-
-        Log.i(TAG, "onCreate");
-
-        // need this for "dp2px" to work !! -------
-        // need this for "dp2px" to work !! -------
-        MainActivity.resources = this.getResources();
-        MainActivity.metrics = MainActivity.resources.getDisplayMetrics();
-        // need this for "dp2px" to work !! -------
-        // need this for "dp2px" to work !! -------
-
-        try
-        {
-            getIntent().getExtras();  // kept for side effects (was assigned to unused variable "extras")
-            // Log.i(TAG, "change_msg_notification:extras=" + extras + " i=" + getIntent());
-            String should_clear_notification_list = getIntent().getStringExtra("CLEAR_NEW_MESSAGE_NOTIFICATION");
-            Log.i(TAG, "change_msg_notification:extra:" + should_clear_notification_list);
-            if (should_clear_notification_list != null)
-            {
-                if (should_clear_notification_list.equalsIgnoreCase("1"))
-                {
-                    change_msg_notification(NOTIFICATION_EDIT_ACTION_EMPTY_THE_LIST.value, "", null, null);
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            Log.i(TAG, "change_msg_notification:EE01:" + e.getMessage());
-        }
+        on_create_handle_extras(savedInstanceState);
 
         boolean already_mounted = false;
 
@@ -138,6 +110,47 @@ public class StartMainActivityWrapper extends AppCompatActivity
                 startActivity(pattern);
                 finish();
             }
+        }
+    }
+
+    /** Part of onCreate(): handles the extras the app was started with. */
+    private void on_create_handle_extras(final Bundle savedInstanceState)
+    {
+        try
+        {
+            super.onCreate(savedInstanceState);
+
+            Log.i(TAG, "onCreate");
+
+            // need this for "dp2px" to work !! -------
+            // need this for "dp2px" to work !! -------
+            MainActivity.resources = this.getResources();
+            MainActivity.metrics = MainActivity.resources.getDisplayMetrics();
+            // need this for "dp2px" to work !! -------
+            // need this for "dp2px" to work !! -------
+
+            try
+            {
+                getIntent().getExtras();  // kept for side effects (was assigned to unused variable "extras")
+                // Log.i(TAG, "change_msg_notification:extras=" + extras + " i=" + getIntent());
+                String should_clear_notification_list = getIntent().getStringExtra("CLEAR_NEW_MESSAGE_NOTIFICATION");
+                Log.i(TAG, "change_msg_notification:extra:" + should_clear_notification_list);
+                if (should_clear_notification_list != null)
+                {
+                    if (should_clear_notification_list.equalsIgnoreCase("1"))
+                    {
+                        change_msg_notification(NOTIFICATION_EDIT_ACTION_EMPTY_THE_LIST.value, "", null, null);
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Log.i(TAG, "change_msg_notification:EE01:" + e.getMessage());
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 }
