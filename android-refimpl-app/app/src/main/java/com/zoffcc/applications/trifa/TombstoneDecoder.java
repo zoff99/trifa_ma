@@ -87,28 +87,7 @@ public class TombstoneDecoder
             // Root Field 16: map<uint32, Thread> threads
             if (fieldNum == VALUE_16 && wireType == 2)
             {
-                int mapEntryLength = (int) readVarint(bis);
-                byte[] mapEntryBuffer = readBytes(bis, mapEntryLength);
-
-                ByteArrayInputStream entryBis = new ByteArrayInputStream(mapEntryBuffer);
-                byte[] threadBuffer = null;
-
-                while (entryBis.available() > 0)
-                {
-                    int entryTag = (int) readVarint(entryBis);
-                    int entryFieldNum = entryTag >>> VALUE_3;
-                    int entryWireType = entryTag & VALUE_0X07;
-
-                    if (entryFieldNum == 2 && entryWireType == 2)
-                    {
-                        int threadLength = (int) readVarint(entryBis);
-                        threadBuffer = readBytes(entryBis, threadLength);
-                    }
-                    else
-                    {
-                        skipField(entryBis, entryWireType);
-                    }
-                }
+                byte[] threadBuffer = read_thread_buffer(bis);
 
                 if (threadBuffer != null)
                 {
@@ -161,6 +140,34 @@ public class TombstoneDecoder
                 skipField(bis, wireType);
             }
         }
+    }
+
+    /** Part of parseTombstoneForThread(): reads the thread block from the tombstone. */
+    private static byte[] read_thread_buffer(final ByteArrayInputStream bis) throws IOException
+    {
+        int mapEntryLength = (int) readVarint(bis);
+        byte[] mapEntryBuffer = readBytes(bis, mapEntryLength);
+
+        ByteArrayInputStream entryBis = new ByteArrayInputStream(mapEntryBuffer);
+        byte[] threadBuffer = null;
+
+        while (entryBis.available() > 0)
+        {
+            int entryTag = (int) readVarint(entryBis);
+            int entryFieldNum = entryTag >>> VALUE_3;
+            int entryWireType = entryTag & VALUE_0X07;
+
+            if (entryFieldNum == 2 && entryWireType == 2)
+            {
+                int threadLength = (int) readVarint(entryBis);
+                threadBuffer = readBytes(entryBis, threadLength);
+            }
+            else
+            {
+                skipField(entryBis, entryWireType);
+            }
+        }
+        return threadBuffer;
     }
 
     private static long parseThreadId(ByteArrayInputStream bis) throws IOException
