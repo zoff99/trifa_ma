@@ -962,4 +962,12 @@
     <string name="group_peer_unknown">невідомо</string>
     <string name="conf_userlist">Список користувачів</string>
     <string name="chat_file_too_large">Файл завеликий</string>
+    <string name="chat_friend_not_online">Друг не в мережі</string>
+    <string name="chat_call_start_error">ПОМИЛКА початку дзвінка</string>
+    <string name="call_could_not_answer">Не вдалося відповісти, спробуйте ще раз</string>
+    <string name="notify_incoming_message">Вхідне повідомлення</string>
+    <string name="friend_info_remove_push">видалити Push URL друга</string>
+    <string name="friend_info_remove_relay">видалити relay друга</string>
+    <string name="profile_new_nospam">створено нове випадкове значення NOSPAM</string>
+    <string name="share_not_implemented">Надсилання вмісту ...\nПоки не реалізовано через «Поділитися».</string>
 </resources>

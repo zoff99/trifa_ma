@@ -988,4 +988,12 @@
     <string name="group_peer_unknown">غير معروف</string>
     <string name="conf_userlist">قائمة المستخدمين</string>
     <string name="chat_file_too_large">الملف كبير جداً</string>
+    <string name="chat_friend_not_online">الصديق غير متصل</string>
+    <string name="chat_call_start_error">خطأ في بدء المكالمة</string>
+    <string name="call_could_not_answer">تعذر الرد، يرجى المحاولة مجدداً</string>
+    <string name="notify_incoming_message">رسالة واردة</string>
+    <string name="friend_info_remove_push">إزالة Push URL للصديق</string>
+    <string name="friend_info_remove_relay">إزالة relay للصديق</string>
+    <string name="profile_new_nospam">تم إنشاء قيمة NOSPAM عشوائية جديدة</string>
+    <string name="share_not_implemented">مشاركة المحتوى ...\nغير متاح بعد عبر المشاركة.</string>
 </resources>

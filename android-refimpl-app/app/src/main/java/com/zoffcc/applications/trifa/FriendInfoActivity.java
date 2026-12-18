@@ -392,7 +392,7 @@ public class FriendInfoActivity extends AppCompatActivity
                     fi_pushurl_textview.setText(spannable, TextView.BufferType.SPANNABLE);
                 }
 
-                remove_friend_pushurl_button.setText("remove Friend Push URL");
+                remove_friend_pushurl_button.setText(R.string.friend_info_remove_push);
                 // Removing the push URL stops push wake-ups for this friend,
                 // so ask the user before doing it.
                 remove_friend_pushurl_button.setOnClickListener(new View.OnClickListener()
@@ -430,7 +430,7 @@ public class FriendInfoActivity extends AppCompatActivity
                 copy_relay.setVisibility(View.VISIBLE);
                 fi_relay_pubkey_textview.setText(friend_relay_pubkey);
 
-                remove_friend_relay_button.setText("remove Friends Relay");
+                remove_friend_relay_button.setText(R.string.friend_info_remove_relay);
                 // Removing a relay cannot be undone here, so ask first.
                 remove_friend_relay_button.setOnClickListener(new View.OnClickListener()
                 {
@@ -679,7 +679,7 @@ public class FriendInfoActivity extends AppCompatActivity
                     {
                         try
                         {
-                            friend_num_msgs_text.setText("Messages: " + num_str_1);
+                            friend_num_msgs_text.setText(UiFormat.text(R.string.info_messages_count) + " " + num_str_1);
                         }
                         catch (Exception e)
                         {

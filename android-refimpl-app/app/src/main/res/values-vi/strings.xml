@@ -952,4 +952,12 @@
     <string name="group_peer_unknown">không rõ</string>
     <string name="conf_userlist">Danh sách người dùng</string>
     <string name="chat_file_too_large">Tệp quá lớn</string>
+    <string name="chat_friend_not_online">Bạn bè không trực tuyến</string>
+    <string name="chat_call_start_error">LỖI khi bắt đầu cuộc gọi</string>
+    <string name="call_could_not_answer">Không thể trả lời, vui lòng thử lại</string>
+    <string name="notify_incoming_message">Tin nhắn đến</string>
+    <string name="friend_info_remove_push">xóa Push URL của bạn bè</string>
+    <string name="friend_info_remove_relay">xóa relay của bạn bè</string>
+    <string name="profile_new_nospam">đã tạo giá trị NOSPAM ngẫu nhiên mới</string>
+    <string name="share_not_implemented">Chia sẻ nội dung ...\nChưa hỗ trợ qua chia sẻ.</string>
 </resources>

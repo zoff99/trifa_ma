@@ -954,4 +954,12 @@
     <string name="group_peer_unknown">அறியப்படாதது</string>
     <string name="conf_userlist">பயனர் பட்டியல்</string>
     <string name="chat_file_too_large">கோப்பு மிகப் பெரியது</string>
+    <string name="chat_friend_not_online">நண்பர் ஆன்லைனில் இல்லை</string>
+    <string name="chat_call_start_error">அழைப்பைத் தொடங்குவதில் பிழை</string>
+    <string name="call_could_not_answer">பதிலளிக்க முடியவில்லை, மீண்டும் முயலவும்</string>
+    <string name="notify_incoming_message">உள்வரும் செய்தி</string>
+    <string name="friend_info_remove_push">நண்பரின் Push URL-ஐ அகற்று</string>
+    <string name="friend_info_remove_relay">நண்பரின் relay-ஐ அகற்று</string>
+    <string name="profile_new_nospam">புதிய சீரற்ற NOSPAM மதிப்பு உருவாக்கப்பட்டது</string>
+    <string name="share_not_implemented">உள்ளடக்கத்தைப் பகிர் ...\nபகிர்வு வழியாக இன்னும் கிடைக்கவில்லை.</string>
 </resources>

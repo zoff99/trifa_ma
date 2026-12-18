@@ -954,4 +954,12 @@
     <string name="group_peer_unknown">ukjent</string>
     <string name="conf_userlist">Brukerliste</string>
     <string name="chat_file_too_large">Filen er for stor</string>
+    <string name="chat_friend_not_online">Vennen er ikke pålogget</string>
+    <string name="chat_call_start_error">FEIL ved start av anrop</string>
+    <string name="call_could_not_answer">Kunne ikke svare, prøv igjen</string>
+    <string name="notify_incoming_message">Innkommende melding</string>
+    <string name="friend_info_remove_push">fjern vennens Push-URL</string>
+    <string name="friend_info_remove_relay">fjern vennens relay</string>
+    <string name="profile_new_nospam">ny tilfeldig NOSPAM-verdi generert</string>
+    <string name="share_not_implemented">Del innhold ...\nIkke tilgjengelig via deling ennå.</string>
 </resources>

@@ -954,4 +954,12 @@
     <string name="group_peer_unknown">tundmatu</string>
     <string name="conf_userlist">Kasutajate loend</string>
     <string name="chat_file_too_large">Fail on liiga suur</string>
+    <string name="chat_friend_not_online">Sõber pole võrgus</string>
+    <string name="chat_call_start_error">VIGA kõne alustamisel</string>
+    <string name="call_could_not_answer">Vastamine ebaõnnestus, proovi uuesti</string>
+    <string name="notify_incoming_message">Saabuv sõnum</string>
+    <string name="friend_info_remove_push">eemalda sõbra Push URL</string>
+    <string name="friend_info_remove_relay">eemalda sõbra relay</string>
+    <string name="profile_new_nospam">loodi uus juhuslik NOSPAM-väärtus</string>
+    <string name="share_not_implemented">Sisu jagamine ...\nJagamise kaudu pole veel saadaval.</string>
 </resources>

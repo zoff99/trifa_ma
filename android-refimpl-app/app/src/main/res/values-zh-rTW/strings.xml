@@ -952,4 +952,12 @@
     <string name="group_peer_unknown">未知</string>
     <string name="conf_userlist">使用者清單</string>
     <string name="chat_file_too_large">檔案太大</string>
+    <string name="chat_friend_not_online">好友不在線上</string>
+    <string name="chat_call_start_error">通話啟動錯誤</string>
+    <string name="call_could_not_answer">無法接聽,請再試一次</string>
+    <string name="notify_incoming_message">收到訊息</string>
+    <string name="friend_info_remove_push">移除好友的 Push URL</string>
+    <string name="friend_info_remove_relay">移除好友的 relay</string>
+    <string name="profile_new_nospam">已產生新的隨機 NOSPAM 值</string>
+    <string name="share_not_implemented">分享內容 ...\n尚未支援透過分享實現。</string>
 </resources>

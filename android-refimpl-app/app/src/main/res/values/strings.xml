@@ -1105,4 +1105,12 @@
     <string name="group_peer_unknown">unknown</string>
     <string name="conf_userlist">Userlist</string>
     <string name="chat_file_too_large">File too large</string>
+    <string name="chat_friend_not_online">Friend not online</string>
+    <string name="chat_call_start_error">Call Start ERROR</string>
+    <string name="call_could_not_answer">Could not answer, please try again</string>
+    <string name="notify_incoming_message">Incoming Message</string>
+    <string name="friend_info_remove_push">remove Friend Push URL</string>
+    <string name="friend_info_remove_relay">remove Friends Relay</string>
+    <string name="profile_new_nospam">generated new Random NOSPAM value</string>
+    <string name="share_not_implemented">Share Content ...\nNot yet implemented via share.</string>
 </resources>

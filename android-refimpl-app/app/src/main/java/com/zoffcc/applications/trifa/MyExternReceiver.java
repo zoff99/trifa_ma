@@ -150,7 +150,7 @@ public class MyExternReceiver extends BroadcastReceiver
                                 Builder(context, "trifa_extern_msg_receiver_id").
                                 setSmallIcon(R.mipmap.ic_launcher).
                                 setContentTitle("TRIfA").
-                                setContentText("Incoming Message").
+                                setContentText(context.getString(R.string.notify_incoming_message)).
                                 setPriority(NotificationCompat.PRIORITY_HIGH).
                                 setCategory(NotificationCompat.CATEGORY_CALL).
                                 setAutoCancel(true).

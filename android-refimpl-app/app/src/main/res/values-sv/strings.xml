@@ -973,4 +973,12 @@
     <string name="group_peer_unknown">okänd</string>
     <string name="conf_userlist">Användarlista</string>
     <string name="chat_file_too_large">Filen är för stor</string>
+    <string name="chat_friend_not_online">Vännen är inte online</string>
+    <string name="chat_call_start_error">FEL vid start av samtal</string>
+    <string name="call_could_not_answer">Kunde inte svara, försök igen</string>
+    <string name="notify_incoming_message">Inkommande meddelande</string>
+    <string name="friend_info_remove_push">ta bort vännens Push-URL</string>
+    <string name="friend_info_remove_relay">ta bort vännens relay</string>
+    <string name="profile_new_nospam">nytt slumpmässigt NOSPAM-värde skapat</string>
+    <string name="share_not_implemented">Dela innehåll ...\nÄnnu inte tillgängligt via delning.</string>
 </resources>

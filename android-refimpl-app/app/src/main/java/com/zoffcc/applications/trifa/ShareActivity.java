@@ -200,7 +200,7 @@ public class ShareActivity extends AppCompatActivity
             setSupportActionBar(toolbar);
 
             t1 = (TextView) findViewById(R.id.text1);
-            t1.setText("Share Content ...\nNot yet implemented via share.");
+            t1.setText(R.string.share_not_implemented);
 
             Log.i(TAG, "onCreate");
 

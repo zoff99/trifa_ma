@@ -976,4 +976,12 @@
     <string name="group_peer_unknown">ناشناخته</string>
     <string name="conf_userlist">فهرست کاربران</string>
     <string name="chat_file_too_large">پرونده بیش از حد بزرگ است</string>
+    <string name="chat_friend_not_online">دوست برخط نیست</string>
+    <string name="chat_call_start_error">خطا در شروع تماس</string>
+    <string name="call_could_not_answer">پاسخ دادن ممکن نشد، لطفاً دوباره تلاش کنید</string>
+    <string name="notify_incoming_message">پیام ورودی</string>
+    <string name="friend_info_remove_push">حذف Push URL دوست</string>
+    <string name="friend_info_remove_relay">حذف relay دوست</string>
+    <string name="profile_new_nospam">مقدار تصادفی جدید NOSPAM ساخته شد</string>
+    <string name="share_not_implemented">هم‌رسانی محتوا ...\nهنوز از راه هم‌رسانی پیاده‌سازی نشده است.</string>
 </resources>

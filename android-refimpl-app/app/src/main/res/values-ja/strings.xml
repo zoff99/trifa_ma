@@ -952,4 +952,12 @@
     <string name="group_peer_unknown">不明</string>
     <string name="conf_userlist">ユーザーリスト</string>
     <string name="chat_file_too_large">ファイルが大きすぎます</string>
+    <string name="chat_friend_not_online">友達はオンラインではありません</string>
+    <string name="chat_call_start_error">通話開始エラー</string>
+    <string name="call_could_not_answer">応答できませんでした。もう一度お試しください</string>
+    <string name="notify_incoming_message">受信メッセージ</string>
+    <string name="friend_info_remove_push">友達の Push URL を削除</string>
+    <string name="friend_info_remove_relay">友達の relay を削除</string>
+    <string name="profile_new_nospam">新しいランダムな NOSPAM 値を生成しました</string>
+    <string name="share_not_implemented">コンテンツを共有 ...\n共有経由にはまだ対応していません。</string>
 </resources>

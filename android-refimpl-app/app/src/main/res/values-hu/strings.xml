@@ -1043,4 +1043,12 @@
     <string name="group_peer_unknown">ismeretlen</string>
     <string name="conf_userlist">Felhasználólista</string>
     <string name="chat_file_too_large">A fájl túl nagy</string>
+    <string name="chat_friend_not_online">A barát nincs online</string>
+    <string name="chat_call_start_error">HIBA a hívás indításakor</string>
+    <string name="call_could_not_answer">Nem sikerült fogadni, próbáld újra</string>
+    <string name="notify_incoming_message">Bejövő üzenet</string>
+    <string name="friend_info_remove_push">a barát Push URL-jének eltávolítása</string>
+    <string name="friend_info_remove_relay">a barát relay-ének eltávolítása</string>
+    <string name="profile_new_nospam">új véletlen NOSPAM érték létrehozva</string>
+    <string name="share_not_implemented">Tartalom megosztása ...\nMegosztáson keresztül még nem érhető el.</string>
 </resources>

@@ -981,4 +981,12 @@
     <string name="group_peer_unknown">sconosciuto</string>
     <string name="conf_userlist">Elenco utenti</string>
     <string name="chat_file_too_large">File troppo grande</string>
+    <string name="chat_friend_not_online">Amico non online</string>
+    <string name="chat_call_start_error">ERRORE di avvio chiamata</string>
+    <string name="call_could_not_answer">Impossibile rispondere, riprova</string>
+    <string name="notify_incoming_message">Messaggio in arrivo</string>
+    <string name="friend_info_remove_push">rimuovi l\'URL Push dell\'amico</string>
+    <string name="friend_info_remove_relay">rimuovi il relay dell\'amico</string>
+    <string name="profile_new_nospam">generato un nuovo valore NOSPAM casuale</string>
+    <string name="share_not_implemented">Condividi contenuto ...\nNon ancora disponibile tramite condivisione.</string>
 </resources>

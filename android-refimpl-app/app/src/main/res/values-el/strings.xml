@@ -961,4 +961,12 @@
     <string name="group_peer_unknown">άγνωστο</string>
     <string name="conf_userlist">Λίστα χρηστών</string>
     <string name="chat_file_too_large">Το αρχείο είναι πολύ μεγάλο</string>
+    <string name="chat_friend_not_online">Ο φίλος δεν είναι συνδεδεμένος</string>
+    <string name="chat_call_start_error">ΣΦΑΛΜΑ έναρξης κλήσης</string>
+    <string name="call_could_not_answer">Δεν ήταν δυνατή η απάντηση, δοκιμάστε ξανά</string>
+    <string name="notify_incoming_message">Εισερχόμενο μήνυμα</string>
+    <string name="friend_info_remove_push">αφαίρεση του Push URL του φίλου</string>
+    <string name="friend_info_remove_relay">αφαίρεση του relay του φίλου</string>
+    <string name="profile_new_nospam">δημιουργήθηκε νέα τυχαία τιμή NOSPAM</string>
+    <string name="share_not_implemented">Κοινή χρήση περιεχομένου ...\nΔεν υποστηρίζεται ακόμη μέσω κοινής χρήσης.</string>
 </resources>

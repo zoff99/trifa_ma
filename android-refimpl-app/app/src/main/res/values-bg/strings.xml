@@ -954,4 +954,12 @@
     <string name="group_peer_unknown">неизвестно</string>
     <string name="conf_userlist">Списък с потребители</string>
     <string name="chat_file_too_large">Файлът е твърде голям</string>
+    <string name="chat_friend_not_online">Приятелят не е онлайн</string>
+    <string name="chat_call_start_error">ГРЕШКА при започване на разговор</string>
+    <string name="call_could_not_answer">Неуспешно отговаряне, опитайте отново</string>
+    <string name="notify_incoming_message">Входящо съобщение</string>
+    <string name="friend_info_remove_push">премахване на Push URL на приятеля</string>
+    <string name="friend_info_remove_relay">премахване на relay на приятеля</string>
+    <string name="profile_new_nospam">създадена е нова случайна стойност NOSPAM</string>
+    <string name="share_not_implemented">Споделяне на съдържание ...\nВсе още не е налично чрез споделяне.</string>
 </resources>

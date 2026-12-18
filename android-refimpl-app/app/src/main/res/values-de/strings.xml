@@ -976,4 +976,12 @@
     <string name="group_peer_unknown">unbekannt</string>
     <string name="conf_userlist">Benutzerliste</string>
     <string name="chat_file_too_large">Datei zu groß</string>
+    <string name="chat_friend_not_online">Freund nicht online</string>
+    <string name="chat_call_start_error">FEHLER beim Anrufstart</string>
+    <string name="call_could_not_answer">Annehmen nicht möglich, bitte erneut versuchen</string>
+    <string name="notify_incoming_message">Eingehende Nachricht</string>
+    <string name="friend_info_remove_push">Push-URL des Freundes entfernen</string>
+    <string name="friend_info_remove_relay">Relay des Freundes entfernen</string>
+    <string name="profile_new_nospam">neuer zufälliger NOSPAM-Wert erzeugt</string>
+    <string name="share_not_implemented">Inhalt teilen ...\nÜber Teilen noch nicht umgesetzt.</string>
 </resources>

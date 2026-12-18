@@ -511,7 +511,7 @@ public class ProfileActivity extends AppCompatActivity
                 try
                 {
                     set_new_random_nospam_value();
-                    Toast.makeText(v.getContext(), "generated new Random NOSPAM value", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(v.getContext(), R.string.profile_new_nospam, Toast.LENGTH_SHORT).show();
 
                     // ---- change display to the new ToxID ----
                     update_toxid_display();

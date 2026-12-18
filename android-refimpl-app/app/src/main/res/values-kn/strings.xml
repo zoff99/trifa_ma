@@ -995,4 +995,12 @@
     <string name="group_peer_unknown">ಅಪರಿಚಿತ</string>
     <string name="conf_userlist">ಬಳಕೆದಾರರ ಪಟ್ಟಿ</string>
     <string name="chat_file_too_large">ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ</string>
+    <string name="chat_friend_not_online">ಸ್ನೇಹಿತರು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿಲ್ಲ</string>
+    <string name="chat_call_start_error">ಕರೆ ಪ್ರಾರಂಭಿಸುವಲ್ಲಿ ದೋಷ</string>
+    <string name="call_could_not_answer">ಉತ್ತರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="notify_incoming_message">ಒಳಬರುವ ಸಂದೇಶ</string>
+    <string name="friend_info_remove_push">ಸ್ನೇಹಿತರ Push URL ತೆಗೆದುಹಾಕಿ</string>
+    <string name="friend_info_remove_relay">ಸ್ನೇಹಿತರ relay ತೆಗೆದುಹಾಕಿ</string>
+    <string name="profile_new_nospam">ಹೊಸ ಯಾದೃಚ್ಛಿಕ NOSPAM ಮೌಲ್ಯ ರಚಿಸಲಾಗಿದೆ</string>
+    <string name="share_not_implemented">ವಿಷಯ ಹಂಚಿಕೊಳ್ಳಿ ...\nಹಂಚಿಕೆಯ ಮೂಲಕ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.</string>
 </resources>

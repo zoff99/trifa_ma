@@ -978,4 +978,12 @@
     <string name="group_peer_unknown">अज्ञात</string>
     <string name="conf_userlist">उपयोगकर्ता सूची</string>
     <string name="chat_file_too_large">फ़ाइल बहुत बड़ी है</string>
+    <string name="chat_friend_not_online">मित्र ऑनलाइन नहीं है</string>
+    <string name="chat_call_start_error">कॉल शुरू करने में त्रुटि</string>
+    <string name="call_could_not_answer">उत्तर नहीं दिया जा सका, कृपया फिर प्रयास करें</string>
+    <string name="notify_incoming_message">आने वाला संदेश</string>
+    <string name="friend_info_remove_push">मित्र का Push URL हटाएँ</string>
+    <string name="friend_info_remove_relay">मित्र का relay हटाएँ</string>
+    <string name="profile_new_nospam">नया यादृच्छिक NOSPAM मान बनाया गया</string>
+    <string name="share_not_implemented">सामग्री साझा करें ...\nसाझा करने के माध्यम से अभी उपलब्ध नहीं है।</string>
 </resources>

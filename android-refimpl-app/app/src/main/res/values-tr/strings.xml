@@ -981,4 +981,12 @@
     <string name="group_peer_unknown">bilinmiyor</string>
     <string name="conf_userlist">Kullanıcı listesi</string>
     <string name="chat_file_too_large">Dosya çok büyük</string>
+    <string name="chat_friend_not_online">Arkadaş çevrimiçi değil</string>
+    <string name="chat_call_start_error">Arama başlatma HATASI</string>
+    <string name="call_could_not_answer">Yanıtlanamadı, lütfen tekrar deneyin</string>
+    <string name="notify_incoming_message">Gelen mesaj</string>
+    <string name="friend_info_remove_push">arkadaşın Push URL\'sini kaldır</string>
+    <string name="friend_info_remove_relay">arkadaşın relay\'ini kaldır</string>
+    <string name="profile_new_nospam">yeni rastgele NOSPAM değeri oluşturuldu</string>
+    <string name="share_not_implemented">İçerik paylaş ...\nPaylaşım üzerinden henüz kullanılamıyor.</string>
 </resources>

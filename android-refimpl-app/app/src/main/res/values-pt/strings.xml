@@ -964,4 +964,12 @@
     <string name="group_peer_unknown">desconhecido</string>
     <string name="conf_userlist">Lista de utilizadores</string>
     <string name="chat_file_too_large">Ficheiro demasiado grande</string>
+    <string name="chat_friend_not_online">Amigo não está online</string>
+    <string name="chat_call_start_error">ERRO ao iniciar chamada</string>
+    <string name="call_could_not_answer">Não foi possível atender, tente novamente</string>
+    <string name="notify_incoming_message">Mensagem recebida</string>
+    <string name="friend_info_remove_push">remover URL Push do amigo</string>
+    <string name="friend_info_remove_relay">remover relay do amigo</string>
+    <string name="profile_new_nospam">gerado novo valor NOSPAM aleatório</string>
+    <string name="share_not_implemented">Partilhar conteúdo ...\nAinda não disponível através de partilha.</string>
 </resources>

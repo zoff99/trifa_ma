@@ -987,4 +987,12 @@
     <string name="group_peer_unknown">неизвестно</string>
     <string name="conf_userlist">Список пользователей</string>
     <string name="chat_file_too_large">Файл слишком большой</string>
+    <string name="chat_friend_not_online">Друг не в сети</string>
+    <string name="chat_call_start_error">ОШИБКА начала звонка</string>
+    <string name="call_could_not_answer">Не удалось ответить, попробуйте ещё раз</string>
+    <string name="notify_incoming_message">Входящее сообщение</string>
+    <string name="friend_info_remove_push">удалить Push URL друга</string>
+    <string name="friend_info_remove_relay">удалить relay друга</string>
+    <string name="profile_new_nospam">создано новое случайное значение NOSPAM</string>
+    <string name="share_not_implemented">Отправка содержимого ...\nПока не реализовано через «Поделиться».</string>
 </resources>

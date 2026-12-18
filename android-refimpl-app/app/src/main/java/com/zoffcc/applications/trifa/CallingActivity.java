@@ -1822,7 +1822,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 Log.i(TAG, "accept_drag:answer button pressed");
                 if (!HelperCall.accept_call(Callstate.get()))
                 {
-                    Toast.makeText(context_s, "Could not answer, please try again", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context_s, R.string.call_could_not_answer, Toast.LENGTH_SHORT).show();
                     reset_answer_drag();
                     return;
                 }

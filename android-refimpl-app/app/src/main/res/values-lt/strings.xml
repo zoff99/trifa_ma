@@ -965,4 +965,12 @@
     <string name="group_peer_unknown">nežinoma</string>
     <string name="conf_userlist">Naudotojų sąrašas</string>
     <string name="chat_file_too_large">Failas per didelis</string>
+    <string name="chat_friend_not_online">Draugas neprisijungęs</string>
+    <string name="chat_call_start_error">Skambučio pradžios KLAIDA</string>
+    <string name="call_could_not_answer">Nepavyko atsiliepti, bandykite dar kartą</string>
+    <string name="notify_incoming_message">Gaunama žinutė</string>
+    <string name="friend_info_remove_push">pašalinti draugo Push URL</string>
+    <string name="friend_info_remove_relay">pašalinti draugo relay</string>
+    <string name="profile_new_nospam">sukurta nauja atsitiktinė NOSPAM reikšmė</string>
+    <string name="share_not_implemented">Bendrinti turinį ...\nPer bendrinimą dar nepalaikoma.</string>
 </resources>

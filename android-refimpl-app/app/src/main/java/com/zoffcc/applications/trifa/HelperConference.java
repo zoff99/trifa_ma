@@ -93,7 +93,7 @@ public class HelperConference
                 }
 
                 MainActivity.clipboard.setPrimaryClip(ClipData.newPlainText("", copy_text.toString()));
-                Toast.makeText(c, "copied to Clipboard", Toast.LENGTH_SHORT).show();
+                Toast.makeText(c, R.string.info_copied, Toast.LENGTH_SHORT).show();
                 MainActivity.selected_conference_messages.clear();
 
                 try
@@ -154,7 +154,7 @@ public class HelperConference
                 }
 
                 MainActivity.clipboard.setPrimaryClip(ClipData.newPlainText("", copy_text.toString()));
-                Toast.makeText(c, "copied to Clipboard", Toast.LENGTH_SHORT).show();
+                Toast.makeText(c, R.string.info_copied, Toast.LENGTH_SHORT).show();
                 MainActivity.selected_group_messages.clear();
 
                 try

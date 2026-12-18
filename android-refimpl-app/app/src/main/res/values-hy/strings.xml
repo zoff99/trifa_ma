@@ -954,4 +954,12 @@
     <string name="group_peer_unknown">անհայտ</string>
     <string name="conf_userlist">Օգտատերերի ցուցակ</string>
     <string name="chat_file_too_large">Ֆայլը չափազանց մեծ է</string>
+    <string name="chat_friend_not_online">Ընկերն առցանց չէ</string>
+    <string name="chat_call_start_error">Զանգի մեկնարկի ՍԽԱԼ</string>
+    <string name="call_could_not_answer">Չհաջողվեց պատասխանել, նորից փորձեք</string>
+    <string name="notify_incoming_message">Մուտքային հաղորդագրություն</string>
+    <string name="friend_info_remove_push">հեռացնել ընկերոջ Push URL-ը</string>
+    <string name="friend_info_remove_relay">հեռացնել ընկերոջ relay-ը</string>
+    <string name="profile_new_nospam">ստեղծվեց նոր պատահական NOSPAM արժեք</string>
+    <string name="share_not_implemented">Կիսել բովանդակությունը ...\nԿիսվելու միջոցով դեռ հասանելի չէ։</string>
 </resources>

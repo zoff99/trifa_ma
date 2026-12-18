@@ -993,4 +993,12 @@
     <string name="group_peer_unknown">未知</string>
     <string name="conf_userlist">用户列表</string>
     <string name="chat_file_too_large">文件太大</string>
+    <string name="chat_friend_not_online">好友不在线</string>
+    <string name="chat_call_start_error">呼叫启动错误</string>
+    <string name="call_could_not_answer">无法接听,请重试</string>
+    <string name="notify_incoming_message">收到消息</string>
+    <string name="friend_info_remove_push">移除好友的 Push URL</string>
+    <string name="friend_info_remove_relay">移除好友的 relay</string>
+    <string name="profile_new_nospam">已生成新的随机 NOSPAM 值</string>
+    <string name="share_not_implemented">分享内容 ...\n尚未支持通过分享实现。</string>
 </resources>

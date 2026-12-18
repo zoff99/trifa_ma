@@ -954,4 +954,12 @@
     <string name="group_peer_unknown">onbekend</string>
     <string name="conf_userlist">Gebruikerslijst</string>
     <string name="chat_file_too_large">Bestand te groot</string>
+    <string name="chat_friend_not_online">Vriend niet online</string>
+    <string name="chat_call_start_error">FOUT bij starten van oproep</string>
+    <string name="call_could_not_answer">Kon niet opnemen, probeer het opnieuw</string>
+    <string name="notify_incoming_message">Inkomend bericht</string>
+    <string name="friend_info_remove_push">Push-URL van vriend verwijderen</string>
+    <string name="friend_info_remove_relay">Relay van vriend verwijderen</string>
+    <string name="profile_new_nospam">nieuwe willekeurige NOSPAM-waarde gemaakt</string>
+    <string name="share_not_implemented">Inhoud delen ...\nNog niet beschikbaar via delen.</string>
 </resources>

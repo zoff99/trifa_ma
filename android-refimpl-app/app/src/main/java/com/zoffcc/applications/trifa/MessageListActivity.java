@@ -2567,7 +2567,7 @@ public class MessageListActivity extends AppCompatActivity
             if (Callstate.count_active() > 0)
             {
                 // do not cover the running call with the waiting screen
-                Toast.makeText(this, "Friend not online", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.chat_friend_not_online, Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -2600,7 +2600,7 @@ public class MessageListActivity extends AppCompatActivity
             Log.i(TAG, "TOX:friend offline");
             try
             {
-                Toast.makeText(this, "Friend not online", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.chat_friend_not_online, Toast.LENGTH_SHORT).show();
             }
             catch (Exception e)
             {
@@ -2667,7 +2667,7 @@ public class MessageListActivity extends AppCompatActivity
                         {
                             // no call, so no call screen either
                             Callstate.get().reset_values();
-                            Toast.makeText(context_s, "Call Start ERROR", LENGTH_LONG).show();
+                            Toast.makeText(context_s, R.string.chat_call_start_error, LENGTH_LONG).show();
                             return;
                         }
 
