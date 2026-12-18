@@ -149,24 +149,7 @@ public class ImageviewerActivity extends AppCompatActivity
 
                     boolean is_uri = gm.filename_fullpath.startsWith("content://")
                                      || gm.filename_fullpath.startsWith("file://");
-                    if (is_uri)
-                    {
-                        m.setfile_uri(gm.filename_fullpath);
-                        if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
-                        {
-                            m.storage_frame_work = true;
-                        }
-                    }
-                    else if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
-                    {
-                        if (gm.filename_fullpath.contains(MainActivity.SD_CARD_FILES_OUTGOING_WRAPPER_DIR))
-                        {
-                            m.storage_frame_work = true;
-                            m.setfile_uri(gm.filename_fullpath);
-                        }
-                    }
-
-                    imageMessages.add(m);
+                    set_group_image_uri(gm, m, is_uri);
                     if (!(gm.filename_fullpath.equals(image_filename)))
                     {
                         continue;
@@ -193,30 +176,7 @@ public class ImageviewerActivity extends AppCompatActivity
                     {
                         continue;
                     }
-                    Message_for_img m2 = new Message_for_img();
-                    m2.filename_fullpath = msg.filename_fullpath;
-                    m2.id = msg.id;
-                    m2.sent_timestamp = msg.sent_timestamp;
-                    m2.sent_timestamp_ms = msg.sent_timestamp_ms;
-                    m2.direction = msg.direction;
-                    m2.storage_frame_work = msg.storage_frame_work;
-
-                    boolean is_uri = msg.filename_fullpath.startsWith("content://")
-                                     || msg.filename_fullpath.startsWith("file://");
-                    if (is_uri)
-                    {
-                        m2.setfile_uri(msg.filename_fullpath);
-                        if (msg.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
-                        {
-                            m2.storage_frame_work = true;
-                        }
-                    }
-                    else if (msg.storage_frame_work)
-                    {
-                        m2.setfile_uri(msg.filename_fullpath);
-                    }
-
-                    imageMessages.add(m2);
+                    add_friend_image(msg);
                     if (!(msg.filename_fullpath.equals(image_filename)))
                     {
                         continue;
@@ -245,6 +205,58 @@ public class ImageviewerActivity extends AppCompatActivity
         }
 
         setup_pager_and_buttons(recyclerView, btnShare, currentImageIndex);
+    }
+
+    /** Part of onCreate(): sets the uri of a group image. */
+    private void set_group_image_uri(final GroupMessage gm, final Message_for_img m, final boolean is_uri) throws Exception
+    {
+        if (is_uri)
+        {
+            m.setfile_uri(gm.filename_fullpath);
+            if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
+            {
+                m.storage_frame_work = true;
+            }
+        }
+        else if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
+        {
+            if (gm.filename_fullpath.contains(MainActivity.SD_CARD_FILES_OUTGOING_WRAPPER_DIR))
+            {
+                m.storage_frame_work = true;
+                m.setfile_uri(gm.filename_fullpath);
+            }
+        }
+
+        imageMessages.add(m);
+    }
+
+    /** Part of onCreate(): adds one friend image to the list. */
+    private void add_friend_image(final Message msg) throws Exception
+    {
+        Message_for_img m2 = new Message_for_img();
+        m2.filename_fullpath = msg.filename_fullpath;
+        m2.id = msg.id;
+        m2.sent_timestamp = msg.sent_timestamp;
+        m2.sent_timestamp_ms = msg.sent_timestamp_ms;
+        m2.direction = msg.direction;
+        m2.storage_frame_work = msg.storage_frame_work;
+
+        boolean is_uri = msg.filename_fullpath.startsWith("content://")
+                         || msg.filename_fullpath.startsWith("file://");
+        if (is_uri)
+        {
+            m2.setfile_uri(msg.filename_fullpath);
+            if (msg.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
+            {
+                m2.storage_frame_work = true;
+            }
+        }
+        else if (msg.storage_frame_work)
+        {
+            m2.setfile_uri(msg.filename_fullpath);
+        }
+
+        imageMessages.add(m2);
     }
 
     /** Part of onCreate(): sets up the image pager and the share and info buttons. */
