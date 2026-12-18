@@ -108,73 +108,7 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
     {
         try
         {
-            AboutPage aboutPage = new AboutPage(this).
-                    isRTL(false).
-                    setImage(R.drawable.web_hi_res_512).
-                    addWebsite("https://github.com/zoff99/trifa_ma/blob/master/README.md");
-
-            add_about_page_links(aboutPage);
-
-            //  --------------------------------
-            Element el2 = null;
-            //  --------------------------------
-            //  --------------------------------
-            //  --------------------------------
-            //  --------- used libs ------------
-            el2 = new Element();
-            el2.setTitle(getString(R.string.Aboutpage_8));
-            el2.setIconDrawable(R.drawable.about_icon_github);
-            aboutPage.addItem(el2);
-            //  --------------------------------
-            add_library_link(aboutPage, "com.mikepenz:materialdrawer", "https://github.com/mikepenz/MaterialDrawer");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.mikepenz:google-material-typeface", "https://github.com/mikepenz/Android-Iconics");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.mikepenz:fontawesome-typeface", "https://github.com/mikepenz/Android-Iconics");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.mikepenz:material-design-iconic-typeface", "https://github.com/mikepenz/Android-Iconics");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.google.zxing:core", "https://github.com/zxing/zxing");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.github.piasy:rxandroidaudio", "https://github.com/Piasy/RxAndroidAudio");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.daimajia.swipelayout:library", "https://github.com/daimajia/AndroidSwipeLayout");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.github.zoff99:pkgs_guardianprojectIOCipher", "https://github.com/zoff99/pkgs_guardianprojectIOCipher");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.github.zoff99:pkgs_zoffccAndroidJDBC", "https://github.com/zoff99/pkgs_zoffccAndroidJDBC");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.github.zoff99:pkgs_hotchemiPermissionsdispatcher", "https://github.com/zoff99/pkgs_hotchemiPermissionsdispatcher");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.github.angads25:filepicker", "https://github.com/Angads25/android-filepicker");
-            //  --------------------------------
-            add_library_link(aboutPage, "io.github.l4digital:fastscroll", "https://github.com/L4Digital/FastScroll");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.vanniktech:emoji-google", "https://github.com/vanniktech/Emoji");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.github.bumptech.glide:glide", "https://github.com/bumptech/glide");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.github.zoff99:pkgs_ToxAndroidRefImpl", "https://github.com/zoff99/pkgs_ToxAndroidRefImpl");
-            //  --------------------------------
-            add_library_link(aboutPage, "info.guardianproject.netcipher", "https://github.com/guardianproject/NetCipher");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.google.code.gson", "https://github.com/google/gson");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.github.medyo:android-about-page", "https://github.com/medyo/android-about-page");
-            //  --------------------------------
-            add_library_link(aboutPage, "de.hdodenhof:circleimageview", "https://github.com/hdodenhof/CircleImageView");
-            //  --------------------------------
-            add_library_link(aboutPage, "me.zhanghai.android.patternlock:library", "https://github.com/zhanghai/PatternLock");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.github.zoff99:pkgs_armchaAutoLinkTextView", "https://github.com/zoff99/pkgs_armchaAutoLinkTextView");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.squareup.okhttp3", "https://github.com/square/okhttp");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.daimajia.numberprogressbar", "https://github.com/daimajia/NumberProgressBar");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.github.lawloretienne:discreteslider", "https://github.com/lawloretienne/DiscreteSlider");
-            //  --------------------------------
-            add_library_link(aboutPage, "com.github.YarikSOffice:lingver", "https://github.com/YarikSOffice/lingver");
+            AboutPage aboutPage = create_about_page_with_libraries();
             //  --------------------------------
             //  --------- used libs ------------
 
@@ -185,6 +119,79 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
             e.printStackTrace();
             Log.i(TAG, "onCreate:EE1:" + e.getMessage());
         }
+    }
+
+    /** Part of buildAboutPage(): creates the about page with the links and the list of used libraries. */
+    private AboutPage create_about_page_with_libraries() throws Exception
+    {
+        AboutPage aboutPage = new AboutPage(this).
+                isRTL(false).
+                setImage(R.drawable.web_hi_res_512).
+                addWebsite("https://github.com/zoff99/trifa_ma/blob/master/README.md");
+
+        add_about_page_links(aboutPage);
+
+        //  --------------------------------
+        Element el2 = null;
+        //  --------------------------------
+        //  --------------------------------
+        //  --------------------------------
+        //  --------- used libs ------------
+        el2 = new Element();
+        el2.setTitle(getString(R.string.Aboutpage_8));
+        el2.setIconDrawable(R.drawable.about_icon_github);
+        aboutPage.addItem(el2);
+        //  --------------------------------
+        add_library_link(aboutPage, "com.mikepenz:materialdrawer", "https://github.com/mikepenz/MaterialDrawer");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.mikepenz:google-material-typeface", "https://github.com/mikepenz/Android-Iconics");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.mikepenz:fontawesome-typeface", "https://github.com/mikepenz/Android-Iconics");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.mikepenz:material-design-iconic-typeface", "https://github.com/mikepenz/Android-Iconics");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.google.zxing:core", "https://github.com/zxing/zxing");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.github.piasy:rxandroidaudio", "https://github.com/Piasy/RxAndroidAudio");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.daimajia.swipelayout:library", "https://github.com/daimajia/AndroidSwipeLayout");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.github.zoff99:pkgs_guardianprojectIOCipher", "https://github.com/zoff99/pkgs_guardianprojectIOCipher");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.github.zoff99:pkgs_zoffccAndroidJDBC", "https://github.com/zoff99/pkgs_zoffccAndroidJDBC");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.github.zoff99:pkgs_hotchemiPermissionsdispatcher", "https://github.com/zoff99/pkgs_hotchemiPermissionsdispatcher");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.github.angads25:filepicker", "https://github.com/Angads25/android-filepicker");
+        //  --------------------------------
+        add_library_link(aboutPage, "io.github.l4digital:fastscroll", "https://github.com/L4Digital/FastScroll");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.vanniktech:emoji-google", "https://github.com/vanniktech/Emoji");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.github.bumptech.glide:glide", "https://github.com/bumptech/glide");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.github.zoff99:pkgs_ToxAndroidRefImpl", "https://github.com/zoff99/pkgs_ToxAndroidRefImpl");
+        //  --------------------------------
+        add_library_link(aboutPage, "info.guardianproject.netcipher", "https://github.com/guardianproject/NetCipher");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.google.code.gson", "https://github.com/google/gson");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.github.medyo:android-about-page", "https://github.com/medyo/android-about-page");
+        //  --------------------------------
+        add_library_link(aboutPage, "de.hdodenhof:circleimageview", "https://github.com/hdodenhof/CircleImageView");
+        //  --------------------------------
+        add_library_link(aboutPage, "me.zhanghai.android.patternlock:library", "https://github.com/zhanghai/PatternLock");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.github.zoff99:pkgs_armchaAutoLinkTextView", "https://github.com/zoff99/pkgs_armchaAutoLinkTextView");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.squareup.okhttp3", "https://github.com/square/okhttp");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.daimajia.numberprogressbar", "https://github.com/daimajia/NumberProgressBar");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.github.lawloretienne:discreteslider", "https://github.com/lawloretienne/DiscreteSlider");
+        //  --------------------------------
+        add_library_link(aboutPage, "com.github.YarikSOffice:lingver", "https://github.com/YarikSOffice/lingver");
+        return aboutPage;
     }
 
     /** Part of buildAboutPage(): adds the website, source code and commit links to the about page. */
