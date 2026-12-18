@@ -190,19 +190,6 @@ public class GroupGroupAudioService extends Service
                     e.printStackTrace();
                 }
 
-                /* --------- do not start audorecording yet
-                try
-                {
-                    if (AudioRecording.stopped)
-                    {
-                        audio_thread = new AudioRecording();
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-                */
                 // ------------- START Audio playing -------------
                 // ------------- START Audio playing -------------
                 // ------------- START Audio playing -------------
