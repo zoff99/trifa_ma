@@ -1977,6 +1977,13 @@ public class ChatTabPanel
             // the play mark sits in the middle, so it is only shown on top of a video
             // thumbnail (see show_video_thumb). Without one, the video icon is there.
             view.findViewById(R.id.chat_tab_thumb_play).setVisibility(View.GONE);
+            // small lock for files that are stored in the encrypted VFS
+            final View vfs_mark = view.findViewById(R.id.chat_tab_thumb_vfs);
+            if (vfs_mark != null)
+            {
+                final boolean in_vfs = (item.source == ChatVoiceWaveformExtractor.SOURCE_VFS);
+                vfs_mark.setVisibility(in_vfs ? View.VISIBLE : View.GONE);
+            }
             kind_icon.setImageResource(ChatUI.ftTypeIcon(item.mime, item.filename));
             if (item.kind == ChatUI.FT_KIND_IMAGE)
             {

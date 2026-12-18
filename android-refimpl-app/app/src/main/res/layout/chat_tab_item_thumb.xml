@@ -32,6 +32,19 @@
         app:srcCompat="@drawable/chat_ic_play"
         app:tint="@android:color/white" />
 
+    <!-- files in the encrypted VFS: small lock in a green circle, top end corner -->
+    <ImageView
+        android:id="@+id/chat_tab_thumb_vfs"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="4dp"
+        android:background="@drawable/chat_vfs_dot_bg"
+        android:contentDescription="@string/vfs_badge"
+        android:padding="4dp"
+        android:visibility="gone"
+        app:srcCompat="@drawable/chat_ic_vfs_lock" />
+
     <View
         android:id="@+id/chat_tab_thumb_tint"
         android:layout_width="match_parent"
