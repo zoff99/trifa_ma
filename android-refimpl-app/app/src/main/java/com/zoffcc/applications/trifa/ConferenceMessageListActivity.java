@@ -197,11 +197,6 @@ public class ConferenceMessageListActivity extends AppCompatActivity
         // Create the AccountHeader
         buildConferenceDrawerHeader();
 
-        //        PrimaryDrawerItem item1 = new PrimaryDrawerItem().withIdentifier(1).
-        //                withIdentifier(1L).
-        //                withName("User1").
-        //                withIcon(GoogleMaterial.Icon.gmd_face);
-
 
         // peers_in_list_next_num = 1;
         lookup_peer_listnum_pubkey.clear();
