@@ -61,41 +61,8 @@ public class ConferencePeerInfoActivity extends AppCompatActivity
 
         try
         {
-            FriendList fl_temp = null;
-            boolean have_avatar_for_pubkey = false;
-
-            try
-            {
-                fl_temp = (FriendList) orma.selectFromFriendList().
-                    tox_public_key_stringEq(peer_pubkey).toList().get(0);
-
-                if ((fl_temp.avatar_filename != null) && (fl_temp.avatar_pathname != null))
-                {
-                    info.guardianproject.iocipher.File f1 = null;
-                    try
-                    {
-                        f1 = new info.guardianproject.iocipher.File(
-                            fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename);
-                        if (f1.length() > 0)
-                        {
-                            have_avatar_for_pubkey = true;
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-                else
-                {
-                    have_avatar_for_pubkey = false;
-                }
-            }
-            catch (Exception e)
-            {
-                // e.printStackTrace();
-                have_avatar_for_pubkey = false;
-            }
+            final FriendList fl_temp = AvatarHelper.friend_with_avatar_file(peer_pubkey);
+            final boolean have_avatar_for_pubkey = (fl_temp != null);
 
             show_peer_avatar_or_color(fl_temp, have_avatar_for_pubkey);
         }
