@@ -31,7 +31,6 @@ import android.view.View;
 import android.webkit.MimeTypeMap;
 import android.widget.Toast;
 
-import com.zoffcc.applications.sorm.FileDB;
 import com.zoffcc.applications.sorm.Filetransfer;
 import com.zoffcc.applications.sorm.GroupMessage;
 import com.zoffcc.applications.sorm.Message;
@@ -63,7 +62,6 @@ import static com.zoffcc.applications.trifa.MainActivity.PREF__allow_open_encryp
 import static com.zoffcc.applications.trifa.MainActivity.PREF__auto_accept_all_upto;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__auto_accept_image;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__auto_accept_video;
-import static com.zoffcc.applications.trifa.MainActivity.SD_CARD_FILES_EXPORT_DIR;
 import static com.zoffcc.applications.trifa.MainActivity.SD_CARD_FILES_OUTGOING_WRAPPER_DIR;
 import static com.zoffcc.applications.trifa.MainActivity.context_s;
 import static com.zoffcc.applications.trifa.MainActivity.tox_file_control;
@@ -1140,57 +1138,6 @@ public class HelperFiletransfer
         in.close();
         out.flush();
         out.close();
-    }
-
-    static String check_if_incoming_file_was_exported(final Message m)
-    {
-        try
-        {
-            final String export_filename = SD_CARD_FILES_EXPORT_DIR + "/" + m.tox_friendpubkey + "/";
-            final FileDB file_ = (FileDB) orma.selectFromFileDB().idEq(m.filedb_id).get(0);
-            java.io.File f = new java.io.File(export_filename + file_.file_name);
-            if (f.exists() && (f.isFile()) && (f.canRead() && (f.length() > 0)))
-            {
-                return export_filename + file_.file_name;
-            }
-            else
-            {
-                // Log.i(TAG, "check_if_incoming_file_was_exported:null");
-                return null;
-            }
-        }
-        catch (Exception e)
-        {
-            Log.i(TAG, "check_if_incoming_file_was_exported:EE:" + e.getMessage());
-            return null;
-        }
-    }
-
-    static void share_local_file(final String filename_fullpath, final Context context)
-    {
-        Uri file_uri = FileProvider.getUriForFile(context, TRIFAGlobals.STD_FILEPROVIDER_AUTHORITY,
-                                                  new java.io.File(filename_fullpath));
-
-        Intent intent = new Intent(Intent.ACTION_SEND, file_uri);
-        intent.putExtra(Intent.EXTRA_STREAM, file_uri);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-        MimeTypeMap myMime = MimeTypeMap.getSingleton();
-        String mimeType = myMime.getMimeTypeFromExtension(getFileExtensionFromUrl(filename_fullpath));
-        if (mimeType == null)
-        {
-            mimeType = "application/octet-stream";
-        }
-        // Log.i(TAG, "share_local_file:mime type: " + mimeType);
-        intent.setDataAndType(file_uri, mimeType);
-        try
-        {
-            context.startActivity(Intent.createChooser(intent, "Share"));
-        }
-        catch (ActivityNotFoundException e)
-        {
-            Log.e(TAG, "share_local_file:No relevant Activity found", e);
-        }
     }
 
     // FLOW file-out | out | ui | open/view a sent file
