@@ -329,6 +329,50 @@ public class HistoryChartActivity extends AppCompatActivity
         }
     }
 
+    /**
+     * Draws the whole chart into a bitmap for the export.
+     * Can throw OutOfMemoryError when the chart is too big; the caller handles that.
+     */
+    private Bitmap render_chart_bitmap()
+    {
+        float density = getResources().getDisplayMetrics().density;
+        int totalSpan = HistoryChartView.getTotalSpanMinutes();
+
+        int w = (int) (totalSpan * EXPORT_DP_PER_MINUTE * density);
+        float effDp = EXPORT_DP_PER_MINUTE;
+        if (w > MAX_EXPORT_WIDTH_PX)
+        {
+            effDp *= (float) MAX_EXPORT_WIDTH_PX / (float) w;
+            w = MAX_EXPORT_WIDTH_PX;
+        }
+        if (w < 1)
+        {
+            w = 1;
+        }
+
+        HistoryChartView exportView = new HistoryChartView(this);
+        exportView.setDpPerMinute(effDp);
+
+        // [ADDED] Enable export mode for sharp, full-width boxes
+        exportView.isExporting = true;
+
+        int contentH = exportView.getContentHeightPx();
+
+        int wSpec = View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY);
+        int hSpec = View.MeasureSpec.makeMeasureSpec(contentH, View.MeasureSpec.EXACTLY);
+        exportView.measure(wSpec, hSpec);
+        exportView.layout(0, 0, w, contentH);
+
+        final Bitmap bmp = Bitmap.createBitmap(w, contentH, Bitmap.Config.ARGB_8888);
+        bmp.eraseColor(VALUE_0XFF121212);
+        Canvas c = new Canvas(bmp);
+        exportView.draw(c);
+
+        // [ADDED] Reset flag (good practice, even for a temporary view)
+        exportView.isExporting = false;
+        return bmp;
+    }
+
     private void onExportClicked()
     {
         if (exporting)
@@ -345,41 +389,7 @@ public class HistoryChartActivity extends AppCompatActivity
             final Bitmap bmp;
             try
             {
-                float density = getResources().getDisplayMetrics().density;
-                int totalSpan = HistoryChartView.getTotalSpanMinutes();
-
-                int w = (int) (totalSpan * EXPORT_DP_PER_MINUTE * density);
-                float effDp = EXPORT_DP_PER_MINUTE;
-                if (w > MAX_EXPORT_WIDTH_PX)
-                {
-                    effDp *= (float) MAX_EXPORT_WIDTH_PX / (float) w;
-                    w = MAX_EXPORT_WIDTH_PX;
-                }
-                if (w < 1)
-                {
-                    w = 1;
-                }
-
-                HistoryChartView exportView = new HistoryChartView(this);
-                exportView.setDpPerMinute(effDp);
-
-                // [ADDED] Enable export mode for sharp, full-width boxes
-                exportView.isExporting = true;
-
-                int contentH = exportView.getContentHeightPx();
-
-                int wSpec = View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY);
-                int hSpec = View.MeasureSpec.makeMeasureSpec(contentH, View.MeasureSpec.EXACTLY);
-                exportView.measure(wSpec, hSpec);
-                exportView.layout(0, 0, w, contentH);
-
-                bmp = Bitmap.createBitmap(w, contentH, Bitmap.Config.ARGB_8888);
-                bmp.eraseColor(VALUE_0XFF121212);
-                Canvas c = new Canvas(bmp);
-                exportView.draw(c);
-
-                // [ADDED] Reset flag (good practice, even for a temporary view)
-                exportView.isExporting = false;
+                bmp = render_chart_bitmap();
             }
             catch (OutOfMemoryError oom)
             {
