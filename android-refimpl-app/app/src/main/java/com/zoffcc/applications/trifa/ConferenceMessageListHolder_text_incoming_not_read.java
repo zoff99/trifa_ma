@@ -44,10 +44,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import static com.zoffcc.applications.trifa.ConferenceMessageListFragment.conf_search_messages_text;
 import static com.zoffcc.applications.trifa.HelperConference.tox_conference_peer_get_name__wrapper;
 import static com.zoffcc.applications.trifa.HelperGeneric.StringSignature2;
-import static com.zoffcc.applications.trifa.ColorHelper.darkenColor;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 import static com.zoffcc.applications.trifa.ColorHelper.hash_to_bucket;
-import static com.zoffcc.applications.trifa.ColorHelper.isColorDarkBrightness;
 import static com.zoffcc.applications.trifa.ColorHelper.lightenColor;
 import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
 import static com.zoffcc.applications.trifa.HelperGeneric.string_is_in_list;
@@ -71,7 +69,6 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int VALUE_6 = 6;
-    private static final float VALUE_0_1F = 0.1f;
     private static final int VALUE_4 = 4;
     private static final int VALUE_20 = 20;
     private static final int VALUE_3 = 3;
@@ -235,7 +232,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             peer_color_bg = ChatColors.get_shade(
                     ChatColors.PeerAvatarColors[hash_to_bucket(message__tox_peerpubkey, ChatColors.get_size())],
                     message__tox_peerpubkey);
-            apply_peer_text_colors(peer_color_bg);
+            ChatTextLinks.apply_text_colors_for_bubble(textView, peer_color_bg);
         }
         catch (Exception e)
         {
@@ -394,27 +391,6 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
         catch (Exception e)
         {
             e.printStackTrace();
-        }
-    }
-
-    /** Part of bindMessageList(): sets the text and link colors for the peer color. */
-    private void apply_peer_text_colors(final int peer_color_bg) throws Exception
-    {
-        // peer_color_bg_with_alpha = (peer_color_bg & 0x00FFFFFF) | (alpha_value << 24);
-        textView.setTextColor(Color.BLACK);
-
-        if (isColorDarkBrightness(peer_color_bg))
-        {
-            textView.setTextColor(darkenColor(Color.WHITE, VALUE_0_1F));
-            //
-            final int linkcolor_for_other_bg = darkenColor(Color.YELLOW, 0.1f);
-            textView.setMentionModeColor(linkcolor_for_other_bg);
-            textView.setHashtagModeColor(linkcolor_for_other_bg);
-            textView.setUrlModeColor(linkcolor_for_other_bg);
-            textView.setPhoneModeColor(linkcolor_for_other_bg);
-            textView.setEmailModeColor(linkcolor_for_other_bg);
-            textView.setCustomModeColor(linkcolor_for_other_bg);
-            textView.setLinkTextColor(linkcolor_for_other_bg);
         }
     }
 
