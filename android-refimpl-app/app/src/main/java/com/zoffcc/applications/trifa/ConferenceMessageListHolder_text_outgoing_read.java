@@ -87,6 +87,11 @@ public class ConferenceMessageListHolder_text_outgoing_read extends RecyclerView
             @Override
             public void onClick(View view)
             {
+                // a tap on a link already opened its dialog: no message sheet then
+                if (textView.link_was_just_clicked())
+                {
+                    return;
+                }
                 layout_message_container.performClick();
             }
         });
