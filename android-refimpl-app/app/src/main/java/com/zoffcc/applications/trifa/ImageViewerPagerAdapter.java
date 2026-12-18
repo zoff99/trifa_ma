@@ -15,8 +15,27 @@ import com.bumptech.glide.request.RequestOptions;
 
 import java.util.List;
 
-public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPagerAdapter.ImageViewHolder>
+/**
+ * The pages of the image and video viewer: one page for each image or video
+ * of a chat, in a row that is swiped left and right.
+ */
+public class ImageViewerPagerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
 {
+    /** The two kinds of pages. */
+    private static final int PAGE_IMAGE = 0;
+    private static final int PAGE_VIDEO = 1;
+
+    /** Tells the viewer screen when a video page comes on screen or leaves it. */
+    interface VideoPageListener
+    {
+        /** A video page was put on screen (it may still be sliding in). */
+        void on_video_page_attached(int position);
+
+        /** A video page was taken off screen. */
+        void on_video_page_detached(ChatVideoPlayback.Page page);
+    }
+
+    private VideoPageListener video_page_listener = null;
 
     private List<Message_for_img> imageMessages;
     private ImageviewerActivity activity;
@@ -32,40 +51,171 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
         this.imageMessages = imageMessages;
     }
 
+    void set_video_page_listener(final VideoPageListener listener)
+    {
+        video_page_listener = listener;
+    }
+
+    @Override
+    public int getItemViewType(int position)
+    {
+        try
+        {
+            final Message_for_img msg = imageMessages.get(position);
+            if ((msg != null) && msg.is_video)
+            {
+                return PAGE_VIDEO;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return PAGE_IMAGE;
+    }
+
     @NonNull
     @Override
-    public ImageViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType)
+    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType)
     {
+        if (viewType == PAGE_VIDEO)
+        {
+            View video_view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_imageviewer_video_page,
+                                                                               parent, false);
+            return new VideoViewHolder(video_view);
+        }
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_imageviewer_page, parent, false);
         return new ImageViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ImageViewHolder holder, int position)
+    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position)
     {
         Message_for_img msg = imageMessages.get(position);
-        holder.bind(msg, activity);
-    }
-
-    @Override
-    public void onViewRecycled(@NonNull ImageViewHolder holder)
-    {
-        super.onViewRecycled(holder);
-        // Reset transformations immediately when the view is fully swiped away and recycled
-        if (holder.photoView != null)
+        if (holder instanceof VideoViewHolder)
         {
-            holder.photoView.resetState();
+            ((VideoViewHolder) holder).bind(msg);
+        }
+        else if (holder instanceof ImageViewHolder)
+        {
+            ((ImageViewHolder) holder).bind(msg, activity);
         }
     }
 
     @Override
-    public void onViewDetachedFromWindow(@NonNull ImageViewHolder holder)
+    public void onViewAttachedToWindow(@NonNull RecyclerView.ViewHolder holder)
+    {
+        super.onViewAttachedToWindow(holder);
+        try
+        {
+            if ((holder instanceof VideoViewHolder) && (video_page_listener != null))
+            {
+                video_page_listener.on_video_page_attached(holder.getAdapterPosition());
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void onViewRecycled(@NonNull RecyclerView.ViewHolder holder)
+    {
+        super.onViewRecycled(holder);
+        if (!(holder instanceof ImageViewHolder))
+        {
+            return;
+        }
+        // Reset transformations immediately when the view is fully swiped away and recycled
+        if (((ImageViewHolder) holder).photoView != null)
+        {
+            ((ImageViewHolder) holder).photoView.resetState();
+        }
+    }
+
+    @Override
+    public void onViewDetachedFromWindow(@NonNull RecyclerView.ViewHolder holder)
     {
         super.onViewDetachedFromWindow(holder);
-        // Reset when the view is fully swiped away and detached
-        if (holder.photoView != null)
+        if (holder instanceof VideoViewHolder)
         {
-            holder.photoView.resetState();
+            // a video page that leaves the screen must stop playing
+            try
+            {
+                if (video_page_listener != null)
+                {
+                    video_page_listener.on_video_page_detached(((VideoViewHolder) holder).page);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            return;
+        }
+        if (!(holder instanceof ImageViewHolder))
+        {
+            return;
+        }
+        // Reset when the view is fully swiped away and detached
+        if (((ImageViewHolder) holder).photoView != null)
+        {
+            ((ImageViewHolder) holder).photoView.resetState();
+        }
+    }
+
+    /**
+     * One video page. It only shows the start look of the video here (the
+     * small preview picture, the play button and the VFS badge). Playing is
+     * done by ChatVideoPlayback, when the page is the one on screen.
+     */
+    static class VideoViewHolder extends RecyclerView.ViewHolder
+    {
+        final ChatVideoPlayback.Page page;
+        final TextView vfsIndicator;
+
+        VideoViewHolder(@NonNull View itemView)
+        {
+            super(itemView);
+            page = new ChatVideoPlayback.Page(itemView);
+            vfsIndicator = itemView.findViewById(R.id.vfs_indicator);
+        }
+
+        void bind(final Message_for_img msg)
+        {
+            try
+            {
+                if (page.center_play != null)
+                {
+                    page.center_play.setVisibility(View.VISIBLE);
+                }
+
+                // The Media tab has made a small picture of most videos already. It is
+                // shown until the player draws the real first picture. No new picture
+                // is made here.
+                if (page.poster != null)
+                {
+                    android.graphics.Bitmap preview = null;
+                    if ((msg != null) && (msg.filename_fullpath != null))
+                    {
+                        preview = ChatVideoThumbnailer.cached(msg.filename_fullpath);
+                    }
+                    page.poster.setImageBitmap(preview);
+                    page.poster.setVisibility((preview != null) ? View.VISIBLE : View.GONE);
+                }
+
+                if (vfsIndicator != null)
+                {
+                    final boolean received = (msg != null) &&
+                                             (msg.direction != TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value);
+                    vfsIndicator.setVisibility(received ? View.VISIBLE : View.GONE);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
         }
     }
 
