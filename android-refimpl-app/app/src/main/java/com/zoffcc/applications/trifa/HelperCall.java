@@ -638,37 +638,7 @@ public class HelperCall
                 return;
             }
 
-            final long fn = call.friend_number;
-            Log.i(TAG, "end_call_slot:slot=" + slot + " friend=" + fn + " cancel=" + send_cancel);
-
-            if (send_cancel)
-            {
-                send_call_cancel(fn);
-            }
-
-            // clears the state and the native slot mapping
-            call.reset_values();
-            update_av_active_flag();
-
-            // only now, so that a frame in flight cannot create it again
-            if (slot != 0)
-            {
-                SecondCallVideo.release();
-            }
-
-            if (slot == 0)
-            {
-                MainActivity.forget_main_video_picture();
-            }
-
-            // The notification must not keep showing the ended call.
-            CallAudioService.update_call_names();
-
-            // The second call tile and the ringing banner must always be
-            // refreshed, no matter which slot ended and who ended it.
-            // Without this the tile stayed on screen when the peer hung
-            // up the second call.
-            CallingActivity.update_second_call_tile();
+            release_call_slot(slot, send_cancel, call);
 
             if (Callstate.count_active() == 0)
             {
@@ -720,6 +690,42 @@ public class HelperCall
         {
             e.printStackTrace();
         }
+    }
+
+    /** Part of end_call_slot(): clears the call state and the native slot. */
+    private static void release_call_slot(final int slot, final boolean send_cancel, final Callstate call) throws Throwable
+    {
+        final long fn = call.friend_number;
+        Log.i(TAG, "end_call_slot:slot=" + slot + " friend=" + fn + " cancel=" + send_cancel);
+
+        if (send_cancel)
+        {
+            send_call_cancel(fn);
+        }
+
+        // clears the state and the native slot mapping
+        call.reset_values();
+        update_av_active_flag();
+
+        // only now, so that a frame in flight cannot create it again
+        if (slot != 0)
+        {
+            SecondCallVideo.release();
+        }
+
+        if (slot == 0)
+        {
+            MainActivity.forget_main_video_picture();
+        }
+
+        // The notification must not keep showing the ended call.
+        CallAudioService.update_call_names();
+
+        // The second call tile and the ringing banner must always be
+        // refreshed, no matter which slot ended and who ended it.
+        // Without this the tile stayed on screen when the peer hung
+        // up the second call.
+        CallingActivity.update_second_call_tile();
     }
 
     /** Only "finished" and "error" mean that a call does not exist anymore. */
