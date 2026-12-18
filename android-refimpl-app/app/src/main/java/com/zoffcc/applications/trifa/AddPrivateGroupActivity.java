@@ -33,7 +33,10 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
-
+/**
+ * Asks for the name of a new private group and returns it to MainActivity.
+ * AddPublicGroupActivity is the same screen with another layout.
+ */
 public class AddPrivateGroupActivity extends AppCompatActivity
 {
     EditText groupname_text = null;
@@ -44,7 +47,7 @@ public class AddPrivateGroupActivity extends AppCompatActivity
     public void onCreate(@Nullable Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_addgroup);
+        setContentView(layout_id());
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -91,6 +94,12 @@ public class AddPrivateGroupActivity extends AppCompatActivity
             {
             }
         });
+    }
+
+    /** The layout of this screen. The "add public group" screen uses its own. */
+    protected int layout_id()
+    {
+        return R.layout.activity_addgroup;
     }
 
     public void add_group_clicked(View v)
