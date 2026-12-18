@@ -658,7 +658,7 @@ public class ChatTabPanel
                 who = ((group_message.tox_group_peername != null) ? group_message.tox_group_peername : "") +
                       " \u00B7 " + ChatUI.shortPeerId(group_message.tox_group_peer_pubkey);
             }
-            final long timestamp = ChatUI.messageTimestamp(m);
+            final long timestamp = tab_timestamp(m);
 
             final Item item = new Item();
             item.message = m;
@@ -682,7 +682,7 @@ public class ChatTabPanel
             item.kind = kind;
             item.title = filename;
             item.size_total = 0;
-            item.date = short_date(context, timestamp, false);
+            item.date = short_date(context, timestamp);
             item.who = who;
             item.meta = who;
             item.type = (tab == MessageListFragment.TAB_MEDIA) ? ITEM_THUMB :
@@ -1008,10 +1008,25 @@ public class ChatTabPanel
     }
 
     /**
-     * Short date like the blueprint: "Today", "Yesterday", "Dec 10", or
-     * "Dec 10, 2025" in another year. With_time adds the time for today.
+     * Time of an entry in the tabs, depending on the direction:
+     * incoming = when it was received, outgoing = when it was sent.
+     * If the received time is missing (0), the sent time is used.
+     * The date in the rows and the "newest first" order both use this.
      */
-    private static String short_date(Context context, long millis, boolean with_time)
+    private static long tab_timestamp(Message m)
+    {
+        if ((m.direction == 0) && (m.rcvd_timestamp > 0))
+        {
+            return m.rcvd_timestamp;
+        }
+        return m.sent_timestamp;
+    }
+
+    /**
+     * Short date: the time for today ("21:03"), then "Yesterday",
+     * "Dec 10", or "Dec 10, 2025" in another year.
+     */
+    private static String short_date(Context context, long millis)
     {
         try
         {
@@ -1020,8 +1035,8 @@ public class ChatTabPanel
             final java.util.Calendar today = java.util.Calendar.getInstance();
             if (ChatUI.sameDay(day, today))
             {
-                final String label = context.getString(R.string.chat_today);
-                return with_time ? (label + " " + ChatUI.time(context, millis)) : label;
+                // today: the time says more than "Today"
+                return ChatUI.time(context, millis);
             }
             today.add(java.util.Calendar.DAY_OF_YEAR, -1);
             if (ChatUI.sameDay(day, today))
