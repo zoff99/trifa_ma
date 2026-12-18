@@ -20,9 +20,6 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
-import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -31,22 +28,13 @@ import com.zoffcc.applications.sorm.GroupMessage;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import static com.zoffcc.applications.trifa.ColorHelper.darkenColor;
-import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
-import static com.zoffcc.applications.trifa.ColorHelper.hash_to_bucket;
-import static com.zoffcc.applications.trifa.ColorHelper.isColorDarkBrightness;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__global_font_size;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__messageview_paging;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_EMOJI_SIZE;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_PAGING_LOAD_ALL_HASH;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_TEXT_SIZE;
 
 public class GroupMessageListHolder_paging extends RecyclerView.ViewHolder implements View.OnClickListener
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final float VALUE_0_1F = 0.1f;
 
 
     private GroupMessage message_;
@@ -71,43 +59,9 @@ public class GroupMessageListHolder_paging extends RecyclerView.ViewHolder imple
     public void bindMessageList(GroupMessage m)
     {
         message_ = m;
-        String message__text = m.text;
-        String message__tox_peerpubkey = m.tox_group_peer_pubkey;
-
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
         is_selected = false;
-        layout_message_container.setBackgroundColor(Color.TRANSPARENT);
-        layout_message_container.setOnClickListener(onclick_listener);
-        textView.setOnClickListener(onclick_listener);
-        textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_SIZE[PREF__global_font_size]));
-        int peer_color_bg = context.getResources().getColor(R.color.material_drawer_background);
-        textView.setTextColor(Color.BLACK);
-
-        try
-        {
-            peer_color_bg = ChatColors.get_shade(
-                    ChatColors.PeerAvatarColors[hash_to_bucket(message__tox_peerpubkey, ChatColors.get_size())],
-                    message__tox_peerpubkey);
-            textView.setTextColor(Color.BLACK);
-            if (isColorDarkBrightness(peer_color_bg))
-            {
-                textView.setTextColor(darkenColor(Color.WHITE, VALUE_0_1F));
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        textView.setAutoLinkText(message__text);
-        // we need to do the rounded corner background manually here, to change the color ---------------
-        GradientDrawable shape = new GradientDrawable();
-        shape.setShape(GradientDrawable.RECTANGLE);
-        shape.setCornerRadii(
-                new float[]{CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX});
-        shape.setColor(peer_color_bg);
-        textView_container.setBackground(shape);
-        // we need to do the rounded corner background manually here, to change the color ---------------
+        ChatPagingRow.bind(context, textView, textView_container, layout_message_container, onclick_listener, m.text,
+                           m.tox_group_peer_pubkey);
     }
 
     @Override
