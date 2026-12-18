@@ -159,74 +159,7 @@ public class ConfGroupAudioService extends Service
             @Override
             public void run()
             {
-                Log.i(TAG, "GAThread:starting");
-
-                // ------------- START Audio playing -------------
-                // ------------- START Audio playing -------------
-                // ------------- START Audio playing -------------
-                Callstate.get().audio_group_active = true;
-
-                try
-                {
-                    if (!AudioRecording.stopped)
-                    {
-                        AudioRecording.close();
-                        audio_thread.join();
-                        audio_thread = null;
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    if (!AudioReceiver.stopped)
-                    {
-                        AudioReceiver.close();
-                        audio_receiver_thread.join();
-                        audio_receiver_thread = null;
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    if (AudioReceiver.stopped)
-                    {
-                        audio_receiver_thread = new AudioReceiver();
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    if (AudioRecording.stopped)
-                    {
-                        audio_thread = new AudioRecording();
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                ConferenceAudioActivity.conf_id = ConfGroupAudioService.conf_id;
-                toxav_groupchat_enable_av(tox_conference_by_confid__wrapper(conf_id));
-                // ------------- START Audio playing -------------
-                // ------------- START Audio playing -------------
-                // ------------- START Audio playing -------------
-
-                activity_state = 1;
-
-                wakeup_tox_thread("AUDIO_GROUP");
+                start_group_audio_threads();
 
                 try
                 {
@@ -241,37 +174,7 @@ public class ConfGroupAudioService extends Service
                 }
 
                 DetectHeadset dha = null;
-                try
-                {
-                    AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-
-                    if (dha._Detect())
-                    {
-                        if (isBluetoothConnected())
-                        {
-                            Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
-                            manager.startBluetoothSco();
-                            Callstate.get().audio_device = 2;
-                            // manager.setBluetoothScoOn(true);
-                        }
-                        else
-                        {
-                            // headset plugged in
-                            Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
-                            Callstate.get().audio_device = 1;
-                            set_audio_to_headset(manager);
-                        }
-                    }
-                    else
-                    {
-                        Log.i(TAG, "onReceive:headset:setImageDrawable:null1");
-                    }
-                }
-                catch (Exception ee)
-                {
-                    ee.printStackTrace();
-                    Log.i(TAG, "onReceive:headset:setImageDrawable:null2");
-                }
+                route_audio_to_headset(dha);
 
                 /*
                  * ------- now with always ON recording -------
@@ -299,74 +202,210 @@ public class ConfGroupAudioService extends Service
                  *
                  */
 
+                group_audio_play_loop(dha);
+                // ------ shutdown audio device ------
+                // ------ shutdown audio device ------
+                // ------ shutdown audio device ------
+            }
+
+            /** Part of run(): starts the conference audio play and record threads. */
+            private void start_group_audio_threads()
+            {
                 try
                 {
-                    Log.i(TAG, "GAThread:starting ...");
-                    int delta = 0;
-                    final int sleep_millis = NativeAudio.n_buf_iterate_ms; // "x" ms is what native audio wants
-                    int sleep_millis_current = sleep_millis;
-                    running = true;
-                    long d1 = 0;
+                    Log.i(TAG, "GAThread:starting");
 
-                    push_to_talk_active = true;
+                    // ------------- START Audio playing -------------
+                    // ------------- START Audio playing -------------
+                    // ------------- START Audio playing -------------
+                    Callstate.get().audio_group_active = true;
 
-                    while (running)
+                    try
                     {
-                        d1 = SystemClock.uptimeMillis();
-                        // Log.i(TAG, "deltaZZ=" + (SystemClock.uptimeMillis() - d2));
-                        // d2 = SystemClock.uptimeMillis();
-                        MainActivity.jni_iterate_group_audio(0, sleep_millis);
-                        delta = (int) (SystemClock.uptimeMillis() - d1);
-
-                        sleep_millis_current = sleep_millis - delta;
-                        if (sleep_millis_current < 1)
+                        if (!AudioRecording.stopped)
                         {
-                            sleep_millis_current = 1;
+                            AudioRecording.close();
+                            audio_thread.join();
+                            audio_thread = null;
                         }
-                        else if (sleep_millis_current > sleep_millis + VALUE_5)
-                        {
-                            sleep_millis_current = sleep_millis + VALUE_5;
-                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
 
-                        Thread.sleep(sleep_millis_current - 1, (VALUE_1000000 - VALUE_5000)); // sleep
+                    try
+                    {
+                        if (!AudioReceiver.stopped)
+                        {
+                            AudioReceiver.close();
+                            audio_receiver_thread.join();
+                            audio_receiver_thread = null;
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    try
+                    {
+                        if (AudioReceiver.stopped)
+                        {
+                            audio_receiver_thread = new AudioReceiver();
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    try
+                    {
+                        if (AudioRecording.stopped)
+                        {
+                            audio_thread = new AudioRecording();
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    ConferenceAudioActivity.conf_id = ConfGroupAudioService.conf_id;
+                    toxav_groupchat_enable_av(tox_conference_by_confid__wrapper(conf_id));
+                    // ------------- START Audio playing -------------
+                    // ------------- START Audio playing -------------
+                    // ------------- START Audio playing -------------
+
+                    activity_state = 1;
+
+                    wakeup_tox_thread("AUDIO_GROUP");
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            /** Part of run(): switches audio to bluetooth or wired headset if present. */
+            private void route_audio_to_headset(final DetectHeadset dha)
+            {
+                try
+                {
+                    try
+                    {
+                        AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+
+                        if (dha._Detect())
+                        {
+                            if (isBluetoothConnected())
+                            {
+                                Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
+                                manager.startBluetoothSco();
+                                Callstate.get().audio_device = 2;
+                                // manager.setBluetoothScoOn(true);
+                            }
+                            else
+                            {
+                                // headset plugged in
+                                Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
+                                Callstate.get().audio_device = 1;
+                                set_audio_to_headset(manager);
+                            }
+                        }
+                        else
+                        {
+                            Log.i(TAG, "onReceive:headset:setImageDrawable:null1");
+                        }
+                    }
+                    catch (Exception ee)
+                    {
+                        ee.printStackTrace();
+                        Log.i(TAG, "onReceive:headset:setImageDrawable:null2");
                     }
                 }
                 catch (Exception e)
                 {
                     e.printStackTrace();
                 }
+            }
 
-                Log.i(TAG, "GAThread:finished");
-                activity_state = 0;
-                push_to_talk_active = false;
-
-                // Log.i(TAG, "toxav_groupchat_disable_av:E:gnum=" + tox_conference_by_confid__wrapper(conf_id));
-                // Log.i(TAG, "toxav_groupchat_disable_av:E:gid=" + conf_id);
-                toxav_groupchat_disable_av(tox_conference_by_confid__wrapper(conf_id));
-
-                // ------ shutdown audio device ------
-                // ------ shutdown audio device ------
-                // ------ shutdown audio device ------
-                AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            /** Part of run(): feeds conference audio to native audio until stopped. */
+            private void group_audio_play_loop(final DetectHeadset dha)
+            {
                 try
                 {
-                    if (dha._Detect())
+                    try
                     {
-                        if (isBluetoothConnected())
+                        Log.i(TAG, "GAThread:starting ...");
+                        int delta = 0;
+                        final int sleep_millis = NativeAudio.n_buf_iterate_ms; // "x" ms is what native audio wants
+                        int sleep_millis_current = sleep_millis;
+                        running = true;
+                        long d1 = 0;
+
+                        push_to_talk_active = true;
+
+                        while (running)
                         {
-                            Log.i(TAG, "AUDIOROUTE:stopBluetoothSco:1");
-                            // manager.setBluetoothScoOn(false);
-                            manager.stopBluetoothSco();
+                            d1 = SystemClock.uptimeMillis();
+                            // Log.i(TAG, "deltaZZ=" + (SystemClock.uptimeMillis() - d2));
+                            // d2 = SystemClock.uptimeMillis();
+                            MainActivity.jni_iterate_group_audio(0, sleep_millis);
+                            delta = (int) (SystemClock.uptimeMillis() - d1);
+
+                            sleep_millis_current = sleep_millis - delta;
+                            if (sleep_millis_current < 1)
+                            {
+                                sleep_millis_current = 1;
+                            }
+                            else if (sleep_millis_current > sleep_millis + VALUE_5)
+                            {
+                                sleep_millis_current = sleep_millis + VALUE_5;
+                            }
+
+                            Thread.sleep(sleep_millis_current - 1, (VALUE_1000000 - VALUE_5000)); // sleep
                         }
                     }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    Log.i(TAG, "GAThread:finished");
+                    activity_state = 0;
+                    push_to_talk_active = false;
+
+                    // Log.i(TAG, "toxav_groupchat_disable_av:E:gnum=" + tox_conference_by_confid__wrapper(conf_id));
+                    // Log.i(TAG, "toxav_groupchat_disable_av:E:gid=" + conf_id);
+                    toxav_groupchat_disable_av(tox_conference_by_confid__wrapper(conf_id));
+
+                    // ------ shutdown audio device ------
+                    // ------ shutdown audio device ------
+                    // ------ shutdown audio device ------
+                    AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                    try
+                    {
+                        if (dha._Detect())
+                        {
+                            if (isBluetoothConnected())
+                            {
+                                Log.i(TAG, "AUDIOROUTE:stopBluetoothSco:1");
+                                // manager.setBluetoothScoOn(false);
+                                manager.stopBluetoothSco();
+                            }
+                        }
+                    }
+                    catch (Exception ee)
+                    {
+                        ee.printStackTrace();
+                    }
                 }
-                catch (Exception ee)
+                catch (Exception e)
                 {
-                    ee.printStackTrace();
+                    e.printStackTrace();
                 }
-                // ------ shutdown audio device ------
-                // ------ shutdown audio device ------
-                // ------ shutdown audio device ------
             }
         };
 
@@ -415,69 +454,7 @@ public class ConfGroupAudioService extends Service
     {
         notification_and_builder nb = new notification_and_builder();
 
-        views = new RemoteViews(getPackageName(), R.layout.gas_status_bar);
-        bigViews = new RemoteViews(getPackageName(), R.layout.gas_status_bar_expanded);
-
-        views.setChronometer(R.id.status_bar_chrono1, SystemClock.elapsedRealtime(), null, true);
-        bigViews.setChronometer(R.id.status_bar_chrono2, SystemClock.elapsedRealtime(), null, true);
-
-        chronometer_base = 0;
-        chronometer_base2 = SystemClock.elapsedRealtime();
-
-        Drawable d_pause = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_pause).backgroundColor(
-                Color.TRANSPARENT).sizeDp(VALUE_50);
-
-        Drawable d_stop = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_stop).backgroundColor(
-                Color.TRANSPARENT).sizeDp(VALUE_50);
-
-        try
-        {
-            views.setImageViewBitmap(R.id.status_bar_play, drawableToBitmap(d_pause));
-            bigViews.setImageViewBitmap(R.id.status_bar_play, drawableToBitmap(d_pause));
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        try
-        {
-            views.setImageViewBitmap(R.id.status_bar_stop, drawableToBitmap(d_stop));
-            bigViews.setImageViewBitmap(R.id.status_bar_stop, drawableToBitmap(d_stop));
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-
-        // *************
-        // *************
-        // *************
-        Intent stopIntent = new Intent(this, ButtonReceiver.class);
-        stopIntent.setAction(ACTION_STOP);
-        PendingIntent playPendingIntent = PendingIntent.getBroadcast(this, ACTION_STOP_ID, stopIntent,
-                                                                     PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.status_bar_stop, playPendingIntent);
-        bigViews.setOnClickPendingIntent(R.id.status_bar_stop, playPendingIntent);
-        // *************
-        // *************
-        // *************
-        Intent pauseIntent = new Intent(this, ButtonReceiver.class);
-        pauseIntent.setAction(ACTION_PAUSE);
-        PendingIntent pausePendingIntent = PendingIntent.getBroadcast(this, ACTION_PAUSE_ID, pauseIntent,
-                                                                      PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.status_bar_play, pausePendingIntent);
-        bigViews.setOnClickPendingIntent(R.id.status_bar_play, pausePendingIntent);
-        // *************
-        // *************
-        // *************
-
-        views.setTextViewText(R.id.status_bar_track_name, "..."); // bold
-        bigViews.setTextViewText(R.id.status_bar_track_name, "..."); // bold
-
-        views.setTextViewText(R.id.status_bar_artist_name, "Tox:" + "GroupAudio");
-        bigViews.setTextViewText(R.id.status_bar_artist_name, "Tox:" + "GroupAudio");
+        fill_group_audio_notification();
 
         NotificationCompat.Builder b;
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
@@ -513,6 +490,81 @@ public class ConfGroupAudioService extends Service
         nb.b = b;
         nb.n = n;
         return nb;
+    }
+
+    /** Part of buildNotification(): fills the conference audio notification. */
+    private void fill_group_audio_notification()
+    {
+        try
+        {
+            views = new RemoteViews(getPackageName(), R.layout.gas_status_bar);
+            bigViews = new RemoteViews(getPackageName(), R.layout.gas_status_bar_expanded);
+
+            views.setChronometer(R.id.status_bar_chrono1, SystemClock.elapsedRealtime(), null, true);
+            bigViews.setChronometer(R.id.status_bar_chrono2, SystemClock.elapsedRealtime(), null, true);
+
+            chronometer_base = 0;
+            chronometer_base2 = SystemClock.elapsedRealtime();
+
+            Drawable d_pause = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_pause).backgroundColor(
+                    Color.TRANSPARENT).sizeDp(VALUE_50);
+
+            Drawable d_stop = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_stop).backgroundColor(
+                    Color.TRANSPARENT).sizeDp(VALUE_50);
+
+            try
+            {
+                views.setImageViewBitmap(R.id.status_bar_play, drawableToBitmap(d_pause));
+                bigViews.setImageViewBitmap(R.id.status_bar_play, drawableToBitmap(d_pause));
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            try
+            {
+                views.setImageViewBitmap(R.id.status_bar_stop, drawableToBitmap(d_stop));
+                bigViews.setImageViewBitmap(R.id.status_bar_stop, drawableToBitmap(d_stop));
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+
+            // *************
+            // *************
+            // *************
+            Intent stopIntent = new Intent(this, ButtonReceiver.class);
+            stopIntent.setAction(ACTION_STOP);
+            PendingIntent playPendingIntent = PendingIntent.getBroadcast(this, ACTION_STOP_ID, stopIntent,
+                                                                         PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+            views.setOnClickPendingIntent(R.id.status_bar_stop, playPendingIntent);
+            bigViews.setOnClickPendingIntent(R.id.status_bar_stop, playPendingIntent);
+            // *************
+            // *************
+            // *************
+            Intent pauseIntent = new Intent(this, ButtonReceiver.class);
+            pauseIntent.setAction(ACTION_PAUSE);
+            PendingIntent pausePendingIntent = PendingIntent.getBroadcast(this, ACTION_PAUSE_ID, pauseIntent,
+                                                                          PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+            views.setOnClickPendingIntent(R.id.status_bar_play, pausePendingIntent);
+            bigViews.setOnClickPendingIntent(R.id.status_bar_play, pausePendingIntent);
+            // *************
+            // *************
+            // *************
+
+            views.setTextViewText(R.id.status_bar_track_name, "..."); // bold
+            bigViews.setTextViewText(R.id.status_bar_track_name, "..."); // bold
+
+            views.setTextViewText(R.id.status_bar_artist_name, "Tox:" + "GroupAudio");
+            bigViews.setTextViewText(R.id.status_bar_artist_name, "Tox:" + "GroupAudio");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private static void removeNotification()
