@@ -68,73 +68,7 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
         super.bindView(viewHolder, payloads);
 
         Context c = viewHolder.itemView.getContext();
-        // Log.i(TAG, "bindView:context=" + c);
-        icon = (ImageView) viewHolder.itemView.findViewById(com.mikepenz.materialdrawer.R.id.material_drawer_icon);
-
-        FriendList fl_temp = null;
-
-        try
-        {
-            if (have_avatar_for_pubkey)
-            {
-                fl_temp = (FriendList) orma.selectFromFriendList().
-                    tox_public_key_stringEq(peer_pubkey).get(0);
-
-                if (VFS_ENCRYPT)
-                {
-                    info.guardianproject.iocipher.File f1 = null;
-                    try
-                    {
-                        f1 = new info.guardianproject.iocipher.File(
-                            fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename);
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-
-                    if ((f1 != null) && (fl_temp.avatar_pathname != null))
-                    {
-                        if (f1.length() > 0)
-                        {
-                            icon.setVisibility(View.VISIBLE);
-                            icon.setPadding((int) dp2px(2), (int) dp2px(2), (int) dp2px(2), (int) dp2px(2));
-                            LinearLayout.LayoutParams parameter = new LinearLayout.LayoutParams((int) dp2px(VALUE_35),
-                                                                                                (int) dp2px(VALUE_35));
-                            parameter.setMargins(parameter.leftMargin, (int) dp2px(VALUE_6), (int) dp2px(VALUE_10),
-                                                 (int) dp2px(0)); // left, top, right, bottom
-                            icon.setLayoutParams(parameter);
-
-                            // --------------------
-                            icon.setBackgroundResource(R.drawable.bg_circular_border);
-                            // --------------------
-
-                            final RequestOptions glide_options = new RequestOptions().
-                                fitCenter().
-                                circleCrop();
-
-                            GlideApp.
-                                with(c).
-                                load(f1).
-                                diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                                signature(StringSignature2(
-                                    "_conf_avatar_" + fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename + "_" +
-                                    fl_temp.avatar_update_timestamp)).
-                                priority(Priority.HIGH).
-                                placeholder(R.drawable.round_loading_animation).
-                                skipMemoryCache(false).
-                                apply(glide_options).
-                                into(this.icon);
-                        }
-                    }
-                }
-            }
-        }
-        catch (Exception a01)
-        {
-            a01.printStackTrace();
-            have_avatar_for_pubkey = false;
-        }
+        bind_peer_avatar_and_name(viewHolder, c);
 
         if (!have_avatar_for_pubkey)
         {
@@ -174,6 +108,85 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
             {
                 e.printStackTrace();
             }
+        }
+    }
+
+    /** Part of bindView(): shows avatar and name of a conference peer. */
+    private void bind_peer_avatar_and_name(final ViewHolder viewHolder, final Context c)
+    {
+        try
+        {
+            // Log.i(TAG, "bindView:context=" + c);
+            icon = (ImageView) viewHolder.itemView.findViewById(com.mikepenz.materialdrawer.R.id.material_drawer_icon);
+
+            FriendList fl_temp = null;
+
+            try
+            {
+                if (have_avatar_for_pubkey)
+                {
+                    fl_temp = (FriendList) orma.selectFromFriendList().
+                        tox_public_key_stringEq(peer_pubkey).get(0);
+
+                    if (VFS_ENCRYPT)
+                    {
+                        info.guardianproject.iocipher.File f1 = null;
+                        try
+                        {
+                            f1 = new info.guardianproject.iocipher.File(
+                                fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename);
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+
+                        if ((f1 != null) && (fl_temp.avatar_pathname != null))
+                        {
+                            if (f1.length() > 0)
+                            {
+                                icon.setVisibility(View.VISIBLE);
+                                icon.setPadding((int) dp2px(2), (int) dp2px(2), (int) dp2px(2), (int) dp2px(2));
+                                LinearLayout.LayoutParams parameter = new LinearLayout.LayoutParams((int) dp2px(VALUE_35),
+                                                                                                    (int) dp2px(VALUE_35));
+                                parameter.setMargins(parameter.leftMargin, (int) dp2px(VALUE_6), (int) dp2px(VALUE_10),
+                                                     (int) dp2px(0)); // left, top, right, bottom
+                                icon.setLayoutParams(parameter);
+
+                                // --------------------
+                                icon.setBackgroundResource(R.drawable.bg_circular_border);
+                                // --------------------
+
+                                final RequestOptions glide_options = new RequestOptions().
+                                    fitCenter().
+                                    circleCrop();
+
+                                GlideApp.
+                                    with(c).
+                                    load(f1).
+                                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                                    signature(StringSignature2(
+                                        "_conf_avatar_" + fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename + "_" +
+                                        fl_temp.avatar_update_timestamp)).
+                                    priority(Priority.HIGH).
+                                    placeholder(R.drawable.round_loading_animation).
+                                    skipMemoryCache(false).
+                                    apply(glide_options).
+                                    into(this.icon);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception a01)
+            {
+                a01.printStackTrace();
+                have_avatar_for_pubkey = false;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 }
