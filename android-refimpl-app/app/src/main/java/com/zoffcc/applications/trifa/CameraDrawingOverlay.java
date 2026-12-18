@@ -22,7 +22,6 @@ package com.zoffcc.applications.trifa;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Rect;
 import android.os.Build;
 import android.util.AttributeSet;
@@ -98,22 +97,6 @@ public class CameraDrawingOverlay extends SurfaceView
         }
     }
 
-    Bitmap flipBitmap(Bitmap source)
-    {
-        // Log.i(TAG, "flipbitmap:camerax_res:" + source.getWidth() + " " + source.getHeight());
-
-        if (flipimage)
-        {
-            Matrix matrix = new Matrix();
-            matrix.postScale(-1f, 1f, source.getWidth() / 2f, source.getHeight() / 2f);
-            return Bitmap.createBitmap(source, 0, 0, source.getWidth(), source.getHeight(), matrix, true);
-        }
-        else
-        {
-            return source;
-        }
-    }
-
     @Override
     protected void onDraw(Canvas canvas)
     {
@@ -126,10 +109,4 @@ public class CameraDrawingOverlay extends SurfaceView
         }
     }
 
-    public static Bitmap RotateBitmap(Bitmap source, float angle)
-    {
-        Matrix matrix = new Matrix();
-        matrix.postRotate(angle);
-        return Bitmap.createBitmap(source, 0, 0, source.getWidth(), source.getHeight(), matrix, true);
-    }
 }
