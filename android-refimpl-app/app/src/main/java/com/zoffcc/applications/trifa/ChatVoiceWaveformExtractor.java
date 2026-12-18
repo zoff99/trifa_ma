@@ -234,6 +234,37 @@ final class ChatVoiceWaveformExtractor
         return SOURCE_FILE;
     }
 
+    /** PCM encoding value for 16 bit signed samples (AudioFormat.ENCODING_PCM_16BIT), the default. */
+    private static final int PCM_ENCODING_16BIT = 2;
+
+    /** The number of the first audio track of the file, or -1 if it has none. */
+    private static int find_audio_track(final MediaExtractor extractor)
+    {
+        final int track_count = extractor.getTrackCount();
+        for (int i = 0; i < track_count; i++)
+        {
+            final String mime = extractor.getTrackFormat(i).getString(MediaFormat.KEY_MIME);
+            if ((mime != null) && mime.startsWith("audio/"))
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** How the decoded samples of this track are stored; 16 bit when the track does not say. */
+    private static int pcm_encoding_of(final MediaFormat format)
+    {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
+        {
+            if (format.containsKey(MediaFormat.KEY_PCM_ENCODING))
+            {
+                return format.getInteger(MediaFormat.KEY_PCM_ENCODING);
+            }
+        }
+        return PCM_ENCODING_16BIT;
+    }
+
     private static WaveformData extract(Context context, String path)
     {
         final int source = sourceOf(path);
@@ -264,26 +295,12 @@ final class ChatVoiceWaveformExtractor
                 extractor.setDataSource(path);
             }
 
-            int audio_track = -1;
-            MediaFormat format = null;
-            final int track_count = extractor.getTrackCount();
-            for (int i = 0; i < track_count; i++)
-            {
-                final MediaFormat f = extractor.getTrackFormat(i);
-                final String mime = f.getString(MediaFormat.KEY_MIME);
-                if (!((mime != null) && mime.startsWith("audio/")))
-                {
-                    continue;
-                }
-                audio_track = i;
-                format = f;
-                break;
-
-            }
-            if ((audio_track < 0) || (format == null))
+            final int audio_track = find_audio_track(extractor);
+            if (audio_track < 0)
             {
                 return null;
             }
+            final MediaFormat format = extractor.getTrackFormat(audio_track);
 
             extractor.selectTrack(audio_track);
             long duration_us = 0;
@@ -293,14 +310,7 @@ final class ChatVoiceWaveformExtractor
             }
             final String mime = format.getString(MediaFormat.KEY_MIME);
 
-            int pcm_encoding = 2; // 16-bit signed PCM default
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
-            {
-                if (format.containsKey(MediaFormat.KEY_PCM_ENCODING))
-                {
-                    pcm_encoding = format.getInteger(MediaFormat.KEY_PCM_ENCODING);
-                }
-            }
+            int pcm_encoding = pcm_encoding_of(format);
 
             codec = MediaCodec.createDecoderByType(mime);
             codec.configure(format, null, null, 0);
