@@ -2869,6 +2869,29 @@ public class HelperGroup
         }
     }
 
+    /** True if a file with this id from this sender is already saved for this group. */
+    private static boolean synced_file_already_saved(final String group_identifier, final String sender_pubkey,
+                                                     final String message_id_hash)
+    {
+        try
+        {
+            if (group_identifier == null)
+            {
+                return false;
+            }
+            return !orma.selectFromGroupMessage().
+                    group_identifierEq(group_identifier).
+                    tox_group_peer_pubkeyEq(sender_pubkey).
+                    msg_id_hashEq(message_id_hash).
+                    toList().isEmpty();
+        }
+        catch (Exception e)
+        {
+            // the database could not be asked: treat the file as new, like before
+            return false;
+        }
+    }
+
     // FLOW group-file | in | proc | parse synced group file -> group_file_add_from_sync
     static void handle_incoming_sync_group_file(final long group_number, final long peer_id, final byte[] data, final long length)
     {
@@ -2918,22 +2941,10 @@ public class HelperGroup
                 long sender_peer_num = HelperGroup.get_group_peernum_from_peer_pubkey(group_identifier,
                                                                                       original_sender_peerpubkey);
 
-                try
+                if (synced_file_already_saved(group_identifier, original_sender_peerpubkey, message_id_hash))
                 {
-                    if (group_identifier!=null)
-                    {
-                        GroupMessage gm = (GroupMessage) orma.selectFromGroupMessage().group_identifierEq(group_identifier).tox_group_peer_pubkeyEq(original_sender_peerpubkey).msg_id_hashEq(
-                                message_id_hash).toList().get(0);
-
-                        if (gm != null)
-                        {
-                            // Log.i(TAG, "handle_incoming_sync_group_file:potential double file, message_id_hash:" + message_id_hash);
-                            return;
-                        }
-                    }
-                }
-                catch(Exception e)
-                {
+                    // we already have this file: do not add it twice
+                    return;
                 }
 
                 group_file_add_from_sync(group_identifier, syncer_pubkey, sender_peer_num, original_sender_peerpubkey,
