@@ -2322,8 +2322,6 @@ public class MessageListActivity extends AppCompatActivity
 
             Filetransfer f = new Filetransfer();
             save_filetransfer_for_message(friendnum, update_message_view, ofw, f);
-            // ---------- DEBUG ----------
-
         }
         else
         {
@@ -2331,26 +2329,6 @@ public class MessageListActivity extends AppCompatActivity
 
             Filetransfer f = new Filetransfer();
             create_outgoing_filetransfer(friendnum, filepath, filename, update_message_view, f, file_size);
-            // ---------- DEBUG ----------
-
-            // ---------- DEBUG ----------
-            // m_tmp = orma.selectFromMessage().idEq(new_msg_id).get(0);
-            // Log.i(TAG, "add_outgoing_file:MM2MM:5:" + m.filetransfer_id + "::" + m_tmp);
-            // ---------- DEBUG ----------
-
-            // --- ??? should we do this here?
-            //        try
-            //        {
-            //            // update "new" status on friendlist fragment
-            //            FriendList f2 = orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
-            //            friend_list_fragment.modify_friend(f2, friendnum);
-            //        }
-            //        catch (Exception e)
-            //        {
-            //            e.printStackTrace();
-            //            Log.i(TAG, "update *new* status:EE1:" + e.getMessage());
-            //        }
-            // --- ??? should we do this here?
         }
     }
 
