@@ -140,13 +140,5 @@ public class CheckPasswordActivity extends AppCompatActivity
         finish();
     }
 
-    /*
-    @Override
-    public void onBackPressed()
-    {
-        // super.onBackPressed();
-        // do nothing!!
-    }
-     */
 }
 
