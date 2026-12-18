@@ -1040,4 +1040,14 @@
     <string name="history_no_data">Данных пока нет - ожидание первого замера ...</string>
     <string name="history_network_state">состояние сети</string>
     <string name="language_system_default">Системный по умолчанию</string>
+    <string name="picker_folder_open_failed">Не удалось открыть выбор папки:</string>
+    <string name="picker_folder_cancelled">Выбор папки отменён</string>
+    <string name="picker_folder_invalid">Выбрана недопустимая папка</string>
+    <string name="picker_file_open_failed">Не удалось открыть выбор файла:</string>
+    <string name="picker_file_cancelled">Выбор файла отменён</string>
+    <string name="picker_file_invalid">Выбран недопустимый файл</string>
+    <string name="maint_export_dir_failed">Не удалось создать каталог экспорта.</string>
+    <string name="maint_export_savedata_failed">Не удалось создать файл данных.</string>
+    <string name="maint_export_dest_failed">Не удалось создать целевой файл в выбранной папке.</string>
+    <string name="maint_export_savedata_ok">Данные успешно экспортированы.</string>
 </resources>

@@ -1007,4 +1007,14 @@
     <string name="history_no_data">Ingen data ennå - venter på første måling ...</string>
     <string name="history_network_state">nettverkstilstand</string>
     <string name="language_system_default">Systemstandard</string>
+    <string name="picker_folder_open_failed">Kunne ikke åpne mappevelgeren:</string>
+    <string name="picker_folder_cancelled">Mappevalg avbrutt</string>
+    <string name="picker_folder_invalid">Ugyldig mappe valgt</string>
+    <string name="picker_file_open_failed">Kunne ikke åpne filvelgeren:</string>
+    <string name="picker_file_cancelled">Filvalg avbrutt</string>
+    <string name="picker_file_invalid">Ugyldig fil valgt</string>
+    <string name="maint_export_dir_failed">Kunne ikke opprette eksportmappen.</string>
+    <string name="maint_export_savedata_failed">Kunne ikke lage lagringsfilen.</string>
+    <string name="maint_export_dest_failed">Kunne ikke opprette målfilen i den valgte mappen.</string>
+    <string name="maint_export_savedata_ok">Lagringsfilen ble eksportert.</string>
 </resources>

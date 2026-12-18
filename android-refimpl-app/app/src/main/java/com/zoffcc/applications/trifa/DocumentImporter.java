@@ -83,7 +83,7 @@ public class DocumentImporter
             pendingAction = false;
             if (pendingCallback != null)
             {
-                pendingCallback.onError("Could not open file picker: " + e.getMessage());
+                pendingCallback.onError(activity.getString(R.string.picker_file_open_failed) + " " + e.getMessage());
             }
             pendingCallback = null;
         }
@@ -127,7 +127,7 @@ public class DocumentImporter
             pendingUriCallback = null;
             if (callback != null)
             {
-                callback.onError("Could not open file picker: " + e.getMessage());
+                callback.onError(activity.getString(R.string.picker_file_open_failed) + " " + e.getMessage());
             }
             else
             {
@@ -177,7 +177,7 @@ public class DocumentImporter
             pendingAction = false;
             if (pendingCallback != null)
             {
-                pendingCallback.onError("File selection cancelled");
+                pendingCallback.onError(activity.getString(R.string.picker_file_cancelled));
             }
             pendingCallback = null;
             return true;
@@ -189,7 +189,7 @@ public class DocumentImporter
             pendingAction = false;
             if (pendingCallback != null)
             {
-                pendingCallback.onError("Invalid file selected");
+                pendingCallback.onError(activity.getString(R.string.picker_file_invalid));
             }
             pendingCallback = null;
             return true;
@@ -264,7 +264,7 @@ public class DocumentImporter
                             @Override
                             public void run()
                             {
-                                finalCallback.onError("Import failed: " + e.getMessage());
+                                finalCallback.onError(activity.getString(R.string.maint_import_failed) + " " + e.getMessage());
                             }
                         });
                     }
@@ -321,7 +321,7 @@ public class DocumentImporter
                                            FullImportLog.object_id(callback));
                         try
                         {
-                            callback.onError("File selection cancelled");
+                            callback.onError(activity.getString(R.string.picker_file_cancelled));
                         }
                         catch (RuntimeException e)
                         {

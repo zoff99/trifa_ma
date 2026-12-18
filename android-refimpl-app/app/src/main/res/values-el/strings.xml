@@ -1014,4 +1014,14 @@
     <string name="history_no_data">Δεν υπάρχουν ακόμη δεδομένα - αναμονή για το πρώτο δείγμα ...</string>
     <string name="history_network_state">κατάσταση δικτύου</string>
     <string name="language_system_default">Προεπιλογή συστήματος</string>
+    <string name="picker_folder_open_failed">Δεν ήταν δυνατό το άνοιγμα του επιλογέα φακέλου:</string>
+    <string name="picker_folder_cancelled">Η επιλογή φακέλου ακυρώθηκε</string>
+    <string name="picker_folder_invalid">Επιλέχθηκε μη έγκυρος φάκελος</string>
+    <string name="picker_file_open_failed">Δεν ήταν δυνατό το άνοιγμα του επιλογέα αρχείου:</string>
+    <string name="picker_file_cancelled">Η επιλογή αρχείου ακυρώθηκε</string>
+    <string name="picker_file_invalid">Επιλέχθηκε μη έγκυρο αρχείο</string>
+    <string name="maint_export_dir_failed">Αποτυχία δημιουργίας του καταλόγου εξαγωγής.</string>
+    <string name="maint_export_savedata_failed">Αποτυχία δημιουργίας του αρχείου δεδομένων.</string>
+    <string name="maint_export_dest_failed">Αποτυχία δημιουργίας του αρχείου προορισμού στον επιλεγμένο φάκελο.</string>
+    <string name="maint_export_savedata_ok">Τα δεδομένα εξήχθησαν με επιτυχία.</string>
 </resources>

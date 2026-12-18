@@ -1015,4 +1015,14 @@
     <string name="history_no_data">Даних ще немає - очікування першого заміру ...</string>
     <string name="history_network_state">стан мережі</string>
     <string name="language_system_default">Системна типова</string>
+    <string name="picker_folder_open_failed">Не вдалося відкрити вибір теки:</string>
+    <string name="picker_folder_cancelled">Вибір теки скасовано</string>
+    <string name="picker_folder_invalid">Вибрано неприпустиму теку</string>
+    <string name="picker_file_open_failed">Не вдалося відкрити вибір файлу:</string>
+    <string name="picker_file_cancelled">Вибір файлу скасовано</string>
+    <string name="picker_file_invalid">Вибрано неприпустимий файл</string>
+    <string name="maint_export_dir_failed">Не вдалося створити каталог експорту.</string>
+    <string name="maint_export_savedata_failed">Не вдалося створити файл даних.</string>
+    <string name="maint_export_dest_failed">Не вдалося створити цільовий файл у вибраній теці.</string>
+    <string name="maint_export_savedata_ok">Дані успішно експортовано.</string>
 </resources>

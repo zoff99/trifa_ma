@@ -1007,4 +1007,14 @@
     <string name="history_no_data">Все още няма данни - изчакване на първото измерване ...</string>
     <string name="history_network_state">състояние на мрежата</string>
     <string name="language_system_default">Системен по подразбиране</string>
+    <string name="picker_folder_open_failed">Изборът на папка не можа да се отвори:</string>
+    <string name="picker_folder_cancelled">Изборът на папка е отменен</string>
+    <string name="picker_folder_invalid">Избрана е невалидна папка</string>
+    <string name="picker_file_open_failed">Изборът на файл не можа да се отвори:</string>
+    <string name="picker_file_cancelled">Изборът на файл е отменен</string>
+    <string name="picker_file_invalid">Избран е невалиден файл</string>
+    <string name="maint_export_dir_failed">Неуспешно създаване на папката за експорт.</string>
+    <string name="maint_export_savedata_failed">Неуспешно създаване на файла с данни.</string>
+    <string name="maint_export_dest_failed">Неуспешно създаване на целевия файл в избраната папка.</string>
+    <string name="maint_export_savedata_ok">Данните са експортирани успешно.</string>
 </resources>

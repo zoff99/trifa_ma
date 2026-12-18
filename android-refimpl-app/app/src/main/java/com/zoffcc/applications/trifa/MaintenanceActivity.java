@@ -2445,7 +2445,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                 boolean created = exportDir.mkdirs();
                                 if (!created && !exportDir.exists())
                                 {
-                                    showError(activity, "Failed to create export directory.");
+                                    showError(activity, activity.getString(R.string.maint_export_dir_failed));
                                     return;
                                 }
                             }
@@ -2458,7 +2458,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                             File tempFile = new File(tempFilePath);
                             if (!tempFile.exists() || tempFile.length() == 0)
                             {
-                                showError(activity, "Failed to generate savedata file.");
+                                showError(activity, activity.getString(R.string.maint_export_savedata_failed));
                                 return;
                             }
 
@@ -2466,7 +2466,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                             Uri destUri = exporter.createFileUri(fileName, "application/octet-stream");
                             if (destUri == null)
                             {
-                                showError(activity, "Failed to create destination file in selected folder.");
+                                showError(activity, activity.getString(R.string.maint_export_dest_failed));
                                 return;
                             }
 
@@ -2475,7 +2475,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                         catch (final Exception e)
                         {
                             e.printStackTrace();
-                            showError(activity, "Export failed: " + e.getMessage());
+                            showError(activity, activity.getString(R.string.export_failed) + " " + e.getMessage());
                         }
                     }
 
@@ -2501,7 +2501,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                             // Step E: SUCCESS! Clean up the temporary unencrypted file immediately
                             tempFile.delete();
 
-                            showSuccess(activity, "Savedata exported successfully.");
+                            showSuccess(activity, activity.getString(R.string.maint_export_savedata_ok));
                         }
                         finally
                         {
@@ -2537,7 +2537,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             @Override
             public void onError(String message)
             {
-                showError(activity, "Export cancelled or failed: " + message);
+                showError(activity, activity.getString(R.string.export_cancelled_or_failed) + " " + message);
             }
         };
 

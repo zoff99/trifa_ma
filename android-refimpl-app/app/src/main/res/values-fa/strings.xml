@@ -1029,4 +1029,14 @@
     <string name="history_no_data">هنوز داده‌ای نیست - در انتظار نخستین نمونه ...</string>
     <string name="history_network_state">وضعیت شبکه</string>
     <string name="language_system_default">پیش‌فرض سیستم</string>
+    <string name="picker_folder_open_failed">گزینشگر پوشه باز نشد:</string>
+    <string name="picker_folder_cancelled">انتخاب پوشه لغو شد</string>
+    <string name="picker_folder_invalid">پوشه نامعتبر انتخاب شد</string>
+    <string name="picker_file_open_failed">گزینشگر پرونده باز نشد:</string>
+    <string name="picker_file_cancelled">انتخاب پرونده لغو شد</string>
+    <string name="picker_file_invalid">پرونده نامعتبر انتخاب شد</string>
+    <string name="maint_export_dir_failed">ایجاد پوشه برون‌بری ناموفق بود.</string>
+    <string name="maint_export_savedata_failed">ایجاد پرونده داده ذخیره‌شده ناموفق بود.</string>
+    <string name="maint_export_dest_failed">ایجاد پرونده مقصد در پوشه انتخاب‌شده ناموفق بود.</string>
+    <string name="maint_export_savedata_ok">داده ذخیره‌شده با موفقیت برون‌بری شد.</string>
 </resources>

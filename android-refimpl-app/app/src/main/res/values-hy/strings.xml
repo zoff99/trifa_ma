@@ -1007,4 +1007,14 @@
     <string name="history_no_data">Տվյալներ դեռ չկան - սպասում ենք առաջին չափմանը ...</string>
     <string name="history_network_state">ցանցի վիճակ</string>
     <string name="language_system_default">Համակարգի կանխադրված</string>
+    <string name="picker_folder_open_failed">Չհաջողվեց բացել պանակի ընտրիչը:</string>
+    <string name="picker_folder_cancelled">Պանակի ընտրությունը չեղարկվեց</string>
+    <string name="picker_folder_invalid">Ընտրվել է անվավեր պանակ</string>
+    <string name="picker_file_open_failed">Չհաջողվեց բացել ֆայլի ընտրիչը:</string>
+    <string name="picker_file_cancelled">Ֆայլի ընտրությունը չեղարկվեց</string>
+    <string name="picker_file_invalid">Ընտրվել է անվավեր ֆայլ</string>
+    <string name="maint_export_dir_failed">Չհաջողվեց ստեղծել արտահանման պանակը։</string>
+    <string name="maint_export_savedata_failed">Չհաջողվեց ստեղծել պահված տվյալների ֆայլը։</string>
+    <string name="maint_export_dest_failed">Չհաջողվեց ստեղծել նպատակային ֆայլը ընտրված պանակում։</string>
+    <string name="maint_export_savedata_ok">Պահված տվյալները հաջողությամբ արտահանվեցին։</string>
 </resources>

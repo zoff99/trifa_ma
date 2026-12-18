@@ -1034,4 +1034,14 @@
     <string name="history_no_data">Aún no hay datos - esperando la primera muestra ...</string>
     <string name="history_network_state">estado de la red</string>
     <string name="language_system_default">Predeterminado del sistema</string>
+    <string name="picker_folder_open_failed">No se pudo abrir el selector de carpetas:</string>
+    <string name="picker_folder_cancelled">Selección de carpeta cancelada</string>
+    <string name="picker_folder_invalid">Carpeta seleccionada no válida</string>
+    <string name="picker_file_open_failed">No se pudo abrir el selector de archivos:</string>
+    <string name="picker_file_cancelled">Selección de archivo cancelada</string>
+    <string name="picker_file_invalid">Archivo seleccionado no válido</string>
+    <string name="maint_export_dir_failed">No se pudo crear el directorio de exportación.</string>
+    <string name="maint_export_savedata_failed">No se pudo generar el archivo de datos.</string>
+    <string name="maint_export_dest_failed">No se pudo crear el archivo de destino en la carpeta seleccionada.</string>
+    <string name="maint_export_savedata_ok">Datos exportados correctamente.</string>
 </resources>

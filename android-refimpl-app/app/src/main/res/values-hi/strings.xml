@@ -1031,4 +1031,14 @@
     <string name="history_no_data">अभी कोई डेटा नहीं - पहले नमूने की प्रतीक्षा है ...</string>
     <string name="history_network_state">नेटवर्क स्थिति</string>
     <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="picker_folder_open_failed">फ़ोल्डर चयनकर्ता नहीं खुल सका:</string>
+    <string name="picker_folder_cancelled">फ़ोल्डर चयन रद्द किया गया</string>
+    <string name="picker_folder_invalid">अमान्य फ़ोल्डर चुना गया</string>
+    <string name="picker_file_open_failed">फ़ाइल चयनकर्ता नहीं खुल सका:</string>
+    <string name="picker_file_cancelled">फ़ाइल चयन रद्द किया गया</string>
+    <string name="picker_file_invalid">अमान्य फ़ाइल चुनी गई</string>
+    <string name="maint_export_dir_failed">निर्यात निर्देशिका बनाना विफल रहा।</string>
+    <string name="maint_export_savedata_failed">सेव डेटा फ़ाइल बनाना विफल रहा।</string>
+    <string name="maint_export_dest_failed">चुने गए फ़ोल्डर में गंतव्य फ़ाइल बनाना विफल रहा।</string>
+    <string name="maint_export_savedata_ok">सेव डेटा सफलतापूर्वक निर्यात हुआ।</string>
 </resources>

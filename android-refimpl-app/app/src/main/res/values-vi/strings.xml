@@ -1005,4 +1005,14 @@
     <string name="history_no_data">Chưa có dữ liệu - đang chờ mẫu đầu tiên ...</string>
     <string name="history_network_state">trạng thái mạng</string>
     <string name="language_system_default">Mặc định của hệ thống</string>
+    <string name="picker_folder_open_failed">Không thể mở trình chọn thư mục:</string>
+    <string name="picker_folder_cancelled">Đã hủy chọn thư mục</string>
+    <string name="picker_folder_invalid">Thư mục đã chọn không hợp lệ</string>
+    <string name="picker_file_open_failed">Không thể mở trình chọn tệp:</string>
+    <string name="picker_file_cancelled">Đã hủy chọn tệp</string>
+    <string name="picker_file_invalid">Tệp đã chọn không hợp lệ</string>
+    <string name="maint_export_dir_failed">Không tạo được thư mục xuất.</string>
+    <string name="maint_export_savedata_failed">Không tạo được tệp dữ liệu.</string>
+    <string name="maint_export_dest_failed">Không tạo được tệp đích trong thư mục đã chọn.</string>
+    <string name="maint_export_savedata_ok">Đã xuất dữ liệu thành công.</string>
 </resources>

@@ -1007,4 +1007,14 @@
     <string name="history_no_data">अजून डेटा नाही - पहिल्या नमुन्याची वाट पाहत आहे ...</string>
     <string name="history_network_state">नेटवर्क स्थिती</string>
     <string name="language_system_default">सिस्टम डीफॉल्ट</string>
+    <string name="picker_folder_open_failed">फोल्डर निवडक उघडता आला नाही:</string>
+    <string name="picker_folder_cancelled">फोल्डर निवड रद्द केली</string>
+    <string name="picker_folder_invalid">अवैध फोल्डर निवडले</string>
+    <string name="picker_file_open_failed">फाइल निवडक उघडता आला नाही:</string>
+    <string name="picker_file_cancelled">फाइल निवड रद्द केली</string>
+    <string name="picker_file_invalid">अवैध फाइल निवडली</string>
+    <string name="maint_export_dir_failed">निर्यात निर्देशिका तयार करणे अयशस्वी.</string>
+    <string name="maint_export_savedata_failed">सेव्ह डेटा फाइल तयार करणे अयशस्वी.</string>
+    <string name="maint_export_dest_failed">निवडलेल्या फोल्डरमध्ये गंतव्य फाइल तयार करणे अयशस्वी.</string>
+    <string name="maint_export_savedata_ok">सेव्ह डेटा यशस्वीरित्या निर्यात झाला.</string>
 </resources>

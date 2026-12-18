@@ -1005,4 +1005,14 @@
     <string name="history_no_data">尚無資料 - 正在等待第一個取樣 ...</string>
     <string name="history_network_state">網路狀態</string>
     <string name="language_system_default">系統預設</string>
+    <string name="picker_folder_open_failed">無法開啟資料夾選擇器:</string>
+    <string name="picker_folder_cancelled">已取消選擇資料夾</string>
+    <string name="picker_folder_invalid">所選資料夾無效</string>
+    <string name="picker_file_open_failed">無法開啟檔案選擇器:</string>
+    <string name="picker_file_cancelled">已取消選擇檔案</string>
+    <string name="picker_file_invalid">所選檔案無效</string>
+    <string name="maint_export_dir_failed">建立匯出目錄失敗。</string>
+    <string name="maint_export_savedata_failed">產生存檔資料檔案失敗。</string>
+    <string name="maint_export_dest_failed">在所選資料夾中建立目標檔案失敗。</string>
+    <string name="maint_export_savedata_ok">存檔資料匯出成功。</string>
 </resources>

@@ -1005,4 +1005,14 @@
     <string name="history_no_data">データはまだありません - 最初のサンプルを待っています ...</string>
     <string name="history_network_state">ネットワーク状態</string>
     <string name="language_system_default">システムの既定</string>
+    <string name="picker_folder_open_failed">フォルダ選択を開けませんでした:</string>
+    <string name="picker_folder_cancelled">フォルダの選択がキャンセルされました</string>
+    <string name="picker_folder_invalid">無効なフォルダが選択されました</string>
+    <string name="picker_file_open_failed">ファイル選択を開けませんでした:</string>
+    <string name="picker_file_cancelled">ファイルの選択がキャンセルされました</string>
+    <string name="picker_file_invalid">無効なファイルが選択されました</string>
+    <string name="maint_export_dir_failed">エクスポート先ディレクトリを作成できませんでした。</string>
+    <string name="maint_export_savedata_failed">セーブデータファイルを生成できませんでした。</string>
+    <string name="maint_export_dest_failed">選択したフォルダに保存先ファイルを作成できませんでした。</string>
+    <string name="maint_export_savedata_ok">セーブデータをエクスポートしました。</string>
 </resources>

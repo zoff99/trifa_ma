@@ -1007,4 +1007,14 @@
     <string name="history_no_data">Nog geen gegevens - wachten op de eerste meting ...</string>
     <string name="history_network_state">netwerkstatus</string>
     <string name="language_system_default">Systeemstandaard</string>
+    <string name="picker_folder_open_failed">Kon de mapkiezer niet openen:</string>
+    <string name="picker_folder_cancelled">Mapselectie geannuleerd</string>
+    <string name="picker_folder_invalid">Ongeldige map geselecteerd</string>
+    <string name="picker_file_open_failed">Kon de bestandskiezer niet openen:</string>
+    <string name="picker_file_cancelled">Bestandsselectie geannuleerd</string>
+    <string name="picker_file_invalid">Ongeldig bestand geselecteerd</string>
+    <string name="maint_export_dir_failed">Kon de exportmap niet aanmaken.</string>
+    <string name="maint_export_savedata_failed">Kon het savedatabestand niet genereren.</string>
+    <string name="maint_export_dest_failed">Kon het doelbestand in de gekozen map niet aanmaken.</string>
+    <string name="maint_export_savedata_ok">Savedata is geëxporteerd.</string>
 </resources>

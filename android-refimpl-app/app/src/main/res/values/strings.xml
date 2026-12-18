@@ -1158,4 +1158,14 @@
     <string name="history_no_data">No data yet - waiting for first sample ...</string>
     <string name="history_network_state">network state</string>
     <string name="language_system_default">System Default</string>
+    <string name="picker_folder_open_failed">Could not open folder picker:</string>
+    <string name="picker_folder_cancelled">Folder selection cancelled</string>
+    <string name="picker_folder_invalid">Invalid folder selected</string>
+    <string name="picker_file_open_failed">Could not open file picker:</string>
+    <string name="picker_file_cancelled">File selection cancelled</string>
+    <string name="picker_file_invalid">Invalid file selected</string>
+    <string name="maint_export_dir_failed">Failed to create export directory.</string>
+    <string name="maint_export_savedata_failed">Failed to generate savedata file.</string>
+    <string name="maint_export_dest_failed">Failed to create destination file in selected folder.</string>
+    <string name="maint_export_savedata_ok">Savedata exported successfully.</string>
 </resources>

@@ -1007,4 +1007,14 @@
     <string name="history_no_data">இன்னும் தரவு இல்லை - முதல் மாதிரிக்காகக் காத்திருக்கிறது ...</string>
     <string name="history_network_state">பிணைய நிலை</string>
     <string name="language_system_default">கணினி இயல்புநிலை</string>
+    <string name="picker_folder_open_failed">கோப்புறைத் தேர்வியைத் திறக்க முடியவில்லை:</string>
+    <string name="picker_folder_cancelled">கோப்புறைத் தேர்வு ரத்து செய்யப்பட்டது</string>
+    <string name="picker_folder_invalid">தவறான கோப்புறை தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="picker_file_open_failed">கோப்புத் தேர்வியைத் திறக்க முடியவில்லை:</string>
+    <string name="picker_file_cancelled">கோப்புத் தேர்வு ரத்து செய்யப்பட்டது</string>
+    <string name="picker_file_invalid">தவறான கோப்பு தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="maint_export_dir_failed">ஏற்றுமதி அடைவை உருவாக்க முடியவில்லை.</string>
+    <string name="maint_export_savedata_failed">சேமிப்புத் தரவுக் கோப்பை உருவாக்க முடியவில்லை.</string>
+    <string name="maint_export_dest_failed">தேர்ந்தெடுத்த கோப்புறையில் இலக்குக் கோப்பை உருவாக்க முடியவில்லை.</string>
+    <string name="maint_export_savedata_ok">சேமிப்புத் தரவு வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது.</string>
 </resources>

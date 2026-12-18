@@ -1096,4 +1096,14 @@
     <string name="history_no_data">Még nincs adat - várakozás az első mintára ...</string>
     <string name="history_network_state">hálózati állapot</string>
     <string name="language_system_default">Rendszer alapértelmezése</string>
+    <string name="picker_folder_open_failed">Nem sikerült megnyitni a mappaválasztót:</string>
+    <string name="picker_folder_cancelled">Mappaválasztás megszakítva</string>
+    <string name="picker_folder_invalid">Érvénytelen mappa lett kiválasztva</string>
+    <string name="picker_file_open_failed">Nem sikerült megnyitni a fájlválasztót:</string>
+    <string name="picker_file_cancelled">Fájlválasztás megszakítva</string>
+    <string name="picker_file_invalid">Érvénytelen fájl lett kiválasztva</string>
+    <string name="maint_export_dir_failed">Az exportkönyvtár létrehozása sikertelen.</string>
+    <string name="maint_export_savedata_failed">Az adatfájl létrehozása sikertelen.</string>
+    <string name="maint_export_dest_failed">A célfájl létrehozása a kiválasztott mappában sikertelen.</string>
+    <string name="maint_export_savedata_ok">Az adatok exportálása sikerült.</string>
 </resources>

@@ -1039,4 +1039,14 @@
     <string name="history_no_data">Pas encore de données - en attente de la première mesure ...</string>
     <string name="history_network_state">état du réseau</string>
     <string name="language_system_default">Langue du système</string>
+    <string name="picker_folder_open_failed">Impossible d\'ouvrir le sélecteur de dossier :</string>
+    <string name="picker_folder_cancelled">Sélection du dossier annulée</string>
+    <string name="picker_folder_invalid">Dossier sélectionné invalide</string>
+    <string name="picker_file_open_failed">Impossible d\'ouvrir le sélecteur de fichier :</string>
+    <string name="picker_file_cancelled">Sélection du fichier annulée</string>
+    <string name="picker_file_invalid">Fichier sélectionné invalide</string>
+    <string name="maint_export_dir_failed">Impossible de créer le répertoire d\'export.</string>
+    <string name="maint_export_savedata_failed">Impossible de générer le fichier de données.</string>
+    <string name="maint_export_dest_failed">Impossible de créer le fichier de destination dans le dossier choisi.</string>
+    <string name="maint_export_savedata_ok">Données exportées avec succès.</string>
 </resources>

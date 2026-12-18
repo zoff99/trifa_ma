@@ -1007,4 +1007,14 @@
     <string name="history_no_data">Andmeid veel pole - ootan esimest mõõtmist ...</string>
     <string name="history_network_state">võrgu olek</string>
     <string name="language_system_default">Süsteemi vaikekeel</string>
+    <string name="picker_folder_open_failed">Kaustavalijat ei saanud avada:</string>
+    <string name="picker_folder_cancelled">Kausta valimine tühistati</string>
+    <string name="picker_folder_invalid">Valiti vigane kaust</string>
+    <string name="picker_file_open_failed">Failivalijat ei saanud avada:</string>
+    <string name="picker_file_cancelled">Faili valimine tühistati</string>
+    <string name="picker_file_invalid">Valiti vigane fail</string>
+    <string name="maint_export_dir_failed">Ekspordikausta loomine ebaõnnestus.</string>
+    <string name="maint_export_savedata_failed">Andmefaili loomine ebaõnnestus.</string>
+    <string name="maint_export_dest_failed">Sihtfaili loomine valitud kausta ebaõnnestus.</string>
+    <string name="maint_export_savedata_ok">Andmed eksporditi edukalt.</string>
 </resources>

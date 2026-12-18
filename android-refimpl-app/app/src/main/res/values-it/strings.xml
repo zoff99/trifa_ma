@@ -1034,4 +1034,14 @@
     <string name="history_no_data">Ancora nessun dato - in attesa del primo campione ...</string>
     <string name="history_network_state">stato della rete</string>
     <string name="language_system_default">Predefinita di sistema</string>
+    <string name="picker_folder_open_failed">Impossibile aprire il selettore di cartelle:</string>
+    <string name="picker_folder_cancelled">Selezione della cartella annullata</string>
+    <string name="picker_folder_invalid">Cartella selezionata non valida</string>
+    <string name="picker_file_open_failed">Impossibile aprire il selettore di file:</string>
+    <string name="picker_file_cancelled">Selezione del file annullata</string>
+    <string name="picker_file_invalid">File selezionato non valido</string>
+    <string name="maint_export_dir_failed">Impossibile creare la directory di esportazione.</string>
+    <string name="maint_export_savedata_failed">Impossibile generare il file dei dati.</string>
+    <string name="maint_export_dest_failed">Impossibile creare il file di destinazione nella cartella selezionata.</string>
+    <string name="maint_export_savedata_ok">Dati esportati correttamente.</string>
 </resources>

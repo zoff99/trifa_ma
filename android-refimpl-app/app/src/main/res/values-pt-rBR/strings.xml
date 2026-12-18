@@ -1017,4 +1017,14 @@
     <string name="history_no_data">Ainda sem dados - aguardando a primeira amostra ...</string>
     <string name="history_network_state">estado da rede</string>
     <string name="language_system_default">Padrão do sistema</string>
+    <string name="picker_folder_open_failed">Não foi possível abrir o seletor de pastas:</string>
+    <string name="picker_folder_cancelled">Seleção de pasta cancelada</string>
+    <string name="picker_folder_invalid">Pasta selecionada inválida</string>
+    <string name="picker_file_open_failed">Não foi possível abrir o seletor de arquivos:</string>
+    <string name="picker_file_cancelled">Seleção de arquivo cancelada</string>
+    <string name="picker_file_invalid">Arquivo selecionado inválido</string>
+    <string name="maint_export_dir_failed">Falha ao criar o diretório de exportação.</string>
+    <string name="maint_export_savedata_failed">Falha ao gerar o arquivo de dados.</string>
+    <string name="maint_export_dest_failed">Falha ao criar o arquivo de destino na pasta selecionada.</string>
+    <string name="maint_export_savedata_ok">Dados exportados com sucesso.</string>
 </resources>

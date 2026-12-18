@@ -1018,4 +1018,14 @@
     <string name="history_no_data">Duomenų dar nėra - laukiama pirmo matavimo ...</string>
     <string name="history_network_state">tinklo būsena</string>
     <string name="language_system_default">Sistemos numatytoji</string>
+    <string name="picker_folder_open_failed">Nepavyko atverti aplanko parinkiklio:</string>
+    <string name="picker_folder_cancelled">Aplanko pasirinkimas atšauktas</string>
+    <string name="picker_folder_invalid">Pasirinktas netinkamas aplankas</string>
+    <string name="picker_file_open_failed">Nepavyko atverti failo parinkiklio:</string>
+    <string name="picker_file_cancelled">Failo pasirinkimas atšauktas</string>
+    <string name="picker_file_invalid">Pasirinktas netinkamas failas</string>
+    <string name="maint_export_dir_failed">Nepavyko sukurti eksporto katalogo.</string>
+    <string name="maint_export_savedata_failed">Nepavyko sukurti duomenų failo.</string>
+    <string name="maint_export_dest_failed">Nepavyko sukurti paskirties failo pasirinktame aplanke.</string>
+    <string name="maint_export_savedata_ok">Duomenys sėkmingai eksportuoti.</string>
 </resources>

@@ -1029,4 +1029,14 @@
     <string name="history_no_data">Noch keine Daten - warte auf den ersten Messwert ...</string>
     <string name="history_network_state">Netzwerkzustand</string>
     <string name="language_system_default">Systemstandard</string>
+    <string name="picker_folder_open_failed">Ordnerauswahl konnte nicht geöffnet werden:</string>
+    <string name="picker_folder_cancelled">Ordnerauswahl abgebrochen</string>
+    <string name="picker_folder_invalid">Ungültiger Ordner gewählt</string>
+    <string name="picker_file_open_failed">Dateiauswahl konnte nicht geöffnet werden:</string>
+    <string name="picker_file_cancelled">Dateiauswahl abgebrochen</string>
+    <string name="picker_file_invalid">Ungültige Datei gewählt</string>
+    <string name="maint_export_dir_failed">Exportverzeichnis konnte nicht erstellt werden.</string>
+    <string name="maint_export_savedata_failed">Savedata-Datei konnte nicht erzeugt werden.</string>
+    <string name="maint_export_dest_failed">Zieldatei im gewählten Ordner konnte nicht erstellt werden.</string>
+    <string name="maint_export_savedata_ok">Savedata erfolgreich exportiert.</string>
 </resources>

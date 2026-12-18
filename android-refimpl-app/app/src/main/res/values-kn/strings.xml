@@ -1048,4 +1048,14 @@
     <string name="history_no_data">ಇನ್ನೂ ಡೇಟಾ ಇಲ್ಲ - ಮೊದಲ ಮಾದರಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ ...</string>
     <string name="history_network_state">ನೆಟ್‌ವರ್ಕ್ ಸ್ಥಿತಿ</string>
     <string name="language_system_default">ಸಿಸ್ಟಮ್ ಡೀಫಾಲ್ಟ್</string>
+    <string name="picker_folder_open_failed">ಫೋಲ್ಡರ್ ಆಯ್ಕೆಗಾರವನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ:</string>
+    <string name="picker_folder_cancelled">ಫೋಲ್ಡರ್ ಆಯ್ಕೆ ರದ್ದಾಗಿದೆ</string>
+    <string name="picker_folder_invalid">ಅಮಾನ್ಯ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ</string>
+    <string name="picker_file_open_failed">ಫೈಲ್ ಆಯ್ಕೆಗಾರವನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ:</string>
+    <string name="picker_file_cancelled">ಫೈಲ್ ಆಯ್ಕೆ ರದ್ದಾಗಿದೆ</string>
+    <string name="picker_file_invalid">ಅಮಾನ್ಯ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ</string>
+    <string name="maint_export_dir_failed">ರಫ್ತು ಡೈರೆಕ್ಟರಿ ರಚಿಸುವುದು ವಿಫಲವಾಗಿದೆ.</string>
+    <string name="maint_export_savedata_failed">ಸೇವ್ ಡೇಟಾ ಫೈಲ್ ರಚಿಸುವುದು ವಿಫಲವಾಗಿದೆ.</string>
+    <string name="maint_export_dest_failed">ಆಯ್ಕೆಮಾಡಿದ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಗುರಿ ಫೈಲ್ ರಚಿಸುವುದು ವಿಫಲವಾಗಿದೆ.</string>
+    <string name="maint_export_savedata_ok">ಸೇವ್ ಡೇಟಾ ಯಶಸ್ವಿಯಾಗಿ ರಫ್ತು ಮಾಡಲಾಗಿದೆ.</string>
 </resources>

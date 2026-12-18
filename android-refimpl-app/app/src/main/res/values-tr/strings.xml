@@ -1034,4 +1034,14 @@
     <string name="history_no_data">Henüz veri yok - ilk örnek bekleniyor ...</string>
     <string name="history_network_state">ağ durumu</string>
     <string name="language_system_default">Sistem varsayılanı</string>
+    <string name="picker_folder_open_failed">Klasör seçici açılamadı:</string>
+    <string name="picker_folder_cancelled">Klasör seçimi iptal edildi</string>
+    <string name="picker_folder_invalid">Geçersiz klasör seçildi</string>
+    <string name="picker_file_open_failed">Dosya seçici açılamadı:</string>
+    <string name="picker_file_cancelled">Dosya seçimi iptal edildi</string>
+    <string name="picker_file_invalid">Geçersiz dosya seçildi</string>
+    <string name="maint_export_dir_failed">Dışa aktarma dizini oluşturulamadı.</string>
+    <string name="maint_export_savedata_failed">Veri dosyası oluşturulamadı.</string>
+    <string name="maint_export_dest_failed">Seçilen klasörde hedef dosya oluşturulamadı.</string>
+    <string name="maint_export_savedata_ok">Veriler başarıyla dışa aktarıldı.</string>
 </resources>

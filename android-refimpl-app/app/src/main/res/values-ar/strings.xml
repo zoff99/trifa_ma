@@ -1041,4 +1041,14 @@
     <string name="history_no_data">لا توجد بيانات بعد - بانتظار العينة الأولى ...</string>
     <string name="history_network_state">حالة الشبكة</string>
     <string name="language_system_default">افتراضي النظام</string>
+    <string name="picker_folder_open_failed">تعذر فتح منتقي المجلدات:</string>
+    <string name="picker_folder_cancelled">تم إلغاء اختيار المجلد</string>
+    <string name="picker_folder_invalid">تم اختيار مجلد غير صالح</string>
+    <string name="picker_file_open_failed">تعذر فتح منتقي الملفات:</string>
+    <string name="picker_file_cancelled">تم إلغاء اختيار الملف</string>
+    <string name="picker_file_invalid">تم اختيار ملف غير صالح</string>
+    <string name="maint_export_dir_failed">فشل إنشاء مجلد التصدير.</string>
+    <string name="maint_export_savedata_failed">فشل إنشاء ملف البيانات المحفوظة.</string>
+    <string name="maint_export_dest_failed">فشل إنشاء الملف الوجهة في المجلد المحدد.</string>
+    <string name="maint_export_savedata_ok">تم تصدير البيانات المحفوظة بنجاح.</string>
 </resources>

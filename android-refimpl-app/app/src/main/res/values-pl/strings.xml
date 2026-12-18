@@ -1019,4 +1019,14 @@
     <string name="history_no_data">Brak danych - oczekiwanie na pierwszą próbkę ...</string>
     <string name="history_network_state">stan sieci</string>
     <string name="language_system_default">Domyślny systemowy</string>
+    <string name="picker_folder_open_failed">Nie można otworzyć wyboru folderu:</string>
+    <string name="picker_folder_cancelled">Anulowano wybór folderu</string>
+    <string name="picker_folder_invalid">Wybrano nieprawidłowy folder</string>
+    <string name="picker_file_open_failed">Nie można otworzyć wyboru pliku:</string>
+    <string name="picker_file_cancelled">Anulowano wybór pliku</string>
+    <string name="picker_file_invalid">Wybrano nieprawidłowy plik</string>
+    <string name="maint_export_dir_failed">Nie udało się utworzyć katalogu eksportu.</string>
+    <string name="maint_export_savedata_failed">Nie udało się wygenerować pliku danych.</string>
+    <string name="maint_export_dest_failed">Nie udało się utworzyć pliku docelowego w wybranym folderze.</string>
+    <string name="maint_export_savedata_ok">Dane wyeksportowano pomyślnie.</string>
 </resources>

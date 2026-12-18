@@ -1026,4 +1026,14 @@
     <string name="history_no_data">Inga data ännu - väntar på första mätvärdet ...</string>
     <string name="history_network_state">nätverksläge</string>
     <string name="language_system_default">Systemets standard</string>
+    <string name="picker_folder_open_failed">Kunde inte öppna mappväljaren:</string>
+    <string name="picker_folder_cancelled">Mappvalet avbröts</string>
+    <string name="picker_folder_invalid">Ogiltig mapp vald</string>
+    <string name="picker_file_open_failed">Kunde inte öppna filväljaren:</string>
+    <string name="picker_file_cancelled">Filvalet avbröts</string>
+    <string name="picker_file_invalid">Ogiltig fil vald</string>
+    <string name="maint_export_dir_failed">Det gick inte att skapa exportmappen.</string>
+    <string name="maint_export_savedata_failed">Det gick inte att skapa sparfilen.</string>
+    <string name="maint_export_dest_failed">Det gick inte att skapa målfilen i den valda mappen.</string>
+    <string name="maint_export_savedata_ok">Sparfilen exporterades.</string>
 </resources>
