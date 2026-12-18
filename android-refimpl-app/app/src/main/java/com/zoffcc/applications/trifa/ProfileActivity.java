@@ -152,70 +152,7 @@ public class ProfileActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_profile);
-
-        profile_icon = findViewById(R.id.profile_icon);
-
-        // Design A: size the avatar circle to about 70% of the view width,
-        // just like the friend / peer info screens.
-        bindAvatarSize();
-
-        profile_icon_edit = findViewById(R.id.profile_icon_edit);
-        profile_icon_remove = findViewById(R.id.profile_icon_remove);
-        mytoxid_imageview = findViewById(R.id.mytoxid_imageview);
-
-        // Design A: size the ToxID QR code to 75% of the view width.
-        bindQrSize();
-
-        mytoxid_textview = findViewById(R.id.mytoxid_textview);
-        mynospam_textview = findViewById(R.id.mynospam_textview);
-        mynick_edittext = findViewById(R.id.mynick_edittext);
-        mystatus_message_edittext = findViewById(R.id.mystatus_message_edittext);
-        my_identicon_imageview = findViewById(R.id.my_identicon_imageview);
-        my_toxcapabilities_textview = findViewById(R.id.my_toxcapabilities_textview);
-
-        new_nospam_button = findViewById(R.id.new_nospam_button);
-        remove_own_relay_button = findViewById(R.id.remove_relay_button);
-        my_relay_toxid_textview = findViewById(R.id.my_relay_toxid_textview);
-        my_relay_toxid_text = findViewById(R.id.my_relay_toxid_text);
-        remove_own_pushurl_button = findViewById(R.id.remove_own_pushurl_button);
-        my_pushurl_textview = findViewById(R.id.my_pushurl_textview);
-        my_pushurl_text = findViewById(R.id.my_pushurl_text);
-        copy_toxid_button = findViewById(R.id.copy_toxid_button);
-        copy_relay_button = findViewById(R.id.copy_relay_button);
-        copy_pushurl_button = findViewById(R.id.copy_pushurl_button);
-
-        mytox_network_connections = findViewById(R.id.mytox_network_connections);
-        load_network_connections_button = findViewById(R.id.load_network_connections_button);
-
-        my_toxcapabilities_textview.setText(
-                TOX_CAPABILITY_DECODE_TO_STRING(TOX_CAPABILITY_DECODE(tox_self_get_capabilities())));
-
-        bindLoadNetworkConnectionsButton();
-
-        bindNewNospamButton();
-
-        my_relay_toxid_text.setVisibility(View.GONE);
-        copy_relay_button.setVisibility(View.GONE);
-
-        bindOwnRelayViews();
-
-        remove_own_pushurl_button.setVisibility(View.GONE);
-        my_pushurl_textview.setVisibility(View.GONE);
-        my_pushurl_text.setVisibility(View.GONE);
-        copy_pushurl_button.setVisibility(View.GONE);
-
-        bindOwnPushUrlViews();
-
-        bindCopyToxidButton();
-
-        bindCopyRelayButton();
-
-        bindCopyPushurlButton();
-
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
+        on_create_setup_views(savedInstanceState);
         try
         {
             if (getSupportActionBar() != null)
@@ -303,6 +240,82 @@ public class ProfileActivity extends AppCompatActivity
             }
         });
         profile_handler_s = profile_handler;
+    }
+
+    /** Part of onCreate(): finds the views and fills the profile. */
+    private void on_create_setup_views(final Bundle savedInstanceState)
+    {
+        try
+        {
+            super.onCreate(savedInstanceState);
+            setContentView(R.layout.activity_profile);
+
+            profile_icon = findViewById(R.id.profile_icon);
+
+            // Design A: size the avatar circle to about 70% of the view width,
+            // just like the friend / peer info screens.
+            bindAvatarSize();
+
+            profile_icon_edit = findViewById(R.id.profile_icon_edit);
+            profile_icon_remove = findViewById(R.id.profile_icon_remove);
+            mytoxid_imageview = findViewById(R.id.mytoxid_imageview);
+
+            // Design A: size the ToxID QR code to 75% of the view width.
+            bindQrSize();
+
+            mytoxid_textview = findViewById(R.id.mytoxid_textview);
+            mynospam_textview = findViewById(R.id.mynospam_textview);
+            mynick_edittext = findViewById(R.id.mynick_edittext);
+            mystatus_message_edittext = findViewById(R.id.mystatus_message_edittext);
+            my_identicon_imageview = findViewById(R.id.my_identicon_imageview);
+            my_toxcapabilities_textview = findViewById(R.id.my_toxcapabilities_textview);
+
+            new_nospam_button = findViewById(R.id.new_nospam_button);
+            remove_own_relay_button = findViewById(R.id.remove_relay_button);
+            my_relay_toxid_textview = findViewById(R.id.my_relay_toxid_textview);
+            my_relay_toxid_text = findViewById(R.id.my_relay_toxid_text);
+            remove_own_pushurl_button = findViewById(R.id.remove_own_pushurl_button);
+            my_pushurl_textview = findViewById(R.id.my_pushurl_textview);
+            my_pushurl_text = findViewById(R.id.my_pushurl_text);
+            copy_toxid_button = findViewById(R.id.copy_toxid_button);
+            copy_relay_button = findViewById(R.id.copy_relay_button);
+            copy_pushurl_button = findViewById(R.id.copy_pushurl_button);
+
+            mytox_network_connections = findViewById(R.id.mytox_network_connections);
+            load_network_connections_button = findViewById(R.id.load_network_connections_button);
+
+            my_toxcapabilities_textview.setText(
+                    TOX_CAPABILITY_DECODE_TO_STRING(TOX_CAPABILITY_DECODE(tox_self_get_capabilities())));
+
+            bindLoadNetworkConnectionsButton();
+
+            bindNewNospamButton();
+
+            my_relay_toxid_text.setVisibility(View.GONE);
+            copy_relay_button.setVisibility(View.GONE);
+
+            bindOwnRelayViews();
+
+            remove_own_pushurl_button.setVisibility(View.GONE);
+            my_pushurl_textview.setVisibility(View.GONE);
+            my_pushurl_text.setVisibility(View.GONE);
+            copy_pushurl_button.setVisibility(View.GONE);
+
+            bindOwnPushUrlViews();
+
+            bindCopyToxidButton();
+
+            bindCopyRelayButton();
+
+            bindCopyPushurlButton();
+
+            Toolbar toolbar = findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----
@@ -956,67 +969,7 @@ public class ProfileActivity extends AppCompatActivity
 
     void update_toxid_display()
     {
-        try
-        {
-            mytoxid_imageview.setImageBitmap(encodeAsBitmap("tox:" + MainActivity.get_my_toxid()));
-            // HINT: https://toktok.ltd/spec.html#messenger -> "Tox ID:"
-            // 32 	long term public key
-            // 4 	nospam
-            // 2 	checksum
-            String my_tox_id_temp = MainActivity.get_my_toxid();
-
-            if (my_tox_id_temp == null)
-            {
-                // on error use Echobots ToxID
-                // TODO: do something else here
-                my_tox_id_temp = "76518406F6A9F2217E8DC487CC783C25CC16A15EB36FF32E335A235342C48A39218F515C39A6";
-            }
-
-            String my_pk_key_temp = my_tox_id_temp.substring(0, VALUE_64);
-            String my_nospam_temp = my_tox_id_temp.substring(VALUE_64, VALUE_72);
-            String my_chksum_temp = my_tox_id_temp.substring(VALUE_72, my_tox_id_temp.length());
-
-            try
-            {
-                mynospam_textview.setText(my_nospam_temp);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-            String color_pkey = "<font color=\"#331bc5\">";
-            String color_nospam = "<font color=\"#990d45\">";
-            String color_chksum = "<font color=\"#006600\">";
-            String ec = "</font>";
-
-            if (is_nightmode_active(getApplicationContext()))
-            {
-                color_pkey = "<font color=\"#8affffff\">";
-            }
-
-            mytoxid_textview.setText(Html.fromHtml(
-                    color_pkey + my_pk_key_temp + ec + color_nospam + my_nospam_temp + ec + color_chksum +
-                    my_chksum_temp + ec));
-        }
-        catch (WriterException e)
-        {
-            e.printStackTrace();
-
-            try
-            {
-                mytoxid_imageview.setImageBitmap(encodeAsBitmap("123")); // in case something goes wrong
-                mytoxid_textview.setText(MainActivity.get_my_toxid());
-            }
-            catch (WriterException e2)
-            {
-                e2.printStackTrace();
-            }
-
-        }
-        catch (Exception e3)
-        {
-            e3.printStackTrace();
-        }
+        show_toxid_parts();
 
         try
         {
@@ -1090,6 +1043,79 @@ public class ProfileActivity extends AppCompatActivity
         {
             e.printStackTrace();
             Log.i(TAG, "update_toxid_display:EE:" + e.getMessage());
+        }
+    }
+
+    /** Part of update_toxid_display(): shows the tox id, its parts and the qr code. */
+    private void show_toxid_parts()
+    {
+        try
+        {
+            try
+            {
+                mytoxid_imageview.setImageBitmap(encodeAsBitmap("tox:" + MainActivity.get_my_toxid()));
+                // HINT: https://toktok.ltd/spec.html#messenger -> "Tox ID:"
+                // 32 	long term public key
+                // 4 	nospam
+                // 2 	checksum
+                String my_tox_id_temp = MainActivity.get_my_toxid();
+
+                if (my_tox_id_temp == null)
+                {
+                    // on error use Echobots ToxID
+                    // TODO: do something else here
+                    my_tox_id_temp = "76518406F6A9F2217E8DC487CC783C25CC16A15EB36FF32E335A235342C48A39218F515C39A6";
+                }
+
+                String my_pk_key_temp = my_tox_id_temp.substring(0, VALUE_64);
+                String my_nospam_temp = my_tox_id_temp.substring(VALUE_64, VALUE_72);
+                String my_chksum_temp = my_tox_id_temp.substring(VALUE_72, my_tox_id_temp.length());
+
+                try
+                {
+                    mynospam_textview.setText(my_nospam_temp);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+                String color_pkey = "<font color=\"#331bc5\">";
+                String color_nospam = "<font color=\"#990d45\">";
+                String color_chksum = "<font color=\"#006600\">";
+                String ec = "</font>";
+
+                if (is_nightmode_active(getApplicationContext()))
+                {
+                    color_pkey = "<font color=\"#8affffff\">";
+                }
+
+                mytoxid_textview.setText(Html.fromHtml(
+                        color_pkey + my_pk_key_temp + ec + color_nospam + my_nospam_temp + ec + color_chksum +
+                        my_chksum_temp + ec));
+            }
+            catch (WriterException e)
+            {
+                e.printStackTrace();
+
+                try
+                {
+                    mytoxid_imageview.setImageBitmap(encodeAsBitmap("123")); // in case something goes wrong
+                    mytoxid_textview.setText(MainActivity.get_my_toxid());
+                }
+                catch (WriterException e2)
+                {
+                    e2.printStackTrace();
+                }
+
+            }
+            catch (Exception e3)
+            {
+                e3.printStackTrace();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
