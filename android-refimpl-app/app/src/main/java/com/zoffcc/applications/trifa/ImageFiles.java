@@ -7,7 +7,7 @@ import java.net.URLConnection;
 import java.util.Locale;
 
 /**
- * Small helpers about image files, shared by the image viewer and the media gallery.
+ * Small helpers about image files, used by the image viewer.
  */
 final class ImageFiles
 {

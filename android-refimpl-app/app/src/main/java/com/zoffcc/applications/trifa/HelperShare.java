@@ -36,7 +36,7 @@ import java.util.List;
 import androidx.core.content.FileProvider;
 
 /**
- * Share files with other apps. This is the workflow the image gallery
+ * Share files with other apps. This is the workflow the image viewer
  * uses: incoming files are shared through the encrypted VFS content
  * provider, outgoing files through their SAF URI or a FileProvider URI.
  */
@@ -96,7 +96,7 @@ public class HelperShare
     }
 
     /**
-     * Turn one file into a shareable content URI, exactly like the gallery:
+     * Turn one file into a shareable content URI, exactly like the image viewer:
      * outgoing SAF URIs are used directly, outgoing local files go through
      * the FileProvider, incoming files through the VFS content provider.
      * The returned uri is null when the file does not exist or is unknown.
@@ -215,7 +215,7 @@ public class HelperShare
     }
 
     // One selected chat file to share. direction is the TRIFA_FT_DIRECTION
-    // value, so incoming and outgoing files are handled like in the gallery.
+    // value, so incoming and outgoing files are handled like in the image viewer.
     public static class FileToShare
     {
         public String filename_fullpath = null;
@@ -224,7 +224,7 @@ public class HelperShare
 
     /**
      * Share one or more files via the system chooser. A single file uses
-     * the same ACTION_SEND intent as the gallery; several files use one
+     * the same ACTION_SEND intent as the image viewer; several files use one
      * ACTION_SEND_MULTIPLE intent that carries all URIs.
      */
     public static void share_files(Activity activity, List<FileToShare> files, String chooser_title)
