@@ -379,211 +379,289 @@ public class GestureImageView extends AppCompatImageView
                 float x0 = event.getX(0), y0 = event.getY(0);
                 float x1 = event.getX(1), y1 = event.getY(1);
 
-                startDist = distance(x0, x1, y0, y1);
-                startAngle = (float) Math.toDegrees(Math.atan2(y1 - y0, x1 - x0));
-                startZoom = zoom;
-                startAngleState = currentAngle;
-                startCenterX = (x0 + x1) / 2f;
-                startCenterY = (y0 + y1) / 2f;
-                startPanX = panX;
-                startPanY = panY;
-
-                // Calculate the image point under the focal point (center of fingers)
-                float[] imgPoint = new float[]{startCenterX, startCenterY};
-                Matrix inverse = new Matrix();
-                if (matrix.invert(inverse))
-                {
-                    inverse.mapPoints(imgPoint);
-                }
-                focalPointImgX = imgPoint[0];
-                focalPointImgY = imgPoint[1];
+                start_pinch(x0, y0, x1, y1);
                 break;
             }
 
             case MotionEvent.ACTION_MOVE:
             {
-                if (isTwoFingerGesture && event.getPointerCount() >= 2)
-                {
-                    float x0 = event.getX(0), y0 = event.getY(0);
-                    float x1 = event.getX(1), y1 = event.getY(1);
-                    float currentDist = distance(x0, x1, y0, y1);
-                    float currentAngleDeg = (float) Math.toDegrees(Math.atan2(y1 - y0, x1 - x0));
-
-                    float deltaAngle = currentAngleDeg - startAngle;
-                    while (deltaAngle > VALUE_180)
-                    {
-                        deltaAngle -= VALUE_360;
-                    }
-                    while (deltaAngle < -VALUE_180)
-                    {
-                        deltaAngle += VALUE_360;
-                    }
-
-                    zoom = startZoom * (currentDist / startDist);
-                    currentAngle = startAngleState + deltaAngle;
-
-                    float centerEndX = (x0 + x1) / 2f;
-                    float centerEndY = (y0 + y1) / 2f;
-
-                    // Calculate new pan to keep the focal point locked under the fingers
-                    float totalScale = baseScale * zoom;
-                    float relX = focalPointImgX - imageWidth / 2f;
-                    float relY = focalPointImgY - imageHeight / 2f;
-
-                    float scaledX = relX * totalScale;
-                    float scaledY = relY * totalScale;
-
-                    float theta = (float) Math.toRadians(currentAngle);
-                    float cos = (float) Math.cos(theta);
-                    float sin = (float) Math.sin(theta);
-
-                    float rotX = scaledX * cos - scaledY * sin;
-                    float rotY = scaledX * sin + scaledY * cos;
-
-                    panX = centerEndX - rotX;
-                    panY = centerEndY - rotY;
-
-                    clampPan();
-                    updateMatrix();
-                    isGestureLockedToChild = true;
-                }
-                else if (!isTwoFingerGesture && activePointerId != -1)
-                {
-                    int pointerIndex = event.findPointerIndex(activePointerId);
-                    if (pointerIndex != -1)
-                    {
-                        float x = event.getX(pointerIndex);
-                        float y = event.getY(pointerIndex);
-
-                        float dx = x - lastTouchX;
-                        float dy = y - lastTouchY;
-
-                        float totalDx = x - downX;
-                        float totalDy = y - downY;
-
-                        // Determine if we can pan in the direction of the gesture
-                        // Determine gesture direction ONLY ONCE after moving past touch slop
-                        if (!isGestureDirectionDetermined)
-                        {
-                            if (Math.abs(totalDx) > touchSlop || Math.abs(totalDy) > touchSlop)
-                            {
-                                isGestureDirectionDetermined = true;
-
-                                boolean isZoomedOrRotated = (zoom > VALUE_1_01F || Math.abs(currentAngle % VALUE_360) > VALUE_5F);
-
-                                if (!isZoomedOrRotated)
-                                {
-                                    isGestureLockedToChild = false; // Let RecyclerView handle page swipe
-                                }
-                                else
-                                {
-                                    if (Math.abs(totalDx) > Math.abs(totalDy))
-                                    {
-                                        // Horizontal dominant swipe
-                                        boolean canScroll = (totalDx < 0) ? canScrollHorizontally(1) : canScrollHorizontally(-1);
-                                        isGestureLockedToChild = canScroll;
-                                    }
-                                    else
-                                    {
-                                        // Vertical dominant swipe
-                                        // Vertical swipe - always allow panning if zoomed/rotated
-                                        isGestureLockedToChild = true;
-                                    }
-                                }
-                            }
-                        }
-
-                        // Only pan the image if we locked the gesture to this view
-                        if (isGestureLockedToChild)
-                        {
-                            panX += dx;
-                            panY += dy;
-                            clampPan();
-                            updateMatrix();
-                        }
-
-                        lastTouchX = x;
-                        lastTouchY = y;
-                    }
-                }
-
-                // Handle RecyclerView Swiping vs Panning
-                // Apply the lock state to the parent
-                if (!isGestureDirectionDetermined)
-                {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                else
-                {
-                    // Only consume the event if we are locked to the child (zoomed/rotated AND allowed to pan)
-                    // Give control back to RecyclerView so it can swipe to the next/prev page otherwise
-                    getParent().requestDisallowInterceptTouchEvent(isGestureLockedToChild || isTwoFingerGesture);
-                }
+                lock_gesture_to_child(event);
                 break;
             }
 
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
             {
-                if (isTwoFingerGesture)
-                {
-                    isTwoFingerGesture = false;
-                    snapToNearestRightAngle();
-                }
-                else if (activePointerId != -1)
-                {
-                    // Calculate fling velocity on single-finger release
-                    velocityTracker.computeCurrentVelocity(VALUE_1000);
-                    float vx = velocityTracker.getXVelocity(activePointerId);
-                    float vy = velocityTracker.getYVelocity(activePointerId);
-
-                    if (Math.abs(vx) > MIN_FLING_VELOCITY || Math.abs(vy) > MIN_FLING_VELOCITY)
-                    {
-                        // Only fling if we were actually panning the image
-                        if (isGestureLockedToChild)
-                        {
-                            startFling(vx, vy);
-                        }
-                    }
-                }
-                activePointerId = -1;
-                velocityTracker.clear();
-                isGestureLockedToChild = false;
-                isGestureDirectionDetermined = false;
+                handle_fling();
                 break;
             }
 
             case MotionEvent.ACTION_POINTER_UP:
             {
-                int pointerIndex = (event.getAction() & MotionEvent.ACTION_POINTER_INDEX_MASK) >> MotionEvent.ACTION_POINTER_INDEX_SHIFT;
-                int pointerId = event.getPointerId(pointerIndex);
-
-                if (pointerId == activePointerId)
-                {
-                    int newPointerIndex = pointerIndex == 0 ? 1 : 0;
-                    if (event.getPointerCount() > newPointerIndex)
-                    {
-                        lastTouchX = event.getX(newPointerIndex);
-                        lastTouchY = event.getY(newPointerIndex);
-                        activePointerId = event.getPointerId(newPointerIndex);
-                    }
-                    else
-                    {
-                        activePointerId = -1;
-                    }
-                }
-
-                if (isTwoFingerGesture && event.getPointerCount() == 2)
-                {
-                    isTwoFingerGesture = false;
-                    snapToNearestRightAngle();
-                    // Keep isGestureLockedToChild = true since it was a multi-touch gesture
-                }
+                handle_finger_up(event);
                 break;
             }
         }
 
         return true;
+    }
+
+    /** Part of onTouchEvent(): decides if the image or the list gets the swipe. */
+    private void lock_gesture_to_child(final MotionEvent event)
+    {
+        try
+        {
+            if (isTwoFingerGesture && event.getPointerCount() >= 2)
+            {
+                handle_pinch_and_rotate(event);
+                isGestureLockedToChild = true;
+            }
+            else if (!isTwoFingerGesture && activePointerId != -1)
+            {
+                int pointerIndex = event.findPointerIndex(activePointerId);
+                handle_pan(event, pointerIndex);
+            }
+
+            // Handle RecyclerView Swiping vs Panning
+            // Apply the lock state to the parent
+            if (!isGestureDirectionDetermined)
+            {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+            else
+            {
+                // Only consume the event if we are locked to the child (zoomed/rotated AND allowed to pan)
+                // Give control back to RecyclerView so it can swipe to the next/prev page otherwise
+                getParent().requestDisallowInterceptTouchEvent(isGestureLockedToChild || isTwoFingerGesture);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onTouchEvent(): moves the image with one finger. */
+    private void handle_pan(final MotionEvent event, final int pointerIndex)
+    {
+        try
+        {
+            if (pointerIndex != -1)
+            {
+                float x = event.getX(pointerIndex);
+                float y = event.getY(pointerIndex);
+
+                float dx = x - lastTouchX;
+                float dy = y - lastTouchY;
+
+                float totalDx = x - downX;
+                float totalDy = y - downY;
+
+                // Determine if we can pan in the direction of the gesture
+                // Determine gesture direction ONLY ONCE after moving past touch slop
+                if (!isGestureDirectionDetermined)
+                {
+                    if (Math.abs(totalDx) > touchSlop || Math.abs(totalDy) > touchSlop)
+                    {
+                        isGestureDirectionDetermined = true;
+
+                        boolean isZoomedOrRotated = (zoom > VALUE_1_01F || Math.abs(currentAngle % VALUE_360) > VALUE_5F);
+
+                        if (!isZoomedOrRotated)
+                        {
+                            isGestureLockedToChild = false; // Let RecyclerView handle page swipe
+                        }
+                        else
+                        {
+                            if (Math.abs(totalDx) > Math.abs(totalDy))
+                            {
+                                // Horizontal dominant swipe
+                                boolean canScroll = (totalDx < 0) ? canScrollHorizontally(1) : canScrollHorizontally(-1);
+                                isGestureLockedToChild = canScroll;
+                            }
+                            else
+                            {
+                                // Vertical dominant swipe
+                                // Vertical swipe - always allow panning if zoomed/rotated
+                                isGestureLockedToChild = true;
+                            }
+                        }
+                    }
+                }
+
+                // Only pan the image if we locked the gesture to this view
+                if (isGestureLockedToChild)
+                {
+                    panX += dx;
+                    panY += dy;
+                    clampPan();
+                    updateMatrix();
+                }
+
+                lastTouchX = x;
+                lastTouchY = y;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onTouchEvent(): zooms and rotates the image with two fingers. */
+    private void handle_pinch_and_rotate(final MotionEvent event)
+    {
+        try
+        {
+            float x0 = event.getX(0), y0 = event.getY(0);
+            float x1 = event.getX(1), y1 = event.getY(1);
+            float currentDist = distance(x0, x1, y0, y1);
+            float currentAngleDeg = (float) Math.toDegrees(Math.atan2(y1 - y0, x1 - x0));
+
+            float deltaAngle = currentAngleDeg - startAngle;
+            while (deltaAngle > VALUE_180)
+            {
+                deltaAngle -= VALUE_360;
+            }
+            while (deltaAngle < -VALUE_180)
+            {
+                deltaAngle += VALUE_360;
+            }
+
+            zoom = startZoom * (currentDist / startDist);
+            currentAngle = startAngleState + deltaAngle;
+
+            float centerEndX = (x0 + x1) / 2f;
+            float centerEndY = (y0 + y1) / 2f;
+
+            // Calculate new pan to keep the focal point locked under the fingers
+            float totalScale = baseScale * zoom;
+            float relX = focalPointImgX - imageWidth / 2f;
+            float relY = focalPointImgY - imageHeight / 2f;
+
+            float scaledX = relX * totalScale;
+            float scaledY = relY * totalScale;
+
+            float theta = (float) Math.toRadians(currentAngle);
+            float cos = (float) Math.cos(theta);
+            float sin = (float) Math.sin(theta);
+
+            float rotX = scaledX * cos - scaledY * sin;
+            float rotY = scaledX * sin + scaledY * cos;
+
+            panX = centerEndX - rotX;
+            panY = centerEndY - rotY;
+
+            clampPan();
+            updateMatrix();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onTouchEvent(): remembers the image point under the fingers. */
+    private void start_pinch(final float x0, final float y0, final float x1, final float y1)
+    {
+        try
+        {
+            startDist = distance(x0, x1, y0, y1);
+            startAngle = (float) Math.toDegrees(Math.atan2(y1 - y0, x1 - x0));
+            startZoom = zoom;
+            startAngleState = currentAngle;
+            startCenterX = (x0 + x1) / 2f;
+            startCenterY = (y0 + y1) / 2f;
+            startPanX = panX;
+            startPanY = panY;
+
+            // Calculate the image point under the focal point (center of fingers)
+            float[] imgPoint = new float[]{startCenterX, startCenterY};
+            Matrix inverse = new Matrix();
+            if (matrix.invert(inverse))
+            {
+                inverse.mapPoints(imgPoint);
+            }
+            focalPointImgX = imgPoint[0];
+            focalPointImgY = imgPoint[1];
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onTouchEvent(): starts a fling when one finger is lifted. */
+    private void handle_fling()
+    {
+        try
+        {
+            if (isTwoFingerGesture)
+            {
+                isTwoFingerGesture = false;
+                snapToNearestRightAngle();
+            }
+            else if (activePointerId != -1)
+            {
+                // Calculate fling velocity on single-finger release
+                velocityTracker.computeCurrentVelocity(VALUE_1000);
+                float vx = velocityTracker.getXVelocity(activePointerId);
+                float vy = velocityTracker.getYVelocity(activePointerId);
+
+                if (Math.abs(vx) > MIN_FLING_VELOCITY || Math.abs(vy) > MIN_FLING_VELOCITY)
+                {
+                    // Only fling if we were actually panning the image
+                    if (isGestureLockedToChild)
+                    {
+                        startFling(vx, vy);
+                    }
+                }
+            }
+            activePointerId = -1;
+            velocityTracker.clear();
+            isGestureLockedToChild = false;
+            isGestureDirectionDetermined = false;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onTouchEvent(): handles one of several fingers being lifted. */
+    private void handle_finger_up(final MotionEvent event)
+    {
+        try
+        {
+            int pointerIndex = (event.getAction() & MotionEvent.ACTION_POINTER_INDEX_MASK) >> MotionEvent.ACTION_POINTER_INDEX_SHIFT;
+            int pointerId = event.getPointerId(pointerIndex);
+
+            if (pointerId == activePointerId)
+            {
+                int newPointerIndex = pointerIndex == 0 ? 1 : 0;
+                if (event.getPointerCount() > newPointerIndex)
+                {
+                    lastTouchX = event.getX(newPointerIndex);
+                    lastTouchY = event.getY(newPointerIndex);
+                    activePointerId = event.getPointerId(newPointerIndex);
+                }
+                else
+                {
+                    activePointerId = -1;
+                }
+            }
+
+            if (isTwoFingerGesture && event.getPointerCount() == 2)
+            {
+                isTwoFingerGesture = false;
+                snapToNearestRightAngle();
+                // Keep isGestureLockedToChild = true since it was a multi-touch gesture
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private void snapToNearestRightAngle()
