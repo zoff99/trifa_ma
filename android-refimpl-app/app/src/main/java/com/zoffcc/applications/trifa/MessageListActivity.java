@@ -2902,17 +2902,7 @@ public class MessageListActivity extends AppCompatActivity
     /** Runs one button of the select action bar (used by the message sheet). */
     static void run_action_mode_item(int item_id)
     {
-        try
-        {
-            if ((amode != null) && (amode_callback != null))
-            {
-                amode_callback.onActionItemClicked(amode, amode.getMenu().findItem(item_id));
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        ToolbarActionMode.run_item(amode, amode_callback, item_id);
     }
 
     static class long_click_message_return
