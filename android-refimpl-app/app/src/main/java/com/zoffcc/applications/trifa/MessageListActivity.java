@@ -1490,7 +1490,7 @@ public class MessageListActivity extends AppCompatActivity
         wakeup_tox_thread("UI_MSGVIEW");
         if (chat_tab_panel != null)
         {
-            // "Show in chat" from the image viewer or the video player
+            // "Show in chat" from the image and video viewer
             chat_tab_panel.run_pending_jump();
         }
     }

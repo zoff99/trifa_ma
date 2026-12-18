@@ -7,7 +7,7 @@ import android.media.AudioManager;
 import android.os.Build;
 
 /**
- * Audio focus for the in-app video player.
+ * Audio focus for videos that play in the image and video viewer.
  * <p>
  * Audio focus is how Android apps take turns with sound. While the video
  * plays with sound, the player holds the focus, so music from another app

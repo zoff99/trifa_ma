@@ -3040,7 +3040,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         DebugLog.perf_log(TAG, "group/act:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         if (chat_tab_panel != null)
         {
-            // "Show in chat" from the image viewer or the video player
+            // "Show in chat" from the image and video viewer
             chat_tab_panel.run_pending_jump();
         }
     }
