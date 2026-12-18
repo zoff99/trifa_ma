@@ -637,7 +637,7 @@ public class SettingsActivity extends AppCompatActivity
                 @Override
                 public boolean onPreferenceChange(Preference preference, Object newValue)
                 {
-                    if (newValue == (Object) true)
+                    if (Boolean.TRUE.equals(newValue))
                     {
                         try
                         {
@@ -772,7 +772,7 @@ public class SettingsActivity extends AppCompatActivity
                 @Override
                 public boolean onPreferenceChange(Preference preference, Object newValue)
                 {
-                    if (newValue == (Object) true)
+                    if (Boolean.TRUE.equals(newValue))
                     {
                         try
                         {
