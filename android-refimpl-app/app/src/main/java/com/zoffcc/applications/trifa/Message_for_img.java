@@ -5,6 +5,8 @@ import com.zoffcc.applications.sorm.Message;
 public class Message_for_img extends Message
 {
     private String file_uri;
+    /** True for a video. The viewer shows it on a video page, not an image page. */
+    public boolean is_video = false;
 
     public Message_for_img()
     {
