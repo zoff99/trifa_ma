@@ -110,67 +110,7 @@ public class NetProfiler extends AppCompatActivity
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState)
     {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_netprofiler);
-
-        // Initialize the reusable exporter
-        documentExporter = new DocumentExporter(this, PREF_EXPORT_TREE_URI, REQ_EXPORT_TREE);
-
-        // Bind views
-        tvSentBytes = findViewById(R.id.tv_sent_bytes);
-        tvSentRate = findViewById(R.id.tv_sent_rate);
-        tvSentPkts = findViewById(R.id.tv_sent_pkts);
-        tvSentTcp = findViewById(R.id.tv_sent_tcp);
-        tvSentUdp = findViewById(R.id.tv_sent_udp);
-
-        tvRecvBytes = findViewById(R.id.tv_recv_bytes);
-        tvRecvRate = findViewById(R.id.tv_recv_rate);
-        tvRecvPkts = findViewById(R.id.tv_recv_pkts);
-        tvRecvTcp = findViewById(R.id.tv_recv_tcp);
-        tvRecvUdp = findViewById(R.id.tv_recv_udp);
-
-        tvUptimeValue = findViewById(R.id.tv_uptime_value);
-        tvSleepValue = findViewById(R.id.tv_sleep_value);
-        tvDeepSleepValue = findViewById(R.id.tv_deepsleep_value);
-        tvNetAvgValue = findViewById(R.id.tv_net_avg_value);
-        tvNet24hValue = findViewById(R.id.tv_net_24h_value);
-
-        viewSentHeat = findViewById(R.id.view_sent_heat);
-        viewRecvHeat = findViewById(R.id.view_recv_heat);
-        viewCpuHeat = findViewById(R.id.view_cpu_heat);
-
-        tvSentHeatRate = findViewById(R.id.tv_sent_heat_rate);
-        tvRecvHeatRate = findViewById(R.id.tv_recv_heat_rate);
-        tvCpuHeatRate = findViewById(R.id.tv_cpu_heat_rate);
-
-        tv_os_deep_sleep_container = findViewById(R.id.tv_os_deep_sleep_container);
-        try
-        {
-            tv_os_deep_sleep_container.setOnClickListener(v ->
-            {
-                Intent intent = new Intent(v.getContext(), HistoryChartActivity.class);
-                startActivity(intent);
-            });
-        }
-        catch(Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        tvWakeupHistory = findViewById(R.id.tv_wakeup_history);
-        tvWakeupHistory.setOnClickListener(v -> showWakeupDetailsDialog());
-        try
-        {
-            if (tvWakeupHistory.getParent() instanceof android.view.View)
-            {
-                ((android.view.View) tvWakeupHistory.getParent()).setOnClickListener(v -> showWakeupDetailsDialog());
-            }
-        }
-        catch(Exception e)
-        {
-        }
-
-        tvSleepValue.setOnClickListener(v -> showSleepLogDialog());
+        on_create_setup_views(savedInstanceState);
         try
         {
             if (tvSleepValue.getParent() instanceof android.view.View)
@@ -193,6 +133,79 @@ public class NetProfiler extends AppCompatActivity
         rvPackets.setLayoutManager(new GridLayoutManager(this, spanCount));
         adapter = new PacketAdapter(packetStats);
         rvPackets.setAdapter(adapter);
+    }
+
+    /** Part of onCreate(): finds the views and sets up the buttons. */
+    private void on_create_setup_views(final Bundle savedInstanceState)
+    {
+        try
+        {
+            super.onCreate(savedInstanceState);
+            setContentView(R.layout.activity_netprofiler);
+
+            // Initialize the reusable exporter
+            documentExporter = new DocumentExporter(this, PREF_EXPORT_TREE_URI, REQ_EXPORT_TREE);
+
+            // Bind views
+            tvSentBytes = findViewById(R.id.tv_sent_bytes);
+            tvSentRate = findViewById(R.id.tv_sent_rate);
+            tvSentPkts = findViewById(R.id.tv_sent_pkts);
+            tvSentTcp = findViewById(R.id.tv_sent_tcp);
+            tvSentUdp = findViewById(R.id.tv_sent_udp);
+
+            tvRecvBytes = findViewById(R.id.tv_recv_bytes);
+            tvRecvRate = findViewById(R.id.tv_recv_rate);
+            tvRecvPkts = findViewById(R.id.tv_recv_pkts);
+            tvRecvTcp = findViewById(R.id.tv_recv_tcp);
+            tvRecvUdp = findViewById(R.id.tv_recv_udp);
+
+            tvUptimeValue = findViewById(R.id.tv_uptime_value);
+            tvSleepValue = findViewById(R.id.tv_sleep_value);
+            tvDeepSleepValue = findViewById(R.id.tv_deepsleep_value);
+            tvNetAvgValue = findViewById(R.id.tv_net_avg_value);
+            tvNet24hValue = findViewById(R.id.tv_net_24h_value);
+
+            viewSentHeat = findViewById(R.id.view_sent_heat);
+            viewRecvHeat = findViewById(R.id.view_recv_heat);
+            viewCpuHeat = findViewById(R.id.view_cpu_heat);
+
+            tvSentHeatRate = findViewById(R.id.tv_sent_heat_rate);
+            tvRecvHeatRate = findViewById(R.id.tv_recv_heat_rate);
+            tvCpuHeatRate = findViewById(R.id.tv_cpu_heat_rate);
+
+            tv_os_deep_sleep_container = findViewById(R.id.tv_os_deep_sleep_container);
+            try
+            {
+                tv_os_deep_sleep_container.setOnClickListener(v ->
+                {
+                    Intent intent = new Intent(v.getContext(), HistoryChartActivity.class);
+                    startActivity(intent);
+                });
+            }
+            catch(Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            tvWakeupHistory = findViewById(R.id.tv_wakeup_history);
+            tvWakeupHistory.setOnClickListener(v -> showWakeupDetailsDialog());
+            try
+            {
+                if (tvWakeupHistory.getParent() instanceof android.view.View)
+                {
+                    ((android.view.View) tvWakeupHistory.getParent()).setOnClickListener(v -> showWakeupDetailsDialog());
+                }
+            }
+            catch(Exception e)
+            {
+            }
+
+            tvSleepValue.setOnClickListener(v -> showSleepLogDialog());
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -335,76 +348,89 @@ public class NetProfiler extends AppCompatActivity
 
         long tcpSentBytes = MainActivity.tox_netprof_get_packet_total_bytes(typeTcp, dirSent);
         long tcpRecvBytes = MainActivity.tox_netprof_get_packet_total_bytes(typeTcp, dirRecv);
-        long udpSentBytes = MainActivity.tox_netprof_get_packet_total_bytes(typeUdp, dirSent);
-        long udpRecvBytes = MainActivity.tox_netprof_get_packet_total_bytes(typeUdp, dirRecv);
+        add_middleware_stats(currentTime, deltaTimeSec, typeTcp, typeUdp, dirSent, dirRecv, tcpSentCount, tcpRecvCount, udpSentCount, udpRecvCount, tcpSentBytes, tcpRecvBytes);
+    }
 
-        long totalSentCount = tcpSentCount + udpSentCount;
-        long totalRecvCount = tcpRecvCount + udpRecvCount;
-        long totalSentBytes = tcpSentBytes + udpSentBytes;
-        long totalRecvBytes = tcpRecvBytes + udpRecvBytes;
-
-        long[] midStats = MainActivity.tox_group_mid_get_network_stats();
-        long midSentBytes = (midStats != null && midStats.length > 0) ? midStats[0] : 0;
-        long midRecvBytes = (midStats != null && midStats.length > 1) ? midStats[1] : 0;
-        long midTotalBytes = midSentBytes + midRecvBytes;
-
-        long cpuCyclesRaw = MainActivity.tox_get_estimated_cpu_cycles();
-        long cpuCycles = Math.max(cpuCyclesRaw, 0);
-
-        long sentBps = calculateRate(totalSentBytes, prevSentBytes, deltaTimeSec);
-        long recvBps = calculateRate(totalRecvBytes, prevRecvBytes, deltaTimeSec);
-        long midBps = calculateRate(midTotalBytes, prevMidBytes, deltaTimeSec);
-        long cpuCyclesPerSec = calculateRate(cpuCycles, prevCpuCycles, deltaTimeSec);
-
-        List<PacketStat> newStats = new ArrayList<>();
-
-        // Add Middleware stat as a special entry at the top
-        PacketStat midStat = new PacketStat();
-        midStat.id = -1;
-        midStat.name = "MIDDLEWARE";
-        midStat.transport = "NGC";
-        midStat.sentBytes = midSentBytes;
-        midStat.recvBytes = midRecvBytes;
-        midStat.bytesPerSec = midBps;
-        newStats.add(midStat);
-
-        for (ToxVars.TOX_NETPROF_PACKET_ID id : ToxVars.TOX_NETPROF_PACKET_ID.values())
+    /** Part of pollNetworkStats(): adds the middleware stats and saves the previous values. */
+    private void add_middleware_stats(final long currentTime, final double deltaTimeSec, final int typeTcp, final int typeUdp, final int dirSent, final int dirRecv, final long tcpSentCount, final long tcpRecvCount, final long udpSentCount, final long udpRecvCount, final long tcpSentBytes, final long tcpRecvBytes)
+    {
+        try
         {
-            addPacketStat(newStats, id, "TCP", typeTcp, dirSent, dirRecv, deltaTimeSec);
-            addPacketStat(newStats, id, "UDP", typeUdp, dirSent, dirRecv, deltaTimeSec);
+            long udpSentBytes = MainActivity.tox_netprof_get_packet_total_bytes(typeUdp, dirSent);
+            long udpRecvBytes = MainActivity.tox_netprof_get_packet_total_bytes(typeUdp, dirRecv);
+
+            long totalSentCount = tcpSentCount + udpSentCount;
+            long totalRecvCount = tcpRecvCount + udpRecvCount;
+            long totalSentBytes = tcpSentBytes + udpSentBytes;
+            long totalRecvBytes = tcpRecvBytes + udpRecvBytes;
+
+            long[] midStats = MainActivity.tox_group_mid_get_network_stats();
+            long midSentBytes = (midStats != null && midStats.length > 0) ? midStats[0] : 0;
+            long midRecvBytes = (midStats != null && midStats.length > 1) ? midStats[1] : 0;
+            long midTotalBytes = midSentBytes + midRecvBytes;
+
+            long cpuCyclesRaw = MainActivity.tox_get_estimated_cpu_cycles();
+            long cpuCycles = Math.max(cpuCyclesRaw, 0);
+
+            long sentBps = calculateRate(totalSentBytes, prevSentBytes, deltaTimeSec);
+            long recvBps = calculateRate(totalRecvBytes, prevRecvBytes, deltaTimeSec);
+            long midBps = calculateRate(midTotalBytes, prevMidBytes, deltaTimeSec);
+            long cpuCyclesPerSec = calculateRate(cpuCycles, prevCpuCycles, deltaTimeSec);
+
+            List<PacketStat> newStats = new ArrayList<>();
+
+            // Add Middleware stat as a special entry at the top
+            PacketStat midStat = new PacketStat();
+            midStat.id = -1;
+            midStat.name = "MIDDLEWARE";
+            midStat.transport = "NGC";
+            midStat.sentBytes = midSentBytes;
+            midStat.recvBytes = midRecvBytes;
+            midStat.bytesPerSec = midBps;
+            newStats.add(midStat);
+
+            for (ToxVars.TOX_NETPROF_PACKET_ID id : ToxVars.TOX_NETPROF_PACKET_ID.values())
+            {
+                addPacketStat(newStats, id, "TCP", typeTcp, dirSent, dirRecv, deltaTimeSec);
+                addPacketStat(newStats, id, "UDP", typeUdp, dirSent, dirRecv, deltaTimeSec);
+            }
+
+            // Update previous stats
+            prevSentBytes = totalSentBytes;
+            prevRecvBytes = totalRecvBytes;
+            prevMidBytes = midTotalBytes;
+            prevCpuCycles = cpuCycles;
+            prevTimestamp = currentTime;
+            isFirstSample = false;
+
+            // Post to UI thread
+            final long fTotalSentBytes = totalSentBytes;
+            final long fTotalRecvBytes = totalRecvBytes;
+            final long fTotalSentCount = totalSentCount;
+            final long fTotalRecvCount = totalRecvCount;
+            final long fSentBps = sentBps;
+            final long fRecvBps = recvBps;
+            final long fCpuCps = cpuCyclesPerSec;
+            final long fTcpSentBytes = tcpSentBytes;
+            final long fUdpSentBytes = udpSentBytes;
+            final long fTcpRecvBytes = tcpRecvBytes;
+            final long fUdpRecvBytes = udpRecvBytes;
+
+            mainHandler.post(() ->
+            {
+                updateSummaryCards(fTotalSentBytes, fTotalSentCount, fSentBps, fTotalRecvBytes, fTotalRecvCount, fRecvBps,
+                                   fTcpSentBytes, fUdpSentBytes, fTcpRecvBytes, fUdpRecvBytes);
+                updateHeatBars(fSentBps, fRecvBps, fCpuCps);
+
+                packetStats.clear();
+                packetStats.addAll(newStats);
+                adapter.notifyDataSetChanged();
+            });
         }
-
-        // Update previous stats
-        prevSentBytes = totalSentBytes;
-        prevRecvBytes = totalRecvBytes;
-        prevMidBytes = midTotalBytes;
-        prevCpuCycles = cpuCycles;
-        prevTimestamp = currentTime;
-        isFirstSample = false;
-
-        // Post to UI thread
-        final long fTotalSentBytes = totalSentBytes;
-        final long fTotalRecvBytes = totalRecvBytes;
-        final long fTotalSentCount = totalSentCount;
-        final long fTotalRecvCount = totalRecvCount;
-        final long fSentBps = sentBps;
-        final long fRecvBps = recvBps;
-        final long fCpuCps = cpuCyclesPerSec;
-        final long fTcpSentBytes = tcpSentBytes;
-        final long fUdpSentBytes = udpSentBytes;
-        final long fTcpRecvBytes = tcpRecvBytes;
-        final long fUdpRecvBytes = udpRecvBytes;
-
-        mainHandler.post(() ->
+        catch (Exception e)
         {
-            updateSummaryCards(fTotalSentBytes, fTotalSentCount, fSentBps, fTotalRecvBytes, fTotalRecvCount, fRecvBps,
-                               fTcpSentBytes, fUdpSentBytes, fTcpRecvBytes, fUdpRecvBytes);
-            updateHeatBars(fSentBps, fRecvBps, fCpuCps);
-
-            packetStats.clear();
-            packetStats.addAll(newStats);
-            adapter.notifyDataSetChanged();
-        });
+            e.printStackTrace();
+        }
     }
 
     private void addPacketStat(List<PacketStat> list, ToxVars.TOX_NETPROF_PACKET_ID id, String transport, int type, int dirSent, int dirRecv, double deltaTimeSec)
