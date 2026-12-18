@@ -118,7 +118,7 @@ import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_ke
 import static com.zoffcc.applications.trifa.HelperGeneric.bytebuffer_to_hexstring;
 import static com.zoffcc.applications.trifa.HelperGeneric.display_toast;
 import static com.zoffcc.applications.trifa.HelperGeneric.do_fade_anim_on_fab;
-import static com.zoffcc.applications.trifa.HelperGeneric.fourbytes_of_long_to_hex;
+import static com.zoffcc.applications.trifa.ByteHex.fourbytes_of_long_to_hex;
 import static com.zoffcc.applications.trifa.HelperGeneric.get_uniq_tmp_filename;
 import static com.zoffcc.applications.trifa.UiFormat.seconds_time_format_or_empty;
 import static com.zoffcc.applications.trifa.AudioRouting.set_calling_audio_mode;
