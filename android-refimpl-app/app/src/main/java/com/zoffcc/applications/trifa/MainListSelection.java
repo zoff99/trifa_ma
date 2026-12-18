@@ -129,18 +129,6 @@ final class MainListSelection
         return false;
     }
 
-    /**
-     * True if the selection is exactly one friend.
-     */
-    static boolean is_single_friend()
-    {
-        if (selected_keys.size() != 1)
-        {
-            return false;
-        }
-        return selected_keys.iterator().next().startsWith(KEY_PREFIX_FRIEND);
-    }
-
     private static void notify_listener()
     {
         try
