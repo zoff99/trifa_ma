@@ -623,6 +623,15 @@ public class FriendListFragment extends Fragment
         {
             final ConferenceDB cc = c.conference_item;
 
+            update_conference_row(cc);
+        }
+    }
+
+    /** Part of modify_friend(): updates the row of a conference. */
+    private void update_conference_row(final ConferenceDB cc)
+    {
+        try
+        {
             // Log.i(TAG, "modify_friend:start");
             Runnable myRunnable = new Runnable()
             {
@@ -673,6 +682,10 @@ public class FriendListFragment extends Fragment
                 Log.i(TAG, "modify_friend:EE1:" + e.getMessage());
             }
         }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -703,23 +716,7 @@ public class FriendListFragment extends Fragment
                             orderByLast_online_timestampDesc().
                             toList();
 
-                    if (fl != null)
-                    {
-                        Log.i(TAG, "onResume:fl.size=" + fl.size());
-                        if (fl.size() > 0)
-                        {
-                            int i = 0;
-                            for (i = 0; i < fl.size(); i++)
-                            {
-                                FriendList n = (FriendList) com.zoffcc.applications.sorm.FriendList.deep_copy(fl.get(i));
-                                final CombinedFriendsAndConferences cc = new CombinedFriendsAndConferences();
-                                cc.is_friend = COMBINED_IS_FRIEND;
-                                cc.friend_item = n;
-                                modify_friend(cc, cc.is_friend);
-                                // Log.i(TAG, "onResume:modify_friend:" + n);
-                            }
-                        }
-                    }
+                    add_friend_rows(fl);
 
                     // reload conferences
                     List<com.zoffcc.applications.sorm.ConferenceDB> confs = orma.selectFromConferenceDB().
@@ -727,47 +724,14 @@ public class FriendListFragment extends Fragment
                             orderByNotification_silentAsc().
                             toList();
 
-                    if (confs != null)
-                    {
-                        if (confs.size() > 0)
-                        {
-                            int i = 0;
-                            for (i = 0; i < confs.size(); i++)
-                            {
-                                ConferenceDB n = (ConferenceDB) ConferenceDB.deep_copy(confs.get(i));
-                                CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
-                                cfac.is_friend = COMBINED_IS_CONFERENCE;
-                                cfac.conference_item = n;
-                                modify_friend(cfac, cfac.is_friend);
-                                // Log.i(TAG, "onResume:modify_friend:" + n);
-                            }
-                        }
-                    }
+                    add_conference_rows(confs);
 
                     // reload groups
                     List<com.zoffcc.applications.sorm.GroupDB> groups = orma.selectFromGroupDB().
                             orderByNotification_silentAsc().
                             toList();
 
-                    if (groups != null)
-                    {
-                        if (groups.size() > 0)
-                        {
-                            int i = 0;
-                            for (i = 0; i < groups.size(); i++)
-                            {
-                                GroupDB n = (GroupDB) GroupDB.deep_copy(groups.get(i));
-                                CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
-                                cfac.is_friend = COMBINED_IS_GROUP;
-                                cfac.group_item = n;
-                                modify_friend(cfac, cfac.is_friend);
-                                // Log.i(TAG, "onResume:modify_friend:" + n);
-                            }
-                        }
-                    }
-
-
-                    Log.i(TAG, "onResume:BB");
+                    add_group_rows(groups);
                 }
                 catch (Exception e)
                 {
@@ -785,79 +749,9 @@ public class FriendListFragment extends Fragment
 
             try
             {
-                // reload friendlist
-                Log.i(TAG, "onResume:AA");
-                List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
-                        is_relayNotEq(true).
-                        orderByTOX_CONNECTION_on_offDesc().
-                        orderByNotification_silentAsc().
-                        orderByLast_online_timestampDesc().
-                        toList();
+                reload_friends_and_conferences();
 
-                if (fl != null)
-                {
-                    Log.i(TAG, "onResume:fl.size=" + fl.size());
-                    if (fl.size() > 0)
-                    {
-                        int i = 0;
-                        for (i = 0; i < fl.size(); i++)
-                        {
-                            FriendList n = (FriendList) com.zoffcc.applications.sorm.FriendList.deep_copy(fl.get(i));
-                            final CombinedFriendsAndConferences cc = new CombinedFriendsAndConferences();
-                            cc.is_friend = COMBINED_IS_FRIEND;
-                            cc.friend_item = n;
-                            modify_friend(cc, cc.is_friend);
-                            // Log.i(TAG, "onResume:modify_friend:" + n);
-                        }
-                    }
-                }
-
-                // reload conferences
-                List<com.zoffcc.applications.sorm.ConferenceDB> confs = orma.selectFromConferenceDB().
-                        orderByConference_activeDesc().
-                        orderByNotification_silentAsc().
-                        toList();
-
-                if (confs != null)
-                {
-                    if (confs.size() > 0)
-                    {
-                        int i = 0;
-                        for (i = 0; i < confs.size(); i++)
-                        {
-                            ConferenceDB n = (ConferenceDB) ConferenceDB.deep_copy(confs.get(i));
-                            CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
-                            cfac.is_friend = COMBINED_IS_CONFERENCE;
-                            cfac.conference_item = n;
-                            modify_friend(cfac, cfac.is_friend);
-                            // Log.i(TAG, "onResume:modify_friend:" + n);
-                        }
-                    }
-                }
-
-                // reload groups
-                List<com.zoffcc.applications.sorm.GroupDB> groups = orma.selectFromGroupDB().
-                        orderByNotification_silentAsc().
-                        toList();
-
-                if (groups != null)
-                {
-                    if (groups.size() > 0)
-                    {
-                        int i = 0;
-                        for (i = 0; i < groups.size(); i++)
-                        {
-                            GroupDB n = (GroupDB) GroupDB.deep_copy(groups.get(i));
-                            CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
-                            cfac.is_friend = COMBINED_IS_GROUP;
-                            cfac.group_item = n;
-                            modify_friend(cfac, cfac.is_friend);
-                            // Log.i(TAG, "onResume:modify_friend:" + n);
-                        }
-                    }
-                }
-
-                Log.i(TAG, "onResume:BB");
+                reload_groups();
             }
             catch (Exception e)
             {
@@ -866,6 +760,155 @@ public class FriendListFragment extends Fragment
         }
 
         friend_list_fragment = this;
+    }
+
+    /** Part of onResume(): adds all friends to the list. */
+    private void add_friend_rows(final List<com.zoffcc.applications.sorm.FriendList> fl) throws Exception
+    {
+        if (fl != null)
+        {
+            Log.i(TAG, "onResume:fl.size=" + fl.size());
+            if (fl.size() > 0)
+            {
+                int i = 0;
+                for (i = 0; i < fl.size(); i++)
+                {
+                    FriendList n = (FriendList) com.zoffcc.applications.sorm.FriendList.deep_copy(fl.get(i));
+                    final CombinedFriendsAndConferences cc = new CombinedFriendsAndConferences();
+                    cc.is_friend = COMBINED_IS_FRIEND;
+                    cc.friend_item = n;
+                    modify_friend(cc, cc.is_friend);
+                    // Log.i(TAG, "onResume:modify_friend:" + n);
+                }
+            }
+        }
+    }
+
+    /** Part of onResume(): adds all conferences to the list. */
+    private void add_conference_rows(final List<com.zoffcc.applications.sorm.ConferenceDB> confs) throws Exception
+    {
+        if (confs != null)
+        {
+            if (confs.size() > 0)
+            {
+                int i = 0;
+                for (i = 0; i < confs.size(); i++)
+                {
+                    ConferenceDB n = (ConferenceDB) ConferenceDB.deep_copy(confs.get(i));
+                    CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
+                    cfac.is_friend = COMBINED_IS_CONFERENCE;
+                    cfac.conference_item = n;
+                    modify_friend(cfac, cfac.is_friend);
+                    // Log.i(TAG, "onResume:modify_friend:" + n);
+                }
+            }
+        }
+    }
+
+    /** Part of onResume(): adds all groups to the list. */
+    private void add_group_rows(final List<com.zoffcc.applications.sorm.GroupDB> groups) throws Exception
+    {
+        if (groups != null)
+        {
+            if (groups.size() > 0)
+            {
+                int i = 0;
+                for (i = 0; i < groups.size(); i++)
+                {
+                    GroupDB n = (GroupDB) GroupDB.deep_copy(groups.get(i));
+                    CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
+                    cfac.is_friend = COMBINED_IS_GROUP;
+                    cfac.group_item = n;
+                    modify_friend(cfac, cfac.is_friend);
+                    // Log.i(TAG, "onResume:modify_friend:" + n);
+                }
+            }
+        }
+
+
+        Log.i(TAG, "onResume:BB");
+    }
+
+    /** Part of onResume(): reloads friends and conferences. */
+    private void reload_friends_and_conferences() throws Exception
+    {
+        // reload friendlist
+        Log.i(TAG, "onResume:AA");
+        List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
+                is_relayNotEq(true).
+                orderByTOX_CONNECTION_on_offDesc().
+                orderByNotification_silentAsc().
+                orderByLast_online_timestampDesc().
+                toList();
+
+        if (fl != null)
+        {
+            Log.i(TAG, "onResume:fl.size=" + fl.size());
+            if (fl.size() > 0)
+            {
+                int i = 0;
+                for (i = 0; i < fl.size(); i++)
+                {
+                    FriendList n = (FriendList) com.zoffcc.applications.sorm.FriendList.deep_copy(fl.get(i));
+                    final CombinedFriendsAndConferences cc = new CombinedFriendsAndConferences();
+                    cc.is_friend = COMBINED_IS_FRIEND;
+                    cc.friend_item = n;
+                    modify_friend(cc, cc.is_friend);
+                    // Log.i(TAG, "onResume:modify_friend:" + n);
+                }
+            }
+        }
+
+        // reload conferences
+        List<com.zoffcc.applications.sorm.ConferenceDB> confs = orma.selectFromConferenceDB().
+                orderByConference_activeDesc().
+                orderByNotification_silentAsc().
+                toList();
+
+        if (confs != null)
+        {
+            if (confs.size() > 0)
+            {
+                int i = 0;
+                for (i = 0; i < confs.size(); i++)
+                {
+                    ConferenceDB n = (ConferenceDB) ConferenceDB.deep_copy(confs.get(i));
+                    CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
+                    cfac.is_friend = COMBINED_IS_CONFERENCE;
+                    cfac.conference_item = n;
+                    modify_friend(cfac, cfac.is_friend);
+                    // Log.i(TAG, "onResume:modify_friend:" + n);
+                }
+            }
+        }
+    }
+
+    /** Part of onResume(): reloads the groups. */
+    private void reload_groups() throws Exception
+    {
+        // reload groups
+        List<com.zoffcc.applications.sorm.GroupDB> groups = orma.selectFromGroupDB().
+                orderByNotification_silentAsc().
+                toList();
+
+        if (groups != null)
+        {
+            if (groups.size() > 0)
+            {
+                int i = 0;
+                for (i = 0; i < groups.size(); i++)
+                {
+                    GroupDB n = (GroupDB) GroupDB.deep_copy(groups.get(i));
+                    CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
+                    cfac.is_friend = COMBINED_IS_GROUP;
+                    cfac.group_item = n;
+                    modify_friend(cfac, cfac.is_friend);
+                    // Log.i(TAG, "onResume:modify_friend:" + n);
+                }
+            }
+        }
+
+        Log.i(TAG, "onResume:BB");
     }
 
     /** Part of onResume(): refreshes the friend list when the screen comes back. */
