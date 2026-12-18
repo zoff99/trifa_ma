@@ -122,17 +122,7 @@ public class HelperFiletransfer
                         {
                             if (get_filetransfer_state_from_id(message.filetransfer_id) == TOX_FILE_CONTROL_PAUSE.value)
                             {
-                                // accept FT
-                                set_filetransfer_accepted_from_id(message.filetransfer_id);
-                                set_filetransfer_state_from_id(message.filetransfer_id, TOX_FILE_CONTROL_RESUME.value);
-                                set_message_accepted_from_id(message.id);
-                                set_message_state_from_id(message.id, TOX_FILE_CONTROL_RESUME.value);
-                                tox_file_control(tox_friend_by_public_key__wrapper(message.tox_friendpubkey),
-                                                 get_filetransfer_filenum_from_id(message.filetransfer_id),
-                                                 TOX_FILE_CONTROL_RESUME.value);
-
-                                // update message view
-                                update_single_message_from_messge_id(message.id, true);
+                                accept_incoming_filetransfer(message);
                                 // Log.i(TAG, "check_auto_accept_incoming_filetransfer:image:accepted");
                                 return true;
                             }
@@ -150,17 +140,7 @@ public class HelperFiletransfer
                         {
                             if (get_filetransfer_state_from_id(message.filetransfer_id) == TOX_FILE_CONTROL_PAUSE.value)
                             {
-                                // accept FT
-                                set_filetransfer_accepted_from_id(message.filetransfer_id);
-                                set_filetransfer_state_from_id(message.filetransfer_id, TOX_FILE_CONTROL_RESUME.value);
-                                set_message_accepted_from_id(message.id);
-                                set_message_state_from_id(message.id, TOX_FILE_CONTROL_RESUME.value);
-                                tox_file_control(tox_friend_by_public_key__wrapper(message.tox_friendpubkey),
-                                                 get_filetransfer_filenum_from_id(message.filetransfer_id),
-                                                 TOX_FILE_CONTROL_RESUME.value);
-
-                                // update message view
-                                update_single_message_from_messge_id(message.id, true);
+                                accept_incoming_filetransfer(message);
                                 // Log.i(TAG, "check_auto_accept_incoming_filetransfer:video:accepted");
                                 return true;
                             }
@@ -201,6 +181,22 @@ public class HelperFiletransfer
         }
 
         return false;
+    }
+
+    /** Part of check_auto_accept_incoming_filetransfer(): accepts the incoming file transfer and updates the message. */
+    private static void accept_incoming_filetransfer(final Message message) throws Exception
+    {
+        // accept FT
+        set_filetransfer_accepted_from_id(message.filetransfer_id);
+        set_filetransfer_state_from_id(message.filetransfer_id, TOX_FILE_CONTROL_RESUME.value);
+        set_message_accepted_from_id(message.id);
+        set_message_state_from_id(message.id, TOX_FILE_CONTROL_RESUME.value);
+        tox_file_control(tox_friend_by_public_key__wrapper(message.tox_friendpubkey),
+                         get_filetransfer_filenum_from_id(message.filetransfer_id),
+                         TOX_FILE_CONTROL_RESUME.value);
+
+        // update message view
+        update_single_message_from_messge_id(message.id, true);
     }
 
     public static String get_incoming_filetransfer_local_filename(String incoming_filename, String friend_pubkey_str)
