@@ -20,9 +20,6 @@ import java.util.Locale;
  */
 final class VfsFormat
 {
-    private static final long BYTES_PER_KB = 1024L;
-    private static final long BYTES_PER_MB = 1024L * 1024L;
-    private static final long BYTES_PER_GB = 1024L * 1024L * 1024L;
 
     private static final String DATE_FORMAT_THIS_YEAR = "MMM dd";
     private static final String DATE_FORMAT_OTHER_YEAR = "MMM dd, yyyy";
@@ -116,37 +113,11 @@ final class VfsFormat
     }
 
     /**
-     * "842 MB", "2.4 MB", "186 KB", "12 B" (one decimal below 10).
+     * "842 MB", "2.4 MB", "186 KB", "12 B": see HelperGeneric.format_bytes_for_ui().
      */
     static String format_size(long bytes)
     {
-        if (bytes < 0)
-        {
-            bytes = 0;
-        }
-        if (bytes >= BYTES_PER_GB)
-        {
-            return one_decimal(bytes, BYTES_PER_GB, "GB");
-        }
-        if (bytes >= BYTES_PER_MB)
-        {
-            return one_decimal(bytes, BYTES_PER_MB, "MB");
-        }
-        if (bytes >= BYTES_PER_KB)
-        {
-            return one_decimal(bytes, BYTES_PER_KB, "KB");
-        }
-        return bytes + " B";
-    }
-
-    private static String one_decimal(long bytes, long unit, String unit_name)
-    {
-        final double value = ((double) bytes) / ((double) unit);
-        if (value >= 10.0)
-        {
-            return String.format(Locale.US, "%d %s", Math.round(value), unit_name);
-        }
-        return String.format(Locale.US, "%.1f %s", value, unit_name);
+        return HelperGeneric.format_bytes_for_ui(bytes);
     }
 
     /**
