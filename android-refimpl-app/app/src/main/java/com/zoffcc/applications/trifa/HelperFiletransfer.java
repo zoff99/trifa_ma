@@ -1041,63 +1041,7 @@ public class HelperFiletransfer
         try
         {
 
-            File dir = new File(SD_CARD_FILES_OUTGOING_WRAPPER_DIR);
-            dir.mkdirs();
-            String filename2 = filename_sd_card;
-            File file = new File(SD_CARD_FILES_OUTGOING_WRAPPER_DIR, filename2);
-
-            long counter = 0;
-            while (file.exists())
-            {
-                String extension = get_fileExt(filename_sd_card);
-                if ((extension != null) && (extension.length() > 0))
-                {
-                    extension = "." + extension;
-                }
-                else
-                {
-                    extension = "";
-                }
-
-                //filename2 = remove_bad_chars_from_outgoing_sdcard_filename(
-                //        filename_sd_card + "." + (long) ((Math.random() * 10000000d)) + extension);
-
-                filename2 = (long) ((Math.random() * VALUE_1000000D)) + "_" + filename_sd_card;
-
-                if (filename2 == null)
-                {
-                    Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:004");
-                    return null;
-                }
-
-                file = new File(dir, filename2);
-                counter++;
-
-                // Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:" + filename2 + " " + SD_CARD_FILES_OUTGOING_WRAPPER_DIR);
-
-                if (!(counter > VALUE_5000))
-                {
-                    continue;
-                }
-                Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:005");
-                return null;
-
-            }
-
-            write_file_to_sdcard(filepath, filename, filename2, ret);
-            // now write that contents of the virtual file to the actual file on SD card ----------------
-
-            File file2 = new File(SD_CARD_FILES_OUTGOING_WRAPPER_DIR, filename2);
-            ret.file_size_wrapped = file2.length();
-
-            if (ret.file_size_wrapped < 1)
-            {
-                file2.delete();
-                Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:006");
-                return null;
-            }
-
-            return ret;
+            return copy_to_unique_sdcard_file(filepath, filename, ret, filename_sd_card);
         }
         catch (Exception e)
         {
@@ -1105,6 +1049,68 @@ public class HelperFiletransfer
             e.printStackTrace();
             return null;
         }
+    }
+
+    /** Part of copy_outgoing_file_to_sdcard_dir(): copies the file to a new, unused file name on the sd card. */
+    private static outgoing_file_wrapped copy_to_unique_sdcard_file(final String filepath, final String filename, final outgoing_file_wrapped ret, final String filename_sd_card) throws Exception
+    {
+        File dir = new File(SD_CARD_FILES_OUTGOING_WRAPPER_DIR);
+        dir.mkdirs();
+        String filename2 = filename_sd_card;
+        File file = new File(SD_CARD_FILES_OUTGOING_WRAPPER_DIR, filename2);
+
+        long counter = 0;
+        while (file.exists())
+        {
+            String extension = get_fileExt(filename_sd_card);
+            if ((extension != null) && (extension.length() > 0))
+            {
+                extension = "." + extension;
+            }
+            else
+            {
+                extension = "";
+            }
+
+            //filename2 = remove_bad_chars_from_outgoing_sdcard_filename(
+            //        filename_sd_card + "." + (long) ((Math.random() * 10000000d)) + extension);
+
+            filename2 = (long) ((Math.random() * VALUE_1000000D)) + "_" + filename_sd_card;
+
+            if (filename2 == null)
+            {
+                Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:004");
+                return null;
+            }
+
+            file = new File(dir, filename2);
+            counter++;
+
+            // Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:" + filename2 + " " + SD_CARD_FILES_OUTGOING_WRAPPER_DIR);
+
+            if (!(counter > VALUE_5000))
+            {
+                continue;
+            }
+            Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:005");
+            return null;
+
+        }
+
+        write_file_to_sdcard(filepath, filename, filename2, ret);
+        // now write that contents of the virtual file to the actual file on SD card ----------------
+
+        File file2 = new File(SD_CARD_FILES_OUTGOING_WRAPPER_DIR, filename2);
+        ret.file_size_wrapped = file2.length();
+
+        if (ret.file_size_wrapped < 1)
+        {
+            file2.delete();
+            Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:006");
+            return null;
+        }
+
+        return ret;
     }
 
     /** Part of copy_outgoing_file_to_sdcard_dir(): writes the virtual file to the real file on the sd card. */
