@@ -930,4 +930,8 @@
     <string name="gas_mute_play">靜音/播放</string>
     <string name="gas_playing">正在播放 GroupAudio ...</string>
     <string name="info_error_marker">* 錯誤 *</string>
+    <string name="add_group_no_name">沒有群組名稱</string>
+    <string name="join_group_no_id">沒有群組 ID</string>
+    <string name="join_group_illegal_chars">群組 ID 包含不允許的字元。允許的字元為 A-F 和 0-9</string>
+    <string name="join_group_bad_length">群組 ID 必須是 64 個十六進位字元</string>
 </resources>

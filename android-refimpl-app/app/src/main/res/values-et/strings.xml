@@ -932,4 +932,8 @@
     <string name="gas_mute_play">Vaigista/Esita</string>
     <string name="gas_playing">GroupAudio esitamine ...</string>
     <string name="info_error_marker">* Viga *</string>
+    <string name="add_group_no_name">Rühma nimi puudub</string>
+    <string name="join_group_no_id">Rühma ID puudub</string>
+    <string name="join_group_illegal_chars">Rühma ID sisaldab lubamatuid märke. Lubatud on A-F ja 0-9</string>
+    <string name="join_group_bad_length">Rühma ID peab olema 64 heksamärki pikk</string>
 </resources>

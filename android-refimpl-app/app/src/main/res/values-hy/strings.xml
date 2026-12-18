@@ -932,4 +932,8 @@
     <string name="gas_mute_play">Լռեցնել/Նվագարկել</string>
     <string name="gas_playing">GroupAudio-ն նվագարկվում է ...</string>
     <string name="info_error_marker">* Սխալ *</string>
+    <string name="add_group_no_name">Խմբի անուն չկա</string>
+    <string name="join_group_no_id">Խմբի ID չկա</string>
+    <string name="join_group_illegal_chars">Խմբի ID-ն պարունակում է անթույլատրելի նիշեր։ Թույլատրելի են A-F և 0-9</string>
+    <string name="join_group_bad_length">Խմբի ID-ն պետք է լինի 64 տասնվեցական նիշ</string>
 </resources>

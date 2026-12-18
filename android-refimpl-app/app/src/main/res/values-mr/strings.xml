@@ -932,4 +932,8 @@
     <string name="gas_mute_play">म्यूट/प्ले</string>
     <string name="gas_playing">GroupAudio वाजत आहे ...</string>
     <string name="info_error_marker">* त्रुटी *</string>
+    <string name="add_group_no_name">गटाचे नाव नाही</string>
+    <string name="join_group_no_id">गट ID नाही</string>
+    <string name="join_group_illegal_chars">गट ID मध्ये अवैध वर्ण आहेत. A-F आणि 0-9 वैध आहेत</string>
+    <string name="join_group_bad_length">गट ID 64 हेक्स वर्णांचा असला पाहिजे</string>
 </resources>

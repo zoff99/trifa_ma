@@ -959,4 +959,8 @@
     <string name="gas_mute_play">Silenciar/Reproducir</string>
     <string name="gas_playing">Reproduciendo GroupAudio ...</string>
     <string name="info_error_marker">* Error *</string>
+    <string name="add_group_no_name">Sin nombre de grupo</string>
+    <string name="join_group_no_id">Sin ID de grupo</string>
+    <string name="join_group_illegal_chars">El ID de grupo contiene caracteres no permitidos. Se permiten A-F y 0-9</string>
+    <string name="join_group_bad_length">El ID de grupo debe tener 64 caracteres hexadecimales</string>
 </resources>

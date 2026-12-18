@@ -959,4 +959,8 @@
     <string name="gas_mute_play">Muto/Riproduci</string>
     <string name="gas_playing">Riproduzione di GroupAudio ...</string>
     <string name="info_error_marker">* Errore *</string>
+    <string name="add_group_no_name">Nessun nome del gruppo</string>
+    <string name="join_group_no_id">Nessun ID del gruppo</string>
+    <string name="join_group_illegal_chars">L\'ID del gruppo contiene caratteri non ammessi. Sono ammessi A-F e 0-9</string>
+    <string name="join_group_bad_length">L\'ID del gruppo deve essere lungo 64 caratteri esadecimali</string>
 </resources>

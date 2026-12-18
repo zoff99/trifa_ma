@@ -966,4 +966,8 @@
     <string name="gas_mute_play">كتم/تشغيل</string>
     <string name="gas_playing">جارٍ تشغيل GroupAudio ...</string>
     <string name="info_error_marker">* خطأ *</string>
+    <string name="add_group_no_name">لا يوجد اسم للمجموعة</string>
+    <string name="join_group_no_id">لا يوجد معرّف للمجموعة</string>
+    <string name="join_group_illegal_chars">معرّف المجموعة يحتوي على أحرف غير مسموح بها. المسموح به A-F و 0-9</string>
+    <string name="join_group_bad_length">يجب أن يتكون معرّف المجموعة من 64 حرفاً سداسياً عشرياً</string>
 </resources>

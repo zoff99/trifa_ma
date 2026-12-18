@@ -954,4 +954,8 @@
     <string name="gas_mute_play">بی‌صدا/پخش</string>
     <string name="gas_playing">در حال پخش GroupAudio ...</string>
     <string name="info_error_marker">* خطا *</string>
+    <string name="add_group_no_name">نام گروه وارد نشده</string>
+    <string name="join_group_no_id">شناسه گروه وارد نشده</string>
+    <string name="join_group_illegal_chars">شناسه گروه نویسه‌های غیرمجاز دارد. مجاز: A-F و 0-9</string>
+    <string name="join_group_bad_length">شناسه گروه باید 64 نویسه شانزده‌شانزدهی باشد</string>
 </resources>

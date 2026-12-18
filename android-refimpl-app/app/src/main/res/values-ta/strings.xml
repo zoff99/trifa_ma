@@ -932,4 +932,8 @@
     <string name="gas_mute_play">ஒலியடக்கு/இயக்கு</string>
     <string name="gas_playing">GroupAudio இயங்குகிறது ...</string>
     <string name="info_error_marker">* பிழை *</string>
+    <string name="add_group_no_name">குழுப் பெயர் இல்லை</string>
+    <string name="join_group_no_id">குழு ID இல்லை</string>
+    <string name="join_group_illegal_chars">குழு ID-இல் அனுமதிக்கப்படாத எழுத்துகள் உள்ளன. A-F மற்றும் 0-9 அனுமதிக்கப்படும்</string>
+    <string name="join_group_bad_length">குழு ID 64 பதினறும எழுத்துகள் நீளமாக இருக்க வேண்டும்</string>
 </resources>

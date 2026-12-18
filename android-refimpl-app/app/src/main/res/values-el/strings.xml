@@ -939,4 +939,8 @@
     <string name="gas_mute_play">Σίγαση/Αναπαραγωγή</string>
     <string name="gas_playing">Αναπαραγωγή GroupAudio ...</string>
     <string name="info_error_marker">* Σφάλμα *</string>
+    <string name="add_group_no_name">Χωρίς όνομα ομάδας</string>
+    <string name="join_group_no_id">Χωρίς ID ομάδας</string>
+    <string name="join_group_illegal_chars">Το ID ομάδας περιέχει μη επιτρεπτούς χαρακτήρες. Επιτρέπονται A-F και 0-9</string>
+    <string name="join_group_bad_length">Το ID ομάδας πρέπει να έχει μήκος 64 δεκαεξαδικών χαρακτήρων</string>
 </resources>

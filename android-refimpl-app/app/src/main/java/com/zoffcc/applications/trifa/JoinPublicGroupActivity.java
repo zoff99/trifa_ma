@@ -59,7 +59,7 @@ public class JoinPublicGroupActivity extends AppCompatActivity
         join_group_inputlayout = (TextInputLayout) findViewById(R.id.join_group_inputlayout);
 
         groupid_text.setText("");
-        join_group_inputlayout.setError("No Group ID");
+        join_group_inputlayout.setError(getString(R.string.join_group_no_id));
         // new_group_inputlayout.setError(null);
         button_join.setEnabled(false);
 
@@ -78,7 +78,7 @@ public class JoinPublicGroupActivity extends AppCompatActivity
                 {
                     button_join.setEnabled(false);
                     join_group_inputlayout.setErrorEnabled(true);
-                    join_group_inputlayout.setError("No Group ID");
+                    join_group_inputlayout.setError(getString(R.string.join_group_no_id));
                     groupid_text.setError(null);
                     return;
                 }
@@ -87,7 +87,7 @@ public class JoinPublicGroupActivity extends AppCompatActivity
                 {
                     button_join.setEnabled(false);
                     join_group_inputlayout.setErrorEnabled(false);
-                    groupid_text.setError("Group ID contains illegal characters. allowed are A-F and 0-9");
+                    groupid_text.setError(getString(R.string.join_group_illegal_chars));
                     return;
                 }
 
@@ -95,7 +95,7 @@ public class JoinPublicGroupActivity extends AppCompatActivity
                 {
                     button_join.setEnabled(false);
                     join_group_inputlayout.setErrorEnabled(false);
-                    groupid_text.setError("Group ID must be 64 hex characters long");
+                    groupid_text.setError(getString(R.string.join_group_bad_length));
                     return;
                 }
 

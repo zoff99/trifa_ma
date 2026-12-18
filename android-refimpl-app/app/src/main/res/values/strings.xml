@@ -1083,4 +1083,8 @@
     <string name="gas_mute_play">Mute/Play</string>
     <string name="gas_playing">GroupAudio playing ...</string>
     <string name="info_error_marker">* Error *</string>
+    <string name="add_group_no_name">No Group Name</string>
+    <string name="join_group_no_id">No Group ID</string>
+    <string name="join_group_illegal_chars">Group ID contains illegal characters. allowed are A-F and 0-9</string>
+    <string name="join_group_bad_length">Group ID must be 64 hex characters long</string>
 </resources>

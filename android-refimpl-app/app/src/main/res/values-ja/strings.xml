@@ -930,4 +930,8 @@
     <string name="gas_mute_play">ミュート/再生</string>
     <string name="gas_playing">GroupAudio を再生中 ...</string>
     <string name="info_error_marker">* エラー *</string>
+    <string name="add_group_no_name">グループ名がありません</string>
+    <string name="join_group_no_id">グループ ID がありません</string>
+    <string name="join_group_illegal_chars">グループ ID に使用できない文字が含まれています。使用できるのは A-F と 0-9 です</string>
+    <string name="join_group_bad_length">グループ ID は 64 文字の 16 進数である必要があります</string>
 </resources>

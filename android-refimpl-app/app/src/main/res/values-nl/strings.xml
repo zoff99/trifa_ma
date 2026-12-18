@@ -932,4 +932,8 @@
     <string name="gas_mute_play">Dempen/Afspelen</string>
     <string name="gas_playing">GroupAudio wordt afgespeeld ...</string>
     <string name="info_error_marker">* Fout *</string>
+    <string name="add_group_no_name">Geen groepsnaam</string>
+    <string name="join_group_no_id">Geen groeps-ID</string>
+    <string name="join_group_illegal_chars">Groeps-ID bevat ongeldige tekens. Toegestaan zijn A-F en 0-9</string>
+    <string name="join_group_bad_length">Groeps-ID moet 64 hex-tekens lang zijn</string>
 </resources>

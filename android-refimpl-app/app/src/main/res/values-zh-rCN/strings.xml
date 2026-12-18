@@ -971,4 +971,8 @@
     <string name="gas_mute_play">静音/播放</string>
     <string name="gas_playing">正在播放 GroupAudio ...</string>
     <string name="info_error_marker">* 错误 *</string>
+    <string name="add_group_no_name">没有群名称</string>
+    <string name="join_group_no_id">没有群 ID</string>
+    <string name="join_group_illegal_chars">群 ID 包含非法字符。允许的字符为 A-F 和 0-9</string>
+    <string name="join_group_bad_length">群 ID 必须是 64 个十六进制字符</string>
 </resources>

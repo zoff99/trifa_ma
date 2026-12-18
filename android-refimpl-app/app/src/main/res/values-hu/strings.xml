@@ -1021,4 +1021,8 @@
     <string name="gas_mute_play">Némítás/Lejátszás</string>
     <string name="gas_playing">GroupAudio lejátszása ...</string>
     <string name="info_error_marker">* Hiba *</string>
+    <string name="add_group_no_name">Nincs csoportnév</string>
+    <string name="join_group_no_id">Nincs csoportazonosító</string>
+    <string name="join_group_illegal_chars">A csoportazonosító nem engedélyezett karaktereket tartalmaz. Engedélyezett: A-F és 0-9</string>
+    <string name="join_group_bad_length">A csoportazonosítónak 64 hexadecimális karakter hosszúnak kell lennie</string>
 </resources>

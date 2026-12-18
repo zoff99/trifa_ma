@@ -57,7 +57,7 @@ public class AddPrivateGroupActivity extends AppCompatActivity
         new_group_inputlayout = (TextInputLayout) findViewById(R.id.new_group_inputlayout);
 
         groupname_text.setText("");
-        new_group_inputlayout.setError("No Group Name");
+        new_group_inputlayout.setError(getString(R.string.add_group_no_name));
         // new_group_inputlayout.setError(null);
         button_add.setEnabled(false);
 
@@ -80,7 +80,7 @@ public class AddPrivateGroupActivity extends AppCompatActivity
                 {
                     button_add.setEnabled(false);
                     new_group_inputlayout.setErrorEnabled(true);
-                    new_group_inputlayout.setError("No Group Name");
+                    new_group_inputlayout.setError(getString(R.string.add_group_no_name));
                 }
             }
 

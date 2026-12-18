@@ -932,4 +932,8 @@
     <string name="gas_mute_play">Demp/Spill av</string>
     <string name="gas_playing">Spiller GroupAudio ...</string>
     <string name="info_error_marker">* Feil *</string>
+    <string name="add_group_no_name">Ingen gruppenavn</string>
+    <string name="join_group_no_id">Ingen gruppe-ID</string>
+    <string name="join_group_illegal_chars">Gruppe-ID inneholder ugyldige tegn. Tillatt er A-F og 0-9</string>
+    <string name="join_group_bad_length">Gruppe-ID må være 64 hex-tegn lang</string>
 </resources>

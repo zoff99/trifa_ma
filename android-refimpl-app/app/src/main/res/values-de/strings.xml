@@ -954,4 +954,8 @@
     <string name="gas_mute_play">Stumm/Wiedergabe</string>
     <string name="gas_playing">GroupAudio wird abgespielt ...</string>
     <string name="info_error_marker">* Fehler *</string>
+    <string name="add_group_no_name">Kein Gruppenname</string>
+    <string name="join_group_no_id">Keine Gruppen-ID</string>
+    <string name="join_group_illegal_chars">Die Gruppen-ID enthält unzulässige Zeichen. Erlaubt sind A-F und 0-9</string>
+    <string name="join_group_bad_length">Die Gruppen-ID muss 64 Hex-Zeichen lang sein</string>
 </resources>

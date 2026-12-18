@@ -943,4 +943,8 @@
     <string name="gas_mute_play">Nutildyti/Leisti</string>
     <string name="gas_playing">Leidžiamas GroupAudio ...</string>
     <string name="info_error_marker">* Klaida *</string>
+    <string name="add_group_no_name">Nėra grupės pavadinimo</string>
+    <string name="join_group_no_id">Nėra grupės ID</string>
+    <string name="join_group_illegal_chars">Grupės ID yra neleistinų simbolių. Leidžiami A-F ir 0-9</string>
+    <string name="join_group_bad_length">Grupės ID turi būti 64 šešioliktainių simbolių ilgio</string>
 </resources>

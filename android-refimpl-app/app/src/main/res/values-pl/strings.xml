@@ -944,4 +944,8 @@
     <string name="gas_mute_play">Wycisz/Odtwarzaj</string>
     <string name="gas_playing">Odtwarzanie GroupAudio ...</string>
     <string name="info_error_marker">* Błąd *</string>
+    <string name="add_group_no_name">Brak nazwy grupy</string>
+    <string name="join_group_no_id">Brak ID grupy</string>
+    <string name="join_group_illegal_chars">ID grupy zawiera niedozwolone znaki. Dozwolone są A-F i 0-9</string>
+    <string name="join_group_bad_length">ID grupy musi mieć 64 znaki szesnastkowe</string>
 </resources>

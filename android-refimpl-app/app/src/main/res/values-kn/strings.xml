@@ -973,4 +973,8 @@
     <string name="gas_mute_play">ಮ್ಯೂಟ್/ಪ್ಲೇ</string>
     <string name="gas_playing">GroupAudio ಪ್ಲೇ ಆಗುತ್ತಿದೆ ...</string>
     <string name="info_error_marker">* ದೋಷ *</string>
+    <string name="add_group_no_name">ಗುಂಪಿನ ಹೆಸರಿಲ್ಲ</string>
+    <string name="join_group_no_id">ಗುಂಪು ID ಇಲ್ಲ</string>
+    <string name="join_group_illegal_chars">ಗುಂಪು ID ಯಲ್ಲಿ ಅನುಮತಿಸದ ಅಕ್ಷರಗಳಿವೆ. A-F ಮತ್ತು 0-9 ಅನುಮತಿಸಲಾಗಿದೆ</string>
+    <string name="join_group_bad_length">ಗುಂಪು ID 64 ಹೆಕ್ಸ್ ಅಕ್ಷರಗಳ ಉದ್ದವಿರಬೇಕು</string>
 </resources>

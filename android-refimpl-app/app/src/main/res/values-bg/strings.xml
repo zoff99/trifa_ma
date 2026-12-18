@@ -932,4 +932,8 @@
     <string name="gas_mute_play">Без звук/Пускане</string>
     <string name="gas_playing">Възпроизвежда се GroupAudio ...</string>
     <string name="info_error_marker">* Грешка *</string>
+    <string name="add_group_no_name">Няма име на групата</string>
+    <string name="join_group_no_id">Няма ID на групата</string>
+    <string name="join_group_illegal_chars">ID на групата съдържа непозволени знаци. Позволени са A-F и 0-9</string>
+    <string name="join_group_bad_length">ID на групата трябва да е дълъг 64 шестнадесетични знака</string>
 </resources>

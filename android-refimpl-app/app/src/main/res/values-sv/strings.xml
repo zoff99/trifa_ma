@@ -951,4 +951,8 @@
     <string name="gas_mute_play">Tyst/Spela</string>
     <string name="gas_playing">Spelar GroupAudio ...</string>
     <string name="info_error_marker">* Fel *</string>
+    <string name="add_group_no_name">Inget gruppnamn</string>
+    <string name="join_group_no_id">Inget grupp-ID</string>
+    <string name="join_group_illegal_chars">Grupp-ID innehåller otillåtna tecken. Tillåtna är A-F och 0-9</string>
+    <string name="join_group_bad_length">Grupp-ID måste vara 64 hextecken långt</string>
 </resources>

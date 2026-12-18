@@ -940,4 +940,8 @@
     <string name="gas_mute_play">Без звуку/Грати</string>
     <string name="gas_playing">Відтворюється GroupAudio ...</string>
     <string name="info_error_marker">* Помилка *</string>
+    <string name="add_group_no_name">Немає назви групи</string>
+    <string name="join_group_no_id">Немає ID групи</string>
+    <string name="join_group_illegal_chars">ID групи містить неприпустимі символи. Дозволені A-F і 0-9</string>
+    <string name="join_group_bad_length">ID групи має складатися з 64 шістнадцяткових символів</string>
 </resources>

@@ -956,4 +956,8 @@
     <string name="gas_mute_play">म्यूट/चलाएँ</string>
     <string name="gas_playing">GroupAudio चल रहा है ...</string>
     <string name="info_error_marker">* त्रुटि *</string>
+    <string name="add_group_no_name">समूह का नाम नहीं है</string>
+    <string name="join_group_no_id">समूह ID नहीं है</string>
+    <string name="join_group_illegal_chars">समूह ID में अमान्य वर्ण हैं। मान्य वर्ण A-F और 0-9 हैं</string>
+    <string name="join_group_bad_length">समूह ID 64 हेक्स वर्ण लंबी होनी चाहिए</string>
 </resources>

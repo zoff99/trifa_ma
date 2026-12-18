@@ -959,4 +959,8 @@
     <string name="gas_mute_play">Sessiz/Oynat</string>
     <string name="gas_playing">GroupAudio oynatılıyor ...</string>
     <string name="info_error_marker">* Hata *</string>
+    <string name="add_group_no_name">Grup adı yok</string>
+    <string name="join_group_no_id">Grup kimliği yok</string>
+    <string name="join_group_illegal_chars">Grup kimliği izin verilmeyen karakterler içeriyor. İzin verilenler: A-F ve 0-9</string>
+    <string name="join_group_bad_length">Grup kimliği 64 onaltılık karakter uzunluğunda olmalıdır</string>
 </resources>

@@ -930,4 +930,8 @@
     <string name="gas_mute_play">Tắt tiếng/Phát</string>
     <string name="gas_playing">Đang phát GroupAudio ...</string>
     <string name="info_error_marker">* Lỗi *</string>
+    <string name="add_group_no_name">Chưa có tên nhóm</string>
+    <string name="join_group_no_id">Chưa có ID nhóm</string>
+    <string name="join_group_illegal_chars">ID nhóm chứa ký tự không hợp lệ. Cho phép A-F và 0-9</string>
+    <string name="join_group_bad_length">ID nhóm phải dài 64 ký tự hex</string>
 </resources>
