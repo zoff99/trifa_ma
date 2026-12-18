@@ -70,6 +70,9 @@ public class ChatTabPanel
      */
     private static final String PAYLOAD_PLAYER = "player";
 
+    /** Alpha of the play button while the voice file is still loading. */
+    private static final float VOICE_LOADING_ALPHA = 0.4f;
+
     /** Sort order of the Files and Voice lists. The tap on the sort button goes to the next one. */
     private static final int SORT_NEWEST = 0;
     private static final int SORT_LARGEST = 1;
@@ -1586,6 +1589,8 @@ public class ChatTabPanel
             final ImageView play = view.findViewById(R.id.chat_tab_voice_play);
             final ChatVoiceWaveformView wave = view.findViewById(R.id.chat_tab_voice_wave);
             play.setImageResource(voice_player.is_playing(path) ? R.drawable.chat_ic_pause : R.drawable.chat_ic_play);
+            // still loading: the button is faded until the voice message plays
+            play.setAlpha(voice_player.is_preparing(path) ? VOICE_LOADING_ALPHA : 1f);
             wave.setPlayed(voice_player.played_fraction(path));
         }
 

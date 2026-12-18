@@ -31,6 +31,8 @@ public class ChatTabVoicePlayer
     private info.guardianproject.iocipher.RandomAccessFile vfs_file = null;
     private String current_path = null;
     private boolean playing = false;
+    /** True from the tap until the file is ready to play (prepareAsync). */
+    private boolean preparing = false;
 
     private final Runnable tick = new Runnable()
     {
@@ -55,6 +57,12 @@ public class ChatTabVoicePlayer
     String current_path()
     {
         return current_path;
+    }
+
+    /** True while the file of this row is still loading (before it can play). */
+    boolean is_preparing(String path)
+    {
+        return preparing && (path != null) && path.equals(current_path);
     }
 
     boolean is_playing(String path)
@@ -89,6 +97,12 @@ public class ChatTabVoicePlayer
         {
             if ((path != null) && path.equals(current_path) && (media_player != null))
             {
+                if (preparing)
+                {
+                    // still loading: a second tap must not call start() too early,
+                    // that throws an error and stops the player
+                    return;
+                }
                 if (playing)
                 {
                     media_player.pause();
@@ -145,6 +159,7 @@ public class ChatTabVoicePlayer
                 {
                     return;
                 }
+                preparing = false;
                 mp.start();
                 playing = true;
                 handler.post(tick);
@@ -173,6 +188,7 @@ public class ChatTabVoicePlayer
                 return true;
             }
         });
+        preparing = true;
         media_player.prepareAsync();
         listener.on_player_changed();
     }
@@ -182,6 +198,7 @@ public class ChatTabVoicePlayer
     {
         handler.removeCallbacks(tick);
         playing = false;
+        preparing = false;
         current_path = null;
         if (media_player != null)
         {
