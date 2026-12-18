@@ -77,7 +77,7 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
                 // Match the chat bubble peer color (ChatUI.senderColor is
                 // the master palette); pick a contrasting smiley foreground.
                 int peer_color_bg = ChatUI.senderColor(c, peer_pubkey);
-                int peer_color_fg = HelperGeneric.isColorDarkBrightness(peer_color_bg) ?
+                int peer_color_fg = ColorHelper.isColorDarkBrightness(peer_color_bg) ?
                     Color.WHITE : Color.parseColor("#DE000000");
 
                 final Drawable smiley_face = new IconicsDrawable(context_s).

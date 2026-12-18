@@ -318,7 +318,7 @@ public class ChatPeerPanel
                                               AVATAR_DIM_NIGHT);
         }
         int letter_color = AVATAR_TEXT_DARK;
-        if (HelperGeneric.isColorDarkBrightness(peer_color))
+        if (ColorHelper.isColorDarkBrightness(peer_color))
         {
             letter_color = Color.WHITE;
         }

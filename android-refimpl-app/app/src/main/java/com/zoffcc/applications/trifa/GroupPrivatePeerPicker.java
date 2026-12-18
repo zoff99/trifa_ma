@@ -307,7 +307,7 @@ final class GroupPrivatePeerPicker
             letter = e.name.trim().substring(0, 1).toUpperCase(java.util.Locale.ROOT);
         }
         avatar.setImageDrawable(TextDrawable.builder().beginConfig().
-                textColor(HelperGeneric.isColorDarkBrightness(peer_color) ? Color.WHITE : Color.parseColor("#DE000000")).
+                textColor(ColorHelper.isColorDarkBrightness(peer_color) ? Color.WHITE : Color.parseColor("#DE000000")).
                 bold().endConfig().buildRound(letter, peer_color));
 
         final TextView name = row.findViewById(R.id.gpp_name);

@@ -31,10 +31,10 @@ import com.zoffcc.applications.sorm.Message;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import static com.zoffcc.applications.trifa.HelperGeneric.darkenColor;
+import static com.zoffcc.applications.trifa.ColorHelper.darkenColor;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
-import static com.zoffcc.applications.trifa.HelperGeneric.hash_to_bucket;
-import static com.zoffcc.applications.trifa.HelperGeneric.isColorDarkBrightness;
+import static com.zoffcc.applications.trifa.ColorHelper.hash_to_bucket;
+import static com.zoffcc.applications.trifa.ColorHelper.isColorDarkBrightness;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__global_font_size;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__messageview_paging;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX;

@@ -41,11 +41,11 @@ import com.zoffcc.applications.sorm.GroupMessage;
 import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.GroupMessageListFragment.group_search_messages_text;
-import static com.zoffcc.applications.trifa.HelperGeneric.darkenColor;
+import static com.zoffcc.applications.trifa.ColorHelper.darkenColor;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
-import static com.zoffcc.applications.trifa.HelperGeneric.hash_to_bucket;
-import static com.zoffcc.applications.trifa.HelperGeneric.isColorDarkBrightness;
-import static com.zoffcc.applications.trifa.HelperGeneric.lightenColor;
+import static com.zoffcc.applications.trifa.ColorHelper.hash_to_bucket;
+import static com.zoffcc.applications.trifa.ColorHelper.isColorDarkBrightness;
+import static com.zoffcc.applications.trifa.ColorHelper.lightenColor;
 import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
 import static com.zoffcc.applications.trifa.HelperGeneric.string_is_in_list;
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_peer_get_name__wrapper;
