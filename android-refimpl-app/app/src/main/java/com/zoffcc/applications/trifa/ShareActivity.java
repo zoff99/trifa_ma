@@ -119,59 +119,71 @@ public class ShareActivity extends AppCompatActivity
                 intent.getData();  // kept for side effects (was assigned to unused variable "data")
                 // Log.i(TAG, "onCreate:data=" + data);
                 String dataString = intent.getDataString();
-                // Log.i(TAG, "onCreate:dataString=" + dataString);
-                dataString.substring(dataString.lastIndexOf('/') + 1);  // kept for side effects (was assigned to unused variable "shareWith")
-                // Log.i(TAG, "onCreate:shareWith=" + shareWith);
-
-                // handle tox:......... URL
-                if ((dataString != null) && (dataString.length() > VALUE_5) && (dataString.startsWith("tox:")))
-                {
-                    t1.setText("ToxID:" + dataString.substring(VALUE_4));
-
-                    // TODO:
-                    // check if app is running and unlocked -> otherwise start and unlock it
-                    // then open "add" screen and fill in this ToxID
-                    final String key_only = dataString.replaceFirst("tox:", "");
-                    final String key_only_sanitzied = filter_out_non_hex_chars(key_only);
-                    if (key_only_sanitzied.length() == (TOX_ADDRESS_SIZE * 2))
-                    {
-                        handleToxFriendInvite(key_only_sanitzied);
-                    }
-                    else if (key_only_sanitzied.length() == (TOX_GROUP_CHAT_ID_SIZE * 2))
-                    {
-                        handleToxNGCPublicGroupInvite(key_only_sanitzied);
-                    }
-                }
+                handle_shared_text(dataString);
             }
             else
             {
                 ClipData cdata = intent.getClipData();
-                // Log.i(TAG, "onCreate:cdata=" + cdata);
-                if (cdata != null)
-                {
-                    cdata.getItemCount();  // kept for side effects (was assigned to unused variable "item_count")
-                    // Log.i(TAG, "onCreate:item_count=" + item_count);
-                    // Log.i(TAG, "onCreate:getDescription=" + cdata.getDescription());
-                }
-
-                intent.getData();  // kept for side effects (was assigned to unused variable "data")
-                // Log.i(TAG, "onCreate:data=" + data);
-                String dataString = intent.getDataString();
-                // Log.i(TAG, "onCreate:dataString=" + dataString);
-                try
-                {
-                    dataString.substring(dataString.lastIndexOf('/') + 1);  // kept for side effects (was assigned to unused variable "shareWith")
-                    // Log.i(TAG, "onCreate:shareWith=" + shareWith);
-                }
-                catch (Exception e2)
-                {
-                }
+                handle_shared_clip(cdata);
             }
         }
         catch (Exception e)
         {
             e.printStackTrace();
             Log.i(TAG, "onCreate:EE:" + e.getMessage());
+        }
+    }
+
+    /** Part of onCreate(): handles shared text and tox links. */
+    private void handle_shared_text(final String dataString) throws Exception
+    {
+        // Log.i(TAG, "onCreate:dataString=" + dataString);
+        dataString.substring(dataString.lastIndexOf('/') + 1);  // kept for side effects (was assigned to unused variable "shareWith")
+        // Log.i(TAG, "onCreate:shareWith=" + shareWith);
+
+        // handle tox:......... URL
+        if ((dataString != null) && (dataString.length() > VALUE_5) && (dataString.startsWith("tox:")))
+        {
+            t1.setText("ToxID:" + dataString.substring(VALUE_4));
+
+            // TODO:
+            // check if app is running and unlocked -> otherwise start and unlock it
+            // then open "add" screen and fill in this ToxID
+            final String key_only = dataString.replaceFirst("tox:", "");
+            final String key_only_sanitzied = filter_out_non_hex_chars(key_only);
+            if (key_only_sanitzied.length() == (TOX_ADDRESS_SIZE * 2))
+            {
+                handleToxFriendInvite(key_only_sanitzied);
+            }
+            else if (key_only_sanitzied.length() == (TOX_GROUP_CHAT_ID_SIZE * 2))
+            {
+                handleToxNGCPublicGroupInvite(key_only_sanitzied);
+            }
+        }
+    }
+
+    /** Part of onCreate(): handles shared clip data. */
+    private void handle_shared_clip(final ClipData cdata) throws Exception
+    {
+        // Log.i(TAG, "onCreate:cdata=" + cdata);
+        if (cdata != null)
+        {
+            cdata.getItemCount();  // kept for side effects (was assigned to unused variable "item_count")
+            // Log.i(TAG, "onCreate:item_count=" + item_count);
+            // Log.i(TAG, "onCreate:getDescription=" + cdata.getDescription());
+        }
+
+        intent.getData();  // kept for side effects (was assigned to unused variable "data")
+        // Log.i(TAG, "onCreate:data=" + data);
+        String dataString = intent.getDataString();
+        // Log.i(TAG, "onCreate:dataString=" + dataString);
+        try
+        {
+            dataString.substring(dataString.lastIndexOf('/') + 1);  // kept for side effects (was assigned to unused variable "shareWith")
+            // Log.i(TAG, "onCreate:shareWith=" + shareWith);
+        }
+        catch (Exception e2)
+        {
         }
     }
 
