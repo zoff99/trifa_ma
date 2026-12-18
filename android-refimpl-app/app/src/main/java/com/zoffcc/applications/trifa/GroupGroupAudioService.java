@@ -143,169 +143,12 @@ public class GroupGroupAudioService extends Service
             @Override
             public void run()
             {
-                Log.i(TAG, "GAThread:starting");
-
-                // ------------- START Audio playing -------------
-                // ------------- START Audio playing -------------
-                // ------------- START Audio playing -------------
-                Callstate.get().audio_ngc_group_active = true;
-
-                try
-                {
-                    if (!AudioRecording.stopped)
-                    {
-                        AudioRecording.close();
-                        audio_thread.join();
-                        audio_thread = null;
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    if (!AudioReceiver.stopped)
-                    {
-                        AudioReceiver.close();
-                        audio_receiver_thread.join();
-                        audio_receiver_thread = null;
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    if (AudioReceiver.stopped)
-                    {
-                        audio_receiver_thread = new AudioReceiver();
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                // ------------- START Audio playing -------------
-                // ------------- START Audio playing -------------
-                // ------------- START Audio playing -------------
-
-                ngc_activity_state = 1;
-
-                try
-                {
-                    this.setName("t_ngc_play");
-                    android.os.Process.setThreadPriority(Thread.MAX_PRIORITY);
-                    // android.os.Process.setThreadPriority(Process.THREAD_PRIORITY_DISPLAY);
-                    android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
+                start_group_audio_threads();
 
                 DetectHeadset dha = null;
-                try
-                {
-                    AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                route_audio_to_headset(dha);
 
-                    if (dha._Detect())
-                    {
-                        if (isBluetoothConnected())
-                        {
-                            Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
-                            manager.startBluetoothSco();
-                            Callstate.get().audio_device = 2;
-                            // manager.setBluetoothScoOn(true);
-                        }
-                        else
-                        {
-                            // headset plugged in
-                            Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
-                            Callstate.get().audio_device = 1;
-                            set_audio_to_headset(manager);
-                        }
-                    }
-                    else
-                    {
-                        Log.i(TAG, "onReceive:headset:setImageDrawable:null1");
-                    }
-                }
-                catch (Exception ee)
-                {
-                    ee.printStackTrace();
-                    Log.i(TAG, "onReceive:headset:setImageDrawable:null2");
-                }
-
-                try
-                {
-                    Log.i(TAG, "NGCGAThread:starting ...");
-                    int delta = 0;
-                    final int sleep_millis = NativeAudio.n_buf_iterate_ms; // "x" ms is what native audio wants
-                    int sleep_millis_current = sleep_millis;
-                    ngc_running = true;
-                    long d1 = 0;
-
-                    init_native_audio_stuff();
-
-                    while (ngc_running)
-                    {
-                        d1 = SystemClock.uptimeMillis();
-
-                        // -- play incoming bytes --
-                        try
-                        {
-                            final byte[] buf = ngc_audio_in_queue.poll();
-                            if (buf != null)
-                            {
-                                NativeAudio.n_bytes_in_buffer[NativeAudio.n_cur_buf] = buf.length;
-                                NativeAudio.n_audio_buffer[NativeAudio.n_cur_buf].rewind();
-                                NativeAudio.n_audio_buffer[NativeAudio.n_cur_buf].put(buf);
-                                NativeAudio.PlayPCM16(NativeAudio.n_cur_buf);  // kept for side effects (was assigned to unused variable "res")
-                                // Log.i(TAG, "NGCGAThread:playPCM16:res=" + res);
-
-                                if (NativeAudio.n_cur_buf + 1 >= n_audio_in_buffer_max_count)
-                                {
-                                    NativeAudio.n_cur_buf = 0;
-                                }
-                                else
-                                {
-                                    NativeAudio.n_cur_buf++;
-                                }
-                            }
-                        }
-                        catch(Exception e)
-                        {
-                        }
-                        // -- play incoming bytes --
-
-                        delta = (int) (SystemClock.uptimeMillis() - d1);
-
-                        sleep_millis_current = sleep_millis - delta;
-                        if (sleep_millis_current < 1)
-                        {
-                            sleep_millis_current = 1;
-                        }
-                        else if (sleep_millis_current > sleep_millis + VALUE_5)
-                        {
-                            sleep_millis_current = sleep_millis + VALUE_5;
-                        }
-
-                        Thread.sleep(sleep_millis_current - 1, (VALUE_1000000 - VALUE_5000)); // sleep
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                Log.i(TAG, "GAThread:finished");
-                ngc_activity_state = 0;
-                push_to_talk_active = false;
+                group_audio_play_loop();
 
                 // ------ shutdown audio device ------
                 // ------ shutdown audio device ------
@@ -330,6 +173,202 @@ public class GroupGroupAudioService extends Service
                 // ------ shutdown audio device ------
                 // ------ shutdown audio device ------
                 // ------ shutdown audio device ------
+            }
+
+            /** Part of run(): starts the group audio play and record threads. */
+            private void start_group_audio_threads()
+            {
+                try
+                {
+                    Log.i(TAG, "GAThread:starting");
+
+                    // ------------- START Audio playing -------------
+                    // ------------- START Audio playing -------------
+                    // ------------- START Audio playing -------------
+                    Callstate.get().audio_ngc_group_active = true;
+
+                    try
+                    {
+                        if (!AudioRecording.stopped)
+                        {
+                            AudioRecording.close();
+                            audio_thread.join();
+                            audio_thread = null;
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    try
+                    {
+                        if (!AudioReceiver.stopped)
+                        {
+                            AudioReceiver.close();
+                            audio_receiver_thread.join();
+                            audio_receiver_thread = null;
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    try
+                    {
+                        if (AudioReceiver.stopped)
+                        {
+                            audio_receiver_thread = new AudioReceiver();
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    // ------------- START Audio playing -------------
+                    // ------------- START Audio playing -------------
+                    // ------------- START Audio playing -------------
+
+                    ngc_activity_state = 1;
+
+                    try
+                    {
+                        this.setName("t_ngc_play");
+                        android.os.Process.setThreadPriority(Thread.MAX_PRIORITY);
+                        // android.os.Process.setThreadPriority(Process.THREAD_PRIORITY_DISPLAY);
+                        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            /** Part of run(): switches audio to bluetooth or wired headset if present. */
+            private void route_audio_to_headset(final DetectHeadset dha)
+            {
+                try
+                {
+                    try
+                    {
+                        AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+
+                        if (dha._Detect())
+                        {
+                            if (isBluetoothConnected())
+                            {
+                                Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
+                                manager.startBluetoothSco();
+                                Callstate.get().audio_device = 2;
+                                // manager.setBluetoothScoOn(true);
+                            }
+                            else
+                            {
+                                // headset plugged in
+                                Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
+                                Callstate.get().audio_device = 1;
+                                set_audio_to_headset(manager);
+                            }
+                        }
+                        else
+                        {
+                            Log.i(TAG, "onReceive:headset:setImageDrawable:null1");
+                        }
+                    }
+                    catch (Exception ee)
+                    {
+                        ee.printStackTrace();
+                        Log.i(TAG, "onReceive:headset:setImageDrawable:null2");
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            /** Part of run(): plays incoming group audio until stopped. */
+            private void group_audio_play_loop()
+            {
+                try
+                {
+                    try
+                    {
+                        Log.i(TAG, "NGCGAThread:starting ...");
+                        int delta = 0;
+                        final int sleep_millis = NativeAudio.n_buf_iterate_ms; // "x" ms is what native audio wants
+                        int sleep_millis_current = sleep_millis;
+                        ngc_running = true;
+                        long d1 = 0;
+
+                        init_native_audio_stuff();
+
+                        while (ngc_running)
+                        {
+                            d1 = SystemClock.uptimeMillis();
+
+                            // -- play incoming bytes --
+                            try
+                            {
+                                final byte[] buf = ngc_audio_in_queue.poll();
+                                if (buf != null)
+                                {
+                                    NativeAudio.n_bytes_in_buffer[NativeAudio.n_cur_buf] = buf.length;
+                                    NativeAudio.n_audio_buffer[NativeAudio.n_cur_buf].rewind();
+                                    NativeAudio.n_audio_buffer[NativeAudio.n_cur_buf].put(buf);
+                                    NativeAudio.PlayPCM16(NativeAudio.n_cur_buf);  // kept for side effects (was assigned to unused variable "res")
+                                    // Log.i(TAG, "NGCGAThread:playPCM16:res=" + res);
+
+                                    if (NativeAudio.n_cur_buf + 1 >= n_audio_in_buffer_max_count)
+                                    {
+                                        NativeAudio.n_cur_buf = 0;
+                                    }
+                                    else
+                                    {
+                                        NativeAudio.n_cur_buf++;
+                                    }
+                                }
+                            }
+                            catch(Exception e)
+                            {
+                            }
+                            // -- play incoming bytes --
+
+                            delta = (int) (SystemClock.uptimeMillis() - d1);
+
+                            sleep_millis_current = sleep_millis - delta;
+                            if (sleep_millis_current < 1)
+                            {
+                                sleep_millis_current = 1;
+                            }
+                            else if (sleep_millis_current > sleep_millis + VALUE_5)
+                            {
+                                sleep_millis_current = sleep_millis + VALUE_5;
+                            }
+
+                            Thread.sleep(sleep_millis_current - 1, (VALUE_1000000 - VALUE_5000)); // sleep
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    Log.i(TAG, "GAThread:finished");
+                    ngc_activity_state = 0;
+                    push_to_talk_active = false;
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
         };
 
