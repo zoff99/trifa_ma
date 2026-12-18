@@ -1612,6 +1612,11 @@ public class MessageListActivity extends AppCompatActivity
             presence_anchor.post(this::refresh_friend_presence);
         }
         wakeup_tox_thread("UI_MSGVIEW");
+        if (chat_tab_panel != null)
+        {
+            // "Show in chat" from the image viewer or the video player
+            chat_tab_panel.run_pending_jump();
+        }
     }
 
     static void set_recording_pop_text_s(final String t)

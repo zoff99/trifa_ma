@@ -170,6 +170,11 @@ public class ChatTabPanel
      */
     private static java.lang.ref.WeakReference<ChatTabPanel> open_panel = new java.lang.ref.WeakReference<>(null);
 
+    /** No "Show in chat" jump is waiting. */
+    private static final long NO_PENDING_JUMP = -1L;
+    /** Message id of a "Show in chat" jump that waits for the chat screen to come back. */
+    private long pending_jump_message_id = NO_PENDING_JUMP;
+
     /** True while the legend of the summary card is open (a tap on the card opens or closes it). */
     private boolean legend_open = false;
 
@@ -339,6 +344,10 @@ public class ChatTabPanel
      * "Show in chat" from the image viewer or the video player: the chat
      * screen they were opened from shows the message (message id of a
      * friend message or of a group message, like the list uses).
+     * <p>
+     * The chat screen is paused while the viewer is open (its friend or
+     * group and its message list are not set then), so the jump only waits
+     * here and run_pending_jump() does it when the chat screen is back.
      */
     static void show_in_open_chat(final long message_id)
     {
@@ -349,12 +358,35 @@ public class ChatTabPanel
             {
                 return;
             }
-            new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable()
+            panel.pending_jump_message_id = message_id;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Called at the end of onResume() of the chat screen: does a waiting
+     * "Show in chat" jump. Posted, so it runs after the message list has
+     * finished its own onResume() (that one may load the list again).
+     */
+    void run_pending_jump()
+    {
+        try
+        {
+            final long message_id = pending_jump_message_id;
+            if (message_id < 0)
+            {
+                return;
+            }
+            pending_jump_message_id = NO_PENDING_JUMP;
+            panel.post(new Runnable()
             {
                 @Override
                 public void run()
                 {
-                    panel.show_message_in_chat(message_id);
+                    show_message_in_chat(message_id);
                 }
             });
         }
