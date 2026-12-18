@@ -85,6 +85,12 @@ public class ChatTabPanel
     /** Size of a grid thumbnail in dp (only used as a load limit). */
     private static final int THUMB_LOAD_DP = 150;
 
+    /**
+     * Wait this long before making a video thumbnail, so tiles that fly by
+     * while scrolling are skipped, in ms.
+     */
+    private static final int VIDEO_THUMB_DELAY_MS = 250;
+
     /** Summary bar: corner radius and gap between the colored parts, in dp. */
     private static final int SUMMARY_BAR_RADIUS_DP = 4;
     private static final int SUMMARY_BAR_GAP_DP = 2;
@@ -149,6 +155,13 @@ public class ChatTabPanel
         int files = 0;
         long bytes = 0;
     }
+
+    /**
+     * Video tiles that are on screen and wait for their thumbnail. The
+     * thumbnailer asks this from its thread, so it is a thread safe set.
+     */
+    private final java.util.Set<String> wanted_video_paths =
+            java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<String, Boolean>());
 
     /** True while the legend of the summary card is open (a tap on the card opens or closes it). */
     private boolean legend_open = false;
@@ -413,6 +426,7 @@ public class ChatTabPanel
     void hide()
     {
         stop_voice_players();
+        free_video_thumbnails();
         load_generation++;
         panel.setVisibility(View.GONE);
         empty_view.setVisibility(View.GONE);
@@ -1272,6 +1286,13 @@ public class ChatTabPanel
         }
     }
 
+    /** Frees the video thumbnails in RAM (the tab is left). */
+    private void free_video_thumbnails()
+    {
+        wanted_video_paths.clear();
+        ChatVideoThumbnailer.clear();
+    }
+
     /** Stops a playing voice message (tab change, screen left). */
     void stop_playing()
     {
@@ -1442,6 +1463,36 @@ public class ChatTabPanel
                     on_sort_tap();
                 }
             });
+        }
+
+        /** A video tile comes back on screen without a new bind: ask for its thumbnail if needed. */
+        @Override
+        public void onViewAttachedToWindow(RecyclerView.ViewHolder holder)
+        {
+            super.onViewAttachedToWindow(holder);
+            if (holder.getItemViewType() == ITEM_THUMB)
+            {
+                final Object path = holder.itemView.getTag(R.id.chat_tab_thumb_image);
+                if ((path instanceof String) && (ChatVideoThumbnailer.cached((String) path) == null))
+                {
+                    schedule_video_thumb(holder.itemView, (String) path);
+                }
+            }
+        }
+
+        /** A video tile left the screen: its thumbnail is not needed any more. */
+        @Override
+        public void onViewDetachedFromWindow(RecyclerView.ViewHolder holder)
+        {
+            super.onViewDetachedFromWindow(holder);
+            if (holder.getItemViewType() == ITEM_THUMB)
+            {
+                final Object path = holder.itemView.getTag(R.id.chat_tab_thumb_image);
+                if (path instanceof String)
+                {
+                    wanted_video_paths.remove(path);
+                }
+            }
         }
 
         /** Tap, long press and the select circle of one entry. */
@@ -1621,6 +1672,7 @@ public class ChatTabPanel
             if (item.kind == ChatUI.FT_KIND_IMAGE)
             {
                 // images show the real picture, from wherever the file is
+                view.setTag(R.id.chat_tab_thumb_image, null);
                 view.setBackgroundResource(R.drawable.chat_thumb_bg);
                 kind_icon.setVisibility(View.GONE);
                 image.setVisibility(View.VISIBLE);
@@ -1647,7 +1699,10 @@ public class ChatTabPanel
             }
             else
             {
-                // videos have no picture yet: a colored tile with the video icon
+                // videos: a colored tile with the video icon, until the thumbnail
+                // (one frame of the video) is ready, see schedule_video_thumb()
+                // a reused tile may still wait for an image: stop that load first
+                GlideApp.with(activity).clear(image);
                 image.setImageDrawable(null);
                 image.setVisibility(View.GONE);
                 final android.graphics.drawable.GradientDrawable tile =
@@ -1657,8 +1712,95 @@ public class ChatTabPanel
                 view.setBackground(tile);
                 kind_icon.setImageTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE));
                 kind_icon.setVisibility(View.VISIBLE);
+
+                final String path = item.message.filename_fullpath;
+                view.setTag(R.id.chat_tab_thumb_image, path);
+                final android.graphics.Bitmap ready = ChatVideoThumbnailer.cached(path);
+                if (ready != null)
+                {
+                    show_video_thumb(view, ready);
+                }
+                else
+                {
+                    schedule_video_thumb(view, path);
+                }
             }
             bind_touch(view, item);
+        }
+
+        /** Shows the video thumbnail in the tile, under the play icon. */
+        private void show_video_thumb(View view, android.graphics.Bitmap bitmap)
+        {
+            final ImageView image = view.findViewById(R.id.chat_tab_thumb_image);
+            final ImageView kind_icon = view.findViewById(R.id.chat_tab_thumb_kind);
+            view.setBackgroundResource(R.drawable.chat_thumb_bg);
+            kind_icon.setVisibility(View.GONE);
+            image.setImageBitmap(bitmap);
+            image.setVisibility(View.VISIBLE);
+        }
+
+        /**
+         * Asks for the thumbnail of a video tile a moment later, and only if
+         * the tile is still on screen and still shows the same video.
+         * Tags on the tile: R.id.chat_tab_thumb_image = file path of the video,
+         * R.id.chat_tab_thumb_play = the waiting request (to cancel it).
+         */
+        private void schedule_video_thumb(final View view, final String path)
+        {
+            try
+            {
+                if ((path == null) || (!ChatVideoThumbnailer.supported()) || ChatVideoThumbnailer.has_failed(path))
+                {
+                    return;
+                }
+                final Runnable waiting = (Runnable) view.getTag(R.id.chat_tab_thumb_play);
+                if (waiting != null)
+                {
+                    view.removeCallbacks(waiting);
+                }
+                final Runnable load = new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        view.setTag(R.id.chat_tab_thumb_play, null);
+                        if ((!view.isAttachedToWindow()) || (!path.equals(view.getTag(R.id.chat_tab_thumb_image))))
+                        {
+                            // scrolled away or shows another file now
+                            return;
+                        }
+                        wanted_video_paths.add(path);
+                        ChatVideoThumbnailer.request(activity, path, ChatUI.dp(activity, THUMB_LOAD_DP),
+                                                     new ChatVideoThumbnailer.Wanted()
+                                                     {
+                                                         @Override
+                                                         public boolean still_wanted(String p)
+                                                         {
+                                                             return wanted_video_paths.contains(p);
+                                                         }
+                                                     }, new ChatVideoThumbnailer.Callback()
+                                                     {
+                                                         @Override
+                                                         public void on_thumbnail(String p, android.graphics.Bitmap bitmap)
+                                                         {
+                                                             wanted_video_paths.remove(p);
+                                                             // the tile may show another file by now
+                                                             if ((bitmap != null) &&
+                                                                 p.equals(view.getTag(R.id.chat_tab_thumb_image)))
+                                                             {
+                                                                 show_video_thumb(view, bitmap);
+                                                             }
+                                                         }
+                                                     });
+                    }
+                };
+                view.setTag(R.id.chat_tab_thumb_play, load);
+                view.postDelayed(load, VIDEO_THUMB_DELAY_MS);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
         }
 
         private void bind_file(View view, final Item item)
