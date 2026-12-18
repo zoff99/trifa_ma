@@ -19,7 +19,6 @@
 
 package com.zoffcc.applications.trifa;
 
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
@@ -35,7 +34,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.zoffcc.applications.sorm.GroupMessage;
 import com.zoffcc.applications.sorm.Message;
 
-import java.net.URLConnection;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -136,7 +134,7 @@ public class ImageviewerActivity extends AppCompatActivity
                 for (int i = 0; i < allGroupMessages.size(); i++)
                 {
                     GroupMessage gm = allGroupMessages.get(i);
-                    if (!(gm.filename_fullpath != null && isImage(gm.filename_fullpath)))
+                    if (!(gm.filename_fullpath != null && ImageFiles.is_image(ImageviewerActivity.this, gm.filename_fullpath)))
                     {
                         continue;
                     }
@@ -172,7 +170,7 @@ public class ImageviewerActivity extends AppCompatActivity
                 for (int i = 0; i < allMessages.size(); i++)
                 {
                     Message msg = allMessages.get(i);
-                    if (!(msg.filename_fullpath != null && isImage(msg.filename_fullpath)))
+                    if (!(msg.filename_fullpath != null && ImageFiles.is_image(ImageviewerActivity.this, msg.filename_fullpath)))
                     {
                         continue;
                     }
@@ -588,54 +586,6 @@ public class ImageviewerActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
-    }
-
-    private boolean isImage(String path)
-    {
-        if (path == null)
-        {
-            return false;
-        }
-        try
-        {
-            String lower = path.toLowerCase(Locale.US);
-
-            // Fast extension check (helps with URIs that have extensions at the end)
-            if (lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg")
-                || lower.endsWith(".gif") || lower.endsWith(".bmp") || lower.endsWith(".webp")
-                || lower.endsWith(".heic") || lower.endsWith(".heif"))
-            {
-                return true;
-            }
-
-            // MIME type from name
-            String mimeType = URLConnection.guessContentTypeFromName(lower);
-            if (mimeType != null && mimeType.startsWith("image/"))
-            {
-                return true;
-            }
-
-            // Content resolver for URIs (Crucial for SAF files)
-            if (lower.startsWith("content://"))
-            {
-                try
-                {
-                    String type = getContentResolver().getType(Uri.parse(path));
-                    if (type != null && type.startsWith("image/"))
-                    {
-                        return true;
-                    }
-                }
-                catch (Exception ignored)
-                {
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-        return false;
     }
 
     private void shareImage(Message_for_img msg)
