@@ -1498,29 +1498,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             message.append("\nSystem Note: ").append(systemDescription).append("\n");
         }
 
-        /*
-        // 4. Safely pull full untruncated system logs/traces if applicable
-        if (reason == ApplicationExitInfo.REASON_ANR ||
-            reason == ApplicationExitInfo.REASON_CRASH ||
-            reason == ApplicationExitInfo.REASON_CRASH_NATIVE) {
-
-            try (InputStream inputStream = lastExit.getTraceInputStream()) {
-                if (inputStream != null) {
-                    BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
-                    StringBuilder traceBuilder = new StringBuilder();
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        traceBuilder.append(line).append("\n");
-                    }
-                    if (traceBuilder.length() > 0) {
-                        message.append("\n--- Untruncated Trace Log ---\n").append(traceBuilder.toString());
-                    }
-                }
-            } catch (Exception e) {
-                message.append("\n[Could not parse deeper trace logs: ").append(e.getMessage()).append("]");
-            }
-        }
-        */
 
         return message.toString();
     }
