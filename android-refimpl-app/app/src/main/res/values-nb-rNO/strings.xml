@@ -996,4 +996,7 @@
     <string name="group_privacy_public">Offentlig gruppe</string>
     <string name="group_privacy_private">Privat gruppe (kun invitasjon)</string>
     <string name="conf_unknown">Ukjent konferanse</string>
+    <string name="chat_load_all_messages">Last inn alle meldinger</string>
+    <string name="chat_older">eldre</string>
+    <string name="chat_deleting_messages">sletter meldinger ...</string>
 </resources>

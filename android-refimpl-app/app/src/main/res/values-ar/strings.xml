@@ -1030,4 +1030,7 @@
     <string name="group_privacy_public">مجموعة عامة</string>
     <string name="group_privacy_private">مجموعة خاصة (بالدعوة فقط)</string>
     <string name="conf_unknown">مؤتمر غير معروف</string>
+    <string name="chat_load_all_messages">تحميل كل الرسائل</string>
+    <string name="chat_older">أقدم</string>
+    <string name="chat_deleting_messages">جارٍ حذف الرسائل ...</string>
 </resources>

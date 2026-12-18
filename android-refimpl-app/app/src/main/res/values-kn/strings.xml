@@ -1037,4 +1037,7 @@
     <string name="group_privacy_public">ಸಾರ್ವಜನಿಕ ಗುಂಪು</string>
     <string name="group_privacy_private">ಖಾಸಗಿ ಗುಂಪು (ಆಹ್ವಾನದಿಂದ ಮಾತ್ರ)</string>
     <string name="conf_unknown">ಅಪರಿಚಿತ ಕಾನ್ಫರೆನ್ಸ್</string>
+    <string name="chat_load_all_messages">ಎಲ್ಲಾ ಸಂದೇಶಗಳನ್ನು ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="chat_older">ಹಳೆಯವು</string>
+    <string name="chat_deleting_messages">ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಲಾಗುತ್ತಿದೆ ...</string>
 </resources>

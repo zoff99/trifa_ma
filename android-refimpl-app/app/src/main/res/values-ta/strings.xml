@@ -996,4 +996,7 @@
     <string name="group_privacy_public">பொதுக் குழு</string>
     <string name="group_privacy_private">தனிப்பட்ட குழு (அழைப்பின் மூலம் மட்டும்)</string>
     <string name="conf_unknown">அறியப்படாத மாநாடு</string>
+    <string name="chat_load_all_messages">எல்லாச் செய்திகளையும் ஏற்று</string>
+    <string name="chat_older">பழையவை</string>
+    <string name="chat_deleting_messages">செய்திகள் நீக்கப்படுகின்றன ...</string>
 </resources>

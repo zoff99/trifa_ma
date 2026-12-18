@@ -996,4 +996,7 @@
     <string name="group_privacy_public">सार्वजनिक गट</string>
     <string name="group_privacy_private">खाजगी गट (फक्त आमंत्रणाने)</string>
     <string name="conf_unknown">अज्ञात कॉन्फरन्स</string>
+    <string name="chat_load_all_messages">सर्व संदेश लोड करा</string>
+    <string name="chat_older">जुने</string>
+    <string name="chat_deleting_messages">संदेश हटवत आहे ...</string>
 </resources>

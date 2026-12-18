@@ -1029,4 +1029,7 @@
     <string name="group_privacy_public">Публичная группа</string>
     <string name="group_privacy_private">Закрытая группа (только по приглашению)</string>
     <string name="conf_unknown">Неизвестная конференция</string>
+    <string name="chat_load_all_messages">Загрузить все сообщения</string>
+    <string name="chat_older">более старых</string>
+    <string name="chat_deleting_messages">удаление сообщений ...</string>
 </resources>

@@ -1007,4 +1007,7 @@
     <string name="group_privacy_public">Vieša grupė</string>
     <string name="group_privacy_private">Privati grupė (tik su pakvietimu)</string>
     <string name="conf_unknown">Nežinoma konferencija</string>
+    <string name="chat_load_all_messages">Įkelti visas žinutes</string>
+    <string name="chat_older">senesnių</string>
+    <string name="chat_deleting_messages">trinamos žinutės ...</string>
 </resources>

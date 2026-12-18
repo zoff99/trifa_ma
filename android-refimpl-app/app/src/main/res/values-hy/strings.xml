@@ -996,4 +996,7 @@
     <string name="group_privacy_public">Հանրային խումբ</string>
     <string name="group_privacy_private">Փակ խումբ (միայն հրավերով)</string>
     <string name="conf_unknown">Անհայտ կոնֆերանս</string>
+    <string name="chat_load_all_messages">Բեռնել բոլոր հաղորդագրությունները</string>
+    <string name="chat_older">ավելի հին</string>
+    <string name="chat_deleting_messages">հաղորդագրությունները ջնջվում են ...</string>
 </resources>

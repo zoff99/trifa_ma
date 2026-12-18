@@ -1018,4 +1018,7 @@
     <string name="group_privacy_public">گروه عمومی</string>
     <string name="group_privacy_private">گروه خصوصی (فقط با دعوت)</string>
     <string name="conf_unknown">کنفرانس ناشناخته</string>
+    <string name="chat_load_all_messages">بارگذاری همه پیام‌ها</string>
+    <string name="chat_older">قدیمی‌تر</string>
+    <string name="chat_deleting_messages">در حال حذف پیام‌ها ...</string>
 </resources>

@@ -1015,4 +1015,7 @@
     <string name="group_privacy_public">Offentlig grupp</string>
     <string name="group_privacy_private">Privat grupp (endast inbjudan)</string>
     <string name="conf_unknown">Okänd konferens</string>
+    <string name="chat_load_all_messages">Läs in alla meddelanden</string>
+    <string name="chat_older">äldre</string>
+    <string name="chat_deleting_messages">raderar meddelanden ...</string>
 </resources>

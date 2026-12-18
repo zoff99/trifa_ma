@@ -1006,4 +1006,7 @@
     <string name="group_privacy_public">Grupo público</string>
     <string name="group_privacy_private">Grupo privado (somente por convite)</string>
     <string name="conf_unknown">Conferência desconhecida</string>
+    <string name="chat_load_all_messages">Carregar todas as mensagens</string>
+    <string name="chat_older">mais antigas</string>
+    <string name="chat_deleting_messages">excluindo mensagens ...</string>
 </resources>

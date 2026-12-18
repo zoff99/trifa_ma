@@ -1035,4 +1035,7 @@
     <string name="group_privacy_public">公开群组</string>
     <string name="group_privacy_private">私密群组(仅限邀请)</string>
     <string name="conf_unknown">未知会议</string>
+    <string name="chat_load_all_messages">加载所有消息</string>
+    <string name="chat_older">条更早的</string>
+    <string name="chat_deleting_messages">正在删除消息 ...</string>
 </resources>

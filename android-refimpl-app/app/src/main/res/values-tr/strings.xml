@@ -1023,4 +1023,7 @@
     <string name="group_privacy_public">Herkese açık grup</string>
     <string name="group_privacy_private">Özel grup (yalnızca davetle)</string>
     <string name="conf_unknown">Bilinmeyen konferans</string>
+    <string name="chat_load_all_messages">Tüm mesajları yükle</string>
+    <string name="chat_older">daha eski</string>
+    <string name="chat_deleting_messages">mesajlar siliniyor ...</string>
 </resources>

@@ -996,4 +996,7 @@
     <string name="group_privacy_public">Публична група</string>
     <string name="group_privacy_private">Частна група (само с покана)</string>
     <string name="conf_unknown">Неизвестна конференция</string>
+    <string name="chat_load_all_messages">Зареждане на всички съобщения</string>
+    <string name="chat_older">по-стари</string>
+    <string name="chat_deleting_messages">изтриване на съобщения ...</string>
 </resources>

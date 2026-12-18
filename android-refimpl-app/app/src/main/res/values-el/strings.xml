@@ -1003,4 +1003,7 @@
     <string name="group_privacy_public">Δημόσια ομάδα</string>
     <string name="group_privacy_private">Ιδιωτική ομάδα (μόνο με πρόσκληση)</string>
     <string name="conf_unknown">Άγνωστη διάσκεψη</string>
+    <string name="chat_load_all_messages">Φόρτωση όλων των μηνυμάτων</string>
+    <string name="chat_older">παλαιότερα</string>
+    <string name="chat_deleting_messages">διαγραφή μηνυμάτων ...</string>
 </resources>

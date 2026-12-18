@@ -1020,4 +1020,7 @@
     <string name="group_privacy_public">सार्वजनिक समूह</string>
     <string name="group_privacy_private">निजी समूह (केवल आमंत्रण से)</string>
     <string name="conf_unknown">अज्ञात कॉन्फ़्रेंस</string>
+    <string name="chat_load_all_messages">सभी संदेश लोड करें</string>
+    <string name="chat_older">पुराने</string>
+    <string name="chat_deleting_messages">संदेश हटाए जा रहे हैं ...</string>
 </resources>

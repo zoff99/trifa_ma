@@ -626,18 +626,18 @@ public class ToolbarActionMode implements ActionMode.Callback
             if ((selected_group_messages.isEmpty()) && (MainActivity.group_message_list_activity == null))
             {
                 // normal chat view
-                delete_selected_messages(context, true, false, "deleting Messages ...");
+                delete_selected_messages(context, true, false, UiFormat.text(context, R.string.chat_deleting_messages));
             }
             else
             {
                 // group chat view
-                delete_selected_group_messages(context, true, "deleting Messages ...");
+                delete_selected_group_messages(context, true, UiFormat.text(context, R.string.chat_deleting_messages));
             }
         }
         else
         {
             // conference view
-            delete_selected_conference_messages(context, true, "deleting Messages ...");
+            delete_selected_conference_messages(context, true, UiFormat.text(context, R.string.chat_deleting_messages));
         }
     }
 

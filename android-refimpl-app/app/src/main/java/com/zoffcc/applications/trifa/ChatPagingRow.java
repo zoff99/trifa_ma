@@ -81,4 +81,14 @@ final class ChatPagingRow
             e.printStackTrace();
         }
     }
+
+    /**
+     * Text of the "load all messages" row, for example "Load all messages (120 older)".
+     * Shared by the friend, group and conference message lists.
+     */
+    static String load_all_text(final long older_messages_count)
+    {
+        return UiFormat.text(R.string.chat_load_all_messages) + " (" + older_messages_count + " " +
+               UiFormat.text(R.string.chat_older) + ")";
+    }
 }

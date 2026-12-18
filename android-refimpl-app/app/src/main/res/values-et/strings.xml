@@ -996,4 +996,7 @@
     <string name="group_privacy_public">Avalik rühm</string>
     <string name="group_privacy_private">Privaatne rühm (ainult kutsega)</string>
     <string name="conf_unknown">Tundmatu konverents</string>
+    <string name="chat_load_all_messages">Laadi kõik sõnumid</string>
+    <string name="chat_older">vanemat</string>
+    <string name="chat_deleting_messages">sõnumite kustutamine ...</string>
 </resources>

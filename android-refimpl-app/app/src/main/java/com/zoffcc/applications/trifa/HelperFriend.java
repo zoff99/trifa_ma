@@ -858,7 +858,7 @@ public class HelperFriend
                 }
             }
 
-            HelperMessage.delete_selected_messages(MainActivity.main_activity_s, false, false, "deleting Messages ...");
+            HelperMessage.delete_selected_messages(MainActivity.main_activity_s, false, false, UiFormat.text(R.string.chat_deleting_messages));
         }
         catch (Exception e)
         {

@@ -994,4 +994,7 @@
     <string name="group_privacy_public">Nhóm công khai</string>
     <string name="group_privacy_private">Nhóm riêng tư (chỉ theo lời mời)</string>
     <string name="conf_unknown">Hội nghị không xác định</string>
+    <string name="chat_load_all_messages">Tải tất cả tin nhắn</string>
+    <string name="chat_older">cũ hơn</string>
+    <string name="chat_deleting_messages">đang xóa tin nhắn ...</string>
 </resources>

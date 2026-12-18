@@ -994,4 +994,7 @@
     <string name="group_privacy_public">公開グループ</string>
     <string name="group_privacy_private">非公開グループ (招待のみ)</string>
     <string name="conf_unknown">不明な会議</string>
+    <string name="chat_load_all_messages">すべてのメッセージを読み込む</string>
+    <string name="chat_older">件の古いメッセージ</string>
+    <string name="chat_deleting_messages">メッセージを削除中 ...</string>
 </resources>

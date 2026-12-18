@@ -996,4 +996,7 @@
     <string name="group_privacy_public">Openbare groep</string>
     <string name="group_privacy_private">Privégroep (alleen op uitnodiging)</string>
     <string name="conf_unknown">Onbekende conferentie</string>
+    <string name="chat_load_all_messages">Alle berichten laden</string>
+    <string name="chat_older">oudere</string>
+    <string name="chat_deleting_messages">berichten verwijderen ...</string>
 </resources>

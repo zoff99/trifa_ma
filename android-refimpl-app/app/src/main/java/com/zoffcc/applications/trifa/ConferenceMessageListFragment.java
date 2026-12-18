@@ -753,7 +753,7 @@ public class ConferenceMessageListFragment extends Fragment
                 m_load_all.is_new = false;
                 m_load_all.direction = 0;
                 m_load_all.message_id_tox = MESSAGE_PAGING_LOAD_ALL_HASH;
-                m_load_all.text = "Load all messages (" + older_messages_count + " older)";
+                m_load_all.text = ChatPagingRow.load_all_text(older_messages_count);
                 ml.add(0, m_load_all);
             }
 

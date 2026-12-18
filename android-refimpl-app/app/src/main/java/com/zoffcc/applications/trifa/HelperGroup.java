@@ -715,7 +715,7 @@ public class HelperGroup
                 }
             }
 
-            HelperConference.delete_selected_group_messages(MainActivity.main_activity_s, false, "deleting Messages ...");
+            HelperConference.delete_selected_group_messages(MainActivity.main_activity_s, false, UiFormat.text(R.string.chat_deleting_messages));
         }
         catch (Exception e)
         {

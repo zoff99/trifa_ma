@@ -1147,4 +1147,7 @@
     <string name="group_privacy_public">Public Group</string>
     <string name="group_privacy_private">Private (Invitation only) Group</string>
     <string name="conf_unknown">Unknown Conference</string>
+    <string name="chat_load_all_messages">Load all messages</string>
+    <string name="chat_older">older</string>
+    <string name="chat_deleting_messages">deleting Messages ...</string>
 </resources>

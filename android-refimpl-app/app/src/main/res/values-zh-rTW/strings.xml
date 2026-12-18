@@ -994,4 +994,7 @@
     <string name="group_privacy_public">公開群組</string>
     <string name="group_privacy_private">私人群組(僅限邀請)</string>
     <string name="conf_unknown">未知會議</string>
+    <string name="chat_load_all_messages">載入所有訊息</string>
+    <string name="chat_older">則更早的</string>
+    <string name="chat_deleting_messages">正在刪除訊息 ...</string>
 </resources>

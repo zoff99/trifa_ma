@@ -1004,4 +1004,7 @@
     <string name="group_privacy_public">Публічна група</string>
     <string name="group_privacy_private">Закрита група (лише за запрошенням)</string>
     <string name="conf_unknown">Невідома конференція</string>
+    <string name="chat_load_all_messages">Завантажити всі повідомлення</string>
+    <string name="chat_older">старіших</string>
+    <string name="chat_deleting_messages">видалення повідомлень ...</string>
 </resources>

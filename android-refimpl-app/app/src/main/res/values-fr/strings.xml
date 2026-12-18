@@ -1028,4 +1028,7 @@
     <string name="group_privacy_public">Groupe public</string>
     <string name="group_privacy_private">Groupe privé (sur invitation uniquement)</string>
     <string name="conf_unknown">Conférence inconnue</string>
+    <string name="chat_load_all_messages">Charger tous les messages</string>
+    <string name="chat_older">plus anciens</string>
+    <string name="chat_deleting_messages">suppression des messages ...</string>
 </resources>
