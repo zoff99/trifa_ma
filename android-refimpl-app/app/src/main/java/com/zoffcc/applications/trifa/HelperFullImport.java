@@ -243,6 +243,51 @@ public class HelperFullImport
         runFullImportBody(activity, zip_uri, password, import_id, zip_check, zip_restore, tox_stopped, run_start_ms, app_context);
     }
 
+    /**
+     * Decides where one entry of the import zip is written to.
+     * <p>
+     * Outgoing files go below the outgoing folder, with their relative path.
+     * That path was already validated, but it is checked again here, so a
+     * crafted entry can never escape the outgoing folder. All other files go
+     * to their fixed folder (database, VFS or settings folder).
+     *
+     * @return the file to write, or null when the entry must be skipped:
+     * an unsafe outgoing path, settings.json (already handled) or an unknown file
+     * @throws Exception when outgoing files cannot be restored at all
+     */
+    private static File restore_destination_for_entry(final long import_id, final String name, final String safe_name,
+                                                      final String dbs_dir, final String vfs_dir,
+                                                      final String prefs_dir, final String outgoing_dir) throws Exception
+    {
+        if (name.startsWith(FULL_EXPORT_OUTGOING_ENTRY_PREFIX))
+        {
+            if (!is_safe_outgoing_entry_name(name))
+            {
+                FullImportLog.warn("restore entry skipped: unsafe outgoing path, import_id=" + import_id +
+                                   " name=" + safe_name);
+                return null;
+            }
+
+            if (outgoing_dir == null)
+            {
+                throw new Exception("could not restore outgoing files: external files directory is unavailable");
+            }
+
+            String relative_name = name.substring(FULL_EXPORT_OUTGOING_ENTRY_PREFIX.length());
+            return new File(outgoing_dir, relative_name);
+        }
+
+        String dest_dir = dest_dir_for_entry(name, dbs_dir, vfs_dir, prefs_dir);
+        if (dest_dir == null)
+        {
+            // settings.json (already handled) or an unknown file -> skip
+            FullImportLog.info("restore entry skipped: import_id=" + import_id +
+                               " name=" + safe_name);
+            return null;
+        }
+        return new File(dest_dir + "/" + name);
+    }
+
     private static void runFullImportBody(Activity activity, Uri zip_uri, String password, long import_id, ZipInputStream zip_check, ZipInputStream zip_restore, boolean tox_stopped, long run_start_ms, Context app_context)
     {
         try
@@ -329,49 +374,17 @@ public class HelperFullImport
                     continue;
                 }
 
-                File dest_file;
-                if (name.startsWith(FULL_EXPORT_OUTGOING_ENTRY_PREFIX))
+                // null: this entry is not restored (the reason is already in the log)
+                final File dest_file = restore_destination_for_entry(import_id, name, safe_name, dbs_dir, vfs_dir,
+                                                                     prefs_dir, outgoing_dir);
+                if (dest_file == null)
                 {
-                    // Outgoing files keep their relative path below outgoing/.
-                    // The path was already validated, but check again here so
-                    // a crafted entry can never escape the outgoing directory.
-                    if (!is_safe_outgoing_entry_name(name))
-                    {
-                        skipped_file_count++;
-                        FullImportLog.warn("restore entry skipped: unsafe outgoing path, import_id=" + import_id +
-                                           " name=" + safe_name);
-                        long discarded_bytes = discard_entry(zip_restore, safe_name, app_context, false);
-                        FullImportLog.info("restore entry discarded: import_id=" + import_id +
-                                           " name=" + safe_name +
-                                           " bytes=" + discarded_bytes);
-                        continue;
-                    }
-
-                    if (outgoing_dir == null)
-                    {
-                        throw new Exception("could not restore outgoing files: external files directory is unavailable");
-                    }
-
-                    String relative_name = name.substring(FULL_EXPORT_OUTGOING_ENTRY_PREFIX.length());
-                    dest_file = new File(outgoing_dir, relative_name);
-                }
-                else
-                {
-                    String dest_dir = dest_dir_for_entry(name, dbs_dir, vfs_dir, prefs_dir);
-                    if (dest_dir == null)
-                    {
-                        // settings.json (already handled) or an unknown file -> skip
-                        skipped_file_count++;
-                        FullImportLog.info("restore entry skipped: import_id=" + import_id +
-                                           " name=" + safe_name);
-                        long discarded_bytes = discard_entry(zip_restore, safe_name, app_context, false);
-                        FullImportLog.info("restore entry discarded: import_id=" + import_id +
-                                           " name=" + safe_name +
-                                           " bytes=" + discarded_bytes);
-                        continue;
-                    }
-
-                    dest_file = new File(dest_dir + "/" + name);
+                    skipped_file_count++;
+                    long discarded_bytes = discard_entry(zip_restore, safe_name, app_context, false);
+                    FullImportLog.info("restore entry discarded: import_id=" + import_id +
+                                       " name=" + safe_name +
+                                       " bytes=" + discarded_bytes);
+                    continue;
                 }
 
                 stream_entry_to_file(zip_restore, dest_file, app_context);
