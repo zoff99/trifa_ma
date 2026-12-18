@@ -336,9 +336,6 @@ public class ConnectionManager extends BroadcastReceiver
         }
     }
 
-    // [ADDED] Legacy helper.
-    // On old Android versions we cannot detect validated/unvalidated the same way.
-    // This is only a best-effort transport mapping.
     private static void set_transport_from_legacy_active_info(NetworkInfo activeInfo)
     {
         if (activeInfo == null)
@@ -762,9 +759,6 @@ public class ConnectionManager extends BroadcastReceiver
                 set_internet_conn_state_internal(InternetConnectivityState.UNVALIDATED, false, false);
             }
 
-            // [ADDED] Determine transport type.
-            // MOBILE_BAD is used ONLY when we are on cellular/mobile transport,
-            // but the network is not validated / not usable.
             if (caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR))
             {
                 if (hasInternet && isValidated)
