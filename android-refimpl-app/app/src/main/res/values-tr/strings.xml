@@ -952,4 +952,8 @@
     <string name="peerlist_s3_title">Devlet aktörü veya yüksek riskli hedef</string>
     <string name="peerlist_s3_likelihood">Hiçbir şeyi değiştirmez</string>
     <string name="peerlist_s3_body">Güçlü bir rakip sizi hedef alıyorsa, PeerID\'nizin bir grupta olduğunu kanıtlamak için bu özelliğe ihtiyacı yoktur. Muhtemelen telefonunuzda zaten casus yazılımı vardır, ekranınızı okuyabilir ve mesajlarınızı görebilir. Bu özellik sizi daha güvenli yapmaz, ama ona zaten sahip olmadığı bir şey de vermez.</string>
+    <string name="friend_list_please_wait">Lütfen bekleyin ...</string>
+    <string name="friend_list_pinned">Sabitlendi</string>
+    <string name="friend_select_nothing">Seçilecek bir şey yok</string>
+    <string name="friend_select_group_tag">GRUP</string>
 </resources>

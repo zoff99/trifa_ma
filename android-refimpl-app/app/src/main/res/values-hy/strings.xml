@@ -925,4 +925,8 @@
     <string name="peerlist_s3_title">Պետական դերակատար կամ բարձր ռիսկի թիրախ</string>
     <string name="peerlist_s3_likelihood">Ոչինչ չի փոխում</string>
     <string name="peerlist_s3_body">Եթե հզոր հակառակորդը թիրախավորում է ձեզ, նրան այս գործառույթը պետք չէ՝ ապացուցելու, որ ձեր PeerID-ն խմբում է։ Հավանաբար նա արդեն ունի լրտեսող ծրագիր ձեր հեռախոսում, կարող է կարդալ ձեր էկրանը և տեսնել ձեր հաղորդագրությունները։ Այս գործառույթը ձեզ ավելի անվտանգ չի դարձնում, բայց նաև նրան չի տալիս որևէ բան, որ նա արդեն չուներ։</string>
+    <string name="friend_list_please_wait">Խնդրում ենք սպասել ...</string>
+    <string name="friend_list_pinned">Ամրացված</string>
+    <string name="friend_select_nothing">Ընտրելու ոչինչ չկա</string>
+    <string name="friend_select_group_tag">ԽՈՒՄԲ</string>
 </resources>

@@ -947,4 +947,8 @@
     <string name="peerlist_s3_title">عامل دولتی یا هدف پرخطر</string>
     <string name="peerlist_s3_likelihood">چیزی را تغییر نمی‌دهد</string>
     <string name="peerlist_s3_body">اگر دشمنی قدرتمند شما را هدف گرفته باشد، برای اثبات اینکه PeerID شما در یک گروه است به این قابلیت نیاز ندارد. به احتمال زیاد از پیش جاسوس‌افزاری روی تلفن شما دارد، می‌تواند صفحه شما را بخواند و پیام‌هایتان را ببیند. این قابلیت شما را ایمن‌تر نمی‌کند، اما چیزی هم به او نمی‌دهد که از پیش نداشته باشد.</string>
+    <string name="friend_list_please_wait">لطفاً صبر کنید ...</string>
+    <string name="friend_list_pinned">سنجاق‌شده</string>
+    <string name="friend_select_nothing">چیزی برای انتخاب نیست</string>
+    <string name="friend_select_group_tag">گروه</string>
 </resources>

@@ -1076,4 +1076,8 @@
     <string name="peerlist_s3_title">State actor or high-risk target</string>
     <string name="peerlist_s3_likelihood">Changes nothing</string>
     <string name="peerlist_s3_body">If a powerful adversary is targeting you, they do not need this feature to prove your PeerID is in a group. They likely already have spyware on your phone, can read your screen, and can see your messages. This feature does not make you safer, but it also does not give them anything they did not already have.</string>
+    <string name="friend_list_please_wait">Please wait ...</string>
+    <string name="friend_list_pinned">Pinned</string>
+    <string name="friend_select_nothing">Nothing to select</string>
+    <string name="friend_select_group_tag">GROUP</string>
 </resources>

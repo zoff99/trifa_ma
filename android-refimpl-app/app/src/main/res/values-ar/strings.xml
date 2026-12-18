@@ -959,4 +959,8 @@
     <string name="peerlist_s3_title">جهة حكومية أو هدف عالي الخطورة</string>
     <string name="peerlist_s3_likelihood">لا يغيّر شيئاً</string>
     <string name="peerlist_s3_body">إذا كان خصم قوي يستهدفك، فهو لا يحتاج هذه الميزة لإثبات أن PeerID الخاص بك موجود في مجموعة. على الأرجح لديه بالفعل برنامج تجسس على هاتفك، ويستطيع قراءة شاشتك ورؤية رسائلك. هذه الميزة لا تجعلك أكثر أماناً، لكنها أيضاً لا تمنحه شيئاً لم يكن لديه من قبل.</string>
+    <string name="friend_list_please_wait">يرجى الانتظار ...</string>
+    <string name="friend_list_pinned">مثبّت</string>
+    <string name="friend_select_nothing">لا يوجد شيء للاختيار</string>
+    <string name="friend_select_group_tag">مجموعة</string>
 </resources>

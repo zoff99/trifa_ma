@@ -933,4 +933,8 @@
     <string name="peerlist_s3_title">Державна структура або ціль високого ризику</string>
     <string name="peerlist_s3_likelihood">Нічого не змінює</string>
     <string name="peerlist_s3_body">Якщо на вас полює могутній супротивник, йому не потрібна ця функція, щоб довести, що ваш PeerID є в групі. Найімовірніше, він уже має шпигунську програму на вашому телефоні, може читати ваш екран і бачити ваші повідомлення. Ця функція не робить вас безпечнішими, але й не дає йому нічого, чого він ще не мав.</string>
+    <string name="friend_list_please_wait">Зачекайте ...</string>
+    <string name="friend_list_pinned">Закріплено</string>
+    <string name="friend_select_nothing">Нічого вибирати</string>
+    <string name="friend_select_group_tag">ГРУПА</string>
 </resources>

@@ -949,4 +949,8 @@
     <string name="peerlist_s3_title">सरकारी एजेंसी या उच्च जोखिम वाला लक्ष्य</string>
     <string name="peerlist_s3_likelihood">कुछ नहीं बदलता</string>
     <string name="peerlist_s3_body">यदि कोई शक्तिशाली विरोधी आपको निशाना बना रहा है, तो उसे यह साबित करने के लिए इस सुविधा की ज़रूरत नहीं कि आपका PeerID किसी समूह में है। संभवतः उसके पास पहले से आपके फ़ोन पर स्पाइवेयर है, वह आपकी स्क्रीन पढ़ सकता है और आपके संदेश देख सकता है। यह सुविधा आपको अधिक सुरक्षित नहीं बनाती, पर उसे ऐसा कुछ भी नहीं देती जो उसके पास पहले से न हो।</string>
+    <string name="friend_list_please_wait">कृपया प्रतीक्षा करें ...</string>
+    <string name="friend_list_pinned">पिन किया गया</string>
+    <string name="friend_select_nothing">चुनने के लिए कुछ नहीं</string>
+    <string name="friend_select_group_tag">समूह</string>
 </resources>

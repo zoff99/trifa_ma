@@ -932,4 +932,8 @@
     <string name="peerlist_s3_title">Κρατικός φορέας ή στόχος υψηλού κινδύνου</string>
     <string name="peerlist_s3_likelihood">Δεν αλλάζει τίποτα</string>
     <string name="peerlist_s3_body">Αν σας στοχεύει ένας ισχυρός αντίπαλος, δεν χρειάζεται αυτή τη λειτουργία για να αποδείξει ότι το PeerID σας είναι σε μια ομάδα. Πιθανότατα έχει ήδη κατασκοπευτικό λογισμικό στο τηλέφωνό σας, μπορεί να διαβάσει την οθόνη σας και να δει τα μηνύματά σας. Αυτή η λειτουργία δεν σας κάνει ασφαλέστερους, αλλά ούτε του δίνει κάτι που δεν είχε ήδη.</string>
+    <string name="friend_list_please_wait">Περιμένετε ...</string>
+    <string name="friend_list_pinned">Καρφιτσωμένο</string>
+    <string name="friend_select_nothing">Τίποτα για επιλογή</string>
+    <string name="friend_select_group_tag">ΟΜΑΔΑ</string>
 </resources>

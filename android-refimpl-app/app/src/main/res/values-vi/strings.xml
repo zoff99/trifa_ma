@@ -923,4 +923,8 @@
     <string name="peerlist_s3_title">Tác nhân nhà nước hoặc mục tiêu rủi ro cao</string>
     <string name="peerlist_s3_likelihood">Không thay đổi gì</string>
     <string name="peerlist_s3_body">Nếu một đối thủ mạnh đang nhắm vào bạn, họ không cần tính năng này để chứng minh PeerID của bạn ở trong một nhóm. Nhiều khả năng họ đã có phần mềm gián điệp trên điện thoại của bạn, đọc được màn hình và xem được tin nhắn của bạn. Tính năng này không làm bạn an toàn hơn, nhưng cũng không cho họ thứ gì họ chưa có.</string>
+    <string name="friend_list_please_wait">Vui lòng chờ ...</string>
+    <string name="friend_list_pinned">Đã ghim</string>
+    <string name="friend_select_nothing">Không có gì để chọn</string>
+    <string name="friend_select_group_tag">NHÓM</string>
 </resources>

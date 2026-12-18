@@ -966,4 +966,8 @@
     <string name="peerlist_s3_title">ಸರ್ಕಾರಿ ಸಂಸ್ಥೆ ಅಥವಾ ಹೆಚ್ಚಿನ ಅಪಾಯದ ಗುರಿ</string>
     <string name="peerlist_s3_likelihood">ಏನನ್ನೂ ಬದಲಾಯಿಸುವುದಿಲ್ಲ</string>
     <string name="peerlist_s3_body">ಶಕ್ತಿಶಾಲಿ ಎದುರಾಳಿ ನಿಮ್ಮನ್ನು ಗುರಿಯಾಗಿಸಿದ್ದರೆ, ನಿಮ್ಮ PeerID ಗುಂಪಿನಲ್ಲಿದೆ ಎಂದು ಸಾಬೀತುಪಡಿಸಲು ಅವರಿಗೆ ಈ ವೈಶಿಷ್ಟ್ಯ ಬೇಕಾಗಿಲ್ಲ. ಬಹುಶಃ ಅವರ ಬಳಿ ಈಗಾಗಲೇ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಸ್ಪೈವೇರ್ ಇದೆ, ಅವರು ನಿಮ್ಮ ಪರದೆಯನ್ನು ಓದಬಹುದು ಮತ್ತು ನಿಮ್ಮ ಸಂದೇಶಗಳನ್ನು ನೋಡಬಹುದು. ಈ ವೈಶಿಷ್ಟ್ಯ ನಿಮ್ಮನ್ನು ಹೆಚ್ಚು ಸುರಕ್ಷಿತಗೊಳಿಸುವುದಿಲ್ಲ, ಆದರೆ ಅವರ ಬಳಿ ಈಗಾಗಲೇ ಇಲ್ಲದ ಏನನ್ನೂ ಅವರಿಗೆ ನೀಡುವುದಿಲ್ಲ.</string>
+    <string name="friend_list_please_wait">ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ ...</string>
+    <string name="friend_list_pinned">ಪಿನ್ ಮಾಡಲಾಗಿದೆ</string>
+    <string name="friend_select_nothing">ಆಯ್ಕೆ ಮಾಡಲು ಏನೂ ಇಲ್ಲ</string>
+    <string name="friend_select_group_tag">ಗುಂಪು</string>
 </resources>

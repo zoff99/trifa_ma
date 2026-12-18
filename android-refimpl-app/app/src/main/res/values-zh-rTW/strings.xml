@@ -923,4 +923,8 @@
     <string name="peerlist_s3_title">國家級對手或高風險目標</string>
     <string name="peerlist_s3_likelihood">沒有影響</string>
     <string name="peerlist_s3_body">如果強大的對手盯上了你,他們不需要此功能來證明你的 PeerID 在某個群組中。他們很可能已經在你的手機上安裝了間諜軟體,可以讀取你的螢幕並看到你的訊息。此功能不會讓你更安全,但也不會給他們任何他們原本沒有的東西。</string>
+    <string name="friend_list_please_wait">請稍候 ...</string>
+    <string name="friend_list_pinned">已釘選</string>
+    <string name="friend_select_nothing">沒有可選擇的項目</string>
+    <string name="friend_select_group_tag">群組</string>
 </resources>

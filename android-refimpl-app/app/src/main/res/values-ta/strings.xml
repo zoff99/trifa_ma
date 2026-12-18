@@ -925,4 +925,8 @@
     <string name="peerlist_s3_title">அரசு அமைப்பு அல்லது உயர் அபாய இலக்கு</string>
     <string name="peerlist_s3_likelihood">எதையும் மாற்றாது</string>
     <string name="peerlist_s3_body">சக்திவாய்ந்த எதிரி உங்களைக் குறிவைத்தால், உங்கள் PeerID ஒரு குழுவில் உள்ளது என்பதை நிரூபிக்க அவருக்கு இந்த அம்சம் தேவையில்லை. அவரிடம் ஏற்கனவே உங்கள் தொலைபேசியில் உளவு மென்பொருள் இருக்கலாம்; உங்கள் திரையைப் படிக்கவும் உங்கள் செய்திகளைப் பார்க்கவும் முடியும். இந்த அம்சம் உங்களை மேலும் பாதுகாப்பாக்காது, ஆனால் அவரிடம் ஏற்கனவே இல்லாத எதையும் அவருக்குக் கொடுக்காது.</string>
+    <string name="friend_list_please_wait">காத்திருக்கவும் ...</string>
+    <string name="friend_list_pinned">பின் செய்யப்பட்டது</string>
+    <string name="friend_select_nothing">தேர்ந்தெடுக்க எதுவும் இல்லை</string>
+    <string name="friend_select_group_tag">குழு</string>
 </resources>

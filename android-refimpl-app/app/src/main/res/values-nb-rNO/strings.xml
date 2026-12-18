@@ -925,4 +925,8 @@
     <string name="peerlist_s3_title">Statlig aktør eller høyrisikomål</string>
     <string name="peerlist_s3_likelihood">Endrer ingenting</string>
     <string name="peerlist_s3_body">Hvis en mektig motstander har deg som mål, trenger de ikke denne funksjonen for å bevise at din PeerID er i en gruppe. De har sannsynligvis allerede spionprogramvare på telefonen din, kan lese skjermen din og se meldingene dine. Denne funksjonen gjør deg ikke tryggere, men gir dem heller ikke noe de ikke allerede hadde.</string>
+    <string name="friend_list_please_wait">Vent ...</string>
+    <string name="friend_list_pinned">Festet</string>
+    <string name="friend_select_nothing">Ingenting å velge</string>
+    <string name="friend_select_group_tag">GRUPPE</string>
 </resources>

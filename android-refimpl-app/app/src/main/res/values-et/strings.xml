@@ -925,4 +925,8 @@
     <string name="peerlist_s3_title">Riiklik tegutseja või kõrge riskiga sihtmärk</string>
     <string name="peerlist_s3_likelihood">Ei muuda midagi</string>
     <string name="peerlist_s3_body">Kui võimas vastane on võtnud sind sihikule, ei vaja ta seda funktsiooni tõestamaks, et sinu PeerID on rühmas. Tõenäoliselt on tal juba nuhkvara sinu telefonis, ta saab lugeda sinu ekraani ja näha sinu sõnumeid. See funktsioon ei tee sind turvalisemaks, kuid ei anna talle ka midagi, mida tal juba poleks.</string>
+    <string name="friend_list_please_wait">Palun oota ...</string>
+    <string name="friend_list_pinned">Kinnitatud</string>
+    <string name="friend_select_nothing">Pole midagi valida</string>
+    <string name="friend_select_group_tag">RÜHM</string>
 </resources>

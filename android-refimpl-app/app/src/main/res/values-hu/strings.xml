@@ -1014,4 +1014,8 @@
     <string name="peerlist_s3_title">Állami szereplő vagy magas kockázatú célpont</string>
     <string name="peerlist_s3_likelihood">Semmit sem változtat</string>
     <string name="peerlist_s3_body">Ha egy erős ellenfél célba vett téged, nincs szüksége erre a funkcióra annak bizonyításához, hogy a PeerID-d egy csoportban van. Valószínűleg már van kémprogramja a telefonodon, el tudja olvasni a képernyődet és látja az üzeneteidet. Ez a funkció nem tesz biztonságosabbá, de nem is ad neki semmi olyat, amije még nem volt.</string>
+    <string name="friend_list_please_wait">Kérlek, várj ...</string>
+    <string name="friend_list_pinned">Rögzítve</string>
+    <string name="friend_select_nothing">Nincs mit kiválasztani</string>
+    <string name="friend_select_group_tag">CSOPORT</string>
 </resources>

@@ -726,7 +726,7 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
 
         // centered "PINNED" label with a pin icon
         TextView label = new TextView(ctx);
-        label.setText("Pinned");
+        label.setText(R.string.friend_list_pinned);
         label.setTextSize(VALUE_11F);
         label.setTextColor(accent);
         label.setTypeface(label.getTypeface(), Typeface.BOLD);

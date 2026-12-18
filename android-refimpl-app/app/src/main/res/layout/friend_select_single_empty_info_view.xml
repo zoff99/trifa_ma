@@ -22,7 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:lineSpacingExtra="3dp"
-        android:text="Nothing to select"
+        android:text="@string/friend_select_nothing"
         android:textColor="@color/friend_list_text_color"
         android:textSize="14sp" />
 

@@ -944,4 +944,8 @@
     <string name="peerlist_s3_title">Statlig aktör eller högriskmål</string>
     <string name="peerlist_s3_likelihood">Ändrar ingenting</string>
     <string name="peerlist_s3_body">Om en mäktig motståndare har dig som mål behövs inte den här funktionen för att bevisa att ditt PeerID finns i en grupp. De har troligen redan spionprogram på din telefon, kan läsa din skärm och se dina meddelanden. Den här funktionen gör dig inte säkrare, men ger dem heller inget de inte redan hade.</string>
+    <string name="friend_list_please_wait">Vänta ...</string>
+    <string name="friend_list_pinned">Fäst</string>
+    <string name="friend_select_nothing">Inget att välja</string>
+    <string name="friend_select_group_tag">GRUPP</string>
 </resources>

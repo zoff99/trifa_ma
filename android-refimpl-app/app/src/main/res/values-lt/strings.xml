@@ -936,4 +936,8 @@
     <string name="peerlist_s3_title">Valstybinis veikėjas arba didelės rizikos taikinys</string>
     <string name="peerlist_s3_likelihood">Nieko nekeičia</string>
     <string name="peerlist_s3_body">Jei į jus taikosi galingas priešininkas, jam nereikia šios funkcijos, kad įrodytų, jog jūsų PeerID yra grupėje. Tikėtina, kad jis jau turi šnipinėjimo programą jūsų telefone, gali skaityti jūsų ekraną ir matyti jūsų žinutes. Ši funkcija nepadaro jūsų saugesnių, bet ir nesuteikia jam nieko, ko jis dar neturėjo.</string>
+    <string name="friend_list_please_wait">Palaukite ...</string>
+    <string name="friend_list_pinned">Prisegta</string>
+    <string name="friend_select_nothing">Nėra ką pasirinkti</string>
+    <string name="friend_select_group_tag">GRUPĖ</string>
 </resources>

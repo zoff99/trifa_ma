@@ -925,4 +925,8 @@
     <string name="peerlist_s3_title">सरकारी यंत्रणा किंवा उच्च जोखमीचे लक्ष्य</string>
     <string name="peerlist_s3_likelihood">काहीही बदलत नाही</string>
     <string name="peerlist_s3_body">जर एखादा शक्तिशाली विरोधक तुम्हाला लक्ष्य करत असेल, तर तुमचा PeerID गटात आहे हे सिद्ध करण्यासाठी त्याला या वैशिष्ट्याची गरज नाही. बहुधा त्याच्याकडे आधीच तुमच्या फोनवर स्पायवेअर आहे, तो तुमची स्क्रीन वाचू शकतो आणि तुमचे संदेश पाहू शकतो. हे वैशिष्ट्य तुम्हाला अधिक सुरक्षित करत नाही, पण त्याला आधीपासून नसलेले काहीही देत नाही.</string>
+    <string name="friend_list_please_wait">कृपया प्रतीक्षा करा ...</string>
+    <string name="friend_list_pinned">पिन केले</string>
+    <string name="friend_select_nothing">निवडण्यासाठी काहीही नाही</string>
+    <string name="friend_select_group_tag">गट</string>
 </resources>

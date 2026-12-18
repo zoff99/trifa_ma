@@ -69,7 +69,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="Please wait ..."
+                    android:text="@string/friend_list_please_wait"
                     android:textSize="20sp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>

@@ -925,4 +925,8 @@
     <string name="peerlist_s3_title">Statelijke actor of doelwit met hoog risico</string>
     <string name="peerlist_s3_likelihood">Verandert niets</string>
     <string name="peerlist_s3_body">Als een machtige tegenstander het op je gemunt heeft, is deze functie niet nodig om te bewijzen dat je PeerID in een groep zit. Waarschijnlijk staat er al spyware op je telefoon en kan men je scherm lezen en je berichten zien. Deze functie maakt je niet veiliger, maar geeft ook niets wat men niet al had.</string>
+    <string name="friend_list_please_wait">Even geduld ...</string>
+    <string name="friend_list_pinned">Vastgezet</string>
+    <string name="friend_select_nothing">Niets te selecteren</string>
+    <string name="friend_select_group_tag">GROEP</string>
 </resources>
