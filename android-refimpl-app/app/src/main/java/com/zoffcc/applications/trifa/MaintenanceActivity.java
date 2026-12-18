@@ -140,7 +140,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     private static final int VALUE_10 = 10;
     private static final int BUFFER_SIZE_4096 = 4096;
     private static final int BUFFER_SIZE_8192 = 8192;
-    private static final int VALUE_1024 = 1024;
 
     private static final String TAG = "trifa.MaintActy";
 
@@ -2832,16 +2831,8 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                     {
                         // Log.i(TAG, "files_and_sizes_in_dir:file name=" + file.getName());
                         // Log.i(TAG, "files_and_sizes_in_dir:file len=" + file.length());
-                        if ((file.length() / VALUE_1024 / VALUE_1024) < 1)
-                        {
-                            ret.append("\n").append(file.getName()).append("  \t").append(file.length()).append(
-                                    " Bytes");
-                        }
-                        else
-                        {
-                            ret.append("\n").append(file.getName()).append("  \t").append(
-                                    file.length() / VALUE_1024 / VALUE_1024).append(" MBytes");
-                        }
+                        ret.append("\n").append(file.getName()).append("  \t").append(
+                                HelperGeneric.format_bytes_for_ui(file.length()));
                         size_sum = size_sum + file.length();
                         // Log.i(TAG, "files_and_sizes_in_dir:size_sum=" + size_sum);
                     }
@@ -2861,14 +2852,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             e.printStackTrace();
         }
 
-        if ((size_sum / VALUE_1024 / VALUE_1024) < 1)
-        {
-            ret.append("\nSize:  ").append(size_sum).append(" Bytes");
-        }
-        else
-        {
-            ret.append("\nSize:  ").append(size_sum / VALUE_1024 / VALUE_1024).append(" MBytes");
-        }
+        ret.append("\nSize:  ").append(HelperGeneric.format_bytes_for_ui(size_sum));
 
         return ret.toString();
     }
