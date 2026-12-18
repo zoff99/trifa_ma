@@ -83,29 +83,6 @@ public class FileLoader2 implements ModelLoader<info.guardianproject.iocipher.Fi
             try
             {
 
-                //if (priority == Priority.LOW)
-                //{
-                    // Log.i(TAG, "loadData:Priority.LOW");
-                    //try
-                    //{
-                    //    Thread.sleep(20); // sleep 0.02s
-                    //}
-                    //catch (Exception e)
-                    //{
-                    //}
-                //}
-                //                else if (priority == Priority.NORMAL)
-                //                {
-                //                    // Log.i(TAG, "loadData:Priority.NORMAL");
-                //                    try
-                //                    {
-                //                        Thread.sleep(50); // sleep 0.05s
-                //                    }
-                //                    catch (Exception e)
-                //                    {
-                //                    }
-                //                }
-
                 // System.out.println("fileloader2:loadData:000b:data=" + in);
                 // System.out.println("fileloader2:loadData:001:" + in.getAbsolutePath());
 
@@ -160,16 +137,6 @@ public class FileLoader2 implements ModelLoader<info.guardianproject.iocipher.Fi
                 t.join();
                 // Log.i(TAG, "loadData:" + rand_num_model + ":" + "005");
 
-                // Log.i(TAG, "loadData:fileloader2:loadData:000a:temp_file_name=" + temp_file_name);
-                //try
-                //{
-                //    File tt = new java.io.File(SD_CARD_TMP_DIR + "/" + temp_file_name);
-                //    Log.i(TAG, "loadData:infile=" + tt.getAbsolutePath() + " canread=" + tt.canRead());
-                //}
-                //catch (Exception e)
-                //{
-                //    e.printStackTrace();
-                //}
                 out = new java.io.FileInputStream(SD_CARD_TMP_DIR + "/" + temp_file_name);
 
                 // Log.i(TAG, "loadData:" + rand_num_model + ":" + "006");
@@ -206,23 +173,12 @@ public class FileLoader2 implements ModelLoader<info.guardianproject.iocipher.Fi
             }
             // System.out.println("fileloader2:loadData:004:onDataReady=" + out);
 
-            // Log.i(TAG, "loadData:" + rand_num_model + ":" + "007");
-            // Log.i(TAG, "loadData:" + rand_num_model + ":" + "099");
-            // Log.i(TAG, "loadData:end");
         }
 
         @Override
         public void cleanup()
         {
             // Log.i(TAG, "cleanup:" + rand_num_model + ":" + "001");
-
-            //            try
-            //            {
-            //                Thread.sleep(200); // sleep 0.2s
-            //            }
-            //            catch (Exception e)
-            //            {
-            //            }
 
             try
             {
