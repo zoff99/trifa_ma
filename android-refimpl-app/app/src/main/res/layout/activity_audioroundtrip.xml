@@ -30,7 +30,7 @@
         android:layout_gravity="center_vertical|center_horizontal"
         android:layout_weight="1"
         android:gravity="center"
-        tools:text="device audio info"
+        android:text="@string/roundtrip_device_audio_info"
         android:textSize="13sp" />
 
     <Button
