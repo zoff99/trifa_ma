@@ -63,6 +63,32 @@ public class CrashActivity extends AppCompatActivity implements Logging.AsyncRes
     View CrashView = null;
     ProgressDialog progressDialog2 = null;
 
+    /** Reads the log of the app (in the background) for the crash report. */
+    private void start_send_report()
+    {
+        try
+        {
+            progressDialog2 = ProgressDialog.show(CrashActivity.this, "", "reading crash info ...");
+            progressDialog2.setCanceledOnTouchOutside(false);
+            progressDialog2.setOnCancelListener(new DialogInterface.OnCancelListener()
+            {
+                @Override
+                public void onCancel(DialogInterface dialog)
+                {
+                }
+            });
+
+            // get logcat messages
+            Logging x = new Logging();
+            Logging.delegate = CrashActivity.this;
+            x.new PopulateLogcatAsyncTask(CrashActivity.this.getApplicationContext()).execute();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
@@ -120,55 +146,17 @@ public class CrashActivity extends AppCompatActivity implements Logging.AsyncRes
         });
 
 
-        send_report_button_01 = (ImageButton) this.findViewById(R.id.send_report_button_01);
-        send_report_button_01.setOnTouchListener(new View.OnTouchListener()
+        // both "send report" buttons do the same (both are hidden for now, see below)
+        final View.OnTouchListener send_report_touch = new View.OnTouchListener()
         {
             @Override
             public boolean onTouch(View v, MotionEvent e)
             {
                 try
                 {
-                    int action = e.getAction();
-                    if (action == MotionEvent.ACTION_DOWN)
+                    if (e.getAction() == MotionEvent.ACTION_UP)
                     {
-                        // send_report_button_01.setLeft(bug_button.getLeft() + 10);
-                        // send_report_button_01.setTop(bug_button.getTop() + 10);
-                        return false;
-                    }
-                    else
-                    {
-                        if (action == MotionEvent.ACTION_UP)
-                        {
-                            // send_report_button_01.setLeft(bug_button.getLeft() - 10);
-                            // send_report_button_01.setTop(bug_button.getTop() - 10);
-                            // -------- send report -------- //
-                            try
-                            {
-                                progressDialog2 = ProgressDialog.show(CrashActivity.this, "", "reading crash info ...");
-
-                                progressDialog2.setCanceledOnTouchOutside(false);
-                                progressDialog2.setOnCancelListener(new DialogInterface.OnCancelListener()
-                                {
-                                    @Override
-                                    public void onCancel(DialogInterface dialog)
-                                    {
-                                    }
-                                });
-
-                                // get logcat messages ----------------
-                                Logging x = new Logging();
-                                Logging.delegate = CrashActivity.this;
-                                x.new PopulateLogcatAsyncTask(CrashActivity.this.getApplicationContext()).execute();
-                                // get logcat messages ----------------
-
-                            }
-                            catch (Exception e_rep)
-                            {
-                                e_rep.printStackTrace();
-                            }
-                            // -------- send report -------- //
-                            return false;
-                        }
+                        start_send_report();
                     }
                 }
                 catch (Exception ex)
@@ -177,69 +165,13 @@ public class CrashActivity extends AppCompatActivity implements Logging.AsyncRes
                 }
                 return false;
             }
+        };
 
-        });
-
+        send_report_button_01 = (ImageButton) this.findViewById(R.id.send_report_button_01);
+        send_report_button_01.setOnTouchListener(send_report_touch);
 
         send_report_button_02 = (Button) this.findViewById(R.id.send_report_button_02);
-        send_report_button_02.setOnTouchListener(new View.OnTouchListener()
-        {
-            @Override
-            public boolean onTouch(View v, MotionEvent e)
-            {
-                try
-                {
-                    int action = e.getAction();
-                    if (action == MotionEvent.ACTION_DOWN)
-                    {
-                        // send_report_button_02.setLeft(bug_button.getLeft() + 10);
-                        // send_report_button_02.setTop(bug_button.getTop() + 10);
-                        return false;
-                    }
-                    else
-                    {
-                        if (action == MotionEvent.ACTION_UP)
-                        {
-                            // send_report_button_02.setLeft(bug_button.getLeft() - 10);
-                            // send_report_button_02.setTop(bug_button.getTop() - 10);
-                            // -------- send report -------- //
-                            try
-                            {
-                                progressDialog2 = ProgressDialog.show(CrashActivity.this, "", "reading crash info ...");
-
-                                progressDialog2.setCanceledOnTouchOutside(false);
-                                progressDialog2.setOnCancelListener(new DialogInterface.OnCancelListener()
-                                {
-                                    @Override
-                                    public void onCancel(DialogInterface dialog)
-                                    {
-                                    }
-                                });
-
-                                // get logcat messages ----------------
-                                Logging x = new Logging();
-                                Logging.delegate = CrashActivity.this;
-                                x.new PopulateLogcatAsyncTask(CrashActivity.this.getApplicationContext()).execute();
-                                // get logcat messages ----------------
-
-                            }
-                            catch (Exception e_rep)
-                            {
-                                e_rep.printStackTrace();
-                            }
-                            // -------- send report -------- //
-                            return false;
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    ex.printStackTrace();
-                }
-                return false;
-            }
-
-        });
+        send_report_button_02.setOnTouchListener(send_report_touch);
 
         // ------- not working here -------
         send_report_button_01.setVisibility(View.GONE);
