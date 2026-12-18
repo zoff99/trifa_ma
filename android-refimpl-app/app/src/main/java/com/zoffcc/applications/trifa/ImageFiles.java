@@ -7,7 +7,7 @@ import java.net.URLConnection;
 import java.util.Locale;
 
 /**
- * Small helpers about image files, used by the image viewer.
+ * Small helpers about image and video files, used by the image and video viewer.
  */
 final class ImageFiles
 {
@@ -52,6 +52,49 @@ final class ImageFiles
                 {
                     String type = c.getContentResolver().getType(Uri.parse(path));
                     if (type != null && type.startsWith("image/"))
+                    {
+                        return true;
+                    }
+                }
+                catch (Exception ignored)
+                {
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    /**
+     * True if the file (a path or a content:// uri) is a video, by its mime
+     * type: first guessed from the file name, then asked from the storage
+     * framework for content:// uris. The same rule the Media tab uses.
+     */
+    static boolean is_video(final Context c, final String path)
+    {
+        if (path == null)
+        {
+            return false;
+        }
+        try
+        {
+            final String lower = path.toLowerCase(Locale.US);
+
+            final String mime_from_name = URLConnection.guessContentTypeFromName(lower);
+            if ((mime_from_name != null) && mime_from_name.startsWith("video/"))
+            {
+                return true;
+            }
+
+            if ((c != null) && lower.startsWith("content://"))
+            {
+                try
+                {
+                    final String type = c.getContentResolver().getType(Uri.parse(path));
+                    if ((type != null) && type.startsWith("video/"))
                     {
                         return true;
                     }
