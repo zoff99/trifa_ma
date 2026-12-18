@@ -63,8 +63,6 @@ import com.zoffcc.applications.sorm.FriendList;
 import com.zoffcc.applications.sorm.Message;
 import com.zoffcc.applications.sorm.TRIFADatabaseGlobalsNew;
 
-import org.secuso.privacyfriendlynetmonitor.ConnectionAnalysis.Collector;
-import org.secuso.privacyfriendlynetmonitor.ConnectionAnalysis.Detector;
 
 import java.io.BufferedInputStream;
 import java.io.File;
@@ -191,7 +189,6 @@ public class HelperGeneric
     private static final int VALUE_1000 = 1000;
     private static final int VALUE_3 = 3;
     private static final double VALUE_0_5 = 0.5;
-    private static final int VALUE_255 = 255;
     private static final int VALUE_9999 = 9999;
     private static final int VALUE_9991 = 9991;
     private static final int VALUE_31 = 31;
@@ -202,7 +199,6 @@ public class HelperGeneric
     private static final float VALUE_16F = 16f;
     private static final int VALUE_7 = 7;
     private static final int VALUE_65535 = 65535;
-    private static final int VALUE_8 = 8;
     private static final int VALUE_6 = 6;
     private static final int VALUE_80 = 80;
     private static final int VALUE_99 = 99;
@@ -1936,21 +1932,6 @@ public class HelperGeneric
     public static PackageInfo get_my_pkg_info()
     {
         return MainActivity.packageInfo_s;
-    }
-
-    static String get_network_connections()
-    {
-        try
-        {
-            Detector.updateReportMap();
-            return Collector.updateReports();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "get_network_connections:EE01:" + e.getMessage());
-            return "ERROR_getting_network_connections";
-        }
     }
 
     static String long_date_time_format(long timestamp_in_millis)
@@ -3990,52 +3971,7 @@ public class HelperGeneric
      */
     public static boolean IPisValid(String address)
     {
-        return isValidIPv4(address) || isValidIPv6(address);
-    }
-
-    /**
-     * Validate the given IPv4 address.
-     *
-     * @param address the IP address as a String.
-     * @return true if a valid IPv4 address, false otherwise
-     */
-    public static boolean isValidIPv4(String address)
-    {
-        if (address.length() == 0)
-        {
-            return false;
-        }
-
-        int octet;
-        int octets = 0;
-
-        String temp = address + ".";
-
-        int pos;
-        int start = 0;
-        while (start < temp.length() && (pos = temp.indexOf('.', start)) > start)
-        {
-            if (octets == VALUE_4)
-            {
-                return false;
-            }
-            try
-            {
-                octet = Integer.parseInt(temp.substring(start, pos));
-            }
-            catch (NumberFormatException ex)
-            {
-                return false;
-            }
-            if (octet < 0 || octet > VALUE_255)
-            {
-                return false;
-            }
-            start = pos + 1;
-            octets++;
-        }
-
-        return octets == VALUE_4;
+        return NetworkAddress.isValidIPv4(address) || NetworkAddress.isValidIPv6(address);
     }
 
     public static boolean isIPPortValid(String port)
@@ -4054,91 +3990,6 @@ public class HelperGeneric
             return false;
         }
         return false;
-    }
-
-    private static boolean isMaskValue(String component, int size)
-    {
-        try
-        {
-            int value = Integer.parseInt(component);
-
-            return value >= 0 && value <= size;
-        }
-        catch (NumberFormatException e)
-        {
-            return false;
-        }
-    }
-
-    /**
-     * Validate the given IPv6 address.
-     *
-     * @param address the IP address as a String.
-     * @return true if a valid IPv4 address, false otherwise
-     */
-    public static boolean isValidIPv6(String address)
-    {
-        if (address.length() == 0)
-        {
-            return false;
-        }
-
-        int octet;
-        int octets = 0;
-
-        String temp = address + ":";
-        boolean doubleColonFound = false;
-        int pos;
-        int start = 0;
-        while (start < temp.length() && (pos = temp.indexOf(':', start)) >= start)
-        {
-            if (octets == VALUE_8)
-            {
-                return false;
-            }
-
-            if (start != pos)
-            {
-                String value = temp.substring(start, pos);
-
-                if (pos == (temp.length() - 1) && value.indexOf('.') > 0)
-                {
-                    if (!isValidIPv4(value))
-                    {
-                        return false;
-                    }
-
-                    octets++; // add an extra one as address covers 2 words.
-                }
-                else
-                {
-                    try
-                    {
-                        octet = Integer.parseInt(temp.substring(start, pos), VALUE_16);
-                    }
-                    catch (NumberFormatException ex)
-                    {
-                        return false;
-                    }
-                    if (octet < 0 || octet > 0xffff)
-                    {
-                        return false;
-                    }
-                }
-            }
-            else
-            {
-                if (pos != 1 && pos != temp.length() - 1 && doubleColonFound)
-                {
-                    return false;
-                }
-                doubleColonFound = true;
-            }
-            start = pos + 1;
-            octets++;
-        }
-
-        return octets == VALUE_8 || doubleColonFound;
     }
 
 

@@ -66,7 +66,7 @@ import static com.zoffcc.applications.trifa.HelperFiletransfer.copy_outgoing_fil
 import static com.zoffcc.applications.trifa.HelperGeneric.copy_real_file_to_vfs_file;
 import static com.zoffcc.applications.trifa.HelperGeneric.del_g_opts;
 import static com.zoffcc.applications.trifa.HelperGeneric.del_own_avatar;
-import static com.zoffcc.applications.trifa.HelperGeneric.get_network_connections;
+import static com.zoffcc.applications.trifa.NetworkAddress.get_network_connections;
 import static com.zoffcc.applications.trifa.HelperGeneric.get_vfs_image_filename_own_avatar;
 import static com.zoffcc.applications.trifa.HelperGeneric.is_nightmode_active;
 import static com.zoffcc.applications.trifa.HelperGeneric.need_rotate_image_to_exif;
