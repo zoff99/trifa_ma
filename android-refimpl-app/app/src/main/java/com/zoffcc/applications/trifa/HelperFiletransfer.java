@@ -367,30 +367,10 @@ public class HelperFiletransfer
         }
     }
 
+    /** Human readable transfer speed, see HelperGeneric.format_bytes_per_second_for_ui(). */
     public static String format_speed(float bytes_per_second)
     {
-        try
-        {
-            if (bytes_per_second > VALUE_1024)
-            {
-                if (bytes_per_second > (VALUE_1024 * VALUE_1024))
-                {
-                    return String.format("%.2f MiB/s", bytes_per_second / (VALUE_1024 * VALUE_1024));
-                }
-                else
-                {
-                    return String.format("%.2f kiB/s", bytes_per_second / VALUE_1024);
-                }
-            }
-            else
-            {
-                return String.format("%.2f Bytes/s", bytes_per_second);
-            }
-        }
-        catch (Exception e)
-        {
-        }
-        return "? Bytes/s";
+        return HelperGeneric.format_bytes_per_second_for_ui(bytes_per_second);
     }
 
     public static long get_filetransfer_filenum_from_id(long filetransfer_id)
