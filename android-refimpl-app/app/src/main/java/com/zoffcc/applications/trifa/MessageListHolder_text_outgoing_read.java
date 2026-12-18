@@ -254,15 +254,6 @@ public class MessageListHolder_text_outgoing_read extends RecyclerView.ViewHolde
         }
 
 
-        // textView.setHashtagModeColor(ContextCompat.getColor(this.context, android.R.color.holo_blue_dark));
-        // textView.setPhoneModeColor(ContextCompat.getColor(this.context, android.R.color.holo_red_dark));
-        // textView.setCustomModeColor(ContextCompat.getColor(this.context, android.R.color.holo_orange_dark));
-        // textView.setUrlModeColor(ContextCompat.getColor(this.context, android.R.color.holo_green_dark));
-        // textView.setMentionModeColor(ContextCompat.getColor(this.context, android.R.color.holo_green_light));
-        // textView.setEmailModeColor(ContextCompat.getColor(this.context, android.R.color.holo_blue_bright));
-        // textView.setSelectedStateColor(ContextCompat.getColor(this.context, android.R.color.holo_blue_dark));
-        // textView.enableUnderLine();
-
 
 
 
@@ -282,10 +273,6 @@ public class MessageListHolder_text_outgoing_read extends RecyclerView.ViewHolde
                     {
                         date_time.setVisibility(View.VISIBLE);
                     }
-                    // else if (m.msg_version == 1)
-                    // {
-                    //     date_time.setVisibility(View.VISIBLE);
-                    // }
                     else
                     {
                         final MessagelistAdapter.DateTime_in_out peer_cur = MainActivity.message_list_fragment.adapter.getDateTime(
@@ -296,10 +283,6 @@ public class MessageListHolder_text_outgoing_read extends RecyclerView.ViewHolde
                         {
                             date_time.setVisibility(View.VISIBLE);
                         }
-                        // else if (peer_cur.direction != peer_prev.direction)
-                        // {
-                        //     date_time.setVisibility(View.VISIBLE);
-                        // }
                         else
                         {
                             // if message is within 20 seconds of previous message and same direction and same peer
