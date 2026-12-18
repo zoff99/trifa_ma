@@ -63,7 +63,7 @@ import de.hdodenhof.circleimageview.CircleImageView;
 import static android.graphics.Color.BLACK;
 import static android.graphics.Color.WHITE;
 import static com.zoffcc.applications.trifa.HelperFiletransfer.copy_outgoing_file_to_sdcard_dir;
-import static com.zoffcc.applications.trifa.HelperGeneric.copy_real_file_to_vfs_file;
+import static com.zoffcc.applications.trifa.VfsFiles.copy_real_file_to_vfs_file;
 import static com.zoffcc.applications.trifa.HelperGeneric.del_g_opts;
 import static com.zoffcc.applications.trifa.AvatarHelper.del_own_avatar;
 import static com.zoffcc.applications.trifa.NetworkAddress.get_network_connections;

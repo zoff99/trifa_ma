@@ -37,7 +37,7 @@ import java.util.ArrayList;
 
 import static com.zoffcc.applications.trifa.CallingActivity.initializeScreenshotSecurity;
 import static com.zoffcc.applications.trifa.HelperGeneric.display_toast;
-import static com.zoffcc.applications.trifa.HelperGeneric.io_file_copy;
+import static com.zoffcc.applications.trifa.VfsFiles.io_file_copy;
 import static com.zoffcc.applications.trifa.MainActivity.DB_SHM_EXT;
 import static com.zoffcc.applications.trifa.MainActivity.DB_WAL_EXT;
 import static com.zoffcc.applications.trifa.MainActivity.MAIN_DB_NAME;

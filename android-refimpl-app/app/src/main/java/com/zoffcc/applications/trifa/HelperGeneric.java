@@ -40,7 +40,6 @@ import android.os.Handler;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.View;
-import android.webkit.MimeTypeMap;
 import android.widget.ImageView;
 import android.widget.Toast;
 
@@ -57,10 +56,8 @@ import com.zoffcc.applications.sorm.TRIFADatabaseGlobalsNew;
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.RandomAccessFile;
-import java.math.BigInteger;
 import java.nio.ByteBuffer;
 import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
@@ -119,7 +116,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_TMP_FILE_DIR;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VIDEO_FRAME_RATE_INCOMING;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VIDEO_FRAME_RATE_OUTGOING;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.cache_ft_fis_saf;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.cache_ft_fos;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.global_last_activity_for_battery_savings_reason;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.global_last_activity_for_battery_savings_ts;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.global_self_connection_status;
@@ -156,8 +152,6 @@ public class HelperGeneric
     private static final int VALUE_180 = 180;
     private static final int VALUE_270 = 270;
     private static final int VALUE_16 = 16;
-    private static final int VALUE_32 = 32;
-    private static final double VALUE_10000D = 10000d;
     private static final int BUFFER_SIZE_1024 = 1024;
     private static final int BUFFER_SIZE_8192 = 8192;
     private static final int VALUE_10 = 10;
@@ -314,13 +308,13 @@ public class HelperGeneric
                     if (MainActivity.VFS_ENCRYPT)
                     {
                         Log.i(TAG, "cleanup_temp_dirs:001");
-                        vfs_deleteFilesAndFilesSubDirectories_vfs(VFS_PREFIX + VFS_TMP_FILE_DIR + "/");
+                        VfsFiles.vfs_deleteFilesAndFilesSubDirectories_vfs(VFS_PREFIX + VFS_TMP_FILE_DIR + "/");
                         Log.i(TAG, "cleanup_temp_dirs:002");
                     }
                     else
                     {
                         Log.i(TAG, "cleanup_temp_dirs:003");
-                        vfs_deleteFilesAndFilesSubDirectories_real(VFS_PREFIX + VFS_TMP_FILE_DIR + "/");
+                        VfsFiles.vfs_deleteFilesAndFilesSubDirectories_real(VFS_PREFIX + VFS_TMP_FILE_DIR + "/");
                         Log.i(TAG, "cleanup_temp_dirs:004");
                     }
                 }
@@ -333,7 +327,7 @@ public class HelperGeneric
 
                 try
                 {
-                    vfs_deleteFilesAndFilesSubDirectories_real(MainActivity.SD_CARD_TMP_DIR + "/");
+                    VfsFiles.vfs_deleteFilesAndFilesSubDirectories_real(MainActivity.SD_CARD_TMP_DIR + "/");
                 }
                 catch (Exception e)
                 {
@@ -346,54 +340,6 @@ public class HelperGeneric
             }
         };
         t.start();
-    }
-
-    public static void vfs_deleteFilesAndFilesSubDirectories_real(String directoryName)
-    {
-        File directory1 = new File(directoryName);
-        File[] fList1 = directory1.listFiles();
-
-        for (File file : fList1)
-        {
-            if (file.isFile())
-            {
-                // Log.i(TAG, "VFS:REAL:rm:" + file);
-                file.delete();
-            }
-            else if (file.isDirectory())
-            {
-                // Log.i(TAG, "VFS:REAL:rm:D:" + file);
-                vfs_deleteFilesAndFilesSubDirectories_real(file.getAbsolutePath());
-                file.delete();
-            }
-        }
-    }
-
-    public static void vfs_deleteFilesAndFilesSubDirectories_vfs(String directoryName)
-    {
-        if (MainActivity.VFS_ENCRYPT)
-        {
-            Log.i(TAG, "cleanup_temp_dirs:00a");
-            info.guardianproject.iocipher.File directory1 = new info.guardianproject.iocipher.File(directoryName);
-            info.guardianproject.iocipher.File[] fList1 = directory1.listFiles();
-
-            for (info.guardianproject.iocipher.File file : fList1)
-            {
-                if (file.isFile())
-                {
-                    // Log.i(TAG, "VFS:VFS:rm:" + file);
-                    file.delete();
-                }
-                else if (file.isDirectory())
-                {
-                    // Log.i(TAG, "VFS:VFS:rm:D:" + file);
-                    vfs_deleteFilesAndFilesSubDirectories_vfs(file.getAbsolutePath());
-                    file.delete();
-                }
-            }
-
-            Log.i(TAG, "cleanup_temp_dirs:00b");
-        }
     }
 
     static void conference_message_add_from_sync(long conference_number, long peer_number2, String peer_pubkey, int a_TOX_MESSAGE_TYPE, String message, long length, long sent_timestamp_in_ms, String message_id)
@@ -785,25 +731,6 @@ public class HelperGeneric
         }
     }
 
-    static void delete_vfs_file(String vfs_path_name, String vfs_file_name)
-    {
-        info.guardianproject.iocipher.File f1 = null;
-
-        try
-        {
-            f1 = new info.guardianproject.iocipher.File(vfs_path_name + "/" + vfs_file_name);
-
-            if (f1.length() > 0)
-            {
-                f1.delete();
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
     static void move_tmp_file_to_real_file(String src_path_name, String src_file_name, String dst_path_name, String dst_file_name)
     {
         // Log.i(TAG, "move_tmp_file_to_real_file:" + src_path_name + "/" + src_file_name + " -> " + dst_path_name + "/" +
@@ -840,117 +767,6 @@ public class HelperGeneric
         }
     }
 
-    static String get_uniq_tmp_filename(String filename_with_path, long filesize)
-    {
-        String ret = null;
-
-        try
-        {
-            java.security.MessageDigest md5_ = java.security.MessageDigest.getInstance("MD5");
-            byte[] md5_digest = md5_.digest((filesize + ":" + filename_with_path).getBytes());
-            BigInteger bigInt = new BigInteger(1, md5_digest);
-            StringBuilder hashtext = new StringBuilder(bigInt.toString(VALUE_16));
-
-            // Now we need to zero pad it if you actually want the full 32 chars.
-            while (hashtext.length() < VALUE_32)
-            {
-                hashtext.insert(0, "0");
-            }
-
-            ret = hashtext.toString();
-            // Log.i(TAG, "get_uniq_tmp_filename:ret=" + ret);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "get_uniq_tmp_filename:EE:" + e.getMessage());
-            ret = "temp__" + System.currentTimeMillis() + (int) (Math.random() * VALUE_10000D);
-        }
-
-        return ret;
-    }
-
-    static void copy_real_file_to_vfs_file(String src_path_name, String src_file_name, String dst_path_name, String dst_file_name)
-    {
-        Log.i(TAG, "copy_real_file_to_vfs_file:" + src_path_name + "/" + src_file_name + " -> " + dst_path_name + "/" +
-                   dst_file_name);
-
-        try
-        {
-            if (MainActivity.VFS_ENCRYPT)
-            {
-                File f_real = new File(src_path_name + "/" + src_file_name);
-                String uniq_temp_filename = get_uniq_tmp_filename(f_real.getAbsolutePath(), f_real.length());
-                Log.i(TAG, "copy_real_file_to_vfs_file:uniq_temp_filename=" + uniq_temp_filename);
-                info.guardianproject.iocipher.File f2 = new info.guardianproject.iocipher.File(
-                        VFS_PREFIX + VFS_TMP_FILE_DIR + "/" + uniq_temp_filename);
-                info.guardianproject.iocipher.File dst_dir = new info.guardianproject.iocipher.File(
-                        VFS_PREFIX + VFS_TMP_FILE_DIR + "/");
-                dst_dir.mkdirs();
-                java.io.FileInputStream is = null;
-                info.guardianproject.iocipher.FileOutputStream os = null;
-
-                try
-                {
-                    is = new java.io.FileInputStream(f_real);
-                    os = new info.guardianproject.iocipher.FileOutputStream(f2);
-                    byte[] buffer = new byte[BUFFER_SIZE_1024];
-                    int length;
-
-                    while ((length = is.read(buffer)) > 0)
-                    {
-                        os.write(buffer, 0, length);
-                    }
-                }
-                finally
-                {
-                    is.close();
-                    os.close();
-                }
-
-                move_tmp_file_to_real_file(VFS_PREFIX + VFS_TMP_FILE_DIR, uniq_temp_filename, dst_path_name,
-                                           dst_file_name);
-            }
-            else
-            {
-                File f_real = new File(src_path_name + "/" + src_file_name);
-                String uniq_temp_filename = get_uniq_tmp_filename(f_real.getAbsolutePath(), f_real.length());
-                Log.i(TAG, "copy_real_file_to_vfs_file:uniq_temp_filename=" + uniq_temp_filename);
-                File f2 = new File(VFS_PREFIX + VFS_TMP_FILE_DIR + "/" + uniq_temp_filename);
-                File dst_dir = new File(VFS_PREFIX + VFS_TMP_FILE_DIR + "/");
-                dst_dir.mkdirs();
-                java.io.FileInputStream is = null;
-                java.io.FileOutputStream os = null;
-
-                try
-                {
-                    is = new java.io.FileInputStream(f_real);
-                    os = new java.io.FileOutputStream(f2);
-                    byte[] buffer = new byte[BUFFER_SIZE_1024];
-                    int length;
-
-                    while ((length = is.read(buffer)) > 0)
-                    {
-                        os.write(buffer, 0, length);
-                    }
-                }
-                finally
-                {
-                    is.close();
-                    os.close();
-                }
-
-                move_tmp_file_to_real_file(VFS_PREFIX + VFS_TMP_FILE_DIR, uniq_temp_filename, dst_path_name,
-                                           dst_file_name);
-            }
-        }
-        catch (Exception e)
-        {
-            Log.i(TAG, "copy_real_file_to_vfs_file:EE:" + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-
     static String make_some_static_dummy_file(Context context)
     {
         String ret = null;
@@ -981,61 +797,6 @@ public class HelperGeneric
         }
 
         return ret;
-    }
-
-    static String copy_vfs_file_to_real_file(String src_path_name, String src_file_name, String dst_path_name, String appl)
-    {
-        String uniq_temp_filename = null;
-
-        try
-        {
-            if (MainActivity.VFS_ENCRYPT)
-            {
-                info.guardianproject.iocipher.File f_real = new info.guardianproject.iocipher.File(
-                        src_path_name + "/" + src_file_name);
-                uniq_temp_filename = get_uniq_tmp_filename(f_real.getAbsolutePath(), f_real.length()) + appl;
-                //Log.i(TAG,
-                //      "copy_vfs_file_to_real_file:" + src_path_name + "/" + src_file_name + " -> " + dst_path_name +
-                //      "/" + uniq_temp_filename);
-                File f2 = new File(dst_path_name + "/" + uniq_temp_filename);
-                File dst_dir = new File(dst_path_name + "/");
-                dst_dir.mkdirs();
-                info.guardianproject.iocipher.FileInputStream is = null;
-                java.io.FileOutputStream os = null;
-
-                if (!f_real.exists())
-                {
-                    // Log.i(TAG,
-                    //      "copy_vfs_file_to_real_file:" + src_path_name + "/" + src_file_name + " : does not exist");
-                    return null;
-                }
-
-                try
-                {
-                    is = new info.guardianproject.iocipher.FileInputStream(f_real);
-                    os = new java.io.FileOutputStream(f2);
-                    byte[] buffer = new byte[BUFFER_SIZE_8192];
-                    int length;
-
-                    while ((length = is.read(buffer)) > 0)
-                    {
-                        os.write(buffer, 0, length);
-                    }
-                }
-                finally
-                {
-                    is.close();
-                    os.close();
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            Log.i(TAG, "copy_vfs_file_to_real_file:EE:"); // + e.getMessage());
-            // e.printStackTrace();
-        }
-
-        return uniq_temp_filename;
     }
 
     static void export_vfs_file_to_real_file(String src_path_name, String src_file_name, String dst_path_name, String dst_file_name)
@@ -1689,93 +1450,11 @@ public class HelperGeneric
     {
         if (VFS_CUSTOM_WRITE_CACHE)
         {
-            write_chunk_to_VFS_file__with_custom_write_cache(file_name_with_path, position, file_chunk_length, data);
+            VfsFiles.write_chunk_to_VFS_file__with_custom_write_cache(file_name_with_path, position, file_chunk_length, data);
         }
         else
         {
-            write_chunk_to_VFS_file__no_extra_write_cache(file_name_with_path, position, file_chunk_length, data);
-        }
-    }
-
-    static void write_chunk_to_VFS_file__no_extra_write_cache(String file_name_with_path, long position, long file_chunk_length, final byte[] data)
-    {
-        try
-        {
-            final ByteBuffer data_bb = ByteBuffer.wrap(data);
-            info.guardianproject.iocipher.RandomAccessFile raf = new info.guardianproject.iocipher.RandomAccessFile(
-                    file_name_with_path, "rw");
-            info.guardianproject.iocipher.IOCipherFileChannel inChannel = raf.getChannel();
-            // inChannel.lseek(position, OsConstants.SEEK_SET);
-            inChannel.write(data_bb, position);
-
-            try
-            {
-                inChannel.close();
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            try
-            {
-                raf.close();
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    static void write_chunk_to_VFS_file__with_custom_write_cache(String file_name_with_path, final long position, long file_chunk_length, final byte[] data)
-    {
-        try
-        {
-            BufferedOutputStreamCustom fos = cache_ft_fos.get(file_name_with_path);
-            if (fos == null)
-            {
-                // Log.i(TAG, "write_chunk_to_VFS_file:cache:fail");
-                fos = new BufferedOutputStreamCustom(file_name_with_path);
-                try
-                {
-                    cache_ft_fos.remove(file_name_with_path);
-                }
-                catch (Exception e)
-                {
-                }
-                cache_ft_fos.put(file_name_with_path, fos);
-            }
-            else
-            {
-                // Log.i(TAG,"write_chunk_to_VFS_file:cache:HIT");
-            }
-
-            // Log.i(TAG, "write_chunk_to_VFS_file:write:pos=" + position + " len=" + file_chunk_length);
-            fos.seek(position);
-            fos.write(data);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    static String get_fileExt(final String filename)
-    {
-        try
-        {
-
-            final Uri f = Uri.fromFile(new File(filename));
-            return MimeTypeMap.getFileExtensionFromUrl(f.toString());
-        }
-        catch (Exception e)
-        {
-            return "";
+            VfsFiles.write_chunk_to_VFS_file__no_extra_write_cache(file_name_with_path, position, file_chunk_length, data);
         }
     }
 
@@ -2773,13 +2452,13 @@ public class HelperGeneric
             File f_dst = new File(MainActivity.app_files_directory + "/" + "savedata.tox");
             try
             {
-                ls_file(f_src);
-                ls_file(f_dst);
+                VfsFiles.ls_file(f_src);
+                VfsFiles.ls_file(f_dst);
 
                 // write toxsave data
-                io_file_copy(f_src, f_dst);
+                VfsFiles.io_file_copy(f_src, f_dst);
 
-                ls_file(f_dst);
+                VfsFiles.ls_file(f_dst);
 
                 try
                 {
@@ -2798,35 +2477,6 @@ public class HelperGeneric
         catch (Exception e)
         {
             e.printStackTrace();
-        }
-    }
-
-    static void ls_file(File f)
-    {
-        try
-        {
-            Log.i(TAG, "ls_file:" + f.getAbsolutePath() + " size=" + f.length());
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    static void io_file_copy(File src, File dst) throws java.io.IOException
-    {
-        try (java.io.InputStream in = new java.io.FileInputStream(src))
-        {
-            try (java.io.OutputStream out = new java.io.FileOutputStream(dst))
-            {
-                // Transfer bytes from in to out
-                byte[] buf = new byte[BUFFER_SIZE_1024];
-                int len;
-                while ((len = in.read(buf)) > 0)
-                {
-                    out.write(buf, 0, len);
-                }
-            }
         }
     }
 
@@ -3428,31 +3078,6 @@ public class HelperGeneric
         catch (Exception e)
         {
             e.printStackTrace();
-        }
-    }
-
-    public static void touch(File file) throws IOException
-    {
-        if (!file.exists())
-        {
-            File parent = file.getParentFile();
-            if (parent != null)
-            {
-                if (!parent.exists())
-                {
-                    if (!parent.mkdirs())
-                    {
-                        throw new IOException("Cannot create parent directories for file: " + file);
-                    }
-                }
-            }
-            file.createNewFile();
-        }
-
-        boolean success = file.setLastModified(System.currentTimeMillis());
-        if (!success)
-        {
-            throw new IOException("Unable to set the last modification time for " + file);
         }
     }
 

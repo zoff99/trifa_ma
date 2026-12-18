@@ -58,7 +58,7 @@ import static com.zoffcc.applications.trifa.HelperGeneric.bytes_to_hex;
 import static com.zoffcc.applications.trifa.HelperGeneric.display_toast;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 import static com.zoffcc.applications.trifa.ByteHex.fourbytes_of_long_to_hex;
-import static com.zoffcc.applications.trifa.HelperGeneric.io_file_copy;
+import static com.zoffcc.applications.trifa.VfsFiles.io_file_copy;
 import static com.zoffcc.applications.trifa.HelperGeneric.update_savedata_file_wrapper;
 import static com.zoffcc.applications.trifa.ByteHex.utf8_string_from_bytes_with_padding;
 import static com.zoffcc.applications.trifa.HelperMsgNotification.change_msg_notification;
