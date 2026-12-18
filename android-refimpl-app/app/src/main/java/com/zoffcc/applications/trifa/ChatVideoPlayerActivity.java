@@ -288,6 +288,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
                 {
                     handler.removeCallbacks(progress_tick);
                     update_progress();
+                    keep_screen_on(false);
                     center_play.setVisibility(View.VISIBLE);
                 }
             });
@@ -298,6 +299,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
                 {
                     Log.i(TAG, "onError:what=" + what + " extra=" + extra);
                     prepared = false;
+                    keep_screen_on(false);
                     center_play.setVisibility(View.VISIBLE);
                     return true;
                 }
@@ -356,9 +358,29 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
                 return;
             }
             media_player.start();
+            keep_screen_on(true);
             center_play.setVisibility(View.GONE);
             handler.removeCallbacks(progress_tick);
             handler.post(progress_tick);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * The screen must not switch off in the middle of a video. While nothing
+     * plays, the normal screen timeout of the phone applies again.
+     */
+    private void keep_screen_on(final boolean on)
+    {
+        try
+        {
+            if (root_view != null)
+            {
+                root_view.setKeepScreenOn(on);
+            }
         }
         catch (Exception e)
         {
@@ -374,6 +396,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
             {
                 media_player.pause();
             }
+            keep_screen_on(false);
             handler.removeCallbacks(progress_tick);
             center_play.setVisibility(View.VISIBLE);
         }
@@ -467,6 +490,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
     {
         handler.removeCallbacks(progress_tick);
         prepared = false;
+        keep_screen_on(false);
         if (media_player != null)
         {
             try
