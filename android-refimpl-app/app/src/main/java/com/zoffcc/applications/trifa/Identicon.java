@@ -151,18 +151,6 @@ public class Identicon
         return new String(hexChars);
     }
 
-    static int bytesChr(byte data)
-    {
-        int reta = data;
-        if (reta < 0)
-        {
-            // convert to unsigned int
-            reta = VALUE_256 + data;
-        }
-        Log.i(TAG, "bytesChr:ret[a]=" + reta);
-        return reta;
-    }
-
     /**
      * @return Value in the range of 0.0..1.0
      * @brief Converts a series of IDENTICON_COLOR_BYTES bytes to a value in the range 0.0..1.0
