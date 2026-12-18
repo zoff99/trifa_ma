@@ -42,13 +42,10 @@ import com.mikepenz.fontawesome_typeface_library.FontAwesome;
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.IconicsDrawable;
 import com.mikepenz.materialdrawer.AccountHeader;
-import com.mikepenz.materialdrawer.AccountHeaderBuilder;
 import com.mikepenz.materialdrawer.Drawer;
-import com.mikepenz.materialdrawer.DrawerBuilder;
 import com.mikepenz.materialdrawer.holder.BadgeStyle;
 import com.mikepenz.materialdrawer.model.ProfileDrawerItem;
 import com.mikepenz.materialdrawer.model.interfaces.IDrawerItem;
-import com.mikepenz.materialdrawer.model.interfaces.IProfile;
 import com.vanniktech.emoji.EmojiPopup;
 import com.vanniktech.emoji.listeners.OnEmojiBackspaceClickListener;
 import com.vanniktech.emoji.listeners.OnEmojiPopupDismissListener;
@@ -436,58 +433,13 @@ public class ConferenceMessageListActivity extends AppCompatActivity
             }
         });
     }
-
     private void buildConferenceDrawer(Toolbar toolbar)
     {
-        conference_message_drawer = new DrawerBuilder().
-                withActivity(this).
-                withAccountHeader(conference_message_drawer_header).
-                withInnerShadow(false).
-                withRootView(R.id.drawer_container).
-                withShowDrawerOnFirstLaunch(false).
-                withActionBarDrawerToggleAnimated(true).
-                withActionBarDrawerToggle(true).
-                withToolbar(toolbar).
-                withTranslucentStatusBar(false).
-                withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener()
-                {
-                    @Override
-                    public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
-                    {
-                        Log.i(TAG, "drawer:item=" + position);
-                        if (position == 1)
-                        {
-                            // profile
-                            try
-                            {
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-                        return true;
-                    }
-                }).build();
+        conference_message_drawer = ConferenceDrawer.build_drawer(this, conference_message_drawer_header, toolbar);
     }
-
     private void buildConferenceDrawerHeader()
     {
-        conference_message_drawer_header = new AccountHeaderBuilder().
-                withActivity(this).
-                withSelectionListEnabledForSingleProfile(false).
-                withTextColor(getResources().getColor(R.color.md_dark_primary_text)).
-                withHeaderBackground(R.color.colorHeader).
-                withCompactStyle(true).
-                addProfiles(conference_message_profile_item).
-                withOnAccountHeaderListener(new AccountHeader.OnAccountHeaderListener()
-                {
-                    @Override
-                    public boolean onProfileChanged(View view, IProfile profile, boolean currentProfile)
-                    {
-                        return false;
-                    }
-                }).build();
+        conference_message_drawer_header = ConferenceDrawer.build_header(this, conference_message_profile_item);
     }
 
     @Override
