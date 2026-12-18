@@ -120,43 +120,7 @@ public class MessageListHolder_file_outgoing_state_resume extends RecyclerView.V
 
         final boolean is_image = mimeType != null && mimeType.startsWith("image/");
 
-        // --------- progress, percent, speed ---------
-        long filesize = 0;
-        int percent = 0;
-        String status = context.getString(R.string.chat_ft_sending);
-        long ft_id = message.filetransfer_id;
-        if (ft_id != -1)
-        {
-            try
-            {
-                final Filetransfer ft_ = (Filetransfer) orma.selectFromFiletransfer().idEq(ft_id).get(0);
-                filesize = ft_.filesize;
-                if (filesize > 0)
-                {
-                    percent = (int) (VALUE_100F * (float) ft_.current_position / (float) filesize);
-                }
-                percent = Math.max(0, Math.min(VALUE_100, percent));
-                long delta_ts_ms = System.currentTimeMillis() - ft_.transfer_start_ts;
-                if (delta_ts_ms < 1)
-                {
-                    delta_ts_ms = 1;
-                }
-                float speed_bytes_per_second = (((float) ft_.current_position) / (float) delta_ts_ms) * VALUE_1000_0F;
-                status = status + " " + format_speed(speed_bytes_per_second);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-        }
-
-        ft_progressbar.setMax(VALUE_100);
-        ft_progressbar.setProgress(percent);
-        ft_percent.setText(percent + "%");
-        ft_file_meta.setText(ChatUI.ftTypeLabel(mimeType, filename) + " \u2022 " + ChatUI.ftSize(filesize));
-        ft_status.setText(status);
-
-        button_cancel.setVisibility(View.VISIBLE);
+        show_transfer_progress(message, filename, mimeType);
 
         // --------- image thumbnail in the small icon tile ---------
         if (is_image)
@@ -246,6 +210,55 @@ public class MessageListHolder_file_outgoing_state_resume extends RecyclerView.V
 
         HelperGeneric.fill_own_avatar_icon(context, img_avatar);
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    /** Part of bindMessageList(): shows progress, percent and speed. */
+    private void show_transfer_progress(final Message message, final String filename, final String mimeType)
+    {
+        try
+        {
+            // --------- progress, percent, speed ---------
+            long filesize = 0;
+            int percent = 0;
+            String status = context.getString(R.string.chat_ft_sending);
+            long ft_id = message.filetransfer_id;
+            if (ft_id != -1)
+            {
+                try
+                {
+                    final Filetransfer ft_ = (Filetransfer) orma.selectFromFiletransfer().idEq(ft_id).get(0);
+                    filesize = ft_.filesize;
+                    if (filesize > 0)
+                    {
+                        percent = (int) (VALUE_100F * (float) ft_.current_position / (float) filesize);
+                    }
+                    percent = Math.max(0, Math.min(VALUE_100, percent));
+                    long delta_ts_ms = System.currentTimeMillis() - ft_.transfer_start_ts;
+                    if (delta_ts_ms < 1)
+                    {
+                        delta_ts_ms = 1;
+                    }
+                    float speed_bytes_per_second = (((float) ft_.current_position) / (float) delta_ts_ms) * VALUE_1000_0F;
+                    status = status + " " + format_speed(speed_bytes_per_second);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            ft_progressbar.setMax(VALUE_100);
+            ft_progressbar.setProgress(percent);
+            ft_percent.setText(percent + "%");
+            ft_file_meta.setText(ChatUI.ftTypeLabel(mimeType, filename) + " \u2022 " + ChatUI.ftSize(filesize));
+            ft_status.setText(status);
+
+            button_cancel.setVisibility(View.VISIBLE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private void cancel_outgoing_filetransfer(final Message message)
