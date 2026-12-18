@@ -51,6 +51,12 @@ public class ChatTabVoicePlayer
         this.listener = listener;
     }
 
+    /** Path of the file in the player (playing, paused or loading), or null. */
+    String current_path()
+    {
+        return current_path;
+    }
+
     boolean is_playing(String path)
     {
         return playing && (path != null) && path.equals(current_path);

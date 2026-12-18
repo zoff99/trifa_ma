@@ -64,6 +64,12 @@ public class ChatTabPanel
     /** Wait this long before decoding a voice row, so rows that fly by are skipped, in ms. */
     private static final int VOICE_LOAD_DELAY_MS = 250;
 
+    /**
+     * Payload for notifyItemChanged(): only the play icon and the progress
+     * of a voice row change. The row keeps its wave and duration.
+     */
+    private static final String PAYLOAD_PLAYER = "player";
+
     /** Sort order of the Files and Voice lists. The tap on the sort button goes to the next one. */
     private static final int SORT_NEWEST = 0;
     private static final int SORT_LARGEST = 1;
@@ -141,6 +147,8 @@ public class ChatTabPanel
     private final PanelAdapter adapter = new PanelAdapter();
     private final ChatTabVoicePlayer voice_player;
     private int load_generation = 0;
+    /** File path that was playing at the last player change (null = none). */
+    private String last_player_path = null;
     private int shown_tab = MessageListFragment.TAB_ALL;
 
     /** Group chat: the group id. null = friend chat. */
@@ -264,8 +272,9 @@ public class ChatTabPanel
             @Override
             public void on_player_changed()
             {
-                // redraw so the play icon and the progress follow the player
-                adapter.notifyDataSetChanged();
+                // redraw only the voice rows that played before and play now,
+                // so the other rows do not blink
+                update_player_rows();
             }
         });
     }
@@ -1136,6 +1145,41 @@ public class ChatTabPanel
         }, "chat_tab_panel_reload").start();
     }
 
+    /**
+     * Updates the play icon and progress of the row that played before and
+     * of the row that plays now. Only those rows are redrawn, with
+     * PAYLOAD_PLAYER, so their wave and duration stay as they are.
+     */
+    private void update_player_rows()
+    {
+        try
+        {
+            final String now_path = voice_player.current_path();
+            for (int i = 0; i < adapter.items.size(); i++)
+            {
+                final Item item = adapter.items.get(i);
+                if ((item.type != ITEM_VOICE) || (item.message == null))
+                {
+                    continue;
+                }
+                final String path = item.message.filename_fullpath;
+                if (path == null)
+                {
+                    continue;
+                }
+                if (path.equals(now_path) || path.equals(last_player_path))
+                {
+                    adapter.notifyItemChanged(i, PAYLOAD_PLAYER);
+                }
+            }
+            last_player_path = now_path;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** Stops a playing voice message (tab change, screen left). */
     void stop_playing()
     {
@@ -1224,6 +1268,25 @@ public class ChatTabPanel
             return new RecyclerView.ViewHolder(inflater.inflate(layout, parent, false))
             {
             };
+        }
+
+        /** A redraw with PAYLOAD_PLAYER only updates the play icon and progress. */
+        @Override
+        public void onBindViewHolder(RecyclerView.ViewHolder holder, int position, List<Object> payloads)
+        {
+            try
+            {
+                if (payloads.contains(PAYLOAD_PLAYER) && (items.get(position).type == ITEM_VOICE))
+                {
+                    bind_voice_player_state(holder.itemView, items.get(position));
+                    return;
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            onBindViewHolder(holder, position);
         }
 
         @Override
@@ -1516,6 +1579,16 @@ public class ChatTabPanel
             bind_touch(view, item);
         }
 
+        /** Play button shows pause while this row plays, the wave shows the progress. */
+        private void bind_voice_player_state(View view, Item item)
+        {
+            final String path = item.message.filename_fullpath;
+            final ImageView play = view.findViewById(R.id.chat_tab_voice_play);
+            final ChatVoiceWaveformView wave = view.findViewById(R.id.chat_tab_voice_wave);
+            play.setImageResource(voice_player.is_playing(path) ? R.drawable.chat_ic_pause : R.drawable.chat_ic_play);
+            wave.setPlayed(voice_player.played_fraction(path));
+        }
+
         private void bind_voice(final View view, final Item item)
         {
             ((TextView) view.findViewById(R.id.chat_tab_voice_meta)).setText(item.who + " \u00B7 " + item.date_time);
@@ -1536,10 +1609,7 @@ public class ChatTabPanel
                 schedule_voice_load(view);
             }
 
-            // play button shows pause while this row plays, the wave shows the progress
-            final ImageView play = view.findViewById(R.id.chat_tab_voice_play);
-            play.setImageResource(voice_player.is_playing(path) ? R.drawable.chat_ic_pause : R.drawable.chat_ic_play);
-            wave.setPlayed(voice_player.played_fraction(path));
+            bind_voice_player_state(view, item);
 
             // the wave would eat the tap for scrubbing: here it acts like a tap on the row
             wave.setOnTouchListener(new View.OnTouchListener()
