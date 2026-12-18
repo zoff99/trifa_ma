@@ -125,126 +125,9 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
 
         // Log.i(TAG, "bindFriendList:" + fl.tox_conference_number);
 
-        this.conference = fl;
+        bind_conference_icons(fl);
 
-        itemView.setOnClickListener(this);
-        itemView.setOnLongClickListener(this);
-
-        // a tap on the avatar opens the info page instead of the chat;
-        // a long press there still starts the selection like on the row
-        avatar.setOnClickListener(this);
-        avatar.setOnLongClickListener(this);
-
-        try
-        {
-            // Tapping anywhere in the right part of the row toggles the
-            // notifications, so the small bell does not have to be hit
-            // exactly. The left part still opens the chat.
-            if (f_notification_area != null)
-            {
-                f_notification_area.setOnClickListener(this);
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        if (fl.notification_silent)
-        {
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_off).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
-            f_notification.setImageDrawable(d_notification);
-            f_notification.setOnClickListener(this);
-        }
-        else
-        {
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_active).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
-            f_notification.setImageDrawable(d_notification);
-            f_notification.setOnClickListener(this);
-        }
-
-        if (fl.kind == TOX_CONFERENCE_TYPE_AV.value)
-        {
-            f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_av_round_bg);
-            final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_music_note).
-                    color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
-            avatar.setImageDrawable(d_lock);
-        }
-        else
-        {
-            f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_round_bg);
-            final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_group).
-                    color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
-            avatar.setImageDrawable(d_lock);
-        }
-
-        try
-        {
-            if (fl.conference_active)
-            {
-                long user_count = tox_conference_peer_count(fl.tox_conference_number);
-                long offline_user_count = tox_conference_offline_peer_count(fl.tox_conference_number);
-
-                if (user_count < 0)
-                {
-                    user_count = 0;
-                }
-
-                String peer_num_text_color = "#000000";
-                if (PREF__dark_mode_pref == 1)
-                {
-                    peer_num_text_color = "#ffffff";
-                }
-
-                String peer_num_text_color_text = "<font color=\"" + peer_num_text_color + "\">";
-                String peer_num_text_color_text_end = "</font>";
-                peer_num_text_color_text="";
-                peer_num_text_color_text_end="";
-
-                statusText.setText(Html.fromHtml("#" + fl.tox_conference_number + " "
-                                                 //
-                                                 + conference_identifier_short(fl.conference_identifier, true)
-                                                 //
-                                                 + " " + "<b>" + peer_num_text_color_text + user_count +
-                                                 "(" + offline_user_count + ")" + peer_num_text_color_text_end +
-                                                 "</b>"));
-            }
-            else
-            {
-                statusText.setText("#" + fl.tox_conference_number + " "
-                                   //
-                                   + conference_identifier_short(fl.conference_identifier, true)
-                                   //
-                );
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            statusText.setText("#" + fl.tox_conference_number);
-        }
-
-        if (fl.conference_active)
-        {
-            imageView.setImageResource(R.drawable.circle_green);
-        }
-        else
-        {
-            imageView.setImageResource(R.drawable.circle_red);
-        }
-
-        // use this field as "conference title"
-        textView.setText(get_conference_title_from_confid(fl.conference_identifier));
-
-        imageView2.setVisibility(View.INVISIBLE);
+        bind_conference_texts(fl);
 
         try
         {
@@ -277,6 +160,149 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
 
             unread_count.setText("");
             unread_count.setVisibility(View.INVISIBLE);
+        }
+    }
+
+    /** Part of bindFriendList(): sets up the avatar tap and the icons of a conference row. */
+    private void bind_conference_icons(final ConferenceDB fl)
+    {
+        try
+        {
+            this.conference = fl;
+
+            itemView.setOnClickListener(this);
+            itemView.setOnLongClickListener(this);
+
+            // a tap on the avatar opens the info page instead of the chat;
+            // a long press there still starts the selection like on the row
+            avatar.setOnClickListener(this);
+            avatar.setOnLongClickListener(this);
+
+            try
+            {
+                // Tapping anywhere in the right part of the row toggles the
+                // notifications, so the small bell does not have to be hit
+                // exactly. The left part still opens the chat.
+                if (f_notification_area != null)
+                {
+                    f_notification_area.setOnClickListener(this);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            if (fl.notification_silent)
+            {
+                final Drawable d_notification = new IconicsDrawable(context).
+                        icon(GoogleMaterial.Icon.gmd_notifications_off).
+                        color(context.getResources().
+                                getColor(R.color.icon_colors)).
+                        alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
+                f_notification.setImageDrawable(d_notification);
+                f_notification.setOnClickListener(this);
+            }
+            else
+            {
+                final Drawable d_notification = new IconicsDrawable(context).
+                        icon(GoogleMaterial.Icon.gmd_notifications_active).
+                        color(context.getResources().
+                                getColor(R.color.icon_colors)).
+                        alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
+                f_notification.setImageDrawable(d_notification);
+                f_notification.setOnClickListener(this);
+            }
+
+            if (fl.kind == TOX_CONFERENCE_TYPE_AV.value)
+            {
+                f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_av_round_bg);
+                final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_music_note).
+                        color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
+                avatar.setImageDrawable(d_lock);
+            }
+            else
+            {
+                f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_round_bg);
+                final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_group).
+                        color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
+                avatar.setImageDrawable(d_lock);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of bindFriendList(): shows the name and the peer counts of a conference row. */
+    private void bind_conference_texts(final ConferenceDB fl)
+    {
+        try
+        {
+            try
+            {
+                if (fl.conference_active)
+                {
+                    long user_count = tox_conference_peer_count(fl.tox_conference_number);
+                    long offline_user_count = tox_conference_offline_peer_count(fl.tox_conference_number);
+
+                    if (user_count < 0)
+                    {
+                        user_count = 0;
+                    }
+
+                    String peer_num_text_color = "#000000";
+                    if (PREF__dark_mode_pref == 1)
+                    {
+                        peer_num_text_color = "#ffffff";
+                    }
+
+                    String peer_num_text_color_text = "<font color=\"" + peer_num_text_color + "\">";
+                    String peer_num_text_color_text_end = "</font>";
+                    peer_num_text_color_text="";
+                    peer_num_text_color_text_end="";
+
+                    statusText.setText(Html.fromHtml("#" + fl.tox_conference_number + " "
+                                                     //
+                                                     + conference_identifier_short(fl.conference_identifier, true)
+                                                     //
+                                                     + " " + "<b>" + peer_num_text_color_text + user_count +
+                                                     "(" + offline_user_count + ")" + peer_num_text_color_text_end +
+                                                     "</b>"));
+                }
+                else
+                {
+                    statusText.setText("#" + fl.tox_conference_number + " "
+                                       //
+                                       + conference_identifier_short(fl.conference_identifier, true)
+                                       //
+                    );
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                statusText.setText("#" + fl.tox_conference_number);
+            }
+
+            if (fl.conference_active)
+            {
+                imageView.setImageResource(R.drawable.circle_green);
+            }
+            else
+            {
+                imageView.setImageResource(R.drawable.circle_red);
+            }
+
+            // use this field as "conference title"
+            textView.setText(get_conference_title_from_confid(fl.conference_identifier));
+
+            imageView2.setVisibility(View.INVISIBLE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
