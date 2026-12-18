@@ -447,30 +447,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                     e.printStackTrace();
                 }
 
-                if ((f1 != null) && (fl.avatar_pathname != null))
-                {
-                    if (f1.length() > 0)
-                    {
-                        // Log.i(TAG, "AVATAR_GLIDE:" + ":" + fl.name + ":" + fl.avatar_filename);
-                        final RequestOptions glide_options = new RequestOptions().fitCenter();
-
-                        GlideApp.
-                                with(avatar.getContext()).
-                                load(f1).
-                                diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                                placeholder(d_lock).
-                                priority(Priority.HIGH).
-                                skipMemoryCache(false).
-                                apply(glide_options).
-                                into(avatar);
-
-                        need_create_identicon = false;
-                    }
-                    else
-                    {
-                        avatar.setImageDrawable(d_lock);
-                    }
-                }
+                need_create_identicon = load_friend_avatar_from_vfs(fl, d_lock, need_create_identicon, f1);
 
                 if (need_create_identicon)
                 {
@@ -521,6 +498,36 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         {
             e.printStackTrace();
         }
+    }
+
+    /** Part of bindAvatarWithLock(): loads the friend avatar from the encrypted VFS. */
+    private boolean load_friend_avatar_from_vfs(final FriendList fl, final Drawable d_lock, boolean need_create_identicon, final info.guardianproject.iocipher.File f1) throws Exception
+    {
+        if ((f1 != null) && (fl.avatar_pathname != null))
+        {
+            if (f1.length() > 0)
+            {
+                // Log.i(TAG, "AVATAR_GLIDE:" + ":" + fl.name + ":" + fl.avatar_filename);
+                final RequestOptions glide_options = new RequestOptions().fitCenter();
+
+                GlideApp.
+                        with(avatar.getContext()).
+                        load(f1).
+                        diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                        placeholder(d_lock).
+                        priority(Priority.HIGH).
+                        skipMemoryCache(false).
+                        apply(glide_options).
+                        into(avatar);
+
+                need_create_identicon = false;
+            }
+            else
+            {
+                avatar.setImageDrawable(d_lock);
+            }
+        }
+        return need_create_identicon;
     }
 
     /** Part of bindAvatarWithLock(): loads the avatar, or shows the lock icon. */
