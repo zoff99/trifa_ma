@@ -188,13 +188,6 @@ public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.C
         return px;
     }
 
-    public static int convertSpToPixels(float sp, Context context)
-    {
-        int px = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp,
-                                                 context.getResources().getDisplayMetrics());
-        return px;
-    }
-
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec)
     {
