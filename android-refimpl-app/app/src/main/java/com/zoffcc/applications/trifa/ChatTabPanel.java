@@ -1166,7 +1166,8 @@ public class ChatTabPanel
     // ------------------------------------------------------------------
 
     /**
-     * Tap on an entry: images open the viewer, voice and other files open
+     * Tap on an entry: images open the viewer, videos open the video player
+     * (Android 6 and newer for encrypted videos), voice and other files open
      * in another app (voice plays with the play button of its row). Without a way to open the file,
      * the tap jumps to the message in the chat.
      * While messages are selected, a tap selects or unselects instead.
@@ -1183,6 +1184,13 @@ public class ChatTabPanel
             if (item.kind == ChatUI.FT_KIND_IMAGE)
             {
                 open_image(item);
+                return;
+            }
+            if ((item.kind == ChatUI.FT_KIND_VIDEO) && ChatVideoPlayerActivity.can_play(item.message.filename_fullpath))
+            {
+                // videos play inside TRIfA, encrypted ones without a decrypted copy
+                stop_voice_players();
+                ChatVideoPlayerActivity.open(activity, item.message.filename_fullpath, item.filename, item.message.id);
                 return;
             }
             // every other file opens in another app: encrypted (incoming),
