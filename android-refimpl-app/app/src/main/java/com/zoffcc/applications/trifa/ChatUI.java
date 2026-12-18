@@ -2052,4 +2052,47 @@ final class ChatUI
         }
         return selected;
     }
+
+    /**
+     * Sets up the picture or file tile of a group file bubble:
+     * a tap opens the file; while messages are being selected a tap selects
+     * this message instead (like a tap on the bubble); a long press starts
+     * selecting.
+     */
+    static void bind_group_file_tile(final View tile, final View bubble,
+                                     final com.zoffcc.applications.sorm.GroupMessage message,
+                                     final View.OnClickListener select_listener,
+                                     final View.OnLongClickListener long_click_listener)
+    {
+        try
+        {
+            tile.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    try
+                    {
+                        if (!MainActivity.selected_group_messages.isEmpty())
+                        {
+                            select_listener.onClick(bubble);
+                        }
+                        else
+                        {
+                            HelperFiletransfer.open_file_message(v.getContext(), ChatTabPanel.message_from_group(message));
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+            });
+            tile.setOnLongClickListener(long_click_listener);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
 }
