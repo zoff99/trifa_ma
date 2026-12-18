@@ -300,7 +300,7 @@ public class MessageListActivity extends AppCompatActivity
 
         setupMlButtonRecaudioClickListener();
 
-        HelperGeneric.perf_log(TAG, "friend/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "friend/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         Log.i(TAG, "onCreate:099");
         ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
         ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
@@ -450,7 +450,7 @@ public class MessageListActivity extends AppCompatActivity
             MessageListFragment.on_list_loaded = list_loaded_hook;
 
             setContentView(R.layout.activity_message_list);
-            HelperGeneric.perf_log(TAG, "friend/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "friend/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -1619,7 +1619,7 @@ public class MessageListActivity extends AppCompatActivity
         {
         }
 
-        HelperGeneric.perf_log(TAG, "friend/act:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "friend/act:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         message_list_activity = this;
         ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
         refresh_friend_presence();

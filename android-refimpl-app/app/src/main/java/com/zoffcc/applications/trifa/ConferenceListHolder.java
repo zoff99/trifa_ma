@@ -392,7 +392,7 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
             }
             else
             {
-                HelperGeneric.perf_log(TAG, "conference/click:open-conference t=" + SystemClock.elapsedRealtime());
+                DebugLog.perf_log(TAG, "conference/click:open-conference t=" + SystemClock.elapsedRealtime());
                 try
                 {
                     fl_loading_progressbar.setVisibility(View.VISIBLE);

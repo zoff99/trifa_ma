@@ -205,13 +205,13 @@ public class ConferenceMessageListActivity extends AppCompatActivity
             initializeScreenshotSecurity(this);
         }
 
-        HelperGeneric.perf_log(TAG, "conference/act:onCreate:setup-before-peers +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "conference/act:onCreate:setup-before-peers +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
         set_peer_count_header();
         set_peer_names_and_avatars();
-        HelperGeneric.perf_log(TAG, "conference/act:onCreate:peer-headers +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "conference/act:onCreate:peer-headers +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
-        HelperGeneric.perf_log(TAG, "conference/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "conference/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
 
         ChatUI.setup(this, ChatUI.CONFERENCE, messageSearchView);
         Log.i(TAG, "onCreate:099");
@@ -247,7 +247,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
             conf_id_prev = conf_id;
 
             setContentView(R.layout.activity_conference_message_list);
-            HelperGeneric.perf_log(TAG, "conference/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "conference/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -661,7 +661,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
 
         change_msg_notification(NOTIFICATION_EDIT_ACTION_REMOVE.value, conf_id, null, null);
 
-        HelperGeneric.perf_log(TAG, "conference/act:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "conference/act:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         MainActivity.conference_message_list_activity = this;
         wakeup_tox_thread("UI_GROUPVIEW");
     }

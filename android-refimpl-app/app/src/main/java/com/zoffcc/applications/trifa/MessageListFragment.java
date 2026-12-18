@@ -309,8 +309,8 @@ public class MessageListFragment extends Fragment
 
         is_data_loaded = false;
 
-        HelperGeneric.perf_log(TAG, "friend/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
-        HelperGeneric.perf_log_first_layout(TAG, "friend/frag:onCreateView", listingsView, perf_t0);
+        DebugLog.perf_log(TAG, "friend/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log_first_layout(TAG, "friend/frag:onCreateView", listingsView, perf_t0);
         return view;
     }
 
@@ -551,16 +551,16 @@ public class MessageListFragment extends Fragment
         final long perf_t0 = SystemClock.elapsedRealtime();
         on_resume_reload_if_needed(perf_t0);
 
-        HelperGeneric.perf_log(TAG, "friend/frag:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "friend/frag:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         MainActivity.message_list_fragment = this;
-        HelperGeneric.incmsgflow_log(TAG, "friend/onResume: ref assigned");
+        DebugLog.incmsgflow_log(TAG, "friend/onResume: ref assigned");
 
         // D: re-check the dirty flag after the ref assignment (see group note). the friend wait-loop
         //    normally appends after onResume, but a dirty flag set in the window (e.g. an out-of-order
         //    or edit update skipped while the ref was null) should still trigger a reload here.
         if (MainActivity.message_list_dirty_while_away)
         {
-            HelperGeneric.incmsgflow_log(TAG, "friend/onResume: D-recheck dirty=" + MainActivity.message_list_dirty_while_away + " -> RELOAD");
+            DebugLog.incmsgflow_log(TAG, "friend/onResume: D-recheck dirty=" + MainActivity.message_list_dirty_while_away + " -> RELOAD");
             update_all_messages(true, false, PREF__messageview_paging);
         }
         // Log.i(TAG, "onResume:099");
@@ -592,7 +592,7 @@ public class MessageListFragment extends Fragment
                 e.printStackTrace();
             }
 
-            HelperGeneric.perf_log(TAG, "friend/frag:onResume:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "friend/frag:onResume:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
             perf_t = SystemClock.elapsedRealtime();
             // C: skip the full reload when nothing changed while we were away
             boolean reload_needed = (!is_data_loaded)
@@ -612,7 +612,7 @@ public class MessageListFragment extends Fragment
             // INCMSGFLOW: log the resume decision components (reuses count_full, no extra COUNT query).
             if (MainActivity.DEBUG_INCOMING_MSG_FLOW_LOGGING)
             {
-                HelperGeneric.incmsgflow_log(TAG, "friend/onResume: reload_needed=" + reload_needed
+                DebugLog.incmsgflow_log(TAG, "friend/onResume: reload_needed=" + reload_needed
                                              + " is_data_loaded=" + is_data_loaded
                                              + " dirty=" + MainActivity.message_list_dirty_while_away
                                              + " search=" + ((search_messages_text != null) && (search_messages_text.length() > 0))
@@ -622,16 +622,16 @@ public class MessageListFragment extends Fragment
             }
             if (reload_needed)
             {
-                HelperGeneric.incmsgflow_log(TAG, "friend/onResume: -> RELOAD");
+                DebugLog.incmsgflow_log(TAG, "friend/onResume: -> RELOAD");
                 update_all_messages(true, false, PREF__messageview_paging);
-                HelperGeneric.perf_log(TAG, "friend/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.perf_log(TAG, "friend/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
             perf_t = SystemClock.elapsedRealtime();
             }
             else
             {
-                HelperGeneric.incmsgflow_log(TAG, "friend/onResume: -> REDRAW-ONLY");
+                DebugLog.incmsgflow_log(TAG, "friend/onResume: -> REDRAW-ONLY");
                 // nothing changed: just rebind visible rows (cheap), no DB reload
-                HelperGeneric.perf_log(TAG, "friend/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.perf_log(TAG, "friend/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
             perf_t = SystemClock.elapsedRealtime();
                 adapter.redraw_all_items();
             }
@@ -698,7 +698,7 @@ public class MessageListFragment extends Fragment
 
         global_showing_messageview = false;
         MainActivity.message_list_fragment = null;
-        HelperGeneric.incmsgflow_log(TAG, "friend/onPause: ref=null");
+        DebugLog.incmsgflow_log(TAG, "friend/onPause: ref=null");
     }
 
     void reset_paging()
@@ -710,7 +710,7 @@ public class MessageListFragment extends Fragment
     void update_all_messages(final boolean from_resume_fragment, final boolean stay_at_top, final boolean paging)
     {
         Log.i(TAG, "update_all_messages");
-        HelperGeneric.incmsgflow_log(TAG, "friend/update_all: start from_resume=" + from_resume_fragment
+        DebugLog.incmsgflow_log(TAG, "friend/update_all: start from_resume=" + from_resume_fragment
                                      + " stay_at_top=" + stay_at_top + " paging=" + paging);
         final long perf_t0 = SystemClock.elapsedRealtime();
         long perf_t = perf_t0;
@@ -727,8 +727,8 @@ public class MessageListFragment extends Fragment
         {
             messages_count_at_last_load = -1;
         }
-        HelperGeneric.perf_log(TAG, "friend/load:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        HelperGeneric.incmsgflow_log(TAG, "friend/update_all: count-before-select=" + messages_count_at_last_load);
+        DebugLog.perf_log(TAG, "friend/load:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.incmsgflow_log(TAG, "friend/update_all: count-before-select=" + messages_count_at_last_load);
         perf_t = SystemClock.elapsedRealtime();
         try
         {
@@ -737,8 +737,8 @@ public class MessageListFragment extends Fragment
             data_values.clear();
 
             List<com.zoffcc.applications.sorm.Message> ml = get_messages();
-            HelperGeneric.perf_log(TAG, "friend/load:get-messages rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-            HelperGeneric.incmsgflow_log(TAG, "friend/update_all: select rows=" + ((ml != null) ? ml.size() : -1));
+            DebugLog.perf_log(TAG, "friend/load:get-messages rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.incmsgflow_log(TAG, "friend/update_all: select rows=" + ((ml != null) ? ml.size() : -1));
             perf_t = SystemClock.elapsedRealtime();
             adapter.add_list_clear(ml);
             try
@@ -752,7 +752,7 @@ public class MessageListFragment extends Fragment
             {
                 e_hook.printStackTrace();
             }
-            HelperGeneric.perf_log(TAG, "friend/load:add_list_clear +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "friend/load:add_list_clear +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
             show_loaded_messages(from_resume_fragment, stay_at_top, number_of_items_old, count_messages_full_old, perf_t0);
         }
@@ -762,9 +762,9 @@ public class MessageListFragment extends Fragment
             Log.i(TAG, "data_values:005:EE1:" + e.getMessage());
         }
 
-        HelperGeneric.perf_log(TAG, "friend/load:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "friend/load:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         MainActivity.message_list_dirty_while_away = false;
-        HelperGeneric.incmsgflow_log(TAG, "friend/update_all: done dirty=false");
+        DebugLog.incmsgflow_log(TAG, "friend/update_all: done dirty=false");
 
     }
 
@@ -792,7 +792,7 @@ public class MessageListFragment extends Fragment
                 e.printStackTrace();
             }
 
-            HelperGeneric.perf_log(TAG, "friend/load:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "friend/load:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -803,7 +803,7 @@ public class MessageListFragment extends Fragment
     /** Part of update_all_messages(): shows the loaded messages and the new message hint. */
     private void show_loaded_messages(final boolean from_resume_fragment, final boolean stay_at_top, final int number_of_items_old, final int count_messages_full_old, final long perf_t0) throws Exception
     {
-        HelperGeneric.perf_log_first_layout(TAG, "friend/load", listingsView, perf_t0);
+        DebugLog.perf_log_first_layout(TAG, "friend/load", listingsView, perf_t0);
 
         if (stay_at_top)
         {
@@ -956,7 +956,7 @@ public class MessageListFragment extends Fragment
                     tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
                     count();
 
-            HelperGeneric.perf_log(TAG, "friend/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "friend/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
             if (count_messages > PREF__message_paging_num_msgs_per_page)
             {
@@ -1013,7 +1013,7 @@ public class MessageListFragment extends Fragment
                         toList();
             }
         }
-        HelperGeneric.perf_log(TAG, "friend/query:select-full-or-search rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
+        DebugLog.perf_log(TAG, "friend/query:select-full-or-search rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
         return ml;
     }
 
@@ -1036,7 +1036,7 @@ public class MessageListFragment extends Fragment
                 ml.add(0, m_load_all);
             }
 
-            HelperGeneric.perf_log(TAG, "friend/query:select-limited rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
+            DebugLog.perf_log(TAG, "friend/query:select-limited rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
         }
         catch (Exception e)
         {
@@ -1098,7 +1098,7 @@ public class MessageListFragment extends Fragment
                 try
                 {
                     boolean found = adapter.update_item(m);
-                    HelperGeneric.incmsgflow_log(TAG, "friend/modify_message: row=" + m.id + " found=" + found);
+                    DebugLog.incmsgflow_log(TAG, "friend/modify_message: row=" + m.id + " found=" + found);
                 }
                 catch (Exception e)
                 {
@@ -1135,7 +1135,7 @@ public class MessageListFragment extends Fragment
                             messages_count_at_last_load++;
                         }
                     }
-                    HelperGeneric.incmsgflow_log(TAG, "friend/add_message: row=" + m.id
+                    DebugLog.incmsgflow_log(TAG, "friend/add_message: row=" + m.id
                                                  + " appended=" + appended + " count_last=" + messages_count_at_last_load
                                                  + " at_bottom=" + is_at_bottom);
 

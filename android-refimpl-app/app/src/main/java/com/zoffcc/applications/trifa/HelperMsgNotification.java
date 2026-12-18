@@ -217,12 +217,12 @@ public class HelperMsgNotification
 
         if (!msg_notification_is_posted)
         {
-            HelperGeneric.perf_log(TAG, "notif:unread-update:skip(no-notification-posted)");
+            DebugLog.perf_log(TAG, "notif:unread-update:skip(no-notification-posted)");
             return;
         }
 
         final int total = get_total_unread_count();
-        HelperGeneric.perf_log(TAG, "notif:unread-update total=" + total + " +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "notif:unread-update total=" + total + " +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         // Log.i(TAG, "update_msg_notification_unread_count: updating notification number to " + total);
 
         Runnable myRunnable = new Runnable()

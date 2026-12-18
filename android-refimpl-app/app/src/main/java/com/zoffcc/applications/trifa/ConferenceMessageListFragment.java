@@ -295,8 +295,8 @@ public class ConferenceMessageListFragment extends Fragment
 
         is_data_loaded = false;
 
-        HelperGeneric.perf_log(TAG, "conference/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
-        HelperGeneric.perf_log_first_layout(TAG, "conference/frag:onCreateView", listingsView, perf_t0);
+        DebugLog.perf_log(TAG, "conference/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log_first_layout(TAG, "conference/frag:onCreateView", listingsView, perf_t0);
         return view;
     }
 
@@ -418,9 +418,9 @@ public class ConferenceMessageListFragment extends Fragment
 
         is_data_loaded = true;
 
-        HelperGeneric.perf_log(TAG, "conference/frag:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "conference/frag:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         MainActivity.conference_message_list_fragment = this;
-        HelperGeneric.incmsgflow_log(TAG, "conf/onResume: ref assigned");
+        DebugLog.incmsgflow_log(TAG, "conf/onResume: ref assigned");
 
         // D: a message may have arrived between the reload-check above and this ref assignment (the
         //    ref was still null, so the conference arrival path dropped it). fix C marked the chat
@@ -428,7 +428,7 @@ public class ConferenceMessageListFragment extends Fragment
         //    resume. cheap boolean check -- no extra COUNT query.
         if (MainActivity.conference_message_list_dirty_while_away)
         {
-            HelperGeneric.incmsgflow_log(TAG, "conf/onResume: D-recheck dirty=" + MainActivity.conference_message_list_dirty_while_away + " -> RELOAD");
+            DebugLog.incmsgflow_log(TAG, "conf/onResume: D-recheck dirty=" + MainActivity.conference_message_list_dirty_while_away + " -> RELOAD");
             update_all_messages(false, PREF__messageview_paging);
         }
     }
@@ -440,7 +440,7 @@ public class ConferenceMessageListFragment extends Fragment
         {
             long perf_t = perf_t0;
 
-            HelperGeneric.perf_log(TAG, "conference/frag:onResume:reload-check +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "conference/frag:onResume:reload-check +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
             perf_t = SystemClock.elapsedRealtime();
             // C: skip the full reload when nothing changed while we were away
             boolean reload_needed = (!is_data_loaded)
@@ -459,7 +459,7 @@ public class ConferenceMessageListFragment extends Fragment
             // INCMSGFLOW: log the resume decision components (reuses count_full, no extra COUNT query).
             if (MainActivity.DEBUG_INCOMING_MSG_FLOW_LOGGING)
             {
-                HelperGeneric.incmsgflow_log(TAG, "conf/onResume: reload_needed=" + reload_needed
+                DebugLog.incmsgflow_log(TAG, "conf/onResume: reload_needed=" + reload_needed
                                              + " is_data_loaded=" + is_data_loaded
                                              + " dirty=" + MainActivity.conference_message_list_dirty_while_away
                                              + " search=" + ((conf_search_messages_text != null) && (conf_search_messages_text.length() > 0))
@@ -468,7 +468,7 @@ public class ConferenceMessageListFragment extends Fragment
             }
             if (reload_needed)
             {
-                HelperGeneric.incmsgflow_log(TAG, "conf/onResume: -> RELOAD");
+                DebugLog.incmsgflow_log(TAG, "conf/onResume: -> RELOAD");
                 try
                 {
                     // reset "new" flags for messages -------
@@ -490,10 +490,10 @@ public class ConferenceMessageListFragment extends Fragment
                     e.printStackTrace();
                 }
 
-                HelperGeneric.perf_log(TAG, "conference/frag:onResume:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.perf_log(TAG, "conference/frag:onResume:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
             perf_t = SystemClock.elapsedRealtime();
                 update_all_messages(false, PREF__messageview_paging);
-                HelperGeneric.perf_log(TAG, "conference/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.perf_log(TAG, "conference/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
             perf_t = SystemClock.elapsedRealtime();
 
                 // default is: at bottom
@@ -502,9 +502,9 @@ public class ConferenceMessageListFragment extends Fragment
 
             else
             {
-                HelperGeneric.incmsgflow_log(TAG, "conf/onResume: -> REDRAW-ONLY");
+                DebugLog.incmsgflow_log(TAG, "conf/onResume: -> REDRAW-ONLY");
                 // nothing changed: just rebind visible rows (cheap), no DB reload
-                HelperGeneric.perf_log(TAG, "conference/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.perf_log(TAG, "conference/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
             perf_t = SystemClock.elapsedRealtime();
                 adapter.redraw_all_items();
             }
@@ -522,7 +522,7 @@ public class ConferenceMessageListFragment extends Fragment
 
         global_showing_anygroupview = false;
         MainActivity.conference_message_list_fragment = null;
-        HelperGeneric.incmsgflow_log(TAG, "conf/onPause: ref=null");
+        DebugLog.incmsgflow_log(TAG, "conf/onPause: ref=null");
     }
 
     synchronized void modify_message(final ConferenceMessage m)
@@ -535,7 +535,7 @@ public class ConferenceMessageListFragment extends Fragment
                 try
                 {
                     boolean found = adapter.update_item(m);
-                    HelperGeneric.incmsgflow_log(TAG, "conf/modify_message: row=" + m.id + " found=" + found);
+                    DebugLog.incmsgflow_log(TAG, "conf/modify_message: row=" + m.id + " found=" + found);
                 }
                 catch (Exception e)
                 {
@@ -570,7 +570,7 @@ public class ConferenceMessageListFragment extends Fragment
                             messages_count_at_last_load++;
                         }
                     }
-                    HelperGeneric.incmsgflow_log(TAG, "conf/add_message: row=" + m.id
+                    DebugLog.incmsgflow_log(TAG, "conf/add_message: row=" + m.id
                                                  + " appended=" + appended + " count_last=" + messages_count_at_last_load
                                                  + " at_bottom=" + is_at_bottom);
 
@@ -639,7 +639,7 @@ public class ConferenceMessageListFragment extends Fragment
     void update_all_messages(final boolean stay_at_top, final boolean paging)
     {
         Log.i(TAG, "update_all_messages");
-        HelperGeneric.incmsgflow_log(TAG, "conf/update_all: start stay_at_top=" + stay_at_top + " paging=" + paging);
+        DebugLog.incmsgflow_log(TAG, "conf/update_all: start stay_at_top=" + stay_at_top + " paging=" + paging);
         final long perf_t0 = SystemClock.elapsedRealtime();
         long perf_t = perf_t0;
 
@@ -655,8 +655,8 @@ public class ConferenceMessageListFragment extends Fragment
         {
             messages_count_at_last_load = -1;
         }
-        HelperGeneric.perf_log(TAG, "conference/load:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        HelperGeneric.incmsgflow_log(TAG, "conf/update_all: count-before-select=" + messages_count_at_last_load);
+        DebugLog.perf_log(TAG, "conference/load:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.incmsgflow_log(TAG, "conf/update_all: count-before-select=" + messages_count_at_last_load);
         perf_t = SystemClock.elapsedRealtime();
         try
         {
@@ -678,7 +678,7 @@ public class ConferenceMessageListFragment extends Fragment
                         tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
                         count();
 
-                HelperGeneric.perf_log(TAG, "conference/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.perf_log(TAG, "conference/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
                 if (count_messages > PREF__message_paging_num_msgs_per_page)
                 {
@@ -738,8 +738,8 @@ public class ConferenceMessageListFragment extends Fragment
                 }
             }
 
-            HelperGeneric.perf_log(TAG, "conference/query:select rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-            HelperGeneric.incmsgflow_log(TAG, "conf/update_all: select rows=" + ((ml != null) ? ml.size() : -1));
+            DebugLog.perf_log(TAG, "conference/query:select rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.incmsgflow_log(TAG, "conf/update_all: select rows=" + ((ml != null) ? ml.size() : -1));
         perf_t = SystemClock.elapsedRealtime();
             if (ml != null)
             {
@@ -756,9 +756,9 @@ public class ConferenceMessageListFragment extends Fragment
                 }
 
                 adapter.add_list_clear(ml);
-                HelperGeneric.perf_log(TAG, "conference/load:add_list_clear +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.perf_log(TAG, "conference/load:add_list_clear +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
-                HelperGeneric.perf_log_first_layout(TAG, "conference/load", listingsView, perf_t0);
+                DebugLog.perf_log_first_layout(TAG, "conference/load", listingsView, perf_t0);
 
                 if (stay_at_top)
                 {
@@ -778,9 +778,9 @@ public class ConferenceMessageListFragment extends Fragment
             Log.i(TAG, "data_values:005:EE1:" + e.getMessage());
         }
 
-        HelperGeneric.perf_log(TAG, "conference/load:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "conference/load:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         MainActivity.conference_message_list_dirty_while_away = false;
-        HelperGeneric.incmsgflow_log(TAG, "conf/update_all: done dirty=false");
+        DebugLog.incmsgflow_log(TAG, "conf/update_all: done dirty=false");
 
     }
 
@@ -810,7 +810,7 @@ public class ConferenceMessageListFragment extends Fragment
                 e.printStackTrace();
             }
 
-            HelperGeneric.perf_log(TAG, "conference/load:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "conference/load:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {

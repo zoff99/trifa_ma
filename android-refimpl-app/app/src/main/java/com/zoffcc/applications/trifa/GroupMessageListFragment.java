@@ -271,8 +271,8 @@ public class GroupMessageListFragment extends Fragment
 
         is_data_loaded = true;
 
-        HelperGeneric.perf_log(TAG, "group/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
-        HelperGeneric.perf_log_first_layout(TAG, "group/frag:onCreateView", listingsView, perf_t0);
+        DebugLog.perf_log(TAG, "group/frag:onCreateView:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log_first_layout(TAG, "group/frag:onCreateView", listingsView, perf_t0);
         return view;
     }
 
@@ -305,19 +305,19 @@ public class GroupMessageListFragment extends Fragment
             markGroupMessagesRead();
 
 
-            HelperGeneric.perf_log(TAG, "group/frag:onCreateView:mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/frag:onCreateView:mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
             perf_t = SystemClock.elapsedRealtime();
 
             // B: snapshot the full count BEFORE the SELECT, so "counted => fetched": a message inserted
             //    after this count is absent from the snapshot, so onResume sees a different count and
             //    reloads. snapshotting AFTER the SELECT could count a row the SELECT missed (hidden forever).
             messages_count_at_last_load = get_messages_count_full();
-            HelperGeneric.perf_log(TAG, "group/frag:onCreateView:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-            HelperGeneric.incmsgflow_log(TAG, "group/onCreateView: count-before-select=" + messages_count_at_last_load);
+            DebugLog.perf_log(TAG, "group/frag:onCreateView:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.incmsgflow_log(TAG, "group/onCreateView: count-before-select=" + messages_count_at_last_load);
             perf_t = SystemClock.elapsedRealtime();
             loadGroupMessages();
-            HelperGeneric.perf_log(TAG, "group/frag:onCreateView:get-messages rows=" + ((data_values != null) ? data_values.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-            HelperGeneric.incmsgflow_log(TAG, "group/onCreateView: select rows=" + ((data_values != null) ? data_values.size() : -1));
+            DebugLog.perf_log(TAG, "group/frag:onCreateView:get-messages rows=" + ((data_values != null) ? data_values.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.incmsgflow_log(TAG, "group/onCreateView: select rows=" + ((data_values != null) ? data_values.size() : -1));
             perf_t = SystemClock.elapsedRealtime();
 
             // --------------
@@ -446,16 +446,16 @@ public class GroupMessageListFragment extends Fragment
         Log.i(TAG, "onResume");
         on_resume_reload_if_needed();
         MainActivity.group_message_list_fragment = this;
-        HelperGeneric.incmsgflow_log(TAG, "group/onResume: ref assigned");
+        DebugLog.incmsgflow_log(TAG, "group/onResume: ref assigned");
 
         // D: a message may have arrived between the reload-check above and this ref assignment (the
         //    ref was still null, so the group arrival path dropped it). fix C marked the chat dirty.
         //    re-check the dirty flag now and reload so it shows in THIS view, not only next resume.
         //    cheap boolean check -- no extra COUNT query, so the resume-skip speedup is preserved.
-        HelperGeneric.incmsgflow_log(TAG, "group/onResume: D-recheck dirty=" + MainActivity.group_message_list_dirty_while_away);
+        DebugLog.incmsgflow_log(TAG, "group/onResume: D-recheck dirty=" + MainActivity.group_message_list_dirty_while_away);
         if (MainActivity.group_message_list_dirty_while_away)
         {
-            HelperGeneric.incmsgflow_log(TAG, "group/onResume: D-recheck -> RELOAD");
+            DebugLog.incmsgflow_log(TAG, "group/onResume: D-recheck -> RELOAD");
             update_all_messages(true, PREF__messageview_paging);
         }
     }
@@ -485,7 +485,7 @@ public class GroupMessageListFragment extends Fragment
             }
             if (MainActivity.DEBUG_INCOMING_MSG_FLOW_LOGGING)
             {
-                HelperGeneric.incmsgflow_log(TAG, "group/onResume: reload_needed=" + reload_needed +
+                DebugLog.incmsgflow_log(TAG, "group/onResume: reload_needed=" + reload_needed +
                                               " is_data_loaded=" + is_data_loaded +
                                               " dirty=" + MainActivity.group_message_list_dirty_while_away +
                                               " search=" + ((group_search_messages_text != null) && (group_search_messages_text.length() > 0)) +
@@ -493,7 +493,7 @@ public class GroupMessageListFragment extends Fragment
             }
             if (reload_needed)
             {
-                HelperGeneric.incmsgflow_log(TAG, "group/onResume: -> RELOAD");
+                DebugLog.incmsgflow_log(TAG, "group/onResume: -> RELOAD");
                 try
                 {
                     // reset "new" flags for messages -------
@@ -513,10 +513,10 @@ public class GroupMessageListFragment extends Fragment
                     e.printStackTrace();
                 }
 
-                HelperGeneric.perf_log(TAG, "group/frag:onResume:reload-check+mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.perf_log(TAG, "group/frag:onResume:reload-check+mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
             perf_t = SystemClock.elapsedRealtime();
                 update_all_messages(true, PREF__messageview_paging);
-                HelperGeneric.perf_log(TAG, "group/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.perf_log(TAG, "group/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
             perf_t = SystemClock.elapsedRealtime();
 
                 // default is: at bottom
@@ -526,15 +526,15 @@ public class GroupMessageListFragment extends Fragment
             else
             {
                 // nothing changed: just rebind visible rows (cheap), no DB reload
-                HelperGeneric.incmsgflow_log(TAG, "group/onResume: -> REDRAW-ONLY (skip reload)");
-                HelperGeneric.perf_log(TAG, "group/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.incmsgflow_log(TAG, "group/onResume: -> REDRAW-ONLY (skip reload)");
+                DebugLog.perf_log(TAG, "group/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
             perf_t = SystemClock.elapsedRealtime();
                 adapter.redraw_all_items();
             }
 
             is_data_loaded = true;
 
-            HelperGeneric.perf_log(TAG, "group/frag:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+            DebugLog.perf_log(TAG, "group/frag:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         }
         catch (Exception e)
         {
@@ -580,7 +580,7 @@ public class GroupMessageListFragment extends Fragment
 
         global_showing_anygroupview = false;
         MainActivity.group_message_list_fragment = null;
-        HelperGeneric.incmsgflow_log(TAG, "group/onPause: ref=null");
+        DebugLog.incmsgflow_log(TAG, "group/onPause: ref=null");
     }
 
     synchronized void modify_message(final GroupMessage m)
@@ -593,7 +593,7 @@ public class GroupMessageListFragment extends Fragment
                 try
                 {
                     boolean found = adapter.update_item(m);
-                    HelperGeneric.incmsgflow_log(TAG, "group/modify_message: row=" + m.id + " update_item found=" + found);
+                    DebugLog.incmsgflow_log(TAG, "group/modify_message: row=" + m.id + " update_item found=" + found);
                 }
                 catch (Exception e)
                 {
@@ -628,7 +628,7 @@ public class GroupMessageListFragment extends Fragment
                             messages_count_at_last_load++;
                         }
                     }
-                    HelperGeneric.incmsgflow_log(TAG, "group/add_message: row=" + m.id + " appended=" + appended +
+                    DebugLog.incmsgflow_log(TAG, "group/add_message: row=" + m.id + " appended=" + appended +
                                                   " count_last=" + messages_count_at_last_load + " at_bottom=" + is_at_bottom);
                     if (is_at_bottom)
                     {
@@ -741,7 +741,7 @@ public class GroupMessageListFragment extends Fragment
     void update_all_messages(boolean always, boolean paging)
     {
         Log.i(TAG, "update_all_messages");
-        HelperGeneric.incmsgflow_log(TAG, "group/update_all: start always=" + always + " paging=" + paging);
+        DebugLog.incmsgflow_log(TAG, "group/update_all: start always=" + always + " paging=" + paging);
         final long perf_t0 = SystemClock.elapsedRealtime();
         long perf_t = perf_t0;
 
@@ -757,8 +757,8 @@ public class GroupMessageListFragment extends Fragment
         {
             messages_count_at_last_load = -1;
         }
-        HelperGeneric.perf_log(TAG, "group/load:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        HelperGeneric.incmsgflow_log(TAG, "group/update_all: count-before-select=" + messages_count_at_last_load);
+        DebugLog.perf_log(TAG, "group/load:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.incmsgflow_log(TAG, "group/update_all: count-before-select=" + messages_count_at_last_load);
         perf_t = SystemClock.elapsedRealtime();
         try
         {
@@ -770,8 +770,8 @@ public class GroupMessageListFragment extends Fragment
                 }
 
                 List<com.zoffcc.applications.sorm.GroupMessage> ml = get_messages();
-                HelperGeneric.perf_log(TAG, "group/load:get-messages rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-                HelperGeneric.incmsgflow_log(TAG, "group/update_all: select rows=" + ((ml != null) ? ml.size() : -1));
+                DebugLog.perf_log(TAG, "group/load:get-messages rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.incmsgflow_log(TAG, "group/update_all: select rows=" + ((ml != null) ? ml.size() : -1));
                 perf_t = SystemClock.elapsedRealtime();
                 adapter.add_list_clear(ml);
                 try
@@ -785,9 +785,9 @@ public class GroupMessageListFragment extends Fragment
                 {
                     e_hook.printStackTrace();
                 }
-                HelperGeneric.perf_log(TAG, "group/load:add_list_clear +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.perf_log(TAG, "group/load:add_list_clear +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
-                HelperGeneric.perf_log_first_layout(TAG, "group/load", listingsView, perf_t0);
+                DebugLog.perf_log_first_layout(TAG, "group/load", listingsView, perf_t0);
             }
         }
         catch (Exception e)
@@ -796,9 +796,9 @@ public class GroupMessageListFragment extends Fragment
             Log.i(TAG, "data_values:005:EE1:" + e.getMessage());
         }
 
-        HelperGeneric.perf_log(TAG, "group/load:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "group/load:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         MainActivity.group_message_list_dirty_while_away = false;
-        HelperGeneric.incmsgflow_log(TAG, "group/update_all: done, dirty=false");
+        DebugLog.incmsgflow_log(TAG, "group/update_all: done, dirty=false");
 
     }
 
@@ -826,7 +826,7 @@ public class GroupMessageListFragment extends Fragment
                 e.printStackTrace();
             }
 
-            HelperGeneric.perf_log(TAG, "group/load:mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/load:mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -893,7 +893,7 @@ public class GroupMessageListFragment extends Fragment
                             count();
                 }
 
-                HelperGeneric.perf_log(TAG, "group/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                DebugLog.perf_log(TAG, "group/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
                 if (count_messages > PREF__message_paging_num_msgs_per_page)
                 {
@@ -933,7 +933,7 @@ public class GroupMessageListFragment extends Fragment
                     m_load_all.text = "Load all messages (" + older_messages_count + " older)";
                     ml.add(0, m_load_all);
 
-                    HelperGeneric.perf_log(TAG, "group/query:select-limited rows=" + ml.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
+                    DebugLog.perf_log(TAG, "group/query:select-limited rows=" + ml.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
                     return ml;
                 }
             }
@@ -997,7 +997,7 @@ public class GroupMessageListFragment extends Fragment
             e.printStackTrace();
         }
 
-        HelperGeneric.perf_log(TAG, "group/query:select-full-or-search rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
+        DebugLog.perf_log(TAG, "group/query:select-full-or-search rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
         return ml;
     }
 

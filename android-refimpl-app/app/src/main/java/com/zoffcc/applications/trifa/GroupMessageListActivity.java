@@ -434,7 +434,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         perf_t = SystemClock.elapsedRealtime();
         ml_icon.setImageResource(R.drawable.circle_red);
         set_group_connection_status_icon();
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:connection-status-icon +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "group/act:onCreate:connection-status-icon +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
@@ -447,10 +447,10 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:search-listeners +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "group/act:onCreate:search-listeners +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
         setUpEmojiPopup();
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:emoji-popup-setup +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "group/act:onCreate:emoji-popup-setup +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
 
         setup_attachment_icons(perf_t);
@@ -461,18 +461,18 @@ public class GroupMessageListActivity extends AppCompatActivity
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
         set_peer_count_header();
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:peer-count-header +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "group/act:onCreate:peer-count-header +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
         set_peer_names_and_avatars();
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:peer-names+avatars +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "group/act:onCreate:peer-names+avatars +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
         setup_record_audio_buttons(perf_t);
         perf_t = SystemClock.elapsedRealtime();
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "group/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         Log.i(TAG, "onCreate:099");
         ChatUI.setup(this, ChatUI.GROUP, messageSearchView);
         oncreate_finished = true;
@@ -523,7 +523,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
             }
 
-            HelperGeneric.perf_log(TAG, "group/act:onCreate:audio-rec-listeners +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onCreate:audio-rec-listeners +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -573,7 +573,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             //
             sending_video_to_group = false;
             // ---------- video stuff ----------
-            HelperGeneric.perf_log(TAG, "group/act:onCreate:video-alloc +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onCreate:video-alloc +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -671,7 +671,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             });
             chat_tab_panel.set_group(group_id);
             bind_group_search_counter();
-            HelperGeneric.perf_log(TAG, "group/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -702,7 +702,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             buildGroupPeerPanel(toolbar);
 
 
-            HelperGeneric.perf_log(TAG, "group/act:onCreate:drawer+header +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onCreate:drawer+header +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -774,7 +774,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             audio_rec_popup_button = findViewById(R.id.audio_rec_popup_button);
             audio_rec_popup_time = findViewById(R.id.audio_rec_popup_time);
             audio_rec_popup_container = findViewById(R.id.audio_rec_popup_container);
-            HelperGeneric.perf_log(TAG, "group/act:onCreate:views-lookup +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onCreate:views-lookup +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -820,7 +820,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             {
                 com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
             }
-            HelperGeneric.perf_log(TAG, "group/act:onCreate:gallery+notif-channel +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onCreate:gallery+notif-channel +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -870,7 +870,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             setupCameraNextButtonListener();
 
             // on startup always mute mic
-            HelperGeneric.perf_log(TAG, "group/act:onCreate:camera-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onCreate:camera-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -899,7 +899,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             }
             setupMuteButtonListener();
 
-            HelperGeneric.perf_log(TAG, "group/act:onCreate:mic-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onCreate:mic-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -946,7 +946,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             {
                 com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
             }
-            HelperGeneric.perf_log(TAG, "group/act:onCreate:video-off-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onCreate:video-off-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -1025,7 +1025,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 // prevent screenshots and also dont show the window content in recent activity screen
                 initializeScreenshotSecurity(this);
             }
-            HelperGeneric.perf_log(TAG, "group/act:onCreate:send-icons+keyboard +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onCreate:send-icons+keyboard +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -2191,7 +2191,7 @@ public class GroupMessageListActivity extends AppCompatActivity
     {
         final long perf_t0 = SystemClock.elapsedRealtime();
         long perf_t = perf_t0;
-        HelperGeneric.perf_log(TAG, "peers:enter t=" + perf_t0);
+        DebugLog.perf_log(TAG, "peers:enter t=" + perf_t0);
 
         // skip the full rebuild when nothing that affects the drawer has changed:
         // same snapshot (UI-relevant fields), same GroupPeerDB write version, and no
@@ -2225,20 +2225,20 @@ public class GroupMessageListActivity extends AppCompatActivity
                         (dbv == last_peer_list_db_version) &&
                         (now < next_new_tag_expiry))
                     {
-                        HelperGeneric.perf_log(TAG, "peers:skip-unchanged n=" + snap.size() + " +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+                        DebugLog.perf_log(TAG, "peers:skip-unchanged n=" + snap.size() + " +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
                         return;
                     }
                     if (!fp.equals(last_peer_list_fingerprint))
                     {
-                        HelperGeneric.perf_log(TAG, "peers:rebuild-reason=fp-diff " + peer_tuples_diff_summary(tuples));
+                        DebugLog.perf_log(TAG, "peers:rebuild-reason=fp-diff " + peer_tuples_diff_summary(tuples));
                     }
                     else if (dbv != last_peer_list_db_version)
                     {
-                        HelperGeneric.perf_log(TAG, "peers:rebuild-reason=dbv old=" + last_peer_list_db_version + " new=" + dbv);
+                        DebugLog.perf_log(TAG, "peers:rebuild-reason=dbv old=" + last_peer_list_db_version + " new=" + dbv);
                     }
                     else
                     {
-                        HelperGeneric.perf_log(TAG, "peers:rebuild-reason=new-tag-expiry now=" + now + " expiry=" + next_new_tag_expiry);
+                        DebugLog.perf_log(TAG, "peers:rebuild-reason=new-tag-expiry now=" + now + " expiry=" + next_new_tag_expiry);
                     }
                 }
             }
@@ -2256,7 +2256,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
-        HelperGeneric.perf_log(TAG, "peers:remove-all-users +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "peers:remove-all-users +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
 
         bindPersistentPeerList(perf_t0, perf_t);
@@ -2277,19 +2277,19 @@ public class GroupMessageListActivity extends AppCompatActivity
     // ---- extracted from bindPersistentPeerList (else branch) ----
     private void bindPeerListLegacyMode(long perf_t0, long perf_t)
     {
-        HelperGeneric.perf_log(TAG, "peers:branch=legacy-tox-peerlist");
+        DebugLog.perf_log(TAG, "peers:branch=legacy-tox-peerlist");
         final long conference_num = tox_group_by_groupid__wrapper(group_id);
         long num_peers = tox_group_peer_count(conference_num);
         final long self_peer_id = tox_group_self_get_peer_id(conference_num);
 
         bindOnlineGroupPeers(conference_num, num_peers, self_peer_id);
 
-        HelperGeneric.perf_log(TAG, "peers:legacy-online n=" + num_peers + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "peers:legacy-online n=" + num_peers + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
     perf_t = SystemClock.elapsedRealtime();
         long offline_num_peers = tox_group_offline_peer_count(conference_num);
 
         bindOfflineGroupPeers(perf_t, conference_num, offline_num_peers);
-        HelperGeneric.perf_log(TAG, "peers:legacy-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "peers:legacy-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
     }
 
     private void bindOfflineGroupPeers(long perf_t, long conference_num, long offline_num_peers)
@@ -2358,7 +2358,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             {
                 add_group_user(peerloffline.peer_pubkey, peerloffline.peer_num, peerloffline.peer_name, peerloffline.peer_connection_status, false, peerloffline.notification_silent);
             }
-            HelperGeneric.perf_log(TAG, "peers:legacy-offline n=" + offline_num_peers + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "peers:legacy-offline n=" + offline_num_peers + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
     perf_t = SystemClock.elapsedRealtime();
         }
     }
@@ -2448,15 +2448,15 @@ public class GroupMessageListActivity extends AppCompatActivity
     // ---- extracted from bindPersistentPeerList (then branch) ----
     private void bindPeerListPersistentMode(long perf_t0, long perf_t)
     {
-        HelperGeneric.perf_log(TAG, "peers:branch=persistent");
+        DebugLog.perf_log(TAG, "peers:branch=persistent");
         // 1. Get the atomic, thread-safe snapshot from the middleware
         List<MainActivity.MidPeerEntry> mid_peers = MainActivity.get_mid_peer_list_snapshot();
         if (mid_peers == null || mid_peers.isEmpty())
         {
-            HelperGeneric.perf_log(TAG, "peers:snapshot-empty:exit");
+            DebugLog.perf_log(TAG, "peers:snapshot-empty:exit");
             return;
         }
-        HelperGeneric.perf_log(TAG, "peers:snapshot n=" + mid_peers.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "peers:snapshot n=" + mid_peers.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
 
         final long conference_num = tox_group_by_groupid__wrapper(group_id);
@@ -2480,7 +2480,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         List<MainActivity.MidPeerEntry> sorted_mid_peers = new ArrayList<>(mid_peers);
         sortPeerListEntries(self_pubkey, sorted_mid_peers);
 
-        HelperGeneric.perf_log(TAG, "peers:sort +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "peers:sort +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
     perf_t = SystemClock.elapsedRealtime();
         List<group_list_peer> group_peers_combined = new ArrayList<>();
         int i = 0;
@@ -2571,7 +2571,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             }
         }
 
-        HelperGeneric.perf_log(TAG, "peers:db-enrich n=" + group_peers_combined.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "peers:db-enrich n=" + group_peers_combined.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
         // 4. Push to UI (already perfectly sorted by the Comparator above!)
         for (group_list_peer peerl : group_peers_combined)
@@ -2579,7 +2579,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             add_group_user(peerl.peer_pubkey, peerl.peer_num, peerl.peer_name, peerl.peer_connection_status,
                            peerl.self, peerl.notification_silent);
         }
-        HelperGeneric.perf_log(TAG, "peers:add-group-users +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.perf_log(TAG, "peers:add-group-users +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
     perf_t = SystemClock.elapsedRealtime();
         // remember what we built so unchanged refreshes can be skipped
         List<String> built_tuples = peer_list_tuples(mid_peers);
@@ -2587,7 +2587,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         last_peer_list_fingerprint = peer_list_fingerprint(built_tuples, self_pubkey);
         last_peer_list_db_version = db_version_at_build_start;
         next_new_tag_expiry = new_tag_expiry;
-        HelperGeneric.perf_log(TAG, "peers:persistent-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "peers:persistent-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
     }
 
     /** Part of bindPeerListPersistentMode(): adds one peer to the combined list. */
@@ -3161,7 +3161,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             }
 
         }
-        HelperGeneric.perf_log(TAG, "group/act:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        DebugLog.perf_log(TAG, "group/act:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         if (chat_tab_panel != null)
         {
             // "Show in chat" from the image viewer or the video player
@@ -3192,7 +3192,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
             }
             closeCamera();
-            HelperGeneric.perf_log(TAG, "group/act:onResume:video-stop+camera +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onResume:video-stop+camera +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -3253,7 +3253,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
             }
             change_msg_notification(NOTIFICATION_EDIT_ACTION_REMOVE.value, group_id, null, null);
-            HelperGeneric.perf_log(TAG, "group/act:onResume:notification-remove +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onResume:notification-remove +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {

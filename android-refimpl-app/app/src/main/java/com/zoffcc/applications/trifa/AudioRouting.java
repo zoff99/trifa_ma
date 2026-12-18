@@ -30,10 +30,10 @@ public class AudioRouting
 
     synchronized public static void reset_audio_mode()
     {
-        HelperGeneric.get_caller_method();
+        DebugLog.get_caller_method();
         try
         {
-            HelperGeneric.print_stack_trace();
+            DebugLog.print_stack_trace();
             MainActivity.audio_manager_s.setMode(AudioManager.MODE_NORMAL);
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S)
             {
@@ -107,7 +107,7 @@ public class AudioRouting
             }
             else
             {
-                HelperGeneric.print_stack_trace();
+                DebugLog.print_stack_trace();
                 manager.setMode(AudioManager.MODE_IN_COMMUNICATION);
                 manager.setWiredHeadsetOn(false);
                 manager.setBluetoothScoOn(false);
@@ -156,7 +156,7 @@ public class AudioRouting
             }
             else
             {
-                HelperGeneric.print_stack_trace();
+                DebugLog.print_stack_trace();
                 manager.setMode(AudioManager.MODE_IN_COMMUNICATION);
                 manager.setWiredHeadsetOn(false);
                 manager.setBluetoothScoOn(false);
@@ -222,7 +222,7 @@ public class AudioRouting
             }
             else
             {
-                HelperGeneric.print_stack_trace();
+                DebugLog.print_stack_trace();
                 manager.setMode(AudioManager.MODE_IN_COMMUNICATION);
                 manager.setBluetoothScoOn(false);
                 manager.setSpeakerphoneOn(false);
@@ -252,7 +252,7 @@ public class AudioRouting
 
     static void restart_audio_system()
     {
-        HelperGeneric.get_caller_method();
+        DebugLog.get_caller_method();
         Log.i(TAG, "restart_audio_system:enter");
         stop_audio_system();
         start_audio_system();
@@ -261,7 +261,7 @@ public class AudioRouting
 
     static void start_audio_system()
     {
-        HelperGeneric.get_caller_method();
+        DebugLog.get_caller_method();
         Log.i(TAG, "start_audio_system:enter");
         synchronized (audio_system_start_stop_lock)
         {
@@ -294,7 +294,7 @@ public class AudioRouting
 
     static void stop_ngc_audio_system()
     {
-        HelperGeneric.get_caller_method();
+        DebugLog.get_caller_method();
         Log.i(TAG, "stop_ngc_audio_system:enter");
         synchronized (audio_system_start_stop_lock)
         {
@@ -331,7 +331,7 @@ public class AudioRouting
 
     static void stop_audio_system()
     {
-        HelperGeneric.get_caller_method();
+        DebugLog.get_caller_method();
         Log.i(TAG, "stop_audio_system:enter");
         synchronized (audio_system_start_stop_lock)
         {
