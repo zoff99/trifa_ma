@@ -54,14 +54,12 @@ import com.zoffcc.applications.sorm.Message;
 import com.zoffcc.applications.sorm.OrmaDatabase;
 
 
-import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.net.URLEncoder;
@@ -2480,45 +2478,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     private static void showSuccess(final Activity activity, final String message)
     {
         display_toast(message, false, VALUE_800);
-    }
-
-    public static void export_savedata_unsecure___OLD_UNUSED(final Context context)
-    {
-        // create directory in case it does not exist yet
-        try
-        {
-            File export_dir = new File(SD_CARD_FILES_EXPORT_DIR + "/");
-            export_dir.mkdirs();
-        }
-        catch (Exception e)
-        {
-        }
-
-        AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle("Export Tox Savedata");
-        builder.setMessage(
-                "Tox Savedata File will be exported unencrypted to this location:" + "\n\n" + SD_CARD_FILES_EXPORT_DIR +
-                "/" + "unsecure_export_savedata.tox");
-
-        builder.setPositiveButton("Yes, I want to export", new DialogInterface.OnClickListener()
-        {
-            public void onClick(DialogInterface dialog, int id)
-            {
-                try
-                {
-                    // passphrase is unused for now!
-                    export_savedata_file_unsecure("_", SD_CARD_FILES_EXPORT_DIR + "/" + "unsecure_export_savedata.tox");
-                }
-                catch(Exception ignored)
-                {
-                }
-            }
-        });
-        builder.setNegativeButton("Cancel", null);
-
-        // create and show the alert dialog
-        AlertDialog dialog = builder.create();
-        dialog.show();
     }
 
     public static void export_encrypted_chats_unsecure(final Context context)
