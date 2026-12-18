@@ -391,55 +391,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         {
             if (m.group_identifier.equals(TOXIRC_TOKTOK_GROUPID))
             {
-                try
-                {
-                    if (m.tox_group_peer_pubkey.equals(TOXIRC_NGC_PUBKEY))
-                    {
-                        // toxirc messages will be displayed in a special way
-                        if (m.text.length() > (VALUE_3 + 1))
-                        {
-                            if (m.text.startsWith("<"))
-                            {
-                                int start_pos = m.text.indexOf("<");
-                                int end_pos = m.text.indexOf("> ");
-
-                                if ((start_pos > -1) && (end_pos > -1) && (end_pos > start_pos))
-                                {
-                                    try
-                                    {
-                                        String peer_name_corrected = m.text.substring(start_pos + 1, end_pos);
-
-                                        ret.tox_peername = peer_name_corrected;
-
-                                        if (string_is_in_list(peer_name_corrected, PREF__toxirc_muted_peers))
-                                        {
-                                            ret.text = "** muted **";
-                                        }
-                                        else
-                                        {
-                                            ret.text = m.text.substring(end_pos + 2);
-                                        }
-
-                                        String new_fake_pubkey = bytesToHex(TrifaSetPatternActivity.sha256(
-                                                TrifaSetPatternActivity.StringToBytes2(
-                                                        m.tox_group_peer_pubkey + "--" + peer_name_corrected)));
-
-                                        new_fake_pubkey = new_fake_pubkey.substring(1, new_fake_pubkey.length() - 2);
-                                        ret.tox_peerpubkey = new_fake_pubkey;
-                                        ret.changed = true;
-                                    }
-                                    catch (Exception e)
-                                    {
-                                        e.printStackTrace();
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                catch (Exception ignored)
-                {
-                }
+                correct_irc_pubkey(m, ret);
 
                 try
                 {
@@ -496,6 +448,60 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         {
         }
         return ret;
+    }
+
+    /** Part of correct_pubkey(): works out the real sender of a toxirc message. */
+    private void correct_irc_pubkey(final GroupMessage m, final name_test_pk ret) throws Exception
+    {
+        try
+        {
+            if (m.tox_group_peer_pubkey.equals(TOXIRC_NGC_PUBKEY))
+            {
+                // toxirc messages will be displayed in a special way
+                if (m.text.length() > (VALUE_3 + 1))
+                {
+                    if (m.text.startsWith("<"))
+                    {
+                        int start_pos = m.text.indexOf("<");
+                        int end_pos = m.text.indexOf("> ");
+
+                        if ((start_pos > -1) && (end_pos > -1) && (end_pos > start_pos))
+                        {
+                            try
+                            {
+                                String peer_name_corrected = m.text.substring(start_pos + 1, end_pos);
+
+                                ret.tox_peername = peer_name_corrected;
+
+                                if (string_is_in_list(peer_name_corrected, PREF__toxirc_muted_peers))
+                                {
+                                    ret.text = "** muted **";
+                                }
+                                else
+                                {
+                                    ret.text = m.text.substring(end_pos + 2);
+                                }
+
+                                String new_fake_pubkey = bytesToHex(TrifaSetPatternActivity.sha256(
+                                        TrifaSetPatternActivity.StringToBytes2(
+                                                m.tox_group_peer_pubkey + "--" + peer_name_corrected)));
+
+                                new_fake_pubkey = new_fake_pubkey.substring(1, new_fake_pubkey.length() - 2);
+                                ret.tox_peerpubkey = new_fake_pubkey;
+                                ret.changed = true;
+                            }
+                            catch (Exception e)
+                            {
+                                e.printStackTrace();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        catch (Exception ignored)
+        {
+        }
     }
 
     @Override
