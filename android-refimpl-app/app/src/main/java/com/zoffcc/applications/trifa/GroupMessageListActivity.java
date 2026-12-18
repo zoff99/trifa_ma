@@ -52,7 +52,6 @@ import android.os.Process;
 import android.provider.DocumentsContract;
 import android.util.Log;
 import android.util.Size;
-import android.util.TypedValue;
 import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -222,7 +221,6 @@ public class GroupMessageListActivity extends AppCompatActivity
     private static final int VALUE_7 = 7;
     private static final int VALUE_1000 = 1000;
     private static final int VALUE_80 = 80;
-    private static final float VALUE_19F = 19f;
     private static final int VALUE_4 = 4;
     private static final int VALUE_6 = 6;
     private static final int VALUE_100 = 100;
@@ -753,7 +751,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             }
             insert_emoji = (ImageView) findViewById(R.id.insert_emoji);
             ml_maintext = (TextView) findViewById(R.id.ml_maintext);
-            adjust_header_font_size();
+            ChatUI.fit_header_text_size(GroupMessageListActivity.this, ml_maintext);
             ml_icon = (ImageView) findViewById(R.id.ml_icon);
             ml_status_icon = (ImageView) findViewById(R.id.ml_status_icon);
             ml_phone_icon = (ImageButton) findViewById(R.id.ml_phone_icon);
@@ -2032,41 +2030,13 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // the header row has a fixed height (60dp). at large OS font scale the
-    // second line ("active: .. offline: ..") would be clipped, so shrink the
-    // sp size proportionally to keep the header at its default physical size.
-    void adjust_header_font_size()
-    {
-        try
-        {
-            if (ml_maintext == null)
-            {
-                return;
-            }
-
-            final float font_scale = getResources().getConfiguration().fontScale;
-            if (font_scale > 1.0f)
-            {
-                ml_maintext.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_19F / font_scale);
-            }
-            else
-            {
-                ml_maintext.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_19F);
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
     @Override
     public void onConfigurationChanged(Configuration newConfig)
     {
         super.onConfigurationChanged(newConfig);
         // fontScale is in the manifest configChanges list, so the activity
         // is NOT recreated on OS font size changes -> re-apply here
-        adjust_header_font_size();
+        ChatUI.fit_header_text_size(GroupMessageListActivity.this, ml_maintext);
     }
 
     void set_peer_count_header()
