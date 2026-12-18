@@ -127,18 +127,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     private TextView f_last_online_timestamp;
     private ViewGroup friend_line_container;
 
-    synchronized static void remove_progress_dialog()
-    {
-        try
-        {
-            fl_loading_progressbar.setVisibility(View.GONE);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
     public FriendListHolder(View itemView, Context c)
     {
         super(itemView);
