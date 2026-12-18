@@ -886,61 +886,7 @@ public class ProfileActivity extends AppCompatActivity
                             return;
                         }
 
-                        Bitmap out = null;
-                        Bitmap b = BitmapFactory.decodeFile(ofw.filepath_wrapped + "/" + ofw.filename_wrapped);
-                        if (need_rotate_image_to_exif(b, ofw.filepath_wrapped + "/" + ofw.filename_wrapped))
-                        {
-                            out = scale_bitmap_keep_aspect(
-                                    rotate_image_to_exif(b, ofw.filepath_wrapped + "/" + ofw.filename_wrapped), VALUE_640,
-                                    VALUE_640);
-                        }
-                        else
-                        {
-                            out = scale_bitmap_keep_aspect(b, VALUE_640, VALUE_640);
-                        }
-                        java.io.File file = new java.io.File(ofw.filepath_wrapped, ofw.filename_wrapped);
-                        Log.i(TAG, "profile_avatar:1:w x h=" + out.getWidth() + " " + out.getHeight());
-                        java.io.FileOutputStream fOut;
-                        try
-                        {
-                            fOut = new java.io.FileOutputStream(file);
-                            out.compress(Bitmap.CompressFormat.JPEG, VALUE_80, fOut);
-                            fOut.flush();
-                            fOut.close();
-                            b.recycle();
-                            out.recycle();
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-
-                        Log.i(TAG, "select_avatar:p=" + ofw.filepath_wrapped + " f=" + ofw.filename_wrapped);
-                        copy_real_file_to_vfs_file(ofw.filepath_wrapped, ofw.filename_wrapped,
-                                                   VFS_PREFIX + VFS_OWN_AVATAR_DIR,
-                                                   VFS_OWN_AVATAR_DIR_FILENAME_WITH_EXTENSION);
-
-                        try
-                        {
-                            file.delete();
-                        }
-                        catch (Exception e)
-                        {
-
-                        }
-
-                        set_g_opts("VFS_OWN_AVATAR_FNAME",
-                                   VFS_PREFIX + VFS_OWN_AVATAR_DIR + "/" + VFS_OWN_AVATAR_DIR_FILENAME_WITH_EXTENSION);
-
-                        set_g_opts("VFS_OWN_AVATAR_FILE_EXTENSION", VFS_OWN_AVATAR_DIR_FILE_EXTENSION);
-
-                        final Drawable d2 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
-                                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
-                        put_vfs_image_on_imageview_real(ProfileActivity.this, profile_icon, d2,
-                                                        VFS_PREFIX + VFS_OWN_AVATAR_DIR + "/" +
-                                                        VFS_OWN_AVATAR_DIR_FILENAME_WITH_EXTENSION, true, false, null);
-
-                        send_avatar_to_all_friends();
+                        set_avatar_from_file(ofw);
                     }
                 }
                 catch (Exception e)
@@ -949,6 +895,66 @@ public class ProfileActivity extends AppCompatActivity
                 }
             }
         }
+    }
+
+    /** Part of onActivityResult(): scales and saves the picked avatar. */
+    private void set_avatar_from_file(final MessageListActivity.outgoing_file_wrapped ofw) throws Exception
+    {
+        Bitmap out = null;
+        Bitmap b = BitmapFactory.decodeFile(ofw.filepath_wrapped + "/" + ofw.filename_wrapped);
+        if (need_rotate_image_to_exif(b, ofw.filepath_wrapped + "/" + ofw.filename_wrapped))
+        {
+            out = scale_bitmap_keep_aspect(
+                    rotate_image_to_exif(b, ofw.filepath_wrapped + "/" + ofw.filename_wrapped), VALUE_640,
+                    VALUE_640);
+        }
+        else
+        {
+            out = scale_bitmap_keep_aspect(b, VALUE_640, VALUE_640);
+        }
+        java.io.File file = new java.io.File(ofw.filepath_wrapped, ofw.filename_wrapped);
+        Log.i(TAG, "profile_avatar:1:w x h=" + out.getWidth() + " " + out.getHeight());
+        java.io.FileOutputStream fOut;
+        try
+        {
+            fOut = new java.io.FileOutputStream(file);
+            out.compress(Bitmap.CompressFormat.JPEG, VALUE_80, fOut);
+            fOut.flush();
+            fOut.close();
+            b.recycle();
+            out.recycle();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        Log.i(TAG, "select_avatar:p=" + ofw.filepath_wrapped + " f=" + ofw.filename_wrapped);
+        copy_real_file_to_vfs_file(ofw.filepath_wrapped, ofw.filename_wrapped,
+                                   VFS_PREFIX + VFS_OWN_AVATAR_DIR,
+                                   VFS_OWN_AVATAR_DIR_FILENAME_WITH_EXTENSION);
+
+        try
+        {
+            file.delete();
+        }
+        catch (Exception e)
+        {
+
+        }
+
+        set_g_opts("VFS_OWN_AVATAR_FNAME",
+                   VFS_PREFIX + VFS_OWN_AVATAR_DIR + "/" + VFS_OWN_AVATAR_DIR_FILENAME_WITH_EXTENSION);
+
+        set_g_opts("VFS_OWN_AVATAR_FILE_EXTENSION", VFS_OWN_AVATAR_DIR_FILE_EXTENSION);
+
+        final Drawable d2 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
+                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
+        put_vfs_image_on_imageview_real(ProfileActivity.this, profile_icon, d2,
+                                        VFS_PREFIX + VFS_OWN_AVATAR_DIR + "/" +
+                                        VFS_OWN_AVATAR_DIR_FILENAME_WITH_EXTENSION, true, false, null);
+
+        send_avatar_to_all_friends();
     }
 
     static void update_toxid_display_s()
