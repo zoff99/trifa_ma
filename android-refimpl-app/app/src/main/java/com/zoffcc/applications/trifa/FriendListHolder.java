@@ -459,16 +459,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                         // Log.i(TAG, "AVATAR_GLIDE:" + ":" + fl.name + ":" + fl.avatar_filename);
                         final RequestOptions glide_options = new RequestOptions().fitCenter();
 
-                        //                        GlideApp.
-                        //                                with(avatar.getContext()).
-                        //                                load(new info.guardianproject.iocipher.FileInputStream(f1)).
-                        //                                diskCacheStrategy(DiskCacheStrategy.NONE).
-                        //                                placeholder(d_lock).
-                        //                                priority(Priority.HIGH).
-                        //                                skipMemoryCache(false).
-                        //                                apply(glide_options).
-                        //                                into(avatar);
-
                         GlideApp.
                                 with(avatar.getContext()).
                                 load(f1).
@@ -954,20 +944,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                             // delete friend messages -------
 
                             // reload friendlist UI to reflect cleared history
-                            /*
-                            Log.i(TAG, "onMenuItemClick:delete_msgs_files:6");
-                            try
-                            {
-                                if (friend_list_fragment != null)
-                                {
-                                    friend_list_fragment.add_all_friends_clear(0);
-                                }
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                            */
                             Log.i(TAG, "onMenuItemClick:delete_msgs_files:7");
                         }
                         catch (Exception e)
