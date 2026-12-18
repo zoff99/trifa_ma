@@ -144,126 +144,9 @@ public class ConferenceAudioActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
-        Log.i(TAG, "LC:onCreate");
+        on_create_setup_window(savedInstanceState);
 
-        try
-        {
-            ConfGroupAudioService.stop_me(false);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        try
-        {
-            CallAudioService.stop_me(true);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        if (Build.VERSION.SDK_INT >= VALUE_27)
-        {
-            setTurnScreenOn(true);
-        }
-        else
-        {
-            getWindow().addFlags(
-                    WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
-        }
-
-        super.onCreate(savedInstanceState);
-        Log.i(TAG, "onCreate:002");
-
-        do_not_close_on_pause = false;
-
-        conferences_av_handler = new Handler(getMainLooper());
-        conferences_av_handler_s = conferences_av_handler;
-
-        Intent intent = getIntent();
-        conf_id = intent.getStringExtra("conf_id");
-        // Log.i(TAG, "onCreate:003:conf_id=" + conf_id + " conf_id_prev=" + conf_id_prev);
-        conf_id_prev = conf_id;
-
-        dha = new DetectHeadset(this);
-
-        setContentView(R.layout.activity_conference_audio);
-
-        conference_audio_activity = this;
-
-        SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        PREF__audio_group_play_volume_percent = settings_cs1.getInt("audio_group_play_volume_percent", VALUE_100);
-        Log.i(TAG, "pref:get:PREF__audio_play_volume_percent=" + PREF__audio_group_play_volume_percent);
-
-        caa = this;
-
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-
-        final Drawable drawer_header_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_group).
-                color(getResources().getColor(R.color.md_dark_primary_text)).sizeDp(100);
-
-        conference_message_profile_item = new ProfileDrawerItem().
-                withName(getString(R.string.ConferenceAudioActivity_10)).
-                withIcon(drawer_header_icon);
-
-        // Create the AccountHeader
-        buildConferenceDrawerHeader();
-
-
-        // peers_in_list_next_num = 1;
-        lookup_peer_listnum_pubkey.clear();
-
-        // create the drawer and remember the `Drawer` result object
-        buildConferenceDrawer(toolbar);
-
-
-        ml_maintext = (TextView) findViewById(R.id.ml_maintext);
-        ml_icon = (ImageView) findViewById(R.id.ml_icon);
-        ml_status_icon = (ImageView) findViewById(R.id.ml_status_icon);
-
-        audio_bar_in = (BarLevelDrawable) findViewById(R.id.audio_bar_in);
-        audio_bar_out = (BarLevelDrawable) findViewById(R.id.audio_bar_out);
-
-        group_audio_device_icon = (ImageView) findViewById(R.id.group_audio_device_icon);
-        group_audio_send_icon = (ImageView) findViewById(R.id.group_audio_send_icon);
-
-        group_audio_device_icon.setVisibility(View.VISIBLE);
-        group_audio_send_icon.setVisibility(View.VISIBLE);
-
-        group_box_right_volumeslider_01 = (View) findViewById(R.id.group_video_box_right_volumeslider_01);
-        group_box_right_volumeslider_01.setVisibility(View.VISIBLE);
-        group_box_right_volumeslider_01.setAlpha(group_slider_alpha);
-
-        group_volume_slider_seekbar_01 = (SeekBar) findViewById(R.id.group_volume_slider_seekbar);
-        bindVolumeSliderTouch();
-
-
-        bindVolumeSliderChange();
-
-
-        AudioGroupPushToTalkButton = (Button) findViewById(R.id.AudioGroupPushToTalkButton);
-        AudioGroupPushToTalkButton.setBackgroundResource(R.drawable.button_audio_round_bg);
-        AudioGroupPushToTalkButton.setText(getString(R.string.ConferenceAudioActivity_17));
-
-        bindPushToTalkTouch();
-
-        ml_status_icon.setVisibility(View.INVISIBLE);
-
-        ml_icon.setImageResource(R.drawable.circle_red);
-        set_conference_connection_status_icon();
-
-        new IconicsDrawable(getBaseContext()).
-                icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
-                color(getResources().
-                        getColor(R.color.colorPrimaryDark)).
-                sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
-
-        // final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
-        new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
-                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "send_message_icon")
+        on_create_setup_header();
 
 
         try
@@ -301,6 +184,149 @@ public class ConferenceAudioActivity extends AppCompatActivity
         set_audio_play_volume();
 
         Log.i(TAG, "onCreate:099");
+    }
+
+    /** Part of onCreate(): sets up the window flags and the screen. */
+    private void on_create_setup_window(final Bundle savedInstanceState)
+    {
+        try
+        {
+            Log.i(TAG, "LC:onCreate");
+
+            try
+            {
+                ConfGroupAudioService.stop_me(false);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            try
+            {
+                CallAudioService.stop_me(true);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            if (Build.VERSION.SDK_INT >= VALUE_27)
+            {
+                setTurnScreenOn(true);
+            }
+            else
+            {
+                getWindow().addFlags(
+                        WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
+            }
+
+            super.onCreate(savedInstanceState);
+            Log.i(TAG, "onCreate:002");
+
+            do_not_close_on_pause = false;
+
+            conferences_av_handler = new Handler(getMainLooper());
+            conferences_av_handler_s = conferences_av_handler;
+
+            Intent intent = getIntent();
+            conf_id = intent.getStringExtra("conf_id");
+            // Log.i(TAG, "onCreate:003:conf_id=" + conf_id + " conf_id_prev=" + conf_id_prev);
+            conf_id_prev = conf_id;
+
+            dha = new DetectHeadset(this);
+
+            setContentView(R.layout.activity_conference_audio);
+
+            conference_audio_activity = this;
+
+            SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+            PREF__audio_group_play_volume_percent = settings_cs1.getInt("audio_group_play_volume_percent", VALUE_100);
+            Log.i(TAG, "pref:get:PREF__audio_play_volume_percent=" + PREF__audio_group_play_volume_percent);
+
+            caa = this;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the header icons and the peer list. */
+    private void on_create_setup_header()
+    {
+        try
+        {
+            Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+
+            final Drawable drawer_header_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_group).
+                    color(getResources().getColor(R.color.md_dark_primary_text)).sizeDp(100);
+
+            conference_message_profile_item = new ProfileDrawerItem().
+                    withName(getString(R.string.ConferenceAudioActivity_10)).
+                    withIcon(drawer_header_icon);
+
+            // Create the AccountHeader
+            buildConferenceDrawerHeader();
+
+
+            // peers_in_list_next_num = 1;
+            lookup_peer_listnum_pubkey.clear();
+
+            // create the drawer and remember the `Drawer` result object
+            buildConferenceDrawer(toolbar);
+
+
+            ml_maintext = (TextView) findViewById(R.id.ml_maintext);
+            ml_icon = (ImageView) findViewById(R.id.ml_icon);
+            ml_status_icon = (ImageView) findViewById(R.id.ml_status_icon);
+
+            audio_bar_in = (BarLevelDrawable) findViewById(R.id.audio_bar_in);
+            audio_bar_out = (BarLevelDrawable) findViewById(R.id.audio_bar_out);
+
+            group_audio_device_icon = (ImageView) findViewById(R.id.group_audio_device_icon);
+            group_audio_send_icon = (ImageView) findViewById(R.id.group_audio_send_icon);
+
+            group_audio_device_icon.setVisibility(View.VISIBLE);
+            group_audio_send_icon.setVisibility(View.VISIBLE);
+
+            group_box_right_volumeslider_01 = (View) findViewById(R.id.group_video_box_right_volumeslider_01);
+            group_box_right_volumeslider_01.setVisibility(View.VISIBLE);
+            group_box_right_volumeslider_01.setAlpha(group_slider_alpha);
+
+            group_volume_slider_seekbar_01 = (SeekBar) findViewById(R.id.group_volume_slider_seekbar);
+            bindVolumeSliderTouch();
+
+
+            bindVolumeSliderChange();
+
+
+            AudioGroupPushToTalkButton = (Button) findViewById(R.id.AudioGroupPushToTalkButton);
+            AudioGroupPushToTalkButton.setBackgroundResource(R.drawable.button_audio_round_bg);
+            AudioGroupPushToTalkButton.setText(getString(R.string.ConferenceAudioActivity_17));
+
+            bindPushToTalkTouch();
+
+            ml_status_icon.setVisibility(View.INVISIBLE);
+
+            ml_icon.setImageResource(R.drawable.circle_red);
+            set_conference_connection_status_icon();
+
+            new IconicsDrawable(getBaseContext()).
+                    icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
+                    color(getResources().
+                            getColor(R.color.colorPrimaryDark)).
+                    sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
+
+            // final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
+            new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
+                    getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "send_message_icon")
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----
@@ -539,74 +565,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
     @Override
     protected void onResume()
     {
-        Log.i(TAG, "LC:onResume");
-
-        global_showing_anygroupview = true;
-
-        aquire_all_locks(this);
-
-        // ------ set audio device ------
-        // ------ set audio device ------
-        // ------ set audio device ------
-        AudioManager manager = (AudioManager) this.getSystemService(Context.AUDIO_SERVICE);
-        try
-        {
-            if (dha._Detect())
-            {
-                if (isBluetoothConnected())
-                {
-                    Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
-                    manager.startBluetoothSco();
-                    Callstate.get().audio_device = 2;
-                    update_group_audio_device_icon();
-                }
-                else
-                {
-                    // headset plugged in
-                    Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
-                    Callstate.get().audio_device = 1;
-                    set_audio_to_headset(manager);
-                    update_group_audio_device_icon();
-                }
-            }
-            else
-            {
-                group_audio_device_icon.setImageDrawable(null);
-                Log.i(TAG, "onReceive:headset:setImageDrawable:null1");
-            }
-        }
-        catch (Exception ee)
-        {
-            ee.printStackTrace();
-            group_audio_device_icon.setImageDrawable(null);
-            Log.i(TAG, "onReceive:headset:setImageDrawable:null2");
-        }
-        // ------ set audio device ------
-        // ------ set audio device ------
-        // ------ set audio device ------
-
-        Log.i(TAG, "LC:onResume:2");
-
-        do_not_close_on_pause = false;
-        Callstate.get().audio_group_active = true;
-
-        if (conf_id.equals("-1"))
-        {
-            conf_id = conf_id_prev;
-            // Log.i(TAG, "onResume:001:conf_id=" + conf_id);
-        }
-
-        Log.i(TAG, "onResume");
-        super.onResume();
-
-        conference_audio_activity = this;
-
-        // Log.i(TAG, "onResume:001:conf_id=" + conf_id);
-
-        activity_state = 1;
-        push_to_talk_active = false;
-
-        wakeup_tox_thread("AUDIO_GROUP");
+        on_resume_set_audio_device();
 
         if (Build.VERSION.SDK_INT >= VALUE_27)
         {
@@ -720,6 +679,86 @@ public class ConferenceAudioActivity extends AppCompatActivity
         };
 
         Group_audio_play_thread.start();
+    }
+
+    /** Part of onResume(): picks the audio output device when the screen comes back. */
+    private void on_resume_set_audio_device()
+    {
+        try
+        {
+            Log.i(TAG, "LC:onResume");
+
+            global_showing_anygroupview = true;
+
+            aquire_all_locks(this);
+
+            // ------ set audio device ------
+            // ------ set audio device ------
+            // ------ set audio device ------
+            AudioManager manager = (AudioManager) this.getSystemService(Context.AUDIO_SERVICE);
+            try
+            {
+                if (dha._Detect())
+                {
+                    if (isBluetoothConnected())
+                    {
+                        Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
+                        manager.startBluetoothSco();
+                        Callstate.get().audio_device = 2;
+                        update_group_audio_device_icon();
+                    }
+                    else
+                    {
+                        // headset plugged in
+                        Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
+                        Callstate.get().audio_device = 1;
+                        set_audio_to_headset(manager);
+                        update_group_audio_device_icon();
+                    }
+                }
+                else
+                {
+                    group_audio_device_icon.setImageDrawable(null);
+                    Log.i(TAG, "onReceive:headset:setImageDrawable:null1");
+                }
+            }
+            catch (Exception ee)
+            {
+                ee.printStackTrace();
+                group_audio_device_icon.setImageDrawable(null);
+                Log.i(TAG, "onReceive:headset:setImageDrawable:null2");
+            }
+            // ------ set audio device ------
+            // ------ set audio device ------
+            // ------ set audio device ------
+
+            Log.i(TAG, "LC:onResume:2");
+
+            do_not_close_on_pause = false;
+            Callstate.get().audio_group_active = true;
+
+            if (conf_id.equals("-1"))
+            {
+                conf_id = conf_id_prev;
+                // Log.i(TAG, "onResume:001:conf_id=" + conf_id);
+            }
+
+            Log.i(TAG, "onResume");
+            super.onResume();
+
+            conference_audio_activity = this;
+
+            // Log.i(TAG, "onResume:001:conf_id=" + conf_id);
+
+            activity_state = 1;
+            push_to_talk_active = false;
+
+            wakeup_tox_thread("AUDIO_GROUP");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
