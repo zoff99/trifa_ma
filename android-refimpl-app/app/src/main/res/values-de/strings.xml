@@ -843,4 +843,6 @@
     <string name="export_error">!! FEHLER beim Export !!</string>
     <string name="export_ready">Export fertig</string>
     <string name="export_cancelled_or_failed">Export abgebrochen oder fehlgeschlagen:</string>
+    <string name="imageviewer_file_details">Dateidetails</string>
+    <string name="imageviewer_copy_all">Alles kopieren</string>
 </resources>

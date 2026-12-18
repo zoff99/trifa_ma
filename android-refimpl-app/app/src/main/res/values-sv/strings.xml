@@ -840,4 +840,6 @@
     <string name="export_error">!! FEL vid export !!</string>
     <string name="export_ready">exporten klar</string>
     <string name="export_cancelled_or_failed">Exporten avbröts eller misslyckades:</string>
+    <string name="imageviewer_file_details">Filinformation</string>
+    <string name="imageviewer_copy_all">Kopiera allt</string>
 </resources>

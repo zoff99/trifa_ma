@@ -821,4 +821,6 @@
     <string name="export_error">!! ஏற்றுமதியில் பிழை !!</string>
     <string name="export_ready">ஏற்றுமதி தயார்</string>
     <string name="export_cancelled_or_failed">ஏற்றுமதி ரத்தானது அல்லது தோல்வியடைந்தது:</string>
+    <string name="imageviewer_file_details">கோப்பு விவரங்கள்</string>
+    <string name="imageviewer_copy_all">அனைத்தையும் நகலெடு</string>
 </resources>

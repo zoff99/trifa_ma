@@ -819,4 +819,6 @@
     <string name="export_error">!! 匯出發生錯誤 !!</string>
     <string name="export_ready">匯出完成</string>
     <string name="export_cancelled_or_failed">匯出已取消或失敗:</string>
+    <string name="imageviewer_file_details">檔案詳細資料</string>
+    <string name="imageviewer_copy_all">全部複製</string>
 </resources>

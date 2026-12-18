@@ -828,4 +828,6 @@
     <string name="export_error">!! ΣΦΑΛΜΑ κατά την εξαγωγή !!</string>
     <string name="export_ready">η εξαγωγή είναι έτοιμη</string>
     <string name="export_cancelled_or_failed">Η εξαγωγή ακυρώθηκε ή απέτυχε:</string>
+    <string name="imageviewer_file_details">Λεπτομέρειες αρχείου</string>
+    <string name="imageviewer_copy_all">Αντιγραφή όλων</string>
 </resources>

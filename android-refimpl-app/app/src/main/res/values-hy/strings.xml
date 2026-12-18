@@ -821,4 +821,6 @@
     <string name="export_error">!! ՍԽԱԼ արտահանելիս !!</string>
     <string name="export_ready">արտահանումը պատրաստ է</string>
     <string name="export_cancelled_or_failed">Արտահանումը չեղարկվեց կամ ձախողվեց:</string>
+    <string name="imageviewer_file_details">Ֆայլի մանրամասներ</string>
+    <string name="imageviewer_copy_all">Պատճենել բոլորը</string>
 </resources>

@@ -821,4 +821,6 @@
     <string name="export_error">!! FOUT bij exporteren !!</string>
     <string name="export_ready">export gereed</string>
     <string name="export_cancelled_or_failed">Export geannuleerd of mislukt:</string>
+    <string name="imageviewer_file_details">Bestandsdetails</string>
+    <string name="imageviewer_copy_all">Alles kopiëren</string>
 </resources>

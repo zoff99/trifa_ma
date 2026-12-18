@@ -821,4 +821,6 @@
     <string name="export_error">!! FEIL ved eksport !!</string>
     <string name="export_ready">eksporten er klar</string>
     <string name="export_cancelled_or_failed">Eksporten ble avbrutt eller mislyktes:</string>
+    <string name="imageviewer_file_details">Fildetaljer</string>
+    <string name="imageviewer_copy_all">Kopier alt</string>
 </resources>

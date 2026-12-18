@@ -821,4 +821,6 @@
     <string name="export_error">!! VIGA eksportimisel !!</string>
     <string name="export_ready">eksport valmis</string>
     <string name="export_cancelled_or_failed">Eksport tühistati või ebaõnnestus:</string>
+    <string name="imageviewer_file_details">Faili üksikasjad</string>
+    <string name="imageviewer_copy_all">Kopeeri kõik</string>
 </resources>

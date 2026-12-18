@@ -819,4 +819,6 @@
     <string name="export_error">!! LỖI khi xuất !!</string>
     <string name="export_ready">xuất xong</string>
     <string name="export_cancelled_or_failed">Việc xuất bị hủy hoặc thất bại:</string>
+    <string name="imageviewer_file_details">Chi tiết tệp</string>
+    <string name="imageviewer_copy_all">Sao chép tất cả</string>
 </resources>

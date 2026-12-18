@@ -832,4 +832,6 @@
     <string name="export_error">!! KLAIDA eksportuojant !!</string>
     <string name="export_ready">eksportas baigtas</string>
     <string name="export_cancelled_or_failed">Eksportas atšauktas arba nepavyko:</string>
+    <string name="imageviewer_file_details">Failo informacija</string>
+    <string name="imageviewer_copy_all">Kopijuoti viską</string>
 </resources>

@@ -829,4 +829,6 @@
     <string name="export_error">!! ПОМИЛКА під час експорту !!</string>
     <string name="export_ready">експорт готовий</string>
     <string name="export_cancelled_or_failed">Експорт скасовано або не вдався:</string>
+    <string name="imageviewer_file_details">Відомості про файл</string>
+    <string name="imageviewer_copy_all">Копіювати все</string>
 </resources>

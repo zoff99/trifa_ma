@@ -18,7 +18,7 @@
         android:background="@drawable/bg_share_button"
         android:foreground="?attr/selectableItemBackgroundBorderless"
         android:src="@android:drawable/ic_menu_share"
-        android:contentDescription="Share"
+        android:contentDescription="@string/layout___share"
         android:tint="#FFFFFF"
         android:padding="10dp"
         android:scaleType="fitCenter" />
@@ -90,7 +90,7 @@
             android:layout_marginStart="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@android:drawable/ic_menu_info_details"
-            android:contentDescription="File details"
+            android:contentDescription="@string/imageviewer_file_details"
             android:tint="#FFFFFF"
             android:scaleType="centerInside"
             android:padding="8dp" />

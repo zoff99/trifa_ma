@@ -855,4 +855,6 @@
     <string name="export_error">!! خطأ أثناء التصدير !!</string>
     <string name="export_ready">اكتمل التصدير</string>
     <string name="export_cancelled_or_failed">تم إلغاء التصدير أو فشل:</string>
+    <string name="imageviewer_file_details">تفاصيل الملف</string>
+    <string name="imageviewer_copy_all">نسخ الكل</string>
 </resources>

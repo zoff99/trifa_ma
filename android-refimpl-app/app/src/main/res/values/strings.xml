@@ -972,4 +972,6 @@
     <string name="export_error">!! ERROR on export !!</string>
     <string name="export_ready">export ready</string>
     <string name="export_cancelled_or_failed">Export cancelled or failed:</string>
+    <string name="imageviewer_file_details">File details</string>
+    <string name="imageviewer_copy_all">Copy All</string>
 </resources>

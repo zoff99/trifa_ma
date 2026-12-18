@@ -833,4 +833,6 @@
     <string name="export_error">!! BŁĄD podczas eksportu !!</string>
     <string name="export_ready">eksport gotowy</string>
     <string name="export_cancelled_or_failed">Eksport anulowany lub nieudany:</string>
+    <string name="imageviewer_file_details">Szczegóły pliku</string>
+    <string name="imageviewer_copy_all">Kopiuj wszystko</string>
 </resources>

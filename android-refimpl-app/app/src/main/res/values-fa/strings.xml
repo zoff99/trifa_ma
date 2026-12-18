@@ -843,4 +843,6 @@
     <string name="export_error">!! خطا هنگام برون‌بری !!</string>
     <string name="export_ready">برون‌بری آماده است</string>
     <string name="export_cancelled_or_failed">برون‌بری لغو شد یا ناموفق بود:</string>
+    <string name="imageviewer_file_details">جزئیات پرونده</string>
+    <string name="imageviewer_copy_all">رونوشت از همه</string>
 </resources>

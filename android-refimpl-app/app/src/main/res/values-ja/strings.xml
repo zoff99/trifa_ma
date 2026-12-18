@@ -819,4 +819,6 @@
     <string name="export_error">!! エクスポートでエラー !!</string>
     <string name="export_ready">エクスポート完了</string>
     <string name="export_cancelled_or_failed">エクスポートがキャンセルまたは失敗しました:</string>
+    <string name="imageviewer_file_details">ファイルの詳細</string>
+    <string name="imageviewer_copy_all">すべてコピー</string>
 </resources>

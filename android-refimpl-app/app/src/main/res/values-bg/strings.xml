@@ -821,4 +821,6 @@
     <string name="export_error">!! ГРЕШКА при експортиране !!</string>
     <string name="export_ready">експортът е готов</string>
     <string name="export_cancelled_or_failed">Експортът е отменен или неуспешен:</string>
+    <string name="imageviewer_file_details">Подробности за файла</string>
+    <string name="imageviewer_copy_all">Копиране на всичко</string>
 </resources>

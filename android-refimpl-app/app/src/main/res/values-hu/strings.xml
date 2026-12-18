@@ -910,4 +910,6 @@
     <string name="export_error">!! HIBA az exportálás során !!</string>
     <string name="export_ready">az export kész</string>
     <string name="export_cancelled_or_failed">Az export megszakítva vagy sikertelen:</string>
+    <string name="imageviewer_file_details">Fájl részletei</string>
+    <string name="imageviewer_copy_all">Összes másolása</string>
 </resources>

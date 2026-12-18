@@ -538,15 +538,15 @@ public class ImageviewerActivity extends AppCompatActivity
         scrollView.addView(contentView);
 
         new AlertDialog.Builder(this)
-                .setTitle(displayName != null ? displayName : "File Details")
+                .setTitle(displayName != null ? displayName : getString(R.string.imageviewer_file_details))
                 .setView(scrollView)
-                .setPositiveButton("OK", null)
-                .setNeutralButton("Copy All", (dialog, which) ->
+                .setPositiveButton(android.R.string.ok, null)
+                .setNeutralButton(R.string.imageviewer_copy_all, (dialog, which) ->
                 {
                     android.content.ClipboardManager clipboard =
                             (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
                     clipboard.setPrimaryClip(android.content.ClipData.newPlainText("file_info", sb.toString()));
-                    android.widget.Toast.makeText(this, "Copied to clipboard",
+                    android.widget.Toast.makeText(this, R.string.info_copied,
                                                   android.widget.Toast.LENGTH_SHORT).show();
                 })
                 .show();

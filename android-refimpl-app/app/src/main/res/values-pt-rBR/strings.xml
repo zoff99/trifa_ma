@@ -831,4 +831,6 @@
     <string name="export_error">!! ERRO na exportação !!</string>
     <string name="export_ready">exportação concluída</string>
     <string name="export_cancelled_or_failed">Exportação cancelada ou com falha:</string>
+    <string name="imageviewer_file_details">Detalhes do arquivo</string>
+    <string name="imageviewer_copy_all">Copiar tudo</string>
 </resources>

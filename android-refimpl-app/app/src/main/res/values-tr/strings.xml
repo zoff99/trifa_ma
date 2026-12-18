@@ -848,4 +848,6 @@
     <string name="export_error">!! Dışa aktarmada HATA !!</string>
     <string name="export_ready">dışa aktarma hazır</string>
     <string name="export_cancelled_or_failed">Dışa aktarma iptal edildi veya başarısız oldu:</string>
+    <string name="imageviewer_file_details">Dosya ayrıntıları</string>
+    <string name="imageviewer_copy_all">Tümünü kopyala</string>
 </resources>
