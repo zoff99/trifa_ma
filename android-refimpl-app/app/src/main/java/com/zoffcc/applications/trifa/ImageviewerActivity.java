@@ -120,75 +120,7 @@ public class ImageviewerActivity extends AppCompatActivity
 
         int currentImageIndex = -1;
 
-        try
-        {
-            if (group_identifier != null && !group_identifier.isEmpty())
-            {
-                // It's a Group Chat
-                List<GroupMessage> allGroupMessages = orma.selectFromGroupMessage()
-                        .group_identifierEq(group_identifier)
-                        .TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value)
-                        .orderBySent_timestampAsc()
-                        .toList();
-
-                for (int i = 0; i < allGroupMessages.size(); i++)
-                {
-                    GroupMessage gm = allGroupMessages.get(i);
-                    if (!(gm.filename_fullpath != null && ImageFiles.is_image(ImageviewerActivity.this, gm.filename_fullpath)))
-                    {
-                        continue;
-                    }
-                    Message_for_img m = new Message_for_img();
-                    m.filename_fullpath = gm.filename_fullpath;
-                    m.id = gm.id;
-                    m.sent_timestamp = gm.sent_timestamp;
-                    m.sent_timestamp_ms = 0;
-                    m.direction = gm.direction;
-
-                    boolean is_uri = gm.filename_fullpath.startsWith("content://")
-                                     || gm.filename_fullpath.startsWith("file://");
-                    set_group_image_uri(gm, m, is_uri);
-                    if (!(gm.filename_fullpath.equals(image_filename)))
-                    {
-                        continue;
-                    }
-                    currentImageIndex = imageMessages.size() - 1;
-
-
-                }
-            }
-            else if (friend_pubkey != null && !friend_pubkey.isEmpty())
-            {
-                // It's a Friend Chat
-                List<Message> allMessages = orma.selectFromMessage()
-                        .tox_friendpubkeyEq(friend_pubkey)
-                        .TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value)
-                        .orderBySent_timestampAsc()
-                        .orderBySent_timestamp_msAsc()
-                        .toList();
-
-                for (int i = 0; i < allMessages.size(); i++)
-                {
-                    Message msg = allMessages.get(i);
-                    if (!(msg.filename_fullpath != null && ImageFiles.is_image(ImageviewerActivity.this, msg.filename_fullpath)))
-                    {
-                        continue;
-                    }
-                    add_friend_image(msg);
-                    if (!(msg.filename_fullpath.equals(image_filename)))
-                    {
-                        continue;
-                    }
-                    currentImageIndex = imageMessages.size() - 1;
-
-
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        currentImageIndex = load_images_of_chat(image_filename, friend_pubkey, group_identifier, currentImageIndex);
 
         // Fallback: If no images were found in DB but we have a filename, show just that one
         if (imageMessages.isEmpty())
@@ -203,6 +135,88 @@ public class ImageviewerActivity extends AppCompatActivity
         }
 
         setup_pager_and_buttons(recyclerView, btnShare, currentImageIndex);
+    }
+
+    /** Part of onCreate(): loads all images of this chat and finds the opened one. */
+    private int load_images_of_chat(final String image_filename, final String friend_pubkey, final String group_identifier, int currentImageIndex)
+    {
+        try
+        {
+            try
+            {
+                if (group_identifier != null && !group_identifier.isEmpty())
+                {
+                    // It's a Group Chat
+                    List<GroupMessage> allGroupMessages = orma.selectFromGroupMessage()
+                            .group_identifierEq(group_identifier)
+                            .TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value)
+                            .orderBySent_timestampAsc()
+                            .toList();
+
+                    for (int i = 0; i < allGroupMessages.size(); i++)
+                    {
+                        GroupMessage gm = allGroupMessages.get(i);
+                        if (!(gm.filename_fullpath != null && ImageFiles.is_image(ImageviewerActivity.this, gm.filename_fullpath)))
+                        {
+                            continue;
+                        }
+                        Message_for_img m = new Message_for_img();
+                        m.filename_fullpath = gm.filename_fullpath;
+                        m.id = gm.id;
+                        m.sent_timestamp = gm.sent_timestamp;
+                        m.sent_timestamp_ms = 0;
+                        m.direction = gm.direction;
+
+                        boolean is_uri = gm.filename_fullpath.startsWith("content://")
+                                         || gm.filename_fullpath.startsWith("file://");
+                        set_group_image_uri(gm, m, is_uri);
+                        if (!(gm.filename_fullpath.equals(image_filename)))
+                        {
+                            continue;
+                        }
+                        currentImageIndex = imageMessages.size() - 1;
+
+
+                    }
+                }
+                else if (friend_pubkey != null && !friend_pubkey.isEmpty())
+                {
+                    // It's a Friend Chat
+                    List<Message> allMessages = orma.selectFromMessage()
+                            .tox_friendpubkeyEq(friend_pubkey)
+                            .TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value)
+                            .orderBySent_timestampAsc()
+                            .orderBySent_timestamp_msAsc()
+                            .toList();
+
+                    for (int i = 0; i < allMessages.size(); i++)
+                    {
+                        Message msg = allMessages.get(i);
+                        if (!(msg.filename_fullpath != null && ImageFiles.is_image(ImageviewerActivity.this, msg.filename_fullpath)))
+                        {
+                            continue;
+                        }
+                        add_friend_image(msg);
+                        if (!(msg.filename_fullpath.equals(image_filename)))
+                        {
+                            continue;
+                        }
+                        currentImageIndex = imageMessages.size() - 1;
+
+
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return currentImageIndex;
     }
 
     /** Part of onCreate(): sets the uri of a group image. */
