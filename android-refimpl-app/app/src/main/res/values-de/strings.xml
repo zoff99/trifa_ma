@@ -628,7 +628,6 @@
     <string name="chat_info_your_message">Deine Nachricht</string>
     <string name="chat_input_hint">Nachricht</string>
     <string name="chat_search">Nachrichten suchen</string>
-    <string name="chat_media_gallery">Mediengalerie</string>
     <string name="chat_participants">Teilnehmer</string>
     <string name="chat_more_options">Mehr Optionen</string>
     <string name="chat_avatar">Avatar der Unterhaltung</string>

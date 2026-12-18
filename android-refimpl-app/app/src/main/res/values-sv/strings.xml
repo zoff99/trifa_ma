@@ -625,7 +625,6 @@
     <string name="chat_info_your_message">Ditt meddelande</string>
     <string name="chat_input_hint">Meddelande</string>
     <string name="chat_search">Sök meddelanden</string>
-    <string name="chat_media_gallery">Mediegalleri</string>
     <string name="chat_participants">Deltagare</string>
     <string name="chat_more_options">Fler alternativ</string>
     <string name="chat_avatar">Konversationens avatar</string>

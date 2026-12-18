@@ -604,7 +604,6 @@
     <string name="chat_info_your_message">あなたのメッセージ</string>
     <string name="chat_input_hint">メッセージ</string>
     <string name="chat_search">メッセージを検索</string>
-    <string name="chat_media_gallery">メディア</string>
     <string name="chat_participants">参加者</string>
     <string name="chat_more_options">その他の操作</string>
     <string name="chat_avatar">会話のアバター</string>

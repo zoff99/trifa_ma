@@ -604,7 +604,6 @@
     <string name="chat_info_your_message">你的訊息</string>
     <string name="chat_input_hint">訊息</string>
     <string name="chat_search">搜尋訊息</string>
-    <string name="chat_media_gallery">媒體庫</string>
     <string name="chat_participants">成員</string>
     <string name="chat_more_options">更多選項</string>
     <string name="chat_avatar">對話頭像</string>

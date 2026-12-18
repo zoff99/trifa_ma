@@ -633,7 +633,6 @@
     <string name="chat_info_your_message">Tu mensaje</string>
     <string name="chat_input_hint">Mensaje</string>
     <string name="chat_search">Buscar mensajes</string>
-    <string name="chat_media_gallery">Galería</string>
     <string name="chat_participants">Participantes</string>
     <string name="chat_more_options">Más opciones</string>
     <string name="chat_avatar">Avatar de la conversación</string>

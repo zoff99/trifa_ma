@@ -645,7 +645,6 @@
     <string name="chat_info_your_message">你的消息</string>
     <string name="chat_input_hint">消息</string>
     <string name="chat_search">搜索消息</string>
-    <string name="chat_media_gallery">媒体库</string>
     <string name="chat_participants">成员</string>
     <string name="chat_more_options">更多选项</string>
     <string name="chat_avatar">会话头像</string>
