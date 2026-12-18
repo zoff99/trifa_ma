@@ -1049,8 +1049,8 @@ public class ChatTabPanel
     // ------------------------------------------------------------------
 
     /**
-     * Tap on an entry: voice plays or pauses, images open the viewer,
-     * other files open in another app. Without a way to open the file,
+     * Tap on an entry: images open the viewer, voice and other files open
+     * in another app (voice plays with the play button of its row). Without a way to open the file,
      * the tap jumps to the message in the chat.
      * While messages are selected, a tap selects or unselects instead.
      */
@@ -1063,18 +1063,15 @@ public class ChatTabPanel
                 toggle_selection(item);
                 return;
             }
-            if (item.kind == ChatUI.FT_KIND_AUDIO)
-            {
-                // voice: the player in the row has its own play button
-                return;
-            }
             if (item.kind == ChatUI.FT_KIND_IMAGE)
             {
                 open_image(item);
                 return;
             }
             // every other file opens in another app: encrypted (incoming),
-            // storage framework and normal files (outgoing) the same way
+            // storage framework and normal files (outgoing) the same way.
+            // Voice too: the play button of the row plays it, a tap on the
+            // rest of the row opens it in another app.
             HelperFiletransfer.open_file_message(activity, item.message);
         }
         catch (Exception e)
