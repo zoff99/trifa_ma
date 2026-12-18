@@ -62,143 +62,9 @@ final class MainListUI
         }
         final Context c = row.getContext();
 
-        View card = row.findViewById(R.id.outside_friend_info_container);
-        if (card == null)
-        {
-            card = row.findViewById(R.id.f_conf_container_parent);
-        }
-        if (card != null)
-        {
-            card.setBackground(null);
-            card.setElevation(0f);
-        }
+        style_row_background(row, selected, c);
 
-        View line = row.findViewById(R.id.friend_line_container);
-        if (line == null)
-        {
-            line = row.findViewById(R.id.f_conf_container_parent);
-        }
-        if (line != null)
-        {
-            line.setBackgroundColor(Color.TRANSPARENT);
-            line.setElevation(0f);
-            line.setPadding(dp(c, VALUE_20), dp(c, VALUE_8), dp(c, VALUE_20), dp(c, VALUE_8));
-            if (selected)
-            {
-                // selectable() would replace this color with the ripple
-                // background, so the tint is only set on selected rows
-                line.setBackgroundColor(color(c, R.color.main_list_selected_tint));
-            }
-            else
-            {
-                selectable(line);
-            }
-        }
-
-        // the accent circle with a check mark covers the avatar of selected rows
-        final View select_check = row.findViewById(R.id.f_select_check);
-        if (select_check != null)
-        {
-            if (selected)
-            {
-                select_check.setVisibility(View.VISIBLE);
-            }
-            else
-            {
-                select_check.setVisibility(View.GONE);
-            }
-        }
-
-        final TextView name = row.findViewById(R.id.f_name);
-        if (name != null)
-        {
-            name.setTextColor(color(c, R.color.main_list_text));
-            name.setTextSize(TypedValue.COMPLEX_UNIT_SP, nameTextSizeSp());
-            name.setTypeface(Typeface.DEFAULT_BOLD);
-            name.setMaxLines(1);
-            name.setEllipsize(TextUtils.TruncateAt.END);
-            name.setPadding(0, 0, 0, 0);
-        }
-
-        final TextView status = row.findViewById(R.id.f_status_message);
-        if (status != null)
-        {
-            status.setTextColor(color(c, R.color.main_list_metadata));
-            status.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_13 * otherTextScale());
-            status.setTypeface(Typeface.DEFAULT);
-            status.setMaxLines(1);
-            status.setEllipsize(TextUtils.TruncateAt.END);
-            status.setBackground(null);
-            status.setPadding(0, 0, 0, 0);
-        }
-
-        final TextView ip = row.findViewById(R.id.f_ip_addr_text);
-        if (ip != null)
-        {
-            ip.setVisibility(View.GONE);
-        }
-
-        final TextView last = row.findViewById(R.id.f_last_online_timestamp);
-        if (last != null)
-        {
-            last.setTextColor(color(c, R.color.main_list_metadata));
-            last.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11 * otherTextScale());
-            last.setTypeface(Typeface.DEFAULT);
-            last.setMaxLines(1);
-            last.setEllipsize(TextUtils.TruncateAt.END);
-            last.setMaxWidth(dp(c, VALUE_120));
-            last.setBackground(null);
-            last.setPadding(0, 0, 0, 0);
-        }
-
-        final TextView unread = row.findViewById(R.id.f_unread_count);
-        if (unread != null)
-        {
-            if (unread.getVisibility() != View.VISIBLE || TextUtils.isEmpty(unread.getText()) || "0".contentEquals(unread.getText()))
-            {
-                unread.setVisibility(View.GONE);
-            }
-            unread.setBackgroundResource(R.drawable.main_list_unread_badge);
-            unread.setTextColor(color(c, R.color.main_list_badge_text));
-            unread.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11);
-            unread.setTypeface(Typeface.DEFAULT_BOLD);
-            unread.setGravity(android.view.Gravity.CENTER);
-            unread.setMinWidth(dp(c, VALUE_20));
-            unread.setMinHeight(dp(c, VALUE_20));
-            unread.setPadding(dp(c, VALUE_4), 0, dp(c, VALUE_4), 0);
-            ViewGroup.LayoutParams lp = unread.getLayoutParams();
-            if (lp != null)
-            {
-                lp.width = ViewGroup.LayoutParams.WRAP_CONTENT;
-                lp.height = dp(c, VALUE_20);
-                unread.setLayoutParams(lp);
-            }
-        }
-
-        final ImageView notification = row.findViewById(R.id.f_notification);
-        if (notification != null)
-        {
-            notification.setAlpha(VALUE_0_72F);
-            ViewGroup.LayoutParams lp = notification.getLayoutParams();
-            if (lp != null)
-            {
-                lp.width = dp(c, VALUE_16);
-                lp.height = dp(c, VALUE_16);
-                notification.setLayoutParams(lp);
-            }
-        }
-
-        final ImageView presence = row.findViewById(R.id.f_status_icon);
-        if (presence != null)
-        {
-            presence.setAlpha(VALUE_0_95F);
-        }
-
-        final ImageView relay = row.findViewById(R.id.f_relay_icon);
-        if (relay != null)
-        {
-            relay.setAlpha(VALUE_0_9F);
-        }
+        style_row_texts(row, c);
 
         final ImageView userStatus = row.findViewById(R.id.f_user_status_icon);
         if (userStatus != null)
@@ -210,6 +76,166 @@ final class MainListUI
         if (avatar instanceof de.hdodenhof.circleimageview.CircleImageView)
         {
             ((de.hdodenhof.circleimageview.CircleImageView) avatar).setBorderWidth(0);
+        }
+    }
+
+    /** Part of decorate(): styles the row background and its selection. */
+    private static void style_row_background(final View row, final boolean selected, final Context c)
+    {
+        try
+        {
+            View card = row.findViewById(R.id.outside_friend_info_container);
+            if (card == null)
+            {
+                card = row.findViewById(R.id.f_conf_container_parent);
+            }
+            if (card != null)
+            {
+                card.setBackground(null);
+                card.setElevation(0f);
+            }
+
+            View line = row.findViewById(R.id.friend_line_container);
+            if (line == null)
+            {
+                line = row.findViewById(R.id.f_conf_container_parent);
+            }
+            if (line != null)
+            {
+                line.setBackgroundColor(Color.TRANSPARENT);
+                line.setElevation(0f);
+                line.setPadding(dp(c, VALUE_20), dp(c, VALUE_8), dp(c, VALUE_20), dp(c, VALUE_8));
+                if (selected)
+                {
+                    // selectable() would replace this color with the ripple
+                    // background, so the tint is only set on selected rows
+                    line.setBackgroundColor(color(c, R.color.main_list_selected_tint));
+                }
+                else
+                {
+                    selectable(line);
+                }
+            }
+
+            // the accent circle with a check mark covers the avatar of selected rows
+            final View select_check = row.findViewById(R.id.f_select_check);
+            if (select_check != null)
+            {
+                if (selected)
+                {
+                    select_check.setVisibility(View.VISIBLE);
+                }
+                else
+                {
+                    select_check.setVisibility(View.GONE);
+                }
+            }
+
+            final TextView name = row.findViewById(R.id.f_name);
+            if (name != null)
+            {
+                name.setTextColor(color(c, R.color.main_list_text));
+                name.setTextSize(TypedValue.COMPLEX_UNIT_SP, nameTextSizeSp());
+                name.setTypeface(Typeface.DEFAULT_BOLD);
+                name.setMaxLines(1);
+                name.setEllipsize(TextUtils.TruncateAt.END);
+                name.setPadding(0, 0, 0, 0);
+            }
+
+            final TextView status = row.findViewById(R.id.f_status_message);
+            if (status != null)
+            {
+                status.setTextColor(color(c, R.color.main_list_metadata));
+                status.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_13 * otherTextScale());
+                status.setTypeface(Typeface.DEFAULT);
+                status.setMaxLines(1);
+                status.setEllipsize(TextUtils.TruncateAt.END);
+                status.setBackground(null);
+                status.setPadding(0, 0, 0, 0);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of decorate(): styles the texts of a list row. */
+    private static void style_row_texts(final View row, final Context c)
+    {
+        try
+        {
+            final TextView ip = row.findViewById(R.id.f_ip_addr_text);
+            if (ip != null)
+            {
+                ip.setVisibility(View.GONE);
+            }
+
+            final TextView last = row.findViewById(R.id.f_last_online_timestamp);
+            if (last != null)
+            {
+                last.setTextColor(color(c, R.color.main_list_metadata));
+                last.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11 * otherTextScale());
+                last.setTypeface(Typeface.DEFAULT);
+                last.setMaxLines(1);
+                last.setEllipsize(TextUtils.TruncateAt.END);
+                last.setMaxWidth(dp(c, VALUE_120));
+                last.setBackground(null);
+                last.setPadding(0, 0, 0, 0);
+            }
+
+            final TextView unread = row.findViewById(R.id.f_unread_count);
+            if (unread != null)
+            {
+                if (unread.getVisibility() != View.VISIBLE || TextUtils.isEmpty(unread.getText()) || "0".contentEquals(unread.getText()))
+                {
+                    unread.setVisibility(View.GONE);
+                }
+                unread.setBackgroundResource(R.drawable.main_list_unread_badge);
+                unread.setTextColor(color(c, R.color.main_list_badge_text));
+                unread.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11);
+                unread.setTypeface(Typeface.DEFAULT_BOLD);
+                unread.setGravity(android.view.Gravity.CENTER);
+                unread.setMinWidth(dp(c, VALUE_20));
+                unread.setMinHeight(dp(c, VALUE_20));
+                unread.setPadding(dp(c, VALUE_4), 0, dp(c, VALUE_4), 0);
+                ViewGroup.LayoutParams lp = unread.getLayoutParams();
+                if (lp != null)
+                {
+                    lp.width = ViewGroup.LayoutParams.WRAP_CONTENT;
+                    lp.height = dp(c, VALUE_20);
+                    unread.setLayoutParams(lp);
+                }
+            }
+
+            final ImageView notification = row.findViewById(R.id.f_notification);
+            if (notification != null)
+            {
+                notification.setAlpha(VALUE_0_72F);
+                ViewGroup.LayoutParams lp = notification.getLayoutParams();
+                if (lp != null)
+                {
+                    lp.width = dp(c, VALUE_16);
+                    lp.height = dp(c, VALUE_16);
+                    notification.setLayoutParams(lp);
+                }
+            }
+
+            final ImageView presence = row.findViewById(R.id.f_status_icon);
+            if (presence != null)
+            {
+                presence.setAlpha(VALUE_0_95F);
+            }
+
+            final ImageView relay = row.findViewById(R.id.f_relay_icon);
+            if (relay != null)
+            {
+                relay.setAlpha(VALUE_0_9F);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
