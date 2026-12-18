@@ -880,6 +880,28 @@ public class MessageListActivity extends AppCompatActivity
         }
     }
 
+    /**
+     * A tap on the record button or the record popup while a voice message is
+     * being recorded: stops the recording and keeps it.
+     *
+     * @return true if the tap was used for that (or the recording is already done)
+     */
+    private boolean stop_recording_on_tap()
+    {
+        if (ml_is_rec_ok)
+        {
+            return true;
+        }
+
+        if (ml_is_recording)
+        {
+            ml_is_rec_ok = true;
+            ml_is_recording = false;
+            return true;
+        }
+        return false;
+    }
+
     private void setupMlButtonRecaudioClickListener()
     {
         ml_button_recaudio.setOnClickListener(new View.OnClickListener()
@@ -887,15 +909,8 @@ public class MessageListActivity extends AppCompatActivity
             @Override
             public void onClick(final View v)
             {
-                if (ml_is_rec_ok)
+                if (stop_recording_on_tap())
                 {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
                     return;
                 }
 
@@ -911,17 +926,7 @@ public class MessageListActivity extends AppCompatActivity
             @Override
             public void onClick(final View v)
             {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
+                stop_recording_on_tap();
             }
         });
     }
@@ -933,17 +938,7 @@ public class MessageListActivity extends AppCompatActivity
             @Override
             public void onClick(final View v)
             {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
+                stop_recording_on_tap();
             }
         });
     }
@@ -955,17 +950,7 @@ public class MessageListActivity extends AppCompatActivity
             @Override
             public void onClick(final View v)
             {
-                if (ml_is_rec_ok)
-                {
-                    return;
-                }
-
-                if (ml_is_recording)
-                {
-                    ml_is_rec_ok = true;
-                    ml_is_recording = false;
-                    return;
-                }
+                stop_recording_on_tap();
             }
         });
     }
