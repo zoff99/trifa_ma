@@ -120,12 +120,6 @@ public class CollapsiblePreferenceCategory extends PreferenceCategory
         }
     }
 
-    public boolean isExpanded()
-    {
-        loadState();
-        return expanded;
-    }
-
     /**
      * User toggle: apply the new state and remember it.
      */
