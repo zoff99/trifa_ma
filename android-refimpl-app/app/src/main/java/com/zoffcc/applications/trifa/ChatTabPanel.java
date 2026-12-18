@@ -1974,9 +1974,9 @@ public class ChatTabPanel
         {
             final ImageView kind_icon = view.findViewById(R.id.chat_tab_thumb_kind);
             final ImageView image = view.findViewById(R.id.chat_tab_thumb_image);
-            final View play = view.findViewById(R.id.chat_tab_thumb_play);
-            final boolean is_video = (item.kind == ChatUI.FT_KIND_VIDEO);
-            play.setVisibility(is_video ? View.VISIBLE : View.GONE);
+            // the play mark sits in the middle, so it is only shown on top of a video
+            // thumbnail (see show_video_thumb). Without one, the video icon is there.
+            view.findViewById(R.id.chat_tab_thumb_play).setVisibility(View.GONE);
             kind_icon.setImageResource(ChatUI.ftTypeIcon(item.mime, item.filename));
             if (item.kind == ChatUI.FT_KIND_IMAGE)
             {
@@ -2046,6 +2046,7 @@ public class ChatTabPanel
             kind_icon.setVisibility(View.GONE);
             image.setImageBitmap(bitmap);
             image.setVisibility(View.VISIBLE);
+            view.findViewById(R.id.chat_tab_thumb_play).setVisibility(View.VISIBLE);
         }
 
         /**

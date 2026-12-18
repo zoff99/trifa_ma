@@ -19,13 +19,16 @@
         android:contentDescription="@string/chat_ft_preview"
         android:scaleType="centerCrop" />
 
+    <!-- videos: play icon (26dp) in a dark circle in the middle of the thumbnail -->
     <ImageView
         android:id="@+id/chat_tab_thumb_play"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="4dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center"
+        android:background="@drawable/chat_thumb_play_bg"
         android:importantForAccessibility="no"
+        android:padding="7dp"
+        android:visibility="gone"
         app:srcCompat="@drawable/chat_ic_play"
         app:tint="@android:color/white" />
 
