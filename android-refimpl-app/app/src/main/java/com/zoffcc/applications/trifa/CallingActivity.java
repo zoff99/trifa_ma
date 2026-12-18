@@ -95,11 +95,11 @@ import static com.zoffcc.applications.trifa.HeadsetStateReceiver.isBluetoothConn
 import static com.zoffcc.applications.trifa.HelperFriend.main_get_friend;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
 import static com.zoffcc.applications.trifa.HelperGeneric.format_timeduration_from_seconds;
-import static com.zoffcc.applications.trifa.HelperGeneric.reset_audio_mode;
-import static com.zoffcc.applications.trifa.HelperGeneric.set_audio_to_ear;
-import static com.zoffcc.applications.trifa.HelperGeneric.set_audio_to_headset;
-import static com.zoffcc.applications.trifa.HelperGeneric.set_audio_to_loudspeaker;
-import static com.zoffcc.applications.trifa.HelperGeneric.set_calling_audio_mode;
+import static com.zoffcc.applications.trifa.AudioRouting.reset_audio_mode;
+import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_ear;
+import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_headset;
+import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_loudspeaker;
+import static com.zoffcc.applications.trifa.AudioRouting.set_calling_audio_mode;
 import static com.zoffcc.applications.trifa.HelperGeneric.update_bitrates;
 import static com.zoffcc.applications.trifa.HelperGeneric.update_fps;
 import static com.zoffcc.applications.trifa.MainActivity.GLOBAL_AV_BUFFER_MS;
@@ -2392,7 +2392,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         sensor_manager.registerListener(this, accelerometer_sensor, SensorManager.SENSOR_DELAY_NORMAL);
 
         Log.i(TAG, "restart_audio_system__normal_call:101");
-        HelperGeneric.restart_audio_system();
+        AudioRouting.restart_audio_system();
 
         // update call time every second -----------
         final Handler ha = new Handler();
@@ -2657,7 +2657,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 if (!CallAudioService.running)
                 {
                     Log.i(TAG, "restart_audio_system__normal_call:005:preset_TRUE");
-                    HelperGeneric.restart_audio_system();
+                    AudioRouting.restart_audio_system();
                 }
                 else
                 {
@@ -3489,7 +3489,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
 
         stop_ringtone();
-        HelperGeneric.stop_audio_system();
+        AudioRouting.stop_audio_system();
 
         // ------ shutdown audio device ------
         // ------ shutdown audio device ------

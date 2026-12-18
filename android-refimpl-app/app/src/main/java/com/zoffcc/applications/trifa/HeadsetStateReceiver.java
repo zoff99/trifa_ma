@@ -10,9 +10,9 @@ import android.util.Log;
 
 import static com.zoffcc.applications.trifa.CallingActivity.update_audio_device_icon;
 import static com.zoffcc.applications.trifa.ConferenceAudioActivity.update_group_audio_device_icon;
-import static com.zoffcc.applications.trifa.HelperGeneric.set_audio_to_ear;
-import static com.zoffcc.applications.trifa.HelperGeneric.set_audio_to_headset;
-import static com.zoffcc.applications.trifa.HelperGeneric.set_audio_to_loudspeaker;
+import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_ear;
+import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_headset;
+import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_loudspeaker;
 import static com.zoffcc.applications.trifa.MainActivity.audio_manager_s;
 
 class HeadsetStateReceiver extends BroadcastReceiver

@@ -33,7 +33,7 @@ import android.util.Log;
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.IconicsDrawable;
 
-import static com.zoffcc.applications.trifa.HelperGeneric.set_calling_audio_mode;
+import static com.zoffcc.applications.trifa.AudioRouting.set_calling_audio_mode;
 
 public class ConfGroupAudioPlayer extends AppCompatActivity
 {
