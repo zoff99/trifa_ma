@@ -173,76 +173,7 @@ final class ChatUI
         {
             tightenHeaderAvatarGap(a);
         }
-        a.getWindow().setStatusBarColor(color(a.findViewById(R.id.toolbar), night(a) ? R.color.chat_header_dark : R.color.chat_header));
-        final View bar = a.findViewById(R.id.chat_search_bar);
-        search.setIconifiedByDefault(false);
-        search.setQueryHint(a.getString(R.string.chat_search));
-        final TextView searchText = search.findViewById(androidx.appcompat.R.id.search_src_text);
-        if (searchText != null)
-        {
-            searchText.setTextColor(textColor(a));
-            searchText.setHintTextColor(metadataColor(a));
-        }
-        a.findViewById(R.id.chat_search_close).setOnClickListener(v ->
-        {
-            search.setQuery("", false);
-            bar.setVisibility(View.GONE);
-            search.clearFocus();
-        });
-        final Runnable openSearch = () ->
-        {
-            bar.setVisibility(View.VISIBLE);
-            search.setIconified(false);
-            search.requestFocus();
-        };
-        final ImageButton more = a.findViewById(R.id.chat_more);
-        more.setOnClickListener(v ->
-        {
-            PopupMenu menu = new PopupMenu(a, v);
-            menu.getMenu().add(0, 1, 0, R.string.chat_search);
-            if (kind == FRIEND)
-            {
-                menu.getMenu().add(0, 2, 1, R.string.chat_media_gallery);
-            }
-            else
-            {
-                menu.getMenu().add(0, VALUE_5, 1, R.string.chat_participants);
-                if (kind == GROUP)
-                {
-                    menu.getMenu().add(0, 2, 2, R.string.chat_media_gallery);
-                    menu.getMenu().add(0, VALUE_6, VALUE_3, a.getString(R.string.add_friend_activity_name));
-                }
-                else if (kind == CONFERENCE)
-                {
-                    // old PGC conferences can invite friends too
-                    menu.getMenu().add(0, VALUE_6, 2, a.getString(R.string.add_friend_activity_name));
-                }
-            }
-            menu.setOnMenuItemClickListener(item ->
-            {
-                switch (item.getItemId())
-                {
-                    case 1: openSearch.run(); return true;
-                    case 2: a.findViewById(kind == FRIEND ? R.id.gallery_btn : R.id.group_gallery_btn).performClick(); return true;
-                    case VALUE_5:
-                        if (kind == GROUP)
-                        {
-                            if (MainActivity.group_message_list_activity.group_peer_panel != null)
-                            {
-                                MainActivity.group_message_list_activity.group_peer_panel.open();
-                            }
-                        }
-                        else
-                        {
-                            MainActivity.conference_message_list_activity.conference_message_drawer.openDrawer();
-                        }
-                        return true;
-                    case VALUE_6: a.findViewById(R.id.add_friend_conference).performClick(); return true;
-                }
-                return false;
-            });
-            menu.show();
-        });
+        setup_header_menu(a, kind, search);
         final View headerText = a.findViewById(R.id.chat_header_text);
         headerText.setOnClickListener(v ->
         {
@@ -323,6 +254,88 @@ final class ChatUI
         if (kind == FRIEND)
         {
             ((MessageListActivity) a).refresh_friend_presence();
+        }
+    }
+
+    /** Part of setup(): sets up the header buttons and the status bar color. */
+    private static void setup_header_menu(final AppCompatActivity a, final int kind, final SearchView search)
+    {
+        try
+        {
+            a.getWindow().setStatusBarColor(color(a.findViewById(R.id.toolbar), night(a) ? R.color.chat_header_dark : R.color.chat_header));
+            final View bar = a.findViewById(R.id.chat_search_bar);
+            search.setIconifiedByDefault(false);
+            search.setQueryHint(a.getString(R.string.chat_search));
+            final TextView searchText = search.findViewById(androidx.appcompat.R.id.search_src_text);
+            if (searchText != null)
+            {
+                searchText.setTextColor(textColor(a));
+                searchText.setHintTextColor(metadataColor(a));
+            }
+            a.findViewById(R.id.chat_search_close).setOnClickListener(v ->
+            {
+                search.setQuery("", false);
+                bar.setVisibility(View.GONE);
+                search.clearFocus();
+            });
+            final Runnable openSearch = () ->
+            {
+                bar.setVisibility(View.VISIBLE);
+                search.setIconified(false);
+                search.requestFocus();
+            };
+            final ImageButton more = a.findViewById(R.id.chat_more);
+            more.setOnClickListener(v ->
+            {
+                PopupMenu menu = new PopupMenu(a, v);
+                menu.getMenu().add(0, 1, 0, R.string.chat_search);
+                if (kind == FRIEND)
+                {
+                    menu.getMenu().add(0, 2, 1, R.string.chat_media_gallery);
+                }
+                else
+                {
+                    menu.getMenu().add(0, VALUE_5, 1, R.string.chat_participants);
+                    if (kind == GROUP)
+                    {
+                        menu.getMenu().add(0, 2, 2, R.string.chat_media_gallery);
+                        menu.getMenu().add(0, VALUE_6, VALUE_3, a.getString(R.string.add_friend_activity_name));
+                    }
+                    else if (kind == CONFERENCE)
+                    {
+                        // old PGC conferences can invite friends too
+                        menu.getMenu().add(0, VALUE_6, 2, a.getString(R.string.add_friend_activity_name));
+                    }
+                }
+                menu.setOnMenuItemClickListener(item ->
+                {
+                    switch (item.getItemId())
+                    {
+                        case 1: openSearch.run(); return true;
+                        case 2: a.findViewById(kind == FRIEND ? R.id.gallery_btn : R.id.group_gallery_btn).performClick(); return true;
+                        case VALUE_5:
+                            if (kind == GROUP)
+                            {
+                                if (MainActivity.group_message_list_activity.group_peer_panel != null)
+                                {
+                                    MainActivity.group_message_list_activity.group_peer_panel.open();
+                                }
+                            }
+                            else
+                            {
+                                MainActivity.conference_message_list_activity.conference_message_drawer.openDrawer();
+                            }
+                            return true;
+                        case VALUE_6: a.findViewById(R.id.add_friend_conference).performClick(); return true;
+                    }
+                    return false;
+                });
+                menu.show();
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -859,6 +872,23 @@ final class ChatUI
         if (header == null)
         {
             header = new LinearLayout(c);
+            add_private_chip_views(c, bubble, header);
+        }
+        style_private_message(row, m, outgoing, c, bubble, header, bar, pubkey, name, shortId);
+
+        // The in-bubble header replaces the legacy peer name row.
+        final View peerRow = row.findViewById(R.id.layout_peer_name_container);
+        if (peerRow != null)
+        {
+            peerRow.setVisibility(View.GONE);
+        }
+    }
+
+    /** Part of bindPrivateGroup(): adds the lock and "To" chip of a private group message. */
+    private static void add_private_chip_views(final Context c, final ViewGroup bubble, final LinearLayout header)
+    {
+        try
+        {
             header.setTag("pm_header");
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(android.view.Gravity.CENTER_VERTICAL);
@@ -915,78 +945,87 @@ final class ChatUI
             bubble.addView(header, 0, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                                                                     ViewGroup.LayoutParams.WRAP_CONTENT));
         }
-        header.setVisibility(View.VISIBLE);
-        // design C: private messages are sand cards (one tint for all peers).
-        // In dark mode the sand is bright, so text and names use the light palette.
-        final boolean dark = night(c);
-        final int privPeerColor = dark ? senderColor(c, pubkey, true) : senderColor(c, pubkey);
-        final int privMeta = color(c, R.color.chat_private_meta);
-        final int privText = color(c, R.color.chat_private_text);
-        final LinearLayout chip = (LinearLayout) header.findViewWithTag("pm_chip");
-        chip.setBackground(null);
-        chip.setPadding(0, 0, 0, 0);
-        ((ImageView) chip.findViewWithTag("pm_lock")).setColorFilter(privPeerColor);
-        final TextView toView = (TextView) chip.findViewWithTag("pm_to");
-        toView.setVisibility(outgoing ? View.VISIBLE : View.GONE);
-        toView.setTextColor(privMeta);
-        final TextView nameView = (TextView) chip.findViewWithTag("pm_name");
-        final TextView keyView = (TextView) chip.findViewWithTag("pm_key");
-        // "Name" in the peer color, then " <middle dot> abc123" (+ " <middle dot> private" on incoming) in grey
-        nameView.setText(name);
-        nameView.setTextColor(privPeerColor);
-        final android.text.SpannableStringBuilder key_label = new android.text.SpannableStringBuilder();
-        key_label.append(" \u00B7 ").append(shortId);
-        if (!outgoing)
+        catch (Exception e)
         {
-            key_label.append(" \u00B7 ").append(c.getString(R.string.chat_private_label));
+            e.printStackTrace();
         }
-        key_label.setSpan(new android.text.style.RelativeSizeSpan(VALUE_PRIVATE_META_SIZE), 0, key_label.length(),
-                          android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        keyView.setText(key_label);
-        keyView.setTextColor(privMeta);
-        final String clickPubkey = pubkey;
-        final String clickGroupId = m.group_identifier;
-        final long clickMsgId = m.id;
-        // the whole name line (name and key) opens the peer info
-        chip.setOnClickListener(v ->
+    }
+
+    /** Part of bindPrivateGroup(): colors a private group message as a sand card. */
+    private static void style_private_message(final View row, final com.zoffcc.applications.sorm.GroupMessage m, final boolean outgoing, final Context c, final ViewGroup bubble, final LinearLayout header, final View bar, final String pubkey, final String name, final String shortId)
+    {
+        try
         {
-            if (!MainActivity.selected_group_messages.contains(clickMsgId))
+            header.setVisibility(View.VISIBLE);
+            // design C: private messages are sand cards (one tint for all peers).
+            // In dark mode the sand is bright, so text and names use the light palette.
+            final boolean dark = night(c);
+            final int privPeerColor = dark ? senderColor(c, pubkey, true) : senderColor(c, pubkey);
+            final int privMeta = color(c, R.color.chat_private_meta);
+            final int privText = color(c, R.color.chat_private_text);
+            final LinearLayout chip = (LinearLayout) header.findViewWithTag("pm_chip");
+            chip.setBackground(null);
+            chip.setPadding(0, 0, 0, 0);
+            ((ImageView) chip.findViewWithTag("pm_lock")).setColorFilter(privPeerColor);
+            final TextView toView = (TextView) chip.findViewWithTag("pm_to");
+            toView.setVisibility(outgoing ? View.VISIBLE : View.GONE);
+            toView.setTextColor(privMeta);
+            final TextView nameView = (TextView) chip.findViewWithTag("pm_name");
+            final TextView keyView = (TextView) chip.findViewWithTag("pm_key");
+            // "Name" in the peer color, then " <middle dot> abc123" (+ " <middle dot> private" on incoming) in grey
+            nameView.setText(name);
+            nameView.setTextColor(privPeerColor);
+            final android.text.SpannableStringBuilder key_label = new android.text.SpannableStringBuilder();
+            key_label.append(" \u00B7 ").append(shortId);
+            if (!outgoing)
             {
-                openGroupPeerInfo(v.getContext(), clickGroupId, clickPubkey);
+                key_label.append(" \u00B7 ").append(c.getString(R.string.chat_private_label));
             }
-        });
+            key_label.setSpan(new android.text.style.RelativeSizeSpan(VALUE_PRIVATE_META_SIZE), 0, key_label.length(),
+                              android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            keyView.setText(key_label);
+            keyView.setTextColor(privMeta);
+            final String clickPubkey = pubkey;
+            final String clickGroupId = m.group_identifier;
+            final long clickMsgId = m.id;
+            // the whole name line (name and key) opens the peer info
+            chip.setOnClickListener(v ->
+            {
+                if (!MainActivity.selected_group_messages.contains(clickMsgId))
+                {
+                    openGroupPeerInfo(v.getContext(), clickGroupId, clickPubkey);
+                }
+            });
 
-        // sand bubble; incoming keeps the stripe in the sender's (normal) color
-        final int privFill = color(c, outgoing ? R.color.chat_private_out : R.color.chat_private_in);
-        bubble.setBackground(ChatGroupStyle.bubble(c, outgoing, privFill,
-                                                   outgoing ? 0 : ChatGroupStyle.stripe_color(c, senderColor(c, pubkey), privFill)));
-        final TextView body = row.findViewById(R.id.m_text);
-        if (body != null)
-        {
-            body.setTextColor(privText);
-        }
-        final TextView date = row.findViewById(R.id.date_time);
-        if (date != null)
-        {
-            date.setTextColor(privMeta);
-        }
-        final ImageView tick = row.findViewById(R.id.m_icon);
-        if ((tick != null) && outgoing)
-        {
-            tick.setColorFilter(privMeta);
-        }
+            // sand bubble; incoming keeps the stripe in the sender's (normal) color
+            final int privFill = color(c, outgoing ? R.color.chat_private_out : R.color.chat_private_in);
+            bubble.setBackground(ChatGroupStyle.bubble(c, outgoing, privFill,
+                                                       outgoing ? 0 : ChatGroupStyle.stripe_color(c, senderColor(c, pubkey), privFill)));
+            final TextView body = row.findViewById(R.id.m_text);
+            if (body != null)
+            {
+                body.setTextColor(privText);
+            }
+            final TextView date = row.findViewById(R.id.date_time);
+            if (date != null)
+            {
+                date.setTextColor(privMeta);
+            }
+            final ImageView tick = row.findViewById(R.id.m_icon);
+            if ((tick != null) && outgoing)
+            {
+                tick.setColorFilter(privMeta);
+            }
 
-        // the old side bar is not used any more
-        if (bar != null)
-        {
-            bar.setVisibility(View.GONE);
+            // the old side bar is not used any more
+            if (bar != null)
+            {
+                bar.setVisibility(View.GONE);
+            }
         }
-
-        // The in-bubble header replaces the legacy peer name row.
-        final View peerRow = row.findViewById(R.id.layout_peer_name_container);
-        if (peerRow != null)
+        catch (Exception e)
         {
-            peerRow.setVisibility(View.GONE);
+            e.printStackTrace();
         }
     }
 
@@ -1646,186 +1685,9 @@ final class ChatUI
         }
         final TextView date = row.findViewById(R.id.date_time);
         final ImageView icon = row.findViewById(R.id.m_icon);
-        final View avatar = row.findViewById(R.id.img_avatar);
-        final View corner = row.findViewById(R.id.img_corner);
-        if (avatar != null)
-        {
-            avatar.setVisibility(View.GONE);
-        }
-        if (corner != null)
-        {
-            corner.setVisibility(View.GONE);
-        }
-        final View bubble = row.findViewById(outgoing ? R.id.ft_outgoing_rounded_bg : R.id.ft_incoming_rounded_bg) != null
-                ? row.findViewById(outgoing ? R.id.ft_outgoing_rounded_bg : R.id.ft_incoming_rounded_bg)
-                : row.findViewById(R.id.text_block_group) != null ? row.findViewById(R.id.text_block_group) : row.findViewById(R.id.m_container);
-        if (bubble != null)
-        {
-            if (multiUser && (!outgoing) && (peerPubkey != null) && (!"-1".equals(peerPubkey)))
-            {
-                // group chat: incoming bubble with a stripe in the sender's color
-                final int fill = ChatGroupStyle.incoming_color(c);
-                bubble.setBackground(ChatGroupStyle.bubble(c, false, fill,
-                                                           ChatGroupStyle.stripe_color(c, senderColor(c, peerPubkey), fill)));
-            }
-            else
-            {
-                bubble.setBackgroundResource(outgoing ? R.drawable.chat_bubble_outgoing : R.drawable.chat_bubble_incoming);
-            }
-            bubble.setPadding(dp(c, VALUE_9), dp(c, VALUE_6), dp(c, VALUE_9), dp(c, VALUE_5));
-            bubble.setMinimumHeight(0);
-            if (bubble.getLayoutParams() instanceof LinearLayout.LayoutParams)
-            {
-                LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) bubble.getLayoutParams();
-                p.weight = 0;
-                p.width = ViewGroup.LayoutParams.WRAP_CONTENT;
-                // Text rows already have 8dp horizontal surface padding. File
-                // rows do not, so keep file bubbles off the aligned screen edge.
-                // Keep this value in dp and convert it only once below.
-                final int edgeDp = !text ? 8 : 0;
-                p.setMargins(dp(c, outgoing ? VALUE_48 : edgeDp), 0, dp(c, outgoing ? edgeDp : VALUE_48), 0);
-                bubble.setLayoutParams(p);
-            }
-        }
-        if (container instanceof LinearLayout)
-        {
-            ((LinearLayout) container).setGravity(outgoing ? android.view.Gravity.END : android.view.Gravity.START);
-            ((LinearLayout) container).setOrientation(LinearLayout.HORIZONTAL);
-        }
-        if (!text)
-        {
-            // Text rows get 2dp above/below from msg_swipe_surface. File rows
-            // lack that surface, so give every file row the same gap instead
-            // of letting incoming files sit flush against the previous row.
-            final int vertical = dp(c, 2);
-            container.setPadding(container.getPaddingLeft(), vertical, container.getPaddingRight(), vertical);
-
-            // keep the whole file card on the screen (small screens)
-            fit_file_card_width(c, row);
-        }
-        // File rows retain their original nested controls; their outer row supplies alignment.
-        final View alignment = row.findViewById(R.id.layout2) != null ? row.findViewById(R.id.layout2) : row.findViewById(R.id.layout1);
-        if (alignment instanceof LinearLayout)
-        {
-            ((LinearLayout) alignment).setGravity(outgoing ? android.view.Gravity.END : android.view.Gravity.START);
-        }
-        if (body != null)
-        {
-            body.setTextColor(textColor(c));
-            final int link = linkColor(c);
-            body.setLinkTextColor(link);
-            // The autolink view bakes link colors into spans, so setLinkTextColor
-            // alone is not enough. Rebuild the spans with the accessible color.
-            if (body instanceof com.luseen.autolinklibrary.EmojiTextViewLinks)
-            {
-                ((com.luseen.autolinklibrary.EmojiTextViewLinks) body).recolorLinks(
-                        link, ColorUtils.setAlphaComponent(link, 0x40));
-            }
-            body.setMaxWidth(Math.max(dp(c, VALUE_160), c.getResources().getDisplayMetrics().widthPixels - dp(c, VALUE_92)));
-        }
-        if (date != null)
-        {
-            date.setVisibility(View.VISIBLE);
-            date.setText(time(c, timestamp));
-            date.setTextColor(metadataColor(c));
-            date.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11);
-            date.setMaxLines(1);
-            if (!text)
-            {
-                date.setGravity(android.view.Gravity.END);
-            }
-        }
-        final TextView peer = row.findViewById(R.id.peer_name_text);
-        if (peer != null && peer.getVisibility() == View.VISIBLE)
-        {
-            peer.setTextColor(senderColor(c, peerPubkey));
-            // Clean medium-weight sender label, slightly larger than metadata.
-            Typeface peerTypeface = Typeface.create("sans-serif-medium", Typeface.NORMAL);
-            if (peerTypeface == Typeface.DEFAULT)
-            {
-                peerTypeface = Typeface.DEFAULT_BOLD;
-            }
-            peer.setTypeface(peerTypeface);
-            peer.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
-            if (multiUser)
-            {
-                // group chat: plain "Name <middle dot> abc123" line, no chip
-                peer.setBackground(null);
-                peer.setPadding(0, 0, 0, dp(c, 2));
-                ChatGroupStyle.style_peer_label(peer, peerPubkey, senderColor(c, peerPubkey), metadataColor(c));
-            }
-            else if (!night(c))
-            {
-                GradientDrawable chip = new GradientDrawable();
-                chip.setShape(GradientDrawable.RECTANGLE);
-                chip.setCornerRadius(dp(c, VALUE_9));
-                chip.setColor(color(c, R.color.chat_peer_chip));
-                peer.setBackground(chip);
-                peer.setPadding(dp(c, VALUE_7), dp(c, 1), dp(c, VALUE_7), dp(c, 2));
-            }
-            else
-            {
-                peer.setBackground(null);
-                peer.setPadding(0, 0, 0, dp(c, 2));
-            }
-        }
-        if (icon != null)
-        {
-            if (!text)
-            {
-                // File transfers show progress and actions, not message
-                // receipts. Hide sent/read checkmarks on file bubbles.
-                icon.setVisibility(View.GONE);
-                icon.setContentDescription(null);
-            }
-            else if ((!outgoing) && multiUser && (date != null))
-            {
-                // group chat: a dot before the time says how the message came:
-                // teal = directly, amber = synced through other peers (with count)
-                icon.setVisibility(View.GONE);
-                date.setText(ChatGroupStyle.delivery_time(c, time(c, timestamp), synced, confirmations));
-                date.setContentDescription(synced ? c.getString(R.string.chat_sync_confirmations, confirmations)
-                                                  : null);
-            }
-            else if (!outgoing)
-            {
-                // Do not replace NGC sync confirmation badges with fake delivery receipts.
-                icon.setVisibility(synced ? View.VISIBLE : View.GONE);
-                if (synced)
-                {
-                    icon.setContentDescription(c.getString(R.string.chat_sync_confirmations, confirmations));
-                }
-            }
-            else
-            {
-                icon.setVisibility(View.VISIBLE);
-                icon.clearColorFilter();
-                int label;
-                if (multiUser)
-                {
-                    decorate_repeatedBlock1(c, icon);
-                    label = R.string.chat_sent;
-                }
-                else if (read)
-                {
-                    icon.setImageResource(R.drawable.chat_ic_checks);
-                    icon.setColorFilter(readColor(c));
-                    label = R.string.chat_read;
-                }
-                else if (relay || push)
-                {
-                    decorate_repeatedBlock1(c, icon);
-                    label = relay ? R.string.chat_relayed : R.string.chat_push_requested;
-                }
-                else
-                {
-                    icon.setImageResource(R.drawable.chat_ic_pending);
-                    icon.setColorFilter(metadataColor(c));
-                    label = R.string.chat_pending;
-                }
-                icon.setContentDescription(c.getString(label));
-            }
-        }
+        style_bubble_shape(row, outgoing, multiUser, peerPubkey, c, text, container);
+        style_sender_and_text(row, timestamp, multiUser, peerPubkey, c, text, body, date);
+        show_receipt_icons(timestamp, outgoing, read, relay, push, multiUser, synced, confirmations, c, text, date, icon);
         final View header = row.findViewById(R.id.message_text_date);
         if (header != null)
         {
@@ -1850,6 +1712,222 @@ final class ChatUI
                 label.setTextColor(metadataColor(c));
                 label.setPadding(dp(c, VALUE_12), dp(c, VALUE_5), dp(c, VALUE_12), dp(c, VALUE_5));
             }
+        }
+    }
+
+    /** Part of decorate(): sets the bubble color, stripe and padding. */
+    private static void style_bubble_shape(final View row, final boolean outgoing, final boolean multiUser, final String peerPubkey, final Context c, final boolean text, final View container)
+    {
+        try
+        {
+            final View avatar = row.findViewById(R.id.img_avatar);
+            final View corner = row.findViewById(R.id.img_corner);
+            if (avatar != null)
+            {
+                avatar.setVisibility(View.GONE);
+            }
+            if (corner != null)
+            {
+                corner.setVisibility(View.GONE);
+            }
+            final View bubble = row.findViewById(outgoing ? R.id.ft_outgoing_rounded_bg : R.id.ft_incoming_rounded_bg) != null
+                    ? row.findViewById(outgoing ? R.id.ft_outgoing_rounded_bg : R.id.ft_incoming_rounded_bg)
+                    : row.findViewById(R.id.text_block_group) != null ? row.findViewById(R.id.text_block_group) : row.findViewById(R.id.m_container);
+            if (bubble != null)
+            {
+                if (multiUser && (!outgoing) && (peerPubkey != null) && (!"-1".equals(peerPubkey)))
+                {
+                    // group chat: incoming bubble with a stripe in the sender's color
+                    final int fill = ChatGroupStyle.incoming_color(c);
+                    bubble.setBackground(ChatGroupStyle.bubble(c, false, fill,
+                                                               ChatGroupStyle.stripe_color(c, senderColor(c, peerPubkey), fill)));
+                }
+                else
+                {
+                    bubble.setBackgroundResource(outgoing ? R.drawable.chat_bubble_outgoing : R.drawable.chat_bubble_incoming);
+                }
+                bubble.setPadding(dp(c, VALUE_9), dp(c, VALUE_6), dp(c, VALUE_9), dp(c, VALUE_5));
+                bubble.setMinimumHeight(0);
+                if (bubble.getLayoutParams() instanceof LinearLayout.LayoutParams)
+                {
+                    LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) bubble.getLayoutParams();
+                    p.weight = 0;
+                    p.width = ViewGroup.LayoutParams.WRAP_CONTENT;
+                    // Text rows already have 8dp horizontal surface padding. File
+                    // rows do not, so keep file bubbles off the aligned screen edge.
+                    // Keep this value in dp and convert it only once below.
+                    final int edgeDp = !text ? 8 : 0;
+                    p.setMargins(dp(c, outgoing ? VALUE_48 : edgeDp), 0, dp(c, outgoing ? edgeDp : VALUE_48), 0);
+                    bubble.setLayoutParams(p);
+                }
+            }
+            if (container instanceof LinearLayout)
+            {
+                ((LinearLayout) container).setGravity(outgoing ? android.view.Gravity.END : android.view.Gravity.START);
+                ((LinearLayout) container).setOrientation(LinearLayout.HORIZONTAL);
+            }
+            if (!text)
+            {
+                // Text rows get 2dp above/below from msg_swipe_surface. File rows
+                // lack that surface, so give every file row the same gap instead
+                // of letting incoming files sit flush against the previous row.
+                final int vertical = dp(c, 2);
+                container.setPadding(container.getPaddingLeft(), vertical, container.getPaddingRight(), vertical);
+
+                // keep the whole file card on the screen (small screens)
+                fit_file_card_width(c, row);
+            }
+            // File rows retain their original nested controls; their outer row supplies alignment.
+            final View alignment = row.findViewById(R.id.layout2) != null ? row.findViewById(R.id.layout2) : row.findViewById(R.id.layout1);
+            if (alignment instanceof LinearLayout)
+            {
+                ((LinearLayout) alignment).setGravity(outgoing ? android.view.Gravity.END : android.view.Gravity.START);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of decorate(): styles the sender label and the message text. */
+    private static void style_sender_and_text(final View row, final long timestamp, final boolean multiUser, final String peerPubkey, final Context c, final boolean text, final TextView body, final TextView date)
+    {
+        try
+        {
+            if (body != null)
+            {
+                body.setTextColor(textColor(c));
+                final int link = linkColor(c);
+                body.setLinkTextColor(link);
+                // The autolink view bakes link colors into spans, so setLinkTextColor
+                // alone is not enough. Rebuild the spans with the accessible color.
+                if (body instanceof com.luseen.autolinklibrary.EmojiTextViewLinks)
+                {
+                    ((com.luseen.autolinklibrary.EmojiTextViewLinks) body).recolorLinks(
+                            link, ColorUtils.setAlphaComponent(link, 0x40));
+                }
+                body.setMaxWidth(Math.max(dp(c, VALUE_160), c.getResources().getDisplayMetrics().widthPixels - dp(c, VALUE_92)));
+            }
+            if (date != null)
+            {
+                date.setVisibility(View.VISIBLE);
+                date.setText(time(c, timestamp));
+                date.setTextColor(metadataColor(c));
+                date.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11);
+                date.setMaxLines(1);
+                if (!text)
+                {
+                    date.setGravity(android.view.Gravity.END);
+                }
+            }
+            final TextView peer = row.findViewById(R.id.peer_name_text);
+            if (peer != null && peer.getVisibility() == View.VISIBLE)
+            {
+                peer.setTextColor(senderColor(c, peerPubkey));
+                // Clean medium-weight sender label, slightly larger than metadata.
+                Typeface peerTypeface = Typeface.create("sans-serif-medium", Typeface.NORMAL);
+                if (peerTypeface == Typeface.DEFAULT)
+                {
+                    peerTypeface = Typeface.DEFAULT_BOLD;
+                }
+                peer.setTypeface(peerTypeface);
+                peer.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
+                if (multiUser)
+                {
+                    // group chat: plain "Name <middle dot> abc123" line, no chip
+                    peer.setBackground(null);
+                    peer.setPadding(0, 0, 0, dp(c, 2));
+                    ChatGroupStyle.style_peer_label(peer, peerPubkey, senderColor(c, peerPubkey), metadataColor(c));
+                }
+                else if (!night(c))
+                {
+                    GradientDrawable chip = new GradientDrawable();
+                    chip.setShape(GradientDrawable.RECTANGLE);
+                    chip.setCornerRadius(dp(c, VALUE_9));
+                    chip.setColor(color(c, R.color.chat_peer_chip));
+                    peer.setBackground(chip);
+                    peer.setPadding(dp(c, VALUE_7), dp(c, 1), dp(c, VALUE_7), dp(c, 2));
+                }
+                else
+                {
+                    peer.setBackground(null);
+                    peer.setPadding(0, 0, 0, dp(c, 2));
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of decorate(): shows the sent and read check marks. */
+    private static void show_receipt_icons(final long timestamp, final boolean outgoing, final boolean read, final boolean relay, final boolean push, final boolean multiUser, final boolean synced, final int confirmations, final Context c, final boolean text, final TextView date, final ImageView icon)
+    {
+        try
+        {
+            if (icon != null)
+            {
+                if (!text)
+                {
+                    // File transfers show progress and actions, not message
+                    // receipts. Hide sent/read checkmarks on file bubbles.
+                    icon.setVisibility(View.GONE);
+                    icon.setContentDescription(null);
+                }
+                else if ((!outgoing) && multiUser && (date != null))
+                {
+                    // group chat: a dot before the time says how the message came:
+                    // teal = directly, amber = synced through other peers (with count)
+                    icon.setVisibility(View.GONE);
+                    date.setText(ChatGroupStyle.delivery_time(c, time(c, timestamp), synced, confirmations));
+                    date.setContentDescription(synced ? c.getString(R.string.chat_sync_confirmations, confirmations)
+                                                      : null);
+                }
+                else if (!outgoing)
+                {
+                    // Do not replace NGC sync confirmation badges with fake delivery receipts.
+                    icon.setVisibility(synced ? View.VISIBLE : View.GONE);
+                    if (synced)
+                    {
+                        icon.setContentDescription(c.getString(R.string.chat_sync_confirmations, confirmations));
+                    }
+                }
+                else
+                {
+                    icon.setVisibility(View.VISIBLE);
+                    icon.clearColorFilter();
+                    int label;
+                    if (multiUser)
+                    {
+                        decorate_repeatedBlock1(c, icon);
+                        label = R.string.chat_sent;
+                    }
+                    else if (read)
+                    {
+                        icon.setImageResource(R.drawable.chat_ic_checks);
+                        icon.setColorFilter(readColor(c));
+                        label = R.string.chat_read;
+                    }
+                    else if (relay || push)
+                    {
+                        decorate_repeatedBlock1(c, icon);
+                        label = relay ? R.string.chat_relayed : R.string.chat_push_requested;
+                    }
+                    else
+                    {
+                        icon.setImageResource(R.drawable.chat_ic_pending);
+                        icon.setColorFilter(metadataColor(c));
+                        label = R.string.chat_pending;
+                    }
+                    icon.setContentDescription(c.getString(label));
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
