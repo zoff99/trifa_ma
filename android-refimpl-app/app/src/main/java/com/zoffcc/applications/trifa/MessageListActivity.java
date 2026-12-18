@@ -1876,11 +1876,6 @@ public class MessageListActivity extends AppCompatActivity
         // file (as opposed to a list of contacts or timezones)
         intent.addCategory(Intent.CATEGORY_OPENABLE);
 
-        // Filter to show only images, using the image MIME data type.
-        // If one wanted to search for ogg vorbis files, the type would be "audio/ogg".
-        // To search for all documents available via installed storage providers,
-        // it would be "*/*".
-        // intent.setType("image/*");
         intent.setType("*/*");
 
         // HINT: rework this to not use FLAG_GRANT_PERSISTABLE_URI_PERMISSION anymore
@@ -2093,16 +2088,9 @@ public class MessageListActivity extends AppCompatActivity
                         if (metaCursor.moveToFirst())
                         {
                             metaCursor.getString(0);  // kept for side effects (was assigned to unused variable "file_path")
-                            // Log.i(TAG, "file_attach_for_send:metaCursor_path:fp=" + file_path);
-                            // Log.i(TAG, "file_attach_for_send:metaCursor_path:column names=" +
-                            //            metaCursor.getColumnNames().length);
                             int j;
                             for (j = 0; j < metaCursor.getColumnNames().length; j++)
                             {
-                                // Log.i(TAG, "file_attach_for_send:metaCursor_path:column name=" +
-                                //           metaCursor.getColumnName(j));
-                                // Log.i(TAG,
-                                //       "file_attach_for_send:metaCursor_path:column data=" + metaCursor.getString(j));
                                 if (!(metaCursor.getColumnName(j).equals(DocumentsContract.Document.COLUMN_DISPLAY_NAME)))
                                 {
                                     continue;
@@ -2300,10 +2288,6 @@ public class MessageListActivity extends AppCompatActivity
     static void add_outgoing_file(Context c, long friendnum, String filepath, String filename, Uri uri, long file_size_manual, boolean real_file_path, boolean update_message_view, boolean use_file_size_manual)
     {
         // Log.i(TAG, "add_outgoing_file:001");
-
-        // Log.i(TAG,
-        //      "add_outgoing_file:filepath=" + filepath + " filename=" + filename + " uri=" + uri.toString() + " uri2=" +
-        //      uri);
 
         long file_size = -1;
         try
