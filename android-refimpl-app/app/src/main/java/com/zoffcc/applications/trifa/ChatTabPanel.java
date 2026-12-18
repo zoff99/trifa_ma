@@ -123,7 +123,6 @@ public class ChatTabPanel
         /** Where the file is: ChatVoiceWaveformExtractor.SOURCE_VFS, _SAF or _FILE. */
         int source = ChatVoiceWaveformExtractor.SOURCE_VFS;
         String date = "";
-        String date_time = "";
         long timestamp = 0;
         /** Summary card only: false while the sizes are still being gathered. */
         boolean details_known = false;
@@ -684,7 +683,6 @@ public class ChatTabPanel
             item.title = filename;
             item.size_total = 0;
             item.date = short_date(context, timestamp, false);
-            item.date_time = short_date(context, timestamp, true);
             item.who = who;
             item.meta = who;
             item.type = (tab == MessageListFragment.TAB_MEDIA) ? ITEM_THUMB :
@@ -1596,7 +1594,10 @@ public class ChatTabPanel
 
         private void bind_voice(final View view, final Item item)
         {
-            ((TextView) view.findViewById(R.id.chat_tab_voice_meta)).setText(item.who + " \u00B7 " + item.date_time);
+            // meta line: "size - who" (the size comes a bit later, see apply_details)
+            ((TextView) view.findViewById(R.id.chat_tab_voice_meta)).setText(item.meta);
+            // right column: the date, then the duration
+            ((TextView) view.findViewById(R.id.chat_tab_voice_date)).setText(item.date);
             final ChatVoiceWaveformView wave = view.findViewById(R.id.chat_tab_voice_wave);
             final TextView duration = view.findViewById(R.id.chat_tab_voice_duration);
             final String path = item.message.filename_fullpath;

@@ -44,16 +44,34 @@
             android:id="@+id/chat_tab_voice_meta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/chat_metadata"
             android:textSize="12.5sp" />
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/chat_tab_voice_duration"
+    <!-- right column: date (received or sent) above the duration -->
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:textColor="@color/chat_metadata"
-        android:textSize="12sp" />
+        android:gravity="end"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/chat_tab_voice_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="@color/chat_metadata"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/chat_tab_voice_duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="@color/chat_metadata"
+            android:textSize="12sp" />
+    </LinearLayout>
 </LinearLayout>
