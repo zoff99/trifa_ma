@@ -1418,6 +1418,12 @@ public class HelperGeneric
             }
         }
 
+        return send_message_v1_or_v2(a_TOX_MESSAGE_TYPE, message, timestamp_unixtime_seconds, f, friendnum_to_use, need_call_push_url, msgv1);
+    }
+
+    /** Part of tox_friend_send_message_wrapper(): sends the message as msgV1 or msgV2 and returns the result. */
+    private static MainActivity.send_message_result send_message_v1_or_v2(final int a_TOX_MESSAGE_TYPE, final String message, final long timestamp_unixtime_seconds, final FriendList f, final long friendnum_to_use, final boolean need_call_push_url, final boolean msgv1)
+    {
         if (msgv1)
         {
             // old msgV1 message (but always send msgV3 format)
