@@ -410,6 +410,25 @@ final class ChatVoiceWaveformExtractor
         }
         finally
         {
+            release_extractor_and_codec(extractor, codec);
+            if (vfs_file != null)
+            {
+                try
+                {
+                    vfs_file.close();
+                }
+                catch (Exception e)
+                {
+                }
+            }
+        }
+    }
+
+    /** Part of extract(): stops and releases the decoder and the extractor. */
+    private static void release_extractor_and_codec(final MediaExtractor extractor, final MediaCodec codec)
+    {
+        try
+        {
             if (codec != null)
             {
                 try
@@ -437,16 +456,10 @@ final class ChatVoiceWaveformExtractor
                 {
                 }
             }
-            if (vfs_file != null)
-            {
-                try
-                {
-                    vfs_file.close();
-                }
-                catch (Exception e)
-                {
-                }
-            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
