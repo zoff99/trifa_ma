@@ -830,4 +830,6 @@
     <string name="roundtrip_test_stopped">prueba detenida</string>
     <string name="roundtrip_test_finished">prueba terminada</string>
     <string name="roundtrip_latency_ms">latencia en ms =</string>
+    <string name="conf_audio_out">Salida</string>
+    <string name="conf_audio_in">Entrada</string>
 </resources>

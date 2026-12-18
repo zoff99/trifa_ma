@@ -803,4 +803,6 @@
     <string name="roundtrip_test_stopped">թեստը կանգնեցվեց</string>
     <string name="roundtrip_test_finished">թեստն ավարտվեց</string>
     <string name="roundtrip_latency_ms">հապաղումը ms-ով =</string>
+    <string name="conf_audio_out">Ելք</string>
+    <string name="conf_audio_in">Մուտք</string>
 </resources>

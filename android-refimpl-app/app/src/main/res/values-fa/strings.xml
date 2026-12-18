@@ -825,4 +825,6 @@
     <string name="roundtrip_test_stopped">آزمون متوقف شد</string>
     <string name="roundtrip_test_finished">آزمون پایان یافت</string>
     <string name="roundtrip_latency_ms">تأخیر بر حسب ms =</string>
+    <string name="conf_audio_out">خروجی</string>
+    <string name="conf_audio_in">ورودی</string>
 </resources>

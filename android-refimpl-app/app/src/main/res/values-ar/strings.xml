@@ -837,4 +837,6 @@
     <string name="roundtrip_test_stopped">تم إيقاف الاختبار</string>
     <string name="roundtrip_test_finished">انتهى الاختبار</string>
     <string name="roundtrip_latency_ms">التأخير بوحدة ms =</string>
+    <string name="conf_audio_out">خرج</string>
+    <string name="conf_audio_in">دخل</string>
 </resources>

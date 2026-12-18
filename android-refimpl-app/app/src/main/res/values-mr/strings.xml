@@ -803,4 +803,6 @@
     <string name="roundtrip_test_stopped">चाचणी थांबवली</string>
     <string name="roundtrip_test_finished">चाचणी पूर्ण झाली</string>
     <string name="roundtrip_latency_ms">विलंब ms मध्ये =</string>
+    <string name="conf_audio_out">आउट</string>
+    <string name="conf_audio_in">इन</string>
 </resources>

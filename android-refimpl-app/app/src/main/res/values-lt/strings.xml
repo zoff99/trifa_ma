@@ -814,4 +814,6 @@
     <string name="roundtrip_test_stopped">testas sustabdytas</string>
     <string name="roundtrip_test_finished">testas baigtas</string>
     <string name="roundtrip_latency_ms">vėlinimas ms =</string>
+    <string name="conf_audio_out">Išvestis</string>
+    <string name="conf_audio_in">Įvestis</string>
 </resources>

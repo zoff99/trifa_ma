@@ -810,4 +810,6 @@
     <string name="roundtrip_test_stopped">η δοκιμή διακόπηκε</string>
     <string name="roundtrip_test_finished">η δοκιμή ολοκληρώθηκε</string>
     <string name="roundtrip_latency_ms">καθυστέρηση σε ms =</string>
+    <string name="conf_audio_out">Έξοδος</string>
+    <string name="conf_audio_in">Είσοδος</string>
 </resources>

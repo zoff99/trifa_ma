@@ -803,4 +803,6 @@
     <string name="roundtrip_test_stopped">test peatatud</string>
     <string name="roundtrip_test_finished">test lõpetatud</string>
     <string name="roundtrip_latency_ms">viivitus ms =</string>
+    <string name="conf_audio_out">Välja</string>
+    <string name="conf_audio_in">Sisse</string>
 </resources>

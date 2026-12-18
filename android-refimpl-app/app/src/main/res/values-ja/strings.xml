@@ -801,4 +801,6 @@
     <string name="roundtrip_test_stopped">テストを停止しました</string>
     <string name="roundtrip_test_finished">テストが完了しました</string>
     <string name="roundtrip_latency_ms">遅延 (ms) =</string>
+    <string name="conf_audio_out">出力</string>
+    <string name="conf_audio_in">入力</string>
 </resources>

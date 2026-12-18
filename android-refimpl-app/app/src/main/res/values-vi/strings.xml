@@ -801,4 +801,6 @@
     <string name="roundtrip_test_stopped">đã dừng kiểm tra</string>
     <string name="roundtrip_test_finished">kiểm tra hoàn tất</string>
     <string name="roundtrip_latency_ms">độ trễ tính bằng ms =</string>
+    <string name="conf_audio_out">Ra</string>
+    <string name="conf_audio_in">Vào</string>
 </resources>

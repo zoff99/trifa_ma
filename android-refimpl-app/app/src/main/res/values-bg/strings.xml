@@ -803,4 +803,6 @@
     <string name="roundtrip_test_stopped">тестът е спрян</string>
     <string name="roundtrip_test_finished">тестът приключи</string>
     <string name="roundtrip_latency_ms">закъснение в ms =</string>
+    <string name="conf_audio_out">Изход</string>
+    <string name="conf_audio_in">Вход</string>
 </resources>

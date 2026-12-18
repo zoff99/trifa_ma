@@ -803,4 +803,6 @@
     <string name="roundtrip_test_stopped">test gestopt</string>
     <string name="roundtrip_test_finished">test voltooid</string>
     <string name="roundtrip_latency_ms">vertraging in ms =</string>
+    <string name="conf_audio_out">Uit</string>
+    <string name="conf_audio_in">In</string>
 </resources>

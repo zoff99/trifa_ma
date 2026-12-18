@@ -801,4 +801,6 @@
     <string name="roundtrip_test_stopped">測試已停止</string>
     <string name="roundtrip_test_finished">測試已完成</string>
     <string name="roundtrip_latency_ms">延遲(ms)=</string>
+    <string name="conf_audio_out">輸出</string>
+    <string name="conf_audio_in">輸入</string>
 </resources>

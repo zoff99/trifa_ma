@@ -892,4 +892,6 @@
     <string name="roundtrip_test_stopped">teszt leállítva</string>
     <string name="roundtrip_test_finished">teszt befejezve</string>
     <string name="roundtrip_latency_ms">késleltetés ms-ban =</string>
+    <string name="conf_audio_out">Kimenet</string>
+    <string name="conf_audio_in">Bemenet</string>
 </resources>

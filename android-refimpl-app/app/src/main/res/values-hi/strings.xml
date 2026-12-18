@@ -827,4 +827,6 @@
     <string name="roundtrip_test_stopped">परीक्षण रोका गया</string>
     <string name="roundtrip_test_finished">परीक्षण पूरा हुआ</string>
     <string name="roundtrip_latency_ms">विलंब ms में =</string>
+    <string name="conf_audio_out">आउट</string>
+    <string name="conf_audio_in">इन</string>
 </resources>

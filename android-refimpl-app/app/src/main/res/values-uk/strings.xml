@@ -811,4 +811,6 @@
     <string name="roundtrip_test_stopped">тест зупинено</string>
     <string name="roundtrip_test_finished">тест завершено</string>
     <string name="roundtrip_latency_ms">затримка в ms =</string>
+    <string name="conf_audio_out">Вихід</string>
+    <string name="conf_audio_in">Вхід</string>
 </resources>

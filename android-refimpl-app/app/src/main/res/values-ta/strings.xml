@@ -803,4 +803,6 @@
     <string name="roundtrip_test_stopped">சோதனை நிறுத்தப்பட்டது</string>
     <string name="roundtrip_test_finished">சோதனை முடிந்தது</string>
     <string name="roundtrip_latency_ms">தாமதம் ms இல் =</string>
+    <string name="conf_audio_out">வெளியீடு</string>
+    <string name="conf_audio_in">உள்ளீடு</string>
 </resources>

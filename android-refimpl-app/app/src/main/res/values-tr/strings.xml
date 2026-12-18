@@ -830,4 +830,6 @@
     <string name="roundtrip_test_stopped">test durduruldu</string>
     <string name="roundtrip_test_finished">test tamamlandı</string>
     <string name="roundtrip_latency_ms">ms cinsinden gecikme =</string>
+    <string name="conf_audio_out">Çıkış</string>
+    <string name="conf_audio_in">Giriş</string>
 </resources>

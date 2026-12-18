@@ -954,4 +954,6 @@
     <string name="roundtrip_test_stopped">test stopped</string>
     <string name="roundtrip_test_finished">test finished</string>
     <string name="roundtrip_latency_ms">latency in ms =</string>
+    <string name="conf_audio_out">Out</string>
+    <string name="conf_audio_in">In</string>
 </resources>

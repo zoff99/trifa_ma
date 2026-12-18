@@ -844,4 +844,6 @@
     <string name="roundtrip_test_stopped">ಪರೀಕ್ಷೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ</string>
     <string name="roundtrip_test_finished">ಪರೀಕ್ಷೆ ಮುಗಿದಿದೆ</string>
     <string name="roundtrip_latency_ms">ವಿಳಂಬ ms ನಲ್ಲಿ =</string>
+    <string name="conf_audio_out">ಔಟ್</string>
+    <string name="conf_audio_in">ಇನ್</string>
 </resources>
