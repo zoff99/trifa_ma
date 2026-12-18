@@ -22,6 +22,7 @@ package com.luseen.autolinklibrary;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.os.SystemClock;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -60,6 +61,15 @@ public class EmojiTextViewLinks extends com.vanniktech.emoji.EmojiTextView
     private int emailModeColor = DEFAULT_COLOR;
     private int customModeColor = DEFAULT_COLOR;
     private int defaultSelectedColor = Color.LTGRAY;
+
+    /**
+     * A tap on a link also counts as a tap on the whole text view. This long
+     * after a link was tapped, the tap on the text is not a normal tap (ms).
+     */
+    private static final long LINK_CLICK_WINDOW_MS = 500L;
+
+    /** When a link in the text was tapped last (SystemClock.uptimeMillis), 0 = never. */
+    private long link_click_time_ms = 0L;
 
     public EmojiTextViewLinks(Context context, AttributeSet attrs)
     {
@@ -200,6 +210,8 @@ public class EmojiTextViewLinks extends com.vanniktech.emoji.EmojiTextView
                 @Override
                 public void onClick(View widget)
                 {
+                    // remember it: the click listener of the text view runs right after this
+                    link_click_time_ms = SystemClock.uptimeMillis();
                     if (autoLinkOnClickListener != null)
                     {
                         autoLinkOnClickListener.onAutoLinkTextClick(autoLinkItem.getAutoLinkMode(),
@@ -320,6 +332,18 @@ public class EmojiTextViewLinks extends com.vanniktech.emoji.EmojiTextView
     public void setCustomRegex(String regex)
     {
         this.customRegex = regex;
+    }
+
+    /**
+     * True if this tap was on a link (a link was tapped just now). Call it in
+     * the click listener of the text view: then the tap must only open the
+     * link dialog, not the message sheet. Each link tap is reported once.
+     */
+    public boolean link_was_just_clicked()
+    {
+        final long clicked = link_click_time_ms;
+        link_click_time_ms = 0L;
+        return (clicked > 0L) && ((SystemClock.uptimeMillis() - clicked) < LINK_CLICK_WINDOW_MS);
     }
 
     public void setAutoLinkOnClickListener(AutoLinkOnClickListener autoLinkOnClickListener)
