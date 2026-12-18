@@ -387,76 +387,7 @@ public class HelperMsgNotification
                             // FIX: Replaced the Math.random() action hack with a proper unique request code.
                             // This is the official Android way to force a PendingIntent to update without memory leaks.
                             int requestCode = (int) (System.currentTimeMillis() % VALUE_100000);
-                            PendingIntent pendingIntent = PendingIntent.getActivity(
-                                    context_s,
-                                    requestCode,
-                                    notificationIntent,
-                                    PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT
-                            );
-
-                            // Determine the correct channel for Android O+
-                            String channelId = MainActivity.channelId_newmessage_silent; // Safe fallback for pre-O
-                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
-                            {
-                                if (PREF__notification_sound && PREF__notification_vibrate)
-                                {
-                                    channelId = MainActivity.channelId_newmessage_sound_and_vibrate;
-                                }
-                                else if (PREF__notification_sound)
-                                {
-                                    channelId = MainActivity.channelId_newmessage_sound;
-                                }
-                                else if (PREF__notification_vibrate)
-                                {
-                                    channelId = MainActivity.channelId_newmessage_vibrate;
-                                }
-                            }
-
-                            NotificationCompat.Builder b = new NotificationCompat.Builder(context_s, channelId);
-
-                            // Pre-O manual sound/vibrate/lights
-                            if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O)
-                            {
-                                b.setLights(Color.parseColor("#ffce00"), VALUE_500, VALUE_500);
-                                if (PREF__notification_sound)
-                                {
-                                    b.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
-                                }
-                                if (PREF__notification_vibrate)
-                                {
-                                    b.setVibrate(new long[]{VALUE_100, VALUE_300});
-                                }
-                            }
-
-                            // Determine Title and Text based on privacy preferences
-                            String title = "TRIfA";
-                            String text = context_s.getString(R.string.MainActivity_notification_new_message2);
-
-                            if (PREF__notification_show_content)
-                            {
-                                if (nf_title != null && !nf_title.isEmpty())
-                                {
-                                    title = nf_title;
-                                }
-                                if (nf_text != null && !nf_text.isEmpty())
-                                {
-                                    text = nf_text;
-                                }
-                            }
-
-                            int totalUnread = get_total_unread_count();
-
-                            b.setSmallIcon(R.drawable.circle_orange) // Kept your exact icon!
-                                    .setContentTitle(title)
-                                    .setContentText(text)
-                                    .setNumber(totalUnread)
-                                    .setAutoCancel(true)
-                                    .setContentIntent(pendingIntent)
-                                    .setCategory(NotificationCompat.CATEGORY_MESSAGE) // Tells Android this is a chat message
-                                    .setPriority(NotificationCompat.PRIORITY_HIGH) // Ensures heads-up popup on older devices
-                                    .setStyle(new NotificationCompat.BigTextStyle().bigText(text)); // FIX: Expands beautifully for long messages!
-
-                            MainActivity.nmn3.notify(Notification_new_message_ID, b.build());
+                            show_notification(notificationIntent, requestCode);
                         }
                     }
                 }
@@ -464,6 +395,81 @@ public class HelperMsgNotification
                 {
                     e.printStackTrace();
                 }
+            }
+
+            /** Part of run(): builds and shows the message notification. */
+            private void show_notification(final Intent notificationIntent, final int requestCode) throws Exception
+            {
+                PendingIntent pendingIntent = PendingIntent.getActivity(
+                        context_s,
+                        requestCode,
+                        notificationIntent,
+                        PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT
+                );
+
+                // Determine the correct channel for Android O+
+                String channelId = MainActivity.channelId_newmessage_silent; // Safe fallback for pre-O
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
+                {
+                    if (PREF__notification_sound && PREF__notification_vibrate)
+                    {
+                        channelId = MainActivity.channelId_newmessage_sound_and_vibrate;
+                    }
+                    else if (PREF__notification_sound)
+                    {
+                        channelId = MainActivity.channelId_newmessage_sound;
+                    }
+                    else if (PREF__notification_vibrate)
+                    {
+                        channelId = MainActivity.channelId_newmessage_vibrate;
+                    }
+                }
+
+                NotificationCompat.Builder b = new NotificationCompat.Builder(context_s, channelId);
+
+                // Pre-O manual sound/vibrate/lights
+                if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O)
+                {
+                    b.setLights(Color.parseColor("#ffce00"), VALUE_500, VALUE_500);
+                    if (PREF__notification_sound)
+                    {
+                        b.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
+                    }
+                    if (PREF__notification_vibrate)
+                    {
+                        b.setVibrate(new long[]{VALUE_100, VALUE_300});
+                    }
+                }
+
+                // Determine Title and Text based on privacy preferences
+                String title = "TRIfA";
+                String text = context_s.getString(R.string.MainActivity_notification_new_message2);
+
+                if (PREF__notification_show_content)
+                {
+                    if (nf_title != null && !nf_title.isEmpty())
+                    {
+                        title = nf_title;
+                    }
+                    if (nf_text != null && !nf_text.isEmpty())
+                    {
+                        text = nf_text;
+                    }
+                }
+
+                int totalUnread = get_total_unread_count();
+
+                b.setSmallIcon(R.drawable.circle_orange) // Kept your exact icon!
+                        .setContentTitle(title)
+                        .setContentText(text)
+                        .setNumber(totalUnread)
+                        .setAutoCancel(true)
+                        .setContentIntent(pendingIntent)
+                        .setCategory(NotificationCompat.CATEGORY_MESSAGE) // Tells Android this is a chat message
+                        .setPriority(NotificationCompat.PRIORITY_HIGH) // Ensures heads-up popup on older devices
+                        .setStyle(new NotificationCompat.BigTextStyle().bigText(text)); // FIX: Expands beautifully for long messages!
+
+                MainActivity.nmn3.notify(Notification_new_message_ID, b.build());
             }
         };
 
