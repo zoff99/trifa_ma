@@ -695,6 +695,22 @@ public class FriendListFragment extends Fragment
         Log.i(TAG, "onStart");
     }
 
+    /** Hides the loading spinner of the friend list (friends, conferences and groups share it). */
+    synchronized static void hide_loading_progress()
+    {
+        try
+        {
+            if (fl_loading_progressbar != null)
+            {
+                fl_loading_progressbar.setVisibility(View.GONE);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     @Override
     public void onResume()
     {
@@ -923,32 +939,7 @@ public class FriendListFragment extends Fragment
             // reset friend update trigger timestamp
             add_all_friends_clear_last_trigger_ts = 0;
 
-            try
-            {
-                FriendListHolder.remove_progress_dialog();
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            try
-            {
-                ConferenceListHolder.remove_progress_dialog();
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            try
-            {
-                GroupListHolder.remove_progress_dialog();
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
+            hide_loading_progress();
 
             Log.i(TAG, "onResume");
         }
