@@ -19,15 +19,10 @@
     <string name="title_activity_share">فتح باستخدام TRIfAma</string>
     <string name="title_activity_maintenance">اعمال صيانة</string>
     <string name="settings_toolbar_title">الإعدادات</string>
-    <string name="pref_header_general">عام</string>
     <string name="pref_title_auto_accept_image">قبول الصور تلقائيا</string>
     <string name="pref_description_auto_accept_image">تنزيل الصور الواردة تلقائيا حتى 12 ميغابايت.</string>
     <string name="pref_title_video_uv_reversed">تبديل مستويات UV للفيديو</string>
     <string name="pref_description_video_uv_reversed">يبدل مستويات الألوان U/V لفيديو الكاميرا. استخدمه فقط إذا كانت ألوان الفيديو المرسل خاطئة أو مقلوبة على هاتفك.</string>
-    <string name="pref_title_software_echo_cancel">إلغاء الصدى</string>
-    <string name="pref_description_software_echo_cancel">استخدم إلغاء صدى البرنامج</string>
-    <string name="pref_title_higher_video_quality">جودة الفيديو</string>
-    <string name="pref_description_higher_video_quality">استخدام جودة فيديو أفضل. \nالتغيير يحتاج إلى RESTART!</string>
     <string name="pref_title_camera_get_preview_format">تنسيق معاينة الكاميرا</string>
     <string name="pref_description_camera_get_preview_format">يغير تنسيق البكسل لمعاينة الكاميرا. مطلوب فقط إذا ظهرت المعاينة بشكل خاطئ (مثل ألوان تالفة) على هاتفك.</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -59,22 +54,17 @@
     <string name="pref_description_U_keep_nospam">إبقاء قيمة NoSpam نفسها ثابتة.\n\nغير آمن: هذا يضعف الحماية من الرسائل المزعجة. فعّله فقط إذا كنت تفهم العواقب.</string>
     <string name="pref_title_allow_screen_off_in_audio_call">السماح بإطفاء الشاشة أثناء المكالمات</string>
     <string name="pref_description_allow_screen_off_in_audio_call">السماح بإطفاء الشاشة أثناء المكالمة الصوتية لتوفير البطارية. إذا ساءت المكالمات عند إطفاء الشاشة، عطّل هذا الخيار.</string>
-    <string name="pref_title_X_use_native_audio_play">نظام الصوت الأصلي</string>
-    <string name="pref_description_X_use_native_audio_play">!! تجريبي !!\nاستخدام الصوت الأصلي للتشغيل</string>
     <string name="pref_title_X_battery_saving_mode">وضع توفير البطارية (تجريبي)</string>
     <string name="pref_description_X_battery_saving_mode">يوفر بعض البطارية بجعل Tox ينام بين عمليات الفحص.\n\nالعيب: ترسل الرسائل وتصل ببطء أكبر، وقد توجد آثار جانبية أخرى. تجريبي.</string>
     <string name="pref_title_X_misc_button_enabled">زر الرسالة السريعة (تجريبي)</string>
     <string name="pref_description_X_misc_button_enabled">يعرض في شاشة المكالمة زرا يرسل رسالة ثابتة محددة مسبقا. تجريبي.</string>
     <string name="pref_title_X_eac_delay_ms">تأخير إلغاء الصدى (تجريبي)</string>
     <string name="pref_description_X_eac_delay_ms">التأخير (بالمللي ثانية) الذي يستخدمه مزيل الصدى لمطابقة إشارتي السماعة والميكروفون. غيّره فقط إذا كانت لديك مشكلة صدى وتعرف القيمة الصحيحة لجهازك. الافتراضي: 80 مللي ثانية.</string>
-    <string name="pref_title_add_friends_to_messages">أضف أصدقاء إلى الرسائل</string>
     <string-array name="pref_example_list_titles">
         <item>دائما</item>
         <item>عندما يكون ذلك ممكنا</item>
         <item>أبدا</item>
     </string-array>
-    <string name="pref_header_data_sync">البيانات</string>
-    <string name="pref_title_sync_frequency">تردد المزامنة</string>
     <string name="pref_title_min_audio_samplingrate_out">معدل أخذ عينات الصوت</string>
     <string name="pref_description_min_audio_samplingrate_out">معدل أخذ العينات 48000 هرتز هو الافتراضي ويعمل على معظم الأجهزة.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -102,8 +92,6 @@
         <item>60</item>
         <item>120</item>
     </string-array>
-    <string name="pref_title_system_sync_settings">إعدادات مزامنة النظام</string>
-    <string name="pref_header_notifications">إشعارات</string>
     <string name="pref_title_new_message_notifications">إخطارات رسالة جديدة</string>
     <string name="pref_title_ringtone">نغمة الرنين</string>
     <string name="pref_ringtone_silent">صامتة</string>
@@ -114,7 +102,6 @@
     <string name="cancel">إلغاء</string>
     <string name="MainActivity_profile">الملف الشخصي</string>
     <string name="MainActivity_settings">الإعدادات</string>
-    <string name="MainActivity_logout_login">تسجيل الخروج /تسجيل الدخول</string>
     <string name="MainActivity_maint">اعمال صيانة</string>
     <string name="MainActivity_about">حول</string>
     <string name="MainActivity_exit">خروج</string>
@@ -123,31 +110,21 @@
     <string name="MainActivity_busy">مشغول</string>
     <string name="MainActivity_no_button">لا</string>
     <string name="MainActivity_ok_take_me_there_button">حسنا ، خذني هناك</string>
-    <string name="MainActivity_info_dialog_title">INFO</string>
     <string name="MainActivity_add_to_batt_opt">الرجاء إضافة TRIfA إلى قائمة الاستثناءات لتحسين البطارية!</string>
     <string name="MainActivity_friend_is_typing">صديق يكتب ...</string>
-    <string name="MainActivity_notification_new_message">رسالة جديدة</string>
     <string name="MainActivity_notification_new_message2">رسالة جديدة</string>
     <string name="MainActivity_button_ok">حسنا</string>
     <string name="MainActivity_error_starting_email_app">خطأ في بدء تطبيق البريد الإلكتروني</string>
     <string name="MainActivity_no_email_app_found">لم يتم العثور على تطبيق بريد إلكتروني</string>
     <string name="MainActivity_toast_msg_deleted">تم حذف الرسائل</string>
-    <string name="MainActivity_toast_msg_exported">تم تصدير الرسائل</string>
     <string name="MainActivity_toast_msgs_deleted">تم حذف الرسائل</string>
-    <string name="MainActivity_notification_new_message3">رسالة جديدة</string>
-    <string name="MainActivity_notification_new_message4">رسالة جديدة</string>
-    <string name="MainActivity_notification_new_message5">رسالة جديدة</string>
     <string name="Aboutpage_0">TRIfA سجل الأعطال</string>
-    <string name="Aboutpage_2">إرسال تقرير الأعطال عبر البريد الإلكتروني</string>
-    <string name="Aboutpage_4">قراءة معلومات الأعطال ...</string>
     <string name="Aboutpage_5a">TRIfA عميل Tox لنظام Android</string>
     <string name="Aboutpage_5b">الإصدار:</string>
     <string name="Aboutpage_6">ما هو التوكس؟</string>
     <string name="Aboutpage_8">المكتبات المستخدمة:</string>
     <string name="AddFriendActivity_3">ToxID غير صحيح</string>
     <string name="AddFriendActivity_4">لا يوجد ToxID</string>
-    <string name="CallingActivity_0">تأخير الفيديو:</string>
-    <string name="CallingActivity_23">تأخير الفيديو:</string>
     <string name="ConferenceAudioActivity_10">قائمة المستخدم</string>
     <string name="ConferenceAudioActivity_17">اضغط للتحدث</string>
     <string name="ConferenceAudioActivity_18">تتحدث ...</string>
@@ -161,10 +138,8 @@
     <string name="layout___push_to_talk">اضغط للتحدث</string>
     <string name="layout___nick">الاسم المستعار:</string>
     <string name="layout___pubkey">المفتاح العمومي:</string>
-    <string name="layout___status">الحالة:</string>
     <string name="layout___alias">الاسم المستعار</string>
     <string name="layout___remove_friends_relay">إزالة تتابع الأصدقاء</string>
-    <string name="layout___friends_relay_pubkey">أصدقاء ترحيل Pubkey:</string>
     <string name="layout___waiting_for_orbot">في انتظار Orbot ...</string>
     <string name="layout___clear_glide_cache">مسح ذاكرة التخزين المؤقت الإنزلاق</string>
     <string name="layout___set_app_language">تعيين لغة التطبيق</string>
@@ -178,15 +153,7 @@
     <string name="layout___test_ringtone_sound">اختبار صوت نغمة الرنين</string>
     <string name="layout___export_tox_savedata_unsecure">تصدير بيانات tox المحفوظة *غير آمن*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * غير آمن *</string>
-    <string name="layout___click_image_to_change_your_avatar">انقر فوق الصورة لتغيير الصورة الرمزية الخاصة بك</string>
     <string name="layout___remove_own_relay">إزالة التتابع الخاصة</string>
-    <string name="layout___relay_pubkey">تتابع Pubkey:</string>
-    <string name="layout___new_random_nospam">NOSPAM عشوائي جديد</string>
-    <string name="layout___own_pubkey">Pubkey الخاصة:</string>
-    <string name="layout___copy_toxid">نسخ ToxID</string>
-    <string name="layout___your_toxidenticon">ToxIdenticon الخاص بك</string>
-    <string name="layout___active_network_connections">اتصالات الشبكة النشطة:</string>
-    <string name="layout___error_getting_active_network_connections">* خطأ في الحصول على اتصالات شبكة نشطة *</string>
     <string name="layout___set_password_or_skip">تعيين كلمة المرور أو التخطي. \n\nعند تحديد تخطي \nسيتم إنشاء كلمة المرور تلقائيًا \nلا يوجد خيار استرداد!</string>
     <string name="layout___password">كلمه السر</string>
     <string name="layout___password_again">أدخل كلمة السر مرة أخرى</string>
@@ -198,7 +165,6 @@
     <string name="layout___create_text_group">إنشاء مجموعة نصية</string>
     <string name="layout___create_audio_group">إنشاء مجموعة صوتية</string>
     <string name="layout___add_as_toxproxy">أضف باسم ToxProxy</string>
-    <string name="layout___peer_name">اسم الأقران</string>
     <string name="layout___online">عبر الانترنت</string>
     <string name="layout___copy">نسخ</string>
     <string name="layout___export">تصدير</string>
@@ -232,8 +198,6 @@
     <string name="pref_title_auto_accept_all_upto">قبول كل الملفات تلقائيا</string>
     <string name="pref_description_start_on_boot">تشغيل TRIfA تلقائيا بعد إقلاع الهاتف.\n\nعلى Android 10 والأحدث يجب أيضا السماح بـ \"الظهور فوق التطبيقات الأخرى\" لـ TRIfA؛ تشرح نافذة ذلك عند التفعيل.</string>
     <string name="pref_title_start_on_boot">التشغيل عند الإقلاع</string>
-    <string name="pref_description_compact_chatlist">عرض رسالة الدردشة أكثر ضغطًا مما يوفر مساحة</string>
-    <string name="pref_title_compact_chatlist">قائمة الدردشة المضغوطة</string>
     <string name="invite_friend_success">لقد تلقيت طلب صداقة</string>
     <string name="layout___create_new_public_group">إنشاء مجموعة عامة جديدة</string>
     <string name="layout___join_public_group">انضم إلى مجموعة عامة</string>
@@ -245,11 +209,6 @@
     <string name="pref_title_download_push_msg_app">الحصول على تطبيق Tox Push Message</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">السماح للتطبيقات الأخرى بمشاركة الملفات مع TRIfA من قائمة المشاركة في Android.</string>
     <string name="add_private_group_success">لقد قمت بإنشاء مجموعة خاصة</string>
-    <string name="pref_title_use_camera_x">إزالة الخلفية</string>
-    <string name="pref_description_enable_ngc_features">!! تجريبي !!
-\nهذا لا يعمل بشكل كامل !!</string>
-    <string name="pref_title_allow_enable_ngc_features">NGC - دردشات المجموعة الجديدة</string>
-    <string name="pref_description_toxirc_muted_peers_03">مستخدم كتم الصوت 3 (اتركه فارغا إذا لم يتم استخدامه)</string>
     <string name="add_public_group_success">لقد قمت بإنشاء مجموعة عامة</string>
     <string name="join_public_group_activity_help">انضم إلى مجموعة عامة باستخدام معرف المجموعة المحدد.</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">إلغاء نقل الملفات</string>
@@ -264,16 +223,13 @@
     <string name="FriendListHolder_toggle_notification_silent_title">تبديل الإعلام</string>
     <string name="FriendListHolder_toggle_notification_silent_message">هل تريد تبديل صمت الإشعارات لهذا الصديق؟</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">هل تريد ازالة صورة حسابك؟</string>
-    <string name="layout___own_pushurl">دفع URL:</string>
     <string name="pref_title_message_paging_num_msgs_per_page">الرسائل المحملة لكل محادثة</string>
     <string name="pref_description_message_paging_num_msgs_per_page">افتح المحادثات أسرع بتحميل أحدث N رسالة فقط. 0 يحمّل كل شيء. يظهر زر لتحميل كل الرسائل عند وجود رسائل أقدم.</string>
     <string name="pref_title_allow_push_server_ntfy">السماح بخادم الإشعارات ntfy.sh</string>
     <string name="pref_description_allow_push_server_ntfy">استخدام ntfy.sh لتوصيل الإشعارات.\n\nتحذير: ntfy.sh بلا حسابات ولا مصادقة. أي شخص يعرف رمز الإشعارات الخاص بك يمكنه الاشتراك ورؤية متى تتلقى الإشعارات (بيانات توقيت). فعّله فقط إذا كنت تقبل ذلك.</string>
     <string name="pref_description_speakerphone_tweak">حل للهواتف التي لا تتحول إلى مكبر الصوت أثناء المكالمة. فعّله فقط إذا كانت لديك هذه المشكلة.</string>
-    <string name="incoming_filetransfer_size_too_large">حجم الملف الوارد كبير جدًا. يمكن استلام الملفات التي تصل إلى 2 غيغابايت فقط.</string>
     <string name="layout___group_name">اسم المجموعة</string>
     <string name="pref_title_window_security">منع لقطات الشاشة</string>
-    <string name="title_activity_groupinfo">معلومات المجموعة</string>
     <string name="layout___create_new_private_group">إنشاء مجموعة خاصة جديدة</string>
     <string name="layout___audio_roundtrip_test_start">اختبار الكمون الصوتي</string>
     <string name="layout___export_tox_encrypted_files_unsecure">تصدير الملفات المشفرة
@@ -282,9 +238,6 @@
     <string name="layout___remove_own_pushurl">إزالة Push URL</string>
     <string name="layout___group_id">معرف مجموعة</string>
     <string name="add_public_group_activity_name">إنشاء مجموعة عامة</string>
-    <string name="pref_description_use_camera_x">!! تجريبي !!
-\nاستخدم CameraX وقم بإزالة الخلفية في مكالمات الفيديو
-\nقد لا يعمل هذا بشكل كامل حتى الآن ، يرجى توخي الحذر وعدم الاعتماد على هذا للعمل دائمًا!</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">ازالة صورة حسابك</string>
     <string name="title_activity_grouppeerinfo">مجموعة الأقران</string>
     <string name="pref_description_window_security">إخفاء محتوى TRIfA من لقطات الشاشة وتسجيل الشاشة ومعاينة التطبيقات الأخيرة (Android FLAG_SECURE).</string>
@@ -293,14 +246,10 @@
     <string name="MainActivity_setup_push_tip_text">لم تقم بتثبيت تطبيق Push Notification وإعداد إعلام Push Notification. ستعمل TRIfA بشكل كامل بدون إشعار الدفع ، ولكن يجب أن تكون متصلاً بالإنترنت باستمرار لتلقي الرسائل. مع التنبيه الفوري يمكنك حفظ البطارية وعرض النطاق الترددي للإنترنت.
 \n
 \nهل تريد أن ترى كيف يمكنك إعداد إشعارات الدفع الآن؟</string>
-    <string name="layout___group_myname2">اسمي في المجموعة:</string>
     <string name="pref_title_use_incognito_keyboard2">لوحة مفاتيح خفية</string>
     <string name="layout___add_friend">أضف صديق</string>
     <string name="pref_description_use_incognito_keyboard2">يطلب من لوحة المفاتيح ألا تتعلم الكلمات التي تكتبها أو تحفظها. لا تلتزم كل لوحات المفاتيح بذلك.</string>
     <string name="pref_title_use_push_service">استخدام خدمة الإشعارات</string>
-    <string name="pref_title_toxirc_muted_peers_01">تم كتم المستخدمين Toxirc Bridge</string>
-    <string name="pref_description_toxirc_muted_peers_01">مستخدم كتم الصوت 1 (اتركه فارغا إذا لم يتم استخدامه)</string>
-    <string name="layout___group_mypubjkey2">مفتاحي العام:</string>
     <string name="pref_title_custom_bootstrap_nodes">عقدة إقلاع مخصصة</string>
     <string name="pref_title_allow_open_encrypted_file_via_intent">فتح الملفات المشفرة بتطبيقات أخرى</string>
     <string name="add_group_activity_help">قم بإنشاء مجموعة خاصة جديدة (بدعوة فقط) باسم مجموعة محدد.</string>
@@ -311,21 +260,14 @@
     <string name="add_friend_success">لقد قمت بإضافة صديق جديد</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">إلغاء نقل الملفات</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">هل تريد إلغاء هذا الملف؟</string>
-    <string name="layout___group_name2">اسم المجموعة:</string>
-    <string name="layout___capabilities">الامكانيات:</string>
-    <string name="pref_description_toxirc_muted_peers_02">مستخدم كتم الصوت 2 (اتركه فارغا إذا لم يتم استخدامه)</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">استقبال الملفات المشاركة</string>
     <string name="add_private_group_failed">فشل إنشاء مجموعة خاصة</string>
     <string name="layout___conf_title">العنوان:</string>
-    <string name="layout___friends_pushurl">أصدقاء دفع URL:</string>
     <string name="title_activity_conferenceinfo">معلومات الاجتماع</string>
     <string name="add_group_activity_name">إنشاء مجموعة خاصة</string>
     <string name="group_message_list_activity_name">مجموعة</string>
     <string name="MainActivity_setup_push_tip_title">إعداد إعلام دفع</string>
-    <string name="layout___conf_id">معرف المؤتمر:</string>
-    <string name="layout___group_id2">معرف مجموعة:</string>
     <string name="layout___remove_friends_pushurl">إزالة الأصدقاء دفع URL</string>
-    <string name="layout___peer_first_join_date">تاريخ التسجيل الأول:</string>
     <string name="MainActivity_join_trifa_groupchat">الانضمام إلى مجموعة المعلومات</string>
     <string name="pref_title_notification_show_content">إظهار محتوى الإشعارات</string>
     <string name="layout___full_export">تصدير كامل (الكل في zip)</string>
@@ -341,7 +283,6 @@
     <string name="full_import_password_skip">استيراد بدون كلمة مرور</string>
     <string name="full_import_password_ok">استيراد</string>
     <string name="full_import_error_generic">فشل الاستيراد: %1$s</string>
-    <string name="full_import_error_encrypted">ملف zip محمي بكلمة مرور. أدخل كلمة المرور.</string>
     <string name="full_import_error_invalid">ملف zip ليس تصديرا كاملا صالحا من TRIfA (ملفات ضرورية مفقودة).</string>
     <string name="full_import_error_title">فشل الاستيراد</string>
     <string name="full_import_success_title">تم الاستيراد</string>
@@ -363,7 +304,6 @@
     <string name="full_export_password_ok">تصدير</string>
     <string name="full_export_folder_error">أُلغي التصدير: %1$s</string>
     <string name="full_export_error_generic">فشل التصدير: %1$s</string>
-    <string name="full_export_error_no_space">لا توجد مساحة كافية للتصدير</string>
     <string name="full_export_error_saf_create">تعذر إنشاء ملف zip في المجلد المختار</string>
     <string name="full_export_notification_channel">تصدير كامل</string>
     <string name="full_export_notification_running_title">تصدير TRIfA جارٍ</string>
@@ -450,12 +390,6 @@
     <string name="call_action_hangup">إنهاء</string>
     <string name="call_notification_ongoing">مكالمة جارية</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">اضغط مطولا لتسجيل رسالة صوتية</string>
-    <string name="layout___group_peerlimit">حد الأعضاء</string>
-    <string name="layout___group_message_stats">رسائل المجموعة:</string>
-    <string name="layout___friend_message_stats">الرسائل:</string>
-    <string name="layout___conf_message_stats">رسائل المؤتمر:</string>
-    <string name="layout___group_peerlimit2">حد الأعضاء:</string>
-    <string name="layout___ipaddress">IP:</string>
     <string name="layout___convert_outgoing_paths">تحويل مسارات الملفات الصادرة إلى TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">تحويل مسارات الملفات الصادرة</string>
     <string name="outgoing_path_migration_confirm_message">يغيّر هذا مسارات نقل الملفات الصادرة المحفوظة للأصدقاء والمجموعات من\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nإلى\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nلا يتم نقل الملفات أو إعادة تسميتها. لا تتغير المؤتمرات.</string>
@@ -494,7 +428,6 @@
     <string name="call_add_failed">تعذر بدء المكالمة</string>
     <string name="call_add_cancel">إلغاء</string>
     <string name="call_second_title">مكالمة ثانية</string>
-    <string name="call_second_incoming">مكالمة واردة من %1$s</string>
     <string name="call_second_incoming_video">مكالمة فيديو واردة</string>
     <string name="call_second_incoming_audio">مكالمة صوت واردة</string>
     <string name="call_second_accept">قبول</string>
@@ -505,7 +438,6 @@
     <string name="call_second_muted">مكتوم</string>
     <string name="call_swap_calls">تبديل المكالمتين</string>
     <string name="call_swap_calls_short">تبديل</string>
-    <string name="call_accept">قبول المكالمة</string>
     <string name="call_drag_to_answer">اسحب لأعلى للرد</string>
     <string name="call_drag_to_decline">اسحب لأعلى للرفض</string>
     <string name="call_audio">مكالمة صوتية</string>
@@ -524,12 +456,6 @@
     <string name="call_ns_label">NS</string>
     <string name="call_aec_toggle">إلغاء الصدى</string>
     <string name="call_ns_toggle">كبت الضوضاء</string>
-    <string name="call_label_camera">الكاميرا</string>
-    <string name="call_label_quality">الجودة</string>
-    <string name="call_label_mute">كتم</string>
-    <string name="call_label_muted">مكتوم</string>
-    <string name="call_label_end">إنهاء</string>
-    <string name="call_label_accept">قبول</string>
     <string name="main_select_count">تم تحديد %1$d</string>
     <string name="main_select_close_desc">إلغاء التحديد</string>
     <string name="main_select_all_desc">تحديد الكل</string>
@@ -755,13 +681,10 @@
     <string name="chat_ft_canceled">أُلغي</string>
     <string name="chat_ft_paused">متوقف مؤقتا</string>
     <string name="chat_ft_waiting_accept">بانتظار قبول الصديق...</string>
-    <string name="chat_ft_sent">أُرسلت</string>
     <string name="chat_ft_accept_this_file">قبول هذا الملف؟</string>
     <string name="chat_ft_accept">قبول</string>
     <string name="chat_ft_decline">رفض</string>
-    <string name="chat_ft_received">استُلمت</string>
     <string name="chat_ft_export">تصدير الملف إلى تخزين غير مشفر</string>
-    <string name="chat_ft_export_action">تصدير</string>
     <string name="chat_ft_exporting">تصدير الملف...</string>
     <string name="chat_ft_share">مشاركة الملف</string>
     <string name="chat_ft_cancel_transfer">إلغاء نقل الملف</string>
@@ -790,7 +713,6 @@
     <string name="chat_group_send_cancel">إلغاء</string>
     <string name="chat_group_send_unknown_name">صورة بلا اسم</string>
     <string name="chat_group_send_unknown_size">حجم غير معروف</string>
-    <string name="chat_quote_hint">رد على رسالة</string>
     <string name="chat_audio_permission_needed">يلزم إذن الميكروفون لتسجيل الرسائل الصوتية</string>
     <string name="chat_audio_temp_dir_failed">تعذر إنشاء مجلد التسجيلات الصوتية</string>
     <string name="chat_audio_start_failed">تعذر بدء التسجيل الصوتي</string>
@@ -806,7 +728,6 @@
     <string name="info_identity">الهوية</string>
     <string name="info_connection">الاتصال</string>
     <string name="info_preferences">التفضيلات</string>
-    <string name="info_manage">إدارة</string>
     <string name="info_tox_pubkey">مفتاح Tox العام</string>
     <string name="info_ip_address">عنوان IP</string>
     <string name="info_relay_pubkey">مفتاح المرحّل</string>
@@ -814,11 +735,9 @@
     <string name="info_capabilities">القدرات</string>
     <string name="info_first_joined">تاريخ الانضمام</string>
     <string name="info_group_role">دور المجموعة</string>
-    <string name="info_current_role">الدور الحالي</string>
     <string name="info_set_new_role">دور جديد</string>
     <string name="info_apply_role">تطبيق</string>
     <string name="info_notifications">إشعارات</string>
-    <string name="info_peer_notifications">إشعارات العضو</string>
     <string name="info_kick_peer">طرد العضو من المجموعة</string>
     <string name="info_cancel">إلغاء</string>
     <string name="info_remove">إزالة</string>

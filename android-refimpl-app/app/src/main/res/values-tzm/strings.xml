@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pref_title_higher_audio_quality">Taɣara n Ugeṛḍ</string>
-    <string name="pref_title_higher_video_quality">Taɣara n Uvidyu</string>
-    <string name="pref_header_general">Amatay</string>
     <string name="settings_toolbar_title">Tisɣal</string>
     <string name="title_activity_maintenance">Tanṭṭuft</string>
     <string name="title_activity_share">Ṛẓem s TRIfAma</string>

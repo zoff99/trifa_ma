@@ -19,15 +19,10 @@
     <string name="title_activity_share">باز کردن با TRIfAma</string>
     <string name="title_activity_maintenance">نگهداری</string>
     <string name="settings_toolbar_title">تنظیمات</string>
-    <string name="pref_header_general">عمومی</string>
     <string name="pref_title_auto_accept_image">پذیرش خودکار تصاویر</string>
     <string name="pref_description_auto_accept_image">بارگیری خودکار تصاویر و عکس‌های دریافتی تا ۱۲ مگابایت.</string>
     <string name="pref_title_video_uv_reversed">جابه‌جایی صفحه‌های UV ویدیو</string>
     <string name="pref_description_video_uv_reversed">صفحه‌های رنگی U/V ویدیوی دوربین را جابه‌جا می‌کند. فقط وقتی استفاده کنید که رنگ‌های ویدیوی ارسالی در گوشی شما اشتباه یا جابه‌جا است.</string>
-    <string name="pref_title_software_echo_cancel">لغو اکو</string>
-    <string name="pref_description_software_echo_cancel">از لغو اکو نرم افزار استفاده کنید</string>
-    <string name="pref_title_higher_video_quality">کیفیت فیلم</string>
-    <string name="pref_description_higher_video_quality">از کیفیت فیلم بهتر استفاده کنید. \nتغییر نیاز به مجدد دارد!</string>
     <string name="pref_title_camera_get_preview_format">قالب پیش‌نمایش دوربین</string>
     <string name="pref_description_camera_get_preview_format">قالب پیکسل پیش‌نمایش دوربین را تغییر می‌دهد. فقط وقتی لازم است که پیش‌نمایش در گوشی شما اشتباه دیده شود (مثلا رنگ‌های خراب).</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -59,22 +54,17 @@
     <string name="pref_description_U_keep_nospam">مقدار NoSpam ثابت بماند.\n\nناامن: این کار محافظت در برابر هرزنامه را ضعیف می‌کند. فقط اگر پیامدها را می‌دانید فعال کنید.</string>
     <string name="pref_title_allow_screen_off_in_audio_call">خاموش شدن صفحه در تماس</string>
     <string name="pref_description_allow_screen_off_in_audio_call">اجازه دهید صفحه در تماس صوتی خاموش شود تا باتری ذخیره شود. اگر با خاموش شدن صفحه تماس‌ها مشکل دارند، این را غیرفعال کنید.</string>
-    <string name="pref_title_X_use_native_audio_play">سیستم صوتی بومی</string>
-    <string name="pref_description_X_use_native_audio_play">!! آزمایشی !!\nاستفاده از صدای بومی برای پخش</string>
     <string name="pref_title_X_battery_saving_mode">حالت صرفه‌جویی باتری (آزمایشی)</string>
     <string name="pref_description_X_battery_saving_mode">با خواباندن Tox بین بررسی‌ها کمی در مصرف باتری صرفه‌جویی می‌کند.\n\nعیب: پیام‌ها کندتر فرستاده و دریافت می‌شوند و ممکن است عوارض دیگری هم داشته باشد. آزمایشی.</string>
     <string name="pref_title_X_misc_button_enabled">دکمه پیام سریع (آزمایشی)</string>
     <string name="pref_description_X_misc_button_enabled">در صفحه تماس دکمه‌ای نشان می‌دهد که یک پیام ثابت می‌فرستد. آزمایشی.</string>
     <string name="pref_title_X_eac_delay_ms">تأخیر حذف پژواک (آزمایشی)</string>
     <string name="pref_description_X_eac_delay_ms">تأخیری (به میلی‌ثانیه) که حذف‌کننده پژواک برای هم‌تراز کردن سیگنال بلندگو و میکروفون به کار می‌برد. فقط اگر مشکل پژواک دارید و مقدار درست دستگاه خود را می‌دانید تغییر دهید. پیش‌فرض: 80 ms.</string>
-    <string name="pref_title_add_friends_to_messages">دوستان را به پیام ها اضافه کنید</string>
     <string-array name="pref_example_list_titles">
         <item>همیشه</item>
         <item>در صورت امکان</item>
         <item>هرگز</item>
     </string-array>
-    <string name="pref_header_data_sync">داده ها</string>
-    <string name="pref_title_sync_frequency">فرکانس همگام سازی</string>
     <string name="pref_title_min_audio_samplingrate_out">نرخ نمونه‌برداری صدا</string>
     <string name="pref_description_min_audio_samplingrate_out">نرخ نمونه‌برداری 48000 Hz پیش‌فرض است و روی بیشتر دستگاه‌ها کار می‌کند.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -102,8 +92,6 @@
         <item>60</item>
         <item>120</item>
     </string-array>
-    <string name="pref_title_system_sync_settings">تنظیمات همگام سازی سیستم</string>
-    <string name="pref_header_notifications">اطلاعیه</string>
     <string name="pref_title_new_message_notifications">اعلان های پیام جدید</string>
     <string name="pref_title_ringtone">آهنگ زنگ</string>
     <string name="pref_ringtone_silent">بی صدا</string>
@@ -114,7 +102,6 @@
     <string name="cancel">لغو</string>
     <string name="MainActivity_profile">مشخصات</string>
     <string name="MainActivity_settings">تنظیمات</string>
-    <string name="MainActivity_logout_login">ورود /ورود</string>
     <string name="MainActivity_maint">نگهداری</string>
     <string name="MainActivity_about">در باره</string>
     <string name="MainActivity_exit">خروج</string>
@@ -123,31 +110,21 @@
     <string name="MainActivity_busy">مشغول</string>
     <string name="MainActivity_no_button">نه</string>
     <string name="MainActivity_ok_take_me_there_button">خوب ، من را آنجا ببر</string>
-    <string name="MainActivity_info_dialog_title">اطلاعات</string>
     <string name="MainActivity_add_to_batt_opt">لطفاً برای استفاده از Batteryoptimization ، TRIfA را به لیست استثناء اضافه کنید!</string>
     <string name="MainActivity_friend_is_typing">دوست در حال تایپ کردن است ...</string>
-    <string name="MainActivity_notification_new_message">پیام جدید</string>
     <string name="MainActivity_notification_new_message2">پیام جدید</string>
     <string name="MainActivity_button_ok">خوب</string>
     <string name="MainActivity_error_starting_email_app">خطا در شروع برنامه ایمیل</string>
     <string name="MainActivity_no_email_app_found">هیچ برنامه ایمیل یافت نشد</string>
     <string name="MainActivity_toast_msg_deleted">پیام ها حذف شدند</string>
-    <string name="MainActivity_toast_msg_exported">پیام ها صادر شد</string>
     <string name="MainActivity_toast_msgs_deleted">پیام ها حذف شدند</string>
-    <string name="MainActivity_notification_new_message3">پیام جدید</string>
-    <string name="MainActivity_notification_new_message4">پیام جدید</string>
-    <string name="MainActivity_notification_new_message5">پیام جدید</string>
     <string name="Aboutpage_0">TRIfA Crashlog</string>
-    <string name="Aboutpage_2">گزارش Crash را از طریق ایمیل ارسال کنید</string>
-    <string name="Aboutpage_4">خواندن اطلاعات خرابی ...</string>
     <string name="Aboutpage_5a">TRIfA a Tox Client برای Android</string>
     <string name="Aboutpage_5b">نسخه:</string>
     <string name="Aboutpage_6">Tox چیست؟</string>
     <string name="Aboutpage_8">کتابخانه های استفاده شده:</string>
     <string name="AddFriendActivity_3">ToxID نادرست</string>
     <string name="AddFriendActivity_4">بدون ToxID</string>
-    <string name="CallingActivity_0">تأخیر ویدیو:</string>
-    <string name="CallingActivity_23">تأخیر ویدیو:</string>
     <string name="ConferenceAudioActivity_10">لیست کاربران</string>
     <string name="ConferenceAudioActivity_17">فشار به صحبت کردن</string>
     <string name="ConferenceAudioActivity_18">صحبت کردن ...</string>
@@ -161,10 +138,8 @@
     <string name="layout___push_to_talk">فشار به صحبت کردن</string>
     <string name="layout___nick">نام مستعار:</string>
     <string name="layout___pubkey">Pubkey:</string>
-    <string name="layout___status">وضعیت:</string>
     <string name="layout___alias">نام مستعار</string>
     <string name="layout___remove_friends_relay">رله Friends را حذف کنید</string>
-    <string name="layout___friends_relay_pubkey">دوستان رله Pubkey:</string>
     <string name="layout___waiting_for_orbot">منتظر Orbot ...</string>
     <string name="layout___clear_glide_cache">پاک کردن حافظه نهان</string>
     <string name="layout___set_app_language">تنظیم زبان برنامه</string>
@@ -178,15 +153,7 @@
     <string name="layout___test_ringtone_sound">تست صدای زنگ</string>
     <string name="layout___export_tox_savedata_unsecure">صادرات توکس ذخیره شده * ناامن *</string>
     <string name="layout___im_port_tox_savadata_unsecure">وارد کردن داده ذخیره شده tox *ناامن*</string>
-    <string name="layout___click_image_to_change_your_avatar">روی تصویر کلیک کنید تا آواتار خود را تغییر دهید</string>
     <string name="layout___remove_own_relay">رله خود را حذف کنید</string>
-    <string name="layout___relay_pubkey">رله Pubkey:</string>
-    <string name="layout___new_random_nospam">NOSPAM تصادفی جدید</string>
-    <string name="layout___own_pubkey">Pubkey خود:</string>
-    <string name="layout___copy_toxid">ToxID را کپی کنید</string>
-    <string name="layout___your_toxidenticon">ToxIdenticon شما</string>
-    <string name="layout___active_network_connections">اتصالات فعال شبکه:</string>
-    <string name="layout___error_getting_active_network_connections">* در دریافت اتصالات شبکه فعال خطا *</string>
     <string name="layout___set_password_or_skip">گذرواژه یا جست و خیز را تنظیم کنید. \n\nوقتی انتخاب می کنید برای پرش از \nکلمه کلیدی به صورت خودکار ایجاد می شود \nگزینه بازیابی وجود ندارد!</string>
     <string name="layout___password">کلمه عبور</string>
     <string name="layout___password_again">رمز عبور دوباره</string>
@@ -198,7 +165,6 @@
     <string name="layout___create_text_group">ایجاد گروه متن</string>
     <string name="layout___create_audio_group">ایجاد گروه صوتی</string>
     <string name="layout___add_as_toxproxy">به عنوان ToxProxy اضافه کنید</string>
-    <string name="layout___peer_name">نام همسالان</string>
     <string name="layout___online">برخط</string>
     <string name="layout___copy">کپی</string>
     <string name="layout___export">صادرات</string>
@@ -208,7 +174,6 @@
     <string name="group_message_list_activity_name">گروه</string>
     <string name="conference_audio_activity_player_name">پخش کننده کنفرانس صوتی</string>
     <string name="title_activity_conferenceinfo">اطلاعات کنفرانس</string>
-    <string name="title_activity_groupinfo">اطلاعات گروه</string>
     <string name="title_activity_grouppeerinfo">اطلاعات همتایان گروه</string>
     <string name="title_activity_export">صادر کردن</string>
     <string name="pref_title_auto_accept_video">پذیرش خودکار ویدیوها</string>
@@ -248,7 +213,6 @@
     <string name="full_import_password_skip">ورود بدون رمز</string>
     <string name="full_import_password_ok">ورود</string>
     <string name="full_import_error_generic">ورود ناموفق: %1$s</string>
-    <string name="full_import_error_encrypted">فایل zip رمز دارد. لطفاً رمز را وارد کنید.</string>
     <string name="full_import_error_invalid">فایل zip یک خروجی کامل معتبر TRIfA نیست (فایل‌های لازم موجود نیست).</string>
     <string name="full_import_error_title">ورود کامل ناموفق</string>
     <string name="full_import_success_title">ورود کامل انجام شد</string>
@@ -270,7 +234,6 @@
     <string name="full_export_password_ok">صادرات</string>
     <string name="full_export_folder_error">خروجی لغو شد: %1$s</string>
     <string name="full_export_error_generic">خروجی ناموفق: %1$s</string>
-    <string name="full_export_error_no_space">فضای کافی برای خروجی نیست</string>
     <string name="full_export_error_saf_create">ساخت فایل zip در پوشه انتخابی ممکن نشد</string>
     <string name="full_export_notification_channel">خروجی کامل</string>
     <string name="full_export_notification_running_title">خروجی کامل TRIfA در جریان</string>
@@ -329,8 +292,6 @@
     <string name="pref_description_window_security">محتوای TRIfA را از اسکرین‌شات، ضبط صفحه و پیش‌نمایش برنامه‌های اخیر پنهان می‌کند (Android FLAG_SECURE).</string>
     <string name="pref_title_message_paging_num_msgs_per_page">پیام‌های بارگذاری در هر گفتگو</string>
     <string name="pref_description_message_paging_num_msgs_per_page">گفتگوها را با بارگذاری فقط N پیام جدید سریع‌تر باز کنید. 0 همه را بارگذاری می‌کند. وقتی پیام قدیمی‌تر هست، دکمه بارگذاری همه دیده می‌شود.</string>
-    <string name="pref_title_compact_chatlist">فهرست گفتگو فشرده</string>
-    <string name="pref_description_compact_chatlist">نمایش پیام‌ها به‌صورت فشرده برای صرفه‌جویی در جا</string>
     <string name="pref_title_notification_show_content">نمایش محتوای اعلان</string>
     <string name="pref_description_notification_show_content">فرستنده و متن پیام را در اعلان‌ها نشان می‌دهد. برای پنهان کردن محتوا روی صفحه قفل خاموش کنید.</string>
     <string name="pref_title_use_push_service">استفاده از سرویس push</string>
@@ -356,16 +317,8 @@
     <string name="pref_description_use_surface_incoming_video">ویدیوی دریافتی را به جای bitmap مستقیم روی یک سطح نشان می‌دهد. از تماس بعدی اعمال می‌شود. بزرگ‌نمایی دو انگشتی از نمایشگر معمولی استفاده می‌کند. اگر ویدیوی ورودی درست نشان داده نمی‌شود، خاموش کنید.</string>
     <string name="pref_title_X_tox_set_do_not_sync_av">همگام نکردن صدا/تصویر (آزمایشی)</string>
     <string name="pref_description_X_tox_set_do_not_sync_av">همگام‌سازی جریان صدا و تصویر را متوقف می‌کند. آخرین راه‌حل اگر تماس‌های تصویری مدام شکست می‌خورند. آزمایشی.</string>
-    <string name="pref_title_use_camera_x">حذف پس‌زمینه</string>
-    <string name="pref_description_use_camera_x">!! آزمایشی !!\nاستفاده از CameraX و حذف پس‌زمینه در تماس تصویری\nشاید هنوز کامل کار نکند، مراقب باشید و به کار کردن همیشگی آن تکیه نکنید!</string>
-    <string name="pref_title_allow_enable_ngc_features">NGC - گفتگوی گروهی جدید</string>
-    <string name="pref_description_enable_ngc_features">!! آزمایشی !!\nکامل کار نمی‌کند!!</string>
     <string name="pref_title_X_audio_play_buffer_custom">بافر پخش صدا (آزمایشی)</string>
     <string name="pref_description_X_audio_play_buffer_custom">اندازه بافر پخش صدا (بایت) را برای رفع صدای بریده یا با تأخیر تغییر می‌دهد. 0 از مقدار خودکار استفاده می‌کند. فقط اگر مشکل پخش دارید تغییر دهید.</string>
-    <string name="pref_title_toxirc_muted_peers_01">کاربران بی‌صدای پل Toxirc</string>
-    <string name="pref_description_toxirc_muted_peers_01">کاربر بی‌صدا 1 (اگر لازم نیست خالی بگذارید)</string>
-    <string name="pref_description_toxirc_muted_peers_02">کاربر بی‌صدا 2 (اگر لازم نیست خالی بگذارید)</string>
-    <string name="pref_description_toxirc_muted_peers_03">کاربر بی‌صدا 3 (اگر لازم نیست خالی بگذارید)</string>
     <string name="add_group_activity_help">ساخت یک گروه خصوصی جدید (فقط با دعوت) با نام گروه داده شده.</string>
     <string name="add_public_group_activity_help">ساخت یک گروه عمومی جدید با نام گروه داده شده.</string>
     <string name="join_public_group_activity_help">پیوستن به یک گروه عمومی با شناسه گروه داده شده.</string>
@@ -415,25 +368,10 @@
     <string name="ProfileActivity_delete_avatar_dialog_title">حذف تصویر نمایه</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">می‌خواهید تصویر نمایه خود را حذف کنید؟</string>
     <string name="messages_search_default_text">جستجو...</string>
-    <string name="incoming_filetransfer_size_too_large">فایل ورودی بیش از حد بزرگ است. فقط فایل‌های تا 2 گیگابایت دریافت می‌شوند.</string>
     <string name="layout___group_name">نام گروه</string>
     <string name="layout___group_id">شناسه گروه</string>
-    <string name="layout___peer_first_join_date">تاریخ اولین پیوستن:</string>
-    <string name="layout___conf_id">شناسه کنفرانس:</string>
     <string name="layout___conf_title">عنوان:</string>
-    <string name="layout___group_id2">شناسه گروه:</string>
-    <string name="layout___group_name2">نام گروه:</string>
-    <string name="layout___group_peerlimit">سقف اعضا</string>
-    <string name="layout___group_myname2">نام من در گروه:</string>
-    <string name="layout___group_mypubjkey2">کلید عمومی من:</string>
-    <string name="layout___group_message_stats">پیام‌های گروه:</string>
-    <string name="layout___friend_message_stats">پیام‌ها:</string>
-    <string name="layout___conf_message_stats">پیام‌های کنفرانس:</string>
-    <string name="layout___group_peerlimit2">سقف اعضا:</string>
-    <string name="layout___capabilities">قابلیت‌ها:</string>
-    <string name="layout___ipaddress">IP:</string>
     <string name="layout___remove_friends_pushurl">حذف URL push دوست</string>
-    <string name="layout___friends_pushurl">URL push دوست:</string>
     <string name="layout___convert_outgoing_paths">تبدیل مسیر فایل‌های ارسالی به TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">تبدیل مسیر فایل‌های ارسالی</string>
     <string name="outgoing_path_migration_confirm_message">این کار مسیرهای ذخیره‌شده انتقال فایل ارسالی دوستان و گروه‌ها را از\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nبه\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nتغییر می‌دهد. فایل‌ها جابه‌جا یا تغییر نام نمی‌شوند. کنفرانس‌ها تغییر نمی‌کنند.</string>
@@ -454,7 +392,6 @@
     <string name="layout___delete_group_system_msgs">حذف پیام‌های سیستم</string>
     <string name="layout___load_network_connections">بارگذاری اتصال‌های شبکه</string>
     <string name="layout___remove_own_pushurl">حذف URL push</string>
-    <string name="layout___own_pushurl">URL push:</string>
     <string name="layout___delete_messages_files_only">فقط حذف پیام‌ها و فایل‌ها</string>
     <string name="layout___fullscreen">تمام‌صفحه</string>
     <string name="message_fullscreen_activity_name">پیام</string>
@@ -487,7 +424,6 @@
     <string name="call_add_failed">شروع تماس ممکن نشد</string>
     <string name="call_add_cancel">لغو</string>
     <string name="call_second_title">تماس دوم</string>
-    <string name="call_second_incoming">تماس از %1$s</string>
     <string name="call_second_incoming_video">تماس تصویری ورودی</string>
     <string name="call_second_incoming_audio">تماس صوتی ورودی</string>
     <string name="call_second_accept">پذیرش</string>
@@ -498,7 +434,6 @@
     <string name="call_second_muted">بی‌صدا</string>
     <string name="call_swap_calls">جابه‌جایی دو تماس</string>
     <string name="call_swap_calls_short">جابه‌جایی</string>
-    <string name="call_accept">پذیرش تماس</string>
     <string name="call_drag_to_answer">برای پاسخ بالا بکشید</string>
     <string name="call_drag_to_decline">برای رد بالا بکشید</string>
     <string name="call_audio">تماس صوتی</string>
@@ -517,12 +452,6 @@
     <string name="call_ns_label">NS</string>
     <string name="call_aec_toggle">حذف پژواک</string>
     <string name="call_ns_toggle">کاهش نویز</string>
-    <string name="call_label_camera">دوربین</string>
-    <string name="call_label_quality">کیفیت</string>
-    <string name="call_label_mute">بی‌صدا</string>
-    <string name="call_label_muted">بی‌صدا</string>
-    <string name="call_label_end">پایان</string>
-    <string name="call_label_accept">پذیرش</string>
     <string name="main_select_count">%1$d انتخاب شد</string>
     <string name="main_select_close_desc">لغو انتخاب</string>
     <string name="main_select_all_desc">انتخاب همه</string>
@@ -740,13 +669,10 @@
     <string name="chat_ft_canceled">لغو شد</string>
     <string name="chat_ft_paused">مکث</string>
     <string name="chat_ft_waiting_accept">در انتظار پذیرش دوست...</string>
-    <string name="chat_ft_sent">ارسال شد</string>
     <string name="chat_ft_accept_this_file">این فایل پذیرفته شود؟</string>
     <string name="chat_ft_accept">پذیرش</string>
     <string name="chat_ft_decline">رد</string>
-    <string name="chat_ft_received">دریافت شد</string>
     <string name="chat_ft_export">خروجی فایل به حافظه بدون رمز</string>
-    <string name="chat_ft_export_action">صادرات</string>
     <string name="chat_ft_exporting">خروجی فایل...</string>
     <string name="chat_ft_share">اشتراک فایل</string>
     <string name="chat_ft_cancel_transfer">لغو انتقال فایل</string>
@@ -775,7 +701,6 @@
     <string name="chat_group_send_cancel">لغو</string>
     <string name="chat_group_send_unknown_name">تصویر بی‌نام</string>
     <string name="chat_group_send_unknown_size">اندازه نامعلوم</string>
-    <string name="chat_quote_hint">پاسخ به پیام</string>
     <string name="chat_audio_permission_needed">برای ضبط پیام صوتی اجازه میکروفون لازم است</string>
     <string name="chat_audio_temp_dir_failed">ساخت پوشه ضبط صدا ممکن نشد</string>
     <string name="chat_audio_start_failed">شروع ضبط صدا ممکن نشد</string>
@@ -791,7 +716,6 @@
     <string name="info_identity">هویت</string>
     <string name="info_connection">اتصال</string>
     <string name="info_preferences">ترجیحات</string>
-    <string name="info_manage">مدیریت</string>
     <string name="info_tox_pubkey">کلید عمومی Tox</string>
     <string name="info_ip_address">نشانی IP</string>
     <string name="info_relay_pubkey">کلید عمومی رله</string>
@@ -799,11 +723,9 @@
     <string name="info_capabilities">قابلیت‌ها</string>
     <string name="info_first_joined">اولین پیوستن</string>
     <string name="info_group_role">نقش در گروه</string>
-    <string name="info_current_role">نقش فعلی</string>
     <string name="info_set_new_role">نقش جدید</string>
     <string name="info_apply_role">اعمال</string>
     <string name="info_notifications">اطلاعیه</string>
-    <string name="info_peer_notifications">اعلان‌های عضو</string>
     <string name="info_kick_peer">اخراج عضو از گروه</string>
     <string name="info_cancel">لغو</string>
     <string name="info_remove">حذف</string>

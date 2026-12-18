@@ -21,18 +21,12 @@
     <string name="title_activity_share">TRIfAma ile aç</string>
     <string name="title_activity_maintenance">Bakım</string>
     <string name="settings_toolbar_title">Ayarlar</string>
-    <string name="pref_header_general">Genel</string>
     <string name="pref_title_auto_accept_image">Resimleri otomatik kabul et</string>
     <string name="pref_description_auto_accept_image">Gelen resim ve fotoğrafları 12 MB\'a kadar otomatik indir.</string>
     <string name="pref_title_auto_accept_video">Videoları otomatik kabul et</string>
     <string name="pref_description_auto_accept_video">Gelen videoları 40 MB\'a kadar otomatik indir.</string>
     <string name="pref_title_video_uv_reversed">Video UV düzlemlerini değiştir</string>
     <string name="pref_description_video_uv_reversed">Kamera videosunun U/V renk düzlemlerini yer değiştirir. Yalnızca giden video telefonunuzda yanlış veya karışık renkler gösteriyorsa kullanın.</string>
-    <string name="pref_title_software_echo_cancel">Yankı giderme</string>
-    <string name="pref_description_software_echo_cancel">Yazılımsal Yankı Giderme Kullan</string>
-    <string name="pref_title_higher_video_quality">Video Kalitesi</string>
-    <string name="pref_description_higher_video_quality">Daha iyi Video kalitesi kullan.
-\nDeğişiklik YENİDEN BAŞLATMA gerektirir!</string>
     <string name="pref_title_camera_get_preview_format">Kamera önizleme biçimi</string>
     <string name="pref_description_camera_get_preview_format">Kamera önizlemesinin piksel biçimini değiştirir. Yalnızca önizleme telefonunuzda yanlış görünüyorsa (örneğin bozuk renkler) gerekir.</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -62,17 +56,12 @@
     <string name="pref_description_U_keep_nospam">Aynı NoSpam değerini sabit tut.\n\nGüvensiz: bu, spam korumasını zayıflatır. Yalnızca sonuçlarını anlıyorsanız etkinleştirin.</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Aramada ekran kapanabilir</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Pil tasarrufu için sesli arama sırasında ekranın kapanmasına izin ver. Ekran kapalıyken aramalar sorun çıkarırsa bunu kapatın.</string>
-    <string name="pref_title_X_use_native_audio_play">Yerel Ses Sistemi</string>
-    <string name="pref_description_X_use_native_audio_play">!! Deneysel !!\nSes çalmak için yerel ses sistemini kullan</string>
     <string name="pref_title_X_battery_saving_mode">Pil tasarruf modu (deneysel)</string>
     <string name="pref_description_X_battery_saving_mode">Tox\'un kontroller arasında uyumasına izin vererek biraz pil tasarrufu sağlar.\n\nDezavantaj: mesajlar daha yavaş gönderilir ve ulaşır, başka yan etkiler de olabilir. Deneysel.</string>
     <string name="pref_title_X_misc_button_enabled">Hızlı mesaj düğmesi (deneysel)</string>
     <string name="pref_description_X_misc_button_enabled">Arama ekranında sabit bir mesaj gönderen bir düğme gösterir. Deneysel.</string>
     <string name="pref_title_X_eac_delay_ms">Yankı giderme gecikmesi (deneysel)</string>
     <string name="pref_description_X_eac_delay_ms">Yankı gidericinin hoparlör ve mikrofon sinyallerini hizalamak için kullandığı gecikme (ms). Yalnızca yankı sorununuz varsa ve cihazınız için doğru değeri biliyorsanız değiştirin. Varsayılan: 80 ms.</string>
-    <string name="pref_title_add_friends_to_messages">Arkadaşlarınızı mesajlara ekleyin</string>
-    <string name="pref_header_data_sync">Veri ve eşzamanlama</string>
-    <string name="pref_title_sync_frequency">Eşzamanlama sıklığı</string>
     <string name="pref_title_min_audio_samplingrate_out">Ses örnekleme hızı</string>
     <string name="pref_description_min_audio_samplingrate_out">48000 Hz ses örnekleme hızı varsayılandır ve çoğu cihazda çalışır.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -100,8 +89,6 @@
         <item>60</item>
         <item>120</item>
     </string-array>
-    <string name="pref_title_system_sync_settings">Sistem eşzamanlama ayarları</string>
-    <string name="pref_header_notifications">Bildirimler</string>
     <string name="pref_title_new_message_notifications">Yeni mesaj bildirimleri</string>
     <string name="pref_title_ringtone">Zil sesi</string>
     <string name="pref_ringtone_silent">Sessiz</string>
@@ -112,7 +99,6 @@
     <string name="cancel">İptal</string>
     <string name="MainActivity_profile">Profil</string>
     <string name="MainActivity_settings">Ayarlar</string>
-    <string name="MainActivity_logout_login">Oturum Kapat/Aç</string>
     <string name="MainActivity_maint">Bakım</string>
     <string name="MainActivity_about">Hakkında</string>
     <string name="MainActivity_exit">Çıkış</string>
@@ -121,31 +107,21 @@
     <string name="MainActivity_busy">Meşgul</string>
     <string name="MainActivity_no_button">hayır</string>
     <string name="MainActivity_ok_take_me_there_button">Tamam, beni oraya götür</string>
-    <string name="MainActivity_info_dialog_title">BİLGİ</string>
     <string name="MainActivity_add_to_batt_opt">Lütfen pil tasarrufu için istisna listesine TRIfA\'yı ekleyin!</string>
     <string name="MainActivity_friend_is_typing">arkadaş yazıyor ...</string>
-    <string name="MainActivity_notification_new_message">yeni Mesaj</string>
     <string name="MainActivity_notification_new_message2">yeni Mesaj</string>
     <string name="MainActivity_button_ok">Tamam</string>
     <string name="MainActivity_error_starting_email_app">E-posta Uygulaması başlatılırken hata oluştu</string>
     <string name="MainActivity_no_email_app_found">E-posta Uygulaması bulunamadı</string>
     <string name="MainActivity_toast_msg_deleted">Mesajlar silindi</string>
-    <string name="MainActivity_toast_msg_exported">Mesajlar dışa aktarıldı</string>
     <string name="MainActivity_toast_msgs_deleted">Mesajlar silindi</string>
-    <string name="MainActivity_notification_new_message3">yeni Mesaj</string>
-    <string name="MainActivity_notification_new_message4">yeni Mesaj</string>
-    <string name="MainActivity_notification_new_message5">yeni Mesaj</string>
     <string name="Aboutpage_0">TRIfA Çökme Günlüğü</string>
-    <string name="Aboutpage_2">E-posta ile çökme bildirimi gönder</string>
-    <string name="Aboutpage_4">çökme bilgisi okunuyor ...</string>
     <string name="Aboutpage_5a">TRIfA Android için bir Tox İstemcisi</string>
     <string name="Aboutpage_5b">Sürüm:</string>
     <string name="Aboutpage_6">Tox nedir?</string>
     <string name="Aboutpage_8">kullanılan kütüphaneler:</string>
     <string name="AddFriendActivity_3">yanlış ToxID</string>
     <string name="AddFriendActivity_4">ToxID yok</string>
-    <string name="CallingActivity_0">Video Gecikmesi:</string>
-    <string name="CallingActivity_23">Video Gecikmesi:</string>
     <string name="ConferenceAudioActivity_10">Kullanıcı listesi</string>
     <string name="ConferenceAudioActivity_17">Konuşmak için bas</string>
     <string name="ConferenceAudioActivity_18">konuşuyor ...</string>
@@ -160,10 +136,8 @@
     <string name="layout___push_to_talk">Konuşmak için bas</string>
     <string name="layout___nick">Takma ad:</string>
     <string name="layout___pubkey">Ortak anahtar:</string>
-    <string name="layout___status">Durum:</string>
     <string name="layout___alias">Takma ad</string>
     <string name="layout___remove_friends_relay">Friends Relay\'i kaldır</string>
-    <string name="layout___friends_relay_pubkey">Friends Relay Ortak Anahtarı:</string>
     <string name="layout___waiting_for_orbot">Orbot bekleniyor ...</string>
     <string name="layout___clear_glide_cache">Glide önbelleğini temizle</string>
     <string name="layout___set_app_language">Uygulama dilini ayarla</string>
@@ -177,15 +151,7 @@
     <string name="layout___test_ringtone_sound">Zil sesini test et</string>
     <string name="layout___export_tox_savedata_unsecure">tox kayıt verilerini dışa aktar *güvenli değil*</string>
     <string name="layout___im_port_tox_savadata_unsecure">tox kayıt verilerini içe aktar *güvenli değil*</string>
-    <string name="layout___click_image_to_change_your_avatar">Avatarınızı değiştirmek için Resim\'i tıklayın</string>
     <string name="layout___remove_own_relay">kendi Relay\'ini kaldır</string>
-    <string name="layout___relay_pubkey">Relay Ortak Anahtarı:</string>
-    <string name="layout___new_random_nospam">yeni Rastgele NOSPAM</string>
-    <string name="layout___own_pubkey">Kendi Ortak Anahtarınız:</string>
-    <string name="layout___copy_toxid">ToxID\'yi kopyala</string>
-    <string name="layout___your_toxidenticon">ToxIdenticon\'unuz</string>
-    <string name="layout___active_network_connections">etkin Ağ Bağlantıları:</string>
-    <string name="layout___error_getting_active_network_connections">*etkin ağ bağlantıları alınırken hata oluştu*</string>
     <string name="layout___set_password_or_skip">Parola Ayarla veya atla.
 \n
 \nAtlamayı seçtiğinizde otomatik
@@ -201,7 +167,6 @@
     <string name="layout___create_text_group">Metin Grubu Oluştur</string>
     <string name="layout___create_audio_group">Ses Grubu Oluştur</string>
     <string name="layout___add_as_toxproxy">ToxProxy olarak ekle</string>
-    <string name="layout___peer_name">eş adı</string>
     <string name="layout___online">Çevrim içi</string>
     <string name="layout___copy">Kopyala</string>
     <string name="layout___export">Dışa aktar</string>
@@ -235,35 +200,21 @@
     <string name="layout___iobrowser_start">şifrelenmiş depolamaya göz at</string>
     <string name="pref_description_start_on_boot">Telefon açıldıktan sonra TRIfA\'yı otomatik başlat.\n\nAndroid 10 ve sonrasında TRIfA için \"Diğer uygulamaların üzerinde göster\" izni de vermelisiniz; etkinleştirdiğinizde bir pencere bunu açıklar.</string>
     <string name="pref_title_start_on_boot">Açılışta başlat</string>
-    <string name="pref_description_compact_chatlist">Alandan kazanmak için sohbet listesini daha sıkı bir şekilde görüntüleyin</string>
-    <string name="pref_title_compact_chatlist">Sohbet Listesini Sıkıştır</string>
     <string name="layout___export_tox_encrypted_chats_unsecure">şifreli sohbetleri dışa aktar *güvenli değil*</string>
     <string name="layout___export_tox_encrypted_files_unsecure">şifreli dosyaları dışa aktar *güvenli değil*</string>
     <string name="pref_description_window_security">TRIfA içeriğini ekran görüntülerinde, ekran kayıtlarında ve son uygulamalar önizlemesinde gizle (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">Ekran görüntülerini engelle</string>
-    <string name="pref_description_toxirc_muted_peers_03">Sesi Kapatılan Kullanıcı 3 (kullanılmıyorsa boş bırakın)</string>
-    <string name="pref_description_toxirc_muted_peers_02">Sesi Kapatılan Kullanıcı 2 (kullanılmıyorsa boş bırakın)</string>
-    <string name="pref_description_toxirc_muted_peers_01">Sesi Kapatılan Kullanıcı 1 (kullanılmıyorsa boş bırakın)</string>
-    <string name="pref_title_toxirc_muted_peers_01">Toxirc Köprüsü Sesi Kapatılan Kullanıcılar</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Diğer uygulamaların Android paylaşım menüsüyle TRIfA\'ya dosya paylaşmasına izin ver.</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Paylaşılan dosyaları al</string>
     <string name="pref_title_use_push_service">Anında bildirim hizmetini kullan</string>
     <string name="pref_description_use_push_service">Tox\'u sürekli bağlı tutmak yerine uyandırma bildirimleri (Google FCM veya UnifiedPush) alarak pil ve veri tasarrufu yapın.\n\nDezavantaj: TRIfA, Tox dışında HTTPS ile anında bildirim sunucularıyla konuşur; bu, ne zaman mesaj aldığınızı açığa çıkarabilir. Tox Push Message uygulamasının yüklü olması gerekir. Yalnızca bunu kabul ediyorsanız etkinleştirin.</string>
-    <string name="layout___own_pushurl">Push URL\'si:</string>
     <string name="layout___remove_own_pushurl">Push URL\'sini kaldır</string>
-    <string name="layout___friends_pushurl">Arkadaşlar Push URL\'si:</string>
     <string name="layout___remove_friends_pushurl">Arkadaşlar Push URL\'sini kaldır</string>
     <string name="pref_title_download_push_msg_app">Tox Push Message uygulamasını al</string>
     <string name="layout___conf_title">Başlık:</string>
-    <string name="layout___conf_id">Konferans kimliği:</string>
     <string name="title_activity_conferenceinfo">Konferans bilgisi</string>
     <string name="pref_title_speakerphone_tweak">Hoparlör düzeltmesi</string>
     <string name="pref_description_speakerphone_tweak">Arama sırasında hoparlöre geçmeyen telefonlar için geçici çözüm. Yalnızca bu sorununuz varsa etkinleştirin.</string>
-    <string name="pref_title_use_camera_x">Arka planı kaldır</string>
-    <string name="pref_description_use_camera_x">!! Deneysel !!
-\nGörüntülü görüşmelerde CameraX kullan ve arka planı kaldır
-\nBu henüz tam olarak çalışmayabilir, lütfen dikkatli olun ve bunun her zaman işe yarayacağına güvenmeyin!</string>
-    <string name="layout___capabilities">Yetenekler:</string>
     <string name="pref_title_use_incognito_keyboard2">Gizli klavye</string>
     <string name="pref_description_use_incognito_keyboard2">Klavyeden yazdığınız kelimeleri öğrenmemesini ve saklamamasını iste. Her klavye buna uymaz.</string>
     <string name="MainActivity_setup_push_tip_title">Anında Bildirim Kurulumu</string>
@@ -290,16 +241,11 @@
     <string name="join_public_group_joined">Herkese açık gruba katıldınız</string>
     <string name="add_private_group_failed">Özel grup oluşturulamadı</string>
     <string name="add_private_group_success">Özel bir grup oluşturdunuz</string>
-    <string name="layout___group_mypubjkey2">Ortak Anahtarım:</string>
-    <string name="layout___group_name2">Grup Adı:</string>
-    <string name="title_activity_groupinfo">Grup bilgisi</string>
     <string name="join_public_group_failed">Herkese açık gruba katılma başarısız oldu</string>
     <string name="add_public_group_failed">Herkese açık grup oluşturulamadı</string>
     <string name="add_friend_success">Yeni bir arkadaş eklediniz</string>
-    <string name="layout___group_id2">Grup Kimliği:</string>
     <string name="add_public_group_success">Herkese açık bir grup oluşturdunuz</string>
     <string name="add_friend_failed">Arkadaş eklenemedi</string>
-    <string name="layout___group_myname2">Gruptaki adım:</string>
     <string name="pref_title_custom_bootstrap_nodes">Özel önyükleme düğümü</string>
     <string name="title_activity_grouppeerinfo">Grup Eş Bilgisi</string>
     <string name="FriendListHolder_toggle_notification_silent_title">Bildirimi değiştir</string>
@@ -310,12 +256,8 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">Dosya aktarımını iptal et</string>
     <string name="pref_title_allow_open_encrypted_file_via_intent">Şifreli dosyaları diğer uygulamalarla aç</string>
     <string name="pref_description_allow_open_encrypted_file_via_intent">Diğer uygulamaların TRIfA\'nın şifreli deposundaki dosyaları doğrudan açmasına izin ver.\n\nUyarı: kötü amaçlı bir uygulama bunu şifreli deponuzdaki diğer dosyaları okumak için kullanabilir. Yalnızca gerekirse etkinleştirin.</string>
-    <string name="pref_title_allow_enable_ngc_features">NGC - Yeni Grup Sohbetleri</string>
     <string name="pref_title_allow_push_server_ntfy">ntfy.sh bildirim sunucusuna izin ver</string>
     <string name="pref_description_allow_push_server_ntfy">Anında bildirim için ntfy.sh kullan.\n\nUyarı: ntfy.sh\'ın hesabı veya kimlik doğrulaması yoktur. Bildirim belirtecinizi öğrenen herkes abone olup ne zaman bildirim aldığınızı görebilir (zaman meta verisi). Yalnızca bunu kabul ediyorsanız etkinleştirin.</string>
-    <string name="pref_description_enable_ngc_features">!! Deneysel !!
-\nBu tam olarak çalışmıyor!!</string>
-    <string name="incoming_filetransfer_size_too_large">Gelen dosya boyutu çok büyük. Yalnızca 2 GB\'a kadar olan dosyalar alınabilir.</string>
     <string name="pref_title_message_paging_num_msgs_per_page">Sohbet başına yüklenen mesaj</string>
     <string name="pref_description_message_paging_num_msgs_per_page">Yalnızca en yeni N mesajı yükleyerek sohbetleri daha hızlı açın. 0 hepsini yükler. Daha eski mesajlar varsa tümünü yükleme düğmesi görünür.</string>
     <string name="invite_friend_success">Bir arkadaşlık isteği aldınız</string>
@@ -328,14 +270,7 @@
     <string name="pref_title_mic_gain_factor_toggle">Mikrofon sesini azalt</string>
     <string name="pref_description_mic_gain_factor_toggle">Mikrofonunuz çok yüksek veya hassassa bunu açın; yukarıdaki kazanç kaydırıcısı sesi artırmak yerine azaltır.</string>
     <string name="MainActivity_join_trifa_groupchat">Bilgi Grubuna Katıl</string>
-    <string name="layout___peer_first_join_date">İlk Katılım Tarihi:</string>
-    <string name="layout___conf_message_stats">Konferanstaki Mesajlar:</string>
-    <string name="layout___group_peerlimit2">Eş Sınırı:</string>
-    <string name="layout___group_peerlimit">Eş Sınırı</string>
-    <string name="layout___friend_message_stats">Mesajlar:</string>
     <string name="layout___delete_group_system_msgs">Sistem Mesajlarını Sil</string>
-    <string name="layout___group_message_stats">Gruptaki Mesajlar:</string>
-    <string name="layout___ipaddress">IP:</string>
     <string name="pref_description_notification_show_content">Bildirimlerde göndereni ve mesaj metnini göster. Kilit ekranında içeriği gizlemek için kapatın.</string>
     <string name="pref_title_notification_show_content">Bildirim içeriğini göster</string>
     <string name="MainActivity_manually_logged_out_true">etkinleştir</string>
@@ -354,7 +289,6 @@
     <string name="full_import_password_skip">Şifresiz içe aktar</string>
     <string name="full_import_password_ok">İçe aktar</string>
     <string name="full_import_error_generic">Aktarım hatası: %1$s</string>
-    <string name="full_import_error_encrypted">Zip dosyası şifre korumalı. Lütfen şifreyi girin.</string>
     <string name="full_import_error_invalid">Zip dosyası geçerli bir TRIfA tam dışa aktarımı değil (gerekli dosyalar eksik).</string>
     <string name="full_import_error_title">İçe aktarım BAŞARISIZ</string>
     <string name="full_import_success_title">İçe aktarım TAMAM</string>
@@ -376,7 +310,6 @@
     <string name="full_export_password_ok">Dışa aktar</string>
     <string name="full_export_folder_error">Aktarım iptal: %1$s</string>
     <string name="full_export_error_generic">Aktarım hatası: %1$s</string>
-    <string name="full_export_error_no_space">Dışa aktarım için yeterli boş alan yok</string>
     <string name="full_export_error_saf_create">Seçilen klasörde zip dosyası oluşturulamadı</string>
     <string name="full_export_notification_channel">Tam dışa aktarım</string>
     <string name="full_export_notification_running_title">TRIfA dışa aktarımı sürüyor</string>
@@ -496,7 +429,6 @@
     <string name="call_add_failed">Arama başlatılamadı</string>
     <string name="call_add_cancel">İptal</string>
     <string name="call_second_title">İkinci arama</string>
-    <string name="call_second_incoming">%1$s arıyor</string>
     <string name="call_second_incoming_video">Gelen görüntülü arama</string>
     <string name="call_second_incoming_audio">Gelen sesli arama</string>
     <string name="call_second_accept">Kabul et</string>
@@ -507,7 +439,6 @@
     <string name="call_second_muted">sessiz</string>
     <string name="call_swap_calls">İki aramayı değiştir</string>
     <string name="call_swap_calls_short">Değiştir</string>
-    <string name="call_accept">Aramayı kabul et</string>
     <string name="call_drag_to_answer">Cevap için yukarı çek</string>
     <string name="call_drag_to_decline">Ret için yukarı çek</string>
     <string name="call_audio">Sesli arama</string>
@@ -526,12 +457,6 @@
     <string name="call_ns_label">NS</string>
     <string name="call_aec_toggle">Yankı giderme</string>
     <string name="call_ns_toggle">Gürültü azaltma</string>
-    <string name="call_label_camera">Kamera</string>
-    <string name="call_label_quality">Kalite</string>
-    <string name="call_label_mute">Sessiz</string>
-    <string name="call_label_muted">Sessiz</string>
-    <string name="call_label_end">Bitir</string>
-    <string name="call_label_accept">Kabul et</string>
     <string name="main_select_count">%1$d seçildi</string>
     <string name="main_select_close_desc">Seçimi iptal et</string>
     <string name="main_select_all_desc">Tümünü seç</string>
@@ -749,13 +674,10 @@
     <string name="chat_ft_canceled">İptal edildi</string>
     <string name="chat_ft_paused">Duraklatıldı</string>
     <string name="chat_ft_waiting_accept">Arkadaşın kabul etmesi bekleniyor...</string>
-    <string name="chat_ft_sent">Gönderildi</string>
     <string name="chat_ft_accept_this_file">Bu dosya alınsın mı?</string>
     <string name="chat_ft_accept">Kabul et</string>
     <string name="chat_ft_decline">Reddet</string>
-    <string name="chat_ft_received">Alındı</string>
     <string name="chat_ft_export">Dosyayı şifresiz depolamaya aktar</string>
-    <string name="chat_ft_export_action">Dışa aktar</string>
     <string name="chat_ft_exporting">Dosya aktarılıyor...</string>
     <string name="chat_ft_share">Dosya paylaş</string>
     <string name="chat_ft_cancel_transfer">Dosya aktarımını iptal et</string>
@@ -784,7 +706,6 @@
     <string name="chat_group_send_cancel">İptal</string>
     <string name="chat_group_send_unknown_name">Adsız resim</string>
     <string name="chat_group_send_unknown_size">Boyut bilinmiyor</string>
-    <string name="chat_quote_hint">Mesaja yanıt</string>
     <string name="chat_audio_permission_needed">Sesli mesaj kaydetmek için mikrofon izni gerekli</string>
     <string name="chat_audio_temp_dir_failed">Ses kayıt klasörü oluşturulamadı</string>
     <string name="chat_audio_start_failed">Ses kaydı başlatılamadı</string>
@@ -800,7 +721,6 @@
     <string name="info_identity">Kimlik</string>
     <string name="info_connection">Bağlantı</string>
     <string name="info_preferences">Tercihler</string>
-    <string name="info_manage">Yönet</string>
     <string name="info_tox_pubkey">Tox açık anahtar</string>
     <string name="info_ip_address">IP adresi</string>
     <string name="info_relay_pubkey">Röle açık anahtar</string>
@@ -808,11 +728,9 @@
     <string name="info_capabilities">Yetenekler</string>
     <string name="info_first_joined">İlk katılım</string>
     <string name="info_group_role">Grup rolü</string>
-    <string name="info_current_role">Mevcut rol</string>
     <string name="info_set_new_role">Yeni rol</string>
     <string name="info_apply_role">Uygula</string>
     <string name="info_notifications">Bildirimler</string>
-    <string name="info_peer_notifications">Eş bildirimleri</string>
     <string name="info_kick_peer">Eşi gruptan at</string>
     <string name="info_cancel">İptal</string>
     <string name="info_remove">Kaldır</string>

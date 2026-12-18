@@ -23,17 +23,12 @@
     <!-- Strings related to Settings -->
     <!-- Strings related to Settings -->
     <!-- Strings related to Settings -->
-    <string name="pref_header_general">ಸಾಮಾನ್ಯ</string>
     <string name="pref_title_auto_accept_image">ಚಿತ್ರಗಳನ್ನು ಸ್ವಯಂ ಸ್ವೀಕರಿಸಿ</string>
     <string name="pref_description_auto_accept_image">ಬರುವ 12 MB ವರೆಗಿನ ಚಿತ್ರಗಳು ಮತ್ತು ಫೋಟೋಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
     <string name="pref_title_auto_accept_video">ವೀಡಿಯೊಗಳನ್ನು ಸ್ವಯಂ ಸ್ವೀಕರಿಸಿ</string>
     <string name="pref_description_auto_accept_video">ಬರುವ 40 MB ವರೆಗಿನ ವೀಡಿಯೊಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
     <string name="pref_title_video_uv_reversed">ವೀಡಿಯೊ UV ಪ್ಲೇನ್‌ಗಳನ್ನು ಬದಲಿಸಿ</string>
     <string name="pref_description_video_uv_reversed">ಕ್ಯಾಮೆರಾ ವೀಡಿಯೊದ U/V ಬಣ್ಣದ ಪ್ಲೇನ್‌ಗಳನ್ನು ಅದಲುಬದಲು ಮಾಡುತ್ತದೆ. ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಕಳುಹಿಸುವ ವೀಡಿಯೊ ಬಣ್ಣಗಳು ತಪ್ಪಾಗಿದ್ದರೆ ಅಥವಾ ಅದಲುಬದಲಾಗಿದ್ದರೆ ಮಾತ್ರ ಬಳಸಿ.</string>
-    <string name="pref_title_software_echo_cancel">ಪ್ರತಿಧ್ವನಿ ರದ್ದತಿ</string>
-    <string name="pref_description_software_echo_cancel">ಸಾಫ್ಟ್‌ವೇರ್ ಎಕೋ ರದ್ದತಿ ಬಳಸಿ</string>
-    <string name="pref_title_higher_video_quality">ವೀಡಿಯೊ ಗುಣಮಟ್ಟ</string>
-    <string name="pref_description_higher_video_quality">ಉತ್ತಮ ವೀಡಿಯೊ ಗುಣಮಟ್ಟವನ್ನು ಬಳಸಿ. Change n ಬದಲಾವಣೆಗೆ RESTART ಅಗತ್ಯವಿದೆ!</string>
     <string name="pref_title_video_cam_resolution">ಕ್ಯಾಮೆರಾ ರೆಸಲ್ಯೂಶನ್</string>
     <string name="pref_description_video_cam_resolution">ಕಳುಹಿಸುವ ವೀಡಿಯೊದ ರೆಸಲ್ಯೂಶನ್. ಹೆಚ್ಚಿನದು ಚೆನ್ನಾಗಿ ಕಾಣುತ್ತದೆ, ಆದರೆ ಹೆಚ್ಚು ಡೇಟಾ ಮತ್ತು CPU ಬಳಸುತ್ತದೆ.</string>
     <string-array name="pref_video_cam_resolution_titles">
@@ -74,17 +69,12 @@
     <string name="pref_description_U_keep_nospam">ಅದೇ NoSpam ಮೌಲ್ಯವನ್ನು ಸ್ಥಿರವಾಗಿ ಇರಿಸಿ.\n\nಅಸುರಕ್ಷಿತ: ಇದು ಸ್ಪ್ಯಾಮ್ ರಕ್ಷಣೆಯನ್ನು ದುರ್ಬಲಗೊಳಿಸುತ್ತದೆ. ಪರಿಣಾಮಗಳು ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
     <string name="pref_title_allow_screen_off_in_audio_call">ಕರೆಯಲ್ಲಿ ಪರದೆ ಆಫ್ ಆಗಲು ಬಿಡಿ</string>
     <string name="pref_description_allow_screen_off_in_audio_call">ಬ್ಯಾಟರಿ ಉಳಿಸಲು ಧ್ವನಿ ಕರೆಯ ಸಮಯದಲ್ಲಿ ಪರದೆ ಆಫ್ ಆಗಲು ಬಿಡಿ. ಪರದೆ ಆಫ್ ಆದಾಗ ಕರೆಗಳು ಸರಿಯಾಗಿ ನಡೆಯದಿದ್ದರೆ ಇದನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.</string>
-    <string name="pref_title_X_use_native_audio_play">Native Audio System</string>
-    <string name="pref_description_X_use_native_audio_play">!! ಪ್ರಾಯೋಗಿಕ !!\nಧ್ವನಿ ಪ್ಲೇ ಮಾಡಲು ನೇಟಿವ್ ಆಡಿಯೋ ಬಳಸಿ</string>
     <string name="pref_title_X_battery_saving_mode">ಬ್ಯಾಟರಿ ಉಳಿತಾಯ ಮೋಡ್ (ಪ್ರಾಯೋಗಿಕ)</string>
     <string name="pref_description_X_battery_saving_mode">ಪರಿಶೀಲನೆಗಳ ನಡುವೆ Tox ನಿದ್ರಿಸಲು ಬಿಟ್ಟು ಸ್ವಲ್ಪ ಬ್ಯಾಟರಿ ಉಳಿಸುತ್ತದೆ.\n\nಕೊರತೆ: ಸಂದೇಶಗಳು ನಿಧಾನವಾಗಿ ಹೋಗುತ್ತವೆ ಮತ್ತು ಬರುತ್ತವೆ, ಇತರ ಅಡ್ಡಪರಿಣಾಮಗಳೂ ಇರಬಹುದು. ಪ್ರಾಯೋಗಿಕ.</string>
     <string name="pref_title_X_misc_button_enabled">ತ್ವರಿತ ಸಂದೇಶ ಬಟನ್ (ಪ್ರಾಯೋಗಿಕ)</string>
     <string name="pref_description_X_misc_button_enabled">ಕರೆ ಪರದೆಯಲ್ಲಿ ಸ್ಥಿರ ಸಂದೇಶ ಕಳುಹಿಸುವ ಬಟನ್ ತೋರಿಸುತ್ತದೆ. ಪ್ರಾಯೋಗಿಕ.</string>
     <string name="pref_title_X_eac_delay_ms">ಪ್ರತಿಧ್ವನಿ ರದ್ದತಿ ವಿಳಂಬ (ಪ್ರಾಯೋಗಿಕ)</string>
     <string name="pref_description_X_eac_delay_ms">ಸ್ಪೀಕರ್ ಮತ್ತು ಮೈಕ್ರೋಫೋನ್ ಸಂಕೇತಗಳನ್ನು ಹೊಂದಿಸಲು ಪ್ರತಿಧ್ವನಿ ರದ್ದತಿ ಬಳಸುವ ವಿಳಂಬ (ms). ಪ್ರತಿಧ್ವನಿ ಸಮಸ್ಯೆ ಇದ್ದು ನಿಮ್ಮ ಸಾಧನಕ್ಕೆ ಸರಿಯಾದ ಮೌಲ್ಯ ಗೊತ್ತಿದ್ದರೆ ಮಾತ್ರ ಬದಲಿಸಿ. ಡೀಫಾಲ್ಟ್: 80 ms.</string>
-    <string name="pref_title_add_friends_to_messages">Add friends to messages</string>
-    <string name="pref_header_data_sync">Data &amp; sync</string>
-    <string name="pref_title_sync_frequency">Sync frequency</string>
     <string name="pref_title_min_audio_samplingrate_out">ಆಡಿಯೋ ಮಾದರಿ ದರ</string>
     <string name="pref_description_min_audio_samplingrate_out">48000 Hz ಆಡಿಯೋ ಮಾದರಿ ದರ ಡೀಫಾಲ್ಟ್ ಆಗಿದ್ದು ಹೆಚ್ಚಿನ ಸಾಧನಗಳಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -112,8 +102,6 @@
         <item>60</item>
         <item>120</item>
     </string-array>
-    <string name="pref_title_system_sync_settings">System sync settings</string>
-    <string name="pref_header_notifications">Notifications</string>
     <string name="pref_title_new_message_notifications">New message notifications</string>
     <string name="pref_title_ringtone">Ringtone</string>
     <string name="pref_ringtone_silent">ಮೌನ</string>
@@ -131,7 +119,6 @@
     <!-- Java Source texts -->
     <string name="MainActivity_profile">ಪ್ರೊಫೈಲ್</string>
     <string name="MainActivity_settings">ಸಂಯೋಜನೆ</string>
-    <string name="MainActivity_logout_login">ಲಾಗ್ ಔಟ್/ಲಾಗಿನ್ ಮಾಡಿ</string>
     <string name="MainActivity_maint">ನಿರ್ವಹಣೆ</string>
     <string name="MainActivity_about">ನಮ್ಮ ಬಗ್ಗೆ</string>
     <string name="MainActivity_exit">ನಿರ್ಗಮನ</string>
@@ -140,31 +127,21 @@
     <string name="MainActivity_busy">ನಿರತನಾಗಿರುವೆ</string>
     <string name="MainActivity_no_button">ಇಲ್ಲ</string>
     <string name="MainActivity_ok_take_me_there_button">ಓಕೆ ಅಲ್ಲಿಗೆ ಕರೆದುಕೊಂಡು ಹೋಗು</string>
-    <string name="MainActivity_info_dialog_title">ಮಾಹಿತಿ</string>
     <string name="MainActivity_add_to_batt_opt">Please add TRIfA to the exception list for Batteryoptimization!</string>
     <string name="MainActivity_friend_is_typing">ಗೆಳೆಯ ಟೈಪಿಸುತ್ತಿದ್ದಾನೆ..</string>
-    <string name="MainActivity_notification_new_message">ಹೊಸ  ಸಂದೇಶ</string>
     <string name="MainActivity_notification_new_message2">ಹೊಸ ಸಂದೇಶ</string>
     <string name="MainActivity_button_ok">ಸರಿ</string>
     <string name="MainActivity_error_starting_email_app">ಇಮೇಲ್ ಅಪ್ಲಿಕೇಶನ್ ಶುರುವಾಗುವಾಗ ತಪ್ಪಿದೆ</string>
     <string name="MainActivity_no_email_app_found">ಇಮೇಲ್ ಅಪ್ಲಿಕೇಶನ್ ಸಿಗಲಿಲ್ಲ </string>
     <string name="MainActivity_toast_msg_deleted">ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ</string>
-    <string name="MainActivity_toast_msg_exported">ಸಂದೇಶಗಳನ್ನು ರಫ್ತು ಮಾಡಲಾಗಿದೆ</string>
     <string name="MainActivity_toast_msgs_deleted">ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ</string>
-    <string name="MainActivity_notification_new_message3">ಹೊಸ ಸಂದೇಶ</string>
-    <string name="MainActivity_notification_new_message4">ಹೊಸ ಸಂದೇಶ</string>
-    <string name="MainActivity_notification_new_message5">ಹೊಸ ಸಂದೇಶ</string>
     <string name="Aboutpage_0">TRIfA Crashlog</string>
-    <string name="Aboutpage_2">send Crash report via Email</string>
-    <string name="Aboutpage_4">reading crash info ...</string>
     <string name="Aboutpage_5a">TRIfA a Tox Client for Android</string>
     <string name="Aboutpage_5b">Version:</string>
     <string name="Aboutpage_6">What is Tox?</string>
     <string name="Aboutpage_8">used libraries:</string>
     <string name="AddFriendActivity_3">incorrect ToxID</string>
     <string name="AddFriendActivity_4">No ToxID</string>
-    <string name="CallingActivity_0">Video Delay:</string>
-    <string name="CallingActivity_23">Video Delay:</string>
     <string name="ConferenceAudioActivity_10">Userlist</string>
     <string name="ConferenceAudioActivity_17">Push to Talk</string>
     <string name="ConferenceAudioActivity_18">talking ...</string>
@@ -184,10 +161,8 @@
     <string name="layout___push_to_talk">Push to talk</string>
     <string name="layout___nick">Nick:</string>
     <string name="layout___pubkey">Pubkey:</string>
-    <string name="layout___status">Status:</string>
     <string name="layout___alias">Alias</string>
     <string name="layout___remove_friends_relay">remove Friends Relay</string>
-    <string name="layout___friends_relay_pubkey">Friends Relay Pubkey:</string>
     <string name="layout___waiting_for_orbot">waiting for Orbot ...</string>
     <string name="layout___clear_glide_cache">clear Glide Cache</string>
     <string name="layout___set_app_language">set App Language</string>
@@ -201,15 +176,7 @@
     <string name="layout___test_ringtone_sound">test Ringtone sound</string>
     <string name="layout___export_tox_savedata_unsecure">export tox savedata *unsecure*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA *UNSECURE*</string>
-    <string name="layout___click_image_to_change_your_avatar">click Image to change your Avatar</string>
     <string name="layout___remove_own_relay">remove own Relay</string>
-    <string name="layout___relay_pubkey">Relay Pubkey:</string>
-    <string name="layout___new_random_nospam">new Random NOSPAM</string>
-    <string name="layout___own_pubkey">Own Pubkey:</string>
-    <string name="layout___copy_toxid">copy ToxID</string>
-    <string name="layout___your_toxidenticon">Your ToxIdenticon</string>
-    <string name="layout___active_network_connections">active Network Connections:</string>
-    <string name="layout___error_getting_active_network_connections">*error getting active network connections*</string>
     <string name="layout___set_password_or_skip">Set Password or skip.\n\nWhen you select to skip a\npassword will be autogenerated\nThere is NO recovery option!</string>
     <string name="layout___password">Password</string>
     <string name="layout___password_again">Password again</string>
@@ -221,7 +188,6 @@
     <string name="layout___create_text_group">Create Text Group</string>
     <string name="layout___create_audio_group">Create Audio Group</string>
     <string name="layout___add_as_toxproxy">add as ToxProxy</string>
-    <string name="layout___peer_name">peer name</string>
     <string name="layout___online">Online</string>
     <string name="layout___copy">ನಕಲಿಸು</string>
     <string name="layout___export">ರಫ್ತು</string>
@@ -229,21 +195,16 @@
     <!-- Layout texts -->
     <!-- Layout texts -->
     <string name="pref_title_X_tox_set_do_not_sync_av">ಆಡಿಯೋ/ವೀಡಿಯೊ ಸಿಂಕ್ ಮಾಡಬೇಡಿ (ಪ್ರಾಯೋಗಿಕ)</string>
-    <string name="pref_title_toxirc_muted_peers_01">ಟಾಕ್ಸಿರ್ಕ್ ಬ್ರಿಡ್ಜ್ ಮ್ಯೂಟ್ ಮಾಡಿದ ಬಳಕೆದಾರರು</string>
     <string name="title_activity_conferenceinfo">ಕಾನ್ಫರೆನ್ಸ್ ಮಾಹಿತಿ</string>
-    <string name="pref_description_toxirc_muted_peers_02">ಮ್ಯೂಟ್ ಮಾಡಿದ ಬಳಕೆದಾರ 2 (ಬಳಸದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ)</string>
     <string name="add_public_group_activity_name">ಸಾರ್ವಜನಿಕ ಗುಂಪನ್ನು ರಚಿಸಿ</string>
     <string name="join_public_activity_name">ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರಿಕೊಳ್ಳಿ</string>
     <string name="pref_title_start_on_boot">ಆನ್ ಆದಾಗ ಪ್ರಾರಂಭಿಸಿ</string>
     <string name="messages_search_default_text">ಹುಡುಕಿ ...</string>
     <string name="layout___group_id">ಗುಂಪು ID</string>
-    <string name="layout___friends_pushurl">ಸ್ನೇಹಿತರ ಪುಶ್ URL:</string>
     <string name="pref_description_window_security">ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು, ಸ್ಕ್ರೀನ್ ರೆಕಾರ್ಡಿಂಗ್ ಮತ್ತು ಇತ್ತೀಚಿನ ಆ್ಯಪ್‌ಗಳ ಮುನ್ನೋಟದಲ್ಲಿ TRIfA ವಿಷಯವನ್ನು ಮರೆಮಾಡಿ (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ತಡೆಯಿರಿ</string>
     <string name="pref_title_download_push_msg_app">Tox Push Message ಆ್ಯಪ್ ಪಡೆಯಿರಿ</string>
-    <string name="title_activity_groupinfo">ಗುಂಪು ಮಾಹಿತಿ</string>
     <string name="pref_title_use_incognito_keyboard2">ಅಜ್ಞಾತ ಕೀಬೋರ್ಡ್</string>
-    <string name="pref_title_compact_chatlist">ಕಾಂಪ್ಯಾಕ್ಟ್ ಚಾಟ್ ಲಿಸ್ಟ್</string>
     <string name="add_public_group_activity_help">ನೀಡಿರುವ ಗುಂಪಿನ ಹೆಸರಿನೊಂದಿಗೆ ಹೊಸ ಸಾರ್ವಜನಿಕ ಗುಂಪನ್ನು ರಚಿಸಿ.</string>
     <string name="join_public_group_activity_help">ನೀಡಿರುವ ಗುಂಪು ID ಯೊಂದಿಗೆ ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರಿಕೊಳ್ಳಿ.</string>
     <string name="join_group_activity_join">ಗುಂಪು ಸೇರಿ</string>
@@ -254,8 +215,6 @@
     <string name="MainActivity_new_noti_token_dialog_title">ಟೋಕನ್</string>
     <string name="MainActivity_yes_button">ಹೌದು</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">ಪ್ರೊಫೈಲ್ ಚಿತ್ರವನ್ನು ತೆಗೆದುಹಾಕಿ</string>
-    <string name="layout___group_id2">ಗುಂಪು ID:</string>
-    <string name="layout___group_name2">ಸಮೂಹ ಹೆಸರು:</string>
     <string name="layout___iobrowser_start">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಸಂಗ್ರಹಣೆಯನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ</string>
     <string name="layout___export_tox_encrypted_files_unsecure">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ *ಅಸುರಕ್ಷಿತ*</string>
     <string name="layout___export_tox_encrypted_chats_unsecure">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ *ಅಸುರಕ್ಷಿತ*</string>
@@ -269,16 +228,9 @@
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">ಹಂಚಿದ ಫೈಲ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸಿ</string>
     <string name="pref_description_allow_open_encrypted_file_via_intent">TRIfA ದ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಸಂಗ್ರಹಣೆಯಿಂದ ನೇರವಾಗಿ ಫೈಲ್‌ಗಳನ್ನು ತೆರೆಯಲು ಇತರ ಆ್ಯಪ್‌ಗಳಿಗೆ ಅನುಮತಿಸಿ.\n\nಎಚ್ಚರಿಕೆ: ದುರುದ್ದೇಶಪೂರಿತ ಆ್ಯಪ್ ಇದನ್ನು ಬಳಸಿ ನಿಮ್ಮ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಸಂಗ್ರಹಣೆಯ ಇತರ ಫೈಲ್‌ಗಳನ್ನು ಓದಬಹುದು. ಅಗತ್ಯವಿದ್ದರೆ ಮಾತ್ರ ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
     <string name="pref_description_X_audio_play_buffer_custom">ತುಂಡಾಗುವ ಅಥವಾ ತಡವಾದ ಕರೆ ಧ್ವನಿಯನ್ನು ಸರಿಪಡಿಸಲು ಆಡಿಯೋ ಪ್ಲೇಬ್ಯಾಕ್ ಬಫರ್ ಗಾತ್ರವನ್ನು (ಬೈಟ್‌ಗಳಲ್ಲಿ) ಹೊಂದಿಸಿ. 0 ಸ್ವಯಂ ಡೀಫಾಲ್ಟ್ ಬಳಸುತ್ತದೆ. ಪ್ಲೇಬ್ಯಾಕ್ ಸಮಸ್ಯೆ ಇದ್ದರೆ ಮಾತ್ರ ಬದಲಿಸಿ.</string>
-    <string name="pref_description_use_camera_x">!! ಪ್ರಯೋಗಾತ್ಮಕ !!
-\nಕ್ಯಾಮರಾX ಬಳಸಿ ಮತ್ತು ವೀಡಿಯೊ ಕರೆಗಳಲ್ಲಿ ಹಿನ್ನೆಲೆಯನ್ನು ತೆಗೆದುಹಾಕಿ
-\nಇದು ಇನ್ನೂ ಸಂಪೂರ್ಣವಾಗಿ ಕೆಲಸ ಮಾಡದಿರಬಹುದು, ದಯವಿಟ್ಟು ಜಾಗರೂಕರಾಗಿರಿ ಮತ್ತು ಯಾವಾಗಲೂ ಕೆಲಸ ಮಾಡಲು ಇದರ ಮೇಲೆ ಅವಲಂಬಿತರಾಗಬೇಡಿ!</string>
     <string name="FriendListHolder_toggle_notification_silent_message">ನೀವು ಈ ಸ್ನೇಹಿತನಿಗೆ ಅಧಿಸೂಚನೆ ಮೌನವನ್ನು ಟಾಗಲ್ ಮಾಡಲು ಬಯಸುವಿರಾ\?</string>
     <string name="layout___remove_own_pushurl">ಪುಶ್ URL ಅನ್ನು ತೆಗೆದುಹಾಕಿ</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಚಿತ್ರವನ್ನು ನೀವು ತೆಗೆದುಹಾಕಲು ಬಯಸುವಿರಾ\?</string>
-    <string name="layout___capabilities">ಸಾಮರ್ಥ್ಯಗಳು:</string>
-    <string name="layout___group_myname2">ಗುಂಪಿನಲ್ಲಿ ನನ್ನ ಹೆಸರು:</string>
-    <string name="layout___group_mypubjkey2">ನನ್ನ ಪಬ್ಕಿ:</string>
-    <string name="layout___own_pushurl">ಪುಶ್ URL:</string>
     <string name="title_activity_grouppeerinfo">ಗುಂಪು ಪೀರಿನ್ಫೋ</string>
     <string name="pref_title_auto_accept_all_upto">ಎಲ್ಲ ಫೈಲ್‌ಗಳನ್ನು ಸ್ವಯಂ ಸ್ವೀಕರಿಸಿ</string>
     <string name="pref_description_auto_accept_all_upto">ಯಾವುದೇ ಬಗೆಯ ಬರುವ 200 MB ವರೆಗಿನ ಫೈಲ್‌ಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
@@ -291,7 +243,6 @@
     <string name="pref_description_speakerphone_tweak">ಕರೆಯ ಸಮಯದಲ್ಲಿ ಸ್ಪೀಕರ್‌ಗೆ ಬದಲಾಗದ ಫೋನ್‌ಗಳಿಗೆ ಪರಿಹಾರ. ಈ ಸಮಸ್ಯೆ ಇದ್ದರೆ ಮಾತ್ರ ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
     <string name="join_public_group_joined">ನೀವು ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರಿದ್ದೀರಿ</string>
     <string name="add_public_group_failed">ಸಾರ್ವಜನಿಕ ಗುಂಪನ್ನು ರಚಿಸುವುದು ವಿಫಲವಾಗಿದೆ</string>
-    <string name="layout___conf_id">ಕಾನ್ಫರೆನ್ಸ್ ID:</string>
     <string name="add_public_group_success">ನೀವು ಸಾರ್ವಜನಿಕ ಗುಂಪನ್ನು ರಚಿಸಿದ್ದೀರಿ</string>
     <string name="layout___conf_title">ಶೀರ್ಷಿಕೆ:</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">ನೀವು ಈ ಫೈಲ್ ವರ್ಗಾವಣೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲು ಬಯಸುವಿರಾ\?</string>
@@ -316,10 +267,7 @@
     <string name="layout___add_friend">ಗೆಳೆಯನನ್ನು ಸೇರಿಸು</string>
     <string name="layout___create_new_private_group">ಹೊಸ ಖಾಸಗಿ ಸಮೂಹವನ್ನು ರಚಿಸಿ</string>
     <string name="pref_description_X_tox_set_do_not_sync_av">ಆಡಿಯೋ ಮತ್ತು ವೀಡಿಯೊ ಸ್ಟ್ರೀಮ್‌ಗಳ ಸಿಂಕ್ ನಿಲ್ಲಿಸಿ. ವೀಡಿಯೊ ಕರೆಗಳು ಪದೇ ಪದೇ ವಿಫಲವಾದರೆ ಕೊನೆಯ ಉಪಾಯ. ಪ್ರಾಯೋಗಿಕ.</string>
-    <string name="pref_title_use_camera_x">ಹಿನ್ನೆಲೆ ತೆಗೆದುಹಾಕಿ</string>
     <string name="pref_title_X_audio_play_buffer_custom">ಆಡಿಯೋ ಪ್ಲೇಬ್ಯಾಕ್ ಬಫರ್ (ಪ್ರಾಯೋಗಿಕ)</string>
-    <string name="pref_description_toxirc_muted_peers_01">ಮ್ಯೂಟ್ ಮಾಡಿದ ಬಳಕೆದಾರ 1 (ಬಳಸದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ)</string>
-    <string name="pref_description_toxirc_muted_peers_03">ಮ್ಯೂಟ್ ಮಾಡಿದ ಬಳಕೆದಾರ 3 (ಬಳಸದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ)</string>
     <string name="join_public_group_failed">ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರುವುದು ವಿಫಲವಾಗಿದೆ</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">ಫೈಲ್ ವರ್ಗಾವಣೆ ರದ್ದುಗೊಳಿಸಿ</string>
     <string name="MainActivity_new_noti_token_dialog_text">ಹೊಸ ಅಧಿಸೂಚನೆ ಟೋಕನ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ. ಈ ಟೋಕನ್ ಬಳಸುವುದೇ\?</string>
@@ -336,7 +284,6 @@
     <string name="full_import_password_skip">ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲದೆ ಆಮದು</string>
     <string name="full_import_password_ok">ಆಮದು</string>
     <string name="full_import_error_generic">ಆಮದು ವಿಫಲ: %1$s</string>
-    <string name="full_import_error_encrypted">zip ಫೈಲ್‌ಗೆ ಪಾಸ್‌ವರ್ಡ್ ಇದೆ. ದಯವಿಟ್ಟು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</string>
     <string name="full_import_error_invalid">ಈ zip ಫೈಲ್ ಸರಿಯಾದ TRIfA ಪೂರ್ಣ ರಫ್ತು ಅಲ್ಲ (ಬೇಕಾದ ಫೈಲ್‌ಗಳು ಇಲ್ಲ).</string>
     <string name="full_import_error_title">ಆಮದು ವಿಫಲ</string>
     <string name="full_import_success_title">ಆಮದು ಸರಿ</string>
@@ -358,7 +305,6 @@
     <string name="full_export_password_ok">ರಫ್ತು</string>
     <string name="full_export_folder_error">ರಫ್ತು ರದ್ದು: %1$s</string>
     <string name="full_export_error_generic">ರಫ್ತು ವಿಫಲ: %1$s</string>
-    <string name="full_export_error_no_space">ರಫ್ತಿಗೆ ಸಾಕಷ್ಟು ಸ್ಥಳ ಇಲ್ಲ</string>
     <string name="full_export_error_saf_create">ಆಯ್ದ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ zip ಫೈಲ್ ರಚಿಸಲಾಗಲಿಲ್ಲ</string>
     <string name="full_export_notification_channel">ಪೂರ್ಣ ರಫ್ತು</string>
     <string name="full_export_notification_running_title">TRIfA ರಫ್ತು ನಡೆಯುತ್ತಿದೆ</string>
@@ -421,7 +367,6 @@
     <string name="stats_export_tooltip">ಚಾರ್ಟ್ ಅನ್ನು ಚಿತ್ರವಾಗಿ ರಫ್ತು ಮಾಡಿ</string>
     <string name="pref_title_message_paging_num_msgs_per_page">ಪ್ರತಿ ಚಾಟ್‌ನಲ್ಲಿ ಸಂದೇಶಗಳು</string>
     <string name="pref_description_message_paging_num_msgs_per_page">ಹೊಸ N ಸಂದೇಶಗಳನ್ನು ಮಾತ್ರ ಲೋಡ್ ಮಾಡಿ ಚಾಟ್ ಬೇಗ ತೆರೆಯಿರಿ. 0 ಎಲ್ಲವನ್ನೂ ಲೋಡ್ ಮಾಡುತ್ತದೆ. ಹಳೆಯ ಸಂದೇಶಗಳಿದ್ದರೆ ಎಲ್ಲವನ್ನೂ ಲೋಡ್ ಮಾಡುವ ಬಟನ್ ಕಾಣುತ್ತದೆ.</string>
-    <string name="pref_description_compact_chatlist">ಜಾಗ ಉಳಿಸಲು ಚಾಟ್ ಸಂದೇಶ ಸಾಂದ್ರವಾಗಿ ತೋರಿಸಿ</string>
     <string name="pref_title_notification_show_content">ಅಧಿಸೂಚನೆ ವಿಷಯ ತೋರಿಸಿ</string>
     <string name="pref_description_notification_show_content">ಅಧಿಸೂಚನೆಗಳಲ್ಲಿ ಕಳುಹಿಸಿದವರು ಮತ್ತು ಸಂದೇಶ ತೋರಿಸಿ. ಲಾಕ್ ಪರದೆಯಲ್ಲಿ ವಿಷಯ ಮರೆಮಾಡಲು ಆಫ್ ಮಾಡಿ.</string>
     <string name="pref_title_allow_push_server_ntfy">ntfy.sh ಪುಶ್ ಸರ್ವರ್ ಅನುಮತಿಸಿ</string>
@@ -436,8 +381,6 @@
     <string name="pref_description_incoming_video_aspect_mode">ಈಗಿನ ಪೂರ್ಣ ಪರದೆ ಹಳೆಯ ವರ್ತನೆ ಉಳಿಸುತ್ತದೆ, ಅದು ಚಿತ್ರವನ್ನು ಎಳೆಯಬಹುದು ಅಥವಾ ಕತ್ತರಿಸಬಹುದು. ಸರಿಯಾದ ಅನುಪಾತ ಪೂರ್ಣ ವೀಡಿಯೊ ತೋರಿಸಿ ಬೇಕಾದರೆ ಕಪ್ಪು ಪಟ್ಟಿ ಸೇರಿಸುತ್ತದೆ.</string>
     <string name="pref_title_use_surface_incoming_video">ಒಳಬರುವ ವೀಡಿಯೊ ನೇರ ರೆಂಡರ್ (ಪ್ರಾಯೋಗಿಕ)</string>
     <string name="pref_description_use_surface_incoming_video">ಪಡೆದ ವೀಡಿಯೊವನ್ನು bitmap ಬದಲು ನೇರವಾಗಿ ಮೇಲ್ಮೈ ಮೇಲೆ ತೋರಿಸಿ. ಮುಂದಿನ ಕರೆಯಿಂದ ಅನ್ವಯ. ಎರಡು ಬೆರಳ ಜೂಮ್ ಸಾಮಾನ್ಯ ರೆಂಡರರ್ ಬಳಸುತ್ತದೆ. ಒಳಬರುವ ವೀಡಿಯೊ ಸರಿಯಾಗಿ ಕಾಣದಿದ್ದರೆ ಇದನ್ನು ಆಫ್ ಮಾಡಿ.</string>
-    <string name="pref_title_allow_enable_ngc_features">NGC - ಹೊಸ ಗುಂಪು ಚಾಟ್</string>
-    <string name="pref_description_enable_ngc_features">!! ಪ್ರಾಯೋಗಿಕ !!\nಇದು ಪೂರ್ಣವಾಗಿ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ!!</string>
     <string name="join_public_group_activity_warning">ಎಚ್ಚರಿಕೆ:\nಗುಂಪು ID ಮೂಲಕ ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರುವುದು ಇನ್ನೂ ನಂಬಲರ್ಹವಾಗಿಲ್ಲ!!</string>
     <string name="invite_friend_success">ನಿಮಗೆ ಸ್ನೇಹ ವಿನಂತಿ ಬಂದಿದೆ</string>
     <string name="invite_join_group_success">ನಿಮ್ಮನ್ನು ಗುಂಪಿಗೆ ಆಹ್ವಾನಿಸಲಾಗಿದೆ</string>
@@ -460,14 +403,6 @@
     <string name="call_action_hangup">ಕರೆ ಕಡಿತ</string>
     <string name="call_notification_ongoing">ನಡೆಯುತ್ತಿರುವ ಕರೆ</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">ಧ್ವನಿ ಸಂದೇಶ ದಾಖಲಿಸಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ</string>
-    <string name="incoming_filetransfer_size_too_large">ಒಳಬರುವ ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದು. 2 GB ವರೆಗಿನ ಫೈಲ್‌ಗಳನ್ನು ಮಾತ್ರ ಪಡೆಯಬಹುದು.</string>
-    <string name="layout___peer_first_join_date">ಮೊದಲು ಸೇರಿದ ದಿನ:</string>
-    <string name="layout___group_peerlimit">ಪೀರ್ ಮಿತಿ</string>
-    <string name="layout___group_message_stats">ಗುಂಪಿನ ಸಂದೇಶಗಳು:</string>
-    <string name="layout___friend_message_stats">ಸಂದೇಶಗಳು:</string>
-    <string name="layout___conf_message_stats">ಸಮ್ಮೇಳನದ ಸಂದೇಶಗಳು:</string>
-    <string name="layout___group_peerlimit2">ಪೀರ್ ಮಿತಿ:</string>
-    <string name="layout___ipaddress">IP:</string>
     <string name="layout___convert_outgoing_paths">ಕಳುಹಿಸುವ ಫೈಲ್ ಪಥಗಳನ್ನು TRIfAma ಗೆ ಬದಲಿಸಿ</string>
     <string name="outgoing_path_migration_confirm_title">ಕಳುಹಿಸುವ ಫೈಲ್ ಪಥ ಬದಲಿಸಿ</string>
     <string name="outgoing_path_migration_confirm_message">ಇದು ಸ್ನೇಹಿತರು ಮತ್ತು ಗುಂಪುಗಳ ಉಳಿಸಿದ ಕಳುಹಿಸುವ ಫೈಲ್ ಪಥಗಳನ್ನು\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nನಿಂದ\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nಗೆ ಬದಲಿಸುತ್ತದೆ. ಫೈಲ್‌ಗಳನ್ನು ಸರಿಸುವುದಿಲ್ಲ ಅಥವಾ ಮರುಹೆಸರಿಸುವುದಿಲ್ಲ. ಸಮ್ಮೇಳನಗಳು ಬದಲಾಗುವುದಿಲ್ಲ.</string>
@@ -508,7 +443,6 @@
     <string name="call_add_failed">ಕರೆ ಆರಂಭಿಸಲಾಗಲಿಲ್ಲ</string>
     <string name="call_add_cancel">Cancel</string>
     <string name="call_second_title">ಎರಡನೇ ಕರೆ</string>
-    <string name="call_second_incoming">%1$s ಅವರ ಕರೆ</string>
     <string name="call_second_incoming_video">ವೀಡಿಯೊ ಕರೆ ಬರುತ್ತಿದೆ</string>
     <string name="call_second_incoming_audio">ಆಡಿಯೋ ಕರೆ ಬರುತ್ತಿದೆ</string>
     <string name="call_second_accept">ಸ್ವೀಕರಿಸಿ</string>
@@ -519,7 +453,6 @@
     <string name="call_second_muted">ಮ್ಯೂಟ್</string>
     <string name="call_swap_calls">ಎರಡು ಕರೆ ಬದಲಿಸಿ</string>
     <string name="call_swap_calls_short">ಬದಲಿಸಿ</string>
-    <string name="call_accept">ಕರೆ ಸ್ವೀಕರಿಸಿ</string>
     <string name="call_drag_to_answer">ಉತ್ತರಿಸಲು ಮೇಲೆ ಎಳೆಯಿರಿ</string>
     <string name="call_drag_to_decline">ತಿರಸ್ಕರಿಸಲು ಮೇಲೆ ಎಳೆಯಿರಿ</string>
     <string name="call_audio">ಆಡಿಯೋ ಕರೆ</string>
@@ -538,12 +471,6 @@
     <string name="call_ns_label">NS</string>
     <string name="call_aec_toggle">ಪ್ರತಿಧ್ವನಿ ತೆಗೆಯುವಿಕೆ</string>
     <string name="call_ns_toggle">ಶಬ್ದ ಕಡಿತ</string>
-    <string name="call_label_camera">ಕ್ಯಾಮೆರಾ</string>
-    <string name="call_label_quality">ಗುಣಮಟ್ಟ</string>
-    <string name="call_label_mute">ಮ್ಯೂಟ್</string>
-    <string name="call_label_muted">ಮ್ಯೂಟ್</string>
-    <string name="call_label_end">ಮುಗಿಸಿ</string>
-    <string name="call_label_accept">ಸ್ವೀಕರಿಸಿ</string>
     <string name="main_select_count">%1$d ಆಯ್ಕೆ</string>
     <string name="main_select_close_desc">ಆಯ್ಕೆ ರದ್ದು</string>
     <string name="main_select_all_desc">ಎಲ್ಲಾ ಆಯ್ಕೆ</string>
@@ -761,13 +688,10 @@
     <string name="chat_ft_canceled">ರದ್ದಾಗಿದೆ</string>
     <string name="chat_ft_paused">ವಿರಾಮ</string>
     <string name="chat_ft_waiting_accept">ಸ್ನೇಹಿತರು ಸ್ವೀಕರಿಸಲು ಕಾಯುತ್ತಿದೆ...</string>
-    <string name="chat_ft_sent">ಕಳುಹಿಸಿದೆ</string>
     <string name="chat_ft_accept_this_file">ಈ ಫೈಲ್ ಸ್ವೀಕರಿಸಬೇಕೇ?</string>
     <string name="chat_ft_accept">ಸ್ವೀಕರಿಸಿ</string>
     <string name="chat_ft_decline">ತಿರಸ್ಕರಿಸಿ</string>
-    <string name="chat_ft_received">ಸ್ವೀಕರಿಸಿದೆ</string>
     <string name="chat_ft_export">ಫೈಲ್ ಅನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಇಲ್ಲದ ಸಂಗ್ರಹಕ್ಕೆ ರಫ್ತು ಮಾಡಿ</string>
-    <string name="chat_ft_export_action">ರಫ್ತು</string>
     <string name="chat_ft_exporting">ಫೈಲ್ ರಫ್ತು...</string>
     <string name="chat_ft_share">ಫೈಲ್ ಹಂಚಿ</string>
     <string name="chat_ft_cancel_transfer">ಫೈಲ್ ವರ್ಗಾವಣೆ ರದ್ದು</string>
@@ -796,7 +720,6 @@
     <string name="chat_group_send_cancel">Cancel</string>
     <string name="chat_group_send_unknown_name">ಹೆಸರಿಲ್ಲದ ಚಿತ್ರ</string>
     <string name="chat_group_send_unknown_size">ಗಾತ್ರ ತಿಳಿದಿಲ್ಲ</string>
-    <string name="chat_quote_hint">ಸಂದೇಶಕ್ಕೆ ಉತ್ತರ</string>
     <string name="chat_audio_permission_needed">ಧ್ವನಿ ಸಂದೇಶ ದಾಖಲಿಸಲು ಮೈಕ್ ಅನುಮತಿ ಬೇಕು</string>
     <string name="chat_audio_temp_dir_failed">ಆಡಿಯೋ ದಾಖಲೆ ಫೋಲ್ಡರ್ ರಚಿಸಲಾಗಲಿಲ್ಲ</string>
     <string name="chat_audio_start_failed">ಆಡಿಯೋ ದಾಖಲೆ ಆರಂಭಿಸಲಾಗಲಿಲ್ಲ</string>
@@ -812,7 +735,6 @@
     <string name="info_identity">ಗುರುತು</string>
     <string name="info_connection">ಸಂಪರ್ಕ</string>
     <string name="info_preferences">ಆದ್ಯತೆಗಳು</string>
-    <string name="info_manage">ನಿರ್ವಹಿಸಿ</string>
     <string name="info_tox_pubkey">Tox ಕೀ</string>
     <string name="info_ip_address">IP ವಿಳಾಸ</string>
     <string name="info_relay_pubkey">ರಿಲೇ ಕೀ</string>
@@ -820,11 +742,9 @@
     <string name="info_capabilities">ಸಾಮರ್ಥ್ಯಗಳು</string>
     <string name="info_first_joined">ಮೊದಲು ಸೇರಿದ್ದು</string>
     <string name="info_group_role">ಗುಂಪು ಪಾತ್ರ</string>
-    <string name="info_current_role">ಈಗಿನ ಪಾತ್ರ</string>
     <string name="info_set_new_role">ಹೊಸ ಪಾತ್ರ</string>
     <string name="info_apply_role">ಅನ್ವಯಿಸಿ</string>
     <string name="info_notifications">Notifications</string>
-    <string name="info_peer_notifications">ಪೀರ್ ಅಧಿಸೂಚನೆ</string>
     <string name="info_kick_peer">ಪೀರ್ ಅನ್ನು ಗುಂಪಿನಿಂದ ಹೊರಹಾಕಿ</string>
     <string name="info_cancel">Cancel</string>
     <string name="info_remove">ತೆಗೆಯಿರಿ</string>

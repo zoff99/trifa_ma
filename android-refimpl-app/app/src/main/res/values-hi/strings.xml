@@ -19,15 +19,10 @@
     <string name="title_activity_share">TRIfAma से खोलें</string>
     <string name="title_activity_maintenance">रखरखाव</string>
     <string name="settings_toolbar_title">समायोजन</string>
-    <string name="pref_header_general">सामान्य</string>
     <string name="pref_title_auto_accept_image">छवियाँ अपने आप स्वीकारें</string>
     <string name="pref_description_auto_accept_image">आने वाली 12 MB तक की छवियाँ और फ़ोटो अपने आप डाउनलोड करें।</string>
     <string name="pref_title_video_uv_reversed">वीडियो UV प्लेन बदलें</string>
     <string name="pref_description_video_uv_reversed">कैमरा वीडियो के U/V रंग प्लेन आपस में बदलता है। केवल तभी उपयोग करें जब आपके फ़ोन पर भेजे गए वीडियो के रंग गलत या उलटे हों।</string>
-    <string name="pref_title_software_echo_cancel">गूंज रद्दीकरण</string>
-    <string name="pref_description_software_echo_cancel">सॉफ्टवेयर इको कैंसिलेशन का उपयोग करें</string>
-    <string name="pref_title_higher_video_quality">वीडियो की गुणवत्ता</string>
-    <string name="pref_description_higher_video_quality">बेहतर वीडियो गुणवत्ता का उपयोग करें। \nपरिवर्तन की आवश्यकता है!</string>
     <string name="pref_title_camera_get_preview_format">कैमरा प्रीव्यू फ़ॉर्मेट</string>
     <string name="pref_description_camera_get_preview_format">कैमरा प्रीव्यू का पिक्सेल फ़ॉर्मेट बदलता है। केवल तभी ज़रूरी है जब आपके फ़ोन पर प्रीव्यू गलत दिखे (जैसे खराब रंग)।</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -59,23 +54,17 @@
     <string name="pref_description_U_keep_nospam">एक ही NoSpam मान स्थिर रखें।\n\nअसुरक्षित: इससे स्पैम सुरक्षा कमज़ोर होती है। केवल तभी चालू करें जब आप परिणाम समझते हों।</string>
     <string name="pref_title_allow_screen_off_in_audio_call">कॉल में स्क्रीन बंद होने दें</string>
     <string name="pref_description_allow_screen_off_in_audio_call">बैटरी बचाने के लिए वॉइस कॉल के दौरान स्क्रीन बंद होने दें। अगर स्क्रीन बंद होने पर कॉल ठीक न चलें, तो इसे बंद करें।</string>
-    <string name="pref_title_X_use_native_audio_play">देशी ऑडियो सिस्टम</string>
-    <string name="pref_description_X_use_native_audio_play">!! प्रायोगिक !!
-\nध्वनि सुनने के लिए मूल ऑडियो का उपयोग करें</string>
     <string name="pref_title_X_battery_saving_mode">बैटरी बचत मोड (प्रायोगिक)</string>
     <string name="pref_description_X_battery_saving_mode">जाँचों के बीच Tox को सोने देकर कुछ बैटरी बचाता है।\n\nनुकसान: संदेश धीरे भेजे और पाए जाते हैं, और अन्य दुष्प्रभाव भी हो सकते हैं। प्रायोगिक।</string>
     <string name="pref_title_X_misc_button_enabled">त्वरित संदेश बटन (प्रायोगिक)</string>
     <string name="pref_description_X_misc_button_enabled">कॉल स्क्रीन पर एक बटन दिखाता है जो एक तय संदेश भेजता है। प्रायोगिक।</string>
     <string name="pref_title_X_eac_delay_ms">इको कैंसलेशन देरी (प्रायोगिक)</string>
     <string name="pref_description_X_eac_delay_ms">वह देरी (ms में) जिससे इको कैंसलर स्पीकर और माइक्रोफ़ोन सिग्नल मिलाता है। केवल तभी बदलें जब इको की समस्या हो और आप अपने डिवाइस का सही मान जानते हों। डिफ़ॉल्ट: 80 ms।</string>
-    <string name="pref_title_add_friends_to_messages">मित्रों को संदेशों में जोड़ें</string>
     <string-array name="pref_example_list_titles">
         <item>हमेशा</item>
         <item>जब संभव</item>
         <item>कभी नहीँ</item>
     </string-array>
-    <string name="pref_header_data_sync">डेटा</string>
-    <string name="pref_title_sync_frequency">सिंक आवृत्ति</string>
     <string name="pref_title_min_audio_samplingrate_out">ऑडियो सैंपल रेट</string>
     <string name="pref_description_min_audio_samplingrate_out">48000 Hz ऑडियो सैंपल रेट डिफ़ॉल्ट है और ज़्यादातर डिवाइस पर काम करता है।</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -103,8 +92,6 @@
         <item>60</item>
         <item>120</item>
     </string-array>
-    <string name="pref_title_system_sync_settings">सिस्टम सिंक सेटिंग्स</string>
-    <string name="pref_header_notifications">सूचनाएं</string>
     <string name="pref_title_new_message_notifications">नई संदेश सूचनाएं</string>
     <string name="pref_title_ringtone">रिंगटोन</string>
     <string name="pref_ringtone_silent">मूक</string>
@@ -115,7 +102,6 @@
     <string name="cancel">रद्द करना</string>
     <string name="MainActivity_profile">प्रोफ़ाइल</string>
     <string name="MainActivity_settings">समायोजन</string>
-    <string name="MainActivity_logout_login">लॉगआउट /लॉग इन</string>
     <string name="MainActivity_maint">रखरखाव</string>
     <string name="MainActivity_about">के बारे में</string>
     <string name="MainActivity_exit">बाहर जाएं</string>
@@ -124,31 +110,21 @@
     <string name="MainActivity_busy">व्यस्त</string>
     <string name="MainActivity_no_button">नहीं</string>
     <string name="MainActivity_ok_take_me_there_button">ठीक है, मुझे वहाँ ले चलो</string>
-    <string name="MainActivity_info_dialog_title">जानकारी</string>
     <string name="MainActivity_add_to_batt_opt">कृपया Batteryoptimization की अपवाद सूची में TRIfA जोड़ें!</string>
     <string name="MainActivity_friend_is_typing">दोस्त टाइप कर रहा है ...</string>
-    <string name="MainActivity_notification_new_message">नया संदेश</string>
     <string name="MainActivity_notification_new_message2">नया संदेश</string>
     <string name="MainActivity_button_ok">ठीक है</string>
     <string name="MainActivity_error_starting_email_app">ईमेल ऐप शुरू करने में त्रुटि</string>
     <string name="MainActivity_no_email_app_found">कोई ईमेल ऐप नहीं मिला</string>
     <string name="MainActivity_toast_msg_deleted">संदेश हटाए गए</string>
-    <string name="MainActivity_toast_msg_exported">निर्यात किए गए संदेश</string>
     <string name="MainActivity_toast_msgs_deleted">संदेश हटाए गए</string>
-    <string name="MainActivity_notification_new_message3">नया संदेश</string>
-    <string name="MainActivity_notification_new_message4">नया संदेश</string>
-    <string name="MainActivity_notification_new_message5">नया संदेश</string>
     <string name="Aboutpage_0">TRIfA क्रैशलॉग</string>
-    <string name="Aboutpage_2">ईमेल के माध्यम से क्रैश रिपोर्ट भेजें</string>
-    <string name="Aboutpage_4">क्रैश की जानकारी पढ़ने ...</string>
     <string name="Aboutpage_5a">TRIfA - Android के लिए Tox क्लाइंट</string>
     <string name="Aboutpage_5b">संस्करण:</string>
     <string name="Aboutpage_6">टॉक्स क्या है?</string>
     <string name="Aboutpage_8">प्रयुक्त पुस्तकालय:</string>
     <string name="AddFriendActivity_3">गलत ToxID</string>
     <string name="AddFriendActivity_4">कोई टॉक्सिड नहीं</string>
-    <string name="CallingActivity_0">वीडियो विलंब:</string>
-    <string name="CallingActivity_23">वीडियो विलंब:</string>
     <string name="ConferenceAudioActivity_10">उपयोगकर्ता सूची</string>
     <string name="ConferenceAudioActivity_17">बोलने के लिए दबाएं</string>
     <string name="ConferenceAudioActivity_18">बात कर रहे ...</string>
@@ -162,10 +138,8 @@
     <string name="layout___push_to_talk">बोलने के लिए दबाएं</string>
     <string name="layout___nick">निक:</string>
     <string name="layout___pubkey">Pubkey:</string>
-    <string name="layout___status">स्थिति:</string>
     <string name="layout___alias">उपनाम</string>
     <string name="layout___remove_friends_relay">मित्र रिले निकालें</string>
-    <string name="layout___friends_relay_pubkey">दोस्तों रिले पबकी:</string>
     <string name="layout___waiting_for_orbot">Orbot की प्रतीक्षा कर रहा है ...</string>
     <string name="layout___clear_glide_cache">Glide cache नष्ट करे</string>
     <string name="layout___set_app_language">App की भाषा सेट करें</string>
@@ -179,15 +153,7 @@
     <string name="layout___test_ringtone_sound">रिंगटोन्स ध्वनि का परीक्षण करें</string>
     <string name="layout___export_tox_savedata_unsecure">tox सेव डेटा निर्यात करें *असुरक्षित*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IM- पोर्ट TOX SAVADATA * UNSECURE *</string>
-    <string name="layout___click_image_to_change_your_avatar">अपने अवतार को बदलने के लिए छवि पर क्लिक करें</string>
     <string name="layout___remove_own_relay">अपना रिले हटाएं</string>
-    <string name="layout___relay_pubkey">रिले पबकी:</string>
-    <string name="layout___new_random_nospam">नया रैंडम NOSPAM</string>
-    <string name="layout___own_pubkey">खुद की पब्बी:</string>
-    <string name="layout___copy_toxid">कॉपी ToxID</string>
-    <string name="layout___your_toxidenticon">आपका टोक्सीडेंटिकॉन</string>
-    <string name="layout___active_network_connections">सक्रिय नेटवर्क कनेक्शन:</string>
-    <string name="layout___error_getting_active_network_connections">* सक्रिय नेटवर्क कनेक्शन प्राप्त करने में त्रुटि *</string>
     <string name="layout___set_password_or_skip">पासवर्ड सेट करें या छोड़ दें। \n\nजब आप एक \nपासवर्ड को छोड़ना चुनते हैं तो स्वतः पूर्ण हो जाएगा \nकोई रिकवरी विकल्प नहीं है!</string>
     <string name="layout___password">कुंजिका</string>
     <string name="layout___password_again">कूटशब्द दुबारा भरें</string>
@@ -199,7 +165,6 @@
     <string name="layout___create_text_group">टेक्स्ट ग्रुप बनाएं</string>
     <string name="layout___create_audio_group">ऑडियो ग्रुप बनाएं</string>
     <string name="layout___add_as_toxproxy">ToxProxy के रूप में जोड़ें</string>
-    <string name="layout___peer_name">सहकर्मी का नाम</string>
     <string name="layout___online">ऑनलाइन</string>
     <string name="layout___copy">प्रतिलिपि</string>
     <string name="layout___export">निर्यात</string>
@@ -209,23 +174,15 @@
     <string name="pref_description_h264_encoder_use_intra_refresh">H264 वीडियो के लिए पूरे कीफ़्रेम की जगह intra-refresh का उपयोग करें। कमज़ोर कनेक्शन पर रुकावट कम कर सकता है; वीडियो समस्या न हो तो चालू रखें।</string>
     <string name="pref_description_X_audio_play_buffer_custom">अटकती या देर से आती कॉल आवाज़ ठीक करने के लिए ऑडियो प्लेबैक बफ़र का आकार (बाइट में) तय करें। 0 अपने आप वाला डिफ़ॉल्ट उपयोग करता है। केवल प्लेबैक समस्या हो तो बदलें।</string>
     <string name="pref_title_X_audio_play_buffer_custom">ऑडियो प्लेबैक बफ़र (प्रायोगिक)</string>
-    <string name="pref_title_use_camera_x">पृष्ठभूमि हटाएं</string>
-    <string name="pref_description_use_camera_x">!! प्रायोगिक !!
-\nकैमराएक्स (CameraX) का उपयोग करें और वीडियो कॉल में पृष्ठभूमि हटाएं
-\nयह अभी पूरी तरह से काम नहीं कर सकता है, कृपया सावधान रहें और हमेशा काम करने के लिए इस पर निर्भर न रहें!</string>
-    <string name="pref_description_toxirc_muted_peers_03">म्यूट किया गया उपयोगकर्ता 3 (उपयोग न होने पर खाली छोड़ दें)</string>
     <string name="pref_title_use_push_service">पुश सेवा का उपयोग करें</string>
     <string name="pref_description_window_security">स्क्रीनशॉट, स्क्रीन रिकॉर्डिंग और हाल के ऐप प्रीव्यू में TRIfA की सामग्री छिपाएँ (Android FLAG_SECURE)।</string>
     <string name="pref_title_window_security">स्क्रीनशॉट रोकें</string>
-    <string name="title_activity_groupinfo">समूह की जानकारी</string>
     <string name="pref_title_start_on_boot">चालू होने पर शुरू करें</string>
     <string name="pref_description_start_on_boot">फ़ोन चालू होने के बाद TRIfA अपने आप शुरू करें।\n\nAndroid 10 और नए पर आपको TRIfA के लिए \"दूसरे ऐप के ऊपर दिखाएँ\" की अनुमति भी देनी होगी; चालू करने पर एक डायलॉग यह समझाता है।</string>
     <string name="pref_description_video_cam_resolution">भेजे गए वीडियो का रेज़ोल्यूशन। ज़्यादा बेहतर दिखता है, पर ज़्यादा डेटा और CPU लेता है।</string>
     <string name="pref_description_global_font_size">अक्षर का आकार चुनें</string>
     <string name="pref_title_download_push_msg_app">Tox Push Message ऐप पाएँ</string>
     <string name="pref_title_use_incognito_keyboard2">गुप्त कीबोर्ड</string>
-    <string name="pref_title_toxirc_muted_peers_01">Toxirc ब्रिज म्यूट किए गए उपयोगकर्ता</string>
-    <string name="pref_description_toxirc_muted_peers_02">म्यूट किया गया उपयोगकर्ता 2 (उपयोग न होने पर खाली छोड़ दें)</string>
     <string name="join_public_group_joined">आप सार्वजनिक समूह में शामिल हो गए हैं</string>
     <string name="add_public_group_failed">सार्वजनिक समूह बनाना विफल रहा</string>
     <string name="add_private_group_failed">निजी समूह बनाना विफल रहा</string>
@@ -234,13 +191,8 @@
     <string name="MainActivity_yes_button">हां</string>
     <string name="layout___group_id">ग्रुप आईडी</string>
     <string name="layout___group_name">समूह का नाम</string>
-    <string name="layout___group_name2">समूह का नाम:</string>
-    <string name="layout___group_mypubjkey2">मेरी Pubkey:</string>
-    <string name="layout___group_myname2">समूह में मेरा नाम:</string>
-    <string name="layout___group_id2">ग्रुप आईडी:</string>
     <string name="layout___remove_friends_pushurl">remove Friends Push URL</string>
     <string name="layout___export_tox_encrypted_files_unsecure">एन्क्रिप्टेड फ़ाइलों को निर्यात करें *असुरक्षित*</string>
-    <string name="layout___own_pushurl">Push URL:</string>
     <string name="layout___join_public_group">सार्वजनिक समूह में शामिल हों</string>
     <string name="layout___create_new_public_group">नया सार्वजनिक समूह बनाएं</string>
     <string name="layout___migdb_do_not_close">इस स्क्रीन को बंद न करें</string>
@@ -248,7 +200,6 @@
     <string name="pref_title_custom_bootstrap_nodes">अपना बूटस्ट्रैप नोड</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">शेयर की गई फ़ाइलें पाएँ</string>
     <string name="title_activity_grouppeerinfo">समूह सहकर्मी की जानकारी</string>
-    <string name="pref_description_toxirc_muted_peers_01">म्यूट किया गया उपयोगकर्ता 1 (उपयोग न होने पर खाली छोड़ दें)</string>
     <string name="pref_title_allow_open_encrypted_file_via_intent">एन्क्रिप्टेड फ़ाइलें दूसरे ऐप में खोलें</string>
     <string name="pref_description_allow_open_encrypted_file_via_intent">दूसरे ऐप को TRIfA के एन्क्रिप्टेड स्टोरेज से सीधे फ़ाइलें खोलने दें।\n\nचेतावनी: कोई हानिकारक ऐप इससे आपके एन्क्रिप्टेड स्टोरेज की दूसरी फ़ाइलें पढ़ सकता है। केवल ज़रूरत हो तो चालू करें।</string>
     <string name="pref_description_use_push_service">Tox को हमेशा जुड़ा रखने के बजाय वेक-अप पुश (Google FCM या UnifiedPush) पाकर बैटरी और डेटा बचाएँ।\n\nनुकसान: TRIfA, Tox के बाहर HTTPS से पुश सर्वर से बात करता है, जिससे पता चल सकता है कि आपको संदेश कब मिलते हैं। Tox Push Message ऐप इंस्टॉल होना चाहिए। केवल तभी चालू करें जब आप इसे स्वीकार करें।</string>
@@ -266,7 +217,6 @@
     <string name="join_public_activity_name">सार्वजनिक समूह में शामिल हों</string>
     <string name="add_public_group_activity_name">सार्वजनिक समूह बनाएं</string>
     <string name="pref_title_force_udp_only">केवल UDP अनिवार्य करें</string>
-    <string name="layout___friends_pushurl">Friends Push URL:</string>
     <string name="MainActivity_setup_push_tip_text">आपने पुश नोटिफिकेशन ऐप इंस्टॉल नहीं किया है और पुश नोटिफिकेशन सेटअप नहीं किया है। TRIfA पुश अधिसूचना के बिना पूरी तरह से काम करेगा, लेकिन संदेश प्राप्त करने के लिए इसे लगातार ऑनलाइन रहने की आवश्यकता है। पुश अधिसूचना के साथ आप बैटरी और इंटरनेट बैंडविड्थ बचा सकते हैं।
 \n
 \nक्या आप देखना चाहते हैं कि अब आप पुश अधिसूचना कैसे सेटअप कर सकते हैं\?</string>
@@ -285,8 +235,6 @@
     <string name="pref_description_force_udp_only">केवल UDP का उपयोग करें, TCP रिले का सहारा नहीं। कुछ संपर्कों तक पहुँचना संभव न हो। केवल तभी उपयोग करें जब आपको पता हो कि ज़रूरत है।\n\nरीस्टार्ट ज़रूरी है।</string>
     <string name="pref_description_use_incognito_keyboard2">कीबोर्ड से कहें कि आपके टाइप किए शब्द न सीखे और न सहेजे। सभी कीबोर्ड इसका पालन नहीं करते।</string>
     <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra-refresh</string>
-    <string name="pref_title_compact_chatlist">संक्षिप्त चैट सूची</string>
-    <string name="pref_description_compact_chatlist">यह चैट संदेश को अधिक कॉम्पैक्ट सेविंग स्पेस में प्रदर्शित करता है</string>
     <string name="pref_description_speakerphone_tweak">उन फ़ोन के लिए उपाय जो कॉल के दौरान स्पीकर पर नहीं जाते। केवल यह समस्या हो तो चालू करें।</string>
     <string name="pref_title_X_tox_set_do_not_sync_av">ऑडियो/वीडियो सिंक न करें (प्रायोगिक)</string>
     <string name="pref_description_X_tox_set_do_not_sync_av">ऑडियो और वीडियो स्ट्रीम का सिंक बंद करें। अगर वीडियो कॉल बार-बार विफल हों तो आख़िरी उपाय। प्रायोगिक।</string>
@@ -303,8 +251,6 @@
     <string name="ProfileActivity_delete_avatar_dialog_text">क्या आप अपना पार्श्वचित्र चित्र हटाना चाहते हैं\?</string>
     <string name="messages_search_default_text">खोजें ...</string>
     <string name="layout___conf_title">शीर्षक:</string>
-    <string name="layout___capabilities">क्षमताएं:</string>
-    <string name="layout___conf_id">कांफ्रेंस आईडी:</string>
     <string name="title_activity_wrong_credentials">गलत प्रामाणिकताएं</string>
     <string name="layout___create_new_private_group">नया निजी समूह बनाएं</string>
     <string name="layout___remove_own_pushurl">Push URL हटाए</string>
@@ -321,7 +267,6 @@
     <string name="full_import_password_skip">बिना पासवर्ड इंपोर्ट</string>
     <string name="full_import_password_ok">इंपोर्ट</string>
     <string name="full_import_error_generic">इंपोर्ट विफल: %1$s</string>
-    <string name="full_import_error_encrypted">zip फ़ाइल पासवर्ड से सुरक्षित है। कृपया पासवर्ड डालें।</string>
     <string name="full_import_error_invalid">यह zip फ़ाइल सही TRIfA पूरा एक्सपोर्ट नहीं है (ज़रूरी फ़ाइलें नहीं हैं)।</string>
     <string name="full_import_error_title">इंपोर्ट विफल</string>
     <string name="full_import_success_title">इंपोर्ट ठीक रहा</string>
@@ -343,7 +288,6 @@
     <string name="full_export_password_ok">निर्यात</string>
     <string name="full_export_folder_error">एक्सपोर्ट रद्द: %1$s</string>
     <string name="full_export_error_generic">एक्सपोर्ट विफल: %1$s</string>
-    <string name="full_export_error_no_space">एक्सपोर्ट के लिए पर्याप्त जगह नहीं</string>
     <string name="full_export_error_saf_create">चुने गए फ़ोल्डर में zip फ़ाइल नहीं बन सकी</string>
     <string name="full_export_notification_channel">पूरा एक्सपोर्ट</string>
     <string name="full_export_notification_running_title">TRIfA एक्सपोर्ट चल रहा है</string>
@@ -420,8 +364,6 @@
     <string name="pref_description_incoming_video_aspect_mode">मौजूदा फ़ुल-स्क्रीन पुराना व्यवहार रखता है, जो तस्वीर को खींच या काट सकता है। सही अनुपात पूरा वीडियो दिखाता है और ज़रूरत पर काली पट्टियां जोड़ता है।</string>
     <string name="pref_title_use_surface_incoming_video">आने वाले वीडियो का नेटिव रेंडर (प्रयोग)</string>
     <string name="pref_description_use_surface_incoming_video">मिला वीडियो bitmap की बजाय सीधे एक सतह पर दिखाएं। अगली कॉल से लागू होगा। दो उंगलियों से ज़ूम सामान्य रेंडरर इस्तेमाल करता है। आने वाला वीडियो ठीक न दिखे तो इसे बंद करें।</string>
-    <string name="pref_title_allow_enable_ngc_features">NGC - नए ग्रुप चैट</string>
-    <string name="pref_description_enable_ngc_features">!! प्रयोग !!\nयह पूरी तरह काम नहीं करता!!</string>
     <string name="join_public_group_activity_warning">चेतावनी:\nग्रुप ID से पब्लिक ग्रुप में जुड़ना अभी भरोसेमंद नहीं है!!</string>
     <string name="invite_friend_success">आपको दोस्ती का अनुरोध मिला</string>
     <string name="invite_join_group_success">आपको एक ग्रुप में बुलाया गया</string>
@@ -444,14 +386,6 @@
     <string name="call_action_hangup">कॉल काटें</string>
     <string name="call_notification_ongoing">चल रही कॉल</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">वॉइस संदेश रिकॉर्ड करने को दबाकर रखें</string>
-    <string name="incoming_filetransfer_size_too_large">आने वाली फ़ाइल बहुत बड़ी है। सिर्फ़ 2 GB तक की फ़ाइलें मिल सकती हैं।</string>
-    <string name="layout___peer_first_join_date">पहली बार जुड़े:</string>
-    <string name="layout___group_peerlimit">पीयर सीमा</string>
-    <string name="layout___group_message_stats">ग्रुप में संदेश:</string>
-    <string name="layout___friend_message_stats">संदेश:</string>
-    <string name="layout___conf_message_stats">कॉन्फ़्रेंस में संदेश:</string>
-    <string name="layout___group_peerlimit2">पीयर सीमा:</string>
-    <string name="layout___ipaddress">IP:</string>
     <string name="layout___convert_outgoing_paths">भेजी फ़ाइलों के पाथ TRIfAma में बदलें</string>
     <string name="outgoing_path_migration_confirm_title">भेजी फ़ाइलों के पाथ बदलें</string>
     <string name="outgoing_path_migration_confirm_message">यह दोस्तों और ग्रुप की भेजी गई फ़ाइलों के सेव पाथ को\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nसे\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nमें बदलता है। फ़ाइलें न हटती हैं न नाम बदलता है। कॉन्फ़्रेंस नहीं बदलतीं।</string>
@@ -492,7 +426,6 @@
     <string name="call_add_failed">कॉल शुरू नहीं हो सकी</string>
     <string name="call_add_cancel">रद्द करना</string>
     <string name="call_second_title">दूसरी कॉल</string>
-    <string name="call_second_incoming">%1$s की कॉल</string>
     <string name="call_second_incoming_video">वीडियो कॉल आ रही</string>
     <string name="call_second_incoming_audio">ऑडियो कॉल आ रही</string>
     <string name="call_second_accept">स्वीकारें</string>
@@ -503,7 +436,6 @@
     <string name="call_second_muted">म्यूट</string>
     <string name="call_swap_calls">दोनों कॉल बदलें</string>
     <string name="call_swap_calls_short">बदलें</string>
-    <string name="call_accept">कॉल स्वीकारें</string>
     <string name="call_drag_to_answer">उठाने को ऊपर खींचें</string>
     <string name="call_drag_to_decline">मना को ऊपर खींचें</string>
     <string name="call_audio">ऑडियो कॉल</string>
@@ -522,12 +454,6 @@
     <string name="call_ns_label">NS</string>
     <string name="call_aec_toggle">गूंज हटाना</string>
     <string name="call_ns_toggle">शोर कम करना</string>
-    <string name="call_label_camera">कैमरा</string>
-    <string name="call_label_quality">गुणवत्ता</string>
-    <string name="call_label_mute">म्यूट</string>
-    <string name="call_label_muted">म्यूट</string>
-    <string name="call_label_end">खत्म</string>
-    <string name="call_label_accept">स्वीकारें</string>
     <string name="main_select_count">%1$d चुने</string>
     <string name="main_select_close_desc">चुनाव रद्द करें</string>
     <string name="main_select_all_desc">सब चुनें</string>
@@ -745,13 +671,10 @@
     <string name="chat_ft_canceled">रद्द</string>
     <string name="chat_ft_paused">रुका</string>
     <string name="chat_ft_waiting_accept">दोस्त के स्वीकारने का इंतज़ार...</string>
-    <string name="chat_ft_sent">भेजा</string>
     <string name="chat_ft_accept_this_file">यह फ़ाइल लें?</string>
     <string name="chat_ft_accept">स्वीकारें</string>
     <string name="chat_ft_decline">मना करें</string>
-    <string name="chat_ft_received">मिला</string>
     <string name="chat_ft_export">फ़ाइल को बिना एन्क्रिप्शन स्टोरेज में एक्सपोर्ट करें</string>
-    <string name="chat_ft_export_action">निर्यात</string>
     <string name="chat_ft_exporting">फ़ाइल एक्सपोर्ट...</string>
     <string name="chat_ft_share">फ़ाइल शेयर</string>
     <string name="chat_ft_cancel_transfer">फ़ाइल ट्रांसफ़र रद्द</string>
@@ -780,7 +703,6 @@
     <string name="chat_group_send_cancel">रद्द करना</string>
     <string name="chat_group_send_unknown_name">बिना नाम की इमेज</string>
     <string name="chat_group_send_unknown_size">आकार पता नहीं</string>
-    <string name="chat_quote_hint">संदेश का जवाब</string>
     <string name="chat_audio_permission_needed">वॉइस संदेश रिकॉर्ड करने के लिए माइक की अनुमति चाहिए</string>
     <string name="chat_audio_temp_dir_failed">ऑडियो रिकॉर्डिंग फ़ोल्डर नहीं बन सका</string>
     <string name="chat_audio_start_failed">ऑडियो रिकॉर्डिंग शुरू नहीं हो सकी</string>
@@ -796,7 +718,6 @@
     <string name="info_identity">पहचान</string>
     <string name="info_connection">कनेक्शन</string>
     <string name="info_preferences">पसंद</string>
-    <string name="info_manage">प्रबंधन</string>
     <string name="info_tox_pubkey">Tox की-पब</string>
     <string name="info_ip_address">IP पता</string>
     <string name="info_relay_pubkey">रिले की-पब</string>
@@ -804,11 +725,9 @@
     <string name="info_capabilities">क्षमताएं</string>
     <string name="info_first_joined">पहली बार जुड़े</string>
     <string name="info_group_role">ग्रुप भूमिका</string>
-    <string name="info_current_role">मौजूदा भूमिका</string>
     <string name="info_set_new_role">नई भूमिका</string>
     <string name="info_apply_role">लागू करें</string>
     <string name="info_notifications">सूचनाएं</string>
-    <string name="info_peer_notifications">पीयर सूचनाएं</string>
     <string name="info_kick_peer">पीयर को ग्रुप से निकालें</string>
     <string name="info_cancel">रद्द करना</string>
     <string name="info_remove">हटाएं</string>

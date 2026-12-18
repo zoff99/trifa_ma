@@ -19,16 +19,10 @@
     <string name="title_activity_share">открыть в TRIfAma</string>
     <string name="title_activity_maintenance">Техническое обслуживание</string>
     <string name="settings_toolbar_title">Настройки</string>
-    <string name="pref_header_general">Общие</string>
     <string name="pref_title_auto_accept_image">Автоприём изображений</string>
     <string name="pref_description_auto_accept_image">Автоматически загружать входящие изображения и фото до 12 МБ.</string>
     <string name="pref_title_video_uv_reversed">Поменять UV-плоскости видео</string>
     <string name="pref_description_video_uv_reversed">Меняет местами цветовые плоскости U/V видео с камеры. Используйте, только если исходящее видео на вашем телефоне имеет неверные или перепутанные цвета.</string>
-    <string name="pref_title_software_echo_cancel">Эхоподавление</string>
-    <string name="pref_description_software_echo_cancel">Использовать программное эхоподавление</string>
-    <string name="pref_title_higher_video_quality">Качество видео</string>
-    <string name="pref_description_higher_video_quality">Использовать улучшенное качество видео.
-\nТребуется перезапуск!</string>
     <string name="pref_title_camera_get_preview_format">Формат превью камеры</string>
     <string name="pref_description_camera_get_preview_format">Изменяет формат пикселей превью камеры. Нужно, только если превью на вашем телефоне выглядит неправильно (например, искажённые цвета).</string>
     <string-array name="pref_camera_get_preview_format_titles">
@@ -60,23 +54,17 @@
     <string name="pref_description_U_keep_nospam">Сохранять одно и то же значение NoSpam.\n\nНебезопасно: это ослабляет защиту от спама. Включайте, только если понимаете последствия.</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Выключение экрана в звонке</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Разрешить экрану гаснуть во время голосового звонка, чтобы экономить батарею. Если звонки при выключенном экране работают плохо, отключите.</string>
-    <string name="pref_title_X_use_native_audio_play">Родная аудиосистема</string>
-    <string name="pref_description_X_use_native_audio_play">!! Экспериментальная функция !!
-\nИспользовать родную аудиосистему для воспроизведения звука</string>
     <string name="pref_title_X_battery_saving_mode">Экономия батареи (эксперимент.)</string>
     <string name="pref_description_X_battery_saving_mode">Немного экономит батарею: Tox спит между проверками.\n\nМинус: сообщения отправляются и приходят медленнее, возможны и другие побочные эффекты. Экспериментально.</string>
     <string name="pref_title_X_misc_button_enabled">Кнопка быстрого сообщения (эксперимент.)</string>
     <string name="pref_description_X_misc_button_enabled">Показывать на экране звонка кнопку, отправляющую заданное сообщение. Экспериментально.</string>
     <string name="pref_title_X_eac_delay_ms">Задержка эхоподавления (эксперимент.)</string>
     <string name="pref_description_X_eac_delay_ms">Задержка (в мс), с которой эхоподавитель согласует сигналы динамика и микрофона. Меняйте, только если есть эхо и вы знаете нужное значение для своего устройства. По умолчанию: 80 мс.</string>
-    <string name="pref_title_add_friends_to_messages">Добавить друзей в сообщения</string>
     <string-array name="pref_example_list_titles">
         <item>Всегда</item>
         <item>Когда возможно</item>
         <item>Никогда</item>
     </string-array>
-    <string name="pref_header_data_sync">Данные и синхронизация</string>
-    <string name="pref_title_sync_frequency">Частота синхронизации</string>
     <string name="pref_title_min_audio_samplingrate_out">Частота дискретизации</string>
     <string name="pref_description_min_audio_samplingrate_out">Частота дискретизации 48000 Гц используется по умолчанию и подходит большинству устройств.</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
@@ -104,8 +92,6 @@
         <item>60</item>
         <item>120</item>
     </string-array>
-    <string name="pref_title_system_sync_settings">Настройки системной синхронизации</string>
-    <string name="pref_header_notifications">Уведомления</string>
     <string name="pref_title_new_message_notifications">Уведомления о новых сообщениях</string>
     <string name="pref_title_ringtone">Мелодия звонка</string>
     <string name="pref_ringtone_silent">Тишина</string>
@@ -116,7 +102,6 @@
     <string name="cancel">Отмена</string>
     <string name="MainActivity_profile">Профиль</string>
     <string name="MainActivity_settings">Настройки</string>
-    <string name="MainActivity_logout_login">Выйти/Войти</string>
     <string name="MainActivity_maint">Техническое обслуживание</string>
     <string name="MainActivity_about">О программе</string>
     <string name="MainActivity_exit">Выход</string>
@@ -125,31 +110,21 @@
     <string name="MainActivity_busy">Занят</string>
     <string name="MainActivity_no_button">нет</string>
     <string name="MainActivity_ok_take_me_there_button">Хорошо, перейти</string>
-    <string name="MainActivity_info_dialog_title">ИНФОРМАЦИЯ</string>
     <string name="MainActivity_add_to_batt_opt">Пожалуйста, добавьте TRIfA в список исключений экономии батареи!</string>
     <string name="MainActivity_friend_is_typing">друг печатает …</string>
-    <string name="MainActivity_notification_new_message">новое сообщение</string>
     <string name="MainActivity_notification_new_message2">новое сообщение</string>
     <string name="MainActivity_button_ok">Хорошо</string>
     <string name="MainActivity_error_starting_email_app">Ошибка запуска приложения электронной почты</string>
     <string name="MainActivity_no_email_app_found">Приложение электронной почты не найдено</string>
     <string name="MainActivity_toast_msg_deleted">Сообщения удалены</string>
-    <string name="MainActivity_toast_msg_exported">Сообщения экспортированы</string>
     <string name="MainActivity_toast_msgs_deleted">Сообщения удалены</string>
-    <string name="MainActivity_notification_new_message3">новое сообщение</string>
-    <string name="MainActivity_notification_new_message4">новое сообщение</string>
-    <string name="MainActivity_notification_new_message5">новое сообщение</string>
     <string name="Aboutpage_0">Журнал сбоев TRIfA</string>
-    <string name="Aboutpage_2">отправить отчет о сбое по электронной почте</string>
-    <string name="Aboutpage_4">чтение информации о сбое …</string>
     <string name="Aboutpage_5a">TRIfA — Tox-клиент для Android</string>
     <string name="Aboutpage_5b">Версия:</string>
     <string name="Aboutpage_6">Что такое Tox\?</string>
     <string name="Aboutpage_8">используемые библиотеки:</string>
     <string name="AddFriendActivity_3">неверный ToxID</string>
     <string name="AddFriendActivity_4">Нет ToxID</string>
-    <string name="CallingActivity_0">Задержка видео:</string>
-    <string name="CallingActivity_23">Задержка видео:</string>
     <string name="ConferenceAudioActivity_10">Список пользователей</string>
     <string name="ConferenceAudioActivity_17">Нажми, чтобы говорить</string>
     <string name="ConferenceAudioActivity_18">говорение …</string>
@@ -164,10 +139,8 @@
     <string name="layout___push_to_talk">Нажмите, чтобы говорить</string>
     <string name="layout___nick">Ник:</string>
     <string name="layout___pubkey">Публичный ключ:</string>
-    <string name="layout___status">Состояние:</string>
     <string name="layout___alias">Псевдоним</string>
     <string name="layout___remove_friends_relay">удалить ретранслятор друга</string>
-    <string name="layout___friends_relay_pubkey">Публичный ключ ретранслятора друга:</string>
     <string name="layout___waiting_for_orbot">ожидание Orbot …</string>
     <string name="layout___clear_glide_cache">очистить кэш Glide</string>
     <string name="layout___set_app_language">установить язык приложения</string>
@@ -181,15 +154,7 @@
     <string name="layout___test_ringtone_sound">проверить звук звонка</string>
     <string name="layout___export_tox_savedata_unsecure">экспортировать сохраненные данные Tox *небезопасно*</string>
     <string name="layout___im_port_tox_savadata_unsecure">импорт сохранённых данных Tox *небезопасно*</string>
-    <string name="layout___click_image_to_change_your_avatar">нажмите на изображение, чтобы изменить свой аватар</string>
     <string name="layout___remove_own_relay">удалить собственный релей</string>
-    <string name="layout___relay_pubkey">Публичный ключ ретранслятора:</string>
-    <string name="layout___new_random_nospam">новый случайный NOSPAM</string>
-    <string name="layout___own_pubkey">Собственный публичный ключ:</string>
-    <string name="layout___copy_toxid">скопировать ToxID</string>
-    <string name="layout___your_toxidenticon">Ваш значок-идентификатор Tox</string>
-    <string name="layout___active_network_connections">активные сетевые подключения:</string>
-    <string name="layout___error_getting_active_network_connections">*ошибка получения активных сетевых подключений*</string>
     <string name="layout___set_password_or_skip">Установите пароль или пропустите.
 \n
 \nПри пропуске, пароль будет
@@ -205,7 +170,6 @@
     <string name="layout___create_text_group">Создать текстовую группу</string>
     <string name="layout___create_audio_group">Создать аудиогруппу</string>
     <string name="layout___add_as_toxproxy">добавить как Tox-прокси</string>
-    <string name="layout___peer_name">имя партнёра</string>
     <string name="layout___online">В сети</string>
     <string name="layout___copy">Копировать</string>
     <string name="layout___export">Экспорт</string>
@@ -240,7 +204,6 @@
     <string name="pref_description_start_on_boot">Автоматически запускать TRIfA после включения телефона.\n\nНа Android 10 и новее нужно также разрешить TRIfA \"Поверх других приложений\"; при включении появится пояснение.</string>
     <string name="pref_title_start_on_boot">Запуск при включении</string>
     <string name="pref_title_window_security">Запретить скриншоты</string>
-    <string name="title_activity_groupinfo">Информация о группе</string>
     <string name="pref_description_window_security">Скрывать содержимое TRIfA на скриншотах, записи экрана и в превью недавних приложений (Android FLAG_SECURE).</string>
     <string name="add_public_group_activity_help">Создать открытую группу с указанным названием.</string>
     <string name="join_public_group_activity_help">Присоединиться к открытой группе с указанным Group ID.</string>
@@ -252,34 +215,24 @@
     <string name="add_friend_failed">не удалось добавить друга</string>
     <string name="add_friend_success">Вы добавили нового друга</string>
     <string name="add_private_group_failed">Не удалось создать частную группу</string>
-    <string name="layout___group_id2">Group ID:</string>
-    <string name="layout___group_name2">Название группы:</string>
-    <string name="layout___group_myname2">моё имя в группе:</string>
     <string name="layout___group_id">Group ID</string>
-    <string name="layout___group_mypubjkey2">Мой публичный ключ:</string>
     <string name="layout___join_public_group">Присоединиться к открытой группе</string>
     <string name="pref_title_speakerphone_tweak">Исправление громкой связи</string>
     <string name="pref_description_speakerphone_tweak">Обход для телефонов, которые не переключаются на громкую связь во время звонка. Включайте, только если у вас есть эта проблема.</string>
     <string name="add_public_group_failed">Не удалось создать открытую группу</string>
     <string name="add_public_group_success">Вы создали открытую группу</string>
     <string name="layout___create_new_public_group">Создать новую открытую группу</string>
-    <string name="layout___conf_id">ID конференции:</string>
     <string name="add_group_activity_name">Создать частную группу</string>
     <string name="group_message_list_activity_name">Группа</string>
     <string name="pref_title_use_incognito_keyboard2">Режим инкогнито клавиатуры</string>
     <string name="pref_description_use_incognito_keyboard2">Просить клавиатуру не запоминать вводимые слова. Не все клавиатуры это соблюдают.</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Получать файлы из других приложений</string>
-    <string name="layout___capabilities">Возможности:</string>
     <string name="layout___conf_title">Название:</string>
     <string name="add_group_activity_help">Создать частную (доступную только по приглашению) группу с указанным названием.</string>
     <string name="title_activity_conferenceinfo">Информация о конференции</string>
     <string name="add_public_group_activity_name">Создать открытую группу</string>
     <string name="join_public_activity_name">Присоединиться к открытой группе</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Разрешить другим приложениям передавать файлы в TRIfA через меню \"Поделиться\" Android.</string>
-    <string name="pref_title_use_camera_x">Удаление фона</string>
-    <string name="pref_description_use_camera_x">!! Экспериментальная функция !!
-\nИспользовать CameraX и Remove background в видеозвонках
-\nЭта функция может не работать от слова совсем. Не полагайтесь на неё слишком сильно!</string>
     <string name="layout___group_name">Название группы</string>
     <string name="layout___export_tox_encrypted_chats_unsecure">экспортировать зашифрованные чаты *небезопасно*</string>
     <string name="layout___add_friend">Добавить друга</string>
@@ -289,9 +242,7 @@
     <string name="pref_title_use_push_service">Использовать push-сервис</string>
     <string name="pref_description_use_push_service">Экономить батарею и трафик с помощью push-пробуждений (Google FCM или UnifiedPush) вместо постоянного подключения Tox.\n\nМинус: TRIfA обращается к push-серверам по HTTPS вне Tox, что может выдать, когда вы получаете сообщения. Нужно установить приложение Tox Push Message. Включайте, только если вас это устраивает.</string>
     <string name="title_activity_grouppeerinfo">Информация о пирах группы</string>
-    <string name="pref_description_compact_chatlist">Отображать сообщения чата более компактно</string>
     <string name="layout___remove_friends_pushurl">удалить дружественную PUSH ссылку</string>
-    <string name="pref_title_compact_chatlist">Компактный список чатов</string>
     <string name="MainActivity_setup_push_tip_title">Настроить PUSH уведомления</string>
     <string name="MainActivity_setup_push_tip_text">Вы не установили приложение Push Notification App и не настроили Push уведомления. TRIfA будет работать без PUSH уведомлений, но Вы должны быть постоянно онлайн для получения входящих сообщений. PUSH уведомления сохраняют заряд батареи и интернет трафик.
 \n
@@ -301,8 +252,6 @@
     <string name="layout___remove_own_pushurl">удалить Push URL</string>
     <string name="pref_title_allow_open_encrypted_file_via_intent">Открывать зашифрованные файлы в других приложениях</string>
     <string name="pref_description_allow_open_encrypted_file_via_intent">Разрешить другим приложениям открывать файлы прямо из зашифрованного хранилища TRIfA.\n\nВнимание: вредоносное приложение может так прочитать другие файлы из вашего зашифрованного хранилища. Включайте только при необходимости.</string>
-    <string name="layout___own_pushurl">PUSH ссылка:</string>
-    <string name="layout___friends_pushurl">Дружественная PUSH ссылка:</string>
     <string name="pref_description_message_paging_num_msgs_per_page">Открывать чаты быстрее, загружая только N последних сообщений. 0 загружает всё. Если есть более старые сообщения, появится кнопка для загрузки всех.</string>
     <string name="pref_title_message_paging_num_msgs_per_page">Сообщений загружать в чат</string>
     <string name="pref_title_allow_push_server_ntfy">Разрешить push-сервер ntfy.sh</string>
@@ -317,11 +266,6 @@
     <string name="pref_description_gainprocessing_active">Автоматически подстраивать громкость микрофона, чтобы звук был ровным. Если в звонках проблемы со звуком, отключите.</string>
     <string name="pref_title_rnnoise_active">Шумоподавление (RNNoise)</string>
     <string name="pref_description_rnnoise_active">Уменьшать фоновый шум (клавиатура, вентиляторы, улица) с помощью RNNoise, чтобы голос звучал чище.</string>
-    <string name="pref_title_allow_enable_ngc_features">NGC - Новые Групповые Чаты</string>
-    <string name="pref_description_enable_ngc_features">!! Экспериментально !!\nЭто работает НЕ полностью!!</string>
-    <string name="pref_description_toxirc_muted_peers_01">Беззвучный Пользователь 1 (оставьте пустым если не используется)</string>
-    <string name="pref_description_toxirc_muted_peers_02">Беззвучный Пользователь 2 (оставьте пустым если не используется)</string>
-    <string name="pref_description_toxirc_muted_peers_03">Беззвучный Пользователь 3 (оставьте пустым если не используется)</string>
     <string name="join_public_group_activity_warning">Предупреждение:\nприсоединение к публичной группе через ID группы пока работает ненадежно!!</string>
     <string name="invite_friend_success">Вы получили запрос на добавление в друзья</string>
     <string name="invite_join_group_success">Вы приглашены в группу</string>
@@ -336,12 +280,6 @@
     <string name="MainActivity_manually_logged_out_false">Выйти</string>
     <string name="MainActivity_join_trifa_groupchat">Присоединиться к Инфо-Группе</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">долгое нажатие для записи аудиосообщения</string>
-    <string name="incoming_filetransfer_size_too_large">Слишком большой объём входящего файла. Могут быть приняты файлы объёмом до 2 Гбайт.</string>
-    <string name="layout___peer_first_join_date">Дата первого подключения:</string>
-    <string name="layout___group_peerlimit">Лимит человек (пиров)</string>
-    <string name="layout___group_message_stats">Сообщений в группе:</string>
-    <string name="layout___group_peerlimit2">Лимит человек (пиров):</string>
-    <string name="layout___ipaddress">IP:</string>
     <string name="layout___audio_roundtrip_test_start">Тест задержки звука</string>
     <string name="layout___report_issue">Сообщить о баге или проблеме</string>
     <string name="layout___reveal_passwords">Показать пароли и экспорт</string>
@@ -360,7 +298,6 @@
     <string name="full_import_password_skip">Импорт без пароля</string>
     <string name="full_import_password_ok">Импорт</string>
     <string name="full_import_error_generic">Ошибка импорта: %1$s</string>
-    <string name="full_import_error_encrypted">Zip-файл защищён паролем. Введите пароль.</string>
     <string name="full_import_error_invalid">Zip-файл не является полным экспортом TRIfA (нет нужных файлов).</string>
     <string name="full_import_error_title">Импорт НЕ УДАЛСЯ</string>
     <string name="full_import_success_title">Импорт выполнен</string>
@@ -382,7 +319,6 @@
     <string name="full_export_password_ok">Экспорт</string>
     <string name="full_export_folder_error">Экспорт отменён: %1$s</string>
     <string name="full_export_error_generic">Ошибка экспорта: %1$s</string>
-    <string name="full_export_error_no_space">Недостаточно места для экспорта</string>
     <string name="full_export_error_saf_create">Не удалось создать zip-файл в выбранной папке</string>
     <string name="full_export_notification_channel">Полный экспорт</string>
     <string name="full_export_notification_running_title">Идёт полный экспорт TRIfA</string>
@@ -446,7 +382,6 @@
     <string name="pref_description_incoming_video_aspect_mode">Текущий полный экран сохраняет прежнее поведение и может растянуть или обрезать картинку. Правильные пропорции показывают всё видео и при необходимости добавляют чёрные полосы.</string>
     <string name="pref_title_use_surface_incoming_video">Нативный вывод входящего видео (эксперимент)</string>
     <string name="pref_description_use_surface_incoming_video">Выводить полученное видео прямо на поверхность вместо растровых картинок. Применится к следующему звонку. Масштаб щипком использует обычный вывод. Отключите, если входящее видео показывается неправильно.</string>
-    <string name="pref_title_toxirc_muted_peers_01">Toxirc: заглушённые</string>
     <string name="main_list_toggle_notification_title">Уведомления</string>
     <string name="main_list_toggle_notification_conference">Включить или отключить уведомления для этой конференции?</string>
     <string name="main_list_toggle_notification_group">Включить или отключить уведомления для этой группы?</string>
@@ -461,8 +396,6 @@
     <string name="call_action_speaker">Динамик</string>
     <string name="call_action_hangup">Завершить</string>
     <string name="call_notification_ongoing">Идёт звонок</string>
-    <string name="layout___friend_message_stats">Сообщения:</string>
-    <string name="layout___conf_message_stats">Сообщений в конференции:</string>
     <string name="layout___convert_outgoing_paths">Перевести пути исходящих файлов на TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">Перевести пути исх. файлов</string>
     <string name="outgoing_path_migration_confirm_message">Это меняет сохранённые пути исходящих передач файлов для друзей и групп с\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nна\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nФайлы не перемещаются и не переименовываются. Конференции не меняются.</string>
@@ -498,7 +431,6 @@
     <string name="call_add_failed">Не удалось начать звонок</string>
     <string name="call_add_cancel">Отмена</string>
     <string name="call_second_title">Второй звонок</string>
-    <string name="call_second_incoming">Входящий звонок от %1$s</string>
     <string name="call_second_incoming_video">Входящий видеозвонок</string>
     <string name="call_second_incoming_audio">Входящий аудиозвонок</string>
     <string name="call_second_accept">Принять</string>
@@ -509,7 +441,6 @@
     <string name="call_second_muted">без звука</string>
     <string name="call_swap_calls">Поменять звонки</string>
     <string name="call_swap_calls_short">Сменить</string>
-    <string name="call_accept">Принять</string>
     <string name="call_drag_to_answer">Вверх: ответить</string>
     <string name="call_drag_to_decline">Вверх: отклонить</string>
     <string name="call_audio">Аудиозвонок</string>
@@ -528,12 +459,6 @@
     <string name="call_ns_label">NS</string>
     <string name="call_aec_toggle">Эхоподавление</string>
     <string name="call_ns_toggle">Шумоподавление</string>
-    <string name="call_label_camera">Камера</string>
-    <string name="call_label_quality">Качество</string>
-    <string name="call_label_mute">Выкл. звук</string>
-    <string name="call_label_muted">Без звука</string>
-    <string name="call_label_end">Конец</string>
-    <string name="call_label_accept">Принять</string>
     <string name="main_select_count">Выбрано: %1$d</string>
     <string name="main_select_close_desc">Отменить выбор</string>
     <string name="main_select_all_desc">Выбрать все</string>
@@ -755,13 +680,10 @@
     <string name="chat_ft_canceled">Отменено</string>
     <string name="chat_ft_paused">Пауза</string>
     <string name="chat_ft_waiting_accept">Ожидание, пока друг примет...</string>
-    <string name="chat_ft_sent">Отправлено</string>
     <string name="chat_ft_accept_this_file">Принять этот файл?</string>
     <string name="chat_ft_accept">Принять</string>
     <string name="chat_ft_decline">Отклонить</string>
-    <string name="chat_ft_received">Получено</string>
     <string name="chat_ft_export">Экспорт в незашифрованное хранилище</string>
-    <string name="chat_ft_export_action">Экспорт</string>
     <string name="chat_ft_exporting">Экспорт файла...</string>
     <string name="chat_ft_share">Отправить файл</string>
     <string name="chat_ft_cancel_transfer">Отменить передачу</string>
@@ -790,7 +712,6 @@
     <string name="chat_group_send_cancel">Отмена</string>
     <string name="chat_group_send_unknown_name">Без названия</string>
     <string name="chat_group_send_unknown_size">Размер неизвестен</string>
-    <string name="chat_quote_hint">Ответ на сообщение</string>
     <string name="chat_audio_permission_needed">Для записи голосовых сообщений нужно разрешение на микрофон</string>
     <string name="chat_audio_temp_dir_failed">Не удалось создать папку для аудиозаписей</string>
     <string name="chat_audio_start_failed">Не удалось начать аудиозапись</string>
@@ -806,7 +727,6 @@
     <string name="info_identity">Личность</string>
     <string name="info_connection">Соединение</string>
     <string name="info_preferences">Настройки</string>
-    <string name="info_manage">Управление</string>
     <string name="info_tox_pubkey">Ключ Tox</string>
     <string name="info_ip_address">IP-адрес</string>
     <string name="info_relay_pubkey">Ключ релея</string>
@@ -814,11 +734,9 @@
     <string name="info_capabilities">Возможности</string>
     <string name="info_first_joined">Вступил(а)</string>
     <string name="info_group_role">Роль в группе</string>
-    <string name="info_current_role">Текущая роль</string>
     <string name="info_set_new_role">Новая роль</string>
     <string name="info_apply_role">Применить</string>
     <string name="info_notifications">Уведомления</string>
-    <string name="info_peer_notifications">Уведомл. участника</string>
     <string name="info_kick_peer">Исключить из группы</string>
     <string name="info_cancel">Отмена</string>
     <string name="info_remove">Удалить</string>

@@ -9,10 +9,7 @@
     <string name="title_activity_calling">Skambinti</string>
     <string name="pref_title_mic_gain_factor">Mikrofono stiprinimas</string>
     <string name="title_activity_crash">Triktis</string>
-    <string name="layout___peer_name">Bendro vardas</string>
-    <string name="layout___relay_pubkey">Relay viešasis raktas:</string>
     <string name="layout___remove_own_relay">Pašalinti savo Relay</string>
-    <string name="layout___friends_relay_pubkey">Draugų Relay viešas raktas:</string>
     <string name="layout___remove_friends_relay">Pašalinti Draugų Relay</string>
     <string name="pref_description_X_audio_play_buffer_custom">Nustatyti garso atkūrimo buferio dydį (baitais), kad būtų pataisytas trūkinėjantis ar vėluojantis skambučių garsas. 0 naudoja automatinę reikšmę. Keiskite tik jei kyla atkūrimo problemų.</string>
     <string name="pref_description_local_discovery_enabled">Rasti ir naudoti Tox mazgus vietiniame tinkle paleidimui. Naudinga tik LAN arba be interneto.</string>
@@ -37,13 +34,6 @@
 \nJei praleidžiate
 \nslaptažodis bus automatiškai sugeneruotas
 \nNĖRA slaptažodžio grąžinimo galimybės!</string>
-    <string name="layout___error_getting_active_network_connections">*Klaida gaunant aktyvius tinklo ryšius*</string>
-    <string name="layout___active_network_connections">Aktyvūs tinklo ryšiai:</string>
-    <string name="layout___your_toxidenticon">Tavo Tox atpažinimo ikona</string>
-    <string name="layout___copy_toxid">Kopijuoti ToxID</string>
-    <string name="layout___own_pubkey">Esamas viešasis raktas:</string>
-    <string name="layout___new_random_nospam">Naujas automatiškai sugeneruotas NOSPAM</string>
-    <string name="layout___click_image_to_change_your_avatar">Spausti nuotrauką, kad pakeisti Avatarą</string>
     <string name="layout___im_port_tox_savadata_unsecure">Importuoti Tox duomenis *NESAUGU*</string>
     <string name="layout___export_tox_savedata_unsecure">Eksportuoti tox duomenis *nesaugu*</string>
     <string name="layout___test_ringtone_sound">Išbandyti skambučio garsą</string>
@@ -58,7 +48,6 @@
     <string name="layout___clear_glide_cache">Išvalyti laikinus Glide duomenis</string>
     <string name="layout___waiting_for_orbot">Laukiama Orbot...</string>
     <string name="layout___alias">Slapyvardis</string>
-    <string name="layout___status">Būsena:</string>
     <string name="layout___pubkey">Viešas raktas:</string>
     <string name="layout___nick">Slapyvardis:</string>
     <string name="layout___push_to_talk">Spausti, kad kalbėti</string>
@@ -73,31 +62,21 @@
     <string name="ConferenceAudioActivity_18">Kalbama...</string>
     <string name="ConferenceAudioActivity_17">Spausti, kad kalbėti</string>
     <string name="ConferenceAudioActivity_10">Vartotojų sąrašas</string>
-    <string name="CallingActivity_23">Vaizdo užlaikymas:</string>
-    <string name="CallingActivity_0">Vaizdo užlaikymas:</string>
     <string name="AddFriendActivity_4">Neįvestas ToxID</string>
     <string name="AddFriendActivity_3">Neteisingas ToxID</string>
     <string name="Aboutpage_8">Naudotos bibliotekos:</string>
     <string name="Aboutpage_6">Kas yra Tox\?</string>
     <string name="Aboutpage_5b">Versija:</string>
     <string name="Aboutpage_5a">TRIfA, Tox klientas skirtas Android</string>
-    <string name="Aboutpage_4">Skaitoma trikties informacija...</string>
-    <string name="Aboutpage_2">Siųsti trikties ataskaitą El. paštu</string>
     <string name="Aboutpage_0">TRIfA trikties ataskaita</string>
-    <string name="MainActivity_notification_new_message5">Nauja žinutė</string>
-    <string name="MainActivity_notification_new_message4">Nauja žinutė</string>
-    <string name="MainActivity_notification_new_message3">Nauja žinutė</string>
     <string name="MainActivity_toast_msgs_deleted">Žinutės ištrintos</string>
-    <string name="MainActivity_toast_msg_exported">Žinutės eksportuotos</string>
     <string name="MainActivity_toast_msg_deleted">Žinutės ištrintos</string>
     <string name="MainActivity_no_email_app_found">Nerasta El. Pašto programėlė</string>
     <string name="MainActivity_error_starting_email_app">Klaida leidžiant El. pašto programėlę</string>
     <string name="MainActivity_button_ok">Gerai</string>
     <string name="MainActivity_notification_new_message2">Nauja žinutė</string>
-    <string name="MainActivity_notification_new_message">Nauja žinutė</string>
     <string name="MainActivity_friend_is_typing">Draugas rašo...</string>
     <string name="MainActivity_add_to_batt_opt">Prašome pridėti TRIfA prie baterijos optimizacijos išimčių!</string>
-    <string name="MainActivity_info_dialog_title">INFO</string>
     <string name="MainActivity_ok_take_me_there_button">Gerai, nuveskite mane ten</string>
     <string name="MainActivity_no_button">Ne</string>
     <string name="MainActivity_available">Pasiekiamas /-a</string>
@@ -106,7 +85,6 @@
     <string name="MainActivity_exit">Išeiti</string>
     <string name="MainActivity_about">Apie</string>
     <string name="MainActivity_maint">Palaikymas</string>
-    <string name="MainActivity_logout_login">Atsijungti/Prisijungti</string>
     <string name="MainActivity_settings">Nustatymai</string>
     <string name="MainActivity_profile">Profilis</string>
     <string name="cancel">Atšaukti</string>
@@ -117,17 +95,12 @@
     <string name="pref_ringtone_silent">Tylus</string>
     <string name="pref_title_ringtone">Skambėjimo garsas</string>
     <string name="pref_title_new_message_notifications">Naujų žinučių pranešimai</string>
-    <string name="pref_header_notifications">Pranešimai</string>
-    <string name="pref_title_system_sync_settings">Sistemos sinchronizavimo nustatymai</string>
     <string name="pref_description_X_battery_saving_timeout">Kiek laiko Tox miega tarp patikrinimų baterijos taupymo režimu. Numatyta: 15 minučių.</string>
     <string name="pref_title_X_battery_saving_timeout">Baterijos taupymo intervalas (eksperimentinis)</string>
     <string name="pref_description_X_audio_recording_frame_size">Kiekvieno įrašomo garso kadro dydis. Numatyta: 40 ms.</string>
     <string name="pref_title_X_audio_recording_frame_size">Įrašymo kadro dydis (eksperimentinis)</string>
     <string name="pref_description_min_audio_samplingrate_out">Numatytasis 48000 Hz diskretizavimo dažnis tinka daugumai įrenginių.</string>
     <string name="pref_title_min_audio_samplingrate_out">Garso diskretizavimo dažnis</string>
-    <string name="pref_title_sync_frequency">Sinchronizavimo dažnis</string>
-    <string name="pref_header_data_sync">Duomenys ir sinchronizavimas</string>
-    <string name="pref_title_add_friends_to_messages">Pridėti draugų prie žinučių</string>
     <string name="pref_title_X_audio_play_buffer_custom">Garso atkūrimo buferis (eksperimentinis)</string>
     <string name="pref_description_X_eac_delay_ms">Delsa (ms), kurią aido slopintuvas naudoja garsiakalbio ir mikrofono signalams suderinti. Keiskite tik jei girdite aidą ir žinote tinkamą reikšmę savo įrenginiui. Numatyta: 80 ms.</string>
     <string name="pref_title_X_eac_delay_ms">Aido slopinimo delsa (eksperimentinis)</string>
@@ -136,9 +109,6 @@
     <string name="pref_description_X_misc_button_enabled">Rodo skambučio ekrane mygtuką, kuris siunčia nustatytą žinutę. Eksperimentinis.</string>
     <string name="pref_title_X_misc_button_enabled">Greitos žinutės mygtukas (eksperimentinis)</string>
     <string name="pref_description_X_battery_saving_mode">Šiek tiek taupo bateriją, leisdamas Tox miegoti tarp patikrinimų.\n\nTrūkumas: žinutės siunčiamos ir ateina lėčiau, gali būti ir kitų pasekmių. Eksperimentinis.</string>
-    <string name="pref_description_X_use_native_audio_play">!! Bandoma !!
-\nNaudoti vietinę garso išvestį garsui leisti</string>
-    <string name="pref_title_X_use_native_audio_play">Vietinė garso sistema</string>
     <string name="pref_description_allow_screen_off_in_audio_call">Leisti ekranui užgesti balso skambučio metu, kad būtų taupoma baterija. Jei skambučiai veikia blogai užgesus ekranui, išjunkite.</string>
     <string name="pref_title_allow_screen_off_in_audio_call">Leisti išjungti ekraną skambučio metu</string>
     <string name="pref_description_U_keep_nospam">Išlaikyti tą pačią NoSpam reikšmę.\n\nNesaugu: tai silpnina apsaugą nuo šlamšto. Įjunkite tik jei suprantate pasekmes.</string>
@@ -162,16 +132,10 @@
     <string name="pref_title_global_font_size">Šrifto dydis</string>
     <string name="pref_description_video_cam_resolution">Siunčiamo vaizdo raiška. Didesnė atrodo geriau, bet naudoja daugiau duomenų ir procesoriaus.</string>
     <string name="pref_title_video_cam_resolution">Kameros raiška</string>
-    <string name="pref_description_higher_video_quality">Naudoti geresnę vaizdo kokybę
-\nPokyčiui pritaikyti būtina PALEISTI IŠ NAUJO!</string>
-    <string name="pref_title_higher_video_quality">Vaizdo kokybė</string>
-    <string name="pref_description_software_echo_cancel">Naudoti programinės įrangos aido blokavimą</string>
-    <string name="pref_title_software_echo_cancel">Aido blokavimas</string>
     <string name="pref_description_auto_accept_video">Automatiškai atsisiųsti gaunamus vaizdo įrašus iki 40 MB.</string>
     <string name="pref_title_auto_accept_video">Automatiškai priimti vaizdo įrašus</string>
     <string name="pref_description_auto_accept_image">Automatiškai atsisiųsti gaunamus paveikslėlius ir nuotraukas iki 12 MB.</string>
     <string name="pref_title_auto_accept_image">Automatiškai priimti paveikslėlius</string>
-    <string name="pref_header_general">Bendri</string>
     <string name="settings_toolbar_title">Nustatymai</string>
     <string name="title_activity_maintenance">Palaikymas</string>
     <string name="title_activity_share">atverti su TRIfAma</string>
@@ -197,12 +161,6 @@
     <string name="layout___iobrowser_start">naršyti užšifruotą saugyklą</string>
     <string name="MainActivity_new_noti_token_dialog_text">Gautas naujas pranešimo Token. Naudoti šį Token\?</string>
     <string name="MainActivity_new_noti_token_dialog_title">Token</string>
-    <string name="pref_description_toxirc_muted_peers_03">Nutildytas vartotojas 3 (palikite tuščią, jei nenaudojama)</string>
-    <string name="pref_description_toxirc_muted_peers_02">Nutildytas vartotojas 2 (palikite tuščią, jei nenaudojama)</string>
-    <string name="pref_description_toxirc_muted_peers_01">Nutildytas vartotojas 1 (palikite tuščią, jei nenaudojama)</string>
-    <string name="pref_title_toxirc_muted_peers_01">Toxirc Bridge nutildyti vartotojai</string>
-    <string name="pref_description_compact_chatlist">Pateikite susirašinėjimus kompaktiškiau taupydami vietą</string>
-    <string name="pref_title_compact_chatlist">Suglaudinti susirašinėjimų sąrašą</string>
     <string name="pref_description_window_security">Slėpti TRIfA turinį ekrano kopijose, ekrano įrašuose ir naujausių programų peržiūroje (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">Blokuoti ekrano kopijas</string>
     <string name="pref_description_start_on_boot">Automatiškai paleisti TRIfA įjungus telefoną.\n\nAndroid 10 ir naujesnėse versijose taip pat reikia leisti TRIfA \"Rodyti virš kitų programų\"; įjungiant tai paaiškins langas.</string>
@@ -214,43 +172,28 @@
     <string name="pref_title_auto_accept_all_upto">Automatiškai priimti visus failus</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Leisti kitoms programoms bendrinti failus su TRIfA per Android bendrinimo meniu.</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Gauti bendrinamus failus</string>
-    <string name="layout___own_pushurl">Push URL:</string>
     <string name="layout___remove_own_pushurl">pašalinti Push URL</string>
-    <string name="layout___friends_pushurl">Draugo Push URL:</string>
     <string name="layout___remove_friends_pushurl">pašalinti draugo Push URL</string>
     <string name="pref_description_use_push_service">Taupyti bateriją ir duomenis gaunant pažadinimo pranešimus (Google FCM arba UnifiedPush), o ne laikant Tox nuolat prisijungusį.\n\nTrūkumas: TRIfA jungiasi prie push serverių per HTTPS ne per Tox, todėl gali paaiškėti, kada gaunate žinutes. Reikia įdiegtos programos Tox Push Message. Įjunkite tik jei su tuo sutinkate.</string>
     <string name="pref_title_use_push_service">Naudoti push paslaugą</string>
     <string name="pref_title_download_push_msg_app">Gauti programą Tox Push Message</string>
     <string name="layout___conf_title">Pavadinimas:</string>
-    <string name="layout___conf_id">Konferencijos ID:</string>
     <string name="title_activity_conferenceinfo">Konferencijos informacija</string>
     <string name="pref_title_speakerphone_tweak">Garsiakalbio pataisa</string>
     <string name="pref_description_speakerphone_tweak">Sprendimas telefonams, kurie skambučio metu neperjungia į garsiakalbį. Įjunkite tik jei turite šią problemą.</string>
-    <string name="pref_title_use_camera_x">Fono pašalinimas</string>
-    <string name="pref_description_use_camera_x">!! Eksperimentinis !!
-\nVaizdo skambučiuose naudokite „CameraX“ ir pašalinkite foną
-\nTai gali neveikti iki galo, būkite atsargūs ir nepasikliaukite, jog tai suveiks visada!</string>
     <string name="join_public_activity_name">Prisijungti prie viešos grupės</string>
     <string name="add_public_group_activity_name">Sukurti viešą grupę</string>
-    <string name="title_activity_groupinfo">Grupės informacija</string>
     <string name="pref_title_use_incognito_keyboard2">Inkognito klaviatūra</string>
     <string name="add_group_activity_name">Sukurti privačią grupę</string>
     <string name="group_message_list_activity_name">Grupė</string>
     <string name="invite_friend_success">Gavote prašymą draugauti</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Ar norite atšaukti šį failų perdavimą\?</string>
-    <string name="incoming_filetransfer_size_too_large">Gaunamų failų dydis per didelis. Galima priimti tik iki 2 GB dydžio failus.</string>
     <string name="layout___group_name">Grupės pavadinimas</string>
     <string name="layout___group_id">Grupės ID</string>
-    <string name="layout___group_id2">Grupės ID:</string>
-    <string name="layout___group_name2">Grupės pavadinimas:</string>
-    <string name="layout___group_mypubjkey2">Mano viešasis raktas:</string>
     <string name="FriendListHolder_toggle_notification_silent_title">Perjungti pranešimą</string>
     <string name="FriendListHolder_toggle_notification_silent_message">Ar norite perjungti šio draugo pranešimų garsą\?</string>
     <string name="pref_title_message_paging_num_msgs_per_page">Įkeliamos žinutės pokalbyje</string>
     <string name="pref_title_allow_push_server_ntfy">Leisti ntfy.sh push serverį</string>
-    <string name="pref_title_allow_enable_ngc_features">NGC – nauji grupiniai pokalbiai</string>
-    <string name="pref_description_enable_ngc_features">!! Eksperimentinis !!
-\nTai NE pilnai veikia!!</string>
     <string name="pref_description_message_paging_num_msgs_per_page">Atverti pokalbius greičiau įkeliant tik naujausias N žinučių. 0 įkelia viską. Jei yra senesnių žinučių, atsiranda mygtukas joms visoms įkelti.</string>
     <string name="pref_description_allow_push_server_ntfy">Naudoti ntfy.sh push pranešimams.\n\nĮspėjimas: ntfy.sh neturi paskyrų ir autentifikavimo. Kas sužinos jūsų push žetoną, gali jį prenumeruoti ir matyti, kada gaunate pranešimus (laiko metaduomenys). Įjunkite tik jei su tuo sutinkate.</string>
     <string name="join_public_group_joined">Jūs prisijungėte prie viešos grupės</string>
@@ -267,7 +210,6 @@
     <string name="add_public_group_success">Sukūrėte viešą grupę</string>
     <string name="add_private_group_failed">Nepavyko sukurti privačios grupės</string>
     <string name="add_private_group_success">Sukūrėte privačią grupę</string>
-    <string name="layout___group_myname2">mano vardas grupėje:</string>
     <string name="pref_title_custom_bootstrap_nodes">Savas pradinis mazgas</string>
     <string name="layout___add_friend">Pridėti draugą</string>
     <string name="add_friend_success">Pridėjote naują draugą</string>
@@ -287,7 +229,6 @@
     <string name="invite_join_group_success">Buvote pakviestas į grupę</string>
     <string name="invite_join_conference_success">Jūs buvote pakviesti į konferencijų grupę</string>
     <string name="pref_description_use_incognito_keyboard2">Prašyti klaviatūros nesimokyti ir nesaugoti rašomų žodžių. Ne visos klaviatūros to paiso.</string>
-    <string name="layout___capabilities">Galimybės:</string>
     <string name="layout___load_network_connections">įkelti tinklo ryšius</string>
     <string name="join_public_group_activity_warning">Įspėjimas:\nprisijungimas prie viešos grupės pagal grupės ID dar veikia nepatikimai!!</string>
     <string name="layout___audio_roundtrip_test_start">Garso delsos testas</string>
@@ -304,7 +245,6 @@
     <string name="full_import_password_skip">Importuoti be slaptažodžio</string>
     <string name="full_import_password_ok">Importuoti</string>
     <string name="full_import_error_generic">Importo klaida: %1$s</string>
-    <string name="full_import_error_encrypted">Zip failas apsaugotas slaptažodžiu. Įveskite slaptažodį.</string>
     <string name="full_import_error_invalid">Zip failas nėra tinkamas pilnas TRIfA eksportas (trūksta reikiamų failų).</string>
     <string name="full_import_error_title">Importas NEPAVYKO</string>
     <string name="full_import_success_title">Importas OK</string>
@@ -326,7 +266,6 @@
     <string name="full_export_password_ok">Eksportuoti</string>
     <string name="full_export_folder_error">Eksportas atšauktas: %1$s</string>
     <string name="full_export_error_generic">Eksporto klaida: %1$s</string>
-    <string name="full_export_error_no_space">Eksportui nepakanka laisvos vietos</string>
     <string name="full_export_error_saf_create">Nepavyko sukurti zip failo pasirinktame aplanke</string>
     <string name="full_export_notification_channel">Pilnas eksportas</string>
     <string name="full_export_notification_running_title">Vyksta pilnas TRIfA eksportas</string>
@@ -432,13 +371,6 @@
     <string name="call_action_hangup">Padėti</string>
     <string name="call_notification_ongoing">Vyksta skambutis</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">ilgai spauskite, kad įrašytumėte žinutę</string>
-    <string name="layout___peer_first_join_date">Prisijungė:</string>
-    <string name="layout___group_peerlimit">Narių riba</string>
-    <string name="layout___group_message_stats">Žinutės grupėje:</string>
-    <string name="layout___friend_message_stats">Žinutės:</string>
-    <string name="layout___conf_message_stats">Žinutės konferencijoje:</string>
-    <string name="layout___group_peerlimit2">Narių riba:</string>
-    <string name="layout___ipaddress">IP:</string>
     <string name="layout___convert_outgoing_paths">Keisti siunčiamų failų kelius į TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">Keisti siunčiamų failų kelius</string>
     <string name="outgoing_path_migration_confirm_message">Tai keičia išsaugotus siunčiamų failų kelius draugams ir grupėms iš\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nį\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nFailai nekeliami ir nepervadinami. Konferencijos nekeičiamos.</string>
@@ -477,7 +409,6 @@
     <string name="call_add_failed">Nepavyko pradėti skambučio</string>
     <string name="call_add_cancel">Atšaukti</string>
     <string name="call_second_title">Antras skambutis</string>
-    <string name="call_second_incoming">Skambina %1$s</string>
     <string name="call_second_incoming_video">Gaunamas vaizdo skamb.</string>
     <string name="call_second_incoming_audio">Gaunamas garso skamb.</string>
     <string name="call_second_accept">Priimti</string>
@@ -488,7 +419,6 @@
     <string name="call_second_muted">nutildyta</string>
     <string name="call_swap_calls">Sukeisti skambučius</string>
     <string name="call_swap_calls_short">Sukeisti</string>
-    <string name="call_accept">Priimti</string>
     <string name="call_drag_to_answer">Tempkite: atsiliepti</string>
     <string name="call_drag_to_decline">Tempkite: atmesti</string>
     <string name="call_audio">Garso skamb.</string>
@@ -507,12 +437,6 @@
     <string name="call_ns_label">NS</string>
     <string name="call_aec_toggle">Aido slopinimas</string>
     <string name="call_ns_toggle">Triukšmo slopinimas</string>
-    <string name="call_label_camera">Kamera</string>
-    <string name="call_label_quality">Kokybė</string>
-    <string name="call_label_mute">Nutildyti</string>
-    <string name="call_label_muted">Nutildyta</string>
-    <string name="call_label_end">Baigti</string>
-    <string name="call_label_accept">Priimti</string>
     <string name="main_select_count">Pažymėta: %1$d</string>
     <string name="main_select_close_desc">Atšaukti žymėjimą</string>
     <string name="main_select_all_desc">Žymėti visus</string>
@@ -734,13 +658,10 @@
     <string name="chat_ft_canceled">Atšaukta</string>
     <string name="chat_ft_paused">Pristabdyta</string>
     <string name="chat_ft_waiting_accept">Laukiama, kol draugas priims...</string>
-    <string name="chat_ft_sent">Išsiųsta</string>
     <string name="chat_ft_accept_this_file">Priimti šį failą?</string>
     <string name="chat_ft_accept">Priimti</string>
     <string name="chat_ft_decline">Atmesti</string>
-    <string name="chat_ft_received">Gauta</string>
     <string name="chat_ft_export">Eksportuoti failą į nešifruotą saugyklą</string>
-    <string name="chat_ft_export_action">Eksportuoti</string>
     <string name="chat_ft_exporting">Eksportuojama...</string>
     <string name="chat_ft_share">Bendrinti failą</string>
     <string name="chat_ft_cancel_transfer">Atšaukti perdavimą</string>
@@ -769,7 +690,6 @@
     <string name="chat_group_send_cancel">Atšaukti</string>
     <string name="chat_group_send_unknown_name">Be pavadinimo</string>
     <string name="chat_group_send_unknown_size">Dydis nežinomas</string>
-    <string name="chat_quote_hint">Atsakymas į žinutę</string>
     <string name="chat_audio_permission_needed">Balso žinutėms įrašyti reikia mikrofono leidimo</string>
     <string name="chat_audio_temp_dir_failed">Nepavyko sukurti garso įrašų aplanko</string>
     <string name="chat_audio_start_failed">Nepavyko pradėti įrašymo</string>
@@ -785,7 +705,6 @@
     <string name="info_identity">Tapatybė</string>
     <string name="info_connection">Ryšys</string>
     <string name="info_preferences">Nuostatos</string>
-    <string name="info_manage">Valdyti</string>
     <string name="info_tox_pubkey">Tox raktas</string>
     <string name="info_ip_address">IP adresas</string>
     <string name="info_relay_pubkey">Relės raktas</string>
@@ -793,11 +712,9 @@
     <string name="info_capabilities">Galimybės</string>
     <string name="info_first_joined">Prisijungė</string>
     <string name="info_group_role">Rolė grupėje</string>
-    <string name="info_current_role">Dabartinė rolė</string>
     <string name="info_set_new_role">Nauja rolė</string>
     <string name="info_apply_role">Taikyti</string>
     <string name="info_notifications">Pranešimai</string>
-    <string name="info_peer_notifications">Nario pranešimai</string>
     <string name="info_kick_peer">Išmesti iš grupės</string>
     <string name="info_cancel">Atšaukti</string>
     <string name="info_remove">Šalinti</string>

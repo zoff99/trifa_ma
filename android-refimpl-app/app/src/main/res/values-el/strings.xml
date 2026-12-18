@@ -14,8 +14,6 @@
     <string name="pref_title_set_fps">Όριο στα 15 fps</string>
     <string name="pref_description_use_push_service">Εξοικονόμηση μπαταρίας και δεδομένων με push αφύπνισης (Google FCM ή UnifiedPush) αντί το Tox να είναι πάντα συνδεδεμένο.\n\nΜειονέκτημα: το TRIfA επικοινωνεί με διακομιστές push μέσω HTTPS, εκτός Tox, κάτι που μπορεί να δείξει πότε λαμβάνετε μηνύματα. Χρειάζεται η εφαρμογή Tox Push Message. Ενεργοποιήστε το μόνο αν το αποδέχεστε.</string>
     <string name="pref_title_use_push_service">Χρήση υπηρεσίας push</string>
-    <string name="pref_description_compact_chatlist">Εμφάνιση Chatmessage πιο συμπαγής εξοικονόμηση χώρου</string>
-    <string name="pref_title_compact_chatlist">Συμπτύξτε τη λίστα συνομιλίας</string>
     <string name="pref_description_window_security">Απόκρυψη του περιεχομένου του TRIfA από στιγμιότυπα, εγγραφές οθόνης και την προεπισκόπηση πρόσφατων εφαρμογών (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">Αποκλεισμός στιγμιότυπων οθόνης</string>
     <string name="pref_description_start_on_boot">Αυτόματη εκκίνηση του TRIfA όταν ανοίγει το τηλέφωνο.\n\nΣε Android 10 και νεότερα πρέπει επίσης να επιτρέψετε \"Εμφάνιση πάνω από άλλες εφαρμογές\" για το TRIfA, ένα παράθυρο το εξηγεί όταν το ενεργοποιείτε.</string>
@@ -40,11 +38,6 @@
     <string name="pref_title_global_font_size">Μέγεθος γραμματοσειράς</string>
     <string name="pref_description_video_cam_resolution">Ανάλυση του εξερχόμενου βίντεο. Υψηλότερη φαίνεται καλύτερα αλλά χρησιμοποιεί περισσότερα δεδομένα και CPU.</string>
     <string name="pref_title_video_cam_resolution">Ανάλυση κάμερας</string>
-    <string name="pref_description_higher_video_quality">Χρησιμοποιήστε καλύτερη ποιότητα βίντεο.
-\nΗ αλλαγή χρειάζεται Επανεκκίνηση!</string>
-    <string name="pref_title_higher_video_quality">Ποιότητα βίντεο</string>
-    <string name="pref_description_software_echo_cancel">Χρήση ακύρωσης ηχούς λογισμικού</string>
-    <string name="pref_title_software_echo_cancel">Ακύρωση ηχούς</string>
     <string name="pref_description_video_uv_reversed">Εναλλάσσει τα χρωματικά επίπεδα U/V του βίντεο της κάμερας. Χρησιμοποιήστε το μόνο αν το εξερχόμενο βίντεο έχει λάθος ή ανάποδα χρώματα στο τηλέφωνό σας.</string>
     <string name="pref_title_video_uv_reversed">Εναλλαγή επιπέδων UV βίντεο</string>
     <string name="pref_description_auto_accept_all_upto">Αυτόματη λήψη εισερχόμενων αρχείων κάθε τύπου έως 200 MB.</string>
@@ -53,7 +46,6 @@
     <string name="pref_title_auto_accept_video">Αυτόματη αποδοχή βίντεο</string>
     <string name="pref_description_auto_accept_image">Αυτόματη λήψη εισερχόμενων εικόνων και φωτογραφιών έως 12 MB.</string>
     <string name="pref_title_auto_accept_image">Αυτόματη αποδοχή εικόνων</string>
-    <string name="pref_header_general">Γενικά</string>
     <string name="title_activity_maintenance">Συντήρηση</string>
     <string name="title_activity_share">άνοιγμα με το TRIfAma</string>
     <string name="title_activity_check_password">Εισαγωγή κωδικού πρόσβασης</string>
@@ -73,14 +65,8 @@
     <string name="message_list_activity_name">Συνομιλία</string>
     <string name="conference_message_list_activity_name">Διάσκεψη κειμένου</string>
     <string name="add_friend_activity_name">προσθήκη φίλου</string>
-    <string name="layout___copy_toxid">αντιγραφή ToxID</string>
-    <string name="layout___own_pubkey">Δικό σας Pubkey:</string>
-    <string name="layout___new_random_nospam">νέα Τυχαία NOSPAM</string>
-    <string name="layout___own_pushurl">Διεύθυνση URL ώθησης:</string>
     <string name="layout___remove_own_pushurl">Κατάργηση διεύθυνσης URL ώθησης</string>
-    <string name="layout___relay_pubkey">Δημόσιο κλειδί relay:</string>
     <string name="layout___remove_own_relay">αφαιρέστε το δικό σας Relay</string>
-    <string name="layout___click_image_to_change_your_avatar">κάντε κλικ στην Εικόνα για να αλλάξετε το Avatar σας</string>
     <string name="layout___im_port_tox_savadata_unsecure">εισαγωγή αποθηκευμένων δεδομένων tox *μη ασφαλές*</string>
     <string name="layout___export_tox_encrypted_chats_unsecure">εξαγωγή κρυπτογραφημένων συνομιλιών *μη ασφαλής*</string>
     <string name="layout___export_tox_encrypted_files_unsecure">εξαγωγή κρυπτογραφημένων αρχείων *μη ασφαλής*</string>
@@ -97,12 +83,9 @@
     <string name="layout___set_app_language">ρυθμίστε τη γλώσσα της εφαρμογής</string>
     <string name="layout___clear_glide_cache">εκκαθάριση cache του Glide</string>
     <string name="layout___waiting_for_orbot">Σύνδεση δικτύου Όρμποτ...</string>
-    <string name="layout___friends_pushurl">Φίλοι Push URL:</string>
     <string name="layout___remove_friends_pushurl">Κατάργηση διεύθυνσης URL ώθησης φίλων</string>
-    <string name="layout___friends_relay_pubkey">Φίλοι Relay Pubkey:</string>
     <string name="layout___remove_friends_relay">κατάργηση αναμετάδοσης φίλων</string>
     <string name="layout___alias">Ψευδώνυμο</string>
-    <string name="layout___status">Κατάσταση:</string>
     <string name="layout___pubkey">Δημόσιο κλειδί:</string>
     <string name="layout___nick">Ψευδώνυμο:</string>
     <string name="layout___push_to_talk">Πίεση πλήκτρου για ομιλία</string>
@@ -118,31 +101,21 @@
     <string name="ConferenceAudioActivity_18">μιλώντας ...</string>
     <string name="ConferenceAudioActivity_17">Πίεση Πλήκτρου για Ομιλία</string>
     <string name="ConferenceAudioActivity_10">Λίστα χρηστών</string>
-    <string name="CallingActivity_23">Καθυστέρηση βίντεο:</string>
-    <string name="CallingActivity_0">Καθυστέρηση βίντεο:</string>
     <string name="AddFriendActivity_4">Χωρίς ToxID</string>
     <string name="AddFriendActivity_3">εσφαλμένο ToxID</string>
     <string name="Aboutpage_8">χρησιμοποιημένες βιβλιοθήκες:</string>
     <string name="Aboutpage_6">Τι είναι το Tox;</string>
     <string name="Aboutpage_5b">Έκδοση:</string>
     <string name="Aboutpage_5a">TRIfA ένας πελάτης Tox για Android</string>
-    <string name="Aboutpage_4">ανάγνωση πληροφοριών κατάρρευσης της εφαρμογής...</string>
-    <string name="Aboutpage_2">Αποστολή αναφοράς αιφνίδιας διακοπής λειτουργίας μέσω ηλεκτρονικού ταχυδρομείου</string>
     <string name="Aboutpage_0">Αρχείο σφαλμάτων TRIfA</string>
-    <string name="MainActivity_notification_new_message5">νέο μήνυμα</string>
-    <string name="MainActivity_notification_new_message4">νέο μήνυμα</string>
-    <string name="MainActivity_notification_new_message3">νέο μήνυμα</string>
     <string name="MainActivity_toast_msgs_deleted">Τα μηνύματα διαγράφηκαν</string>
-    <string name="MainActivity_toast_msg_exported">Τα μηνύματα εξήχθησαν</string>
     <string name="MainActivity_toast_msg_deleted">Τα μηνύματα διαγράφηκαν</string>
     <string name="MainActivity_no_email_app_found">Δεν βρέθηκε εφαρμογή ηλεκτρονικού ταχυδρομείου</string>
     <string name="MainActivity_error_starting_email_app">Σφάλμα κατά την εκκίνηση της εφαρμογής ηλεκτρονικού ταχυδρομείου</string>
     <string name="MainActivity_button_ok">Εντάξει</string>
     <string name="MainActivity_notification_new_message2">νέο μήνυμα</string>
-    <string name="MainActivity_notification_new_message">νέο μήνυμα</string>
     <string name="MainActivity_friend_is_typing">γίνεται πληκτρολόγηση ...</string>
     <string name="MainActivity_add_to_batt_opt">Παρακαλώ προσθέστε το TRIfA στη λίστα εξαιρέσεων για τη βελτιστοποίηση της μπαταρίας!</string>
-    <string name="MainActivity_info_dialog_title">ΠΛΗΡΟΦΟΡΊΕΣ</string>
     <string name="MainActivity_new_noti_token_dialog_text">Λήψη νέου διακριτικού ειδοποίησης. Να χρησιμοποιήσω αυτό το Token;</string>
     <string name="MainActivity_new_noti_token_dialog_title">Ενδειξη</string>
     <string name="MainActivity_ok_take_me_there_button">Εντάξει, πήγαινέ με εκεί</string>
@@ -154,7 +127,6 @@
     <string name="MainActivity_exit">Έξοδος</string>
     <string name="MainActivity_about">Σχετικά</string>
     <string name="MainActivity_maint">Συντήρηση</string>
-    <string name="MainActivity_logout_login">Αποσύνδεση/Σύνδεση</string>
     <string name="MainActivity_settings">Ρυθμίσεις</string>
     <string name="MainActivity_profile">Προφίλ</string>
     <string name="cancel">Άκυρο</string>
@@ -165,21 +137,12 @@
     <string name="pref_ringtone_silent">Σιωπηλή</string>
     <string name="pref_title_ringtone">Ήχος κλήσης</string>
     <string name="pref_title_new_message_notifications">Ειδοποιήσεις νέων μηνυμάτων</string>
-    <string name="pref_header_notifications">Ειδοποιήσεις</string>
-    <string name="pref_title_system_sync_settings">Ρυθμίσεις συγχρονισμού συστήματος</string>
     <string name="pref_description_X_battery_saving_timeout">Πόσο κοιμάται το Tox ανάμεσα στους ελέγχους στη λειτουργία εξοικονόμησης. Προεπιλογή: 15 λεπτά.</string>
     <string name="pref_title_X_battery_saving_timeout">Διάστημα εξοικονόμησης μπαταρίας (πειραματικό)</string>
     <string name="pref_description_X_audio_recording_frame_size">Μέγεθος κάθε καρέ ήχου που καταγράφεται. Προεπιλογή: 40 ms.</string>
     <string name="pref_title_X_audio_recording_frame_size">Μέγεθος καρέ εγγραφής (πειραματικό)</string>
     <string name="pref_description_min_audio_samplingrate_out">Ο ρυθμός δειγματοληψίας 48000 Hz είναι η προεπιλογή και λειτουργεί στις περισσότερες συσκευές.</string>
     <string name="pref_title_min_audio_samplingrate_out">Ρυθμός δειγματοληψίας</string>
-    <string name="pref_title_sync_frequency">Συχνότητα συγχρονισμού</string>
-    <string name="pref_header_data_sync">Δεδομένα &amp; συγχρονισμός</string>
-    <string name="pref_title_add_friends_to_messages">Προσθήκη φίλων σε μηνύματα</string>
-    <string name="pref_description_toxirc_muted_peers_03">Χρήστης 3 σε σίγαση (αφήστε κενό αν δεν χρησιμοποιηθεί)</string>
-    <string name="pref_description_toxirc_muted_peers_02">Χρήστης 2 σε σίγαση (αφήστε κενό αν δεν χρησιμοποιηθεί)</string>
-    <string name="pref_description_toxirc_muted_peers_01">Χρήστης σε σίγαση 1 (αφήστε κενό αν δεν χρησιμοποιηθεί)</string>
-    <string name="pref_title_toxirc_muted_peers_01">Σίγαση χρηστών Toxirc Bridge</string>
     <string name="pref_description_X_audio_play_buffer_custom">Ορισμός μεγέθους buffer αναπαραγωγής ήχου (σε bytes) για να διορθωθεί κομμένος ή καθυστερημένος ήχος κλήσης. Το 0 χρησιμοποιεί την αυτόματη τιμή. Αλλάξτε το μόνο αν έχετε πρόβλημα αναπαραγωγής.</string>
     <string name="pref_title_X_audio_play_buffer_custom">Buffer αναπαραγωγής ήχου (πειραματικό)</string>
     <string name="pref_description_X_eac_delay_ms">Καθυστέρηση (σε ms) που χρησιμοποιεί η ακύρωση ηχούς για να ευθυγραμμίσει τα σήματα ηχείου και μικροφώνου. Αλλάξτε την μόνο αν έχετε ηχώ και ξέρετε τη σωστή τιμή για τη συσκευή σας. Προεπιλογή: 80 ms.</string>
@@ -190,12 +153,6 @@
     <string name="pref_title_X_misc_button_enabled">Κουμπί γρήγορου μηνύματος (πειραματικό)</string>
     <string name="pref_description_X_battery_saving_mode">Εξοικονομεί λίγη μπαταρία αφήνοντας το Tox να κοιμάται ανάμεσα στους ελέγχους.\n\nΜειονέκτημα: τα μηνύματα στέλνονται και φτάνουν πιο αργά και μπορεί να υπάρχουν άλλες παρενέργειες. Πειραματικό.</string>
     <string name="pref_title_X_battery_saving_mode">Εξοικονόμηση μπαταρίας (πειραματικό)</string>
-    <string name="pref_description_X_use_native_audio_play">!! Πειραματικό !!
-\nΧρήση εγγενούς ήχου για αναπαραγωγή ήχου</string>
-    <string name="pref_title_X_use_native_audio_play">Σύστημα εγγενούς ήχου</string>
-    <string name="layout___active_network_connections">ενεργές συνδέσεις δικτύου:</string>
-    <string name="layout___your_toxidenticon">Το ToxIdenticon σας</string>
-    <string name="layout___error_getting_active_network_connections">*Σφάλμα κατά τη λήψη ενεργών συνδέσεων δικτύου*</string>
     <string name="settings_toolbar_title">Ρυθμίσεις</string>
     <string name="wrong_credentials_error">Λάθος διαπιστευτήρια</string>
     <string name="title_activity_wrong_credentials">Λάθος διαπιστευτήρια</string>
@@ -204,7 +161,6 @@
     <string name="layout___export">Εξαγωγή</string>
     <string name="layout___copy">Αντιγραφή</string>
     <string name="layout___online">Συνδεδεμένος</string>
-    <string name="layout___peer_name">ομότιμο όνομα</string>
     <string name="layout___add_as_toxproxy">προσθήκη ως ToxProxy</string>
     <string name="layout___create_audio_group">Δημιουργία ομάδας ήχου</string>
     <string name="layout___create_text_group">Δημιουργία ομάδας κειμένου</string>
@@ -222,22 +178,16 @@
 \nΔεν υπάρχει επιλογή ανάκτησης!</string>
     <string name="group_message_list_activity_name">Ομάδα</string>
     <string name="pref_title_custom_bootstrap_nodes">Προσαρμοσμένος κόμβος εκκίνησης</string>
-    <string name="pref_description_use_camera_x">!! Πειραματικό !!
-\nΧρησιμοποιήστε το CameraΧ και αφαιρέστε το φόντο σε βιντεοκλήσεις
-\nΑυτό μπορεί να μην λειτουργήσει πλήρως, παρακαλώ να είστε προσεκτικοί και να μην εξαρτηθείτε σε αυτή την λειτουργία πάντα!</string>
     <string name="MainActivity_setup_push_tip_text">Δεν έχετε εγκαταστήσει και ρυθμίσει την εφαρμογή ειδοποιήσεων Push. Το TΡΙfΑ θα λειτουργήσει πλήρως χωρίς ειδοποίηση ώθησης, αλλά πρέπει να είναι συνεχώς σε απευθείας σύνδεση για να λαμβάνετε μηνύματα. Με την προώθηση ειδοποίησης μπορείτε να βελτιώσετε την χρηση μπαταρίας και το internet bandwidth.
 \n
 \nΘέλετε να δείτε πώς μπορείτε να ρυθμίσετε την ειδοποίηση ώθησης τώρα;</string>
-    <string name="layout___group_mypubjkey2">Το pubkey μου:</string>
     <string name="title_activity_conferenceinfo">Πληροφορίες διάσκεψης</string>
     <string name="add_group_activity_name">Δημιουργία ιδιωτικής ομάδας</string>
     <string name="add_public_group_activity_name">Δημιουργία δημόσιας ομάδας</string>
     <string name="join_public_activity_name">Συμμετοχή σε δημόσια ομάδα</string>
     <string name="layout___conf_title">Τίτλος:</string>
-    <string name="title_activity_groupinfo">Πληροφορίες ομάδας</string>
     <string name="pref_description_use_incognito_keyboard2">Ζητά από το πληκτρολόγιο να μη μαθαίνει και να μην αποθηκεύει τις λέξεις που πληκτρολογείτε. Δεν το τηρούν όλα τα πληκτρολόγια.</string>
     <string name="pref_title_download_push_msg_app">Λήψη εφαρμογής Tox Push Message</string>
-    <string name="pref_title_use_camera_x">Αφαίρεση φόντου</string>
     <string name="add_group_activity_help">Δημιουργήστε μια νέα ιδιωτική (μόνο με πρόσκληση) ομάδα με ένα δεδομένο όνομα ομάδας.</string>
     <string name="add_private_group_failed">Η δημιουργία ιδιωτικής ομάδας απέτυχε</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Αφαίρεση εικόνας προφίλ</string>
@@ -259,16 +209,11 @@
     <string name="add_friend_success">Έχετε προσθέσει έναν νέο φίλο</string>
     <string name="layout___group_name">Όνομα ομάδας</string>
     <string name="layout___group_id">Αναγνωριστικό ομάδας</string>
-    <string name="layout___conf_id">Αναγνωριστικό διάσκεψης:</string>
-    <string name="layout___group_id2">Αναγνωριστικό ομάδας:</string>
-    <string name="layout___group_name2">Όνομα ομάδας:</string>
-    <string name="layout___group_myname2">Το όνομά μου στην ομάδα:</string>
     <string name="layout___add_friend">Προσθήκη φίλου</string>
     <string name="layout___join_public_group">Εγγραφείτε σε μια δημόσια ομάδα</string>
     <string name="pref_title_speakerphone_tweak">Διόρθωση ανοιχτής ακρόασης</string>
     <string name="pref_description_speakerphone_tweak">Λύση για τηλέφωνα που δεν γυρίζουν στο ηχείο κατά την κλήση. Ενεργοποιήστε το μόνο αν έχετε αυτό το πρόβλημα.</string>
     <string name="MainActivity_setup_push_tip_title">Ρύθμιση Ειδοποιήσεων Push</string>
-    <string name="layout___capabilities">Δυνατότητες:</string>
     <string name="layout___full_export">Πλήρης εξαγωγή (όλα σε zip)</string>
     <string name="layout___full_import">Πλήρης εισαγωγή (επαναφορά όλων από zip)</string>
     <string name="full_import_confirm_title">Πλήρης εισαγωγή</string>
@@ -282,7 +227,6 @@
     <string name="full_import_password_skip">Εισαγωγή χωρίς κωδικό</string>
     <string name="full_import_password_ok">Εισαγωγή</string>
     <string name="full_import_error_generic">Σφάλμα: %1$s</string>
-    <string name="full_import_error_encrypted">Το αρχείο zip έχει κωδικό. Πληκτρολογήστε τον κωδικό.</string>
     <string name="full_import_error_invalid">Το αρχείο zip δεν είναι έγκυρη πλήρης εξαγωγή TRIfA (λείπουν απαραίτητα αρχεία).</string>
     <string name="full_import_error_title">Εισαγωγή ΑΠΕΤΥΧΕ</string>
     <string name="full_import_success_title">Εισαγωγή OK</string>
@@ -304,7 +248,6 @@
     <string name="full_export_password_ok">Εξαγωγή</string>
     <string name="full_export_folder_error">Εξαγωγή ακυρώθηκε: %1$s</string>
     <string name="full_export_error_generic">Σφάλμα εξαγωγής: %1$s</string>
-    <string name="full_export_error_no_space">Δεν υπάρχει αρκετός χώρος για την εξαγωγή</string>
     <string name="full_export_error_saf_create">Δεν ήταν δυνατή η δημιουργία zip στον φάκελο</string>
     <string name="full_export_notification_channel">Πλήρης εξαγωγή</string>
     <string name="full_export_notification_running_title">Πλήρης εξαγωγή TRIfA</string>
@@ -392,8 +335,6 @@
     <string name="pref_description_incoming_video_aspect_mode">Η τρέχουσα πλήρης οθόνη κρατά την υπάρχουσα συμπεριφορά, που μπορεί να τεντώσει ή να κόψει την εικόνα. Οι σωστές αναλογίες δείχνουν όλο το βίντεο και προσθέτουν μαύρες λωρίδες όταν χρειάζεται.</string>
     <string name="pref_title_use_surface_incoming_video">Εγγενής απόδοση εισερχόμενου βίντεο (πειραματικό)</string>
     <string name="pref_description_use_surface_incoming_video">Προβολή του ληφθέντος βίντεο απευθείας σε επιφάνεια αντί για bitmap. Ισχύει από την επόμενη κλήση. Το ζουμ με δύο δάχτυλα χρησιμοποιεί τον κανονικό renderer. Απενεργοποιήστε αν το εισερχόμενο βίντεο δεν εμφανίζεται σωστά.</string>
-    <string name="pref_title_allow_enable_ngc_features">NGC - Νέες ομαδ. συνομιλίες</string>
-    <string name="pref_description_enable_ngc_features">!! Πειραματικό !!\nΔεν λειτουργεί πλήρως!!</string>
     <string-array name="pref_min_audio_samplingrate_out_titles">
         <item>Αυτόματα</item>
         <item>8000 Hz</item>
@@ -428,14 +369,6 @@
     <string name="call_action_hangup">Τερματισμός</string>
     <string name="call_notification_ongoing">Κλήση σε εξέλιξη</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">παρατεταμένο πάτημα για φωνητικό μήνυμα</string>
-    <string name="incoming_filetransfer_size_too_large">Το εισερχόμενο αρχείο είναι πολύ μεγάλο. Μόνο αρχεία έως 2 GB μπορούν να ληφθούν.</string>
-    <string name="layout___peer_first_join_date">Πρώτη συμμετοχή:</string>
-    <string name="layout___group_peerlimit">Όριο μελών</string>
-    <string name="layout___group_message_stats">Μηνύματα ομάδας:</string>
-    <string name="layout___friend_message_stats">Μηνύματα:</string>
-    <string name="layout___conf_message_stats">Μηνύματα συνδιάσκεψης:</string>
-    <string name="layout___group_peerlimit2">Όριο μελών:</string>
-    <string name="layout___ipaddress">IP:</string>
     <string name="layout___convert_outgoing_paths">Μετατροπή διαδρομών εξερχόμενων αρχείων σε TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">Μετατροπή διαδρομών αρχείων</string>
     <string name="outgoing_path_migration_confirm_message">Αλλάζει τις αποθηκευμένες διαδρομές εξερχόμενων αρχείων για φίλους και ομάδες από\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nσε\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nΤα αρχεία δεν μετακινούνται ούτε μετονομάζονται. Οι συνδιασκέψεις δεν αλλάζουν.</string>
@@ -476,7 +409,6 @@
     <string name="call_add_failed">Αδύνατη η έναρξη κλήσης</string>
     <string name="call_add_cancel">Άκυρο</string>
     <string name="call_second_title">Δεύτερη κλήση</string>
-    <string name="call_second_incoming">Κλήση από %1$s</string>
     <string name="call_second_incoming_video">Εισερχ. βιντεοκλήση</string>
     <string name="call_second_incoming_audio">Εισερχ. κλήση ήχου</string>
     <string name="call_second_accept">Αποδοχή</string>
@@ -487,7 +419,6 @@
     <string name="call_second_muted">σίγαση</string>
     <string name="call_swap_calls">Εναλλαγή κλήσεων</string>
     <string name="call_swap_calls_short">Εναλλαγή</string>
-    <string name="call_accept">Αποδοχή</string>
     <string name="call_drag_to_answer">Σύρετε: απάντηση</string>
     <string name="call_drag_to_decline">Σύρετε: απόρριψη</string>
     <string name="call_audio">Κλήση ήχου</string>
@@ -506,12 +437,6 @@
     <string name="call_ns_label">NS</string>
     <string name="call_aec_toggle">Ακύρωση ηχούς</string>
     <string name="call_ns_toggle">Μείωση θορύβου</string>
-    <string name="call_label_camera">Κάμερα</string>
-    <string name="call_label_quality">Ποιότητα</string>
-    <string name="call_label_mute">Σίγαση</string>
-    <string name="call_label_muted">Σίγαση</string>
-    <string name="call_label_end">Τέλος</string>
-    <string name="call_label_accept">Αποδοχή</string>
     <string name="main_select_count">Επιλέχθηκαν %1$d</string>
     <string name="main_select_close_desc">Ακύρωση επιλογής</string>
     <string name="main_select_all_desc">Επιλογή όλων</string>
@@ -729,13 +654,10 @@
     <string name="chat_ft_canceled">Ακυρώθηκε</string>
     <string name="chat_ft_paused">Σε παύση</string>
     <string name="chat_ft_waiting_accept">Αναμονή αποδοχής από τον φίλο...</string>
-    <string name="chat_ft_sent">Εστάλη</string>
     <string name="chat_ft_accept_this_file">Αποδοχή αρχείου;</string>
     <string name="chat_ft_accept">Αποδοχή</string>
     <string name="chat_ft_decline">Απόρριψη</string>
-    <string name="chat_ft_received">Λήφθηκε</string>
     <string name="chat_ft_export">Εξαγωγή αρχείου σε μη κρυπτογραφημένη αποθήκευση</string>
-    <string name="chat_ft_export_action">Εξαγωγή</string>
     <string name="chat_ft_exporting">Εξαγωγή αρχείου...</string>
     <string name="chat_ft_share">Κοινοποίηση</string>
     <string name="chat_ft_cancel_transfer">Ακύρωση μεταφοράς</string>
@@ -764,7 +686,6 @@
     <string name="chat_group_send_cancel">Άκυρο</string>
     <string name="chat_group_send_unknown_name">Χωρίς όνομα</string>
     <string name="chat_group_send_unknown_size">Άγνωστο μέγεθος</string>
-    <string name="chat_quote_hint">Απάντηση σε μήνυμα</string>
     <string name="chat_audio_permission_needed">Για εγγραφή φωνητικών χρειάζεται άδεια μικροφώνου</string>
     <string name="chat_audio_temp_dir_failed">Αδύνατη η δημιουργία φακέλου ηχογραφήσεων</string>
     <string name="chat_audio_start_failed">Αδύνατη η έναρξη ηχογράφησης</string>
@@ -780,7 +701,6 @@
     <string name="info_identity">Ταυτότητα</string>
     <string name="info_connection">Σύνδεση</string>
     <string name="info_preferences">Προτιμήσεις</string>
-    <string name="info_manage">Διαχείριση</string>
     <string name="info_tox_pubkey">Κλειδί Tox</string>
     <string name="info_ip_address">Διεύθυνση IP</string>
     <string name="info_relay_pubkey">Κλειδί relay</string>
@@ -788,11 +708,9 @@
     <string name="info_capabilities">Δυνατότητες</string>
     <string name="info_first_joined">Πρώτη είσοδος</string>
     <string name="info_group_role">Ρόλος ομάδας</string>
-    <string name="info_current_role">Τρέχων ρόλος</string>
     <string name="info_set_new_role">Νέος ρόλος</string>
     <string name="info_apply_role">Εφαρμογή</string>
     <string name="info_notifications">Ειδοποιήσεις</string>
-    <string name="info_peer_notifications">Ειδοποιήσεις μέλους</string>
     <string name="info_kick_peer">Αποβολή από ομάδα</string>
     <string name="info_cancel">Άκυρο</string>
     <string name="info_remove">Αφαίρεση</string>

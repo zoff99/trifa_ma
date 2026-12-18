@@ -28,7 +28,6 @@
     
     
     
-    <string name="pref_header_general">Általános</string>
 
     <string name="pref_title_auto_accept_image">Képek automatikus fogadása</string>
     <string name="pref_description_auto_accept_image">A bejövő képek és fotók automatikus letöltése 12 MB-ig.</string>
@@ -36,11 +35,7 @@
     <string name="pref_title_video_uv_reversed">Videó UV-síkok cseréje</string>
     <string name="pref_description_video_uv_reversed">Felcseréli a kameravideó U/V színsíkjait. Csak akkor használja, ha a küldött videó színei hibásak vagy felcseréltek a telefonján.</string>
 
-    <string name="pref_title_software_echo_cancel">Visszhang törlés</string>
-    <string name="pref_description_software_echo_cancel">Használja a szoftver visszhang törlését</string>
 
-    <string name="pref_title_higher_video_quality">Videó minőség</string>
-    <string name="pref_description_higher_video_quality">Használjon jobb videominőséget. \nMódosításra van szüksége RESTART!</string>
 
     <string name="pref_title_camera_get_preview_format">Kamera előnézeti formátuma</string>
     <string name="pref_description_camera_get_preview_format">Módosítja a kamera előnézetének pixelformátumát. Csak akkor kell, ha az előnézet hibásan jelenik meg (például sérült színek) a telefonján.</string>
@@ -85,8 +80,6 @@
     <string name="pref_description_allow_screen_off_in_audio_call">A képernyő kikapcsolhat hanghívás közben az akkumulátor kímélése érdekében. Ha a hívások kikapcsolt képernyővel hibásan működnek, tiltsa le.</string>
 
 
-    <string name="pref_title_X_use_native_audio_play">Natív audiorendszer</string>
-    <string name="pref_description_X_use_native_audio_play">!! Kísérleti !!\nNatív hang használata a lejátszáshoz</string>
 
     <string name="pref_title_X_battery_saving_mode">Energiatakarékos mód (kísérleti)</string>
     <string name="pref_description_X_battery_saving_mode">Kicsit kíméli az akkumulátort, mert a Tox alszik az ellenőrzések között.\n\nHátrány: az üzenetek lassabban mennek el és érkeznek meg, és más mellékhatások is lehetnek. Kísérleti.</string>
@@ -97,16 +90,13 @@
     <string name="pref_title_X_eac_delay_ms">Visszhangszűrés késleltetése (kísérleti)</string>
     <string name="pref_description_X_eac_delay_ms">A késleltetés (ms-ben), amellyel a visszhangszűrő összehangolja a hangszóró és a mikrofon jelét. Csak akkor módosítsa, ha visszhangot hall és ismeri az eszköze helyes értékét. Alapértelmezés: 80 ms.</string>
 
-    <string name="pref_title_add_friends_to_messages">Vegye fel barátait az üzenetekbe</string>
     <string-array name="pref_example_list_titles">
         <item>Mindig</item>
         <item>Amikor lehetséges</item>
         <item>Soha</item>
     </string-array>
 
-    <string name="pref_header_data_sync">Adat</string>
 
-    <string name="pref_title_sync_frequency">Szinkronizálási frekvencia</string>
 
 
     <string name="pref_title_min_audio_samplingrate_out">Hang mintavételi frekvenciája</string>
@@ -143,9 +133,7 @@
 
 
 
-    <string name="pref_title_system_sync_settings">Rendszer szinkronizálási beállítások</string>
 
-    <string name="pref_header_notifications">értesítések</string>
 
     <string name="pref_title_new_message_notifications">Új üzenet-értesítések</string>
 
@@ -167,7 +155,6 @@
     
     <string name="MainActivity_profile">Profil</string>
     <string name="MainActivity_settings">Beállítások</string>
-    <string name="MainActivity_logout_login">Kilépés /Belépés</string>
     <string name="MainActivity_maint">Karbantartás</string>
     <string name="MainActivity_about">Névjegy</string>
     <string name="MainActivity_exit">Kilépés</string>
@@ -176,24 +163,16 @@
     <string name="MainActivity_busy">Elfoglalt</string>
     <string name="MainActivity_no_button">nem</string>
     <string name="MainActivity_ok_take_me_there_button">OK, vigyél oda</string>
-    <string name="MainActivity_info_dialog_title">INFO</string>
     <string name="MainActivity_add_to_batt_opt">Kérjük, vegye fel a TRIfA-t az akkumulátoroptimalizálás kivétellistájához!</string>
     <string name="MainActivity_friend_is_typing">barátja gépel ...</string>
-    <string name="MainActivity_notification_new_message">új üzenet</string>
     <string name="MainActivity_notification_new_message2">új üzenet</string>
     <string name="MainActivity_button_ok">Rendben</string>
     <string name="MainActivity_error_starting_email_app">Hiba az e-mail alkalmazás indításakor</string>
     <string name="MainActivity_no_email_app_found">Nem található e-mail alkalmazás</string>
     <string name="MainActivity_toast_msg_deleted">Az üzenetek törölve</string>
-    <string name="MainActivity_toast_msg_exported">Exportált üzenetek</string>
     <string name="MainActivity_toast_msgs_deleted">Az üzenetek törölve</string>
-    <string name="MainActivity_notification_new_message3">új üzenet</string>
-    <string name="MainActivity_notification_new_message4">új üzenet</string>
-    <string name="MainActivity_notification_new_message5">új üzenet</string>
 
     <string name="Aboutpage_0">TRIfA Crashlog</string>
-    <string name="Aboutpage_2">Küldjön összeomlási jelentést e-mailben</string>
-    <string name="Aboutpage_4">összeomlás információ olvasása ...</string>
     <string name="Aboutpage_5a">TRIfA egy Tox kliens Androidra</string>
     <string name="Aboutpage_5b">Változat:</string>
     <string name="Aboutpage_6">Mi a Tox?</string>
@@ -202,8 +181,6 @@
     <string name="AddFriendActivity_3">helytelen ToxID</string>
     <string name="AddFriendActivity_4">Nincs ToxID</string>
 
-    <string name="CallingActivity_0">Video késleltetés:</string>
-    <string name="CallingActivity_23">Video késleltetés:</string>
 
     <string name="ConferenceAudioActivity_10">Felhasználók névsora</string>
     <string name="ConferenceAudioActivity_17">Push to Talk</string>
@@ -226,10 +203,8 @@
     <string name="layout___push_to_talk">Push to talk</string>
     <string name="layout___nick">Nick:</string>
     <string name="layout___pubkey">Publikus:</string>
-    <string name="layout___status">Állapot:</string>
     <string name="layout___alias">Álnév</string>
     <string name="layout___remove_friends_relay">távolítsa el a Friends Relay alkalmazást</string>
-    <string name="layout___friends_relay_pubkey">Friends Relay Pubkey:</string>
     <string name="layout___waiting_for_orbot">várja az Orbotot ...</string>
     <string name="layout___clear_glide_cache">törölje a Glide gyorsítótárat</string>
     <string name="layout___set_app_language">állítsa be az alkalmazás nyelvét</string>
@@ -243,15 +218,7 @@
     <string name="layout___test_ringtone_sound">teszt csengőhang hang</string>
     <string name="layout___export_tox_savedata_unsecure">export tox savedata * nem biztonságos *</string>
     <string name="layout___im_port_tox_savadata_unsecure">tox mentett adatok importálása *NEM BIZTONSÁGOS*</string>
-    <string name="layout___click_image_to_change_your_avatar">kattintson a képre az Avatár megváltoztatásához</string>
     <string name="layout___remove_own_relay">távolítsa el a saját relét</string>
-    <string name="layout___relay_pubkey">Relé pubkey:</string>
-    <string name="layout___new_random_nospam">új véletlenszerű NOSPAM</string>
-    <string name="layout___own_pubkey">Saját pubkey:</string>
-    <string name="layout___copy_toxid">másolja a ToxID-t</string>
-    <string name="layout___your_toxidenticon">A ToxIdenticon</string>
-    <string name="layout___active_network_connections">aktív hálózati kapcsolatok:</string>
-    <string name="layout___error_getting_active_network_connections">* hiba aktív hálózati kapcsolatok létrehozásakor *</string>
     <string name="layout___set_password_or_skip">Állítsa be a Jelszó beállítást vagy a kihagyást. \n \nHa úgy dönt, hogy kihagy egy \njelszót, automatikusan generálódik \nNEM NEM helyreállítási lehetőség!</string>
     <string name="layout___password">Jelszó</string>
     <string name="layout___password_again">Jelszó ismét</string>
@@ -263,7 +230,6 @@
     <string name="layout___create_text_group">Szövegcsoport létrehozása</string>
     <string name="layout___create_audio_group">Hangcsoport létrehozása</string>
     <string name="layout___add_as_toxproxy">add toxProxy néven</string>
-    <string name="layout___peer_name">társ neve</string>
     <string name="layout___online">Online</string>
     <string name="layout___copy">Másolat</string>
     <string name="layout___export">Export</string>
@@ -282,7 +248,6 @@
     <string name="full_import_password_skip">Import jelszó nélkül</string>
     <string name="full_import_password_ok">Import</string>
     <string name="full_import_error_generic">Import hiba: %1$s</string>
-    <string name="full_import_error_encrypted">A zip fájl jelszóval védett. Add meg a jelszót.</string>
     <string name="full_import_error_invalid">A zip fájl nem érvényes teljes TRIfA export (hiányoznak szükséges fájlok).</string>
     <string name="full_import_error_title">Import SIKERTELEN</string>
     <string name="full_import_success_title">Import OK</string>
@@ -304,7 +269,6 @@
     <string name="full_export_password_ok">Export</string>
     <string name="full_export_folder_error">Export megszakítva: %1$s</string>
     <string name="full_export_error_generic">Export hiba: %1$s</string>
-    <string name="full_export_error_no_space">Nincs elég szabad hely az exporthoz</string>
     <string name="full_export_error_saf_create">Nem sikerült létrehozni a zip fájlt a mappában</string>
     <string name="full_export_notification_channel">Teljes export</string>
     <string name="full_export_notification_running_title">TRIfA teljes export fut</string>
@@ -326,7 +290,6 @@
     <string name="group_message_list_activity_name">Csoport</string>
     <string name="conference_audio_activity_player_name">Hangkonferencia lejátszó</string>
     <string name="title_activity_conferenceinfo">Konferencia info</string>
-    <string name="title_activity_groupinfo">Csoport info</string>
     <string name="title_activity_grouppeerinfo">Csoporttag info</string>
     <string name="title_activity_export">Export</string>
     <string name="settings_section_appearance">Megjelenés</string>
@@ -395,8 +358,6 @@
     <string name="pref_description_window_security">A TRIfA tartalmának elrejtése képernyőképek, képernyőfelvétel és a legutóbbi alkalmazások előnézete elől (Android FLAG_SECURE).</string>
     <string name="pref_title_message_paging_num_msgs_per_page">Betöltött üzenetek/csevegés</string>
     <string name="pref_description_message_paging_num_msgs_per_page">Gyorsabb megnyitás, ha csak a legújabb N üzenet töltődik be. A 0 mindent betölt. Régebbi üzeneteknél megjelenik egy gomb az összes betöltéséhez.</string>
-    <string name="pref_title_compact_chatlist">Tömör csevegőlista</string>
-    <string name="pref_description_compact_chatlist">Csevegőüzenetek tömörebb megjelenítése helytakarékosan</string>
     <string name="pref_title_notification_show_content">Értesítés tartalma</string>
     <string name="pref_description_notification_show_content">A feladó és az üzenet szövegének megjelenítése az értesítésekben. Kapcsold ki, hogy a zárolási képernyőn ne látsszon.</string>
     <string name="pref_title_use_push_service">Push szolgáltatás</string>
@@ -423,16 +384,8 @@
     <string name="pref_description_use_surface_incoming_video">A fogadott videó közvetlen megjelenítése egy felületen bitmapek helyett. A következő hívástól érvényes. A csípős nagyítás a szokásos megjelenítőt használja. Kapcsold ki, ha a bejövő videó rosszul jelenik meg.</string>
     <string name="pref_title_X_tox_set_do_not_sync_av">Hang/videó szinkron ki (kísérleti)</string>
     <string name="pref_description_X_tox_set_do_not_sync_av">A hang- és videófolyamok szinkronizálásának leállítása. Végső megoldás, ha a videóhívások folyton hibáznak. Kísérleti.</string>
-    <string name="pref_title_use_camera_x">Háttér eltávolítása</string>
-    <string name="pref_description_use_camera_x">!! Kísérleti !!\nCameraX és háttér eltávolítása videóhívásban\nLehet, hogy még nem működik teljesen, légy óvatos, és ne számíts rá, hogy mindig működik!</string>
-    <string name="pref_title_allow_enable_ngc_features">NGC - Új csoportos csevegés</string>
-    <string name="pref_description_enable_ngc_features">!! Kísérleti !!\nNem működik teljesen!!</string>
     <string name="pref_title_X_audio_play_buffer_custom">Lejátszási puffer (kísérleti)</string>
     <string name="pref_description_X_audio_play_buffer_custom">A hanglejátszási puffer méretének (bájt) felülírása akadozó vagy késő hívási hang javításához. A 0 az automatikus alapértéket használja. Csak lejátszási gond esetén változtasd.</string>
-    <string name="pref_title_toxirc_muted_peers_01">Toxirc híd némított felh.</string>
-    <string name="pref_description_toxirc_muted_peers_01">Némított felh. 1 (üres, ha nincs)</string>
-    <string name="pref_description_toxirc_muted_peers_02">Némított felh. 2 (üres, ha nincs)</string>
-    <string name="pref_description_toxirc_muted_peers_03">Némított felh. 3 (üres, ha nincs)</string>
     <string name="add_group_activity_help">Új privát (csak meghívásos) csoport létrehozása a megadott névvel.</string>
     <string name="add_public_group_activity_help">Új nyilvános csoport létrehozása a megadott névvel.</string>
     <string name="join_public_group_activity_help">Csatlakozás nyilvános csoporthoz a megadott csoport ID-vel.</string>
@@ -482,25 +435,10 @@
     <string name="ProfileActivity_delete_avatar_dialog_title">Profilkép eltávolítása</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Eltávolítod a profilképed?</string>
     <string name="messages_search_default_text">keresés ...</string>
-    <string name="incoming_filetransfer_size_too_large">A bejövő fájl túl nagy. Csak 2 GB-ig fogadható fájl.</string>
     <string name="layout___group_name">Csoport neve</string>
     <string name="layout___group_id">Csoport ID</string>
-    <string name="layout___peer_first_join_date">Első belépés:</string>
-    <string name="layout___conf_id">Konferencia ID:</string>
     <string name="layout___conf_title">Cím:</string>
-    <string name="layout___group_id2">Csoport ID:</string>
-    <string name="layout___group_name2">Csoport neve:</string>
-    <string name="layout___group_peerlimit">Taglimit</string>
-    <string name="layout___group_myname2">a nevem a csoportban:</string>
-    <string name="layout___group_mypubjkey2">Pubkey-em:</string>
-    <string name="layout___group_message_stats">Üzenetek a csoportban:</string>
-    <string name="layout___friend_message_stats">Üzenetek:</string>
-    <string name="layout___conf_message_stats">Üzenetek a konferenciában:</string>
-    <string name="layout___group_peerlimit2">Taglimit:</string>
-    <string name="layout___capabilities">Képességek:</string>
-    <string name="layout___ipaddress">IP:</string>
     <string name="layout___remove_friends_pushurl">barát push URL törlése</string>
-    <string name="layout___friends_pushurl">Barát push URL:</string>
     <string name="layout___convert_outgoing_paths">Kimenő fájlútvonalak átírása TRIfAma-ra</string>
     <string name="outgoing_path_migration_confirm_title">Kimenő fájlútvonalak átírása</string>
     <string name="outgoing_path_migration_confirm_message">Ez a barátok és csoportok mentett kimenő fájlátviteli útvonalait módosítja innen:\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nide:\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nA fájlok nem mozdulnak és nem nevezik át őket. A konferenciák nem változnak.</string>
@@ -521,7 +459,6 @@
     <string name="layout___delete_group_system_msgs">Rendszerüzenetek törlése</string>
     <string name="layout___load_network_connections">hálózati kapcsolatok betöltése</string>
     <string name="layout___remove_own_pushurl">push URL törlése</string>
-    <string name="layout___own_pushurl">Push URL:</string>
     <string name="layout___delete_messages_files_only">Csak üzenetek és fájlok törlése</string>
     <string name="layout___fullscreen">Teljes képernyő</string>
     <string name="message_fullscreen_activity_name">Üzenet</string>
@@ -554,7 +491,6 @@
     <string name="call_add_failed">Nem sikerült a hívást indítani</string>
     <string name="call_add_cancel">Megszünteti</string>
     <string name="call_second_title">Második hívás</string>
-    <string name="call_second_incoming">Bejövő hívás: %1$s</string>
     <string name="call_second_incoming_video">Bejövő videóhívás</string>
     <string name="call_second_incoming_audio">Bejövő hanghívás</string>
     <string name="call_second_accept">Fogadás</string>
@@ -565,7 +501,6 @@
     <string name="call_second_muted">némítva</string>
     <string name="call_swap_calls">Hívások cseréje</string>
     <string name="call_swap_calls_short">Csere</string>
-    <string name="call_accept">Fogadás</string>
     <string name="call_drag_to_answer">Húzd fel: fogadás</string>
     <string name="call_drag_to_decline">Húzd fel: elutasítás</string>
     <string name="call_audio">Hanghívás</string>
@@ -584,12 +519,6 @@
     <string name="call_ns_label">NS</string>
     <string name="call_aec_toggle">Visszhangszűrés</string>
     <string name="call_ns_toggle">Zajcsökkentés</string>
-    <string name="call_label_camera">Kamera</string>
-    <string name="call_label_quality">Minőség</string>
-    <string name="call_label_mute">Némítás</string>
-    <string name="call_label_muted">Némítva</string>
-    <string name="call_label_end">Vége</string>
-    <string name="call_label_accept">Fogadás</string>
     <string name="main_select_count">%1$d kijelölve</string>
     <string name="main_select_close_desc">Kijelölés törlése</string>
     <string name="main_select_all_desc">Mind kijelöl</string>
@@ -807,13 +736,10 @@
     <string name="chat_ft_canceled">Megszakítva</string>
     <string name="chat_ft_paused">Szüneteltetve</string>
     <string name="chat_ft_waiting_accept">Várakozás, hogy a barát elfogadja...</string>
-    <string name="chat_ft_sent">Elküldve</string>
     <string name="chat_ft_accept_this_file">Elfogadod a fájlt?</string>
     <string name="chat_ft_accept">Fogadás</string>
     <string name="chat_ft_decline">Elutasítás</string>
-    <string name="chat_ft_received">Fogadva</string>
     <string name="chat_ft_export">Fájl exportja titkosítatlan tárhelyre</string>
-    <string name="chat_ft_export_action">Export</string>
     <string name="chat_ft_exporting">Fájl exportja...</string>
     <string name="chat_ft_share">Megosztás</string>
     <string name="chat_ft_cancel_transfer">Fájlátvitel megszakítása</string>
@@ -842,7 +768,6 @@
     <string name="chat_group_send_cancel">Megszünteti</string>
     <string name="chat_group_send_unknown_name">Névtelen kép</string>
     <string name="chat_group_send_unknown_size">Ismeretlen méret</string>
-    <string name="chat_quote_hint">Válasz üzenetre</string>
     <string name="chat_audio_permission_needed">Hangüzenet felvételéhez mikrofon engedély kell</string>
     <string name="chat_audio_temp_dir_failed">Nem sikerült a hangfelvétel mappát létrehozni</string>
     <string name="chat_audio_start_failed">Nem sikerült a hangfelvételt indítani</string>
@@ -858,7 +783,6 @@
     <string name="info_identity">Identitás</string>
     <string name="info_connection">Kapcsolat</string>
     <string name="info_preferences">Beállítások</string>
-    <string name="info_manage">Kezelés</string>
     <string name="info_tox_pubkey">Tox pubkey</string>
     <string name="info_ip_address">IP cím</string>
     <string name="info_relay_pubkey">Relé pubkey</string>
@@ -866,11 +790,9 @@
     <string name="info_capabilities">Képességek</string>
     <string name="info_first_joined">Belépett</string>
     <string name="info_group_role">Csoport szerep</string>
-    <string name="info_current_role">Jelenlegi szerep</string>
     <string name="info_set_new_role">Új szerep</string>
     <string name="info_apply_role">Alkalmaz</string>
     <string name="info_notifications">értesítések</string>
-    <string name="info_peer_notifications">Tag értesítések</string>
     <string name="info_kick_peer">Kirúgás a csoportból</string>
     <string name="info_cancel">Megszünteti</string>
     <string name="info_remove">Eltávolítás</string>
