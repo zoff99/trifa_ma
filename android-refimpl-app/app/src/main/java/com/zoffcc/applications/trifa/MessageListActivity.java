@@ -29,7 +29,6 @@ import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
-import android.media.MediaRecorder;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -94,7 +93,6 @@ import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_get_public_k
 import static com.zoffcc.applications.trifa.HelperGeneric.display_toast;
 import static com.zoffcc.applications.trifa.HelperGeneric.do_fade_anim_on_fab;
 import static com.zoffcc.applications.trifa.HelperGeneric.get_g_opts;
-import static com.zoffcc.applications.trifa.VfsFiles.get_uniq_tmp_filename;
 import static com.zoffcc.applications.trifa.UiFormat.seconds_time_format_or_empty;
 import static com.zoffcc.applications.trifa.HelperGeneric.set_g_opts;
 import static com.zoffcc.applications.trifa.HelperMessage.insert_into_message_db;
@@ -107,7 +105,6 @@ import static com.zoffcc.applications.trifa.MainActivity.PREF__use_incognito_key
 import static com.zoffcc.applications.trifa.MainActivity.PREF__use_software_aec;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__window_security;
 import static com.zoffcc.applications.trifa.HelperGeneric.clear_audio_play_buffers;
-import static com.zoffcc.applications.trifa.MainActivity.SD_CARD_TMP_DIR;
 import static com.zoffcc.applications.trifa.MainActivity.context_s;
 import static com.zoffcc.applications.trifa.MainActivity.main_activity_s;
 import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
@@ -997,91 +994,10 @@ public class MessageListActivity extends AppCompatActivity
                             Log.i(TAG, "onCreate:record_audio:start");
                             AudioRecorder mAudioRecorder = AudioRecorder.getInstance();
                             final String fpubkey = tox_friend_get_public_key__wrapper(friendnum);
-                            String audio_rec_filename = SD_CARD_TMP_DIR + "/" + fpubkey + "_" + System.nanoTime();
-                            String audio_rec_filename_uniq_part  = get_uniq_tmp_filename(audio_rec_filename ,1000);
-                            audio_rec_filename_final = audio_rec_filename + "_" + audio_rec_filename_uniq_part + ".file.m4a";
-                            File f = new File(audio_rec_filename_final);
-                            boolean file_exists = true;
-                            try
+                            audio_rec_filename_final = ChatVoiceRecordStart.start(MessageListActivity.this, mAudioRecorder, fpubkey);
+                            if (audio_rec_filename_final == null)
                             {
-                                file_exists = f.exists();
-                            }
-                            catch(Exception e)
-                            {
-                                ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
-                                set_recording_pop_visibilty_s(false);
-                                ml_is_recording = false;
-                                ml_is_rec_ok = false;
-                                return;
-                            }
-
-                            long count = 0;
-                            while(file_exists)
-                            {
-                                audio_rec_filename = SD_CARD_TMP_DIR + "/" + fpubkey + "_" + System.nanoTime();
-                                audio_rec_filename_uniq_part  = get_uniq_tmp_filename(audio_rec_filename ,1000);
-                                audio_rec_filename_final = audio_rec_filename + "_" + audio_rec_filename_uniq_part + ".file.m4a";
-                                f = new File(audio_rec_filename_final);
-                                try
-                                {
-                                    file_exists = f.exists();
-                                }
-                                catch(Exception e)
-                                {
-                                    ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
-                                    set_recording_pop_visibilty_s(false);
-                                    ml_is_recording = false;
-                                    ml_is_rec_ok = false;
-                                    return;
-                                }
-
-                                try
-                                {
-                                    Thread.sleep(50);
-                                }
-                                catch(Exception e)
-                                {
-                                }
-                                count++;
-
-                                if (!(count > 50))
-                                {
-                                    continue;
-                                }
-                                // HINT: just in case of an endless loop, we return here
-                                ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
-                                set_recording_pop_visibilty_s(false);
-                                ml_is_recording = false;
-                                ml_is_rec_ok = false;
-                                return;
-
-                            }
-
-                            File mAudioFile = new File(audio_rec_filename_final);
-                            // Log.i(TAG, "onCreate:record_audio:file=" + audio_rec_filename_final);
-                            boolean rec_prepare_result = mAudioRecorder.prepareRecord(MediaRecorder.AudioSource.MIC,
-                                                                                       MediaRecorder.OutputFormat.MPEG_4,
-                                                                                       MediaRecorder.AudioEncoder.AAC,
-                                                                                       44100, 20000, mAudioFile);
-                            if (!rec_prepare_result)
-                            {
-                                Log.i(TAG, "onCreate:record_audio:prepare failed");
-                                ChatUI.audioToast(MessageListActivity.this,
-                                                  MessageListActivity.this.getString(R.string.chat_audio_start_failed));
-                                ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
-                                set_recording_pop_visibilty_s(false);
-                                ml_is_recording = false;
-                                ml_is_rec_ok = false;
-                                return;
-                            }
-
-                            boolean rec_start_result = mAudioRecorder.startRecord();
-                            if (!rec_start_result)
-                            {
-                                // HINT: some problem on starting the recording
-                                Log.i(TAG, "onCreate:record_audio:start failed");
-                                ChatUI.audioToast(MessageListActivity.this,
-                                                  MessageListActivity.this.getString(R.string.chat_audio_start_failed));
+                                // could not start: back to the normal look, nothing is sent
                                 ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
                                 set_recording_pop_visibilty_s(false);
                                 ml_is_recording = false;
