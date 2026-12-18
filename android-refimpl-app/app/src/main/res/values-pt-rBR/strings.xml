@@ -988,4 +988,10 @@
     <string name="about_commit_trifa">Link para o hash do commit do TRIfA</string>
     <string name="about_commit_jni">Link para o hash do commit do JNI</string>
     <string name="about_commit_toxcore">Link para o hash do commit do c-toxcore</string>
+    <string name="tox_service_prefix">Serviço Tox:</string>
+    <string name="tox_service_offline">OFFLINE</string>
+    <string name="tox_service_online">ONLINE</string>
+    <string name="tox_service_bootstrapping">Inicializando</string>
+    <string name="tox_service_offline_manually">OFFLINE manualmente</string>
+    <string name="tox_service_battery_saving">Economia de bateria</string>
 </resources>

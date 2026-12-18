@@ -976,4 +976,10 @@
     <string name="about_commit_trifa">Liên kết hash commit của TRIfA</string>
     <string name="about_commit_jni">Liên kết hash commit của JNI</string>
     <string name="about_commit_toxcore">Liên kết hash commit của c-toxcore</string>
+    <string name="tox_service_prefix">Dịch vụ Tox:</string>
+    <string name="tox_service_offline">NGOẠI TUYẾN</string>
+    <string name="tox_service_online">TRỰC TUYẾN</string>
+    <string name="tox_service_bootstrapping">Đang khởi động</string>
+    <string name="tox_service_offline_manually">NGOẠI TUYẾN thủ công</string>
+    <string name="tox_service_battery_saving">Tiết kiệm pin</string>
 </resources>

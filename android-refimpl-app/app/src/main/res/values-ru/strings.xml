@@ -1011,4 +1011,10 @@
     <string name="about_commit_trifa">Ссылка на хеш коммита TRIfA</string>
     <string name="about_commit_jni">Ссылка на хеш коммита JNI</string>
     <string name="about_commit_toxcore">Ссылка на хеш коммита c-toxcore</string>
+    <string name="tox_service_prefix">Служба Tox:</string>
+    <string name="tox_service_offline">НЕ В СЕТИ</string>
+    <string name="tox_service_online">В СЕТИ</string>
+    <string name="tox_service_bootstrapping">Запуск</string>
+    <string name="tox_service_offline_manually">НЕ В СЕТИ вручную</string>
+    <string name="tox_service_battery_saving">Экономия батареи</string>
 </resources>

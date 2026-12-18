@@ -978,4 +978,10 @@
     <string name="about_commit_trifa">TRIfA commit-räsi link</string>
     <string name="about_commit_jni">JNI commit-räsi link</string>
     <string name="about_commit_toxcore">c-toxcore commit-räsi link</string>
+    <string name="tox_service_prefix">Toxi teenus:</string>
+    <string name="tox_service_offline">VÕRGUST VÄLJAS</string>
+    <string name="tox_service_online">VÕRGUS</string>
+    <string name="tox_service_bootstrapping">Käivitamine</string>
+    <string name="tox_service_offline_manually">käsitsi VÕRGUST VÄLJAS</string>
+    <string name="tox_service_battery_saving">Akusääst</string>
 </resources>

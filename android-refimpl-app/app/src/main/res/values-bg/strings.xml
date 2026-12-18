@@ -978,4 +978,10 @@
     <string name="about_commit_trifa">Връзка към хеша на къмита на TRIfA</string>
     <string name="about_commit_jni">Връзка към хеша на къмита на JNI</string>
     <string name="about_commit_toxcore">Връзка към хеша на къмита на c-toxcore</string>
+    <string name="tox_service_prefix">Услуга Tox:</string>
+    <string name="tox_service_offline">ОФЛАЙН</string>
+    <string name="tox_service_online">ОНЛАЙН</string>
+    <string name="tox_service_bootstrapping">Стартиране</string>
+    <string name="tox_service_offline_manually">ОФЛАЙН ръчно</string>
+    <string name="tox_service_battery_saving">Пестене на батерия</string>
 </resources>

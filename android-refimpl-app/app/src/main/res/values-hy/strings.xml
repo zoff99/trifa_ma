@@ -978,4 +978,10 @@
     <string name="about_commit_trifa">TRIfA commit hash-ի հղում</string>
     <string name="about_commit_jni">JNI commit hash-ի հղում</string>
     <string name="about_commit_toxcore">c-toxcore commit hash-ի հղում</string>
+    <string name="tox_service_prefix">Tox ծառայություն:</string>
+    <string name="tox_service_offline">ԱՆՑԱՆՑ</string>
+    <string name="tox_service_online">ԱՌՑԱՆՑ</string>
+    <string name="tox_service_bootstrapping">Գործարկում</string>
+    <string name="tox_service_offline_manually">ԱՆՑԱՆՑ ձեռքով</string>
+    <string name="tox_service_battery_saving">Մարտկոցի խնայում</string>
 </resources>

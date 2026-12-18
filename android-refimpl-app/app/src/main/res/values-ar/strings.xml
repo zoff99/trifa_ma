@@ -1012,4 +1012,10 @@
     <string name="about_commit_trifa">رابط hash لـ commit الخاص بـ TRIfA</string>
     <string name="about_commit_jni">رابط hash لـ commit الخاص بـ JNI</string>
     <string name="about_commit_toxcore">رابط hash لـ commit الخاص بـ c-toxcore</string>
+    <string name="tox_service_prefix">خدمة Tox:</string>
+    <string name="tox_service_offline">غير متصل</string>
+    <string name="tox_service_online">متصل</string>
+    <string name="tox_service_bootstrapping">جارٍ الإقلاع</string>
+    <string name="tox_service_offline_manually">غير متصل يدوياً</string>
+    <string name="tox_service_battery_saving">توفير البطارية</string>
 </resources>

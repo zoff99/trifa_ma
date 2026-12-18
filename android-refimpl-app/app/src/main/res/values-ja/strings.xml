@@ -976,4 +976,10 @@
     <string name="about_commit_trifa">TRIfA コミットハッシュのリンク</string>
     <string name="about_commit_jni">JNI コミットハッシュのリンク</string>
     <string name="about_commit_toxcore">c-toxcore コミットハッシュのリンク</string>
+    <string name="tox_service_prefix">Tox サービス:</string>
+    <string name="tox_service_offline">オフライン</string>
+    <string name="tox_service_online">オンライン</string>
+    <string name="tox_service_bootstrapping">起動中</string>
+    <string name="tox_service_offline_manually">手動でオフライン</string>
+    <string name="tox_service_battery_saving">バッテリー節約</string>
 </resources>

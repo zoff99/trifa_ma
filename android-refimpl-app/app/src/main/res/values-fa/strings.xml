@@ -1000,4 +1000,10 @@
     <string name="about_commit_trifa">پیوند hash کامیت TRIfA</string>
     <string name="about_commit_jni">پیوند hash کامیت JNI</string>
     <string name="about_commit_toxcore">پیوند hash کامیت c-toxcore</string>
+    <string name="tox_service_prefix">سرویس Tox:</string>
+    <string name="tox_service_offline">برون‌خط</string>
+    <string name="tox_service_online">برخط</string>
+    <string name="tox_service_bootstrapping">در حال راه‌اندازی</string>
+    <string name="tox_service_offline_manually">برون‌خط به صورت دستی</string>
+    <string name="tox_service_battery_saving">صرفه‌جویی باتری</string>
 </resources>

@@ -978,4 +978,10 @@
     <string name="about_commit_trifa">Lenke til TRIfA commit-hash</string>
     <string name="about_commit_jni">Lenke til JNI commit-hash</string>
     <string name="about_commit_toxcore">Lenke til c-toxcore commit-hash</string>
+    <string name="tox_service_prefix">Tox-tjeneste:</string>
+    <string name="tox_service_offline">FRAKOBLET</string>
+    <string name="tox_service_online">TILKOBLET</string>
+    <string name="tox_service_bootstrapping">Starter opp</string>
+    <string name="tox_service_offline_manually">FRAKOBLET manuelt</string>
+    <string name="tox_service_battery_saving">Batterisparing</string>
 </resources>

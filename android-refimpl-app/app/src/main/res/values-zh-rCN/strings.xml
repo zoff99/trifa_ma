@@ -1017,4 +1017,10 @@
     <string name="about_commit_trifa">TRIfA 提交哈希链接</string>
     <string name="about_commit_jni">JNI 提交哈希链接</string>
     <string name="about_commit_toxcore">c-toxcore 提交哈希链接</string>
+    <string name="tox_service_prefix">Tox 服务:</string>
+    <string name="tox_service_offline">离线</string>
+    <string name="tox_service_online">在线</string>
+    <string name="tox_service_bootstrapping">正在启动</string>
+    <string name="tox_service_offline_manually">已手动离线</string>
+    <string name="tox_service_battery_saving">省电</string>
 </resources>

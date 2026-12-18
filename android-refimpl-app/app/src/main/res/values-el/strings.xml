@@ -985,4 +985,10 @@
     <string name="about_commit_trifa">Σύνδεσμος για το hash του commit του TRIfA</string>
     <string name="about_commit_jni">Σύνδεσμος για το hash του commit του JNI</string>
     <string name="about_commit_toxcore">Σύνδεσμος για το hash του commit του c-toxcore</string>
+    <string name="tox_service_prefix">Υπηρεσία Tox:</string>
+    <string name="tox_service_offline">ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ</string>
+    <string name="tox_service_online">ΣΕ ΣΥΝΔΕΣΗ</string>
+    <string name="tox_service_bootstrapping">Εκκίνηση</string>
+    <string name="tox_service_offline_manually">ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ χειροκίνητα</string>
+    <string name="tox_service_battery_saving">Εξοικονόμηση μπαταρίας</string>
 </resources>

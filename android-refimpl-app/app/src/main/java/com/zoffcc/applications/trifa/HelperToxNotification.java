@@ -73,11 +73,11 @@ public class HelperToxNotification
         String title;
         if (PREF__orbot_enabled)
         {
-            title = "Tox Service: OFFLINE  [Tor Proxy]";
+            title = service_text(R.string.tox_service_offline) + "  [Tor Proxy]";
         }
         else
         {
-            title = "Tox Service: OFFLINE";
+            title = service_text(R.string.tox_service_offline);
         }
 
         Notification notification2 = build_notification(c, pendingIntent, 0, title);
@@ -167,47 +167,47 @@ public class HelperToxNotification
         String title;
         if ((manually_logged_out) || (a_TOXCONNECTION == CONNECTION_STATUS_MANUAL_LOGOUT))
         {
-            title = "Tox Service: OFFLINE manually";
+            title = service_text(R.string.tox_service_offline_manually);
         }
         else if (bootstrapping)
         {
             Log.i(TrifaToxService.TAG, "change_notification_fg:bootstrapping=true");
             if (PREF__orbot_enabled)
             {
-                title = "Tox Service: Bootstrapping [Tor Proxy] " + message;
+                title = service_text(R.string.tox_service_bootstrapping) + " [Tor Proxy] " + message;
             }
             else
             {
-                title = "Tox Service: Bootstrapping " + message;
+                title = service_text(R.string.tox_service_bootstrapping) + " " + message;
             }
         }
         else if (a_TOXCONNECTION == 0)
         {
-            String offline_text = "OFFLINE";
+            int offline_text_id = R.string.tox_service_offline;
             if (battery_saving_mode_active)
             {
-                offline_text = "Battery Saving";
+                offline_text_id = R.string.tox_service_battery_saving;
             }
             if (PREF__orbot_enabled)
             {
-                title = "Tox Service: " + offline_text + " [Tor Proxy] " + message;
+                title = service_text(offline_text_id) + " [Tor Proxy] " + message;
             }
             else
             {
-                title = "Tox Service: " + offline_text + " " + message;
+                title = service_text(offline_text_id) + " " + message;
             }
         }
         else if (PREF__orbot_enabled)
         {
-            title = "Tox Service: ONLINE [Tor Proxy] " + message;
+            title = service_text(R.string.tox_service_online) + " [Tor Proxy] " + message;
         }
         else if (a_TOXCONNECTION == 1)
         {
-            title = "Tox Service: ONLINE [TCP] " + message;
+            title = service_text(R.string.tox_service_online) + " [TCP] " + message;
         }
         else
         {
-            title = "Tox Service: ONLINE [UDP] " + message;
+            title = service_text(R.string.tox_service_online) + " [UDP] " + message;
         }
         return title;
     }
@@ -316,5 +316,14 @@ public class HelperToxNotification
         }
 
         Log.i(TAG, "tox_notification_change_wrapper:end");
+    }
+
+    /**
+     * Builds the start of the service notification title, like "Tox Service: ONLINE".
+     * state_text_id is the string resource of the state word.
+     */
+    private static String service_text(final int state_text_id)
+    {
+        return UiFormat.text(R.string.tox_service_prefix) + " " + UiFormat.text(state_text_id);
     }
 }

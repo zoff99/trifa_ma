@@ -978,4 +978,10 @@
     <string name="about_commit_trifa">TRIfA commit hash दुवा</string>
     <string name="about_commit_jni">JNI commit hash दुवा</string>
     <string name="about_commit_toxcore">c-toxcore commit hash दुवा</string>
+    <string name="tox_service_prefix">Tox सेवा:</string>
+    <string name="tox_service_offline">ऑफलाइन</string>
+    <string name="tox_service_online">ऑनलाइन</string>
+    <string name="tox_service_bootstrapping">सुरू होत आहे</string>
+    <string name="tox_service_offline_manually">हाताने ऑफलाइन</string>
+    <string name="tox_service_battery_saving">बॅटरी बचत</string>
 </resources>

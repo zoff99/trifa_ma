@@ -1019,4 +1019,10 @@
     <string name="about_commit_trifa">TRIfA commit hash ಲಿಂಕ್</string>
     <string name="about_commit_jni">JNI commit hash ಲಿಂಕ್</string>
     <string name="about_commit_toxcore">c-toxcore commit hash ಲಿಂಕ್</string>
+    <string name="tox_service_prefix">Tox ಸೇವೆ:</string>
+    <string name="tox_service_offline">ಆಫ್‌ಲೈನ್</string>
+    <string name="tox_service_online">ಆನ್‌ಲೈನ್</string>
+    <string name="tox_service_bootstrapping">ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ</string>
+    <string name="tox_service_offline_manually">ಕೈಯಾರೆ ಆಫ್‌ಲೈನ್</string>
+    <string name="tox_service_battery_saving">ಬ್ಯಾಟರಿ ಉಳಿತಾಯ</string>
 </resources>

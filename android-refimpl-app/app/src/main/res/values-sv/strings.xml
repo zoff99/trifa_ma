@@ -997,4 +997,10 @@
     <string name="about_commit_trifa">Länk till TRIfA commit-hash</string>
     <string name="about_commit_jni">Länk till JNI commit-hash</string>
     <string name="about_commit_toxcore">Länk till c-toxcore commit-hash</string>
+    <string name="tox_service_prefix">Tox-tjänst:</string>
+    <string name="tox_service_offline">OFFLINE</string>
+    <string name="tox_service_online">ONLINE</string>
+    <string name="tox_service_bootstrapping">Startar upp</string>
+    <string name="tox_service_offline_manually">OFFLINE manuellt</string>
+    <string name="tox_service_battery_saving">Batterisparläge</string>
 </resources>

@@ -990,4 +990,10 @@
     <string name="about_commit_trifa">Link do hasha commita TRIfA</string>
     <string name="about_commit_jni">Link do hasha commita JNI</string>
     <string name="about_commit_toxcore">Link do hasha commita c-toxcore</string>
+    <string name="tox_service_prefix">Usługa Tox:</string>
+    <string name="tox_service_offline">OFFLINE</string>
+    <string name="tox_service_online">ONLINE</string>
+    <string name="tox_service_bootstrapping">Uruchamianie</string>
+    <string name="tox_service_offline_manually">OFFLINE ręcznie</string>
+    <string name="tox_service_battery_saving">Oszczędzanie baterii</string>
 </resources>

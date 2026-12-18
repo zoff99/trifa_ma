@@ -978,4 +978,10 @@
     <string name="about_commit_trifa">TRIfA commit hash இணைப்பு</string>
     <string name="about_commit_jni">JNI commit hash இணைப்பு</string>
     <string name="about_commit_toxcore">c-toxcore commit hash இணைப்பு</string>
+    <string name="tox_service_prefix">Tox சேவை:</string>
+    <string name="tox_service_offline">ஆஃப்லைன்</string>
+    <string name="tox_service_online">ஆன்லைன்</string>
+    <string name="tox_service_bootstrapping">தொடங்குகிறது</string>
+    <string name="tox_service_offline_manually">கைமுறையாக ஆஃப்லைன்</string>
+    <string name="tox_service_battery_saving">பேட்டரி சேமிப்பு</string>
 </resources>

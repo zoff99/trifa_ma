@@ -1129,4 +1129,10 @@
     <string name="about_commit_trifa">TRIfA commit hash link</string>
     <string name="about_commit_jni">JNI commit hash link</string>
     <string name="about_commit_toxcore">c-toxcore commit hash link</string>
+    <string name="tox_service_prefix">Tox Service:</string>
+    <string name="tox_service_offline">OFFLINE</string>
+    <string name="tox_service_online">ONLINE</string>
+    <string name="tox_service_bootstrapping">Bootstrapping</string>
+    <string name="tox_service_offline_manually">OFFLINE manually</string>
+    <string name="tox_service_battery_saving">Battery Saving</string>
 </resources>

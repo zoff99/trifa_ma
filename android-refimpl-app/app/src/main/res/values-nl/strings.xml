@@ -978,4 +978,10 @@
     <string name="about_commit_trifa">Link naar TRIfA-commit-hash</string>
     <string name="about_commit_jni">Link naar JNI-commit-hash</string>
     <string name="about_commit_toxcore">Link naar c-toxcore-commit-hash</string>
+    <string name="tox_service_prefix">Tox-dienst:</string>
+    <string name="tox_service_offline">OFFLINE</string>
+    <string name="tox_service_online">ONLINE</string>
+    <string name="tox_service_bootstrapping">Opstarten</string>
+    <string name="tox_service_offline_manually">handmatig OFFLINE</string>
+    <string name="tox_service_battery_saving">Batterijbesparing</string>
 </resources>

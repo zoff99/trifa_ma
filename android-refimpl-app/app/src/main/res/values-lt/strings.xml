@@ -989,4 +989,10 @@
     <string name="about_commit_trifa">TRIfA commit maišos nuoroda</string>
     <string name="about_commit_jni">JNI commit maišos nuoroda</string>
     <string name="about_commit_toxcore">c-toxcore commit maišos nuoroda</string>
+    <string name="tox_service_prefix">Tox paslauga:</string>
+    <string name="tox_service_offline">NEPRISIJUNGTA</string>
+    <string name="tox_service_online">PRISIJUNGTA</string>
+    <string name="tox_service_bootstrapping">Paleidžiama</string>
+    <string name="tox_service_offline_manually">NEPRISIJUNGTA rankiniu būdu</string>
+    <string name="tox_service_battery_saving">Baterijos tausojimas</string>
 </resources>

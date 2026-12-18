@@ -1005,4 +1005,10 @@
     <string name="about_commit_trifa">TRIfA commit hash bağlantısı</string>
     <string name="about_commit_jni">JNI commit hash bağlantısı</string>
     <string name="about_commit_toxcore">c-toxcore commit hash bağlantısı</string>
+    <string name="tox_service_prefix">Tox hizmeti:</string>
+    <string name="tox_service_offline">ÇEVRİMDIŞI</string>
+    <string name="tox_service_online">ÇEVRİMİÇİ</string>
+    <string name="tox_service_bootstrapping">Başlatılıyor</string>
+    <string name="tox_service_offline_manually">elle ÇEVRİMDIŞI</string>
+    <string name="tox_service_battery_saving">Pil tasarrufu</string>
 </resources>

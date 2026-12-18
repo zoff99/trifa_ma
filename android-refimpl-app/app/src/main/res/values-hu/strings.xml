@@ -1067,4 +1067,10 @@
     <string name="about_commit_trifa">TRIfA commit hash hivatkozás</string>
     <string name="about_commit_jni">JNI commit hash hivatkozás</string>
     <string name="about_commit_toxcore">c-toxcore commit hash hivatkozás</string>
+    <string name="tox_service_prefix">Tox szolgáltatás:</string>
+    <string name="tox_service_offline">OFFLINE</string>
+    <string name="tox_service_online">ONLINE</string>
+    <string name="tox_service_bootstrapping">Indulás</string>
+    <string name="tox_service_offline_manually">kézzel OFFLINE</string>
+    <string name="tox_service_battery_saving">Akkumulátorkímélés</string>
 </resources>

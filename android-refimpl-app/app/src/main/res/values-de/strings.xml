@@ -1000,4 +1000,10 @@
     <string name="about_commit_trifa">Link zum TRIfA-Commit-Hash</string>
     <string name="about_commit_jni">Link zum JNI-Commit-Hash</string>
     <string name="about_commit_toxcore">Link zum c-toxcore-Commit-Hash</string>
+    <string name="tox_service_prefix">Tox-Dienst:</string>
+    <string name="tox_service_offline">OFFLINE</string>
+    <string name="tox_service_online">ONLINE</string>
+    <string name="tox_service_bootstrapping">Bootstrapping</string>
+    <string name="tox_service_offline_manually">manuell OFFLINE</string>
+    <string name="tox_service_battery_saving">Energiesparen</string>
 </resources>
