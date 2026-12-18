@@ -260,12 +260,67 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
             }
         });
 
+        bind_seek_touch_zone();
+
         // the player starts when the surface for the picture is ready
         texture_view.setSurfaceTextureListener(this);
         if (texture_view.isAvailable())
         {
             onSurfaceTextureAvailable(texture_view.getSurfaceTexture(), texture_view.getWidth(),
                                       texture_view.getHeight());
+        }
+    }
+
+    /**
+     * Makes the seek bar easier to hit: touches and slides in the invisible zone
+     * around it (the whole bottom bar and a strip above it) are passed on to the
+     * seek bar, as if the finger were on the bar at the same left-right position.
+     */
+    private void bind_seek_touch_zone()
+    {
+        try
+        {
+            final View zone = findViewById(R.id.chat_video_seek_touch_zone);
+            zone.setOnTouchListener(new View.OnTouchListener()
+            {
+                @Override
+                public boolean onTouch(final View v, final android.view.MotionEvent event)
+                {
+                    android.view.MotionEvent for_seek_bar = null;
+                    try
+                    {
+                        // how far the seek bar starts to the right of the zone, on screen
+                        final int[] zone_on_screen = new int[2];
+                        final int[] bar_on_screen = new int[2];
+                        v.getLocationOnScreen(zone_on_screen);
+                        seek_bar.getLocationOnScreen(bar_on_screen);
+                        final float x_in_bar = event.getX() + zone_on_screen[0] - bar_on_screen[0];
+                        // up and down do not matter: always the middle of the bar
+                        final float y_in_bar = seek_bar.getHeight() / 2.0f;
+
+                        for_seek_bar = android.view.MotionEvent.obtain(event);
+                        for_seek_bar.setLocation(x_in_bar, y_in_bar);
+                        seek_bar.dispatchTouchEvent(for_seek_bar);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                    finally
+                    {
+                        if (for_seek_bar != null)
+                        {
+                            for_seek_bar.recycle();
+                        }
+                    }
+                    // the touch is used up here, it must not reach the video behind the zone
+                    return true;
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
