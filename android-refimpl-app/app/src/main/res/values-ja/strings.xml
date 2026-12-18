@@ -982,4 +982,12 @@
     <string name="tox_service_bootstrapping">起動中</string>
     <string name="tox_service_offline_manually">手動でオフライン</string>
     <string name="tox_service_battery_saving">バッテリー節約</string>
+    <string name="select_empty_a">現在オンラインの友達やグループはありません。</string>
+    <string name="select_empty_b">友達もグループもまだありません。</string>
+    <string name="select_empty_c">現在オンラインの友達はおらず、グループもありません。</string>
+    <string name="select_empty_d">友達もグループもまだありません。</string>
+    <string name="select_empty_e">現在オンラインの友達はおらず、接続中のグループもありません。</string>
+    <string name="select_empty_f">現在オンラインの友達はいません。</string>
+    <string name="select_empty_g">友達がまだいません。\n\n先に友達を追加してください。</string>
+    <string name="select_empty_h">友達がオンラインになるのを待つか、先に友達を追加してください。</string>
 </resources>

@@ -1073,4 +1073,12 @@
     <string name="tox_service_bootstrapping">Indulás</string>
     <string name="tox_service_offline_manually">kézzel OFFLINE</string>
     <string name="tox_service_battery_saving">Akkumulátorkímélés</string>
+    <string name="select_empty_a">Nincs olyan barátod vagy csoportod, amely most online van.</string>
+    <string name="select_empty_b">Még nincsenek barátaid és csoportjaid.</string>
+    <string name="select_empty_c">Egyik barátod sincs most online, és nincsenek csoportjaid.</string>
+    <string name="select_empty_d">Még nincsenek barátaid és csoportjaid.</string>
+    <string name="select_empty_e">Most egyetlen barát sincs online, és egyetlen csoport sincs csatlakoztatva.</string>
+    <string name="select_empty_f">Egyik barátod sincs most online.</string>
+    <string name="select_empty_g">Még nincsenek barátaid.\n\nElőbb adj hozzá egy barátot.</string>
+    <string name="select_empty_h">Várd meg, amíg egy barát online lesz, vagy előbb adj hozzá egy barátot.</string>
 </resources>

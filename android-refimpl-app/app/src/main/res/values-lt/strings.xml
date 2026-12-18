@@ -995,4 +995,12 @@
     <string name="tox_service_bootstrapping">Paleidžiama</string>
     <string name="tox_service_offline_manually">NEPRISIJUNGTA rankiniu būdu</string>
     <string name="tox_service_battery_saving">Baterijos tausojimas</string>
+    <string name="select_empty_a">Neturite draugų ar grupių, kurie dabar prisijungę.</string>
+    <string name="select_empty_b">Dar neturite draugų ir grupių.</string>
+    <string name="select_empty_c">Nė vienas jūsų draugas dabar neprisijungęs, ir neturite grupių.</string>
+    <string name="select_empty_d">Dar neturite draugų ir grupių.</string>
+    <string name="select_empty_e">Dabar nė vienas draugas neprisijungęs, ir jokia grupė neprijungta.</string>
+    <string name="select_empty_f">Nė vienas jūsų draugas dabar neprisijungęs.</string>
+    <string name="select_empty_g">Dar neturite draugų.\n\nPirmiausia pridėkite draugą.</string>
+    <string name="select_empty_h">Palaukite, kol draugas prisijungs, arba pirmiausia pridėkite draugą.</string>
 </resources>

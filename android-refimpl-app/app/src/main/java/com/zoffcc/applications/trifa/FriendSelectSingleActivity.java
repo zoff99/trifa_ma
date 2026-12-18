@@ -285,41 +285,39 @@ public class FriendSelectSingleActivity extends AppCompatActivity
             {
                 if (online_only)
                 {
-                    return "Nothing to select.\n\nYou have no friends or groups that are online right now.";
+                    return getString(R.string.friend_select_nothing) + "\n\n" + getString(R.string.select_empty_a);
                 }
-                return "Nothing to select.\n\nYou have no friends and no groups yet.";
+                return getString(R.string.friend_select_nothing) + "\n\n" + getString(R.string.select_empty_b);
             }
 
             if (friend_count == 0)
             {
                 if (online_only)
                 {
-                    return "Nothing to select.\n\nNone of your friends is online right now, " +
-                           "and you have no groups.";
+                    return getString(R.string.friend_select_nothing) + "\n\n" + getString(R.string.select_empty_c);
                 }
-                return "Nothing to select.\n\nYou have no friends yet, and no groups.";
+                return getString(R.string.friend_select_nothing) + "\n\n" + getString(R.string.select_empty_d);
             }
 
             if (group_count == 0)
             {
-                return "Nothing to select.\n\nNone of your friends is online right now, " +
-                       "and you have no groups.";
+                return getString(R.string.friend_select_nothing) + "\n\n" + getString(R.string.select_empty_c);
             }
 
-            return "Nothing to select.\n\nNo friend is online right now, and no group is connected.";
+            return getString(R.string.friend_select_nothing) + "\n\n" + getString(R.string.select_empty_e);
         }
 
         // friends only
         if (!(friend_count == 0))
         {
-            return "Nothing to select.\n\nNone of your friends is online right now.";
+            return getString(R.string.friend_select_nothing) + "\n\n" + getString(R.string.select_empty_f);
         }
-        if (!(((((online_only))))))
+        if (!online_only)
         {
-            return "Nothing to select.\n\nYou have no friends yet.\n\nAdd a friend first.";
+            return getString(R.string.friend_select_nothing) + "\n\n" + getString(R.string.select_empty_g);
         }
-        return "Nothing to select.\n\nNone of your friends is online right now.\n\n" +
-   "Wait for a friend to come online, or add a friend first.";
+        return getString(R.string.friend_select_nothing) + "\n\n" + getString(R.string.select_empty_f) + "\n\n" +
+               getString(R.string.select_empty_h);
 
 
 

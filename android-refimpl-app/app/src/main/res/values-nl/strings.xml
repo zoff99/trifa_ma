@@ -984,4 +984,12 @@
     <string name="tox_service_bootstrapping">Opstarten</string>
     <string name="tox_service_offline_manually">handmatig OFFLINE</string>
     <string name="tox_service_battery_saving">Batterijbesparing</string>
+    <string name="select_empty_a">Je hebt geen vrienden of groepen die nu online zijn.</string>
+    <string name="select_empty_b">Je hebt nog geen vrienden en geen groepen.</string>
+    <string name="select_empty_c">Geen van je vrienden is nu online, en je hebt geen groepen.</string>
+    <string name="select_empty_d">Je hebt nog geen vrienden en geen groepen.</string>
+    <string name="select_empty_e">Er is nu geen vriend online, en er is geen groep verbonden.</string>
+    <string name="select_empty_f">Geen van je vrienden is nu online.</string>
+    <string name="select_empty_g">Je hebt nog geen vrienden.\n\nVoeg eerst een vriend toe.</string>
+    <string name="select_empty_h">Wacht tot een vriend online komt, of voeg eerst een vriend toe.</string>
 </resources>

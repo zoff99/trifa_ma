@@ -1135,4 +1135,12 @@
     <string name="tox_service_bootstrapping">Bootstrapping</string>
     <string name="tox_service_offline_manually">OFFLINE manually</string>
     <string name="tox_service_battery_saving">Battery Saving</string>
+    <string name="select_empty_a">You have no friends or groups that are online right now.</string>
+    <string name="select_empty_b">You have no friends and no groups yet.</string>
+    <string name="select_empty_c">None of your friends is online right now, and you have no groups.</string>
+    <string name="select_empty_d">You have no friends yet, and no groups.</string>
+    <string name="select_empty_e">No friend is online right now, and no group is connected.</string>
+    <string name="select_empty_f">None of your friends is online right now.</string>
+    <string name="select_empty_g">You have no friends yet.\n\nAdd a friend first.</string>
+    <string name="select_empty_h">Wait for a friend to come online, or add a friend first.</string>
 </resources>

@@ -1008,4 +1008,12 @@
     <string name="tox_service_bootstrapping">शुरू हो रही है</string>
     <string name="tox_service_offline_manually">मैन्युअल रूप से ऑफ़लाइन</string>
     <string name="tox_service_battery_saving">बैटरी बचत</string>
+    <string name="select_empty_a">आपका कोई मित्र या समूह अभी ऑनलाइन नहीं है।</string>
+    <string name="select_empty_b">आपके पास अभी कोई मित्र और कोई समूह नहीं है।</string>
+    <string name="select_empty_c">आपका कोई मित्र अभी ऑनलाइन नहीं है, और आपके पास कोई समूह नहीं है।</string>
+    <string name="select_empty_d">आपके पास अभी कोई मित्र और कोई समूह नहीं है।</string>
+    <string name="select_empty_e">अभी कोई मित्र ऑनलाइन नहीं है, और कोई समूह जुड़ा नहीं है।</string>
+    <string name="select_empty_f">आपका कोई मित्र अभी ऑनलाइन नहीं है।</string>
+    <string name="select_empty_g">आपके पास अभी कोई मित्र नहीं है।\n\nपहले एक मित्र जोड़ें।</string>
+    <string name="select_empty_h">किसी मित्र के ऑनलाइन आने की प्रतीक्षा करें, या पहले एक मित्र जोड़ें।</string>
 </resources>

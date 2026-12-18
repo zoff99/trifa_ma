@@ -991,4 +991,12 @@
     <string name="tox_service_bootstrapping">Εκκίνηση</string>
     <string name="tox_service_offline_manually">ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ χειροκίνητα</string>
     <string name="tox_service_battery_saving">Εξοικονόμηση μπαταρίας</string>
+    <string name="select_empty_a">Δεν έχετε φίλους ή ομάδες που είναι συνδεδεμένοι αυτή τη στιγμή.</string>
+    <string name="select_empty_b">Δεν έχετε ακόμη φίλους ούτε ομάδες.</string>
+    <string name="select_empty_c">Κανένας φίλος σας δεν είναι συνδεδεμένος αυτή τη στιγμή και δεν έχετε ομάδες.</string>
+    <string name="select_empty_d">Δεν έχετε ακόμη φίλους ούτε ομάδες.</string>
+    <string name="select_empty_e">Κανένας φίλος δεν είναι συνδεδεμένος αυτή τη στιγμή και καμία ομάδα δεν είναι συνδεδεμένη.</string>
+    <string name="select_empty_f">Κανένας φίλος σας δεν είναι συνδεδεμένος αυτή τη στιγμή.</string>
+    <string name="select_empty_g">Δεν έχετε ακόμη φίλους.\n\nΠροσθέστε πρώτα έναν φίλο.</string>
+    <string name="select_empty_h">Περιμένετε να συνδεθεί ένας φίλος ή προσθέστε πρώτα έναν φίλο.</string>
 </resources>

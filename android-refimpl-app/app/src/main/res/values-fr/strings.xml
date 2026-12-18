@@ -1016,4 +1016,12 @@
     <string name="tox_service_bootstrapping">Amorçage</string>
     <string name="tox_service_offline_manually">HORS LIGNE manuellement</string>
     <string name="tox_service_battery_saving">Économie de batterie</string>
+    <string name="select_empty_a">Vous n\'avez aucun ami ni groupe en ligne pour le moment.</string>
+    <string name="select_empty_b">Vous n\'avez encore ni amis ni groupes.</string>
+    <string name="select_empty_c">Aucun de vos amis n\'est en ligne pour le moment, et vous n\'avez aucun groupe.</string>
+    <string name="select_empty_d">Vous n\'avez encore ni amis ni groupes.</string>
+    <string name="select_empty_e">Aucun ami n\'est en ligne pour le moment, et aucun groupe n\'est connecté.</string>
+    <string name="select_empty_f">Aucun de vos amis n\'est en ligne pour le moment.</string>
+    <string name="select_empty_g">Vous n\'avez pas encore d\'amis.\n\nAjoutez d\'abord un ami.</string>
+    <string name="select_empty_h">Attendez qu\'un ami se connecte, ou ajoutez d\'abord un ami.</string>
 </resources>

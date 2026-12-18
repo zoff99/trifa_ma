@@ -984,4 +984,12 @@
     <string name="tox_service_bootstrapping">Starter opp</string>
     <string name="tox_service_offline_manually">FRAKOBLET manuelt</string>
     <string name="tox_service_battery_saving">Batterisparing</string>
+    <string name="select_empty_a">Du har ingen venner eller grupper som er pålogget akkurat nå.</string>
+    <string name="select_empty_b">Du har ingen venner og ingen grupper ennå.</string>
+    <string name="select_empty_c">Ingen av vennene dine er pålogget akkurat nå, og du har ingen grupper.</string>
+    <string name="select_empty_d">Du har ingen venner og ingen grupper ennå.</string>
+    <string name="select_empty_e">Ingen venn er pålogget akkurat nå, og ingen gruppe er tilkoblet.</string>
+    <string name="select_empty_f">Ingen av vennene dine er pålogget akkurat nå.</string>
+    <string name="select_empty_g">Du har ingen venner ennå.\n\nLegg til en venn først.</string>
+    <string name="select_empty_h">Vent til en venn logger på, eller legg til en venn først.</string>
 </resources>

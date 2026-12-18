@@ -1011,4 +1011,12 @@
     <string name="tox_service_bootstrapping">Başlatılıyor</string>
     <string name="tox_service_offline_manually">elle ÇEVRİMDIŞI</string>
     <string name="tox_service_battery_saving">Pil tasarrufu</string>
+    <string name="select_empty_a">Şu anda çevrimiçi olan arkadaşınız veya grubunuz yok.</string>
+    <string name="select_empty_b">Henüz arkadaşınız ve grubunuz yok.</string>
+    <string name="select_empty_c">Şu anda hiçbir arkadaşınız çevrimiçi değil ve grubunuz yok.</string>
+    <string name="select_empty_d">Henüz arkadaşınız ve grubunuz yok.</string>
+    <string name="select_empty_e">Şu anda hiçbir arkadaş çevrimiçi değil ve hiçbir grup bağlı değil.</string>
+    <string name="select_empty_f">Şu anda hiçbir arkadaşınız çevrimiçi değil.</string>
+    <string name="select_empty_g">Henüz arkadaşınız yok.\n\nÖnce bir arkadaş ekleyin.</string>
+    <string name="select_empty_h">Bir arkadaşın çevrimiçi olmasını bekleyin veya önce bir arkadaş ekleyin.</string>
 </resources>

@@ -984,4 +984,12 @@
     <string name="tox_service_bootstrapping">Стартиране</string>
     <string name="tox_service_offline_manually">ОФЛАЙН ръчно</string>
     <string name="tox_service_battery_saving">Пестене на батерия</string>
+    <string name="select_empty_a">Нямате приятели или групи, които са онлайн в момента.</string>
+    <string name="select_empty_b">Все още нямате приятели и групи.</string>
+    <string name="select_empty_c">Никой от приятелите ви не е онлайн в момента и нямате групи.</string>
+    <string name="select_empty_d">Все още нямате приятели и групи.</string>
+    <string name="select_empty_e">В момента няма приятел онлайн и няма свързана група.</string>
+    <string name="select_empty_f">Никой от приятелите ви не е онлайн в момента.</string>
+    <string name="select_empty_g">Все още нямате приятели.\n\nПърво добавете приятел.</string>
+    <string name="select_empty_h">Изчакайте приятел да дойде онлайн или първо добавете приятел.</string>
 </resources>

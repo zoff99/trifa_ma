@@ -1023,4 +1023,12 @@
     <string name="tox_service_bootstrapping">正在启动</string>
     <string name="tox_service_offline_manually">已手动离线</string>
     <string name="tox_service_battery_saving">省电</string>
+    <string name="select_empty_a">你没有当前在线的好友或群组。</string>
+    <string name="select_empty_b">你还没有好友,也没有群组。</string>
+    <string name="select_empty_c">你的好友现在都不在线,而且你没有群组。</string>
+    <string name="select_empty_d">你还没有好友,也没有群组。</string>
+    <string name="select_empty_e">现在没有好友在线,也没有群组已连接。</string>
+    <string name="select_empty_f">你的好友现在都不在线。</string>
+    <string name="select_empty_g">你还没有好友。\n\n请先添加一位好友。</string>
+    <string name="select_empty_h">请等待好友上线,或先添加一位好友。</string>
 </resources>

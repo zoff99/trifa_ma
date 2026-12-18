@@ -1003,4 +1003,12 @@
     <string name="tox_service_bootstrapping">Startar upp</string>
     <string name="tox_service_offline_manually">OFFLINE manuellt</string>
     <string name="tox_service_battery_saving">Batterisparläge</string>
+    <string name="select_empty_a">Du har inga vänner eller grupper som är online just nu.</string>
+    <string name="select_empty_b">Du har inga vänner och inga grupper ännu.</string>
+    <string name="select_empty_c">Ingen av dina vänner är online just nu, och du har inga grupper.</string>
+    <string name="select_empty_d">Du har inga vänner och inga grupper ännu.</string>
+    <string name="select_empty_e">Ingen vän är online just nu, och ingen grupp är ansluten.</string>
+    <string name="select_empty_f">Ingen av dina vänner är online just nu.</string>
+    <string name="select_empty_g">Du har inga vänner ännu.\n\nLägg till en vän först.</string>
+    <string name="select_empty_h">Vänta tills en vän kommer online, eller lägg till en vän först.</string>
 </resources>

@@ -1018,4 +1018,12 @@
     <string name="tox_service_bootstrapping">جارٍ الإقلاع</string>
     <string name="tox_service_offline_manually">غير متصل يدوياً</string>
     <string name="tox_service_battery_saving">توفير البطارية</string>
+    <string name="select_empty_a">ليس لديك أصدقاء أو مجموعات متصلة الآن.</string>
+    <string name="select_empty_b">ليس لديك أصدقاء ولا مجموعات بعد.</string>
+    <string name="select_empty_c">لا أحد من أصدقائك متصل الآن، وليس لديك مجموعات.</string>
+    <string name="select_empty_d">ليس لديك أصدقاء ولا مجموعات بعد.</string>
+    <string name="select_empty_e">لا يوجد صديق متصل الآن، ولا توجد مجموعة متصلة.</string>
+    <string name="select_empty_f">لا أحد من أصدقائك متصل الآن.</string>
+    <string name="select_empty_g">ليس لديك أصدقاء بعد.\n\nأضف صديقاً أولاً.</string>
+    <string name="select_empty_h">انتظر حتى يتصل صديق، أو أضف صديقاً أولاً.</string>
 </resources>

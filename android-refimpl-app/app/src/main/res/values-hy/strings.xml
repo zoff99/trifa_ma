@@ -984,4 +984,12 @@
     <string name="tox_service_bootstrapping">Գործարկում</string>
     <string name="tox_service_offline_manually">ԱՆՑԱՆՑ ձեռքով</string>
     <string name="tox_service_battery_saving">Մարտկոցի խնայում</string>
+    <string name="select_empty_a">Դուք չունեք ընկերներ կամ խմբեր, որոնք հիմա առցանց են։</string>
+    <string name="select_empty_b">Դուք դեռ չունեք ընկերներ և խմբեր։</string>
+    <string name="select_empty_c">Ձեր ընկերներից ոչ ոք հիմա առցանց չէ, և դուք խմբեր չունեք։</string>
+    <string name="select_empty_d">Դուք դեռ չունեք ընկերներ և խմբեր։</string>
+    <string name="select_empty_e">Հիմա ոչ մի ընկեր առցանց չէ, և ոչ մի խումբ միացված չէ։</string>
+    <string name="select_empty_f">Ձեր ընկերներից ոչ ոք հիմա առցանց չէ։</string>
+    <string name="select_empty_g">Դուք դեռ ընկերներ չունեք։\n\nՆախ ավելացրեք ընկեր։</string>
+    <string name="select_empty_h">Սպասեք, մինչև ընկերը առցանց լինի, կամ նախ ավելացրեք ընկեր։</string>
 </resources>

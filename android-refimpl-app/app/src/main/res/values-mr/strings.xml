@@ -984,4 +984,12 @@
     <string name="tox_service_bootstrapping">सुरू होत आहे</string>
     <string name="tox_service_offline_manually">हाताने ऑफलाइन</string>
     <string name="tox_service_battery_saving">बॅटरी बचत</string>
+    <string name="select_empty_a">सध्या ऑनलाइन असलेले तुमचे कोणतेही मित्र किंवा गट नाहीत.</string>
+    <string name="select_empty_b">तुमच्याकडे अजून मित्र आणि गट नाहीत.</string>
+    <string name="select_empty_c">तुमचा कोणताही मित्र सध्या ऑनलाइन नाही, आणि तुमच्याकडे गट नाहीत.</string>
+    <string name="select_empty_d">तुमच्याकडे अजून मित्र आणि गट नाहीत.</string>
+    <string name="select_empty_e">सध्या कोणताही मित्र ऑनलाइन नाही, आणि कोणताही गट जोडलेला नाही.</string>
+    <string name="select_empty_f">तुमचा कोणताही मित्र सध्या ऑनलाइन नाही.</string>
+    <string name="select_empty_g">तुमच्याकडे अजून मित्र नाहीत.\n\nआधी एक मित्र जोडा.</string>
+    <string name="select_empty_h">मित्र ऑनलाइन येईपर्यंत थांबा, किंवा आधी एक मित्र जोडा.</string>
 </resources>

@@ -996,4 +996,12 @@
     <string name="tox_service_bootstrapping">Uruchamianie</string>
     <string name="tox_service_offline_manually">OFFLINE ręcznie</string>
     <string name="tox_service_battery_saving">Oszczędzanie baterii</string>
+    <string name="select_empty_a">Nie masz znajomych ani grup, które są teraz online.</string>
+    <string name="select_empty_b">Nie masz jeszcze znajomych ani grup.</string>
+    <string name="select_empty_c">Żaden z twoich znajomych nie jest teraz online i nie masz grup.</string>
+    <string name="select_empty_d">Nie masz jeszcze znajomych ani grup.</string>
+    <string name="select_empty_e">Żaden znajomy nie jest teraz online i żadna grupa nie jest połączona.</string>
+    <string name="select_empty_f">Żaden z twoich znajomych nie jest teraz online.</string>
+    <string name="select_empty_g">Nie masz jeszcze znajomych.\n\nNajpierw dodaj znajomego.</string>
+    <string name="select_empty_h">Poczekaj, aż znajomy będzie online, albo najpierw dodaj znajomego.</string>
 </resources>

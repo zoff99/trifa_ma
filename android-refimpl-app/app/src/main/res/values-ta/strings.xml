@@ -984,4 +984,12 @@
     <string name="tox_service_bootstrapping">தொடங்குகிறது</string>
     <string name="tox_service_offline_manually">கைமுறையாக ஆஃப்லைன்</string>
     <string name="tox_service_battery_saving">பேட்டரி சேமிப்பு</string>
+    <string name="select_empty_a">இப்போது ஆன்லைனில் உள்ள நண்பர்களோ குழுக்களோ உங்களிடம் இல்லை.</string>
+    <string name="select_empty_b">உங்களிடம் இன்னும் நண்பர்களும் குழுக்களும் இல்லை.</string>
+    <string name="select_empty_c">உங்கள் நண்பர்கள் யாரும் இப்போது ஆன்லைனில் இல்லை, உங்களிடம் குழுக்களும் இல்லை.</string>
+    <string name="select_empty_d">உங்களிடம் இன்னும் நண்பர்களும் குழுக்களும் இல்லை.</string>
+    <string name="select_empty_e">இப்போது எந்த நண்பரும் ஆன்லைனில் இல்லை, எந்தக் குழுவும் இணைக்கப்படவில்லை.</string>
+    <string name="select_empty_f">உங்கள் நண்பர்கள் யாரும் இப்போது ஆன்லைனில் இல்லை.</string>
+    <string name="select_empty_g">உங்களிடம் இன்னும் நண்பர்கள் இல்லை.\n\nமுதலில் ஒரு நண்பரைச் சேர்க்கவும்.</string>
+    <string name="select_empty_h">ஒரு நண்பர் ஆன்லைனுக்கு வரும் வரை காத்திருங்கள், அல்லது முதலில் ஒரு நண்பரைச் சேர்க்கவும்.</string>
 </resources>

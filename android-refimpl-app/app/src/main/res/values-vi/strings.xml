@@ -982,4 +982,12 @@
     <string name="tox_service_bootstrapping">Đang khởi động</string>
     <string name="tox_service_offline_manually">NGOẠI TUYẾN thủ công</string>
     <string name="tox_service_battery_saving">Tiết kiệm pin</string>
+    <string name="select_empty_a">Bạn không có bạn bè hoặc nhóm nào đang trực tuyến.</string>
+    <string name="select_empty_b">Bạn chưa có bạn bè và chưa có nhóm nào.</string>
+    <string name="select_empty_c">Không có bạn bè nào của bạn đang trực tuyến, và bạn không có nhóm nào.</string>
+    <string name="select_empty_d">Bạn chưa có bạn bè và chưa có nhóm nào.</string>
+    <string name="select_empty_e">Hiện không có bạn bè nào trực tuyến, và không có nhóm nào được kết nối.</string>
+    <string name="select_empty_f">Không có bạn bè nào của bạn đang trực tuyến.</string>
+    <string name="select_empty_g">Bạn chưa có bạn bè.\n\nHãy thêm một người bạn trước.</string>
+    <string name="select_empty_h">Hãy chờ một người bạn trực tuyến, hoặc thêm một người bạn trước.</string>
 </resources>

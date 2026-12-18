@@ -1006,4 +1006,12 @@
     <string name="tox_service_bootstrapping">در حال راه‌اندازی</string>
     <string name="tox_service_offline_manually">برون‌خط به صورت دستی</string>
     <string name="tox_service_battery_saving">صرفه‌جویی باتری</string>
+    <string name="select_empty_a">هیچ دوست یا گروهی ندارید که اکنون برخط باشد.</string>
+    <string name="select_empty_b">هنوز هیچ دوست و گروهی ندارید.</string>
+    <string name="select_empty_c">هیچ‌یک از دوستان شما اکنون برخط نیست و گروهی هم ندارید.</string>
+    <string name="select_empty_d">هنوز هیچ دوست و گروهی ندارید.</string>
+    <string name="select_empty_e">اکنون هیچ دوستی برخط نیست و هیچ گروهی متصل نیست.</string>
+    <string name="select_empty_f">هیچ‌یک از دوستان شما اکنون برخط نیست.</string>
+    <string name="select_empty_g">هنوز هیچ دوستی ندارید.\n\nابتدا یک دوست اضافه کنید.</string>
+    <string name="select_empty_h">صبر کنید تا دوستی برخط شود، یا ابتدا یک دوست اضافه کنید.</string>
 </resources>

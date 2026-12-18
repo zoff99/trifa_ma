@@ -1025,4 +1025,12 @@
     <string name="tox_service_bootstrapping">ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ</string>
     <string name="tox_service_offline_manually">ಕೈಯಾರೆ ಆಫ್‌ಲೈನ್</string>
     <string name="tox_service_battery_saving">ಬ್ಯಾಟರಿ ಉಳಿತಾಯ</string>
+    <string name="select_empty_a">ಈಗ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರುವ ಸ್ನೇಹಿತರು ಅಥವಾ ಗುಂಪುಗಳು ನಿಮ್ಮಲ್ಲಿಲ್ಲ.</string>
+    <string name="select_empty_b">ನಿಮ್ಮಲ್ಲಿ ಇನ್ನೂ ಸ್ನೇಹಿತರು ಮತ್ತು ಗುಂಪುಗಳಿಲ್ಲ.</string>
+    <string name="select_empty_c">ನಿಮ್ಮ ಯಾವ ಸ್ನೇಹಿತರೂ ಈಗ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿಲ್ಲ, ಮತ್ತು ನಿಮ್ಮಲ್ಲಿ ಗುಂಪುಗಳಿಲ್ಲ.</string>
+    <string name="select_empty_d">ನಿಮ್ಮಲ್ಲಿ ಇನ್ನೂ ಸ್ನೇಹಿತರು ಮತ್ತು ಗುಂಪುಗಳಿಲ್ಲ.</string>
+    <string name="select_empty_e">ಈಗ ಯಾವ ಸ್ನೇಹಿತರೂ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿಲ್ಲ, ಮತ್ತು ಯಾವ ಗುಂಪೂ ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ.</string>
+    <string name="select_empty_f">ನಿಮ್ಮ ಯಾವ ಸ್ನೇಹಿತರೂ ಈಗ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿಲ್ಲ.</string>
+    <string name="select_empty_g">ನಿಮ್ಮಲ್ಲಿ ಇನ್ನೂ ಸ್ನೇಹಿತರಿಲ್ಲ.\n\nಮೊದಲು ಒಬ್ಬ ಸ್ನೇಹಿತರನ್ನು ಸೇರಿಸಿ.</string>
+    <string name="select_empty_h">ಸ್ನೇಹಿತರು ಆನ್‌ಲೈನ್‌ಗೆ ಬರುವವರೆಗೆ ಕಾಯಿರಿ, ಅಥವಾ ಮೊದಲು ಒಬ್ಬ ಸ್ನೇಹಿತರನ್ನು ಸೇರಿಸಿ.</string>
 </resources>

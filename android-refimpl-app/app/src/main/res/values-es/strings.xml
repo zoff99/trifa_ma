@@ -1011,4 +1011,12 @@
     <string name="tox_service_bootstrapping">Iniciando</string>
     <string name="tox_service_offline_manually">DESCONECTADO manualmente</string>
     <string name="tox_service_battery_saving">Ahorro de batería</string>
+    <string name="select_empty_a">No tienes amigos ni grupos conectados en este momento.</string>
+    <string name="select_empty_b">Aún no tienes amigos ni grupos.</string>
+    <string name="select_empty_c">Ninguno de tus amigos está conectado en este momento, y no tienes grupos.</string>
+    <string name="select_empty_d">Aún no tienes amigos ni grupos.</string>
+    <string name="select_empty_e">Ningún amigo está conectado en este momento, y ningún grupo está conectado.</string>
+    <string name="select_empty_f">Ninguno de tus amigos está conectado en este momento.</string>
+    <string name="select_empty_g">Aún no tienes amigos.\n\nAñade primero un amigo.</string>
+    <string name="select_empty_h">Espera a que un amigo se conecte, o añade primero un amigo.</string>
 </resources>
