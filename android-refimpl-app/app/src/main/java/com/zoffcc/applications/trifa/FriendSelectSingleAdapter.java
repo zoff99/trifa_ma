@@ -434,71 +434,84 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
             e.printStackTrace();
         }
 
-        // ------ status dots (friend + relay/push), same semantics as main friend list ------
-        holder.f_status_icon.setVisibility(View.VISIBLE);
-        holder.f_relay_icon.setVisibility(View.INVISIBLE);
+        bind_status_dots(holder, fl);
+        // ------ now fill with data ------
+    }
 
+    /** Part of bind_friend(): shows the online, relay and push dots of a friend. */
+    private void bind_status_dots(final EntryViewHolder holder, final FriendList fl)
+    {
         try
         {
-            final String relay_ = get_relay_for_friend(fl.tox_public_key_string);
-            FriendList relay_fl = null;
+            // ------ status dots (friend + relay/push), same semantics as main friend list ------
+            holder.f_status_icon.setVisibility(View.VISIBLE);
+            holder.f_relay_icon.setVisibility(View.INVISIBLE);
 
-            if (relay_ != null) // friend HAS a relay
+            try
             {
-                relay_fl = main_get_friend(tox_friend_by_public_key__wrapper(relay_));
-            }
+                final String relay_ = get_relay_for_friend(fl.tox_public_key_string);
+                FriendList relay_fl = null;
 
-            if (relay_fl != null)
-            {
-                if (fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value)
+                if (relay_ != null) // friend HAS a relay
                 {
-                    holder.f_status_icon.setImageResource(R.drawable.circle_red);
-                }
-                else
-                {
-                    holder.f_status_icon.setImageResource(R.drawable.circle_green);
+                    relay_fl = main_get_friend(tox_friend_by_public_key__wrapper(relay_));
                 }
 
-                if (relay_fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value)
+                if (relay_fl != null)
                 {
-                    holder.f_relay_icon.setImageResource(R.drawable.circle_red);
-                }
-                else
-                {
-                    holder.f_relay_icon.setImageResource(R.drawable.circle_green);
-                }
+                    if (fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value)
+                    {
+                        holder.f_status_icon.setImageResource(R.drawable.circle_red);
+                    }
+                    else
+                    {
+                        holder.f_status_icon.setImageResource(R.drawable.circle_green);
+                    }
 
-                holder.f_status_icon.setVisibility(View.VISIBLE);
-                holder.f_relay_icon.setVisibility(View.VISIBLE);
-            }
-            else // no relay (or relay not in DB)
-            {
-                final String push_url = get_pushurl_for_friend(fl.tox_public_key_string);
+                    if (relay_fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value)
+                    {
+                        holder.f_relay_icon.setImageResource(R.drawable.circle_red);
+                    }
+                    else
+                    {
+                        holder.f_relay_icon.setImageResource(R.drawable.circle_green);
+                    }
 
-                if ((push_url != null) && (push_url.length() > "https:".length()))
-                {
-                    // friend has push support
-                    holder.f_relay_icon.setImageResource(R.drawable.circle_orange);
+                    holder.f_status_icon.setVisibility(View.VISIBLE);
                     holder.f_relay_icon.setVisibility(View.VISIBLE);
                 }
+                else // no relay (or relay not in DB)
+                {
+                    final String push_url = get_pushurl_for_friend(fl.tox_public_key_string);
 
-                if (fl.TOX_CONNECTION == TOX_CONNECTION_NONE.value)
-                {
-                    holder.f_status_icon.setImageResource(R.drawable.circle_red);
-                }
-                else
-                {
-                    holder.f_status_icon.setImageResource(R.drawable.circle_green);
+                    if ((push_url != null) && (push_url.length() > "https:".length()))
+                    {
+                        // friend has push support
+                        holder.f_relay_icon.setImageResource(R.drawable.circle_orange);
+                        holder.f_relay_icon.setVisibility(View.VISIBLE);
+                    }
+
+                    if (fl.TOX_CONNECTION == TOX_CONNECTION_NONE.value)
+                    {
+                        holder.f_status_icon.setImageResource(R.drawable.circle_red);
+                    }
+                    else
+                    {
+                        holder.f_status_icon.setImageResource(R.drawable.circle_green);
+                    }
                 }
             }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            set_connection_border(holder.avatar, fl.TOX_CONNECTION_real, VALUE_4);
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
-
-        set_connection_border(holder.avatar, fl.TOX_CONNECTION_real, VALUE_4);
-        // ------ now fill with data ------
     }
 
     // ------------------------------------------------------------------
