@@ -2586,6 +2586,32 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         }
     }
 
+    /** Shared end of both export tasks: closes the progress dialog and tells the user. */
+    private static void finish_export_task(final ProgressDialog dialog, final Context c)
+    {
+        try
+        {
+            if ((dialog != null) && (dialog.isShowing()))
+            {
+                dialog.dismiss();
+            }
+        }
+        catch (Exception e)
+        {
+            // the screen was closed while the export ran: there is no dialog to close
+            e.printStackTrace();
+        }
+
+        try
+        {
+            Toast.makeText(c, R.string.export_ready, Toast.LENGTH_LONG).show();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     private static class export_enc_chats_async_task extends AsyncTask<Void, Void, Void>
     {
         private ProgressDialog dialog;
@@ -2771,12 +2797,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         @Override
         protected void onPostExecute(Void result)
         {
-            if (dialog.isShowing())
-            {
-                dialog.dismiss();
-            }
-
-            Toast.makeText(c, R.string.export_ready, Toast.LENGTH_LONG).show();
+            finish_export_task(dialog, c);
         }
     }
 
@@ -2858,12 +2879,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         @Override
         protected void onPostExecute(Void result)
         {
-            if (dialog.isShowing())
-            {
-                dialog.dismiss();
-            }
-
-            Toast.makeText(c, R.string.export_ready, Toast.LENGTH_LONG).show();
+            finish_export_task(dialog, c);
         }
     }
 
