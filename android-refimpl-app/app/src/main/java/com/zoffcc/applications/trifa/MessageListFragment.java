@@ -196,7 +196,10 @@ public class MessageListFragment extends Fragment
             @Override
             public void onScrolled(RecyclerView recyclerView, int dx, int dy)
             {
-                scrollDateHeader.setText(adapter.getDateHeaderText(linearLayoutManager.findFirstVisibleItemPosition()));
+                // rows without a time (like "load all messages") show the date of the next message
+                scrollDateHeader.setText(ChatUI.scroll_date_text(recyclerView.getContext(), adapter::messageTimestamp,
+                                                                 adapter.getItemCount(),
+                                                                 linearLayoutManager.findFirstVisibleItemPosition()));
                 // show or hide the "jump to the newest message" button
                 is_at_bottom = ChatScrollHelper.update_jump_to_bottom_button(linearLayoutManager, is_at_bottom,
                                                                              unread_messages_notice_button, context_s,
