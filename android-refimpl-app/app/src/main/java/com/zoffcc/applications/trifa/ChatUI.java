@@ -2095,4 +2095,60 @@ final class ChatUI
             e.printStackTrace();
         }
     }
+
+    /**
+     * Number of rows of a message list. A list that is not set yet counts as empty.
+     * Shared by the friend, group and conference message adapters.
+     */
+    static int size_of(final java.util.List<?> items)
+    {
+        if (items == null)
+        {
+            return 0;
+        }
+        return items.size();
+    }
+
+    /**
+     * Reads one row of a message list with a bounds check.
+     *
+     * @return the item, or null when the position is outside the list
+     */
+    static <T> T item_at(final java.util.List<T> items, final int position)
+    {
+        try
+        {
+            if ((items != null) && (position >= 0) && (position < items.size()))
+            {
+                return items.get(position);
+            }
+        }
+        catch (Exception e)
+        {
+            // the list changed while it was read: treated as "no item"
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    /**
+     * Tells if a message text consists of emojis only. The answer for a row is
+     * remembered in the given cache, because the check is slow.
+     */
+    static boolean is_only_emojis_cached(final android.util.SparseArray<Boolean> cache, final int position, final String text)
+    {
+        final int idx = cache.indexOfKey(position);
+        if (idx >= 0)
+        {
+            final Boolean cached = cache.valueAt(idx);
+            if (cached != null)
+            {
+                return cached;
+            }
+        }
+        final boolean result = com.vanniktech.emoji.EmojiUtils.isOnlyEmojis(text);
+        cache.put(position, result);
+        return result;
+    }
+
 }
