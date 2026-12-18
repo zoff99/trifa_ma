@@ -969,4 +969,20 @@
     <string name="friend_info_remove_relay">αφαίρεση του relay του φίλου</string>
     <string name="profile_new_nospam">δημιουργήθηκε νέα τυχαία τιμή NOSPAM</string>
     <string name="share_not_implemented">Κοινή χρήση περιεχομένου ...\nΔεν υποστηρίζεται ακόμη μέσω κοινής χρήσης.</string>
+    <string name="ft_open_outgoing_failed">το άνοιγμα του εξερχόμενου αρχείου απέτυχε</string>
+    <string name="ft_path_missing">Λείπει η διαδρομή του αρχείου.</string>
+    <string name="ft_invalid_uri">Μη έγκυρο URI αρχείου.</string>
+    <string name="ft_critical_open_error">Κρίσιμο σφάλμα κατά το άνοιγμα του αρχείου.</string>
+    <string name="ft_no_app">Δεν βρέθηκε εφαρμογή για άνοιγμα αυτού του τύπου αρχείου.</string>
+    <string name="ft_error_opening">Σφάλμα κατά το άνοιγμα του αρχείου.</string>
+    <string name="ft_cannot_open">Δεν είναι δυνατό το άνοιγμα του αρχείου.</string>
+    <string name="share_file_not_found">Δεν είναι δυνατή η κοινή χρήση: το αρχείο δεν βρέθηκε ή δεν είναι προσβάσιμο</string>
+    <string name="share_error_file">Σφάλμα κατά την κοινή χρήση του αρχείου:</string>
+    <string name="share_error_files">Σφάλμα κατά την κοινή χρήση των αρχείων:</string>
+    <string name="iobrowser_folder_unreadable">ο φάκελος δεν μπορεί να διαβαστεί</string>
+    <string name="msg_info_title">Πληροφορίες μηνύματος</string>
+    <string name="ft_info_title">Πληροφορίες μεταφοράς αρχείου</string>
+    <string name="about_commit_trifa">Σύνδεσμος για το hash του commit του TRIfA</string>
+    <string name="about_commit_jni">Σύνδεσμος για το hash του commit του JNI</string>
+    <string name="about_commit_toxcore">Σύνδεσμος για το hash του commit του c-toxcore</string>
 </resources>

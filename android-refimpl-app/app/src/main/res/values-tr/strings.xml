@@ -989,4 +989,20 @@
     <string name="friend_info_remove_relay">arkadaşın relay\'ini kaldır</string>
     <string name="profile_new_nospam">yeni rastgele NOSPAM değeri oluşturuldu</string>
     <string name="share_not_implemented">İçerik paylaş ...\nPaylaşım üzerinden henüz kullanılamıyor.</string>
+    <string name="ft_open_outgoing_failed">giden dosya açılamadı</string>
+    <string name="ft_path_missing">Dosya yolu eksik.</string>
+    <string name="ft_invalid_uri">Geçersiz dosya URI\'si.</string>
+    <string name="ft_critical_open_error">Dosya açılırken kritik hata.</string>
+    <string name="ft_no_app">Bu dosya türünü açacak uygulama bulunamadı.</string>
+    <string name="ft_error_opening">Dosya açılırken hata.</string>
+    <string name="ft_cannot_open">Dosya açılamıyor.</string>
+    <string name="share_file_not_found">Paylaşılamıyor: dosya bulunamadı veya erişilemiyor</string>
+    <string name="share_error_file">Dosya paylaşılırken hata:</string>
+    <string name="share_error_files">Dosyalar paylaşılırken hata:</string>
+    <string name="iobrowser_folder_unreadable">klasör okunamıyor</string>
+    <string name="msg_info_title">Mesaj bilgisi</string>
+    <string name="ft_info_title">Dosya aktarımı bilgisi</string>
+    <string name="about_commit_trifa">TRIfA commit hash bağlantısı</string>
+    <string name="about_commit_jni">JNI commit hash bağlantısı</string>
+    <string name="about_commit_toxcore">c-toxcore commit hash bağlantısı</string>
 </resources>

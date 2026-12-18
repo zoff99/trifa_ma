@@ -962,4 +962,20 @@
     <string name="friend_info_remove_relay">հեռացնել ընկերոջ relay-ը</string>
     <string name="profile_new_nospam">ստեղծվեց նոր պատահական NOSPAM արժեք</string>
     <string name="share_not_implemented">Կիսել բովանդակությունը ...\nԿիսվելու միջոցով դեռ հասանելի չէ։</string>
+    <string name="ft_open_outgoing_failed">ելքային ֆայլի բացումը ձախողվեց</string>
+    <string name="ft_path_missing">Ֆայլի ուղին բացակայում է։</string>
+    <string name="ft_invalid_uri">Ֆայլի անվավեր URI։</string>
+    <string name="ft_critical_open_error">Կրիտիկական սխալ ֆայլը բացելիս։</string>
+    <string name="ft_no_app">Այս տեսակի ֆայլը բացելու հավելված չի գտնվել։</string>
+    <string name="ft_error_opening">Սխալ ֆայլը բացելիս։</string>
+    <string name="ft_cannot_open">Հնարավոր չէ բացել ֆայլը։</string>
+    <string name="share_file_not_found">Հնարավոր չէ կիսվել: ֆայլը չի գտնվել կամ հասանելի չէ</string>
+    <string name="share_error_file">Սխալ ֆայլով կիսվելիս:</string>
+    <string name="share_error_files">Սխալ ֆայլերով կիսվելիս:</string>
+    <string name="iobrowser_folder_unreadable">պանակը հնարավոր չէ կարդալ</string>
+    <string name="msg_info_title">Հաղորդագրության տեղեկություն</string>
+    <string name="ft_info_title">Ֆայլի փոխանցման տեղեկություն</string>
+    <string name="about_commit_trifa">TRIfA commit hash-ի հղում</string>
+    <string name="about_commit_jni">JNI commit hash-ի հղում</string>
+    <string name="about_commit_toxcore">c-toxcore commit hash-ի հղում</string>
 </resources>

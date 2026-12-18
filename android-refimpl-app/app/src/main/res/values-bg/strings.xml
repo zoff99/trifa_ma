@@ -962,4 +962,20 @@
     <string name="friend_info_remove_relay">премахване на relay на приятеля</string>
     <string name="profile_new_nospam">създадена е нова случайна стойност NOSPAM</string>
     <string name="share_not_implemented">Споделяне на съдържание ...\nВсе още не е налично чрез споделяне.</string>
+    <string name="ft_open_outgoing_failed">неуспешно отваряне на изходящия файл</string>
+    <string name="ft_path_missing">Липсва път до файла.</string>
+    <string name="ft_invalid_uri">Невалиден URI на файла.</string>
+    <string name="ft_critical_open_error">Критична грешка при отваряне на файла.</string>
+    <string name="ft_no_app">Няма намерено приложение за отваряне на този тип файл.</string>
+    <string name="ft_error_opening">Грешка при отваряне на файла.</string>
+    <string name="ft_cannot_open">Файлът не може да бъде отворен.</string>
+    <string name="share_file_not_found">Не може да се сподели: файлът не е намерен или е недостъпен</string>
+    <string name="share_error_file">Грешка при споделяне на файла:</string>
+    <string name="share_error_files">Грешка при споделяне на файловете:</string>
+    <string name="iobrowser_folder_unreadable">папката не може да бъде прочетена</string>
+    <string name="msg_info_title">Информация за съобщението</string>
+    <string name="ft_info_title">Информация за прехвърлянето на файла</string>
+    <string name="about_commit_trifa">Връзка към хеша на къмита на TRIfA</string>
+    <string name="about_commit_jni">Връзка към хеша на къмита на JNI</string>
+    <string name="about_commit_toxcore">Връзка към хеша на къмита на c-toxcore</string>
 </resources>

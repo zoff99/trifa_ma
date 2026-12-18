@@ -1003,4 +1003,20 @@
     <string name="friend_info_remove_relay">ಸ್ನೇಹಿತರ relay ತೆಗೆದುಹಾಕಿ</string>
     <string name="profile_new_nospam">ಹೊಸ ಯಾದೃಚ್ಛಿಕ NOSPAM ಮೌಲ್ಯ ರಚಿಸಲಾಗಿದೆ</string>
     <string name="share_not_implemented">ವಿಷಯ ಹಂಚಿಕೊಳ್ಳಿ ...\nಹಂಚಿಕೆಯ ಮೂಲಕ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.</string>
+    <string name="ft_open_outgoing_failed">ಹೊರಹೋಗುವ ಫೈಲ್ ತೆರೆಯುವುದು ವಿಫಲವಾಗಿದೆ</string>
+    <string name="ft_path_missing">ಫೈಲ್ ಮಾರ್ಗ ಇಲ್ಲ.</string>
+    <string name="ft_invalid_uri">ಅಮಾನ್ಯ ಫೈಲ್ URI.</string>
+    <string name="ft_critical_open_error">ಫೈಲ್ ತೆರೆಯುವಾಗ ಗಂಭೀರ ದೋಷ.</string>
+    <string name="ft_no_app">ಈ ರೀತಿಯ ಫೈಲ್ ತೆರೆಯಲು ಯಾವುದೇ ಆ್ಯಪ್ ಸಿಗಲಿಲ್ಲ.</string>
+    <string name="ft_error_opening">ಫೈಲ್ ತೆರೆಯುವಾಗ ದೋಷ.</string>
+    <string name="ft_cannot_open">ಫೈಲ್ ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="share_file_not_found">ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಿಲ್ಲ: ಫೈಲ್ ಸಿಗಲಿಲ್ಲ ಅಥವಾ ಪ್ರವೇಶಿಸಲಾಗುವುದಿಲ್ಲ</string>
+    <string name="share_error_file">ಫೈಲ್ ಹಂಚಿಕೊಳ್ಳುವಾಗ ದೋಷ:</string>
+    <string name="share_error_files">ಫೈಲ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳುವಾಗ ದೋಷ:</string>
+    <string name="iobrowser_folder_unreadable">ಫೋಲ್ಡರ್ ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
+    <string name="msg_info_title">ಸಂದೇಶ ಮಾಹಿತಿ</string>
+    <string name="ft_info_title">ಫೈಲ್ ವರ್ಗಾವಣೆ ಮಾಹಿತಿ</string>
+    <string name="about_commit_trifa">TRIfA commit hash ಲಿಂಕ್</string>
+    <string name="about_commit_jni">JNI commit hash ಲಿಂಕ್</string>
+    <string name="about_commit_toxcore">c-toxcore commit hash ಲಿಂಕ್</string>
 </resources>

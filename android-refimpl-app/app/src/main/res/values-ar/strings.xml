@@ -996,4 +996,20 @@
     <string name="friend_info_remove_relay">إزالة relay للصديق</string>
     <string name="profile_new_nospam">تم إنشاء قيمة NOSPAM عشوائية جديدة</string>
     <string name="share_not_implemented">مشاركة المحتوى ...\nغير متاح بعد عبر المشاركة.</string>
+    <string name="ft_open_outgoing_failed">فشل فتح الملف الصادر</string>
+    <string name="ft_path_missing">مسار الملف مفقود.</string>
+    <string name="ft_invalid_uri">URI الملف غير صالح.</string>
+    <string name="ft_critical_open_error">خطأ حرج عند فتح الملف.</string>
+    <string name="ft_no_app">لم يتم العثور على تطبيق لفتح هذا النوع من الملفات.</string>
+    <string name="ft_error_opening">خطأ عند فتح الملف.</string>
+    <string name="ft_cannot_open">تعذر فتح الملف.</string>
+    <string name="share_file_not_found">تعذرت المشاركة: الملف غير موجود أو لا يمكن الوصول إليه</string>
+    <string name="share_error_file">خطأ في مشاركة الملف:</string>
+    <string name="share_error_files">خطأ في مشاركة الملفات:</string>
+    <string name="iobrowser_folder_unreadable">تعذرت قراءة المجلد</string>
+    <string name="msg_info_title">معلومات الرسالة</string>
+    <string name="ft_info_title">معلومات نقل الملف</string>
+    <string name="about_commit_trifa">رابط hash لـ commit الخاص بـ TRIfA</string>
+    <string name="about_commit_jni">رابط hash لـ commit الخاص بـ JNI</string>
+    <string name="about_commit_toxcore">رابط hash لـ commit الخاص بـ c-toxcore</string>
 </resources>

@@ -995,4 +995,20 @@
     <string name="friend_info_remove_relay">удалить relay друга</string>
     <string name="profile_new_nospam">создано новое случайное значение NOSPAM</string>
     <string name="share_not_implemented">Отправка содержимого ...\nПока не реализовано через «Поделиться».</string>
+    <string name="ft_open_outgoing_failed">не удалось открыть исходящий файл</string>
+    <string name="ft_path_missing">Отсутствует путь к файлу.</string>
+    <string name="ft_invalid_uri">Недопустимый URI файла.</string>
+    <string name="ft_critical_open_error">Критическая ошибка при открытии файла.</string>
+    <string name="ft_no_app">Не найдено приложение для открытия этого типа файлов.</string>
+    <string name="ft_error_opening">Ошибка при открытии файла.</string>
+    <string name="ft_cannot_open">Не удаётся открыть файл.</string>
+    <string name="share_file_not_found">Не удаётся поделиться: файл не найден или недоступен</string>
+    <string name="share_error_file">Ошибка при отправке файла:</string>
+    <string name="share_error_files">Ошибка при отправке файлов:</string>
+    <string name="iobrowser_folder_unreadable">папку не удаётся прочитать</string>
+    <string name="msg_info_title">Сведения о сообщении</string>
+    <string name="ft_info_title">Сведения о передаче файла</string>
+    <string name="about_commit_trifa">Ссылка на хеш коммита TRIfA</string>
+    <string name="about_commit_jni">Ссылка на хеш коммита JNI</string>
+    <string name="about_commit_toxcore">Ссылка на хеш коммита c-toxcore</string>
 </resources>

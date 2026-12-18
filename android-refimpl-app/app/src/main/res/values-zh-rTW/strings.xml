@@ -960,4 +960,20 @@
     <string name="friend_info_remove_relay">移除好友的 relay</string>
     <string name="profile_new_nospam">已產生新的隨機 NOSPAM 值</string>
     <string name="share_not_implemented">分享內容 ...\n尚未支援透過分享實現。</string>
+    <string name="ft_open_outgoing_failed">開啟待傳送檔案失敗</string>
+    <string name="ft_path_missing">缺少檔案路徑。</string>
+    <string name="ft_invalid_uri">檔案 URI 無效。</string>
+    <string name="ft_critical_open_error">開啟檔案時發生嚴重錯誤。</string>
+    <string name="ft_no_app">找不到可開啟此類檔案的應用程式。</string>
+    <string name="ft_error_opening">開啟檔案發生錯誤。</string>
+    <string name="ft_cannot_open">無法開啟檔案。</string>
+    <string name="share_file_not_found">無法分享:找不到檔案或無法存取</string>
+    <string name="share_error_file">分享檔案發生錯誤:</string>
+    <string name="share_error_files">分享多個檔案發生錯誤:</string>
+    <string name="iobrowser_folder_unreadable">無法讀取資料夾</string>
+    <string name="msg_info_title">訊息資訊</string>
+    <string name="ft_info_title">檔案傳輸資訊</string>
+    <string name="about_commit_trifa">TRIfA 提交雜湊連結</string>
+    <string name="about_commit_jni">JNI 提交雜湊連結</string>
+    <string name="about_commit_toxcore">c-toxcore 提交雜湊連結</string>
 </resources>

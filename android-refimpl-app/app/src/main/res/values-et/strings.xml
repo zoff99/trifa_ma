@@ -962,4 +962,20 @@
     <string name="friend_info_remove_relay">eemalda sõbra relay</string>
     <string name="profile_new_nospam">loodi uus juhuslik NOSPAM-väärtus</string>
     <string name="share_not_implemented">Sisu jagamine ...\nJagamise kaudu pole veel saadaval.</string>
+    <string name="ft_open_outgoing_failed">väljamineva faili avamine ebaõnnestus</string>
+    <string name="ft_path_missing">Faili tee puudub.</string>
+    <string name="ft_invalid_uri">Vigane faili URI.</string>
+    <string name="ft_critical_open_error">Kriitiline viga faili avamisel.</string>
+    <string name="ft_no_app">Selle failitüübi avamiseks ei leitud rakendust.</string>
+    <string name="ft_error_opening">Viga faili avamisel.</string>
+    <string name="ft_cannot_open">Faili ei saa avada.</string>
+    <string name="share_file_not_found">Ei saa jagada: faili ei leitud või see pole ligipääsetav</string>
+    <string name="share_error_file">Viga faili jagamisel:</string>
+    <string name="share_error_files">Viga failide jagamisel:</string>
+    <string name="iobrowser_folder_unreadable">kausta ei saa lugeda</string>
+    <string name="msg_info_title">Sõnumi teave</string>
+    <string name="ft_info_title">Failiedastuse teave</string>
+    <string name="about_commit_trifa">TRIfA commit-räsi link</string>
+    <string name="about_commit_jni">JNI commit-räsi link</string>
+    <string name="about_commit_toxcore">c-toxcore commit-räsi link</string>
 </resources>

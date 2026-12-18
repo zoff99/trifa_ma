@@ -981,4 +981,20 @@
     <string name="friend_info_remove_relay">ta bort vännens relay</string>
     <string name="profile_new_nospam">nytt slumpmässigt NOSPAM-värde skapat</string>
     <string name="share_not_implemented">Dela innehåll ...\nÄnnu inte tillgängligt via delning.</string>
+    <string name="ft_open_outgoing_failed">det gick inte att öppna den utgående filen</string>
+    <string name="ft_path_missing">Filsökväg saknas.</string>
+    <string name="ft_invalid_uri">Ogiltig fil-URI.</string>
+    <string name="ft_critical_open_error">Kritiskt fel när filen öppnades.</string>
+    <string name="ft_no_app">Ingen app hittades för att öppna den här filtypen.</string>
+    <string name="ft_error_opening">Fel när filen öppnades.</string>
+    <string name="ft_cannot_open">Kan inte öppna filen.</string>
+    <string name="share_file_not_found">Kan inte dela: filen hittades inte eller är inte åtkomlig</string>
+    <string name="share_error_file">Fel vid delning av filen:</string>
+    <string name="share_error_files">Fel vid delning av filerna:</string>
+    <string name="iobrowser_folder_unreadable">mappen kan inte läsas</string>
+    <string name="msg_info_title">Meddelandeinfo</string>
+    <string name="ft_info_title">Info om filöverföring</string>
+    <string name="about_commit_trifa">Länk till TRIfA commit-hash</string>
+    <string name="about_commit_jni">Länk till JNI commit-hash</string>
+    <string name="about_commit_toxcore">Länk till c-toxcore commit-hash</string>
 </resources>

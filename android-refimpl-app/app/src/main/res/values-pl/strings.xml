@@ -974,4 +974,20 @@
     <string name="friend_info_remove_relay">usuń relay znajomego</string>
     <string name="profile_new_nospam">wygenerowano nową losową wartość NOSPAM</string>
     <string name="share_not_implemented">Udostępnij treść ...\nJeszcze niedostępne przez udostępnianie.</string>
+    <string name="ft_open_outgoing_failed">nie udało się otworzyć pliku wychodzącego</string>
+    <string name="ft_path_missing">Brak ścieżki pliku.</string>
+    <string name="ft_invalid_uri">Nieprawidłowy URI pliku.</string>
+    <string name="ft_critical_open_error">Krytyczny błąd podczas otwierania pliku.</string>
+    <string name="ft_no_app">Nie znaleziono aplikacji do otwarcia tego typu pliku.</string>
+    <string name="ft_error_opening">Błąd podczas otwierania pliku.</string>
+    <string name="ft_cannot_open">Nie można otworzyć pliku.</string>
+    <string name="share_file_not_found">Nie można udostępnić: nie znaleziono pliku lub brak dostępu</string>
+    <string name="share_error_file">Błąd podczas udostępniania pliku:</string>
+    <string name="share_error_files">Błąd podczas udostępniania plików:</string>
+    <string name="iobrowser_folder_unreadable">nie można odczytać folderu</string>
+    <string name="msg_info_title">Informacje o wiadomości</string>
+    <string name="ft_info_title">Informacje o transferze pliku</string>
+    <string name="about_commit_trifa">Link do hasha commita TRIfA</string>
+    <string name="about_commit_jni">Link do hasha commita JNI</string>
+    <string name="about_commit_toxcore">Link do hasha commita c-toxcore</string>
 </resources>

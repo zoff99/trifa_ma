@@ -231,21 +231,21 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
 
 
         Element trifa_commit = new Element();
-        trifa_commit.setTitle("TRIfA commit hash link");
+        trifa_commit.setTitle(getString(R.string.about_commit_trifa));
         Intent trifa_commit_page = new Intent(Intent.ACTION_VIEW, Uri.parse(
                 "https://github.com/zoff99/trifa_ma/commit/" + BuildConfig.GitHash));
         trifa_commit.setIntent(trifa_commit_page);
         aboutPage.addItem(trifa_commit);
 
         Element jni_commit = new Element();
-        jni_commit.setTitle("JNI commit hash link");
+        jni_commit.setTitle(getString(R.string.about_commit_jni));
         Intent jni_commit_page = new Intent(Intent.ACTION_VIEW, Uri.parse(
                 "https://github.com/zoff99/trifa_ma/commit/" + MainActivity.getNativeLibGITHASH()));
         jni_commit.setIntent(jni_commit_page);
         aboutPage.addItem(jni_commit);
 
         Element ct_commit = new Element();
-        ct_commit.setTitle("c-toxcore commit hash link");
+        ct_commit.setTitle(getString(R.string.about_commit_toxcore));
         Intent ct_commit_page = new Intent(Intent.ACTION_VIEW, Uri.parse(
                 "https://github.com/zoff99/c-toxcore/commit/" + MainActivity.getNativeLibTOXGITHASH()));
         ct_commit.setIntent(ct_commit_page);

@@ -67,7 +67,7 @@ public class HelperShare
                                                     fallback_mime);
             if (share.uri == null)
             {
-                Toast.makeText(activity, "Cannot share: File not found or inaccessible",
+                Toast.makeText(activity, R.string.share_file_not_found,
                                Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -91,7 +91,7 @@ public class HelperShare
         catch (Exception e)
         {
             e.printStackTrace();
-            Toast.makeText(activity, "Error sharing file: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, activity.getString(R.string.share_error_file) + " " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -258,7 +258,7 @@ public class HelperShare
 
             if (uris.isEmpty())
             {
-                Toast.makeText(activity, "Cannot share: File not found or inaccessible",
+                Toast.makeText(activity, R.string.share_file_not_found,
                                Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -284,7 +284,7 @@ public class HelperShare
         catch (Exception e)
         {
             e.printStackTrace();
-            Toast.makeText(activity, "Error sharing files: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, activity.getString(R.string.share_error_files) + " " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 

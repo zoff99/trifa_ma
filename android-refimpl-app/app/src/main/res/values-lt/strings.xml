@@ -973,4 +973,20 @@
     <string name="friend_info_remove_relay">pašalinti draugo relay</string>
     <string name="profile_new_nospam">sukurta nauja atsitiktinė NOSPAM reikšmė</string>
     <string name="share_not_implemented">Bendrinti turinį ...\nPer bendrinimą dar nepalaikoma.</string>
+    <string name="ft_open_outgoing_failed">nepavyko atverti siunčiamo failo</string>
+    <string name="ft_path_missing">Trūksta failo kelio.</string>
+    <string name="ft_invalid_uri">Netinkamas failo URI.</string>
+    <string name="ft_critical_open_error">Kritinė klaida atveriant failą.</string>
+    <string name="ft_no_app">Nerasta programa šio tipo failui atverti.</string>
+    <string name="ft_error_opening">Klaida atveriant failą.</string>
+    <string name="ft_cannot_open">Nepavyksta atverti failo.</string>
+    <string name="share_file_not_found">Nepavyksta bendrinti: failas nerastas arba neprieinamas</string>
+    <string name="share_error_file">Klaida bendrinant failą:</string>
+    <string name="share_error_files">Klaida bendrinant failus:</string>
+    <string name="iobrowser_folder_unreadable">aplanko nepavyksta perskaityti</string>
+    <string name="msg_info_title">Žinutės informacija</string>
+    <string name="ft_info_title">Failo perdavimo informacija</string>
+    <string name="about_commit_trifa">TRIfA commit maišos nuoroda</string>
+    <string name="about_commit_jni">JNI commit maišos nuoroda</string>
+    <string name="about_commit_toxcore">c-toxcore commit maišos nuoroda</string>
 </resources>

@@ -962,4 +962,20 @@
     <string name="friend_info_remove_relay">நண்பரின் relay-ஐ அகற்று</string>
     <string name="profile_new_nospam">புதிய சீரற்ற NOSPAM மதிப்பு உருவாக்கப்பட்டது</string>
     <string name="share_not_implemented">உள்ளடக்கத்தைப் பகிர் ...\nபகிர்வு வழியாக இன்னும் கிடைக்கவில்லை.</string>
+    <string name="ft_open_outgoing_failed">வெளிச்செல்லும் கோப்பைத் திறக்க முடியவில்லை</string>
+    <string name="ft_path_missing">கோப்புப் பாதை இல்லை.</string>
+    <string name="ft_invalid_uri">தவறான கோப்பு URI.</string>
+    <string name="ft_critical_open_error">கோப்பைத் திறக்கும்போது கடுமையான பிழை.</string>
+    <string name="ft_no_app">இந்த வகைக் கோப்பைத் திறக்க எந்தச் செயலியும் கிடைக்கவில்லை.</string>
+    <string name="ft_error_opening">கோப்பைத் திறக்கும்போது பிழை.</string>
+    <string name="ft_cannot_open">கோப்பைத் திறக்க முடியவில்லை.</string>
+    <string name="share_file_not_found">பகிர முடியவில்லை: கோப்பு கிடைக்கவில்லை அல்லது அணுக முடியவில்லை</string>
+    <string name="share_error_file">கோப்பைப் பகிர்வதில் பிழை:</string>
+    <string name="share_error_files">கோப்புகளைப் பகிர்வதில் பிழை:</string>
+    <string name="iobrowser_folder_unreadable">கோப்புறையைப் படிக்க முடியவில்லை</string>
+    <string name="msg_info_title">செய்தித் தகவல்</string>
+    <string name="ft_info_title">கோப்புப் பரிமாற்றத் தகவல்</string>
+    <string name="about_commit_trifa">TRIfA commit hash இணைப்பு</string>
+    <string name="about_commit_jni">JNI commit hash இணைப்பு</string>
+    <string name="about_commit_toxcore">c-toxcore commit hash இணைப்பு</string>
 </resources>

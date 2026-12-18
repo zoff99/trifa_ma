@@ -960,4 +960,20 @@
     <string name="friend_info_remove_relay">xóa relay của bạn bè</string>
     <string name="profile_new_nospam">đã tạo giá trị NOSPAM ngẫu nhiên mới</string>
     <string name="share_not_implemented">Chia sẻ nội dung ...\nChưa hỗ trợ qua chia sẻ.</string>
+    <string name="ft_open_outgoing_failed">mở tệp gửi đi thất bại</string>
+    <string name="ft_path_missing">Thiếu đường dẫn tệp.</string>
+    <string name="ft_invalid_uri">URI tệp không hợp lệ.</string>
+    <string name="ft_critical_open_error">Lỗi nghiêm trọng khi mở tệp.</string>
+    <string name="ft_no_app">Không tìm thấy ứng dụng để mở loại tệp này.</string>
+    <string name="ft_error_opening">Lỗi khi mở tệp.</string>
+    <string name="ft_cannot_open">Không thể mở tệp.</string>
+    <string name="share_file_not_found">Không thể chia sẻ: không tìm thấy tệp hoặc không truy cập được</string>
+    <string name="share_error_file">Lỗi khi chia sẻ tệp:</string>
+    <string name="share_error_files">Lỗi khi chia sẻ các tệp:</string>
+    <string name="iobrowser_folder_unreadable">không thể đọc thư mục</string>
+    <string name="msg_info_title">Thông tin tin nhắn</string>
+    <string name="ft_info_title">Thông tin truyền tệp</string>
+    <string name="about_commit_trifa">Liên kết hash commit của TRIfA</string>
+    <string name="about_commit_jni">Liên kết hash commit của JNI</string>
+    <string name="about_commit_toxcore">Liên kết hash commit của c-toxcore</string>
 </resources>

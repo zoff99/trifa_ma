@@ -1051,4 +1051,20 @@
     <string name="friend_info_remove_relay">a barát relay-ének eltávolítása</string>
     <string name="profile_new_nospam">új véletlen NOSPAM érték létrehozva</string>
     <string name="share_not_implemented">Tartalom megosztása ...\nMegosztáson keresztül még nem érhető el.</string>
+    <string name="ft_open_outgoing_failed">a kimenő fájl megnyitása sikertelen</string>
+    <string name="ft_path_missing">Hiányzik a fájl elérési útja.</string>
+    <string name="ft_invalid_uri">Érvénytelen fájl URI.</string>
+    <string name="ft_critical_open_error">Kritikus hiba a fájl megnyitásakor.</string>
+    <string name="ft_no_app">Nem található alkalmazás ennek a fájltípusnak a megnyitásához.</string>
+    <string name="ft_error_opening">Hiba a fájl megnyitásakor.</string>
+    <string name="ft_cannot_open">A fájl nem nyitható meg.</string>
+    <string name="share_file_not_found">Nem osztható meg: a fájl nem található vagy nem érhető el</string>
+    <string name="share_error_file">Hiba a fájl megosztásakor:</string>
+    <string name="share_error_files">Hiba a fájlok megosztásakor:</string>
+    <string name="iobrowser_folder_unreadable">a mappa nem olvasható</string>
+    <string name="msg_info_title">Üzenet adatai</string>
+    <string name="ft_info_title">Fájlátvitel adatai</string>
+    <string name="about_commit_trifa">TRIfA commit hash hivatkozás</string>
+    <string name="about_commit_jni">JNI commit hash hivatkozás</string>
+    <string name="about_commit_toxcore">c-toxcore commit hash hivatkozás</string>
 </resources>

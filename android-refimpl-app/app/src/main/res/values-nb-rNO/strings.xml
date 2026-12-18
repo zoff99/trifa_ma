@@ -962,4 +962,20 @@
     <string name="friend_info_remove_relay">fjern vennens relay</string>
     <string name="profile_new_nospam">ny tilfeldig NOSPAM-verdi generert</string>
     <string name="share_not_implemented">Del innhold ...\nIkke tilgjengelig via deling ennå.</string>
+    <string name="ft_open_outgoing_failed">kunne ikke åpne den utgående filen</string>
+    <string name="ft_path_missing">Filbanen mangler.</string>
+    <string name="ft_invalid_uri">Ugyldig fil-URI.</string>
+    <string name="ft_critical_open_error">Kritisk feil ved åpning av filen.</string>
+    <string name="ft_no_app">Fant ingen app som kan åpne denne filtypen.</string>
+    <string name="ft_error_opening">Feil ved åpning av filen.</string>
+    <string name="ft_cannot_open">Kan ikke åpne filen.</string>
+    <string name="share_file_not_found">Kan ikke dele: filen ble ikke funnet eller er utilgjengelig</string>
+    <string name="share_error_file">Feil ved deling av filen:</string>
+    <string name="share_error_files">Feil ved deling av filene:</string>
+    <string name="iobrowser_folder_unreadable">mappen kan ikke leses</string>
+    <string name="msg_info_title">Meldingsinfo</string>
+    <string name="ft_info_title">Info om filoverføring</string>
+    <string name="about_commit_trifa">Lenke til TRIfA commit-hash</string>
+    <string name="about_commit_jni">Lenke til JNI commit-hash</string>
+    <string name="about_commit_toxcore">Lenke til c-toxcore commit-hash</string>
 </resources>

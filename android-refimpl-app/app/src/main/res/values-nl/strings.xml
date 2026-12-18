@@ -962,4 +962,20 @@
     <string name="friend_info_remove_relay">Relay van vriend verwijderen</string>
     <string name="profile_new_nospam">nieuwe willekeurige NOSPAM-waarde gemaakt</string>
     <string name="share_not_implemented">Inhoud delen ...\nNog niet beschikbaar via delen.</string>
+    <string name="ft_open_outgoing_failed">openen van uitgaand bestand mislukt</string>
+    <string name="ft_path_missing">Bestandspad ontbreekt.</string>
+    <string name="ft_invalid_uri">Ongeldige bestands-URI.</string>
+    <string name="ft_critical_open_error">Kritieke fout bij het openen van het bestand.</string>
+    <string name="ft_no_app">Geen app gevonden om dit bestandstype te openen.</string>
+    <string name="ft_error_opening">Fout bij het openen van het bestand.</string>
+    <string name="ft_cannot_open">Kan bestand niet openen.</string>
+    <string name="share_file_not_found">Kan niet delen: bestand niet gevonden of niet toegankelijk</string>
+    <string name="share_error_file">Fout bij het delen van het bestand:</string>
+    <string name="share_error_files">Fout bij het delen van de bestanden:</string>
+    <string name="iobrowser_folder_unreadable">map kan niet worden gelezen</string>
+    <string name="msg_info_title">Berichtinfo</string>
+    <string name="ft_info_title">Info bestandsoverdracht</string>
+    <string name="about_commit_trifa">Link naar TRIfA-commit-hash</string>
+    <string name="about_commit_jni">Link naar JNI-commit-hash</string>
+    <string name="about_commit_toxcore">Link naar c-toxcore-commit-hash</string>
 </resources>

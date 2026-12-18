@@ -962,4 +962,20 @@
     <string name="friend_info_remove_relay">मित्राचा relay काढा</string>
     <string name="profile_new_nospam">नवीन यादृच्छिक NOSPAM मूल्य तयार केले</string>
     <string name="share_not_implemented">सामग्री शेअर करा ...\nशेअरद्वारे अजून उपलब्ध नाही.</string>
+    <string name="ft_open_outgoing_failed">पाठवायची फाइल उघडणे अयशस्वी</string>
+    <string name="ft_path_missing">फाइल पथ नाही.</string>
+    <string name="ft_invalid_uri">अवैध फाइल URI.</string>
+    <string name="ft_critical_open_error">फाइल उघडताना गंभीर त्रुटी.</string>
+    <string name="ft_no_app">या प्रकारची फाइल उघडण्यासाठी कोणतेही अ‍ॅप सापडले नाही.</string>
+    <string name="ft_error_opening">फाइल उघडताना त्रुटी.</string>
+    <string name="ft_cannot_open">फाइल उघडता येत नाही.</string>
+    <string name="share_file_not_found">शेअर करता येत नाही: फाइल सापडली नाही किंवा उपलब्ध नाही</string>
+    <string name="share_error_file">फाइल शेअर करताना त्रुटी:</string>
+    <string name="share_error_files">फाइल्स शेअर करताना त्रुटी:</string>
+    <string name="iobrowser_folder_unreadable">फोल्डर वाचता येत नाही</string>
+    <string name="msg_info_title">संदेश माहिती</string>
+    <string name="ft_info_title">फाइल हस्तांतरण माहिती</string>
+    <string name="about_commit_trifa">TRIfA commit hash दुवा</string>
+    <string name="about_commit_jni">JNI commit hash दुवा</string>
+    <string name="about_commit_toxcore">c-toxcore commit hash दुवा</string>
 </resources>

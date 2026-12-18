@@ -984,4 +984,20 @@
     <string name="friend_info_remove_relay">حذف relay دوست</string>
     <string name="profile_new_nospam">مقدار تصادفی جدید NOSPAM ساخته شد</string>
     <string name="share_not_implemented">هم‌رسانی محتوا ...\nهنوز از راه هم‌رسانی پیاده‌سازی نشده است.</string>
+    <string name="ft_open_outgoing_failed">باز کردن پرونده خروجی ناموفق بود</string>
+    <string name="ft_path_missing">مسیر پرونده موجود نیست.</string>
+    <string name="ft_invalid_uri">URI پرونده نامعتبر است.</string>
+    <string name="ft_critical_open_error">خطای بحرانی هنگام باز کردن پرونده.</string>
+    <string name="ft_no_app">برنامه‌ای برای باز کردن این نوع پرونده پیدا نشد.</string>
+    <string name="ft_error_opening">خطا هنگام باز کردن پرونده.</string>
+    <string name="ft_cannot_open">پرونده باز نمی‌شود.</string>
+    <string name="share_file_not_found">هم‌رسانی ممکن نیست: پرونده پیدا نشد یا در دسترس نیست</string>
+    <string name="share_error_file">خطا در هم‌رسانی پرونده:</string>
+    <string name="share_error_files">خطا در هم‌رسانی پرونده‌ها:</string>
+    <string name="iobrowser_folder_unreadable">پوشه قابل خواندن نیست</string>
+    <string name="msg_info_title">اطلاعات پیام</string>
+    <string name="ft_info_title">اطلاعات انتقال پرونده</string>
+    <string name="about_commit_trifa">پیوند hash کامیت TRIfA</string>
+    <string name="about_commit_jni">پیوند hash کامیت JNI</string>
+    <string name="about_commit_toxcore">پیوند hash کامیت c-toxcore</string>
 </resources>

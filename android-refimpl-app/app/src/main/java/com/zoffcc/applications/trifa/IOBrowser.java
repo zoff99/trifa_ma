@@ -277,7 +277,7 @@ public class IOBrowser extends ListActivity
             else
             {
                 new AlertDialog.Builder(this).setIcon(R.mipmap.ic_launcher).setTitle(
-                        "[" + file.getName() + "] folder can't be read").setPositiveButton("OK",
+                        "[" + file.getName() + "] " + getString(R.string.iobrowser_folder_unreadable)).setPositiveButton(android.R.string.ok,
                                                                                            new DialogInterface.OnClickListener()
                                                                                            {
 
@@ -295,7 +295,7 @@ public class IOBrowser extends ListActivity
             // Log.i(TAG, "open URL: " + Uri.parse(IOCipherContentProvider.FILES_URI + cur_path + "/" + file.getName()));
             final Uri uri = Uri.parse(IOCipherContentProvider.FILES_URI + cur_path + "/" + file.getName());
             new AlertDialog.Builder(this).setIcon(R.mipmap.ic_launcher).setTitle(file.getName()).setNeutralButton(
-                    "View", new DialogInterface.OnClickListener()
+                    R.string.vfs_act_view, new DialogInterface.OnClickListener()
                     {
                         @Override
                         public void onClick(DialogInterface dialog, int which)
@@ -310,7 +310,7 @@ public class IOBrowser extends ListActivity
                                 Log.e(TAG, "No relevant Activity found", e);
                             }
                         }
-                    }).setPositiveButton("Share...", new DialogInterface.OnClickListener()
+                    }).setPositiveButton(R.string.layout___share, new DialogInterface.OnClickListener()
             {
 
                 @Override
@@ -328,7 +328,7 @@ public class IOBrowser extends ListActivity
                     intent.setType(mimeType);
                     try
                     {
-                        startActivity(Intent.createChooser(intent, "Share this!"));
+                        startActivity(Intent.createChooser(intent, getString(R.string.layout___share)));
                     }
                     catch (ActivityNotFoundException e)
                     {

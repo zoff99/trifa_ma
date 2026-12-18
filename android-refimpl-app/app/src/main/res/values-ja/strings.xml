@@ -960,4 +960,20 @@
     <string name="friend_info_remove_relay">友達の relay を削除</string>
     <string name="profile_new_nospam">新しいランダムな NOSPAM 値を生成しました</string>
     <string name="share_not_implemented">コンテンツを共有 ...\n共有経由にはまだ対応していません。</string>
+    <string name="ft_open_outgoing_failed">送信ファイルを開けませんでした</string>
+    <string name="ft_path_missing">ファイルパスがありません。</string>
+    <string name="ft_invalid_uri">無効なファイル URI です。</string>
+    <string name="ft_critical_open_error">ファイルを開く際に重大なエラーが発生しました。</string>
+    <string name="ft_no_app">この種類のファイルを開けるアプリが見つかりません。</string>
+    <string name="ft_error_opening">ファイルを開く際にエラーが発生しました。</string>
+    <string name="ft_cannot_open">ファイルを開けません。</string>
+    <string name="share_file_not_found">共有できません: ファイルが見つからないかアクセスできません</string>
+    <string name="share_error_file">ファイルの共有エラー:</string>
+    <string name="share_error_files">複数ファイルの共有エラー:</string>
+    <string name="iobrowser_folder_unreadable">フォルダを読み取れません</string>
+    <string name="msg_info_title">メッセージ情報</string>
+    <string name="ft_info_title">ファイル転送情報</string>
+    <string name="about_commit_trifa">TRIfA コミットハッシュのリンク</string>
+    <string name="about_commit_jni">JNI コミットハッシュのリンク</string>
+    <string name="about_commit_toxcore">c-toxcore コミットハッシュのリンク</string>
 </resources>

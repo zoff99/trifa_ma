@@ -839,16 +839,16 @@ public class HelperMessage
                                         "rcvd_timestamp:"+long_date_time_format_or_empty(m.rcvd_timestamp)+"\n"+
                                         "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"
                                 ).
-                                setTitle("Message Info").
+                                setTitle(R.string.msg_info_title).
                                 setCancelable(false).
-                                setPositiveButton("OK", new DialogInterface.OnClickListener()
+                                setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
                                 {
                                     public void onClick(DialogInterface dialog, int id)
                                     {
                                         dialog.dismiss();
                                     }
                                 }).
-                                setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                                setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener()
                                 {
                                     public void onClick(DialogInterface dialog, int id)
                                     {
@@ -995,16 +995,16 @@ public class HelperMessage
                         "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"+
                         "filename_fullpath:"+m.filename_fullpath+"\n"
                 ).
-                setTitle("Message Info").
+                setTitle(R.string.msg_info_title).
                 setCancelable(false).
-                setPositiveButton("OK", new DialogInterface.OnClickListener()
+                setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
                 {
                     public void onClick(DialogInterface dialog, int id)
                     {
                         dialog.dismiss();
                     }
                 }).
-                setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener()
                 {
                     public void onClick(DialogInterface dialog, int id)
                     {
@@ -1225,16 +1225,16 @@ public class HelperMessage
                         "  ------------ FTR ------------  \n"+
                         ft_data
                 ).
-                setTitle("Filetransfer Info").
+                setTitle(R.string.ft_info_title).
                 setCancelable(false).
-                setPositiveButton("OK", new DialogInterface.OnClickListener()
+                setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
                 {
                     public void onClick(DialogInterface dialog, int id)
                     {
                         dialog.dismiss();
                     }
                 }).
-                setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener()
                 {
                     public void onClick(DialogInterface dialog, int id)
                     {
@@ -1280,16 +1280,16 @@ public class HelperMessage
                                 "rcvd_timestamp:"+long_date_time_format_or_empty(m.rcvd_timestamp)+"\n"+
                                 "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"
                                    ).
-                        setTitle("Message Info").
+                        setTitle(R.string.msg_info_title).
                         setCancelable(false).
-                        setPositiveButton("OK", new DialogInterface.OnClickListener()
+                        setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
                         {
                             public void onClick(DialogInterface dialog, int id)
                             {
                                 dialog.dismiss();
                             }
                         }).
-                        setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                        setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener()
                         {
                             public void onClick(DialogInterface dialog, int id)
                             {

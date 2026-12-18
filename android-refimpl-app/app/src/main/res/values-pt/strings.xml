@@ -972,4 +972,20 @@
     <string name="friend_info_remove_relay">remover relay do amigo</string>
     <string name="profile_new_nospam">gerado novo valor NOSPAM aleatório</string>
     <string name="share_not_implemented">Partilhar conteúdo ...\nAinda não disponível através de partilha.</string>
+    <string name="ft_open_outgoing_failed">falha ao abrir o ficheiro de saída</string>
+    <string name="ft_path_missing">Falta o caminho do ficheiro.</string>
+    <string name="ft_invalid_uri">URI de ficheiro inválido.</string>
+    <string name="ft_critical_open_error">Erro crítico ao abrir o ficheiro.</string>
+    <string name="ft_no_app">Nenhuma aplicação encontrada para abrir este tipo de ficheiro.</string>
+    <string name="ft_error_opening">Erro ao abrir o ficheiro.</string>
+    <string name="ft_cannot_open">Não é possível abrir o ficheiro.</string>
+    <string name="share_file_not_found">Não é possível partilhar: ficheiro não encontrado ou inacessível</string>
+    <string name="share_error_file">Erro ao partilhar o ficheiro:</string>
+    <string name="share_error_files">Erro ao partilhar os ficheiros:</string>
+    <string name="iobrowser_folder_unreadable">a pasta não pode ser lida</string>
+    <string name="msg_info_title">Informação da mensagem</string>
+    <string name="ft_info_title">Informação da transferência</string>
+    <string name="about_commit_trifa">Ligação para o hash do commit do TRIfA</string>
+    <string name="about_commit_jni">Ligação para o hash do commit do JNI</string>
+    <string name="about_commit_toxcore">Ligação para o hash do commit do c-toxcore</string>
 </resources>

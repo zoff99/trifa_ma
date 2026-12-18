@@ -1001,4 +1001,20 @@
     <string name="friend_info_remove_relay">移除好友的 relay</string>
     <string name="profile_new_nospam">已生成新的随机 NOSPAM 值</string>
     <string name="share_not_implemented">分享内容 ...\n尚未支持通过分享实现。</string>
+    <string name="ft_open_outgoing_failed">打开待发送文件失败</string>
+    <string name="ft_path_missing">缺少文件路径。</string>
+    <string name="ft_invalid_uri">文件 URI 无效。</string>
+    <string name="ft_critical_open_error">打开文件时发生严重错误。</string>
+    <string name="ft_no_app">未找到可打开此类文件的应用。</string>
+    <string name="ft_error_opening">打开文件出错。</string>
+    <string name="ft_cannot_open">无法打开文件。</string>
+    <string name="share_file_not_found">无法分享:文件未找到或无法访问</string>
+    <string name="share_error_file">分享文件出错:</string>
+    <string name="share_error_files">分享多个文件出错:</string>
+    <string name="iobrowser_folder_unreadable">无法读取文件夹</string>
+    <string name="msg_info_title">消息信息</string>
+    <string name="ft_info_title">文件传输信息</string>
+    <string name="about_commit_trifa">TRIfA 提交哈希链接</string>
+    <string name="about_commit_jni">JNI 提交哈希链接</string>
+    <string name="about_commit_toxcore">c-toxcore 提交哈希链接</string>
 </resources>

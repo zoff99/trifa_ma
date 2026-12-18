@@ -1113,4 +1113,20 @@
     <string name="friend_info_remove_relay">remove Friends Relay</string>
     <string name="profile_new_nospam">generated new Random NOSPAM value</string>
     <string name="share_not_implemented">Share Content ...\nNot yet implemented via share.</string>
+    <string name="ft_open_outgoing_failed">opening outgoing file failed</string>
+    <string name="ft_path_missing">File path is missing.</string>
+    <string name="ft_invalid_uri">Invalid file URI.</string>
+    <string name="ft_critical_open_error">Critical error opening file.</string>
+    <string name="ft_no_app">No app found to open this file type.</string>
+    <string name="ft_error_opening">Error opening file.</string>
+    <string name="ft_cannot_open">Cannot open file.</string>
+    <string name="share_file_not_found">Cannot share: File not found or inaccessible</string>
+    <string name="share_error_file">Error sharing file:</string>
+    <string name="share_error_files">Error sharing files:</string>
+    <string name="iobrowser_folder_unreadable">folder can\'t be read</string>
+    <string name="msg_info_title">Message Info</string>
+    <string name="ft_info_title">Filetransfer Info</string>
+    <string name="about_commit_trifa">TRIfA commit hash link</string>
+    <string name="about_commit_jni">JNI commit hash link</string>
+    <string name="about_commit_toxcore">c-toxcore commit hash link</string>
 </resources>

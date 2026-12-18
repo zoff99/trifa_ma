@@ -1172,7 +1172,7 @@ public class HelperFiletransfer
         catch (Exception e)
         {
             e.printStackTrace();
-            display_toast("opening outgoing file failed", false, 0);
+            display_toast(UiFormat.text(R.string.ft_open_outgoing_failed), false, 0);
         }
     }
 
@@ -1286,7 +1286,7 @@ public class HelperFiletransfer
             // 3. Validate that we actually have a path
             if (filename_fullpath == null || filename_fullpath.isEmpty())
             {
-                Toast.makeText(context, "File path is missing.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, R.string.ft_path_missing, Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -1300,7 +1300,7 @@ public class HelperFiletransfer
             catch (Exception e)
             {
                 Log.e(TAG, "OpenFile: Failed to build clean VFS URI", e);
-                Toast.makeText(context, "Invalid file URI.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, R.string.ft_invalid_uri, Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -1314,7 +1314,7 @@ public class HelperFiletransfer
             {
                 if (context != null)
                 {
-                    Toast.makeText(context, "Critical error opening file.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, R.string.ft_critical_open_error, Toast.LENGTH_SHORT).show();
                 }
             }
             catch (Exception ignored)
@@ -1414,7 +1414,7 @@ public class HelperFiletransfer
                 new android.app.AlertDialog.Builder(context)
                         .setIcon(android.R.drawable.ic_menu_view) // Safe standard icon
                         .setTitle(finalFilename)
-                        .setNeutralButton("View", new android.content.DialogInterface.OnClickListener()
+                        .setNeutralButton(R.string.vfs_act_view, new android.content.DialogInterface.OnClickListener()
                         {
                             @Override
                             public void onClick(android.content.DialogInterface dialog, int which)
@@ -1438,18 +1438,18 @@ public class HelperFiletransfer
                                 }
                                 catch (android.content.ActivityNotFoundException e)
                                 {
-                                    Toast.makeText(context, "No app found to open this file type.",
+                                    Toast.makeText(context, R.string.ft_no_app,
                                                    Toast.LENGTH_LONG).show();
                                 }
                                 catch (Exception e)
                                 {
                                     Log.e(TAG, "OpenFile: Failed to start view intent", e);
-                                    Toast.makeText(context, "Error opening file.",
+                                    Toast.makeText(context, R.string.ft_error_opening,
                                                    Toast.LENGTH_SHORT).show();
                                 }
                             }
                         })
-                        .setNegativeButton("Cancel", null)
+                        .setNegativeButton(R.string.cancel, null)
                         .show();
             }
             catch (Exception e)
@@ -1472,7 +1472,7 @@ public class HelperFiletransfer
                 }
                 catch (Exception ex)
                 {
-                    Toast.makeText(context, "Cannot open file.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, R.string.ft_cannot_open, Toast.LENGTH_SHORT).show();
                 }
             }
         }
@@ -1495,7 +1495,7 @@ public class HelperFiletransfer
             final String path = m.filename_fullpath;
             if ((path == null) || path.isEmpty())
             {
-                Toast.makeText(context, "File path is missing.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, R.string.ft_path_missing, Toast.LENGTH_SHORT).show();
                 return;
             }
             final int source = ChatVoiceWaveformExtractor.sourceOf(path);
@@ -1523,7 +1523,7 @@ public class HelperFiletransfer
         catch (Exception e)
         {
             Log.e(TAG, "OpenFile: open_file_message failed", e);
-            Toast.makeText(context, "Cannot open file.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, R.string.ft_cannot_open, Toast.LENGTH_SHORT).show();
         }
     }
 }
