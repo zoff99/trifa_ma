@@ -13,17 +13,30 @@
         android:layout_height="match_parent"
         android:layout_gravity="center" />
 
-    <!-- shown while the video is paused or not started -->
-    <ImageView
-        android:id="@+id/chat_video_center_play"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
+    <!-- Tap zone for play and pause: only the middle of the screen (the button and
+         48dp around it), so a touch near the seek bar never starts or stops the video.
+         The zone stays while the video plays, when the play icon itself is hidden. -->
+    <FrameLayout
+        android:id="@+id/chat_video_tap_zone"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
         android:layout_gravity="center"
-        android:background="@drawable/chat_voice_play_bg"
+        android:clickable="true"
         android:contentDescription="@string/chat_voice_play"
-        android:padding="16dp"
-        app:srcCompat="@drawable/chat_ic_play"
-        app:tint="@android:color/white" />
+        android:focusable="true">
+
+        <!-- shown while the video is paused or not started -->
+        <ImageView
+            android:id="@+id/chat_video_center_play"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="center"
+            android:background="@drawable/chat_voice_play_bg"
+            android:importantForAccessibility="no"
+            android:padding="16dp"
+            app:srcCompat="@drawable/chat_ic_play"
+            app:tint="@android:color/white" />
+    </FrameLayout>
 
     <!-- top bar: VFS badge, file name, show in chat (back: the phone's back button) -->
     <LinearLayout

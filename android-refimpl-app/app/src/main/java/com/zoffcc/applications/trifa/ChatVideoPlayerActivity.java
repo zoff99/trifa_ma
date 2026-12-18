@@ -196,17 +196,17 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
             });
         }
 
-        // a tap anywhere on the video plays or pauses it
-        final View.OnClickListener toggle = new View.OnClickListener()
+        // Only a tap in the middle of the screen (the play button and the area around
+        // it) plays or pauses. The rest of the screen does nothing, so a finger that
+        // misses the seek bar does not start or stop the video by accident.
+        findViewById(R.id.chat_video_tap_zone).setOnClickListener(new View.OnClickListener()
         {
             @Override
             public void onClick(View v)
             {
                 toggle_play();
             }
-        };
-        root_view.setOnClickListener(toggle);
-        center_play.setOnClickListener(toggle);
+        });
 
         // another app took the sound (for example a phone call): pause the video
         audio_focus = new ChatVideoAudioFocus(this, new ChatVideoAudioFocus.Listener()
