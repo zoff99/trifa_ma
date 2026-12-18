@@ -133,71 +133,7 @@ public class MessageListFragment extends Fragment
         View view = inflater.inflate(R.layout.message_list_layout, container, false);
         final long perf_t0 = SystemClock.elapsedRealtime();
 
-        reset_paging();
-
-        if (PREF__messageview_paging)
-        {
-            try
-            {
-                messages_count_old = get_messages_count_full();
-            }
-            catch (Exception e)
-            {
-            }
-        }
-
-        try
-        {
-            unread_messages_notice_button = view.findViewById(R.id.unread_messages_notice_button);
-            unread_messages_notice_button.setAnimation(null);
-            unread_messages_notice_button.setVisibility(View.INVISIBLE);
-            unread_messages_notice_button.setSupportBackgroundTintList(
-                    (ContextCompat.getColorStateList(context_s, R.color.message_list_scroll_to_bottom_fab_bg_normal)));
-        }
-        catch (Exception e)
-        {
-        }
-
-        mla = (MessageListActivity) (getActivity());
-        if (mla != null)
-        {
-            current_friendnum = mla.get_current_friendnum();
-        }
-        // Log.i(TAG, "current_friendnum=" + current_friendnum);
-
-        // default is: at bottom
-        is_at_bottom = true;
-        faded_in = false;
-
-        resetNewFlags();
-
-        try
-        {
-            if (orma != null)
-            {
-                data_values = new ArrayList<>();
-                data_values.clear();
-            }
-        }
-        catch (Exception ignored)
-        {
-        }
-
-        bindLoadedMessages();
-        // Log.i(TAG, "loaded_messages:ready");
-
-        // --------------
-        // --------------
-        // --------------
-        adapter = new MessagelistAdapter(view.getContext(), data_values);
-        // Log.i(TAG, "onCreateView:adapter=" + adapter);
-        listingsView = (com.l4digital.fastscroll.FastScrollRecyclerView) view.findViewById(R.id.msg_rv_list);
-        // Log.i(TAG, "onCreateView:listingsView=" + listingsView);
-
-        scrollDateHeader = (TextView) view.findViewById(R.id.scroll_date_header);
-        scrollDateHeader.setText("");
-        scrollDateHeader.setVisibility(View.INVISIBLE);
-        conversationDateHeader = new ConversationDateHeader(view.getContext(), scrollDateHeader);
+        on_create_view_setup(view);
 
         final LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getActivity());
         linearLayoutManager.setStackFromEnd(true); // pin to bottom element
@@ -378,6 +314,83 @@ public class MessageListFragment extends Fragment
         return view;
     }
 
+    /** Part of onCreateView(): sets up the list view and loads the messages. */
+    private void on_create_view_setup(final View view)
+    {
+        try
+        {
+            reset_paging();
+
+            if (PREF__messageview_paging)
+            {
+                try
+                {
+                    messages_count_old = get_messages_count_full();
+                }
+                catch (Exception e)
+                {
+                }
+            }
+
+            try
+            {
+                unread_messages_notice_button = view.findViewById(R.id.unread_messages_notice_button);
+                unread_messages_notice_button.setAnimation(null);
+                unread_messages_notice_button.setVisibility(View.INVISIBLE);
+                unread_messages_notice_button.setSupportBackgroundTintList(
+                        (ContextCompat.getColorStateList(context_s, R.color.message_list_scroll_to_bottom_fab_bg_normal)));
+            }
+            catch (Exception e)
+            {
+            }
+
+            mla = (MessageListActivity) (getActivity());
+            if (mla != null)
+            {
+                current_friendnum = mla.get_current_friendnum();
+            }
+            // Log.i(TAG, "current_friendnum=" + current_friendnum);
+
+            // default is: at bottom
+            is_at_bottom = true;
+            faded_in = false;
+
+            resetNewFlags();
+
+            try
+            {
+                if (orma != null)
+                {
+                    data_values = new ArrayList<>();
+                    data_values.clear();
+                }
+            }
+            catch (Exception ignored)
+            {
+            }
+
+            bindLoadedMessages();
+            // Log.i(TAG, "loaded_messages:ready");
+
+            // --------------
+            // --------------
+            // --------------
+            adapter = new MessagelistAdapter(view.getContext(), data_values);
+            // Log.i(TAG, "onCreateView:adapter=" + adapter);
+            listingsView = (com.l4digital.fastscroll.FastScrollRecyclerView) view.findViewById(R.id.msg_rv_list);
+            // Log.i(TAG, "onCreateView:listingsView=" + listingsView);
+
+            scrollDateHeader = (TextView) view.findViewById(R.id.scroll_date_header);
+            scrollDateHeader.setText("");
+            scrollDateHeader.setVisibility(View.INVISIBLE);
+            conversationDateHeader = new ConversationDateHeader(view.getContext(), scrollDateHeader);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     // ---- extracted from onCreateView ----
     private void bindFastScrollListener()
     {
@@ -539,76 +552,7 @@ public class MessageListFragment extends Fragment
         Log.i(TAG, "onResume");
         super.onResume();
         final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
-
-        try
-        {
-            // reset "new" flags for messages -------
-            if (orma != null)
-            {
-                String friend_pubkey = tox_friend_get_public_key__wrapper(current_friendnum);
-                int count_read = orma.selectFromMessage().tox_friendpubkeyEq(friend_pubkey).is_newEq(true).count();
-                orma.updateMessage().tox_friendpubkeyEq(friend_pubkey).
-                        is_newEq(true).is_new(false).execute();
-                HelperMsgNotification.subtract_unread_count_for_key(friend_pubkey, count_read);
-                // Log.i(TAG, "loading data:002");
-            }
-            // reset "new" flags for messages -------
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        HelperGeneric.perf_log(TAG, "friend/frag:onResume:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-        // C: skip the full reload when nothing changed while we were away
-        boolean reload_needed = (!is_data_loaded)
-                                || MainActivity.message_list_dirty_while_away
-                                || ((search_messages_text != null) && (search_messages_text.length() > 0))
-                                || show_only_files;
-        // C: run the COUNT query only when the cheap checks above did not already force a reload.
-        //    capture its return value once and reuse it for the diagnostic log below: no second
-        //    COUNT query (saves resources, and avoids re-reading a DB that may have changed).
-        //    when the cheap checks already decided, count_full stays at count_last (not queried).
-        int count_full = messages_count_at_last_load;
-        if (!reload_needed)
-        {
-            count_full = get_messages_count_full();
-            reload_needed = (count_full != messages_count_at_last_load);
-        }
-        // INCMSGFLOW: log the resume decision components (reuses count_full, no extra COUNT query).
-        if (MainActivity.DEBUG_INCOMING_MSG_FLOW_LOGGING)
-        {
-            HelperGeneric.incmsgflow_log(TAG, "friend/onResume: reload_needed=" + reload_needed
-                                         + " is_data_loaded=" + is_data_loaded
-                                         + " dirty=" + MainActivity.message_list_dirty_while_away
-                                         + " search=" + ((search_messages_text != null) && (search_messages_text.length() > 0))
-                                         + " only_files=" + show_only_files
-                                         + " count_full=" + count_full
-                                         + " count_last=" + messages_count_at_last_load);
-        }
-        if (reload_needed)
-        {
-            HelperGeneric.incmsgflow_log(TAG, "friend/onResume: -> RELOAD");
-            update_all_messages(true, false, PREF__messageview_paging);
-            HelperGeneric.perf_log(TAG, "friend/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-        }
-        else
-        {
-            HelperGeneric.incmsgflow_log(TAG, "friend/onResume: -> REDRAW-ONLY");
-            // nothing changed: just rebind visible rows (cheap), no DB reload
-            HelperGeneric.perf_log(TAG, "friend/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-            adapter.redraw_all_items();
-        }
-
-        if (!is_data_loaded)
-        {
-            is_at_bottom = true;
-            is_data_loaded = true;
-        }
+        on_resume_reload_if_needed(perf_t0);
 
         HelperGeneric.perf_log(TAG, "friend/frag:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         MainActivity.message_list_fragment = this;
@@ -623,6 +567,88 @@ public class MessageListFragment extends Fragment
             update_all_messages(true, false, PREF__messageview_paging);
         }
         // Log.i(TAG, "onResume:099");
+    }
+
+    /** Part of onResume(): reloads the messages only when something changed. */
+    private void on_resume_reload_if_needed(final long perf_t0)
+    {
+        try
+        {
+            long perf_t = perf_t0;
+
+            try
+            {
+                // reset "new" flags for messages -------
+                if (orma != null)
+                {
+                    String friend_pubkey = tox_friend_get_public_key__wrapper(current_friendnum);
+                    int count_read = orma.selectFromMessage().tox_friendpubkeyEq(friend_pubkey).is_newEq(true).count();
+                    orma.updateMessage().tox_friendpubkeyEq(friend_pubkey).
+                            is_newEq(true).is_new(false).execute();
+                    HelperMsgNotification.subtract_unread_count_for_key(friend_pubkey, count_read);
+                    // Log.i(TAG, "loading data:002");
+                }
+                // reset "new" flags for messages -------
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            HelperGeneric.perf_log(TAG, "friend/frag:onResume:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+            // C: skip the full reload when nothing changed while we were away
+            boolean reload_needed = (!is_data_loaded)
+                                    || MainActivity.message_list_dirty_while_away
+                                    || ((search_messages_text != null) && (search_messages_text.length() > 0))
+                                    || show_only_files;
+            // C: run the COUNT query only when the cheap checks above did not already force a reload.
+            //    capture its return value once and reuse it for the diagnostic log below: no second
+            //    COUNT query (saves resources, and avoids re-reading a DB that may have changed).
+            //    when the cheap checks already decided, count_full stays at count_last (not queried).
+            int count_full = messages_count_at_last_load;
+            if (!reload_needed)
+            {
+                count_full = get_messages_count_full();
+                reload_needed = (count_full != messages_count_at_last_load);
+            }
+            // INCMSGFLOW: log the resume decision components (reuses count_full, no extra COUNT query).
+            if (MainActivity.DEBUG_INCOMING_MSG_FLOW_LOGGING)
+            {
+                HelperGeneric.incmsgflow_log(TAG, "friend/onResume: reload_needed=" + reload_needed
+                                             + " is_data_loaded=" + is_data_loaded
+                                             + " dirty=" + MainActivity.message_list_dirty_while_away
+                                             + " search=" + ((search_messages_text != null) && (search_messages_text.length() > 0))
+                                             + " only_files=" + show_only_files
+                                             + " count_full=" + count_full
+                                             + " count_last=" + messages_count_at_last_load);
+            }
+            if (reload_needed)
+            {
+                HelperGeneric.incmsgflow_log(TAG, "friend/onResume: -> RELOAD");
+                update_all_messages(true, false, PREF__messageview_paging);
+                HelperGeneric.perf_log(TAG, "friend/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+            }
+            else
+            {
+                HelperGeneric.incmsgflow_log(TAG, "friend/onResume: -> REDRAW-ONLY");
+                // nothing changed: just rebind visible rows (cheap), no DB reload
+                HelperGeneric.perf_log(TAG, "friend/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+                adapter.redraw_all_items();
+            }
+
+            if (!is_data_loaded)
+            {
+                is_at_bottom = true;
+                is_data_loaded = true;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -692,26 +718,7 @@ public class MessageListFragment extends Fragment
         final long perf_t0 = SystemClock.elapsedRealtime();
         long perf_t = perf_t0;
 
-        try
-        {
-            // reset "new" flags for messages -------
-            // C: searching does not mark the whole chat as read
-            if ((search_messages_text == null) || (search_messages_text.length() == 0))
-            {
-                String friend_pubkey = tox_friend_get_public_key__wrapper(current_friendnum);
-                int count_read = orma.selectFromMessage().tox_friendpubkeyEq(friend_pubkey).is_newEq(true).count();
-                orma.updateMessage().tox_friendpubkeyEq(friend_pubkey).
-                        is_newEq(true).is_new(false).execute();
-                HelperMsgNotification.subtract_unread_count_for_key(friend_pubkey, count_read);
-            }
-            // reset "new" flags for messages -------
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        HelperGeneric.perf_log(TAG, "friend/load:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        mark_friend_messages_read(perf_t);
         perf_t = SystemClock.elapsedRealtime();
 
         // B: snapshot the full count BEFORE the SELECT (see group onCreateView note): "counted => fetched".
@@ -750,68 +757,7 @@ public class MessageListFragment extends Fragment
             }
             HelperGeneric.perf_log(TAG, "friend/load:add_list_clear +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
-            HelperGeneric.perf_log_first_layout(TAG, "friend/load", listingsView, perf_t0);
-
-            if (stay_at_top)
-            {
-                // used by the "load all messages" dummy entry: keep the user at the top
-                is_at_bottom = false;
-                listingsView.scrollToPosition(0);
-            }
-
-            try
-            {
-                if (from_resume_fragment)
-                {
-                    boolean has_new_messages;
-                    if ((PREF__messageview_paging) && (!load_all_messages) && (!show_only_files) &&
-                        ((search_messages_text == null) || (search_messages_text.length() == 0)))
-                    {
-                        // limited view: the list size stays ~constant, so compare FULL message counts instead
-                        has_new_messages = (count_messages_full_old > 0) &&
-                                           (get_messages_count_full() > count_messages_full_old);
-                    }
-                    else
-                    {
-                        has_new_messages = (number_of_items_old > 0) && (data_values.size() > number_of_items_old);
-                    }
-
-                    if (has_new_messages)
-                    {
-                        if (is_at_bottom)
-                        {
-                            is_at_bottom = false;
-                        }
-
-                        if (!faded_in)
-                        {
-                            try
-                            {
-                                do_fade_anim_on_fab(unread_messages_notice_button, true, this.getClass().getName());
-                                unread_messages_notice_button.setVisibility(View.VISIBLE);
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-
-                        try
-                        {
-                            // set color of FAB to "red"-ish color, to indicate that there are also new messages/FTs
-                            unread_messages_notice_button.setSupportBackgroundTintList(
-                                    (ContextCompat.getColorStateList(context_s,
-                                                                     R.color.message_list_scroll_to_bottom_fab_bg_new_message)));
-                        }
-                        catch (Exception ignored)
-                        {
-                        }
-                    }
-                }
-            }
-            catch (Exception ignored)
-            {
-            }
+            show_loaded_messages(from_resume_fragment, stay_at_top, number_of_items_old, count_messages_full_old, perf_t0);
         }
         catch (Exception e)
         {
@@ -823,6 +769,105 @@ public class MessageListFragment extends Fragment
         MainActivity.message_list_dirty_while_away = false;
         HelperGeneric.incmsgflow_log(TAG, "friend/update_all: done dirty=false");
 
+    }
+
+    /** Part of update_all_messages(): marks the messages of this friend as read. */
+    private void mark_friend_messages_read(final long perf_t)
+    {
+        try
+        {
+            try
+            {
+                // reset "new" flags for messages -------
+                // C: searching does not mark the whole chat as read
+                if ((search_messages_text == null) || (search_messages_text.length() == 0))
+                {
+                    String friend_pubkey = tox_friend_get_public_key__wrapper(current_friendnum);
+                    int count_read = orma.selectFromMessage().tox_friendpubkeyEq(friend_pubkey).is_newEq(true).count();
+                    orma.updateMessage().tox_friendpubkeyEq(friend_pubkey).
+                            is_newEq(true).is_new(false).execute();
+                    HelperMsgNotification.subtract_unread_count_for_key(friend_pubkey, count_read);
+                }
+                // reset "new" flags for messages -------
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            HelperGeneric.perf_log(TAG, "friend/load:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of update_all_messages(): shows the loaded messages and the new message hint. */
+    private void show_loaded_messages(final boolean from_resume_fragment, final boolean stay_at_top, final int number_of_items_old, final int count_messages_full_old, final long perf_t0) throws Exception
+    {
+        HelperGeneric.perf_log_first_layout(TAG, "friend/load", listingsView, perf_t0);
+
+        if (stay_at_top)
+        {
+            // used by the "load all messages" dummy entry: keep the user at the top
+            is_at_bottom = false;
+            listingsView.scrollToPosition(0);
+        }
+
+        try
+        {
+            if (from_resume_fragment)
+            {
+                boolean has_new_messages;
+                if ((PREF__messageview_paging) && (!load_all_messages) && (!show_only_files) &&
+                    ((search_messages_text == null) || (search_messages_text.length() == 0)))
+                {
+                    // limited view: the list size stays ~constant, so compare FULL message counts instead
+                    has_new_messages = (count_messages_full_old > 0) &&
+                                       (get_messages_count_full() > count_messages_full_old);
+                }
+                else
+                {
+                    has_new_messages = (number_of_items_old > 0) && (data_values.size() > number_of_items_old);
+                }
+
+                if (has_new_messages)
+                {
+                    if (is_at_bottom)
+                    {
+                        is_at_bottom = false;
+                    }
+
+                    if (!faded_in)
+                    {
+                        try
+                        {
+                            do_fade_anim_on_fab(unread_messages_notice_button, true, this.getClass().getName());
+                            unread_messages_notice_button.setVisibility(View.VISIBLE);
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+
+                    try
+                    {
+                        // set color of FAB to "red"-ish color, to indicate that there are also new messages/FTs
+                        unread_messages_notice_button.setSupportBackgroundTintList(
+                                (ContextCompat.getColorStateList(context_s,
+                                                                 R.color.message_list_scroll_to_bottom_fab_bg_new_message)));
+                    }
+                    catch (Exception ignored)
+                    {
+                    }
+                }
+            }
+        }
+        catch (Exception ignored)
+        {
+        }
     }
 
     /** Redraws the select mode circles and moves the rows in or out. */
