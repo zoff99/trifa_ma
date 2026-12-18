@@ -1163,59 +1163,7 @@ public class HelperGeneric
         {
             try
             {
-                PositionInputStream fis = cache_ft_fis_saf.get(file_name_with_path);
-                if (fis == null)
-                {
-                    InputStream fis_regular = context_s.getContentResolver().openInputStream(
-                            Uri.parse(file_name_with_path));
-                    fis = new PositionInputStream(fis_regular);
-                    if (fis != null)
-                    {
-                        try
-                        {
-                            cache_ft_fis_saf.remove(file_name_with_path);
-                        }
-                        catch (Exception e)
-                        {
-                        }
-                        cache_ft_fis_saf.put(file_name_with_path, fis);
-                    }
-
-                    long actually_skipped = fis.skip(position);
-                    if (actually_skipped != position)
-                    {
-                        Log.i(TAG, "can NOT read check at position:" + position + " got pos=" + actually_skipped);
-                    }
-                }
-                else
-                {
-                    if (fis.getPosition() < position)
-                    {
-                        fis.skip(position - fis.getPosition());
-                    }
-                    else
-                    {
-                        if (fis.getPosition() > position)
-                        {
-                            fis.close();
-                            cache_ft_fis_saf.remove(file_name_with_path);
-                            InputStream fis_regular = context_s.getContentResolver().openInputStream(
-                                    Uri.parse(file_name_with_path));
-                            fis = new PositionInputStream(fis_regular);
-                            if (fis != null)
-                            {
-                                cache_ft_fis_saf.put(file_name_with_path, fis);
-                            }
-
-                            long actually_skipped = fis.skip(position);
-                            if (actually_skipped != position)
-                            {
-                                Log.i(TAG,
-                                      "can NOT read check at position:" + position + " got pos=" + actually_skipped);
-                            }
-                        }
-                    }
-                }
+                PositionInputStream fis = open_sd_file_at_position(file_name_with_path, position);
 
                 fis.read(out, 0, (int) file_chunk_length);
             }
@@ -1226,6 +1174,65 @@ public class HelperGeneric
         }
 
         return out;
+    }
+
+    /** Part of read_chunk_from_SD_file(): opens the file and skips to the wanted position. */
+    private static PositionInputStream open_sd_file_at_position(final String file_name_with_path, final long position) throws Exception
+    {
+        PositionInputStream fis = cache_ft_fis_saf.get(file_name_with_path);
+        if (fis == null)
+        {
+            InputStream fis_regular = context_s.getContentResolver().openInputStream(
+                    Uri.parse(file_name_with_path));
+            fis = new PositionInputStream(fis_regular);
+            if (fis != null)
+            {
+                try
+                {
+                    cache_ft_fis_saf.remove(file_name_with_path);
+                }
+                catch (Exception e)
+                {
+                }
+                cache_ft_fis_saf.put(file_name_with_path, fis);
+            }
+
+            long actually_skipped = fis.skip(position);
+            if (actually_skipped != position)
+            {
+                Log.i(TAG, "can NOT read check at position:" + position + " got pos=" + actually_skipped);
+            }
+        }
+        else
+        {
+            if (fis.getPosition() < position)
+            {
+                fis.skip(position - fis.getPosition());
+            }
+            else
+            {
+                if (fis.getPosition() > position)
+                {
+                    fis.close();
+                    cache_ft_fis_saf.remove(file_name_with_path);
+                    InputStream fis_regular = context_s.getContentResolver().openInputStream(
+                            Uri.parse(file_name_with_path));
+                    fis = new PositionInputStream(fis_regular);
+                    if (fis != null)
+                    {
+                        cache_ft_fis_saf.put(file_name_with_path, fis);
+                    }
+
+                    long actually_skipped = fis.skip(position);
+                    if (actually_skipped != position)
+                    {
+                        Log.i(TAG,
+                              "can NOT read check at position:" + position + " got pos=" + actually_skipped);
+                    }
+                }
+            }
+        }
+        return fis;
     }
 
     /** Part of read_chunk_from_SD_file(): reads one chunk of the file. */
@@ -1418,24 +1425,7 @@ public class HelperGeneric
             MainActivity.tox_messagev3_get_new_message_id(hash_bytes);
             MainActivity.send_message_result result = new MainActivity.send_message_result();
 
-            // long t_sec = (System.currentTimeMillis() / 1000);
-            // FLOW msg-1to1 | out | nat | tox_messagev3_friend_send_message
-            long res = MainActivity.tox_messagev3_friend_send_message(friendnum_to_use, a_TOX_MESSAGE_TYPE, message,
-                                                                      hash_bytes, timestamp_unixtime_seconds);
-            // Log.i(TAG, "tox_friend_send_message_wrapper:msg=" + message + " " + timestamp_unixtime_seconds + " " +
-            //           long_date_time_format(timestamp_unixtime_seconds * 1000));
-
-            result.msg_num = res;
-            result.msg_v2 = false;
-            result.msg_hash_hex = "";
-            result.msg_hash_v3_hex = bytebuffer_to_hexstring(hash_bytes, true);
-            result.raw_message_buf_hex = "";
-
-            if (need_call_push_url)
-            {
-                // FLOW push | out | proc | message send triggers wake-up push to friend
-                friend_call_push_url(f.tox_public_key_string, System.currentTimeMillis());
-            }
+            long res = send_message_native(a_TOX_MESSAGE_TYPE, message, timestamp_unixtime_seconds, f, friendnum_to_use, need_call_push_url, hash_bytes, result);
 
             return result;
         }
@@ -1484,6 +1474,30 @@ public class HelperGeneric
                 return result;
             }
         }
+    }
+
+    /** Part of tox_friend_send_message_wrapper(): sends the message with the native tox call. */
+    private static long send_message_native(final int a_TOX_MESSAGE_TYPE, final String message, final long timestamp_unixtime_seconds, final FriendList f, final long friendnum_to_use, final boolean need_call_push_url, final ByteBuffer hash_bytes, final MainActivity.send_message_result result)
+    {
+        // long t_sec = (System.currentTimeMillis() / 1000);
+        // FLOW msg-1to1 | out | nat | tox_messagev3_friend_send_message
+        long res = MainActivity.tox_messagev3_friend_send_message(friendnum_to_use, a_TOX_MESSAGE_TYPE, message,
+                                                                  hash_bytes, timestamp_unixtime_seconds);
+        // Log.i(TAG, "tox_friend_send_message_wrapper:msg=" + message + " " + timestamp_unixtime_seconds + " " +
+        //           long_date_time_format(timestamp_unixtime_seconds * 1000));
+
+        result.msg_num = res;
+        result.msg_v2 = false;
+        result.msg_hash_hex = "";
+        result.msg_hash_v3_hex = bytebuffer_to_hexstring(hash_bytes, true);
+        result.raw_message_buf_hex = "";
+
+        if (need_call_push_url)
+        {
+            // FLOW push | out | proc | message send triggers wake-up push to friend
+            friend_call_push_url(f.tox_public_key_string, System.currentTimeMillis());
+        }
+        return res;
     }
 
     /** Part of tox_friend_send_message_wrapper(): calls the push url of the friend when needed. */
