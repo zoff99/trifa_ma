@@ -890,4 +890,7 @@
     <string name="maint_export_save_select_msg">El archivo de datos de Tox se exportará sin cifrar. Selecciona una carpeta de destino.</string>
     <string name="maint_export_save_select">Elegir carpeta &amp; exportar</string>
     <string name="maint_unknown_error">error desconocido</string>
+    <string name="import_error_missing">ERROR de importación:\n\nel archivo a importar no existe</string>
+    <string name="import_savefile_title">Importar ToxSaveFile de Tox</string>
+    <string name="import_ok_restart">Importación correcta:\n\nAhora TRIfA se reiniciará</string>
 </resources>

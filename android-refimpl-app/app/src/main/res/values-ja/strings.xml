@@ -861,4 +861,7 @@
     <string name="maint_export_save_select_msg">Tox セーブデータファイルは暗号化されずにエクスポートされます。保存先フォルダを選択してください。</string>
     <string name="maint_export_save_select">フォルダを選択 &amp; エクスポート</string>
     <string name="maint_unknown_error">不明なエラー</string>
+    <string name="import_error_missing">インポートエラー:\n\nインポートするファイルが存在しません</string>
+    <string name="import_savefile_title">Tox ToxSaveFile をインポート</string>
+    <string name="import_ok_restart">インポート成功:\n\nTRIfA を再起動します</string>
 </resources>

@@ -904,4 +904,7 @@
     <string name="maint_export_save_select_msg">Tox ಸೇವ್ ಡೇಟಾ ಫೈಲ್ ಅನ್ನು ಎನ್‌ಕ್ರಿಪ್ಷನ್ ಇಲ್ಲದೆ ರಫ್ತು ಮಾಡಲಾಗುತ್ತದೆ. ದಯವಿಟ್ಟು ಗುರಿ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="maint_export_save_select">ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ &amp; ರಫ್ತು ಮಾಡಿ</string>
     <string name="maint_unknown_error">ಅಪರಿಚಿತ ದೋಷ</string>
+    <string name="import_error_missing">ಆಮದು ದೋಷ:\n\nಆಮದು ಮಾಡಬೇಕಾದ ಫೈಲ್ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ</string>
+    <string name="import_savefile_title">Tox ToxSaveFile ಆಮದು ಮಾಡಿ</string>
+    <string name="import_ok_restart">ಆಮದು ಯಶಸ್ವಿ:\n\nಈಗ TRIfA ಮತ್ತೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ</string>
 </resources>

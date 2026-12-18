@@ -870,4 +870,7 @@
     <string name="maint_export_save_select_msg">Το αρχείο δεδομένων Tox θα εξαχθεί χωρίς κρυπτογράφηση. Επιλέξτε έναν φάκελο προορισμού.</string>
     <string name="maint_export_save_select">Επιλογή φακέλου &amp; εξαγωγή</string>
     <string name="maint_unknown_error">άγνωστο σφάλμα</string>
+    <string name="import_error_missing">ΣΦΑΛΜΑ εισαγωγής:\n\nτο αρχείο εισαγωγής δεν υπάρχει</string>
+    <string name="import_savefile_title">Εισαγωγή ToxSaveFile του Tox</string>
+    <string name="import_ok_restart">Η εισαγωγή πέτυχε:\n\nΤώρα το TRIfA θα επανεκκινηθεί</string>
 </resources>

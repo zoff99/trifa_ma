@@ -863,4 +863,7 @@
     <string name="maint_export_save_select_msg">Tox-ի պահված տվյալների ֆայլը կարտահանվի չգաղտնագրված։ Ընտրեք նպատակային պանակը։</string>
     <string name="maint_export_save_select">Ընտրել պանակը &amp; արտահանել</string>
     <string name="maint_unknown_error">անհայտ սխալ</string>
+    <string name="import_error_missing">Ներմուծման ՍԽԱԼ:\n\nներմուծվող ֆայլը գոյություն չունի</string>
+    <string name="import_savefile_title">Ներմուծել Tox ToxSaveFile</string>
+    <string name="import_ok_restart">Ներմուծումը հաջողվեց:\n\nՀիմա TRIfA-ն կվերագործարկվի</string>
 </resources>

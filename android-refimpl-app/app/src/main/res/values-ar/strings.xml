@@ -897,4 +897,7 @@
     <string name="maint_export_save_select_msg">سيتم تصدير ملف بيانات Tox المحفوظة بدون تشفير. يرجى اختيار مجلد الوجهة.</string>
     <string name="maint_export_save_select">اختر المجلد &amp; صدّر</string>
     <string name="maint_unknown_error">خطأ غير معروف</string>
+    <string name="import_error_missing">خطأ في الاستيراد:\n\nملف الاستيراد غير موجود</string>
+    <string name="import_savefile_title">استيراد ToxSaveFile الخاص بـ Tox</string>
+    <string name="import_ok_restart">نجح الاستيراد:\n\nسيُعاد تشغيل TRIfA الآن</string>
 </resources>

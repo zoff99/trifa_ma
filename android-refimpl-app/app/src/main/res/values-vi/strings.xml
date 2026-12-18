@@ -861,4 +861,7 @@
     <string name="maint_export_save_select_msg">Tệp dữ liệu Tox sẽ được xuất không mã hóa. Vui lòng chọn thư mục đích.</string>
     <string name="maint_export_save_select">Chọn thư mục &amp; xuất</string>
     <string name="maint_unknown_error">lỗi không xác định</string>
+    <string name="import_error_missing">LỖI nhập:\n\ntệp cần nhập không tồn tại</string>
+    <string name="import_savefile_title">Nhập ToxSaveFile của Tox</string>
+    <string name="import_ok_restart">Nhập thành công:\n\nBây giờ TRIfA sẽ khởi động lại</string>
 </resources>

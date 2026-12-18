@@ -1658,10 +1658,10 @@ public class HelperGeneric
         if (!f_src.exists())
         {
             AlertDialog.Builder builder = new AlertDialog.Builder(context);
-            builder.setTitle("Import Tox Savedata");
-            builder.setMessage("Import ERROR:" + "\n\n" + "import file does not exist");
+            builder.setTitle(R.string.maint_import_title);
+            builder.setMessage(R.string.import_error_missing);
 
-            builder.setPositiveButton("Ok", null);
+            builder.setPositiveButton(android.R.string.ok, null);
 
             // create and show the alert dialog
             AlertDialog dialog = builder.create();
@@ -1673,10 +1673,10 @@ public class HelperGeneric
         stop_tox_and_clear_db(f_src);
 
         final AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle("Import Tox ToxSaveFile");
-        builder.setMessage("Import OK:" + "\n\n" + "Now TRIfA will restart");
+        builder.setTitle(R.string.import_savefile_title);
+        builder.setMessage(R.string.import_ok_restart);
 
-        builder.setPositiveButton("Ok", new DialogInterface.OnClickListener()
+        builder.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
         {
             public void onClick(DialogInterface dialog, int id)
             {

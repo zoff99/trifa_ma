@@ -874,4 +874,7 @@
     <string name="maint_export_save_select_msg">Tox duomenų failas bus eksportuotas nešifruotas. Pasirinkite paskirties aplanką.</string>
     <string name="maint_export_save_select">Pasirinkti aplanką &amp; eksportuoti</string>
     <string name="maint_unknown_error">nežinoma klaida</string>
+    <string name="import_error_missing">Importo KLAIDA:\n\nimportuojamas failas neegzistuoja</string>
+    <string name="import_savefile_title">Importuoti Tox ToxSaveFile</string>
+    <string name="import_ok_restart">Importas pavyko:\n\nDabar TRIfA bus paleista iš naujo</string>
 </resources>

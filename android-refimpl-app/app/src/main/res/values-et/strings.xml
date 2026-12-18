@@ -863,4 +863,7 @@
     <string name="maint_export_save_select_msg">Toxi andmefail eksporditakse krüptimata kujul. Vali sihtkaust.</string>
     <string name="maint_export_save_select">Vali kaust &amp; ekspordi</string>
     <string name="maint_unknown_error">tundmatu viga</string>
+    <string name="import_error_missing">Impordi VIGA:\n\nimporditavat faili ei ole olemas</string>
+    <string name="import_savefile_title">Impordi Toxi ToxSaveFile</string>
+    <string name="import_ok_restart">Import õnnestus:\n\nNüüd TRIfA taaskäivitub</string>
 </resources>

@@ -896,4 +896,7 @@
     <string name="maint_export_save_select_msg">Файл данных Tox будет экспортирован без шифрования. Выберите папку назначения.</string>
     <string name="maint_export_save_select">Выбрать папку &amp; экспортировать</string>
     <string name="maint_unknown_error">неизвестная ошибка</string>
+    <string name="import_error_missing">ОШИБКА импорта:\n\nфайл для импорта не существует</string>
+    <string name="import_savefile_title">Импорт ToxSaveFile Tox</string>
+    <string name="import_ok_restart">Импорт выполнен:\n\nСейчас TRIfA перезапустится</string>
 </resources>

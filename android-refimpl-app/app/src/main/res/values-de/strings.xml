@@ -885,4 +885,7 @@
     <string name="maint_export_save_select_msg">Die Tox-Savedata-Datei wird unverschlüsselt exportiert. Bitte wähle einen Zielordner.</string>
     <string name="maint_export_save_select">Ordner wählen &amp; exportieren</string>
     <string name="maint_unknown_error">unbekannter Fehler</string>
+    <string name="import_error_missing">Import-FEHLER:\n\nImportdatei existiert nicht</string>
+    <string name="import_savefile_title">Tox-ToxSaveFile importieren</string>
+    <string name="import_ok_restart">Import OK:\n\nTRIfA wird jetzt neu gestartet</string>
 </resources>

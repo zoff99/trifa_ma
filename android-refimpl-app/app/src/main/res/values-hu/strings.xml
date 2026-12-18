@@ -952,4 +952,7 @@
     <string name="maint_export_save_select_msg">A Tox adatfájl titkosítatlanul lesz exportálva. Válassz egy célmappát.</string>
     <string name="maint_export_save_select">Mappa kiválasztása &amp; exportálás</string>
     <string name="maint_unknown_error">ismeretlen hiba</string>
+    <string name="import_error_missing">Importálási HIBA:\n\naz importálandó fájl nem létezik</string>
+    <string name="import_savefile_title">Tox ToxSaveFile importálása</string>
+    <string name="import_ok_restart">Importálás rendben:\n\nA TRIfA most újraindul</string>
 </resources>

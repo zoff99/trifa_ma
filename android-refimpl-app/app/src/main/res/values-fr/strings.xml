@@ -895,4 +895,7 @@
     <string name="maint_export_save_select_msg">Le fichier de données Tox sera exporté non chiffré. Veuillez choisir un dossier de destination.</string>
     <string name="maint_export_save_select">Choisir le dossier &amp; exporter</string>
     <string name="maint_unknown_error">erreur inconnue</string>
+    <string name="import_error_missing">ERREUR d\'import :\n\nle fichier à importer n\'existe pas</string>
+    <string name="import_savefile_title">Importer le ToxSaveFile Tox</string>
+    <string name="import_ok_restart">Import OK :\n\nTRIfA va maintenant redémarrer</string>
 </resources>

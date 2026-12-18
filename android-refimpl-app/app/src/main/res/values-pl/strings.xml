@@ -875,4 +875,7 @@
     <string name="maint_export_save_select_msg">Plik danych Tox zostanie wyeksportowany bez szyfrowania. Wybierz folder docelowy.</string>
     <string name="maint_export_save_select">Wybierz folder &amp; eksportuj</string>
     <string name="maint_unknown_error">nieznany błąd</string>
+    <string name="import_error_missing">BŁĄD importu:\n\nplik do importu nie istnieje</string>
+    <string name="import_savefile_title">Importuj ToxSaveFile Tox</string>
+    <string name="import_ok_restart">Import OK:\n\nTRIfA zostanie teraz uruchomiona ponownie</string>
 </resources>

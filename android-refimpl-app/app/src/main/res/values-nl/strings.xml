@@ -863,4 +863,7 @@
     <string name="maint_export_save_select_msg">Het Tox-savedatabestand wordt onversleuteld geëxporteerd. Kies een doelmap.</string>
     <string name="maint_export_save_select">Map kiezen &amp; exporteren</string>
     <string name="maint_unknown_error">onbekende fout</string>
+    <string name="import_error_missing">Import-FOUT:\n\nimportbestand bestaat niet</string>
+    <string name="import_savefile_title">Tox-ToxSaveFile importeren</string>
+    <string name="import_ok_restart">Import OK:\n\nTRIfA wordt nu opnieuw gestart</string>
 </resources>

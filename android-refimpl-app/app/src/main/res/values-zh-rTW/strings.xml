@@ -861,4 +861,7 @@
     <string name="maint_export_save_select_msg">Tox 存檔資料檔案將以未加密形式匯出。請選擇目標資料夾。</string>
     <string name="maint_export_save_select">選擇資料夾 &amp; 匯出</string>
     <string name="maint_unknown_error">未知錯誤</string>
+    <string name="import_error_missing">匯入錯誤:\n\n要匯入的檔案不存在</string>
+    <string name="import_savefile_title">匯入 Tox ToxSaveFile</string>
+    <string name="import_ok_restart">匯入成功:\n\nTRIfA 現在將重新啟動</string>
 </resources>

@@ -863,4 +863,7 @@
     <string name="maint_export_save_select_msg">Tox சேமிப்புத் தரவுக் கோப்பு மறையாக்கமின்றி ஏற்றுமதி செய்யப்படும். இலக்குக் கோப்புறையைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="maint_export_save_select">கோப்புறையைத் தேர்ந்தெடு &amp; ஏற்றுமதி செய்</string>
     <string name="maint_unknown_error">அறியப்படாத பிழை</string>
+    <string name="import_error_missing">இறக்குமதிப் பிழை:\n\nஇறக்குமதி செய்ய வேண்டிய கோப்பு இல்லை</string>
+    <string name="import_savefile_title">Tox ToxSaveFile-ஐ இறக்குமதி செய்</string>
+    <string name="import_ok_restart">இறக்குமதி வெற்றி:\n\nஇப்போது TRIfA மீண்டும் தொடங்கும்</string>
 </resources>

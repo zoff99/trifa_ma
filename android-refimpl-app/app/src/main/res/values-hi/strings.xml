@@ -887,4 +887,7 @@
     <string name="maint_export_save_select_msg">Tox सेव डेटा फ़ाइल बिना एन्क्रिप्शन के निर्यात होगी। कृपया गंतव्य फ़ोल्डर चुनें।</string>
     <string name="maint_export_save_select">फ़ोल्डर चुनें &amp; निर्यात करें</string>
     <string name="maint_unknown_error">अज्ञात त्रुटि</string>
+    <string name="import_error_missing">आयात त्रुटि:\n\nआयात की जाने वाली फ़ाइल मौजूद नहीं है</string>
+    <string name="import_savefile_title">Tox ToxSaveFile आयात करें</string>
+    <string name="import_ok_restart">आयात सफल:\n\nअब TRIfA फिर से शुरू होगा</string>
 </resources>

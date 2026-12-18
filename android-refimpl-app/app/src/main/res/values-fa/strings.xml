@@ -885,4 +885,7 @@
     <string name="maint_export_save_select_msg">پرونده داده ذخیره‌شده Tox بدون رمزگذاری برون‌بری می‌شود. لطفاً یک پوشه مقصد انتخاب کنید.</string>
     <string name="maint_export_save_select">انتخاب پوشه &amp; برون‌بری</string>
     <string name="maint_unknown_error">خطای ناشناخته</string>
+    <string name="import_error_missing">خطای درون‌ریزی:\n\nپرونده درون‌ریزی وجود ندارد</string>
+    <string name="import_savefile_title">درون‌ریزی ToxSaveFile برای Tox</string>
+    <string name="import_ok_restart">درون‌ریزی موفق بود:\n\nاکنون TRIfA دوباره راه‌اندازی می‌شود</string>
 </resources>

@@ -863,4 +863,7 @@
     <string name="maint_export_save_select_msg">Tox-lagringsfilen eksporteres ukryptert. Velg en målmappe.</string>
     <string name="maint_export_save_select">Velg mappe &amp; eksporter</string>
     <string name="maint_unknown_error">ukjent feil</string>
+    <string name="import_error_missing">Import-FEIL:\n\nimportfilen finnes ikke</string>
+    <string name="import_savefile_title">Importer Tox ToxSaveFile</string>
+    <string name="import_ok_restart">Import OK:\n\nTRIfA starter nå på nytt</string>
 </resources>

@@ -890,4 +890,7 @@
     <string name="maint_export_save_select_msg">Tox veri dosyası şifresiz olarak dışa aktarılacak. Lütfen bir hedef klasör seçin.</string>
     <string name="maint_export_save_select">Klasör seç &amp; dışa aktar</string>
     <string name="maint_unknown_error">bilinmeyen hata</string>
+    <string name="import_error_missing">İçe aktarma HATASI:\n\niçe aktarılacak dosya yok</string>
+    <string name="import_savefile_title">Tox ToxSaveFile içe aktar</string>
+    <string name="import_ok_restart">İçe aktarma tamam:\n\nŞimdi TRIfA yeniden başlayacak</string>
 </resources>

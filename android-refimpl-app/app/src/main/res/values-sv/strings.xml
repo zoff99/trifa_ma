@@ -882,4 +882,7 @@
     <string name="maint_export_save_select_msg">Tox-sparfilen exporteras okrypterad. Välj en målmapp.</string>
     <string name="maint_export_save_select">Välj mapp &amp; exportera</string>
     <string name="maint_unknown_error">okänt fel</string>
+    <string name="import_error_missing">Import-FEL:\n\nimportfilen finns inte</string>
+    <string name="import_savefile_title">Importera Tox ToxSaveFile</string>
+    <string name="import_ok_restart">Import OK:\n\nTRIfA startas nu om</string>
 </resources>

@@ -902,4 +902,7 @@
     <string name="maint_export_save_select_msg">Tox 存档数据文件将以未加密形式导出。请选择目标文件夹。</string>
     <string name="maint_export_save_select">选择文件夹 &amp; 导出</string>
     <string name="maint_unknown_error">未知错误</string>
+    <string name="import_error_missing">导入错误:\n\n要导入的文件不存在</string>
+    <string name="import_savefile_title">导入 Tox ToxSaveFile</string>
+    <string name="import_ok_restart">导入成功:\n\nTRIfA 现在将重新启动</string>
 </resources>

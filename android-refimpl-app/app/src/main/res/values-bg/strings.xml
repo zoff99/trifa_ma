@@ -863,4 +863,7 @@
     <string name="maint_export_save_select_msg">Файлът с данни на Tox ще бъде експортиран нешифрован. Изберете целева папка.</string>
     <string name="maint_export_save_select">Избор на папка &amp; експортиране</string>
     <string name="maint_unknown_error">неизвестна грешка</string>
+    <string name="import_error_missing">ГРЕШКА при импорт:\n\nфайлът за импортиране не съществува</string>
+    <string name="import_savefile_title">Импортиране на ToxSaveFile на Tox</string>
+    <string name="import_ok_restart">Импортът е успешен:\n\nСега TRIfA ще се рестартира</string>
 </resources>
