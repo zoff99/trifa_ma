@@ -133,41 +133,6 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
             tox_link.setIntent(tox_faq_page);
             aboutPage.addItem(tox_link);
 
-            /*
-            mehdi.sakout.aboutpage.Element e001 = new mehdi.sakout.aboutpage.Element();
-            e001.setTitle(getString(R.string.Aboutpage_2));
-            e001.setOnClickListener(new View.OnClickListener()
-            {
-                public void onClick(View v)
-                {
-                    try
-                    {
-                        progressDialog2 = ProgressDialog.show(Aboutpage.this, "", getString(
-                                R.string.Aboutpage_4));
-
-                        progressDialog2.setCanceledOnTouchOutside(false);
-                        progressDialog2.setOnCancelListener(new DialogInterface.OnCancelListener()
-                        {
-                            @Override
-                            public void onCancel(DialogInterface dialog)
-                            {
-                            }
-                        });
-
-                        // get logcat messages ----------------
-                        Logging x = new Logging();
-                        Logging.delegate = Aboutpage.this;
-                        x.new PopulateLogcatAsyncTask(Aboutpage.this.getApplicationContext()).execute();
-                        // get logcat messages ----------------
-
-                    }
-                    catch (Exception e)
-                    {
-                    }
-                }
-            });
-            aboutPage.addItem(e001);
-            */
 
             Element trifa_commit = new Element();
             trifa_commit.setTitle("TRIfA commit hash link");
