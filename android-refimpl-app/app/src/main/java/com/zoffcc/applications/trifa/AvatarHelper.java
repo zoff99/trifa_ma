@@ -365,4 +365,36 @@ public class AvatarHelper
         p.height = (int) HelperGeneric.dp2px(MESSAGE_AVATAR_HEIGHT_COMPACT_LAYOUT[PREF__global_font_size]);
         v.setLayoutParams(p);
     }
+
+    /**
+     * Looks up the friend with this public key and checks that the friend has
+     * an avatar file with content.
+     *
+     * @return the friend, or null when the key is no friend or there is no usable avatar file
+     */
+    static FriendList friend_with_avatar_file(final String friend_pubkey)
+    {
+        try
+        {
+            final FriendList friend = (FriendList) orma.selectFromFriendList().
+                    tox_public_key_stringEq(friend_pubkey).toList().get(0);
+
+            if ((friend.avatar_filename == null) || (friend.avatar_pathname == null))
+            {
+                return null;
+            }
+
+            final info.guardianproject.iocipher.File avatar_file = new info.guardianproject.iocipher.File(
+                    friend.avatar_pathname + "/" + friend.avatar_filename);
+            if (avatar_file.length() > 0)
+            {
+                return friend;
+            }
+        }
+        catch (Exception e)
+        {
+            // no such friend, or the avatar file can not be read: treated as "no avatar"
+        }
+        return null;
+    }
 }
