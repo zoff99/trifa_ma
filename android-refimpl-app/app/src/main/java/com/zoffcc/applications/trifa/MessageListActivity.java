@@ -2783,57 +2783,7 @@ public class MessageListActivity extends AppCompatActivity
 
                     if (Callstate.get().state == 0)
                     {
-                        Log.i(TAG, "CALL:start:(2.1):show activity");
-                        try
-                        {
-                            if (PREF__use_software_aec)
-                            {
-                                set_aec_active(1); // --ACTIVE--
-                            }
-                            else
-                            {
-                                set_aec_active(0);
-                            }
-                        }
-                        catch (Throwable t)
-                        {
-                            // Native audio may not be ready yet; never crash call setup.
-                            t.printStackTrace();
-                        }
-
-                        Callstate.get().begin_new_call(CallEvents.next_number());
-                        Callstate.get().audio_call = wanted_audio_only;
-                        Callstate.get().accepted_call = 1; // we started the call, so it's already accepted on our side
-                        Callstate.get().call_first_video_frame_received = -1;
-                        Callstate.get().call_start_timestamp = -1;
-                        Log.i(TAG, "friend_pubkey:set:004");
-                        Callstate.get().friend_pubkey = tox_friend_get_public_key__wrapper(fn);
-                        Callstate.get().friend_number = fn;
-                        HelperCall.native_set_call_slot(fn, Callstate.get().slot_index);
-                        HelperCall.set_call_play_gain(Callstate.get(), VALUE_100);
-                        Callstate.get().camera_opened = false;
-                        Callstate.get().audio_speaker = true;
-                        Callstate.get().other_audio_enabled = 1;
-                        Callstate.get().other_video_enabled = 1;
-                        Callstate.get().my_audio_enabled = 1;
-                        Callstate.get().my_video_enabled = 1;
-                        HelperCall.update_av_active_flag();
-                        clear_audio_play_buffers();
-                        try
-                        {
-                            set_audio_aec_delay(PREF__X_eac_delay_ms);
-                        }
-                        catch (Exception e)
-                        {
-                        }
-                        if (wanted_audio_only)
-                        {
-                            set_debug_text("_AUDIO_");
-                        }
-                        else
-                        {
-                            set_debug_text("_VIDEO_");
-                        }
+                        start_call();
 
                         Intent intent = new Intent(context_s, CallingActivity.class);
                         Callstate.get().friend_alias_name = get_friend_name_from_pubkey(Callstate.get().friend_pubkey);
@@ -2865,6 +2815,62 @@ public class MessageListActivity extends AppCompatActivity
                 {
                     e.printStackTrace();
                     Log.i(TAG, "CALL:start:(2):EE:" + e.getMessage());
+                }
+            }
+
+            /** Part of run(): starts a call with the friend. */
+            private void start_call() throws Exception
+            {
+                Log.i(TAG, "CALL:start:(2.1):show activity");
+                try
+                {
+                    if (PREF__use_software_aec)
+                    {
+                        set_aec_active(1); // --ACTIVE--
+                    }
+                    else
+                    {
+                        set_aec_active(0);
+                    }
+                }
+                catch (Throwable t)
+                {
+                    // Native audio may not be ready yet; never crash call setup.
+                    t.printStackTrace();
+                }
+
+                Callstate.get().begin_new_call(CallEvents.next_number());
+                Callstate.get().audio_call = wanted_audio_only;
+                Callstate.get().accepted_call = 1; // we started the call, so it's already accepted on our side
+                Callstate.get().call_first_video_frame_received = -1;
+                Callstate.get().call_start_timestamp = -1;
+                Log.i(TAG, "friend_pubkey:set:004");
+                Callstate.get().friend_pubkey = tox_friend_get_public_key__wrapper(fn);
+                Callstate.get().friend_number = fn;
+                HelperCall.native_set_call_slot(fn, Callstate.get().slot_index);
+                HelperCall.set_call_play_gain(Callstate.get(), VALUE_100);
+                Callstate.get().camera_opened = false;
+                Callstate.get().audio_speaker = true;
+                Callstate.get().other_audio_enabled = 1;
+                Callstate.get().other_video_enabled = 1;
+                Callstate.get().my_audio_enabled = 1;
+                Callstate.get().my_video_enabled = 1;
+                HelperCall.update_av_active_flag();
+                clear_audio_play_buffers();
+                try
+                {
+                    set_audio_aec_delay(PREF__X_eac_delay_ms);
+                }
+                catch (Exception e)
+                {
+                }
+                if (wanted_audio_only)
+                {
+                    set_debug_text("_AUDIO_");
+                }
+                else
+                {
+                    set_debug_text("_VIDEO_");
                 }
             }
         };
@@ -3124,47 +3130,7 @@ public class MessageListActivity extends AppCompatActivity
                 {
                     ChatUI.select(v, true);
                     is_selected = true;
-                    selected_messages.add(message_.id);
-                    if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value)
-                    {
-                        selected_messages_text_only.add(message_.id);
-                    }
-                    else if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_FILE.value)
-                    {
-                        if (message_.direction == 0)
-                        {
-                            selected_messages_incoming_file.add(message_.id);
-                        }
-                    }
-
-                    // show save when all selected rows are files, incoming or
-                    // outgoing (same test as the share action)
-                    if ((!selected_messages.isEmpty()) && selected_messages_text_only.isEmpty())
-                    {
-                        amode_save_menu_item.setVisible(true);
-                    }
-                    else
-                    {
-                        amode_save_menu_item.setVisible(false);
-                    }
-
-                    ToolbarActionMode.update_share_menu_visibility(amode);
-
-                    if (selected_messages.size() == 1)
-                    {
-                        amode_info_menu_item.setVisible(true);
-                        ToolbarActionMode.update_fullscreen_menu_visibility(amode);
-                    }
-                    else
-                    {
-                        amode_info_menu_item.setVisible(false);
-                        ToolbarActionMode.update_fullscreen_menu_visibility(amode);
-                    }
-
-                    if (amode != null)
-                    {
-                        amode.setTitle(MainActivity.context_s.getString(R.string.chat_selected, selected_messages.size()));
-                    }
+                    update_selection_menu(message_);
                 }
                 else
                 {
@@ -3183,6 +3149,52 @@ public class MessageListActivity extends AppCompatActivity
         }
         MessageListFragment.refresh_selection_marks();
         return is_selected;
+    }
+
+    /** Part of onClick_message_helper(): updates the menu after a click while selecting. */
+    private static void update_selection_menu(final Message message_) throws Exception
+    {
+        selected_messages.add(message_.id);
+        if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value)
+        {
+            selected_messages_text_only.add(message_.id);
+        }
+        else if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_FILE.value)
+        {
+            if (message_.direction == 0)
+            {
+                selected_messages_incoming_file.add(message_.id);
+            }
+        }
+
+        // show save when all selected rows are files, incoming or
+        // outgoing (same test as the share action)
+        if ((!selected_messages.isEmpty()) && selected_messages_text_only.isEmpty())
+        {
+            amode_save_menu_item.setVisible(true);
+        }
+        else
+        {
+            amode_save_menu_item.setVisible(false);
+        }
+
+        ToolbarActionMode.update_share_menu_visibility(amode);
+
+        if (selected_messages.size() == 1)
+        {
+            amode_info_menu_item.setVisible(true);
+            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
+        }
+        else
+        {
+            amode_info_menu_item.setVisible(false);
+            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
+        }
+
+        if (amode != null)
+        {
+            amode.setTitle(MainActivity.context_s.getString(R.string.chat_selected, selected_messages.size()));
+        }
     }
 
     /**
@@ -3269,58 +3281,7 @@ public class MessageListActivity extends AppCompatActivity
                 {
                     try
                     {
-                        final ToolbarActionMode callback = new ToolbarActionMode(context);
-                        amode = message_list_activity.startSupportActionMode(callback);
-                        amode_callback = callback;
-                        ChatUI.styleActionMode(message_list_activity);
-                        ChatUI.dimComposer(message_list_activity, true);
-                        amode_save_menu_item = amode.getMenu().findItem(R.id.action_save);
-                        amode_info_menu_item = amode.getMenu().findItem(R.id.action_info);
-                        ChatUI.select(v, true);
-                        ret.is_selected = true;
-                        selected_messages.add(message_.id);
-                        if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value)
-                        {
-                            selected_messages_text_only.add(message_.id);
-                        }
-                        else if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_FILE.value)
-                        {
-                            if (message_.direction == 0)
-                            {
-                                selected_messages_incoming_file.add(message_.id);
-                            }
-                        }
-
-                        // show save when all selected rows are files, incoming or
-                        // outgoing (same test as the share action)
-                        if ((!selected_messages.isEmpty()) && selected_messages_text_only.isEmpty())
-                        {
-                            amode_save_menu_item.setVisible(true);
-                        }
-                        else
-                        {
-                            amode_save_menu_item.setVisible(false);
-                        }
-
-                        ToolbarActionMode.update_share_menu_visibility(amode);
-
-                        if (selected_messages.size() == 1)
-                        {
-                            amode_info_menu_item.setVisible(true);
-                            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
-                        }
-                        else
-                        {
-                            amode_info_menu_item.setVisible(false);
-                            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
-                        }
-
-                        if (amode != null)
-                        {
-                            amode.setTitle(MainActivity.context_s.getString(R.string.chat_selected, selected_messages.size()));
-                        }
-                        MessageListFragment.refresh_selection_marks();
-                        ret.ret_value = true;
+                        start_selection_mode(context, v, message_, ret);
                         return ret;
                     }
                     catch (Exception e)
@@ -3337,6 +3298,63 @@ public class MessageListActivity extends AppCompatActivity
 
         ret.ret_value = true;
         return ret;
+    }
+
+    /** Part of onLongClick_message_helper(): starts selecting messages after a long press. */
+    private static void start_selection_mode(final Context context, final View v, final Message message_, final long_click_message_return ret) throws Exception
+    {
+        final ToolbarActionMode callback = new ToolbarActionMode(context);
+        amode = message_list_activity.startSupportActionMode(callback);
+        amode_callback = callback;
+        ChatUI.styleActionMode(message_list_activity);
+        ChatUI.dimComposer(message_list_activity, true);
+        amode_save_menu_item = amode.getMenu().findItem(R.id.action_save);
+        amode_info_menu_item = amode.getMenu().findItem(R.id.action_info);
+        ChatUI.select(v, true);
+        ret.is_selected = true;
+        selected_messages.add(message_.id);
+        if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value)
+        {
+            selected_messages_text_only.add(message_.id);
+        }
+        else if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_FILE.value)
+        {
+            if (message_.direction == 0)
+            {
+                selected_messages_incoming_file.add(message_.id);
+            }
+        }
+
+        // show save when all selected rows are files, incoming or
+        // outgoing (same test as the share action)
+        if ((!selected_messages.isEmpty()) && selected_messages_text_only.isEmpty())
+        {
+            amode_save_menu_item.setVisible(true);
+        }
+        else
+        {
+            amode_save_menu_item.setVisible(false);
+        }
+
+        ToolbarActionMode.update_share_menu_visibility(amode);
+
+        if (selected_messages.size() == 1)
+        {
+            amode_info_menu_item.setVisible(true);
+            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
+        }
+        else
+        {
+            amode_info_menu_item.setVisible(false);
+            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
+        }
+
+        if (amode != null)
+        {
+            amode.setTitle(MainActivity.context_s.getString(R.string.chat_selected, selected_messages.size()));
+        }
+        MessageListFragment.refresh_selection_marks();
+        ret.ret_value = true;
     }
 
     static void show_messagelist_for_friend(Context c, String friend_pubkey, String fill_out_text)
