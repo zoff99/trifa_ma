@@ -249,30 +249,12 @@ public class ShareActivity extends AppCompatActivity
                         {
                             if (Intent.ACTION_SEND.equals(action) && type != null)
                             {
-                                if (("text/plain".equals(type)) && (intent.getStringExtra(Intent.EXTRA_TEXT) != null))
-                                {
-                                    Log.i(TAG,"handle:001");
-                                    handleSendText(intent, item_id);
-                                }
-                                else
-                                {
-                                    Log.i(TAG,"handle:002");
-                                    handleSendImage(intent, item_id, 0);
-                                }
+                                handle_single_share(item_id);
                                 return;
                             }
                             else if (Intent.ACTION_SEND_MULTIPLE.equals(action) && type != null)
                             {
-                                if (type.startsWith("image/"))
-                                {
-                                    Log.i(TAG,"handle:003");
-                                    handleSendMultipleImages(intent, item_id, 0);
-                                }
-                                else
-                                {
-                                    Log.i(TAG,"handle:004");
-                                    handleSendMultipleImages(intent, item_id, 0);
-                                }
+                                handle_multiple_share(item_id);
                                 return;
                             }
                         }
@@ -315,6 +297,36 @@ public class ShareActivity extends AppCompatActivity
                     e.printStackTrace();
                 }
             }
+        }
+    }
+
+    /** Part of onActivityResult(): handles one shared text or image. */
+    private void handle_single_share(final String item_id) throws Exception
+    {
+        if (("text/plain".equals(type)) && (intent.getStringExtra(Intent.EXTRA_TEXT) != null))
+        {
+            Log.i(TAG,"handle:001");
+            handleSendText(intent, item_id);
+        }
+        else
+        {
+            Log.i(TAG,"handle:002");
+            handleSendImage(intent, item_id, 0);
+        }
+    }
+
+    /** Part of onActivityResult(): handles several shared images. */
+    private void handle_multiple_share(final String item_id) throws Exception
+    {
+        if (type.startsWith("image/"))
+        {
+            Log.i(TAG,"handle:003");
+            handleSendMultipleImages(intent, item_id, 0);
+        }
+        else
+        {
+            Log.i(TAG,"handle:004");
+            handleSendMultipleImages(intent, item_id, 0);
         }
     }
 
