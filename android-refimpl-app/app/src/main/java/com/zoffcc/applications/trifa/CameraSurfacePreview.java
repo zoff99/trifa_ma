@@ -246,28 +246,41 @@ public class CameraSurfacePreview extends SurfaceView implements SurfaceHolder.C
         //       camera_surfaceview in acticty_calling.xml
         //       !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
 
-        if (mPreviewSize != null)
+        measure_preview_size(widthMeasureSpec, heightMeasureSpec, width, height);
+    }
+
+    /** Part of onMeasure(): measures the camera preview keeping its aspect ratio. */
+    private void measure_preview_size(final int widthMeasureSpec, final int heightMeasureSpec, final int width, final int height)
+    {
+        try
         {
-            float ratio;
-            if (mPreviewSize.height >= mPreviewSize.width)
+            if (mPreviewSize != null)
             {
-                ratio = (float) mPreviewSize.height / (float) mPreviewSize.width;
+                float ratio;
+                if (mPreviewSize.height >= mPreviewSize.width)
+                {
+                    ratio = (float) mPreviewSize.height / (float) mPreviewSize.width;
+                }
+                else
+                {
+                    ratio = (float) mPreviewSize.width / (float) mPreviewSize.height;
+                }
+
+                Log.i(TAG, "ratio=" + ratio + " w=" + width + " h=" + height + " wmin=" + widthMeasureSpec + " hmin=" +
+                           heightMeasureSpec);
+
+                // One of these methods should be used, second method squishes preview slightly
+                setMeasuredDimension(width, (int) (width * ratio));
+                //  setMeasuredDimension((int) (width * ratio), height);
             }
             else
             {
-                ratio = (float) mPreviewSize.width / (float) mPreviewSize.height;
+                setMeasuredDimension(width, height);
             }
-
-            Log.i(TAG, "ratio=" + ratio + " w=" + width + " h=" + height + " wmin=" + widthMeasureSpec + " hmin=" +
-                       heightMeasureSpec);
-
-            // One of these methods should be used, second method squishes preview slightly
-            setMeasuredDimension(width, (int) (width * ratio));
-            //  setMeasuredDimension((int) (width * ratio), height);
         }
-        else
+        catch (Exception e)
         {
-            setMeasuredDimension(width, height);
+            e.printStackTrace();
         }
     }
 
