@@ -91,7 +91,7 @@ public class MessageListHolder_text_incoming_not_read extends RecyclerView.ViewH
 
 
 
-        HelperGeneric.fill_friend_avatar_icon(m, context, img_avatar);
+        AvatarHelper.fill_friend_avatar_icon(m, context, img_avatar);
 
         // --------- timestamp (show only if different from previous message) ---------
         // --------- timestamp (show only if different from previous message) ---------
@@ -158,7 +158,7 @@ public class MessageListHolder_text_incoming_not_read extends RecyclerView.ViewH
         // Log.i(TAG, "bindMessageList2: " + a + " " + r + " " + g + " " + b);
         // ***************
 
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+        AvatarHelper.set_avatar_img_height_in_chat(img_avatar);
     }
 
     /** Part of bindMessageList(): shows the text and the selection highlight. */

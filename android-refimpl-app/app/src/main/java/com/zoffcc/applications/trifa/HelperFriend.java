@@ -549,7 +549,7 @@ public class HelperFriend
                     avatar_update_timestamp(System.currentTimeMillis()).
                     execute();
 
-            HelperGeneric.update_display_friend_avatar(friend_pubkey, avatar_path_name, avatar_file_name);
+            AvatarHelper.update_display_friend_avatar(friend_pubkey, avatar_path_name, avatar_file_name);
         }
         catch (Exception e)
         {
@@ -610,7 +610,7 @@ public class HelperFriend
                         execute();
             }
 
-            HelperGeneric.update_display_friend_avatar(friend_pubkey, avatar_path_name, avatar_file_name);
+            AvatarHelper.update_display_friend_avatar(friend_pubkey, avatar_path_name, avatar_file_name);
         }
         catch (Exception e)
         {

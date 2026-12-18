@@ -106,7 +106,7 @@ public class MessageListHolder_text_outgoing_read extends RecyclerView.ViewHolde
 
 
 
-        HelperGeneric.fill_own_avatar_icon(context, img_avatar);
+        AvatarHelper.fill_own_avatar_icon(context, img_avatar);
 
         // --------- timestamp (show only if different from previous message) ---------
         // --------- timestamp (show only if different from previous message) ---------
@@ -153,7 +153,7 @@ public class MessageListHolder_text_outgoing_read extends RecyclerView.ViewHolde
         // --------- timestamp (show only if different from previous message) ---------
         // --------- timestamp (show only if different from previous message) ---------
 
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+        AvatarHelper.set_avatar_img_height_in_chat(img_avatar);
     }
 
     /** Part of bindMessageList(): shows the text and the selection highlight. */

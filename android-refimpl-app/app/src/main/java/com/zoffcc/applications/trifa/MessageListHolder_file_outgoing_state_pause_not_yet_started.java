@@ -173,8 +173,8 @@ public class MessageListHolder_file_outgoing_state_pause_not_yet_started extends
         button_cancel_pill.setOnClickListener(cancel_click);
         button_cancel.setOnClickListener(cancel_click);
 
-        HelperGeneric.fill_own_avatar_icon(context, img_avatar);
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+        AvatarHelper.fill_own_avatar_icon(context, img_avatar);
+        AvatarHelper.set_avatar_img_height_in_chat(img_avatar);
     }
 
     /** Asks "really cancel?" before canceling the outgoing transfer. */

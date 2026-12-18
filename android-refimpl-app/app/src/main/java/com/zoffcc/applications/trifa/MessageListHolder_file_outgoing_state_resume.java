@@ -208,8 +208,8 @@ public class MessageListHolder_file_outgoing_state_resume extends RecyclerView.V
             }
         });
 
-        HelperGeneric.fill_own_avatar_icon(context, img_avatar);
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+        AvatarHelper.fill_own_avatar_icon(context, img_avatar);
+        AvatarHelper.set_avatar_img_height_in_chat(img_avatar);
     }
 
     /** Part of bindMessageList(): shows progress, percent and speed. */

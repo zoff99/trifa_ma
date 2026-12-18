@@ -395,7 +395,7 @@ final class ChatUI
         m.tox_friendpubkey = pubkey;
         de.hdodenhof.circleimageview.CircleImageView avatar = a.findViewById(R.id.chat_avatar);
         avatar.clearColorFilter();
-        HelperGeneric.fill_friend_avatar_icon(m, a, avatar);
+        AvatarHelper.fill_friend_avatar_icon(m, a, avatar);
     }
 
     static void friendPresence(Activity a, boolean online, int toxUserStatus, long lastOnlineMillis)

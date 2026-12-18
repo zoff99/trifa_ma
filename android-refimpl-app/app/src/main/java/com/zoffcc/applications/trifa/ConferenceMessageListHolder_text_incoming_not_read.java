@@ -284,7 +284,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
 
         bindSystemMessageAvatar(m, have_avatar_for_pubkey, smiley_face);
 
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+        AvatarHelper.set_avatar_img_height_in_chat(img_avatar);
     }
 
     /** Part of bindMessageList(): loads the avatar of the peer. */
