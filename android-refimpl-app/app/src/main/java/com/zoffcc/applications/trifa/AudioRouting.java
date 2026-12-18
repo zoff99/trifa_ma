@@ -1,5 +1,6 @@
 package com.zoffcc.applications.trifa;
 
+import android.content.Context;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.os.Build;
@@ -364,5 +365,47 @@ public class AudioRouting
             }
         }
         Log.i(TAG, "stop_audio_system:DONE");
+    }
+
+    /** Value of Callstate.audio_device: wired headset. */
+    private static final int AUDIO_DEVICE_WIRED_HEADSET = 1;
+    /** Value of Callstate.audio_device: bluetooth headset. */
+    private static final int AUDIO_DEVICE_BLUETOOTH = 2;
+
+    /**
+     * Start of a group or conference audio session: when a headset is there,
+     * the audio goes to it (bluetooth first, then wired). Without a headset
+     * nothing changes.
+     */
+    static void route_audio_to_headset_if_present(final Context context, final DetectHeadset detect_headset)
+    {
+        try
+        {
+            final AudioManager manager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+            if (!detect_headset._Detect())
+            {
+                Log.i(TAG, "route_audio_to_headset_if_present:no headset");
+                return;
+            }
+
+            if (HeadsetStateReceiver.isBluetoothConnected())
+            {
+                Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
+                manager.startBluetoothSco();
+                Callstate.get().audio_device = AUDIO_DEVICE_BLUETOOTH;
+            }
+            else
+            {
+                // headset plugged in
+                Log.i(TAG, "AUDIOROUTE:headset:plugged in");
+                Callstate.get().audio_device = AUDIO_DEVICE_WIRED_HEADSET;
+                set_audio_to_headset(manager);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "route_audio_to_headset_if_present:EE:" + e.getMessage());
+        }
     }
 }
