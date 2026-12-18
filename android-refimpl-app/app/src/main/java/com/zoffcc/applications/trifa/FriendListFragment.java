@@ -322,40 +322,7 @@ public class FriendListFragment extends Fragment
                     return;
                 }
 
-                if (dir > 0)
-                {
-                    reveal.setBackgroundResource(R.drawable.swipe_reveal_pin_bg);
-                    if (pin_icon != null)
-                    {
-                        pin_icon.setVisibility(View.VISIBLE);
-                    }
-                    if (unpin_icon != null)
-                    {
-                        unpin_icon.setVisibility(View.GONE);
-                    }
-                }
-                else
-                {
-                    reveal.setBackgroundResource(R.drawable.swipe_reveal_unpin_bg);
-                    if (pin_icon != null)
-                    {
-                        pin_icon.setVisibility(View.GONE);
-                    }
-                    if (unpin_icon != null)
-                    {
-                        unpin_icon.setVisibility(View.VISIBLE);
-                    }
-                }
-
-                // direction changed (or first frame of this swipe)? start both icons
-                // from the calm idle look so no stale armed color/scale is left over.
-                if (dir != last_swipe_dir)
-                {
-                    last_swipe_dir = dir;
-                    swipe_armed = false;
-                    set_icon_idle(pin_icon);
-                    set_icon_idle(unpin_icon);
-                }
+                apply_swipe_direction_look(reveal, pin_icon, unpin_icon, dir);
 
                 // has the swipe crossed the commit threshold for THIS direction?
                 boolean armed = false;
@@ -397,6 +364,52 @@ public class FriendListFragment extends Fragment
                         active_icon.setColorFilter(color);
                         active_icon.animate().scaleX(scale).scaleY(scale).setDuration(SWIPE_ICON_ANIM_MS).start();
                     }
+                }
+            }
+
+            /** Part of apply_swipe_visuals(): shows the pin or unpin icon for the swipe direction. */
+            private void apply_swipe_direction_look(final View reveal, final ImageView pin_icon, final ImageView unpin_icon, final int dir)
+            {
+                try
+                {
+                    if (dir > 0)
+                    {
+                        reveal.setBackgroundResource(R.drawable.swipe_reveal_pin_bg);
+                        if (pin_icon != null)
+                        {
+                            pin_icon.setVisibility(View.VISIBLE);
+                        }
+                        if (unpin_icon != null)
+                        {
+                            unpin_icon.setVisibility(View.GONE);
+                        }
+                    }
+                    else
+                    {
+                        reveal.setBackgroundResource(R.drawable.swipe_reveal_unpin_bg);
+                        if (pin_icon != null)
+                        {
+                            pin_icon.setVisibility(View.GONE);
+                        }
+                        if (unpin_icon != null)
+                        {
+                            unpin_icon.setVisibility(View.VISIBLE);
+                        }
+                    }
+
+                    // direction changed (or first frame of this swipe)? start both icons
+                    // from the calm idle look so no stale armed color/scale is left over.
+                    if (dir != last_swipe_dir)
+                    {
+                        last_swipe_dir = dir;
+                        swipe_armed = false;
+                        set_icon_idle(pin_icon);
+                        set_icon_idle(unpin_icon);
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
                 }
             }
 
@@ -672,41 +685,7 @@ public class FriendListFragment extends Fragment
     @Override
     public void onResume()
     {
-        super.onResume();
-
-        Log.i(TAG, "onResume");
-
-        // reset friend update trigger timestamp
-        add_all_friends_clear_last_trigger_ts = 0;
-
-        try
-        {
-            FriendListHolder.remove_progress_dialog();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        try
-        {
-            ConferenceListHolder.remove_progress_dialog();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        try
-        {
-            GroupListHolder.remove_progress_dialog();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        Log.i(TAG, "onResume");
+        on_resume_refresh();
 
         try
         {
@@ -887,6 +866,53 @@ public class FriendListFragment extends Fragment
         }
 
         friend_list_fragment = this;
+    }
+
+    /** Part of onResume(): refreshes the friend list when the screen comes back. */
+    private void on_resume_refresh()
+    {
+        try
+        {
+            super.onResume();
+
+            Log.i(TAG, "onResume");
+
+            // reset friend update trigger timestamp
+            add_all_friends_clear_last_trigger_ts = 0;
+
+            try
+            {
+                FriendListHolder.remove_progress_dialog();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            try
+            {
+                ConferenceListHolder.remove_progress_dialog();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            try
+            {
+                GroupListHolder.remove_progress_dialog();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            Log.i(TAG, "onResume");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     void add_all_friends_clear_real(final int delay)
