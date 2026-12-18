@@ -24,6 +24,26 @@ public class UiFormat
     private static final double BYTES_UI_TENTHS = 10.0;
     private static final String[] BYTES_UI_UNITS = {"B", "KB", "MB", "GB", "TB"};
 
+    /**
+     * Returns a translated text from strings.xml for code that has no Context at hand.
+     * Never throws: while the app context is not ready an empty text is returned.
+     */
+    public static String text(final int string_res_id)
+    {
+        try
+        {
+            if (MainActivity.context_s != null)
+            {
+                return MainActivity.context_s.getString(string_res_id);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return "";
+    }
+
     public static String format_timeduration_from_seconds(long seconds)
     {
         String positive = "";
