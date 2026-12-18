@@ -158,49 +158,8 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
 
 
 
-            boolean have_avatar_for_pubkey = false;
-            // Log.i(TAG, "have_avatar_for_pubkey:00a01:" + have_avatar_for_pubkey);
-
-            FriendList fl_temp = null;
-            try
-            {
-                // Log.i(TAG, "have_avatar_for_pubkey:00a01x:" + message__tox_peername + ":" + message__tox_peerpubkey);
-
-                fl_temp = (FriendList) orma.selectFromFriendList().
-                        tox_public_key_stringEq(message__tox_peerpubkey).get(0);
-
-                if ((fl_temp.avatar_filename != null) && (fl_temp.avatar_pathname != null))
-                {
-                    info.guardianproject.iocipher.File f1 = null;
-                    try
-                    {
-                        f1 = new info.guardianproject.iocipher.File(
-                                fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename);
-                        if (f1.length() > 0)
-                        {
-                            have_avatar_for_pubkey = true;
-                            // Log.i(TAG, "have_avatar_for_pubkey:00a02:" + have_avatar_for_pubkey + ":" + fl_temp.avatar_pathname + ":" + fl_temp.avatar_filename);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-                else
-                {
-                    have_avatar_for_pubkey = false;
-                    // Log.i(TAG, "have_avatar_for_pubkey:00a03:" + have_avatar_for_pubkey);
-                    fl_temp = null;
-                }
-            }
-            catch (Exception e)
-            {
-                // e.printStackTrace();
-                have_avatar_for_pubkey = false;
-                // Log.i(TAG, "have_avatar_for_pubkey:00a04:" + have_avatar_for_pubkey);
-                fl_temp = null;
-            }
+            final FriendList fl_temp = AvatarHelper.friend_with_avatar_file(message__tox_peerpubkey);
+            boolean have_avatar_for_pubkey = (fl_temp != null);
 
             have_avatar_for_pubkey = bind_peer_avatar_image(m, peer_color_fg, peer_color_bg, have_avatar_for_pubkey, fl_temp);
         }
