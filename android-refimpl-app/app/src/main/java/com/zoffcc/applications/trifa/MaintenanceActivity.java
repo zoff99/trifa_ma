@@ -139,6 +139,8 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
 
     // ---- named constants (extracted from inline magic numbers) ----
+    // shown in the statistics text when a value could not be read
+    private static final String STATS_ERROR_TEXT = "*ERROR*";
     private static final int VALUE_20 = 20;
     private static final int VALUE_800 = 800;
     private static final int VALUE_9 = 9;
@@ -227,7 +229,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         show_debug_versions();
         show_last_exit_reason();
 
-        String num_msgs = "*ERROR*";
+        String num_msgs = STATS_ERROR_TEXT;
         try
         {
             num_msgs = "" + orma.selectFromMessage().count();
@@ -237,7 +239,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             e.printStackTrace();
         }
 
-        String num_confmsgs = "*ERROR*";
+        String num_confmsgs = STATS_ERROR_TEXT;
         try
         {
             num_confmsgs = "" + orma.selectFromConferenceMessage().count();
@@ -490,7 +492,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     {
         try
         {
-            String num_groupmsgs = "*ERROR*";
+            String num_groupmsgs = STATS_ERROR_TEXT;
             try
             {
                 num_groupmsgs = "" + orma.selectFromGroupMessage().count();
@@ -500,7 +502,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 e.printStackTrace();
             }
 
-            String num_dbfriends = "*ERROR*";
+            String num_dbfriends = STATS_ERROR_TEXT;
             try
             {
                 num_dbfriends = "" + orma.selectFromFriendList().count();
@@ -510,7 +512,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 e.printStackTrace();
             }
 
-            String num_dbconfs = "*ERROR*";
+            String num_dbconfs = STATS_ERROR_TEXT;
             try
             {
                 num_dbconfs = "" + orma.selectFromConferenceDB().count();
@@ -520,7 +522,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 e.printStackTrace();
             }
 
-            String num_dbgroups = "*ERROR*";
+            String num_dbgroups = STATS_ERROR_TEXT;
             try
             {
                 num_dbgroups = "" + orma.selectFromGroupDB().count();
@@ -530,30 +532,8 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 e.printStackTrace();
             }
 
-            String vfs_size = "*ERROR*";
-            try
-            {
-                String dbFile = getDir("vfs", MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_VFS_NAME;
-                File database_dir = new File(new File(dbFile).getParent());
-                vfs_size = files_and_sizes_in_dir(database_dir);
-
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            String dbmain_size = "*ERROR*";
-            try
-            {
-                String dbs_path = getDir("dbs", MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_DB_NAME;
-                File database_dir = new File(new File(dbs_path).getParent());
-                dbmain_size = files_and_sizes_in_dir(database_dir);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
+            final String vfs_size = files_and_sizes_next_to("vfs", MAIN_VFS_NAME);
+            final String dbmain_size = files_and_sizes_next_to("dbs", MAIN_DB_NAME);
 
             final String stats_text = getString(R.string.maint_db_title) + "\n" +
                                       getString(R.string.info_messages_count) + " " + num_msgs + "\n" +
@@ -571,6 +551,26 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         {
             e.printStackTrace();
         }
+    }
+
+    /**
+     * Part of show_storage_sizes(): lists the files (with sizes) of the folder that
+     * holds the given file of a private app folder, for example "dbs" and the main DB.
+     * Returns "*ERROR*" when the folder can not be read.
+     */
+    private String files_and_sizes_next_to(final String app_dir_name, final String file_name)
+    {
+        try
+        {
+            final String file_path = getDir(app_dir_name, MODE_PRIVATE).getAbsolutePath() + "/" + file_name;
+            final File parent_dir = new File(new File(file_path).getParent());
+            return files_and_sizes_in_dir(parent_dir);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return STATS_ERROR_TEXT;
     }
 
     private void setupTestRingtoneClickListener()
