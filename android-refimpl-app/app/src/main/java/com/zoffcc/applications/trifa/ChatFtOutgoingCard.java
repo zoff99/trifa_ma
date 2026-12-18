@@ -639,7 +639,8 @@ final class ChatFtOutgoingCard
 
     /**
      * Puts a card back into its normal look: file row visible, no large
-     * picture. show_state() calls this, so a recycled row starts clean.
+     * picture, no play mark. show_state() calls this, so a recycled row
+     * starts clean.
      */
     static void reset_big_content(View itemView)
     {
@@ -659,6 +660,8 @@ final class ChatFtOutgoingCard
                 // stop a load that is still running for the message shown before
                 GlideApp.with(big_image.getContext()).clear(big_image);
             }
+            // the same for the thumbnail and the play mark of a video
+            ChatVideoBubble.reset(itemView);
         }
         catch (Exception e)
         {
