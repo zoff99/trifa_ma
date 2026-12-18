@@ -790,4 +790,15 @@
     <string name="info_qr_code">ToxID QR コード</string>
     <string name="info_toxid_copied">ToxID をコピーしました</string>
     <string name="profile_avatar_picker_failed">画像の選択画面を開けません</string>
+    <string name="info_stop">停止</string>
+    <string name="roundtrip_intro">静かな部屋でテストを行い、\n音を立てないでください。\nビープ音を待ってから、\n遅延の値を読み取ってください。\n\nテスト後は TRIfA を終了して再起動してください。</string>
+    <string name="roundtrip_fast_audio_path">高速オーディオパス</string>
+    <string name="roundtrip_slow_audio_path">低速オーディオパス</string>
+    <string name="roundtrip_press_start">「開始」を押すと音声遅延テストを開始します</string>
+    <string name="roundtrip_start">開始</string>
+    <string name="roundtrip_stopping">停止中 ...</string>
+    <string name="roundtrip_running">実行中 ...</string>
+    <string name="roundtrip_test_stopped">テストを停止しました</string>
+    <string name="roundtrip_test_finished">テストが完了しました</string>
+    <string name="roundtrip_latency_ms">遅延 (ms) =</string>
 </resources>

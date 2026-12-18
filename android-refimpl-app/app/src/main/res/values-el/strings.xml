@@ -799,4 +799,15 @@
     <string name="info_qr_code">Κωδικός QR ToxID</string>
     <string name="info_toxid_copied">Το ToxID αντιγράφηκε</string>
     <string name="profile_avatar_picker_failed">Αδύνατο το άνοιγμα επιλογής εικόνας</string>
+    <string name="info_stop">Διακοπή</string>
+    <string name="roundtrip_intro">Κάντε τη δοκιμή σε ήσυχο δωμάτιο\nκαι μην κάνετε κανέναν θόρυβο.\nΠεριμένετε τους ήχους μπιπ\nκαι μετά διαβάστε την τιμή καθυστέρησης.\n\nΜετά τη δοκιμή κλείστε το TRIfA και ξεκινήστε το ξανά.</string>
+    <string name="roundtrip_fast_audio_path">γρήγορη διαδρομή ήχου</string>
+    <string name="roundtrip_slow_audio_path">αργή διαδρομή ήχου</string>
+    <string name="roundtrip_press_start">πατήστε Έναρξη για να ξεκινήσει η δοκιμή καθυστέρησης ήχου</string>
+    <string name="roundtrip_start">Έναρξη</string>
+    <string name="roundtrip_stopping">γίνεται διακοπή ...</string>
+    <string name="roundtrip_running">εκτελείται ...</string>
+    <string name="roundtrip_test_stopped">η δοκιμή διακόπηκε</string>
+    <string name="roundtrip_test_finished">η δοκιμή ολοκληρώθηκε</string>
+    <string name="roundtrip_latency_ms">καθυστέρηση σε ms =</string>
 </resources>

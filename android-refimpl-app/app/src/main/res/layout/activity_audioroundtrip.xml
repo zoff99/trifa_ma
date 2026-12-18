@@ -20,9 +20,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical|center_horizontal"
         android:gravity="center"
-        android:text="Do the Test in a quiet room,\nand do not make any sound.\nWait for the beep sounds,\nthen read the latency value.\n\nAfter the test please exit TRIfA and restart it."
-        android:textSize="13sp"
-        tools:ignore="HardcodedText" />
+        android:text="@string/roundtrip_intro"
+        android:textSize="13sp" />
 
     <TextView
         android:id="@+id/roundtrip_info_textview"
@@ -31,9 +30,8 @@
         android:layout_gravity="center_vertical|center_horizontal"
         android:layout_weight="1"
         android:gravity="center"
-        android:text="device audio info"
-        android:textSize="13sp"
-        tools:ignore="HardcodedText" />
+        tools:text="device audio info"
+        android:textSize="13sp" />
 
     <Button
         android:id="@+id/fastpath_toggle_button"
@@ -42,9 +40,8 @@
         android:layout_gravity="center_vertical|center_horizontal"
         android:layout_margin="10dp"
         android:gravity="center"
-        android:text="fast audio path"
-        android:textAllCaps="false"
-        tools:ignore="HardcodedText" />
+        android:text="@string/roundtrip_fast_audio_path"
+        android:textAllCaps="false" />
 
     <TextView
         android:id="@+id/roundtrip_time_textview"
@@ -53,9 +50,8 @@
         android:layout_gravity="center_vertical|center_horizontal"
         android:layout_weight="2"
         android:gravity="center"
-        android:text="press Start to start the Audio delay Test"
-        android:textSize="20sp"
-        tools:ignore="HardcodedText" />
+        android:text="@string/roundtrip_press_start"
+        android:textSize="20sp" />
 
     <Button
         android:id="@+id/roundtrip_start_button"
@@ -64,9 +60,8 @@
         android:layout_gravity="center_vertical|center_horizontal"
         android:layout_margin="10dp"
         android:gravity="center"
-        android:text="Start"
-        android:textAllCaps="false"
-        tools:ignore="HardcodedText" />
+        android:text="@string/roundtrip_start"
+        android:textAllCaps="false" />
 
     <TextView
         android:id="@+id/dummy2"

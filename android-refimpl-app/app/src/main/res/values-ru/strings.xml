@@ -825,4 +825,15 @@
     <string name="info_qr_code">QR-код ToxID</string>
     <string name="info_toxid_copied">ToxID скопирован</string>
     <string name="profile_avatar_picker_failed">Не удалось открыть выбор картинки</string>
+    <string name="info_stop">Стоп</string>
+    <string name="roundtrip_intro">Проводите тест в тихой комнате\nи не издавайте звуков.\nДождитесь звуковых сигналов,\nзатем прочитайте значение задержки.\n\nПосле теста закройте TRIfA и запустите снова.</string>
+    <string name="roundtrip_fast_audio_path">быстрый аудиопуть</string>
+    <string name="roundtrip_slow_audio_path">медленный аудиопуть</string>
+    <string name="roundtrip_press_start">нажмите Старт, чтобы начать тест задержки звука</string>
+    <string name="roundtrip_start">Старт</string>
+    <string name="roundtrip_stopping">остановка ...</string>
+    <string name="roundtrip_running">выполняется ...</string>
+    <string name="roundtrip_test_stopped">тест остановлен</string>
+    <string name="roundtrip_test_finished">тест завершён</string>
+    <string name="roundtrip_latency_ms">задержка в ms =</string>
 </resources>

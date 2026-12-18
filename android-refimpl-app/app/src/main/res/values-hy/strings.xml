@@ -792,4 +792,15 @@
     <string name="info_qr_code">ToxID QR կոդ</string>
     <string name="info_toxid_copied">ToxID-ն պատճենված է</string>
     <string name="profile_avatar_picker_failed">Չհաջողվեց բացել նկարի ընտրիչը</string>
+    <string name="info_stop">Կանգնեցնել</string>
+    <string name="roundtrip_intro">Թեստն արեք լուռ սենյակում\nև ոչ մի ձայն մի հանեք։\nՍպասեք ազդանշանային ձայներին,\nապա կարդացեք հապաղման արժեքը։\n\nԹեստից հետո փակեք TRIfA-ն և նորից գործարկեք։</string>
+    <string name="roundtrip_fast_audio_path">արագ աուդիո ուղի</string>
+    <string name="roundtrip_slow_audio_path">դանդաղ աուդիո ուղի</string>
+    <string name="roundtrip_press_start">սեղմեք Սկսել՝ աուդիո հապաղման թեստը սկսելու համար</string>
+    <string name="roundtrip_start">Սկսել</string>
+    <string name="roundtrip_stopping">կանգնեցվում է ...</string>
+    <string name="roundtrip_running">ընթացքում է ...</string>
+    <string name="roundtrip_test_stopped">թեստը կանգնեցվեց</string>
+    <string name="roundtrip_test_finished">թեստն ավարտվեց</string>
+    <string name="roundtrip_latency_ms">հապաղումը ms-ով =</string>
 </resources>

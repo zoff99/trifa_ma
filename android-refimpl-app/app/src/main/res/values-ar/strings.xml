@@ -826,4 +826,15 @@
     <string name="info_qr_code">رمز QR لـ ToxID</string>
     <string name="info_toxid_copied">نُسخ ToxID</string>
     <string name="profile_avatar_picker_failed">تعذر فتح منتقي الصور</string>
+    <string name="info_stop">إيقاف</string>
+    <string name="roundtrip_intro">قم بالاختبار في غرفة هادئة\nولا تصدر أي صوت.\nانتظر أصوات الصفير\nثم اقرأ قيمة التأخير.\n\nبعد الاختبار يرجى إغلاق TRIfA وإعادة تشغيله.</string>
+    <string name="roundtrip_fast_audio_path">مسار الصوت السريع</string>
+    <string name="roundtrip_slow_audio_path">مسار الصوت البطيء</string>
+    <string name="roundtrip_press_start">اضغط على ابدأ لبدء اختبار تأخير الصوت</string>
+    <string name="roundtrip_start">ابدأ</string>
+    <string name="roundtrip_stopping">جارٍ الإيقاف ...</string>
+    <string name="roundtrip_running">قيد التشغيل ...</string>
+    <string name="roundtrip_test_stopped">تم إيقاف الاختبار</string>
+    <string name="roundtrip_test_finished">انتهى الاختبار</string>
+    <string name="roundtrip_latency_ms">التأخير بوحدة ms =</string>
 </resources>

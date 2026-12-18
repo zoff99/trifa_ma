@@ -150,7 +150,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
         catch (Exception ignored)
         {
         }
-        fastpath_toggle_button.setText("slow audio path");
+        fastpath_toggle_button.setText(R.string.roundtrip_slow_audio_path);
 
         fastpath_toggle_button.setOnClickListener(new View.OnClickListener()
         {
@@ -165,13 +165,13 @@ public class AudioRoundtripActivity extends AppCompatActivity
                         {
                             fastpath_active = false;
                             switch_fast_audio_path(fastpath_active);
-                            fastpath_toggle_button.setText("slow audio path");
+                            fastpath_toggle_button.setText(R.string.roundtrip_slow_audio_path);
                         }
                         else
                         {
                             fastpath_active = true;
                             switch_fast_audio_path(fastpath_active);
-                            fastpath_toggle_button.setText("fast audio path");
+                            fastpath_toggle_button.setText(R.string.roundtrip_fast_audio_path);
                         }
                     }
                 }
@@ -191,8 +191,8 @@ public class AudioRoundtripActivity extends AppCompatActivity
                     if (test_running)
                     {
                         test_running = false;
-                        roundtrip_start_button.setText("Start");
-                        roundtrip_time_textview.setText("stopping ...");
+                        roundtrip_start_button.setText(R.string.roundtrip_start);
+                        roundtrip_time_textview.setText(R.string.roundtrip_stopping);
                         try
                         {
                             LatencyTestThread.join();
@@ -201,13 +201,13 @@ public class AudioRoundtripActivity extends AppCompatActivity
                         {
                             e.printStackTrace();
                         }
-                        roundtrip_time_textview.setText("test stopped");
+                        roundtrip_time_textview.setText(R.string.roundtrip_test_stopped);
                     }
                     else
                     {
                         test_running = true;
-                        roundtrip_start_button.setText("Stop");
-                        roundtrip_time_textview.setText("running ...");
+                        roundtrip_start_button.setText(R.string.info_stop);
+                        roundtrip_time_textview.setText(R.string.roundtrip_running);
                         start_test();
                     }
                 }
@@ -448,7 +448,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
                                         {
                                             Thread.sleep(1000);
                                             runOnUiThread(() -> roundtrip_time_textview.setText(
-                                                    String.valueOf("latency in ms = " + measured_audio_latency)));
+                                                    getString(R.string.roundtrip_latency_ms) + " " + measured_audio_latency));
                                         }
                                         catch (Exception ignored)
                                         {
@@ -616,6 +616,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
 
         setMicGainToggle(PREF__mic_gain_factor_toggle);
         setMicGainFactor(PREF_mic_gain_factor);
-        roundtrip_time_textview.setText("test finished");
+        roundtrip_time_textview.setText(R.string.roundtrip_test_finished);
     }
 }

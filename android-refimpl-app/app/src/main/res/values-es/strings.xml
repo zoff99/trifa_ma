@@ -819,4 +819,15 @@
     <string name="info_qr_code">Código QR ToxID</string>
     <string name="info_toxid_copied">ToxID copiado</string>
     <string name="profile_avatar_picker_failed">No se pudo abrir el selector de imágenes</string>
+    <string name="info_stop">Detener</string>
+    <string name="roundtrip_intro">Haz la prueba en una habitación silenciosa\ny no hagas ningún ruido.\nEspera los pitidos\ny luego lee el valor de latencia.\n\nDespués de la prueba, cierra TRIfA y vuelve a abrirlo.</string>
+    <string name="roundtrip_fast_audio_path">ruta de audio rápida</string>
+    <string name="roundtrip_slow_audio_path">ruta de audio lenta</string>
+    <string name="roundtrip_press_start">pulsa Iniciar para comenzar la prueba de retardo de audio</string>
+    <string name="roundtrip_start">Iniciar</string>
+    <string name="roundtrip_stopping">deteniendo ...</string>
+    <string name="roundtrip_running">en curso ...</string>
+    <string name="roundtrip_test_stopped">prueba detenida</string>
+    <string name="roundtrip_test_finished">prueba terminada</string>
+    <string name="roundtrip_latency_ms">latencia en ms =</string>
 </resources>

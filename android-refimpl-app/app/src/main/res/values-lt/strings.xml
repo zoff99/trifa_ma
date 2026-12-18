@@ -803,4 +803,15 @@
     <string name="info_qr_code">ToxID QR kodas</string>
     <string name="info_toxid_copied">ToxID nukopijuotas</string>
     <string name="profile_avatar_picker_failed">Nepavyko atidaryti vaizdų pasirinkimo</string>
+    <string name="info_stop">Stabdyti</string>
+    <string name="roundtrip_intro">Atlikite testą tylioje patalpoje\nir neskleiskite jokių garsų.\nPalaukite pyptelėjimų,\ntada perskaitykite vėlinimo reikšmę.\n\nPo testo uždarykite TRIfA ir paleiskite iš naujo.</string>
+    <string name="roundtrip_fast_audio_path">greitas garso kelias</string>
+    <string name="roundtrip_slow_audio_path">lėtas garso kelias</string>
+    <string name="roundtrip_press_start">paspauskite Pradėti, kad pradėtumėte garso vėlinimo testą</string>
+    <string name="roundtrip_start">Pradėti</string>
+    <string name="roundtrip_stopping">stabdoma ...</string>
+    <string name="roundtrip_running">vykdoma ...</string>
+    <string name="roundtrip_test_stopped">testas sustabdytas</string>
+    <string name="roundtrip_test_finished">testas baigtas</string>
+    <string name="roundtrip_latency_ms">vėlinimas ms =</string>
 </resources>

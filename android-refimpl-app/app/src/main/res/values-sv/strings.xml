@@ -811,4 +811,15 @@
     <string name="info_qr_code">ToxID QR-kod</string>
     <string name="info_toxid_copied">ToxID kopierat</string>
     <string name="profile_avatar_picker_failed">Kunde inte öppna bildväljaren</string>
+    <string name="info_stop">Stoppa</string>
+    <string name="roundtrip_intro">Gör testet i ett tyst rum\noch gör inget ljud.\nVänta på pipljuden\noch läs sedan av fördröjningsvärdet.\n\nAvsluta TRIfA efter testet och starta om det.</string>
+    <string name="roundtrip_fast_audio_path">snabb ljudväg</string>
+    <string name="roundtrip_slow_audio_path">långsam ljudväg</string>
+    <string name="roundtrip_press_start">tryck på Starta för att starta testet av ljudfördröjning</string>
+    <string name="roundtrip_start">Starta</string>
+    <string name="roundtrip_stopping">stoppar ...</string>
+    <string name="roundtrip_running">körs ...</string>
+    <string name="roundtrip_test_stopped">testet stoppat</string>
+    <string name="roundtrip_test_finished">testet klart</string>
+    <string name="roundtrip_latency_ms">fördröjning i ms =</string>
 </resources>

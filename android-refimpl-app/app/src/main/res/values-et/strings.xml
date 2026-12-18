@@ -792,4 +792,15 @@
     <string name="info_qr_code">ToxID QR-kood</string>
     <string name="info_toxid_copied">ToxID kopeeritud</string>
     <string name="profile_avatar_picker_failed">Pildivalijat ei saanud avada</string>
+    <string name="info_stop">Peata</string>
+    <string name="roundtrip_intro">Tee test vaikses ruumis\nja ära tee ühtegi häält.\nOota piiksusid\nja loe siis viivituse väärtus.\n\nPärast testi sulge TRIfA ja käivita see uuesti.</string>
+    <string name="roundtrip_fast_audio_path">kiire helitee</string>
+    <string name="roundtrip_slow_audio_path">aeglane helitee</string>
+    <string name="roundtrip_press_start">vajuta Alusta, et käivitada heli viivituse test</string>
+    <string name="roundtrip_start">Alusta</string>
+    <string name="roundtrip_stopping">peatamine ...</string>
+    <string name="roundtrip_running">töötab ...</string>
+    <string name="roundtrip_test_stopped">test peatatud</string>
+    <string name="roundtrip_test_finished">test lõpetatud</string>
+    <string name="roundtrip_latency_ms">viivitus ms =</string>
 </resources>

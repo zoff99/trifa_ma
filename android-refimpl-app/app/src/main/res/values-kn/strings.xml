@@ -833,4 +833,15 @@
     <string name="info_qr_code">ToxID QR ಕೋಡ್</string>
     <string name="info_toxid_copied">ToxID ನಕಲಾಯಿತು</string>
     <string name="profile_avatar_picker_failed">ಚಿತ್ರ ಆಯ್ಕೆ ತೆರೆಯಲಾಗಲಿಲ್ಲ</string>
+    <string name="info_stop">ನಿಲ್ಲಿಸಿ</string>
+    <string name="roundtrip_intro">ಪರೀಕ್ಷೆಯನ್ನು ಶಾಂತವಾದ ಕೋಣೆಯಲ್ಲಿ ಮಾಡಿ\nಮತ್ತು ಯಾವುದೇ ಶಬ್ದ ಮಾಡಬೇಡಿ.\nಬೀಪ್ ಶಬ್ದಗಳಿಗಾಗಿ ಕಾಯಿರಿ,\nನಂತರ ವಿಳಂಬದ ಮೌಲ್ಯವನ್ನು ಓದಿ.\n\nಪರೀಕ್ಷೆಯ ನಂತರ ದಯವಿಟ್ಟು TRIfA ಮುಚ್ಚಿ ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ.</string>
+    <string name="roundtrip_fast_audio_path">ವೇಗದ ಆಡಿಯೋ ಮಾರ್ಗ</string>
+    <string name="roundtrip_slow_audio_path">ನಿಧಾನದ ಆಡಿಯೋ ಮಾರ್ಗ</string>
+    <string name="roundtrip_press_start">ಆಡಿಯೋ ವಿಳಂಬ ಪರೀಕ್ಷೆ ಪ್ರಾರಂಭಿಸಲು ಪ್ರಾರಂಭಿಸಿ ಒತ್ತಿರಿ</string>
+    <string name="roundtrip_start">ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="roundtrip_stopping">ನಿಲ್ಲಿಸಲಾಗುತ್ತಿದೆ ...</string>
+    <string name="roundtrip_running">ಚಾಲನೆಯಲ್ಲಿದೆ ...</string>
+    <string name="roundtrip_test_stopped">ಪರೀಕ್ಷೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ</string>
+    <string name="roundtrip_test_finished">ಪರೀಕ್ಷೆ ಮುಗಿದಿದೆ</string>
+    <string name="roundtrip_latency_ms">ವಿಳಂಬ ms ನಲ್ಲಿ =</string>
 </resources>

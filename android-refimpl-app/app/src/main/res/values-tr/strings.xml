@@ -819,4 +819,15 @@
     <string name="info_qr_code">ToxID QR kodu</string>
     <string name="info_toxid_copied">ToxID panoya kopyalandı</string>
     <string name="profile_avatar_picker_failed">Resim seçici açılamadı</string>
+    <string name="info_stop">Durdur</string>
+    <string name="roundtrip_intro">Testi sessiz bir odada yapın\nve hiç ses çıkarmayın.\nBip seslerini bekleyin,\nsonra gecikme değerini okuyun.\n\nTestten sonra TRIfA\'dan çıkın ve yeniden başlatın.</string>
+    <string name="roundtrip_fast_audio_path">hızlı ses yolu</string>
+    <string name="roundtrip_slow_audio_path">yavaş ses yolu</string>
+    <string name="roundtrip_press_start">ses gecikme testini başlatmak için Başlat\'a basın</string>
+    <string name="roundtrip_start">Başlat</string>
+    <string name="roundtrip_stopping">durduruluyor ...</string>
+    <string name="roundtrip_running">çalışıyor ...</string>
+    <string name="roundtrip_test_stopped">test durduruldu</string>
+    <string name="roundtrip_test_finished">test tamamlandı</string>
+    <string name="roundtrip_latency_ms">ms cinsinden gecikme =</string>
 </resources>

@@ -814,4 +814,15 @@
     <string name="info_qr_code">کد QR شناسه Tox</string>
     <string name="info_toxid_copied">ToxID کپی شد</string>
     <string name="profile_avatar_picker_failed">باز کردن انتخاب تصویر ممکن نشد</string>
+    <string name="info_stop">توقف</string>
+    <string name="roundtrip_intro">آزمون را در اتاقی ساکت انجام دهید\nو هیچ صدایی ایجاد نکنید.\nمنتظر صداهای بوق بمانید\nسپس مقدار تأخیر را بخوانید.\n\nپس از آزمون لطفاً از TRIfA خارج شوید و آن را دوباره اجرا کنید.</string>
+    <string name="roundtrip_fast_audio_path">مسیر صدای سریع</string>
+    <string name="roundtrip_slow_audio_path">مسیر صدای کند</string>
+    <string name="roundtrip_press_start">برای شروع آزمون تأخیر صدا «شروع» را فشار دهید</string>
+    <string name="roundtrip_start">شروع</string>
+    <string name="roundtrip_stopping">در حال توقف ...</string>
+    <string name="roundtrip_running">در حال اجرا ...</string>
+    <string name="roundtrip_test_stopped">آزمون متوقف شد</string>
+    <string name="roundtrip_test_finished">آزمون پایان یافت</string>
+    <string name="roundtrip_latency_ms">تأخیر بر حسب ms =</string>
 </resources>

@@ -804,4 +804,15 @@
     <string name="info_qr_code">Kod QR ToxID</string>
     <string name="info_toxid_copied">ToxID skopiowany</string>
     <string name="profile_avatar_picker_failed">Nie można otworzyć wyboru obrazów</string>
+    <string name="info_stop">Stop</string>
+    <string name="roundtrip_intro">Wykonaj test w cichym pokoju\ni nie wydawaj żadnych dźwięków.\nPoczekaj na sygnały dźwiękowe,\na potem odczytaj wartość opóźnienia.\n\nPo teście zamknij TRIfA i uruchom ją ponownie.</string>
+    <string name="roundtrip_fast_audio_path">szybka ścieżka audio</string>
+    <string name="roundtrip_slow_audio_path">wolna ścieżka audio</string>
+    <string name="roundtrip_press_start">naciśnij Start, aby rozpocząć test opóźnienia dźwięku</string>
+    <string name="roundtrip_start">Start</string>
+    <string name="roundtrip_stopping">zatrzymywanie ...</string>
+    <string name="roundtrip_running">trwa ...</string>
+    <string name="roundtrip_test_stopped">test zatrzymany</string>
+    <string name="roundtrip_test_finished">test zakończony</string>
+    <string name="roundtrip_latency_ms">opóźnienie w ms =</string>
 </resources>

@@ -831,4 +831,15 @@
     <string name="info_qr_code">ToxID 二维码</string>
     <string name="info_toxid_copied">ToxID 已复制</string>
     <string name="profile_avatar_picker_failed">无法打开图片选择器</string>
+    <string name="info_stop">停止</string>
+    <string name="roundtrip_intro">请在安静的房间里进行测试,\n不要发出任何声音。\n等待提示音,\n然后读取延迟值。\n\n测试后请退出 TRIfA 并重新启动。</string>
+    <string name="roundtrip_fast_audio_path">快速音频路径</string>
+    <string name="roundtrip_slow_audio_path">慢速音频路径</string>
+    <string name="roundtrip_press_start">按“开始”启动音频延迟测试</string>
+    <string name="roundtrip_start">开始</string>
+    <string name="roundtrip_stopping">正在停止 ...</string>
+    <string name="roundtrip_running">正在运行 ...</string>
+    <string name="roundtrip_test_stopped">测试已停止</string>
+    <string name="roundtrip_test_finished">测试已完成</string>
+    <string name="roundtrip_latency_ms">延迟(ms)=</string>
 </resources>

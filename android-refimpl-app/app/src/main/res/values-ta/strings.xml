@@ -792,4 +792,15 @@
     <string name="info_qr_code">ToxID QR குறியீடு</string>
     <string name="info_toxid_copied">ToxID நகலெடுக்கப்பட்டது</string>
     <string name="profile_avatar_picker_failed">படத் தேர்வைத் திறக்க முடியவில்லை</string>
+    <string name="info_stop">நிறுத்து</string>
+    <string name="roundtrip_intro">சோதனையை அமைதியான அறையில் செய்யுங்கள்,\nஎந்த ஒலியும் எழுப்ப வேண்டாம்.\nபீப் ஒலிகளுக்காகக் காத்திருங்கள்,\nபிறகு தாமத மதிப்பைப் படியுங்கள்.\n\nசோதனைக்குப் பிறகு TRIfA-வை மூடி மீண்டும் தொடங்குங்கள்.</string>
+    <string name="roundtrip_fast_audio_path">வேகமான ஆடியோ பாதை</string>
+    <string name="roundtrip_slow_audio_path">மெதுவான ஆடியோ பாதை</string>
+    <string name="roundtrip_press_start">ஆடியோ தாமத சோதனையைத் தொடங்க தொடங்கு என்பதை அழுத்தவும்</string>
+    <string name="roundtrip_start">தொடங்கு</string>
+    <string name="roundtrip_stopping">நிறுத்தப்படுகிறது ...</string>
+    <string name="roundtrip_running">இயங்குகிறது ...</string>
+    <string name="roundtrip_test_stopped">சோதனை நிறுத்தப்பட்டது</string>
+    <string name="roundtrip_test_finished">சோதனை முடிந்தது</string>
+    <string name="roundtrip_latency_ms">தாமதம் ms இல் =</string>
 </resources>

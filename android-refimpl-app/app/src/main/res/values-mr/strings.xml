@@ -792,4 +792,15 @@
     <string name="info_qr_code">ToxID QR कोड</string>
     <string name="info_toxid_copied">ToxID कॉपी झाला</string>
     <string name="profile_avatar_picker_failed">प्रतिमा निवडक उघडता आला नाही</string>
+    <string name="info_stop">थांबवा</string>
+    <string name="roundtrip_intro">चाचणी शांत खोलीत करा\nआणि कोणताही आवाज करू नका.\nबीप आवाजांची वाट पहा,\nमग विलंबाचे मूल्य वाचा.\n\nचाचणीनंतर कृपया TRIfA बंद करून पुन्हा सुरू करा.</string>
+    <string name="roundtrip_fast_audio_path">जलद ऑडिओ मार्ग</string>
+    <string name="roundtrip_slow_audio_path">संथ ऑडिओ मार्ग</string>
+    <string name="roundtrip_press_start">ऑडिओ विलंब चाचणी सुरू करण्यासाठी सुरू करा दाबा</string>
+    <string name="roundtrip_start">सुरू करा</string>
+    <string name="roundtrip_stopping">थांबवत आहे ...</string>
+    <string name="roundtrip_running">चालू आहे ...</string>
+    <string name="roundtrip_test_stopped">चाचणी थांबवली</string>
+    <string name="roundtrip_test_finished">चाचणी पूर्ण झाली</string>
+    <string name="roundtrip_latency_ms">विलंब ms मध्ये =</string>
 </resources>

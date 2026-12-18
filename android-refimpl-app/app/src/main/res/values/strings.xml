@@ -943,4 +943,15 @@
     <string name="info_qr_code">ToxID QR code</string>
     <string name="info_toxid_copied">ToxID copied to clipboard</string>
     <string name="profile_avatar_picker_failed">Could not open the image picker</string>
+    <string name="info_stop">Stop</string>
+    <string name="roundtrip_intro">Do the Test in a quiet room,\nand do not make any sound.\nWait for the beep sounds,\nthen read the latency value.\n\nAfter the test please exit TRIfA and restart it.</string>
+    <string name="roundtrip_fast_audio_path">fast audio path</string>
+    <string name="roundtrip_slow_audio_path">slow audio path</string>
+    <string name="roundtrip_press_start">press Start to start the Audio delay Test</string>
+    <string name="roundtrip_start">Start</string>
+    <string name="roundtrip_stopping">stopping ...</string>
+    <string name="roundtrip_running">running ...</string>
+    <string name="roundtrip_test_stopped">test stopped</string>
+    <string name="roundtrip_test_finished">test finished</string>
+    <string name="roundtrip_latency_ms">latency in ms =</string>
 </resources>

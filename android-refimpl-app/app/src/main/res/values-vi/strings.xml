@@ -790,4 +790,15 @@
     <string name="info_qr_code">Mã QR ToxID</string>
     <string name="info_toxid_copied">Đã chép ToxID</string>
     <string name="profile_avatar_picker_failed">Không mở được trình chọn ảnh</string>
+    <string name="info_stop">Dừng</string>
+    <string name="roundtrip_intro">Hãy làm bài kiểm tra trong phòng yên tĩnh\nvà không gây ra tiếng động.\nChờ các tiếng bíp,\nsau đó đọc giá trị độ trễ.\n\nSau khi kiểm tra, hãy thoát TRIfA và khởi động lại.</string>
+    <string name="roundtrip_fast_audio_path">đường âm thanh nhanh</string>
+    <string name="roundtrip_slow_audio_path">đường âm thanh chậm</string>
+    <string name="roundtrip_press_start">nhấn Bắt đầu để chạy kiểm tra độ trễ âm thanh</string>
+    <string name="roundtrip_start">Bắt đầu</string>
+    <string name="roundtrip_stopping">đang dừng ...</string>
+    <string name="roundtrip_running">đang chạy ...</string>
+    <string name="roundtrip_test_stopped">đã dừng kiểm tra</string>
+    <string name="roundtrip_test_finished">kiểm tra hoàn tất</string>
+    <string name="roundtrip_latency_ms">độ trễ tính bằng ms =</string>
 </resources>
