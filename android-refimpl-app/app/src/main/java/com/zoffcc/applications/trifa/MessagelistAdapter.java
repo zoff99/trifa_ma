@@ -734,6 +734,27 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
     /**
      * Lazy per-position cache for EmojiUtils.isOnlyEmojis() (avoids re-scanning the text on every rebind).
      */
+    /**
+     * "Only emojis?" test for the text of a row of the open chat, cached by the
+     * adapter. Works without an open chat too (then it is not cached).
+     */
+    static boolean is_only_emojis_for_row(final int pos, final String text)
+    {
+        try
+        {
+            if ((pos != RecyclerView.NO_POSITION) && (MainActivity.message_list_fragment != null)
+                && (MainActivity.message_list_fragment.adapter != null))
+            {
+                return MainActivity.message_list_fragment.adapter.is_only_emojis_cached(pos, text);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return com.vanniktech.emoji.EmojiUtils.isOnlyEmojis(text);
+    }
+
     public boolean is_only_emojis_cached(int position, String text)
     {
         int idx = only_emojis_cache.indexOfKey(position);
