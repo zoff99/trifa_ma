@@ -21,8 +21,6 @@ package com.zoffcc.applications.trifa;
 
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -189,7 +187,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             pi_ipaddr_text = (TextView) findViewById(R.id.pi_ipaddr_text);
 
             ImageView copy_pubkey = (ImageView) findViewById(R.id.pi_copy_pubkey);
-            copy_pubkey.setOnClickListener(v -> copy_to_clipboard(peer_pubkey));
+            copy_pubkey.setOnClickListener(v -> ClipboardHelper.copy_text(GroupPeerInfoActivity.this, peer_pubkey));
 
             update_presence();
             update_ip_address();
@@ -308,24 +306,6 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         finish();
         return true;
 
-    }
-
-    private void copy_to_clipboard(String text)
-    {
-        try
-        {
-            if (text == null)
-            {
-                return;
-            }
-            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-            cm.setPrimaryClip(ClipData.newPlainText("tox", text));
-            Toast.makeText(this, R.string.info_copied, Toast.LENGTH_SHORT).show();
-        }
-        catch (Exception e)
-        {
-            Log.i(TAG, "copy_to_clipboard:" + e.getMessage());
-        }
     }
 
     /**
