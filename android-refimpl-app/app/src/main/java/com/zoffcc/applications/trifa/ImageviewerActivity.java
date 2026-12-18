@@ -53,13 +53,29 @@ public class ImageviewerActivity extends AppCompatActivity
      * viewer shows a "Show in chat" button for the image on screen.
      */
     static final String EXTRA_SHOW_IN_CHAT_MESSAGE_ID = "show_in_chat_message_id";
+    /**
+     * Intent extra (boolean): the file the viewer is opened for is a video.
+     * Set by the chat tabs, which already know the kind of the file.
+     */
+    static final String EXTRA_OPEN_AS_VIDEO = "open_as_video";
+    /** How the viewer shows a chat file: not at all, on an image page or on a video page. */
+    private static final int KIND_NONE = 0;
+    private static final int KIND_IMAGE = 1;
+    private static final int KIND_VIDEO = 2;
     private static final int VALUE_10 = 10;
     private static final int VALUE_8 = 8;
     private static final int VALUE_13 = 13;
 
 
+    /** All images and videos of the chat, oldest first. One page each. */
     private List<Message_for_img> imageMessages = new ArrayList<>();
     private LinearLayoutManager layoutManager;
+    private RecyclerView pager = null;
+    /** The page that is on screen (after a swipe has settled). */
+    private int current_position = RecyclerView.NO_POSITION;
+    /** Plays the video of the page on screen. Images need no player. */
+    private ChatVideoPlayback video_playback = null;
+    private boolean open_as_video = false;
 
     // Bottom info views
     private TextView tvFilename;
@@ -74,9 +90,28 @@ public class ImageviewerActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+        if (MainActivity.PREF__window_security)
+        {
+            // no screenshots, and no picture of the image or video in the recent apps list
+            getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        }
         setContentView(R.layout.activity_imageviewer_swipe);
+        // the volume keys change the media volume on this screen, also before a video plays
+        setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
+
+        try
+        {
+            video_playback = new ChatVideoPlayback(this);
+        }
+        catch (Exception e)
+        {
+            // without the player the viewer still shows images
+            e.printStackTrace();
+            video_playback = null;
+        }
 
         RecyclerView recyclerView = findViewById(R.id.recycler_view);
+        pager = recyclerView;
         ImageButton btnShare = findViewById(R.id.btn_share);
 
         // Initialize bottom info views
@@ -96,6 +131,7 @@ public class ImageviewerActivity extends AppCompatActivity
             friend_pubkey = getIntent().getStringExtra("friend_pubkey");
             group_identifier = getIntent().getStringExtra("group_identifier");
             file_uri_extra = getIntent().getStringExtra("file_uri");
+            open_as_video = getIntent().getBooleanExtra(EXTRA_OPEN_AS_VIDEO, false);
 
             String temp = getIntent().getStringExtra("storage_frame_work");
             if (temp != null && temp.equals("1"))
@@ -137,7 +173,42 @@ public class ImageviewerActivity extends AppCompatActivity
         setup_pager_and_buttons(recyclerView, btnShare, currentImageIndex);
     }
 
-    /** Part of onCreate(): loads all images of this chat and finds the opened one. */
+    /**
+     * Says how the viewer shows a chat file: on an image page, on a video page
+     * (only videos that can be played here), or not at all.
+     *
+     * @param opened_path the file the viewer was opened for
+     */
+    private int viewer_kind_of(final String path, final String opened_path)
+    {
+        try
+        {
+            if (path == null)
+            {
+                return KIND_NONE;
+            }
+            if (ImageFiles.is_image(this, path))
+            {
+                return KIND_IMAGE;
+            }
+            if (ImageFiles.is_video(this, path) && ChatVideoPlayback.can_play(path))
+            {
+                return KIND_VIDEO;
+            }
+            // the caller said the opened file is a video: show it, even when its name does not tell
+            if (open_as_video && path.equals(opened_path) && ChatVideoPlayback.can_play(path))
+            {
+                return KIND_VIDEO;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return KIND_NONE;
+    }
+
+    /** Part of onCreate(): loads all images and videos of this chat and finds the opened one. */
     private int load_images_of_chat(final String image_filename, final String friend_pubkey, final String group_identifier, int currentImageIndex)
     {
         try
@@ -156,11 +227,13 @@ public class ImageviewerActivity extends AppCompatActivity
                     for (int i = 0; i < allGroupMessages.size(); i++)
                     {
                         GroupMessage gm = allGroupMessages.get(i);
-                        if (!(gm.filename_fullpath != null && ImageFiles.is_image(ImageviewerActivity.this, gm.filename_fullpath)))
+                        final int kind = viewer_kind_of(gm.filename_fullpath, image_filename);
+                        if (kind == KIND_NONE)
                         {
                             continue;
                         }
                         Message_for_img m = new Message_for_img();
+                        m.is_video = (kind == KIND_VIDEO);
                         m.filename_fullpath = gm.filename_fullpath;
                         m.id = gm.id;
                         m.sent_timestamp = gm.sent_timestamp;
@@ -192,11 +265,12 @@ public class ImageviewerActivity extends AppCompatActivity
                     for (int i = 0; i < allMessages.size(); i++)
                     {
                         Message msg = allMessages.get(i);
-                        if (!(msg.filename_fullpath != null && ImageFiles.is_image(ImageviewerActivity.this, msg.filename_fullpath)))
+                        final int kind = viewer_kind_of(msg.filename_fullpath, image_filename);
+                        if (kind == KIND_NONE)
                         {
                             continue;
                         }
-                        add_friend_image(msg);
+                        add_friend_image(msg, (kind == KIND_VIDEO));
                         if (!(msg.filename_fullpath.equals(image_filename)))
                         {
                             continue;
@@ -242,10 +316,11 @@ public class ImageviewerActivity extends AppCompatActivity
         imageMessages.add(m);
     }
 
-    /** Part of onCreate(): adds one friend image to the list. */
-    private void add_friend_image(final Message msg) throws Exception
+    /** Part of onCreate(): adds one image or video of a friend chat to the list. */
+    private void add_friend_image(final Message msg, final boolean is_video) throws Exception
     {
         Message_for_img m2 = new Message_for_img();
+        m2.is_video = is_video;
         m2.filename_fullpath = msg.filename_fullpath;
         m2.id = msg.id;
         m2.sent_timestamp = msg.sent_timestamp;
@@ -285,6 +360,40 @@ public class ImageviewerActivity extends AppCompatActivity
             snapHelper.attachToRecyclerView(recyclerView);
 
             ImageViewerPagerAdapter adapter = new ImageViewerPagerAdapter(this, imageMessages);
+            // the page the viewer opens with counts as "on screen" from the start
+            current_position = currentImageIndex;
+            adapter.set_video_page_listener(new ImageViewerPagerAdapter.VideoPageListener()
+            {
+                @Override
+                public void on_video_page_attached(final int position)
+                {
+                    // The first page is put on screen without a swipe. A posted call runs
+                    // after the layout is done, when the page can be found.
+                    if ((position == current_position) && (pager != null))
+                    {
+                        pager.post(new Runnable()
+                        {
+                            @Override
+                            public void run()
+                            {
+                                if (position == current_position)
+                                {
+                                    activate_page(position);
+                                }
+                            }
+                        });
+                    }
+                }
+
+                @Override
+                public void on_video_page_detached(final ChatVideoPlayback.Page page)
+                {
+                    if ((video_playback != null) && video_playback.is_showing(page))
+                    {
+                        video_playback.hide();
+                    }
+                }
+            });
             recyclerView.setAdapter(adapter);
 
             layoutManager.scrollToPositionWithOffset(currentImageIndex, 0);
@@ -340,6 +449,7 @@ public class ImageviewerActivity extends AppCompatActivity
         {
             Message_for_img singleImg = new Message_for_img();
             singleImg.filename_fullpath = image_filename;
+            singleImg.is_video = open_as_video && ChatVideoPlayback.can_play(image_filename);
             singleImg.storage_frame_work = storage_frame_work;
 
             if (storage_frame_work || (file_uri_extra != null && !file_uri_extra.isEmpty()))
@@ -418,6 +528,8 @@ public class ImageviewerActivity extends AppCompatActivity
                     if (pos != RecyclerView.NO_POSITION)
                     {
                         updateBottomInfo(pos);
+                        // a video page gets the player and the video controls now
+                        activate_page(pos);
 
                         // --- FORCE RESET OTHER PAGES ---
                         // Loop through all children currently in the RecyclerView's memory.
@@ -605,7 +717,90 @@ public class ImageviewerActivity extends AppCompatActivity
     {
         // The share workflow lives in HelperShare so the chat toolbar
         // can use the exact same logic for selected files.
+        if (msg.is_video)
+        {
+            HelperShare.share_file(this, msg.filename_fullpath, msg.getfile_uri(), msg.direction,
+                                   "video/*", getString(R.string.share_file_title));
+            return;
+        }
         HelperShare.share_file(this, msg.filename_fullpath, msg.getfile_uri(), msg.direction,
                                "image/*", getString(R.string.share_image_title));
+    }
+
+    /**
+     * A page has become the page on screen. A video page gets the player and
+     * the video controls. On an image page the player is stopped and hidden.
+     */
+    private void activate_page(final int position)
+    {
+        try
+        {
+            current_position = position;
+            if ((video_playback == null) || (pager == null))
+            {
+                return;
+            }
+            if ((position < 0) || (position >= imageMessages.size()))
+            {
+                video_playback.hide();
+                return;
+            }
+
+            final Message_for_img msg = imageMessages.get(position);
+            if ((msg == null) || (!msg.is_video))
+            {
+                video_playback.hide();
+                return;
+            }
+
+            final RecyclerView.ViewHolder holder = pager.findViewHolderForAdapterPosition(position);
+            if (holder instanceof ImageViewerPagerAdapter.VideoViewHolder)
+            {
+                video_playback.show(((ImageViewerPagerAdapter.VideoViewHolder) holder).page, msg.filename_fullpath);
+            }
+            else
+            {
+                video_playback.hide();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    protected void onPause()
+    {
+        super.onPause();
+        try
+        {
+            // a video must not go on playing when the viewer is not on screen
+            if (video_playback != null)
+            {
+                video_playback.pause();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    protected void onDestroy()
+    {
+        try
+        {
+            if (video_playback != null)
+            {
+                video_playback.release();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        super.onDestroy();
     }
 }
