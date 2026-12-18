@@ -332,159 +332,198 @@ public class HistoryChartView extends View
             return;
         }
 
-        // Apply visual matrix zoom during the pinch gesture
-        boolean applyMatrix = isZooming && liveScaleFactor != 1f;
-        if (applyMatrix)
+        draw_background_and_zoom(canvas, w, h);
+    }
+
+    /** Part of onDraw(): applies the zoom and draws the background. */
+    private void draw_background_and_zoom(final Canvas canvas, final int w, final int h)
+    {
+        try
         {
-            canvas.save();
-            canvas.scale(liveScaleFactor, 1f, livePivotX, 0f);
-        }
-
-        final long now = System.currentTimeMillis();
-        final long startTs = now - WINDOW_MS;                 // left edge = 24h ago
-        final long endTs = startTs + (WINDOW_MS + RIGHT_PAD_MINUTES * 60000L); // right edge = now + pad
-        final int totalSpanMinutes = 1440 + RIGHT_PAD_MINUTES;
-        final float minuteWidthPx = w / (float) totalSpanMinutes;
-
-        final int maxLanes = TRIFAGlobals.APP_STATE.values().length;
-        float density = getResources().getDisplayMetrics().density;
-
-        // 1. Fixed vertical space used by captions and padding
-        float fixedVerticalPadding = (2f * PUSH_LABEL_PAD_DP * density) + (EXPORT_BOTTOM_PAD_DP * density);
-        int transportLanesCount = ConnectionManager.NetworkTransportType.values().length;
-        // 2. Total number of horizontal lanes (States + 3 Push + Transport Lanes)
-        int totalLaneSlots = maxLanes + VALUE_3 + transportLanesCount;
-        // 3. DYNAMIC LANE HEIGHT: shrink lanes if the screen is too short (prevents clipping)
-        float idealLaneHeight = LANE_HEIGHT_DP * density;
-        float maxAvailableLaneHeight = (h - fixedVerticalPadding) / totalLaneSlots;
-        final float laneHeight = Math.min(idealLaneHeight, Math.max(4f * density, maxAvailableLaneHeight));
-
-        // REGULAR DISPLAY: Small squares with gaps
-        final float squareSize = Math.max(3f, Math.min(laneHeight * 0.75f, minuteWidthPx * 0.9f));
-
-        // --- EXPORT vs REGULAR DISPLAY ---
-        // REGULAR DISPLAY: small rounded squares with gaps (unchanged).
-        // EXPORT: tall, sharp-cornered blocks, but WITH tiny gaps between minutes
-        //         so the segmented look is preserved in the PNG.
-        final float drawW;
-        final float drawH;
-        final float cornerRadius;
-        if (isExporting)
-        {
-            // Tiny gap between blocks: at least 2px, otherwise 10% of the minute cell
-            final float gap = Math.max(2f, minuteWidthPx * 0.1f);
-            drawW = minuteWidthPx - gap;
-            drawH = Math.max(VALUE_4F * density, laneHeight * VALUE_0_85F);
-            cornerRadius = 0f;
-        }
-        else
-        {
-            drawW = squareSize;
-            drawH = squareSize;
-            cornerRadius = VALUE_4F;
-        }
-        // ------------------------------
-
-        // Hour grid + labels
-        drawHourGridlines(canvas, h, now, startTs, endTs, minuteWidthPx);
-
-        // Dynamic sub-gridlines based on zoom level
-        long gridIntervalMs = 3600000L;
-        if (currentDpPerMinute >= VALUE_40)
-        {
-            gridIntervalMs = 60000L;
-        }      // 1 min
-        else if (currentDpPerMinute >= VALUE_15)
-        {
-            gridIntervalMs = 300000L;
-        } // 5 mins
-        else if (currentDpPerMinute >= VALUE_5)
-        {
-            gridIntervalMs = 900000L;
-        }  // 15 mins
-
-        drawSubHourGridlines(canvas, h, now, startTs, endTs, minuteWidthPx, gridIntervalMs);
-
-        // NOW marker: drawn at the TRUE now position (left of the right edge)
-        final float nowX = xOf(now, startTs, minuteWidthPx);
-        textPaint.setColor(Color.WHITE);
-        canvas.drawLine(nowX, 0, nowX, h, textPaint);
-        textPaint.setColor(Color.parseColor("#DDDDDD"));
-
-        // ====================================================================
-        // PARALLEL STATE LANES: one independent track per APP_STATE.
-        // Individual squares per minute (like the push boxes) + ASLEEP gap bars.
-        // ====================================================================
-        boolean hasData = false;
-        for (int i = 0; i < TrifaToxService.HISTORY_SIZE; i++)
-        {
-            if (!(TrifaToxService.app_state_history_ts[i] > 0))
+            // Apply visual matrix zoom during the pinch gesture
+            boolean applyMatrix = isZooming && liveScaleFactor != 1f;
+            if (applyMatrix)
             {
-                continue;
+                canvas.save();
+                canvas.scale(liveScaleFactor, 1f, livePivotX, 0f);
             }
-            hasData = true;
-            break;
 
+            final long now = System.currentTimeMillis();
+            final long startTs = now - WINDOW_MS;                 // left edge = 24h ago
+            final long endTs = startTs + (WINDOW_MS + RIGHT_PAD_MINUTES * 60000L); // right edge = now + pad
+            final int totalSpanMinutes = 1440 + RIGHT_PAD_MINUTES;
+            final float minuteWidthPx = w / (float) totalSpanMinutes;
+
+            final int maxLanes = TRIFAGlobals.APP_STATE.values().length;
+            float density = getResources().getDisplayMetrics().density;
+
+            // 1. Fixed vertical space used by captions and padding
+            float fixedVerticalPadding = (2f * PUSH_LABEL_PAD_DP * density) + (EXPORT_BOTTOM_PAD_DP * density);
+            int transportLanesCount = ConnectionManager.NetworkTransportType.values().length;
+            // 2. Total number of horizontal lanes (States + 3 Push + Transport Lanes)
+            int totalLaneSlots = maxLanes + VALUE_3 + transportLanesCount;
+            // 3. DYNAMIC LANE HEIGHT: shrink lanes if the screen is too short (prevents clipping)
+            float idealLaneHeight = LANE_HEIGHT_DP * density;
+            float maxAvailableLaneHeight = (h - fixedVerticalPadding) / totalLaneSlots;
+            final float laneHeight = Math.min(idealLaneHeight, Math.max(4f * density, maxAvailableLaneHeight));
+
+            // REGULAR DISPLAY: Small squares with gaps
+            final float squareSize = Math.max(3f, Math.min(laneHeight * 0.75f, minuteWidthPx * 0.9f));
+
+            // --- EXPORT vs REGULAR DISPLAY ---
+            // REGULAR DISPLAY: small rounded squares with gaps (unchanged).
+            // EXPORT: tall, sharp-cornered blocks, but WITH tiny gaps between minutes
+            //         so the segmented look is preserved in the PNG.
+            final float drawW;
+            final float drawH;
+            final float cornerRadius;
+            if (isExporting)
+            {
+                // Tiny gap between blocks: at least 2px, otherwise 10% of the minute cell
+                final float gap = Math.max(2f, minuteWidthPx * 0.1f);
+                drawW = minuteWidthPx - gap;
+                drawH = Math.max(VALUE_4F * density, laneHeight * VALUE_0_85F);
+                cornerRadius = 0f;
+            }
+            else
+            {
+                drawW = squareSize;
+                drawH = squareSize;
+                cornerRadius = VALUE_4F;
+            }
+            // ------------------------------
+
+            draw_grid(canvas, h, now, startTs, endTs, minuteWidthPx);
+
+            // NOW marker: drawn at the TRUE now position (left of the right edge)
+            final float nowX = xOf(now, startTs, minuteWidthPx);
+            draw_state_lanes(canvas, w, h, now, startTs, minuteWidthPx, maxLanes, density, laneHeight, drawW, drawH, cornerRadius, nowX);
+
+            // Restore canvas BEFORE drawing UI overlays so they don't get stretched
+            if (applyMatrix)
+            {
+                canvas.restore();
+            }
+
+            // Touch Marker (drawn unstretched, hidden while pinch-zooming)
+            drawTouchTooltip(canvas, w, h, startTs, minuteWidthPx);
         }
-
-        drawNoDataMessage(canvas, w, now, startTs, minuteWidthPx, laneHeight, drawW, drawH, cornerRadius, hasData);
-
-        // ====================================================================
-        // ASLEEP lane: magenta bars ONLY for real, recorded battery sleeps.
-        // Gaps WITHOUT a sleep record (stalled loop, startup, ...) stay blank.
-        // ====================================================================
-        drawSleepSection(canvas, w, now, startTs, minuteWidthPx, laneHeight, drawH, cornerRadius, nowX);
-
-        // ====================================================================
-        // Push notification section: 3 lanes at the very bottom.
-        //   top    = RED    -> flood
-        //   middle = ORANGE -> warning
-        //   bottom = GREEN  -> normal
-        // ====================================================================
-        final float pushSectionTop = maxLanes * laneHeight;          // separator position
-        final float labelPad = PUSH_LABEL_PAD_DP * density;          // caption band height
-        final float pushLanesTop = pushSectionTop + labelPad;        // 3 lanes start below caption
-
-        canvas.drawLine(0, pushSectionTop, w, pushSectionTop, linePaint);
-
-        // caption, right-aligned to the NOW edge
-        drawPushCaption(canvas, density, nowX, pushSectionTop);
-
-        // Bucket the exact-timestamp push ring into per-minute counts
-        java.util.HashMap<Long, Integer> pushPerMinute = new java.util.HashMap<>();
-        drawPushHistory(now, startTs, pushPerMinute);
-
-        // Y positions of the 3 push lanes (red top, orange middle, green bottom)
-        final float pushRedY    = pushLanesTop + (laneHeight - drawH) / 2f;
-        final float pushOrangeY = pushLanesTop + laneHeight + (laneHeight - drawH) / 2f;
-        final float pushGreenY  = pushLanesTop + (2f * laneHeight) + (laneHeight - drawH) / 2f;
-
-        drawPushPerMinuteLanes(canvas, startTs, minuteWidthPx, drawW, drawH, cornerRadius, nowX, pushPerMinute, pushRedY, pushOrangeY, pushGreenY);
-
-        // ====================================================================
-        // Network State section: lanes below the 3 push lanes.
-        // Sorted strictly by NetworkTransportType enum .value (0 at bottom, max at top).
-        // ====================================================================
-        final int maxTransportValue = ConnectionManager.NetworkTransportType.getMaxValue();
-
-        final float transportSectionTop = pushLanesTop + (3f * laneHeight);
-        final float transportLabelPad   = PUSH_LABEL_PAD_DP * density;
-        final float transportLanesTop   = transportSectionTop + transportLabelPad;
-
-        canvas.drawLine(0, transportSectionTop, w, transportSectionTop, linePaint);
-
-        drawTransportCaption(canvas, density, nowX, transportSectionTop);
-
-        drawTransportLanes(canvas, now, startTs, minuteWidthPx, laneHeight, drawW, drawH, cornerRadius, nowX, hasData, maxTransportValue, transportLanesTop);
-
-        // Restore canvas BEFORE drawing UI overlays so they don't get stretched
-        if (applyMatrix)
+        catch (Exception e)
         {
-            canvas.restore();
+            e.printStackTrace();
         }
+    }
 
-        // Touch Marker (drawn unstretched, hidden while pinch-zooming)
-        drawTouchTooltip(canvas, w, h, startTs, minuteWidthPx);
+    /** Part of onDraw(): draws the hour grid and its labels. */
+    private void draw_grid(final Canvas canvas, final int h, final long now, final long startTs, final long endTs, final float minuteWidthPx)
+    {
+        try
+        {
+            // Hour grid + labels
+            drawHourGridlines(canvas, h, now, startTs, endTs, minuteWidthPx);
+
+            // Dynamic sub-gridlines based on zoom level
+            long gridIntervalMs = 3600000L;
+            if (currentDpPerMinute >= VALUE_40)
+            {
+                gridIntervalMs = 60000L;
+            }      // 1 min
+            else if (currentDpPerMinute >= VALUE_15)
+            {
+                gridIntervalMs = 300000L;
+            } // 5 mins
+            else if (currentDpPerMinute >= VALUE_5)
+            {
+                gridIntervalMs = 900000L;
+            }  // 15 mins
+
+            drawSubHourGridlines(canvas, h, now, startTs, endTs, minuteWidthPx, gridIntervalMs);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onDraw(): draws the parallel state lanes. */
+    private void draw_state_lanes(final Canvas canvas, final int w, final int h, final long now, final long startTs, final float minuteWidthPx, final int maxLanes, final float density, final float laneHeight, final float drawW, final float drawH, final float cornerRadius, final float nowX)
+    {
+        try
+        {
+            textPaint.setColor(Color.WHITE);
+            canvas.drawLine(nowX, 0, nowX, h, textPaint);
+            textPaint.setColor(Color.parseColor("#DDDDDD"));
+
+            // ====================================================================
+            // PARALLEL STATE LANES: one independent track per APP_STATE.
+            // Individual squares per minute (like the push boxes) + ASLEEP gap bars.
+            // ====================================================================
+            boolean hasData = false;
+            for (int i = 0; i < TrifaToxService.HISTORY_SIZE; i++)
+            {
+                if (!(TrifaToxService.app_state_history_ts[i] > 0))
+                {
+                    continue;
+                }
+                hasData = true;
+                break;
+
+            }
+
+            drawNoDataMessage(canvas, w, now, startTs, minuteWidthPx, laneHeight, drawW, drawH, cornerRadius, hasData);
+
+            // ====================================================================
+            // ASLEEP lane: magenta bars ONLY for real, recorded battery sleeps.
+            // Gaps WITHOUT a sleep record (stalled loop, startup, ...) stay blank.
+            // ====================================================================
+            drawSleepSection(canvas, w, now, startTs, minuteWidthPx, laneHeight, drawH, cornerRadius, nowX);
+
+            // ====================================================================
+            // Push notification section: 3 lanes at the very bottom.
+            //   top    = RED    -> flood
+            //   middle = ORANGE -> warning
+            //   bottom = GREEN  -> normal
+            // ====================================================================
+            final float pushSectionTop = maxLanes * laneHeight;          // separator position
+            final float labelPad = PUSH_LABEL_PAD_DP * density;          // caption band height
+            final float pushLanesTop = pushSectionTop + labelPad;        // 3 lanes start below caption
+
+            canvas.drawLine(0, pushSectionTop, w, pushSectionTop, linePaint);
+
+            // caption, right-aligned to the NOW edge
+            drawPushCaption(canvas, density, nowX, pushSectionTop);
+
+            // Bucket the exact-timestamp push ring into per-minute counts
+            java.util.HashMap<Long, Integer> pushPerMinute = new java.util.HashMap<>();
+            drawPushHistory(now, startTs, pushPerMinute);
+
+            // Y positions of the 3 push lanes (red top, orange middle, green bottom)
+            final float pushRedY    = pushLanesTop + (laneHeight - drawH) / 2f;
+            final float pushOrangeY = pushLanesTop + laneHeight + (laneHeight - drawH) / 2f;
+            final float pushGreenY  = pushLanesTop + (2f * laneHeight) + (laneHeight - drawH) / 2f;
+
+            drawPushPerMinuteLanes(canvas, startTs, minuteWidthPx, drawW, drawH, cornerRadius, nowX, pushPerMinute, pushRedY, pushOrangeY, pushGreenY);
+
+            // ====================================================================
+            // Network State section: lanes below the 3 push lanes.
+            // Sorted strictly by NetworkTransportType enum .value (0 at bottom, max at top).
+            // ====================================================================
+            final int maxTransportValue = ConnectionManager.NetworkTransportType.getMaxValue();
+
+            final float transportSectionTop = pushLanesTop + (3f * laneHeight);
+            final float transportLabelPad   = PUSH_LABEL_PAD_DP * density;
+            final float transportLanesTop   = transportSectionTop + transportLabelPad;
+
+            canvas.drawLine(0, transportSectionTop, w, transportSectionTop, linePaint);
+
+            drawTransportCaption(canvas, density, nowX, transportSectionTop);
+
+            drawTransportLanes(canvas, now, startTs, minuteWidthPx, laneHeight, drawW, drawH, cornerRadius, nowX, hasData, maxTransportValue, transportLanesTop);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onDraw ----
