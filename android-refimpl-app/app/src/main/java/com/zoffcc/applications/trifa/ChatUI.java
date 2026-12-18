@@ -67,8 +67,6 @@ final class ChatUI
     private static final int VALUE_7 = 7;
     private static final int VALUE_17 = 17;
     private static final int VALUE_18 = 18;
-    private static final int VALUE_1024 = 1024;
-    private static final double VALUE_1024_0 = 1024.0;
     private static final int VALUE_42001 = 42001;
     private static final int VALUE_12 = 12;
     private static final int VALUE_48 = 48;
@@ -993,32 +991,10 @@ final class ChatUI
         }
     }
 
-    /** Human-readable file size for ongoing file-transfer bubbles. */
+    /** Human readable file size, see HelperGeneric.format_bytes_for_ui(). */
     static String ftSize(long bytes)
     {
-        if (bytes < VALUE_1024)
-        {
-            return bytes + " B";
-        }
-        if (bytes < VALUE_1024 * VALUE_1024)
-        {
-            return String.format(Locale.US, "%.1f kB", bytes / VALUE_1024_0);
-        }
-        if (bytes < 1024L * VALUE_1024 * VALUE_1024)
-        {
-            return String.format(Locale.US, "%.1f MB", bytes / (VALUE_1024_0 * VALUE_1024));
-        }
-        return String.format(Locale.US, "%.1f GB", bytes / (VALUE_1024_0 * VALUE_1024 * VALUE_1024));
-
-
-
-
-
-
-
-
-
-
+        return HelperGeneric.format_bytes_for_ui(bytes);
     }
 
     /** Short type label ("PDF", "Image", ...) for ongoing file-transfer bubbles. */
