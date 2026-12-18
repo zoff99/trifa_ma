@@ -267,24 +267,24 @@ public class NetProfiler extends AppCompatActivity
                     Uri fileUri = documentExporter.createFileUri(fileName, "text/plain");
                     if (fileUri == null)
                     {
-                        runOnUiThread(() -> Toast.makeText(this, "Export failed: cannot create file", Toast.LENGTH_SHORT).show());
+                        runOnUiThread(() -> Toast.makeText(this, R.string.export_failed_no_file, Toast.LENGTH_SHORT).show());
                         return;
                     }
                     try (OutputStream os = getContentResolver().openOutputStream(fileUri, "w"))
                     {
                         if (os == null)
                         {
-                            runOnUiThread(() -> Toast.makeText(this, "Export failed: cannot open stream", Toast.LENGTH_SHORT).show());
+                            runOnUiThread(() -> Toast.makeText(this, R.string.export_failed_no_stream, Toast.LENGTH_SHORT).show());
                             return;
                         }
                         os.write(content.getBytes(StandardCharsets.UTF_8));
                         os.flush();
                     }
-                    runOnUiThread(() -> Toast.makeText(this, "Saved: " + fileName, Toast.LENGTH_SHORT).show());
+                    runOnUiThread(() -> Toast.makeText(this, getString(R.string.export_saved) + " " + fileName, Toast.LENGTH_SHORT).show());
                 }
                 catch (Exception e)
                 {
-                    runOnUiThread(() -> Toast.makeText(this, "Export failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                    runOnUiThread(() -> Toast.makeText(this, getString(R.string.export_failed) + " " + e.getMessage(), Toast.LENGTH_SHORT).show());
                 }
             }, "netprofiler-export").start();
         }, error -> runOnUiThread(() -> Toast.makeText(this, error, Toast.LENGTH_SHORT).show()));
@@ -300,7 +300,7 @@ public class NetProfiler extends AppCompatActivity
         android.widget.ScrollView scrollView = new android.widget.ScrollView(this);
         android.widget.TextView textView = new android.widget.TextView(this);
 
-        textView.setText(hasData ? logDump : "No log entries available.");
+        textView.setText(hasData ? logDump : getString(R.string.netprof_no_log_entries));
         textView.setTypeface(android.graphics.Typeface.MONOSPACE);
         textView.setTextSize(VALUE_12); // Smaller text for better log readability
         textView.setPadding(VALUE_30, VALUE_30, VALUE_30, VALUE_30);
@@ -310,13 +310,13 @@ public class NetProfiler extends AppCompatActivity
 
         // Build and show the dialog
         androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle("Tox Sleep Prevention Log")
+                .setTitle(R.string.netprof_sleep_log_title)
                 .setView(scrollView)
-                .setPositiveButton("Close", null);
+                .setPositiveButton(R.string.info_close, null);
 
         if (hasData)
         {
-            builder.setNeutralButton("Export Log", (dialog, which) ->
+            builder.setNeutralButton(R.string.netprof_export_log, (dialog, which) ->
             {
                 String fileName = "tox_sleep_log_" + getTimestamp() + ".txt";
                 exportTextFile(fileName, logDump);
@@ -585,7 +585,7 @@ public class NetProfiler extends AppCompatActivity
 
         }
 
-        tvWakeupHistory.setText(hasHistory ? sb.toString() : "No recent wakeups");
+        tvWakeupHistory.setText(hasHistory ? sb.toString() : getString(R.string.netprof_no_wakeups));
     }
 
     /** Compact but specific code for the one-line view. */
@@ -689,13 +689,13 @@ public class NetProfiler extends AppCompatActivity
         }
 
         androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle("Sleep / Wake Cycle History")
-                .setPositiveButton("OK", null);
+                .setTitle(R.string.netprof_wake_history_title)
+                .setPositiveButton(android.R.string.ok, null);
 
         if (hasHistory)
         {
             builder.setMessage(sb.toString());
-            builder.setNeutralButton("Export Log", (dialog, which) ->
+            builder.setNeutralButton(R.string.netprof_export_log, (dialog, which) ->
             {
                 String fileName = "tox_wakeup_history_" + getTimestamp() + ".txt";
                 exportTextFile(fileName, sb.toString());
@@ -703,7 +703,7 @@ public class NetProfiler extends AppCompatActivity
         }
         else
         {
-            builder.setMessage("No wakeups recorded yet");
+            builder.setMessage(R.string.netprof_no_wakeups_recorded);
         }
 
         builder.show();
@@ -891,7 +891,7 @@ public class NetProfiler extends AppCompatActivity
         new androidx.appcompat.app.AlertDialog.Builder(context)
                 .setTitle(title)
                 .setMessage(sb.toString())
-                .setPositiveButton("OK", null)
+                .setPositiveButton(android.R.string.ok, null)
                 .show();
     }
 

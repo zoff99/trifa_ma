@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
@@ -20,7 +21,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Tox Profiler"
+            android:text="@string/netprof_title"
             android:textSize="22sp"
             android:textStyle="bold"
             android:layout_gravity="center"
@@ -47,7 +48,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Total Sent"
+                    android:text="@string/netprof_total_sent"
                     android:textColor="#0D47A1"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -66,7 +67,7 @@
                     android:id="@+id/tv_sent_tcp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="TCP: 0 B"
+                    tools:text="TCP: 0 B"
                     android:textSize="14sp"
                     android:textColor="?android:attr/textColorPrimary" />
 
@@ -74,7 +75,7 @@
                     android:id="@+id/tv_sent_udp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="UDP: 0 B"
+                    tools:text="UDP: 0 B"
                     android:textSize="14sp"
                     android:textColor="?android:attr/textColorPrimary"
                     android:layout_marginBottom="4dp" />
@@ -92,7 +93,7 @@
                     android:id="@+id/tv_sent_pkts"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="0 pkts"
+                    tools:text="0 pkts"
                     android:textSize="12sp"
                     android:textColor="?android:attr/textColorPrimary" />
             </LinearLayout>
@@ -109,7 +110,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Total Received"
+                    android:text="@string/netprof_total_received"
                     android:textColor="#1B5E20"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -128,7 +129,7 @@
                     android:id="@+id/tv_recv_tcp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="TCP: 0 B"
+                    tools:text="TCP: 0 B"
                     android:textSize="14sp"
                     android:textColor="?android:attr/textColorPrimary" />
 
@@ -136,7 +137,7 @@
                     android:id="@+id/tv_recv_udp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="UDP: 0 B"
+                    tools:text="UDP: 0 B"
                     android:textSize="14sp"
                     android:textColor="?android:attr/textColorPrimary"
                     android:layout_marginBottom="4dp" />
@@ -154,7 +155,7 @@
                     android:id="@+id/tv_recv_pkts"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="0 pkts"
+                    tools:text="0 pkts"
                     android:textSize="12sp"
                     android:textColor="?android:attr/textColorPrimary" />
             </LinearLayout>
@@ -172,7 +173,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tox Uptime (tap for details)"
+                android:text="@string/netprof_uptime"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:textColor="#00695C"/>
@@ -190,7 +191,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tox network average"
+                android:text="@string/netprof_net_average"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:textColor="#00695C"
@@ -200,7 +201,7 @@
                 android:id="@+id/tv_net_avg_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="send: 0 B/s\nrecv: 0 B/s"
+                tools:text="send: 0 B/s\nrecv: 0 B/s"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="?android:attr/textColorPrimary"/>
@@ -209,7 +210,7 @@
                 android:id="@+id/tv_net_24h_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="24hrs: 0 B"
+                tools:text="24hrs: 0 B"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="?android:attr/textColorPrimary"/>
@@ -218,7 +219,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tox Sleep"
+                android:text="@string/netprof_tox_sleep"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:textColor="#5E35B1"
@@ -248,7 +249,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="OS Deep Sleep (tap for 24 hours state)"
+                android:text="@string/netprof_os_sleep"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:textColor="#5E35B1"/>
@@ -273,7 +274,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Recent Sleep Wakeups (tap for details)"
+                android:text="@string/netprof_wakeups"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:textColor="#00695C"/>
@@ -281,7 +282,7 @@
                 android:id="@+id/tv_wakeup_history"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="No recent wakeups"
+                android:text="@string/netprof_no_wakeups"
                 android:textSize="12sp"
                 android:textColor="?android:attr/textColorPrimary"
                 android:fontFamily="monospace"
@@ -297,7 +298,7 @@
 
             <!-- Sent Heat -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="4dp">
-                <TextView android:layout_width="70dp" android:layout_height="wrap_content" android:text="Sent Heat" android:textSize="11sp" android:textStyle="bold"/>
+                <TextView android:layout_width="70dp" android:layout_height="wrap_content" android:text="@string/netprof_sent_heat" android:textSize="11sp" android:textStyle="bold"/>
                 <FrameLayout android:layout_width="0dp" android:layout_height="14dp" android:layout_weight="1" android:background="@drawable/bg_heat_track">
                     <View android:id="@+id/view_sent_heat" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#2C2C2E"/>
                 </FrameLayout>
@@ -306,7 +307,7 @@
 
             <!-- Recv Heat -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="4dp">
-                <TextView android:layout_width="70dp" android:layout_height="wrap_content" android:text="Recv Heat" android:textSize="11sp" android:textStyle="bold"/>
+                <TextView android:layout_width="70dp" android:layout_height="wrap_content" android:text="@string/netprof_recv_heat" android:textSize="11sp" android:textStyle="bold"/>
                 <FrameLayout android:layout_width="0dp" android:layout_height="14dp" android:layout_weight="1" android:background="@drawable/bg_heat_track">
                     <View android:id="@+id/view_recv_heat" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#2C2C2E"/>
                 </FrameLayout>
@@ -315,7 +316,7 @@
 
             <!-- CPU Heat -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                <TextView android:layout_width="70dp" android:layout_height="wrap_content" android:text="CPU Heat" android:textSize="11sp" android:textStyle="bold"/>
+                <TextView android:layout_width="70dp" android:layout_height="wrap_content" android:text="@string/netprof_cpu_heat" android:textSize="11sp" android:textStyle="bold"/>
                 <FrameLayout android:layout_width="0dp" android:layout_height="14dp" android:layout_weight="1" android:background="@drawable/bg_heat_track">
                     <View android:id="@+id/view_cpu_heat" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#2C2C2E"/>
                 </FrameLayout>
@@ -330,7 +331,7 @@
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:layout_marginBottom="12dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Packet Heat:" android:textSize="11sp" android:textStyle="bold" android:layout_marginEnd="8dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/netprof_packet_heat" android:textSize="11sp" android:textStyle="bold" android:layout_marginEnd="8dp"/>
             <View android:layout_width="16dp" android:layout_height="10dp" android:background="#2C2C2E" android:layout_marginEnd="4dp"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textSize="9sp" android:layout_marginEnd="8dp"/>
             <View android:layout_width="16dp" android:layout_height="10dp" android:background="#1A237E" android:layout_marginEnd="4dp"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="100B" android:textSize="9sp" android:layout_marginEnd="8dp"/>
             <View android:layout_width="16dp" android:layout_height="10dp" android:background="#4CAF50" android:layout_marginEnd="4dp"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1K" android:textSize="9sp" android:layout_marginEnd="8dp"/>

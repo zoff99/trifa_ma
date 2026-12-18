@@ -109,7 +109,7 @@ public class HistoryChartActivity extends AppCompatActivity
 
         if (getSupportActionBar() != null)
         {
-            getSupportActionBar().setTitle("24h App State");
+            getSupportActionBar().setTitle(R.string.history_title);
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
@@ -394,13 +394,13 @@ public class HistoryChartActivity extends AppCompatActivity
             catch (OutOfMemoryError oom)
             {
                 exporting = false;
-                toast("Export failed: not enough memory (try zooming out first)");
+                toast(getString(R.string.export_failed_memory));
                 return;
             }
             catch (Throwable t)
             {
                 exporting = false;
-                toast("Export failed: " + t.getMessage());
+                toast(getString(R.string.export_failed) + " " + t.getMessage());
                 return;
             }
 
@@ -414,7 +414,7 @@ public class HistoryChartActivity extends AppCompatActivity
                     Uri fileUri = exporter.createFileUri(fileName, "image/png");
                     if (fileUri == null)
                     {
-                        postUi(() -> toast("Export failed: cannot create file"));
+                        postUi(() -> toast(getString(R.string.export_failed_no_file)));
                         return;
                     }
 
@@ -422,18 +422,18 @@ public class HistoryChartActivity extends AppCompatActivity
                     {
                         if (os == null)
                         {
-                            postUi(() -> toast("Export failed: cannot open output stream"));
+                            postUi(() -> toast(getString(R.string.export_failed_no_stream)));
                             return;
                         }
                         bmp.compress(Bitmap.CompressFormat.PNG, VALUE_100, os);
                         os.flush();
                     }
 
-                    postUi(() -> toast("Saved: " + fileName));
+                    postUi(() -> toast(getString(R.string.export_saved) + " " + fileName));
                 }
                 catch (Throwable t)
                 {
-                    postUi(() -> toast("Export failed: " + t.getMessage()));
+                    postUi(() -> toast(getString(R.string.export_failed) + " " + t.getMessage()));
                 }
                 finally
                 {
@@ -453,7 +453,7 @@ public class HistoryChartActivity extends AppCompatActivity
     {
         exporter.changeDirectory(() ->
         {
-            toast("Export folder updated");
+            toast(getString(R.string.export_folder_updated));
         }, error -> toast(error));
     }
 
