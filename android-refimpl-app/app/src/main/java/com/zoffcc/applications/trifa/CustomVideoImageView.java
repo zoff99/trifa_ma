@@ -74,70 +74,7 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
             {
                 if (!bitmap.isRecycled())
                 {
-                    if (matrix_was_reset)
-                    {
-                        try
-                        {
-                            int rot_needed = 0;
-
-                            if (device_orientation == VALUE_90)
-                            {
-                                Log.i(TAG, "rot_dev:270");
-                                rot_needed = VALUE_270;
-                            }
-                            else if (device_orientation == VALUE_270)
-                            {
-                                Log.i(TAG, "rot_dev:90");
-                                rot_needed = VALUE_90;
-                            }
-                            else if (device_orientation == VALUE_180)
-                            {
-                                Log.i(TAG, "rot_dev:180");
-                                rot_needed = VALUE_180;
-                            }
-                            else
-                            {
-                                Log.i(TAG, "rot_dev:0");
-                                rot_needed = 0;
-                            }
-
-                            // (6) Opt-in correct-aspect mode: the call
-                            // activity already sized/centered this view to
-                            // the video aspect. Do not apply the legacy
-                            // rotation scale hack here. Default "current"
-                            // mode keeps the old code path below unchanged.
-                            if (MainActivity.incoming_video_correct_aspect())
-                            {
-                                this.setScaleType(ScaleType.FIT_CENTER);
-                                this.setScaleX(1.0f);
-                                this.setScaleY(1.0f);
-                                this.setRotation(rot_needed);
-                                matrix_was_reset = false;
-                            }
-                            else
-                            {
-                                // "current" aspect mode: CENTER_CROP fills the video
-                                // box. The call activity sizes that box for the real
-                                // screen orientation AND stops it from growing once
-                                // less than 50% of the incoming frame area would
-                                // remain visible. So this view only does a plain
-                                // CENTER_CROP; no extra rotation scale-up is needed.
-                                // If the box is smaller than the screen, the black
-                                // background shows as bars around it.
-                                this.setScaleType(ScaleType.CENTER_CROP);
-                                this.setScaleX(1.0f);
-                                this.setScaleY(1.0f);
-                                this.setRotation(rot_needed);
-
-                                matrix_was_reset = false;
-                            }
-                        }
-                        catch (Exception e)
-                        {
-                            // e.printStackTrace();
-                            // System.out.println("rot_dev:ERR:" + e.getMessage());
-                        }
-                    }
+                    apply_rotation_and_scale();
 
 
                     if (!bitmap.isRecycled())
@@ -162,6 +99,82 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
                     }
                 }
             }
+        }
+    }
+
+    /** Part of setBitmap(): rotates and scales the video picture. */
+    private void apply_rotation_and_scale()
+    {
+        try
+        {
+            if (matrix_was_reset)
+            {
+                try
+                {
+                    int rot_needed = 0;
+
+                    if (device_orientation == VALUE_90)
+                    {
+                        Log.i(TAG, "rot_dev:270");
+                        rot_needed = VALUE_270;
+                    }
+                    else if (device_orientation == VALUE_270)
+                    {
+                        Log.i(TAG, "rot_dev:90");
+                        rot_needed = VALUE_90;
+                    }
+                    else if (device_orientation == VALUE_180)
+                    {
+                        Log.i(TAG, "rot_dev:180");
+                        rot_needed = VALUE_180;
+                    }
+                    else
+                    {
+                        Log.i(TAG, "rot_dev:0");
+                        rot_needed = 0;
+                    }
+
+                    // (6) Opt-in correct-aspect mode: the call
+                    // activity already sized/centered this view to
+                    // the video aspect. Do not apply the legacy
+                    // rotation scale hack here. Default "current"
+                    // mode keeps the old code path below unchanged.
+                    if (MainActivity.incoming_video_correct_aspect())
+                    {
+                        this.setScaleType(ScaleType.FIT_CENTER);
+                        this.setScaleX(1.0f);
+                        this.setScaleY(1.0f);
+                        this.setRotation(rot_needed);
+                        matrix_was_reset = false;
+                    }
+                    else
+                    {
+                        // "current" aspect mode: CENTER_CROP fills the video
+                        // box. The call activity sizes that box for the real
+                        // screen orientation AND stops it from growing once
+                        // less than 50% of the incoming frame area would
+                        // remain visible. So this view only does a plain
+                        // CENTER_CROP; no extra rotation scale-up is needed.
+                        // If the box is smaller than the screen, the black
+                        // background shows as bars around it.
+                        this.setScaleType(ScaleType.CENTER_CROP);
+                        this.setScaleX(1.0f);
+                        this.setScaleY(1.0f);
+                        this.setRotation(rot_needed);
+
+                        matrix_was_reset = false;
+                    }
+                }
+                catch (Exception e)
+                {
+                    // e.printStackTrace();
+                    // System.out.println("rot_dev:ERR:" + e.getMessage());
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
