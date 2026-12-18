@@ -56,7 +56,6 @@ public class NetProfiler extends AppCompatActivity
     private static final double VALUE_1024_0 = 1024.0;
     private static final double VALUE_0_02 = 0.02;
     private static final double VALUE_3_000_000_000_0 = 3_000_000_000.0;
-    private static final int VALUE_1024 = 1024;
     private static final int VALUE_3600 = 3600;
     private static final float VALUE_0_05F = 0.05f;
     private static final double VALUE_3_0 = 3.0;
@@ -872,48 +871,16 @@ public class NetProfiler extends AppCompatActivity
 
     // --- Formatting & Math Helpers ---
 
+    /** Human readable size, see HelperGeneric.format_bytes_for_ui(). */
     public static String formatBytes(long bytes)
     {
-        if (bytes < VALUE_1024)
-        {
-            return bytes + " B";
-        }
-        double kb = bytes / VALUE_1024_0;
-        if (kb < VALUE_1024)
-        {
-            return String.format(Locale.US, "%.1f KB", kb);
-        }
-        double mb = kb / VALUE_1024_0;
-        if (mb < VALUE_1024)
-        {
-            return String.format(Locale.US, "%.2f MB", mb);
-        }
-        double gb = mb / VALUE_1024_0;
-        return String.format(Locale.US, "%.2f GB", gb);
+        return HelperGeneric.format_bytes_for_ui(bytes);
     }
 
+    /** Human readable speed, see HelperGeneric.format_bytes_per_second_for_ui(). */
     public static String formatRate(long bytesPerSec)
     {
-        if (bytesPerSec <= 0)
-        {
-            return "0 B/s";
-        }
-        if (bytesPerSec < VALUE_1024)
-        {
-            return bytesPerSec + " B/s";
-        }
-        double kb = bytesPerSec / VALUE_1024_0;
-        if (kb < VALUE_1024)
-        {
-            return String.format(Locale.US, "%.1f KB/s", kb);
-        }
-        double mb = kb / VALUE_1024_0;
-        if (mb < VALUE_1024)
-        {
-            return String.format(Locale.US, "%.2f MB/s", mb);
-        }
-        double gb = mb / VALUE_1024_0;
-        return String.format(Locale.US, "%.2f GB/s", gb);
+        return HelperGeneric.format_bytes_per_second_for_ui(bytesPerSec);
     }
 
     public static String formatCycles(long cps)
