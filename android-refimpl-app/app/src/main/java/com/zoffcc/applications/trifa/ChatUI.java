@@ -294,21 +294,12 @@ final class ChatUI
             {
                 PopupMenu menu = new PopupMenu(a, v);
                 menu.getMenu().add(0, 1, 0, R.string.chat_search);
-                if (kind == FRIEND)
-                {
-                    menu.getMenu().add(0, 2, 1, R.string.chat_media_gallery);
-                }
-                else
+                if (kind != FRIEND)
                 {
                     menu.getMenu().add(0, VALUE_5, 1, R.string.chat_participants);
-                    if (kind == GROUP)
+                    if ((kind == GROUP) || (kind == CONFERENCE))
                     {
-                        menu.getMenu().add(0, 2, 2, R.string.chat_media_gallery);
-                        menu.getMenu().add(0, VALUE_6, VALUE_3, a.getString(R.string.add_friend_activity_name));
-                    }
-                    else if (kind == CONFERENCE)
-                    {
-                        // old PGC conferences can invite friends too
+                        // groups and old PGC conferences can invite friends
                         menu.getMenu().add(0, VALUE_6, 2, a.getString(R.string.add_friend_activity_name));
                     }
                 }
@@ -317,7 +308,6 @@ final class ChatUI
                     switch (item.getItemId())
                     {
                         case 1: openSearch.run(); return true;
-                        case 2: a.findViewById(kind == FRIEND ? R.id.gallery_btn : R.id.group_gallery_btn).performClick(); return true;
                         case VALUE_5:
                             if (kind == GROUP)
                             {
