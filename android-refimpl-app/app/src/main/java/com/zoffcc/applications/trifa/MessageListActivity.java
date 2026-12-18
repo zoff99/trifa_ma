@@ -245,188 +245,7 @@ public class MessageListActivity extends AppCompatActivity
         Log.i(TAG, "onCreate");
         super.onCreate(savedInstanceState);
         final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
-        Log.i(TAG, "onCreate:002");
-
-        amode = null;
-        amode_save_menu_item = null;
-        amode_info_menu_item = null;
-        selected_messages.clear();
-        selected_messages_text_only.clear();
-        selected_messages_incoming_file.clear();
-
-        try
-        {
-            // reset search and filter flags, sooner
-            show_only_files = false;
-            search_messages_text = null;
-        }
-        catch (Exception e)
-        {
-        }
-
-        initMlaHandler();
-
-        mla_handler_s = mla_handler;
-
-        Intent intent = getIntent();
-        friendnum = intent.getLongExtra("friendnum", -1);
-        // Log.i(TAG, "onCreate:003:friendnum=" + friendnum + " friendnum_prev=" + friendnum_prev);
-        friendnum_prev = friendnum;
-
-        list_loaded_hook = new Runnable()
-        {
-            @Override
-            public void run()
-            {
-                runOnUiThread(new Runnable()
-                {
-                    @Override
-                    public void run()
-                    {
-                        update_list_overlays();
-                    }
-                });
-            }
-        };
-        MessageListFragment.on_list_loaded = list_loaded_hook;
-
-        setContentView(R.layout.activity_message_list);
-        HelperGeneric.perf_log(TAG, "friend/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-
-        message_list_activity = this;
-
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-
-        rootView = (ViewGroup) findViewById(R.id.emoji_bar);
-        ml_new_message = (com.vanniktech.emoji.EmojiEditText) findViewById(R.id.ml_new_message);
-
-        messageSearchView = (SearchView) findViewById(R.id.search_view_messages);
-        messageSearchView.setQueryHint(getString(R.string.messages_search_default_text));
-        messageSearchView.setIconifiedByDefault(true);
-
-        gallery_btn = findViewById(R.id.gallery_btn);
-        setupGalleryBtnClickListener();
-
-        spinner_filter_msgs = (CustomSpinner) findViewById(R.id.spinner_filter_msgs);
-        chat_tabs = new ChatTabs(findViewById(R.id.chat_tabs), new ChatTabs.Listener()
-        {
-            @Override
-            public void on_tab_selected(int tab)
-            {
-                select_chat_tab(tab);
-            }
-        });
-        chat_tab_panel = new ChatTabPanel(this, new ChatTabPanel.Listener()
-        {
-            @Override
-            public void on_jump_to_message(long message_id)
-            {
-                jump_to_message(message_id);
-            }
-        });
-        bind_search_counter();
-        ArrayList<String> own_online_status_string_values = new ArrayList<String>(Arrays.asList("all", "files"));
-        ArrayAdapter<String> myAdapter = new FilterMsgsSpinnerAdapter(this, R.layout.own_status_spinner_item,
-                                                                      own_online_status_string_values);
-
-        bindMessageFilterSpinner(myAdapter);
-
-        try
-        {
-            // reset search and filter flags
-            messageSearchView.setQuery("", false);
-            messageSearchView.setIconified(true);
-            show_only_files = false;
-            search_messages_text = null;
-        }
-        catch (Exception e)
-        {
-        }
-
-        // give focus to text input
-        ml_new_message.requestFocus();
-        try
-        {
-            // hide softkeyboard initially
-            // since it takes a lot of screen space
-            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
-        }
-        catch (Exception e)
-        {
-        }
-
-        insert_emoji = (ImageView) findViewById(R.id.insert_emoji);
-        ml_friend_typing = (TextView) findViewById(R.id.ml_friend_typing);
-        ml_maintext = (TextView) findViewById(R.id.ml_maintext);
-        ml_icon = (ImageView) findViewById(R.id.ml_icon);
-        ml_status_icon = (ImageView) findViewById(R.id.ml_status_icon);
-        ml_phone_icon = (ImageButton) findViewById(R.id.ml_phone_icon);
-        ml_video_icon = (ImageButton) findViewById(R.id.ml_video_icon);
-        // ask first, so a call is never started by an accidental tap
-        ml_phone_icon.setOnClickListener(v -> confirm_call_to_friend(v, true));
-        ml_video_icon.setOnClickListener(v -> confirm_call_to_friend(v, false));
-        ml_attach_button_01 = (ImageButton) findViewById(R.id.ml_button_01);
-        ml_button_recaudio = (ImageButton) findViewById(R.id.ml_button_recaudio);
-        ml_button_recaudio.setBackgroundResource(R.drawable.chat_send_bg);
-        ml_button_recaudio.setColorFilter(Color.WHITE);
-        audio_rec_popup_button = findViewById(R.id.audio_rec_popup_button);
-        audio_rec_popup_time = findViewById(R.id.audio_rec_popup_time);
-        audio_rec_popup_container = findViewById(R.id.audio_rec_popup_container);
-
-        audio_rec_popup_container.setVisibility(View.GONE);
-
-        ml_is_recording = false;
-        ml_is_rec_ok = false;
-        final ImageButton button01_ = ml_attach_button_01;
-        ml_icon.setImageResource(R.drawable.circle_red);
-        set_friend_connection_status_icon();
-        ml_status_icon.setImageResource(R.drawable.circle_green);
-        set_friend_status_icon();
-
-        setupMessagesearchviewQueryTextListener();
-
-        setUpEmojiPopup();
-
-        new IconicsDrawable(getBaseContext()).
-                icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
-                color(getResources().
-                        getColor(R.color.icon_colors)).
-                sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
-
-        ChatUI.updateEmojiButtonIcon(insert_emoji);
-        // insert_emoji.setImageResource(R.drawable.emoji_ios_category_people);
-
-        setupInsertEmojiClickListener();
-
-        final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(
-                getResources().getColor(R.color.icon_colors)).sizeDp(80);
-        final Drawable send_message_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
-                getResources().getColor(R.color.icon_colors)).sizeDp(80);
-
-        ml_friend_typing.setText("");
-        attachemnt_instead_of_send = true;
-        ml_attach_button_01.setImageDrawable(add_attachement_icon);
-
-        if (PREF__use_incognito_keyboard)
-        {
-            ml_new_message.setImeOptions(EditorInfo.IME_ACTION_SEND | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
-        }
-        else
-        {
-            ml_new_message.setImeOptions(EditorInfo.IME_ACTION_SEND);
-        }
-
-        // clear input text field
-        ml_new_message.setText("");
-
-        // add text change listener to input text field
-        setupMlNewMessageTextWatcher(button01_, add_attachement_icon, send_message_icon);
-
-        // fill out input text field with shared text value
-        applyFillOutTextIntent(intent);
+        setup_header_icons(perf_t0);
 
         final Drawable d2 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_phone).color(
                 getResources().getColor(R.color.icon_colors)).sizeDp(80);
@@ -486,6 +305,239 @@ public class MessageListActivity extends AppCompatActivity
         ChatUI.setup(this, ChatUI.FRIEND, messageSearchView);
         ChatUI.friendAvatar(this, tox_friend_get_public_key__wrapper(friendnum));
         oncreate_finished = true;
+    }
+
+    /** Part of onCreate(): sets up the call and attachment icons. */
+    private void setup_header_icons(final long perf_t0)
+    {
+        try
+        {
+            long perf_t = perf_t0;
+            on_create_reset_flags();
+
+            Intent intent = getIntent();
+            on_create_read_intent(perf_t, intent);
+            perf_t = SystemClock.elapsedRealtime();
+
+            setup_message_search();
+            // ask first, so a call is never started by an accidental tap
+            ml_phone_icon.setOnClickListener(v -> confirm_call_to_friend(v, true));
+            ml_video_icon.setOnClickListener(v -> confirm_call_to_friend(v, false));
+            ml_attach_button_01 = (ImageButton) findViewById(R.id.ml_button_01);
+            ml_button_recaudio = (ImageButton) findViewById(R.id.ml_button_recaudio);
+            ml_button_recaudio.setBackgroundResource(R.drawable.chat_send_bg);
+            ml_button_recaudio.setColorFilter(Color.WHITE);
+            audio_rec_popup_button = findViewById(R.id.audio_rec_popup_button);
+            audio_rec_popup_time = findViewById(R.id.audio_rec_popup_time);
+            audio_rec_popup_container = findViewById(R.id.audio_rec_popup_container);
+
+            audio_rec_popup_container.setVisibility(View.GONE);
+
+            ml_is_recording = false;
+            ml_is_rec_ok = false;
+            final ImageButton button01_ = ml_attach_button_01;
+            ml_icon.setImageResource(R.drawable.circle_red);
+            set_friend_connection_status_icon();
+            ml_status_icon.setImageResource(R.drawable.circle_green);
+            set_friend_status_icon();
+
+            setupMessagesearchviewQueryTextListener();
+
+            setUpEmojiPopup();
+
+            new IconicsDrawable(getBaseContext()).
+                    icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
+                    color(getResources().
+                            getColor(R.color.icon_colors)).
+                    sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
+
+            ChatUI.updateEmojiButtonIcon(insert_emoji);
+            // insert_emoji.setImageResource(R.drawable.emoji_ios_category_people);
+
+            setupInsertEmojiClickListener();
+
+            final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(
+                    getResources().getColor(R.color.icon_colors)).sizeDp(80);
+            final Drawable send_message_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
+                    getResources().getColor(R.color.icon_colors)).sizeDp(80);
+
+            ml_friend_typing.setText("");
+            attachemnt_instead_of_send = true;
+            ml_attach_button_01.setImageDrawable(add_attachement_icon);
+
+            if (PREF__use_incognito_keyboard)
+            {
+                ml_new_message.setImeOptions(EditorInfo.IME_ACTION_SEND | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+            }
+            else
+            {
+                ml_new_message.setImeOptions(EditorInfo.IME_ACTION_SEND);
+            }
+
+            // clear input text field
+            ml_new_message.setText("");
+
+            // add text change listener to input text field
+            setupMlNewMessageTextWatcher(button01_, add_attachement_icon, send_message_icon);
+
+            // fill out input text field with shared text value
+            applyFillOutTextIntent(intent);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): resets search and filter flags early. */
+    private void on_create_reset_flags()
+    {
+        try
+        {
+            Log.i(TAG, "onCreate:002");
+
+            amode = null;
+            amode_save_menu_item = null;
+            amode_info_menu_item = null;
+            selected_messages.clear();
+            selected_messages_text_only.clear();
+            selected_messages_incoming_file.clear();
+
+            try
+            {
+                // reset search and filter flags, sooner
+                show_only_files = false;
+                search_messages_text = null;
+            }
+            catch (Exception e)
+            {
+            }
+
+            initMlaHandler();
+
+            mla_handler_s = mla_handler;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): reads the friend number from the intent. */
+    private void on_create_read_intent(final long perf_t, final Intent intent)
+    {
+        try
+        {
+            friendnum = intent.getLongExtra("friendnum", -1);
+            // Log.i(TAG, "onCreate:003:friendnum=" + friendnum + " friendnum_prev=" + friendnum_prev);
+            friendnum_prev = friendnum;
+
+            list_loaded_hook = new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    runOnUiThread(new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            update_list_overlays();
+                        }
+                    });
+                }
+            };
+            MessageListFragment.on_list_loaded = list_loaded_hook;
+
+            setContentView(R.layout.activity_message_list);
+            HelperGeneric.perf_log(TAG, "friend/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the message search field. */
+    private void setup_message_search()
+    {
+        try
+        {
+            message_list_activity = this;
+
+            Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+
+            rootView = (ViewGroup) findViewById(R.id.emoji_bar);
+            ml_new_message = (com.vanniktech.emoji.EmojiEditText) findViewById(R.id.ml_new_message);
+
+            messageSearchView = (SearchView) findViewById(R.id.search_view_messages);
+            messageSearchView.setQueryHint(getString(R.string.messages_search_default_text));
+            messageSearchView.setIconifiedByDefault(true);
+
+            gallery_btn = findViewById(R.id.gallery_btn);
+            setupGalleryBtnClickListener();
+
+            spinner_filter_msgs = (CustomSpinner) findViewById(R.id.spinner_filter_msgs);
+            chat_tabs = new ChatTabs(findViewById(R.id.chat_tabs), new ChatTabs.Listener()
+            {
+                @Override
+                public void on_tab_selected(int tab)
+                {
+                    select_chat_tab(tab);
+                }
+            });
+            chat_tab_panel = new ChatTabPanel(this, new ChatTabPanel.Listener()
+            {
+                @Override
+                public void on_jump_to_message(long message_id)
+                {
+                    jump_to_message(message_id);
+                }
+            });
+            bind_search_counter();
+            ArrayList<String> own_online_status_string_values = new ArrayList<String>(Arrays.asList("all", "files"));
+            ArrayAdapter<String> myAdapter = new FilterMsgsSpinnerAdapter(this, R.layout.own_status_spinner_item,
+                                                                          own_online_status_string_values);
+
+            bindMessageFilterSpinner(myAdapter);
+
+            try
+            {
+                // reset search and filter flags
+                messageSearchView.setQuery("", false);
+                messageSearchView.setIconified(true);
+                show_only_files = false;
+                search_messages_text = null;
+            }
+            catch (Exception e)
+            {
+            }
+
+            // give focus to text input
+            ml_new_message.requestFocus();
+            try
+            {
+                // hide softkeyboard initially
+                // since it takes a lot of screen space
+                getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+            }
+            catch (Exception e)
+            {
+            }
+
+            insert_emoji = (ImageView) findViewById(R.id.insert_emoji);
+            ml_friend_typing = (TextView) findViewById(R.id.ml_friend_typing);
+            ml_maintext = (TextView) findViewById(R.id.ml_maintext);
+            ml_icon = (ImageView) findViewById(R.id.ml_icon);
+            ml_status_icon = (ImageView) findViewById(R.id.ml_status_icon);
+            ml_phone_icon = (ImageButton) findViewById(R.id.ml_phone_icon);
+            ml_video_icon = (ImageButton) findViewById(R.id.ml_video_icon);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----
@@ -1059,86 +1111,105 @@ public class MessageListActivity extends AppCompatActivity
                                 return;
                             }
 
-                            while (ml_is_recording)
-                            {
-                                try
-                                {
-                                    Thread.sleep(200);
-                                }
-                                catch (Exception ignored)
-                                {
-                                }
-
-                                set_recording_pop_text_s(seconds_time_format_or_empty(mAudioRecorder.progress()));
-
-                                if (!(mAudioRecorder.progress() > MAX_FRIEND_AUDIO_RECORDING_MSG_SECONDS))
-                                {
-                                    continue;
-                                }
-                                // HINT: stop after x seconds of recording so it does not record endless
-                                Log.i(TAG, "onCreate:record_audio:auto_stop");
-                                ml_is_rec_ok = true;
-                                ml_is_recording = false;
-
-                            }
-                            ChatUI.recordButtonState(v, R.drawable.chat_ic_pending, false);
-                            set_recording_pop_visibilty_s(false);
-                            int rec_result = mAudioRecorder.stopRecord();
-                            Log.i(TAG, "onCreate:record_audio:finished:res=" + rec_result);
-                            if (rec_result == -1)
-                            {
-                                ml_is_rec_ok = false;
-                            }
+                            auto_stop_recording(mAudioRecorder);
                         }
                         catch(Exception e)
                         {
                             Log.i(TAG, "onCreate:record_audio:EE:" + e.getMessage());
                             e.printStackTrace();
                         }
-                        ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
-                        set_recording_pop_visibilty_s(false);
+                        queue_recorded_audio(audio_rec_filename_final);
+                    }
 
-                        final boolean rec_ok = ml_is_rec_ok;
-                        final String audio_rec_filename_final_s = audio_rec_filename_final;
-                        if (rec_ok)
+                    /** Part of run(): sends the recorded voice message and cleans up. */
+                    private void queue_recorded_audio(final String audio_rec_filename_final)
+                    {
+                        try
                         {
-                            Log.i(TAG, "onCreate:record_audio:------ OK ------");
-                            Log.i(TAG, "onCreate:record_audio:------ OK ------");
-                            Log.i(TAG, "onCreate:record_audio:------ OK ------");
+                            ChatUI.recordButtonState(v, R.drawable.chat_ic_mic, false);
+                            set_recording_pop_visibilty_s(false);
+
+                            final boolean rec_ok = ml_is_rec_ok;
+                            final String audio_rec_filename_final_s = audio_rec_filename_final;
+                            if (rec_ok)
+                            {
+                                Log.i(TAG, "onCreate:record_audio:------ OK ------");
+                                Log.i(TAG, "onCreate:record_audio:------ OK ------");
+                                Log.i(TAG, "onCreate:record_audio:------ OK ------");
+                            }
+
+                            // Queue the outgoing audio message and clean up the temp file on
+                            // the UI thread; add_outgoing_file may update the message list.
+                            MessageListActivity.this.runOnUiThread(() ->
+                            {
+                                try
+                                {
+                                    if (rec_ok && audio_rec_filename_final_s != null)
+                                    {
+                                        Log.i(TAG, "onCreate:record_audio:add to FT queue ...");
+                                        File f2 = new File(audio_rec_filename_final_s);
+                                        add_outgoing_file(v.getContext(), MainActivity.message_list_activity.get_current_friendnum(),
+                                                          f2.getParent(), f2.getName(), null, f2.length(),
+                                                          false, true, true);
+                                    }
+                                }
+                                catch (Exception ignored)
+                                {
+                                }
+
+                                try
+                                {
+                                    if ((audio_rec_filename_final_s != null) && (audio_rec_filename_final_s.length() > 10))
+                                    {
+                                        new File(audio_rec_filename_final_s).delete();
+                                    }
+                                }
+                                catch (Exception ignored)
+                                {
+                                }
+                            });
+                            ml_is_rec_ok = false;
+                            ml_is_recording = false;
                         }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
 
-                        // Queue the outgoing audio message and clean up the temp file on
-                        // the UI thread; add_outgoing_file may update the message list.
-                        MessageListActivity.this.runOnUiThread(() ->
+                    /** Part of run(): stops a voice recording after the maximum time. */
+                    private void auto_stop_recording(final AudioRecorder mAudioRecorder) throws Exception
+                    {
+                        while (ml_is_recording)
                         {
                             try
                             {
-                                if (rec_ok && audio_rec_filename_final_s != null)
-                                {
-                                    Log.i(TAG, "onCreate:record_audio:add to FT queue ...");
-                                    File f2 = new File(audio_rec_filename_final_s);
-                                    add_outgoing_file(v.getContext(), MainActivity.message_list_activity.get_current_friendnum(),
-                                                      f2.getParent(), f2.getName(), null, f2.length(),
-                                                      false, true, true);
-                                }
+                                Thread.sleep(200);
                             }
                             catch (Exception ignored)
                             {
                             }
 
-                            try
+                            set_recording_pop_text_s(seconds_time_format_or_empty(mAudioRecorder.progress()));
+
+                            if (!(mAudioRecorder.progress() > MAX_FRIEND_AUDIO_RECORDING_MSG_SECONDS))
                             {
-                                if ((audio_rec_filename_final_s != null) && (audio_rec_filename_final_s.length() > 10))
-                                {
-                                    new File(audio_rec_filename_final_s).delete();
-                                }
+                                continue;
                             }
-                            catch (Exception ignored)
-                            {
-                            }
-                        });
-                        ml_is_rec_ok = false;
-                        ml_is_recording = false;
+                            // HINT: stop after x seconds of recording so it does not record endless
+                            Log.i(TAG, "onCreate:record_audio:auto_stop");
+                            ml_is_rec_ok = true;
+                            ml_is_recording = false;
+
+                        }
+                        ChatUI.recordButtonState(v, R.drawable.chat_ic_pending, false);
+                        set_recording_pop_visibilty_s(false);
+                        int rec_result = mAudioRecorder.stopRecord();
+                        Log.i(TAG, "onCreate:record_audio:finished:res=" + rec_result);
+                        if (rec_result == -1)
+                        {
+                            ml_is_rec_ok = false;
+                        }
                     }
                 };
                 ml_rec_audio_thread.start();
@@ -1516,48 +1587,7 @@ public class MessageListActivity extends AppCompatActivity
 
         // Log.i(TAG, "onResume:001:friendnum=" + friendnum);
 
-        if (friendnum == -1)
-        {
-            friendnum = friendnum_prev;
-            // Log.i(TAG, "onResume:001:friendnum(-->friendnum_prev)=" + friendnum);
-        }
-
-        // tab counts may have changed while we were away. This must run
-        // after friendnum is known, with -1 every count would be 0
-        load_chat_tab_counts();
-
-        change_msg_notification(NOTIFICATION_EDIT_ACTION_REMOVE.value, tox_friend_get_public_key__wrapper(friendnum), null, null);
-
-        // ----- convert old messages which did not contain a sent timestamp -----
-        try
-        {
-            boolean need_migrate_old_msg_date = true;
-
-            if (get_g_opts("MIGRATE_OLD_MSG_DATE_done") != null)
-            {
-                if (get_g_opts("MIGRATE_OLD_MSG_DATE_done").equals("true"))
-                {
-                    need_migrate_old_msg_date = false;
-                }
-            }
-
-            if (need_migrate_old_msg_date == true)
-            {
-                orma.run_multi_sql(
-                        "update Message set sent_timestamp_ms=rcvd_timestamp_ms," + "sent_timestamp=rcvd_timestamp" +
-                        " where " + " sent_timestamp_ms='0'" + " and sent_timestamp='0'" + " and direction='0'" +
-                        " and msg_version='0'");
-                Log.i(TAG, "onCreate:migrate_old_msg_date");
-
-                // now remember that we did that, and don't do it again
-                set_g_opts("MIGRATE_OLD_MSG_DATE_done", "true");
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "onCreate:migrate_old_msg_date:EE:" + e.getMessage());
-        }
+        on_resume_load_friend();
         // ----- convert old messages which did not contain a sent timestamp -----
 
 
@@ -1615,6 +1645,60 @@ public class MessageListActivity extends AppCompatActivity
         {
             // "Show in chat" from the image viewer or the video player
             chat_tab_panel.run_pending_jump();
+        }
+    }
+
+    /** Part of onResume(): loads the friend state and the tab counts. */
+    private void on_resume_load_friend()
+    {
+        try
+        {
+            if (friendnum == -1)
+            {
+                friendnum = friendnum_prev;
+                // Log.i(TAG, "onResume:001:friendnum(-->friendnum_prev)=" + friendnum);
+            }
+
+            // tab counts may have changed while we were away. This must run
+            // after friendnum is known, with -1 every count would be 0
+            load_chat_tab_counts();
+
+            change_msg_notification(NOTIFICATION_EDIT_ACTION_REMOVE.value, tox_friend_get_public_key__wrapper(friendnum), null, null);
+
+            // ----- convert old messages which did not contain a sent timestamp -----
+            try
+            {
+                boolean need_migrate_old_msg_date = true;
+
+                if (get_g_opts("MIGRATE_OLD_MSG_DATE_done") != null)
+                {
+                    if (get_g_opts("MIGRATE_OLD_MSG_DATE_done").equals("true"))
+                    {
+                        need_migrate_old_msg_date = false;
+                    }
+                }
+
+                if (need_migrate_old_msg_date == true)
+                {
+                    orma.run_multi_sql(
+                            "update Message set sent_timestamp_ms=rcvd_timestamp_ms," + "sent_timestamp=rcvd_timestamp" +
+                            " where " + " sent_timestamp_ms='0'" + " and sent_timestamp='0'" + " and direction='0'" +
+                            " and msg_version='0'");
+                    Log.i(TAG, "onCreate:migrate_old_msg_date");
+
+                    // now remember that we did that, and don't do it again
+                    set_g_opts("MIGRATE_OLD_MSG_DATE_done", "true");
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                Log.i(TAG, "onCreate:migrate_old_msg_date:EE:" + e.getMessage());
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -1960,21 +2044,7 @@ public class MessageListActivity extends AppCompatActivity
         String msg = trim_to_utf8_length_bytes(message, TOX_MSGV3_MAX_MESSAGE_LENGTH);
 
         Message m = new Message();
-        m.tox_friendpubkey = friend_pubkey;
-        m.direction = 1; // msg sent
-        m.TOX_MESSAGE_TYPE = 0;
-        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
-        m.rcvd_timestamp = 0L;
-        m.is_new = false; // own messages are always "not new"
-        m.sent_timestamp = System.currentTimeMillis();
-        m.read = false;
-        m.text = msg;
-        m.msg_version = 0;
-        m.resend_count = 0; // we have tried to resend this message "0" times
-        m.sent_push = 0;
-        m.msg_idv3_hash = "";
-        m.msg_id_hash = "";
-        m.raw_msgv2_bytes = "";
+        fill_outgoing_text_message(friend_pubkey, msg, m);
 
         if ((msg != null) && (!msg.equalsIgnoreCase("")))
         {
@@ -2033,6 +2103,33 @@ public class MessageListActivity extends AppCompatActivity
             m.id = row_id;
             ml_new_message.setText("");
             stop_self_typing_indicator_s();
+        }
+    }
+
+    /** Part of send_text_message(): fills the fields of an outgoing text message. */
+    private void fill_outgoing_text_message(final String friend_pubkey, final String msg, final Message m)
+    {
+        try
+        {
+            m.tox_friendpubkey = friend_pubkey;
+            m.direction = 1; // msg sent
+            m.TOX_MESSAGE_TYPE = 0;
+            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
+            m.rcvd_timestamp = 0L;
+            m.is_new = false; // own messages are always "not new"
+            m.sent_timestamp = System.currentTimeMillis();
+            m.read = false;
+            m.text = msg;
+            m.msg_version = 0;
+            m.resend_count = 0; // we have tried to resend this message "0" times
+            m.sent_push = 0;
+            m.msg_idv3_hash = "";
+            m.msg_id_hash = "";
+            m.raw_msgv2_bytes = "";
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -2339,6 +2436,44 @@ public class MessageListActivity extends AppCompatActivity
             }
 
             Filetransfer f = new Filetransfer();
+            save_filetransfer_for_message(friendnum, update_message_view, ofw, f);
+            // ---------- DEBUG ----------
+
+        }
+        else
+        {
+            // Log.i(TAG, "add_outgoing_file:friendnum(2)=" + friendnum);
+
+            Filetransfer f = new Filetransfer();
+            create_outgoing_filetransfer(friendnum, filepath, filename, update_message_view, f, file_size);
+            // ---------- DEBUG ----------
+
+            // ---------- DEBUG ----------
+            // m_tmp = orma.selectFromMessage().idEq(new_msg_id).get(0);
+            // Log.i(TAG, "add_outgoing_file:MM2MM:5:" + m.filetransfer_id + "::" + m_tmp);
+            // ---------- DEBUG ----------
+
+            // --- ??? should we do this here?
+            //        try
+            //        {
+            //            // update "new" status on friendlist fragment
+            //            FriendList f2 = orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
+            //            friend_list_fragment.modify_friend(f2, friendnum);
+            //        }
+            //        catch (Exception e)
+            //        {
+            //            e.printStackTrace();
+            //            Log.i(TAG, "update *new* status:EE1:" + e.getMessage());
+            //        }
+            // --- ??? should we do this here?
+        }
+    }
+
+    /** Part of add_outgoing_file(): saves the file transfer and links it to the message. */
+    private static void save_filetransfer_for_message(final long friendnum, final boolean update_message_view, final outgoing_file_wrapped ofw, final Filetransfer f)
+    {
+        try
+        {
             f.tox_public_key_string = tox_friend_get_public_key__wrapper(friendnum);
             f.direction = TRIFA_FT_DIRECTION_OUTGOING.value;
             f.file_number = -1; // add later when we actually have the number
@@ -2366,23 +2501,7 @@ public class MessageListActivity extends AppCompatActivity
             // add FT message to UI
             Message m = new Message();
 
-            m.tox_friendpubkey = tox_friend_get_public_key__wrapper(friendnum);
-            m.direction = 1; // msg outgoing
-            m.TOX_MESSAGE_TYPE = 0;
-            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_FILE.value;
-            m.filetransfer_id = ft_id;
-            m.filedb_id = -1;
-            m.state = TOX_FILE_CONTROL_PAUSE.value;
-            m.ft_accepted = false;
-            m.ft_outgoing_started = false;
-            m.ft_outgoing_queued = false;
-            m.filename_fullpath = new java.io.File(ofw.filepath_wrapped + "/" + ofw.filename_wrapped).getAbsolutePath();
-            m.sent_timestamp = System.currentTimeMillis();
-            m.text = ofw.filename_wrapped + "\n" + ofw.file_size_wrapped + " bytes";
-            m.storage_frame_work = false;
-            m.sent_push = 0;
-            m.is_new = false; // no notification for outgoing filetransfers
-            m.filetransfer_kind = TOX_FILE_KIND_DATA.value;
+            fill_outgoing_file_message(friendnum, ofw, ft_id, m);
 
             long new_msg_id = insert_into_message_db(m, update_message_view);
             m.id = new_msg_id;
@@ -2400,14 +2519,47 @@ public class MessageListActivity extends AppCompatActivity
             // ---------- DEBUG ----------
             Filetransfer ft_tmp2 = (Filetransfer) orma.selectFromFiletransfer().idEq(ft_id).get(0);
             Log.i(TAG, "add_outgoing_file:MM2MM:4b:" + "fid=" + ft_tmp2.id + " mid=" + ft_tmp2.message_id);
-            // ---------- DEBUG ----------
-
         }
-        else
+        catch (Exception e)
         {
-            // Log.i(TAG, "add_outgoing_file:friendnum(2)=" + friendnum);
+            e.printStackTrace();
+        }
+    }
 
-            Filetransfer f = new Filetransfer();
+    /** Part of add_outgoing_file(): fills the fields of an outgoing file message. */
+    private static void fill_outgoing_file_message(final long friendnum, final outgoing_file_wrapped ofw, final long ft_id, final Message m)
+    {
+        try
+        {
+            m.tox_friendpubkey = tox_friend_get_public_key__wrapper(friendnum);
+            m.direction = 1; // msg outgoing
+            m.TOX_MESSAGE_TYPE = 0;
+            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_FILE.value;
+            m.filetransfer_id = ft_id;
+            m.filedb_id = -1;
+            m.state = TOX_FILE_CONTROL_PAUSE.value;
+            m.ft_accepted = false;
+            m.ft_outgoing_started = false;
+            m.ft_outgoing_queued = false;
+            m.filename_fullpath = new java.io.File(ofw.filepath_wrapped + "/" + ofw.filename_wrapped).getAbsolutePath();
+            m.sent_timestamp = System.currentTimeMillis();
+            m.text = ofw.filename_wrapped + "\n" + ofw.file_size_wrapped + " bytes";
+            m.storage_frame_work = false;
+            m.sent_push = 0;
+            m.is_new = false; // no notification for outgoing filetransfers
+            m.filetransfer_kind = TOX_FILE_KIND_DATA.value;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of add_outgoing_file(): creates the outgoing file transfer. */
+    private static void create_outgoing_filetransfer(final long friendnum, final String filepath, final String filename, final boolean update_message_view, final Filetransfer f, final long file_size)
+    {
+        try
+        {
             f.tox_public_key_string = tox_friend_get_public_key__wrapper(friendnum);
             f.direction = TRIFA_FT_DIRECTION_OUTGOING.value;
             f.file_number = -1; // add later when we actually have the number
@@ -2471,26 +2623,10 @@ public class MessageListActivity extends AppCompatActivity
             // ---------- DEBUG ----------
             Filetransfer ft_tmp2 = orma.selectFromFiletransfer().idEq(ft_id).get(0);
             Log.i(TAG, "add_outgoing_file:MM2MM:4b:" + "fid=" + ft_tmp2.id + " mid=" + ft_tmp2.message_id);
-            // ---------- DEBUG ----------
-
-            // ---------- DEBUG ----------
-            // m_tmp = orma.selectFromMessage().idEq(new_msg_id).get(0);
-            // Log.i(TAG, "add_outgoing_file:MM2MM:5:" + m.filetransfer_id + "::" + m_tmp);
-            // ---------- DEBUG ----------
-
-            // --- ??? should we do this here?
-            //        try
-            //        {
-            //            // update "new" status on friendlist fragment
-            //            FriendList f2 = orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
-            //            friend_list_fragment.modify_friend(f2, friendnum);
-            //        }
-            //        catch (Exception e)
-            //        {
-            //            e.printStackTrace();
-            //            Log.i(TAG, "update *new* status:EE1:" + e.getMessage());
-            //        }
-            // --- ??? should we do this here?
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
