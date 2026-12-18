@@ -367,30 +367,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
                         e.printStackTrace();
                     }
 
-                    if ((f1 != null) && (new_avatar_pathname != null))
-                    {
-                        if (f1.length() > 0)
-                        {
-                            final RequestOptions glide_options = new RequestOptions().fitCenter();
-                            GlideApp.
-                                    with(avatar.getContext()).
-                                    load(f1).
-                                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                                    signature(new com.bumptech.glide.signature.StringSignatureZ(
-                                    "_avatar_" + new_avatar_pathname + "/" + FRIEND_AVATAR_FILENAME + "_" +
-                                    fl.avatar_update_timestamp)).
-                                    placeholder(d_lock).
-                                    priority(Priority.HIGH).
-                                    skipMemoryCache(false).
-                                    apply(glide_options).
-                                    into(avatar);
-                        }
-                        else
-                        {
-                            // ok still nothing, show that default "lock" icon
-                            avatar.setImageDrawable(d_lock);
-                        }
-                    }
+                    load_avatar_or_lock(fl, avatar, d_lock, f1, new_avatar_pathname);
                     // -- ok, now try to show the avtar icon again --
                 }
             } // VFS_ENCRYPT -- END --
@@ -406,27 +383,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
                     e.printStackTrace();
                 }
 
-                if ((f1 != null) && (fl.avatar_pathname != null))
-                {
-                    java.io.FileInputStream fis = new java.io.FileInputStream(f1);
-
-                    byte[] byteArray = new byte[(int) f1.length()];
-                    fis.read(byteArray, 0, (int) f1.length());
-                    fis.close();
-
-                    final RequestOptions glide_options = new RequestOptions().fitCenter();
-                    GlideApp.
-                            with(context).
-                            load(byteArray).
-                            placeholder(d_lock).
-                            diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                            signature(new com.bumptech.glide.signature.StringSignatureZ(
-                            "_avatar_" + fl.avatar_pathname + "/" + fl.avatar_filename + "_" +
-                            fl.avatar_update_timestamp)).
-                            skipMemoryCache(false).
-                            apply(glide_options).
-                            into(avatar);
-                }
+                load_avatar_from_file(fl, avatar, d_lock, f1);
             }
         }
         catch (Exception e)
@@ -436,6 +393,61 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
 
         bind_status_dots(holder, fl);
         // ------ now fill with data ------
+    }
+
+    /** Part of bind_friend(): loads the avatar, or shows the lock icon. */
+    private void load_avatar_or_lock(final FriendList fl, final de.hdodenhof.circleimageview.CircleImageView avatar, final Drawable d_lock, final info.guardianproject.iocipher.File f1, final String new_avatar_pathname) throws Exception
+    {
+        if ((f1 != null) && (new_avatar_pathname != null))
+        {
+            if (f1.length() > 0)
+            {
+                final RequestOptions glide_options = new RequestOptions().fitCenter();
+                GlideApp.
+                        with(avatar.getContext()).
+                        load(f1).
+                        diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                        signature(new com.bumptech.glide.signature.StringSignatureZ(
+                        "_avatar_" + new_avatar_pathname + "/" + FRIEND_AVATAR_FILENAME + "_" +
+                        fl.avatar_update_timestamp)).
+                        placeholder(d_lock).
+                        priority(Priority.HIGH).
+                        skipMemoryCache(false).
+                        apply(glide_options).
+                        into(avatar);
+            }
+            else
+            {
+                // ok still nothing, show that default "lock" icon
+                avatar.setImageDrawable(d_lock);
+            }
+        }
+    }
+
+    /** Part of bind_friend(): loads the avatar from a normal file. */
+    private void load_avatar_from_file(final FriendList fl, final de.hdodenhof.circleimageview.CircleImageView avatar, final Drawable d_lock, final java.io.File f1) throws Exception
+    {
+        if ((f1 != null) && (fl.avatar_pathname != null))
+        {
+            java.io.FileInputStream fis = new java.io.FileInputStream(f1);
+
+            byte[] byteArray = new byte[(int) f1.length()];
+            fis.read(byteArray, 0, (int) f1.length());
+            fis.close();
+
+            final RequestOptions glide_options = new RequestOptions().fitCenter();
+            GlideApp.
+                    with(context).
+                    load(byteArray).
+                    placeholder(d_lock).
+                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                    signature(new com.bumptech.glide.signature.StringSignatureZ(
+                    "_avatar_" + fl.avatar_pathname + "/" + fl.avatar_filename + "_" +
+                    fl.avatar_update_timestamp)).
+                    skipMemoryCache(false).
+                    apply(glide_options).
+                    into(avatar);
+        }
     }
 
     /** Part of bind_friend(): shows the online, relay and push dots of a friend. */
