@@ -273,15 +273,6 @@ public class AudioRecording extends Thread
         @Override
         public void run()
         {
-/*
-            try
-            {
-                Thread.currentThread().setName("t_s_outN:" + bufnum_);
-            }
-            catch (Exception e)
-            {
-            }
-*/
 
             try
             {
@@ -299,11 +290,6 @@ public class AudioRecording extends Thread
                             int audio_group_send_res = toxav_group_send_audio(
                                     tox_conference_by_confid__wrapper(ConferenceAudioActivity.conf_id),
                                     (long) ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);
-
-                            // Log.i(TAG,
-                            //      "audio_group_send_res__global_audio_group_send_res=" + audio_group_send_res + " " +
-                            //      global_audio_group_send_res + " tox_conference_num=" +
-                            //      tox_conference_by_confid__wrapper(ConferenceAudioActivity.conf_id));
 
                             if (audio_group_send_res != global_audio_group_send_res)
                             {
@@ -417,12 +403,6 @@ public class AudioRecording extends Thread
                                     audio_call.friend_number,
                                     ((NativeAudio.n_rec_buf_size_in_bytes) / 2), CHANNELS_TOX, SMAPLINGRATE_TOX);
                         }
-
-                        // if (audio_send_res != 0)
-                        // {
-                        //   Log.i(TAG, "send_audio_frame_to_toxcore_from_native:res=" + audio_send_res + ":" +
-                        //               ToxVars.TOXAV_ERR_SEND_FRAME.value_str(audio_send_res));
-                        // }
 
                     }
 
