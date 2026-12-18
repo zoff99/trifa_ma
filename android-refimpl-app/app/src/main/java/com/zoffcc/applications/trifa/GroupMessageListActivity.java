@@ -2459,6 +2459,51 @@ public class GroupMessageListActivity extends AppCompatActivity
         DebugLog.perf_log(TAG, "peers:snapshot n=" + mid_peers.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
 
+        String self_pubkey = get_own_group_pubkey();
+
+        // 2. Sort the MidPeerEntry snapshot directly before building the UI list
+        List<MainActivity.MidPeerEntry> sorted_mid_peers = new ArrayList<>(mid_peers);
+        sortPeerListEntries(self_pubkey, sorted_mid_peers);
+
+        DebugLog.perf_log(TAG, "peers:sort +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+    perf_t = SystemClock.elapsedRealtime();
+        List<group_list_peer> group_peers_combined = new ArrayList<>();
+        int i = 0;
+        // capture BEFORE enriching: a DB write during the build must force a rebuild next cycle
+        final long db_version_at_build_start = MainActivity.group_peer_db_write_version.get();
+        long new_tag_expiry = Long.MAX_VALUE;
+        final long now_ms = System.currentTimeMillis();
+
+        java.util.Map<String, GroupPeerDB> peers_from_db = load_saved_group_peers();
+
+        // 3. Iterate the sorted snapshot to build the UI list
+        for (MainActivity.MidPeerEntry entry : sorted_mid_peers)
+        {
+            // --- HIDE PERMANENTLY LEFT PEERS FROM THE UI ---
+            // The middleware keeps them for security (tombstones),
+            // but we don't need to show them in the sidebar.
+            if (entry.is_left())
+            {
+                continue;
+            }
+            // -----------------------------------------------
+
+            try
+            {
+                new_tag_expiry = add_peer_db_details(self_pubkey, group_peers_combined, i, new_tag_expiry, now_ms, peers_from_db, entry);
+                i++;
+            }
+            catch (Exception ignored)
+            {
+            }
+        }
+
+        perf_t = show_peers_in_ui(perf_t0, perf_t, mid_peers, self_pubkey, group_peers_combined, db_version_at_build_start, new_tag_expiry);
+    }
+
+    /** Part of bindPeerListPersistentMode(): returns our own public key in this group. */
+    private String get_own_group_pubkey()
+    {
         final long conference_num = tox_group_by_groupid__wrapper(group_id);
 
         // Get our own pubkey to flag the "self" peer
@@ -2475,20 +2520,12 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
+        return self_pubkey;
+    }
 
-        // 2. Sort the MidPeerEntry snapshot directly before building the UI list
-        List<MainActivity.MidPeerEntry> sorted_mid_peers = new ArrayList<>(mid_peers);
-        sortPeerListEntries(self_pubkey, sorted_mid_peers);
-
-        DebugLog.perf_log(TAG, "peers:sort +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-    perf_t = SystemClock.elapsedRealtime();
-        List<group_list_peer> group_peers_combined = new ArrayList<>();
-        int i = 0;
-        // capture BEFORE enriching: a DB write during the build must force a rebuild next cycle
-        final long db_version_at_build_start = MainActivity.group_peer_db_write_version.get();
-        long new_tag_expiry = Long.MAX_VALUE;
-        final long now_ms = System.currentTimeMillis();
-
+    /** Part of bindPeerListPersistentMode(): loads all saved peers of this group with one database query. */
+    private java.util.Map<String, GroupPeerDB> load_saved_group_peers()
+    {
         // all saved peers of this group in ONE query (pubkey -> row). asking the database once
         // per peer took 41 ms for 147 peers on the UI thread (PERF log "peers:db-enrich")
         java.util.Map<String, GroupPeerDB> peers_from_db = null;
@@ -2511,83 +2548,81 @@ public class GroupMessageListActivity extends AppCompatActivity
             // the one-query way failed: null = ask per peer below, as before
             peers_from_db = null;
         }
+        return peers_from_db;
+    }
 
-        // 3. Iterate the sorted snapshot to build the UI list
-        for (MainActivity.MidPeerEntry entry : sorted_mid_peers)
+    /** Part of bindPeerListPersistentMode(): shows the sorted peers in the peer list. */
+    private long show_peers_in_ui(final long perf_t0, long perf_t, final List<MainActivity.MidPeerEntry> mid_peers, final String self_pubkey, final List<group_list_peer> group_peers_combined, final long db_version_at_build_start, final long new_tag_expiry)
+    {
+        try
         {
-            // --- HIDE PERMANENTLY LEFT PEERS FROM THE UI ---
-            // The middleware keeps them for security (tombstones),
-            // but we don't need to show them in the sidebar.
-            if (entry.is_left())
+            DebugLog.perf_log(TAG, "peers:db-enrich n=" + group_peers_combined.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+            // 4. Push to UI (already perfectly sorted by the Comparator above!)
+            for (group_list_peer peerl : group_peers_combined)
             {
-                continue;
+                add_group_user(peerl.peer_pubkey, peerl.peer_num, peerl.peer_name, peerl.peer_connection_status,
+                               peerl.self, peerl.notification_silent);
             }
-            // -----------------------------------------------
+            DebugLog.perf_log(TAG, "peers:add-group-users +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+    perf_t = SystemClock.elapsedRealtime();
+            // remember what we built so unchanged refreshes can be skipped
+            List<String> built_tuples = peer_list_tuples(mid_peers);
+            last_peer_list_tuples = built_tuples;
+            last_peer_list_fingerprint = peer_list_fingerprint(built_tuples, self_pubkey);
+            last_peer_list_db_version = db_version_at_build_start;
+            next_new_tag_expiry = new_tag_expiry;
+            DebugLog.perf_log(TAG, "peers:persistent-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return perf_t;
+    }
 
+    /** Part of bindPeerListPersistentMode(): adds the saved details of a peer (for example the "new" tag). */
+    private long add_peer_db_details(final String self_pubkey, final List<group_list_peer> group_peers_combined, final int i, long new_tag_expiry, final long now_ms, final java.util.Map<String, GroupPeerDB> peers_from_db, final MainActivity.MidPeerEntry entry) throws Exception
+    {
+        String peer_pubkey_temp = entry.identity_key_hex;
+        String peer_name = entry.nickname != null ? entry.nickname : "";
+        int peerrole = entry.role;
+        int connection_status = entry.connection_status;
+
+        // Enrich with local DB data (e.g. notification settings, "_NEW_" tag)
+        GroupPeerDB peer_from_db = null;
+        if (peers_from_db != null)
+        {
+            peer_from_db = peers_from_db.get(peer_pubkey_temp);
+        }
+        else
+        {
             try
             {
-                String peer_pubkey_temp = entry.identity_key_hex;
-                String peer_name = entry.nickname != null ? entry.nickname : "";
-                int peerrole = entry.role;
-                int connection_status = entry.connection_status;
-
-                // Enrich with local DB data (e.g. notification settings, "_NEW_" tag)
-                GroupPeerDB peer_from_db = null;
-                if (peers_from_db != null)
-                {
-                    peer_from_db = peers_from_db.get(peer_pubkey_temp);
-                }
-                else
-                {
-                    try
-                    {
-                        peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(
-                                group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
-                    }
-                    catch (Exception e)
-                    {
-                        // DB miss, ignore
-                    }
-                }
-
-                if (peer_from_db != null)
-                {
-                    long tag_expiry = peer_from_db.first_join_timestamp + NGC_NEW_PEERS_TIMEDELTA_IN_MS;
-                    if (tag_expiry > now_ms)
-                    {
-                        peer_name = "_NEW_ " + peer_name;
-                        if (tag_expiry < new_tag_expiry)
-                        {
-                            new_tag_expiry = tag_expiry;
-                        }
-                    }
-                }
-
-                add_peer_entry(self_pubkey, group_peers_combined, i, peer_pubkey_temp, peer_name, peerrole, connection_status, peer_from_db);
-                i++;
+                peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(
+                        group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
             }
-            catch (Exception ignored)
+            catch (Exception e)
             {
+                // DB miss, ignore
             }
         }
 
-        DebugLog.perf_log(TAG, "peers:db-enrich n=" + group_peers_combined.size() + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-        // 4. Push to UI (already perfectly sorted by the Comparator above!)
-        for (group_list_peer peerl : group_peers_combined)
+        if (peer_from_db != null)
         {
-            add_group_user(peerl.peer_pubkey, peerl.peer_num, peerl.peer_name, peerl.peer_connection_status,
-                           peerl.self, peerl.notification_silent);
+            long tag_expiry = peer_from_db.first_join_timestamp + NGC_NEW_PEERS_TIMEDELTA_IN_MS;
+            if (tag_expiry > now_ms)
+            {
+                peer_name = "_NEW_ " + peer_name;
+                if (tag_expiry < new_tag_expiry)
+                {
+                    new_tag_expiry = tag_expiry;
+                }
+            }
         }
-        DebugLog.perf_log(TAG, "peers:add-group-users +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-    perf_t = SystemClock.elapsedRealtime();
-        // remember what we built so unchanged refreshes can be skipped
-        List<String> built_tuples = peer_list_tuples(mid_peers);
-        last_peer_list_tuples = built_tuples;
-        last_peer_list_fingerprint = peer_list_fingerprint(built_tuples, self_pubkey);
-        last_peer_list_db_version = db_version_at_build_start;
-        next_new_tag_expiry = new_tag_expiry;
-        DebugLog.perf_log(TAG, "peers:persistent-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+
+        add_peer_entry(self_pubkey, group_peers_combined, i, peer_pubkey_temp, peer_name, peerrole, connection_status, peer_from_db);
+        return new_tag_expiry;
     }
 
     /** Part of bindPeerListPersistentMode(): adds one peer to the combined list. */
@@ -3671,60 +3706,7 @@ public class GroupMessageListActivity extends AppCompatActivity
 
         try
         {
-            String fileName = null;
-
-            try
-            {
-                DocumentFile documentFile = DocumentFile.fromSingleUri(c, data.getData());
-
-                fileName = documentFile.getName();
-                // Log.i(TAG, "file_attach_for_send:documentFile:fileName=" + fileName);
-                // Log.i(TAG, "file_attach_for_send:documentFile:fileLength=" + documentFile.length());
-
-                ContentResolver cr = c.getApplicationContext().getContentResolver();
-                Cursor metaCursor = cr.query(data.getData(), null, null, null, null);
-                if (metaCursor != null)
-                {
-                    try
-                    {
-                        if (metaCursor.moveToFirst())
-                        {
-                            metaCursor.getString(0);  // kept for side effects (was assigned to unused variable "file_path")
-                            int j;
-                            for (j = 0; j < metaCursor.getColumnNames().length; j++)
-                            {
-                                if (!(metaCursor.getColumnName(j).equals(DocumentsContract.Document.COLUMN_DISPLAY_NAME)))
-                                {
-                                    continue;
-                                }
-                                if (!(metaCursor.getString(j) != null))
-                                {
-                                    continue;
-                                }
-                                if (!(metaCursor.getString(j).length() > 0))
-                                {
-                                    continue;
-                                }
-                                fileName = metaCursor.getString(j);
-                                // Log.i(TAG, "file_attach_for_send:filename new=" + fileName);
-
-
-
-                            }
-                        }
-                    }
-                    finally
-                    {
-                        metaCursor.close();
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            final String fileName_ = fileName;
+            final String fileName_ = get_attachment_file_name(c, data);
 
             if (fileName_ != null)
             {
@@ -3844,6 +3826,66 @@ public class GroupMessageListActivity extends AppCompatActivity
             e.printStackTrace();
             Log.i(TAG, "select_file:22:EE1:" + e.getMessage());
         }
+    }
+
+    /** Part of add_attachment_ngc_unchecked(): finds the file name of the picked attachment. */
+    private static String get_attachment_file_name(final Context c, final Intent data) throws Exception
+    {
+        String fileName = null;
+
+        try
+        {
+            DocumentFile documentFile = DocumentFile.fromSingleUri(c, data.getData());
+
+            fileName = documentFile.getName();
+            // Log.i(TAG, "file_attach_for_send:documentFile:fileName=" + fileName);
+            // Log.i(TAG, "file_attach_for_send:documentFile:fileLength=" + documentFile.length());
+
+            ContentResolver cr = c.getApplicationContext().getContentResolver();
+            Cursor metaCursor = cr.query(data.getData(), null, null, null, null);
+            if (metaCursor != null)
+            {
+                try
+                {
+                    if (metaCursor.moveToFirst())
+                    {
+                        metaCursor.getString(0);  // kept for side effects (was assigned to unused variable "file_path")
+                        int j;
+                        for (j = 0; j < metaCursor.getColumnNames().length; j++)
+                        {
+                            if (!(metaCursor.getColumnName(j).equals(DocumentsContract.Document.COLUMN_DISPLAY_NAME)))
+                            {
+                                continue;
+                            }
+                            if (!(metaCursor.getString(j) != null))
+                            {
+                                continue;
+                            }
+                            if (!(metaCursor.getString(j).length() > 0))
+                            {
+                                continue;
+                            }
+                            fileName = metaCursor.getString(j);
+                            // Log.i(TAG, "file_attach_for_send:filename new=" + fileName);
+
+
+
+                        }
+                    }
+                }
+                finally
+                {
+                    metaCursor.close();
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        final String fileName_ = fileName;
+        return fileName_;
     }
 
     /** Part of add_attachment_ngc_unchecked(): waits for the group id, then adds the attachment. */
