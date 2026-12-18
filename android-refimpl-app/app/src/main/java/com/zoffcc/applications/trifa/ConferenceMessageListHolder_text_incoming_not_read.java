@@ -358,24 +358,8 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             is_system_message = message__tox_peerpubkey.equals(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
             // Log.i(TAG, "is_system_message=" + is_system_message + " message__tox_peerpubkey=" + message__tox_peerpubkey);
 
-            is_selected = false;
-            if (selected_conference_messages.isEmpty())
-            {
-                is_selected = false;
-            }
-            else
-            {
-                is_selected = selected_conference_messages.contains(m.id);
-            }
-
-            if (is_selected)
-            {
-                layout_message_container.setBackgroundColor(Color.GRAY);
-            }
-            else
-            {
-                layout_message_container.setBackgroundColor(Color.TRANSPARENT);
-            }
+            // gray background while this message is selected
+            is_selected = ChatUI.bind_selection_highlight(layout_message_container, selected_conference_messages, m.id);
 
             layout_message_container.setOnClickListener(onclick_listener);
             layout_message_container.setOnLongClickListener(onlongclick_listener);
