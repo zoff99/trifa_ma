@@ -1226,6 +1226,35 @@ final class ChatUI
     }
 
     /**
+     * String resource with the name of the color group of a file, for the
+     * legend of the summary card in the chat tabs. Same groups as
+     * ftTypeColor(): one name per color. (Not ftTypeLabel(): that one
+     * returns the short type text like "PDF" or "Image" for the file rows.)
+     */
+    static int ftKindNameRes(String mime, String filename)
+    {
+        switch (ftKind(mime, filename))
+        {
+            case FT_KIND_VIDEO:
+                return R.string.chat_ft_kind_video;
+            case FT_KIND_IMAGE:
+                return R.string.chat_ft_kind_image;
+            case FT_KIND_AUDIO:
+                return R.string.chat_ft_kind_audio;
+            case FT_KIND_PDF:
+                return R.string.chat_ft_kind_pdf;
+            case FT_KIND_DOC:
+            case FT_KIND_SHEET:
+            case FT_KIND_SLIDES:
+                return R.string.chat_ft_kind_doc;
+            case FT_KIND_ARCHIVE:
+                return R.string.chat_ft_kind_archive;
+            default:
+                return R.string.chat_ft_kind_other;
+        }
+    }
+
+    /**
      * Shows the file type on a tile: a white Material icon on a solid tile
      * in the color of the file kind. The tile is the parent view of the icon.
      */

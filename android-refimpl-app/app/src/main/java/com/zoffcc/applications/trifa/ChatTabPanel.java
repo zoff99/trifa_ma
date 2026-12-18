@@ -89,6 +89,17 @@ public class ChatTabPanel
     private static final int SUMMARY_BAR_RADIUS_DP = 4;
     private static final int SUMMARY_BAR_GAP_DP = 2;
 
+    /** Legend of the summary card: color square size, its corner radius, gaps and text sizes. */
+    private static final int LEGEND_SQUARE_DP = 12;
+    private static final int LEGEND_SQUARE_RADIUS_DP = 3;
+    private static final int LEGEND_ROW_GAP_DP = 6;
+    private static final int LEGEND_COLUMN_GAP_DP = 8;
+    private static final int LEGEND_COUNT_MIN_WIDTH_DP = 40;
+    private static final int LEGEND_SIZE_MIN_WIDTH_DP = 64;
+    private static final float LEGEND_TEXT_SP = 13f;
+    /** The arrow of the summary card points up while the legend is open. */
+    private static final float LEGEND_ARROW_OPEN_ROTATION = 180f;
+
     /** Corner radius of a grid tile in dp. */
     private static final int THUMB_RADIUS_DP = 6;
 
@@ -125,8 +136,22 @@ public class ChatTabPanel
         String summary_text = "";
         /** Summary bar: bytes per tile color, in the order they appear. */
         java.util.LinkedHashMap<Integer, Long> segments = new java.util.LinkedHashMap<>();
+        /** Summary card only: one legend line per color, biggest first. */
+        List<LegendEntry> legend = new ArrayList<>();
         int count = 0;
     }
+
+    /** One line of the legend: a color, its name, how many files and how many bytes. */
+    private static class LegendEntry
+    {
+        int color;
+        int label;
+        int files = 0;
+        long bytes = 0;
+    }
+
+    /** True while the legend of the summary card is open (a tap on the card opens or closes it). */
+    private boolean legend_open = false;
 
     private final Activity activity;
     private final Listener listener;
@@ -835,6 +860,7 @@ public class ChatTabPanel
             Item summary = null;
             long total = 0;
             final java.util.LinkedHashMap<Integer, Long> segments = new java.util.LinkedHashMap<>();
+            final java.util.LinkedHashMap<Integer, LegendEntry> legend = new java.util.LinkedHashMap<>();
             for (int i = 0; i < items.size(); i++)
             {
                 final Item item = items.get(i);
@@ -857,11 +883,23 @@ public class ChatTabPanel
                 final int color = ChatUI.ftTypeColor(d.mime, d.filename);
                 final Long before = segments.get(color);
                 segments.put(color, ((before != null) ? before : 0L) + d.size);
+                // legend: count the files and bytes of each color
+                LegendEntry entry = legend.get(color);
+                if (entry == null)
+                {
+                    entry = new LegendEntry();
+                    entry.color = color;
+                    entry.label = ChatUI.ftKindNameRes(d.mime, d.filename);
+                    legend.put(color, entry);
+                }
+                entry.files = entry.files + 1;
+                entry.bytes = entry.bytes + d.size;
             }
             if (summary != null)
             {
                 summary.size_total = total;
                 summary.segments = segments;
+                summary.legend = sorted_legend(legend);
                 summary.details_known = true;
             }
             if (tab != MessageListFragment.TAB_MEDIA)
@@ -877,6 +915,21 @@ public class ChatTabPanel
         {
             e.printStackTrace();
         }
+    }
+
+    /** The legend lines, the color with the most bytes first. */
+    private static List<LegendEntry> sorted_legend(java.util.Map<Integer, LegendEntry> legend)
+    {
+        final List<LegendEntry> result = new ArrayList<>(legend.values());
+        Collections.sort(result, new java.util.Comparator<LegendEntry>()
+        {
+            @Override
+            public int compare(LegendEntry a, LegendEntry b)
+            {
+                return Long.compare(b.bytes, a.bytes);
+            }
+        });
+        return result;
     }
 
     /**
@@ -1469,6 +1522,92 @@ public class ChatTabPanel
                 bar.addView(part, params);
                 first = false;
             }
+
+            // a tap on the card opens or closes the legend (colors, files, bytes)
+            bind_legend(view, item);
+            view.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    legend_open = !legend_open;
+                    bind_legend(view, item);
+                }
+            });
+        }
+
+        /**
+         * Fills the legend of the summary card: one line per color with the
+         * name of the file kind, the number of files and the bytes.
+         * It is shown only while legend_open is true and the sizes are known.
+         */
+        private void bind_legend(View view, Item item)
+        {
+            try
+            {
+                final LinearLayout legend_view = view.findViewById(R.id.chat_tab_summary_legend);
+                final ImageView arrow = view.findViewById(R.id.chat_tab_summary_arrow);
+                arrow.setRotation(legend_open ? LEGEND_ARROW_OPEN_ROTATION : 0f);
+                legend_view.removeAllViews();
+                if ((!legend_open) || (!item.details_known) || item.legend.isEmpty())
+                {
+                    legend_view.setVisibility(View.GONE);
+                    return;
+                }
+                for (LegendEntry entry : item.legend)
+                {
+                    legend_view.addView(legend_line(entry));
+                }
+                legend_view.setVisibility(View.VISIBLE);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
+        /** One legend line: color square, name, number of files, bytes. */
+        private View legend_line(LegendEntry entry)
+        {
+            final LinearLayout line = new LinearLayout(activity);
+            line.setOrientation(LinearLayout.HORIZONTAL);
+            line.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            line.setPadding(0, ChatUI.dp(activity, LEGEND_ROW_GAP_DP), 0, 0);
+
+            final View square = new View(activity);
+            final android.graphics.drawable.GradientDrawable shape = new android.graphics.drawable.GradientDrawable();
+            shape.setCornerRadius(ChatUI.dp(activity, LEGEND_SQUARE_RADIUS_DP));
+            shape.setColor(entry.color);
+            square.setBackground(shape);
+            final int square_size = ChatUI.dp(activity, LEGEND_SQUARE_DP);
+            line.addView(square, new LinearLayout.LayoutParams(square_size, square_size));
+
+            final TextView name = legend_text(activity.getString(entry.label), R.color.chat_text);
+            final LinearLayout.LayoutParams name_params = new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            name_params.setMarginStart(ChatUI.dp(activity, LEGEND_COLUMN_GAP_DP));
+            line.addView(name, name_params);
+
+            final TextView files = legend_text(String.valueOf(entry.files), R.color.chat_metadata);
+            files.setGravity(android.view.Gravity.END);
+            files.setMinWidth(ChatUI.dp(activity, LEGEND_COUNT_MIN_WIDTH_DP));
+            line.addView(files);
+
+            final TextView bytes = legend_text(ChatUI.ftSize(entry.bytes), R.color.chat_metadata);
+            bytes.setGravity(android.view.Gravity.END);
+            bytes.setMinWidth(ChatUI.dp(activity, LEGEND_SIZE_MIN_WIDTH_DP));
+            line.addView(bytes);
+            return line;
+        }
+
+        private TextView legend_text(String text, int color_res)
+        {
+            final TextView view = new TextView(activity);
+            view.setText(text);
+            view.setMaxLines(1);
+            view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, LEGEND_TEXT_SP);
+            view.setTextColor(ChatUI.color(activity, color_res));
+            return view;
         }
 
         private void bind_thumb(View view, final Item item)

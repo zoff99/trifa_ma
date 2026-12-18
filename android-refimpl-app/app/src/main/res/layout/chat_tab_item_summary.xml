@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- summary card of a chat tab: total size, count and the colored bar.
+     A tap opens the legend below it (filled in by ChatTabPanel.bind_legend) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -7,40 +9,65 @@
     android:layout_marginEnd="12dp"
     android:layout_marginBottom="2dp"
     android:background="@drawable/chat_card_bg"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
+    android:orientation="vertical"
     android:paddingStart="12dp"
     android:paddingTop="9dp"
     android:paddingEnd="12dp"
     android:paddingBottom="9dp">
 
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="12dp"
-        android:orientation="vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/chat_tab_summary_size"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/chat_text"
-            android:textSize="17sp"
-            android:textStyle="bold" />
+            android:layout_marginEnd="12dp"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/chat_tab_summary_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/chat_metadata"
-            android:textSize="12sp" />
+            <TextView
+                android:id="@+id/chat_tab_summary_size"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/chat_text"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/chat_tab_summary_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/chat_metadata"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- one colored part per file kind, filled in by the code -->
+        <LinearLayout
+            android:id="@+id/chat_tab_summary_bar"
+            android:layout_width="0dp"
+            android:layout_height="7dp"
+            android:layout_weight="1"
+            android:orientation="horizontal" />
+
+        <!-- points down while the legend is closed, up while it is open -->
+        <ImageView
+            android:id="@+id/chat_tab_summary_arrow"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="8dp"
+            android:importantForAccessibility="no"
+            app:srcCompat="@drawable/ic_baseline_keyboard_arrow_down_24"
+            app:tint="@color/chat_metadata" />
     </LinearLayout>
 
-    <!-- one colored part per file kind, filled in by the code -->
+    <!-- legend: one line per color (name, files, bytes), hidden until a tap -->
     <LinearLayout
-        android:id="@+id/chat_tab_summary_bar"
-        android:layout_width="0dp"
-        android:layout_height="7dp"
-        android:layout_weight="1"
-        android:orientation="horizontal" />
+        android:id="@+id/chat_tab_summary_legend"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical"
+        android:visibility="gone" />
 </LinearLayout>
