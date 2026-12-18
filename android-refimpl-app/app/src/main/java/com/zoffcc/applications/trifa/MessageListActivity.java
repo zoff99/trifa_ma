@@ -2915,16 +2915,7 @@ public class MessageListActivity extends AppCompatActivity
                         Log.i(TAG, "getPath:007");
                         if (strSDCardPath != null)
                         {
-                            Log.i(TAG, "getPath:008");
-                            if (strSDCardPath.contains(":"))
-                            {
-                                Log.i(TAG, "getPath:009");
-                                strSDCardPath = strSDCardPath.substring(0, strSDCardPath.indexOf(":"));
-                            }
-                            // File externalFilePath = new File(strSDCardPath);
-                            Log.i(TAG, "getPath:strSDCardPath=" + strSDCardPath);
-
-                            return strSDCardPath + "/" + split[1];
+                            return sdcard_path_from_parts(split, strSDCardPath);
                         }
                     }
                     catch (Exception e)
@@ -2969,6 +2960,21 @@ public class MessageListActivity extends AppCompatActivity
         }
 
         return null;
+    }
+
+    /** Part of getPath(): builds the sd card path from the parts of the document id. */
+    private static String sdcard_path_from_parts(final String[] split, String strSDCardPath) throws Exception
+    {
+        Log.i(TAG, "getPath:008");
+        if (strSDCardPath.contains(":"))
+        {
+            Log.i(TAG, "getPath:009");
+            strSDCardPath = strSDCardPath.substring(0, strSDCardPath.indexOf(":"));
+        }
+        // File externalFilePath = new File(strSDCardPath);
+        Log.i(TAG, "getPath:strSDCardPath=" + strSDCardPath);
+
+        return strSDCardPath + "/" + split[1];
     }
 
     /** Part of getPath(): returns the media uri for image, video or audio. */
