@@ -69,11 +69,4 @@ final class VfsNames
         return result;
     }
 
-    /**
-     * Forget the cached names, e.g. after a friend was renamed.
-     */
-    static void clear_cache()
-    {
-        cache.clear();
-    }
 }
