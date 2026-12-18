@@ -23,6 +23,21 @@
         android:padding="10dp"
         android:scaleType="fitCenter" />
 
+    <!-- "Show in chat": only shown when the viewer was opened from the chat tabs -->
+    <ImageButton
+        android:id="@+id/btn_show_in_chat"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_share_button"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/chat_ic_show_in_chat"
+        android:contentDescription="@string/chat_show_in_chat"
+        android:visibility="gone"
+        android:padding="10dp"
+        android:scaleType="fitCenter" />
+
     <!-- Bottom info bar with filename, date/time, and info button -->
     <LinearLayout
         android:id="@+id/bottom_info_container"

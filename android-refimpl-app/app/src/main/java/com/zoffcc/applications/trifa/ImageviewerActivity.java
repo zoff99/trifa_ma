@@ -50,6 +50,11 @@ public class ImageviewerActivity extends AppCompatActivity
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
+    /**
+     * Intent extra (long): set by the chat tabs. When it is there, the
+     * viewer shows a "Show in chat" button for the image on screen.
+     */
+    static final String EXTRA_SHOW_IN_CHAT_MESSAGE_ID = "show_in_chat_message_id";
     private static final int VALUE_10 = 10;
     private static final int VALUE_8 = 8;
     private static final int VALUE_13 = 13;
@@ -288,6 +293,9 @@ public class ImageviewerActivity extends AppCompatActivity
                                         }
                                     });
 
+        // --- Show in chat Button Logic ---
+        bind_show_in_chat_button();
+
         // --- Info Button Logic ---
         btnInfo.setOnClickListener(v ->
                                    {
@@ -301,6 +309,45 @@ public class ImageviewerActivity extends AppCompatActivity
                                            showImageDetailDialog(imageMessages.get(currentPosition));
                                        }
                                    });
+    }
+
+    /**
+     * "Show in chat" (only when opened from the chat tabs): closes the viewer
+     * and shows the message of the image on screen in the chat.
+     */
+    private void bind_show_in_chat_button()
+    {
+        try
+        {
+            final ImageButton btn_show_in_chat = findViewById(R.id.btn_show_in_chat);
+            if (!getIntent().hasExtra(EXTRA_SHOW_IN_CHAT_MESSAGE_ID))
+            {
+                return;
+            }
+            btn_show_in_chat.setVisibility(View.VISIBLE);
+            btn_show_in_chat.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    int position = layoutManager.findFirstCompletelyVisibleItemPosition();
+                    if (position == RecyclerView.NO_POSITION)
+                    {
+                        position = layoutManager.findFirstVisibleItemPosition();
+                    }
+                    if ((position >= 0) && (position < imageMessages.size()))
+                    {
+                        // the image on screen, the user may have swiped to another one
+                        ChatTabPanel.show_in_open_chat(imageMessages.get(position).id);
+                    }
+                    finish();
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----

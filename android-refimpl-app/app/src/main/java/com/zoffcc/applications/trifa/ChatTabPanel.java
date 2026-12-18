@@ -1225,6 +1225,8 @@ public class ChatTabPanel
             // same extra as the outgoing image bubble uses
             intent.putExtra("storage_frame_work", "1");
         }
+        // shows the "Show in chat" button in the viewer
+        intent.putExtra(ImageviewerActivity.EXTRA_SHOW_IN_CHAT_MESSAGE_ID, item.message.id);
         activity.startActivity(intent);
     }
 
