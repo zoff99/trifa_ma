@@ -20,7 +20,6 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -165,24 +164,8 @@ public class MessageListHolder_text_outgoing_read extends RecyclerView.ViewHolde
 
             textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
 
-            is_selected = false;
-            if (selected_messages.isEmpty())
-            {
-                is_selected = false;
-            }
-            else
-            {
-                is_selected = selected_messages.contains(m.id);
-            }
-
-            if (is_selected)
-            {
-                layout_message_container.setBackgroundColor(Color.GRAY);
-            }
-            else
-            {
-                layout_message_container.setBackgroundColor(Color.TRANSPARENT);
-            }
+            // gray background while this message is selected
+            is_selected = ChatUI.bind_selection_highlight(layout_message_container, selected_messages, m.id);
 
             // --------- message date header (show only if different from previous message) ---------
             // --------- message date header (show only if different from previous message) ---------
