@@ -160,17 +160,4 @@ public class TrifaSetPatternActivity extends SetPatternActivity
         }
     }
 
-    /* it's unused. and md5 should never be used for cryptographic purposes
-    public static byte[] md5(byte[] input)
-    {
-        try
-        {
-            return MessageDigest.getInstance("MD5").digest(input);
-        }
-        catch (NoSuchAlgorithmException e)
-        {
-            throw new RuntimeException(e);
-        }
-    }
-    */
 }
