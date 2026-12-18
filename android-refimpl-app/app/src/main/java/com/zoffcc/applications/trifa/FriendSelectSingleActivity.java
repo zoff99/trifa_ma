@@ -121,102 +121,128 @@ public class FriendSelectSingleActivity extends AppCompatActivity
 
         final List<FriendSelectSingle> entries = new ArrayList<>();
 
-        // ------------- friends -------------
-        if (fl != null)
-        {
-            for (FriendList f : fl)
-            {
-                final String display_name = ((f.alias_name != null) && (f.alias_name.length() > 0))
-                        ? f.alias_name : f.name;
+        build_selectable_entries(fl, gr, entries);
 
-                final FriendSelectSingle entry = new FriendSelectSingle(display_name, f.tox_public_key_string,
-                                                                        FriendSelectSingle.TYPE_FRIEND);
-                entry.friend_item = f;
-                entry.pinned = f.pinned;
-                entry.online = (f.TOX_CONNECTION_real != TOX_CONNECTION_NONE.value);
-                entry.section_text = bubble_char(display_name);
-                entries.add(entry);
-            }
-        }
+        show_entries_or_hint(also_offline_friends, also_ngc_groups, fl, gr, entries);
+    }
 
-        // ------------- ngc groups -------------
-        if (gr != null)
+    /** Part of onCreate(): builds the list of friends and groups to pick from. */
+    private void build_selectable_entries(final List<FriendList> fl, final List<GroupDB> gr, final List<FriendSelectSingle> entries)
+    {
+        try
         {
-            for (GroupDB g : gr)
+            // ------------- friends -------------
+            if (fl != null)
             {
-                final FriendSelectSingle entry = new FriendSelectSingle(g.name, g.group_identifier,
-                                                                        FriendSelectSingle.TYPE_NGC_GROUP);
-                entry.group_item = g;
-                entry.pinned = g.pinned;
-                entry.online = is_group_connected_for_selection(g);
-                entry.section_text = bubble_char(g.name);
-                entries.add(entry);
-            }
-        }
-
-        // ------------- ordering: pinned -> online friends / connected groups -> rest -------------
-        // stable sort, so the DB ordering is kept inside each bucket
-        Collections.sort(entries, new Comparator<FriendSelectSingle>()
-        {
-            @Override
-            public int compare(FriendSelectSingle a, FriendSelectSingle b)
-            {
-                return selection_bucket(a) - selection_bucket(b);
-            }
-        });
-
-        // ------------- section headers -------------
-        friends_list = new ArrayList<>();
-        int last_bucket = -1;
-        for (FriendSelectSingle e : entries)
-        {
-            final int bucket = selection_bucket(e);
-            if (bucket != last_bucket)
-            {
-                if (bucket == BUCKET_PINNED)
+                for (FriendList f : fl)
                 {
-                    friends_list.add(FriendSelectSingle.separator("Pinned"));
+                    final String display_name = ((f.alias_name != null) && (f.alias_name.length() > 0))
+                            ? f.alias_name : f.name;
+
+                    final FriendSelectSingle entry = new FriendSelectSingle(display_name, f.tox_public_key_string,
+                                                                            FriendSelectSingle.TYPE_FRIEND);
+                    entry.friend_item = f;
+                    entry.pinned = f.pinned;
+                    entry.online = (f.TOX_CONNECTION_real != TOX_CONNECTION_NONE.value);
+                    entry.section_text = bubble_char(display_name);
+                    entries.add(entry);
                 }
-                else if (bucket == BUCKET_ONLINE)
-                {
-                    friends_list.add(FriendSelectSingle.separator("Online"));
-                }
-                else
-                {
-                    friends_list.add(FriendSelectSingle.separator("Offline"));
-                }
-                last_bucket = bucket;
             }
-            friends_list.add(e);
-        }
 
-        // ------------- nothing selectable? show an explanation instead of closing -------------
-        if (entries.size() < 1)
+            // ------------- ngc groups -------------
+            if (gr != null)
+            {
+                for (GroupDB g : gr)
+                {
+                    final FriendSelectSingle entry = new FriendSelectSingle(g.name, g.group_identifier,
+                                                                            FriendSelectSingle.TYPE_NGC_GROUP);
+                    entry.group_item = g;
+                    entry.pinned = g.pinned;
+                    entry.online = is_group_connected_for_selection(g);
+                    entry.section_text = bubble_char(g.name);
+                    entries.add(entry);
+                }
+            }
+
+            // ------------- ordering: pinned -> online friends / connected groups -> rest -------------
+            // stable sort, so the DB ordering is kept inside each bucket
+            Collections.sort(entries, new Comparator<FriendSelectSingle>()
+            {
+                @Override
+                public int compare(FriendSelectSingle a, FriendSelectSingle b)
+                {
+                    return selection_bucket(a) - selection_bucket(b);
+                }
+            });
+
+            // ------------- section headers -------------
+            friends_list = new ArrayList<>();
+            int last_bucket = -1;
+            for (FriendSelectSingle e : entries)
+            {
+                final int bucket = selection_bucket(e);
+                if (bucket != last_bucket)
+                {
+                    if (bucket == BUCKET_PINNED)
+                    {
+                        friends_list.add(FriendSelectSingle.separator("Pinned"));
+                    }
+                    else if (bucket == BUCKET_ONLINE)
+                    {
+                        friends_list.add(FriendSelectSingle.separator("Online"));
+                    }
+                    else
+                    {
+                        friends_list.add(FriendSelectSingle.separator("Offline"));
+                    }
+                    last_bucket = bucket;
+                }
+                friends_list.add(e);
+            }
+        }
+        catch (Exception e)
         {
-            friends_list.add(FriendSelectSingle.empty_info(
-                    build_empty_message(fl, gr, also_offline_friends, also_ngc_groups)));
+            e.printStackTrace();
         }
+    }
 
-        final FastScrollRecyclerView listingsView =
-                (FastScrollRecyclerView) findViewById(R.id.friend_select_rv_list);
-        listingsView.setLayoutManager(new LinearLayoutManager(this));
-        listingsView.setItemAnimator(new DefaultItemAnimator());
-        listingsView.setHasFixedSize(true);
+    /** Part of onCreate(): shows the list, or a hint when nothing can be picked. */
+    private void show_entries_or_hint(final int also_offline_friends, final int also_ngc_groups, final List<FriendList> fl, final List<GroupDB> gr, final List<FriendSelectSingle> entries)
+    {
+        try
+        {
+            // ------------- nothing selectable? show an explanation instead of closing -------------
+            if (entries.size() < 1)
+            {
+                friends_list.add(FriendSelectSingle.empty_info(
+                        build_empty_message(fl, gr, also_offline_friends, also_ngc_groups)));
+            }
 
-        final FriendSelectSingleAdapter adapter = new FriendSelectSingleAdapter(this, friends_list,
-                                                                                new FriendSelectSingleAdapter.OnEntrySelectedListener()
-                                                                                {
-                                                                                    @Override
-                                                                                    public void onEntrySelected(FriendSelectSingle entry)
+            final FastScrollRecyclerView listingsView =
+                    (FastScrollRecyclerView) findViewById(R.id.friend_select_rv_list);
+            listingsView.setLayoutManager(new LinearLayoutManager(this));
+            listingsView.setItemAnimator(new DefaultItemAnimator());
+            listingsView.setHasFixedSize(true);
+
+            final FriendSelectSingleAdapter adapter = new FriendSelectSingleAdapter(this, friends_list,
+                                                                                    new FriendSelectSingleAdapter.OnEntrySelectedListener()
                                                                                     {
-                                                                                        return_selected_entry(entry);
-                                                                                    }
-                                                                                });
+                                                                                        @Override
+                                                                                        public void onEntrySelected(FriendSelectSingle entry)
+                                                                                        {
+                                                                                            return_selected_entry(entry);
+                                                                                        }
+                                                                                    });
 
-        // FastScrollRecyclerView.setAdapter() wires the SectionIndexer automatically
-        listingsView.setAdapter(adapter);
+            // FastScrollRecyclerView.setAdapter() wires the SectionIndexer automatically
+            listingsView.setAdapter(adapter);
 
-        Log.i(TAG, "onCreate:010");
+            Log.i(TAG, "onCreate:010");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private void return_selected_entry(FriendSelectSingle entry)
