@@ -20,8 +20,6 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
-import android.content.DialogInterface;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
@@ -32,17 +30,8 @@ import android.widget.TextView;
 import com.zoffcc.applications.sorm.Filetransfer;
 import com.zoffcc.applications.sorm.Message;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 
-import static com.zoffcc.applications.trifa.HelperFiletransfer.get_filetransfer_filenum_from_id;
-import static com.zoffcc.applications.trifa.HelperFiletransfer.remove_vfs_ft_from_cache;
-import static com.zoffcc.applications.trifa.HelperFiletransfer.set_filetransfer_state_from_id;
-import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
-import static com.zoffcc.applications.trifa.HelperMessage.set_message_state_from_id;
-import static com.zoffcc.applications.trifa.HelperMessage.update_single_message_from_messge_id;
-import static com.zoffcc.applications.trifa.MainActivity.tox_file_control;
-import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_CONTROL.TOX_FILE_CONTROL_CANCEL;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
@@ -133,56 +122,8 @@ public class MessageListHolder_file_incoming_state_pause_has_accepted extends Re
             @Override
             public void onClick(View v)
             {
-                confirm_cancel_incoming_filetransfer(v, message);
+                FiletransferCancel.confirm_cancel_incoming(v.getContext(), message);
             }
         });
-    }
-
-    /** Asks for confirmation before canceling the paused transfer. */
-    private void confirm_cancel_incoming_filetransfer(View v, final Message message)
-    {
-        try
-        {
-            AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-            builder.setTitle(v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_title));
-            builder.setMessage(v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_message));
-            builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
-            builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button),
-                                      new DialogInterface.OnClickListener()
-                                      {
-                                          @Override
-                                          public void onClick(DialogInterface dialog, int which)
-                                          {
-                                              cancel_incoming_filetransfer(message);
-                                          }
-                                      });
-            builder.create().show();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    private void cancel_incoming_filetransfer(final Message message)
-    {
-        try
-        {
-            Log.i(TAG, "cancel_incoming_filetransfer");
-            tox_file_control(tox_friend_by_public_key__wrapper(message.tox_friendpubkey),
-                             get_filetransfer_filenum_from_id(message.filetransfer_id),
-                             TOX_FILE_CONTROL_CANCEL.value);
-            set_filetransfer_state_from_id(message.filetransfer_id, TOX_FILE_CONTROL_CANCEL.value);
-            set_message_state_from_id(message.id, TOX_FILE_CONTROL_CANCEL.value);
-
-            remove_vfs_ft_from_cache(message);
-
-            // update message view (switches to the "canceled" holder)
-            update_single_message_from_messge_id(message.id, true);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
     }
 }
