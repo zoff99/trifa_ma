@@ -66,6 +66,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
@@ -129,6 +130,13 @@ import static com.zoffcc.applications.trifa.TrifaToxService.vfs;
 
 public class MaintenanceActivity extends AppCompatActivity implements StrongBuilder.Callback<OkHttpClient>
 {
+    /**
+     * Languages that are switched on by their language tag.
+     * "ar" and "fa" are not in this list on purpose: right-to-left languages
+     * corrupt the layout for now.
+     */
+    private static final String[] LANGUAGES_SET_BY_TAG = {"es", "fr", "hi", "hu", "it", "kn", "tr", "sv", "ru"};
+
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int VALUE_20 = 20;
@@ -3037,85 +3045,13 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                         {
                             Lingver.getInstance().setLocale(this, Locale.SIMPLIFIED_CHINESE);
                         }
-                        // ------------------
-                        // ------------------
-                        // ------------------
-                        //else if (result_lang.compareTo("ar") == 0)
-                        //{
-                        //    // TODO: left to right languages corrupt the layout now
-                        //    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                        //}
-                        else if (result_lang.compareTo("es") == 0)
+                        else if (Arrays.asList(LANGUAGES_SET_BY_TAG).contains(result_lang))
                         {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
                             {
                                 Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
                             }
                         }
-                        //else if (result_lang.compareTo("fa") == 0)
-                        //{
-                        //    // TODO: left to right languages corrupt the layout now
-                        //    Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                        //}
-                        else if (result_lang.compareTo("fr") == 0)
-                        {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                            {
-                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                            }
-                        }
-                        else if (result_lang.compareTo("hi") == 0)
-                        {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                            {
-                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                            }
-                        }
-                        else if (result_lang.compareTo("hu") == 0)
-                        {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                            {
-                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                            }
-                        }
-                        else if (result_lang.compareTo("it") == 0)
-                        {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                            {
-                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                            }
-                        }
-                        else if (result_lang.compareTo("kn") == 0)
-                        {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                            {
-                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                            }
-                        }
-                        else if (result_lang.compareTo("tr") == 0)
-                        {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                            {
-                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                            }
-                        }
-                        else if (result_lang.compareTo("sv") == 0)
-                        {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                            {
-                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                            }
-                        }
-                        else if (result_lang.compareTo("ru") == 0)
-                        {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-                            {
-                                Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
-                            }
-                        }
-                        // ------------------
-                        // ------------------
-                        // ------------------
                     }
                 }
             }
