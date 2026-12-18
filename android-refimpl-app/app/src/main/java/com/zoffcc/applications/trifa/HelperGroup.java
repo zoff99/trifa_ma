@@ -1921,10 +1921,6 @@ public class HelperGroup
 
             ByteBuffer hash_bytes = ByteBuffer.allocateDirect(TOX_HASH_LENGTH);
             hash_bytes.put(data, VALUE_8, VALUE_32);
-            //Log.i(TAG, "group_custom_packet_cb:filename:"+hash_bytes.arrayOffset()+" "
-            //           +hash_bytes.limit()+" "+hash_bytes.array().length);
-            //Log.i(TAG, "group_custom_packet_cb:hash_bytes hex="
-            //           + HelperGeneric.bytesToHex(hash_bytes.array(),hash_bytes.arrayOffset(),hash_bytes.limit()));
 
             // TODO: fix me!
 
@@ -1938,10 +1934,6 @@ public class HelperGroup
                                                                "image.jpg");
                 Log.i(TAG,"group_custom_packet_cb:filename str=" + filename);
 
-                //Log.i(TAG, "group_custom_packet_cb:filename:"+filename_bytes.arrayOffset()+" "
-                //+filename_bytes.limit()+" "+filename_bytes.array().length);
-                //Log.i(TAG, "group_custom_packet_cb:filename hex="
-                //           + HelperGeneric.bytesToHex(filename_bytes.array(),filename_bytes.arrayOffset(),filename_bytes.limit()));
             }
             catch(Exception e)
             {
@@ -2258,12 +2250,6 @@ public class HelperGroup
             data_buf.put(temp_buffer);
             //Log.i(TAG,"send_ngch_syncmsg:send_ts_bytes:" +
             //         HelperGeneric.bytesToHex(temp_buffer.array(), temp_buffer.arrayOffset(), temp_buffer.limit()));
-            /*
-            data_buf.put((byte)((timestamp_tmp >> 32) & 0xFF));
-            data_buf.put((byte)((timestamp_tmp >> 16) & 0xFF));
-            data_buf.put((byte)((timestamp_tmp >> 8) & 0xFF));
-            data_buf.put((byte)(timestamp_tmp & 0xFF));
-            */
             //
             byte[] fn = "peer".getBytes(StandardCharsets.UTF_8);
             try
@@ -2553,10 +2539,6 @@ public class HelperGroup
             //Log.i(TAG,"handle_incoming_sync_group_message:got_ts_bytes:" +
             //          HelperGeneric.bytesToHex(data, 8+4+32, 4));
             timestamp_byte_buffer.rewind();
-            //Log.i(TAG,"handle_incoming_sync_group_message:got_ts_bytes:bytebuffer:" +
-            //          HelperGeneric.bytesToHex(timestamp_byte_buffer.array(),
-            //                                   timestamp_byte_buffer.arrayOffset(),
-             //                                  timestamp_byte_buffer.limit()));
 
             // Log.i(TAG, "handle_incoming_sync_group_message:timestamp=" + timestamp);
 
@@ -2767,10 +2749,6 @@ public class HelperGroup
             //Log.i(TAG,"handle_incoming_sync_group_file:got_ts_bytes:" +
             //          HelperGeneric.bytesToHex(data, 8+32+32, 4));
             timestamp_byte_buffer.rewind();
-            //Log.i(TAG,"handle_incoming_sync_group_file:got_ts_bytes:bytebuffer:" +
-            //          HelperGeneric.bytesToHex(timestamp_byte_buffer.array(),
-            //                                   timestamp_byte_buffer.arrayOffset(),
-            //                                   timestamp_byte_buffer.limit()));
 
             //Log.i(TAG, "handle_incoming_sync_group_file:timestamp=" + timestamp);
 
