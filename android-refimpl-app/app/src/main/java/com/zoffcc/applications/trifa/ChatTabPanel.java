@@ -921,6 +921,37 @@ public class ChatTabPanel
             {
                 friend_name = get_friend_name_from_pubkey(m.tox_friendpubkey);
             }
+            add_file_row(context, tab, friend_name, you, rows, m, filename, mime, kind, group_message);
+        }
+
+        if (rows.isEmpty())
+        {
+            return rows;
+        }
+
+        add_summary_card(context, tab, items, rows);
+
+        if (tab != MessageListFragment.TAB_MEDIA)
+        {
+            final Item sort_row = new Item();
+            sort_row.type = ITEM_SORT;
+            items.add(sort_row);
+            sort_rows(rows);
+            items.addAll(rows);
+            return items;
+        }
+
+        // media: one grid section per month
+
+        add_month_sections(items, rows);
+        return items;
+    }
+
+    /** Part of build_items(): adds one file row with sender, date and size. */
+    private static void add_file_row(final Context context, final int tab, final String friend_name, final String you, final List<Item> rows, final Message m, final String filename, final String mime, final int kind, final com.zoffcc.applications.sorm.GroupMessage group_message)
+    {
+        try
+        {
             String who = (m.direction != 0) ? you : friend_name;
             if ((group_message != null) && (m.direction == 0))
             {
@@ -962,28 +993,10 @@ public class ChatTabPanel
             item.timestamp = timestamp;
             rows.add(item);
         }
-
-        if (rows.isEmpty())
+        catch (Exception e)
         {
-            return rows;
+            e.printStackTrace();
         }
-
-        add_summary_card(context, tab, items, rows);
-
-        if (tab != MessageListFragment.TAB_MEDIA)
-        {
-            final Item sort_row = new Item();
-            sort_row.type = ITEM_SORT;
-            items.add(sort_row);
-            sort_rows(rows);
-            items.addAll(rows);
-            return items;
-        }
-
-        // media: one grid section per month
-
-        add_month_sections(items, rows);
-        return items;
     }
 
     /** Part of build_items(): adds the summary card with the colored size bar. */
