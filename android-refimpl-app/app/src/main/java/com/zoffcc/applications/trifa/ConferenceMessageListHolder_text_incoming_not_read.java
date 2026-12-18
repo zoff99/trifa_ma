@@ -156,7 +156,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
                 }
                 else if (autoLinkMode == AutoLinkMode.MODE_EMAIL)
                 {
-                    showDialog_email(context, "send Email?", matchedText.replaceFirst("^\\s", ""));
+                    showDialog_email(context, context.getString(R.string.link_dialog_title_email), matchedText.replaceFirst("^\\s", ""));
                 }
                 else if (autoLinkMode == AutoLinkMode.MODE_MENTION)
                 {
@@ -170,7 +170,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
                 }
                 else if (autoLinkMode == AutoLinkMode.MODE_CUSTOM) // tox: urls
                 {
-                    showDialog_tox(context, "add ToxID?", matchedText.replaceFirst("^\\s", ""));
+                    showDialog_tox(context, context.getString(R.string.link_dialog_title_toxid), matchedText.replaceFirst("^\\s", ""));
                 }
             }
         });
@@ -684,7 +684,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
         final AlertDialog.Builder builder = new AlertDialog.Builder(this.context);
         builder.setMessage(email_addr).setTitle(title).
                 setCancelable(false).
-                setPositiveButton("OK", new DialogInterface.OnClickListener()
+                setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
                 {
                     public void onClick(DialogInterface dialog, int id)
                     {
@@ -695,7 +695,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
                             emailIntent.setType("message/rfc822");
                             // emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Subject");
                             // emailIntent.putExtra(Intent.EXTRA_TEXT, "Body");
-                            c.startActivity(Intent.createChooser(emailIntent, "Send email..."));
+                            c.startActivity(Intent.createChooser(emailIntent, null));
                         }
                         catch (Exception e)
                         {
@@ -703,7 +703,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
                         }
                         dialog.dismiss();
                     }
-                }).setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                }).setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener()
         {
             public void onClick(DialogInterface dialog, int id)
             {
@@ -719,7 +719,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
         final AlertDialog.Builder builder = new AlertDialog.Builder(this.context);
         builder.setMessage(toxid.toUpperCase()).setTitle(title).
                 setCancelable(false).
-                setPositiveButton("OK", new DialogInterface.OnClickListener()
+                setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
                 {
                     public void onClick(DialogInterface dialog, int id)
                     {
@@ -736,7 +736,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
                         }
                         dialog.dismiss();
                     }
-                }).setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                }).setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener()
         {
             public void onClick(DialogInterface dialog, int id)
             {
