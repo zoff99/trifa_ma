@@ -635,7 +635,7 @@ final class ChatFtOutgoingCard
     // ------------------------------------------------------------------
 
     /** Corner radius of the large picture, in dp. */
-    private static final int BIG_IMAGE_CORNER_DP = 12;
+    static final int BIG_IMAGE_CORNER_DP = 12;
 
     /**
      * Puts a card back into its normal look: file row visible, no large
@@ -701,10 +701,51 @@ final class ChatFtOutgoingCard
     {
         try
         {
-            final ImageView big_image = itemView.findViewById(R.id.ft_big_image);
+            final ImageView big_image = show_big_picture_area(itemView, viewer_intent, bubble, bubble_click,
+                                                              bubble_long_click, group_chat);
             if (big_image == null)
             {
                 return;
+            }
+
+            // crop to fill the picture area first, then round the corners of what is shown
+            final RequestOptions glide_options = new RequestOptions().transform(
+                    new com.bumptech.glide.load.resource.bitmap.CenterCrop(),
+                    new RoundedCorners((int) dp2px(BIG_IMAGE_CORNER_DP)));
+
+            GlideApp.
+                    with(big_image.getContext()).
+                    load(image_source).
+                    apply(glide_options).
+                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                    skipMemoryCache(false).
+                    priority(Priority.NORMAL).
+                    placeholder(R.drawable.round_loading_animation).
+                    into(big_image);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Shows the (still empty) large picture area instead of the file row and
+     * sets its taps, see show_big_image(). Used for images and for videos.
+     *
+     * @return the picture view, or null if this card has none or something went wrong
+     */
+    static ImageView show_big_picture_area(View itemView, final Intent viewer_intent, final View bubble,
+                                           final View.OnClickListener bubble_click,
+                                           final View.OnLongClickListener bubble_long_click,
+                                           final boolean group_chat)
+    {
+        try
+        {
+            final ImageView big_image = itemView.findViewById(R.id.ft_big_image);
+            if (big_image == null)
+            {
+                return null;
             }
             hide_file_row(itemView);
             big_image.setVisibility(View.VISIBLE);
@@ -757,26 +798,13 @@ final class ChatFtOutgoingCard
                     return false;
                 }
             });
-
-            // crop to fill the picture area first, then round the corners of what is shown
-            final RequestOptions glide_options = new RequestOptions().transform(
-                    new com.bumptech.glide.load.resource.bitmap.CenterCrop(),
-                    new RoundedCorners((int) dp2px(BIG_IMAGE_CORNER_DP)));
-
-            GlideApp.
-                    with(big_image.getContext()).
-                    load(image_source).
-                    apply(glide_options).
-                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                    skipMemoryCache(false).
-                    priority(Priority.NORMAL).
-                    placeholder(R.drawable.round_loading_animation).
-                    into(big_image);
+            return big_image;
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+        return null;
     }
 
     /**
