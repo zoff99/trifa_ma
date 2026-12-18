@@ -208,61 +208,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
 
 
 
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
-
-        // Log.i(TAG, "have_avatar_for_pubkey:0000:==========================");
-
-        is_system_message = message__tox_peerpubkey.equals(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
-        // Log.i(TAG, "is_system_message=" + is_system_message + " message__tox_peerpubkey=" + message__tox_peerpubkey);
-
-        is_selected = false;
-        if (selected_conference_messages.isEmpty())
-        {
-            is_selected = false;
-        }
-        else
-        {
-            is_selected = selected_conference_messages.contains(m.id);
-        }
-
-        if (is_selected)
-        {
-            layout_message_container.setBackgroundColor(Color.GRAY);
-        }
-        else
-        {
-            layout_message_container.setBackgroundColor(Color.TRANSPARENT);
-        }
-
-        layout_message_container.setOnClickListener(onclick_listener);
-        layout_message_container.setOnLongClickListener(onlongclick_listener);
-
-
-
-
-
-        // Log.i(TAG, "bindMessageList");
-
-        // textView.setText("#" + m.id + ":" + message__text);
-
-
-        bindPeerNameAndColor(m, message__tox_peername, message__tox_peerpubkey);
-
-        //        textView.setAutoLinkText("" + message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - 6),
-        //                //
-        //                message__tox_peerpubkey.length())
-        //                //
-        //                + ":" + message__text);
-
-        if (is_only_emojis_cached_local(message__text))
-        {
-            // text consits only of emojis -> increase size
-            textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
-        }
-        else
-        {
-            textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_SIZE[PREF__global_font_size]));
-        }
+        bind_peer_text_and_avatar(m, message__text, message__tox_peername, message__tox_peerpubkey);
 
         int peer_color_fg = context.getResources().getColor(R.color.colorPrimaryDark);
         int peer_color_bg = context.getResources().getColor(R.color.material_drawer_background);
@@ -284,22 +230,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             peer_color_bg = ChatColors.get_shade(
                     ChatColors.PeerAvatarColors[hash_to_bucket(message__tox_peerpubkey, ChatColors.get_size())],
                     message__tox_peerpubkey);
-            // peer_color_bg_with_alpha = (peer_color_bg & 0x00FFFFFF) | (alpha_value << 24);
-            textView.setTextColor(Color.BLACK);
-
-            if (isColorDarkBrightness(peer_color_bg))
-            {
-                textView.setTextColor(darkenColor(Color.WHITE, VALUE_0_1F));
-                //
-                final int linkcolor_for_other_bg = darkenColor(Color.YELLOW, 0.1f);
-                textView.setMentionModeColor(linkcolor_for_other_bg);
-                textView.setHashtagModeColor(linkcolor_for_other_bg);
-                textView.setUrlModeColor(linkcolor_for_other_bg);
-                textView.setPhoneModeColor(linkcolor_for_other_bg);
-                textView.setEmailModeColor(linkcolor_for_other_bg);
-                textView.setCustomModeColor(linkcolor_for_other_bg);
-                textView.setLinkTextColor(linkcolor_for_other_bg);
-            }
+            apply_peer_text_colors(peer_color_bg);
         }
         catch (Exception e)
         {
@@ -438,6 +369,94 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
     }
 
+    /** Part of bindMessageList(): shows the text and avatar of an incoming message. */
+    private void bind_peer_text_and_avatar(final ConferenceMessage m, final String message__text, final String message__tox_peername, final String message__tox_peerpubkey)
+    {
+        try
+        {
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
+
+            // Log.i(TAG, "have_avatar_for_pubkey:0000:==========================");
+
+            is_system_message = message__tox_peerpubkey.equals(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
+            // Log.i(TAG, "is_system_message=" + is_system_message + " message__tox_peerpubkey=" + message__tox_peerpubkey);
+
+            is_selected = false;
+            if (selected_conference_messages.isEmpty())
+            {
+                is_selected = false;
+            }
+            else
+            {
+                is_selected = selected_conference_messages.contains(m.id);
+            }
+
+            if (is_selected)
+            {
+                layout_message_container.setBackgroundColor(Color.GRAY);
+            }
+            else
+            {
+                layout_message_container.setBackgroundColor(Color.TRANSPARENT);
+            }
+
+            layout_message_container.setOnClickListener(onclick_listener);
+            layout_message_container.setOnLongClickListener(onlongclick_listener);
+
+
+
+
+
+            // Log.i(TAG, "bindMessageList");
+
+            // textView.setText("#" + m.id + ":" + message__text);
+
+
+            bindPeerNameAndColor(m, message__tox_peername, message__tox_peerpubkey);
+
+            //        textView.setAutoLinkText("" + message__tox_peerpubkey.substring((message__tox_peerpubkey.length() - 6),
+            //                //
+            //                message__tox_peerpubkey.length())
+            //                //
+            //                + ":" + message__text);
+
+            if (is_only_emojis_cached_local(message__text))
+            {
+                // text consits only of emojis -> increase size
+                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
+            }
+            else
+            {
+                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_SIZE[PREF__global_font_size]));
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of bindMessageList(): sets the text and link colors for the peer color. */
+    private void apply_peer_text_colors(final int peer_color_bg) throws Exception
+    {
+        // peer_color_bg_with_alpha = (peer_color_bg & 0x00FFFFFF) | (alpha_value << 24);
+        textView.setTextColor(Color.BLACK);
+
+        if (isColorDarkBrightness(peer_color_bg))
+        {
+            textView.setTextColor(darkenColor(Color.WHITE, VALUE_0_1F));
+            //
+            final int linkcolor_for_other_bg = darkenColor(Color.YELLOW, 0.1f);
+            textView.setMentionModeColor(linkcolor_for_other_bg);
+            textView.setHashtagModeColor(linkcolor_for_other_bg);
+            textView.setUrlModeColor(linkcolor_for_other_bg);
+            textView.setPhoneModeColor(linkcolor_for_other_bg);
+            textView.setEmailModeColor(linkcolor_for_other_bg);
+            textView.setCustomModeColor(linkcolor_for_other_bg);
+            textView.setLinkTextColor(linkcolor_for_other_bg);
+        }
+    }
+
     // ---- extracted from bindMessageList ----
     private void bindSystemMessageAvatar(ConferenceMessage m, boolean have_avatar_for_pubkey, Drawable smiley_face)
     {
@@ -457,6 +476,60 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             peer_name_text.setVisibility(View.GONE);
         }
         else
+        {
+            bind_system_message_avatar(m, have_avatar_for_pubkey, smiley_face);
+            int my_position = this.getAdapterPosition();
+            bind_peer_name_if_new(my_position);
+            if (my_position != RecyclerView.NO_POSITION)
+            {
+                try
+                {
+                    if (MainActivity.conference_message_list_fragment.adapter != null)
+                    {
+                        if (my_position < 1)
+                        {
+                            date_time.setVisibility(View.VISIBLE);
+                        }
+                        else
+                        {
+                            final ConferenceMessagelistAdapter.DateTime_in_out peer_cur = MainActivity.conference_message_list_fragment.adapter.getDateTime(
+                                    my_position);
+                            final ConferenceMessagelistAdapter.DateTime_in_out peer_prev = MainActivity.conference_message_list_fragment.adapter.getDateTime(
+                                    my_position - 1);
+                            if ((peer_cur == null) || (peer_prev == null))
+                            {
+                                date_time.setVisibility(View.VISIBLE);
+                            }
+                            else
+                            {
+                                // if message is within 20 seconds of previous message and same direction and same peer
+                                // then do not show timestamp
+                                if (peer_cur.timestamp > peer_prev.timestamp + (MESSAGES_TIMEDELTA_NO_TIMESTAMP_MS))
+                                {
+                                    date_time.setVisibility(View.VISIBLE);
+                                }
+                            }
+
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                }
+            }
+            else
+            {
+            }
+            // --------- timestamp (show only if different from previous message) ---------
+            // --------- timestamp (show only if different from previous message) ---------
+            // --------- timestamp (show only if different from previous message) ---------
+        }
+    }
+
+    /** Part of bindSystemMessageAvatar(): shows the avatar of a system message. */
+    private void bind_system_message_avatar(final ConferenceMessage m, final boolean have_avatar_for_pubkey, final Drawable smiley_face)
+    {
+        try
         {
             // TODO: do we need to reset here? -> yes
             img_avatar.setVisibility(View.VISIBLE);
@@ -493,7 +566,18 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             // --------- peer name (show only if different from previous message) ---------
             // --------- peer name (show only if different from previous message) ---------
             peer_name_text.setVisibility(View.GONE);
-            int my_position = this.getAdapterPosition();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of bindSystemMessageAvatar(): shows the peer name only when it changed. */
+    private void bind_peer_name_if_new(final int my_position)
+    {
+        try
+        {
             if (my_position != RecyclerView.NO_POSITION)
             {
                 try
@@ -559,49 +643,10 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             // --------- timestamp (show only if different from previous message) ---------
             // --------- timestamp (show only if different from previous message) ---------
             date_time.setVisibility(View.GONE);
-            if (my_position != RecyclerView.NO_POSITION)
-            {
-                try
-                {
-                    if (MainActivity.conference_message_list_fragment.adapter != null)
-                    {
-                        if (my_position < 1)
-                        {
-                            date_time.setVisibility(View.VISIBLE);
-                        }
-                        else
-                        {
-                            final ConferenceMessagelistAdapter.DateTime_in_out peer_cur = MainActivity.conference_message_list_fragment.adapter.getDateTime(
-                                    my_position);
-                            final ConferenceMessagelistAdapter.DateTime_in_out peer_prev = MainActivity.conference_message_list_fragment.adapter.getDateTime(
-                                    my_position - 1);
-                            if ((peer_cur == null) || (peer_prev == null))
-                            {
-                                date_time.setVisibility(View.VISIBLE);
-                            }
-                            else
-                            {
-                                // if message is within 20 seconds of previous message and same direction and same peer
-                                // then do not show timestamp
-                                if (peer_cur.timestamp > peer_prev.timestamp + (MESSAGES_TIMEDELTA_NO_TIMESTAMP_MS))
-                                {
-                                    date_time.setVisibility(View.VISIBLE);
-                                }
-                            }
-
-                        }
-                    }
-                }
-                catch (Exception e)
-                {
-                }
-            }
-            else
-            {
-            }
-            // --------- timestamp (show only if different from previous message) ---------
-            // --------- timestamp (show only if different from previous message) ---------
-            // --------- timestamp (show only if different from previous message) ---------
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
