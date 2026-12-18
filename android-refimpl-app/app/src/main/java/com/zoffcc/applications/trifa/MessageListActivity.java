@@ -2964,21 +2964,7 @@ public class MessageListActivity extends AppCompatActivity
             {
                 final String docId = DocumentsContract.getDocumentId(uri);
                 final String[] split = docId.split(":");
-                final String type = split[0];
-
-                Uri contentUri = null;
-                if ("image".equals(type))
-                {
-                    contentUri = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
-                }
-                else if ("video".equals(type))
-                {
-                    contentUri = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
-                }
-                else if ("audio".equals(type))
-                {
-                    contentUri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
-                }
+                Uri contentUri = content_uri_for_media_type(split);
 
                 final String selection = "_id=?";
                 final String[] selectionArgs = new String[]{split[1]};
@@ -2998,6 +2984,27 @@ public class MessageListActivity extends AppCompatActivity
         }
 
         return null;
+    }
+
+    /** Part of getPath(): returns the media uri for image, video or audio. */
+    private static Uri content_uri_for_media_type(final String[] split)
+    {
+        final String type = split[0];
+
+        Uri contentUri = null;
+        if ("image".equals(type))
+        {
+            contentUri = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
+        }
+        else if ("video".equals(type))
+        {
+            contentUri = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
+        }
+        else if ("audio".equals(type))
+        {
+            contentUri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
+        }
+        return contentUri;
     }
 
     /**
