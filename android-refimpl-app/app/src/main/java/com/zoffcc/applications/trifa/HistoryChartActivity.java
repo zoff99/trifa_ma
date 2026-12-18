@@ -118,146 +118,11 @@ public class HistoryChartActivity extends AppCompatActivity
 
         // 1. Root FrameLayout to allow overlaying the Legend + the Export button
         FrameLayout rootLayout = new FrameLayout(this);
-        rootLayout.setBackgroundColor(VALUE_0XFF121212);
+        add_chart_view(rootLayout);
 
-        scrollView = new LockableHorizontalScrollView(this);
-        scrollView.setBackgroundColor(VALUE_0XFF121212);
+        follow_live_edge(rootLayout);
 
-        chartView = new HistoryChartView(this);
-
-        // Chart width is WRAP_CONTENT (dictated by zoom), height MATCH_PARENT so the
-        // whole screen receives scroll / pinch gestures.
-        scrollView.addView(chartView, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
-                                                                   FrameLayout.LayoutParams.MATCH_PARENT));
-
-        // Intercept touch events to know when the user's fingers are on the screen
-        scrollView.setOnTouchListener((v, event) ->
-        {
-            int action = event.getActionMasked();
-
-            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN)
-            {
-                userIsTouching = true;
-            }
-            else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL)
-            {
-                userIsTouching = false;
-
-                // Post to the message queue so we calculate the timestamp AFTER
-                // the HorizontalScrollView finishes any fling or edge-snap animations.
-                scrollView.post(() ->
-                {
-                    if (chartView != null)
-                    {
-                        int maxScroll = Math.max(0, chartView.getWidth() - scrollView.getWidth());
-                        int currentScroll = scrollView.getScrollX();
-                        if (currentScroll < maxScroll - VALUE_20)
-                        {
-                            userScrolledAway = true;
-                            targetTimestamp = chartView.getTimestampAtX(currentScroll);
-                        }
-                        else
-                        {
-                            userScrolledAway = false;
-                        }
-                    }
-                });
-            }
-            // Note: we intentionally ignore ACTION_POINTER_UP (one finger lifts, another remains)
-            // so userIsTouching stays true until the VERY LAST finger leaves the screen.
-
-            return false;
-        });
-
-        // Track if the user scrolls away from the live "now" edge.
-        // Only ignore OUR OWN corrections; user pans and pinch-commit scrolls must update the anchor.
-        scrollView.getViewTreeObserver().addOnScrollChangedListener(() ->
-        {
-            if (programmaticScroll || chartView == null)
-            {
-                return;
-            }
-
-            int maxScroll = Math.max(0, chartView.getWidth() - scrollView.getWidth());
-            int currentScroll = scrollView.getScrollX();
-
-            if (currentScroll < maxScroll - VALUE_20)
-            {
-                userScrolledAway = true;
-                // pin to the exact timestamp currently at the left edge of the viewport
-                targetTimestamp = chartView.getTimestampAtX(currentScroll);
-            }
-            else
-            {
-                // user manually scrolled back to the live edge -> resume live tail
-                userScrolledAway = false;
-            }
-        });
-
-        rootLayout.addView(scrollView, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
-                                                                    FrameLayout.LayoutParams.MATCH_PARENT));
-
-        // 2. Legend Overlay (touch-transparent)
-        LinearLayout legendContainer = new LinearLayout(this)
-        {
-            @Override
-            public boolean onInterceptTouchEvent(MotionEvent ev)
-            {
-                return false;
-            }
-            @Override
-            public boolean onTouchEvent(MotionEvent event)
-            {
-                return false;
-            }
-        };
-
-        legendContainer.setOrientation(LinearLayout.VERTICAL);
-        legendContainer.setBackgroundColor(VALUE_0XDD121212);
-        legendContainer.setPadding(dp(VALUE_6), dp(VALUE_6), dp(VALUE_6), dp(VALUE_6)); // Tighter container padding
-
-        TRIFAGlobals.APP_STATE[] allStates = TRIFAGlobals.APP_STATE.values();
-        java.util.Arrays.sort(allStates, (a, b) -> Integer.compare(b.value, a.value));
-
-        int[] statesToShow = new int[allStates.length];
-        for (int i = 0; i < allStates.length; i++)
-        {
-            statesToShow[i] = allStates[i].value;
-        }
-
-        int boxSize = dp(VALUE_10); // Smaller color boxes to match the text
-        for (int state : statesToShow)
-        {
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, 0, 0, 0); // Removed vertical padding to pack tightly
-
-            View box = new View(this);
-            LinearLayout.LayoutParams boxParams = new LinearLayout.LayoutParams(boxSize, boxSize);
-            boxParams.rightMargin = dp(VALUE_6);
-            box.setLayoutParams(boxParams);
-            box.setBackgroundColor(TRIFAGlobals.APP_STATE.getColorForState(state));
-
-            TextView label = new TextView(this);
-            String name = TRIFAGlobals.APP_STATE.value_str(state).replace("STATE_", "").replace("_", " ");
-            label.setText(name);
-            label.setTextColor(Color.parseColor("#DDDDDD"));
-            label.setTextSize(VALUE_9F); // Smaller font
-            label.setIncludeFontPadding(false); // Removes extra hidden vertical font padding
-
-            row.addView(box);
-            row.addView(label);
-            legendContainer.addView(row);
-        }
-
-        FrameLayout.LayoutParams legendParams = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
-                                                                             FrameLayout.LayoutParams.WRAP_CONTENT);
-        legendParams.gravity = Gravity.BOTTOM | Gravity.START;
-        legendParams.bottomMargin = dp(VALUE_10);
-        legendParams.leftMargin = dp(VALUE_10);
-
-        rootLayout.addView(legendContainer, legendParams);
+        add_legend_overlay(rootLayout);
 
         // 3. Export button (BOTTOM-RIGHT)
         FloatingActionButton fabExport = new FloatingActionButton(this);
@@ -288,6 +153,180 @@ public class HistoryChartActivity extends AppCompatActivity
 
         setContentView(rootLayout);
         scrollView.post(this::scroll_to_now);
+    }
+
+    /** Part of onCreate(): adds the scrollable history chart. */
+    private void add_chart_view(final FrameLayout rootLayout)
+    {
+        try
+        {
+            rootLayout.setBackgroundColor(VALUE_0XFF121212);
+
+            scrollView = new LockableHorizontalScrollView(this);
+            scrollView.setBackgroundColor(VALUE_0XFF121212);
+
+            chartView = new HistoryChartView(this);
+
+            // Chart width is WRAP_CONTENT (dictated by zoom), height MATCH_PARENT so the
+            // whole screen receives scroll / pinch gestures.
+            scrollView.addView(chartView, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
+                                                                       FrameLayout.LayoutParams.MATCH_PARENT));
+
+            // Intercept touch events to know when the user's fingers are on the screen
+            scrollView.setOnTouchListener((v, event) ->
+            {
+                int action = event.getActionMasked();
+
+                if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN)
+                {
+                    userIsTouching = true;
+                }
+                else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL)
+                {
+                    userIsTouching = false;
+
+                    // Post to the message queue so we calculate the timestamp AFTER
+                    // the HorizontalScrollView finishes any fling or edge-snap animations.
+                    scrollView.post(() ->
+                    {
+                        if (chartView != null)
+                        {
+                            int maxScroll = Math.max(0, chartView.getWidth() - scrollView.getWidth());
+                            int currentScroll = scrollView.getScrollX();
+                            if (currentScroll < maxScroll - VALUE_20)
+                            {
+                                userScrolledAway = true;
+                                targetTimestamp = chartView.getTimestampAtX(currentScroll);
+                            }
+                            else
+                            {
+                                userScrolledAway = false;
+                            }
+                        }
+                    });
+                }
+                // Note: we intentionally ignore ACTION_POINTER_UP (one finger lifts, another remains)
+                // so userIsTouching stays true until the VERY LAST finger leaves the screen.
+
+                return false;
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): keeps the chart at "now" unless the user scrolled away. */
+    private void follow_live_edge(final FrameLayout rootLayout)
+    {
+        try
+        {
+            // Track if the user scrolls away from the live "now" edge.
+            // Only ignore OUR OWN corrections; user pans and pinch-commit scrolls must update the anchor.
+            scrollView.getViewTreeObserver().addOnScrollChangedListener(() ->
+            {
+                if (programmaticScroll || chartView == null)
+                {
+                    return;
+                }
+
+                int maxScroll = Math.max(0, chartView.getWidth() - scrollView.getWidth());
+                int currentScroll = scrollView.getScrollX();
+
+                if (currentScroll < maxScroll - VALUE_20)
+                {
+                    userScrolledAway = true;
+                    // pin to the exact timestamp currently at the left edge of the viewport
+                    targetTimestamp = chartView.getTimestampAtX(currentScroll);
+                }
+                else
+                {
+                    // user manually scrolled back to the live edge -> resume live tail
+                    userScrolledAway = false;
+                }
+            });
+
+            rootLayout.addView(scrollView, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
+                                                                        FrameLayout.LayoutParams.MATCH_PARENT));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): adds the legend over the chart. */
+    private void add_legend_overlay(final FrameLayout rootLayout)
+    {
+        try
+        {
+            // 2. Legend Overlay (touch-transparent)
+            LinearLayout legendContainer = new LinearLayout(this)
+            {
+                @Override
+                public boolean onInterceptTouchEvent(MotionEvent ev)
+                {
+                    return false;
+                }
+                @Override
+                public boolean onTouchEvent(MotionEvent event)
+                {
+                    return false;
+                }
+            };
+
+            legendContainer.setOrientation(LinearLayout.VERTICAL);
+            legendContainer.setBackgroundColor(VALUE_0XDD121212);
+            legendContainer.setPadding(dp(VALUE_6), dp(VALUE_6), dp(VALUE_6), dp(VALUE_6)); // Tighter container padding
+
+            TRIFAGlobals.APP_STATE[] allStates = TRIFAGlobals.APP_STATE.values();
+            java.util.Arrays.sort(allStates, (a, b) -> Integer.compare(b.value, a.value));
+
+            int[] statesToShow = new int[allStates.length];
+            for (int i = 0; i < allStates.length; i++)
+            {
+                statesToShow[i] = allStates[i].value;
+            }
+
+            int boxSize = dp(VALUE_10); // Smaller color boxes to match the text
+            for (int state : statesToShow)
+            {
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(0, 0, 0, 0); // Removed vertical padding to pack tightly
+
+                View box = new View(this);
+                LinearLayout.LayoutParams boxParams = new LinearLayout.LayoutParams(boxSize, boxSize);
+                boxParams.rightMargin = dp(VALUE_6);
+                box.setLayoutParams(boxParams);
+                box.setBackgroundColor(TRIFAGlobals.APP_STATE.getColorForState(state));
+
+                TextView label = new TextView(this);
+                String name = TRIFAGlobals.APP_STATE.value_str(state).replace("STATE_", "").replace("_", " ");
+                label.setText(name);
+                label.setTextColor(Color.parseColor("#DDDDDD"));
+                label.setTextSize(VALUE_9F); // Smaller font
+                label.setIncludeFontPadding(false); // Removes extra hidden vertical font padding
+
+                row.addView(box);
+                row.addView(label);
+                legendContainer.addView(row);
+            }
+
+            FrameLayout.LayoutParams legendParams = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
+                                                                                 FrameLayout.LayoutParams.WRAP_CONTENT);
+            legendParams.gravity = Gravity.BOTTOM | Gravity.START;
+            legendParams.bottomMargin = dp(VALUE_10);
+            legendParams.leftMargin = dp(VALUE_10);
+
+            rootLayout.addView(legendContainer, legendParams);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private void onExportClicked()
