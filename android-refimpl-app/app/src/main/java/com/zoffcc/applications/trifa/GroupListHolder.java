@@ -508,11 +508,11 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
     public void show_confirm_group_leave_dialog(final View view, final GroupDB f2)
     {
         AlertDialog.Builder builder = new AlertDialog.Builder(view.getContext());
-        builder.setTitle("Leave Group?");
-        builder.setMessage("Do you want to leave this Group?");
+        builder.setTitle(R.string.grouplist_leave_title);
+        builder.setMessage(R.string.grouplist_leave_text);
 
-        builder.setNegativeButton("Cancel", null);
-        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener()
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.setPositiveButton(R.string.dialog_yes, new DialogInterface.OnClickListener()
         {
             @Override
             public void onClick(DialogInterface dialog, int which)
@@ -568,11 +568,11 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
     public void show_confirm_group_del_dialog(final View view, final GroupDB f2)
     {
         AlertDialog.Builder builder = new AlertDialog.Builder(view.getContext());
-        builder.setTitle("Delete Group?");
-        builder.setMessage("Do you want to delete this Group including all Messages?");
+        builder.setTitle(R.string.grouplist_delete_title);
+        builder.setMessage(R.string.grouplist_delete_text);
 
-        builder.setNegativeButton("Cancel", null);
-        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener()
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.setPositiveButton(R.string.dialog_yes, new DialogInterface.OnClickListener()
         {
             @Override
             public void onClick(DialogInterface dialog, int which)

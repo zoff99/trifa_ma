@@ -918,11 +918,11 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     public void show_delete_messages_files_confirm_dialog(final View view, final FriendList f2)
     {
         AlertDialog.Builder builder = new AlertDialog.Builder(view.getContext());
-        builder.setTitle("Delete Messages and Files?");
-        builder.setMessage("Do you want to delete all Messages and Files for this Friend? (The Friend will NOT be deleted)");
+        builder.setTitle(R.string.friendlist_delete_msgs_title);
+        builder.setMessage(R.string.friendlist_delete_msgs_text);
 
-        builder.setNegativeButton("Cancel", null);
-        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener()
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.setPositiveButton(R.string.dialog_yes, new DialogInterface.OnClickListener()
         {
             @Override
             public void onClick(DialogInterface dialog, int which)
@@ -993,11 +993,11 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     public void show_delete_friend_confirm_dialog(final View view, final FriendList f2)
     {
         AlertDialog.Builder builder = new AlertDialog.Builder(view.getContext());
-        builder.setTitle("Delete Friend?");
-        builder.setMessage("Do you want to delete this Friend including all Messages and Files?");
+        builder.setTitle(R.string.friendlist_delete_friend_title);
+        builder.setMessage(R.string.friendlist_delete_friend_text);
 
-        builder.setNegativeButton("Cancel", null);
-        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener()
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.setPositiveButton(R.string.dialog_yes, new DialogInterface.OnClickListener()
         {
             @Override
             public void onClick(DialogInterface dialog, int which)
@@ -1087,11 +1087,11 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     public void show_confirm_addrelay_dialog(final View view, final FriendList f2)
     {
         AlertDialog.Builder builder = new AlertDialog.Builder(view.getContext());
-        builder.setTitle("add as Relay?");
-        builder.setMessage("Do you want to add this Friend as your Relay?");
+        builder.setTitle(R.string.friendlist_add_relay_title);
+        builder.setMessage(R.string.friendlist_add_relay_text);
 
-        builder.setNegativeButton("Cancel", null);
-        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener()
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.setPositiveButton(R.string.dialog_yes, new DialogInterface.OnClickListener()
         {
             @Override
             public void onClick(DialogInterface dialog, int which)

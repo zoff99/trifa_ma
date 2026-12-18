@@ -489,11 +489,11 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
     public void show_confirm_conference_leave_dialog(final View view, final ConferenceDB f2)
     {
         AlertDialog.Builder builder = new AlertDialog.Builder(view.getContext());
-        builder.setTitle("Leave Conference?");
-        builder.setMessage("Do you want to leave this Conference?");
+        builder.setTitle(R.string.conflist_leave_title);
+        builder.setMessage(R.string.conflist_leave_text);
 
-        builder.setNegativeButton("Cancel", null);
-        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener()
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.setPositiveButton(R.string.dialog_yes, new DialogInterface.OnClickListener()
         {
             @Override
             public void onClick(DialogInterface dialog, int which)
@@ -551,11 +551,11 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
     public void show_confirm_conference_del_dialog(final View view, final ConferenceDB f2)
     {
         AlertDialog.Builder builder = new AlertDialog.Builder(view.getContext());
-        builder.setTitle("Delete Conference?");
-        builder.setMessage("Do you want to delete this Conference including all Messages?");
+        builder.setTitle(R.string.conflist_delete_title);
+        builder.setMessage(R.string.conflist_delete_text);
 
-        builder.setNegativeButton("Cancel", null);
-        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener()
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.setPositiveButton(R.string.dialog_yes, new DialogInterface.OnClickListener()
         {
             @Override
             public void onClick(DialogInterface dialog, int which)
