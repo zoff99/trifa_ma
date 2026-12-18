@@ -261,16 +261,7 @@ public class HelperFullImport
             {
                 entry_count++;
                 String name = header.getFileName();
-                String safe_name = FullImportLog.entry_name(name);
-
-                FullImportLog.info("validation entry: import_id=" + import_id +
-                                   " index=" + entry_count +
-                                   " name=" + safe_name +
-                                   " directory=" + header.isDirectory() +
-                                   " encrypted=" + header.isEncrypted() +
-                                   " compression=" + header.getCompressionMethod() +
-                                   " uncompressed_bytes=" + header.getUncompressedSize() +
-                                   " compressed_bytes=" + header.getCompressedSize());
+                String safe_name = log_zip_entry(import_id, entry_count, header, name);
 
                 if (header.isDirectory())
                 {
@@ -295,18 +286,7 @@ public class HelperFullImport
             close_zip_stream(zip_check);
             zip_check = null;
 
-            check_import_entries(activity, import_id, entry_names, settings_json, has_outgoing_entries, entry_count, directory_count);
-
-            // sanity check every setting before anything is touched
-            ArrayList<JsonObject> checked_settings = parse_and_check_settings(activity, settings_json);
-            FullImportLog.info("validation complete: import_id=" + import_id +
-                               " accepted_settings=" + checked_settings.size() +
-                               " elapsed_ms=" + (System.currentTimeMillis() - run_start_ms));
-
-            // ---------- 2. open the zip again for the restore pass ----------
-            // opened BEFORE stopping tox, so a provider problem here does not
-            // leave the app with a stopped tox thread
-            FullImportLog.info("restore stream open begin: import_id=" + import_id);
+            ArrayList<JsonObject> checked_settings = check_entries_and_settings(activity, import_id, run_start_ms, entry_names, settings_json, has_outgoing_entries, entry_count, directory_count);
             zip_restore = open_zip_stream(activity, zip_uri, password);
             tox_stopped = close_database_for_import(import_id, tox_stopped, app_context);
 
@@ -422,6 +402,40 @@ public class HelperFullImport
                                " tox_stopped=" + tox_stopped +
                                " elapsed_ms=" + (System.currentTimeMillis() - run_start_ms));
         }
+    }
+
+    /** Part of runFullImportBody(): checks the zip entries and every setting before anything is changed. */
+    private static ArrayList<JsonObject> check_entries_and_settings(final Activity activity, final long import_id, final long run_start_ms, final Set<String> entry_names, final String settings_json, final boolean has_outgoing_entries, final int entry_count, final int directory_count) throws Exception
+    {
+        check_import_entries(activity, import_id, entry_names, settings_json, has_outgoing_entries, entry_count, directory_count);
+
+        // sanity check every setting before anything is touched
+        ArrayList<JsonObject> checked_settings = parse_and_check_settings(activity, settings_json);
+        FullImportLog.info("validation complete: import_id=" + import_id +
+                           " accepted_settings=" + checked_settings.size() +
+                           " elapsed_ms=" + (System.currentTimeMillis() - run_start_ms));
+
+        // ---------- 2. open the zip again for the restore pass ----------
+        // opened BEFORE stopping tox, so a provider problem here does not
+        // leave the app with a stopped tox thread
+        FullImportLog.info("restore stream open begin: import_id=" + import_id);
+        return checked_settings;
+    }
+
+    /** Part of runFullImportBody(): logs one entry of the import zip and returns its safe name. */
+    private static String log_zip_entry(final long import_id, final int entry_count, final LocalFileHeader header, final String name) throws Exception
+    {
+        String safe_name = FullImportLog.entry_name(name);
+
+        FullImportLog.info("validation entry: import_id=" + import_id +
+                           " index=" + entry_count +
+                           " name=" + safe_name +
+                           " directory=" + header.isDirectory() +
+                           " encrypted=" + header.isEncrypted() +
+                           " compression=" + header.getCompressionMethod() +
+                           " uncompressed_bytes=" + header.getUncompressedSize() +
+                           " compressed_bytes=" + header.getCompressedSize());
+        return safe_name;
     }
 
     /** Part of runFullImportBody(): stops tox and closes the database before the import. */
