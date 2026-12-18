@@ -609,22 +609,6 @@ public class HelperGroup
         }
     }
 
-    static void set_group_inactive(String group_identifier)
-    {
-        try
-        {
-            orma.updateGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).
-                    group_active(false).
-                    execute();
-        }
-        catch (Exception e)
-        {
-            // e.printStackTrace();
-            // Log.i(TAG, "set_group_inactive:EE:" + e.getMessage());
-        }
-    }
-
     /**
      * Short group id for the UI (for example "#A1B2C3" in the group list):
      * the FIRST 6 chars of the group id. Only for showing, never for checks.
