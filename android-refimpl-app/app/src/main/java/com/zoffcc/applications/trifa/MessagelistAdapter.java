@@ -330,15 +330,6 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
         {
         }
 
-        /*
-        try
-        {
-            ((MessageListHolder_file_incoming_state_cancel) holder).DetachedFromWindow();
-        }
-        catch (Exception e)
-        {
-        }
-        */
         super.onViewDetachedFromWindow(holder);
     }
 
@@ -534,12 +525,6 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
         }
         return false;
     }
-
-    //    public void clear_items()
-    //    {
-    //        this.messagelistitems.clear();
-    //        this.notifyDataSetChanged();
-    //    }
 
     synchronized public void redraw_all_items()
     {
