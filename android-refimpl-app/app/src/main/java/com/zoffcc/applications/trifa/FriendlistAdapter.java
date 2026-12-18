@@ -70,9 +70,6 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     private List<CombinedFriendsAndConferences> all_items;
     private String current_filter = "";
 
-    // bulk update window: while active, clear_items()/add_item()/sort_items() do not notify;
-    // end_bulk_update() dispatches one keyed diff for the whole batch.
-    // only ever touched on the main thread (begin and end run inside the same posted Runnable).
     private boolean bulk_update_in_progress = false;
     private List<CombinedFriendsAndConferences> bulk_update_old_visible = null;
 
@@ -318,9 +315,6 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     @Override
     public String getSectionText(int position)
     {
-        // fast scroller bubble: show the name of the row at the scroll position.
-        // the main list is ordered by activity (pinned, online, last online),
-        // not alphabetically, so a name helps more than an initial letter.
         try
         {
             final CombinedFriendsAndConferences item = this.friendlistitems.get(position);
