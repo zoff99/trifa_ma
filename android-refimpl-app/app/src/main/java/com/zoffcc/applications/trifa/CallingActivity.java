@@ -5262,73 +5262,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP)
         {
-            final MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
-            int encoderStatus = MediaCodec.INFO_TRY_AGAIN_LATER;
-
-            try
-            {
-                if (mEncoder == null)
-                {
-                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                    {
-                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:mEncoder is null, returning empty");
-                    }
-                    return ret;
-                }
-                encoderStatus = mEncoder.dequeueOutputBuffer(info,
-                                                             BUFFER_DEQUEUE_TIMEOUT_US); // Dequeue an output buffer, block at most "timeoutUs" microseconds.
-            }
-            catch (Exception e)
-            {
-                // e.printStackTrace();
-                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                {
-                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:exception=" + e.getMessage());
-                }
-                return ret;
-            }
-
-            if (encoderStatus == MediaCodec.INFO_TRY_AGAIN_LATER)
-            {
-                // no output available yet
-                // Log.d(TAG, "fetch_from_h264_encoder:no output from encoder available");
-                return ret;
-            }
-            else if (encoderStatus == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED)
-            {
-                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                {
-                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:INFO_OUTPUT_FORMAT_CHANGED");
-                }
-                // not expected for an encoder
-                // Log.d(TAG, "fetch_from_h264_encoder:old_format: " + video_encoder_format);
-                final MediaFormat newFormat = mEncoder.getOutputFormat();
-
-                video_encoder_format = newFormat;
-
-                return ret;
-            }
-            else if (encoderStatus < 0)
-            {
-                // Log.d(TAG,
-                //      "fetch_from_h264_encoder:unexpected result from encoder.dequeueOutputBuffer: " + encoderStatus);
-                return ret;
-            }
-            else // encoderStatus >= 0
-            {
-                /* Compressed frame is ready! */
-                final ByteBuffer compressed = mEncoder.getOutputBuffer(encoderStatus);
-                if (compressed == null)
-                {
-                    // Log.d(TAG, "fetch_from_h264_encoder:encoderOutputBuffer " + encoderStatus + " was null");
-                    return ret;
-                }
-                else
-                {
-                    copy_encoder_output(ret, info, encoderStatus, compressed);
-                    return ret;
-                }
-            }
+            return dequeue_encoder_output(ret);
         }
         else
         {
@@ -5336,6 +5270,78 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
 
         return ret;
+    }
+
+    /** Part of fetch_from_h264_encoder(): takes one encoded packet out of the encoder, if there is one. */
+    private static h264_encoder_output_data dequeue_encoder_output(final h264_encoder_output_data ret)
+    {
+        final MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+        int encoderStatus = MediaCodec.INFO_TRY_AGAIN_LATER;
+
+        try
+        {
+            if (mEncoder == null)
+            {
+                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                {
+                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:mEncoder is null, returning empty");
+                }
+                return ret;
+            }
+            encoderStatus = mEncoder.dequeueOutputBuffer(info,
+                                                         BUFFER_DEQUEUE_TIMEOUT_US); // Dequeue an output buffer, block at most "timeoutUs" microseconds.
+        }
+        catch (Exception e)
+        {
+            // e.printStackTrace();
+            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+            {
+                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:exception=" + e.getMessage());
+            }
+            return ret;
+        }
+
+        if (encoderStatus == MediaCodec.INFO_TRY_AGAIN_LATER)
+        {
+            // no output available yet
+            // Log.d(TAG, "fetch_from_h264_encoder:no output from encoder available");
+            return ret;
+        }
+        else if (encoderStatus == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED)
+        {
+            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+            {
+                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:INFO_OUTPUT_FORMAT_CHANGED");
+            }
+            // not expected for an encoder
+            // Log.d(TAG, "fetch_from_h264_encoder:old_format: " + video_encoder_format);
+            final MediaFormat newFormat = mEncoder.getOutputFormat();
+
+            video_encoder_format = newFormat;
+
+            return ret;
+        }
+        else if (encoderStatus < 0)
+        {
+            // Log.d(TAG,
+            //      "fetch_from_h264_encoder:unexpected result from encoder.dequeueOutputBuffer: " + encoderStatus);
+            return ret;
+        }
+        else // encoderStatus >= 0
+        {
+            /* Compressed frame is ready! */
+            final ByteBuffer compressed = mEncoder.getOutputBuffer(encoderStatus);
+            if (compressed == null)
+            {
+                // Log.d(TAG, "fetch_from_h264_encoder:encoderOutputBuffer " + encoderStatus + " was null");
+                return ret;
+            }
+            else
+            {
+                copy_encoder_output(ret, info, encoderStatus, compressed);
+                return ret;
+            }
+        }
     }
 
     /** Part of fetch_from_h264_encoder(): copies one encoded video packet out of the encoder. */
