@@ -293,6 +293,67 @@ public class HelperFullImport
         return scan;
     }
 
+    /** How many entries of the import zip were seen, written and skipped. */
+    private static final class RestoreCounts
+    {
+        int entries = 0;
+        int restored_files = 0;
+        int skipped_files = 0;
+    }
+
+    /**
+     * Restore pass: writes every entry of the import zip straight to its final
+     * place. Entries without a place are read and thrown away.
+     */
+    private static RestoreCounts restore_zip_entries(final long import_id, final ZipInputStream zip_restore,
+                                                     final Context app_context, final String dbs_dir,
+                                                     final String vfs_dir, final String prefs_dir,
+                                                     final String outgoing_dir) throws Exception
+    {
+        final RestoreCounts counts = new RestoreCounts();
+        LocalFileHeader header;
+        while ((header = zip_restore.getNextEntry()) != null)
+        {
+            counts.entries++;
+            String name = header.getFileName();
+            String safe_name = FullImportLog.entry_name(name);
+
+            FullImportLog.info("restore entry: import_id=" + import_id +
+                               " index=" + counts.entries +
+                               " name=" + safe_name +
+                               " directory=" + header.isDirectory() +
+                               " encrypted=" + header.isEncrypted() +
+                               " uncompressed_bytes=" + header.getUncompressedSize());
+
+            if (header.isDirectory())
+            {
+                FullImportLog.info("restore directory skipped: import_id=" + import_id +
+                                   " name=" + safe_name);
+                continue;
+            }
+
+            // null: this entry is not restored (the reason is already in the log)
+            final File dest_file = restore_destination_for_entry(import_id, name, safe_name, dbs_dir, vfs_dir,
+                                                                 prefs_dir, outgoing_dir);
+            if (dest_file == null)
+            {
+                counts.skipped_files++;
+                long discarded_bytes = discard_entry(zip_restore, safe_name, app_context, false);
+                FullImportLog.info("restore entry discarded: import_id=" + import_id +
+                                   " name=" + safe_name +
+                                   " bytes=" + discarded_bytes);
+                continue;
+            }
+
+            stream_entry_to_file(zip_restore, dest_file, app_context);
+            counts.restored_files++;
+            FullImportLog.info("restore entry complete: import_id=" + import_id +
+                               " name=" + safe_name +
+                               " destination_bytes=" + dest_file.length());
+        }
+        return counts;
+    }
+
     /**
      * Decides where one entry of the import zip is written to.
      * <p>
@@ -371,53 +432,13 @@ public class HelperFullImport
             delete_old_side_files(import_id, dbs_dir, vfs_dir, prefs_dir, outgoing_dir);
 
             // stream every entry straight into its final location
-            int restore_entry_count = 0;
-            int restored_file_count = 0;
-            int skipped_file_count = 0;
-            LocalFileHeader header;
-            while ((header = zip_restore.getNextEntry()) != null)
-            {
-                restore_entry_count++;
-                String name = header.getFileName();
-                String safe_name = FullImportLog.entry_name(name);
-
-                FullImportLog.info("restore entry: import_id=" + import_id +
-                                   " index=" + restore_entry_count +
-                                   " name=" + safe_name +
-                                   " directory=" + header.isDirectory() +
-                                   " encrypted=" + header.isEncrypted() +
-                                   " uncompressed_bytes=" + header.getUncompressedSize());
-
-                if (header.isDirectory())
-                {
-                    FullImportLog.info("restore directory skipped: import_id=" + import_id +
-                                       " name=" + safe_name);
-                    continue;
-                }
-
-                // null: this entry is not restored (the reason is already in the log)
-                final File dest_file = restore_destination_for_entry(import_id, name, safe_name, dbs_dir, vfs_dir,
-                                                                     prefs_dir, outgoing_dir);
-                if (dest_file == null)
-                {
-                    skipped_file_count++;
-                    long discarded_bytes = discard_entry(zip_restore, safe_name, app_context, false);
-                    FullImportLog.info("restore entry discarded: import_id=" + import_id +
-                                       " name=" + safe_name +
-                                       " bytes=" + discarded_bytes);
-                    continue;
-                }
-
-                stream_entry_to_file(zip_restore, dest_file, app_context);
-                restored_file_count++;
-                FullImportLog.info("restore entry complete: import_id=" + import_id +
-                                   " name=" + safe_name +
-                                   " destination_bytes=" + dest_file.length());
-            }
+            final RestoreCounts counts = restore_zip_entries(import_id, zip_restore, app_context, dbs_dir, vfs_dir,
+                                                             prefs_dir, outgoing_dir);
             close_zip_stream(zip_restore);
             zip_restore = null;
 
-            restore_settings(activity, import_id, run_start_ms, app_context, checked_settings, restore_entry_count, restored_file_count, skipped_file_count);
+            restore_settings(activity, import_id, run_start_ms, app_context, checked_settings, counts.entries,
+                             counts.restored_files, counts.skipped_files);
         }
         catch (Exception e)
         {
