@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -10,21 +10,25 @@
         android:scaleType="centerCrop"
         android:background="#222222" />
 
+    <!-- VFS badge: shown for images in the encrypted VFS -->
     <TextView
         android:id="@+id/vfs_indicator"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="top|start"
         android:layout_margin="4dp"
-        android:text="🔒 VFS"
+        android:background="@drawable/chat_vfs_badge_bg"
+        android:drawablePadding="2dp"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center_vertical"
+        android:paddingStart="5dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="7dp"
+        android:paddingBottom="2dp"
+        android:text="@string/vfs_badge"
         android:textColor="#FFFFFF"
         android:textSize="10sp"
-        android:textStyle="bold"
-        android:background="#CC000000"
-        android:paddingStart="6dp"
-        android:paddingEnd="6dp"
-        android:paddingTop="3dp"
-        android:paddingBottom="3dp"
-        android:visibility="gone" />
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/chat_ic_vfs_lock" />
 
 </FrameLayout>
