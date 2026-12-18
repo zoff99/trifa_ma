@@ -332,26 +332,6 @@ public class HelperConference
         }
     }
 
-    static ConferenceMessage get_last_conference_message_in_this_conference_within_n_seconds(String conference_identifier, int n)
-    {
-        try
-        {
-            ConferenceMessage cm = (ConferenceMessage) orma.selectFromConferenceMessage().
-                    conference_identifierEq(conference_identifier.toLowerCase()).
-                    rcvd_timestampGt(System.currentTimeMillis() - (n * VALUE_1000)).
-                    orderByRcvd_timestampDesc().
-                    limit(1).
-                    toList().
-                    get(0);
-            return cm;
-        }
-        catch (Exception e)
-        {
-            // e.printStackTrace();
-            return null;
-        }
-    }
-
     static ConferenceMessage get_last_conference_message_in_this_conference_within_n_seconds_from_sender_pubkey(String conference_identifier, String sender_pubkey, long sent_timestamp, String message_id_tox, int n, boolean was_synced)
     {
         try
