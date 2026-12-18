@@ -800,7 +800,7 @@ public class CameraWrapper
                         copy_raw_frame();
                         if (PREF__UV_reversed)
                         {
-                            video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data,
+                            video_send_res = CallVideoSend.toxav_video_send_frame_uv_reversed_wrapper(data,
                                                                                                       tox_friend_by_public_key__wrapper(
                                                                                                               Callstate.get().friend_pubkey),
                                                                                                       camera_preview_size2.width,
@@ -815,7 +815,7 @@ public class CameraWrapper
                         }
                         else
                         {
-                            HelperGeneric.toxav_video_send_frame_wrapper(data,
+                            CallVideoSend.toxav_video_send_frame_wrapper(data,
                                                                          tox_friend_by_public_key__wrapper(
                                                                                  Callstate.get().friend_pubkey),
                                                                          camera_preview_size2.width,
@@ -940,7 +940,7 @@ public class CameraWrapper
             {
                 if (PREF__UV_reversed)
                 {
-                    video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
+                    video_send_res = CallVideoSend.toxav_video_send_frame_uv_reversed_wrapper(data_new,
                                                                                               tox_friend_by_public_key__wrapper(
                                                                                                       Callstate.get().friend_pubkey),
                                                                                               camera_preview_size2.width,
@@ -955,7 +955,7 @@ public class CameraWrapper
                 }
                 else
                 {
-                    HelperGeneric.toxav_video_send_frame_wrapper(data_new,
+                    CallVideoSend.toxav_video_send_frame_wrapper(data_new,
                                                                  tox_friend_by_public_key__wrapper(
                                                                          Callstate.get().friend_pubkey),
                                                                  camera_preview_size2.width,
@@ -1036,7 +1036,7 @@ public class CameraWrapper
             {
                 if (PREF__UV_reversed)
                 {
-                    video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
+                    video_send_res = CallVideoSend.toxav_video_send_frame_uv_reversed_wrapper(data_new,
                                                                                               tox_friend_by_public_key__wrapper(
                                                                                                       Callstate.get().friend_pubkey),
                                                                                               camera_preview_size2.height,
@@ -1051,7 +1051,7 @@ public class CameraWrapper
                 }
                 else
                 {
-                    HelperGeneric.toxav_video_send_frame_wrapper(data_new,
+                    CallVideoSend.toxav_video_send_frame_wrapper(data_new,
                                                                  tox_friend_by_public_key__wrapper(
                                                                          Callstate.get().friend_pubkey),
                                                                  camera_preview_size2.height,
@@ -1132,7 +1132,7 @@ public class CameraWrapper
             {
                 if (PREF__UV_reversed)
                 {
-                    video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
+                    video_send_res = CallVideoSend.toxav_video_send_frame_uv_reversed_wrapper(data_new,
                                                                                               tox_friend_by_public_key__wrapper(
                                                                                                       Callstate.get().friend_pubkey),
                                                                                               camera_preview_size2.height,
@@ -1147,7 +1147,7 @@ public class CameraWrapper
                 }
                 else
                 {
-                    HelperGeneric.toxav_video_send_frame_wrapper(data_new,
+                    CallVideoSend.toxav_video_send_frame_wrapper(data_new,
                                                                  tox_friend_by_public_key__wrapper(
                                                                          Callstate.get().friend_pubkey),
                                                                  camera_preview_size2.height,
