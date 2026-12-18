@@ -1011,4 +1011,7 @@
     <string name="share_files_title">Κοινή χρήση αρχείων</string>
     <string name="share_file_title">Κοινή χρήση αρχείου</string>
     <string name="share_image_title">Κοινή χρήση εικόνας</string>
+    <string name="history_no_data">Δεν υπάρχουν ακόμη δεδομένα - αναμονή για το πρώτο δείγμα ...</string>
+    <string name="history_network_state">κατάσταση δικτύου</string>
+    <string name="language_system_default">Προεπιλογή συστήματος</string>
 </resources>

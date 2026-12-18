@@ -1015,4 +1015,7 @@
     <string name="share_files_title">Bendrinti failus</string>
     <string name="share_file_title">Bendrinti failą</string>
     <string name="share_image_title">Bendrinti paveikslėlį</string>
+    <string name="history_no_data">Duomenų dar nėra - laukiama pirmo matavimo ...</string>
+    <string name="history_network_state">tinklo būsena</string>
+    <string name="language_system_default">Sistemos numatytoji</string>
 </resources>

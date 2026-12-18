@@ -1002,4 +1002,7 @@
     <string name="share_files_title">ファイルを共有</string>
     <string name="share_file_title">ファイルを共有</string>
     <string name="share_image_title">画像を共有</string>
+    <string name="history_no_data">データはまだありません - 最初のサンプルを待っています ...</string>
+    <string name="history_network_state">ネットワーク状態</string>
+    <string name="language_system_default">システムの既定</string>
 </resources>

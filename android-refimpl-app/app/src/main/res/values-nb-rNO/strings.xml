@@ -1004,4 +1004,7 @@
     <string name="share_files_title">Del filer</string>
     <string name="share_file_title">Del fil</string>
     <string name="share_image_title">Del bilde</string>
+    <string name="history_no_data">Ingen data ennå - venter på første måling ...</string>
+    <string name="history_network_state">nettverkstilstand</string>
+    <string name="language_system_default">Systemstandard</string>
 </resources>

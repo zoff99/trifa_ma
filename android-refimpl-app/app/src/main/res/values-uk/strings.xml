@@ -1012,4 +1012,7 @@
     <string name="share_files_title">Поділитися файлами</string>
     <string name="share_file_title">Поділитися файлом</string>
     <string name="share_image_title">Поділитися зображенням</string>
+    <string name="history_no_data">Даних ще немає - очікування першого заміру ...</string>
+    <string name="history_network_state">стан мережі</string>
+    <string name="language_system_default">Системна типова</string>
 </resources>

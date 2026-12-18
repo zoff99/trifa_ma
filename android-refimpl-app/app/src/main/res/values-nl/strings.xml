@@ -1004,4 +1004,7 @@
     <string name="share_files_title">Bestanden delen</string>
     <string name="share_file_title">Bestand delen</string>
     <string name="share_image_title">Afbeelding delen</string>
+    <string name="history_no_data">Nog geen gegevens - wachten op de eerste meting ...</string>
+    <string name="history_network_state">netwerkstatus</string>
+    <string name="language_system_default">Systeemstandaard</string>
 </resources>

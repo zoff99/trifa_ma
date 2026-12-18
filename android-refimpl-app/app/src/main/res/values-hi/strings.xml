@@ -1028,4 +1028,7 @@
     <string name="share_files_title">फ़ाइलें साझा करें</string>
     <string name="share_file_title">फ़ाइल साझा करें</string>
     <string name="share_image_title">चित्र साझा करें</string>
+    <string name="history_no_data">अभी कोई डेटा नहीं - पहले नमूने की प्रतीक्षा है ...</string>
+    <string name="history_network_state">नेटवर्क स्थिति</string>
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
 </resources>

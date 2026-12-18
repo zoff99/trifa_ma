@@ -1031,4 +1031,7 @@
     <string name="share_files_title">Dosyaları paylaş</string>
     <string name="share_file_title">Dosyayı paylaş</string>
     <string name="share_image_title">Resmi paylaş</string>
+    <string name="history_no_data">Henüz veri yok - ilk örnek bekleniyor ...</string>
+    <string name="history_network_state">ağ durumu</string>
+    <string name="language_system_default">Sistem varsayılanı</string>
 </resources>

@@ -1037,4 +1037,7 @@
     <string name="share_files_title">Поделиться файлами</string>
     <string name="share_file_title">Поделиться файлом</string>
     <string name="share_image_title">Поделиться изображением</string>
+    <string name="history_no_data">Данных пока нет - ожидание первого замера ...</string>
+    <string name="history_network_state">состояние сети</string>
+    <string name="language_system_default">Системный по умолчанию</string>
 </resources>

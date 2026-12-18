@@ -1155,4 +1155,7 @@
     <string name="share_files_title">Share Files</string>
     <string name="share_file_title">Share File</string>
     <string name="share_image_title">Share Image</string>
+    <string name="history_no_data">No data yet - waiting for first sample ...</string>
+    <string name="history_network_state">network state</string>
+    <string name="language_system_default">System Default</string>
 </resources>

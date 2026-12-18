@@ -1023,4 +1023,7 @@
     <string name="share_files_title">Dela filer</string>
     <string name="share_file_title">Dela fil</string>
     <string name="share_image_title">Dela bild</string>
+    <string name="history_no_data">Inga data ännu - väntar på första mätvärdet ...</string>
+    <string name="history_network_state">nätverksläge</string>
+    <string name="language_system_default">Systemets standard</string>
 </resources>

@@ -1031,4 +1031,7 @@
     <string name="share_files_title">Condividi file</string>
     <string name="share_file_title">Condividi file</string>
     <string name="share_image_title">Condividi immagine</string>
+    <string name="history_no_data">Ancora nessun dato - in attesa del primo campione ...</string>
+    <string name="history_network_state">stato della rete</string>
+    <string name="language_system_default">Predefinita di sistema</string>
 </resources>

@@ -1016,4 +1016,7 @@
     <string name="share_files_title">Udostępnij pliki</string>
     <string name="share_file_title">Udostępnij plik</string>
     <string name="share_image_title">Udostępnij obraz</string>
+    <string name="history_no_data">Brak danych - oczekiwanie na pierwszą próbkę ...</string>
+    <string name="history_network_state">stan sieci</string>
+    <string name="language_system_default">Domyślny systemowy</string>
 </resources>

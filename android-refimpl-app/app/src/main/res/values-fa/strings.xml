@@ -1026,4 +1026,7 @@
     <string name="share_files_title">هم‌رسانی پرونده‌ها</string>
     <string name="share_file_title">هم‌رسانی پرونده</string>
     <string name="share_image_title">هم‌رسانی تصویر</string>
+    <string name="history_no_data">هنوز داده‌ای نیست - در انتظار نخستین نمونه ...</string>
+    <string name="history_network_state">وضعیت شبکه</string>
+    <string name="language_system_default">پیش‌فرض سیستم</string>
 </resources>

@@ -1002,4 +1002,7 @@
     <string name="share_files_title">分享檔案</string>
     <string name="share_file_title">分享檔案</string>
     <string name="share_image_title">分享圖片</string>
+    <string name="history_no_data">尚無資料 - 正在等待第一個取樣 ...</string>
+    <string name="history_network_state">網路狀態</string>
+    <string name="language_system_default">系統預設</string>
 </resources>

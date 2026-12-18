@@ -617,7 +617,7 @@ public class HistoryChartView extends View
     private void drawTransportCaption(Canvas canvas, float density, float nowX, float transportSectionTop)
     {
         {
-            String transportCaption = "network state";
+            String transportCaption = UiFormat.text(getContext(), R.string.history_network_state);
             onDraw_repeatedBlock1(density);
             float tw = textPaint.measureText(transportCaption);
             float cx = nowX - tw - (VALUE_8F * density);
@@ -770,7 +770,7 @@ public class HistoryChartView extends View
         if (!hasData)
         {
             textPaint.setTextSize(VALUE_44F);
-            canvas.drawText("No data yet - waiting for first sample ...", VALUE_60, (maxLanes * laneHeight) / 2f, textPaint);
+            canvas.drawText(UiFormat.text(getContext(), R.string.history_no_data), VALUE_60, (maxLanes * laneHeight) / 2f, textPaint);
             textPaint.setTextSize(VALUE_30F);
         }
         else

@@ -1004,4 +1004,7 @@
     <string name="share_files_title">Jaga faile</string>
     <string name="share_file_title">Jaga faili</string>
     <string name="share_image_title">Jaga pilti</string>
+    <string name="history_no_data">Andmeid veel pole - ootan esimest mõõtmist ...</string>
+    <string name="history_network_state">võrgu olek</string>
+    <string name="language_system_default">Süsteemi vaikekeel</string>
 </resources>

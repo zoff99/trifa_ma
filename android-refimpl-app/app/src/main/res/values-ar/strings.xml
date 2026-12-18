@@ -1038,4 +1038,7 @@
     <string name="share_files_title">مشاركة الملفات</string>
     <string name="share_file_title">مشاركة الملف</string>
     <string name="share_image_title">مشاركة الصورة</string>
+    <string name="history_no_data">لا توجد بيانات بعد - بانتظار العينة الأولى ...</string>
+    <string name="history_network_state">حالة الشبكة</string>
+    <string name="language_system_default">افتراضي النظام</string>
 </resources>

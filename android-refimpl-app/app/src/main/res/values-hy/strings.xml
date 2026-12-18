@@ -1004,4 +1004,7 @@
     <string name="share_files_title">Կիսվել ֆայլերով</string>
     <string name="share_file_title">Կիսվել ֆայլով</string>
     <string name="share_image_title">Կիսվել պատկերով</string>
+    <string name="history_no_data">Տվյալներ դեռ չկան - սպասում ենք առաջին չափմանը ...</string>
+    <string name="history_network_state">ցանցի վիճակ</string>
+    <string name="language_system_default">Համակարգի կանխադրված</string>
 </resources>

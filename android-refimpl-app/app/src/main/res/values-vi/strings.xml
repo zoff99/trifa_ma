@@ -1002,4 +1002,7 @@
     <string name="share_files_title">Chia sẻ các tệp</string>
     <string name="share_file_title">Chia sẻ tệp</string>
     <string name="share_image_title">Chia sẻ hình ảnh</string>
+    <string name="history_no_data">Chưa có dữ liệu - đang chờ mẫu đầu tiên ...</string>
+    <string name="history_network_state">trạng thái mạng</string>
+    <string name="language_system_default">Mặc định của hệ thống</string>
 </resources>

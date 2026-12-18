@@ -44,7 +44,7 @@ public class SelectLanguageActivity extends ListActivity
         try
         {
             String[] lang_key_and_names = new String[]{
-                 "_default_" + ":\n" + "System Default",
+                 "_default_" + ":\n" + getString(R.string.language_system_default),
                         "en" + ":\n" + "English",
                      // RTL is not fully working yet, so use english for now
                      // "ar" + ":\n" + "Arabic",

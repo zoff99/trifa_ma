@@ -1004,4 +1004,7 @@
     <string name="share_files_title">Споделяне на файлове</string>
     <string name="share_file_title">Споделяне на файл</string>
     <string name="share_image_title">Споделяне на изображение</string>
+    <string name="history_no_data">Все още няма данни - изчакване на първото измерване ...</string>
+    <string name="history_network_state">състояние на мрежата</string>
+    <string name="language_system_default">Системен по подразбиране</string>
 </resources>

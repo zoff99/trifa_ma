@@ -1004,4 +1004,7 @@
     <string name="share_files_title">கோப்புகளைப் பகிர்</string>
     <string name="share_file_title">கோப்பைப் பகிர்</string>
     <string name="share_image_title">படத்தைப் பகிர்</string>
+    <string name="history_no_data">இன்னும் தரவு இல்லை - முதல் மாதிரிக்காகக் காத்திருக்கிறது ...</string>
+    <string name="history_network_state">பிணைய நிலை</string>
+    <string name="language_system_default">கணினி இயல்புநிலை</string>
 </resources>

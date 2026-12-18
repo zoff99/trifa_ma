@@ -1043,4 +1043,7 @@
     <string name="share_files_title">分享文件</string>
     <string name="share_file_title">分享文件</string>
     <string name="share_image_title">分享图片</string>
+    <string name="history_no_data">暂无数据 - 正在等待第一个采样 ...</string>
+    <string name="history_network_state">网络状态</string>
+    <string name="language_system_default">系统默认</string>
 </resources>

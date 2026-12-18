@@ -1093,4 +1093,7 @@
     <string name="share_files_title">Fájlok megosztása</string>
     <string name="share_file_title">Fájl megosztása</string>
     <string name="share_image_title">Kép megosztása</string>
+    <string name="history_no_data">Még nincs adat - várakozás az első mintára ...</string>
+    <string name="history_network_state">hálózati állapot</string>
+    <string name="language_system_default">Rendszer alapértelmezése</string>
 </resources>

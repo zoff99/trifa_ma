@@ -1004,4 +1004,7 @@
     <string name="share_files_title">फाइल्स शेअर करा</string>
     <string name="share_file_title">फाइल शेअर करा</string>
     <string name="share_image_title">प्रतिमा शेअर करा</string>
+    <string name="history_no_data">अजून डेटा नाही - पहिल्या नमुन्याची वाट पाहत आहे ...</string>
+    <string name="history_network_state">नेटवर्क स्थिती</string>
+    <string name="language_system_default">सिस्टम डीफॉल्ट</string>
 </resources>
