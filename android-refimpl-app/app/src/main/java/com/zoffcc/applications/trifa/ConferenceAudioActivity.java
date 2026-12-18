@@ -212,11 +212,6 @@ public class ConferenceAudioActivity extends AppCompatActivity
         // Create the AccountHeader
         buildConferenceDrawerHeader();
 
-        //        PrimaryDrawerItem item1 = new PrimaryDrawerItem().withIdentifier(1).
-        //                withIdentifier(1L).
-        //                withName("User1").
-        //                withIcon(GoogleMaterial.Icon.gmd_face);
-
 
         // peers_in_list_next_num = 1;
         lookup_peer_listnum_pubkey.clear();
@@ -712,10 +707,6 @@ public class ConferenceAudioActivity extends AppCompatActivity
                             sleep_millis_current = sleep_millis + VALUE_5;
                         }
 
-                        //if (delta > 5)
-                        //{
-                        //    Log.i(TAG, "delta=" + delta + " sleep_millis_current=" + sleep_millis_current);
-                        //}
                         Thread.sleep(sleep_millis_current); // sleep
                     }
                 }
