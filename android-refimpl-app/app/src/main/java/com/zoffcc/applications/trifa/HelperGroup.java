@@ -1011,6 +1011,41 @@ public class HelperGroup
         }
     }
 
+    /**
+     * True if a notification may be shown for something this peer sent to this
+     * group: the group and the peer are both not set to silent.
+     */
+    private static boolean group_notification_wanted(final GroupDB group, final String group_id, final String peer_pubkey)
+    {
+        try
+        {
+            if (group.notification_silent)
+            {
+                return false;
+            }
+            return !group_notification_silent_peer_get(group_id, peer_pubkey);
+        }
+        catch (Exception e)
+        {
+            // when in doubt: no notification
+            return false;
+        }
+    }
+
+    /** True while the chat of this group is the one on screen. */
+    private static boolean is_group_chat_open(final String group_id)
+    {
+        try
+        {
+            return (group_message_list_activity != null) &&
+                   group_message_list_activity.get_current_group_id().equals(group_id);
+        }
+        catch (Exception e)
+        {
+            return false;
+        }
+    }
+
     // FLOW msg-group | in | proc | persist GroupMessage + refresh group msg UI
     static void android_tox_callback_group_message_cb_method_wrapper(long group_number, long peer_id, int a_TOX_MESSAGE_TYPE, String message_orig, long length, long message_id, boolean is_private_message)
     {
@@ -1064,38 +1099,16 @@ public class HelperGroup
 
         final String peer_pubkey = HelperGroup.tox_group_peer_get_public_key__wrapper(group_number, peer_id);
 
-        String groupname = null;
-        try
+        final String groupname = group_temp.name;
+        if (!group_notification_wanted(group_temp, group_id, peer_pubkey))
         {
-            if (group_temp.notification_silent)
-            {
-                do_notification = false;
-            }
-            if (group_notification_silent_peer_get(group_id, peer_pubkey))
-            {
-                do_notification = false;
-            }
-            groupname = group_temp.name;
-        }
-        catch (Exception e)
-        {
-            // e.printStackTrace();
             do_notification = false;
         }
-
-
-
-
-        if (group_message_list_activity != null)
+        if (is_group_chat_open(group_id))
         {
-            //Log.i(TAG,
-            //      "noti_and_badge:002group:" + group_message_list_activity.get_current_group_id() + ":" + group_id);
-            if (group_message_list_activity.get_current_group_id().equals(group_id))
-            {
-                // no notifcation and no badge update
-                do_notification = false;
-                do_badge_update = false;
-            }
+            // the chat is on screen: no notification and no badge update
+            do_notification = false;
+            do_badge_update = false;
         }
 
         save_and_notify_group_message(group_number, peer_id, is_private_message, message_, message_id_, do_notification, do_badge_update, group_id, peer_pubkey, groupname);
@@ -1994,35 +2007,16 @@ public class HelperGroup
 
             final String peer_pubkey = tox_group_peer_get_public_key__wrapper(group_number, peer_id);
 
-            String groupname = null;
-            try
+            final String groupname = group_temp.name;
+            if (!group_notification_wanted(group_temp, group_id, peer_pubkey))
             {
-                if (group_temp.notification_silent)
-                {
-                    do_notification = false;
-                }
-                if (group_notification_silent_peer_get(group_id, peer_pubkey))
-                {
-                    do_notification = false;
-                }
-                groupname = group_temp.name;
-            }
-            catch (Exception e)
-            {
-                // e.printStackTrace();
                 do_notification = false;
             }
-
-            if (group_message_list_activity != null)
+            if (is_group_chat_open(group_id))
             {
-                //Log.i(TAG,
-                //      "group_custom_packet_cb:noti_and_badge:002group:" + group_message_list_activity.get_current_group_id() + ":" + group_id);
-                if (group_message_list_activity.get_current_group_id().equals(group_id))
-                {
-                    // no notifcation and no badge update
-                    do_notification = false;
-                    do_badge_update = false;
-                }
+                // the chat is on screen: no notification and no badge update
+                do_notification = false;
+                do_badge_update = false;
             }
 
             ByteBuffer hash_bytes = ByteBuffer.allocateDirect(TOX_HASH_LENGTH);
