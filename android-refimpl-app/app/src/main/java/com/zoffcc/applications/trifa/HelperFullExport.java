@@ -194,25 +194,7 @@ public class HelperFullExport
 
         try
         {
-            // 1. if the tox thread is in battery saving sleep, wake it up now.
-            //    while HALT_TOX_THREAD is set it can not go back to sleep.
-            trigger_proper_wakeup_outside_tox_service_thread("FULL_EXPORT");
-
-            // 2. halt the tox thread, then wait a moment so the running
-            //    iteration can finish and the thread reaches the halted state
-            HALT_TOX_THREAD = true;
-            try
-            {
-                Thread.sleep(HALT_TOX_THREAD_SLEEP_MS);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            // 3. tell the user that tox is now stopped and the export is running
-            update_ongoing_notification(app_context,
-                                        app_context.getString(R.string.full_export_notification_running_text));
+            wake_tox_for_export(app_context);
 
             // 4. collect the files and build the settings json (in memory)
             ArrayList<ExportEntry> files_to_export = collect_files_to_export(activity);
@@ -282,21 +264,7 @@ public class HelperFullExport
                 zip_out.closeEntry();
             }
 
-            // add the settings as the last entry, straight from memory
-            update_ongoing_notification(app_context,
-                                        app_context.getString(R.string.full_export_notification_settings_text),
-                                        VALUE_100);
-            zip_params.setFileNameInZip(FULL_EXPORT_SETTINGS_FILENAME);
-            zip_out.putNextEntry(zip_params);
-            zip_out.write(settings_json.getBytes(StandardCharsets.UTF_8));
-            zip_out.closeEntry();
-
-            // closing the zip stream writes the central directory and
-            // finishes the zip file
-            update_ongoing_notification(app_context,
-                                        app_context.getString(R.string.full_export_notification_finishing_text),
-                                        VALUE_100);
-            zip_out.close();
+            add_settings_to_zip(settings_json, zip_params, zip_out, app_context);
             zip_out = null;
             saf_out.close();
             saf_out = null;
@@ -364,6 +332,50 @@ public class HelperFullExport
                 show_error_notification(activity, error_text);
             }
         }
+    }
+
+    /** Part of run_full_export(): wakes the tox thread and waits before the export. */
+    private static void wake_tox_for_export(final Context app_context) throws Exception
+    {
+        // 1. if the tox thread is in battery saving sleep, wake it up now.
+        //    while HALT_TOX_THREAD is set it can not go back to sleep.
+        trigger_proper_wakeup_outside_tox_service_thread("FULL_EXPORT");
+
+        // 2. halt the tox thread, then wait a moment so the running
+        //    iteration can finish and the thread reaches the halted state
+        HALT_TOX_THREAD = true;
+        try
+        {
+            Thread.sleep(HALT_TOX_THREAD_SLEEP_MS);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        // 3. tell the user that tox is now stopped and the export is running
+        update_ongoing_notification(app_context,
+                                    app_context.getString(R.string.full_export_notification_running_text));
+    }
+
+    /** Part of run_full_export(): adds the settings as the last zip entry. */
+    private static void add_settings_to_zip(final String settings_json, final ZipParameters zip_params, final ZipOutputStream zip_out, final Context app_context) throws Exception
+    {
+        // add the settings as the last entry, straight from memory
+        update_ongoing_notification(app_context,
+                                    app_context.getString(R.string.full_export_notification_settings_text),
+                                    VALUE_100);
+        zip_params.setFileNameInZip(FULL_EXPORT_SETTINGS_FILENAME);
+        zip_out.putNextEntry(zip_params);
+        zip_out.write(settings_json.getBytes(StandardCharsets.UTF_8));
+        zip_out.closeEntry();
+
+        // closing the zip stream writes the central directory and
+        // finishes the zip file
+        update_ongoing_notification(app_context,
+                                    app_context.getString(R.string.full_export_notification_finishing_text),
+                                    VALUE_100);
+        zip_out.close();
     }
 
     /**
@@ -489,6 +501,47 @@ public class HelperFullExport
     {
         ArrayList<ExportEntry> files = new ArrayList<>();
 
+        add_export_files(c, files);
+
+        // Optional outgoing file-transfer directory. This can be many GiB,
+        // so only File objects are collected here; the bytes are streamed
+        // later, one file at a time.
+        try
+        {
+            File external_files_dir = c.getExternalFilesDir(null);
+            if (external_files_dir != null)
+            {
+                File outgoing_dir = new File(external_files_dir, FULL_EXPORT_OUTGOING_DIR_NAME);
+                if (outgoing_dir.exists() && outgoing_dir.isDirectory())
+                {
+                    collect_outgoing_files(outgoing_dir, "", files);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            // Outgoing files are optional. If the directory cannot be read,
+            // the export still contains all required data.
+            e.printStackTrace();
+        }
+
+        // every required file must exist, otherwise the export is pointless
+        for (ExportEntry entry : files)
+        {
+            if (entry.file.exists())
+            {
+                continue;
+            }
+            throw new Exception("required file is missing: " + entry.file.getName());
+
+        }
+
+        return files;
+    }
+
+    /** Part of collect_files_to_export(): collects the required and optional files. */
+    private static void add_export_files(final Context c, final ArrayList<ExportEntry> files) throws Exception
+    {
         String dbs_dir = c.getDir("dbs", Context.MODE_PRIVATE).getAbsolutePath();
         String vfs_dir = c.getDir("vfs", Context.MODE_PRIVATE).getAbsolutePath();
         String files_dir = c.getFilesDir().getAbsolutePath();
@@ -544,41 +597,6 @@ public class HelperFullExport
             // export still contains all required data.
             e.printStackTrace();
         }
-
-        // Optional outgoing file-transfer directory. This can be many GiB,
-        // so only File objects are collected here; the bytes are streamed
-        // later, one file at a time.
-        try
-        {
-            File external_files_dir = c.getExternalFilesDir(null);
-            if (external_files_dir != null)
-            {
-                File outgoing_dir = new File(external_files_dir, FULL_EXPORT_OUTGOING_DIR_NAME);
-                if (outgoing_dir.exists() && outgoing_dir.isDirectory())
-                {
-                    collect_outgoing_files(outgoing_dir, "", files);
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            // Outgoing files are optional. If the directory cannot be read,
-            // the export still contains all required data.
-            e.printStackTrace();
-        }
-
-        // every required file must exist, otherwise the export is pointless
-        for (ExportEntry entry : files)
-        {
-            if (entry.file.exists())
-            {
-                continue;
-            }
-            throw new Exception("required file is missing: " + entry.file.getName());
-
-        }
-
-        return files;
     }
 
     /**
