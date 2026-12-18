@@ -881,25 +881,11 @@ public class ChatTabPanel
                 summary.segments = segments;
                 summary.details_known = true;
             }
-            if ((tab != MessageListFragment.TAB_MEDIA) && (sort_mode != SORT_NEWEST))
+            if (tab != MessageListFragment.TAB_MEDIA)
             {
-                // sorted by size: the sizes are known only now
-                final List<Item> head = new ArrayList<>();
-                final List<Item> rows = new ArrayList<>();
-                for (Item item : items)
-                {
-                    if ((item.type == ITEM_FILE) || (item.type == ITEM_VOICE))
-                    {
-                        rows.add(item);
-                    }
-                    else
-                    {
-                        head.add(item);
-                    }
-                }
-                sort_rows(rows);
-                head.addAll(rows);
-                adapter.set_items(head);
+                // Files and Voice: the list is built again in every sort order
+                // (newest first too), so the sizes show up in all of them
+                adapter.set_items(sorted_list(items));
                 return;
             }
             adapter.notifyDataSetChanged();
@@ -907,6 +893,65 @@ public class ChatTabPanel
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /**
+     * Returns a new list: first the summary and sort rows (as they are),
+     * then the Files or Voice rows in the order the user picked.
+     */
+    private static List<Item> sorted_list(List<Item> items)
+    {
+        final List<Item> head = new ArrayList<>();
+        final List<Item> rows = new ArrayList<>();
+        for (Item item : items)
+        {
+            if ((item.type == ITEM_FILE) || (item.type == ITEM_VOICE))
+            {
+                rows.add(item);
+            }
+            else
+            {
+                head.add(item);
+            }
+        }
+        sort_rows(rows);
+        head.addAll(rows);
+        return head;
+    }
+
+    /**
+     * A reload builds new rows without sizes. This copies the details that
+     * were already loaded (same message id) from the old rows into the new
+     * ones, so the sizes do not disappear until load_details() is done again.
+     */
+    private static void copy_known_details(List<Item> old_items, List<Item> new_items)
+    {
+        final java.util.Map<Long, Item> old_by_id = new java.util.HashMap<>();
+        for (Item old_item : old_items)
+        {
+            if ((old_item.message != null) && (old_item.size_total > 0))
+            {
+                old_by_id.put(old_item.message.id, old_item);
+            }
+        }
+        for (Item item : new_items)
+        {
+            if (item.message == null)
+            {
+                continue;
+            }
+            final Item old_item = old_by_id.get(item.message.id);
+            if (old_item == null)
+            {
+                continue;
+            }
+            item.filename = old_item.filename;
+            item.title = old_item.title;
+            item.mime = old_item.mime;
+            item.source = old_item.source;
+            item.size_total = old_item.size_total;
+            item.meta = old_item.meta;
         }
     }
 
@@ -1132,7 +1177,16 @@ public class ChatTabPanel
                             }
                             else
                             {
-                                adapter.set_items(items);
+                                // keep the sizes that are already known
+                                copy_known_details(adapter.items, items);
+                                if (tab != MessageListFragment.TAB_MEDIA)
+                                {
+                                    adapter.set_items(sorted_list(items));
+                                }
+                                else
+                                {
+                                    adapter.set_items(items);
+                                }
                                 schedule_details(generation, tab, items);
                             }
                         }
