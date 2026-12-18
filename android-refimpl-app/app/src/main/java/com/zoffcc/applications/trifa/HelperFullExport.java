@@ -279,6 +279,40 @@ public class HelperFullExport
         }
         finally
         {
+            finish_export(saf_out, zip_out, app_context);
+
+            if (success)
+            {
+                show_success_notification(activity, exporter, saf_destination_uri);
+            }
+            else
+            {
+                // on error: delete the partial file in the selected folder,
+                // so no broken zip is left behind
+                if (saf_destination_uri != null)
+                {
+                    try
+                    {
+                        DocumentsContract.deleteDocument(activity.getContentResolver(), saf_destination_uri);
+                    }
+                    catch (Exception ignored)
+                    {
+                    }
+                }
+                if (error_text == null)
+                {
+                    error_text = activity.getString(R.string.full_export_error_generic, "unknown");
+                }
+                show_error_notification(activity, error_text);
+            }
+        }
+    }
+
+    /** Part of run_full_export(): un-halts tox and closes the export streams. */
+    private static void finish_export(final OutputStream saf_out, final ZipOutputStream zip_out, final Context app_context)
+    {
+        try
+        {
             // 6. ALWAYS un-halt the tox thread, even when the export failed
             HALT_TOX_THREAD = false;
 
@@ -306,31 +340,10 @@ public class HelperFullExport
                 {
                 }
             }
-
-            if (success)
-            {
-                show_success_notification(activity, exporter, saf_destination_uri);
-            }
-            else
-            {
-                // on error: delete the partial file in the selected folder,
-                // so no broken zip is left behind
-                if (saf_destination_uri != null)
-                {
-                    try
-                    {
-                        DocumentsContract.deleteDocument(activity.getContentResolver(), saf_destination_uri);
-                    }
-                    catch (Exception ignored)
-                    {
-                    }
-                }
-                if (error_text == null)
-                {
-                    error_text = activity.getString(R.string.full_export_error_generic, "unknown");
-                }
-                show_error_notification(activity, error_text);
-            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
