@@ -132,6 +132,10 @@ public class HelperGroup
     private static final int VALUE_60 = 60;
     private static final int VALUE_5 = 5;
     private static final int VALUE_200 = 200;
+    /** A synced entry may be at most this many seconds in the future (clocks differ a little). */
+    private static final long SYNC_MAX_FUTURE_SECONDS = 60 * 5;
+    /** A synced entry may be at most this many seconds old. */
+    private static final long SYNC_MAX_AGE_SECONDS = 60 * 200;
     private static final int VALUE_37000 = 37000;
     private static final int VALUE_25 = 25;
 
@@ -2617,55 +2621,101 @@ public class HelperGroup
                                                           data_length);  // kept for side effects (was assigned to unused variable "result")
     }
 
+    /** What the start of a history sync packet says: the group, who synced it, who wrote it and when. */
+    private static final class SyncPacketHeader
+    {
+        String group_identifier;
+        String syncer_pubkey;
+        String original_sender_peerpubkey;
+        long timestamp;
+    }
+
+    /**
+     * Reads and checks the start of a history sync packet (text message or file).
+     * The packet starts with 8 bytes, then the message id (id_size bytes), the
+     * public key of the original sender (32 bytes) and the timestamp (4 bytes).
+     *
+     * @return the header, or null when the packet must be ignored: too short,
+     * from ourselves, from a muted or kicked peer, from the future or too old
+     */
+    private static SyncPacketHeader read_sync_packet_header(final long group_number, final long peer_id,
+                                                            final byte[] data, final int id_size) throws Exception
+    {
+        final int pubkey_offset = VALUE_8 + id_size;
+        final int timestamp_offset = pubkey_offset + VALUE_32;
+        if ((data == null) || (data.length < (timestamp_offset + VALUE_4)))
+        {
+            // too short to hold the header
+            return null;
+        }
+
+        if (tox_group_self_get_peer_id(group_number) == peer_id)
+        {
+            // HINT: do not add our own entries, they are already in the DB!
+            return null;
+        }
+
+        final SyncPacketHeader header = new SyncPacketHeader();
+        header.group_identifier = tox_group_by_groupnum__wrapper(group_number);
+        header.syncer_pubkey = tox_group_peer_get_public_key__wrapper(group_number, peer_id);
+
+        ByteBuffer pubkey_bytes = ByteBuffer.allocateDirect(TOX_GROUP_PEER_PUBLIC_KEY_SIZE);
+        pubkey_bytes.put(data, pubkey_offset, VALUE_32);
+        header.original_sender_peerpubkey = HelperGeneric.bytesToHex(pubkey_bytes.array(), pubkey_bytes.arrayOffset(),
+                                                                     pubkey_bytes.limit()).toUpperCase();
+
+        // check for muted or kicked peers
+        if (is_group_muted_or_kicked_peer(header.group_identifier, header.original_sender_peerpubkey))
+        {
+            return null;
+        }
+
+        if (tox_group_self_get_public_key(group_number).toUpperCase().equalsIgnoreCase(header.original_sender_peerpubkey))
+        {
+            // HINT: we are the original sender, our entries are already in the DB!
+            return null;
+        }
+
+        // the timestamp is a 4 byte unsigned int in big endian format:
+        // put 4 zero bytes in front of it and read all 8 bytes as a long
+        ByteBuffer timestamp_bytes = ByteBuffer.allocateDirect(VALUE_8);
+        timestamp_bytes.put((byte) 0x0);
+        timestamp_bytes.put((byte) 0x0);
+        timestamp_bytes.put((byte) 0x0);
+        timestamp_bytes.put((byte) 0x0);
+        timestamp_bytes.put(data, timestamp_offset, VALUE_4);
+        timestamp_bytes.order(ByteOrder.BIG_ENDIAN);
+        timestamp_bytes.rewind();
+        header.timestamp = timestamp_bytes.getLong();
+
+        final long now_seconds = System.currentTimeMillis() / VALUE_1000;
+        if (header.timestamp > (now_seconds + SYNC_MAX_FUTURE_SECONDS))
+        {
+            // do NOT sync entries from the future
+            return null;
+        }
+        if (header.timestamp < (now_seconds - SYNC_MAX_AGE_SECONDS))
+        {
+            // do NOT sync entries that are too old
+            return null;
+        }
+        return header;
+    }
+
     static void handle_incoming_sync_group_message(final long group_number, final long peer_id, final byte[] data, final long length)
     {
         try
         {
-            long res = tox_group_self_get_peer_id(group_number);
-            if (res == peer_id)
-            {
-                // HINT: do not add our own messages, they are already in the DB!
-                // Log.i(TAG, "handle_incoming_sync_group_message:gn=" + group_number + " peerid=" + peer_id + " ignoring self");
-                return;
-            }
-
-            final String group_identifier = tox_group_by_groupnum__wrapper(group_number);
-            final String syncer_pubkey = tox_group_peer_get_public_key__wrapper(group_number, peer_id);
-
-            ByteBuffer hash_bytes = ByteBuffer.allocateDirect(TOX_GROUP_PEER_PUBLIC_KEY_SIZE);
-            hash_bytes.put(data, VALUE_8 + VALUE_4, VALUE_32);
-            final String original_sender_peerpubkey = HelperGeneric.bytesToHex(hash_bytes.array(),hash_bytes.arrayOffset(),hash_bytes.limit()).toUpperCase();
-            // Log.i(TAG, "handle_incoming_sync_group_message:peerpubkey hex=" + original_sender_peerpubkey);
-
-            // check for muted or kicked peers
-            if (is_group_muted_or_kicked_peer(group_identifier, original_sender_peerpubkey))
+            // who sent this, for which group and when; null: ignore the packet
+            final SyncPacketHeader sync_header = read_sync_packet_header(group_number, peer_id, data, VALUE_4);
+            if (sync_header == null)
             {
                 return;
             }
-            // check for muted or kicked peers
-
-            if (tox_group_self_get_public_key(group_number).toUpperCase().equalsIgnoreCase(original_sender_peerpubkey))
-            {
-                // HINT: do not add our own messages, they are already in the DB!
-                // Log.i(TAG, "handle_incoming_sync_group_message:gn=" + group_number + " peerid=" + peer_id + " ignoring myself as original sender");
-                return;
-            }
-            long timestamp = read_packet_timestamp(data);
-
-            // Log.i(TAG, "handle_incoming_sync_group_message:timestamp=" + timestamp);
-
-            if (timestamp > ((System.currentTimeMillis() / VALUE_1000) + (VALUE_60 * VALUE_5)))
-            {
-                long delta_t = timestamp - (System.currentTimeMillis() / VALUE_1000);
-                // Log.i(TAG, "handle_incoming_sync_group_message:delta t=" + delta_t + " do NOT sync messages from the future");
-                return;
-            }
-            else if (timestamp < ((System.currentTimeMillis() / VALUE_1000) - (VALUE_60 * VALUE_200)))
-            {
-                long delta_t = (System.currentTimeMillis() / VALUE_1000) - timestamp;
-                // Log.i(TAG, "handle_incoming_sync_group_message:delta t=" + (-delta_t) + " do NOT sync messages that are too old");
-                return;
-            }
+            final String group_identifier = sync_header.group_identifier;
+            final String syncer_pubkey = sync_header.syncer_pubkey;
+            final String original_sender_peerpubkey = sync_header.original_sender_peerpubkey;
+            final long timestamp = sync_header.timestamp;
 
             //
             //
@@ -2739,27 +2789,6 @@ public class HelperGroup
             e.printStackTrace();
             Log.i(TAG, "handle_incoming_sync_group_message:EE001:" + e.getMessage());
         }
-    }
-
-    /** Part of handle_incoming_sync_group_message(): reads the timestamp from the packet. */
-    private static long read_packet_timestamp(final byte[] data) throws Exception
-    {
-        //
-        //
-        // HINT: putting 4 bytes unsigned int in big endian format into a java "long" is more complex than i thought
-        ByteBuffer timestamp_byte_buffer = ByteBuffer.allocateDirect(VALUE_8);
-        timestamp_byte_buffer.put((byte)0x0);
-        timestamp_byte_buffer.put((byte)0x0);
-        timestamp_byte_buffer.put((byte)0x0);
-        timestamp_byte_buffer.put((byte)0x0);
-        timestamp_byte_buffer.put(data, VALUE_8+VALUE_4+VALUE_32, VALUE_4);
-        timestamp_byte_buffer.order(ByteOrder.BIG_ENDIAN);
-        timestamp_byte_buffer.rewind();
-        long timestamp = timestamp_byte_buffer.getLong();
-        //Log.i(TAG,"handle_incoming_sync_group_message:got_ts_bytes:" +
-        //          HelperGeneric.bytesToHex(data, 8+4+32, 4));
-        timestamp_byte_buffer.rewind();
-        return timestamp;
     }
 
     /** Part of handle_incoming_sync_group_message(): finds a message that is already saved. */
@@ -2850,51 +2879,16 @@ public class HelperGroup
     {
         try
         {
-            long res = tox_group_self_get_peer_id(group_number);
-            if (res == peer_id)
-            {
-                // HINT: do not add our own messages, they are already in the DB!
-                // Log.i(TAG, "handle_incoming_sync_group_file:gn=" + group_number + " peerid=" + peer_id + " ignoring self");
-                return;
-            }
-
-            final String group_identifier = tox_group_by_groupnum__wrapper(group_number);
-            final String syncer_pubkey = tox_group_peer_get_public_key__wrapper(group_number, peer_id);
-
-            ByteBuffer hash_bytes = ByteBuffer.allocateDirect(TOX_GROUP_PEER_PUBLIC_KEY_SIZE);
-            hash_bytes.put(data, VALUE_8 + VALUE_32, VALUE_32);
-            final String original_sender_peerpubkey = HelperGeneric.bytesToHex(hash_bytes.array(),hash_bytes.arrayOffset(),hash_bytes.limit()).toUpperCase();
-            // Log.i(TAG, "handle_incoming_sync_group_file:peerpubkey hex=" + original_sender_peerpubkey);
-
-            // check for muted or kicked peers
-            if (is_group_muted_or_kicked_peer(group_identifier, original_sender_peerpubkey))
+            // who sent this, for which group and when; null: ignore the packet
+            final SyncPacketHeader sync_header = read_sync_packet_header(group_number, peer_id, data, VALUE_32);
+            if (sync_header == null)
             {
                 return;
             }
-            // check for muted or kicked peers
-
-            if (tox_group_self_get_public_key(group_number).toUpperCase().equalsIgnoreCase(original_sender_peerpubkey))
-            {
-                // HINT: do not add our own files, they are already in the DB!
-                // Log.i(TAG, "handle_incoming_sync_group_file:gn=" + group_number + " peerid=" + peer_id + " ignoring myself as original sender");
-                return;
-            }
-            long timestamp = read_packet_timestamp_2(data);
-
-            //Log.i(TAG, "handle_incoming_sync_group_file:timestamp=" + timestamp);
-
-            if (timestamp > ((System.currentTimeMillis() / VALUE_1000) + (VALUE_60 * VALUE_5)))
-            {
-                long delta_t = timestamp - (System.currentTimeMillis() / VALUE_1000);
-                // Log.i(TAG, "handle_incoming_sync_group_file:delta t=" + delta_t + " do NOT sync files from the future");
-                return;
-            }
-            else if (timestamp < ((System.currentTimeMillis() / VALUE_1000) - (VALUE_60 * VALUE_200)))
-            {
-                long delta_t = (System.currentTimeMillis() / VALUE_1000) - timestamp;
-                // Log.i(TAG, "handle_incoming_sync_group_file:delta t=" + (-delta_t) + " do NOT sync files that are too old");
-                return;
-            }
+            final String group_identifier = sync_header.group_identifier;
+            final String syncer_pubkey = sync_header.syncer_pubkey;
+            final String original_sender_peerpubkey = sync_header.original_sender_peerpubkey;
+            final long timestamp = sync_header.timestamp;
 
             //
             //
@@ -2972,27 +2966,6 @@ public class HelperGroup
             e.printStackTrace();
             Log.i(TAG, "handle_incoming_sync_group_file:EE001:" + e.getMessage());
         }
-    }
-
-    /** Part of handle_incoming_sync_group_file(): reads the timestamp from the packet. */
-    private static long read_packet_timestamp_2(final byte[] data) throws Exception
-    {
-        //
-        //
-        // HINT: putting 4 bytes unsigned int in big endian format into a java "long" is more complex than i thought
-        ByteBuffer timestamp_byte_buffer = ByteBuffer.allocateDirect(VALUE_8);
-        timestamp_byte_buffer.put((byte)0x0);
-        timestamp_byte_buffer.put((byte)0x0);
-        timestamp_byte_buffer.put((byte)0x0);
-        timestamp_byte_buffer.put((byte)0x0);
-        timestamp_byte_buffer.put(data, VALUE_8+VALUE_32+VALUE_32, VALUE_4);
-        timestamp_byte_buffer.order(ByteOrder.BIG_ENDIAN);
-        timestamp_byte_buffer.rewind();
-        long timestamp = timestamp_byte_buffer.getLong();
-        //Log.i(TAG,"handle_incoming_sync_group_file:got_ts_bytes:" +
-        //          HelperGeneric.bytesToHex(data, 8+32+32, 4));
-        timestamp_byte_buffer.rewind();
-        return timestamp;
     }
 
     // FLOW group-file | in | db | persist GroupMessage file row + refresh group UI
