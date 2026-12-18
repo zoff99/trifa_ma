@@ -237,34 +237,7 @@ public class HelperFullExport
                 zip_out = new ZipOutputStream(saf_out);
             }
 
-            ZipParameters zip_params = new ZipParameters();
-            if (password != null)
-            {
-                zip_params.setEncryptFiles(true);
-                zip_params.setEncryptionMethod(EncryptionMethod.AES);
-                zip_params.setAesKeyStrength(AesKeyStrength.KEY_STRENGTH_256);
-            }
-
-            // add every data file as one zip entry, streaming its bytes
-            int file_count = files_to_export.size();
-            int file_index = 0;
-            for (ExportEntry entry : files_to_export)
-            {
-                file_index++;
-
-                // Core data files use their plain name. Outgoing files keep
-                // their relative path below the "outgoing/" prefix, so nested
-                // directories can be restored without name collisions.
-                zip_params.setFileNameInZip(entry.name_in_zip);
-                zip_out.putNextEntry(zip_params);
-                overall_bytes_read += stream_file_into_zip(entry.file, zip_out, app_context,
-                                                           file_index, file_count,
-                                                           overall_bytes_read, total_source_bytes,
-                                                           entry.name_in_zip);
-                zip_out.closeEntry();
-            }
-
-            add_settings_to_zip(settings_json, zip_params, zip_out, app_context);
+            overall_bytes_read = add_files_to_zip(password, zip_out, app_context, files_to_export, settings_json, total_source_bytes, overall_bytes_read);
             zip_out = null;
             saf_out.close();
             saf_out = null;
@@ -281,6 +254,49 @@ public class HelperFullExport
         {
             finish_export(saf_out, zip_out, app_context);
 
+            error_text = finish_export_notification(activity, exporter, saf_destination_uri, success, error_text);
+        }
+    }
+
+    /** Part of run_full_export(): adds every data file to the export zip. */
+    private static long add_files_to_zip(final String password, final ZipOutputStream zip_out, final Context app_context, final ArrayList<ExportEntry> files_to_export, final String settings_json, final long total_source_bytes, long overall_bytes_read) throws Exception
+    {
+        ZipParameters zip_params = new ZipParameters();
+        if (password != null)
+        {
+            zip_params.setEncryptFiles(true);
+            zip_params.setEncryptionMethod(EncryptionMethod.AES);
+            zip_params.setAesKeyStrength(AesKeyStrength.KEY_STRENGTH_256);
+        }
+
+        // add every data file as one zip entry, streaming its bytes
+        int file_count = files_to_export.size();
+        int file_index = 0;
+        for (ExportEntry entry : files_to_export)
+        {
+            file_index++;
+
+            // Core data files use their plain name. Outgoing files keep
+            // their relative path below the "outgoing/" prefix, so nested
+            // directories can be restored without name collisions.
+            zip_params.setFileNameInZip(entry.name_in_zip);
+            zip_out.putNextEntry(zip_params);
+            overall_bytes_read += stream_file_into_zip(entry.file, zip_out, app_context,
+                                                       file_index, file_count,
+                                                       overall_bytes_read, total_source_bytes,
+                                                       entry.name_in_zip);
+            zip_out.closeEntry();
+        }
+
+        add_settings_to_zip(settings_json, zip_params, zip_out, app_context);
+        return overall_bytes_read;
+    }
+
+    /** Part of run_full_export(): shows the result of the export and removes a broken file. */
+    private static String finish_export_notification(final Activity activity, final DocumentExporter exporter, final Uri saf_destination_uri, final boolean success, String error_text)
+    {
+        try
+        {
             if (success)
             {
                 show_success_notification(activity, exporter, saf_destination_uri);
@@ -306,6 +322,11 @@ public class HelperFullExport
                 show_error_notification(activity, error_text);
             }
         }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return error_text;
     }
 
     /** Part of run_full_export(): un-halts tox and closes the export streams. */
