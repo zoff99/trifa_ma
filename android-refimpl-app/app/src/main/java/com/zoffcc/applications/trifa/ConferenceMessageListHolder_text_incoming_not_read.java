@@ -400,7 +400,6 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
         }
     }
 
-    // ---- extracted from bindMessageList ----
     private void bindSystemMessageAvatar(ConferenceMessage m, boolean have_avatar_for_pubkey, Drawable smiley_face)
     {
         if (is_system_message)
@@ -593,7 +592,6 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
         }
     }
 
-    // ---- extracted from bindMessageList ----
     private void bindPeerNameAndColor(ConferenceMessage m, String message__tox_peername, String message__tox_peerpubkey)
     {
         try

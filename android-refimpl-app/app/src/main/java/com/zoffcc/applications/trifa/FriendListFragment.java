@@ -115,7 +115,6 @@ public class FriendListFragment extends Fragment
         return view1;
     }
 
-    // ---- extracted from onCreateView ----
     private ItemTouchHelper.SimpleCallback createSimpleItemTouchCallback()
     {
             return new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT)
@@ -969,7 +968,6 @@ public class FriendListFragment extends Fragment
         // Log.i(TAG, "add_all_friends_clear:B:");
     }
 
-    // ---- extracted from add_all_friends_clear_real ----
     private Thread createFriendListWorkerThread(int delay)
     {
             return new Thread()

@@ -253,7 +253,6 @@ public class FriendInfoActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindFriendAvatarImage(Drawable d1)
     {
         try
@@ -289,7 +288,6 @@ public class FriendInfoActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void startFriendInfoBackgroundLoad()
     {
         try
@@ -350,7 +348,6 @@ public class FriendInfoActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindFriendPushUrlViews(ImageView copy_push, String pushurl_for_friend)
     {
         try
@@ -415,7 +412,6 @@ public class FriendInfoActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindFriendRelayViews(ImageView copy_relay, String friend_relay_pubkey)
     {
         try

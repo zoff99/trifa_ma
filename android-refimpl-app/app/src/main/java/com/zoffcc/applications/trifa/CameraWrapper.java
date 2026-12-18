@@ -363,7 +363,6 @@ public class CameraWrapper
         configureCameraParameters();
     }
 
-    // ---- extracted from initCamera ----
     private void configureCameraParameters()
     {
         if (mCamera != null)
@@ -732,7 +731,6 @@ public class CameraWrapper
             return null;
         }
 
-        // ---- extracted from doInBackground ----
         private void processCameraFrame()
         {
             try
@@ -755,7 +753,6 @@ public class CameraWrapper
             }
         }
 
-        // ---- extracted from processCameraFrame ----
         private void processOutgoingVideoFrame()
         {
             if (HelperCall.outgoing_video_wanted())

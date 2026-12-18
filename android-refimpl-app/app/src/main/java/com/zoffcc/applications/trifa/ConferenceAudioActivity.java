@@ -329,7 +329,6 @@ public class ConferenceAudioActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindAudioPlayerIconTouch()
     {
         group_audio_player_icon.setOnTouchListener(new View.OnTouchListener()
@@ -369,7 +368,6 @@ public class ConferenceAudioActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindPushToTalkTouch()
     {
         AudioGroupPushToTalkButton.setOnTouchListener(new View.OnTouchListener()
@@ -411,7 +409,6 @@ public class ConferenceAudioActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindVolumeSliderChange()
     {
         group_volume_slider_seekbar_01.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
@@ -459,7 +456,6 @@ public class ConferenceAudioActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindVolumeSliderTouch()
     {
         group_volume_slider_seekbar_01.setOnTouchListener(new View.OnTouchListener()
@@ -499,7 +495,6 @@ public class ConferenceAudioActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void buildConferenceDrawer(Toolbar toolbar)
     {
         conference_message_drawer = new DrawerBuilder().
@@ -534,7 +529,6 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 }).build();
     }
 
-    // ---- extracted from onCreate ----
     private void buildConferenceDrawerHeader()
     {
         conference_message_drawer_header = new AccountHeaderBuilder().

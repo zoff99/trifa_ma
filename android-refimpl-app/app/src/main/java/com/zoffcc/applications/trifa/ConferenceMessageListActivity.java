@@ -336,7 +336,6 @@ public class ConferenceMessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindMessageSearchListener()
     {
         messageSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener()
@@ -438,7 +437,6 @@ public class ConferenceMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void buildConferenceDrawer(Toolbar toolbar)
     {
         conference_message_drawer = new DrawerBuilder().
@@ -473,7 +471,6 @@ public class ConferenceMessageListActivity extends AppCompatActivity
                 }).build();
     }
 
-    // ---- extracted from onCreate ----
     private void buildConferenceDrawerHeader()
     {
         conference_message_drawer_header = new AccountHeaderBuilder().

@@ -239,7 +239,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
         LatencyTestThread.start();
     }
 
-    // ---- extracted from start_test ----
     private void startLatencyTestThread()
     {
         LatencyTestThread = new Thread()
@@ -399,7 +398,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
                 }
             }
 
-            // ---- extracted from run ----
             private void runSineWaveRoundtripTest()
             {
                 try
@@ -424,7 +422,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
                 }
             }
 
-            // ---- extracted from runSineWaveRoundtripTest ----
             private void runSineWaveLoop(byte[] toneBuffer, byte[] silenceBuffer, long silence_iters, long sound_iters, long cur_iter) throws InterruptedException
             {
                 while (test_running)
@@ -505,7 +502,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
                     }
             }
 
-            // ---- extracted from run ----
             private void waitForAudioEngineStart()
             {
                 if (audio_engine_starting)
@@ -526,7 +522,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
                 }
             }
 
-            // ---- extracted from run ----
             private void stopAudioReceiver()
             {
                 try
@@ -544,7 +539,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
                 }
             }
 
-            // ---- extracted from run ----
             private void stopAudioRecording()
             {
                 try

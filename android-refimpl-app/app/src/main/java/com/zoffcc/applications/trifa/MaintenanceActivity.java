@@ -559,7 +559,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         }
     }
 
-    // ---- extracted from onCreate ----
     private void setupTestRingtoneClickListener()
     {
         button_test_ringtone.setOnClickListener(new View.OnClickListener()
@@ -624,7 +623,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupTestNotificationClickListener()
     {
         button_test_notification.setOnClickListener(new View.OnClickListener()
@@ -649,7 +647,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupResetNodelistClickListener()
     {
         button_reset_nodelist.setOnClickListener(new View.OnClickListener()
@@ -671,7 +668,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupRevealPasswordsClickListener(Context this_context)
     {
         reveal_passwords.setOnClickListener(new View.OnClickListener()
@@ -709,7 +705,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupShareCrashReportClickListener()
     {
         share_crash_report.setOnClickListener(new View.OnClickListener()
@@ -729,7 +724,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupImportSavedataClickListener(Context this_context)
     {
         button_import_savedata.setOnClickListener(new View.OnClickListener()
@@ -803,7 +797,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupFullExportClickListener(Context this_context, Activity this_activity)
     {
         button_full_export.setOnClickListener(new View.OnClickListener()
@@ -837,7 +830,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupFullImportClickListener(Context this_context, Activity this_activity)
     {
         button_full_import.setOnClickListener(new View.OnClickListener()
@@ -899,7 +891,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupExportEncryptedChatsClickListener(Context this_context)
     {
         button_export_encrypted_chats.setOnClickListener(new View.OnClickListener()
@@ -935,7 +926,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupExportEncryptedFilesClickListener(Context this_context)
     {
         button_export_encrypted_files.setOnClickListener(new View.OnClickListener()
@@ -972,7 +962,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupReportIssueClickListener(Context this_context)
     {
         button_report_issue.setOnClickListener(new View.OnClickListener()
@@ -1031,7 +1020,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupExportSavedataClickListener(Activity this_activity)
     {
         button_export_savedata.setOnClickListener(new View.OnClickListener()
@@ -1051,7 +1039,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupUpdateNodelistClickListener()
     {
         button_update_nodelist.setOnClickListener(new View.OnClickListener()
@@ -1160,7 +1147,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupAvatarIconsDeleteClickListener()
     {
         button_avatar_icons_delete.setOnClickListener(new View.OnClickListener()
@@ -1190,7 +1176,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupFavEmojiResetClickListener()
     {
         button_fav_emoji_reset.setOnClickListener(new View.OnClickListener()
@@ -1211,7 +1196,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupConvertOutgoingPathsClickListener()
     {
         button_convert_outgoing_paths.setOnClickListener(new View.OnClickListener()
@@ -1231,7 +1215,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupSqlAnalyzeClickListener()
     {
         button_sql_analyze.setOnClickListener(new View.OnClickListener()
@@ -1270,7 +1253,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupSqlVacuumClickListener()
     {
         button_sql_vacuum.setOnClickListener(new View.OnClickListener()
@@ -1308,7 +1290,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupClearGlideCacheClickListener()
     {
         button_clear_glide_cache.setOnClickListener(new View.OnClickListener()
@@ -1329,7 +1310,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupSetAppLanguageClickListener()
     {
         button_set_app_language.setOnClickListener(new View.OnClickListener()
@@ -1350,7 +1330,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupAudioRoundtripTestStartClickListener()
     {
         button_audio_roundtrip_test_start.setOnClickListener(new View.OnClickListener()
@@ -1371,7 +1350,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupNetprofilerStartClickListener()
     {
         button_netprofiler_start.setOnClickListener(new View.OnClickListener()
@@ -1392,7 +1370,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupIobrowserStartClickListener()
     {
         button_iobrowser_start.setOnClickListener(new View.OnClickListener()

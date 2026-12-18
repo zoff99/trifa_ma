@@ -540,7 +540,6 @@ public class MessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void applyFillOutTextIntent(Intent intent)
     {
         try
@@ -833,7 +832,6 @@ public class MessageListActivity extends AppCompatActivity
         }, "chat_tab_counts").start();
     }
 
-    // ---- extracted from onCreate ----
     private void bindMessageFilterSpinner(ArrayAdapter<String> myAdapter)
     {
         if (spinner_filter_msgs != null)
@@ -882,7 +880,6 @@ public class MessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void setupMlButtonRecaudioClickListener()
     {
         ml_button_recaudio.setOnClickListener(new View.OnClickListener()
@@ -907,7 +904,6 @@ public class MessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupAudioRecPopupContainerClickListener()
     {
         audio_rec_popup_container.setOnClickListener(new View.OnClickListener()
@@ -930,7 +926,6 @@ public class MessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupAudioRecPopupTimeClickListener()
     {
         audio_rec_popup_time.setOnClickListener(new View.OnClickListener()
@@ -953,7 +948,6 @@ public class MessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupAudioRecPopupButtonClickListener()
     {
         audio_rec_popup_button.setOnClickListener(new View.OnClickListener()
@@ -976,7 +970,6 @@ public class MessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupMlButtonRecaudioLongClickListener()
     {
         ml_button_recaudio.setOnLongClickListener(new View.OnLongClickListener()
@@ -1220,7 +1213,6 @@ public class MessageListActivity extends AppCompatActivity
     }
 
     // FLOW typing | out | ui | text watcher -> tox_self_set_typing native
-    // ---- extracted from onCreate ----
     private void setupMlNewMessageTextWatcher(ImageButton button01_, Drawable add_attachement_icon, Drawable send_message_icon)
     {
         ml_new_message.addTextChangedListener(new TextWatcher()
@@ -1340,7 +1332,6 @@ public class MessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupInsertEmojiClickListener()
     {
         insert_emoji.setOnClickListener(new View.OnClickListener()
@@ -1353,7 +1344,6 @@ public class MessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupMessagesearchviewQueryTextListener()
     {
         messageSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener()
@@ -1461,7 +1451,6 @@ public class MessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupGalleryBtnClickListener()
     {
         gallery_btn.setOnClickListener(new View.OnClickListener()
@@ -1474,7 +1463,6 @@ public class MessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void initMlaHandler()
     {
         mla_handler = new Handler(Looper.getMainLooper())

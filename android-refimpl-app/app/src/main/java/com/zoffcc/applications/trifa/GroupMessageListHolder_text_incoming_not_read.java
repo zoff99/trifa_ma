@@ -351,7 +351,6 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
         }
     }
 
-    // ---- extracted from bindMessageList ----
     private void bindDateTimeVisibility(int my_position)
     {
         if (my_position != RecyclerView.NO_POSITION)
@@ -396,7 +395,6 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
         }
     }
 
-    // ---- extracted from bindMessageList ----
     private void bindPeerNameVisibility(int my_position)
     {
         if (my_position != RecyclerView.NO_POSITION)
@@ -458,7 +456,6 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
         }
     }
 
-    // ---- extracted from bindMessageList ----
     private void bindSystemMessageAvatar(GroupMessage m, Drawable smiley_face)
     {
         if (is_system_message)
@@ -600,7 +597,6 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
         }
     }
 
-    // ---- extracted from bindMessageList ----
     private void bindPeerNameAndColor(GroupMessage m, String message__tox_peername, String message__tox_peerpubkey)
     {
         try

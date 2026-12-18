@@ -318,7 +318,6 @@ public class ProfileActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindCopyPushurlButton()
     {
         copy_pushurl_button.setOnClickListener(new View.OnClickListener()
@@ -339,7 +338,6 @@ public class ProfileActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindCopyRelayButton()
     {
         copy_relay_button.setOnClickListener(new View.OnClickListener()
@@ -360,7 +358,6 @@ public class ProfileActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindCopyToxidButton()
     {
         copy_toxid_button.setOnClickListener(new View.OnClickListener()
@@ -381,7 +378,6 @@ public class ProfileActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindOwnPushUrlViews()
     {
         if (have_own_pushurl())
@@ -435,7 +431,6 @@ public class ProfileActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindOwnRelayViews()
     {
         if (have_own_relay())
@@ -506,7 +501,6 @@ public class ProfileActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindNewNospamButton()
     {
         new_nospam_button.setOnClickListener(new View.OnClickListener()
@@ -531,7 +525,6 @@ public class ProfileActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindLoadNetworkConnectionsButton()
     {
         load_network_connections_button.setOnClickListener(new View.OnClickListener()
@@ -590,7 +583,6 @@ public class ProfileActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindQrSize()
     {
         try
@@ -607,7 +599,6 @@ public class ProfileActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindAvatarSize()
     {
         try

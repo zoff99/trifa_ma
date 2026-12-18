@@ -646,7 +646,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // ---- extracted from onCreate ----
     private void updateInitialCameraButton()
     {
         if (active_camera_type == FRONT_CAMERA_USED)
@@ -661,7 +660,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // ---- extracted from onCreate ----
     private void setupInitialCallButtonState()
     {
         if (Callstate.get().accepted_call == 1)
@@ -703,7 +701,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // ---- extracted from onCreate ----
     private void setupLoudspeakerIfNoHeadset()
     {
         try
@@ -719,7 +716,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // ---- extracted from onCreate ----
     private void setupCallDebugToggleClickListener()
     {
         findViewById(R.id.call_debug_toggle).setOnClickListener(new View.OnClickListener()
@@ -738,7 +734,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupVolumeControlStream()
     {
         try
@@ -751,7 +746,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // ---- extracted from onCreate ----
     private void updateFriendOnlineStatusColor(int conn_status)
     {
         if (conn_status == ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value)
@@ -768,7 +762,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // ---- extracted from onCreate ----
     private void stopConfGroupAudioService()
     {
         try
@@ -781,7 +774,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // ---- extracted from onCreate ----
     private void setupMiscActionButton()
     {
         if (PREF__X_misc_button_enabled)
@@ -844,7 +836,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // ---- extracted from onCreate ----
     private void setupIncomingVideoSurfaceView()
     {
         if (incoming_video_surface_view != null)
@@ -888,7 +879,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // ---- extracted from onCreate ----
     private void setupShowWhenLockedFlags()
     {
         if (Build.VERSION.SDK_INT >= VALUE_27)
@@ -908,7 +898,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
     }
 
-    // ---- extracted from onCreate ----
     private void setupDeclineButtonTouchListener()
     {
         decline_button.setOnTouchListener(new View.OnTouchListener()
@@ -942,7 +931,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupCameraToggleButtonTouchListener()
     {
         camera_toggle_button.setOnTouchListener(new View.OnTouchListener()
@@ -998,7 +986,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupMuteButtonTouchListener()
     {
         mute_button.setOnTouchListener(new View.OnTouchListener()
@@ -1060,7 +1047,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupVideoBoxAecButtonTouchListener()
     {
         video_box_aec_button.setOnTouchListener(new View.OnTouchListener()
@@ -1099,7 +1085,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupAspectToggleButtonClickListener()
     {
         aspect_toggle_button.setOnClickListener(new View.OnClickListener()
@@ -1112,7 +1097,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupQualityToggleButtonClickListener()
     {
         quality_toggle_button.setOnClickListener(new View.OnClickListener()
@@ -1134,7 +1118,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupVolumeSliderSeekbar01SeekBarChangeListener()
     {
         volume_slider_seekbar_01.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
@@ -1185,7 +1168,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupVideoBoxSelfPreview01ClickListener()
     {
         video_box_self_preview_01.setOnClickListener(new View.OnClickListener()

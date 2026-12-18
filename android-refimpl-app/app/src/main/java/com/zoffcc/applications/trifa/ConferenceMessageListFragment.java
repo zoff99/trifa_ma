@@ -300,7 +300,6 @@ public class ConferenceMessageListFragment extends Fragment
         return view;
     }
 
-    // ---- extracted from onCreateView ----
     private void bindConferenceFastScrollListener()
     {
         listingsView.setFastScrollListener(new FastScroller.FastScrollListener()
@@ -347,7 +346,6 @@ public class ConferenceMessageListFragment extends Fragment
         });
     }
 
-    // ---- extracted from onCreateView ----
     private void loadConferenceMessages()
     {
         try
@@ -364,7 +362,6 @@ public class ConferenceMessageListFragment extends Fragment
         }
     }
 
-    // ---- extracted from onCreateView ----
     private void markConferenceMessagesRead()
     {
         try

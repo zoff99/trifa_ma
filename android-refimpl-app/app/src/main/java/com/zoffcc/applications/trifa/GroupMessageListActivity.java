@@ -1033,7 +1033,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void applyVideoOffState()
     {
         if (ngc_video_off == true)
@@ -1050,7 +1049,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void applyAudioMuteState()
     {
         if (ngc_audio_mute == true)
@@ -1067,7 +1065,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void applyLowerVideoBitrate()
     {
         if (PREF__ngc_video_bitrate == LOWER_NGC_VIDEO_BITRATE)
@@ -1085,7 +1082,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void applyFrontCameraSetting()
     {
         if (ngc_active_camera_type == NGC_FRONT_CAMERA_USED)
@@ -1104,7 +1100,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void setupNotificationChannel()
     {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
@@ -1121,7 +1116,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void buildGroupPeerPanel(Toolbar toolbar)
     {
         try
@@ -1152,7 +1146,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void setupRecordAudioClickListener()
     {
         ml_button_recaudio.setOnClickListener(new View.OnClickListener()
@@ -1178,7 +1171,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupAudioRecPopupContainerListener()
     {
         audio_rec_popup_container.setOnClickListener(new View.OnClickListener()
@@ -1201,7 +1193,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupAudioRecPopupTimeListener()
     {
         audio_rec_popup_time.setOnClickListener(new View.OnClickListener()
@@ -1224,7 +1215,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupAudioRecPopupButtonListener()
     {
         audio_rec_popup_button.setOnClickListener(new View.OnClickListener()
@@ -1247,13 +1237,11 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupRecordAudioLongClickListener()
     {
         bindRecordAudioLongClick();
     }
 
-    // ---- extracted from setupRecordAudioLongClickListener ----
     private void bindRecordAudioLongClick()
     {
         ml_button_recaudio.setOnLongClickListener(new View.OnLongClickListener()
@@ -1540,7 +1528,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupInsertEmojiListener()
     {
         insert_emoji.setOnClickListener(new View.OnClickListener()
@@ -1553,7 +1540,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupMessageSearchListener()
     {
         messageSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener()
@@ -1653,7 +1639,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupVideoQualityButtonListener()
     {
         ngc_video_quality_toggle_button.setOnTouchListener(new View.OnTouchListener()
@@ -1721,7 +1706,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupVideoOffButtonListener()
     {
         ngc_video_off_button.setOnTouchListener(new View.OnTouchListener()
@@ -1803,7 +1787,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupMuteButtonListener()
     {
         ngc_mute_button.setOnTouchListener(new View.OnTouchListener()
@@ -1879,7 +1862,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupCameraNextButtonListener()
     {
         ngc_camera_next_button.setOnTouchListener(new View.OnTouchListener()
@@ -1928,7 +1910,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupCameraToggleButtonListener()
     {
         ngc_camera_toggle_button.setOnTouchListener(new View.OnTouchListener()
@@ -2004,7 +1985,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupGroupPrivateBarExitListener()
     {
         findViewById(R.id.group_private_bar_exit).setOnClickListener(new View.OnClickListener()
@@ -2017,7 +1997,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void setupGroupGalleryButtonListener()
     {
         group_gallery_btn.setOnClickListener(new View.OnClickListener()
@@ -2283,7 +2262,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         bindPersistentPeerList(perf_t0, perf_t);
     }
 
-    // ---- extracted from set_peer_names_and_avatars ----
     private void bindPersistentPeerList(long perf_t0, long perf_t)
     {
         if (PREF__X_persistent_peerlist)
@@ -2314,7 +2292,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         HelperGeneric.perf_log(TAG, "peers:legacy-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
     }
 
-    // ---- extracted from bindPeerListLegacyMode ----
     private void bindOfflineGroupPeers(long perf_t, long conference_num, long offline_num_peers)
     {
         if (offline_num_peers > 0)
@@ -2386,7 +2363,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from bindPeerListLegacyMode ----
     private void bindOnlineGroupPeers(long conference_num, long num_peers, long self_peer_id)
     {
         if (num_peers > 0)
@@ -2635,7 +2611,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         group_peers_combined.add(glp);
     }
 
-    // ---- extracted from bindPeerListPersistentMode ----
     private void sortPeerListEntries(String self_pubkey, List<MainActivity.MidPeerEntry> sorted_mid_peers)
     {
         try
@@ -5293,7 +5268,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from start_group_video ----
     private static void scheduleGroupVideoStatsUpdate(int update_per_sec, Handler ha2)
     {
         ha2.postDelayed(new Runnable()
@@ -5317,7 +5291,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }, VALUE_1000);
     }
 
-    // ---- extracted from start_group_video ----
     private static void startGroupAudioRecordThread()
     {
         NGC_Group_audio_record_thread = new Thread()
@@ -5498,7 +5471,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         };
     }
 
-    // ---- extracted from start_group_video ----
     private static void startGroupVideoPlayThread()
     {
         NGC_Group_video_play_thread = new Thread()

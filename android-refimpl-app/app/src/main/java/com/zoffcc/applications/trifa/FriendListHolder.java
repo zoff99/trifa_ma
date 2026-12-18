@@ -267,7 +267,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindUnreadMessageCount(FriendList fl)
     {
         try
@@ -304,7 +303,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindNightModeColors()
     {
         try
@@ -324,7 +322,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindConnectionStatus(FriendList fl)
     {
         try
@@ -362,7 +359,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindUserStatusIcon(FriendList fl)
     {
         if (fl.TOX_USER_STATUS == 0)
@@ -379,7 +375,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindRelayInfo(FriendList fl, String relay_)
     {
         if (relay_ != null) // friend HAS a relay
@@ -434,7 +429,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindAvatarWithLock(FriendList fl, Drawable d_lock)
     {
         try
@@ -586,7 +580,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindAliasOrName(FriendList fl, String name_prefix)
     {
         try
@@ -605,7 +598,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindNotificationSilentIcon(FriendList fl)
     {
         if (fl.notification_silent)
@@ -630,7 +622,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindLastOnlineNowText(FriendList fl)
     {
         if (fl.last_online_timestamp_real == LAST_ONLINE_TIMSTAMP_ONLINE_NOW)
@@ -698,7 +689,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindOnlineOfflineBackground(FriendList fl)
     {
         if (fl.last_online_timestamp == LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
@@ -720,7 +710,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindFirstIpAddress(FriendList fl)
     {
         try
@@ -752,7 +741,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    // ---- extracted from bindFriendList ----
     private void bindRowTapToggle()
     {
         try

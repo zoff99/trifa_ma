@@ -386,7 +386,6 @@ public class ImageviewerActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindImageScrollListener(final RecyclerView recyclerView)
     {
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener()

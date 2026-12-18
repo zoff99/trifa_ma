@@ -337,7 +337,6 @@ public class GroupMessageListFragment extends Fragment
         }
     }
 
-    // ---- extracted from onCreateView ----
     private void bindGroupFastScrollListener()
     {
         listingsView.setFastScrollListener(new FastScroller.FastScrollListener()
@@ -382,7 +381,6 @@ public class GroupMessageListFragment extends Fragment
         });
     }
 
-    // ---- extracted from onCreateView ----
     private void loadGroupMessages()
     {
         try
@@ -399,7 +397,6 @@ public class GroupMessageListFragment extends Fragment
         }
     }
 
-    // ---- extracted from onCreateView ----
     private void markGroupMessagesRead()
     {
         try

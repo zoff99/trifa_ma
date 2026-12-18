@@ -313,7 +313,6 @@ public class GroupInfoActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindDelSysmsgsButton()
     {
         group_del_sysmsgs_button.setOnClickListener(new View.OnClickListener()
@@ -379,7 +378,6 @@ public class GroupInfoActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindDumpOfflinePeersButton(long group_num_)
     {
         group_dumpofflinepeers_button.setOnClickListener(new View.OnClickListener()
@@ -484,7 +482,6 @@ public class GroupInfoActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindReconnectButton(long group_num_)
     {
         group_reconnect_button.setOnClickListener(new View.OnClickListener()
@@ -507,7 +504,6 @@ public class GroupInfoActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindGroupName()
     {
         try
@@ -524,7 +520,6 @@ public class GroupInfoActivity extends AppCompatActivity
         }
     }
 
-    // ---- extracted from onCreate ----
     private void bindVoiceStateSetButton()
     {
         group_voicestate_set_button.setOnClickListener(new View.OnClickListener()
@@ -565,7 +560,6 @@ public class GroupInfoActivity extends AppCompatActivity
         });
     }
 
-    // ---- extracted from onCreate ----
     private void bindVoiceStateSelectListener()
     {
         group_voicestate_select.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener()

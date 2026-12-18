@@ -442,7 +442,6 @@ public class SettingsActivity extends AppCompatActivity
             }
         }
 
-        // ---- extracted from onCreatePreferences ----
         private void bindRingtonePref(RingtonePreferenceCompat pref_ringtone)
         {
             if (pref_ringtone != null)
@@ -460,7 +459,6 @@ public class SettingsActivity extends AppCompatActivity
             }
         }
 
-        // ---- extracted from onCreatePreferences ----
         private void bindDarkModeListener(ListPreference pref_dark_mode_pref)
         {
             pref_dark_mode_pref.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
@@ -493,7 +491,6 @@ public class SettingsActivity extends AppCompatActivity
             });
         }
 
-        // ---- extracted from onCreatePreferences ----
         private void bindCustomBootstrapNodesListener(Preference pref_custom_bootstrap_nodes, SharedPreferences settings)
         {
             pref_custom_bootstrap_nodes.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
@@ -603,7 +600,6 @@ public class SettingsActivity extends AppCompatActivity
             });
         }
 
-        // ---- extracted from onCreatePreferences ----
         private void bindDownloadPushMsgListener(Preference pref_download_push_msg_app)
         {
             pref_download_push_msg_app.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
@@ -632,7 +628,6 @@ public class SettingsActivity extends AppCompatActivity
             });
         }
 
-        // ---- extracted from onCreatePreferences ----
         private void bindStartOnBootListener(SwitchPreference pref_startonboot)
         {
             pref_startonboot.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
@@ -679,7 +674,6 @@ public class SettingsActivity extends AppCompatActivity
             });
         }
 
-        // ---- extracted from onCreatePreferences ----
         private void bindPersistentPeerlistPref(SwitchPreference pref_persistent_peerlist)
         {
             if (pref_persistent_peerlist != null)
@@ -788,7 +782,6 @@ public class SettingsActivity extends AppCompatActivity
             }
         }
 
-        // ---- extracted from onCreatePreferences ----
         private void bindKeepNspamListener(SwitchPreference pref_keepnpspam)
         {
             pref_keepnpspam.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
@@ -827,7 +820,6 @@ public class SettingsActivity extends AppCompatActivity
             });
         }
 
-        // ---- extracted from onCreatePreferences ----
         private void bindKeepNspamChecked(SwitchPreference pref_keepnpspam)
         {
             if (pref_keepnpspam.isChecked())

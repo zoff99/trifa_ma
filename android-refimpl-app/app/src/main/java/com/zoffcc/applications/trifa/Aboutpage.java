@@ -65,7 +65,6 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
         bindAboutIcon();
     }
 
-    // ---- extracted from onCreate ----
     private void bindAboutIcon()
     {
         try
@@ -89,7 +88,6 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
         }
     }
 
-    // ---- extracted from onCreate ----
     private void buildAboutPage()
     {
         try

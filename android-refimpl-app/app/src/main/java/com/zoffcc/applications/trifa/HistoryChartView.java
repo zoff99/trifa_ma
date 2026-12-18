@@ -526,7 +526,6 @@ public class HistoryChartView extends View
         }
     }
 
-    // ---- extracted from onDraw ----
     private void drawTouchTooltip(Canvas canvas, int w, int h, long startTs, float minuteWidthPx)
     {
         if (isTouching && !isZooming && touchX >= 0 && touchX <= w)
@@ -563,7 +562,6 @@ public class HistoryChartView extends View
         }
     }
 
-    // ---- extracted from onDraw ----
     private void drawTransportLanes(Canvas canvas, long now, long startTs, float minuteWidthPx, float laneHeight, float drawW, float drawH, float cornerRadius, float nowX, boolean hasData, int maxTransportValue, float transportLanesTop)
     {
         if (hasData)
@@ -616,7 +614,6 @@ public class HistoryChartView extends View
         }
     }
 
-    // ---- extracted from onDraw ----
     private void drawTransportCaption(Canvas canvas, float density, float nowX, float transportSectionTop)
     {
         {
@@ -633,7 +630,6 @@ public class HistoryChartView extends View
         }
     }
 
-    // ---- extracted from onDraw ----
     private void drawPushPerMinuteLanes(Canvas canvas, long startTs, float minuteWidthPx, float drawW, float drawH, float cornerRadius, float nowX, java.util.HashMap<Long, Integer> pushPerMinute, float pushRedY, float pushOrangeY, float pushGreenY)
     {
         for (java.util.Map.Entry<Long, Integer> e : pushPerMinute.entrySet())
@@ -669,7 +665,6 @@ public class HistoryChartView extends View
         }
     }
 
-    // ---- extracted from onDraw ----
     private void drawPushHistory(long now, long startTs, java.util.HashMap<Long, Integer> pushPerMinute)
     {
         if (TrifaToxService.push_history_count > 0)
@@ -698,7 +693,6 @@ public class HistoryChartView extends View
         }
     }
 
-    // ---- extracted from onDraw ----
     private void drawPushCaption(Canvas canvas, float density, float nowX, float pushSectionTop)
     {
         {
@@ -716,7 +710,6 @@ public class HistoryChartView extends View
         }
     }
 
-    // ---- extracted from onDraw ----
     private void drawSleepSection(Canvas canvas, int w, long now, long startTs, float minuteWidthPx, float laneHeight, float drawH, float cornerRadius, float nowX)
     {
         {
@@ -772,7 +765,6 @@ public class HistoryChartView extends View
         }
     }
 
-    // ---- extracted from onDraw ----
     private void drawNoDataMessage(Canvas canvas, int w, long now, long startTs, float minuteWidthPx, float laneHeight, float drawW, float drawH, float cornerRadius, boolean hasData)
     {
         if (!hasData)
@@ -820,7 +812,6 @@ public class HistoryChartView extends View
         }
     }
 
-    // ---- extracted from onDraw ----
     private void drawSubHourGridlines(Canvas canvas, int h, long now, long startTs, long endTs, float minuteWidthPx, long gridIntervalMs)
     {
         if (gridIntervalMs < 3600000L)
@@ -852,7 +843,6 @@ public class HistoryChartView extends View
         }
     }
 
-    // ---- extracted from onDraw ----
     private void drawHourGridlines(Canvas canvas, int h, long now, long startTs, long endTs, float minuteWidthPx)
     {
         for (long hh = ceilToHour(startTs); hh <= endTs; hh += 3600000L)

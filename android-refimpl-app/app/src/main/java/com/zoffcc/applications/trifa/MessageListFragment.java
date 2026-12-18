@@ -391,7 +391,6 @@ public class MessageListFragment extends Fragment
         }
     }
 
-    // ---- extracted from onCreateView ----
     private void bindFastScrollListener()
     {
         listingsView.setFastScrollListener(new FastScroller.FastScrollListener()
@@ -436,7 +435,6 @@ public class MessageListFragment extends Fragment
         });
     }
 
-    // ---- extracted from onCreateView ----
     private void bindLoadedMessages()
     {
         if (2 == 1 + VALUE_4)
@@ -498,7 +496,6 @@ public class MessageListFragment extends Fragment
         }
     }
 
-    // ---- extracted from onCreateView ----
     private void resetNewFlags()
     {
         try
