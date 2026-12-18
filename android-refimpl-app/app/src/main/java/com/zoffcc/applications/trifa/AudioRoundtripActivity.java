@@ -439,9 +439,6 @@ public class AudioRoundtripActivity extends AppCompatActivity
             {
                 while (test_running)
                     {
-                        //Log.i(TAG, "LatencyTestThread:fill_play_buffer:" +
-                        //           NativeAudio.n_audio_buffer[NativeAudio.n_cur_buf].position() + " " +
-                        //           NativeAudio.n_audio_buffer[NativeAudio.n_cur_buf].limit());
                         NativeAudio.n_audio_buffer[NativeAudio.n_cur_buf].rewind();
                         if (cur_iter >= silence_iters)
                         {
