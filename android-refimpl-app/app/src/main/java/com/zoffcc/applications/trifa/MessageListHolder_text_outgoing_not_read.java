@@ -111,7 +111,7 @@ public class MessageListHolder_text_outgoing_not_read extends RecyclerView.ViewH
             {
                 if (autoLinkMode == AutoLinkMode.MODE_URL)
                 {
-                    showDialog_url(context, "open URL?", matchedText.replaceFirst("^\\s", ""));
+                    HelperGeneric.show_open_url_dialog(context, matchedText.replaceFirst("^\\s", ""));
                 }
                 else if (autoLinkMode == AutoLinkMode.MODE_EMAIL)
                 {
@@ -119,12 +119,12 @@ public class MessageListHolder_text_outgoing_not_read extends RecyclerView.ViewH
                 }
                 else if (autoLinkMode == AutoLinkMode.MODE_MENTION)
                 {
-                    showDialog_url(context, "open URL?", "https://twitter.com/" +
+                    HelperGeneric.show_open_url_dialog(context, "https://twitter.com/" +
                                                          matchedText.replaceFirst("^\\s", "").replaceFirst("^@", ""));
                 }
                 else if (autoLinkMode == AutoLinkMode.MODE_HASHTAG)
                 {
-                    showDialog_url(context, "open URL?", "https://twitter.com/hashtag/" +
+                    HelperGeneric.show_open_url_dialog(context, "https://twitter.com/hashtag/" +
                                                          matchedText.replaceFirst("^\\s", "").replaceFirst("^#", ""));
                 }
                 else if (autoLinkMode == AutoLinkMode.MODE_CUSTOM) // tox: urls
@@ -263,46 +263,6 @@ public class MessageListHolder_text_outgoing_not_read extends RecyclerView.ViewH
     {
         // Log.i(TAG, "onLongClick");
         return true;
-    }
-
-    private void showDialog_url(final Context c, final String title, final String url1)
-    {
-        String url2 = url1;
-
-        // check to see if protocol is specified in URL, otherwise add "http://"
-        if (!url2.contains("://"))
-        {
-            url2 = "http://" + url1;
-        }
-        final String url = url2;
-
-        final AlertDialog.Builder builder = new AlertDialog.Builder(this.context);
-        builder.setMessage(url).setTitle(title).
-                setCancelable(false).
-                setPositiveButton("OK", new DialogInterface.OnClickListener()
-                {
-                    public void onClick(DialogInterface dialog, int id)
-                    {
-                        try
-                        {
-                            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                            c.startActivity(intent);
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-                        dialog.dismiss();
-                    }
-                }).setNegativeButton("Cancel", new DialogInterface.OnClickListener()
-        {
-            public void onClick(DialogInterface dialog, int id)
-            {
-            }
-        });
-
-        final AlertDialog alert = builder.create();
-        alert.show();
     }
 
     private void showDialog_email(final Context c, final String title, final String email_addr)

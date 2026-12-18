@@ -6103,4 +6103,85 @@ public class HelperGeneric
         }
         return Math.round(value);
     }
+
+    /**
+     * Asks before a link from a chat message is opened.
+     * <p>
+     * The dialog shows the link and, on its own line, the real website
+     * (host). A host written with letters from other alphabets is shown in
+     * its real form ("xn--...", punycode) together with a warning, because
+     * such a name can look exactly like another website.
+     * Only "OK" opens the link (in another app, for example the browser).
+     */
+    static void show_open_url_dialog(final Context c, final String link_text)
+    {
+        try
+        {
+            String url = link_text;
+            // no protocol given: open it as http, like before
+            if (!url.contains("://"))
+            {
+                url = "http://" + url;
+            }
+            final String url_to_open = url;
+
+            String message = url;
+            String host = null;
+            try
+            {
+                host = Uri.parse(url).getHost();
+            }
+            catch (Exception ignored)
+            {
+            }
+            if ((host != null) && (host.length() > 0))
+            {
+                String real_host = host;
+                try
+                {
+                    real_host = java.net.IDN.toASCII(host, java.net.IDN.ALLOW_UNASSIGNED);
+                }
+                catch (Exception ignored)
+                {
+                    // not a valid name: show it as it is
+                }
+                message = message + "\n\n" + c.getString(R.string.link_dialog_site) + " " + real_host;
+                final boolean other_alphabets = (!real_host.equalsIgnoreCase(host)) ||
+                                                real_host.toLowerCase(java.util.Locale.ROOT).contains("xn--");
+                if (other_alphabets)
+                {
+                    message = message + "\n\n" + c.getString(R.string.link_dialog_idn_warning);
+                }
+            }
+
+            final AlertDialog.Builder builder = new AlertDialog.Builder(c);
+            builder.setTitle(R.string.link_dialog_title_open);
+            builder.setMessage(message);
+            builder.setCancelable(false);
+            builder.setNegativeButton(android.R.string.cancel, null);
+            builder.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
+            {
+                @Override
+                public void onClick(DialogInterface dialog, int id)
+                {
+                    try
+                    {
+                        final android.content.Intent intent = new android.content.Intent(
+                                android.content.Intent.ACTION_VIEW, Uri.parse(url_to_open));
+                        c.startActivity(intent);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                    dialog.dismiss();
+                }
+            });
+            builder.create().show();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
 }
