@@ -45,15 +45,10 @@ public class ConfGroupAudioPlayer extends AppCompatActivity
 
     public static final String ACTION_PLAY = "action_play";
     public static final String ACTION_PAUSE = "action_pause";
-    public static final String ACTION_NEXT = "action_next";
-    public static final String ACTION_PREV = "action_previous";
 
     static ConfGroupAudioService group_audio_service = null;
 
     static final int GROUP_AUDIO_STATE_PLAYING = 1;
-    static int PlaybackState = GROUP_AUDIO_STATE_PLAYING;
-    static boolean mStarted = false;
-    static long PlaybackState_Position = 0;
     static String conf_id = "-1";
 
     public static String channelId = "";
