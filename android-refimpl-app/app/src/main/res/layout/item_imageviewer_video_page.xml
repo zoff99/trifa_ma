@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One video page of the image and video viewer. The seek bar and the sound
+     button are not here: they belong to the viewer screen itself, see
+     activity_imageviewer_swipe.xml. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/video_page_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- the video; its size is set by the code to keep the aspect ratio -->
+    <TextureView
+        android:id="@+id/video_page_texture"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center" />
+
+    <!-- small preview picture, shown until the player has drawn the first picture -->
+    <ImageView
+        android:id="@+id/video_page_poster"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:visibility="gone" />
+
+    <!-- Tap zone for play and pause: the button and 48dp around it. It stays
+         while the video plays, when the play icon itself is hidden. -->
+    <FrameLayout
+        android:id="@+id/video_page_tap_zone"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_gravity="center"
+        android:clickable="true"
+        android:contentDescription="@string/chat_voice_play"
+        android:focusable="true">
+
+        <!-- shown while the video is paused or not started -->
+        <ImageView
+            android:id="@+id/video_page_center_play"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="center"
+            android:background="@drawable/chat_voice_play_bg"
+            android:importantForAccessibility="no"
+            android:padding="16dp"
+            app:srcCompat="@drawable/chat_ic_play"
+            app:tint="@android:color/white" />
+    </FrameLayout>
+
+    <!-- VFS badge: shown for videos in the encrypted VFS, same as on an image page -->
+    <TextView
+        android:id="@+id/vfs_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/chat_vfs_badge_bg"
+        android:drawablePadding="4dp"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center_vertical"
+        android:paddingStart="7dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="9dp"
+        android:paddingBottom="3dp"
+        android:text="@string/vfs_badge"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/chat_ic_vfs_lock" />
+
+</FrameLayout>

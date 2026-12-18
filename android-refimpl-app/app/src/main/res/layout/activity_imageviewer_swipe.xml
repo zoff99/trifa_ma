@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000000">
@@ -38,63 +39,147 @@
         android:padding="10dp"
         android:scaleType="fitCenter" />
 
-    <!-- Bottom info bar with filename, date/time, and info button -->
+    <!-- Bottom area: the video controls (only on a video page) and below them the info bar. -->
     <LinearLayout
-        android:id="@+id/bottom_info_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingStart="12dp"
-        android:paddingEnd="4dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
-        android:background="#4D000000">
+        android:orientation="vertical">
 
-        <!-- Text column: filename + datetime stacked vertically -->
-        <LinearLayout
-            android:layout_width="0dp"
+        <!-- Video controls and touch zone of the seek bar: the visible bar plus 24dp
+             of free space above it (the top padding). A touch or slide in this zone
+             moves the seek bar, see ChatVideoPlayback. Hidden on image pages.
+             The zone is exactly as high as its content, it must never have a child
+             with match_parent height. -->
+        <FrameLayout
+            android:id="@+id/viewer_video_controls"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:paddingTop="24dp"
+            android:visibility="gone">
 
-            <TextView
-                android:id="@+id/tv_filename"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp"
-                android:maxLines="2"
-                android:ellipsize="end"
-                android:breakStrategy="high_quality"
-                android:fontFamily="sans-serif-medium" />
+                android:background="#4D000000"
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp">
 
-            <TextView
-                android:id="@+id/tv_datetime"
-                android:layout_width="match_parent"
+                <!-- seek bar, then some free space, then the sound on/off button -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <SeekBar
+                        android:id="@+id/viewer_video_seek"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+
+                    <ImageButton
+                        android:id="@+id/viewer_video_mute"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="12dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/info_unmute"
+                        app:srcCompat="@drawable/chat_ic_volume_off"
+                        app:tint="@android:color/white" />
+                </LinearLayout>
+
+                <!-- the times end where the seek bar ends: 52dp = button (40dp) + space (12dp) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="52dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <TextView
+                        android:id="@+id/viewer_video_position"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#CCCCCC"
+                        android:textSize="12sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/viewer_video_duration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#CCCCCC"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Bottom info bar with filename, date/time, and info button -->
+        <LinearLayout
+            android:id="@+id/bottom_info_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:background="#4D000000">
+
+            <!-- Text column: filename + datetime stacked vertically -->
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="#CCFFFFFF"
-                android:textSize="12sp"
-                android:maxLines="1"
-                android:fontFamily="sans-serif" />
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_filename"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    android:breakStrategy="high_quality"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:id="@+id/tv_datetime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#CCFFFFFF"
+                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:fontFamily="sans-serif" />
+
+            </LinearLayout>
+
+            <!-- Info button on bottom right -->
+            <ImageButton
+                android:id="@+id/btn_info"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_info_details"
+                android:contentDescription="@string/imageviewer_file_details"
+                android:tint="#FFFFFF"
+                android:scaleType="centerInside"
+                android:padding="8dp" />
 
         </LinearLayout>
-
-        <!-- Info button on bottom right -->
-        <ImageButton
-            android:id="@+id/btn_info"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="8dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_info_details"
-            android:contentDescription="@string/imageviewer_file_details"
-            android:tint="#FFFFFF"
-            android:scaleType="centerInside"
-            android:padding="8dp" />
-
     </LinearLayout>
 
 </FrameLayout>
