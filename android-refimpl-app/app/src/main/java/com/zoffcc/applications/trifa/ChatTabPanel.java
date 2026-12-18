@@ -163,6 +163,13 @@ public class ChatTabPanel
     private final java.util.Set<String> wanted_video_paths =
             java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<String, Boolean>());
 
+    /**
+     * The panel of the chat screen that was opened last. The image viewer
+     * and the video player use it for "Show in chat". Weak, so a closed
+     * chat screen is not kept in memory.
+     */
+    private static java.lang.ref.WeakReference<ChatTabPanel> open_panel = new java.lang.ref.WeakReference<>(null);
+
     /** True while the legend of the summary card is open (a tap on the card opens or closes it). */
     private boolean legend_open = false;
 
@@ -300,6 +307,49 @@ public class ChatTabPanel
         // voice message that plays is not stopped by a redraw
         adapter.setHasStableIds(true);
         list_view.setAdapter(adapter);
+        open_panel = new java.lang.ref.WeakReference<>(this);
+    }
+
+    /** "Show in chat": switches to the All tab and scrolls to this message. */
+    void show_message_in_chat(long message_id)
+    {
+        try
+        {
+            listener.on_jump_to_message(message_id);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * "Show in chat" from the image viewer or the video player: the chat
+     * screen they were opened from shows the message (message id of a
+     * friend message or of a group message, like the list uses).
+     */
+    static void show_in_open_chat(final long message_id)
+    {
+        try
+        {
+            final ChatTabPanel panel = open_panel.get();
+            if ((panel == null) || (message_id < 0))
+            {
+                return;
+            }
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    panel.show_message_in_chat(message_id);
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ------------------------------------------------------------------
