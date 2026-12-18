@@ -315,7 +315,7 @@
     <string name="pref_description_allow_push_server_ntfy">Anında bildirim için ntfy.sh kullan.\n\nUyarı: ntfy.sh\'ın hesabı veya kimlik doğrulaması yoktur. Bildirim belirtecinizi öğrenen herkes abone olup ne zaman bildirim aldığınızı görebilir (zaman meta verisi). Yalnızca bunu kabul ediyorsanız etkinleştirin.</string>
     <string name="pref_description_enable_ngc_features">!! Deneysel !!
 \nBu tam olarak çalışmıyor!!</string>
-    <string name="incoming_filetransfer_size_too_large">Gelen dosya boyutu çok büyük. Yalnızca 2 GByte\'a kadar olan dosyalar alınabilir.</string>
+    <string name="incoming_filetransfer_size_too_large">Gelen dosya boyutu çok büyük. Yalnızca 2 GB\'a kadar olan dosyalar alınabilir.</string>
     <string name="pref_title_message_paging_num_msgs_per_page">Sohbet başına yüklenen mesaj</string>
     <string name="pref_description_message_paging_num_msgs_per_page">Yalnızca en yeni N mesajı yükleyerek sohbetleri daha hızlı açın. 0 hepsini yükler. Daha eski mesajlar varsa tümünü yükleme düğmesi görünür.</string>
     <string name="invite_friend_success">Bir arkadaşlık isteği aldınız</string>

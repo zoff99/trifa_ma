@@ -294,7 +294,7 @@
     <string name="pref_description_allow_push_server_ntfy">Usa ntfy.sh per le notifiche push.\n\nAttenzione: ntfy.sh non ha account né autenticazione. Chi conosce il tuo token push può iscriversi e vedere quando ricevi push (metadati temporali). Attivalo solo se lo accetti.</string>
     <string name="add_public_group_success">Hai creato un gruppo pubblico</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Vuoi annullare questo trasferimento di file\?</string>
-    <string name="incoming_filetransfer_size_too_large">Dimensione del file in arrivo troppo grande. Possono essere ricevuti solo file fino a 2 GByte.</string>
+    <string name="incoming_filetransfer_size_too_large">Dimensione del file in arrivo troppo grande. Possono essere ricevuti solo file fino a 2 GB.</string>
     <string name="FriendListHolder_toggle_notification_silent_message">Vuoi attivare/disattivare il silenzio delle notifiche per questo amico\?</string>
     <string name="layout___group_myname2">il mio nome nel gruppo:</string>
     <string name="layout___group_mypubjkey2">La mia Pubkey:</string>

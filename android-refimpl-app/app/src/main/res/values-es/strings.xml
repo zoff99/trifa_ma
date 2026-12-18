@@ -307,7 +307,7 @@
     <string name="pref_title_allow_open_encrypted_file_via_intent">Abrir archivos cifrados con otras apps</string>
     <string name="pref_title_allow_push_server_ntfy">Permitir servidor push ntfy.sh</string>
     <string name="pref_description_allow_push_server_ntfy">Usar ntfy.sh para las notificaciones push.\n\nAviso: ntfy.sh no tiene cuentas ni autenticación. Quien conozca tu token push puede suscribirse y ver cuándo recibes pushes (metadatos de tiempo). Actívalo solo si lo aceptas.</string>
-    <string name="incoming_filetransfer_size_too_large">El tamaño de los archivos entrantes es demasiado grande. Sólo se pueden recibir archivos de hasta 2 GBytes.</string>
+    <string name="incoming_filetransfer_size_too_large">El tamaño de los archivos entrantes es demasiado grande. Sólo se pueden recibir archivos de hasta 2 GB.</string>
     <string name="pref_title_allow_enable_ngc_features">NGC - Nuevos chats de grupo</string>
     <string name="pref_description_enable_ngc_features">!! Experimental !!\n¡Esto NO funciona del todo!</string>
     <string name="pref_description_message_paging_num_msgs_per_page">Abre los chats más rápido cargando solo los N mensajes más recientes. 0 carga todo. Si hay mensajes más antiguos aparece un botón para cargarlos todos.</string>

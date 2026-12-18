@@ -282,7 +282,7 @@
     <string name="pref_title_allow_enable_ngc_features">NGC - Novos Bate-papos em grupo</string>
     <string name="pref_description_enable_ngc_features">!! Experimental !!
 \nIsso NÃO está funcionando completamente!!</string>
-    <string name="incoming_filetransfer_size_too_large">O arquivo a ser recebido é muito grande. Somente arquivos de até 2 GBytes podem ser recebidos.</string>
+    <string name="incoming_filetransfer_size_too_large">O arquivo a ser recebido é muito grande. Somente arquivos de até 2 GB podem ser recebidos.</string>
     <string name="pref_title_message_paging_num_msgs_per_page">Mensagens carregadas por chat</string>
     <string name="pref_description_message_paging_num_msgs_per_page">Abra os chats mais rápido carregando só as N mensagens mais novas. 0 carrega tudo. Um botão para carregar todas aparece quando há mensagens mais antigas.</string>
     <string name="invite_friend_success">Você recebeu um Pedido de Amizade</string>
