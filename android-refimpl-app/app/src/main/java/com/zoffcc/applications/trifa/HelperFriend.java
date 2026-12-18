@@ -423,9 +423,6 @@ public class HelperFriend
                     get(0);
             if (f != null)
             {
-                // Log.i(TAG, "get_friend_msgv3_capability:f=" +
-                //           get_friend_name_from_pubkey(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)) +
-                //           " f=" + f.msgv3_capability);
                 ret = f.msgv3_capability;
             }
 
@@ -902,9 +899,6 @@ public class HelperFriend
                 {
                     e.printStackTrace();
                 }
-        //    }
-        //};
-        //t.start();
     }
 
     static void add_friend_real_norequest(String friend_tox_id)
@@ -972,11 +966,6 @@ public class HelperFriend
         {
             Log.i(TAG, "add_friend_real_norequest:friend already added, or request already sent");
 
-            /*
-            // still add the friend to the DB
-            String friend_public_key = friend_tox_id.substring(0, friend_tox_id.length() - 12);
-            add_friend_to_system(friend_public_key, false, null);
-            */
         }
         else if (friendnum == UINT32_MAX_JAVA)
         {
@@ -1054,11 +1043,6 @@ public class HelperFriend
         {
             Log.i(TAG, "add_friend_real:friend already added, or request already sent");
 
-            /*
-            // still add the friend to the DB
-            String friend_public_key = friend_tox_id.substring(0, friend_tox_id.length() - 12);
-            add_friend_to_system(friend_public_key, false, null);
-            */
         }
         else if (friendnum < -1)
         {
@@ -1296,11 +1280,6 @@ public class HelperFriend
                                             MainActivity.tox_util_friend_send_msg_receipt_v2(
                                                     tox_friend_by_public_key__wrapper(relay_for_friend), t_sec_receipt,
                                                     msg_id_buffer);  // kept for side effects (was assigned to unused variable "res_relay")
-
-                                            // Log.i(TAG,
-                                            //      "send_friend_msg_receipt_v2_wrapper:ACK:2:res_relay=" + res_relay +
-                                            //      " f=" + get_friend_name_from_num(
-                                            //              tox_friend_by_public_key__wrapper(relay_for_friend)));
 
                                         }
                                     }
