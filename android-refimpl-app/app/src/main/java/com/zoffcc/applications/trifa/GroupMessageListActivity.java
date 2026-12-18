@@ -4913,57 +4913,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                         e.printStackTrace();
                         return;
                     }
-                    final int ystride_ = ystride;
-                    //
-                    Runnable myRunnable = new Runnable()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            try
-                            {
-                                if (ystride_ == -1)
-                                {
-                                    ngc_video_view.setImageResource(R.drawable.round_loading_animation);
-                                }
-                                else
-                                {
-                                    int w2_decoder = ystride_; // encoder stride
-                                    int w2_decoder_uv = ystride_ / 2; // encoder stride
-                                    int h2_decoder = VALUE_640; // 320;
-                                    int h2_decoder_uv = h2_decoder / 2;
-                                    final int y_bytes2_decoder = h2_decoder * w2_decoder;
-                                    final int u_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
-                                    final int v_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
-                                    // Native YUV to RGB conversion for incoming video.
-                                    // Construct a flat byte array to exactly match the memory layout
-                                    // that RenderScript's copyFrom expected.
-                                    final int totalBytes = y_bytes2_decoder + u_bytes2_decoder + v_bytes2_decoder;
-                                    byte[] yuvData = new byte[totalBytes];
-                                    System.arraycopy(y_buf2, 0, yuvData, 0, y_bytes2_decoder);
-                                    System.arraycopy(u_buf2, 0, yuvData, y_bytes2_decoder, u_bytes2_decoder);
-                                    System.arraycopy(v_buf2, 0, yuvData, y_bytes2_decoder + u_bytes2_decoder, v_bytes2_decoder);
-
-                                    // We pass logical width=480, height=640, but use the ACTUAL decoder strides
-                                    // (w2_decoder, w2_decoder_uv) so the native function skips the padding exactly
-                                    // as the original data layout intended.
-                                    convertYUVtoRGB_native(yuvData, ngc_rgbPixels, VALUE_480, VALUE_640, w2_decoder, w2_decoder_uv, w2_decoder_uv);
-                                    ngc_video_frame_image.setPixels(ngc_rgbPixels, 0, VALUE_480, 0, 0, VALUE_480, VALUE_640);
-                                    ngc_video_view.setBitmap(ngc_video_frame_image);
-                                }
-                                ngc_video_frame_last_incoming_ts = System.currentTimeMillis();
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-                    };
-
-                    if (main_handler_s != null)
-                    {
-                        main_handler_s.post(myRunnable);
-                    }
+                    show_decoded_frame(y_buf2, u_buf2, v_buf2, ystride);
                 }
             }
         }
@@ -5065,7 +5015,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    /** Part of show_ngc_incoming_video_frame_v2(): shows the decoded video frame. */
+    /** Shows a decoded group video frame on the UI thread (used by both frame formats, v1 and v2). */
     private static void show_decoded_frame(final byte[] y_buf2, final byte[] u_buf2, final byte[] v_buf2, final int ystride)
     {
         try
