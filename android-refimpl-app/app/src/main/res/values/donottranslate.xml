@@ -64,4 +64,6 @@
         <item>60</item>
         <item>120</item>
     </string-array>
+    <!-- badge on images and videos stored in the encrypted VFS -->
+    <string name="vfs_badge" translatable="false">VFS</string>
 </resources>

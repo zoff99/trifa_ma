@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VFS badge: green pill (chat_accent at 90%), for images and videos in the encrypted VFS -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#E6168574" />
+    <corners android:radius="999dp" />
+</shape>
