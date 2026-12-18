@@ -311,41 +311,7 @@ public class HelperFullImport
             close_zip_stream(zip_check);
             zip_check = null;
 
-            FullImportLog.info("validation entries complete: import_id=" + import_id +
-                               " entries=" + entry_count +
-                               " directories=" + directory_count +
-                               " unique_file_names=" + entry_names.size());
-
-            // all required entries must be present in the zip
-            boolean has_main_db = entry_names.contains(MAIN_DB_NAME);
-            boolean has_files_db = entry_names.contains(MAIN_VFS_NAME);
-            boolean has_savedata = entry_names.contains("savedata.tox");
-            boolean has_settings = entry_names.contains(FULL_EXPORT_SETTINGS_FILENAME);
-
-            FullImportLog.info("validation required entries: import_id=" + import_id +
-                               " main_db=" + has_main_db +
-                               " files_db=" + has_files_db +
-                               " savedata=" + has_savedata +
-                               " settings=" + has_settings +
-                               " settings_json_read=" + (settings_json != null));
-
-            if ((!has_main_db) || (!has_files_db) || (!has_savedata) || (!has_settings) ||
-                (settings_json == null))
-            {
-                FullImportLog.error("validation failed: required entry missing, import_id=" + import_id);
-                throw new Exception(activity.getString(R.string.full_import_error_invalid));
-            }
-
-            // If the zip contains outgoing files, the external outgoing
-            // directory must be available before tox is stopped.
-            if (has_outgoing_entries)
-            {
-                if (activity.getExternalFilesDir(null) == null)
-                {
-                    FullImportLog.error("validation failed: external files dir unavailable, import_id=" + import_id);
-                    throw new Exception("could not restore outgoing files: external files directory is unavailable");
-                }
-            }
+            check_import_entries(activity, import_id, entry_names, settings_json, has_outgoing_entries, entry_count, directory_count);
 
             // sanity check every setting before anything is touched
             ArrayList<JsonObject> checked_settings = parse_and_check_settings(activity, settings_json);
@@ -358,21 +324,7 @@ public class HelperFullImport
             // leave the app with a stopped tox thread
             FullImportLog.info("restore stream open begin: import_id=" + import_id);
             zip_restore = open_zip_stream(activity, zip_uri, password);
-            FullImportLog.info("restore stream open complete: import_id=" + import_id);
-
-            // ---------- 3. stop tox (blueprint: import_toxsave_file_unsecure) ----------
-            update_ongoing_notification(app_context,
-                                        app_context.getString(R.string.full_import_notification_stopping_tox_text));
-            FullImportLog.info("tox stop begin: import_id=" + import_id +
-                               " is_tox_started=" + is_tox_started +
-                               " stop_tox_fg_done=" + stop_tox_fg_done +
-                               " tox_service_present=" + (MainActivity.tox_service_fg != null) +
-                               " halt_tox_thread=" + MainActivity.HALT_TOX_THREAD);
-            global_stop_tox();
-            FullImportLog.info("global_stop_tox returned: import_id=" + import_id +
-                               " is_tox_started=" + is_tox_started +
-                               " stop_tox_fg_done=" + stop_tox_fg_done);
-            wait_for_tox_stop();
+            stop_tox_for_import(import_id, app_context);
             tox_stopped = true;
             FullImportLog.info("tox stop complete: import_id=" + import_id +
                                " is_tox_started=" + is_tox_started +
@@ -401,28 +353,7 @@ public class HelperFullImport
                 outgoing_dir = new File(external_files_dir, FULL_EXPORT_OUTGOING_DIR_NAME).getAbsolutePath();
             }
 
-            FullImportLog.info("restore destinations: import_id=" + import_id +
-                               " dbs_dir=" + dbs_dir +
-                               " vfs_dir=" + vfs_dir +
-                               " files_dir=" + app_files_directory +
-                               " prefs_dir=" + prefs_dir +
-                               " outgoing_dir=" + outgoing_dir);
-
-            // delete the OLD -shm/-wal side files and the old intermediate tox
-            // save first: they belong to the OLD data and would corrupt the
-            // imported data if left behind. New versions are written below
-            // when they are present in the zip.
-            delete_quietly(new File(dbs_dir + "/" + MAIN_DB_NAME + DB_SHM_EXT));
-            delete_quietly(new File(dbs_dir + "/" + MAIN_DB_NAME + DB_WAL_EXT));
-            delete_quietly(new File(vfs_dir + "/" + MAIN_VFS_NAME + DB_SHM_EXT));
-            delete_quietly(new File(vfs_dir + "/" + MAIN_VFS_NAME + DB_WAL_EXT));
-            delete_quietly(new File(app_files_directory + "/" + "savedata.tox.mid.save"));
-
-            // Delete the OLD extra preference XML files before the imported
-            // settings are applied. If the zip contains new copies, they are
-            // written below; if it does not, the old files stay deleted.
-            delete_quietly(new File(prefs_dir + "/" + FULL_EXPORT_PREF_EMOJI_RECENT_FILENAME));
-            delete_quietly(new File(prefs_dir + "/" + FULL_EXPORT_PREF_LINGVER_FILENAME));
+            delete_old_side_files(import_id, dbs_dir, vfs_dir, prefs_dir, outgoing_dir);
 
             // stream every entry straight into its final location
             int restore_entry_count = 0;
@@ -502,26 +433,7 @@ public class HelperFullImport
             close_zip_stream(zip_restore);
             zip_restore = null;
 
-            FullImportLog.info("restore files complete: import_id=" + import_id +
-                               " entries=" + restore_entry_count +
-                               " restored_files=" + restored_file_count +
-                               " skipped_files=" + skipped_file_count);
-
-            // ---------- 5. restore the settings ----------
-            // The old database key must always be removed BEFORE the
-            // imported settings are written. If the import does not set a
-            // new DB_secrect_key, the old one must not remain behind.
-            delete_db_secret_key_pref(activity);
-            update_ongoing_notification(app_context,
-                                        app_context.getString(R.string.full_import_notification_applying_settings_text));
-            apply_settings(activity, checked_settings);
-
-            // ---------- 6. restart ----------
-            FullImportLog.info("run success: import_id=" + import_id +
-                               " elapsed_ms=" + (System.currentTimeMillis() - run_start_ms));
-            cancel_ongoing_notification(app_context);
-            show_result_notification(app_context, true, null, import_id);
-            schedule_restart_and_exit(app_context, import_id, true);
+            restore_settings(activity, import_id, run_start_ms, app_context, checked_settings, restore_entry_count, restored_file_count, skipped_file_count);
         }
         catch (Exception e)
         {
@@ -563,6 +475,118 @@ public class HelperFullImport
                                " tox_stopped=" + tox_stopped +
                                " elapsed_ms=" + (System.currentTimeMillis() - run_start_ms));
         }
+    }
+
+    /** Part of runFullImportBody(): checks that all required entries are in the zip. */
+    private static void check_import_entries(final Activity activity, final long import_id, final Set<String> entry_names, final String settings_json, final boolean has_outgoing_entries, final int entry_count, final int directory_count) throws Exception
+    {
+        FullImportLog.info("validation entries complete: import_id=" + import_id +
+                           " entries=" + entry_count +
+                           " directories=" + directory_count +
+                           " unique_file_names=" + entry_names.size());
+
+        // all required entries must be present in the zip
+        boolean has_main_db = entry_names.contains(MAIN_DB_NAME);
+        boolean has_files_db = entry_names.contains(MAIN_VFS_NAME);
+        boolean has_savedata = entry_names.contains("savedata.tox");
+        boolean has_settings = entry_names.contains(FULL_EXPORT_SETTINGS_FILENAME);
+
+        FullImportLog.info("validation required entries: import_id=" + import_id +
+                           " main_db=" + has_main_db +
+                           " files_db=" + has_files_db +
+                           " savedata=" + has_savedata +
+                           " settings=" + has_settings +
+                           " settings_json_read=" + (settings_json != null));
+
+        if ((!has_main_db) || (!has_files_db) || (!has_savedata) || (!has_settings) ||
+            (settings_json == null))
+        {
+            FullImportLog.error("validation failed: required entry missing, import_id=" + import_id);
+            throw new Exception(activity.getString(R.string.full_import_error_invalid));
+        }
+
+        // If the zip contains outgoing files, the external outgoing
+        // directory must be available before tox is stopped.
+        if (has_outgoing_entries)
+        {
+            if (activity.getExternalFilesDir(null) == null)
+            {
+                FullImportLog.error("validation failed: external files dir unavailable, import_id=" + import_id);
+                throw new Exception("could not restore outgoing files: external files directory is unavailable");
+            }
+        }
+    }
+
+    /** Part of runFullImportBody(): stops tox before the import. */
+    private static void stop_tox_for_import(final long import_id, final Context app_context) throws Exception
+    {
+        FullImportLog.info("restore stream open complete: import_id=" + import_id);
+
+        // ---------- 3. stop tox (blueprint: import_toxsave_file_unsecure) ----------
+        update_ongoing_notification(app_context,
+                                    app_context.getString(R.string.full_import_notification_stopping_tox_text));
+        FullImportLog.info("tox stop begin: import_id=" + import_id +
+                           " is_tox_started=" + is_tox_started +
+                           " stop_tox_fg_done=" + stop_tox_fg_done +
+                           " tox_service_present=" + (MainActivity.tox_service_fg != null) +
+                           " halt_tox_thread=" + MainActivity.HALT_TOX_THREAD);
+        global_stop_tox();
+        FullImportLog.info("global_stop_tox returned: import_id=" + import_id +
+                           " is_tox_started=" + is_tox_started +
+                           " stop_tox_fg_done=" + stop_tox_fg_done);
+        wait_for_tox_stop();
+    }
+
+    /** Part of runFullImportBody(): deletes old database side files before the import. */
+    private static void delete_old_side_files(final long import_id, final String dbs_dir, final String vfs_dir, final String prefs_dir, final String outgoing_dir) throws Exception
+    {
+        FullImportLog.info("restore destinations: import_id=" + import_id +
+                           " dbs_dir=" + dbs_dir +
+                           " vfs_dir=" + vfs_dir +
+                           " files_dir=" + app_files_directory +
+                           " prefs_dir=" + prefs_dir +
+                           " outgoing_dir=" + outgoing_dir);
+
+        // delete the OLD -shm/-wal side files and the old intermediate tox
+        // save first: they belong to the OLD data and would corrupt the
+        // imported data if left behind. New versions are written below
+        // when they are present in the zip.
+        delete_quietly(new File(dbs_dir + "/" + MAIN_DB_NAME + DB_SHM_EXT));
+        delete_quietly(new File(dbs_dir + "/" + MAIN_DB_NAME + DB_WAL_EXT));
+        delete_quietly(new File(vfs_dir + "/" + MAIN_VFS_NAME + DB_SHM_EXT));
+        delete_quietly(new File(vfs_dir + "/" + MAIN_VFS_NAME + DB_WAL_EXT));
+        delete_quietly(new File(app_files_directory + "/" + "savedata.tox.mid.save"));
+
+        // Delete the OLD extra preference XML files before the imported
+        // settings are applied. If the zip contains new copies, they are
+        // written below; if it does not, the old files stay deleted.
+        delete_quietly(new File(prefs_dir + "/" + FULL_EXPORT_PREF_EMOJI_RECENT_FILENAME));
+        delete_quietly(new File(prefs_dir + "/" + FULL_EXPORT_PREF_LINGVER_FILENAME));
+    }
+
+    /** Part of runFullImportBody(): restores the settings from the import. */
+    private static void restore_settings(final Activity activity, final long import_id, final long run_start_ms, final Context app_context, final ArrayList<JsonObject> checked_settings, final int restore_entry_count, final int restored_file_count, final int skipped_file_count) throws Exception
+    {
+        FullImportLog.info("restore files complete: import_id=" + import_id +
+                           " entries=" + restore_entry_count +
+                           " restored_files=" + restored_file_count +
+                           " skipped_files=" + skipped_file_count);
+
+        // ---------- 5. restore the settings ----------
+        // The old database key must always be removed BEFORE the
+        // imported settings are written. If the import does not set a
+        // new DB_secrect_key, the old one must not remain behind.
+        delete_db_secret_key_pref(activity);
+        update_ongoing_notification(app_context,
+                                    app_context.getString(R.string.full_import_notification_applying_settings_text));
+        apply_settings(activity, checked_settings);
+
+        // ---------- 6. restart ----------
+        FullImportLog.info("run success: import_id=" + import_id +
+                           " elapsed_ms=" + (System.currentTimeMillis() - run_start_ms));
+        cancel_ongoing_notification(app_context);
+        show_result_notification(app_context, true, null, import_id);
+        schedule_restart_and_exit(app_context, import_id, true);
     }
 
     /**
