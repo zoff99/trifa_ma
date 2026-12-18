@@ -177,9 +177,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     private static final float VALUE_0_9F = 0.9f;
     private static final int DELAY_MS_50 = 50;
 
-    // private static final boolean AUTO_HIDE = true;
-    // private static final int AUTO_HIDE_DELAY_MILLIS = 1000;
-    // private static final int UI_ANIMATION_DELAY = 300;
     static final int FRONT_CAMERA_USED = 1;
     static final int BACK_CAMERA_USED = 2;
     static int active_camera_type = FRONT_CAMERA_USED;
@@ -520,118 +517,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         box_right_video_add_delay_slider_01.setVisibility(View.VISIBLE);
         box_right_video_add_delay_slider_01.setAlpha(slider_alpha);
 
-
-//        video_add_delay_slider_seekbar_01.setOnTouchListener(new View.OnTouchListener()
-//        {
-//            @Override
-//            public boolean onTouch(View v, MotionEvent event)
-//            {
-//                // Log.i(TAG, "volume_slider_seekbar_01.setOnTouchListener:touch:action:" + event.getAction());
-//
-//                if (event.getAction() == MotionEvent.ACTION_UP)
-//                {
-//                    try
-//                    {
-//                        box_right_video_add_delay_slider_01.setAlpha(slider_alpha);
-//                    }
-//                    catch (Exception e)
-//                    {
-//                        e.printStackTrace();
-//                        Log.i(TAG, "volume_slider_seekbar_01.setOnTouchListener:touch:001:EE:" + e.getMessage());
-//                    }
-//                }
-//                else if ((event.getAction() == MotionEvent.ACTION_DOWN) ||
-//                         (event.getAction() == MotionEvent.ACTION_CANCEL))
-//                {
-//                    try
-//                    {
-//                        box_right_video_add_delay_slider_01.setAlpha(1.0f);
-//                    }
-//                    catch (Exception e)
-//                    {
-//                        e.printStackTrace();
-//                        Log.i(TAG, "volume_slider_seekbar_01.setOnTouchListener:touch:001:EE:" + e.getMessage());
-//                    }
-//                }
-//                return false;
-//            }
-//        });
-//
-//
-//        video_add_delay_slider_seekbar_01.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
-//        {
-//            @Override
-//            public void onProgressChanged(SeekBar s, int progress_value, boolean from_user)
-//            {
-////                if ((progress_value >= 0) && (progress_value <= 100))
-////                {
-////                    try
-////                    {
-////                        // PREF__video_play_delay_ms = progress_value * 5;
-////                        try
-////                        {
-////                            int res = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-////                                                       ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_DECODER_VIDEO_ADD_DELAY_MS.value,
-////                                                       -PREF__video_play_delay_ms);
-////                            Log.i(TAG, "play_delay_ms=" + -PREF__video_play_delay_ms + ":res=" + res);
-////                        }
-////                        catch (Exception e)
-////                        {
-////                            e.printStackTrace();
-////                            Log.i(TAG, "TOXAV_DECODER_VIDEO_ADD_DELAY_MS:EE:" + e.getMessage());
-////                        }
-////
-////                        try
-////                        {
-////                            int res = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.friend_pubkey),
-////                                                       ToxVars.TOXAV_OPTIONS_OPTION.TOXAV_DECODER_VIDEO_BUFFER_MS.value,
-////                                                       GLOBAL_AV_BUFFER_MS);
-////                            Log.i(TAG,
-////                                  "TOXAV_DECODER_VIDEO_BUFFER_MS:001 set to ms=" + GLOBAL_AV_BUFFER_MS + ":res=" + res);
-////                        }
-////                        catch (Exception e)
-////                        {
-////                            e.printStackTrace();
-////                            Log.i(TAG, "TOXAV_DECODER_VIDEO_BUFFER_MS:EE:" + e.getMessage());
-////                        }
-////
-////                        video_add_delay_slider_infotext_01.setText(
-////                                getString(R.string.CallingActivity_23) + " " + PREF__video_play_delay_ms + " ms");
-////
-////                        SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(
-////                                getApplicationContext());
-////
-////                        settings_cs1.edit().putInt(GLOBAL_PLAY_DELAY_SETTING_NAME, PREF__video_play_delay_ms).apply();
-////                        Log.i(TAG, "pref:set:PREF__video_play_delay_ms=" + PREF__video_play_delay_ms);
-////
-////                        if (PREF__video_play_delay_ms > 490)
-////                        {
-////                        }
-////                        else if (PREF__video_play_delay_ms < 0)
-////                        {
-////                        }
-////                        else
-////                        {
-////                        }
-////                    }
-////                    catch (Exception ee)
-////                    {
-////                        ee.printStackTrace();
-////                        Log.i(TAG, "pref:set:PREF__video_play_delay_ms:EE:" + ee.getMessage());
-////                    }
-////                }
-//            }
-//
-//            @Override
-//            public void onStartTrackingTouch(SeekBar seekBar)
-//            {
-//            }
-//
-//            @Override
-//            public void onStopTrackingTouch(SeekBar seekBar)
-//            {
-//            }
-//        });
 
 
         refresh_call_avatars();
@@ -2373,11 +2258,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
     synchronized public static void update_top_text_line(String text2, int linenum)
     {
-        // Log.i(TAG, "update_top_text_line(2):str=" + text2);
-        // Log.i(TAG, "update_top_text_line(2):top_text_line_str1=" + top_text_line_str1);
-        // Log.i(TAG, "update_top_text_line(2):top_text_line_str2=" + top_text_line_str2);
-        // Log.i(TAG, "update_top_text_line(2):top_text_line_str3=" + top_text_line_str3);
-        // Log.i(TAG, "update_top_text_line(2):top_text_line_str4=" + top_text_line_str4);
 
         if (linenum == VALUE_3)
         {
@@ -2734,9 +2614,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
             else
             {
-                // If the CallAudioService is running, it is handling the audio in the background.
-                // Restarting the audio system here will kill the AudioRecording thread,
-                // release the microphone (making the green dot disappear), and break outgoing audio.
                 if (!CallAudioService.running)
                 {
                     Log.i(TAG, "restart_audio_system__normal_call:005:preset_TRUE");
@@ -3698,16 +3575,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
     private void initViewParams()
     {
-        /*
-        ViewGroup.LayoutParams params = cameraSurfacePreview.getLayoutParams();
-        DisplayMetrics displayMetrics = this.getResources().getDisplayMetrics();
-        int screenWidth = displayMetrics.widthPixels;
-        int screenHeight = displayMetrics.heightPixels;
-        params.width = MATCH_PARENT; // screenWidth;
-        params.height = MATCH_PARENT; // screenHeight;
-        mPreviewRate = (float) screenHeight / (float) screenWidth;
-        cameraSurfacePreview.setLayoutParams(params);
-        */
     }
 
     @Override
@@ -4135,33 +4002,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         mContentView.setVisibility(View.INVISIBLE);
     }
 
-    /*
-    private void requestAudioFocus()
-    {
-        //        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-        //        {
-        //            AudioAttributes playbackAttributes = new AudioAttributes.Builder().setUsage(
-        //                    AudioAttributes.USAGE_VOICE_COMMUNICATION).setContentType(
-        //                    AudioAttributes.CONTENT_TYPE_SPEECH).build();
-        //            AudioFocusRequest focusRequest = new AudioFocusRequest.Builder(
-        //                    AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(
-        //                    playbackAttributes).setAcceptsDelayedFocusGain(true).setOnAudioFocusChangeListener(
-        //                    new AudioManager.OnAudioFocusChangeListener()
-        //                    {
-        //                        @Override
-        //                        public void onAudioFocusChange(int i)
-        //                        {
-        //                        }
-        //                    }).build();
-        //            audio_manager_s.requestAudioFocus(focusRequest);
-        //        }
-        //        else
-        //        {
-        //            audio_manager_s.requestAudioFocus(null, AudioManager.STREAM_VOICE_CALL,
-        //                                              AudioManager.AUDIOFOCUS_GAIN_TRANSIENT);
-        //        }
-    }
-    */
 
     @Override
     public void onSensorChanged(SensorEvent event)
@@ -4620,14 +4460,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
                 try
                 {
-//                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
-//                    {
-//                        video_add_delay_slider_seekbar_01.setProgress((PREF__video_play_delay_ms / 5), true);
-//                    }
-//                    else
-//                    {
-//                        video_add_delay_slider_seekbar_01.setProgress((PREF__video_play_delay_ms / 5));
-//                    }
                 }
                 catch (Exception ee)
                 {
@@ -5303,19 +5135,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP)
         {
-/*
-            int v_bitrate_bps = VIDEO_ENCODER_MAX_BITRATE_LOW * 1000;
-
-            if (quality_slider_position == 2)
-            {
-                v_bitrate_bps = VIDEO_ENCODER_MAX_BITRATE_HIGH * 1000;
-            }
-            else if (quality_slider_position == 1)
-            {
-                v_bitrate_bps = VIDEO_ENCODER_MAX_BITRATE_MED * 1000;
-            }
-
-*/
             final int v_bitrate_bps = (int) Callstate.get().video_bitrate * 1000;
 
             reconfigure_h264_encoder(v_bitrate_bps, frame_width_px, frame_height_px);
@@ -5419,11 +5238,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 // not expected for an encoder
                 // Log.d(TAG, "fetch_from_h264_encoder:old_format: " + video_encoder_format);
                 final MediaFormat newFormat = mEncoder.getOutputFormat();
-                // Log.d(TAG, "fetch_from_h264_encoder:new_format: " + newFormat);
-                //**//ByteBuffer csd0 = newFormat.getByteBuffer("csd-0");
-                //**//ByteBuffer csd1 = newFormat.getByteBuffer("csd-1");
-                // System.out.println("fetch_from_h264_encoder:csd-0:len=" + csd0.limit());
-                // System.out.println("fetch_from_h264_encoder:csd-1:len=" + csd1.limit());
 
                 video_encoder_format = newFormat;
 
