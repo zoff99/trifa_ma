@@ -285,11 +285,7 @@ public class MessageListActivity extends AppCompatActivity
 
         setupMlButtonRecaudioLongClickListener();
 
-        setupAudioRecPopupButtonClickListener();
-
-        setupAudioRecPopupTimeClickListener();
-
-        setupAudioRecPopupContainerClickListener();
+        setupAudioRecPopupStopListeners();
 
         setupMlButtonRecaudioClickListener();
 
@@ -912,40 +908,21 @@ public class MessageListActivity extends AppCompatActivity
         });
     }
 
-    private void setupAudioRecPopupContainerClickListener()
+    /** A tap anywhere on the recording popup stops the recording. */
+    private void setupAudioRecPopupStopListeners()
     {
-        audio_rec_popup_container.setOnClickListener(new View.OnClickListener()
+        final View.OnClickListener stop_on_tap = new View.OnClickListener()
         {
             @Override
             public void onClick(final View v)
             {
                 stop_recording_on_tap();
             }
-        });
-    }
+        };
 
-    private void setupAudioRecPopupTimeClickListener()
-    {
-        audio_rec_popup_time.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                stop_recording_on_tap();
-            }
-        });
-    }
-
-    private void setupAudioRecPopupButtonClickListener()
-    {
-        audio_rec_popup_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                stop_recording_on_tap();
-            }
-        });
+        audio_rec_popup_container.setOnClickListener(stop_on_tap);
+        audio_rec_popup_time.setOnClickListener(stop_on_tap);
+        audio_rec_popup_button.setOnClickListener(stop_on_tap);
     }
 
     private void setupMlButtonRecaudioLongClickListener()
