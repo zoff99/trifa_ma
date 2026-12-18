@@ -220,10 +220,6 @@ public class ShareActivity extends AppCompatActivity
                         int item_type = Integer.parseInt(result_friend_pubkey.substring(0, 1));
                         String item_id = result_friend_pubkey.substring(2);
 
-                        // Log.i(TAG, "type="+ type + " action=" + action + " item_type=" + item_type + " item_id="+item_id.length()+ " "+item_id);
-                        // Log.i(TAG, "onActivityResult:intent:" + intent);
-                        // Log.i(TAG, "onActivityResult:Intent.EXTRA_TEXT:" + intent.getStringExtra(Intent.EXTRA_TEXT));
-
                         if ((item_id.length() == TOX_PUBLIC_KEY_SIZE * 2) && (item_type == 0))
                         {
                             if (Intent.ACTION_SEND.equals(action) && type != null)
