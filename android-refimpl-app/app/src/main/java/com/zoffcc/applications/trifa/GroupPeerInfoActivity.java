@@ -106,121 +106,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         group_id = intent.getStringExtra("group_id");
         final long group_num = tox_group_by_groupid__wrapper(group_id);
 
-        profile_icon = (ImageView) findViewById(R.id.pi_profile_icon);
-
-        // size the avatar circle to about 70% of the view width
-        int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_70F);
-        ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
-        avatar_lp.width = avatar_size;
-        avatar_lp.height = avatar_size;
-        profile_icon.setLayoutParams(avatar_lp);
-        peer_toxid = (TextView) findViewById(R.id.pi_toxprvkey_textview);
-        peer_name = (TextView) findViewById(R.id.pi_nick_text);
-        group_peerrole_text = (TextView) findViewById(R.id.group_peerrole_text);
-        group_kickpeer_button = findViewById(R.id.group_kickpeer_button);
-        group_notification_silent_button = findViewById(R.id.group_notification_silent_button);
-        group_notification_state_icon = findViewById(R.id.group_notification_state_icon);
-        group_notification_state_text = (TextView) findViewById(R.id.group_notification_state_text);
-        group_notification_state_hint = (TextView) findViewById(R.id.group_notification_state_hint);
-        group_peerrole_select = findViewById(R.id.group_peerrole_select);
-        group_peerrole_set_button = findViewById(R.id.group_peerrole_set_button);
-        peer_first_join_text = findViewById(R.id.peer_first_join_text);
-
-        this.tox_ngc_group_role_items = new String[]{"---", "MODERATOR", "USER", "OBSERVER"};
-        ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(this, R.layout.info_spinner_item,
-                                                                tox_ngc_group_role_items);
-        adapter.setDropDownViewResource(R.layout.info_spinner_dropdown_item);
-        group_peerrole_select.setAdapter(adapter);
-
-        group_peerrole_select.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener()
-        {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id)
-            {
-                Log.i(TAG, "selected_new_role:" + parent.getItemAtPosition(position));
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent)
-            {
-
-            }
-        });
-
-        // "Apply" sends the role that is currently selected in the spinner.
-        group_peerrole_set_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View view)
-            {
-                apply_selected_role(group_num);
-            }
-        });
-
-        // Show the current state on the button, and ask before changing it.
-        update_notification_button();
-        group_notification_silent_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View view)
-            {
-                confirm_toggle_notifications();
-            }
-        });
-
-        // Kicking is destructive, so the button only opens a confirmation
-        // dialog; the real work happens in kick_peer_now().
-        group_kickpeer_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View view)
-            {
-                confirm_kick_peer(group_num);
-            }
-        });
-
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null)
-        {
-            getSupportActionBar().setTitle(R.string.info_peer_title);
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
-
-        pi_presence_dot = findViewById(R.id.pi_presence_dot);
-        pi_presence_text = (TextView) findViewById(R.id.pi_presence_text);
-        pi_ipaddr_text = (TextView) findViewById(R.id.pi_ipaddr_text);
-
-        ImageView copy_pubkey = (ImageView) findViewById(R.id.pi_copy_pubkey);
-        copy_pubkey.setOnClickListener(v -> copy_to_clipboard(peer_pubkey));
-
-        update_presence();
-        update_ip_address();
-
-        final Drawable d1 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
-                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
-        profile_icon.setImageDrawable(d1);
-
-        String peer_name_txt = tox_group_peer_get_name__wrapper(group_id, peer_pubkey);
-
-        if ((peer_name_txt == null) || (peer_name_txt.equals("")) || (peer_name_txt.equals("-1")))
-        {
-            peer_name_txt = "Unknown";
-        }
-
-        peer_toxid.setText(peer_pubkey);
-        peer_name.setText(peer_name_txt);
-
-        peer_first_join_text.setText("unknown");
-        try
-        {
-           GroupPeerDB peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(group_id).
-                    tox_group_peer_pubkeyEq(peer_pubkey).toList().get(0);
-            peer_first_join_text.setText(long_date_time_format(peer_from_db.first_join_timestamp));
-        }
-        catch (Exception e)
-        {
-        }
+        bind_kick_button(group_num);
 
         try
         {
@@ -269,6 +155,146 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         catch (Exception e2)
         {
             e2.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the kick button with a confirmation dialog. */
+    private void bind_kick_button(final long group_num)
+    {
+        try
+        {
+            bind_role_and_avatar(group_num);
+
+            // Kicking is destructive, so the button only opens a confirmation
+            // dialog; the real work happens in kick_peer_now().
+            group_kickpeer_button.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View view)
+                {
+                    confirm_kick_peer(group_num);
+                }
+            });
+
+            Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+            if (getSupportActionBar() != null)
+            {
+                getSupportActionBar().setTitle(R.string.info_peer_title);
+                getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            }
+
+            pi_presence_dot = findViewById(R.id.pi_presence_dot);
+            pi_presence_text = (TextView) findViewById(R.id.pi_presence_text);
+            pi_ipaddr_text = (TextView) findViewById(R.id.pi_ipaddr_text);
+
+            ImageView copy_pubkey = (ImageView) findViewById(R.id.pi_copy_pubkey);
+            copy_pubkey.setOnClickListener(v -> copy_to_clipboard(peer_pubkey));
+
+            update_presence();
+            update_ip_address();
+
+            final Drawable d1 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
+                    getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
+            profile_icon.setImageDrawable(d1);
+
+            String peer_name_txt = tox_group_peer_get_name__wrapper(group_id, peer_pubkey);
+
+            if ((peer_name_txt == null) || (peer_name_txt.equals("")) || (peer_name_txt.equals("-1")))
+            {
+                peer_name_txt = "Unknown";
+            }
+
+            peer_toxid.setText(peer_pubkey);
+            peer_name.setText(peer_name_txt);
+
+            peer_first_join_text.setText("unknown");
+            try
+            {
+               GroupPeerDB peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(group_id).
+                        tox_group_peer_pubkeyEq(peer_pubkey).toList().get(0);
+                peer_first_join_text.setText(long_date_time_format(peer_from_db.first_join_timestamp));
+            }
+            catch (Exception e)
+            {
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the avatar size and the role buttons. */
+    private void bind_role_and_avatar(final long group_num)
+    {
+        try
+        {
+            profile_icon = (ImageView) findViewById(R.id.pi_profile_icon);
+
+            // size the avatar circle to about 70% of the view width
+            int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_70F);
+            ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
+            avatar_lp.width = avatar_size;
+            avatar_lp.height = avatar_size;
+            profile_icon.setLayoutParams(avatar_lp);
+            peer_toxid = (TextView) findViewById(R.id.pi_toxprvkey_textview);
+            peer_name = (TextView) findViewById(R.id.pi_nick_text);
+            group_peerrole_text = (TextView) findViewById(R.id.group_peerrole_text);
+            group_kickpeer_button = findViewById(R.id.group_kickpeer_button);
+            group_notification_silent_button = findViewById(R.id.group_notification_silent_button);
+            group_notification_state_icon = findViewById(R.id.group_notification_state_icon);
+            group_notification_state_text = (TextView) findViewById(R.id.group_notification_state_text);
+            group_notification_state_hint = (TextView) findViewById(R.id.group_notification_state_hint);
+            group_peerrole_select = findViewById(R.id.group_peerrole_select);
+            group_peerrole_set_button = findViewById(R.id.group_peerrole_set_button);
+            peer_first_join_text = findViewById(R.id.peer_first_join_text);
+
+            this.tox_ngc_group_role_items = new String[]{"---", "MODERATOR", "USER", "OBSERVER"};
+            ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(this, R.layout.info_spinner_item,
+                                                                    tox_ngc_group_role_items);
+            adapter.setDropDownViewResource(R.layout.info_spinner_dropdown_item);
+            group_peerrole_select.setAdapter(adapter);
+
+            group_peerrole_select.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener()
+            {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id)
+                {
+                    Log.i(TAG, "selected_new_role:" + parent.getItemAtPosition(position));
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent)
+                {
+
+                }
+            });
+
+            // "Apply" sends the role that is currently selected in the spinner.
+            group_peerrole_set_button.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View view)
+                {
+                    apply_selected_role(group_num);
+                }
+            });
+
+            // Show the current state on the button, and ask before changing it.
+            update_notification_button();
+            group_notification_silent_button.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View view)
+                {
+                    confirm_toggle_notifications();
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
