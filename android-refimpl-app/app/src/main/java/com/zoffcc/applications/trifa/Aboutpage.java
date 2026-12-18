@@ -99,59 +99,7 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
                     setImage(R.drawable.web_hi_res_512).
                     addWebsite("https://github.com/zoff99/trifa_ma/blob/master/README.md");
 
-            String abis = "??";
-            try
-            {
-                abis = Build.SUPPORTED_ABIS[0];
-            }
-            catch(Exception e)
-            {
-                try
-                {
-                    abis = Build.CPU_ABI;
-                }
-                catch(Exception e2)
-                {
-                }
-            }
-
-            aboutPage.setDescription(getString(R.string.Aboutpage_5a) + "\n" + getString(R.string.Aboutpage_5b) + " " +
-                                     MainActivity.versionName + "\n\n" +
-                                     "Build: " + get_trifa_build_str()  + "\n" +
-                                     "BuildType: " + BuildConfig.BUILD_TYPE  + "\n" +
-                                     "TRIfA commit hash: " + BuildConfig.GitHash +
-                                     "\n" + "JNI commit hash: " + MainActivity.getNativeLibGITHASH() + "\n" +
-                                     "c-toxcore commit hash: " + MainActivity.getNativeLibTOXGITHASH() + "\n" +
-                                     "Android API Level: " + Build.VERSION.SDK_INT + "\n" +
-                                     "CPU ABI: " + abis);
-
-            Element tox_link = new Element();
-            tox_link.setTitle(getString(R.string.Aboutpage_6));
-            Intent tox_faq_page = new Intent(Intent.ACTION_VIEW, Uri.parse("https://tox.zoff.cc"));
-            tox_link.setIntent(tox_faq_page);
-            aboutPage.addItem(tox_link);
-
-
-            Element trifa_commit = new Element();
-            trifa_commit.setTitle("TRIfA commit hash link");
-            Intent trifa_commit_page = new Intent(Intent.ACTION_VIEW, Uri.parse(
-                    "https://github.com/zoff99/trifa_ma/commit/" + BuildConfig.GitHash));
-            trifa_commit.setIntent(trifa_commit_page);
-            aboutPage.addItem(trifa_commit);
-
-            Element jni_commit = new Element();
-            jni_commit.setTitle("JNI commit hash link");
-            Intent jni_commit_page = new Intent(Intent.ACTION_VIEW, Uri.parse(
-                    "https://github.com/zoff99/trifa_ma/commit/" + MainActivity.getNativeLibGITHASH()));
-            jni_commit.setIntent(jni_commit_page);
-            aboutPage.addItem(jni_commit);
-
-            Element ct_commit = new Element();
-            ct_commit.setTitle("c-toxcore commit hash link");
-            Intent ct_commit_page = new Intent(Intent.ACTION_VIEW, Uri.parse(
-                    "https://github.com/zoff99/c-toxcore/commit/" + MainActivity.getNativeLibTOXGITHASH()));
-            ct_commit.setIntent(ct_commit_page);
-            aboutPage.addItem(ct_commit);
+            add_about_page_links(aboutPage);
 
             //  --------------------------------
             Element el2 = null;
@@ -324,6 +272,64 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
             e.printStackTrace();
             Log.i(TAG, "onCreate:EE1:" + e.getMessage());
         }
+    }
+
+    /** Part of buildAboutPage(): adds the website, source code and commit links to the about page. */
+    private void add_about_page_links(final AboutPage aboutPage) throws Exception
+    {
+        String abis = "??";
+        try
+        {
+            abis = Build.SUPPORTED_ABIS[0];
+        }
+        catch(Exception e)
+        {
+            try
+            {
+                abis = Build.CPU_ABI;
+            }
+            catch(Exception e2)
+            {
+            }
+        }
+
+        aboutPage.setDescription(getString(R.string.Aboutpage_5a) + "\n" + getString(R.string.Aboutpage_5b) + " " +
+                                 MainActivity.versionName + "\n\n" +
+                                 "Build: " + get_trifa_build_str()  + "\n" +
+                                 "BuildType: " + BuildConfig.BUILD_TYPE  + "\n" +
+                                 "TRIfA commit hash: " + BuildConfig.GitHash +
+                                 "\n" + "JNI commit hash: " + MainActivity.getNativeLibGITHASH() + "\n" +
+                                 "c-toxcore commit hash: " + MainActivity.getNativeLibTOXGITHASH() + "\n" +
+                                 "Android API Level: " + Build.VERSION.SDK_INT + "\n" +
+                                 "CPU ABI: " + abis);
+
+        Element tox_link = new Element();
+        tox_link.setTitle(getString(R.string.Aboutpage_6));
+        Intent tox_faq_page = new Intent(Intent.ACTION_VIEW, Uri.parse("https://tox.zoff.cc"));
+        tox_link.setIntent(tox_faq_page);
+        aboutPage.addItem(tox_link);
+
+
+        Element trifa_commit = new Element();
+        trifa_commit.setTitle("TRIfA commit hash link");
+        Intent trifa_commit_page = new Intent(Intent.ACTION_VIEW, Uri.parse(
+                "https://github.com/zoff99/trifa_ma/commit/" + BuildConfig.GitHash));
+        trifa_commit.setIntent(trifa_commit_page);
+        aboutPage.addItem(trifa_commit);
+
+        Element jni_commit = new Element();
+        jni_commit.setTitle("JNI commit hash link");
+        Intent jni_commit_page = new Intent(Intent.ACTION_VIEW, Uri.parse(
+                "https://github.com/zoff99/trifa_ma/commit/" + MainActivity.getNativeLibGITHASH()));
+        jni_commit.setIntent(jni_commit_page);
+        aboutPage.addItem(jni_commit);
+
+        Element ct_commit = new Element();
+        ct_commit.setTitle("c-toxcore commit hash link");
+        Intent ct_commit_page = new Intent(Intent.ACTION_VIEW, Uri.parse(
+                "https://github.com/zoff99/c-toxcore/commit/" + MainActivity.getNativeLibTOXGITHASH()));
+        ct_commit.setIntent(ct_commit_page);
+        aboutPage.addItem(ct_commit);
     }
 
 
