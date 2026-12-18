@@ -9,7 +9,6 @@
     <color name="info_meta">#B1C7BE</color>
     <color name="info_accent">#3FBFA8</color>
     <color name="info_accent_soft">#22403A</color>
-    <color name="info_chip">#2B3A38</color>
     <color name="info_line">#2C3B39</color>
     <color name="info_input">#243A34</color>
     <color name="info_mono_bg">#20302C</color>
@@ -17,7 +16,6 @@
     <color name="info_danger_soft">#3A2624</color>
     <color name="info_header">#172725</color>
     <color name="info_on_header">#EDF5F2</color>
-    <color name="info_on_header2">#B1C7BE</color>
     <!-- touch ripple drawn on top of the info buttons -->
     <color name="info_ripple_danger">#4DFF8A80</color>
     <color name="info_ripple">#4D3FBFA8</color>

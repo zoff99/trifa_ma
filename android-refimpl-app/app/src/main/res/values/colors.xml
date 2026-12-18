@@ -9,17 +9,12 @@
     <!-- red round hang-up button in the ongoing call notification -->
     <color name="call_hangup_red">#E53935</color>
 
-    <color name="black_overlay">#66000000</color>
 
-    <color name="colorTextPrimary">#505050</color>
 
     <color name="textblock_link_color_for_orange">@android:color/holo_blue_dark</color>
     <color name="textblock_link_color_for_red">@android:color/holo_blue_bright</color>
 
-    <color name="date_bg_color">#EE3F51B5</color>
     <color name="fast_scroller_color">#3F51B5</color>
-    <color name="message_text_date_string_color">#FFFFFF</color>
-    <color name="scroll_date_header_color">#FFFFFF</color>
     <color name="message_list_scroll_to_bottom_fab_bg_normal">#9E9E9E</color>
     <color name="message_list_scroll_to_bottom_fab_bg_new_message">#FF4081</color>
     <color name="friend_select_pressed_color">#333F51B5</color>
@@ -330,9 +325,6 @@
     <color name="md_blue_grey_900">#263238</color>
 
     <!-- main list row card + meta chips -->
-    <color name="list_card_bg">#F2F2F2</color>
-    <color name="list_chip_bg">#E8EEF7</color>
-    <color name="list_chip_text">#33507A</color>
 
     <!-- swipe pin/unpin reveal icons: calm soft white while below the commit
          threshold, bright accent color once the swipe will commit on release.

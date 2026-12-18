@@ -16,9 +16,6 @@
     <color name="call_btn_neutral_icon">#E6EDF3</color>
     <color name="call_btn_active_bg">#FFFFFF</color>
     <color name="call_btn_active_icon">#101820</color>
-    <color name="call_label">#9AA7B0</color>
-    <color name="call_label_active">#FFFFFF</color>
-    <color name="call_label_end">#E5484D</color>
     <color name="call_label_accept">#2FBF71</color>
     <color name="call_bottom_scrim_start">#8C000000</color>
     <color name="call_bottom_scrim_end">#00000000</color>
