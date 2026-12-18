@@ -331,7 +331,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             return ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_USER.value;
         }
 
-        if ((((((role_str.equals("OBSERVER")))))))
+        if (role_str.equals("OBSERVER"))
         {
             return ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value;
         }

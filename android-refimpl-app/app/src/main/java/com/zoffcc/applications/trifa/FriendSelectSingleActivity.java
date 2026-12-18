@@ -351,7 +351,7 @@ public class FriendSelectSingleActivity extends AppCompatActivity
         {
             return BUCKET_PINNED;
         }
-        if ((((((e.online))))))
+        if (e.online)
         {
             return BUCKET_ONLINE;
         }

@@ -562,7 +562,7 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
                 {
                     return true;
                 }
-                if ((((((force_rebind))))))
+                if (force_rebind)
                 {
                     return false;
                 }
