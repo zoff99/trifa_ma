@@ -1444,12 +1444,6 @@ public class ConferenceAudioActivity extends AppCompatActivity
         }
     }
 
-    // actions to take when group audio starts:
-    static void on_groupaudio_started_actions()
-    {
-        set_audio_play_volume();
-    }
-
     // actions to take when group audio ends by:
     static void on_groupaudio_ended_actions(boolean close)
     {
