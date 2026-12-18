@@ -110,6 +110,8 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
 
         boolean is_image = mime != null && mime.startsWith("image/");
         boolean is_audio = mime != null && mime.startsWith("audio/");
+        // true for a video that can show one frame as a large picture
+        boolean is_video = ChatVideoBubble.can_show(mime, message.filename_fullpath);
 
         if (message.filedb_id == -1)
         {
@@ -123,7 +125,7 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
             // --------- file transferred OK ---------
             ChatFtOutgoingCard.show_state(itemView, ChatFtOutgoingCard.STATE_SENT);
 
-            bind_canceled_media(message, is_image, is_audio);
+            bind_canceled_media(message, is_image, is_audio, is_video);
         }
 
         AvatarHelper.fill_own_avatar_icon(context, img_avatar);
@@ -206,7 +208,8 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
     }
 
     /** Part of bindMessageList(): shows the player or picture of a canceled file. */
-    private void bind_canceled_media(final Message message, final boolean is_image, final boolean is_audio)
+    private void bind_canceled_media(final Message message, final boolean is_image, final boolean is_audio,
+                                     final boolean is_video)
     {
         try
         {
@@ -250,6 +253,17 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
                 bindMessageList_repeatedBlock1();
 
                 ft_preview_container_tap_opens_file(message);
+
+                if (is_video)
+                {
+                    // one large picture with a play mark instead of the file row, tap opens the viewer.
+                    // The file row above stays set up: it comes back if the video gives no picture
+                    final Intent viewer_intent = ChatVideoBubble.viewer_intent(context, message.filename_fullpath,
+                                                                               message.storage_frame_work);
+                    viewer_intent.putExtra("friend_pubkey", message.tox_friendpubkey);
+                    ChatVideoBubble.show(itemView, message.filename_fullpath, viewer_intent,
+                                         layout_message_container, onclick_listener, onlongclick_listener, false);
+                }
             }
         }
         catch (Exception e)
