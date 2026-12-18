@@ -1354,6 +1354,33 @@ public class HelperFriend
         }
     }
 
+    /**
+     * Reloads the whole friend list (friends, conferences and groups) a moment
+     * later on the UI thread. Can be called from any thread.
+     */
+    static void reload_friend_list_later()
+    {
+        try
+        {
+            if (MainActivity.main_handler_s == null)
+            {
+                return;
+            }
+            MainActivity.main_handler_s.post(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    add_all_friends_clear_wrapper(0);
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     static void add_all_friends_clear_wrapper(int delay)
     {
         try
