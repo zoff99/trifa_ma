@@ -56,34 +56,7 @@ public class ConferencePeerInfoActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_conference_peer_info);
-
-        Intent intent = getIntent();
-        peer_pubkey = intent.getStringExtra("peer_pubkey");
-        conf_id = intent.getStringExtra("conf_id");
-        tox_conference_by_confid__wrapper(conf_id);  // kept for side effects (was assigned to unused variable "conference_num")
-
-        profile_icon = (de.hdodenhof.circleimageview.CircleImageView) findViewById(R.id.pi_profile_icon);
-        peer_toxid = (TextView) findViewById(R.id.pi_toxprvkey_textview);
-        peer_name = (TextView) findViewById(R.id.pi_nick_text);
-
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-
-        final Drawable d1 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
-            getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
-        profile_icon.setImageDrawable(d1);
-
-        String peer_name_txt = tox_conference_peer_get_name__wrapper(conf_id, peer_pubkey);
-
-        if ((peer_name_txt == null) || (peer_name_txt.equals("")) || (peer_name_txt.equals("-1")))
-        {
-            peer_name_txt = "Unknown";
-        }
-
-        peer_toxid.setText(peer_pubkey);
-        peer_name.setText(peer_name_txt);
+        on_create_show_peer_info(savedInstanceState);
 
 
         try
@@ -210,6 +183,46 @@ public class ConferencePeerInfoActivity extends AppCompatActivity
         catch (Exception e2)
         {
             e2.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): shows the name and keys of the conference peer. */
+    private void on_create_show_peer_info(final Bundle savedInstanceState)
+    {
+        try
+        {
+            super.onCreate(savedInstanceState);
+            setContentView(R.layout.activity_conference_peer_info);
+
+            Intent intent = getIntent();
+            peer_pubkey = intent.getStringExtra("peer_pubkey");
+            conf_id = intent.getStringExtra("conf_id");
+            tox_conference_by_confid__wrapper(conf_id);  // kept for side effects (was assigned to unused variable "conference_num")
+
+            profile_icon = (de.hdodenhof.circleimageview.CircleImageView) findViewById(R.id.pi_profile_icon);
+            peer_toxid = (TextView) findViewById(R.id.pi_toxprvkey_textview);
+            peer_name = (TextView) findViewById(R.id.pi_nick_text);
+
+            Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+
+            final Drawable d1 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
+                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
+            profile_icon.setImageDrawable(d1);
+
+            String peer_name_txt = tox_conference_peer_get_name__wrapper(conf_id, peer_pubkey);
+
+            if ((peer_name_txt == null) || (peer_name_txt.equals("")) || (peer_name_txt.equals("-1")))
+            {
+                peer_name_txt = "Unknown";
+            }
+
+            peer_toxid.setText(peer_pubkey);
+            peer_name.setText(peer_name_txt);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 }
