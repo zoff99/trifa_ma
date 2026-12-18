@@ -59,22 +59,7 @@ public class ShareActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
-        super.onCreate(savedInstanceState);
-
-        setContentView(R.layout.activity_share);
-
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-
-        t1 = (TextView) findViewById(R.id.text1);
-        t1.setText("Share Content ...\nNot yet implemented via share.");
-
-        Log.i(TAG, "onCreate");
-
-        intent = getIntent();
-        // Log.i(TAG, "onCreate:intent=" + intent);
-        action = intent.getAction();
-        type = intent.getType();
+        on_create_read_share(savedInstanceState);
 
         if (!PREF__allow_file_sharing_to_trifa_via_intent)
         {
@@ -187,6 +172,34 @@ public class ShareActivity extends AppCompatActivity
         {
             e.printStackTrace();
             Log.i(TAG, "onCreate:EE:" + e.getMessage());
+        }
+    }
+
+    /** Part of onCreate(): reads what is being shared. */
+    private void on_create_read_share(final Bundle savedInstanceState)
+    {
+        try
+        {
+            super.onCreate(savedInstanceState);
+
+            setContentView(R.layout.activity_share);
+
+            Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+
+            t1 = (TextView) findViewById(R.id.text1);
+            t1.setText("Share Content ...\nNot yet implemented via share.");
+
+            Log.i(TAG, "onCreate");
+
+            intent = getIntent();
+            // Log.i(TAG, "onCreate:intent=" + intent);
+            action = intent.getAction();
+            type = intent.getType();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
