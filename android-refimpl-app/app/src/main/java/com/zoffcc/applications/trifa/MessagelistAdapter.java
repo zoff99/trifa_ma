@@ -158,18 +158,7 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
     // used by the swipe-to-quote callback: read the item at a position safely
     public com.zoffcc.applications.sorm.Message get_message_item(int position)
     {
-        try
-        {
-            if ((position >= 0) && (position < this.messagelistitems.size()))
-            {
-                return this.messagelistitems.get(position);
-            }
-        }
-        catch (Exception e)
-        {
-            Log.i(TAG, "get_message_item:" + e.getMessage());
-        }
-        return null;
+        return ChatUI.item_at(this.messagelistitems, position);
     }
 
     @Override
@@ -446,15 +435,7 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
     @Override
     public int getItemCount()
     {
-        if (this.messagelistitems != null)
-        {
-            // Log.i(TAG, "getItemCount:" + this.messagelistitems.size());
-            return this.messagelistitems.size();
-        }
-        else
-        {
-            return 0;
-        }
+        return ChatUI.size_of(this.messagelistitems);
     }
 
     public void add_list_clear(List<com.zoffcc.applications.sorm.Message> new_items)
@@ -796,18 +777,7 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
 
     public boolean is_only_emojis_cached(int position, String text)
     {
-        int idx = only_emojis_cache.indexOfKey(position);
-        if (idx >= 0)
-        {
-            Boolean v = only_emojis_cache.valueAt(idx);
-            if (v != null)
-            {
-                return v;
-            }
-        }
-        boolean result = com.vanniktech.emoji.EmojiUtils.isOnlyEmojis(text);
-        only_emojis_cache.put(position, result);
-        return result;
+        return ChatUI.is_only_emojis_cached(only_emojis_cache, position, text);
     }
 
     public String getDateHeaderText(int position)
