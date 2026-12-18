@@ -1,7 +1,6 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -9,12 +8,10 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import com.l4digital.fastscroll.FastScrollRecyclerView;
 import com.zoffcc.applications.sorm.GroupMessage;
 import com.zoffcc.applications.sorm.Message;
-import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_FILE;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
@@ -113,7 +110,7 @@ public class MediaGalleryActivity extends AppCompatActivity
 
                 for (Message m_orig : friendMsgs)
                 {
-                    if (!(m_orig.filename_fullpath != null && isImage(m_orig.filename_fullpath)))
+                    if (!(m_orig.filename_fullpath != null && ImageFiles.is_image(MediaGalleryActivity.this, m_orig.filename_fullpath)))
                     {
                         continue;
                     }
@@ -155,7 +152,7 @@ public class MediaGalleryActivity extends AppCompatActivity
     {
         for (GroupMessage gm : groupMsgs)
         {
-            if (!(gm.filename_fullpath != null && isImage(gm.filename_fullpath)))
+            if (!(gm.filename_fullpath != null && ImageFiles.is_image(MediaGalleryActivity.this, gm.filename_fullpath)))
             {
                 continue;
             }
@@ -186,54 +183,6 @@ public class MediaGalleryActivity extends AppCompatActivity
             allImages.add(m);
 
         }
-    }
-
-    private boolean isImage(String path)
-    {
-        if (path == null)
-        {
-            return false;
-        }
-        try
-        {
-            String lower = path.toLowerCase(Locale.US);
-
-            // Fast extension check (helps with URIs that have extensions at the end)
-            if (lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") ||
-                lower.endsWith(".gif") || lower.endsWith(".bmp") || lower.endsWith(".webp") ||
-                lower.endsWith(".heic") || lower.endsWith(".heif"))
-                {
-                return true;
-            }
-
-            // MIME type from name
-            String mimeType = URLConnection.guessContentTypeFromName(lower);
-            if (mimeType != null && mimeType.startsWith("image/"))
-            {
-                return true;
-            }
-
-            // Content resolver for URIs (Crucial for SAF files)
-            if (lower.startsWith("content://"))
-            {
-                try
-                {
-                    String type = getContentResolver().getType(Uri.parse(path));
-                    if (type != null && type.startsWith("image/"))
-                    {
-                        return true;
-                    }
-                }
-                catch (Exception ignored)
-                {
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-        return false;
     }
 
     public void openImageInViewer(Message_for_img msg)
