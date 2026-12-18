@@ -555,9 +555,15 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 e.printStackTrace();
             }
 
-            text_sqlstats.setText("Database:\n" + "Messages: " + num_msgs + "\nConference Messages: " + num_confmsgs +
-                                  "\nGroup Messages: " + num_groupmsgs + "\nFriends: " + num_dbfriends + "\nConferences: " +
-                                  num_dbconfs + "\nGroups: " + num_dbgroups + "\n\n" + vfs_size + "\n\n" + dbmain_size);
+            final String stats_text = getString(R.string.maint_db_title) + "\n" +
+                                      getString(R.string.info_messages_count) + " " + num_msgs + "\n" +
+                                      getString(R.string.maint_db_conf_messages) + " " + num_confmsgs + "\n" +
+                                      getString(R.string.maint_db_group_messages) + " " + num_groupmsgs + "\n" +
+                                      getString(R.string.maint_db_friends) + " " + num_dbfriends + "\n" +
+                                      getString(R.string.maint_db_conferences) + " " + num_dbconfs + "\n" +
+                                      getString(R.string.maint_db_groups) + " " + num_dbgroups + "\n\n" +
+                                      vfs_size + "\n\n" + dbmain_size;
+            text_sqlstats.setText(stats_text);
 
             maint_handler_s = maint_handler;
         }
@@ -577,7 +583,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 if (button_test_ringtone_start == true)
                 {
                     button_test_ringtone_start = false;
-                    button_test_ringtone.setText("-- stop Ringtone --");
+                    button_test_ringtone.setText(R.string.maint_ringtone_stop);
 
                     try
                     {
@@ -608,7 +614,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 else
                 {
                     button_test_ringtone_start = true;
-                    button_test_ringtone.setText("test Ringtone sound");
+                    button_test_ringtone.setText(R.string.layout___test_ringtone_sound);
                     try
                     {
                         mMediaPlayer.stop();
@@ -686,10 +692,10 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 try
                 {
                     AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle("Show Passwords");
-                    builder.setMessage("This will show the Database and Tox passwords");
+                    builder.setTitle(R.string.maint_show_pw_title);
+                    builder.setMessage(R.string.maint_show_pw_message);
 
-                    builder.setPositiveButton("Yes, I really want to see the passwords in clear text",
+                    builder.setPositiveButton(R.string.maint_show_pw_yes,
                                               new DialogInterface.OnClickListener()
                                               {
                                                   public void onClick(DialogInterface dialog, int id)
@@ -699,7 +705,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                                       startActivity(intent);
                                                   }
                                               });
-                    builder.setNegativeButton("Cancel", null);
+                    builder.setNegativeButton(R.string.cancel, null);
 
                     // create and show the alert dialog
                     AlertDialog dialog = builder.create();
@@ -742,10 +748,10 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 try
                 {
                     AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle("Import Tox Savedata");
-                    builder.setMessage("Select a Tox Savedata file to import. This will wipe all current data and replace it with the imported save.");
+                    builder.setTitle(R.string.maint_import_title);
+                    builder.setMessage(R.string.maint_import_message);
 
-                    builder.setPositiveButton("Select File & Import",
+                    builder.setPositiveButton(R.string.maint_import_select,
                                               new DialogInterface.OnClickListener()
                                               {
                                                   public void onClick(DialogInterface dialog, int id)
@@ -786,12 +792,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                                                               @Override
                                                                               public void onError(String message)
                                                                               {
-                                                                                  display_toast("Import failed: " + message, false, VALUE_800);
+                                                                                  display_toast(UiFormat.text(R.string.maint_import_failed) + " " + message, false, VALUE_800);
                                                                               }
                                                                           });
                                                   }
                                               });
-                    builder.setNegativeButton("Cancel", null);
+                    builder.setNegativeButton(R.string.cancel, null);
 
                     // create and show the alert dialog
                     AlertDialog dialog = builder.create();
@@ -909,11 +915,11 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 try
                 {
                     AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle("Export Encrypted Chats");
-                    builder.setMessage("Your Encrypted Chats will be exported unencrypted to this location:" + "\n\n" +
+                    builder.setTitle(R.string.maint_export_chats_title);
+                    builder.setMessage(UiFormat.text(R.string.maint_export_chats_message) + "\n\n" +
                                        MainActivity.SD_CARD_FILES_EXPORT_DIR + SD_CARD_ENC_CHATS_EXPORT_DIR);
 
-                    builder.setPositiveButton("Yes, I want to export", new DialogInterface.OnClickListener()
+                    builder.setPositiveButton(R.string.export_yes, new DialogInterface.OnClickListener()
                     {
                         public void onClick(DialogInterface dialog, int id)
                         {
@@ -921,7 +927,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                             return;
                         }
                     });
-                    builder.setNegativeButton("Cancel", null);
+                    builder.setNegativeButton(R.string.cancel, null);
 
                     AlertDialog dialog = builder.create();
                     dialog.show();
@@ -944,12 +950,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 try
                 {
                     AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle("Export Encrypted Files");
+                    builder.setTitle(R.string.maint_export_files_title);
                     builder.setMessage(
-                            "Your Encrypted received files will be exported unencrypted to this location:" + "\n\n" +
+                            UiFormat.text(R.string.maint_export_files_message) + "\n\n" +
                             MainActivity.SD_CARD_FILES_EXPORT_DIR + SD_CARD_ENC_FILES_EXPORT_DIR);
 
-                    builder.setPositiveButton("Yes, I want to export", new DialogInterface.OnClickListener()
+                    builder.setPositiveButton(R.string.export_yes, new DialogInterface.OnClickListener()
                     {
                         public void onClick(DialogInterface dialog, int id)
                         {
@@ -957,7 +963,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                             return;
                         }
                     });
-                    builder.setNegativeButton("Cancel", null);
+                    builder.setNegativeButton(R.string.cancel, null);
 
                     AlertDialog dialog = builder.create();
                     dialog.show();
@@ -980,11 +986,10 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 try
                 {
                     AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle("Report a bug");
-                    builder.setMessage(
-                            "This will open a webbrowser to github.com and let you report a bug or issue");
+                    builder.setTitle(R.string.maint_bug_title);
+                    builder.setMessage(R.string.maint_bug_message);
 
-                    builder.setPositiveButton("Yes, I want to report a bug", new DialogInterface.OnClickListener()
+                    builder.setPositiveButton(R.string.maint_bug_yes, new DialogInterface.OnClickListener()
                     {
                         public void onClick(DialogInterface dialog, int id)
                         {
@@ -1015,7 +1020,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                             v.getContext().startActivity(intent);
                         }
                     });
-                    builder.setNegativeButton("Cancel", null);
+                    builder.setNegativeButton(R.string.cancel, null);
 
                     AlertDialog dialog = builder.create();
                     dialog.show();
@@ -1728,13 +1733,13 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             }
             catch (android.content.ActivityNotFoundException e)
             {
-                Toast.makeText(c, "No apps found to handle text sharing.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(c, R.string.maint_no_share_app, Toast.LENGTH_SHORT).show();
             }
 
         }
         else
         {
-            Toast.makeText(c, "No tombstones found to share.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(c, R.string.maint_no_tombstones, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -1988,7 +1993,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         button_test_ringtone_start = true;
         try
         {
-            button_test_ringtone.setText("test Ringtone sound");
+            button_test_ringtone.setText(R.string.layout___test_ringtone_sound);
         }
         catch (Exception e)
         {
@@ -2368,13 +2373,13 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             final boolean hasDir = exporter.hasDirectorySelected();
 
             AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-            builder.setTitle("Export Tox Savedata");
+            builder.setTitle(R.string.maint_export_save_title);
 
             if (hasDir)
             {
-                builder.setMessage("Tox Savedata File will be exported unencrypted to the previously selected folder.");
+                builder.setMessage(R.string.maint_export_save_prev_folder);
 
-                builder.setPositiveButton("Export", new DialogInterface.OnClickListener()
+                builder.setPositiveButton(R.string.layout___export, new DialogInterface.OnClickListener()
                 {
                     public void onClick(DialogInterface dialog, int id)
                     {
@@ -2383,7 +2388,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                     }
                 });
 
-                builder.setNeutralButton("Change directory & Export", new DialogInterface.OnClickListener()
+                builder.setNeutralButton(R.string.maint_export_save_change_dir, new DialogInterface.OnClickListener()
                 {
                     public void onClick(DialogInterface dialog, int id)
                     {
@@ -2394,9 +2399,9 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             }
             else
             {
-                builder.setMessage("Tox Savedata File will be exported unencrypted. Please select a destination folder.");
+                builder.setMessage(R.string.maint_export_save_select_msg);
 
-                builder.setPositiveButton("Select Folder & Export", new DialogInterface.OnClickListener()
+                builder.setPositiveButton(R.string.maint_export_save_select, new DialogInterface.OnClickListener()
                 {
                     public void onClick(DialogInterface dialog, int id)
                     {
@@ -2406,7 +2411,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 });
             }
 
-            builder.setNegativeButton("Cancel", null);
+            builder.setNegativeButton(R.string.cancel, null);
             AlertDialog dialog = builder.create();
             dialog.show();
         }
@@ -2595,7 +2600,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         @Override
         protected void onPreExecute()
         {
-            dialog.setMessage("exporting ...");
+            dialog.setMessage(UiFormat.text(R.string.export_running));
             dialog.setCancelable(false);
             dialog.show();
         }
@@ -2771,7 +2776,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 dialog.dismiss();
             }
 
-            Toast.makeText(c, "export ready", Toast.LENGTH_LONG).show();
+            Toast.makeText(c, R.string.export_ready, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -2789,7 +2794,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         @Override
         protected void onPreExecute()
         {
-            dialog.setMessage("exporting ...");
+            dialog.setMessage(UiFormat.text(R.string.export_running));
             dialog.setCancelable(false);
             dialog.show();
         }
@@ -2858,7 +2863,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 dialog.dismiss();
             }
 
-            Toast.makeText(c, "export ready", Toast.LENGTH_LONG).show();
+            Toast.makeText(c, R.string.export_ready, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -3147,7 +3152,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 {
                     builder.setTitle(R.string.outgoing_path_migration_error_title);
                     builder.setMessage(activity.getString(R.string.outgoing_path_migration_error_message,
-                                                        "unknown error"));
+                                                        activity.getString(R.string.maint_unknown_error)));
                 }
                 else if (result.total_rows() == 0)
                 {

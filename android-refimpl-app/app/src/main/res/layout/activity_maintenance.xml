@@ -179,7 +179,7 @@
                 android:layout_marginTop="10dp"
                 android:background="@drawable/rounded_blue_bg"
                 android:padding="5dp"
-                android:text="Database Stats:\nMesssages: 102"
+                tools:text="Database Stats:\nMesssages: 102"
                 android:textColor="@color/text_on_blue_color"
                 android:textSize="16sp"/>
 
@@ -420,7 +420,7 @@
                 android:textAlignment="center"
                 android:gravity="center_horizontal"
                 android:padding="5dp"
-                android:text="---- DEBUG INFORMATION ----"
+                android:text="@string/maint_debug_header"
                 android:background="@null"
                 android:textColor="@color/md_black_1000"
                 android:textSize="16sp"/>
@@ -434,7 +434,7 @@
                 android:layout_marginRight="25dp"
                 android:layout_marginTop="10dp"
                 android:padding="5dp"
-                android:text="-- DEBUG --"
+                tools:text="-- DEBUG --"
                 android:background="@null"
                 android:textColor="@color/md_black_1000"
                 android:textSize="16sp"/>
