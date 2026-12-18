@@ -198,11 +198,6 @@ public class HelperGeneric
     private static final int VALUE_1000 = 1000;
     private static final int VALUE_3 = 3;
     private static final double VALUE_0_5 = 0.5;
-    private static final double VALUE_2_2 = 2.2;
-    private static final double VALUE_255_0 = 255.0;
-    private static final double VALUE_0_2126 = 0.2126;
-    private static final double VALUE_0_7152 = 0.7152;
-    private static final double VALUE_0_0722 = 0.0722;
     private static final double VALUE_0_299 = 0.299;
     private static final double VALUE_0_587 = 0.587;
     private static final double VALUE_0_114 = 0.114;
@@ -214,11 +209,9 @@ public class HelperGeneric
     private static final int VALUE_1_000_000 = 1_000_000;
     private static final int VALUE_2000 = 2000;
     private static final int SLEEP_MS_50 = 50;
-    private static final int VALUE_60000 = 60000;
     private static final float VALUE_12F = 12f;
     private static final float VALUE_16F = 16f;
     private static final int VALUE_7 = 7;
-    private static final int VALUE_128 = 128;
     private static final int VALUE_65535 = 65535;
     private static final int VALUE_8 = 8;
     private static final int VALUE_6 = 6;
@@ -258,7 +251,6 @@ public class HelperGeneric
     static byte[] buf_video_send_frame = null;
     static long last_log_battery_savings_criteria_ts = -1;
     static long update_savedata_file_wrapper_throttled_last_trigger_ts = 0;
-    static long update_savedata_file_wrapper_last_ts = 0;
 
     // ---- battery saving sleep prevention ring buffer ----
     static final int BATTERY_SLEEP_LOG_MAX_ENTRIES = 300;
