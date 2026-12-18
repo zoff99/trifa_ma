@@ -972,21 +972,7 @@ public class MessageListFragment extends Fragment
                         limit(PREF__message_paging_num_msgs_per_page).
                         toList();
 
-                if (ml != null)
-                {
-                    Collections.reverse(ml);
-
-                    // dummy entry at the top: clicking it loads the full history
-                    Message m_load_all = new Message();
-                    m_load_all.tox_friendpubkey = TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY;
-                    m_load_all.msg_idv3_hash = MESSAGE_PAGING_LOAD_ALL_HASH;
-                    m_load_all.is_new = false;
-                    m_load_all.direction = 0;
-                    m_load_all.text = "Load all messages (" + older_messages_count + " older)";
-                    ml.add(0, m_load_all);
-                }
-
-                HelperGeneric.perf_log(TAG, "friend/query:select-limited rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
+                add_load_all_entry(perf_t0, perf_t, ml, older_messages_count);
                 return ml;
             }
         }
@@ -1032,6 +1018,33 @@ public class MessageListFragment extends Fragment
         }
         HelperGeneric.perf_log(TAG, "friend/query:select-full-or-search rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
         return ml;
+    }
+
+    /** Part of get_messages(): adds the "load all messages" entry at the top. */
+    private void add_load_all_entry(final long perf_t0, final long perf_t, final List<com.zoffcc.applications.sorm.Message> ml, final int older_messages_count)
+    {
+        try
+        {
+            if (ml != null)
+            {
+                Collections.reverse(ml);
+
+                // dummy entry at the top: clicking it loads the full history
+                Message m_load_all = new Message();
+                m_load_all.tox_friendpubkey = TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY;
+                m_load_all.msg_idv3_hash = MESSAGE_PAGING_LOAD_ALL_HASH;
+                m_load_all.is_new = false;
+                m_load_all.direction = 0;
+                m_load_all.text = "Load all messages (" + older_messages_count + " older)";
+                ml.add(0, m_load_all);
+            }
+
+            HelperGeneric.perf_log(TAG, "friend/query:select-limited rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private int get_messages_count_full()
