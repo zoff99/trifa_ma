@@ -131,39 +131,9 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
             // video or any other file: type icon, tap on the tile opens the file
             ft_file_icon.setVisibility(View.VISIBLE);
             ft_preview_image.setVisibility(View.GONE);
-            bind_tile_opens_file(message);
+            ChatUI.bind_group_file_tile(ft_preview_container, layout_message_container, message, onclick_listener,
+                                        onlongclick_listener);
         }
-    }
-
-    /**
-     * Tap on the icon tile opens the file (same dialog as in the tab lists).
-     * While messages are selected, the tap selects instead.
-     */
-    private void bind_tile_opens_file(final GroupMessage message)
-    {
-        ft_preview_container.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    if (!selected_group_messages.isEmpty())
-                    {
-                        onclick_listener.onClick(layout_message_container);
-                    }
-                    else
-                    {
-                        HelperFiletransfer.open_file_message(v.getContext(), ChatTabPanel.message_from_group(message));
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
-        ft_preview_container.setOnLongClickListener(onlongclick_listener);
     }
 
     @Override
