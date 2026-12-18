@@ -82,18 +82,9 @@ public class FriendSelectSingle
         return type;
     }
 
-    public String getPK()
-    {
-        return pubkey;
-    }
-
     public boolean isPinned()
     {
         return pinned;
     }
 
-    public boolean isOnline()
-    {
-        return online;
-    }
 }
