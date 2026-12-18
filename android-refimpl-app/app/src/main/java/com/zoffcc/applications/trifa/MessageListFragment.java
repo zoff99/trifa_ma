@@ -76,7 +76,6 @@ public class MessageListFragment extends Fragment
     // reset to false every time the chat is opened (see reset_paging())
     static boolean load_all_messages = false;
     static int messages_count_old = 0;
-    static int count_messages_full = 0;
     static boolean faded_in = false;
     TextView scrollDateHeader = null;
     ConversationDateHeader conversationDateHeader = null;
