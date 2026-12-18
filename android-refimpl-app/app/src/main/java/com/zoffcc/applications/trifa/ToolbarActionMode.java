@@ -275,165 +275,269 @@ public class ToolbarActionMode implements ActionMode.Callback
         switch (item.getItemId())
         {
             case R.id.action_delete:
-                // ask for confirmation first: accidental taps must not delete
-                // messages. action_active=true keeps the selection alive while
-                // the dialog is up (also if the action mode is closed with X
-                // in the meantime). the delete itself only runs on confirm.
-                action_active = true;
-                confirm_and_delete_selected_messages(mode);
+                on_action_delete(mode);
                 break;
 
             case R.id.action_reply:
-                action_active = false;
-                if (MainActivity.message_list_activity != null && !MainActivity.selected_messages_text_only.isEmpty())
-                {
-                    long id = MainActivity.selected_messages_text_only.iterator().next();
-                    Message m = TrifaToxService.orma.selectFromMessage().idEq(id).get(0);
-                    MessageListActivity.add_quote_message_text(m.text);
-                }
-                else if (MainActivity.group_message_list_activity != null && !MainActivity.selected_group_messages_text_only.isEmpty())
-                {
-                    long id = MainActivity.selected_group_messages_text_only.iterator().next();
-                    com.zoffcc.applications.sorm.GroupMessage m = TrifaToxService.orma.selectFromGroupMessage().idEq(id).get(0);
-                    GroupMessageListActivity.add_quote_group_message_text(m.text);
-                }
-                else if (MainActivity.conference_message_list_activity != null && !MainActivity.selected_conference_messages.isEmpty())
-                {
-                    long id = MainActivity.selected_conference_messages.iterator().next();
-                    com.zoffcc.applications.sorm.ConferenceMessage m = TrifaToxService.orma.selectFromConferenceMessage().idEq(id).get(0);
-                    ConferenceMessageListActivity.add_quote_conf_message_text(m.text);
-                }
-                mode.finish();
+                on_action_reply(mode);
                 break;
 
             case R.id.action_copy:
-                action_active = true;
-                // Toast.makeText(context, "You selected Copy menu.", Toast.LENGTH_SHORT).show(); // Show toast
-                if ((selected_conference_messages.isEmpty()) && (MainActivity.conference_message_list_activity == null))
-                {
-                    if ((selected_group_messages.isEmpty()) && (MainActivity.group_message_list_activity == null))
-                    {
-                        // normal chat view
-                        copy_selected_messages(context);
-                    }
-                    else
-                    {
-                        // group chat view
-                        copy_selected_group_messages(context);
-                    }
-                }
-                else
-                {
-                    // conference view
-                    copy_selected_conference_messages(context);
-                }
-                mode.finish(); // Finish action mode
+                on_action_copy(mode);
                 break;
 
             case R.id.action_save:
-                if ((selected_group_messages.isEmpty()) && (MainActivity.group_message_list_activity == null))
-                {
-                    // normal chat view: the SAF export consumes the selection
-                    // and clears it when the export finishes or is cancelled
-                    action_active = true;
-                    save_selected_messages(context);
-                }
-                else
-                {
-                    // group chat view: the SAF export consumes the selection
-                    // and clears it when the export finishes or is cancelled
-                    action_active = true;
-                    save_selected_group_messages(context);
-                }
-
-                mode.finish(); // Finish action mode
+                on_action_save(mode);
                 break;
 
             case R.id.action_share:
-                // sharing does not consume the selection: let the action mode
-                // cleanup clear it, so no rows stay highlighted
-                action_active = false;
-                if (MainActivity.message_list_activity != null)
-                {
-                    HelperShare.share_selected_messages(MainActivity.message_list_activity);
-                }
-                else if (MainActivity.group_message_list_activity != null)
-                {
-                    HelperShare.share_selected_group_messages(MainActivity.group_message_list_activity);
-                }
-                mode.finish(); // Finish action mode
+                on_action_share(mode);
                 break;
 
             case R.id.action_info:
-                // the info dialog does not consume the selection: let the
-                // action mode cleanup clear it, so no rows stay highlighted
-                // after the dialog is dismissed
-                action_active = false;
+                on_action_info(mode);
+                break;
 
-                if ((selected_conference_messages.isEmpty()) && (MainActivity.conference_message_list_activity == null))
+            case R.id.action_show_in_chat:
+                on_action_show_in_chat(mode);
+                break;
+
+            case R.id.action_fullscreen:
+                on_action_fullscreen(mode);
+                break;
+        }
+        return false;
+    }
+
+    /** Delete: asks first, then deletes the selected messages. */
+    private void on_action_delete(final ActionMode mode)
+    {
+        try
+        {
+            // ask for confirmation first: accidental taps must not delete
+            // messages. action_active=true keeps the selection alive while
+            // the dialog is up (also if the action mode is closed with X
+            // in the meantime). the delete itself only runs on confirm.
+            action_active = true;
+            confirm_and_delete_selected_messages(mode);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Reply: quotes the selected text message in the input field. */
+    private void on_action_reply(final ActionMode mode)
+    {
+        try
+        {
+            action_active = false;
+            if (MainActivity.message_list_activity != null && !MainActivity.selected_messages_text_only.isEmpty())
+            {
+                long id = MainActivity.selected_messages_text_only.iterator().next();
+                Message m = TrifaToxService.orma.selectFromMessage().idEq(id).get(0);
+                MessageListActivity.add_quote_message_text(m.text);
+            }
+            else if (MainActivity.group_message_list_activity != null && !MainActivity.selected_group_messages_text_only.isEmpty())
+            {
+                long id = MainActivity.selected_group_messages_text_only.iterator().next();
+                com.zoffcc.applications.sorm.GroupMessage m = TrifaToxService.orma.selectFromGroupMessage().idEq(id).get(0);
+                GroupMessageListActivity.add_quote_group_message_text(m.text);
+            }
+            else if (MainActivity.conference_message_list_activity != null && !MainActivity.selected_conference_messages.isEmpty())
+            {
+                long id = MainActivity.selected_conference_messages.iterator().next();
+                com.zoffcc.applications.sorm.ConferenceMessage m = TrifaToxService.orma.selectFromConferenceMessage().idEq(id).get(0);
+                ConferenceMessageListActivity.add_quote_conf_message_text(m.text);
+            }
+            mode.finish();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Copy: copies the selected messages to the clipboard. */
+    private void on_action_copy(final ActionMode mode)
+    {
+        try
+        {
+            action_active = true;
+            // Toast.makeText(context, "You selected Copy menu.", Toast.LENGTH_SHORT).show(); // Show toast
+            if ((selected_conference_messages.isEmpty()) && (MainActivity.conference_message_list_activity == null))
+            {
+                if ((selected_group_messages.isEmpty()) && (MainActivity.group_message_list_activity == null))
                 {
-                    if ((selected_group_messages.isEmpty()) && (MainActivity.group_message_list_activity == null))
+                    // normal chat view
+                    copy_selected_messages(context);
+                }
+                else
+                {
+                    // group chat view
+                    copy_selected_group_messages(context);
+                }
+            }
+            else
+            {
+                // conference view
+                copy_selected_conference_messages(context);
+            }
+            mode.finish(); // Finish action mode
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Save: exports the selected messages to a file. */
+    private void on_action_save(final ActionMode mode)
+    {
+        try
+        {
+            if ((selected_group_messages.isEmpty()) && (MainActivity.group_message_list_activity == null))
+            {
+                // normal chat view: the SAF export consumes the selection
+                // and clears it when the export finishes or is cancelled
+                action_active = true;
+                save_selected_messages(context);
+            }
+            else
+            {
+                // group chat view: the SAF export consumes the selection
+                // and clears it when the export finishes or is cancelled
+                action_active = true;
+                save_selected_group_messages(context);
+            }
+
+            mode.finish(); // Finish action mode
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Share: shares the selected messages with another app. */
+    private void on_action_share(final ActionMode mode)
+    {
+        try
+        {
+            // sharing does not consume the selection: let the action mode
+            // cleanup clear it, so no rows stay highlighted
+            action_active = false;
+            if (MainActivity.message_list_activity != null)
+            {
+                HelperShare.share_selected_messages(MainActivity.message_list_activity);
+            }
+            else if (MainActivity.group_message_list_activity != null)
+            {
+                HelperShare.share_selected_group_messages(MainActivity.group_message_list_activity);
+            }
+            mode.finish(); // Finish action mode
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Info: shows the details of the selected messages. */
+    private void on_action_info(final ActionMode mode)
+    {
+        try
+        {
+            // the info dialog does not consume the selection: let the
+            // action mode cleanup clear it, so no rows stay highlighted
+            // after the dialog is dismissed
+            action_active = false;
+
+            if ((selected_conference_messages.isEmpty()) && (MainActivity.conference_message_list_activity == null))
+            {
+                if ((selected_group_messages.isEmpty()) && (MainActivity.group_message_list_activity == null))
+                {
+                    // normal chat view: one message gets the Info sheet
+                    if (MainActivity.selected_messages.size() == 1)
                     {
-                        // normal chat view: one message gets the Info sheet
-                        if (MainActivity.selected_messages.size() == 1)
-                        {
-                            final long info_id = MainActivity.selected_messages.iterator().next();
-                            final Message info_message = TrifaToxService.orma.selectFromMessage().
-                                    idEq(info_id).get(0);
-                            ChatMessageSheet.show_info(context, info_message);
-                        }
-                        else
-                        {
-                            show_select_message_info(context);
-                        }
+                        final long info_id = MainActivity.selected_messages.iterator().next();
+                        final Message info_message = TrifaToxService.orma.selectFromMessage().
+                                idEq(info_id).get(0);
+                        ChatMessageSheet.show_info(context, info_message);
                     }
                     else
                     {
-                        // group chat view: one message gets the Info sheet
-                        if (MainActivity.selected_group_messages.size() == 1)
-                        {
-                            final long info_id = MainActivity.selected_group_messages.iterator().next();
-                            final com.zoffcc.applications.sorm.GroupMessage info_message =
-                                    TrifaToxService.orma.selectFromGroupMessage().idEq(info_id).get(0);
-                            ChatMessageSheet.show_group_info(context, info_message);
-                        }
-                        else
-                        {
-                            show_select_group_message_info(context);
-                        }
+                        show_select_message_info(context);
                     }
                 }
                 else
                 {
-                    // conference view
-                    show_select_conference_message_info(context);
+                    // group chat view: one message gets the Info sheet
+                    if (MainActivity.selected_group_messages.size() == 1)
+                    {
+                        final long info_id = MainActivity.selected_group_messages.iterator().next();
+                        final com.zoffcc.applications.sorm.GroupMessage info_message =
+                                TrifaToxService.orma.selectFromGroupMessage().idEq(info_id).get(0);
+                        ChatMessageSheet.show_group_info(context, info_message);
+                    }
+                    else
+                    {
+                        show_select_group_message_info(context);
+                    }
                 }
-                mode.finish(); // Finish action mode
-                break;
-
-            case R.id.action_show_in_chat:
-                // jumping does not consume the selection: let the action
-                // mode cleanup clear it, so no rows stay highlighted
-                action_active = false;
-                final long show_id = get_show_in_chat_message_id();
-                mode.finish(); // Finish action mode
-                if (show_id >= 0)
-                {
-                    ChatTabPanel.show_in_open_chat(show_id);
-                }
-                break;
-
-            case R.id.action_fullscreen:
-                // the fullscreen reader does not consume the selection: let
-                // the action mode cleanup clear it, so no rows stay
-                // highlighted when coming back
-                action_active = false;
-                // show the single selected text message full screen for reading
-                show_selected_message_fullscreen(context);
-                mode.finish(); // Finish action mode
-                break;
+            }
+            else
+            {
+                // conference view
+                show_select_conference_message_info(context);
+            }
+            mode.finish(); // Finish action mode
         }
-        return false;
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Show in chat: jumps to the selected entry in the chat. */
+    private void on_action_show_in_chat(final ActionMode mode)
+    {
+        try
+        {
+            // jumping does not consume the selection: let the action
+            // mode cleanup clear it, so no rows stay highlighted
+            action_active = false;
+            final long show_id = get_show_in_chat_message_id();
+            mode.finish(); // Finish action mode
+            if (show_id >= 0)
+            {
+                ChatTabPanel.show_in_open_chat(show_id);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Fullscreen: shows the selected text message full screen. */
+    private void on_action_fullscreen(final ActionMode mode)
+    {
+        try
+        {
+            // the fullscreen reader does not consume the selection: let
+            // the action mode cleanup clear it, so no rows stay
+            // highlighted when coming back
+            action_active = false;
+            // show the single selected text message full screen for reading
+            show_selected_message_fullscreen(context);
+            mode.finish(); // Finish action mode
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ask the user before deleting: accidental taps on the delete icon must
