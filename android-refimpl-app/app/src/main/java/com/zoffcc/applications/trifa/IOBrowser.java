@@ -52,7 +52,6 @@ public class IOBrowser extends ListActivity
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int SLEEP_MS_300 = 300;
-    private static final int VALUE_1024 = 1024;
 
     private static final String TAG = "trifa.IOBrowser";
 
@@ -357,23 +356,8 @@ public class IOBrowser extends ListActivity
                 else
                 {
                     icon.setImageResource(R.drawable.iobrowser_text);
-                    long fsize = f.length();
-
-                    if (fsize > VALUE_1024)
-                    {
-                        if (fsize > (VALUE_1024 * VALUE_1024))
-                        {
-                            filesize.setText("" + (f.length() / (VALUE_1024 * VALUE_1024)) + " MB");
-                        }
-                        else
-                        {
-                            filesize.setText("" + (f.length() / VALUE_1024) + " KB");
-                        }
-                    }
-                    else
-                    {
-                        filesize.setText("" + f.length() + " B");
-                    }
+                    // the same size text as everywhere else in the app (rounded, not cut off)
+                    filesize.setText(HelperGeneric.format_bytes_for_ui(f.length()));
                 }
             }
             catch (Exception e)

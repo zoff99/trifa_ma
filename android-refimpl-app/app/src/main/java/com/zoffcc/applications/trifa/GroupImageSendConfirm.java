@@ -38,7 +38,6 @@ import com.zoffcc.applications.sorm.GroupDB;
 import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -64,8 +63,6 @@ final class GroupImageSendConfirm
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_1024 = 1024;
-    private static final double VALUE_1024_0 = 1024.0;
 
 
     private static class image_entry
@@ -399,28 +396,7 @@ final class GroupImageSendConfirm
         {
             return a.getString(R.string.chat_group_send_unknown_size);
         }
-        if (bytes < VALUE_1024)
-        {
-            return String.format(Locale.US, "%d B", bytes);
-        }
-        if (bytes < VALUE_1024 * VALUE_1024)
-        {
-            return String.format(Locale.US, "%.1f KB", bytes / VALUE_1024_0);
-        }
-        if (bytes < 1024L * 1024L * 1024L)
-        {
-            return String.format(Locale.US, "%.1f MB", bytes / (VALUE_1024_0 * VALUE_1024_0));
-        }
-        return String.format(Locale.US, "%.1f GB", bytes / (VALUE_1024_0 * VALUE_1024_0 * VALUE_1024_0));
-
-
-
-
-
-
-
-
-
-
+        // the same size text as everywhere else in the app
+        return HelperGeneric.format_bytes_for_ui(bytes);
     }
 }
