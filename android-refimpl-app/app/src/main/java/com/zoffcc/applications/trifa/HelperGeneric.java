@@ -2269,75 +2269,35 @@ public class HelperGeneric
 
             final int toast_length = toast_length_;
 
-            if (delay_ms == 0)
+            final Runnable show_toast = new Runnable()
             {
-                Runnable myRunnable = new Runnable()
+                @Override
+                public void run()
                 {
-                    @Override
-                    public void run()
+                    try
                     {
-                        try
-                        {
-                            Toast.makeText(c, toast_text, toast_length).show();
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
+                        Toast.makeText(c, toast_text, toast_length).show();
                     }
-                };
-
-                if (main_handler_s != null)
-                {
-                    main_handler_s.post(myRunnable);
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
                 }
+            };
+
+            if (main_handler_s == null)
+            {
+                return;
+            }
+
+            if (delay_ms <= 0)
+            {
+                main_handler_s.post(show_toast);
             }
             else
             {
-                try
-                {
-                    Thread t = new Thread()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            try
-                            {
-                                sleep(delay_ms);
-                            }
-                            catch (Exception e2)
-                            {
-                                e2.printStackTrace();
-                            }
-
-                            Runnable myRunnable = new Runnable()
-                            {
-                                @Override
-                                public void run()
-                                {
-                                    try
-                                    {
-                                        Toast.makeText(c, toast_text, toast_length).show();
-                                    }
-                                    catch (Exception e)
-                                    {
-                                        e.printStackTrace();
-                                    }
-                                }
-                            };
-
-                            if (main_handler_s != null)
-                            {
-                                main_handler_s.post(myRunnable);
-                            }
-                        }
-                    };
-                    t.start();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
+                // the main thread shows the toast after the delay, no extra thread is needed
+                main_handler_s.postDelayed(show_toast, delay_ms);
             }
         }
         catch (Exception e)
