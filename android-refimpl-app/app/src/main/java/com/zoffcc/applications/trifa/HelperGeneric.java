@@ -1538,7 +1538,8 @@ public class HelperGeneric
     {
         // Log.i(TAG, "old ToxID=" + MainActivity.get_my_toxid());
         // Log.i(TAG, "old NOSPAM=" + MainActivity.tox_self_get_nospam());
-        Random random = new Random();
+        // SecureRandom: the new NOSPAM must not be guessable from earlier values
+        final Random random = new java.security.SecureRandom();
         long new_nospam = (long) random.nextInt() + (1L << VALUE_31);
         // Log.i(TAG, "generated NOSPAM=" + new_nospam);
         MainActivity.tox_self_set_nospam(new_nospam);
