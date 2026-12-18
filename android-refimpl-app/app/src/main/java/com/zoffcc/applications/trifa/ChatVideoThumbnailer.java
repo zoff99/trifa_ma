@@ -31,7 +31,10 @@ import android.os.Looper;
 import android.util.Log;
 import android.util.LruCache;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -89,6 +92,9 @@ public final class ChatVideoThumbnailer
      */
     private static final int MAX_STUCK_THREADS = 2;
 
+    /** At most this many callers wait for the same thumbnail, so the list can never grow without end. */
+    private static final int MAX_WAITING_CALLERS = 8;
+
     /** Told on the UI thread when a thumbnail is ready. */
     public interface Callback
     {
@@ -109,8 +115,11 @@ public final class ChatVideoThumbnailer
     /** Files that gave no thumbnail (error or time out). Only used on the UI thread. */
     private static final Set<String> failed = new HashSet<>();
 
-    /** Files waiting or being decoded right now. Only used on the UI thread. */
-    private static final Set<String> pending = new HashSet<>();
+    /**
+     * Files waiting or being decoded right now, each with the callers that
+     * wait for it. Only used on the UI thread.
+     */
+    private static final Map<String, ArrayList<Callback>> pending = new HashMap<>();
 
     /** Takes the jobs one after the other and watches the time limit. */
     private static final ExecutorService control = Executors.newSingleThreadExecutor();
@@ -175,7 +184,8 @@ public final class ChatVideoThumbnailer
     /**
      * Asks for the thumbnail of one video. The callback gets it on the UI
      * thread, or gets null if there is none. Nothing happens for a file
-     * that failed before or that is already waiting.
+     * that failed before. If the file is already waiting, this caller is
+     * told too when the thumbnail is ready.
      *
      * @param size_px the thumbnail fits into size_px x size_px (aspect ratio is kept)
      */
@@ -188,8 +198,18 @@ public final class ChatVideoThumbnailer
             {
                 return;
             }
-            if (failed.contains(path) || pending.contains(path))
+            if (failed.contains(path))
             {
+                return;
+            }
+            final ArrayList<Callback> already_waiting = pending.get(path);
+            if (already_waiting != null)
+            {
+                // the same video shows in two places: one frame is made, both are told
+                if (already_waiting.size() < MAX_WAITING_CALLERS)
+                {
+                    already_waiting.add(callback);
+                }
                 return;
             }
             final Bitmap ready = cached(path);
@@ -200,13 +220,15 @@ public final class ChatVideoThumbnailer
             }
             final Context app_context = context.getApplicationContext();
             init(app_context);
-            pending.add(path);
+            final ArrayList<Callback> waiting = new ArrayList<>();
+            waiting.add(callback);
+            pending.put(path, waiting);
             control.execute(new Runnable()
             {
                 @Override
                 public void run()
                 {
-                    run_job(app_context, path, size_px, wanted, callback);
+                    run_job(app_context, path, size_px, wanted);
                 }
             });
         }
@@ -263,7 +285,7 @@ public final class ChatVideoThumbnailer
 
     /** Runs on the control thread: one frame, with the time limit. */
     private static void run_job(final Context app_context, final String path, final int size_px,
-                                final Wanted wanted, final Callback callback)
+                                final Wanted wanted)
     {
         Bitmap result = null;
         boolean give_up_on_file = true;
@@ -326,18 +348,19 @@ public final class ChatVideoThumbnailer
                 @Override
                 public void run()
                 {
-                    finish_job(path, bitmap, mark_failed, callback);
+                    finish_job(path, bitmap, mark_failed);
                 }
             });
         }
     }
 
-    /** Runs on the UI thread: stores the thumbnail and tells the caller. */
-    private static void finish_job(String path, Bitmap bitmap, boolean mark_failed, Callback callback)
+    /** Runs on the UI thread: stores the thumbnail and tells everybody who waits for it. */
+    private static void finish_job(String path, Bitmap bitmap, boolean mark_failed)
     {
+        ArrayList<Callback> waiting = null;
         try
         {
-            pending.remove(path);
+            waiting = pending.remove(path);
             if (bitmap != null)
             {
                 if (cache != null)
@@ -349,11 +372,26 @@ public final class ChatVideoThumbnailer
             {
                 failed.add(path);
             }
-            callback.on_thumbnail(path, bitmap);
         }
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+        if (waiting == null)
+        {
+            return;
+        }
+        for (Callback callback : waiting)
+        {
+            // each caller on its own: an error in one must not keep the others waiting
+            try
+            {
+                callback.on_thumbnail(path, bitmap);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
         }
     }
 
