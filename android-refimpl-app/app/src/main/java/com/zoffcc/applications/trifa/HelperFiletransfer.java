@@ -262,22 +262,6 @@ public class HelperFiletransfer
                     orderByIdDesc().
                     toList().
                     get(0).id;
-            // Log.i(TAG, "get_filetransfer_id_from_friendnum_and_filenum:ft_id=" + ft_id);
-            // ----- DEBUG -----
-            //            try
-            //            {
-            //                Filetransfer ft_tmp = orma.selectFromFiletransfer().idEq(ft_id).get(0);
-            //                //if (ft_tmp.kind != TOX_FILE_KIND_AVATAR.value)
-            //                //{
-            //                Log.i(TAG, "get_filetransfer_id_from_friendnum_and_filenum:ft full=" + ft_tmp);
-            //                //}
-            //            }
-            //            catch (Exception e)
-            //            {
-            //                e.printStackTrace();
-            //                Log.i(TAG, "get_filetransfer_id_from_friendnum_and_filenum:EE2:" + e.getMessage());
-            //            }
-            // ----- DEBUG -----
             return ft_id;
         }
         catch (Exception e)
@@ -799,9 +783,6 @@ public class HelperFiletransfer
             return -1;
         }
 
-        //    }
-        //};
-        //t.start();
     }
 
     static void flush_and_close_vfs_ft_from_cache(Filetransfer f)
@@ -941,17 +922,7 @@ public class HelperFiletransfer
 
             ByteBuffer file_id_buffer = ByteBuffer.allocateDirect(TOX_FILE_ID_LENGTH);
 
-            //if (TOX_CAPABILITY_DECODE(
-            //        tox_friend_get_capabilities(tox_friend_by_public_key__wrapper(m.tox_friendpubkey))).ftv2)
-            //{
             MainActivity.tox_messagev3_get_new_message_id(file_id_buffer);
-            //}
-            //else
-            //{
-            //    byte[] sha256_buf = TrifaSetPatternActivity.sha256(TrifaSetPatternActivity.StringToBytes2(
-            //            "" + ft.path_name + ":" + ft.file_name + ":" + ft.filesize));
-            //    file_id_buffer.put(sha256_buf);
-            //}
 
             final String file_id_buffer_hex = HelperGeneric.bytesToHex(file_id_buffer.array(),
                                                                        file_id_buffer.arrayOffset(),
@@ -1477,9 +1448,6 @@ public class HelperFiletransfer
                                         viewIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
                                     }
 
-                                    // Let the Android system handle the resolution natively.
-                                    // If a default app is set, it opens directly. If multiple apps exist,
-                                    // the system shows the native "Open with" dialog (with "Just once" / "Always").
                                     context.startActivity(viewIntent);
                                 }
                                 catch (android.content.ActivityNotFoundException e)
