@@ -417,76 +417,7 @@ public class ConferenceMessageListFragment extends Fragment
         Log.i(TAG, "onResume");
         super.onResume();
         final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
-
-        HelperGeneric.perf_log(TAG, "conference/frag:onResume:reload-check +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-        // C: skip the full reload when nothing changed while we were away
-        boolean reload_needed = (!is_data_loaded)
-                                || MainActivity.conference_message_list_dirty_while_away
-                                || ((conf_search_messages_text != null) && (conf_search_messages_text.length() > 0));
-        // C: run the COUNT query only when the cheap checks above did not already force a reload.
-        //    capture its return value once and reuse it for the diagnostic log below: no second
-        //    COUNT query (saves resources, and avoids re-reading a DB that may have changed).
-        //    when the cheap checks already decided, count_full stays at count_last (not queried).
-        int count_full = messages_count_at_last_load;
-        if (!reload_needed)
-        {
-            count_full = get_messages_count_full();
-            reload_needed = (count_full != messages_count_at_last_load);
-        }
-        // INCMSGFLOW: log the resume decision components (reuses count_full, no extra COUNT query).
-        if (MainActivity.DEBUG_INCOMING_MSG_FLOW_LOGGING)
-        {
-            HelperGeneric.incmsgflow_log(TAG, "conf/onResume: reload_needed=" + reload_needed
-                                         + " is_data_loaded=" + is_data_loaded
-                                         + " dirty=" + MainActivity.conference_message_list_dirty_while_away
-                                         + " search=" + ((conf_search_messages_text != null) && (conf_search_messages_text.length() > 0))
-                                         + " count_full=" + count_full
-                                         + " count_last=" + messages_count_at_last_load);
-        }
-        if (reload_needed)
-        {
-            HelperGeneric.incmsgflow_log(TAG, "conf/onResume: -> RELOAD");
-            try
-            {
-                // reset "new" flags for messages -------
-                if (orma != null)
-                {
-                    int count_read = orma.selectFromConferenceMessage().
-                            conference_identifierEq(current_conf_id).is_newEq(true).count();
-                    orma.updateConferenceMessage().
-                            conference_identifierEq(current_conf_id).
-                            is_newEq(true).
-                            is_new(false).execute();
-                    HelperMsgNotification.subtract_unread_count_for_key(current_conf_id, count_read);
-                    // Log.i(TAG, "loading data:002");
-                }
-                // reset "new" flags for messages -------
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            HelperGeneric.perf_log(TAG, "conference/frag:onResume:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-            update_all_messages(false, PREF__messageview_paging);
-            HelperGeneric.perf_log(TAG, "conference/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-
-            // default is: at bottom
-            is_at_bottom = true;
-        }
-
-        else
-        {
-            HelperGeneric.incmsgflow_log(TAG, "conf/onResume: -> REDRAW-ONLY");
-            // nothing changed: just rebind visible rows (cheap), no DB reload
-            HelperGeneric.perf_log(TAG, "conference/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-            adapter.redraw_all_items();
-        }
+        on_resume_reload_if_needed(perf_t0);
 
         is_data_loaded = true;
 
@@ -502,6 +433,88 @@ public class ConferenceMessageListFragment extends Fragment
         {
             HelperGeneric.incmsgflow_log(TAG, "conf/onResume: D-recheck dirty=" + MainActivity.conference_message_list_dirty_while_away + " -> RELOAD");
             update_all_messages(false, PREF__messageview_paging);
+        }
+    }
+
+    /** Part of onResume(): reloads the messages only when something changed. */
+    private void on_resume_reload_if_needed(final long perf_t0)
+    {
+        try
+        {
+            long perf_t = perf_t0;
+
+            HelperGeneric.perf_log(TAG, "conference/frag:onResume:reload-check +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+            // C: skip the full reload when nothing changed while we were away
+            boolean reload_needed = (!is_data_loaded)
+                                    || MainActivity.conference_message_list_dirty_while_away
+                                    || ((conf_search_messages_text != null) && (conf_search_messages_text.length() > 0));
+            // C: run the COUNT query only when the cheap checks above did not already force a reload.
+            //    capture its return value once and reuse it for the diagnostic log below: no second
+            //    COUNT query (saves resources, and avoids re-reading a DB that may have changed).
+            //    when the cheap checks already decided, count_full stays at count_last (not queried).
+            int count_full = messages_count_at_last_load;
+            if (!reload_needed)
+            {
+                count_full = get_messages_count_full();
+                reload_needed = (count_full != messages_count_at_last_load);
+            }
+            // INCMSGFLOW: log the resume decision components (reuses count_full, no extra COUNT query).
+            if (MainActivity.DEBUG_INCOMING_MSG_FLOW_LOGGING)
+            {
+                HelperGeneric.incmsgflow_log(TAG, "conf/onResume: reload_needed=" + reload_needed
+                                             + " is_data_loaded=" + is_data_loaded
+                                             + " dirty=" + MainActivity.conference_message_list_dirty_while_away
+                                             + " search=" + ((conf_search_messages_text != null) && (conf_search_messages_text.length() > 0))
+                                             + " count_full=" + count_full
+                                             + " count_last=" + messages_count_at_last_load);
+            }
+            if (reload_needed)
+            {
+                HelperGeneric.incmsgflow_log(TAG, "conf/onResume: -> RELOAD");
+                try
+                {
+                    // reset "new" flags for messages -------
+                    if (orma != null)
+                    {
+                        int count_read = orma.selectFromConferenceMessage().
+                                conference_identifierEq(current_conf_id).is_newEq(true).count();
+                        orma.updateConferenceMessage().
+                                conference_identifierEq(current_conf_id).
+                                is_newEq(true).
+                                is_new(false).execute();
+                        HelperMsgNotification.subtract_unread_count_for_key(current_conf_id, count_read);
+                        // Log.i(TAG, "loading data:002");
+                    }
+                    // reset "new" flags for messages -------
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+
+                HelperGeneric.perf_log(TAG, "conference/frag:onResume:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+                update_all_messages(false, PREF__messageview_paging);
+                HelperGeneric.perf_log(TAG, "conference/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+
+                // default is: at bottom
+                is_at_bottom = true;
+            }
+
+            else
+            {
+                HelperGeneric.incmsgflow_log(TAG, "conf/onResume: -> REDRAW-ONLY");
+                // nothing changed: just rebind visible rows (cheap), no DB reload
+                HelperGeneric.perf_log(TAG, "conference/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+                adapter.redraw_all_items();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -633,28 +646,7 @@ public class ConferenceMessageListFragment extends Fragment
         final long perf_t0 = SystemClock.elapsedRealtime();
         long perf_t = perf_t0;
 
-        try
-        {
-            // reset "new" flags for messages -------
-            // C: searching does not mark the whole chat as read
-            if ((orma != null) && ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0)))
-            {
-                int count_read = orma.selectFromConferenceMessage().
-                        conference_identifierEq(current_conf_id).is_newEq(true).count();
-                orma.updateConferenceMessage().
-                        conference_identifierEq(current_conf_id).
-                        is_newEq(true).
-                        is_new(false).execute();
-                HelperMsgNotification.subtract_unread_count_for_key(current_conf_id, count_read);
-            }
-            // reset "new" flags for messages -------
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        HelperGeneric.perf_log(TAG, "conference/load:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        mark_conference_messages_read(perf_t);
         perf_t = SystemClock.elapsedRealtime();
 
         // B: snapshot the full count BEFORE the SELECT (see group onCreateView note): "counted => fetched".
@@ -793,6 +785,40 @@ public class ConferenceMessageListFragment extends Fragment
         MainActivity.conference_message_list_dirty_while_away = false;
         HelperGeneric.incmsgflow_log(TAG, "conf/update_all: done dirty=false");
 
+    }
+
+    /** Part of update_all_messages(): marks the messages of this conference as read. */
+    private void mark_conference_messages_read(final long perf_t)
+    {
+        try
+        {
+            try
+            {
+                // reset "new" flags for messages -------
+                // C: searching does not mark the whole chat as read
+                if ((orma != null) && ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0)))
+                {
+                    int count_read = orma.selectFromConferenceMessage().
+                            conference_identifierEq(current_conf_id).is_newEq(true).count();
+                    orma.updateConferenceMessage().
+                            conference_identifierEq(current_conf_id).
+                            is_newEq(true).
+                            is_new(false).execute();
+                    HelperMsgNotification.subtract_unread_count_for_key(current_conf_id, count_read);
+                }
+                // reset "new" flags for messages -------
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            HelperGeneric.perf_log(TAG, "conference/load:mark-read +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
 }
