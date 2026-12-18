@@ -55,6 +55,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
     private TextureView texture_view;
     private ImageView center_play;
     private android.widget.ImageButton mute_button;
+    private ChatVideoAudioFocus audio_focus = null;
     private SeekBar seek_bar;
     private TextView position_view;
     private TextView duration_view;
@@ -207,6 +208,23 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
         root_view.setOnClickListener(toggle);
         center_play.setOnClickListener(toggle);
 
+        // another app took the sound (for example a phone call): pause the video
+        audio_focus = new ChatVideoAudioFocus(this, new ChatVideoAudioFocus.Listener()
+        {
+            @Override
+            public void on_audio_focus_lost()
+            {
+                handler.post(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        pause_playing();
+                    }
+                });
+            }
+        });
+
         mute_button.setOnClickListener(new View.OnClickListener()
         {
             @Override
@@ -312,6 +330,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
                 {
                     handler.removeCallbacks(progress_tick);
                     update_progress();
+                    apply_sound_state();
                     keep_screen_on(false);
                     center_play.setVisibility(View.VISIBLE);
                 }
@@ -324,6 +343,10 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
                     Log.i(TAG, "onError:what=" + what + " extra=" + extra);
                     prepared = false;
                     keep_screen_on(false);
+                    if (audio_focus != null)
+                    {
+                        audio_focus.abandon();
+                    }
                     center_play.setVisibility(View.VISIBLE);
                     return true;
                 }
@@ -375,10 +398,36 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
 
     /**
      * Makes the player and the sound button follow the "muted" flag:
-     * player volume, button icon and the text for screen readers.
+     * audio focus, player volume, button icon and the text for screen readers.
      */
     private void apply_sound_state()
     {
+        // The audio focus is only held while the video really makes sound:
+        // playing and not muted. A silent video does not stop other apps' music.
+        try
+        {
+            if (audio_focus != null)
+            {
+                final boolean wants_sound = (!muted) && is_playing();
+                if (wants_sound)
+                {
+                    if (!audio_focus.request())
+                    {
+                        // another app keeps the sound (for example a phone call): stay silent
+                        muted = true;
+                    }
+                }
+                else
+                {
+                    audio_focus.abandon();
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
         try
         {
             if (media_player != null)
@@ -416,6 +465,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
                 return;
             }
             media_player.start();
+            apply_sound_state();
             keep_screen_on(true);
             center_play.setVisibility(View.GONE);
             handler.removeCallbacks(progress_tick);
@@ -454,6 +504,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
             {
                 media_player.pause();
             }
+            apply_sound_state();
             keep_screen_on(false);
             handler.removeCallbacks(progress_tick);
             center_play.setVisibility(View.VISIBLE);
@@ -549,6 +600,10 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
         handler.removeCallbacks(progress_tick);
         prepared = false;
         keep_screen_on(false);
+        if (audio_focus != null)
+        {
+            audio_focus.abandon();
+        }
         if (media_player != null)
         {
             try
