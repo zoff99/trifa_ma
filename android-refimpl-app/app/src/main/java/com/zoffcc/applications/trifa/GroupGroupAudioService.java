@@ -54,7 +54,6 @@ import static com.zoffcc.applications.trifa.GroupMessageListActivity.ngc_audio_i
 import static com.zoffcc.applications.trifa.HeadsetStateReceiver.isBluetoothConnected;
 import static com.zoffcc.applications.trifa.BitmapHelper.drawableToBitmap;
 import static com.zoffcc.applications.trifa.AudioRouting.reset_audio_mode;
-import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_headset;
 import static com.zoffcc.applications.trifa.AudioRouting.stop_ngc_audio_system;
 
 public class GroupGroupAudioService extends Service
@@ -146,7 +145,7 @@ public class GroupGroupAudioService extends Service
                 start_group_audio_threads();
 
                 DetectHeadset dha = null;
-                route_audio_to_headset(dha);
+                AudioRouting.route_audio_to_headset_if_present(GroupGroupAudioService.this, dha);
 
                 group_audio_play_loop();
 
@@ -243,49 +242,6 @@ public class GroupGroupAudioService extends Service
                     catch (Exception e)
                     {
                         e.printStackTrace();
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-
-            /** Part of run(): switches audio to bluetooth or wired headset if present. */
-            private void route_audio_to_headset(final DetectHeadset dha)
-            {
-                try
-                {
-                    try
-                    {
-                        AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-
-                        if (dha._Detect())
-                        {
-                            if (isBluetoothConnected())
-                            {
-                                Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
-                                manager.startBluetoothSco();
-                                Callstate.get().audio_device = 2;
-                                // manager.setBluetoothScoOn(true);
-                            }
-                            else
-                            {
-                                // headset plugged in
-                                Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
-                                Callstate.get().audio_device = 1;
-                                set_audio_to_headset(manager);
-                            }
-                        }
-                        else
-                        {
-                            Log.i(TAG, "onReceive:headset:setImageDrawable:null1");
-                        }
-                    }
-                    catch (Exception ee)
-                    {
-                        ee.printStackTrace();
-                        Log.i(TAG, "onReceive:headset:setImageDrawable:null2");
                     }
                 }
                 catch (Exception e)
