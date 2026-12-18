@@ -327,11 +327,11 @@ public class HelperFileExport
         String message;
         if (exported == total)
         {
-            message = "Files exported to the selected folder";
+            message = activity.getString(R.string.export_files_done);
         }
         else
         {
-            message = "Exported " + exported + " of " + total + " files";
+            message = activity.getString(R.string.export_files_count) + " " + exported + " / " + total;
         }
         Toast.makeText(activity, message, Toast.LENGTH_SHORT).show();
         ToolbarActionMode.clear_all_message_selections();

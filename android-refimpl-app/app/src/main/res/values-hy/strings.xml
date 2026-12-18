@@ -999,4 +999,9 @@
     <string name="chat_load_all_messages">Բեռնել բոլոր հաղորդագրությունները</string>
     <string name="chat_older">ավելի հին</string>
     <string name="chat_deleting_messages">հաղորդագրությունները ջնջվում են ...</string>
+    <string name="export_files_done">Ֆայլերն արտահանվեցին ընտրված պանակ</string>
+    <string name="export_files_count">Արտահանված ֆայլեր:</string>
+    <string name="share_files_title">Կիսվել ֆայլերով</string>
+    <string name="share_file_title">Կիսվել ֆայլով</string>
+    <string name="share_image_title">Կիսվել պատկերով</string>
 </resources>

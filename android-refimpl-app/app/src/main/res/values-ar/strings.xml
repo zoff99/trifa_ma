@@ -1033,4 +1033,9 @@
     <string name="chat_load_all_messages">تحميل كل الرسائل</string>
     <string name="chat_older">أقدم</string>
     <string name="chat_deleting_messages">جارٍ حذف الرسائل ...</string>
+    <string name="export_files_done">تم تصدير الملفات إلى المجلد المحدد</string>
+    <string name="export_files_count">الملفات المصدّرة:</string>
+    <string name="share_files_title">مشاركة الملفات</string>
+    <string name="share_file_title">مشاركة الملف</string>
+    <string name="share_image_title">مشاركة الصورة</string>
 </resources>

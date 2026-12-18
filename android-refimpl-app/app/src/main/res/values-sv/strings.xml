@@ -1018,4 +1018,9 @@
     <string name="chat_load_all_messages">Läs in alla meddelanden</string>
     <string name="chat_older">äldre</string>
     <string name="chat_deleting_messages">raderar meddelanden ...</string>
+    <string name="export_files_done">Filerna exporterades till den valda mappen</string>
+    <string name="export_files_count">Exporterade filer:</string>
+    <string name="share_files_title">Dela filer</string>
+    <string name="share_file_title">Dela fil</string>
+    <string name="share_image_title">Dela bild</string>
 </resources>

@@ -606,6 +606,6 @@ public class ImageviewerActivity extends AppCompatActivity
         // The share workflow lives in HelperShare so the chat toolbar
         // can use the exact same logic for selected files.
         HelperShare.share_file(this, msg.filename_fullpath, msg.getfile_uri(), msg.direction,
-                               "image/*", "Share Image");
+                               "image/*", getString(R.string.share_image_title));
     }
 }

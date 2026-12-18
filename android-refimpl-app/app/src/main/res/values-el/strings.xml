@@ -1006,4 +1006,9 @@
     <string name="chat_load_all_messages">Φόρτωση όλων των μηνυμάτων</string>
     <string name="chat_older">παλαιότερα</string>
     <string name="chat_deleting_messages">διαγραφή μηνυμάτων ...</string>
+    <string name="export_files_done">Τα αρχεία εξήχθησαν στον επιλεγμένο φάκελο</string>
+    <string name="export_files_count">Εξαγόμενα αρχεία:</string>
+    <string name="share_files_title">Κοινή χρήση αρχείων</string>
+    <string name="share_file_title">Κοινή χρήση αρχείου</string>
+    <string name="share_image_title">Κοινή χρήση εικόνας</string>
 </resources>

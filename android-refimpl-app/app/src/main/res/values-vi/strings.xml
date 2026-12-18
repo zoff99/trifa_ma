@@ -997,4 +997,9 @@
     <string name="chat_load_all_messages">Tải tất cả tin nhắn</string>
     <string name="chat_older">cũ hơn</string>
     <string name="chat_deleting_messages">đang xóa tin nhắn ...</string>
+    <string name="export_files_done">Đã xuất tệp tới thư mục đã chọn</string>
+    <string name="export_files_count">Số tệp đã xuất:</string>
+    <string name="share_files_title">Chia sẻ các tệp</string>
+    <string name="share_file_title">Chia sẻ tệp</string>
+    <string name="share_image_title">Chia sẻ hình ảnh</string>
 </resources>

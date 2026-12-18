@@ -1031,4 +1031,9 @@
     <string name="chat_load_all_messages">Charger tous les messages</string>
     <string name="chat_older">plus anciens</string>
     <string name="chat_deleting_messages">suppression des messages ...</string>
+    <string name="export_files_done">Fichiers exportés dans le dossier choisi</string>
+    <string name="export_files_count">Fichiers exportés :</string>
+    <string name="share_files_title">Partager les fichiers</string>
+    <string name="share_file_title">Partager le fichier</string>
+    <string name="share_image_title">Partager l\'image</string>
 </resources>

@@ -1040,4 +1040,9 @@
     <string name="chat_load_all_messages">ಎಲ್ಲಾ ಸಂದೇಶಗಳನ್ನು ಲೋಡ್ ಮಾಡಿ</string>
     <string name="chat_older">ಹಳೆಯವು</string>
     <string name="chat_deleting_messages">ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಲಾಗುತ್ತಿದೆ ...</string>
+    <string name="export_files_done">ಫೈಲ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿದ ಫೋಲ್ಡರ್‌ಗೆ ರಫ್ತು ಮಾಡಲಾಗಿದೆ</string>
+    <string name="export_files_count">ರಫ್ತು ಮಾಡಿದ ಫೈಲ್‌ಗಳು:</string>
+    <string name="share_files_title">ಫೈಲ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="share_file_title">ಫೈಲ್ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="share_image_title">ಚಿತ್ರ ಹಂಚಿಕೊಳ್ಳಿ</string>
 </resources>

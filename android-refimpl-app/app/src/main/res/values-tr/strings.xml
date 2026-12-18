@@ -1026,4 +1026,9 @@
     <string name="chat_load_all_messages">Tüm mesajları yükle</string>
     <string name="chat_older">daha eski</string>
     <string name="chat_deleting_messages">mesajlar siliniyor ...</string>
+    <string name="export_files_done">Dosyalar seçilen klasöre aktarıldı</string>
+    <string name="export_files_count">Dışa aktarılan dosyalar:</string>
+    <string name="share_files_title">Dosyaları paylaş</string>
+    <string name="share_file_title">Dosyayı paylaş</string>
+    <string name="share_image_title">Resmi paylaş</string>
 </resources>

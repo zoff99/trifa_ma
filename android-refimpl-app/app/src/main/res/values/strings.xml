@@ -1150,4 +1150,9 @@
     <string name="chat_load_all_messages">Load all messages</string>
     <string name="chat_older">older</string>
     <string name="chat_deleting_messages">deleting Messages ...</string>
+    <string name="export_files_done">Files exported to the selected folder</string>
+    <string name="export_files_count">Files exported:</string>
+    <string name="share_files_title">Share Files</string>
+    <string name="share_file_title">Share File</string>
+    <string name="share_image_title">Share Image</string>
 </resources>

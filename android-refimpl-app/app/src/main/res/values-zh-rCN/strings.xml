@@ -1038,4 +1038,9 @@
     <string name="chat_load_all_messages">加载所有消息</string>
     <string name="chat_older">条更早的</string>
     <string name="chat_deleting_messages">正在删除消息 ...</string>
+    <string name="export_files_done">文件已导出到所选文件夹</string>
+    <string name="export_files_count">已导出文件:</string>
+    <string name="share_files_title">分享文件</string>
+    <string name="share_file_title">分享文件</string>
+    <string name="share_image_title">分享图片</string>
 </resources>

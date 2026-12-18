@@ -999,4 +999,9 @@
     <string name="chat_load_all_messages">எல்லாச் செய்திகளையும் ஏற்று</string>
     <string name="chat_older">பழையவை</string>
     <string name="chat_deleting_messages">செய்திகள் நீக்கப்படுகின்றன ...</string>
+    <string name="export_files_done">கோப்புகள் தேர்ந்தெடுத்த கோப்புறைக்கு ஏற்றுமதி செய்யப்பட்டன</string>
+    <string name="export_files_count">ஏற்றுமதி செய்த கோப்புகள்:</string>
+    <string name="share_files_title">கோப்புகளைப் பகிர்</string>
+    <string name="share_file_title">கோப்பைப் பகிர்</string>
+    <string name="share_image_title">படத்தைப் பகிர்</string>
 </resources>

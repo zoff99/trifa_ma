@@ -1007,4 +1007,9 @@
     <string name="chat_load_all_messages">Завантажити всі повідомлення</string>
     <string name="chat_older">старіших</string>
     <string name="chat_deleting_messages">видалення повідомлень ...</string>
+    <string name="export_files_done">Файли експортовано до вибраної теки</string>
+    <string name="export_files_count">Експортовано файлів:</string>
+    <string name="share_files_title">Поділитися файлами</string>
+    <string name="share_file_title">Поділитися файлом</string>
+    <string name="share_image_title">Поділитися зображенням</string>
 </resources>

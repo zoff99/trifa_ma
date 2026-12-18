@@ -1023,4 +1023,9 @@
     <string name="chat_load_all_messages">सभी संदेश लोड करें</string>
     <string name="chat_older">पुराने</string>
     <string name="chat_deleting_messages">संदेश हटाए जा रहे हैं ...</string>
+    <string name="export_files_done">फ़ाइलें चुने गए फ़ोल्डर में निर्यात हो गईं</string>
+    <string name="export_files_count">निर्यात की गई फ़ाइलें:</string>
+    <string name="share_files_title">फ़ाइलें साझा करें</string>
+    <string name="share_file_title">फ़ाइल साझा करें</string>
+    <string name="share_image_title">चित्र साझा करें</string>
 </resources>

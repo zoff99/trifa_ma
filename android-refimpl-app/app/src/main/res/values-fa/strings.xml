@@ -1021,4 +1021,9 @@
     <string name="chat_load_all_messages">بارگذاری همه پیام‌ها</string>
     <string name="chat_older">قدیمی‌تر</string>
     <string name="chat_deleting_messages">در حال حذف پیام‌ها ...</string>
+    <string name="export_files_done">پرونده‌ها به پوشه انتخاب‌شده برون‌بری شدند</string>
+    <string name="export_files_count">پرونده‌های برون‌بری‌شده:</string>
+    <string name="share_files_title">هم‌رسانی پرونده‌ها</string>
+    <string name="share_file_title">هم‌رسانی پرونده</string>
+    <string name="share_image_title">هم‌رسانی تصویر</string>
 </resources>

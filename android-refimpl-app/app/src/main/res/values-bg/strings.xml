@@ -999,4 +999,9 @@
     <string name="chat_load_all_messages">Зареждане на всички съобщения</string>
     <string name="chat_older">по-стари</string>
     <string name="chat_deleting_messages">изтриване на съобщения ...</string>
+    <string name="export_files_done">Файловете са експортирани в избраната папка</string>
+    <string name="export_files_count">Експортирани файлове:</string>
+    <string name="share_files_title">Споделяне на файлове</string>
+    <string name="share_file_title">Споделяне на файл</string>
+    <string name="share_image_title">Споделяне на изображение</string>
 </resources>

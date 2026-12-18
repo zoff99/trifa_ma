@@ -999,4 +999,9 @@
     <string name="chat_load_all_messages">Last inn alle meldinger</string>
     <string name="chat_older">eldre</string>
     <string name="chat_deleting_messages">sletter meldinger ...</string>
+    <string name="export_files_done">Filene ble eksportert til den valgte mappen</string>
+    <string name="export_files_count">Eksporterte filer:</string>
+    <string name="share_files_title">Del filer</string>
+    <string name="share_file_title">Del fil</string>
+    <string name="share_image_title">Del bilde</string>
 </resources>

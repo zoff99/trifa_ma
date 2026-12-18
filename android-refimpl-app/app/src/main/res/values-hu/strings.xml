@@ -1088,4 +1088,9 @@
     <string name="chat_load_all_messages">Összes üzenet betöltése</string>
     <string name="chat_older">régebbi</string>
     <string name="chat_deleting_messages">üzenetek törlése ...</string>
+    <string name="export_files_done">A fájlok a kiválasztott mappába exportálva</string>
+    <string name="export_files_count">Exportált fájlok:</string>
+    <string name="share_files_title">Fájlok megosztása</string>
+    <string name="share_file_title">Fájl megosztása</string>
+    <string name="share_image_title">Kép megosztása</string>
 </resources>

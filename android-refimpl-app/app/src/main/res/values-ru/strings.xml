@@ -1032,4 +1032,9 @@
     <string name="chat_load_all_messages">Загрузить все сообщения</string>
     <string name="chat_older">более старых</string>
     <string name="chat_deleting_messages">удаление сообщений ...</string>
+    <string name="export_files_done">Файлы экспортированы в выбранную папку</string>
+    <string name="export_files_count">Экспортировано файлов:</string>
+    <string name="share_files_title">Поделиться файлами</string>
+    <string name="share_file_title">Поделиться файлом</string>
+    <string name="share_image_title">Поделиться изображением</string>
 </resources>

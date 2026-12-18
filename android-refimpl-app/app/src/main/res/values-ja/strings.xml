@@ -997,4 +997,9 @@
     <string name="chat_load_all_messages">すべてのメッセージを読み込む</string>
     <string name="chat_older">件の古いメッセージ</string>
     <string name="chat_deleting_messages">メッセージを削除中 ...</string>
+    <string name="export_files_done">ファイルを選択したフォルダにエクスポートしました</string>
+    <string name="export_files_count">エクスポートしたファイル:</string>
+    <string name="share_files_title">ファイルを共有</string>
+    <string name="share_file_title">ファイルを共有</string>
+    <string name="share_image_title">画像を共有</string>
 </resources>

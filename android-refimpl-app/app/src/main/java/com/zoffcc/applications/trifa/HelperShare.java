@@ -316,10 +316,10 @@ public class HelperShare
                 }
             }
 
-            String title = "Share Files";
+            String title = activity.getString(R.string.share_files_title);
             if (files.size() == 1)
             {
-                title = "Share File";
+                title = activity.getString(R.string.share_file_title);
             }
             share_files(activity, files, title);
         }
@@ -357,10 +357,10 @@ public class HelperShare
                 }
             }
 
-            String title = "Share Files";
+            String title = activity.getString(R.string.share_files_title);
             if (files.size() == 1)
             {
-                title = "Share File";
+                title = activity.getString(R.string.share_file_title);
             }
             share_files(activity, files, title);
         }
