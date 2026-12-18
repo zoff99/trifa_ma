@@ -48,9 +48,13 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
     private static final int SEEK_BAR_MAX = 1000;
     /** No message id given: "Show in chat" is hidden. */
     private static final long NO_MESSAGE_ID = -1L;
+    /** Player volume while the sound is off, and while it is on. */
+    private static final float VOLUME_SILENT = 0.0f;
+    private static final float VOLUME_FULL = 1.0f;
 
     private TextureView texture_view;
     private ImageView center_play;
+    private android.widget.ImageButton mute_button;
     private SeekBar seek_bar;
     private TextView position_view;
     private TextView duration_view;
@@ -64,6 +68,12 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
     private Surface surface = null;
     private boolean prepared = false;
     private boolean user_is_seeking = false;
+    /**
+     * Every video starts without sound: nobody knows where the user is, and a
+     * video must never be loud by surprise. Only a tap on the button turns
+     * the sound on. This is not remembered, the next video is silent again.
+     */
+    private boolean muted = true;
     private int video_width = 0;
     private int video_height = 0;
 
@@ -153,6 +163,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
         root_view = findViewById(R.id.chat_video_root);
         texture_view = findViewById(R.id.chat_video_texture);
         center_play = findViewById(R.id.chat_video_center_play);
+        mute_button = findViewById(R.id.chat_video_mute);
         seek_bar = findViewById(R.id.chat_video_seek);
         position_view = findViewById(R.id.chat_video_position);
         duration_view = findViewById(R.id.chat_video_duration);
@@ -195,6 +206,17 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
         };
         root_view.setOnClickListener(toggle);
         center_play.setOnClickListener(toggle);
+
+        mute_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                muted = !muted;
+                apply_sound_state();
+            }
+        });
+        apply_sound_state();
 
         seek_bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
         {
@@ -256,6 +278,8 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
                 media_player.setDataSource(path);
             }
             media_player.setSurface(surface);
+            // a new player is loud by default: make it follow the sound button at once
+            apply_sound_state();
             final MediaPlayer this_player = media_player;
             media_player.setOnVideoSizeChangedListener(new MediaPlayer.OnVideoSizeChangedListener()
             {
@@ -342,6 +366,40 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
             handler.removeCallbacks(progress_tick);
             center_play.setVisibility(View.VISIBLE);
             update_progress();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Makes the player and the sound button follow the "muted" flag:
+     * player volume, button icon and the text for screen readers.
+     */
+    private void apply_sound_state()
+    {
+        try
+        {
+            if (media_player != null)
+            {
+                final float volume = muted ? VOLUME_SILENT : VOLUME_FULL;
+                media_player.setVolume(volume, volume);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        try
+        {
+            if (mute_button != null)
+            {
+                mute_button.setImageResource(muted ? R.drawable.chat_ic_volume_off : R.drawable.chat_ic_volume_up);
+                // the text says what a tap will do
+                mute_button.setContentDescription(getString(muted ? R.string.info_unmute : R.string.info_mute));
+            }
         }
         catch (Exception e)
         {
