@@ -342,71 +342,7 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
         {
             Message m2 = (Message) this.messagelistitems.get(position);
 
-            switch (getItemViewType(position))
-            {
-                case Message_model.PAGING_NEWER:
-                    ((MessageListHolder_paging) holder).bindMessageList(m2);
-                    break;
-                case Message_model.PAGING_OLDER:
-                    ((MessageListHolder_paging) holder).bindMessageList(m2);
-                    break;
-                case Message_model.TEXT_INCOMING_NOT_READ:
-                    ((MessageListHolder_text_incoming_not_read) holder).bindMessageList(m2);
-                    break;
-                case Message_model.TEXT_INCOMING_HAVE_READ:
-                    //((MessageListHolder_text_incoming_read___unused___) holder).bindMessageList(m2);
-                    break;
-                case Message_model.TEXT_OUTGOING_NOT_READ:
-                    ((MessageListHolder_text_outgoing_not_read) holder).bindMessageList(m2);
-                    break;
-                case Message_model.TEXT_OUTGOING_HAVE_READ:
-                    ((MessageListHolder_text_outgoing_read) holder).bindMessageList(m2);
-                    break;
-
-                case Message_model.FILE_INCOMING_STATE_CANCEL:
-                    ((MessageListHolder_file_incoming_state_cancel) holder).bindMessageList(m2);
-                    break;
-                case Message_model.FILE_INCOMING_STATE_PAUSE_HAS_ACCEPTED:
-                    ((MessageListHolder_file_incoming_state_pause_has_accepted) holder).bindMessageList(m2);
-                    break;
-                case Message_model.FILE_INCOMING_STATE_PAUSE_NOT_YET_ACCEPTED:
-                    ((MessageListHolder_file_incoming_state_pause_not_yet_accepted) holder).bindMessageList(m2);
-                    break;
-                case Message_model.FILE_INCOMING_STATE_RESUME:
-                    ((MessageListHolder_file_incoming_state_resume) holder).bindMessageList(m2);
-                    break;
-
-                case Message_model.FILE_OUTGOING_STATE_CANCEL:
-                    ((MessageListHolder_file_outgoing_state_cancel) holder).bindMessageList(m2);
-                    break;
-                case Message_model.FILE_OUTGOING_STATE_PAUSE_HAS_ACCEPTED:
-                    ((MessageListHolder_file_outgoing_state_pause_has_accepted) holder).bindMessageList(m2);
-                    break;
-                case Message_model.FILE_OUTGOING_STATE_PAUSE_NOT_YET_ACCEPTED:
-                    ((MessageListHolder_file_outgoing_state_pause_not_yet_accepted) holder).bindMessageList(m2);
-                    break;
-                case Message_model.FILE_OUTGOING_STATE_PAUSE_NOT_YET_STARTED:
-                    ((MessageListHolder_file_outgoing_state_pause_not_yet_started) holder).bindMessageList(m2);
-                    break;
-                case Message_model.FILE_OUTGOING_STATE_RESUME:
-                    ((MessageListHolder_file_outgoing_state_resume) holder).bindMessageList(m2);
-                    break;
-
-                default:
-                    ((MessageListHolder_error) holder).bindMessageList(null);
-                    break;
-            }
-            ChatUI.decorate(holder.itemView, getItemViewType(position), (m2.direction != 0 || m2.msg_version == 1 ? m2.sent_timestamp : m2.rcvd_timestamp), m2.direction != 0,
-                            m2.read, m2.msg_at_relay, m2.sent_push > 0, MainActivity.selected_messages.contains(m2.id), false, false, 0,
-                            m2.tox_friendpubkey);
-            if (getItemViewType(position) != Message_model.PAGING_OLDER && getItemViewType(position) != Message_model.PAGING_NEWER)
-            {
-                ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
-                                (m2.direction != 0 || m2.msg_version == 1 ? m2.sent_timestamp : m2.rcvd_timestamp), m2.direction != 0);
-                final Message previous_message = (position > 0) ? get_message_item(position - 1) : null;
-                ChatUI.bindGroupGap(holder.itemView, m2.direction != 0, previous_message != null,
-                                    (previous_message != null) && (previous_message.direction != 0));
-            }
+            bind_row_by_type(holder, position, m2);
         }
         catch (Exception e)
         {
@@ -421,6 +357,76 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
                 e22.printStackTrace();
                 Log.i(TAG, "onBindViewHolder:EE22:" + e.getMessage());
             }
+        }
+    }
+
+    /** Part of onBindViewHolder(): binds a message row by its type. */
+    private void bind_row_by_type(final RecyclerView.ViewHolder holder, final int position, final Message m2) throws Exception
+    {
+        switch (getItemViewType(position))
+        {
+            case Message_model.PAGING_NEWER:
+                ((MessageListHolder_paging) holder).bindMessageList(m2);
+                break;
+            case Message_model.PAGING_OLDER:
+                ((MessageListHolder_paging) holder).bindMessageList(m2);
+                break;
+            case Message_model.TEXT_INCOMING_NOT_READ:
+                ((MessageListHolder_text_incoming_not_read) holder).bindMessageList(m2);
+                break;
+            case Message_model.TEXT_INCOMING_HAVE_READ:
+                //((MessageListHolder_text_incoming_read___unused___) holder).bindMessageList(m2);
+                break;
+            case Message_model.TEXT_OUTGOING_NOT_READ:
+                ((MessageListHolder_text_outgoing_not_read) holder).bindMessageList(m2);
+                break;
+            case Message_model.TEXT_OUTGOING_HAVE_READ:
+                ((MessageListHolder_text_outgoing_read) holder).bindMessageList(m2);
+                break;
+
+            case Message_model.FILE_INCOMING_STATE_CANCEL:
+                ((MessageListHolder_file_incoming_state_cancel) holder).bindMessageList(m2);
+                break;
+            case Message_model.FILE_INCOMING_STATE_PAUSE_HAS_ACCEPTED:
+                ((MessageListHolder_file_incoming_state_pause_has_accepted) holder).bindMessageList(m2);
+                break;
+            case Message_model.FILE_INCOMING_STATE_PAUSE_NOT_YET_ACCEPTED:
+                ((MessageListHolder_file_incoming_state_pause_not_yet_accepted) holder).bindMessageList(m2);
+                break;
+            case Message_model.FILE_INCOMING_STATE_RESUME:
+                ((MessageListHolder_file_incoming_state_resume) holder).bindMessageList(m2);
+                break;
+
+            case Message_model.FILE_OUTGOING_STATE_CANCEL:
+                ((MessageListHolder_file_outgoing_state_cancel) holder).bindMessageList(m2);
+                break;
+            case Message_model.FILE_OUTGOING_STATE_PAUSE_HAS_ACCEPTED:
+                ((MessageListHolder_file_outgoing_state_pause_has_accepted) holder).bindMessageList(m2);
+                break;
+            case Message_model.FILE_OUTGOING_STATE_PAUSE_NOT_YET_ACCEPTED:
+                ((MessageListHolder_file_outgoing_state_pause_not_yet_accepted) holder).bindMessageList(m2);
+                break;
+            case Message_model.FILE_OUTGOING_STATE_PAUSE_NOT_YET_STARTED:
+                ((MessageListHolder_file_outgoing_state_pause_not_yet_started) holder).bindMessageList(m2);
+                break;
+            case Message_model.FILE_OUTGOING_STATE_RESUME:
+                ((MessageListHolder_file_outgoing_state_resume) holder).bindMessageList(m2);
+                break;
+
+            default:
+                ((MessageListHolder_error) holder).bindMessageList(null);
+                break;
+        }
+        ChatUI.decorate(holder.itemView, getItemViewType(position), (m2.direction != 0 || m2.msg_version == 1 ? m2.sent_timestamp : m2.rcvd_timestamp), m2.direction != 0,
+                        m2.read, m2.msg_at_relay, m2.sent_push > 0, MainActivity.selected_messages.contains(m2.id), false, false, 0,
+                        m2.tox_friendpubkey);
+        if (getItemViewType(position) != Message_model.PAGING_OLDER && getItemViewType(position) != Message_model.PAGING_NEWER)
+        {
+            ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
+                            (m2.direction != 0 || m2.msg_version == 1 ? m2.sent_timestamp : m2.rcvd_timestamp), m2.direction != 0);
+            final Message previous_message = (position > 0) ? get_message_item(position - 1) : null;
+            ChatUI.bindGroupGap(holder.itemView, m2.direction != 0, previous_message != null,
+                                (previous_message != null) && (previous_message.direction != 0));
         }
     }
 
