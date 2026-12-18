@@ -226,6 +226,11 @@ public class HelperGeneric
     private static final int VALUE_80 = 80;
     private static final int VALUE_99 = 99;
 
+    // Short form of a public key, ONLY for showing in the UI (see pubkey_short_for_ui).
+    // 6 chars for "Name / abc123" labels and short ids, 5 chars for placeholder names.
+    static final int PUBKEY_SHORT_UI_ID_LEN = 6;
+    static final int PUBKEY_SHORT_UI_NAME_LEN = 5;
+
     private static final String TAG = "trifa.Hlp.Generic";
 
     /*
@@ -5981,4 +5986,39 @@ public class HelperGeneric
     // VIDEO SENDING - ENCODING -------------------------------------------------------
     // VIDEO SENDING - ENCODING -------------------------------------------------------
     // VIDEO SENDING - ENCODING -------------------------------------------------------
+
+    /**
+     * Returns the first num_chars characters of a public key (friend pubkey,
+     * group peer pubkey, ...) to show to the user, for example "Name / abc123".
+     * <p>
+     * ONLY use this for text in the UI. Never use it for lookups, compares
+     * or checks: always use the full public key for those.
+     * <p>
+     * Examples:
+     * pubkey_short_for_ui(pubkey, PUBKEY_SHORT_UI_ID_LEN)   -> first 6 chars
+     * pubkey_short_for_ui(pubkey, PUBKEY_SHORT_UI_NAME_LEN) -> first 5 chars
+     * If the key is shorter than num_chars, the whole key is returned.
+     * If the key is null (or num_chars is less than 1), "" is returned.
+     */
+    static String pubkey_short_for_ui(String pubkey, int num_chars)
+    {
+        if ((pubkey == null) || (num_chars < 1))
+        {
+            return "";
+        }
+
+        try
+        {
+            if (pubkey.length() <= num_chars)
+            {
+                return pubkey;
+            }
+            return pubkey.substring(0, num_chars);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            return "";
+        }
+    }
 }
