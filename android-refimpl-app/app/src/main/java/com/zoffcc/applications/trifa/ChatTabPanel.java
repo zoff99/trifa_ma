@@ -968,27 +968,7 @@ public class ChatTabPanel
             return rows;
         }
 
-        // every tab starts with a summary card: total size, count, and a
-        // bar with one colored part per file kind
-        final Item summary = new Item();
-        summary.type = ITEM_SUMMARY;
-        // the total and the colored bar come later, from load_details()
-        summary.count = rows.size();
-        final int summary_label;
-        if (tab == MessageListFragment.TAB_MEDIA)
-        {
-            summary_label = R.string.chat_tab_media_summary;
-        }
-        else if (tab == MessageListFragment.TAB_FILES)
-        {
-            summary_label = R.string.chat_tab_files_summary;
-        }
-        else
-        {
-            summary_label = R.string.chat_tab_voice_summary;
-        }
-        summary.summary_text = context.getString(summary_label, summary.count);
-        items.add(summary);
+        add_summary_card(context, tab, items, rows);
 
         if (tab != MessageListFragment.TAB_MEDIA)
         {
@@ -1002,22 +982,68 @@ public class ChatTabPanel
 
         // media: one grid section per month
 
-        final SimpleDateFormat month_format = new SimpleDateFormat("MMMM yyyy", Locale.getDefault());
-        String last_month = null;
-        for (Item row : rows)
-        {
-            final String month = month_format.format(new Date(row.count * 1000L));
-            if (!month.equals(last_month))
-            {
-                final Item section = new Item();
-                section.type = ITEM_SECTION;
-                section.title = month;
-                items.add(section);
-                last_month = month;
-            }
-            items.add(row);
-        }
+        add_month_sections(items, rows);
         return items;
+    }
+
+    /** Part of build_items(): adds the summary card with the colored size bar. */
+    private static void add_summary_card(final Context context, final int tab, final List<Item> items, final List<Item> rows)
+    {
+        try
+        {
+            // every tab starts with a summary card: total size, count, and a
+            // bar with one colored part per file kind
+            final Item summary = new Item();
+            summary.type = ITEM_SUMMARY;
+            // the total and the colored bar come later, from load_details()
+            summary.count = rows.size();
+            final int summary_label;
+            if (tab == MessageListFragment.TAB_MEDIA)
+            {
+                summary_label = R.string.chat_tab_media_summary;
+            }
+            else if (tab == MessageListFragment.TAB_FILES)
+            {
+                summary_label = R.string.chat_tab_files_summary;
+            }
+            else
+            {
+                summary_label = R.string.chat_tab_voice_summary;
+            }
+            summary.summary_text = context.getString(summary_label, summary.count);
+            items.add(summary);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of build_items(): adds a header row for each month. */
+    private static void add_month_sections(final List<Item> items, final List<Item> rows)
+    {
+        try
+        {
+            final SimpleDateFormat month_format = new SimpleDateFormat("MMMM yyyy", Locale.getDefault());
+            String last_month = null;
+            for (Item row : rows)
+            {
+                final String month = month_format.format(new Date(row.count * 1000L));
+                if (!month.equals(last_month))
+                {
+                    final Item section = new Item();
+                    section.type = ITEM_SECTION;
+                    section.title = month;
+                    items.add(section);
+                    last_month = month;
+                }
+                items.add(row);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /** Slow details of one row, gathered by load_details(). */
