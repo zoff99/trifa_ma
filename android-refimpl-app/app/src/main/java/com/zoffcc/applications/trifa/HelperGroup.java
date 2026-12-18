@@ -1721,108 +1721,7 @@ public class HelperGroup
             java.io.File ff1 = new java.io.File(ofw.filepath_wrapped + "/" + ofw.filename_wrapped);
             Log.i(TAG, "shrink_image_file:fsize_before=" + ff1.length());
 
-            long new_len = ff1.length();
-            int max_width = VALUE_800;
-            java.io.File ff2 = null;
-
-            final int[] qualityies = new int[]{70, 50, 30, 10, 4, 2, 1, 0};
-            int count = 0;
-            int quality = qualityies[count];
-
-            while (new_len > TOX_MAX_NGC_FILESIZE)
-            {
-                if (quality == 0)
-                {
-                    ff2 = compress_image_to_cache_file(c, ff1, max_width, max_width, quality,
-                                                       Bitmap.CompressFormat.PNG);
-                }
-                else
-                {
-                    ff2 = compress_image_to_cache_file(c, ff1, max_width, SHRINK_DEFAULT_MAX_HEIGHT, quality,
-                                                       Bitmap.CompressFormat.WEBP);
-                }
-                new_len = ff2.length();
-                Log.i(TAG, "shrink_image_file:fsize_after=" +
-                           new_len + " " + quality + " " + max_width + " " + ff2.getAbsolutePath());
-                count++;
-                if (count < qualityies.length)
-                {
-                    quality = qualityies[count];
-                    Log.i(TAG, "shrink_image_file:A:count=" + count + " qualityies.length=" + qualityies.length + " quality=" + quality);
-                }
-                else
-                {
-                    Log.i(TAG, "shrink_image_file:B:count=" + count + " qualityies.length=" + qualityies.length + " quality=" + quality);
-                }
-
-                if (quality > 0)
-                {
-                    max_width = max_width - VALUE_20;
-                }
-                else
-                {
-                    max_width = max_width / 2;
-                    if (max_width < VALUE_30)
-                    {
-                        max_width = VALUE_30;
-                    }
-                }
-
-                if (max_width <= VALUE_30)
-                {
-                    try
-                    {
-                        io_file_copy(ff2, ff1);
-                        Log.i(TAG, "shrink_image_file:file copied:BREAK");
-                    }
-                    catch (Exception e)
-                    {
-                        Log.i(TAG, "shrink_image_file:file copy error:EE003:BREAK" + e.getMessage());
-                    }
-                    try
-                    {
-                        ff2.delete();
-                        Log.i(TAG, "shrink_image_file:temp file deleted:001:BREAK");
-                    }
-                    catch (Exception ignored)
-                    {
-                    }
-                    break;
-                }
-
-                if (new_len <= TOX_MAX_NGC_FILESIZE)
-                {
-                    try
-                    {
-                        io_file_copy(ff2, ff1);
-                        Log.i(TAG, "shrink_image_file:file copied");
-                    }
-                    catch (Exception e)
-                    {
-                        Log.i(TAG, "shrink_image_file:file copy error:EE003" + e.getMessage());
-                    }
-                    try
-                    {
-                        ff2.delete();
-                        Log.i(TAG, "shrink_image_file:temp file deleted:001");
-                    }
-                    catch (Exception ignored)
-                    {
-                    }
-                    break;
-                }
-                else
-                {
-                    try
-                    {
-                        ff2.delete();
-                        Log.i(TAG, "shrink_image_file:temp file deleted:002");
-                    }
-                    catch (Exception ignored)
-                    {
-                    }
-                }
-            }
+            shrink_until_small(c, ff1);
 
             Log.i(TAG, "shrink_image_file:fsize_after:END=" + ff1.length() + " " + ff1.getAbsolutePath());
 
@@ -1840,6 +1739,125 @@ public class HelperGroup
         {
             // whatever happened above (also an error): no shrunk copy stays in the cache dir
             delete_shrink_cache_files(c);
+        }
+    }
+
+    /** Part of shrink_image_file(): shrinks the image until it is small enough. */
+    private static void shrink_until_small(final Context c, final java.io.File ff1) throws Exception
+    {
+        long new_len = ff1.length();
+        int max_width = VALUE_800;
+        java.io.File ff2 = null;
+
+        final int[] qualityies = new int[]{70, 50, 30, 10, 4, 2, 1, 0};
+        int count = 0;
+        int quality = qualityies[count];
+
+        while (new_len > TOX_MAX_NGC_FILESIZE)
+        {
+            if (quality == 0)
+            {
+                ff2 = compress_image_to_cache_file(c, ff1, max_width, max_width, quality,
+                                                   Bitmap.CompressFormat.PNG);
+            }
+            else
+            {
+                ff2 = compress_image_to_cache_file(c, ff1, max_width, SHRINK_DEFAULT_MAX_HEIGHT, quality,
+                                                   Bitmap.CompressFormat.WEBP);
+            }
+            new_len = ff2.length();
+            Log.i(TAG, "shrink_image_file:fsize_after=" +
+                       new_len + " " + quality + " " + max_width + " " + ff2.getAbsolutePath());
+            count++;
+            if (count < qualityies.length)
+            {
+                quality = qualityies[count];
+                Log.i(TAG, "shrink_image_file:A:count=" + count + " qualityies.length=" + qualityies.length + " quality=" + quality);
+            }
+            else
+            {
+                Log.i(TAG, "shrink_image_file:B:count=" + count + " qualityies.length=" + qualityies.length + " quality=" + quality);
+            }
+
+            if (quality > 0)
+            {
+                max_width = max_width - VALUE_20;
+            }
+            else
+            {
+                max_width = max_width / 2;
+                if (max_width < VALUE_30)
+                {
+                    max_width = VALUE_30;
+                }
+            }
+
+            if (max_width <= VALUE_30)
+            {
+                keep_copy_when_small(ff1, ff2);
+                break;
+            }
+
+            if (new_len <= TOX_MAX_NGC_FILESIZE)
+            {
+                copy_shrunk_file(ff1, ff2);
+                break;
+            }
+            else
+            {
+                try
+                {
+                    ff2.delete();
+                    Log.i(TAG, "shrink_image_file:temp file deleted:002");
+                }
+                catch (Exception ignored)
+                {
+                }
+            }
+        }
+    }
+
+    /** Part of shrink_image_file(): keeps the copy when it is already small enough. */
+    private static void keep_copy_when_small(final java.io.File ff1, final java.io.File ff2) throws Exception
+    {
+        try
+        {
+            io_file_copy(ff2, ff1);
+            Log.i(TAG, "shrink_image_file:file copied:BREAK");
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "shrink_image_file:file copy error:EE003:BREAK" + e.getMessage());
+        }
+        try
+        {
+            ff2.delete();
+            Log.i(TAG, "shrink_image_file:temp file deleted:001:BREAK");
+        }
+        catch (Exception ignored)
+        {
+        }
+    }
+
+    /** Part of shrink_image_file(): copies the shrunk file back. */
+    private static void copy_shrunk_file(final java.io.File ff1, final java.io.File ff2) throws Exception
+    {
+        try
+        {
+            io_file_copy(ff2, ff1);
+            Log.i(TAG, "shrink_image_file:file copied");
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "shrink_image_file:file copy error:EE003" + e.getMessage());
+        }
+        try
+        {
+            ff2.delete();
+            Log.i(TAG, "shrink_image_file:temp file deleted:001");
+        }
+        catch (Exception ignored)
+        {
         }
     }
 
@@ -2689,78 +2707,7 @@ public class HelperGroup
                         group_identifier, original_sender_peerpubkey, (timestamp * VALUE_1000),
                         message_id_tox, MESSAGE_GROUP_HISTORY_SYNC_DOUBLE_INTERVAL_SECS, message_str);
 
-                try
-                {
-                    if ((message_id_tox != null) && (message_id_tox.length()>1))
-                    {
-                        GroupMessage gmsg = (GroupMessage) orma.selectFromGroupMessage().group_identifierEq(group_identifier).
-                                tox_group_peer_pubkeyEq(original_sender_peerpubkey).
-                                message_id_toxEq(message_id_tox).
-                                textEq(message_str).toList().get(0);
-                        if (gmsg != null)
-                        {
-                            if (gmsg.was_synced)
-                            {
-                                //Log.i(TAG,"handle_incoming_sync_group_message:syn_conf: message_id_tox="
-                                //          +message_id_tox+ ", syncer=" + syncer_pubkey);
-                                if (gmsg.sync_confirmations == 0)
-                                {
-                                    if (!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_01))
-                                    {
-                                        // its a new syncer
-                                        orma.updateGroupMessage().group_identifierEq(group_identifier).tox_group_peer_pubkeyEq(
-                                                original_sender_peerpubkey).message_id_toxEq(message_id_tox).textEq(
-                                                message_str).sync_confirmations(gmsg.sync_confirmations + 1).
-                                                tox_group_peer_pubkey_syncer_02(syncer_pubkey).
-                                                tox_group_peer_pubkey_syncer_02_sent_timestamp(timestamp*VALUE_1000).
-                                                execute();
-                                        // Log.i(TAG,"handle_incoming_sync_group_message:syn_conf=1, syncer=" + syncer_pubkey);
-                                        gmsg.sync_confirmations++;
-                                        gmsg.tox_group_peer_pubkey_syncer_02 = syncer_pubkey;
-                                        update_group_message_in_list(gmsg);
-                                    }
-                                }
-                                else if (gmsg.sync_confirmations == 1)
-                                {
-                                    if ((!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_01)) &&
-                                        (!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_02)))
-                                    {
-                                        // its a new syncer
-                                        orma.updateGroupMessage().group_identifierEq(group_identifier).tox_group_peer_pubkeyEq(
-                                                original_sender_peerpubkey).message_id_toxEq(message_id_tox).textEq(
-                                                message_str).sync_confirmations(gmsg.sync_confirmations + 1).
-                                                tox_group_peer_pubkey_syncer_03(syncer_pubkey).
-                                                tox_group_peer_pubkey_syncer_03_sent_timestamp(timestamp*VALUE_1000).
-                                                execute();
-                                        // Log.i(TAG,"handle_incoming_sync_group_message:syn_conf=2, syncer=" + syncer_pubkey);
-                                        gmsg.sync_confirmations++;
-                                        gmsg.tox_group_peer_pubkey_syncer_03 = syncer_pubkey;
-                                        update_group_message_in_list(gmsg);
-                                    }
-                                }
-                                else if (gmsg.sync_confirmations == 2)
-                                {
-                                    if ((!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_01)) &&
-                                        (!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_02)) &&
-                                        (!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_03)))
-                                    {
-                                        // its a new syncer
-                                        orma.updateGroupMessage().group_identifierEq(group_identifier).tox_group_peer_pubkeyEq(
-                                                original_sender_peerpubkey).message_id_toxEq(message_id_tox).textEq(
-                                                message_str).sync_confirmations(gmsg.sync_confirmations + 1).execute();
-                                        // Log.i(TAG,"handle_incoming_sync_group_message:syn_conf=3, syncer=" + syncer_pubkey);
-                                        gmsg.sync_confirmations++;
-                                        update_group_message_in_list(gmsg);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                catch(Exception e)
-                {
-                    Log.i(TAG,"handle_incoming_sync_group_message:EE003:" + e.getMessage());
-                }
+                find_existing_message(group_identifier, syncer_pubkey, original_sender_peerpubkey, timestamp, message_id_tox, message_str);
 
                 if (gm != null)
                 {
@@ -2791,6 +2738,89 @@ public class HelperGroup
         {
             e.printStackTrace();
             Log.i(TAG, "handle_incoming_sync_group_message:EE001:" + e.getMessage());
+        }
+    }
+
+    /** Part of handle_incoming_sync_group_message(): finds a message that is already saved. */
+    private static void find_existing_message(final String group_identifier, final String syncer_pubkey, final String original_sender_peerpubkey, final long timestamp, final String message_id_tox, final String message_str) throws Exception
+    {
+        try
+        {
+            if ((message_id_tox != null) && (message_id_tox.length()>1))
+            {
+                GroupMessage gmsg = (GroupMessage) orma.selectFromGroupMessage().group_identifierEq(group_identifier).
+                        tox_group_peer_pubkeyEq(original_sender_peerpubkey).
+                        message_id_toxEq(message_id_tox).
+                        textEq(message_str).toList().get(0);
+                save_new_synced_message(group_identifier, syncer_pubkey, original_sender_peerpubkey, timestamp, message_id_tox, message_str, gmsg);
+            }
+        }
+        catch(Exception e)
+        {
+            Log.i(TAG,"handle_incoming_sync_group_message:EE003:" + e.getMessage());
+        }
+    }
+
+    /** Part of handle_incoming_sync_group_message(): saves a new synced group message. */
+    private static void save_new_synced_message(final String group_identifier, final String syncer_pubkey, final String original_sender_peerpubkey, final long timestamp, final String message_id_tox, final String message_str, final GroupMessage gmsg) throws Exception
+    {
+        if (gmsg != null)
+        {
+            if (gmsg.was_synced)
+            {
+                //Log.i(TAG,"handle_incoming_sync_group_message:syn_conf: message_id_tox="
+                //          +message_id_tox+ ", syncer=" + syncer_pubkey);
+                if (gmsg.sync_confirmations == 0)
+                {
+                    if (!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_01))
+                    {
+                        // its a new syncer
+                        orma.updateGroupMessage().group_identifierEq(group_identifier).tox_group_peer_pubkeyEq(
+                                original_sender_peerpubkey).message_id_toxEq(message_id_tox).textEq(
+                                message_str).sync_confirmations(gmsg.sync_confirmations + 1).
+                                tox_group_peer_pubkey_syncer_02(syncer_pubkey).
+                                tox_group_peer_pubkey_syncer_02_sent_timestamp(timestamp*VALUE_1000).
+                                execute();
+                        // Log.i(TAG,"handle_incoming_sync_group_message:syn_conf=1, syncer=" + syncer_pubkey);
+                        gmsg.sync_confirmations++;
+                        gmsg.tox_group_peer_pubkey_syncer_02 = syncer_pubkey;
+                        update_group_message_in_list(gmsg);
+                    }
+                }
+                else if (gmsg.sync_confirmations == 1)
+                {
+                    if ((!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_01)) &&
+                        (!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_02)))
+                    {
+                        // its a new syncer
+                        orma.updateGroupMessage().group_identifierEq(group_identifier).tox_group_peer_pubkeyEq(
+                                original_sender_peerpubkey).message_id_toxEq(message_id_tox).textEq(
+                                message_str).sync_confirmations(gmsg.sync_confirmations + 1).
+                                tox_group_peer_pubkey_syncer_03(syncer_pubkey).
+                                tox_group_peer_pubkey_syncer_03_sent_timestamp(timestamp*VALUE_1000).
+                                execute();
+                        // Log.i(TAG,"handle_incoming_sync_group_message:syn_conf=2, syncer=" + syncer_pubkey);
+                        gmsg.sync_confirmations++;
+                        gmsg.tox_group_peer_pubkey_syncer_03 = syncer_pubkey;
+                        update_group_message_in_list(gmsg);
+                    }
+                }
+                else if (gmsg.sync_confirmations == 2)
+                {
+                    if ((!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_01)) &&
+                        (!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_02)) &&
+                        (!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_03)))
+                    {
+                        // its a new syncer
+                        orma.updateGroupMessage().group_identifierEq(group_identifier).tox_group_peer_pubkeyEq(
+                                original_sender_peerpubkey).message_id_toxEq(message_id_tox).textEq(
+                                message_str).sync_confirmations(gmsg.sync_confirmations + 1).execute();
+                        // Log.i(TAG,"handle_incoming_sync_group_message:syn_conf=3, syncer=" + syncer_pubkey);
+                        gmsg.sync_confirmations++;
+                        update_group_message_in_list(gmsg);
+                    }
+                }
+            }
         }
     }
 
