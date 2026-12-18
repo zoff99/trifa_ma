@@ -929,4 +929,7 @@
     <string name="friend_list_pinned">பின் செய்யப்பட்டது</string>
     <string name="friend_select_nothing">தேர்ந்தெடுக்க எதுவும் இல்லை</string>
     <string name="friend_select_group_tag">குழு</string>
+    <string name="gas_mute_play">ஒலியடக்கு/இயக்கு</string>
+    <string name="gas_playing">GroupAudio இயங்குகிறது ...</string>
+    <string name="info_error_marker">* பிழை *</string>
 </resources>

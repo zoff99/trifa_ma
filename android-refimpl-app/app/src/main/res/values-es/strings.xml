@@ -956,4 +956,7 @@
     <string name="friend_list_pinned">Fijado</string>
     <string name="friend_select_nothing">Nada que seleccionar</string>
     <string name="friend_select_group_tag">GRUPO</string>
+    <string name="gas_mute_play">Silenciar/Reproducir</string>
+    <string name="gas_playing">Reproduciendo GroupAudio ...</string>
+    <string name="info_error_marker">* Error *</string>
 </resources>

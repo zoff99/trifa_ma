@@ -927,4 +927,7 @@
     <string name="friend_list_pinned">已釘選</string>
     <string name="friend_select_nothing">沒有可選擇的項目</string>
     <string name="friend_select_group_tag">群組</string>
+    <string name="gas_mute_play">靜音/播放</string>
+    <string name="gas_playing">正在播放 GroupAudio ...</string>
+    <string name="info_error_marker">* 錯誤 *</string>
 </resources>

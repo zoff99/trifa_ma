@@ -929,4 +929,7 @@
     <string name="friend_list_pinned">Ամրացված</string>
     <string name="friend_select_nothing">Ընտրելու ոչինչ չկա</string>
     <string name="friend_select_group_tag">ԽՈՒՄԲ</string>
+    <string name="gas_mute_play">Լռեցնել/Նվագարկել</string>
+    <string name="gas_playing">GroupAudio-ն նվագարկվում է ...</string>
+    <string name="info_error_marker">* Սխալ *</string>
 </resources>

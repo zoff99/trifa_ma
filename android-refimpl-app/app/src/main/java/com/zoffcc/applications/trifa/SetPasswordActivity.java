@@ -341,7 +341,7 @@ public class SetPasswordActivity extends AppCompatActivity
             }
             else
             {
-                mPasswordView1.setError("* Error *");
+                mPasswordView1.setError(getString(R.string.info_error_marker));
                 mPasswordView1.requestFocus();
             }
         }

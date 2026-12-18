@@ -940,4 +940,7 @@
     <string name="friend_list_pinned">Prisegta</string>
     <string name="friend_select_nothing">Nėra ką pasirinkti</string>
     <string name="friend_select_group_tag">GRUPĖ</string>
+    <string name="gas_mute_play">Nutildyti/Leisti</string>
+    <string name="gas_playing">Leidžiamas GroupAudio ...</string>
+    <string name="info_error_marker">* Klaida *</string>
 </resources>

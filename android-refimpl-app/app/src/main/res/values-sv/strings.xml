@@ -948,4 +948,7 @@
     <string name="friend_list_pinned">Fäst</string>
     <string name="friend_select_nothing">Inget att välja</string>
     <string name="friend_select_group_tag">GRUPP</string>
+    <string name="gas_mute_play">Tyst/Spela</string>
+    <string name="gas_playing">Spelar GroupAudio ...</string>
+    <string name="info_error_marker">* Fel *</string>
 </resources>

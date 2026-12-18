@@ -936,4 +936,7 @@
     <string name="friend_list_pinned">Καρφιτσωμένο</string>
     <string name="friend_select_nothing">Τίποτα για επιλογή</string>
     <string name="friend_select_group_tag">ΟΜΑΔΑ</string>
+    <string name="gas_mute_play">Σίγαση/Αναπαραγωγή</string>
+    <string name="gas_playing">Αναπαραγωγή GroupAudio ...</string>
+    <string name="info_error_marker">* Σφάλμα *</string>
 </resources>

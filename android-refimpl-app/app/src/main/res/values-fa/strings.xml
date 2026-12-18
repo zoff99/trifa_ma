@@ -951,4 +951,7 @@
     <string name="friend_list_pinned">سنجاق‌شده</string>
     <string name="friend_select_nothing">چیزی برای انتخاب نیست</string>
     <string name="friend_select_group_tag">گروه</string>
+    <string name="gas_mute_play">بی‌صدا/پخش</string>
+    <string name="gas_playing">در حال پخش GroupAudio ...</string>
+    <string name="info_error_marker">* خطا *</string>
 </resources>

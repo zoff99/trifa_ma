@@ -970,4 +970,7 @@
     <string name="friend_list_pinned">ಪಿನ್ ಮಾಡಲಾಗಿದೆ</string>
     <string name="friend_select_nothing">ಆಯ್ಕೆ ಮಾಡಲು ಏನೂ ಇಲ್ಲ</string>
     <string name="friend_select_group_tag">ಗುಂಪು</string>
+    <string name="gas_mute_play">ಮ್ಯೂಟ್/ಪ್ಲೇ</string>
+    <string name="gas_playing">GroupAudio ಪ್ಲೇ ಆಗುತ್ತಿದೆ ...</string>
+    <string name="info_error_marker">* ದೋಷ *</string>
 </resources>

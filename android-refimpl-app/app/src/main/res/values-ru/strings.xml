@@ -962,4 +962,7 @@
     <string name="friend_list_pinned">Закреплено</string>
     <string name="friend_select_nothing">Нечего выбирать</string>
     <string name="friend_select_group_tag">ГРУППА</string>
+    <string name="gas_mute_play">Без звука/Играть</string>
+    <string name="gas_playing">Воспроизводится GroupAudio ...</string>
+    <string name="info_error_marker">* Ошибка *</string>
 </resources>

@@ -929,4 +929,7 @@
     <string name="friend_list_pinned">Vastgezet</string>
     <string name="friend_select_nothing">Niets te selecteren</string>
     <string name="friend_select_group_tag">GROEP</string>
+    <string name="gas_mute_play">Dempen/Afspelen</string>
+    <string name="gas_playing">GroupAudio wordt afgespeeld ...</string>
+    <string name="info_error_marker">* Fout *</string>
 </resources>

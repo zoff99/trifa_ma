@@ -956,4 +956,7 @@
     <string name="friend_list_pinned">Sabitlendi</string>
     <string name="friend_select_nothing">Seçilecek bir şey yok</string>
     <string name="friend_select_group_tag">GRUP</string>
+    <string name="gas_mute_play">Sessiz/Oynat</string>
+    <string name="gas_playing">GroupAudio oynatılıyor ...</string>
+    <string name="info_error_marker">* Hata *</string>
 </resources>

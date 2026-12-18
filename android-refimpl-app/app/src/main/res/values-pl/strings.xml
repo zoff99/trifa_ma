@@ -941,4 +941,7 @@
     <string name="friend_list_pinned">Przypięte</string>
     <string name="friend_select_nothing">Nie ma nic do wybrania</string>
     <string name="friend_select_group_tag">GRUPA</string>
+    <string name="gas_mute_play">Wycisz/Odtwarzaj</string>
+    <string name="gas_playing">Odtwarzanie GroupAudio ...</string>
+    <string name="info_error_marker">* Błąd *</string>
 </resources>

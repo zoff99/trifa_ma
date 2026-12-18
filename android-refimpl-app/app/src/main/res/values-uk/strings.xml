@@ -937,4 +937,7 @@
     <string name="friend_list_pinned">Закріплено</string>
     <string name="friend_select_nothing">Нічого вибирати</string>
     <string name="friend_select_group_tag">ГРУПА</string>
+    <string name="gas_mute_play">Без звуку/Грати</string>
+    <string name="gas_playing">Відтворюється GroupAudio ...</string>
+    <string name="info_error_marker">* Помилка *</string>
 </resources>

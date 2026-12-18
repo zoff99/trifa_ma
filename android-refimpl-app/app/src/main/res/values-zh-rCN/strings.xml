@@ -968,4 +968,7 @@
     <string name="friend_list_pinned">已置顶</string>
     <string name="friend_select_nothing">没有可选择的内容</string>
     <string name="friend_select_group_tag">群组</string>
+    <string name="gas_mute_play">静音/播放</string>
+    <string name="gas_playing">正在播放 GroupAudio ...</string>
+    <string name="info_error_marker">* 错误 *</string>
 </resources>

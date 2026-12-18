@@ -963,4 +963,7 @@
     <string name="friend_list_pinned">مثبّت</string>
     <string name="friend_select_nothing">لا يوجد شيء للاختيار</string>
     <string name="friend_select_group_tag">مجموعة</string>
+    <string name="gas_mute_play">كتم/تشغيل</string>
+    <string name="gas_playing">جارٍ تشغيل GroupAudio ...</string>
+    <string name="info_error_marker">* خطأ *</string>
 </resources>

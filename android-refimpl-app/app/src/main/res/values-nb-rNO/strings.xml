@@ -929,4 +929,7 @@
     <string name="friend_list_pinned">Festet</string>
     <string name="friend_select_nothing">Ingenting å velge</string>
     <string name="friend_select_group_tag">GRUPPE</string>
+    <string name="gas_mute_play">Demp/Spill av</string>
+    <string name="gas_playing">Spiller GroupAudio ...</string>
+    <string name="info_error_marker">* Feil *</string>
 </resources>

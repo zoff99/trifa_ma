@@ -430,7 +430,7 @@ public class GroupGroupAudioService extends Service
         b.setColor(getResources().getColor(R.color.colorPrimary));
         b.setSmallIcon(R.mipmap.ic_launcher);
         b.setLargeIcon((Bitmap) null);
-        b.setContentText("Tox:" + "GroupAudio playing ...");
+        b.setContentText("Tox:" + getString(R.string.gas_playing));
         b.setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
         b.setAutoCancel(false);
         b.setOngoing(true);

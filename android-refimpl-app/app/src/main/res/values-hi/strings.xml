@@ -953,4 +953,7 @@
     <string name="friend_list_pinned">पिन किया गया</string>
     <string name="friend_select_nothing">चुनने के लिए कुछ नहीं</string>
     <string name="friend_select_group_tag">समूह</string>
+    <string name="gas_mute_play">म्यूट/चलाएँ</string>
+    <string name="gas_playing">GroupAudio चल रहा है ...</string>
+    <string name="info_error_marker">* त्रुटि *</string>
 </resources>

@@ -961,4 +961,7 @@
     <string name="friend_list_pinned">Épinglé</string>
     <string name="friend_select_nothing">Rien à sélectionner</string>
     <string name="friend_select_group_tag">GROUPE</string>
+    <string name="gas_mute_play">Muet/Lecture</string>
+    <string name="gas_playing">Lecture de GroupAudio ...</string>
+    <string name="info_error_marker">* Erreur *</string>
 </resources>

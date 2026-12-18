@@ -929,4 +929,7 @@
     <string name="friend_list_pinned">पिन केले</string>
     <string name="friend_select_nothing">निवडण्यासाठी काहीही नाही</string>
     <string name="friend_select_group_tag">गट</string>
+    <string name="gas_mute_play">म्यूट/प्ले</string>
+    <string name="gas_playing">GroupAudio वाजत आहे ...</string>
+    <string name="info_error_marker">* त्रुटी *</string>
 </resources>
