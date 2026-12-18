@@ -49,7 +49,6 @@ import static com.zoffcc.applications.trifa.HelperConference.set_conference_inac
 import static com.zoffcc.applications.trifa.HelperGeneric.update_savedata_file_wrapper;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__dark_mode_pref;
 import static com.zoffcc.applications.trifa.MainActivity.cache_confid_confnum;
-import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
 import static com.zoffcc.applications.trifa.MainActivity.tox_conference_delete;
 import static com.zoffcc.applications.trifa.MainActivity.tox_conference_offline_peer_count;
 import static com.zoffcc.applications.trifa.MainActivity.tox_conference_peer_count;
@@ -521,40 +520,8 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
 
                 set_conference_inactive(f2.conference_identifier);
 
-                Runnable myRunnable = new Runnable()
-                {
-                    @Override
-                    public void run()
-                    {
-                        try
-                        {
-                            try
-                            {
-                                if (MainActivity.friend_list_fragment != null)
-                                {
-                                    // reload friendlist
-                                    // TODO: only remove 1 item, don't clear all!! this can crash
-                                    MainActivity.friend_list_fragment.add_all_friends_clear(0);
-                                }
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                            Log.i(TAG, "onMenuItemClick:8:EE:" + e.getMessage());
-                        }
-                    }
-                };
-
-                // TODO: use own handler
-                if (main_handler_s != null)
-                {
-                    main_handler_s.post(myRunnable);
-                }
+                // show the changed list (runs on the UI thread)
+                HelperFriend.reload_friend_list_later();
             }
         });
 
@@ -588,40 +555,8 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
 
                 set_conference_inactive(f2.conference_identifier);
 
-                Runnable myRunnable2 = new Runnable()
-                {
-                    @Override
-                    public void run()
-                    {
-                        try
-                        {
-                            try
-                            {
-                                if (MainActivity.friend_list_fragment != null)
-                                {
-                                    // reload friendlist
-                                    // TODO: only remove 1 item, don't clear all!! this can crash
-                                    MainActivity.friend_list_fragment.add_all_friends_clear(0);
-                                }
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                            Log.i(TAG, "onMenuItemClick:8:EE:" + e.getMessage());
-                        }
-                    }
-                };
-
-                // TODO: use own handler
-                if (main_handler_s != null)
-                {
-                    main_handler_s.post(myRunnable2);
-                }
+                // show the changed list (runs on the UI thread)
+                HelperFriend.reload_friend_list_later();
             }
         });
 
