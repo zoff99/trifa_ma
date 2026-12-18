@@ -99,103 +99,9 @@ public class AudioRecording extends Thread
     @Override
     public void run()
     {
-        try
-        {
-            this.setName("AudioRecording");
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "Audio Thread [OUT]:EETPr:" + e.getMessage());
-        }
+        start_audio_record_thread_setup();
 
-        if (PREF__use_native_audio_play)
-        {
-
-            try
-            {
-                semaphore_audioprocessing_02.acquire();
-            }
-            catch (InterruptedException e)
-            {
-                e.printStackTrace();
-            }
-        }
-
-        audio_engine_starting = true;
-
-        Log.i(TAG, "Running Audio Thread [OUT]");
-
-        try
-        {
-
-            if (PREF__use_native_audio_play)
-            {
-                SMAPLINGRATE_TOX = PREF__min_audio_samplingrate_out;
-                RECORDING_RATE = PREF__min_audio_samplingrate_out;
-
-                int sampling_rate = PREF__min_audio_samplingrate_out;
-                int channel_count = 1;
-
-
-                while (native_audio_engine_running == false)
-                {
-                    try
-                    {
-                        Thread.sleep(SLEEP_MS_100);
-                    }
-                    catch (Exception e)
-                    {
-                    }
-                }
-
-                NativeAudio.createAudioRecorder((int) SMAPLINGRATE_TOX, n_rec_audio_in_buffer_max_count);
-
-                int want_buf_size_in_bytes = (int) ((VALUE_48000_0F / VALUE_1000_0F) * milliseconds_audio_samples_max * 2 * 2);
-                Log.i(TAG, "want_buf_size_in_bytes(1)=" + want_buf_size_in_bytes);
-
-                _recBuffer = ByteBuffer.allocateDirect(
-                        (int) ((VALUE_48000_0F / VALUE_1000_0F) * milliseconds_audio_samples_max * 2 * 2)); // Max 120 ms @ 48 kHz
-                set_JNI_audio_buffer(_recBuffer);
-
-                // for 60 ms --> 5760 bytes
-                NativeAudio.n_rec_buf_size_in_bytes =
-                        ((sampling_rate * channel_count * 2) / VALUE_1000) * PREF__X_audio_recording_frame_size;
-
-                Log.i(TAG, "NativeAudio.n_rec_buf_size_in_bytes=" + NativeAudio.n_rec_buf_size_in_bytes +
-                           " PREF__X_audio_recording_frame_size=" + PREF__X_audio_recording_frame_size +
-                           " sampling_rate=" + sampling_rate + " channel_count=" + channel_count);
-
-                for (int i = 0; i < n_rec_audio_in_buffer_max_count; i++)
-                {
-                    NativeAudio.n_rec_audio_buffer[i] = ByteBuffer.allocateDirect(NativeAudio.n_rec_buf_size_in_bytes);
-                    NativeAudio.n_rec_bytes_in_buffer[i] = 0;
-                    NativeAudio.set_JNI_audio_rec_buffer(NativeAudio.n_rec_audio_buffer[i],
-                                                         NativeAudio.n_rec_buf_size_in_bytes, i);
-                }
-
-                NativeAudio.n_rec_cur_buf = 0;
-                for (int i = 0; i < n_rec_audio_in_buffer_max_count; i++)
-                {
-                    NativeAudio.n_rec_bytes_in_buffer[i] = 0;
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "Audio Thread [OUT]:EE:" + e.getMessage());
-        }
-
-        /*
-         * Loops until something outside of this thread stops it.
-         * Reads the data from the recorder and writes it to the audio track for playback.
-         */
-
-
-        // try to read "PREF__X_audio_recording_frame_size" of audio data
-
-        microphone_muted = false;
+        record_audio_loop_setup();
 
         try
         {
@@ -251,6 +157,126 @@ public class AudioRecording extends Thread
         finished = true;
 
         Log.i(TAG, "Audio Thread [OUT]:finished");
+    }
+
+    /** Part of run(): names the record thread and takes the wake lock. */
+    private void start_audio_record_thread_setup()
+    {
+        try
+        {
+            try
+            {
+                this.setName("AudioRecording");
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                Log.i(TAG, "Audio Thread [OUT]:EETPr:" + e.getMessage());
+            }
+
+            if (PREF__use_native_audio_play)
+            {
+
+                try
+                {
+                    semaphore_audioprocessing_02.acquire();
+                }
+                catch (InterruptedException e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            audio_engine_starting = true;
+
+            Log.i(TAG, "Running Audio Thread [OUT]");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of run(): allocates the record buffer and starts the native recorder. */
+    private void record_audio_loop_setup()
+    {
+        try
+        {
+            try
+            {
+
+                if (PREF__use_native_audio_play)
+                {
+                    SMAPLINGRATE_TOX = PREF__min_audio_samplingrate_out;
+                    RECORDING_RATE = PREF__min_audio_samplingrate_out;
+
+                    int sampling_rate = PREF__min_audio_samplingrate_out;
+                    int channel_count = 1;
+
+
+                    while (native_audio_engine_running == false)
+                    {
+                        try
+                        {
+                            Thread.sleep(SLEEP_MS_100);
+                        }
+                        catch (Exception e)
+                        {
+                        }
+                    }
+
+                    NativeAudio.createAudioRecorder((int) SMAPLINGRATE_TOX, n_rec_audio_in_buffer_max_count);
+
+                    int want_buf_size_in_bytes = (int) ((VALUE_48000_0F / VALUE_1000_0F) * milliseconds_audio_samples_max * 2 * 2);
+                    Log.i(TAG, "want_buf_size_in_bytes(1)=" + want_buf_size_in_bytes);
+
+                    _recBuffer = ByteBuffer.allocateDirect(
+                            (int) ((VALUE_48000_0F / VALUE_1000_0F) * milliseconds_audio_samples_max * 2 * 2)); // Max 120 ms @ 48 kHz
+                    set_JNI_audio_buffer(_recBuffer);
+
+                    // for 60 ms --> 5760 bytes
+                    NativeAudio.n_rec_buf_size_in_bytes =
+                            ((sampling_rate * channel_count * 2) / VALUE_1000) * PREF__X_audio_recording_frame_size;
+
+                    Log.i(TAG, "NativeAudio.n_rec_buf_size_in_bytes=" + NativeAudio.n_rec_buf_size_in_bytes +
+                               " PREF__X_audio_recording_frame_size=" + PREF__X_audio_recording_frame_size +
+                               " sampling_rate=" + sampling_rate + " channel_count=" + channel_count);
+
+                    for (int i = 0; i < n_rec_audio_in_buffer_max_count; i++)
+                    {
+                        NativeAudio.n_rec_audio_buffer[i] = ByteBuffer.allocateDirect(NativeAudio.n_rec_buf_size_in_bytes);
+                        NativeAudio.n_rec_bytes_in_buffer[i] = 0;
+                        NativeAudio.set_JNI_audio_rec_buffer(NativeAudio.n_rec_audio_buffer[i],
+                                                             NativeAudio.n_rec_buf_size_in_bytes, i);
+                    }
+
+                    NativeAudio.n_rec_cur_buf = 0;
+                    for (int i = 0; i < n_rec_audio_in_buffer_max_count; i++)
+                    {
+                        NativeAudio.n_rec_bytes_in_buffer[i] = 0;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                Log.i(TAG, "Audio Thread [OUT]:EE:" + e.getMessage());
+            }
+
+            /*
+             * Loops until something outside of this thread stops it.
+             * Reads the data from the recorder and writes it to the audio track for playback.
+             */
+
+
+            // try to read "PREF__X_audio_recording_frame_size" of audio data
+
+            microphone_muted = false;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     public static void close()
