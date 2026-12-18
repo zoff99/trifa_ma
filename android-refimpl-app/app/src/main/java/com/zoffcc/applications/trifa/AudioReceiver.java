@@ -97,70 +97,7 @@ public class AudioReceiver extends Thread
             e.printStackTrace();
         }
 
-        try
-        {
-            if (PREF__use_native_audio_play)
-            {
-                // NativeAudio.sampling_rate = 48000;
-                // NativeAudio.channel_count = 2;
-
-                NativeAudio.createEngine(NativeAudio.n_audio_in_buffer_max_count);
-
-                native_audio_engine_running = true;
-
-                int sampleRate = NativeAudio.sampling_rate;
-                int channels = NativeAudio.channel_count;
-
-                System.out.println("NativeAudio:[2]sampleRate=" + sampleRate + " channels=" + channels);
-
-                reinit_audio_play_buffers(sampleRate, channels);
-
-                debug__audio_play_buf_count_max = NativeAudio.n_audio_in_buffer_max_count;
-
-                NativeAudio.createBufferQueueAudioPlayer(sampleRate, channels, NativeAudio.n_audio_in_buffer_max_count,
-                                                         PREF__X_eac_delay_ms);
-
-                // The playback rnnoise state is created together with the
-                // audio player above, so apply the noise suppression
-                // preference here too. If it is not applied now, the flag
-                // stays 0 and incoming audio is played back unfiltered.
-                try
-                {
-                    if (MainActivity.PREF__rnnoise_active)
-                    {
-                        NativeAudio.set_rnnoise_playback_active(1);
-                    }
-                    else
-                    {
-                        NativeAudio.set_rnnoise_playback_active(0);
-                    }
-                }
-                catch (Throwable t)
-                {
-                    // native audio may not be ready; OFF is the safe default
-                    t.printStackTrace();
-                }
-
-                // Select the noise suppression engine for the incoming
-                // audio (0 = RNNoise, 1 = WebRTC NSx). The choice lives
-                // in NativeAudio.playback_ns_engine, so switching engines
-                // is a one line change there. If this call fails, the
-                // native default (RNNoise) stays active.
-                try
-                {
-                    NativeAudio.set_playback_ns_engine(NativeAudio.playback_ns_engine);
-                }
-                catch (Throwable t)
-                {
-                    // native audio may not be ready; keep the native default
-                    t.printStackTrace();
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        start_native_audio_player();
 
 
         if (PREF__use_native_audio_play)
@@ -183,6 +120,82 @@ public class AudioReceiver extends Thread
         Log.i(TAG, "Audio Thread [IN]:finished");
     }
 
+    /** Part of run(): sets up the native audio engine and the play buffers. */
+    private void start_native_audio_player()
+    {
+        try
+        {
+            try
+            {
+                if (PREF__use_native_audio_play)
+                {
+                    // NativeAudio.sampling_rate = 48000;
+                    // NativeAudio.channel_count = 2;
+
+                    NativeAudio.createEngine(NativeAudio.n_audio_in_buffer_max_count);
+
+                    native_audio_engine_running = true;
+
+                    int sampleRate = NativeAudio.sampling_rate;
+                    int channels = NativeAudio.channel_count;
+
+                    System.out.println("NativeAudio:[2]sampleRate=" + sampleRate + " channels=" + channels);
+
+                    reinit_audio_play_buffers(sampleRate, channels);
+
+                    debug__audio_play_buf_count_max = NativeAudio.n_audio_in_buffer_max_count;
+
+                    NativeAudio.createBufferQueueAudioPlayer(sampleRate, channels, NativeAudio.n_audio_in_buffer_max_count,
+                                                             PREF__X_eac_delay_ms);
+
+                    // The playback rnnoise state is created together with the
+                    // audio player above, so apply the noise suppression
+                    // preference here too. If it is not applied now, the flag
+                    // stays 0 and incoming audio is played back unfiltered.
+                    try
+                    {
+                        if (MainActivity.PREF__rnnoise_active)
+                        {
+                            NativeAudio.set_rnnoise_playback_active(1);
+                        }
+                        else
+                        {
+                            NativeAudio.set_rnnoise_playback_active(0);
+                        }
+                    }
+                    catch (Throwable t)
+                    {
+                        // native audio may not be ready; OFF is the safe default
+                        t.printStackTrace();
+                    }
+
+                    // Select the noise suppression engine for the incoming
+                    // audio (0 = RNNoise, 1 = WebRTC NSx). The choice lives
+                    // in NativeAudio.playback_ns_engine, so switching engines
+                    // is a one line change there. If this call fails, the
+                    // native default (RNNoise) stays active.
+                    try
+                    {
+                        NativeAudio.set_playback_ns_engine(NativeAudio.playback_ns_engine);
+                    }
+                    catch (Throwable t)
+                    {
+                        // native audio may not be ready; keep the native default
+                        t.printStackTrace();
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     public static void close()
     {
         stopped = true;
@@ -203,74 +216,7 @@ public class AudioReceiver extends Thread
             channel_config = AudioFormat.CHANNEL_OUT_STEREO;
 
         }
-        int buffer_size22 = AudioTrack.getMinBufferSize(sampleRate, channel_config, FORMAT);
-        Log.i(TAG, "audio_play:read:init min buffer size(x)=" + buffer_size);
-        Log.i(TAG, "audio_play:read:init min buffer size(2)=" + buffer_size22);
-        int buffer_size33 = -1;
-
-        debug__audio_play_buf01 = buffer_size;
-        debug__audio_play_buf02 = buffer_size22;
-
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.JELLY_BEAN_MR1)
-        {
-            String sampleRateStr = null;
-
-            try
-            {
-                sampleRateStr = audio_manager_s.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE); // in decimal Hz
-                int sampleRate__ = Integer.parseInt(sampleRateStr);
-                Log.i(TAG, "audio_play:PROPERTY_OUTPUT_SAMPLE_RATE=" + sampleRate__);
-
-                String framesPerBuffer = audio_manager_s.getProperty(
-                        AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER); // in decimal PCM frames
-                int framesPerBufferInt = Integer.parseInt(framesPerBuffer);
-                Log.i(TAG, "audio_play:PROPERTY_OUTPUT_FRAMES_PER_BUFFER=" + framesPerBufferInt);
-
-                int buffer_size33_b = (channels * 2) * framesPerBufferInt;
-                if ((buffer_size33_b > VALUE_20) && (buffer_size33_b < VALUE_10000))
-                {
-                    buffer_size33 = buffer_size33_b;
-                    debug__audio_play_buf03 = buffer_size33;
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-        }
-
-        // use best buffer size for low latency audio play
-        if (buffer_size33 > 0)
-        {
-            int factor = VALUE_10;
-
-            float got_ms_iteration =
-                    VALUE_1000_0F / ((float) sampleRate / (((float) (buffer_size33 * VALUE_10) / 2.0f) / (float) channels));
-
-            if (got_ms_iteration > VALUE_60)
-            {
-                factor = VALUE_5;
-            }
-            else if (got_ms_iteration < VALUE_20)
-            {
-                factor = VALUE_20;
-            }
-
-            debug__audio_play_factor = factor;
-
-            NativeAudio.n_buf_size_in_bytes = buffer_size33 * factor;
-            Log.i(TAG, "audio_play:read:init min buffer size(4)=" + NativeAudio.n_buf_size_in_bytes);
-
-            debug__audio_play_buf04 = NativeAudio.n_buf_size_in_bytes;
-        }
-        else
-        {
-            // NativeAudio.n_buf_size_in_bytes = buffer_size22;
-            NativeAudio.n_buf_size_in_bytes = (sampleRate * channels * 2) / VALUE_10; // = 100ms // (48000*1*2) = 96000;
-            Log.i(TAG, "audio_play:read:init min buffer size(5)=" + NativeAudio.n_buf_size_in_bytes);
-
-            debug__audio_play_buf05 = NativeAudio.n_buf_size_in_bytes;
-        }
+        calc_play_buffer_sizes(sampleRate, channels, channel_config);
 
         if (NativeAudio.n_buf_size_in_bytes< VALUE_3840)
         {
@@ -308,6 +254,86 @@ public class AudioReceiver extends Thread
             NativeAudio.n_bytes_in_buffer[i] = 0;
         }
 
+    }
+
+    /** Part of reinit_audio_play_buffers(): works out the audio play buffer sizes for this device. */
+    private static void calc_play_buffer_sizes(final int sampleRate, final int channels, final int channel_config)
+    {
+        try
+        {
+            int buffer_size22 = AudioTrack.getMinBufferSize(sampleRate, channel_config, FORMAT);
+            Log.i(TAG, "audio_play:read:init min buffer size(x)=" + buffer_size);
+            Log.i(TAG, "audio_play:read:init min buffer size(2)=" + buffer_size22);
+            int buffer_size33 = -1;
+
+            debug__audio_play_buf01 = buffer_size;
+            debug__audio_play_buf02 = buffer_size22;
+
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.JELLY_BEAN_MR1)
+            {
+                String sampleRateStr = null;
+
+                try
+                {
+                    sampleRateStr = audio_manager_s.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE); // in decimal Hz
+                    int sampleRate__ = Integer.parseInt(sampleRateStr);
+                    Log.i(TAG, "audio_play:PROPERTY_OUTPUT_SAMPLE_RATE=" + sampleRate__);
+
+                    String framesPerBuffer = audio_manager_s.getProperty(
+                            AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER); // in decimal PCM frames
+                    int framesPerBufferInt = Integer.parseInt(framesPerBuffer);
+                    Log.i(TAG, "audio_play:PROPERTY_OUTPUT_FRAMES_PER_BUFFER=" + framesPerBufferInt);
+
+                    int buffer_size33_b = (channels * 2) * framesPerBufferInt;
+                    if ((buffer_size33_b > VALUE_20) && (buffer_size33_b < VALUE_10000))
+                    {
+                        buffer_size33 = buffer_size33_b;
+                        debug__audio_play_buf03 = buffer_size33;
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            // use best buffer size for low latency audio play
+            if (buffer_size33 > 0)
+            {
+                int factor = VALUE_10;
+
+                float got_ms_iteration =
+                        VALUE_1000_0F / ((float) sampleRate / (((float) (buffer_size33 * VALUE_10) / 2.0f) / (float) channels));
+
+                if (got_ms_iteration > VALUE_60)
+                {
+                    factor = VALUE_5;
+                }
+                else if (got_ms_iteration < VALUE_20)
+                {
+                    factor = VALUE_20;
+                }
+
+                debug__audio_play_factor = factor;
+
+                NativeAudio.n_buf_size_in_bytes = buffer_size33 * factor;
+                Log.i(TAG, "audio_play:read:init min buffer size(4)=" + NativeAudio.n_buf_size_in_bytes);
+
+                debug__audio_play_buf04 = NativeAudio.n_buf_size_in_bytes;
+            }
+            else
+            {
+                // NativeAudio.n_buf_size_in_bytes = buffer_size22;
+                NativeAudio.n_buf_size_in_bytes = (sampleRate * channels * 2) / VALUE_10; // = 100ms // (48000*1*2) = 96000;
+                Log.i(TAG, "audio_play:read:init min buffer size(5)=" + NativeAudio.n_buf_size_in_bytes);
+
+                debug__audio_play_buf05 = NativeAudio.n_buf_size_in_bytes;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
 }
