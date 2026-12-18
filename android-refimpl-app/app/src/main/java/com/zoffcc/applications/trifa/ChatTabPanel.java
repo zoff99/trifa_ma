@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -61,17 +60,11 @@ public class ChatTabPanel
     /** Size of the array of count_finished_files_per_tab(): one slot per tab (All, Media, Files, Voice). */
     private static final int TAB_COUNT_SLOTS = 4;
 
-    /** Wait this long before decoding a voice row, so rows that fly by are skipped, in ms. */
-    private static final int VOICE_LOAD_DELAY_MS = 250;
-
-    /**
-     * Payload for notifyItemChanged(): only the play icon and the progress
-     * of a voice row change. The row keeps its wave and duration.
-     */
-    private static final String PAYLOAD_PLAYER = "player";
-
-    /** Alpha of the play button while the voice file is still loading. */
-    private static final float VOICE_LOADING_ALPHA = 0.4f;
+    /** Stable id of the summary row and of the sort row (messages use their database id). */
+    private static final long ROW_ID_SUMMARY = -1L;
+    private static final long ROW_ID_SORT = -2L;
+    /** Section rows (month titles) get ids below this one. */
+    private static final long ROW_ID_SECTION_BASE = -1000L;
 
     /** Sort order of the Files and Voice lists. The tap on the sort button goes to the next one. */
     private static final int SORT_NEWEST = 0;
@@ -147,10 +140,7 @@ public class ChatTabPanel
     private final TextView empty_text;
     private final View progress;
     private final PanelAdapter adapter = new PanelAdapter();
-    private final ChatTabVoicePlayer voice_player;
     private int load_generation = 0;
-    /** File path that was playing at the last player change (null = none). */
-    private String last_player_path = null;
     private int shown_tab = MessageListFragment.TAB_ALL;
 
     /** Group chat: the group id. null = friend chat. */
@@ -268,17 +258,10 @@ public class ChatTabPanel
         empty_title = activity.findViewById(R.id.chat_tab_empty_title);
         empty_text = activity.findViewById(R.id.chat_tab_empty_text);
         progress = activity.findViewById(R.id.chat_tab_progress);
+        // stable ids: a list update keeps each row on its own view, so a
+        // voice message that plays is not stopped by a redraw
+        adapter.setHasStableIds(true);
         list_view.setAdapter(adapter);
-        voice_player = new ChatTabVoicePlayer(activity, new ChatTabVoicePlayer.Listener()
-        {
-            @Override
-            public void on_player_changed()
-            {
-                // redraw only the voice rows that played before and play now,
-                // so the other rows do not blink
-                update_player_rows();
-            }
-        });
     }
 
     // ------------------------------------------------------------------
@@ -360,7 +343,7 @@ public class ChatTabPanel
     /** Shows the panel for one tab (Media, Files or Voice) and loads it. */
     void show_tab(final int tab, final long friendnum)
     {
-        voice_player.stop();
+        stop_voice_players();
         shown_tab = tab;
         load_generation++;
         final int generation = load_generation;
@@ -404,7 +387,7 @@ public class ChatTabPanel
     /** Hides the panel again (back to the message list). */
     void hide()
     {
-        voice_player.stop();
+        stop_voice_players();
         load_generation++;
         panel.setVisibility(View.GONE);
         empty_view.setVisibility(View.GONE);
@@ -1082,7 +1065,7 @@ public class ChatTabPanel
             }
             if (item.kind == ChatUI.FT_KIND_AUDIO)
             {
-                voice_player.toggle(item.message.filename_fullpath);
+                // voice: the player in the row has its own play button
                 return;
             }
             if (item.kind == ChatUI.FT_KIND_IMAGE)
@@ -1133,7 +1116,7 @@ public class ChatTabPanel
                 toggle_selection(item);
                 return;
             }
-            voice_player.stop();
+            stop_voice_players();
             start_selection(item);
         }
         catch (Exception e)
@@ -1216,33 +1199,22 @@ public class ChatTabPanel
     }
 
     /**
-     * Updates the play icon and progress of the row that played before and
-     * of the row that plays now. Only those rows are redrawn, with
-     * PAYLOAD_PLAYER, so their wave and duration stay as they are.
+     * Stops every voice player in the list. The players are the chat
+     * voice player (ChatVoicePlayerView), one in each voice row.
      */
-    private void update_player_rows()
+    private void stop_voice_players()
     {
         try
         {
-            final String now_path = voice_player.current_path();
-            for (int i = 0; i < adapter.items.size(); i++)
+            for (int i = 0; i < list_view.getChildCount(); i++)
             {
-                final Item item = adapter.items.get(i);
-                if ((item.type != ITEM_VOICE) || (item.message == null))
+                final View row = list_view.getChildAt(i);
+                final ChatVoicePlayerView player = row.findViewById(R.id.chat_tab_voice_player);
+                if (player != null)
                 {
-                    continue;
-                }
-                final String path = item.message.filename_fullpath;
-                if (path == null)
-                {
-                    continue;
-                }
-                if (path.equals(now_path) || path.equals(last_player_path))
-                {
-                    adapter.notifyItemChanged(i, PAYLOAD_PLAYER);
+                    player.onStop();
                 }
             }
-            last_player_path = now_path;
         }
         catch (Exception e)
         {
@@ -1253,7 +1225,7 @@ public class ChatTabPanel
     /** Stops a playing voice message (tab change, screen left). */
     void stop_playing()
     {
-        voice_player.stop();
+        stop_voice_players();
     }
 
     // ------------------------------------------------------------------
@@ -1303,6 +1275,27 @@ public class ChatTabPanel
             return items.get(position).type;
         }
 
+        /** Stable id of a row: the message id, or a fixed id for the other rows. */
+        @Override
+        public long getItemId(int position)
+        {
+            final Item item = items.get(position);
+            if (item.message != null)
+            {
+                return item.message.id;
+            }
+            if (item.type == ITEM_SUMMARY)
+            {
+                return ROW_ID_SUMMARY;
+            }
+            if (item.type == ITEM_SORT)
+            {
+                return ROW_ID_SORT;
+            }
+            // month sections: one id per position, below all other ids
+            return ROW_ID_SECTION_BASE - position;
+        }
+
         @Override
         public int getItemCount()
         {
@@ -1338,25 +1331,6 @@ public class ChatTabPanel
             return new RecyclerView.ViewHolder(inflater.inflate(layout, parent, false))
             {
             };
-        }
-
-        /** A redraw with PAYLOAD_PLAYER only updates the play icon and progress. */
-        @Override
-        public void onBindViewHolder(RecyclerView.ViewHolder holder, int position, List<Object> payloads)
-        {
-            try
-            {
-                if (payloads.contains(PAYLOAD_PLAYER) && (items.get(position).type == ITEM_VOICE))
-                {
-                    bind_voice_player_state(holder.itemView, items.get(position));
-                    return;
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-            onBindViewHolder(holder, position);
         }
 
         @Override
@@ -1418,88 +1392,6 @@ public class ChatTabPanel
                     on_sort_tap();
                 }
             });
-        }
-
-        /** A cached row comes back on screen without a new bind: load its wave if needed. */
-        @Override
-        public void onViewAttachedToWindow(RecyclerView.ViewHolder holder)
-        {
-            super.onViewAttachedToWindow(holder);
-            if (holder.getItemViewType() == ITEM_VOICE)
-            {
-                schedule_voice_load(holder.itemView);
-            }
-        }
-
-        /**
-         * Loads the wave and duration of a voice row a moment later, and
-         * only if the row is still on screen and still shows the same voice
-         * message. Rows that fly by while scrolling are skipped, so only the
-         * voice files that are really visible get decoded.
-         *
-         * Tags on the row: getTag() = file path,
-         * R.id.chat_tab_voice_duration = Boolean "already loaded",
-         * R.id.chat_tab_voice_play = the waiting load (to cancel it).
-         */
-        private void schedule_voice_load(final View view)
-        {
-            try
-            {
-                final String path = (String) view.getTag();
-                if ((path == null) || Boolean.TRUE.equals(view.getTag(R.id.chat_tab_voice_duration)))
-                {
-                    return;
-                }
-                final Runnable waiting = (Runnable) view.getTag(R.id.chat_tab_voice_play);
-                if (waiting != null)
-                {
-                    view.removeCallbacks(waiting);
-                }
-                final ChatVoiceWaveformView wave = view.findViewById(R.id.chat_tab_voice_wave);
-                final TextView duration = view.findViewById(R.id.chat_tab_voice_duration);
-                final Runnable load = new Runnable()
-                {
-                    @Override
-                    public void run()
-                    {
-                        view.setTag(R.id.chat_tab_voice_play, null);
-                        if ((!view.isAttachedToWindow()) || (!path.equals(view.getTag())))
-                        {
-                            // scrolled away or shows another message now
-                            return;
-                        }
-                        ChatVoiceWaveformExtractor.loadAsync(activity, path, new ChatVoiceWaveformExtractor.Callback()
-                        {
-                            @Override
-                            public void onReady(ChatVoiceWaveformExtractor.WaveformData data)
-                            {
-                                // the row may show another voice message by now
-                                if (!path.equals(view.getTag()))
-                                {
-                                    return;
-                                }
-                                // also a failed load counts as done, so it is not tried again and again
-                                view.setTag(R.id.chat_tab_voice_duration, Boolean.TRUE);
-                                if (data == null)
-                                {
-                                    return;
-                                }
-                                wave.setPeaks(data.peaks);
-                                if (data.duration_ms > 0)
-                                {
-                                    duration.setText(ChatVoicePlayerView.format_time(data.duration_ms));
-                                }
-                            }
-                        });
-                    }
-                };
-                view.setTag(R.id.chat_tab_voice_play, load);
-                view.postDelayed(load, VOICE_LOAD_DELAY_MS);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
         }
 
         /** Tap, long press and the select circle of one entry. */
@@ -1649,54 +1541,23 @@ public class ChatTabPanel
             bind_touch(view, item);
         }
 
-        /** Play button shows pause while this row plays, the wave shows the progress. */
-        private void bind_voice_player_state(View view, Item item)
-        {
-            final String path = item.message.filename_fullpath;
-            final ImageView play = view.findViewById(R.id.chat_tab_voice_play);
-            final ChatVoiceWaveformView wave = view.findViewById(R.id.chat_tab_voice_wave);
-            play.setImageResource(voice_player.is_playing(path) ? R.drawable.chat_ic_pause : R.drawable.chat_ic_play);
-            // still loading: the button is faded until the voice message plays
-            play.setAlpha(voice_player.is_preparing(path) ? VOICE_LOADING_ALPHA : 1f);
-            wave.setPlayed(voice_player.played_fraction(path));
-        }
-
         private void bind_voice(final View view, final Item item)
         {
             // meta line: "size - who" (the size comes a bit later, see apply_details)
             ((TextView) view.findViewById(R.id.chat_tab_voice_meta)).setText(item.meta);
-            // right column: the date, then the duration
             ((TextView) view.findViewById(R.id.chat_tab_voice_date)).setText(item.date);
-            final ChatVoiceWaveformView wave = view.findViewById(R.id.chat_tab_voice_wave);
-            final TextView duration = view.findViewById(R.id.chat_tab_voice_duration);
+
+            // the same voice player as the voice bubble in the chat: play button,
+            // wave, time and speed. Only a new voice message resets it, so a
+            // redraw of the same row does not stop the playback.
+            final ChatVoicePlayerView player = view.findViewById(R.id.chat_tab_voice_player);
             final String path = item.message.filename_fullpath;
-
-            // a row that shows a new voice message starts empty; the real wave
-            // and the duration come from the extractor (it caches them), but
-            // only for rows that are really on screen, see schedule_voice_load()
-            final boolean new_path = (path == null) || (!path.equals(view.getTag()));
-            if (new_path)
+            if ((path != null) && (!path.equals(player.getTag())))
             {
-                view.setTag(path);
-                wave.setPeaks(null);
-                duration.setText(R.string.chat_voice_time_unknown);
-                view.setTag(R.id.chat_tab_voice_duration, Boolean.FALSE);
-                schedule_voice_load(view);
+                player.setTag(path);
+                player.resetToIdleState();
+                player.refreshPlayer(path);
             }
-
-            bind_voice_player_state(view, item);
-
-            // the wave would eat the tap for scrubbing: here it acts like a tap on the row
-            wave.setOnTouchListener(new View.OnTouchListener()
-            {
-                @Override
-                public boolean onTouch(View v, MotionEvent event)
-                {
-                    // hand the touch to the row, so tap and long press work there too
-                    view.onTouchEvent(event);
-                    return true;
-                }
-            });
             bind_touch(view, item);
         }
     }

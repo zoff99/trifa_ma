@@ -1,75 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- one row of the Voice tab: the chat voice player, then "size - who" and the date -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/chat_tab_row_bg"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:paddingStart="14dp"
-    android:paddingTop="9dp"
-    android:paddingEnd="14dp"
-    android:paddingBottom="9dp">
+    android:orientation="vertical"
+    android:paddingTop="2dp"
+    android:paddingBottom="8dp">
 
-    <ImageView
-        android:id="@+id/chat_tab_select_mark"
-        android:layout_width="@dimen/chat_select_mark"
-        android:layout_height="@dimen/chat_select_mark"
-        android:layout_marginEnd="10dp"
-        android:importantForAccessibility="no"
-        android:visibility="gone" />
-
-    <ImageView
-        android:id="@+id/chat_tab_voice_play"
-        android:layout_width="@dimen/chat_tab_voice_play"
-        android:layout_height="@dimen/chat_tab_voice_play"
-        android:layout_marginEnd="12dp"
-        android:background="@drawable/chat_voice_play_bg"
-        android:importantForAccessibility="no"
-        android:padding="7dp"
-        app:srcCompat="@drawable/chat_ic_play"
-        app:tint="@android:color/white" />
+    <!-- same player as the voice bubble in the chat: play button, wave, time, speed -->
+    <com.zoffcc.applications.trifa.ChatVoicePlayerView
+        android:id="@+id/chat_tab_voice_player"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
 
-        <com.zoffcc.applications.trifa.ChatVoiceWaveformView
-            android:id="@+id/chat_tab_voice_wave"
-            android:layout_width="match_parent"
-            android:layout_height="24dp" />
+        <ImageView
+            android:id="@+id/chat_tab_select_mark"
+            android:layout_width="@dimen/chat_select_mark"
+            android:layout_height="@dimen/chat_select_mark"
+            android:layout_marginEnd="10dp"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/chat_tab_voice_meta"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/chat_metadata"
             android:textSize="12.5sp" />
-    </LinearLayout>
-
-    <!-- right column: date (received or sent) above the duration -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:gravity="end"
-        android:orientation="vertical">
 
         <TextView
             android:id="@+id/chat_tab_voice_date"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:textColor="@color/chat_metadata"
-            android:textSize="12sp" />
-
-        <TextView
-            android:id="@+id/chat_tab_voice_duration"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:maxLines="1"
             android:textColor="@color/chat_metadata"
             android:textSize="12sp" />
