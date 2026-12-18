@@ -248,78 +248,84 @@ public class GroupMessagelistAdapter extends RecyclerView.Adapter implements Fas
         {
             GroupMessage m2 = (GroupMessage) this.messagelistitems.get(position);
 
-            switch (getItemViewType(position))
-            {
-                case Message_model.TEXT_INCOMING_NOT_READ:
-                    ((GroupMessageListHolder_text_incoming_not_read) holder).bindMessageList(m2);
-                    break;
-                case Message_model.TEXT_INCOMING_HAVE_READ:
-                    // NOT USED ----------
-                    // NOT USED ----------
-                    // NOT USED ----------
-                    //((ConferenceMessageListHolder_text_incoming_read) holder).bindMessageList(m2);
-                    // NOT USED ----------
-                    // NOT USED ----------
-                    // NOT USED ----------
-                    break;
-                case Message_model.TEXT_OUTGOING_NOT_READ:
-                    // ******** NOT USED ******** //
-                    // ******** NOT USED ******** //
-                    // ******** NOT USED ******** //
-                    //((ConferenceMessageListHolder_text_outgoing_not_read) holder).bindMessageList(m2);
-                    break;
-                case Message_model.TEXT_OUTGOING_HAVE_READ:
-                    ((GroupMessageListHolder_text_outgoing_read) holder).bindMessageList(m2);
-                    break;
-
-                case Message_model.FILE_INCOMING_STATE_CANCEL:
-                    ((GroupMessageListHolder_file_incoming_state_cancel) holder).bindMessageList(m2);
-                    break;
-
-                case Message_model.FILE_OUTGOING_STATE_CANCEL:
-                    ((GroupMessageListHolder_file_outgoing_state_finished) holder).bindMessageList(m2);
-                    break;
-
-                case Message_model.PAGING_OLDER:
-                    ((GroupMessageListHolder_paging) holder).bindMessageList(m2);
-                    break;
-
-                default:
-                    ((GroupMessageListHolder_error) holder).bindMessageList(null);
-                    break;
-            }
-            ChatUI.decorate(holder.itemView, getItemViewType(position), m2.sent_timestamp, m2.direction != 0,
-                            m2.read, false, false, MainActivity.selected_group_messages.contains(m2.id), true, m2.was_synced, m2.sync_confirmations,
-                            m2.tox_group_peer_pubkey);
-            if (getItemViewType(position) == Message_model.TEXT_INCOMING_NOT_READ ||
-                getItemViewType(position) == Message_model.TEXT_OUTGOING_HAVE_READ)
-            {
-                ChatUI.bindPrivateGroup(holder.itemView, m2, m2.direction != 0);
-            }
-            if (getItemViewType(position) != Message_model.PAGING_OLDER && getItemViewType(position) != Message_model.PAGING_NEWER)
-            {
-                ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
-                                m2.sent_timestamp, m2.direction != 0);
-                // same sender as the message above: stay close, otherwise a bit more space
-                final GroupMessage previous_message = (position > 0) ? get_item(position - 1) : null;
-                boolean new_sender = false;
-                if (previous_message != null)
-                {
-                    new_sender = (previous_message.direction != m2.direction);
-                    if ((!new_sender) && (m2.direction == 0))
-                    {
-                        new_sender = (m2.tox_group_peer_pubkey == null) ||
-                                     (!m2.tox_group_peer_pubkey.equals(previous_message.tox_group_peer_pubkey));
-                    }
-                }
-                ChatUI.bindSenderGap(holder.itemView, new_sender);
-            }
+            bind_text_row(holder, position, m2);
         }
         catch (Exception e)
         {
             Log.i(TAG, "onBindViewHolder:EE1:" + e.getMessage());
             e.printStackTrace();
             ((GroupMessageListHolder_error) holder).bindMessageList(null);
+        }
+    }
+
+    /** Part of onBindViewHolder(): binds a text message row and its decoration. */
+    private void bind_text_row(final RecyclerView.ViewHolder holder, final int position, final GroupMessage m2) throws Exception
+    {
+        switch (getItemViewType(position))
+        {
+            case Message_model.TEXT_INCOMING_NOT_READ:
+                ((GroupMessageListHolder_text_incoming_not_read) holder).bindMessageList(m2);
+                break;
+            case Message_model.TEXT_INCOMING_HAVE_READ:
+                // NOT USED ----------
+                // NOT USED ----------
+                // NOT USED ----------
+                //((ConferenceMessageListHolder_text_incoming_read) holder).bindMessageList(m2);
+                // NOT USED ----------
+                // NOT USED ----------
+                // NOT USED ----------
+                break;
+            case Message_model.TEXT_OUTGOING_NOT_READ:
+                // ******** NOT USED ******** //
+                // ******** NOT USED ******** //
+                // ******** NOT USED ******** //
+                //((ConferenceMessageListHolder_text_outgoing_not_read) holder).bindMessageList(m2);
+                break;
+            case Message_model.TEXT_OUTGOING_HAVE_READ:
+                ((GroupMessageListHolder_text_outgoing_read) holder).bindMessageList(m2);
+                break;
+
+            case Message_model.FILE_INCOMING_STATE_CANCEL:
+                ((GroupMessageListHolder_file_incoming_state_cancel) holder).bindMessageList(m2);
+                break;
+
+            case Message_model.FILE_OUTGOING_STATE_CANCEL:
+                ((GroupMessageListHolder_file_outgoing_state_finished) holder).bindMessageList(m2);
+                break;
+
+            case Message_model.PAGING_OLDER:
+                ((GroupMessageListHolder_paging) holder).bindMessageList(m2);
+                break;
+
+            default:
+                ((GroupMessageListHolder_error) holder).bindMessageList(null);
+                break;
+        }
+        ChatUI.decorate(holder.itemView, getItemViewType(position), m2.sent_timestamp, m2.direction != 0,
+                        m2.read, false, false, MainActivity.selected_group_messages.contains(m2.id), true, m2.was_synced, m2.sync_confirmations,
+                        m2.tox_group_peer_pubkey);
+        if (getItemViewType(position) == Message_model.TEXT_INCOMING_NOT_READ ||
+            getItemViewType(position) == Message_model.TEXT_OUTGOING_HAVE_READ)
+        {
+            ChatUI.bindPrivateGroup(holder.itemView, m2, m2.direction != 0);
+        }
+        if (getItemViewType(position) != Message_model.PAGING_OLDER && getItemViewType(position) != Message_model.PAGING_NEWER)
+        {
+            ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
+                            m2.sent_timestamp, m2.direction != 0);
+            // same sender as the message above: stay close, otherwise a bit more space
+            final GroupMessage previous_message = (position > 0) ? get_item(position - 1) : null;
+            boolean new_sender = false;
+            if (previous_message != null)
+            {
+                new_sender = (previous_message.direction != m2.direction);
+                if ((!new_sender) && (m2.direction == 0))
+                {
+                    new_sender = (m2.tox_group_peer_pubkey == null) ||
+                                 (!m2.tox_group_peer_pubkey.equals(previous_message.tox_group_peer_pubkey));
+                }
+            }
+            ChatUI.bindSenderGap(holder.itemView, new_sender);
         }
     }
 
