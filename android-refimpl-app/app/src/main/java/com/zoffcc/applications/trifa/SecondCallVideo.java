@@ -509,76 +509,7 @@ public class SecondCallVideo
                 return;
             }
 
-            shown.setPixels(rgb_pixels, 0, w, 0, 0, w, h);
-
-            final boolean posted = view.post(new Runnable()
-            {
-                @Override
-                public void run()
-                {
-                    try
-                    {
-                        if (my_generation != generation)
-                        {
-                            return;
-                        }
-
-                        if (shown.isRecycled())
-                        {
-                            return;
-                        }
-
-                        if (target_view != view)
-                        {
-                            return;
-                        }
-
-                        view.setImageBitmap(shown);
-
-                        synchronized (bitmap_lock)
-                        {
-                            bitmap_displayed = shown;
-                        }
-
-                        frames_shown++;
-
-                        if (frames_shown == 1)
-                        {
-                            Log.i(TAG, "first frame shown w=" + shown.getWidth() + " h=" + shown.getHeight());
-                        }
-                        else if ((frames_shown % 300) == 0)
-                        {
-                            Log.i(TAG, "frames shown=" + frames_shown + " dropped=" + frames_dropped);
-                        }
-                    }
-                    catch (Throwable e)
-                    {
-                        e.printStackTrace();
-                    }
-                    finally
-                    {
-                        synchronized (bitmap_lock)
-                        {
-                            if (bitmap_pending == shown)
-                            {
-                                bitmap_pending = null;
-                            }
-                        }
-                    }
-                }
-            });
-
-            if (!posted)
-            {
-                // the view is gone, nobody will ever show this frame
-                synchronized (bitmap_lock)
-                {
-                    if (bitmap_pending == shown)
-                    {
-                        bitmap_pending = null;
-                    }
-                }
-            }
+            show_frame_on_ui(w, h, view, shown, my_generation);
         }
         catch (Throwable e)
         {
@@ -587,6 +518,81 @@ public class SecondCallVideo
             synchronized (bitmap_lock)
             {
                 bitmap_pending = null;
+            }
+        }
+    }
+
+    /** Part of render_one_frame(): shows a decoded frame of the second call. */
+    private static void show_frame_on_ui(final int w, final int h, final ImageView view, final Bitmap shown, final int my_generation) throws Throwable
+    {
+        shown.setPixels(rgb_pixels, 0, w, 0, 0, w, h);
+
+        final boolean posted = view.post(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                try
+                {
+                    if (my_generation != generation)
+                    {
+                        return;
+                    }
+
+                    if (shown.isRecycled())
+                    {
+                        return;
+                    }
+
+                    if (target_view != view)
+                    {
+                        return;
+                    }
+
+                    view.setImageBitmap(shown);
+
+                    synchronized (bitmap_lock)
+                    {
+                        bitmap_displayed = shown;
+                    }
+
+                    frames_shown++;
+
+                    if (frames_shown == 1)
+                    {
+                        Log.i(TAG, "first frame shown w=" + shown.getWidth() + " h=" + shown.getHeight());
+                    }
+                    else if ((frames_shown % 300) == 0)
+                    {
+                        Log.i(TAG, "frames shown=" + frames_shown + " dropped=" + frames_dropped);
+                    }
+                }
+                catch (Throwable e)
+                {
+                    e.printStackTrace();
+                }
+                finally
+                {
+                    synchronized (bitmap_lock)
+                    {
+                        if (bitmap_pending == shown)
+                        {
+                            bitmap_pending = null;
+                        }
+                    }
+                }
+            }
+        });
+
+        if (!posted)
+        {
+            // the view is gone, nobody will ever show this frame
+            synchronized (bitmap_lock)
+            {
+                if (bitmap_pending == shown)
+                {
+                    bitmap_pending = null;
+                }
             }
         }
     }
