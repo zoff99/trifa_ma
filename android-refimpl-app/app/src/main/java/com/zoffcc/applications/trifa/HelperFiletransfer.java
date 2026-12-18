@@ -906,79 +906,85 @@ public class HelperFiletransfer
             set_message_start_sending_from_id(m.id);
             set_filetransfer_start_sending_from_id(m.filetransfer_id);
 
-            // update message view
-            update_single_message_from_messge_id(m.id, true);
-
-            Filetransfer ft = (Filetransfer) orma.selectFromFiletransfer().
-                    idEq(m.filetransfer_id).
-                    orderByIdDesc().get(0);
-
-            Log.i(TAG, "MM2MM:8:ft.filesize=" + ft.filesize + " ftid=" + ft.id + " ft.mid=" + ft.message_id + " mid=" +
-                       m.id);
-
-            // ------ DEBUG ------
-            // Log.i(TAG, "MM2MM:8a:ft full=" + ft);
-            // ------ DEBUG ------
-
-            ByteBuffer file_id_buffer = ByteBuffer.allocateDirect(TOX_FILE_ID_LENGTH);
-
-            MainActivity.tox_messagev3_get_new_message_id(file_id_buffer);
-
-            final String file_id_buffer_hex = HelperGeneric.bytesToHex(file_id_buffer.array(),
-                                                                       file_id_buffer.arrayOffset(),
-                                                                       file_id_buffer.limit()).toUpperCase();
-            Log.i(TAG, "TOX_FILE_ID_LENGTH=" + TOX_FILE_ID_LENGTH + " file_id_buffer_hex=" + file_id_buffer_hex);
-            ft.tox_file_id_hex = file_id_buffer_hex;
-
-            // actually start sending the file to friend
-            long file_number = -1;
-            if (TOX_CAPABILITY_DECODE(
-                    tox_friend_get_capabilities(tox_friend_by_public_key__wrapper(m.tox_friendpubkey))).ftv2)
-            {
-                // FLOW file-out | out | nat | tox_file_send
-                file_number = tox_file_send(tox_friend_by_public_key__wrapper(m.tox_friendpubkey),
-                                            ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_FTV2.value, ft.filesize, file_id_buffer,
-                                            ft.file_name, ft.file_name.length());
-                ft.kind = ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_FTV2.value;
-                m.filetransfer_kind = TOX_FILE_KIND_FTV2.value;
-            }
-            else
-            {
-                file_number = tox_file_send(tox_friend_by_public_key__wrapper(m.tox_friendpubkey),
-                                            ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_DATA.value, ft.filesize, file_id_buffer,
-                                            ft.file_name, ft.file_name.length());
-                ft.kind = ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_DATA.value;
-                m.filetransfer_kind = TOX_FILE_KIND_DATA.value;
-            }
-            // TODO: handle errors from tox_file_send() here -------
-
-            update_message_in_db_filetransfer_kind(m);
-
-            if (file_number < 0)
-            {
-                Log.i(TAG, "tox_file_send:EE:" + file_number);
-
-                // cancel FT
-                set_filetransfer_state_from_id(m.filetransfer_id, TOX_FILE_CONTROL_CANCEL.value);
-                set_message_state_from_id(m.id, TOX_FILE_CONTROL_CANCEL.value);
-                remove_ft_from_cache(m);
-                // update message view
-                update_single_message_from_messge_id(m.id, true);
-            }
-            else
-            {
-
-                Log.i(TAG, "MM2MM:9:new filenum=" + file_number);
-
-                // update the tox file number in DB -----------
-                ft.file_number = file_number;
-                update_filetransfer_db_full(ft);
-                // update the tox file number in DB -----------
-            }
+            send_file_to_friend(m);
         }
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** Part of start_outgoing_ft(): starts sending the file and saves the transfer. */
+    private static void send_file_to_friend(final Message m) throws Exception
+    {
+        // update message view
+        update_single_message_from_messge_id(m.id, true);
+
+        Filetransfer ft = (Filetransfer) orma.selectFromFiletransfer().
+                idEq(m.filetransfer_id).
+                orderByIdDesc().get(0);
+
+        Log.i(TAG, "MM2MM:8:ft.filesize=" + ft.filesize + " ftid=" + ft.id + " ft.mid=" + ft.message_id + " mid=" +
+                   m.id);
+
+        // ------ DEBUG ------
+        // Log.i(TAG, "MM2MM:8a:ft full=" + ft);
+        // ------ DEBUG ------
+
+        ByteBuffer file_id_buffer = ByteBuffer.allocateDirect(TOX_FILE_ID_LENGTH);
+
+        MainActivity.tox_messagev3_get_new_message_id(file_id_buffer);
+
+        final String file_id_buffer_hex = HelperGeneric.bytesToHex(file_id_buffer.array(),
+                                                                   file_id_buffer.arrayOffset(),
+                                                                   file_id_buffer.limit()).toUpperCase();
+        Log.i(TAG, "TOX_FILE_ID_LENGTH=" + TOX_FILE_ID_LENGTH + " file_id_buffer_hex=" + file_id_buffer_hex);
+        ft.tox_file_id_hex = file_id_buffer_hex;
+
+        // actually start sending the file to friend
+        long file_number = -1;
+        if (TOX_CAPABILITY_DECODE(
+                tox_friend_get_capabilities(tox_friend_by_public_key__wrapper(m.tox_friendpubkey))).ftv2)
+        {
+            // FLOW file-out | out | nat | tox_file_send
+            file_number = tox_file_send(tox_friend_by_public_key__wrapper(m.tox_friendpubkey),
+                                        ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_FTV2.value, ft.filesize, file_id_buffer,
+                                        ft.file_name, ft.file_name.length());
+            ft.kind = ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_FTV2.value;
+            m.filetransfer_kind = TOX_FILE_KIND_FTV2.value;
+        }
+        else
+        {
+            file_number = tox_file_send(tox_friend_by_public_key__wrapper(m.tox_friendpubkey),
+                                        ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_DATA.value, ft.filesize, file_id_buffer,
+                                        ft.file_name, ft.file_name.length());
+            ft.kind = ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_DATA.value;
+            m.filetransfer_kind = TOX_FILE_KIND_DATA.value;
+        }
+        // TODO: handle errors from tox_file_send() here -------
+
+        update_message_in_db_filetransfer_kind(m);
+
+        if (file_number < 0)
+        {
+            Log.i(TAG, "tox_file_send:EE:" + file_number);
+
+            // cancel FT
+            set_filetransfer_state_from_id(m.filetransfer_id, TOX_FILE_CONTROL_CANCEL.value);
+            set_message_state_from_id(m.id, TOX_FILE_CONTROL_CANCEL.value);
+            remove_ft_from_cache(m);
+            // update message view
+            update_single_message_from_messge_id(m.id, true);
+        }
+        else
+        {
+
+            Log.i(TAG, "MM2MM:9:new filenum=" + file_number);
+
+            // update the tox file number in DB -----------
+            ft.file_number = file_number;
+            update_filetransfer_db_full(ft);
+            // update the tox file number in DB -----------
         }
     }
 
@@ -1066,34 +1072,7 @@ public class HelperFiletransfer
 
             }
 
-            ret.filepath_wrapped = SD_CARD_FILES_OUTGOING_WRAPPER_DIR;
-            ret.filename_wrapped = filename2;
-
-            // now write that contents of the virtual file to the actual file on SD card ----------------
-            // Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:filepath=" + filepath);
-            InputStream in = null;
-            try
-            {
-                 in = context_s.getContentResolver().openInputStream(Uri.parse(filepath));
-            }
-            catch(Exception e)
-            {
-                File fin_regular_file = new File(filepath + "/" +  filename);
-                in = new java.io.FileInputStream(fin_regular_file);
-            }
-            BufferedOutputStream out = new BufferedOutputStream(
-                    new FileOutputStream(SD_CARD_FILES_OUTGOING_WRAPPER_DIR + "/" + filename2));
-
-            final int chunk_size = 4096;
-            byte[] buffer = new byte[chunk_size];
-            int read;
-            while ((read = in.read(buffer)) != -1)
-            {
-                out.write(buffer, 0, read);
-            }
-            in.close();
-            out.flush();
-            out.close();
+            write_file_to_sdcard(filepath, filename, filename2, ret);
             // now write that contents of the virtual file to the actual file on SD card ----------------
 
             File file2 = new File(SD_CARD_FILES_OUTGOING_WRAPPER_DIR, filename2);
@@ -1114,6 +1093,39 @@ public class HelperFiletransfer
             e.printStackTrace();
             return null;
         }
+    }
+
+    /** Part of copy_outgoing_file_to_sdcard_dir(): writes the virtual file to the real file on the sd card. */
+    private static void write_file_to_sdcard(final String filepath, final String filename, final String filename2, final outgoing_file_wrapped ret) throws Exception
+    {
+        ret.filepath_wrapped = SD_CARD_FILES_OUTGOING_WRAPPER_DIR;
+        ret.filename_wrapped = filename2;
+
+        // now write that contents of the virtual file to the actual file on SD card ----------------
+        // Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:filepath=" + filepath);
+        InputStream in = null;
+        try
+        {
+             in = context_s.getContentResolver().openInputStream(Uri.parse(filepath));
+        }
+        catch(Exception e)
+        {
+            File fin_regular_file = new File(filepath + "/" +  filename);
+            in = new java.io.FileInputStream(fin_regular_file);
+        }
+        BufferedOutputStream out = new BufferedOutputStream(
+                new FileOutputStream(SD_CARD_FILES_OUTGOING_WRAPPER_DIR + "/" + filename2));
+
+        final int chunk_size = 4096;
+        byte[] buffer = new byte[chunk_size];
+        int read;
+        while ((read = in.read(buffer)) != -1)
+        {
+            out.write(buffer, 0, read);
+        }
+        in.close();
+        out.flush();
+        out.close();
     }
 
     static String check_if_incoming_file_was_exported(final Message m)
@@ -1346,22 +1358,7 @@ public class HelperFiletransfer
                 return;
             }
 
-            // 5. Extract clean filename for the Dialog title
-            String filename_without_path = filename_fullpath;
-            try
-            {
-                int lastSlash = Math.max(filename_fullpath.lastIndexOf('/'), filename_fullpath.lastIndexOf('\\'));
-                if (lastSlash >= 0 && lastSlash < filename_fullpath.length() - 1)
-                {
-                    filename_without_path = filename_fullpath.substring(lastSlash + 1);
-                }
-            }
-            catch (Exception ignored)
-            {
-            }
-
-            // 6. + 7. ask, then open it in another app
-            show_open_file_dialog(context, uri, filename_without_path);
+            ask_and_open_file(context, filename_fullpath, uri);
         }
         catch (Exception e)
         {
@@ -1378,6 +1375,27 @@ public class HelperFiletransfer
             {
             }
         }
+    }
+
+    /** Part of open_incoming_encrypted_file(): asks the user, then opens the file in another app. */
+    private static void ask_and_open_file(final Context context, final String filename_fullpath, final android.net.Uri uri) throws Exception
+    {
+        // 5. Extract clean filename for the Dialog title
+        String filename_without_path = filename_fullpath;
+        try
+        {
+            int lastSlash = Math.max(filename_fullpath.lastIndexOf('/'), filename_fullpath.lastIndexOf('\\'));
+            if (lastSlash >= 0 && lastSlash < filename_fullpath.length() - 1)
+            {
+                filename_without_path = filename_fullpath.substring(lastSlash + 1);
+            }
+        }
+        catch (Exception ignored)
+        {
+        }
+
+        // 6. + 7. ask, then open it in another app
+        show_open_file_dialog(context, uri, filename_without_path);
     }
 
     /**
