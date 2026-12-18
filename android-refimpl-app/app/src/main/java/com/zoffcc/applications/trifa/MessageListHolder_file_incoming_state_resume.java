@@ -20,7 +20,6 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
-import android.content.DialogInterface;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageButton;
@@ -33,19 +32,10 @@ import com.zoffcc.applications.sorm.Message;
 
 import java.net.URLConnection;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.HelperFiletransfer.format_speed;
-import static com.zoffcc.applications.trifa.HelperFiletransfer.get_filetransfer_filenum_from_id;
-import static com.zoffcc.applications.trifa.HelperFiletransfer.remove_vfs_ft_from_cache;
-import static com.zoffcc.applications.trifa.HelperFiletransfer.set_filetransfer_state_from_id;
-import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
 import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
-import static com.zoffcc.applications.trifa.HelperMessage.set_message_state_from_id;
-import static com.zoffcc.applications.trifa.HelperMessage.update_single_message_from_messge_id;
-import static com.zoffcc.applications.trifa.MainActivity.tox_file_control;
-import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_CONTROL.TOX_FILE_CONTROL_CANCEL;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class MessageListHolder_file_incoming_state_resume extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
@@ -162,54 +152,12 @@ public class MessageListHolder_file_incoming_state_resume extends RecyclerView.V
             @Override
             public void onClick(View v)
             {
-                AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-                builder.setTitle(
-                        v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_title));
-                builder.setMessage(
-                        v.getContext().getString(R.string.MessageListHolder_file_incoming_cancel_ft_message));
-
-                builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
-                builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button),
-                                          new DialogInterface.OnClickListener()
-                                          {
-                                              @Override
-                                              public void onClick(DialogInterface dialog, int which)
-                                              {
-                                                  cancel_incoming_filetransfer(message);
-                                              }
-                                          });
-
-                AlertDialog dialog = builder.create();
-                dialog.show();
+                FiletransferCancel.confirm_cancel_incoming(v.getContext(), message, button_cancel, ft_progressbar);
             }
         });
 
         AvatarHelper.fill_friend_avatar_icon(m, context, img_avatar);
         AvatarHelper.set_avatar_img_height_in_chat(img_avatar);
-    }
-
-    private void cancel_incoming_filetransfer(final Message message)
-    {
-        try
-        {
-            // cancel FT
-            Log.i(TAG, "button_cancel:OnTouch:001");
-            tox_file_control(tox_friend_by_public_key__wrapper(message.tox_friendpubkey),
-                             get_filetransfer_filenum_from_id(message.filetransfer_id), TOX_FILE_CONTROL_CANCEL.value);
-            set_filetransfer_state_from_id(message.filetransfer_id, TOX_FILE_CONTROL_CANCEL.value);
-            set_message_state_from_id(message.id, TOX_FILE_CONTROL_CANCEL.value);
-
-            remove_vfs_ft_from_cache(message);
-
-            button_cancel.setVisibility(View.GONE);
-            ft_progressbar.setVisibility(View.GONE);
-
-            // update message view
-            update_single_message_from_messge_id(message.id, true);
-        }
-        catch (Exception e)
-        {
-        }
     }
 
     @Override
