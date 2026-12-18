@@ -130,6 +130,8 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         }
         setContentView(R.layout.activity_chat_video_player);
+        // the volume keys change the media volume on this screen, also before the video plays
+        setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
 
         try
         {
