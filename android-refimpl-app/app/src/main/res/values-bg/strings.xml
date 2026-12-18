@@ -600,6 +600,13 @@
     <string name="chat_tab_media_summary">%1$d снимки и видеа</string>
     <string name="chat_tab_files_summary">%1$d файла</string>
     <string name="chat_tab_voice_summary">%1$d гласови съобщ.</string>
+    <string name="chat_ft_kind_video">Видео</string>
+    <string name="chat_ft_kind_image">Изображения</string>
+    <string name="chat_ft_kind_audio">Аудио</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Документи</string>
+    <string name="chat_ft_kind_archive">Архиви</string>
+    <string name="chat_ft_kind_other">Други</string>
     <string name="chat_tab_sort_newest">Първо новите</string>
     <string name="chat_tab_sort_largest">Първо големите</string>
     <string name="chat_tab_sort_smallest">Първо малките</string>

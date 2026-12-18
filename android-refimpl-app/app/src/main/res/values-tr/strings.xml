@@ -631,6 +631,13 @@
     <string name="chat_tab_media_summary">%1$d fotoğraf ve video</string>
     <string name="chat_tab_files_summary">%1$d dosya</string>
     <string name="chat_tab_voice_summary">%1$d sesli mesaj</string>
+    <string name="chat_ft_kind_video">Videolar</string>
+    <string name="chat_ft_kind_image">Resimler</string>
+    <string name="chat_ft_kind_audio">Ses</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Belgeler</string>
+    <string name="chat_ft_kind_archive">Arşivler</string>
+    <string name="chat_ft_kind_other">Diğer</string>
     <string name="chat_tab_sort_newest">Önce en yeni</string>
     <string name="chat_tab_sort_largest">Önce en büyük</string>
     <string name="chat_tab_sort_smallest">Önce en küçük</string>

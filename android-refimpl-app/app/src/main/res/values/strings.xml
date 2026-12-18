@@ -737,6 +737,14 @@
     <string name="chat_tab_media_summary">%1$d photos and videos</string>
     <string name="chat_tab_files_summary">%1$d files</string>
     <string name="chat_tab_voice_summary">%1$d voice messages</string>
+    <!-- file kinds, shown in the legend of the summary card of the chat tabs -->
+    <string name="chat_ft_kind_video">Videos</string>
+    <string name="chat_ft_kind_image">Images</string>
+    <string name="chat_ft_kind_audio">Audio</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Documents</string>
+    <string name="chat_ft_kind_archive">Archives</string>
+    <string name="chat_ft_kind_other">Other</string>
     <string name="chat_tab_sort_newest">Newest first</string>
     <string name="chat_tab_sort_largest">Largest first</string>
     <string name="chat_tab_sort_smallest">Smallest first</string>

@@ -622,6 +622,13 @@
     <string name="chat_tab_media_summary">%1$d عکس و ویدیو</string>
     <string name="chat_tab_files_summary">%1$d فایل</string>
     <string name="chat_tab_voice_summary">%1$d پیام صوتی</string>
+    <string name="chat_ft_kind_video">ویدیو</string>
+    <string name="chat_ft_kind_image">تصویر</string>
+    <string name="chat_ft_kind_audio">صدا</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">سند</string>
+    <string name="chat_ft_kind_archive">آرشیو</string>
+    <string name="chat_ft_kind_other">دیگر</string>
     <string name="chat_tab_sort_newest">اول جدیدترها</string>
     <string name="chat_tab_sort_largest">اول بزرگ‌ترها</string>
     <string name="chat_tab_sort_smallest">اول کوچک‌ترها</string>

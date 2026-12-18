@@ -598,6 +598,13 @@
     <string name="chat_tab_media_summary">写真と動画 %1$d 件</string>
     <string name="chat_tab_files_summary">ファイル %1$d 件</string>
     <string name="chat_tab_voice_summary">音声 %1$d 件</string>
+    <string name="chat_ft_kind_video">動画</string>
+    <string name="chat_ft_kind_image">画像</string>
+    <string name="chat_ft_kind_audio">音声</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">文書</string>
+    <string name="chat_ft_kind_archive">アーカイブ</string>
+    <string name="chat_ft_kind_other">その他</string>
     <string name="chat_tab_sort_newest">新しい順</string>
     <string name="chat_tab_sort_largest">大きい順</string>
     <string name="chat_tab_sort_smallest">小さい順</string>

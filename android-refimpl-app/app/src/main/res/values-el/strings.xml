@@ -611,6 +611,13 @@
     <string name="chat_tab_media_summary">%1$d φωτογρ. και βίντεο</string>
     <string name="chat_tab_files_summary">%1$d αρχεία</string>
     <string name="chat_tab_voice_summary">%1$d φωνητικά</string>
+    <string name="chat_ft_kind_video">Βίντεο</string>
+    <string name="chat_ft_kind_image">Εικόνες</string>
+    <string name="chat_ft_kind_audio">Ήχος</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Έγγραφα</string>
+    <string name="chat_ft_kind_archive">Αρχεία συμπίεσης</string>
+    <string name="chat_ft_kind_other">Άλλα</string>
     <string name="chat_tab_sort_newest">Νεότερα πρώτα</string>
     <string name="chat_tab_sort_largest">Μεγαλύτερα πρώτα</string>
     <string name="chat_tab_sort_smallest">Μικρότερα πρώτα</string>

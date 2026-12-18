@@ -598,6 +598,13 @@
     <string name="chat_tab_media_summary">%1$d 張相片和影片</string>
     <string name="chat_tab_files_summary">%1$d 個檔案</string>
     <string name="chat_tab_voice_summary">%1$d 則語音訊息</string>
+    <string name="chat_ft_kind_video">影片</string>
+    <string name="chat_ft_kind_image">圖片</string>
+    <string name="chat_ft_kind_audio">音訊</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">文件</string>
+    <string name="chat_ft_kind_archive">壓縮檔</string>
+    <string name="chat_ft_kind_other">其他</string>
     <string name="chat_tab_sort_newest">最新優先</string>
     <string name="chat_tab_sort_largest">最大優先</string>
     <string name="chat_tab_sort_smallest">最小優先</string>

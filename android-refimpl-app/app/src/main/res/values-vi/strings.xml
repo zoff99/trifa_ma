@@ -598,6 +598,13 @@
     <string name="chat_tab_media_summary">%1$d ảnh và video</string>
     <string name="chat_tab_files_summary">%1$d tệp</string>
     <string name="chat_tab_voice_summary">%1$d tin nhắn thoại</string>
+    <string name="chat_ft_kind_video">Video</string>
+    <string name="chat_ft_kind_image">Hình ảnh</string>
+    <string name="chat_ft_kind_audio">Âm thanh</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Tài liệu</string>
+    <string name="chat_ft_kind_archive">Tệp nén</string>
+    <string name="chat_ft_kind_other">Khác</string>
     <string name="chat_tab_sort_newest">Mới nhất trước</string>
     <string name="chat_tab_sort_largest">Lớn nhất trước</string>
     <string name="chat_tab_sort_smallest">Nhỏ nhất trước</string>

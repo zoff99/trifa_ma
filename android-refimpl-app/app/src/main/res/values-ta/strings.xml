@@ -600,6 +600,13 @@
     <string name="chat_tab_media_summary">%1$d படங்கள், வீடியோ</string>
     <string name="chat_tab_files_summary">%1$d கோப்புகள்</string>
     <string name="chat_tab_voice_summary">%1$d குரல் செய்திகள்</string>
+    <string name="chat_ft_kind_video">வீடியோக்கள்</string>
+    <string name="chat_ft_kind_image">படங்கள்</string>
+    <string name="chat_ft_kind_audio">ஆடியோ</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">ஆவணங்கள்</string>
+    <string name="chat_ft_kind_archive">காப்பகங்கள்</string>
+    <string name="chat_ft_kind_other">மற்றவை</string>
     <string name="chat_tab_sort_newest">புதியவை முதலில்</string>
     <string name="chat_tab_sort_largest">பெரியவை முதலில்</string>
     <string name="chat_tab_sort_smallest">சிறியவை முதலில்</string>

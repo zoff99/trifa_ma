@@ -600,6 +600,13 @@
     <string name="chat_tab_media_summary">%1$d bilder og videoer</string>
     <string name="chat_tab_files_summary">%1$d filer</string>
     <string name="chat_tab_voice_summary">%1$d talemeldinger</string>
+    <string name="chat_ft_kind_video">Videoer</string>
+    <string name="chat_ft_kind_image">Bilder</string>
+    <string name="chat_ft_kind_audio">Lyd</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Dokumenter</string>
+    <string name="chat_ft_kind_archive">Arkiver</string>
+    <string name="chat_ft_kind_other">Annet</string>
     <string name="chat_tab_sort_newest">Nyeste først</string>
     <string name="chat_tab_sort_largest">Største først</string>
     <string name="chat_tab_sort_smallest">Minste først</string>

@@ -610,6 +610,13 @@
     <string name="chat_tab_media_summary">Фото і відео: %1$d</string>
     <string name="chat_tab_files_summary">Файли: %1$d</string>
     <string name="chat_tab_voice_summary">Голосові: %1$d</string>
+    <string name="chat_ft_kind_video">Відео</string>
+    <string name="chat_ft_kind_image">Зображення</string>
+    <string name="chat_ft_kind_audio">Аудіо</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Документи</string>
+    <string name="chat_ft_kind_archive">Архіви</string>
+    <string name="chat_ft_kind_other">Інше</string>
     <string name="chat_tab_sort_newest">Спершу нові</string>
     <string name="chat_tab_sort_largest">Спершу великі</string>
     <string name="chat_tab_sort_smallest">Спершу малі</string>

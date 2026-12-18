@@ -616,6 +616,13 @@
     <string name="chat_tab_media_summary">Nuotraukos/vaizdai: %1$d</string>
     <string name="chat_tab_files_summary">Failai: %1$d</string>
     <string name="chat_tab_voice_summary">Balso žinutės: %1$d</string>
+    <string name="chat_ft_kind_video">Vaizdo įrašai</string>
+    <string name="chat_ft_kind_image">Paveikslėliai</string>
+    <string name="chat_ft_kind_audio">Garsas</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Dokumentai</string>
+    <string name="chat_ft_kind_archive">Archyvai</string>
+    <string name="chat_ft_kind_other">Kita</string>
     <string name="chat_tab_sort_newest">Naujausi pirma</string>
     <string name="chat_tab_sort_largest">Didžiausi pirma</string>
     <string name="chat_tab_sort_smallest">Mažiausi pirma</string>

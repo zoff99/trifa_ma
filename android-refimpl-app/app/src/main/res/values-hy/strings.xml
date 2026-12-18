@@ -601,6 +601,13 @@
     <string name="chat_tab_media_summary">%1$d լուսանկար և տեսանյութ</string>
     <string name="chat_tab_files_summary">%1$d ֆայլ</string>
     <string name="chat_tab_voice_summary">%1$d ձայնային հաղ.</string>
+    <string name="chat_ft_kind_video">Տեսանյութեր</string>
+    <string name="chat_ft_kind_image">Պատկերներ</string>
+    <string name="chat_ft_kind_audio">Աուդիո</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Փաստաթղթեր</string>
+    <string name="chat_ft_kind_archive">Արխիվներ</string>
+    <string name="chat_ft_kind_other">Այլ</string>
     <string name="chat_tab_sort_newest">Նորերը սկզբում</string>
     <string name="chat_tab_sort_largest">Մեծերը սկզբում</string>
     <string name="chat_tab_sort_smallest">Փոքրերը սկզբում</string>

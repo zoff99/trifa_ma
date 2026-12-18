@@ -619,6 +619,13 @@
     <string name="chat_tab_media_summary">%1$d foton och videor</string>
     <string name="chat_tab_files_summary">%1$d filer</string>
     <string name="chat_tab_voice_summary">%1$d röstmeddelanden</string>
+    <string name="chat_ft_kind_video">Videor</string>
+    <string name="chat_ft_kind_image">Bilder</string>
+    <string name="chat_ft_kind_audio">Ljud</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Dokument</string>
+    <string name="chat_ft_kind_archive">Arkiv</string>
+    <string name="chat_ft_kind_other">Övrigt</string>
     <string name="chat_tab_sort_newest">Nyaste först</string>
     <string name="chat_tab_sort_largest">Största först</string>
     <string name="chat_tab_sort_smallest">Minsta först</string>

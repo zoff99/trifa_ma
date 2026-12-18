@@ -601,6 +601,13 @@
     <string name="chat_tab_media_summary">%1$d फोटो आणि व्हिडिओ</string>
     <string name="chat_tab_files_summary">%1$d फाइली</string>
     <string name="chat_tab_voice_summary">%1$d व्हॉइस संदेश</string>
+    <string name="chat_ft_kind_video">व्हिडिओ</string>
+    <string name="chat_ft_kind_image">प्रतिमा</string>
+    <string name="chat_ft_kind_audio">ऑडिओ</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">दस्तऐवज</string>
+    <string name="chat_ft_kind_archive">संग्रह</string>
+    <string name="chat_ft_kind_other">इतर</string>
     <string name="chat_tab_sort_newest">नवीन आधी</string>
     <string name="chat_tab_sort_largest">मोठ्या आधी</string>
     <string name="chat_tab_sort_smallest">लहान आधी</string>

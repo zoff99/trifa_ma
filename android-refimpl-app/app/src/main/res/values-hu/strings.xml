@@ -689,6 +689,13 @@
     <string name="chat_tab_media_summary">%1$d fotó és videó</string>
     <string name="chat_tab_files_summary">%1$d fájl</string>
     <string name="chat_tab_voice_summary">%1$d hangüzenet</string>
+    <string name="chat_ft_kind_video">Videók</string>
+    <string name="chat_ft_kind_image">Képek</string>
+    <string name="chat_ft_kind_audio">Hang</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Dokumentumok</string>
+    <string name="chat_ft_kind_archive">Archívumok</string>
+    <string name="chat_ft_kind_other">Egyéb</string>
     <string name="chat_tab_sort_newest">Legújabb elöl</string>
     <string name="chat_tab_sort_largest">Legnagyobb elöl</string>
     <string name="chat_tab_sort_smallest">Legkisebb elöl</string>

@@ -643,6 +643,13 @@
     <string name="chat_tab_media_summary">%1$d ಫೋಟೋ ಮತ್ತು ವೀಡಿಯೊ</string>
     <string name="chat_tab_files_summary">%1$d ಫೈಲ್‌ಗಳು</string>
     <string name="chat_tab_voice_summary">%1$d ಧ್ವನಿ ಸಂದೇಶ</string>
+    <string name="chat_ft_kind_video">ವೀಡಿಯೊಗಳು</string>
+    <string name="chat_ft_kind_image">ಚಿತ್ರಗಳು</string>
+    <string name="chat_ft_kind_audio">ಆಡಿಯೋ</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">ದಾಖಲೆಗಳು</string>
+    <string name="chat_ft_kind_archive">ಆರ್ಕೈವ್‌ಗಳು</string>
+    <string name="chat_ft_kind_other">ಇತರೆ</string>
     <string name="chat_tab_sort_newest">ಹೊಸದು ಮೊದಲು</string>
     <string name="chat_tab_sort_largest">ದೊಡ್ಡದು ಮೊದಲು</string>
     <string name="chat_tab_sort_smallest">ಚಿಕ್ಕದು ಮೊದಲು</string>

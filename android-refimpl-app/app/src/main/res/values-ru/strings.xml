@@ -637,6 +637,13 @@
     <string name="chat_tab_media_summary">Фото и видео: %1$d</string>
     <string name="chat_tab_files_summary">Файлы: %1$d</string>
     <string name="chat_tab_voice_summary">Голосовые: %1$d</string>
+    <string name="chat_ft_kind_video">Видео</string>
+    <string name="chat_ft_kind_image">Изображения</string>
+    <string name="chat_ft_kind_audio">Аудио</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Документы</string>
+    <string name="chat_ft_kind_archive">Архивы</string>
+    <string name="chat_ft_kind_other">Другое</string>
     <string name="chat_tab_sort_newest">Сначала новые</string>
     <string name="chat_tab_sort_largest">Сначала большие</string>
     <string name="chat_tab_sort_smallest">Сначала маленькие</string>

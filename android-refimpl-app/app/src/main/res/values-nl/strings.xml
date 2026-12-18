@@ -600,6 +600,13 @@
     <string name="chat_tab_media_summary">%1$d foto\'s en video\'s</string>
     <string name="chat_tab_files_summary">%1$d bestanden</string>
     <string name="chat_tab_voice_summary">%1$d spraakberichten</string>
+    <string name="chat_ft_kind_video">Video\'s</string>
+    <string name="chat_ft_kind_image">Afbeeldingen</string>
+    <string name="chat_ft_kind_audio">Audio</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Documenten</string>
+    <string name="chat_ft_kind_archive">Archieven</string>
+    <string name="chat_ft_kind_other">Overig</string>
     <string name="chat_tab_sort_newest">Nieuwste eerst</string>
     <string name="chat_tab_sort_largest">Grootste eerst</string>
     <string name="chat_tab_sort_smallest">Kleinste eerst</string>

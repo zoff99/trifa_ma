@@ -600,6 +600,13 @@
     <string name="chat_tab_media_summary">%1$d fotot ja videot</string>
     <string name="chat_tab_files_summary">%1$d faili</string>
     <string name="chat_tab_voice_summary">%1$d häälsõnumit</string>
+    <string name="chat_ft_kind_video">Videod</string>
+    <string name="chat_ft_kind_image">Pildid</string>
+    <string name="chat_ft_kind_audio">Heli</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Dokumendid</string>
+    <string name="chat_ft_kind_archive">Arhiivid</string>
+    <string name="chat_ft_kind_other">Muu</string>
     <string name="chat_tab_sort_newest">Uuemad enne</string>
     <string name="chat_tab_sort_largest">Suuremad enne</string>
     <string name="chat_tab_sort_smallest">Väiksemad enne</string>

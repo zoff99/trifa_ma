@@ -627,6 +627,13 @@
     <string name="chat_tab_media_summary">%1$d fotos y vídeos</string>
     <string name="chat_tab_files_summary">%1$d archivos</string>
     <string name="chat_tab_voice_summary">%1$d mensajes de voz</string>
+    <string name="chat_ft_kind_video">Vídeos</string>
+    <string name="chat_ft_kind_image">Imágenes</string>
+    <string name="chat_ft_kind_audio">Audio</string>
+    <string name="chat_ft_kind_pdf">PDF</string>
+    <string name="chat_ft_kind_doc">Documentos</string>
+    <string name="chat_ft_kind_archive">Archivos comprimidos</string>
+    <string name="chat_ft_kind_other">Otros</string>
     <string name="chat_tab_sort_newest">Recientes primero</string>
     <string name="chat_tab_sort_largest">Mayores primero</string>
     <string name="chat_tab_sort_smallest">Menores primero</string>
