@@ -307,7 +307,6 @@ public class GroupMessageListActivity extends AppCompatActivity
     static BarLevelDrawable ngc_audio_bar_in_v = null;
     static BarLevelDrawable ngc_audio_bar_out_v = null;
     //
-    static GroupGroupAudioService ngc_group_audio_service = null;
     public static String ngc_channelId = "";
     static NotificationChannel ngc_notification_channel_group_audio_play_service = null;
     static NotificationManager ngc_nmn3 = null;
