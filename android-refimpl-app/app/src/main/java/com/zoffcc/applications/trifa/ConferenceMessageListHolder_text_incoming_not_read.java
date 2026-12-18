@@ -145,9 +145,77 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
 
 
 
-        bind_peer_text_and_avatar(m, message__text, message__tox_peername, message__tox_peerpubkey);
+        bind_peer_avatar_or_identicon(m, message__text, message__tox_peername, message__tox_peerpubkey);
+    }
 
-        int peer_color_fg = context.getResources().getColor(R.color.colorPrimaryDark);
+    /** Part of bindMessageList(): shows the avatar of the peer, or its colored icon. */
+    private void bind_peer_avatar_or_identicon(final ConferenceMessage m, final String message__text, final String message__tox_peername, final String message__tox_peerpubkey)
+    {
+        try
+        {
+            bind_peer_text_and_avatar(m, message__text, message__tox_peername, message__tox_peerpubkey);
+
+            int peer_color_fg = context.getResources().getColor(R.color.colorPrimaryDark);
+            int peer_color_bg = apply_peer_bubble_colors(m, message__text, message__tox_peerpubkey);
+
+
+
+
+            boolean have_avatar_for_pubkey = false;
+            // Log.i(TAG, "have_avatar_for_pubkey:00a01:" + have_avatar_for_pubkey);
+
+            FriendList fl_temp = null;
+            try
+            {
+                // Log.i(TAG, "have_avatar_for_pubkey:00a01x:" + message__tox_peername + ":" + message__tox_peerpubkey);
+
+                fl_temp = (FriendList) orma.selectFromFriendList().
+                        tox_public_key_stringEq(message__tox_peerpubkey).get(0);
+
+                if ((fl_temp.avatar_filename != null) && (fl_temp.avatar_pathname != null))
+                {
+                    info.guardianproject.iocipher.File f1 = null;
+                    try
+                    {
+                        f1 = new info.guardianproject.iocipher.File(
+                                fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename);
+                        if (f1.length() > 0)
+                        {
+                            have_avatar_for_pubkey = true;
+                            // Log.i(TAG, "have_avatar_for_pubkey:00a02:" + have_avatar_for_pubkey + ":" + fl_temp.avatar_pathname + ":" + fl_temp.avatar_filename);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                else
+                {
+                    have_avatar_for_pubkey = false;
+                    // Log.i(TAG, "have_avatar_for_pubkey:00a03:" + have_avatar_for_pubkey);
+                    fl_temp = null;
+                }
+            }
+            catch (Exception e)
+            {
+                // e.printStackTrace();
+                have_avatar_for_pubkey = false;
+                // Log.i(TAG, "have_avatar_for_pubkey:00a04:" + have_avatar_for_pubkey);
+                fl_temp = null;
+            }
+
+            have_avatar_for_pubkey = bind_peer_avatar_image(m, peer_color_fg, peer_color_bg, have_avatar_for_pubkey, fl_temp);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of bindMessageList(): sets the bubble colors of the peer and returns the background color. */
+    private int apply_peer_bubble_colors(final ConferenceMessage m, final String message__text, final String message__tox_peerpubkey)
+    {
         int peer_color_bg = context.getResources().getColor(R.color.material_drawer_background);
         // int peer_color_bg_with_alpha = (peer_color_bg & 0x00FFFFFF) | (alpha_value << 24);
 
@@ -184,107 +252,73 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
         }
 
         date_time.setText(long_date_time_format(m.sent_timestamp));
+        return peer_color_bg;
+    }
 
-
-
-
-        boolean have_avatar_for_pubkey = false;
-        // Log.i(TAG, "have_avatar_for_pubkey:00a01:" + have_avatar_for_pubkey);
-
-        FriendList fl_temp = null;
+    /** Part of bindMessageList(): loads the avatar image of the peer. */
+    private boolean bind_peer_avatar_image(final ConferenceMessage m, final int peer_color_fg, final int peer_color_bg, boolean have_avatar_for_pubkey, final FriendList fl_temp)
+    {
         try
         {
-            // Log.i(TAG, "have_avatar_for_pubkey:00a01x:" + message__tox_peername + ":" + message__tox_peerpubkey);
+            // we need to do the rounded corner background manually here, to change the color ---------------
+            GradientDrawable shape = new GradientDrawable();
+            shape.setShape(GradientDrawable.RECTANGLE);
+            shape.setCornerRadii(
+                    new float[]{CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX});
+            shape.setColor(peer_color_bg);
+            // shape.setStroke(3, borderColor);
+            textView_container.setBackground(shape);
+            // we need to do the rounded corner background manually here, to change the color ---------------
 
-            fl_temp = (FriendList) orma.selectFromFriendList().
-                    tox_public_key_stringEq(message__tox_peerpubkey).get(0);
+            final Drawable smiley_face = new IconicsDrawable(context).
+                    icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
+                    backgroundColor(peer_color_bg).
+                    color(peer_color_fg).sizeDp(70);
 
-            if ((fl_temp.avatar_filename != null) && (fl_temp.avatar_pathname != null))
+            try
             {
-                info.guardianproject.iocipher.File f1 = null;
-                try
+                if (have_avatar_for_pubkey)
                 {
-                    f1 = new info.guardianproject.iocipher.File(
-                            fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename);
-                    if (f1.length() > 0)
+                    // Log.i(TAG, "have_avatar_for_pubkey:00a05");
+
+                    if (VFS_ENCRYPT)
                     {
-                        have_avatar_for_pubkey = true;
-                        // Log.i(TAG, "have_avatar_for_pubkey:00a02:" + have_avatar_for_pubkey + ":" + fl_temp.avatar_pathname + ":" + fl_temp.avatar_filename);
+                        info.guardianproject.iocipher.File f1 = null;
+                        try
+                        {
+                            f1 = new info.guardianproject.iocipher.File(
+                                    fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename);
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+
+                        load_peer_avatar(fl_temp, f1);
                     }
                 }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
             }
-            else
+            catch (Exception a01)
             {
+                a01.printStackTrace();
+                // Log.i(TAG, "have_avatar_for_pubkey:EE1:" + a01.getMessage());
+                // Log.i(TAG, "have_avatar_for_pubkey:003");
                 have_avatar_for_pubkey = false;
-                // Log.i(TAG, "have_avatar_for_pubkey:00a03:" + have_avatar_for_pubkey);
-                fl_temp = null;
+                // Log.i(TAG, "have_avatar_for_pubkey:00a07:" + have_avatar_for_pubkey);
             }
+
+            img_corner.setVisibility(View.GONE);
+            date_time.setVisibility(View.VISIBLE);
+
+            bindSystemMessageAvatar(m, have_avatar_for_pubkey, smiley_face);
+
+            AvatarHelper.set_avatar_img_height_in_chat(img_avatar);
         }
         catch (Exception e)
         {
-            // e.printStackTrace();
-            have_avatar_for_pubkey = false;
-            // Log.i(TAG, "have_avatar_for_pubkey:00a04:" + have_avatar_for_pubkey);
-            fl_temp = null;
+            e.printStackTrace();
         }
-
-        // we need to do the rounded corner background manually here, to change the color ---------------
-        GradientDrawable shape = new GradientDrawable();
-        shape.setShape(GradientDrawable.RECTANGLE);
-        shape.setCornerRadii(
-                new float[]{CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX});
-        shape.setColor(peer_color_bg);
-        // shape.setStroke(3, borderColor);
-        textView_container.setBackground(shape);
-        // we need to do the rounded corner background manually here, to change the color ---------------
-
-        final Drawable smiley_face = new IconicsDrawable(context).
-                icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
-                backgroundColor(peer_color_bg).
-                color(peer_color_fg).sizeDp(70);
-
-        try
-        {
-            if (have_avatar_for_pubkey)
-            {
-                // Log.i(TAG, "have_avatar_for_pubkey:00a05");
-
-                if (VFS_ENCRYPT)
-                {
-                    info.guardianproject.iocipher.File f1 = null;
-                    try
-                    {
-                        f1 = new info.guardianproject.iocipher.File(
-                                fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename);
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-
-                    load_peer_avatar(fl_temp, f1);
-                }
-            }
-        }
-        catch (Exception a01)
-        {
-            a01.printStackTrace();
-            // Log.i(TAG, "have_avatar_for_pubkey:EE1:" + a01.getMessage());
-            // Log.i(TAG, "have_avatar_for_pubkey:003");
-            have_avatar_for_pubkey = false;
-            // Log.i(TAG, "have_avatar_for_pubkey:00a07:" + have_avatar_for_pubkey);
-        }
-
-        img_corner.setVisibility(View.GONE);
-        date_time.setVisibility(View.VISIBLE);
-
-        bindSystemMessageAvatar(m, have_avatar_for_pubkey, smiley_face);
-
-        AvatarHelper.set_avatar_img_height_in_chat(img_avatar);
+        return have_avatar_for_pubkey;
     }
 
     /** Part of bindMessageList(): loads the avatar of the peer. */
