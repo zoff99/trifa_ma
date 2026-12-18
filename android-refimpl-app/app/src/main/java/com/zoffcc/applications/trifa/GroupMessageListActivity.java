@@ -3552,16 +3552,9 @@ public class GroupMessageListActivity extends AppCompatActivity
                         if (metaCursor.moveToFirst())
                         {
                             metaCursor.getString(0);  // kept for side effects (was assigned to unused variable "file_path")
-                            // Log.i(TAG, "file_attach_for_send:metaCursor_path:fp=" + file_path);
-                            // Log.i(TAG, "file_attach_for_send:metaCursor_path:column names=" +
-                            //            metaCursor.getColumnNames().length);
                             int j;
                             for (j = 0; j < metaCursor.getColumnNames().length; j++)
                             {
-                                // Log.i(TAG, "file_attach_for_send:metaCursor_path:column name=" +
-                                //           metaCursor.getColumnName(j));
-                                // Log.i(TAG,
-                                //       "file_attach_for_send:metaCursor_path:column data=" + metaCursor.getString(j));
                                 if (!(metaCursor.getColumnName(j).equals(DocumentsContract.Document.COLUMN_DISPLAY_NAME)))
                                 {
                                     continue;
@@ -4437,26 +4430,12 @@ public class GroupMessageListActivity extends AppCompatActivity
                     //Log.i(TAG, "IIIIIIIIII:camera_image:bytes=" + y_size_in_bytes + " " + u_size_in_bytes + " " +
                     //           v_size_in_bytes);
 
-                    //ByteBuffer yuv_frame_data_buf = ByteBuffer.allocateDirect(y_size_in_bytes + u_size_in_bytes + v_size_in_bytes);
-                    //yuv_frame_data_buf.rewind();
-                    //
-                    //yuv_frame_data_buf.put(y_data);
-                    //yuv_frame_data_buf.put(u_data);
-                    //yuv_frame_data_buf.put(v_data);
-
-                    //y_buffer.rewind();
-                    //u_buffer.rewind();
-                    //v_buffer.rewind();
-
                     final byte[][] buf3 = {null};
                     byte[] buf2 = new byte[((640 * 480) * 3 / 2)];
                     buf3[0] = new byte[((640 * 480) * 3 / 2)];
 
                     final int off_u = 640 * 480;
                     final int off_v = (640 * 480) + (640 * 480) / 4;
-                    //y_buffer.get(buf2, 0, 640 * 480);
-                    //u_buffer.get(buf2, off_u, (640 * 480) / 4);
-                    //v_buffer.get(buf2, off_v, (640 * 480) / 4);
 
                     System.arraycopy(y_data, 0, buf2, 0, off_u);
                     System.arraycopy(u_data, 0, buf2, off_u, (off_u / 4));
@@ -4478,10 +4457,6 @@ public class GroupMessageListActivity extends AppCompatActivity
                                     buf4 = YUV420rotate90(buf3[0], buf4, 480, 640);
                                     buf3[0] = YUV420rotate90(buf4, buf3[0], 640, 480);
                                 }
-                                //
-                                // Native YUV to RGB conversion for own video.
-                                // buf3[0] is tightly packed 480x640 YV12 after the Java rotation.
-                                // We pass logical width=480, height=640, and tight strides (480, 240, 240).
                                 convertYUVtoRGB_native(buf3[0], ngc_own_rgbPixels, 480, 640, 480, 240, 240);
                                 ngc_own_video_frame_image.setPixels(ngc_own_rgbPixels, 0, 480, 0, 0, 480, 640);
                                 ngc_video_own_view.setBitmap(ngc_own_video_frame_image);
@@ -4810,10 +4785,6 @@ public class GroupMessageListActivity extends AppCompatActivity
                         //
                         ystride = toxav_ngc_video_decode(yuv_frame_encoded_buf, yuv_frame_encoded_bytes, w2, h2, y_buf2,
                                                          u_buf2, v_buf2, flush_decoder);
-                        //if (ystride != -1)
-                        //{
-                        //    Log.i(TAG, "toxav_ngc_video_decode:ystride=" + ystride);
-                        //}
                         flush_decoder = 0;
                     }
                     catch (Exception e)
@@ -4843,17 +4814,6 @@ public class GroupMessageListActivity extends AppCompatActivity
                                     final int y_bytes2_decoder = h2_decoder * w2_decoder;
                                     final int u_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
                                     final int v_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
-                                    /*
-                                    ByteBuffer yuv_frame_data_buf = ByteBuffer.allocateDirect(
-                                            y_bytes2_decoder + u_bytes2_decoder + v_bytes2_decoder);
-                                    yuv_frame_data_buf.rewind();
-                                    //
-                                    yuv_frame_data_buf.put(y_buf2, 0, y_bytes2_decoder);
-                                    yuv_frame_data_buf.put(u_buf2, 0, u_bytes2_decoder);
-                                    yuv_frame_data_buf.put(v_buf2, 0, v_bytes2_decoder);
-                                    //
-                                    yuv_frame_data_buf.rewind();
-                                     */
                                     // Native YUV to RGB conversion for incoming video.
                                     // Construct a flat byte array to exactly match the memory layout
                                     // that RenderScript's copyFrom expected.
@@ -4965,10 +4925,6 @@ public class GroupMessageListActivity extends AppCompatActivity
                         //
                         ystride = toxav_ngc_video_decode(yuv_frame_encoded_buf, yuv_frame_encoded_bytes, w2, h2, y_buf2,
                                                          u_buf2, v_buf2, flush_decoder);
-                        //if (ystride != -1)
-                        //{
-                        //    Log.i(TAG, "toxav_ngc_video_decode:ystride=" + ystride);
-                        //}
                         flush_decoder = 0;
                     }
                     catch (Exception e)
@@ -4998,17 +4954,6 @@ public class GroupMessageListActivity extends AppCompatActivity
                                     final int y_bytes2_decoder = h2_decoder * w2_decoder;
                                     final int u_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
                                     final int v_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
-                                    /*
-                                    ByteBuffer yuv_frame_data_buf = ByteBuffer.allocateDirect(
-                                            y_bytes2_decoder + u_bytes2_decoder + v_bytes2_decoder);
-                                    yuv_frame_data_buf.rewind();
-                                    //
-                                    yuv_frame_data_buf.put(y_buf2, 0, y_bytes2_decoder);
-                                    yuv_frame_data_buf.put(u_buf2, 0, u_bytes2_decoder);
-                                    yuv_frame_data_buf.put(v_buf2, 0, v_bytes2_decoder);
-                                    //
-                                    yuv_frame_data_buf.rewind();
-                                     */
                                     // Native YUV to RGB conversion for incoming video.
                                     // Construct a flat byte array to exactly match the memory layout
                                     // that RenderScript's copyFrom expected.
