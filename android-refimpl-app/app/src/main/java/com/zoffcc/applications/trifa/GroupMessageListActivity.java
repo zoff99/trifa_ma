@@ -3528,26 +3528,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    /**
-     * Single-image entry point: ask before sending. Batch callers (ShareActivity
-     * and the in-group picker) show one GroupImageSendConfirm sheet for the whole
-     * selection and then call add_attachment_ngc_unchecked directly.
-     */
-    static void add_attachment_ngc(Context c, Intent data, Intent orig_intent, String groupid_local, boolean activity_group_num)
-    {
-        if ((c instanceof AppCompatActivity) && (data != null) && (data.getData() != null))
-        {
-            final List<Uri> uris = Collections.singletonList(data.getData());
-            GroupImageSendConfirm.show((AppCompatActivity) c, groupid_local, uris,
-                                       () -> add_attachment_ngc_unchecked(c, data, orig_intent, groupid_local,
-                                               activity_group_num),
-                                       null);
-            return;
-        }
-
-        add_attachment_ngc_unchecked(c, data, orig_intent, groupid_local, activity_group_num);
-    }
-
     static void add_attachment_ngc_unchecked(Context c, Intent data, Intent orig_intent, String groupid_local, boolean activity_group_num)
     {
         Log.i(TAG, "add_attachment:001");
@@ -4774,141 +4754,6 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    public static void show_ngc_incoming_video_frame_v1(final long group_number, final long peer_id, final byte[] encoded_video_and_header, long length)
-    {
-        if (MainActivity.group_message_list_activity == null)
-        {
-            // NGC group activity not open
-            return;
-        }
-
-        final long conference_num = tox_group_by_groupid__wrapper(group_id);
-        if (conference_num != group_number)
-        {
-            // wrong NGC group
-            return;
-        }
-
-        ngc_video_packet_last_incoming_ts = System.currentTimeMillis();
-
-        if ((ngc_video_frame_image != null) && (!ngc_video_frame_image.isRecycled()))
-        {
-            if (sending_video_to_group == true)
-            {
-                final String ngc_incoming_video_from_peer = tox_group_peer_get_public_key__wrapper(group_number,
-                                                                                                   peer_id);
-                ngc_update_video_incoming_peer_list(ngc_incoming_video_from_peer);
-
-                if (ngc_video_showing_video_from_peer_pubkey.equals("-1"))
-                {
-                    ngc_video_showing_video_from_peer_pubkey = ngc_incoming_video_from_peer;
-                }
-                else if (!ngc_video_showing_video_from_peer_pubkey.equalsIgnoreCase(ngc_incoming_video_from_peer))
-                {
-                    // we are already showing the video of a different peer in the group
-                    return;
-                }
-
-                // remove header from data (11 bytes)
-                final int yuv_frame_encoded_bytes = (int) (length - 11);
-                if ((yuv_frame_encoded_bytes > 0) && (yuv_frame_encoded_bytes < VALUE_40000))
-                {
-                    // TODO: make faster and better. this is not optimized.
-                    final byte[] yuv_frame_encoded_buf = new byte[yuv_frame_encoded_bytes];
-                    int w2 = VALUE_480 + VALUE_32; // 240 + 16; // encoder stride added
-                    int h2 = VALUE_640; // 320;
-                    final int y_bytes2 = w2 * h2;
-                    final int u_bytes2 = (w2 * h2) / 4;
-                    final int v_bytes2 = (w2 * h2) / 4;
-                    final byte[] y_buf2 = new byte[y_bytes2];
-                    final byte[] u_buf2 = new byte[u_bytes2];
-                    final byte[] v_buf2 = new byte[v_bytes2];
-                    int ystride = -1;
-                    try
-                    {
-                        System.arraycopy(encoded_video_and_header, VALUE_11, yuv_frame_encoded_buf, 0,
-                                         yuv_frame_encoded_bytes);
-                        //
-                        ystride = toxav_ngc_video_decode(yuv_frame_encoded_buf, yuv_frame_encoded_bytes, w2, h2, y_buf2,
-                                                         u_buf2, v_buf2, flush_decoder);
-                        //if (ystride != -1)
-                        //{
-                        //    Log.i(TAG, "toxav_ngc_video_decode:ystride=" + ystride);
-                        //}
-                        flush_decoder = 0;
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                        return;
-                    }
-                    final int ystride_ = ystride;
-                    //
-                    Runnable myRunnable = new Runnable()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            try
-                            {
-                                if (ystride_ == -1)
-                                {
-                                    ngc_video_view.setImageResource(R.drawable.round_loading_animation);
-                                }
-                                else
-                                {
-                                    int w2_decoder = ystride_; // encoder stride
-                                    int w2_decoder_uv = ystride_ / 2; // encoder stride
-                                    int h2_decoder = VALUE_640; // 320;
-                                    int h2_decoder_uv = h2_decoder / 2;
-                                    final int y_bytes2_decoder = h2_decoder * w2_decoder;
-                                    final int u_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
-                                    final int v_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
-                                    /*
-                                    ByteBuffer yuv_frame_data_buf = ByteBuffer.allocateDirect(
-                                            y_bytes2_decoder + u_bytes2_decoder + v_bytes2_decoder);
-                                    yuv_frame_data_buf.rewind();
-                                    //
-                                    yuv_frame_data_buf.put(y_buf2, 0, y_bytes2_decoder);
-                                    yuv_frame_data_buf.put(u_buf2, 0, u_bytes2_decoder);
-                                    yuv_frame_data_buf.put(v_buf2, 0, v_bytes2_decoder);
-                                    //
-                                    yuv_frame_data_buf.rewind();
-                                     */
-                                    // Native YUV to RGB conversion for incoming video.
-                                    // Construct a flat byte array to exactly match the memory layout
-                                    // that RenderScript's copyFrom expected.
-                                    final int totalBytes = y_bytes2_decoder + u_bytes2_decoder + v_bytes2_decoder;
-                                    byte[] yuvData = new byte[totalBytes];
-                                    System.arraycopy(y_buf2, 0, yuvData, 0, y_bytes2_decoder);
-                                    System.arraycopy(u_buf2, 0, yuvData, y_bytes2_decoder, u_bytes2_decoder);
-                                    System.arraycopy(v_buf2, 0, yuvData, y_bytes2_decoder + u_bytes2_decoder, v_bytes2_decoder);
-
-                                    // We pass logical width=480, height=640, but use the ACTUAL decoder strides
-                                    // (w2_decoder, w2_decoder_uv) so the native function skips the padding exactly
-                                    // as the original data layout intended.
-                                    convertYUVtoRGB_native(yuvData, ngc_rgbPixels, VALUE_480, VALUE_640, w2_decoder, w2_decoder_uv, w2_decoder_uv);
-                                    ngc_video_frame_image.setPixels(ngc_rgbPixels, 0, VALUE_480, 0, 0, VALUE_480, VALUE_640);
-                                    ngc_video_view.setBitmap(ngc_video_frame_image);
-                                }
-                                ngc_video_frame_last_incoming_ts = System.currentTimeMillis();
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-                    };
-
-                    if (main_handler_s != null)
-                    {
-                        main_handler_s.post(myRunnable);
-                    }
-                }
-            }
-        }
-    }
-
     public static void show_ngc_incoming_video_frame_v2(final long group_number, final long peer_id, final byte[] encoded_video_and_header, long length)
     {
         if (MainActivity.group_message_list_activity == null)
@@ -5481,36 +5326,6 @@ public class GroupMessageListActivity extends AppCompatActivity
                 Log.i(TAG, "NGC_Group_video_play_thread:finished");
             }
         };
-    }
-
-    public void toggle_group_video(final View view)
-    {
-        if (sending_video_to_group)
-        {
-            stop_group_video(view.getContext(), true);
-            closeCamera();
-        }
-        else
-        {
-            AlertDialog.Builder builder = new AlertDialog.Builder(view.getContext());
-            builder.setTitle("Join Group Video?");
-            builder.setMessage("Do you want really want to send your Video and Audio to everybody in this group?");
-
-            builder.setNegativeButton("NO!", null);
-            builder.setPositiveButton("Yes, I want", new DialogInterface.OnClickListener()
-            {
-                @Override
-                public void onClick(DialogInterface dialog, int which)
-                {
-                    ngc_incoming_video_peer_toggle_current_index = 0;
-                    flush_decoder = 1;
-                    start_group_video(view.getContext());
-                }
-            });
-
-            AlertDialog dialog = builder.create();
-            dialog.show();
-        }
     }
 
     public void onActivityResult(int requestCode, int resultCode, Intent data)
