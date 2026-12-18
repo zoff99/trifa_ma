@@ -129,11 +129,6 @@ public class TrifaSetPatternActivity extends SetPatternActivity
         return patternToSha256String(pattern, PatternView.PATTERN_SIZE_DEFAULT);
     }
 
-    public static byte[] StringToBytes(String in)
-    {
-        return Base64.decode(in, Base64.NO_WRAP);
-    }
-
     public static byte[] StringToBytes2(String in)
     {
         try
