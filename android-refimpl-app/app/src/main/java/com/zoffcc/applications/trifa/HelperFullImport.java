@@ -441,6 +441,24 @@ public class HelperFullImport
                                 " tox_stopped=" + tox_stopped +
                                 " elapsed_ms=" + (System.currentTimeMillis() - run_start_ms) +
                                 " exception=" + e.getClass().getName(), e);
+            stop_after_import(activity, import_id, zip_check, zip_restore, tox_stopped, app_context, e);
+        }
+        finally
+        {
+            // Safety net: never leave the "import running" notification
+            // behind when the import ends or fails.
+            cancel_ongoing_notification(app_context);
+            FullImportLog.info("run end: import_id=" + import_id +
+                               " tox_stopped=" + tox_stopped +
+                               " elapsed_ms=" + (System.currentTimeMillis() - run_start_ms));
+        }
+    }
+
+    /** Part of runFullImportBody(): closes the streams after the import and stops the app. */
+    private static void stop_after_import(final Activity activity, final long import_id, final ZipInputStream zip_check, final ZipInputStream zip_restore, final boolean tox_stopped, final Context app_context, final Exception e)
+    {
+        try
+        {
             close_zip_stream(zip_check);
             close_zip_stream(zip_restore);
             cancel_ongoing_notification(app_context);
@@ -466,14 +484,9 @@ public class HelperFullImport
                 show_error_dialog(activity, e.getMessage(), import_id);
             }
         }
-        finally
+        catch (Exception e_part)
         {
-            // Safety net: never leave the "import running" notification
-            // behind when the import ends or fails.
-            cancel_ongoing_notification(app_context);
-            FullImportLog.info("run end: import_id=" + import_id +
-                               " tox_stopped=" + tox_stopped +
-                               " elapsed_ms=" + (System.currentTimeMillis() - run_start_ms));
+            e_part.printStackTrace();
         }
     }
 
