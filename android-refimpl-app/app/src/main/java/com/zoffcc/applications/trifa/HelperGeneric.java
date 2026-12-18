@@ -1112,57 +1112,6 @@ public class HelperGeneric
             dst_dir.mkdirs();
             File fout = new File(MainActivity.SD_CARD_STATIC_DIR + "/" + "__dummy__dummy_.jpg");
             java.io.FileOutputStream os = new java.io.FileOutputStream(fout);
-            //            int len = 2 + 2 + 2 + 5 + 2 + 1 + 2 + 2;
-            //            byte[] buffer = new byte[len];
-            //
-            //            int a = 0;
-            //            buffer[a] = (byte) 0xff;
-            //            a++;
-            //            buffer[a] = (byte) 0xd8;
-            //            a++;
-            //
-            //            buffer[a] = (byte) 0xff;
-            //            a++;
-            //            buffer[a] = (byte) 0xe0;
-            //            a++;
-            //
-            //            buffer[a] = (byte) 0x0;
-            //            a++;
-            //            buffer[a] = (byte) 0x10;
-            //            a++;
-            //
-            //            buffer[a] = (byte) 0x4a;
-            //            a++;
-            //            buffer[a] = (byte) 0x46;
-            //            a++;
-            //            buffer[a] = (byte) 0x49;
-            //            a++;
-            //            a++;
-            //            buffer[a] = (byte) 0x46;
-            //            a++;
-            //            buffer[a] = (byte) 0x0;
-            //            a++;
-            //
-            //            buffer[a] = (byte) 0x01;
-            //            a++;
-            //            buffer[a] = (byte) 0x02;
-            //            a++;
-            //
-            //            buffer[a] = (byte) 0x0;
-            //            a++;
-            //
-            //            buffer[a] = (byte) 0x0;
-            //            a++;
-            //            buffer[a] = (byte) 0x0a;
-            //            a++;
-            //
-            //            buffer[a] = (byte) 0x0;
-            //            a++;
-            //            buffer[a] = (byte) 0x0a;
-            //            a++;
-            //
-            //            os.write(buffer, 0, len);
-            //            os.close();
             java.io.InputStream ins = context.getResources().openRawResource(
                     context.getResources().getIdentifier("ic_plus_sign", "drawable", context.getPackageName()));
             byte[] buffer = new byte[BUFFER_SIZE_1024];
@@ -2320,9 +2269,6 @@ public class HelperGeneric
 
             ret = (value % number_of_buckets);
 
-            // BigInteger bigInt = new BigInteger(1, hash_value.getBytes());
-            // int ret = (int) (bigInt.longValue() % (long) number_of_buckets);
-            // // Log.i(TAG, "hash_to_bucket:" + "ret=" + ret + " hash_as_int=" + bigInt + " hash=" + hash_value);
             return ret;
         }
         catch (Exception e)
@@ -2662,9 +2608,6 @@ public class HelperGeneric
     {
         if (is_tox_started == true)
         {
-            //Log.i(TAG, "update_savedata_file:delta_ms="
-            //           + (System.currentTimeMillis() - update_savedata_file_wrapper_last_ts));
-            //update_savedata_file_wrapper_last_ts = System.currentTimeMillis();
             try
             {
                 long t1 = System.nanoTime() / VALUE_1_000_000;
@@ -2734,10 +2677,6 @@ public class HelperGeneric
                         {
                             // msgV2 relay message
                             long friend_number_real_sender = tox_friend_by_public_key__wrapper(original_sender_pubkey);
-                            // Log.i(TAG,
-                            //      "friend_message_v2:friend:" + friend_number + " ts:" + ts_sec + " systime" + System.currentTimeMillis() +
-                            //      " message:" + friend_message);
-                            // if message list for this friend is open, then don't do notification and "new" badge
                             boolean do_notification = true;
                             boolean do_badge_update = true;
 
@@ -2882,11 +2821,6 @@ public class HelperGeneric
     // ---- extracted from handleMsgV2Relay (then branch) ----
     private static void handleMsgV2Direct(int msg_type, long friend_number, String friend_message_text_utf8, byte[] raw_message, long raw_message_length)
     {
-        // msgV2 direct message
-        // Log.i(TAG,
-        //      "friend_message_v2:friend:" + friend_number + " ts:" + ts_sec + " systime" + System.currentTimeMillis() +
-        //      " message:" + friend_message);
-        // if message list for this friend is open, then don't do notification and "new" badge
         boolean do_notification = true;
         boolean do_badge_update = true;
 
@@ -3610,9 +3544,6 @@ public class HelperGeneric
     {
         try
         {
-            //Log.i(TAG, "VFS:detachThread:" + Thread.currentThread().getId() + ":" + Thread.currentThread().getName());
-            //vfs.detachThread();
-            //Log.i(TAG, "VFS:detachThread:OK");
 
             new Runnable()
             {
@@ -5277,18 +5208,6 @@ public class HelperGeneric
         // Log.i(TAG, "toxav_video_send_frame_uv_reversed_wrapper:all:--START--:");
         // long s_time_a = System.currentTimeMillis();
 
-/*
-        try
-        {
-            android.os.Process.setThreadPriority(Thread.MAX_PRIORITY);
-            // android.os.Process.setThreadPriority(Process.THREAD_PRIORITY_DISPLAY);
-            // android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-*/
 
         return sendReversedVideoFrameH264(buf2, friendnum, frame_width_px, frame_height_px, capture_ts);
     }
@@ -5307,9 +5226,6 @@ public class HelperGeneric
                 Callstate.get().java_video_encoder_delay_start_ts = System.currentTimeMillis();
             }
 
-            // FIX: Hardware H264 encoders require stride aligned to 64 bytes.
-            // In portrait mode (480 wide), unaligned stride causes diagonal grey lines.
-            // Pad width to next multiple of 64 and use padded size for encoder input.
             final int paddedWidth = (frame_width_px + 63) & ~63;
             final int paddedBufSize = paddedWidth * frame_height_px * 3 / 2;
 
@@ -5338,10 +5254,6 @@ public class HelperGeneric
                             {
                                 buf_video_send_frame = new byte[paddedBufSize];
                             }
-                            // FIX: After rotation, buf2 is tightly packed with swapped dimensions.
-                            // Use frame_width_px/frame_height_px as strides (they are the POST-rotation dims).
-                            // For 90°/270° rotation these are already swapped by the caller.
-                            // For 0°/180° they match the original camera dims.
                             int convYStride = frame_width_px;
                             int convUStride = (frame_width_px + 1) / 2;
                             int convVStride = (frame_width_px + 1) / 2;
@@ -5492,10 +5404,6 @@ public class HelperGeneric
                                     //Log.i(TAG,
                                     //      "java_video_encoder_delay=" + Callstate.java_video_encoder_delay + " ms");
                                 }
-
-                                //Log.i(TAG,
-                                //      "java_video_encoder_delay=" + Callstate.java_video_encoder_delay + " ms " +
-                                //      ((int) (System.currentTimeMillis() - h264_out_data.pts)) + " ms");
 
                                 //Log.i(TAG, "java_video_encoder_delay=" +
                                 //           (int) (System.currentTimeMillis() - video_frame_age) + " ms");
