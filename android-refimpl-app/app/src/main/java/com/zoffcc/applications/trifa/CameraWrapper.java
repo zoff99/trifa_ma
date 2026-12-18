@@ -125,66 +125,7 @@ public class CameraWrapper
 
     public void doOpenCamera_wrapper(CamOpenOverCallback callback, boolean front_camera)
     {
-        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-        {
-            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doOpenCamera_wrapper:front_camera=" + front_camera + " numCameras=" + Camera.getNumberOfCameras());
-        }
-        Log.i(TAG, "doOpenCamera_wrapper:Camera open....");
-        int numCameras = Camera.getNumberOfCameras();
-        int camera_type = Camera.CameraInfo.CAMERA_FACING_FRONT;
-
-        if (front_camera == false)
-        {
-            camera_type = Camera.CameraInfo.CAMERA_FACING_BACK;
-        }
-
-        cameraInfo = new Camera.CameraInfo();
-        Log.i(TAG, "doOpenCamera_wrapper:numCameras=" + numCameras);
-
-        for (int i = 0; i < numCameras; i++)
-        {
-            Log.i(TAG, "doOpenCamera_wrapper:check camera num " + i);
-            Camera.getCameraInfo(i, cameraInfo);
-
-            if (!(cameraInfo.facing == camera_type))
-            {
-                continue;
-            }
-            try
-            {
-                Log.i(TAG, "doOpenCamera_wrapper:Camera.open " + i);
-                mCamera = Camera.open(i);
-                Log.i(TAG, "doOpenCamera_wrapper:Camera.open " + i + " done:" + mCamera);
-            }
-            catch (Exception e)
-            {
-                Log.i(TAG, "doOpenCamera_wrapper:check camera num " + i + " EE1:" + e.getMessage());
-
-                e.printStackTrace();
-
-                try
-                {
-                    Thread.sleep(SLEEP_MS_200);
-                }
-                catch (InterruptedException e1)
-                {
-                    // e1.printStackTrace();
-                }
-
-                try
-                {
-                    mCamera = Camera.open(i);
-                }
-                catch (Exception e2)
-                {
-                    e2.printStackTrace();
-                    mCamera = null;
-                }
-            }
-
-            break;
-
-        }
+        open_camera_by_facing(front_camera);
 
         if (mCamera == null)
         {
@@ -207,6 +148,78 @@ public class CameraWrapper
 
         Log.i(TAG, "doOpenCamera_wrapper:Camera open finished");
         callback.cameraHasOpened();
+    }
+
+    /** Part of doOpenCamera_wrapper(): opens the front or back camera. */
+    private void open_camera_by_facing(final boolean front_camera)
+    {
+        try
+        {
+            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+            {
+                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doOpenCamera_wrapper:front_camera=" + front_camera + " numCameras=" + Camera.getNumberOfCameras());
+            }
+            Log.i(TAG, "doOpenCamera_wrapper:Camera open....");
+            int numCameras = Camera.getNumberOfCameras();
+            int camera_type = Camera.CameraInfo.CAMERA_FACING_FRONT;
+
+            if (front_camera == false)
+            {
+                camera_type = Camera.CameraInfo.CAMERA_FACING_BACK;
+            }
+
+            cameraInfo = new Camera.CameraInfo();
+            Log.i(TAG, "doOpenCamera_wrapper:numCameras=" + numCameras);
+
+            for (int i = 0; i < numCameras; i++)
+            {
+                Log.i(TAG, "doOpenCamera_wrapper:check camera num " + i);
+                Camera.getCameraInfo(i, cameraInfo);
+
+                if (!(cameraInfo.facing == camera_type))
+                {
+                    continue;
+                }
+                try
+                {
+                    Log.i(TAG, "doOpenCamera_wrapper:Camera.open " + i);
+                    mCamera = Camera.open(i);
+                    Log.i(TAG, "doOpenCamera_wrapper:Camera.open " + i + " done:" + mCamera);
+                }
+                catch (Exception e)
+                {
+                    Log.i(TAG, "doOpenCamera_wrapper:check camera num " + i + " EE1:" + e.getMessage());
+
+                    e.printStackTrace();
+
+                    try
+                    {
+                        Thread.sleep(SLEEP_MS_200);
+                    }
+                    catch (InterruptedException e1)
+                    {
+                        // e1.printStackTrace();
+                    }
+
+                    try
+                    {
+                        mCamera = Camera.open(i);
+                    }
+                    catch (Exception e2)
+                    {
+                        e2.printStackTrace();
+                        mCamera = null;
+                    }
+                }
+
+                break;
+
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     public void doStartPreview(SurfaceHolder holder, float previewRate)
@@ -355,6 +368,43 @@ public class CameraWrapper
     {
         if (mCamera != null)
         {
+            log_camera_capabilities();
+
+            Camera.Parameters mCameraParamters = mCamera.getParameters();
+            set_preview_format_and_flash(mCameraParamters);
+
+            set_preview_frame_rate(mCameraParamters);
+
+            set_preview_resolution(mCameraParamters);
+            // ------ use buffer ------
+
+            // mCamera.setParameters(mCameraParamters);
+
+            try
+            {
+                Log.i(TAG, "initCamera:camera:startPreview:001");
+                mCamera.startPreview();
+                Log.i(TAG, "initCamera:camera:startPreview:002");
+            }
+            catch (Exception pe)
+            {
+                pe.printStackTrace();
+                Log.i(TAG, "initCamera:camera:startPreview:EE:" + pe.getMessage());
+            }
+
+            this.mIsPreviewing = true;
+        }
+        else
+        {
+            Log.i(TAG, "initCamera:camera:startPreview:mCamera==NULL");
+        }
+    }
+
+    /** Part of configureCameraParameters(): logs rotation and the supported preview sizes and formats. */
+    private void log_camera_capabilities()
+    {
+        try
+        {
             camera_video_rotate_angle = getRotation();
             Log.i(TAG, "initCamera:camera_video_rotate_angle=" + camera_video_rotate_angle);
             // TODO: ------ DEBUG --------
@@ -404,8 +454,18 @@ public class CameraWrapper
                 e.printStackTrace();
                 Log.i(TAG, "initCamera:camera:startPreview:EEE:" + e.getMessage());
             }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
 
-            Camera.Parameters mCameraParamters = mCamera.getParameters();
+    /** Part of configureCameraParameters(): sets the preview format, flash mode and rotation. */
+    private void set_preview_format_and_flash(final Camera.Parameters mCameraParamters)
+    {
+        try
+        {
             List<Integer> camera_preview_formats = mCameraParamters.getSupportedPreviewFormats();
             int selectedCameraPreviewFormat = 0;
 
@@ -465,7 +525,18 @@ public class CameraWrapper
 
             mCameraParamters.setFlashMode("off");
             mCameraParamters.setRotation(0);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
 
+    /** Part of configureCameraParameters(): sets the preview frame rate range and recording hints. */
+    private void set_preview_frame_rate(final Camera.Parameters mCameraParamters)
+    {
+        try
+        {
             try
             {
                 List<Integer> preview_framerates = mCameraParamters.getSupportedPreviewFrameRates();
@@ -511,7 +582,18 @@ public class CameraWrapper
             mCameraParamters.setSceneMode(Camera.Parameters.SCENE_MODE_AUTO);
             Log.i(TAG, "initCamera:preview size before=" + mCameraParamters.getPreviewSize().width + "," +
                        mCameraParamters.getPreviewSize().height);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
 
+    /** Part of configureCameraParameters(): sets the preview resolution for video calls. */
+    private void set_preview_resolution(final Camera.Parameters mCameraParamters)
+    {
+        try
+        {
             // ---------- configure camera resolution for video calling ------------
             int IMAGE_WIDTH = VALUE_640;
             int IMAGE_HEIGHT = VALUE_480;
@@ -576,27 +658,10 @@ public class CameraWrapper
             // mCamera.addCallbackBuffer(new byte[3 * s.width * s.height / 2]);  // create a reusable buffer for the data passed to onPreviewFrame call (in order to avoid GC)
             mCameraPreviewCallback.reset();
             Log.i(TAG, "initCamera:previewFormats:999");
-            // ------ use buffer ------
-
-            // mCamera.setParameters(mCameraParamters);
-
-            try
-            {
-                Log.i(TAG, "initCamera:camera:startPreview:001");
-                mCamera.startPreview();
-                Log.i(TAG, "initCamera:camera:startPreview:002");
-            }
-            catch (Exception pe)
-            {
-                pe.printStackTrace();
-                Log.i(TAG, "initCamera:camera:startPreview:EE:" + pe.getMessage());
-            }
-
-            this.mIsPreviewing = true;
         }
-        else
+        catch (Exception e)
         {
-            Log.i(TAG, "initCamera:camera:startPreview:mCamera==NULL");
+            e.printStackTrace();
         }
     }
 
@@ -1126,6 +1191,28 @@ public class CameraWrapper
             }
             else
             {
+                copy_preview_frame_to_jni(data, camera);
+
+                try
+                {
+                    if (!Callstate.get().audio_call)
+                    {
+                        myProccesImageOnBackground = (proccesImageOnBackground) new proccesImageOnBackground(data,
+                                                                                                             this).execute();
+                    }
+                }
+                catch (Exception ea)
+                {
+                    ea.printStackTrace();
+                }
+            }
+        }
+
+        /** Part of onPreviewFrame(): copies a camera frame into the native video buffer. */
+        private void copy_preview_frame_to_jni(final byte[] data, final Camera camera)
+        {
+            try
+            {
                 if (camera_preview_call_back_ts_first_frame == -1)
                 {
                     camera_preview_call_back_ts_first_frame = System.currentTimeMillis();
@@ -1190,19 +1277,10 @@ public class CameraWrapper
                         Log.i(TAG, "onPreviewFrame:EE1:" + e2.getMessage());
                     }
                 }
-
-                try
-                {
-                    if (!Callstate.get().audio_call)
-                    {
-                        myProccesImageOnBackground = (proccesImageOnBackground) new proccesImageOnBackground(data,
-                                                                                                             this).execute();
-                    }
-                }
-                catch (Exception ea)
-                {
-                    ea.printStackTrace();
-                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
             }
         }
     }
