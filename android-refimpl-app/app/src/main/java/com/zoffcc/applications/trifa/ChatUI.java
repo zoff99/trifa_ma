@@ -49,6 +49,9 @@ import androidx.recyclerview.widget.RecyclerView;
 /** Presentation only: existing adapters keep ownership of data and click handlers. */
 final class ChatUI
 {
+    /** Text size of the name in the chat header, in sp, before the font scale is applied. */
+    private static final float HEADER_TEXT_SIZE_SP = 19f;
+
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int VALUE_3 = 3;
@@ -1995,6 +1998,34 @@ final class ChatUI
         }
         @Override public void onTextChanged(CharSequence s, int start, int before, int count)
         {
+        }
+    }
+
+    /**
+     * Keeps the name in the chat header readable with large system fonts:
+     * the bigger the font scale, the smaller the text size in sp.
+     */
+    static void fit_header_text_size(final Context c, final TextView header_name)
+    {
+        try
+        {
+            if ((c == null) || (header_name == null))
+            {
+                return;
+            }
+            final float font_scale = c.getResources().getConfiguration().fontScale;
+            if (font_scale > 1.0f)
+            {
+                header_name.setTextSize(TypedValue.COMPLEX_UNIT_SP, HEADER_TEXT_SIZE_SP / font_scale);
+            }
+            else
+            {
+                header_name.setTextSize(TypedValue.COMPLEX_UNIT_SP, HEADER_TEXT_SIZE_SP);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 }
