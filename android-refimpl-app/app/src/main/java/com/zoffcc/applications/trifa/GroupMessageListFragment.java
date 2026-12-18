@@ -878,22 +878,7 @@ public class GroupMessageListFragment extends Fragment
             // HINT: applies to the default view only (not to search results)
             if ((PREF__messageview_paging) && (!load_all_messages) && (no_search))
             {
-                int count_messages;
-                if (PREF__conference_show_system_messages)
-                {
-                    count_messages = orma.selectFromGroupMessage().
-                            group_identifierEq(current_group_id.toLowerCase()).
-                            count();
-                }
-                else
-                {
-                    count_messages = orma.selectFromGroupMessage().
-                            group_identifierEq(current_group_id.toLowerCase()).
-                            tox_group_peer_pubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                            count();
-                }
-
-                DebugLog.perf_log(TAG, "group/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+                int count_messages = count_group_messages(perf_t);
         perf_t = SystemClock.elapsedRealtime();
                 if (count_messages > PREF__message_paging_num_msgs_per_page)
                 {
@@ -939,58 +924,7 @@ public class GroupMessageListFragment extends Fragment
             }
             // ---- message load limit ----
 
-            if (no_search)
-            {
-                if (PREF__conference_show_system_messages)
-                {
-                    ml = orma.selectFromGroupMessage().
-                            group_identifierEq(current_group_id.toLowerCase()).
-                            orderBySent_timestampAsc().
-                            toList();
-                }
-                else
-                {
-                    ml = orma.selectFromGroupMessage().
-                            group_identifierEq(current_group_id.toLowerCase()).
-                            tox_group_peer_pubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                            orderBySent_timestampAsc().
-                            toList();
-                }
-            }
-            else
-            {
-                /*
-                 searching for case-IN-sensitive non ascii chars is not working:
-
-                 https://sqlite.org/lang_expr.html#like
-
-                 Important Note: SQLite only understands upper/lower case for ASCII characters by default.
-                 The LIKE operator is case sensitive by default for unicode characters that are beyond
-                 the ASCII range. For example, the expression 'a' LIKE 'A' is TRUE but 'æ' LIKE 'Æ' is FALSE
-                 */
-                if (PREF__conference_show_system_messages)
-                {
-                    ml = orma.selectFromGroupMessage().
-                            group_identifierEq(current_group_id.toLowerCase()).
-                            orderBySent_timestampAsc().
-                            textLike(get_sqlite_search_string(group_search_messages_text)).
-                            toList();
-                }
-                else
-                {
-                    ml = orma.selectFromGroupMessage().
-                            group_identifierEq(current_group_id.toLowerCase()).
-                            tox_group_peer_pubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                            orderBySent_timestampAsc().
-                            textLike(get_sqlite_search_string(group_search_messages_text)).
-                            toList();
-                }
-            }
-
-            if (ml == null)
-            {
-                ml = new ArrayList<>();
-            }
+            ml = load_group_messages(ml, no_search);
         }
         catch (Exception e)
         {
@@ -999,6 +933,86 @@ public class GroupMessageListFragment extends Fragment
 
         DebugLog.perf_log(TAG, "group/query:select-full-or-search rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
         return ml;
+    }
+
+    /** Part of get_messages(): loads the group messages, with or without the search filter. */
+    private List<com.zoffcc.applications.sorm.GroupMessage> load_group_messages(List<com.zoffcc.applications.sorm.GroupMessage> ml, final boolean no_search) throws Exception
+    {
+        if (no_search)
+        {
+            if (PREF__conference_show_system_messages)
+            {
+                ml = orma.selectFromGroupMessage().
+                        group_identifierEq(current_group_id.toLowerCase()).
+                        orderBySent_timestampAsc().
+                        toList();
+            }
+            else
+            {
+                ml = orma.selectFromGroupMessage().
+                        group_identifierEq(current_group_id.toLowerCase()).
+                        tox_group_peer_pubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
+                        orderBySent_timestampAsc().
+                        toList();
+            }
+        }
+        else
+        {
+            /*
+             searching for case-IN-sensitive non ascii chars is not working:
+
+             https://sqlite.org/lang_expr.html#like
+
+             Important Note: SQLite only understands upper/lower case for ASCII characters by default.
+             The LIKE operator is case sensitive by default for unicode characters that are beyond
+             the ASCII range. For example, the expression 'a' LIKE 'A' is TRUE but 'æ' LIKE 'Æ' is FALSE
+             */
+            if (PREF__conference_show_system_messages)
+            {
+                ml = orma.selectFromGroupMessage().
+                        group_identifierEq(current_group_id.toLowerCase()).
+                        orderBySent_timestampAsc().
+                        textLike(get_sqlite_search_string(group_search_messages_text)).
+                        toList();
+            }
+            else
+            {
+                ml = orma.selectFromGroupMessage().
+                        group_identifierEq(current_group_id.toLowerCase()).
+                        tox_group_peer_pubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
+                        orderBySent_timestampAsc().
+                        textLike(get_sqlite_search_string(group_search_messages_text)).
+                        toList();
+            }
+        }
+
+        if (ml == null)
+        {
+            ml = new ArrayList<>();
+        }
+        return ml;
+    }
+
+    /** Part of get_messages(): counts the group messages for the current filter. */
+    private int count_group_messages(final long perf_t) throws Exception
+    {
+        int count_messages;
+        if (PREF__conference_show_system_messages)
+        {
+            count_messages = orma.selectFromGroupMessage().
+                    group_identifierEq(current_group_id.toLowerCase()).
+                    count();
+        }
+        else
+        {
+            count_messages = orma.selectFromGroupMessage().
+                    group_identifierEq(current_group_id.toLowerCase()).
+                    tox_group_peer_pubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
+                    count();
+        }
+
+        DebugLog.perf_log(TAG, "group/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        return count_messages;
     }
 
 }
