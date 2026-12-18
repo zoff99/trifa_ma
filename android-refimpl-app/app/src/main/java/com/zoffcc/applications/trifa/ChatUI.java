@@ -2028,4 +2028,28 @@ final class ChatUI
             e.printStackTrace();
         }
     }
+
+    /**
+     * Shows a message row as selected (gray) or not selected (no background).
+     *
+     * @param selected_ids the ids of all selected messages of the open chat
+     * @return true if this message is selected
+     */
+    static boolean bind_selection_highlight(final View row, final java.util.List<Long> selected_ids, final long message_id)
+    {
+        boolean selected = false;
+        try
+        {
+            if ((selected_ids != null) && (!selected_ids.isEmpty()))
+            {
+                selected = selected_ids.contains(message_id);
+            }
+            row.setBackgroundColor(selected ? Color.GRAY : Color.TRANSPARENT);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return selected;
+    }
 }
