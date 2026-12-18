@@ -214,101 +214,113 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
             }
             else
             {
-                // outgoing file -----------
-                if (my_msg.state == TOX_FILE_CONTROL_CANCEL.value)
-                {
-                    // ------- STATE: CANCEL / FINISHED -------------
-                    return Message_model.FILE_OUTGOING_STATE_CANCEL;
-                    // ------- STATE: CANCEL / FINISHED -------------
-                }
-                else if (my_msg.state == TOX_FILE_CONTROL_PAUSE.value)
-                {
-                    // ------- STATE: PAUSE -------------
-                    if (my_msg.ft_accepted == false)
-                    {
-                        if (my_msg.ft_outgoing_started == false)
-                        {
-                            return Message_model.FILE_OUTGOING_STATE_PAUSE_NOT_YET_STARTED;
-                        }
-                        else
-                        {
-                            // not yet accepted
-                            return Message_model.FILE_OUTGOING_STATE_PAUSE_NOT_YET_ACCEPTED;
-                            // not yet accepted
-                        }
-                    }
-                    else
-                    {
-                        // has accepted
-                        return Message_model.FILE_OUTGOING_STATE_PAUSE_HAS_ACCEPTED;
-                        // has accepted
-                    }
-                    // ------- STATE: PAUSE -------------
-                }
-                else
-                {
-                    // ------- STATE: RESUME -------------
-                    return Message_model.FILE_OUTGOING_STATE_RESUME;
-                    // ------- STATE: RESUME -------------
-                }
+                return outgoing_file_view_type(my_msg);
             }
             // FILE -------------
         }
         else
         {
-            // TEXT -------------
-            if ((my_msg.tox_friendpubkey.equals(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY)) && (
-
-                    ((my_msg.msg_idv3_hash.equals(MESSAGE_PAGING_SHOW_OLDER_HASH)) ||
-                     (my_msg.msg_idv3_hash.equals(MESSAGE_PAGING_SHOW_NEWER_HASH)) ||
-                     (my_msg.msg_idv3_hash.equals(MESSAGE_PAGING_LOAD_ALL_HASH)))
-
-            ))
-            {
-                if (my_msg.msg_idv3_hash.equals(MESSAGE_PAGING_SHOW_NEWER_HASH))
-                {
-                    return Message_model.PAGING_NEWER;
-                }
-                else
-                {
-                    // "older" and "load all" dummy entries both use the "older" layout
-                    return Message_model.PAGING_OLDER;
-                }
-            }
-            else if (my_msg.direction == 0)
-            {
-                // msg to me
-                if (my_msg.read)
-                {
-                    // has read
-                    return Message_model.TEXT_INCOMING_HAVE_READ;
-                }
-                else
-                {
-                    // not yet read
-                    return Message_model.TEXT_INCOMING_NOT_READ;
-                }
-                // msg to me
-            }
-            else
-            {
-                // msg from me
-                if (my_msg.read)
-                {
-                    // has read
-                    return Message_model.TEXT_OUTGOING_HAVE_READ;
-                }
-                else
-                {
-                    // not yet read
-                    return Message_model.TEXT_OUTGOING_NOT_READ;
-                }
-                // msg from me
-            }
+            return text_view_type(my_msg);
             // TEXT -------------
         }
 
         // return Message_model.ERROR_UNKNOWN;
+    }
+
+    /** Part of getItemViewType(): returns the view type of a text message row. */
+    private int text_view_type(final Message my_msg)
+    {
+        // TEXT -------------
+        if ((my_msg.tox_friendpubkey.equals(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY)) && (
+
+                ((my_msg.msg_idv3_hash.equals(MESSAGE_PAGING_SHOW_OLDER_HASH)) ||
+                 (my_msg.msg_idv3_hash.equals(MESSAGE_PAGING_SHOW_NEWER_HASH)) ||
+                 (my_msg.msg_idv3_hash.equals(MESSAGE_PAGING_LOAD_ALL_HASH)))
+
+        ))
+        {
+            if (my_msg.msg_idv3_hash.equals(MESSAGE_PAGING_SHOW_NEWER_HASH))
+            {
+                return Message_model.PAGING_NEWER;
+            }
+            else
+            {
+                // "older" and "load all" dummy entries both use the "older" layout
+                return Message_model.PAGING_OLDER;
+            }
+        }
+        else if (my_msg.direction == 0)
+        {
+            // msg to me
+            if (my_msg.read)
+            {
+                // has read
+                return Message_model.TEXT_INCOMING_HAVE_READ;
+            }
+            else
+            {
+                // not yet read
+                return Message_model.TEXT_INCOMING_NOT_READ;
+            }
+            // msg to me
+        }
+        else
+        {
+            // msg from me
+            if (my_msg.read)
+            {
+                // has read
+                return Message_model.TEXT_OUTGOING_HAVE_READ;
+            }
+            else
+            {
+                // not yet read
+                return Message_model.TEXT_OUTGOING_NOT_READ;
+            }
+            // msg from me
+        }
+    }
+
+    /** Part of getItemViewType(): returns the view type of an outgoing file row. */
+    private int outgoing_file_view_type(final Message my_msg)
+    {
+        // outgoing file -----------
+        if (my_msg.state == TOX_FILE_CONTROL_CANCEL.value)
+        {
+            // ------- STATE: CANCEL / FINISHED -------------
+            return Message_model.FILE_OUTGOING_STATE_CANCEL;
+            // ------- STATE: CANCEL / FINISHED -------------
+        }
+        else if (my_msg.state == TOX_FILE_CONTROL_PAUSE.value)
+        {
+            // ------- STATE: PAUSE -------------
+            if (my_msg.ft_accepted == false)
+            {
+                if (my_msg.ft_outgoing_started == false)
+                {
+                    return Message_model.FILE_OUTGOING_STATE_PAUSE_NOT_YET_STARTED;
+                }
+                else
+                {
+                    // not yet accepted
+                    return Message_model.FILE_OUTGOING_STATE_PAUSE_NOT_YET_ACCEPTED;
+                    // not yet accepted
+                }
+            }
+            else
+            {
+                // has accepted
+                return Message_model.FILE_OUTGOING_STATE_PAUSE_HAS_ACCEPTED;
+                // has accepted
+            }
+            // ------- STATE: PAUSE -------------
+        }
+        else
+        {
+            // ------- STATE: RESUME -------------
+            return Message_model.FILE_OUTGOING_STATE_RESUME;
+            // ------- STATE: RESUME -------------
+        }
     }
 
     @Override
