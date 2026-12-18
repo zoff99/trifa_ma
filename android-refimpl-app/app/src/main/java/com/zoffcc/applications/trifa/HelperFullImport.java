@@ -290,22 +290,7 @@ public class HelperFullImport
                     has_outgoing_entries = true;
                 }
 
-                entry_names.add(name);
-                if (FULL_EXPORT_SETTINGS_FILENAME.equals(name))
-                {
-                    // the settings file is small -> read it fully into memory
-                    settings_json = read_entry_to_string(zip_check);
-                    FullImportLog.info("validation settings read: import_id=" + import_id +
-                                       " chars=" + (settings_json == null ? -1 : settings_json.length()));
-                }
-                else
-                {
-                    // skip the data of every other entry (just read past it)
-                    long discarded_bytes = discard_entry(zip_check, safe_name, app_context, true);
-                    FullImportLog.info("validation entry discarded: import_id=" + import_id +
-                                       " name=" + safe_name +
-                                       " bytes=" + discarded_bytes);
-                }
+                settings_json = read_settings_entry(import_id, zip_check, app_context, entry_names, settings_json, name, safe_name);
             }
             close_zip_stream(zip_check);
             zip_check = null;
@@ -323,21 +308,7 @@ public class HelperFullImport
             // leave the app with a stopped tox thread
             FullImportLog.info("restore stream open begin: import_id=" + import_id);
             zip_restore = open_zip_stream(activity, zip_uri, password);
-            stop_tox_for_import(import_id, app_context);
-            tox_stopped = true;
-            FullImportLog.info("tox stop complete: import_id=" + import_id +
-                               " is_tox_started=" + is_tox_started +
-                               " stop_tox_fg_done=" + stop_tox_fg_done);
-
-            // close the database connection and unmount the encrypted file
-            // database, so the files can be safely overwritten
-            FullImportLog.info("OrmaDatabase.shutdown begin: import_id=" + import_id);
-            OrmaDatabase.shutdown();
-            FullImportLog.info("OrmaDatabase.shutdown complete: import_id=" + import_id);
-
-            FullImportLog.info("vfs__unmount begin: import_id=" + import_id);
-            vfs__unmount();
-            FullImportLog.info("vfs__unmount complete: import_id=" + import_id);
+            tox_stopped = close_database_for_import(import_id, tox_stopped, app_context);
 
             // ---------- 4. restore the data files ----------
             String dbs_dir = activity.getDir("dbs", Context.MODE_PRIVATE).getAbsolutePath();
@@ -451,6 +422,49 @@ public class HelperFullImport
                                " tox_stopped=" + tox_stopped +
                                " elapsed_ms=" + (System.currentTimeMillis() - run_start_ms));
         }
+    }
+
+    /** Part of runFullImportBody(): stops tox and closes the database before the import. */
+    private static boolean close_database_for_import(final long import_id, boolean tox_stopped, final Context app_context) throws Exception
+    {
+        stop_tox_for_import(import_id, app_context);
+        tox_stopped = true;
+        FullImportLog.info("tox stop complete: import_id=" + import_id +
+                           " is_tox_started=" + is_tox_started +
+                           " stop_tox_fg_done=" + stop_tox_fg_done);
+
+        // close the database connection and unmount the encrypted file
+        // database, so the files can be safely overwritten
+        FullImportLog.info("OrmaDatabase.shutdown begin: import_id=" + import_id);
+        OrmaDatabase.shutdown();
+        FullImportLog.info("OrmaDatabase.shutdown complete: import_id=" + import_id);
+
+        FullImportLog.info("vfs__unmount begin: import_id=" + import_id);
+        vfs__unmount();
+        FullImportLog.info("vfs__unmount complete: import_id=" + import_id);
+        return tox_stopped;
+    }
+
+    /** Part of runFullImportBody(): reads the settings entry of the import zip. */
+    private static String read_settings_entry(final long import_id, final ZipInputStream zip_check, final Context app_context, final Set<String> entry_names, String settings_json, final String name, final String safe_name) throws Exception
+    {
+        entry_names.add(name);
+        if (FULL_EXPORT_SETTINGS_FILENAME.equals(name))
+        {
+            // the settings file is small -> read it fully into memory
+            settings_json = read_entry_to_string(zip_check);
+            FullImportLog.info("validation settings read: import_id=" + import_id +
+                               " chars=" + (settings_json == null ? -1 : settings_json.length()));
+        }
+        else
+        {
+            // skip the data of every other entry (just read past it)
+            long discarded_bytes = discard_entry(zip_check, safe_name, app_context, true);
+            FullImportLog.info("validation entry discarded: import_id=" + import_id +
+                               " name=" + safe_name +
+                               " bytes=" + discarded_bytes);
+        }
+        return settings_json;
     }
 
     /** Part of runFullImportBody(): closes the streams after the import and stops the app. */
