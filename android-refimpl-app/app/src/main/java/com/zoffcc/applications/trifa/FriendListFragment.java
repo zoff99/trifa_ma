@@ -61,12 +61,9 @@ import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 public class FriendListFragment extends Fragment
 {
     private static final String TAG = "trifa.FriendListFrgnt";
-    static final int MessageListActivity_ID = 2;
-    static final int FriendInfoActivity_ID = 3;
     List<FriendList> data_values2 = new ArrayList<FriendList>();
     // FriendlistArrayAdapter a = null;
     static Boolean in_update_data = false;
-    static final Boolean in_update_data_lock = false;
     //  View view1 = null;
     com.l4digital.fastscroll.FastScrollRecyclerView listingsView = null;
     static View fl_loading_progressbar = null;
