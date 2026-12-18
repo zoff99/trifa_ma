@@ -471,85 +471,97 @@ final class ChatFtOutgoingCard
             ImageView file_icon = itemView.findViewById(R.id.ft_file_icon);
             ImageButton preview = itemView.findViewById(R.id.ft_preview_image);
 
-            // start from a clean slate
-            ask_hint.setVisibility(View.GONE);
-            buttons.setVisibility(View.GONE);
-            queued_chip.setVisibility(View.GONE);
-            status_icon.setVisibility(View.GONE);
-            status.setVisibility(View.GONE);
-            progress.setVisibility(View.GONE);
-            cancel_small.setVisibility(View.GONE);
+            reset_outgoing_card_views(itemView, name, meta, ask_hint, buttons, queued_chip, status_icon, status, progress, cancel_small, file_icon, preview);
 
-            // normal (not canceled) look
-            name.setPaintFlags(name.getPaintFlags() & (~Paint.STRIKE_THRU_TEXT_FLAG));
-            name.setAlpha(1f);
-            meta.setAlpha(1f);
-            file_icon.setAlpha(1f);
-            if (preview != null)
-            {
-                preview.setAlpha(1f);
-            }
-            status.setTextColor(ChatUI.metadataColor(itemView.getContext()));
-
-            if (state == STATE_ASK)
-            {
-                ask_hint.setVisibility(View.VISIBLE);
-                buttons.setVisibility(View.VISIBLE);
-            }
-            else if (state == STATE_QUEUED)
-            {
-                queued_chip.setVisibility(View.VISIBLE);
-                cancel_small.setVisibility(View.VISIBLE);
-            }
-            else if (state == STATE_WAITING)
-            {
-                status_icon.setVisibility(View.VISIBLE);
-                status_icon.setImageResource(R.drawable.chat_ic_ft_clock);
-                status_icon.setColorFilter(ChatUI.metadataColor(itemView.getContext()));
-                status.setVisibility(View.VISIBLE);
-                status.setText(R.string.chat_ft_waiting_accept);
-                cancel_small.setVisibility(View.VISIBLE);
-            }
-            else if (state == STATE_PAUSED)
-            {
-                status_icon.setVisibility(View.VISIBLE);
-                status_icon.setImageResource(R.drawable.chat_ic_ft_clock);
-                status_icon.setColorFilter(ChatUI.metadataColor(itemView.getContext()));
-                status.setVisibility(View.VISIBLE);
-                status.setText(R.string.chat_ft_paused);
-                progress.setVisibility(View.VISIBLE);
-                cancel_small.setVisibility(View.VISIBLE);
-            }
-            else if (state == STATE_CANCELED)
-            {
-                status_icon.setVisibility(View.VISIBLE);
-                status_icon.setImageResource(R.drawable.chat_ic_ft_ban);
-                status_icon.setColorFilter(ChatUI.color(itemView.getContext(), R.color.chat_ft_cancel));
-                status.setVisibility(View.VISIBLE);
-                status.setText(R.string.chat_ft_canceled);
-                status.setTextColor(ChatUI.color(itemView.getContext(), R.color.chat_ft_cancel));
-
-                // dim the file row and strike through the file name
-                name.setPaintFlags(name.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-                name.setAlpha(VALUE_0_55F);
-                meta.setAlpha(VALUE_0_55F);
-                file_icon.setAlpha(VALUE_0_55F);
-                if (preview != null)
-                {
-                    preview.setAlpha(VALUE_0_55F);
-                }
-            }
-            else if (state == STATE_SENT)
-            {
-                // No "Sent" text and no check mark. The status stays visible
-                // but empty, so the time is pushed to the right edge.
-                status.setVisibility(View.VISIBLE);
-                status.setText("");
-            }
+            show_outgoing_state_views(itemView, state, name, meta, ask_hint, buttons, queued_chip, status_icon, status, progress, cancel_small, file_icon, preview);
         }
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** Part of show_state(): resets the outgoing file card to its normal look. */
+    private static void reset_outgoing_card_views(final View itemView, final TextView name, final TextView meta, final View ask_hint, final ViewGroup buttons, final View queued_chip, final ImageView status_icon, final TextView status, final ProgressBar progress, final ImageButton cancel_small, final ImageView file_icon, final ImageButton preview) throws Exception
+    {
+        // start from a clean slate
+        ask_hint.setVisibility(View.GONE);
+        buttons.setVisibility(View.GONE);
+        queued_chip.setVisibility(View.GONE);
+        status_icon.setVisibility(View.GONE);
+        status.setVisibility(View.GONE);
+        progress.setVisibility(View.GONE);
+        cancel_small.setVisibility(View.GONE);
+
+        // normal (not canceled) look
+        name.setPaintFlags(name.getPaintFlags() & (~Paint.STRIKE_THRU_TEXT_FLAG));
+        name.setAlpha(1f);
+        meta.setAlpha(1f);
+        file_icon.setAlpha(1f);
+        if (preview != null)
+        {
+            preview.setAlpha(1f);
+        }
+        status.setTextColor(ChatUI.metadataColor(itemView.getContext()));
+    }
+
+    /** Part of show_state(): shows the views for the state of an outgoing file. */
+    private static void show_outgoing_state_views(final View itemView, final int state, final TextView name, final TextView meta, final View ask_hint, final ViewGroup buttons, final View queued_chip, final ImageView status_icon, final TextView status, final ProgressBar progress, final ImageButton cancel_small, final ImageView file_icon, final ImageButton preview) throws Exception
+    {
+        if (state == STATE_ASK)
+        {
+            ask_hint.setVisibility(View.VISIBLE);
+            buttons.setVisibility(View.VISIBLE);
+        }
+        else if (state == STATE_QUEUED)
+        {
+            queued_chip.setVisibility(View.VISIBLE);
+            cancel_small.setVisibility(View.VISIBLE);
+        }
+        else if (state == STATE_WAITING)
+        {
+            status_icon.setVisibility(View.VISIBLE);
+            status_icon.setImageResource(R.drawable.chat_ic_ft_clock);
+            status_icon.setColorFilter(ChatUI.metadataColor(itemView.getContext()));
+            status.setVisibility(View.VISIBLE);
+            status.setText(R.string.chat_ft_waiting_accept);
+            cancel_small.setVisibility(View.VISIBLE);
+        }
+        else if (state == STATE_PAUSED)
+        {
+            status_icon.setVisibility(View.VISIBLE);
+            status_icon.setImageResource(R.drawable.chat_ic_ft_clock);
+            status_icon.setColorFilter(ChatUI.metadataColor(itemView.getContext()));
+            status.setVisibility(View.VISIBLE);
+            status.setText(R.string.chat_ft_paused);
+            progress.setVisibility(View.VISIBLE);
+            cancel_small.setVisibility(View.VISIBLE);
+        }
+        else if (state == STATE_CANCELED)
+        {
+            status_icon.setVisibility(View.VISIBLE);
+            status_icon.setImageResource(R.drawable.chat_ic_ft_ban);
+            status_icon.setColorFilter(ChatUI.color(itemView.getContext(), R.color.chat_ft_cancel));
+            status.setVisibility(View.VISIBLE);
+            status.setText(R.string.chat_ft_canceled);
+            status.setTextColor(ChatUI.color(itemView.getContext(), R.color.chat_ft_cancel));
+
+            // dim the file row and strike through the file name
+            name.setPaintFlags(name.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+            name.setAlpha(VALUE_0_55F);
+            meta.setAlpha(VALUE_0_55F);
+            file_icon.setAlpha(VALUE_0_55F);
+            if (preview != null)
+            {
+                preview.setAlpha(VALUE_0_55F);
+            }
+        }
+        else if (state == STATE_SENT)
+        {
+            // No "Sent" text and no check mark. The status stays visible
+            // but empty, so the time is pushed to the right edge.
+            status.setVisibility(View.VISIBLE);
+            status.setText("");
         }
     }
 
