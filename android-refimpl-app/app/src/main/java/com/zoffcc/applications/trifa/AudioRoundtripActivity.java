@@ -247,106 +247,10 @@ public class AudioRoundtripActivity extends AppCompatActivity
             @Override
             public void run()
             {
-                Log.i(TAG, "LatencyTestThread:starting");
-
-                try
-                {
-                    this.setName("t_latency");
-                    android.os.Process.setThreadPriority(Thread.MAX_PRIORITY);
-                    android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-
-                /*
-                 *
-                 * init native audio
-                 *
-                 */
-                reset_audio_mode();
-                try
-                {
-                    setVolumeControlStream(AudioManager.STREAM_VOICE_CALL);
-                }
-                catch (Exception e2)
-                {
-                    e2.printStackTrace();
-                }
+                prepare_latency_test();
 
                 AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-                set_audio_to_loudspeaker(manager);
-                int sample_count = VALUE_1920;
-                int sampling_rate = VALUE_48000;
-                int channels = 1;
-                AudioReceiver.buffer_size =
-                        ((int) ((VALUE_48000 * 2) * 2)) * audio_out_buffer_mult; // TODO: this is really bad
-                AudioReceiver.sleep_millis = (int) (((float) sample_count / (float) sampling_rate) * VALUE_1000_0F *
-                                                    VALUE_0_9F); // TODO: this is bad also
-                Log.i(TAG, "LatencyTestThread:read:init buffer_size=" + AudioReceiver.buffer_size);
-                Log.i(TAG, "LatencyTestThread:read:init sleep_millis=" + AudioReceiver.sleep_millis);
-                try
-                {
-                    if (audio_buffer_2 != null)
-                    {
-                        audio_buffer_2.clear();
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-                if (audio_buffer_2 == null)
-                {
-                    audio_buffer_2 = ByteBuffer.allocateDirect(AudioReceiver.buffer_size);
-                    Log.i(TAG, "LatencyTestThread:audio_buffer_2[" + 0 + "] size=" + AudioReceiver.buffer_size);
-                    set_JNI_audio_buffer2(audio_buffer_2);
-                }
-                audio_buffer_2_read_length[0] = 0;
-                Log.i(TAG, "LatencyTestThread:audio_buffer_play size=" + AudioReceiver.buffer_size);
-                sampling_rate_ = sampling_rate;
-                channels_ = channels;
-
-                stopAudioRecording();
-
-                stopAudioReceiver();
-
-                try
-                {
-                    if (AudioReceiver.stopped)
-                    {
-                        CallingActivity.audio_receiver_thread = new AudioReceiver();
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    if (AudioRecording.stopped)
-                    {
-                        CallingActivity.audio_thread = new AudioRecording();
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                try
-                {
-                    Thread.sleep(SLEEP_MS_300);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                waitForAudioEngineStart();
+                run_latency_test_measure(manager);
                 audio_buffer_2.position(0);
                 set_audio_to_loudspeaker(manager);
 
@@ -371,6 +275,128 @@ public class AudioRoundtripActivity extends AppCompatActivity
 
                 Log.i(TAG, "LatencyTestThread:finished");
                 test_running = false;
+            }
+
+            /** Part of run(): prepares audio mode and thread priority for the latency test. */
+            private void prepare_latency_test()
+            {
+                try
+                {
+                    Log.i(TAG, "LatencyTestThread:starting");
+
+                    try
+                    {
+                        this.setName("t_latency");
+                        android.os.Process.setThreadPriority(Thread.MAX_PRIORITY);
+                        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+
+                    /*
+                     *
+                     * init native audio
+                     *
+                     */
+                    reset_audio_mode();
+                    try
+                    {
+                        setVolumeControlStream(AudioManager.STREAM_VOICE_CALL);
+                    }
+                    catch (Exception e2)
+                    {
+                        e2.printStackTrace();
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            /** Part of run(): runs the audio round trip measurement. */
+            private void run_latency_test_measure(final AudioManager manager)
+            {
+                try
+                {
+                    set_audio_to_loudspeaker(manager);
+                    int sample_count = VALUE_1920;
+                    int sampling_rate = VALUE_48000;
+                    int channels = 1;
+                    AudioReceiver.buffer_size =
+                            ((int) ((VALUE_48000 * 2) * 2)) * audio_out_buffer_mult; // TODO: this is really bad
+                    AudioReceiver.sleep_millis = (int) (((float) sample_count / (float) sampling_rate) * VALUE_1000_0F *
+                                                        VALUE_0_9F); // TODO: this is bad also
+                    Log.i(TAG, "LatencyTestThread:read:init buffer_size=" + AudioReceiver.buffer_size);
+                    Log.i(TAG, "LatencyTestThread:read:init sleep_millis=" + AudioReceiver.sleep_millis);
+                    try
+                    {
+                        if (audio_buffer_2 != null)
+                        {
+                            audio_buffer_2.clear();
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                    if (audio_buffer_2 == null)
+                    {
+                        audio_buffer_2 = ByteBuffer.allocateDirect(AudioReceiver.buffer_size);
+                        Log.i(TAG, "LatencyTestThread:audio_buffer_2[" + 0 + "] size=" + AudioReceiver.buffer_size);
+                        set_JNI_audio_buffer2(audio_buffer_2);
+                    }
+                    audio_buffer_2_read_length[0] = 0;
+                    Log.i(TAG, "LatencyTestThread:audio_buffer_play size=" + AudioReceiver.buffer_size);
+                    sampling_rate_ = sampling_rate;
+                    channels_ = channels;
+
+                    stopAudioRecording();
+
+                    stopAudioReceiver();
+
+                    try
+                    {
+                        if (AudioReceiver.stopped)
+                        {
+                            CallingActivity.audio_receiver_thread = new AudioReceiver();
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    try
+                    {
+                        if (AudioRecording.stopped)
+                        {
+                            CallingActivity.audio_thread = new AudioRecording();
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    try
+                    {
+                        Thread.sleep(SLEEP_MS_300);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    waitForAudioEngineStart();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
 
             // ---- extracted from run ----
