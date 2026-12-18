@@ -244,29 +244,6 @@ public class CameraWrapper
         initCamera();
     }
 
-    /*
-    public void doStartPreview(SurfaceTexture surface, float previewRate)
-    {
-        Log.i(TAG, "doStartPreview()");
-
-        if (mIsPreviewing)
-        {
-            mCamera.stopPreview();
-            return;
-        }
-
-        try
-        {
-            mCamera.setPreviewTexture(surface);
-        }
-        catch (IOException e)
-        {
-            e.printStackTrace();
-        }
-
-        initCamera();
-    }
-    */
 
     public void doStopCamera()
     {
@@ -566,11 +543,6 @@ public class CameraWrapper
             Log.i(TAG, "initCamera:preview size after 2=" + mCameraParamters.getPreviewSize().width + "," +
                        mCameraParamters.getPreviewSize().height);
 
-            //if (mCameraParamters.isVideoStabilizationSupported())
-            //{
-            //    mCameraParamters.setVideoStabilization(true);
-            //}
-
             List<String> focusModes = mCameraParamters.getSupportedFocusModes();
             if (focusModes.contains(android.hardware.Camera.Parameters.FOCUS_MODE_CONTINUOUS_VIDEO))
             {
@@ -684,15 +656,6 @@ public class CameraWrapper
             {
                 Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:my_video_enabled=" + Callstate.get().my_video_enabled + " tox_call_state=" + Callstate.get().tox_call_state + " rotate_angle=" + CameraWrapper.camera_video_rotate_angle + " format=" + PREF__camera_get_preview_format + " data.length=" + (data != null ? data.length : 0));
             }
-/*
-            try
-            {
-                Thread.currentThread().setName("t_vcam_get");
-            }
-            catch (Exception e)
-            {
-            }
-*/
 
             // Log.i(TAG, "doInBackground:start:#" + num);
             processCameraFrame();
@@ -1184,9 +1147,6 @@ public class CameraWrapper
                         Log.i(TAG, "onPreviewFrame:actual_preview_format=" + actual_preview_format);
                         Log.i(TAG, "onPreviewFrame:buffer size=" + data.length);
 
-                        // FIX: Camera1 delivers TIGHTLY PACKED data (no hardware stride padding).
-                        // Y stride = width, U stride = width/2, V stride = width/2.
-                        // Do NOT use ceil(width/16)*16 - that is for hardware buffers, not callback data.
                         int yStride = camera_preview_size2.width;
                         int uStride = (camera_preview_size2.width + 1) / 2;  // round up for odd widths
                         int vStride = (camera_preview_size2.width + 1) / 2;
