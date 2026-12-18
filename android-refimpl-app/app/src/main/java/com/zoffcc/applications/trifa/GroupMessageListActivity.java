@@ -415,330 +415,24 @@ public class GroupMessageListActivity extends AppCompatActivity
         oncreate_finished = false;
         final long perf_t0 = SystemClock.elapsedRealtime();
         long perf_t = perf_t0;
-        Log.i(TAG, "onCreate");
-        super.onCreate(savedInstanceState);
-        Log.i(TAG, "onCreate:002");
-
-        // ---------- video stuff ----------
-        final int ngc_frame_width_px = 480; // + 32; // 240 + 16;
-        final int ngc_frame_height_px = 640; // 320;
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        ngc_video_frame_image = Bitmap.createBitmap(ngc_frame_width_px, ngc_frame_height_px, Bitmap.Config.ARGB_8888);
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        //
-        final int ngc_own_frame_width_px = 480;
-        final int ngc_own_frame_height_px = 640;
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        ngc_own_video_frame_image = Bitmap.createBitmap(ngc_own_frame_width_px, ngc_own_frame_height_px,
-                                                        Bitmap.Config.ARGB_8888);
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        //
-        // Pre-allocate reusable RGB pixel arrays for native conversion
-        ngc_rgbPixels = new int[VALUE_480 * VALUE_640];
-        ngc_own_rgbPixels = new int[VALUE_480 * VALUE_640];
-        //
-        //
-        sending_video_to_group = false;
-        // ---------- video stuff ----------
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:video-alloc +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        on_create_setup_video_bitmaps(savedInstanceState, perf_t);
         perf_t = SystemClock.elapsedRealtime();
 
-        amode = null;
-        amode_save_menu_item = null;
-        amode_info_menu_item = null;
-        selected_group_messages.clear();
-        selected_group_messages_text_only.clear();
-        selected_group_messages_incoming_file.clear();
-
-        try
-        {
-            // reset search and filter flags, sooner
-            group_search_messages_text = null;
-        }
-        catch (Exception e)
-        {
-        }
-
-        group_handler = new Handler(getMainLooper());
-        group_handler_s = group_handler;
-
-        Intent intent = getIntent();
-        group_id = intent.getStringExtra("group_id");
-        // Log.i(TAG, "onCreate:003:conf_id=" + conf_id + " conf_id_prev=" + conf_id_prev);
-        group_id_prev = group_id;
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        list_loaded_hook = new Runnable()
-        {
-            @Override
-            public void run()
-            {
-                runOnUiThread(new Runnable()
-                {
-                    @Override
-                    public void run()
-                    {
-                        on_group_list_loaded();
-                    }
-                });
-            }
-        };
-        GroupMessageListFragment.on_list_loaded = list_loaded_hook;
-
-        setContentView(R.layout.activity_group_message_list);
-
-        chat_tabs = new ChatTabs(findViewById(R.id.chat_tabs), new ChatTabs.Listener()
-        {
-            @Override
-            public void on_tab_selected(int tab)
-            {
-                select_group_tab(tab);
-            }
-        });
-        chat_tab_panel = new ChatTabPanel(this, new ChatTabPanel.Listener()
-        {
-            @Override
-            public void on_jump_to_message(long message_id)
-            {
-                try
-                {
-                    reset_group_tabs_to_all();
-                    MainActivity.group_message_list_fragment.scroll_to_message(message_id);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        });
-        chat_tab_panel.set_group(group_id);
-        bind_group_search_counter();
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        on_create_read_intent();
+        setup_tab_panel(perf_t);
         perf_t = SystemClock.elapsedRealtime();
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        MainActivity.group_message_list_activity = this;
-
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        // the participants side panel (our own component) and its menu button
-        buildGroupPeerPanel(toolbar);
-
-
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:drawer+header +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        setup_peer_panel(perf_t);
         perf_t = SystemClock.elapsedRealtime();
-        rootView = (ViewGroup) findViewById(R.id.emoji_bar);
-        ml_new_group_message = (com.vanniktech.emoji.EmojiEditText) findViewById(R.id.ml_new_message);
-
-        messageSearchView = (SearchView) findViewById(R.id.group_search_view_messages);
-        messageSearchView.setQueryHint(getString(R.string.messages_search_default_text));
-        messageSearchView.setIconifiedByDefault(true);
-
-        try
-        {
-            // reset search and filter flags
-            messageSearchView.setQuery("", false);
-            messageSearchView.setIconified(true);
-            group_search_messages_text = null;
-        }
-        catch (Exception e)
-        {
-        }
-
-        // give focus to text input
-        ml_new_group_message.requestFocus();
-        try
-        {
-            // hide softkeyboard initially
-            // since it takes a lot of screen space
-            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
-        }
-        catch (Exception e)
-        {
-        }
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        insert_emoji = (ImageView) findViewById(R.id.insert_emoji);
-        ml_maintext = (TextView) findViewById(R.id.ml_maintext);
-        adjust_header_font_size();
-        ml_icon = (ImageView) findViewById(R.id.ml_icon);
-        ml_status_icon = (ImageView) findViewById(R.id.ml_status_icon);
-        ml_phone_icon = (ImageButton) findViewById(R.id.ml_phone_icon);
-        ml_video_icon = (ImageButton) findViewById(R.id.ml_video_icon);
-        ngc_video_view_container = findViewById(R.id.ngc_video_view_container);
-        ngc_video_view = findViewById(R.id.ngc_video_view);
-        ngc_video_own_view = findViewById(R.id.ngc_video_own_view);
-        ngc_camera_toggle_button = (ImageButton) findViewById(R.id.ngc_camera_toggle_button);
-        ngc_camera_next_button = (ImageButton) findViewById(R.id.ngc_camera_next_button);
-        ngc_video_quality_toggle_button = (ImageButton) findViewById(R.id.ngc_video_quality_toggle_button);
-        ngc_mute_button = (ImageButton) findViewById(R.id.ngc_mute_button);
-        ngc_video_off_button = (ImageButton) findViewById(R.id.ngc_video_off_button);
-        ngc_camera_info_text = findViewById(R.id.ngc_camera_info_text);
-        ml_button_01 = (ImageButton) findViewById(R.id.ml_button_01);
-        ml_button_recaudio = (ImageButton) findViewById(R.id.ml_button_recaudio);
-        ngc_audio_bar_in_v = (BarLevelDrawable) findViewById(R.id.ngc_audio_bar_in_v);
-        ngc_audio_bar_out_v = (BarLevelDrawable) findViewById(R.id.ngc_audio_bar_out_v);
-        ml_button_recaudio.setBackgroundResource(R.drawable.chat_send_bg);
-        ml_button_recaudio.setColorFilter(Color.WHITE);
-        audio_rec_popup_button = findViewById(R.id.audio_rec_popup_button);
-        audio_rec_popup_time = findViewById(R.id.audio_rec_popup_time);
-        audio_rec_popup_container = findViewById(R.id.audio_rec_popup_container);
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:views-lookup +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        setup_message_search(perf_t);
         perf_t = SystemClock.elapsedRealtime();
 
-        group_gallery_btn = findViewById(R.id.group_gallery_btn);
-        setupGroupGalleryButtonListener();
-
-        // Concept A: X on the private banner returns to normal group sending
-        setupGroupPrivateBarExitListener();
-
-        audio_rec_popup_container.setVisibility(View.GONE);
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        ml_is_recording = false;
-        ml_is_rec_ok = false;
-
-        ngc_camera_info_text.setText("");
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        ngc_nmn3 = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        setupNotificationChannel();
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:gallery+notif-channel +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        setup_gallery_and_private_bar(perf_t);
         perf_t = SystemClock.elapsedRealtime();
-        final Drawable d9 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_rotate_right).backgroundColor(
-                Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(50);
-        ngc_camera_next_button.setImageDrawable(d9);
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        // on startup always use back camera
-        ngc_active_camera_type = NGC_BACK_CAMERA_USED;
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        applyFrontCameraSetting();
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        PREF__ngc_video_bitrate = LOWER_NGC_VIDEO_BITRATE;
-        applyLowerVideoBitrate();
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        setupCameraToggleButtonListener();
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        setupCameraNextButtonListener();
-
-        // on startup always mute mic
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:camera-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        setup_camera_and_mic_buttons(perf_t);
         perf_t = SystemClock.elapsedRealtime();
-        ngc_audio_mute = true;
-        ngc_audio_bar_in_v.setLevel(0);
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        applyAudioMuteState();
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        setupMuteButtonListener();
-
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:mic-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        setup_mute_button(perf_t);
         perf_t = SystemClock.elapsedRealtime();
-        ngc_video_off = true;
-        applyVideoOffState();
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        setupVideoOffButtonListener();
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        setupVideoQualityButtonListener();
-
-        ml_phone_icon.setVisibility(View.GONE);
-        // The video button is hidden for now, it may be needed again later.
-        // To bring it back, delete the next line.
-        ml_video_icon.setVisibility(View.GONE);
-        ml_status_icon.setVisibility(View.INVISIBLE);
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        final Drawable d3 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_video).color(
-                getResources().getColor(R.color.icon_colors)).sizeDp(80);
-        ml_video_icon.setImageDrawable(d3);
-        ngc_video_view_container.setVisibility(View.GONE);
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:video-off-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        setup_video_buttons(perf_t);
         perf_t = SystemClock.elapsedRealtime();
         ml_icon.setImageResource(R.drawable.circle_red);
         set_group_connection_status_icon();
@@ -761,73 +455,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         HelperGeneric.perf_log(TAG, "group/act:onCreate:emoji-popup-setup +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
 
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        new IconicsDrawable(getBaseContext()).icon(
-                GoogleMaterial.Icon.gmd_sentiment_satisfied).color(getResources().getColor(R.color.icon_colors)).sizeDp(
-                VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        ChatUI.updateEmojiButtonIcon(insert_emoji);
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        setupInsertEmojiListener();
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        // final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
-        final Drawable send_message_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
-                getResources().getColor(R.color.icon_colors)).sizeDp(80);
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        attachemnt_instead_of_send = true;
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        ml_button_01.setImageDrawable(send_message_icon);
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        final Drawable d2 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_phone).color(
-                getResources().getColor(R.color.icon_colors)).sizeDp(80);
-        ml_phone_icon.setImageDrawable(d2);
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        if (PREF__use_incognito_keyboard)
-        {
-            ml_new_group_message.setImeOptions(
-                    EditorInfo.IME_ACTION_SEND | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
-        }
-        else
-        {
-            ml_new_group_message.setImeOptions(EditorInfo.IME_ACTION_SEND);
-        }
-
-        if (PREF__window_security)
-        {
-            // prevent screenshots and also dont show the window content in recent activity screen
-            initializeScreenshotSecurity(this);
-        }
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:send-icons+keyboard +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        setup_attachment_icons(perf_t);
         perf_t = SystemClock.elapsedRealtime();
 
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
@@ -844,43 +472,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         set_peer_names_and_avatars();
         HelperGeneric.perf_log(TAG, "group/act:onCreate:peer-names+avatars +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        setupRecordAudioLongClickListener();
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        setupAudioRecPopupButtonListener();
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        setupAudioRecPopupTimeListener();
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        setupAudioRecPopupContainerListener();
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        setupRecordAudioClickListener();
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        HelperGeneric.perf_log(TAG, "group/act:onCreate:audio-rec-listeners +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        setup_record_audio_buttons(perf_t);
         perf_t = SystemClock.elapsedRealtime();
         HelperGeneric.perf_log(TAG, "group/act:onCreate:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
         Log.i(TAG, "onCreate:099");
@@ -889,6 +481,557 @@ public class GroupMessageListActivity extends AppCompatActivity
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+    }
+
+    /** Part of onCreate(): sets up the voice record buttons. */
+    private void setup_record_audio_buttons(final long perf_t)
+    {
+        try
+        {
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            setupRecordAudioLongClickListener();
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            setupAudioRecPopupButtonListener();
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            setupAudioRecPopupTimeListener();
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            setupAudioRecPopupContainerListener();
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            setupRecordAudioClickListener();
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            HelperGeneric.perf_log(TAG, "group/act:onCreate:audio-rec-listeners +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): creates the video bitmaps and calls the parent onCreate. */
+    private void on_create_setup_video_bitmaps(final Bundle savedInstanceState, final long perf_t)
+    {
+        try
+        {
+            Log.i(TAG, "onCreate");
+            super.onCreate(savedInstanceState);
+            Log.i(TAG, "onCreate:002");
+
+            // ---------- video stuff ----------
+            final int ngc_frame_width_px = 480; // + 32; // 240 + 16;
+            final int ngc_frame_height_px = 640; // 320;
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            ngc_video_frame_image = Bitmap.createBitmap(ngc_frame_width_px, ngc_frame_height_px, Bitmap.Config.ARGB_8888);
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            //
+            final int ngc_own_frame_width_px = 480;
+            final int ngc_own_frame_height_px = 640;
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            ngc_own_video_frame_image = Bitmap.createBitmap(ngc_own_frame_width_px, ngc_own_frame_height_px,
+                                                            Bitmap.Config.ARGB_8888);
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            //
+            // Pre-allocate reusable RGB pixel arrays for native conversion
+            ngc_rgbPixels = new int[VALUE_480 * VALUE_640];
+            ngc_own_rgbPixels = new int[VALUE_480 * VALUE_640];
+            //
+            //
+            sending_video_to_group = false;
+            // ---------- video stuff ----------
+            HelperGeneric.perf_log(TAG, "group/act:onCreate:video-alloc +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): reads the group id and resets search flags. */
+    private void on_create_read_intent()
+    {
+        try
+        {
+            amode = null;
+            amode_save_menu_item = null;
+            amode_info_menu_item = null;
+            selected_group_messages.clear();
+            selected_group_messages_text_only.clear();
+            selected_group_messages_incoming_file.clear();
+
+            try
+            {
+                // reset search and filter flags, sooner
+                group_search_messages_text = null;
+            }
+            catch (Exception e)
+            {
+            }
+
+            group_handler = new Handler(getMainLooper());
+            group_handler_s = group_handler;
+
+            Intent intent = getIntent();
+            group_id = intent.getStringExtra("group_id");
+            // Log.i(TAG, "onCreate:003:conf_id=" + conf_id + " conf_id_prev=" + conf_id_prev);
+            group_id_prev = group_id;
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            list_loaded_hook = new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    runOnUiThread(new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            on_group_list_loaded();
+                        }
+                    });
+                }
+            };
+            GroupMessageListFragment.on_list_loaded = list_loaded_hook;
+
+            setContentView(R.layout.activity_group_message_list);
+
+            chat_tabs = new ChatTabs(findViewById(R.id.chat_tabs), new ChatTabs.Listener()
+            {
+                @Override
+                public void on_tab_selected(int tab)
+                {
+                    select_group_tab(tab);
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the Media, Files and Voice tab panel. */
+    private void setup_tab_panel(final long perf_t)
+    {
+        try
+        {
+            chat_tab_panel = new ChatTabPanel(this, new ChatTabPanel.Listener()
+            {
+                @Override
+                public void on_jump_to_message(long message_id)
+                {
+                    try
+                    {
+                        reset_group_tabs_to_all();
+                        MainActivity.group_message_list_fragment.scroll_to_message(message_id);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+            });
+            chat_tab_panel.set_group(group_id);
+            bind_group_search_counter();
+            HelperGeneric.perf_log(TAG, "group/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the participants side panel. */
+    private void setup_peer_panel(final long perf_t)
+    {
+        try
+        {
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            MainActivity.group_message_list_activity = this;
+
+            Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            // the participants side panel (our own component) and its menu button
+            buildGroupPeerPanel(toolbar);
+
+
+            HelperGeneric.perf_log(TAG, "group/act:onCreate:drawer+header +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the message search field. */
+    private void setup_message_search(final long perf_t)
+    {
+        try
+        {
+            rootView = (ViewGroup) findViewById(R.id.emoji_bar);
+            ml_new_group_message = (com.vanniktech.emoji.EmojiEditText) findViewById(R.id.ml_new_message);
+
+            messageSearchView = (SearchView) findViewById(R.id.group_search_view_messages);
+            messageSearchView.setQueryHint(getString(R.string.messages_search_default_text));
+            messageSearchView.setIconifiedByDefault(true);
+
+            try
+            {
+                // reset search and filter flags
+                messageSearchView.setQuery("", false);
+                messageSearchView.setIconified(true);
+                group_search_messages_text = null;
+            }
+            catch (Exception e)
+            {
+            }
+
+            // give focus to text input
+            ml_new_group_message.requestFocus();
+            try
+            {
+                // hide softkeyboard initially
+                // since it takes a lot of screen space
+                getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+            }
+            catch (Exception e)
+            {
+            }
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            insert_emoji = (ImageView) findViewById(R.id.insert_emoji);
+            ml_maintext = (TextView) findViewById(R.id.ml_maintext);
+            adjust_header_font_size();
+            ml_icon = (ImageView) findViewById(R.id.ml_icon);
+            ml_status_icon = (ImageView) findViewById(R.id.ml_status_icon);
+            ml_phone_icon = (ImageButton) findViewById(R.id.ml_phone_icon);
+            ml_video_icon = (ImageButton) findViewById(R.id.ml_video_icon);
+            ngc_video_view_container = findViewById(R.id.ngc_video_view_container);
+            ngc_video_view = findViewById(R.id.ngc_video_view);
+            ngc_video_own_view = findViewById(R.id.ngc_video_own_view);
+            ngc_camera_toggle_button = (ImageButton) findViewById(R.id.ngc_camera_toggle_button);
+            ngc_camera_next_button = (ImageButton) findViewById(R.id.ngc_camera_next_button);
+            ngc_video_quality_toggle_button = (ImageButton) findViewById(R.id.ngc_video_quality_toggle_button);
+            ngc_mute_button = (ImageButton) findViewById(R.id.ngc_mute_button);
+            ngc_video_off_button = (ImageButton) findViewById(R.id.ngc_video_off_button);
+            ngc_camera_info_text = findViewById(R.id.ngc_camera_info_text);
+            ml_button_01 = (ImageButton) findViewById(R.id.ml_button_01);
+            ml_button_recaudio = (ImageButton) findViewById(R.id.ml_button_recaudio);
+            ngc_audio_bar_in_v = (BarLevelDrawable) findViewById(R.id.ngc_audio_bar_in_v);
+            ngc_audio_bar_out_v = (BarLevelDrawable) findViewById(R.id.ngc_audio_bar_out_v);
+            ml_button_recaudio.setBackgroundResource(R.drawable.chat_send_bg);
+            ml_button_recaudio.setColorFilter(Color.WHITE);
+            audio_rec_popup_button = findViewById(R.id.audio_rec_popup_button);
+            audio_rec_popup_time = findViewById(R.id.audio_rec_popup_time);
+            audio_rec_popup_container = findViewById(R.id.audio_rec_popup_container);
+            HelperGeneric.perf_log(TAG, "group/act:onCreate:views-lookup +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the gallery button and the private bar. */
+    private void setup_gallery_and_private_bar(final long perf_t)
+    {
+        try
+        {
+            group_gallery_btn = findViewById(R.id.group_gallery_btn);
+            setupGroupGalleryButtonListener();
+
+            // Concept A: X on the private banner returns to normal group sending
+            setupGroupPrivateBarExitListener();
+
+            audio_rec_popup_container.setVisibility(View.GONE);
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            ml_is_recording = false;
+            ml_is_rec_ok = false;
+
+            ngc_camera_info_text.setText("");
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            ngc_nmn3 = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            setupNotificationChannel();
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            HelperGeneric.perf_log(TAG, "group/act:onCreate:gallery+notif-channel +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the camera and mic buttons. */
+    private void setup_camera_and_mic_buttons(final long perf_t)
+    {
+        try
+        {
+            final Drawable d9 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_rotate_right).backgroundColor(
+                    Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(50);
+            ngc_camera_next_button.setImageDrawable(d9);
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            // on startup always use back camera
+            ngc_active_camera_type = NGC_BACK_CAMERA_USED;
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            applyFrontCameraSetting();
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            PREF__ngc_video_bitrate = LOWER_NGC_VIDEO_BITRATE;
+            applyLowerVideoBitrate();
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            setupCameraToggleButtonListener();
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            setupCameraNextButtonListener();
+
+            // on startup always mute mic
+            HelperGeneric.perf_log(TAG, "group/act:onCreate:camera-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the mute button and the audio level. */
+    private void setup_mute_button(final long perf_t)
+    {
+        try
+        {
+            ngc_audio_mute = true;
+            ngc_audio_bar_in_v.setLevel(0);
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            applyAudioMuteState();
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            setupMuteButtonListener();
+
+            HelperGeneric.perf_log(TAG, "group/act:onCreate:mic-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the video buttons (video is hidden for now). */
+    private void setup_video_buttons(final long perf_t)
+    {
+        try
+        {
+            ngc_video_off = true;
+            applyVideoOffState();
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            setupVideoOffButtonListener();
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            setupVideoQualityButtonListener();
+
+            ml_phone_icon.setVisibility(View.GONE);
+            // The video button is hidden for now, it may be needed again later.
+            // To bring it back, delete the next line.
+            ml_video_icon.setVisibility(View.GONE);
+            ml_status_icon.setVisibility(View.INVISIBLE);
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            final Drawable d3 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_video).color(
+                    getResources().getColor(R.color.icon_colors)).sizeDp(80);
+            ml_video_icon.setImageDrawable(d3);
+            ngc_video_view_container.setVisibility(View.GONE);
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            HelperGeneric.perf_log(TAG, "group/act:onCreate:video-off-buttons +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the attachment and send icons. */
+    private void setup_attachment_icons(final long perf_t)
+    {
+        try
+        {
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            new IconicsDrawable(getBaseContext()).icon(
+                    GoogleMaterial.Icon.gmd_sentiment_satisfied).color(getResources().getColor(R.color.icon_colors)).sizeDp(
+                    VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            ChatUI.updateEmojiButtonIcon(insert_emoji);
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            setupInsertEmojiListener();
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            // final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
+            final Drawable send_message_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
+                    getResources().getColor(R.color.icon_colors)).sizeDp(80);
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            attachemnt_instead_of_send = true;
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            ml_button_01.setImageDrawable(send_message_icon);
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            final Drawable d2 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_phone).color(
+                    getResources().getColor(R.color.icon_colors)).sizeDp(80);
+            ml_phone_icon.setImageDrawable(d2);
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            if (PREF__use_incognito_keyboard)
+            {
+                ml_new_group_message.setImeOptions(
+                        EditorInfo.IME_ACTION_SEND | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+            }
+            else
+            {
+                ml_new_group_message.setImeOptions(EditorInfo.IME_ACTION_SEND);
+            }
+
+            if (PREF__window_security)
+            {
+                // prevent screenshots and also dont show the window content in recent activity screen
+                initializeScreenshotSecurity(this);
+            }
+            HelperGeneric.perf_log(TAG, "group/act:onCreate:send-icons+keyboard +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -1249,36 +1392,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                 return;
                             }
 
-                            while (ml_is_recording)
-                            {
-                                try
-                                {
-                                    Thread.sleep(200);
-                                }
-                                catch (Exception ignored)
-                                {
-                                }
-
-                                set_recording_pop_text_s(seconds_time_format_or_empty(mAudioRecorder.progress()));
-
-                                if (!(mAudioRecorder.progress() > MAX_NGC_AUDIO_RECORDING_MSG_SECONDS))
-                                {
-                                    continue;
-                                }
-                                // HINT: stop after x seconds of recording so it does not record endless
-                                Log.i(TAG, "onCreate:record_audio:auto_stop");
-                                ml_is_rec_ok = true;
-                                ml_is_recording = false;
-
-                            }
-                            ChatUI.recordButtonState(v, R.drawable.chat_ic_pending, false);
-                            set_recording_pop_visibilty_s(false);
-                            int rec_result = mAudioRecorder.stopRecord();
-                            Log.i(TAG, "onCreate:record_audio:finished:res=" + rec_result);
-                            if (rec_result == -1)
-                            {
-                                ml_is_rec_ok = false;
-                            }
+                            auto_stop_recording(mAudioRecorder);
                         }
                         catch (Exception e)
                         {
@@ -1383,6 +1497,41 @@ public class GroupMessageListActivity extends AppCompatActivity
                             catch (Exception ee1)
                             {
                             }
+                        }
+                    }
+
+                    /** Part of run(): stops a voice recording after the maximum time. */
+                    private void auto_stop_recording(final AudioRecorder mAudioRecorder) throws Exception
+                    {
+                        while (ml_is_recording)
+                        {
+                            try
+                            {
+                                Thread.sleep(200);
+                            }
+                            catch (Exception ignored)
+                            {
+                            }
+
+                            set_recording_pop_text_s(seconds_time_format_or_empty(mAudioRecorder.progress()));
+
+                            if (!(mAudioRecorder.progress() > MAX_NGC_AUDIO_RECORDING_MSG_SECONDS))
+                            {
+                                continue;
+                            }
+                            // HINT: stop after x seconds of recording so it does not record endless
+                            Log.i(TAG, "onCreate:record_audio:auto_stop");
+                            ml_is_rec_ok = true;
+                            ml_is_recording = false;
+
+                        }
+                        ChatUI.recordButtonState(v, R.drawable.chat_ic_pending, false);
+                        set_recording_pop_visibilty_s(false);
+                        int rec_result = mAudioRecorder.stopRecord();
+                        Log.i(TAG, "onCreate:record_audio:finished:res=" + rec_result);
+                        if (rec_result == -1)
+                        {
+                            ml_is_rec_ok = false;
                         }
                     }
                 };
@@ -2946,75 +3095,9 @@ public class GroupMessageListActivity extends AppCompatActivity
         final long perf_t0 = SystemClock.elapsedRealtime();
         long perf_t = perf_t0;
 
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        // reset update trigger timestamp
-        update_group_all_users_last_trigger_ts = 0;
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        stop_group_video(this, true);
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        closeCamera();
-        HelperGeneric.perf_log(TAG, "group/act:onResume:video-stop+camera +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        on_resume_stop_video(perf_t);
         perf_t = SystemClock.elapsedRealtime();
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        ngc_video_packet_last_incoming_ts = -1;
-        ngc_incoming_video_peer_toggle_current_index = 0;
-        flush_decoder = 1;
-        ngc_purge_video_incoming_peer_list();
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        try
-        {
-            na_set_audio_play_volume_percent(PREF__audio_play_volume_percent);
-            Log.i(TAG, "NGC:PREF__audio_play_volume_percent=" + PREF__audio_play_volume_percent);
-        }
-        catch (Exception ee)
-        {
-            ee.printStackTrace();
-        }
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-
-        // Log.i(TAG, "onResume:001:conf_id=" + conf_id);
-
-        if (group_id.equals("-1"))
-        {
-            group_id = group_id_prev;
-            // Log.i(TAG, "onResume:001:conf_id=" + conf_id);
-        }
-
-        // the group id is known only now: tell the tab panel and load the tab counts
-        if (chat_tab_panel != null)
-        {
-            chat_tab_panel.set_group(group_id);
-        }
-        load_group_tab_counts();
-
-        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-        {
-            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-        }
-        change_msg_notification(NOTIFICATION_EDIT_ACTION_REMOVE.value, group_id, null, null);
-        HelperGeneric.perf_log(TAG, "group/act:onResume:notification-remove +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        on_resume_load_group(perf_t);
         perf_t = SystemClock.elapsedRealtime();
         if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
         {
@@ -3132,6 +3215,98 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             // "Show in chat" from the image viewer or the video player
             chat_tab_panel.run_pending_jump();
+        }
+    }
+
+    /** Part of onResume(): stops the group video when the screen comes back. */
+    private void on_resume_stop_video(final long perf_t)
+    {
+        try
+        {
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            // reset update trigger timestamp
+            update_group_all_users_last_trigger_ts = 0;
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            stop_group_video(this, true);
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            closeCamera();
+            HelperGeneric.perf_log(TAG, "group/act:onResume:video-stop+camera +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onResume(): loads the group state and the tab counts. */
+    private void on_resume_load_group(final long perf_t)
+    {
+        try
+        {
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            ngc_video_packet_last_incoming_ts = -1;
+            ngc_incoming_video_peer_toggle_current_index = 0;
+            flush_decoder = 1;
+            ngc_purge_video_incoming_peer_list();
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            try
+            {
+                na_set_audio_play_volume_percent(PREF__audio_play_volume_percent);
+                Log.i(TAG, "NGC:PREF__audio_play_volume_percent=" + PREF__audio_play_volume_percent);
+            }
+            catch (Exception ee)
+            {
+                ee.printStackTrace();
+            }
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+
+            // Log.i(TAG, "onResume:001:conf_id=" + conf_id);
+
+            if (group_id.equals("-1"))
+            {
+                group_id = group_id_prev;
+                // Log.i(TAG, "onResume:001:conf_id=" + conf_id);
+            }
+
+            // the group id is known only now: tell the tab panel and load the tab counts
+            if (chat_tab_panel != null)
+            {
+                chat_tab_panel.set_group(group_id);
+            }
+            load_group_tab_counts();
+
+            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+            {
+                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+            }
+            change_msg_notification(NOTIFICATION_EDIT_ACTION_REMOVE.value, group_id, null, null);
+            HelperGeneric.perf_log(TAG, "group/act:onResume:notification-remove +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -3598,71 +3773,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                         @Override
                         public void run()
                         {
-                            if (groupid_local.equals("-1"))
-                            {
-                                // ok, we need to wait for onResume to finish and give us the friendnum
-                                Log.i(TAG,
-                                      "add_outgoing_file:ok, we need to wait for onResume to finish and give us the friendnum");
-                                long loop = 0;
-                                while (loop < 100)
-                                {
-                                    loop++;
-                                    try
-                                    {
-                                        Thread.sleep(20);
-                                    }
-                                    catch (InterruptedException e)
-                                    {
-                                        e.printStackTrace();
-                                    }
-
-                                    if (!(MainActivity.group_message_list_activity != null))
-                                    {
-                                        continue;
-                                    }
-                                    if (!(!MainActivity.group_message_list_activity.get_current_group_id().equals(
-                                            "-1")))
-                                    {
-                                        continue;
-                                    }
-                                    // got friendnum
-                                    Log.i(TAG, "add_outgoing_file:got groupnum");
-                                    break;
-
-
-                                }
-
-                                loop = 0;
-                                while (loop < 1000)
-                                {
-                                    loop++;
-                                    try
-                                    {
-                                        Thread.sleep(20);
-                                    }
-                                    catch (InterruptedException e)
-                                    {
-                                        e.printStackTrace();
-                                    }
-
-                                    if (!(oncreate_finished))
-                                    {
-                                        continue;
-                                    }
-                                    Log.i(TAG, "add_outgoing_file:oncreate_finished");
-                                    break;
-
-                                }
-                            }
-
-                            try
-                            {
-                                Thread.sleep(50);
-                            }
-                            catch (InterruptedException e)
-                            {
-                                e.printStackTrace();
-                            }
+                            wait_for_group_id();
 
                             if (MainActivity.group_message_list_activity != null)
                             {
@@ -3677,6 +3788,83 @@ public class GroupMessageListActivity extends AppCompatActivity
                             add_outgoing_file(c, MainActivity.group_message_list_activity.get_current_group_id(),
                                               data.getData().toString(), fileName_, data.getData(), 0, false,
                                               activity_group_num, false);
+                        }
+
+                        /** Part of run(): waits until onResume knows the group id. */
+                        private void wait_for_group_id()
+                        {
+                            try
+                            {
+                                if (groupid_local.equals("-1"))
+                                {
+                                    // ok, we need to wait for onResume to finish and give us the friendnum
+                                    Log.i(TAG,
+                                          "add_outgoing_file:ok, we need to wait for onResume to finish and give us the friendnum");
+                                    long loop = 0;
+                                    while (loop < 100)
+                                    {
+                                        loop++;
+                                        try
+                                        {
+                                            Thread.sleep(20);
+                                        }
+                                        catch (InterruptedException e)
+                                        {
+                                            e.printStackTrace();
+                                        }
+
+                                        if (!(MainActivity.group_message_list_activity != null))
+                                        {
+                                            continue;
+                                        }
+                                        if (!(!MainActivity.group_message_list_activity.get_current_group_id().equals(
+                                                "-1")))
+                                        {
+                                            continue;
+                                        }
+                                        // got friendnum
+                                        Log.i(TAG, "add_outgoing_file:got groupnum");
+                                        break;
+
+
+                                    }
+
+                                    loop = 0;
+                                    while (loop < 1000)
+                                    {
+                                        loop++;
+                                        try
+                                        {
+                                            Thread.sleep(20);
+                                        }
+                                        catch (InterruptedException e)
+                                        {
+                                            e.printStackTrace();
+                                        }
+
+                                        if (!(oncreate_finished))
+                                        {
+                                            continue;
+                                        }
+                                        Log.i(TAG, "add_outgoing_file:oncreate_finished");
+                                        break;
+
+                                    }
+                                }
+
+                                try
+                                {
+                                    Thread.sleep(50);
+                                }
+                                catch (InterruptedException e)
+                                {
+                                    e.printStackTrace();
+                                }
+                            }
+                            catch (Exception e)
+                            {
+                                e.printStackTrace();
+                            }
                         }
                     };
                     t.start();
@@ -4193,59 +4381,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         CameraManager manager = (CameraManager) getSystemService(Context.CAMERA_SERVICE);
         try
         {
-            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-            {
-                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-            }
-            String cameraId = manager.getCameraIdList()[0];
-            try
-            {
-                if (ngc_active_camera_type == NGC_FRONT_CAMERA_USED)
-                {
-                    for (String cameraId_iter : manager.getCameraIdList())
-                    {
-                        CameraCharacteristics characteristics = manager.getCameraCharacteristics(cameraId_iter);
-                        if (!(characteristics.get(CameraCharacteristics.LENS_FACING) ==
-                            CameraCharacteristics.LENS_FACING_FRONT))
-                        {
-                            continue;
-                        }
-                        cameraId = cameraId_iter;
-
-                    }
-                }
-                else
-                {
-                    for (String cameraId_iter : manager.getCameraIdList())
-                    {
-                        CameraCharacteristics characteristics = manager.getCameraCharacteristics(cameraId_iter);
-                        if (!(characteristics.get(CameraCharacteristics.LENS_FACING) ==
-                            CameraCharacteristics.LENS_FACING_BACK))
-                        {
-                            continue;
-                        }
-                        cameraId = cameraId_iter;
-
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-            {
-                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-            }
-            CameraCharacteristics characteristics = manager.getCameraCharacteristics(cameraId);
-            StreamConfigurationMap map = characteristics.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
-            Size[] outputSizes = map.getOutputSizes(ImageFormat.YUV_420_888);
-            Size selectedSize = chooseOptimalSize(outputSizes, CAMERAX_NGC_IMAGE_WIDTH, CAMERAX_NGC_IMAGE_HEIGHT);
-            mImageReader = ImageReader.newInstance(selectedSize.getWidth(), selectedSize.getHeight(),
-                                                   ImageFormat.YUV_420_888, CAMERAX_NGC_CAPTURE_MAX_IMAGES);
-            mImageReader.setOnImageAvailableListener(mOnImageAvailableListener, mBackgroundHandler);
-            manager.openCamera(cameraId, mStateCallback, mBackgroundHandler);
+            open_camera_with_size(manager);
             if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
             {
                 com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
@@ -4271,6 +4407,64 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
         }
+    }
+
+    /** Part of openCamera(): opens the camera with a fitting preview size. */
+    private void open_camera_with_size(final CameraManager manager) throws Exception
+    {
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+        String cameraId = manager.getCameraIdList()[0];
+        try
+        {
+            if (ngc_active_camera_type == NGC_FRONT_CAMERA_USED)
+            {
+                for (String cameraId_iter : manager.getCameraIdList())
+                {
+                    CameraCharacteristics characteristics = manager.getCameraCharacteristics(cameraId_iter);
+                    if (!(characteristics.get(CameraCharacteristics.LENS_FACING) ==
+                        CameraCharacteristics.LENS_FACING_FRONT))
+                    {
+                        continue;
+                    }
+                    cameraId = cameraId_iter;
+
+                }
+            }
+            else
+            {
+                for (String cameraId_iter : manager.getCameraIdList())
+                {
+                    CameraCharacteristics characteristics = manager.getCameraCharacteristics(cameraId_iter);
+                    if (!(characteristics.get(CameraCharacteristics.LENS_FACING) ==
+                        CameraCharacteristics.LENS_FACING_BACK))
+                    {
+                        continue;
+                    }
+                    cameraId = cameraId_iter;
+
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
+        {
+            com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
+        }
+        CameraCharacteristics characteristics = manager.getCameraCharacteristics(cameraId);
+        StreamConfigurationMap map = characteristics.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
+        Size[] outputSizes = map.getOutputSizes(ImageFormat.YUV_420_888);
+        Size selectedSize = chooseOptimalSize(outputSizes, CAMERAX_NGC_IMAGE_WIDTH, CAMERAX_NGC_IMAGE_HEIGHT);
+        mImageReader = ImageReader.newInstance(selectedSize.getWidth(), selectedSize.getHeight(),
+                                               ImageFormat.YUV_420_888, CAMERAX_NGC_CAPTURE_MAX_IMAGES);
+        mImageReader.setOnImageAvailableListener(mOnImageAvailableListener, mBackgroundHandler);
+        manager.openCamera(cameraId, mStateCallback, mBackgroundHandler);
     }
 
     private final CameraDevice.StateCallback mStateCallback = new CameraDevice.StateCallback()
@@ -5263,24 +5457,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             public void run()
             {
                 final int sleep_millis = PREF__ngc_video_frame_delta_ms;
-                try
-                {
-                    this.setName("t_gv_play");
-                    android.os.Process.setThreadPriority(Thread.NORM_PRIORITY);
-                    android.os.Process.setThreadPriority(Process.THREAD_PRIORITY_LESS_FAVORABLE);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-                try
-                {
-                    Thread.sleep(sleep_millis + VALUE_50);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
+                start_video_play_thread(sleep_millis);
 
                 try
                 {
@@ -5404,6 +5581,36 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                 Log.i(TAG, "NGC_Group_video_play_thread:finished");
             }
+
+            /** Part of run(): names the video play thread and gives it priority. */
+            private void start_video_play_thread(final int sleep_millis)
+            {
+                try
+                {
+                    try
+                    {
+                        this.setName("t_gv_play");
+                        android.os.Process.setThreadPriority(Thread.NORM_PRIORITY);
+                        android.os.Process.setThreadPriority(Process.THREAD_PRIORITY_LESS_FAVORABLE);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                    try
+                    {
+                        Thread.sleep(sleep_millis + VALUE_50);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
         };
     }
 
@@ -5495,57 +5702,70 @@ public class GroupMessageListActivity extends AppCompatActivity
             return;
         }
 
-        if (requestCode == SelectFriendSingleActivity_ID)
+        invite_picked_friend(requestCode, resultCode, data);
+    }
+
+    /** Part of onActivityResult(): invites the friend the user picked into the group. */
+    private void invite_picked_friend(final int requestCode, final int resultCode, final Intent data)
+    {
+        try
         {
-            Log.i(TAG, "onActivityResult:tox_group_invite_friend:001");
-            if (resultCode == RESULT_OK)
+            if (requestCode == SelectFriendSingleActivity_ID)
             {
-                Log.i(TAG, "onActivityResult:tox_group_invite_friend:002");
-                try
+                Log.i(TAG, "onActivityResult:tox_group_invite_friend:001");
+                if (resultCode == RESULT_OK)
                 {
-                    Integer.parseInt(data.getData().toString().substring(0, 1));  // kept for side effects (was assigned to unused variable "item_type")
-                    String result_friend_pubkey = data.getData().toString().substring(2);
-                    Log.i(TAG, "onActivityResult:tox_group_invite_friend:003:");
-                    if (result_friend_pubkey != null)
+                    Log.i(TAG, "onActivityResult:tox_group_invite_friend:002");
+                    try
                     {
-                        Log.i(TAG, "onActivityResult:tox_group_invite_friend:004:");
-                        if (result_friend_pubkey.length() == TOX_PUBLIC_KEY_SIZE * 2)
+                        Integer.parseInt(data.getData().toString().substring(0, 1));  // kept for side effects (was assigned to unused variable "item_type")
+                        String result_friend_pubkey = data.getData().toString().substring(2);
+                        Log.i(TAG, "onActivityResult:tox_group_invite_friend:003:");
+                        if (result_friend_pubkey != null)
                         {
-                            Log.i(TAG, "onActivityResult:tox_group_invite_friend:result_friend_pubkey:ok");
-                            long friend_num_temp_safety2 = tox_friend_by_public_key__wrapper(result_friend_pubkey);
-                            if (friend_num_temp_safety2 > 0)
+                            Log.i(TAG, "onActivityResult:tox_group_invite_friend:004:");
+                            if (result_friend_pubkey.length() == TOX_PUBLIC_KEY_SIZE * 2)
                             {
-                                if (group_id.equals("-1"))
+                                Log.i(TAG, "onActivityResult:tox_group_invite_friend:result_friend_pubkey:ok");
+                                long friend_num_temp_safety2 = tox_friend_by_public_key__wrapper(result_friend_pubkey);
+                                if (friend_num_temp_safety2 > 0)
                                 {
-                                    group_id = group_id_prev;
-                                    // Log.i(TAG, "onActivityResult:001:conf_id=" + conf_id);
-                                }
-
-                                final long group_num = tox_group_by_groupid__wrapper(group_id);
-
-                                Log.d(TAG, "onActivityResult:info:tox_group_invite_friend:group_num=" + group_num);
-
-                                if (group_num > -1)
-                                {
-                                    int res_conf_invite = tox_group_invite_friend(group_num, friend_num_temp_safety2);
-                                    Log.d(TAG, "onActivityResult:info:tox_group_invite_friend:res_conf_invite=" +
-                                               res_conf_invite);
-                                    if (res_conf_invite != 1)
+                                    if (group_id.equals("-1"))
                                     {
-                                        Log.d(TAG,
-                                              "onActivityResult:info:tox_group_invite_friend:ERR:" + res_conf_invite);
+                                        group_id = group_id_prev;
+                                        // Log.i(TAG, "onActivityResult:001:conf_id=" + conf_id);
                                     }
-                                    update_savedata_file_wrapper();
+
+                                    final long group_num = tox_group_by_groupid__wrapper(group_id);
+
+                                    Log.d(TAG, "onActivityResult:info:tox_group_invite_friend:group_num=" + group_num);
+
+                                    if (group_num > -1)
+                                    {
+                                        int res_conf_invite = tox_group_invite_friend(group_num, friend_num_temp_safety2);
+                                        Log.d(TAG, "onActivityResult:info:tox_group_invite_friend:res_conf_invite=" +
+                                                   res_conf_invite);
+                                        if (res_conf_invite != 1)
+                                        {
+                                            Log.d(TAG,
+                                                  "onActivityResult:info:tox_group_invite_friend:ERR:" + res_conf_invite);
+                                        }
+                                        update_savedata_file_wrapper();
+                                    }
                                 }
                             }
                         }
                     }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
                 }
             }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -5601,6 +5821,20 @@ public class GroupMessageListActivity extends AppCompatActivity
                 return;
             }
 
+            shrink_outgoing_image(c, groupid, ofw, file_size);
+            // now send the file to the group as custom package ----------
+        }
+        else
+        {
+            // HINT: should never get here, since ngc has max filesize of about 37kbytes only
+        }
+    }
+
+    /** Part of add_outgoing_file(): makes an outgoing image smaller before sending. */
+    private static void shrink_outgoing_image(final Context c, final String groupid, final MessageListActivity.outgoing_file_wrapped ofw, final long file_size)
+    {
+        try
+        {
             if (file_size > TOX_MAX_NGC_FILESIZE)
             {
                 // reducing the file size down to hopefully 37kbytes -------------------
@@ -5657,11 +5891,10 @@ public class GroupMessageListActivity extends AppCompatActivity
             Log.i(TAG, "add_outgoing_file:091:send_group_image:start");
             send_group_image(m);
             Log.i(TAG, "add_outgoing_file:092:send_group_image:done");
-            // now send the file to the group as custom package ----------
         }
-        else
+        catch (Exception e)
         {
-            // HINT: should never get here, since ngc has max filesize of about 37kbytes only
+            e.printStackTrace();
         }
     }
 
