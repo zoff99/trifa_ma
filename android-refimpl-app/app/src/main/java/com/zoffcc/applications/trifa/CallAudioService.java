@@ -224,37 +224,7 @@ public class CallAudioService extends Service
             @Override
             public void run()
             {
-                Log.i(TAG, "GAThread:starting");
-                activity_state = 1;
-                wakeup_tox_thread("CALL_ACTIVE");
-
-                try
-                {
-                    this.setName("t_va_call_play");
-                    try
-                    {
-                        // 1. Attempt to set to the absolute highest audio priority (-19)
-                        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO);
-
-                        // 2. Immediately read it back to verify if the OS allowed it
-                        int currentPriority = android.os.Process.getThreadPriority(android.os.Process.myTid());
-                        Log.d("AudioDiagnostics", "Verified Thread Priority is now: " + currentPriority);
-
-                        if (currentPriority != android.os.Process.THREAD_PRIORITY_URGENT_AUDIO)
-                        {
-                            Log.w("AudioDiagnostics", "OS downgraded priority! Lowering fallback to standard AUDIO (-16).");
-                            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        Log.e("AudioDiagnostics", "Failed to set thread priority", e);
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
+                raise_audio_thread_priority();
 
                 try
                 {
@@ -301,6 +271,49 @@ public class CallAudioService extends Service
 
                 Log.i(TAG, "GAThread:finished");
                 activity_state = 0;
+            }
+
+            /** Part of run(): gives the call audio thread the highest possible priority. */
+            private void raise_audio_thread_priority()
+            {
+                try
+                {
+                    Log.i(TAG, "GAThread:starting");
+                    activity_state = 1;
+                    wakeup_tox_thread("CALL_ACTIVE");
+
+                    try
+                    {
+                        this.setName("t_va_call_play");
+                        try
+                        {
+                            // 1. Attempt to set to the absolute highest audio priority (-19)
+                            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO);
+
+                            // 2. Immediately read it back to verify if the OS allowed it
+                            int currentPriority = android.os.Process.getThreadPriority(android.os.Process.myTid());
+                            Log.d("AudioDiagnostics", "Verified Thread Priority is now: " + currentPriority);
+
+                            if (currentPriority != android.os.Process.THREAD_PRIORITY_URGENT_AUDIO)
+                            {
+                                Log.w("AudioDiagnostics", "OS downgraded priority! Lowering fallback to standard AUDIO (-16).");
+                                android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            Log.e("AudioDiagnostics", "Failed to set thread priority", e);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
         };
 
@@ -416,101 +429,9 @@ public class CallAudioService extends Service
         RemoteViews big_views = new RemoteViews(context_gas_static.getPackageName(),
                 R.layout.call_notification_expanded);
 
-        if (avatar != null)
-        {
-            views.setImageViewBitmap(R.id.call_avatar_collapsed, avatar);
-            big_views.setImageViewBitmap(R.id.call_avatar_expanded, avatar);
-        }
-        else
-        {
-            views.setViewVisibility(R.id.call_avatar_collapsed, View.GONE);
-            big_views.setViewVisibility(R.id.call_avatar_expanded, View.GONE);
-        }
+        fill_call_notification_texts(call_names, avatar, night_mode, views, big_views);
 
-        views.setTextViewText(R.id.call_name_collapsed, call_names);
-        big_views.setTextViewText(R.id.call_name_expanded, call_names);
-
-        // The caller name must match the notification background: near-white
-        // text in dark mode, near-black text in light mode. A theme attribute
-        // like ?android:attr/textColorPrimary resolves against the APP theme,
-        // not the notification shade, so it can end up dark-on-dark.
-        int name_color = Color.parseColor("#DE000000");
-        if (night_mode)
-        {
-            name_color = Color.WHITE;
-        }
-        views.setTextColor(R.id.call_name_collapsed, name_color);
-        big_views.setTextColor(R.id.call_name_expanded, name_color);
-
-        // The grey "Ongoing call" line and the timer follow the same rule:
-        // a softer grey, light on a dark card and dark on a light card.
-        int status_color = Color.parseColor("#99000000");
-        if (night_mode)
-        {
-            status_color = Color.parseColor("#B3FFFFFF");
-        }
-        views.setTextColor(R.id.call_status_collapsed, status_color);
-        views.setTextColor(R.id.call_chrono_collapsed, status_color);
-        big_views.setTextColor(R.id.call_status_expanded, status_color);
-        big_views.setTextColor(R.id.call_chrono_expanded, status_color);
-
-        // ---- live call timer ("Ongoing call  02:34") ----
-        views.setChronometer(R.id.call_chrono_collapsed, call_start_elapsed_ms, null, true);
-        big_views.setChronometer(R.id.call_chrono_expanded, call_start_elapsed_ms, null, true);
-
-        // ---- button icons ----
-        // pick an icon color that stays readable in light and dark mode
-        int icon_color = Color.DKGRAY;
-        if (night_mode)
-        {
-            icon_color = Color.LTGRAY;
-        }
-
-        GoogleMaterial.Icon mute_icon = GoogleMaterial.Icon.gmd_mic;
-        String mute_title = context_gas_static.getString(R.string.call_action_mute);
-        if (trifa_is_MicrophoneMute)
-        {
-            mute_icon = GoogleMaterial.Icon.gmd_mic_off;
-            mute_title = context_gas_static.getString(R.string.call_action_unmute);
-        }
-
-        final int audio_route = get_audio_route();
-
-        Bitmap mute_bitmap = drawableToBitmap(
-                new IconicsDrawable(context_gas_static).icon(mute_icon).color(icon_color).sizeDp(VALUE_24));
-        Bitmap speaker_bitmap = make_speaker_bitmap(audio_route, icon_color);
-        Bitmap hangup_bitmap = drawableToBitmap(
-                new IconicsDrawable(context_gas_static).icon(GoogleMaterial.Icon.gmd_call_end).color(
-                        Color.WHITE).sizeDp(VALUE_24));
-
-        views.setImageViewBitmap(R.id.call_btn_mute_collapsed, mute_bitmap);
-        views.setImageViewBitmap(R.id.call_btn_speaker_collapsed, speaker_bitmap);
-        views.setImageViewBitmap(R.id.call_btn_hangup_collapsed, hangup_bitmap);
-        big_views.setImageViewBitmap(R.id.call_btn_mute_expanded, mute_bitmap);
-        big_views.setImageViewBitmap(R.id.call_btn_speaker_expanded, speaker_bitmap);
-        big_views.setImageViewBitmap(R.id.call_btn_hangup_expanded, hangup_bitmap);
-
-        // ---- what happens when a button is tapped ----
-        PendingIntent mute_pending_intent = make_button_pending_intent(ACTION_MUTE, ACTION_MUTE_ID);
-        PendingIntent speaker_pending_intent = make_button_pending_intent(ACTION_SPEAKER, ACTION_SPEAKER_ID);
-        PendingIntent hangup_pending_intent = make_button_pending_intent(ACTION_STOP, ACTION_STOP_ID);
-
-        views.setOnClickPendingIntent(R.id.call_btn_mute_collapsed, mute_pending_intent);
-        views.setOnClickPendingIntent(R.id.call_btn_speaker_collapsed, speaker_pending_intent);
-        views.setOnClickPendingIntent(R.id.call_btn_hangup_collapsed, hangup_pending_intent);
-        big_views.setOnClickPendingIntent(R.id.call_btn_mute_expanded, mute_pending_intent);
-        big_views.setOnClickPendingIntent(R.id.call_btn_speaker_expanded, speaker_pending_intent);
-        big_views.setOnClickPendingIntent(R.id.call_btn_hangup_expanded, hangup_pending_intent);
-
-        // ---- accessibility: describe the buttons for screen readers ----
-        String speaker_title = context_gas_static.getString(R.string.call_action_speaker);
-        String hangup_title = context_gas_static.getString(R.string.call_action_hangup);
-        views.setContentDescription(R.id.call_btn_mute_collapsed, mute_title);
-        views.setContentDescription(R.id.call_btn_speaker_collapsed, speaker_title);
-        views.setContentDescription(R.id.call_btn_hangup_collapsed, hangup_title);
-        big_views.setContentDescription(R.id.call_btn_mute_expanded, mute_title);
-        big_views.setContentDescription(R.id.call_btn_speaker_expanded, speaker_title);
-        big_views.setContentDescription(R.id.call_btn_hangup_expanded, hangup_title);
+        fill_call_notification_buttons(night_mode, views, big_views);
 
         // ---- the notification itself ----
         NotificationCompat.Builder b = new NotificationCompat.Builder(context_gas_static, CallingActivity.channelId);
@@ -540,6 +461,124 @@ public class CallAudioService extends Service
         b.setContentIntent(content_pending_intent);
 
         return b;
+    }
+
+    /** Part of create_call_builder(): sets caller name, avatar and timer in the call notification. */
+    private static void fill_call_notification_texts(final String call_names, final Bitmap avatar, final boolean night_mode, final RemoteViews views, final RemoteViews big_views)
+    {
+        try
+        {
+            if (avatar != null)
+            {
+                views.setImageViewBitmap(R.id.call_avatar_collapsed, avatar);
+                big_views.setImageViewBitmap(R.id.call_avatar_expanded, avatar);
+            }
+            else
+            {
+                views.setViewVisibility(R.id.call_avatar_collapsed, View.GONE);
+                big_views.setViewVisibility(R.id.call_avatar_expanded, View.GONE);
+            }
+
+            views.setTextViewText(R.id.call_name_collapsed, call_names);
+            big_views.setTextViewText(R.id.call_name_expanded, call_names);
+
+            // The caller name must match the notification background: near-white
+            // text in dark mode, near-black text in light mode. A theme attribute
+            // like ?android:attr/textColorPrimary resolves against the APP theme,
+            // not the notification shade, so it can end up dark-on-dark.
+            int name_color = Color.parseColor("#DE000000");
+            if (night_mode)
+            {
+                name_color = Color.WHITE;
+            }
+            views.setTextColor(R.id.call_name_collapsed, name_color);
+            big_views.setTextColor(R.id.call_name_expanded, name_color);
+
+            // The grey "Ongoing call" line and the timer follow the same rule:
+            // a softer grey, light on a dark card and dark on a light card.
+            int status_color = Color.parseColor("#99000000");
+            if (night_mode)
+            {
+                status_color = Color.parseColor("#B3FFFFFF");
+            }
+            views.setTextColor(R.id.call_status_collapsed, status_color);
+            views.setTextColor(R.id.call_chrono_collapsed, status_color);
+            big_views.setTextColor(R.id.call_status_expanded, status_color);
+            big_views.setTextColor(R.id.call_chrono_expanded, status_color);
+
+            // ---- live call timer ("Ongoing call  02:34") ----
+            views.setChronometer(R.id.call_chrono_collapsed, call_start_elapsed_ms, null, true);
+            big_views.setChronometer(R.id.call_chrono_expanded, call_start_elapsed_ms, null, true);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of create_call_builder(): sets the button icons and actions of the call notification. */
+    private static void fill_call_notification_buttons(final boolean night_mode, final RemoteViews views, final RemoteViews big_views)
+    {
+        try
+        {
+            // ---- button icons ----
+            // pick an icon color that stays readable in light and dark mode
+            int icon_color = Color.DKGRAY;
+            if (night_mode)
+            {
+                icon_color = Color.LTGRAY;
+            }
+
+            GoogleMaterial.Icon mute_icon = GoogleMaterial.Icon.gmd_mic;
+            String mute_title = context_gas_static.getString(R.string.call_action_mute);
+            if (trifa_is_MicrophoneMute)
+            {
+                mute_icon = GoogleMaterial.Icon.gmd_mic_off;
+                mute_title = context_gas_static.getString(R.string.call_action_unmute);
+            }
+
+            final int audio_route = get_audio_route();
+
+            Bitmap mute_bitmap = drawableToBitmap(
+                    new IconicsDrawable(context_gas_static).icon(mute_icon).color(icon_color).sizeDp(VALUE_24));
+            Bitmap speaker_bitmap = make_speaker_bitmap(audio_route, icon_color);
+            Bitmap hangup_bitmap = drawableToBitmap(
+                    new IconicsDrawable(context_gas_static).icon(GoogleMaterial.Icon.gmd_call_end).color(
+                            Color.WHITE).sizeDp(VALUE_24));
+
+            views.setImageViewBitmap(R.id.call_btn_mute_collapsed, mute_bitmap);
+            views.setImageViewBitmap(R.id.call_btn_speaker_collapsed, speaker_bitmap);
+            views.setImageViewBitmap(R.id.call_btn_hangup_collapsed, hangup_bitmap);
+            big_views.setImageViewBitmap(R.id.call_btn_mute_expanded, mute_bitmap);
+            big_views.setImageViewBitmap(R.id.call_btn_speaker_expanded, speaker_bitmap);
+            big_views.setImageViewBitmap(R.id.call_btn_hangup_expanded, hangup_bitmap);
+
+            // ---- what happens when a button is tapped ----
+            PendingIntent mute_pending_intent = make_button_pending_intent(ACTION_MUTE, ACTION_MUTE_ID);
+            PendingIntent speaker_pending_intent = make_button_pending_intent(ACTION_SPEAKER, ACTION_SPEAKER_ID);
+            PendingIntent hangup_pending_intent = make_button_pending_intent(ACTION_STOP, ACTION_STOP_ID);
+
+            views.setOnClickPendingIntent(R.id.call_btn_mute_collapsed, mute_pending_intent);
+            views.setOnClickPendingIntent(R.id.call_btn_speaker_collapsed, speaker_pending_intent);
+            views.setOnClickPendingIntent(R.id.call_btn_hangup_collapsed, hangup_pending_intent);
+            big_views.setOnClickPendingIntent(R.id.call_btn_mute_expanded, mute_pending_intent);
+            big_views.setOnClickPendingIntent(R.id.call_btn_speaker_expanded, speaker_pending_intent);
+            big_views.setOnClickPendingIntent(R.id.call_btn_hangup_expanded, hangup_pending_intent);
+
+            // ---- accessibility: describe the buttons for screen readers ----
+            String speaker_title = context_gas_static.getString(R.string.call_action_speaker);
+            String hangup_title = context_gas_static.getString(R.string.call_action_hangup);
+            views.setContentDescription(R.id.call_btn_mute_collapsed, mute_title);
+            views.setContentDescription(R.id.call_btn_speaker_collapsed, speaker_title);
+            views.setContentDescription(R.id.call_btn_hangup_collapsed, hangup_title);
+            big_views.setContentDescription(R.id.call_btn_mute_expanded, mute_title);
+            big_views.setContentDescription(R.id.call_btn_speaker_expanded, speaker_title);
+            big_views.setContentDescription(R.id.call_btn_hangup_expanded, hangup_title);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -774,61 +813,7 @@ public class CallAudioService extends Service
 
     public static void stop_me(boolean cancel_toxav_call)
     {
-        running = false;
-
-        try
-        {
-            if (mediaSession != null)
-            {
-                mediaSession.setActive(false);
-                mediaSession.release();
-                mediaSession = null;
-                Log.i(TAG, "MEDIA_SESSION: Released in stop_me()");
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        try
-        {
-            if (AudioCallThread != null)
-            {
-                AudioCallThread.join();
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        try
-        {
-            ga_service.stopForeground(true);
-        }
-        catch (Exception e)
-        {
-            // e.printStackTrace();
-        }
-
-        try
-        {
-            ga_service.stopSelf();
-        }
-        catch (Exception e)
-        {
-            // e.printStackTrace();
-        }
-
-        ga_service = null;
-
-        removeNotification();
-
-        // Also remove a possibly still ringing "Incoming call" notification
-        // (belt and braces: the call-end paths already cancel it, but the
-        // full screen intent must never survive a stopped call service).
-        HelperIncomingCallNotification.cancel(context_gas_static);
+        stop_call_audio_service_cleanup();
 
         if (cancel_toxav_call)
         {
@@ -858,6 +843,73 @@ public class CallAudioService extends Service
         catch (Exception e2)
         {
             e2.printStackTrace();
+        }
+    }
+
+    /** Part of stop_me(): releases media session, threads and the notification. */
+    private static void stop_call_audio_service_cleanup()
+    {
+        try
+        {
+            running = false;
+
+            try
+            {
+                if (mediaSession != null)
+                {
+                    mediaSession.setActive(false);
+                    mediaSession.release();
+                    mediaSession = null;
+                    Log.i(TAG, "MEDIA_SESSION: Released in stop_me()");
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            try
+            {
+                if (AudioCallThread != null)
+                {
+                    AudioCallThread.join();
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            try
+            {
+                ga_service.stopForeground(true);
+            }
+            catch (Exception e)
+            {
+                // e.printStackTrace();
+            }
+
+            try
+            {
+                ga_service.stopSelf();
+            }
+            catch (Exception e)
+            {
+                // e.printStackTrace();
+            }
+
+            ga_service = null;
+
+            removeNotification();
+
+            // Also remove a possibly still ringing "Incoming call" notification
+            // (belt and braces: the call-end paths already cancel it, but the
+            // full screen intent must never survive a stopped call service).
+            HelperIncomingCallNotification.cancel(context_gas_static);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
