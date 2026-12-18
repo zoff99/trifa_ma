@@ -20,7 +20,6 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -59,24 +58,8 @@ public class ConferenceMessageListHolder_error extends RecyclerView.ViewHolder
         // Log.i(TAG, "bindMessageList");
         message_ = m;
 
-        is_selected = false;
-        if (selected_conference_messages.isEmpty())
-        {
-            is_selected = false;
-        }
-        else
-        {
-            is_selected = selected_conference_messages.contains(m.id);
-        }
-
-        if (is_selected)
-        {
-            layout_message_container.setBackgroundColor(Color.GRAY);
-        }
-        else
-        {
-            layout_message_container.setBackgroundColor(Color.TRANSPARENT);
-        }
+        // gray background while this message is selected
+        is_selected = ChatUI.bind_selection_highlight(layout_message_container, selected_conference_messages, m.id);
 
         layout_message_container.setOnClickListener(onclick_listener);
         layout_message_container.setOnLongClickListener(onlongclick_listener);
