@@ -69,34 +69,6 @@ public class HelperMessage
 
     private static final String TAG = "trifa.Hlp.Message";
 
-    // FLOW msg-1to1 | in | db | persist Message row (incoming/outgoing)
-    synchronized static void update_message_in_db(final Message m)
-    {
-        final Thread t = new Thread()
-        {
-            @Override
-            public void run()
-            {
-                try
-                {
-                    orma.updateMessage().
-                            idEq(m.id).
-                            read(m.read).
-                            text(m.text).
-                            sent_timestamp(m.sent_timestamp).
-                            rcvd_timestamp(m.rcvd_timestamp).
-                            filename_fullpath(m.filename_fullpath).
-                            execute();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        };
-        t.start();
-    }
-
     synchronized static void update_message_in_db_no_read_recvedts(final Message m)
     {
         final Thread t = new Thread()
@@ -149,21 +121,6 @@ public class HelperMessage
         try
         {
             orma.updateMessage().idEq(msg_id).filename_fullpath(filename_fullpath).execute();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    static void update_message_in_db_filename_fullpath(final Message m)
-    {
-        try
-        {
-            orma.updateMessage().
-                    idEq(m.id).
-                    filename_fullpath(m.filename_fullpath).
-                    execute();
         }
         catch (Exception e)
         {
@@ -226,21 +183,6 @@ public class HelperMessage
             orma.updateMessage().
                     idEq(m.id).
                     resend_count(m.resend_count).
-                    execute();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    static void update_message_in_db_msg_idv3_hash(final Message m)
-    {
-        try
-        {
-            orma.updateMessage().
-                    idEq(m.id).
-                    msg_idv3_hash(m.msg_idv3_hash).
                     execute();
         }
         catch (Exception e)
