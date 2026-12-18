@@ -615,30 +615,7 @@ public class HelperFiletransfer
                 {
                     long ft_id = get_filetransfer_id_from_friendnum_and_filenum(friend_number, file_number);
                     long msg_id = HelperMessage.get_message_id_from_filetransfer_id_and_friendnum(ft_id, friend_number);
-                    // delete tmp file
-                    delete_filetransfer_tmpfile(friend_number, file_number);
-                    // set state for FT in message
-                    HelperMessage.set_message_state_from_id(msg_id, TOX_FILE_CONTROL_CANCEL.value);
-                    remove_vfs_ft_from_cache(f);
-                    // remove link to any message
-                    set_filetransfer_for_message_from_friendnum_and_filenum(friend_number, file_number, -1);
-                    // delete FT in DB
-                    // Log.i(TAG, "FTFTFT:002");
-                    delete_filetransfers_from_friendnum_and_filenum(friend_number, file_number);
-
-                    // update UI
-                    // TODO: updates all messages, this is bad
-                    // update_all_messages_global(false);
-                    try
-                    {
-                        if (f.id != -1)
-                        {
-                            HelperMessage.update_single_message_from_messge_id(msg_id, true);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                    }
+                    cancel_incoming_transfer(friend_number, file_number, f, msg_id);
                 }
                 else // avatar FT
                 {
@@ -660,26 +637,7 @@ public class HelperFiletransfer
                 {
                     long ft_id = get_filetransfer_id_from_friendnum_and_filenum(friend_number, file_number);
                     long msg_id = HelperMessage.get_message_id_from_filetransfer_id_and_friendnum(ft_id, friend_number);
-                    // set state for FT in message
-                    HelperMessage.set_message_state_from_id(msg_id, TOX_FILE_CONTROL_CANCEL.value);
-                    remove_ft_from_cache(f);
-                    // remove link to any message
-                    set_filetransfer_for_message_from_friendnum_and_filenum(friend_number, file_number, -1);
-                    // delete FT in DB
-                    // Log.i(TAG, "FTFTFT:OGFT:002");
-                    delete_filetransfers_from_friendnum_and_filenum(friend_number, file_number);
-
-                    // update UI
-                    try
-                    {
-                        if (f.id != -1)
-                        {
-                            HelperMessage.update_single_message_from_messge_id(msg_id, true);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                    }
+                    cancel_outgoing_transfer(friend_number, file_number, f, msg_id);
                 }
                 else // avatar FT
                 {
@@ -705,6 +663,60 @@ public class HelperFiletransfer
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** Part of cancel_filetransfer(): cleans up a canceled incoming transfer. */
+    private static void cancel_incoming_transfer(final long friend_number, final long file_number, final Filetransfer f, final long msg_id) throws Exception
+    {
+        // delete tmp file
+        delete_filetransfer_tmpfile(friend_number, file_number);
+        // set state for FT in message
+        HelperMessage.set_message_state_from_id(msg_id, TOX_FILE_CONTROL_CANCEL.value);
+        remove_vfs_ft_from_cache(f);
+        // remove link to any message
+        set_filetransfer_for_message_from_friendnum_and_filenum(friend_number, file_number, -1);
+        // delete FT in DB
+        // Log.i(TAG, "FTFTFT:002");
+        delete_filetransfers_from_friendnum_and_filenum(friend_number, file_number);
+
+        // update UI
+        // TODO: updates all messages, this is bad
+        // update_all_messages_global(false);
+        try
+        {
+            if (f.id != -1)
+            {
+                HelperMessage.update_single_message_from_messge_id(msg_id, true);
+            }
+        }
+        catch (Exception e)
+        {
+        }
+    }
+
+    /** Part of cancel_filetransfer(): cleans up a canceled outgoing transfer. */
+    private static void cancel_outgoing_transfer(final long friend_number, final long file_number, final Filetransfer f, final long msg_id) throws Exception
+    {
+        // set state for FT in message
+        HelperMessage.set_message_state_from_id(msg_id, TOX_FILE_CONTROL_CANCEL.value);
+        remove_ft_from_cache(f);
+        // remove link to any message
+        set_filetransfer_for_message_from_friendnum_and_filenum(friend_number, file_number, -1);
+        // delete FT in DB
+        // Log.i(TAG, "FTFTFT:OGFT:002");
+        delete_filetransfers_from_friendnum_and_filenum(friend_number, file_number);
+
+        // update UI
+        try
+        {
+            if (f.id != -1)
+            {
+                HelperMessage.update_single_message_from_messge_id(msg_id, true);
+            }
+        }
+        catch (Exception e)
+        {
         }
     }
 
