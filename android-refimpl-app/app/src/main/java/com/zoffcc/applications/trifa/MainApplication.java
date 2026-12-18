@@ -250,64 +250,7 @@ public class MainApplication extends Application
 
     private void handleUncaughtException(Thread thread, Throwable e)
     {
-        last_stack_trace_as_string = e.getMessage();
-        boolean stack_trace_ok = false;
-
-        try
-        {
-            Writer writer = new StringWriter();
-            PrintWriter printWriter = new PrintWriter(writer);
-            e.printStackTrace(printWriter);
-            last_stack_trace_as_string = writer.toString();
-
-            Log.i(TAG, "MainApplication:" + randnum + ":" + "stack trace ok");
-            stack_trace_ok = true;
-        }
-        catch (Exception ee)
-        {
-        }
-        catch (OutOfMemoryError ex2)
-        {
-            Log.i(TAG, "MainApplication:" + randnum + ":" + "stack trace *error*");
-        }
-
-        if (!stack_trace_ok)
-        {
-            try
-            {
-                last_stack_trace_as_string = Log.getStackTraceString(e);
-                Log.i(TAG, "MainApplication:" + randnum + ":" + "stack trace ok (addon 1)");
-                stack_trace_ok = true;
-            }
-            catch (Exception ee)
-            {
-            }
-            catch (OutOfMemoryError ex2)
-            {
-                Log.i(TAG, "MainApplication:" + randnum + ":" + "stack trace *error* (addon 1)");
-            }
-        }
-
-        crashes++;
-        PreferenceManager.getDefaultSharedPreferences(this.getApplicationContext()).edit().putInt("crashes",
-                                                                                                  crashes).commit();
-
-        try
-        {
-            save_error_msg();
-        }
-        catch (Exception ee)
-        {
-        }
-        catch (OutOfMemoryError ex2)
-        {
-        }
-
-        Log.i(TAG, "MainApplication:" + randnum + ":" + "crashes[set]=" + crashes);
-        Log.i(TAG, "MainApplication:" + randnum + ":" + "?:" + (prevlast_crash_time + (VALUE_60 * VALUE_1000)) + " < " +
-                   System.currentTimeMillis());
-        Log.i(TAG, "MainApplication:" + randnum + ":" + "?:" +
-                   (System.currentTimeMillis() - (prevlast_crash_time + (VALUE_60 * VALUE_1000))));
+        save_crash_report(e);
 
 
         try
@@ -360,6 +303,76 @@ public class MainApplication extends Application
         System.exit(2);
         System.out.println("MainApplication:" + randnum + ":" + "xx4");
 
+    }
+
+    /** Part of handleUncaughtException(): saves the crash report so it can be shown on next start. */
+    private void save_crash_report(final Throwable e)
+    {
+        try
+        {
+            last_stack_trace_as_string = e.getMessage();
+            boolean stack_trace_ok = false;
+
+            try
+            {
+                Writer writer = new StringWriter();
+                PrintWriter printWriter = new PrintWriter(writer);
+                e.printStackTrace(printWriter);
+                last_stack_trace_as_string = writer.toString();
+
+                Log.i(TAG, "MainApplication:" + randnum + ":" + "stack trace ok");
+                stack_trace_ok = true;
+            }
+            catch (Exception ee)
+            {
+            }
+            catch (OutOfMemoryError ex2)
+            {
+                Log.i(TAG, "MainApplication:" + randnum + ":" + "stack trace *error*");
+            }
+
+            if (!stack_trace_ok)
+            {
+                try
+                {
+                    last_stack_trace_as_string = Log.getStackTraceString(e);
+                    Log.i(TAG, "MainApplication:" + randnum + ":" + "stack trace ok (addon 1)");
+                    stack_trace_ok = true;
+                }
+                catch (Exception ee)
+                {
+                }
+                catch (OutOfMemoryError ex2)
+                {
+                    Log.i(TAG, "MainApplication:" + randnum + ":" + "stack trace *error* (addon 1)");
+                }
+            }
+
+            crashes++;
+            PreferenceManager.getDefaultSharedPreferences(this.getApplicationContext()).edit().putInt("crashes",
+                                                                                                      crashes).commit();
+
+            try
+            {
+                save_error_msg();
+            }
+            catch (Exception ee)
+            {
+            }
+            catch (OutOfMemoryError ex2)
+            {
+            }
+
+            Log.i(TAG, "MainApplication:" + randnum + ":" + "crashes[set]=" + crashes);
+            Log.i(TAG, "MainApplication:" + randnum + ":" + "?:" + (prevlast_crash_time + (VALUE_60 * VALUE_1000)) + " < " +
+                       System.currentTimeMillis());
+            Log.i(TAG, "MainApplication:" + randnum + ":" + "?:" +
+                       (System.currentTimeMillis() - (prevlast_crash_time + (VALUE_60 * VALUE_1000))));
+        }
+        catch (Exception e_part)
+        {
+            e_part.printStackTrace();
+        }
     }
 
     private final SharedPreferences.OnSharedPreferenceChangeListener sp_change_listener = (sharedPreferences, key) ->
