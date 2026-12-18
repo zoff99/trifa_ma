@@ -20,10 +20,8 @@
 package com.zoffcc.applications.trifa;
 
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Build;
 import android.util.Log;
@@ -227,39 +225,6 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
                     Log.e(TAG, "Audio init failed", e);
                 }
             });
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    /** Asks for confirmation, then exports the received file in the background. */
-    private void confirm_export(final View v, final Message message)
-    {
-        try
-        {
-            new AlertDialog.Builder(v.getContext()).setIcon(R.mipmap.ic_launcher).
-                    setTitle(v.getContext().getString(R.string.chat_ft_export)).
-                    setCancelable(true).
-                    setNeutralButton(v.getContext().getString(R.string.chat_ft_export_action),
-                                     new DialogInterface.OnClickListener()
-                                     {
-                                         @Override
-                                         public void onClick(DialogInterface dialog, int which)
-                                         {
-                                             export_received_file(v, message);
-                                         }
-                                     }).
-                    setNegativeButton(v.getContext().getString(R.string.cancel),
-                                      new DialogInterface.OnClickListener()
-                                      {
-                                          @Override
-                                          public void onClick(DialogInterface dialog, int id)
-                                          {
-                                          }
-                                      }).
-                    show();
         }
         catch (Exception e)
         {
