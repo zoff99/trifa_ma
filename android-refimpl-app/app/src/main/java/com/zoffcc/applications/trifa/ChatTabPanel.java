@@ -164,8 +164,8 @@ public class ChatTabPanel
             java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<String, Boolean>());
 
     /**
-     * The panel of the chat screen that was opened last. The image viewer
-     * and the video player use it for "Show in chat". Weak, so a closed
+     * The panel of the chat screen that was opened last. The image and
+     * video viewer uses it for "Show in chat". Weak, so a closed
      * chat screen is not kept in memory.
      */
     private static java.lang.ref.WeakReference<ChatTabPanel> open_panel = new java.lang.ref.WeakReference<>(null);
@@ -341,8 +341,8 @@ public class ChatTabPanel
     }
 
     /**
-     * "Show in chat" from the image viewer or the video player: the chat
-     * screen they were opened from shows the message (message id of a
+     * "Show in chat" from the image and video viewer: the chat
+     * screen it was opened from shows the message (message id of a
      * friend message or of a group message, like the list uses).
      * <p>
      * The chat screen is paused while the viewer is open (its friend or
@@ -1404,7 +1404,7 @@ public class ChatTabPanel
     // ------------------------------------------------------------------
 
     /**
-     * Tap on an entry: images open the viewer, videos open the video player
+     * Tap on an entry: images and videos open the viewer
      * (Android 6 and newer for encrypted videos), voice and other files open
      * in another app (voice plays with the play button of its row). Without a way to open the file,
      * the tap jumps to the message in the chat.
@@ -1421,14 +1421,15 @@ public class ChatTabPanel
             }
             if (item.kind == ChatUI.FT_KIND_IMAGE)
             {
-                open_image(item);
+                open_in_viewer(item, false);
                 return;
             }
-            if ((item.kind == ChatUI.FT_KIND_VIDEO) && ChatVideoPlayerActivity.can_play(item.message.filename_fullpath))
+            if ((item.kind == ChatUI.FT_KIND_VIDEO) && ChatVideoPlayback.can_play(item.message.filename_fullpath))
             {
-                // videos play inside TRIfA, encrypted ones without a decrypted copy
+                // videos play inside TRIfA, encrypted ones without a decrypted copy.
+                // They open in the same viewer as images, so a swipe goes on to the next image or video.
                 stop_voice_players();
-                ChatVideoPlayerActivity.open(activity, item.message.filename_fullpath, item.filename, item.message.id);
+                open_in_viewer(item, true);
                 return;
             }
             // every other file opens in another app: encrypted (incoming),
@@ -1443,10 +1444,11 @@ public class ChatTabPanel
         }
     }
 
-    /** Opens an image in the image viewer, for all three kinds of storage. */
-    private void open_image(Item item)
+    /** Opens an image or a video in the viewer, for all three kinds of storage. */
+    private void open_in_viewer(final Item item, final boolean is_video)
     {
         final Intent intent = new Intent(activity, ImageviewerActivity.class);
+        intent.putExtra(ImageviewerActivity.EXTRA_OPEN_AS_VIDEO, is_video);
         intent.putExtra("image_filename", item.message.filename_fullpath);
         if (item.group_message != null)
         {
