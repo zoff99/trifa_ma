@@ -311,85 +311,7 @@ final class ChatVoiceWaveformExtractor
 
             for (int b = 0; b < BARS; b++)
             {
-                long target_us = -1;
-                long sample_us = -1;
-
-                if (duration_us > 0)
-                {
-                    target_us = (duration_us * b) / BARS;
-                    extractor.seekTo(target_us, MediaExtractor.SEEK_TO_PREVIOUS_SYNC);
-                    codec.flush();
-                    sample_us = extractor.getSampleTime();
-                }
-
-                // Interleave feeding compressed samples and draining PCM until
-                // the decoder emits one non-empty output buffer for this bucket.
-                float peak = 0f;
-                int fed_count = 0;
-                int steps = 0;
-                boolean got_output = false;
-                boolean input_done = false;
-                while ((!got_output) && (steps < MAX_DECODE_STEPS))
-                {
-                    steps++;
-
-                    if ((!input_done) && (fed_count < MAX_INPUT_PER_BUCKET))
-                    {
-                        final int in_idx = codec.dequeueInputBuffer(DEQUEUE_TIMEOUT_US);
-                        if (in_idx >= 0)
-                        {
-                            final ByteBuffer in_buf = codec.getInputBuffer(in_idx);
-                            if (in_buf == null)
-                            {
-                                input_done = true;
-                            }
-                            else
-                            {
-                                final int sample_size = extractor.readSampleData(in_buf, 0);
-                                if (sample_size < 0)
-                                {
-                                    if (b == (BARS - 1))
-                                    {
-                                        codec.queueInputBuffer(in_idx, 0, 0, 0,
-                                                               MediaCodec.BUFFER_FLAG_END_OF_STREAM);
-                                    }
-                                    input_done = true;
-                                }
-                                else
-                                {
-                                    sample_us = extractor.getSampleTime();
-                                    codec.queueInputBuffer(in_idx, 0, sample_size, sample_us, 0);
-                                    extractor.advance();
-                                    fed_count++;
-                                }
-                            }
-                        }
-                    }
-
-                    final int out_idx = codec.dequeueOutputBuffer(info, DEQUEUE_TIMEOUT_US);
-                    if (out_idx >= 0)
-                    {
-                        final ByteBuffer out_buf = codec.getOutputBuffer(out_idx);
-                        if ((out_buf != null) && (info.size > 0))
-                        {
-                            peak = Math.max(peak, peakOf(out_buf, info, pcm_encoding));
-                            got_output = true;
-                        }
-                        codec.releaseOutputBuffer(out_idx, false);
-                    }
-                    else if (out_idx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED)
-                    {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
-                        {
-                            final MediaFormat out_format = codec.getOutputFormat();
-                            if (out_format.containsKey(MediaFormat.KEY_PCM_ENCODING))
-                            {
-                                pcm_encoding = out_format.getInteger(MediaFormat.KEY_PCM_ENCODING);
-                            }
-                        }
-                    }
-                }
-                peaks[b] = peak;
+                pcm_encoding = decode_peak_for_bar(extractor, codec, duration_us, pcm_encoding, peaks, info, b);
 
                 if (!(duration_us <= 0))
                 {
@@ -411,6 +333,107 @@ final class ChatVoiceWaveformExtractor
         finally
         {
             release_extractor_and_codec(extractor, codec);
+            close_vfs_file(vfs_file);
+        }
+    }
+
+    /** Part of extract(): decodes audio until one bar of the waveform has its peak value. */
+    private static int decode_peak_for_bar(final MediaExtractor extractor, final MediaCodec codec, final long duration_us, int pcm_encoding, final float[] peaks, final MediaCodec.BufferInfo info, final int b) throws Exception
+    {
+        long sample_us = seek_to_bar(extractor, codec, duration_us, b);
+
+        // Interleave feeding compressed samples and draining PCM until
+        // the decoder emits one non-empty output buffer for this bucket.
+        float peak = 0f;
+        int fed_count = 0;
+        int steps = 0;
+        boolean got_output = false;
+        boolean input_done = false;
+        while ((!got_output) && (steps < MAX_DECODE_STEPS))
+        {
+            steps++;
+
+            if ((!input_done) && (fed_count < MAX_INPUT_PER_BUCKET))
+            {
+                final int in_idx = codec.dequeueInputBuffer(DEQUEUE_TIMEOUT_US);
+                if (in_idx >= 0)
+                {
+                    final ByteBuffer in_buf = codec.getInputBuffer(in_idx);
+                    if (in_buf == null)
+                    {
+                        input_done = true;
+                    }
+                    else
+                    {
+                        final int sample_size = extractor.readSampleData(in_buf, 0);
+                        if (sample_size < 0)
+                        {
+                            if (b == (BARS - 1))
+                            {
+                                codec.queueInputBuffer(in_idx, 0, 0, 0,
+                                                       MediaCodec.BUFFER_FLAG_END_OF_STREAM);
+                            }
+                            input_done = true;
+                        }
+                        else
+                        {
+                            sample_us = extractor.getSampleTime();
+                            codec.queueInputBuffer(in_idx, 0, sample_size, sample_us, 0);
+                            extractor.advance();
+                            fed_count++;
+                        }
+                    }
+                }
+            }
+
+            final int out_idx = codec.dequeueOutputBuffer(info, DEQUEUE_TIMEOUT_US);
+            if (out_idx >= 0)
+            {
+                final ByteBuffer out_buf = codec.getOutputBuffer(out_idx);
+                if ((out_buf != null) && (info.size > 0))
+                {
+                    peak = Math.max(peak, peakOf(out_buf, info, pcm_encoding));
+                    got_output = true;
+                }
+                codec.releaseOutputBuffer(out_idx, false);
+            }
+            else if (out_idx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED)
+            {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
+                {
+                    final MediaFormat out_format = codec.getOutputFormat();
+                    if (out_format.containsKey(MediaFormat.KEY_PCM_ENCODING))
+                    {
+                        pcm_encoding = out_format.getInteger(MediaFormat.KEY_PCM_ENCODING);
+                    }
+                }
+            }
+        }
+        peaks[b] = peak;
+        return pcm_encoding;
+    }
+
+    /** Part of extract(): jumps to the start time of one bar of the waveform. */
+    private static long seek_to_bar(final MediaExtractor extractor, final MediaCodec codec, final long duration_us, final int b) throws Exception
+    {
+        long target_us = -1;
+        long sample_us = -1;
+
+        if (duration_us > 0)
+        {
+            target_us = (duration_us * b) / BARS;
+            extractor.seekTo(target_us, MediaExtractor.SEEK_TO_PREVIOUS_SYNC);
+            codec.flush();
+            sample_us = extractor.getSampleTime();
+        }
+        return sample_us;
+    }
+
+    /** Part of extract(): closes the file in the encrypted VFS. */
+    private static void close_vfs_file(final info.guardianproject.iocipher.RandomAccessFile vfs_file)
+    {
+        try
+        {
             if (vfs_file != null)
             {
                 try
@@ -421,6 +444,10 @@ final class ChatVoiceWaveformExtractor
                 {
                 }
             }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
