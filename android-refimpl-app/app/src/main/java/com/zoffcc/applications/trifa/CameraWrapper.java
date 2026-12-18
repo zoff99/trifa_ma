@@ -783,253 +783,24 @@ public class CameraWrapper
 
                     if (CameraWrapper.camera_video_rotate_angle == VALUE_90)
                     {
-                        if (PREF__camera_get_preview_format.equals("YV12"))
-                        {
-                            if (data_new == null)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            else if (data_new.length < data.length)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            // FIX: Pass independent strides to native rotation
-                            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                            {
-                                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling YV12rotate90 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys + " us=" + us + " vs=" + vs);
-                            }
-                            data_new = YV12rotate90(data, data_new, camera_preview_size2.width,
-                                                    camera_preview_size2.height, ys, us, vs);
-                        }
-                        else
-                        {
-                            if (data_new == null)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            else if (data_new.length < data.length)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            // FIX: Pass yStride to NV21 rotation
-                            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                            {
-                                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling NV21rotate90 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys);
-                            }
-                            data_new = NV21rotate90(data, data_new, camera_preview_size2.width,
-                                                    camera_preview_size2.height, ys);
-                        }
-
-                        // A4: skip the raw copy on the H264 HW path (unused there).
-                        if (!is_h264_hw_encode_path())
-                        {
-                            MainActivity.video_buffer_2.rewind();
-                            MainActivity.video_buffer_2.put(data_new);
-                        }
-
-                        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                        {
-                            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling toxav_video_send_frame_uv_reversed_wrapper w=" + camera_preview_size2.height + " h=" + camera_preview_size2.width);
-                        }
-                        if (PREF__UV_reversed)
-                        {
-                            video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
-                                                                                                      tox_friend_by_public_key__wrapper(
-                                                                                                              Callstate.get().friend_pubkey),
-                                                                                                      camera_preview_size2.height,
-                                                                                                      camera_preview_size2.width,
-                                                                                                      capture_ts);
-
-                            if (video_send_res != 0)
-                            {
-                                Log.i(TAG, "video:004:res=" + video_send_res + ":" +
-                                           ToxVars.TOXAV_ERR_SEND_FRAME.value_str(video_send_res));
-                            }
-                        }
-                        else
-                        {
-                            HelperGeneric.toxav_video_send_frame_wrapper(data_new,
-                                                                         tox_friend_by_public_key__wrapper(
-                                                                                 Callstate.get().friend_pubkey),
-                                                                         camera_preview_size2.height,
-                                                                         camera_preview_size2.width,
-                                                                         capture_ts);
-                        }
+                        rotate_frame_90(ys, us, vs);
+                        send_frame_rotated_90();
 
                     }
                     else if (CameraWrapper.camera_video_rotate_angle == VALUE_270)
                     {
 
-                        if (PREF__camera_get_preview_format.equals("YV12"))
-                        {
-                            if (data_new == null)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            else if (data_new.length < data.length)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            // FIX: Pass independent strides to native rotation
-                            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                            {
-                                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling YV12rotate270 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys + " us=" + us + " vs=" + vs);
-                            }
-                            data_new = YV12rotate270(data, data_new, camera_preview_size2.width,
-                                                     camera_preview_size2.height, ys, us, vs);
-                        }
-                        else
-                        {
-                            if (data_new == null)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            else if (data_new.length < data.length)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            // FIX: Pass yStride to NV21 rotation
-                            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                            {
-                                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling NV21rotate270 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys);
-                            }
-                            data_new = NV21rotate270(data, data_new, camera_preview_size2.width,
-                                                     camera_preview_size2.height, ys);
-                        }
-
-                        // A4: skip the raw copy on the H264 HW path (unused there).
-                        if (!is_h264_hw_encode_path())
-                        {
-                            MainActivity.video_buffer_2.rewind();
-                            MainActivity.video_buffer_2.put(data_new);
-                        }
-
-                        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                        {
-                            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling toxav_video_send_frame_uv_reversed_wrapper w=" + camera_preview_size2.height + " h=" + camera_preview_size2.width);
-                        }
-                        if (PREF__UV_reversed)
-                        {
-                            video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
-                                                                                                      tox_friend_by_public_key__wrapper(
-                                                                                                              Callstate.get().friend_pubkey),
-                                                                                                      camera_preview_size2.height,
-                                                                                                      camera_preview_size2.width,
-                                                                                                      capture_ts);
-
-                            if (video_send_res != 0)
-                            {
-                                Log.i(TAG, "video:006:res=" + video_send_res + ":" +
-                                           ToxVars.TOXAV_ERR_SEND_FRAME.value_str(video_send_res));
-                            }
-                        }
-                        else
-                        {
-                            HelperGeneric.toxav_video_send_frame_wrapper(data_new,
-                                                                         tox_friend_by_public_key__wrapper(
-                                                                                 Callstate.get().friend_pubkey),
-                                                                         camera_preview_size2.height,
-                                                                         camera_preview_size2.width,
-                                                                         capture_ts);
-                        }
+                        rotate_frame_270(ys, us, vs);
+                        send_frame_rotated_270();
                     }
                     else if (CameraWrapper.camera_video_rotate_angle == VALUE_180)
                     {
-                        if (PREF__camera_get_preview_format.equals("YV12"))
-                        {
-                            if (data_new == null)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            else if (data_new.length < data.length)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            // FIX: Pass independent strides to native rotation
-                            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                            {
-                                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling YV12rotate180 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys + " us=" + us + " vs=" + vs);
-                            }
-                            data_new = YV12rotate180(data, data_new, camera_preview_size2.width,
-                                                     camera_preview_size2.height, ys, us, vs);
-                        }
-                        else
-                        {
-                            if (data_new == null)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            else if (data_new.length < data.length)
-                            {
-                                data_new = new byte[data.length];
-                            }
-                            // FIX: Pass yStride to NV21 rotation
-                            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                            {
-                                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling NV21rotate180 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys);
-                            }
-                            data_new = NV21rotate180(data, data_new, camera_preview_size2.width,
-                                                     camera_preview_size2.height, ys);
-                        }
-
-
-                        // A4: skip the raw copy on the H264 HW path (unused there).
-                        if (!is_h264_hw_encode_path())
-                        {
-                            MainActivity.video_buffer_2.rewind();
-                            MainActivity.video_buffer_2.put(data_new);
-                        }
-
-                        // -------------------------------------------------
-                        // android has the order YVU (instead of YUV) !!
-                        // so we need to call ..._uv_reversed here
-                        // -------------------------------------------------
-                        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                        {
-                            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling toxav_video_send_frame_uv_reversed_wrapper w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height);
-                        }
-                        if (PREF__UV_reversed)
-                        {
-                            video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
-                                                                                                      tox_friend_by_public_key__wrapper(
-                                                                                                              Callstate.get().friend_pubkey),
-                                                                                                      camera_preview_size2.width,
-                                                                                                      camera_preview_size2.height,
-                                                                                                      capture_ts);
-
-                            if (video_send_res != 0)
-                            {
-                                Log.i(TAG, "video:007:res=" + video_send_res + ":" +
-                                           ToxVars.TOXAV_ERR_SEND_FRAME.value_str(video_send_res));
-                            }
-                        }
-                        else
-                        {
-                            HelperGeneric.toxav_video_send_frame_wrapper(data_new,
-                                                                         tox_friend_by_public_key__wrapper(
-                                                                                 Callstate.get().friend_pubkey),
-                                                                         camera_preview_size2.width,
-                                                                         camera_preview_size2.height,
-                                                                         capture_ts);
-                        }
+                        rotate_frame_180(ys, us, vs);
+                        send_frame_rotated_180();
                     }
                     else
                     {
-                        // A4: skip the raw copy on the H264 HW path (unused there).
-                        if (!is_h264_hw_encode_path())
-                        {
-                            MainActivity.video_buffer_2.rewind();
-                            MainActivity.video_buffer_2.put(data);
-                        }
-
-                        // -------------------------------------------------
-                        // android has the order YVU (instead of YUV) !!
-                        // so we need to call ..._uv_reversed here
-                        // -------------------------------------------------
-                        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                        {
-                            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling toxav_video_send_frame_uv_reversed_wrapper w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height);
-                        }
+                        copy_raw_frame();
                         if (PREF__UV_reversed)
                         {
                             video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data,
@@ -1056,34 +827,367 @@ public class CameraWrapper
                         }
                     }
 
-                    if (last_video_frame_sent == -1)
-                    {
-                        last_video_frame_sent = System.currentTimeMillis();
-                        count_video_frame_sent++;
-                    }
-                    else
-                    {
-                        if ((count_video_frame_sent > VALUE_20) ||
-                            ((last_video_frame_sent + VALUE_2000) < System.currentTimeMillis()))
-                        {
-                            VIDEO_FRAME_RATE_OUTGOING = (int) ((((float) count_video_frame_sent / ((float) (
-                                    (System.currentTimeMillis() - last_video_frame_sent) / VALUE_1000_0F))) / 1.0f) +
-                                                               VALUE_0_5);
-                            // Log.i(TAG, "VIDEO_FRAME_RATE_OUTGOING=" + VIDEO_FRAME_RATE_OUTGOING + " fps");
-                            update_fps();
-                            last_video_frame_sent = System.currentTimeMillis();
-                            count_video_frame_sent = -1;
-                        }
-
-                        count_video_frame_sent++;
-                    }
-
-                    use_frame = false;
+                    update_outgoing_fps();
                 }
             }
             else
             {
                 // Log.i(TAG, "onPreviewFrame:not sending video:Callstate.tox_call_state=" + Callstate.tox_call_state);
+            }
+        }
+
+        /** Part of sendOutgoingVideoFrame(): counts the outgoing video frames per second. */
+        private void update_outgoing_fps()
+        {
+            try
+            {
+                if (last_video_frame_sent == -1)
+                {
+                    last_video_frame_sent = System.currentTimeMillis();
+                    count_video_frame_sent++;
+                }
+                else
+                {
+                    if ((count_video_frame_sent > VALUE_20) ||
+                        ((last_video_frame_sent + VALUE_2000) < System.currentTimeMillis()))
+                    {
+                        VIDEO_FRAME_RATE_OUTGOING = (int) ((((float) count_video_frame_sent / ((float) (
+                                (System.currentTimeMillis() - last_video_frame_sent) / VALUE_1000_0F))) / 1.0f) +
+                                                           VALUE_0_5);
+                        // Log.i(TAG, "VIDEO_FRAME_RATE_OUTGOING=" + VIDEO_FRAME_RATE_OUTGOING + " fps");
+                        update_fps();
+                        last_video_frame_sent = System.currentTimeMillis();
+                        count_video_frame_sent = -1;
+                    }
+
+                    count_video_frame_sent++;
+                }
+
+                use_frame = false;
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
+        /** Part of sendOutgoingVideoFrame(): rotates the camera frame by 180 degrees. */
+        private void rotate_frame_180(final int ys, final int us, final int vs)
+        {
+            try
+            {
+                if (PREF__camera_get_preview_format.equals("YV12"))
+                {
+                    if (data_new == null)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    else if (data_new.length < data.length)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    // FIX: Pass independent strides to native rotation
+                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                    {
+                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling YV12rotate180 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys + " us=" + us + " vs=" + vs);
+                    }
+                    data_new = YV12rotate180(data, data_new, camera_preview_size2.width,
+                                             camera_preview_size2.height, ys, us, vs);
+                }
+                else
+                {
+                    if (data_new == null)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    else if (data_new.length < data.length)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    // FIX: Pass yStride to NV21 rotation
+                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                    {
+                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling NV21rotate180 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys);
+                    }
+                    data_new = NV21rotate180(data, data_new, camera_preview_size2.width,
+                                             camera_preview_size2.height, ys);
+                }
+
+
+                // A4: skip the raw copy on the H264 HW path (unused there).
+                if (!is_h264_hw_encode_path())
+                {
+                    MainActivity.video_buffer_2.rewind();
+                    MainActivity.video_buffer_2.put(data_new);
+                }
+
+                // -------------------------------------------------
+                // android has the order YVU (instead of YUV) !!
+                // so we need to call ..._uv_reversed here
+                // -------------------------------------------------
+                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                {
+                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling toxav_video_send_frame_uv_reversed_wrapper w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
+        /** Part of sendOutgoingVideoFrame(): sends the frame rotated by 180 degrees. */
+        private void send_frame_rotated_180()
+        {
+            try
+            {
+                if (PREF__UV_reversed)
+                {
+                    video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
+                                                                                              tox_friend_by_public_key__wrapper(
+                                                                                                      Callstate.get().friend_pubkey),
+                                                                                              camera_preview_size2.width,
+                                                                                              camera_preview_size2.height,
+                                                                                              capture_ts);
+
+                    if (video_send_res != 0)
+                    {
+                        Log.i(TAG, "video:007:res=" + video_send_res + ":" +
+                                   ToxVars.TOXAV_ERR_SEND_FRAME.value_str(video_send_res));
+                    }
+                }
+                else
+                {
+                    HelperGeneric.toxav_video_send_frame_wrapper(data_new,
+                                                                 tox_friend_by_public_key__wrapper(
+                                                                         Callstate.get().friend_pubkey),
+                                                                 camera_preview_size2.width,
+                                                                 camera_preview_size2.height,
+                                                                 capture_ts);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
+        /** Part of sendOutgoingVideoFrame(): rotates the camera frame by 90 degrees. */
+        private void rotate_frame_90(final int ys, final int us, final int vs)
+        {
+            try
+            {
+                if (PREF__camera_get_preview_format.equals("YV12"))
+                {
+                    if (data_new == null)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    else if (data_new.length < data.length)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    // FIX: Pass independent strides to native rotation
+                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                    {
+                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling YV12rotate90 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys + " us=" + us + " vs=" + vs);
+                    }
+                    data_new = YV12rotate90(data, data_new, camera_preview_size2.width,
+                                            camera_preview_size2.height, ys, us, vs);
+                }
+                else
+                {
+                    if (data_new == null)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    else if (data_new.length < data.length)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    // FIX: Pass yStride to NV21 rotation
+                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                    {
+                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling NV21rotate90 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys);
+                    }
+                    data_new = NV21rotate90(data, data_new, camera_preview_size2.width,
+                                            camera_preview_size2.height, ys);
+                }
+
+                // A4: skip the raw copy on the H264 HW path (unused there).
+                if (!is_h264_hw_encode_path())
+                {
+                    MainActivity.video_buffer_2.rewind();
+                    MainActivity.video_buffer_2.put(data_new);
+                }
+
+                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                {
+                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling toxav_video_send_frame_uv_reversed_wrapper w=" + camera_preview_size2.height + " h=" + camera_preview_size2.width);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
+        /** Part of sendOutgoingVideoFrame(): sends the frame rotated by 90 degrees. */
+        private void send_frame_rotated_90()
+        {
+            try
+            {
+                if (PREF__UV_reversed)
+                {
+                    video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
+                                                                                              tox_friend_by_public_key__wrapper(
+                                                                                                      Callstate.get().friend_pubkey),
+                                                                                              camera_preview_size2.height,
+                                                                                              camera_preview_size2.width,
+                                                                                              capture_ts);
+
+                    if (video_send_res != 0)
+                    {
+                        Log.i(TAG, "video:004:res=" + video_send_res + ":" +
+                                   ToxVars.TOXAV_ERR_SEND_FRAME.value_str(video_send_res));
+                    }
+                }
+                else
+                {
+                    HelperGeneric.toxav_video_send_frame_wrapper(data_new,
+                                                                 tox_friend_by_public_key__wrapper(
+                                                                         Callstate.get().friend_pubkey),
+                                                                 camera_preview_size2.height,
+                                                                 camera_preview_size2.width,
+                                                                 capture_ts);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
+        /** Part of sendOutgoingVideoFrame(): rotates the camera frame by 270 degrees. */
+        private void rotate_frame_270(final int ys, final int us, final int vs)
+        {
+            try
+            {
+                if (PREF__camera_get_preview_format.equals("YV12"))
+                {
+                    if (data_new == null)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    else if (data_new.length < data.length)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    // FIX: Pass independent strides to native rotation
+                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                    {
+                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling YV12rotate270 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys + " us=" + us + " vs=" + vs);
+                    }
+                    data_new = YV12rotate270(data, data_new, camera_preview_size2.width,
+                                             camera_preview_size2.height, ys, us, vs);
+                }
+                else
+                {
+                    if (data_new == null)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    else if (data_new.length < data.length)
+                    {
+                        data_new = new byte[data.length];
+                    }
+                    // FIX: Pass yStride to NV21 rotation
+                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                    {
+                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling NV21rotate270 w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height + " ys=" + ys);
+                    }
+                    data_new = NV21rotate270(data, data_new, camera_preview_size2.width,
+                                             camera_preview_size2.height, ys);
+                }
+
+                // A4: skip the raw copy on the H264 HW path (unused there).
+                if (!is_h264_hw_encode_path())
+                {
+                    MainActivity.video_buffer_2.rewind();
+                    MainActivity.video_buffer_2.put(data_new);
+                }
+
+                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                {
+                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling toxav_video_send_frame_uv_reversed_wrapper w=" + camera_preview_size2.height + " h=" + camera_preview_size2.width);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
+        /** Part of sendOutgoingVideoFrame(): sends the frame rotated by 270 degrees. */
+        private void send_frame_rotated_270()
+        {
+            try
+            {
+                if (PREF__UV_reversed)
+                {
+                    video_send_res = HelperGeneric.toxav_video_send_frame_uv_reversed_wrapper(data_new,
+                                                                                              tox_friend_by_public_key__wrapper(
+                                                                                                      Callstate.get().friend_pubkey),
+                                                                                              camera_preview_size2.height,
+                                                                                              camera_preview_size2.width,
+                                                                                              capture_ts);
+
+                    if (video_send_res != 0)
+                    {
+                        Log.i(TAG, "video:006:res=" + video_send_res + ":" +
+                                   ToxVars.TOXAV_ERR_SEND_FRAME.value_str(video_send_res));
+                    }
+                }
+                else
+                {
+                    HelperGeneric.toxav_video_send_frame_wrapper(data_new,
+                                                                 tox_friend_by_public_key__wrapper(
+                                                                         Callstate.get().friend_pubkey),
+                                                                 camera_preview_size2.height,
+                                                                 camera_preview_size2.width,
+                                                                 capture_ts);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
+        /** Part of sendOutgoingVideoFrame(): copies the raw frame when it is not sent by the hardware encoder. */
+        private void copy_raw_frame()
+        {
+            try
+            {
+                // A4: skip the raw copy on the H264 HW path (unused there).
+                if (!is_h264_hw_encode_path())
+                {
+                    MainActivity.video_buffer_2.rewind();
+                    MainActivity.video_buffer_2.put(data);
+                }
+
+                // -------------------------------------------------
+                // android has the order YVU (instead of YUV) !!
+                // so we need to call ..._uv_reversed here
+                // -------------------------------------------------
+                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                {
+                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "doInBackground:calling toxav_video_send_frame_uv_reversed_wrapper w=" + camera_preview_size2.width + " h=" + camera_preview_size2.height);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
             }
         }
 
