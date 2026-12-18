@@ -86,55 +86,7 @@ public class GroupMessageListFragment extends Fragment
         // Log.i(TAG, "onCreateView");
         View view = inflater.inflate(R.layout.group_message_list_layout, container, false);
         final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
-
-        reset_paging();
-
-        unread_messages_notice_button = view.findViewById(R.id.unread_messages_notice_button);
-        unread_messages_notice_button.setAnimation(null);
-        unread_messages_notice_button.setVisibility(View.INVISIBLE);
-        unread_messages_notice_button.setSupportBackgroundTintList(
-                (ContextCompat.getColorStateList(context_s, R.color.message_list_scroll_to_bottom_fab_bg_normal)));
-
-        GroupMessageListActivity mla = (GroupMessageListActivity) (getActivity());
-        if (mla != null)
-        {
-            current_group_id = mla.get_current_group_id();
-        }
-        // Log.i(TAG, "current_conf_id=" + current_conf_id);
-
-        // default is: at bottom
-        is_at_bottom = true;
-        faded_in = false;
-
-        markGroupMessagesRead();
-
-
-        HelperGeneric.perf_log(TAG, "group/frag:onCreateView:mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-
-        // B: snapshot the full count BEFORE the SELECT, so "counted => fetched": a message inserted
-        //    after this count is absent from the snapshot, so onResume sees a different count and
-        //    reloads. snapshotting AFTER the SELECT could count a row the SELECT missed (hidden forever).
-        messages_count_at_last_load = get_messages_count_full();
-        HelperGeneric.perf_log(TAG, "group/frag:onCreateView:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        HelperGeneric.incmsgflow_log(TAG, "group/onCreateView: count-before-select=" + messages_count_at_last_load);
-        perf_t = SystemClock.elapsedRealtime();
-        loadGroupMessages();
-        HelperGeneric.perf_log(TAG, "group/frag:onCreateView:get-messages rows=" + ((data_values != null) ? data_values.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        HelperGeneric.incmsgflow_log(TAG, "group/onCreateView: select rows=" + ((data_values != null) ? data_values.size() : -1));
-        perf_t = SystemClock.elapsedRealtime();
-
-        // --------------
-        // --------------
-        // --------------
-        adapter = new GroupMessagelistAdapter(view.getContext(), data_values);
-        listingsView = (com.l4digital.fastscroll.FastScrollRecyclerView) view.findViewById(R.id.msg_rv_list);
-
-        scrollDateHeader = (TextView) view.findViewById(R.id.scroll_date_header);
-        scrollDateHeader.setText("");
-        scrollDateHeader.setVisibility(View.INVISIBLE);
-        conversationDateHeader = new ConversationDateHeader(view.getContext(), scrollDateHeader);
+        on_create_view_setup(view, perf_t0);
 
         final LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getActivity());
         linearLayoutManager.setStackFromEnd(true); // pin to bottom element
@@ -324,6 +276,67 @@ public class GroupMessageListFragment extends Fragment
         return view;
     }
 
+    /** Part of onCreateView(): sets up the list view and loads the messages. */
+    private void on_create_view_setup(final View view, final long perf_t0)
+    {
+        try
+        {
+            long perf_t = perf_t0;
+
+            reset_paging();
+
+            unread_messages_notice_button = view.findViewById(R.id.unread_messages_notice_button);
+            unread_messages_notice_button.setAnimation(null);
+            unread_messages_notice_button.setVisibility(View.INVISIBLE);
+            unread_messages_notice_button.setSupportBackgroundTintList(
+                    (ContextCompat.getColorStateList(context_s, R.color.message_list_scroll_to_bottom_fab_bg_normal)));
+
+            GroupMessageListActivity mla = (GroupMessageListActivity) (getActivity());
+            if (mla != null)
+            {
+                current_group_id = mla.get_current_group_id();
+            }
+            // Log.i(TAG, "current_conf_id=" + current_conf_id);
+
+            // default is: at bottom
+            is_at_bottom = true;
+            faded_in = false;
+
+            markGroupMessagesRead();
+
+
+            HelperGeneric.perf_log(TAG, "group/frag:onCreateView:mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+
+            // B: snapshot the full count BEFORE the SELECT, so "counted => fetched": a message inserted
+            //    after this count is absent from the snapshot, so onResume sees a different count and
+            //    reloads. snapshotting AFTER the SELECT could count a row the SELECT missed (hidden forever).
+            messages_count_at_last_load = get_messages_count_full();
+            HelperGeneric.perf_log(TAG, "group/frag:onCreateView:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            HelperGeneric.incmsgflow_log(TAG, "group/onCreateView: count-before-select=" + messages_count_at_last_load);
+            perf_t = SystemClock.elapsedRealtime();
+            loadGroupMessages();
+            HelperGeneric.perf_log(TAG, "group/frag:onCreateView:get-messages rows=" + ((data_values != null) ? data_values.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            HelperGeneric.incmsgflow_log(TAG, "group/onCreateView: select rows=" + ((data_values != null) ? data_values.size() : -1));
+            perf_t = SystemClock.elapsedRealtime();
+
+            // --------------
+            // --------------
+            // --------------
+            adapter = new GroupMessagelistAdapter(view.getContext(), data_values);
+            listingsView = (com.l4digital.fastscroll.FastScrollRecyclerView) view.findViewById(R.id.msg_rv_list);
+
+            scrollDateHeader = (TextView) view.findViewById(R.id.scroll_date_header);
+            scrollDateHeader.setText("");
+            scrollDateHeader.setVisibility(View.INVISIBLE);
+            conversationDateHeader = new ConversationDateHeader(view.getContext(), scrollDateHeader);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     // ---- extracted from onCreateView ----
     private void bindGroupFastScrollListener()
     {
@@ -434,76 +447,7 @@ public class GroupMessageListFragment extends Fragment
         global_showing_anygroupview = true;
 
         Log.i(TAG, "onResume");
-        super.onResume();
-        final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
-
-        // C: skip the full reload when nothing changed while we were away
-        boolean reload_needed = (!is_data_loaded)
-                                || MainActivity.group_message_list_dirty_while_away
-                                || ((group_search_messages_text != null) && (group_search_messages_text.length() > 0));
-        // C: run the COUNT query only when the cheap checks above did not already force a reload.
-        //    capture its return value once and reuse it for the diagnostic log below: no second
-        //    COUNT query (saves resources, and avoids re-reading a DB that may have changed).
-        //    when the cheap checks already decided, count_full stays at count_last (not queried).
-        int count_full = messages_count_at_last_load;
-        if (!reload_needed)
-        {
-            count_full = get_messages_count_full();
-            reload_needed = (count_full != messages_count_at_last_load);
-        }
-        if (MainActivity.DEBUG_INCOMING_MSG_FLOW_LOGGING)
-        {
-            HelperGeneric.incmsgflow_log(TAG, "group/onResume: reload_needed=" + reload_needed +
-                                          " is_data_loaded=" + is_data_loaded +
-                                          " dirty=" + MainActivity.group_message_list_dirty_while_away +
-                                          " search=" + ((group_search_messages_text != null) && (group_search_messages_text.length() > 0)) +
-                                          " count_full=" + count_full + " count_last=" + messages_count_at_last_load);
-        }
-        if (reload_needed)
-        {
-            HelperGeneric.incmsgflow_log(TAG, "group/onResume: -> RELOAD");
-            try
-            {
-                // reset "new" flags for messages -------
-                if (orma != null)
-                {
-                    orma.updateGroupMessage().
-                            group_identifierEq(current_group_id.toLowerCase()).
-                            is_newEq(true).
-                            is_new(false).execute();
-                    // Log.i(TAG, "loading data:002");
-                }
-                // reset "new" flags for messages -------
-                HelperMsgNotification.update_msg_notification_unread_count();
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            HelperGeneric.perf_log(TAG, "group/frag:onResume:reload-check+mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-            update_all_messages(true, PREF__messageview_paging);
-            HelperGeneric.perf_log(TAG, "group/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-
-            // default is: at bottom
-            is_at_bottom = true;
-        }
-
-        else
-        {
-            // nothing changed: just rebind visible rows (cheap), no DB reload
-            HelperGeneric.incmsgflow_log(TAG, "group/onResume: -> REDRAW-ONLY (skip reload)");
-            HelperGeneric.perf_log(TAG, "group/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-            adapter.redraw_all_items();
-        }
-
-        is_data_loaded = true;
-
-        HelperGeneric.perf_log(TAG, "group/frag:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        on_resume_reload_if_needed();
         MainActivity.group_message_list_fragment = this;
         HelperGeneric.incmsgflow_log(TAG, "group/onResume: ref assigned");
 
@@ -516,6 +460,88 @@ public class GroupMessageListFragment extends Fragment
         {
             HelperGeneric.incmsgflow_log(TAG, "group/onResume: D-recheck -> RELOAD");
             update_all_messages(true, PREF__messageview_paging);
+        }
+    }
+
+    /** Part of onResume(): reloads the messages only when something changed. */
+    private void on_resume_reload_if_needed()
+    {
+        try
+        {
+            super.onResume();
+            final long perf_t0 = SystemClock.elapsedRealtime();
+            long perf_t = perf_t0;
+
+            // C: skip the full reload when nothing changed while we were away
+            boolean reload_needed = (!is_data_loaded)
+                                    || MainActivity.group_message_list_dirty_while_away
+                                    || ((group_search_messages_text != null) && (group_search_messages_text.length() > 0));
+            // C: run the COUNT query only when the cheap checks above did not already force a reload.
+            //    capture its return value once and reuse it for the diagnostic log below: no second
+            //    COUNT query (saves resources, and avoids re-reading a DB that may have changed).
+            //    when the cheap checks already decided, count_full stays at count_last (not queried).
+            int count_full = messages_count_at_last_load;
+            if (!reload_needed)
+            {
+                count_full = get_messages_count_full();
+                reload_needed = (count_full != messages_count_at_last_load);
+            }
+            if (MainActivity.DEBUG_INCOMING_MSG_FLOW_LOGGING)
+            {
+                HelperGeneric.incmsgflow_log(TAG, "group/onResume: reload_needed=" + reload_needed +
+                                              " is_data_loaded=" + is_data_loaded +
+                                              " dirty=" + MainActivity.group_message_list_dirty_while_away +
+                                              " search=" + ((group_search_messages_text != null) && (group_search_messages_text.length() > 0)) +
+                                              " count_full=" + count_full + " count_last=" + messages_count_at_last_load);
+            }
+            if (reload_needed)
+            {
+                HelperGeneric.incmsgflow_log(TAG, "group/onResume: -> RELOAD");
+                try
+                {
+                    // reset "new" flags for messages -------
+                    if (orma != null)
+                    {
+                        orma.updateGroupMessage().
+                                group_identifierEq(current_group_id.toLowerCase()).
+                                is_newEq(true).
+                                is_new(false).execute();
+                        // Log.i(TAG, "loading data:002");
+                    }
+                    // reset "new" flags for messages -------
+                    HelperMsgNotification.update_msg_notification_unread_count();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+
+                HelperGeneric.perf_log(TAG, "group/frag:onResume:reload-check+mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+                update_all_messages(true, PREF__messageview_paging);
+                HelperGeneric.perf_log(TAG, "group/frag:onResume:update_all_messages +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+
+                // default is: at bottom
+                is_at_bottom = true;
+            }
+
+            else
+            {
+                // nothing changed: just rebind visible rows (cheap), no DB reload
+                HelperGeneric.incmsgflow_log(TAG, "group/onResume: -> REDRAW-ONLY (skip reload)");
+                HelperGeneric.perf_log(TAG, "group/frag:onResume:redraw-only +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            perf_t = SystemClock.elapsedRealtime();
+                adapter.redraw_all_items();
+            }
+
+            is_data_loaded = true;
+
+            HelperGeneric.perf_log(TAG, "group/frag:onResume:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -722,26 +748,7 @@ public class GroupMessageListFragment extends Fragment
         final long perf_t0 = SystemClock.elapsedRealtime();
         long perf_t = perf_t0;
 
-        try
-        {
-            // reset "new" flags for messages -------
-            // C: searching does not mark the whole chat as read
-            if ((orma != null) && ((group_search_messages_text == null) || (group_search_messages_text.length() == 0)))
-            {
-                orma.updateGroupMessage().
-                        group_identifierEq(current_group_id.toLowerCase()).
-                        is_newEq(true).
-                        is_new(false).execute();
-            }
-            // reset "new" flags for messages -------
-            HelperMsgNotification.update_msg_notification_unread_count();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        HelperGeneric.perf_log(TAG, "group/load:mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        mark_group_messages_read(perf_t);
         perf_t = SystemClock.elapsedRealtime();
 
         // B: snapshot the full count BEFORE the SELECT (see onCreateView note): "counted => fetched".
@@ -796,6 +803,38 @@ public class GroupMessageListFragment extends Fragment
         MainActivity.group_message_list_dirty_while_away = false;
         HelperGeneric.incmsgflow_log(TAG, "group/update_all: done, dirty=false");
 
+    }
+
+    /** Part of update_all_messages(): marks the messages of this group as read. */
+    private void mark_group_messages_read(final long perf_t)
+    {
+        try
+        {
+            try
+            {
+                // reset "new" flags for messages -------
+                // C: searching does not mark the whole chat as read
+                if ((orma != null) && ((group_search_messages_text == null) || (group_search_messages_text.length() == 0)))
+                {
+                    orma.updateGroupMessage().
+                            group_identifierEq(current_group_id.toLowerCase()).
+                            is_newEq(true).
+                            is_new(false).execute();
+                }
+                // reset "new" flags for messages -------
+                HelperMsgNotification.update_msg_notification_unread_count();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            HelperGeneric.perf_log(TAG, "group/load:mark-read+notif +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private int get_messages_count_full()
