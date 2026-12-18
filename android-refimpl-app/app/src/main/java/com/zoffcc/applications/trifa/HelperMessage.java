@@ -926,71 +926,7 @@ public class HelperMessage
                             tox_group_peer_pubkey_syncer_02_name_txt = m.tox_group_peer_pubkey_syncer_02;
                         }
 
-                        String tox_group_peer_pubkey_syncer_03_name_txt = tox_group_peer_get_name__wrapper(m.group_identifier, m.tox_group_peer_pubkey_syncer_03);
-                        if ((tox_group_peer_pubkey_syncer_03_name_txt == null) || (tox_group_peer_pubkey_syncer_03_name_txt.equals("")) || (tox_group_peer_pubkey_syncer_03_name_txt.equals("-1")))
-                        {
-                            tox_group_peer_pubkey_syncer_03_name_txt = m.tox_group_peer_pubkey_syncer_03;
-                        }
-
-                        // @formatter:off
-                        final AlertDialog.Builder builder = new AlertDialog.Builder(c);
-                        builder.
-                                setMessage(
-                                        "id:"+m.id+"\n"+
-                                        "message_id_tox:"+m.message_id_tox+"\n"+
-                                        "direction:"+m.direction+"\n"+
-                                        "private_message:"+m.private_message+"\n"+
-                                        "was_synced:"+m.was_synced+"\n"+
-                                        "TRIFA_SYNC_TYPE:"+trfia_sync_type_to_str(m.TRIFA_SYNC_TYPE)+"\n"+
-                                        "sync_confirmations:"+m.sync_confirmations+"\n"+
-                                        "sync_1:"+tox_group_peer_pubkey_syncer_01_name_txt+"\n"+
-                                        "sync_1_sent_timestamp:"+m.tox_group_peer_pubkey_syncer_01_sent_timestamp+"\n"+
-                                        "sync_1_sent_timestamp:"+long_date_time_format_or_empty(m.tox_group_peer_pubkey_syncer_01_sent_timestamp)+"\n"+
-                                        "sync_2:"+tox_group_peer_pubkey_syncer_02_name_txt+"\n"+
-                                        "sync_2_sent_timestamp:"+m.tox_group_peer_pubkey_syncer_02_sent_timestamp+"\n"+
-                                        "sync_2_sent_timestamp:"+long_date_time_format_or_empty(m.tox_group_peer_pubkey_syncer_02_sent_timestamp)+"\n"+
-                                        "sync_3:"+tox_group_peer_pubkey_syncer_03_name_txt+"\n"+
-                                        "sync_3_sent_timestamp:"+m.tox_group_peer_pubkey_syncer_03_sent_timestamp+"\n"+
-                                        "sync_3_sent_timestamp:"+long_date_time_format_or_empty(m.tox_group_peer_pubkey_syncer_03_sent_timestamp)+"\n"+
-                                        "read:"+m.read+"\n"+
-                                        "tox_group_peer_pubkey:"+group_peer_pubkey_name_txt+"\n"+
-                                        "group_identifier:"+m.group_identifier+"\n"+
-                                        "is_new:"+m.is_new+"\n"+
-                                        "msg_id_hash:"+m.msg_id_hash+"\n"+
-                                        "sent_timestamp:"+m.sent_timestamp+"\n"+
-                                        "sent_timestamp:"+long_date_time_format_or_empty(m.sent_timestamp)+"\n"+
-                                        "rcvd_timestamp:"+m.rcvd_timestamp+"\n"+
-                                        "rcvd_timestamp:"+long_date_time_format_or_empty(m.rcvd_timestamp)+"\n"+
-                                        "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"+
-                                        "filename_fullpath:"+m.filename_fullpath+"\n"
-                                ).
-                                setTitle("Message Info").
-                                setCancelable(false).
-                                setPositiveButton("OK", new DialogInterface.OnClickListener()
-                                {
-                                    public void onClick(DialogInterface dialog, int id)
-                                    {
-                                        dialog.dismiss();
-                                    }
-                                }).
-                                setNegativeButton("Cancel", new DialogInterface.OnClickListener()
-                                {
-                                    public void onClick(DialogInterface dialog, int id)
-                                    {
-                                        dialog.dismiss();
-                                    }
-                                });
-
-                        final AlertDialog alert = builder.create();
-                        alert.show();
-                        try
-                        {
-                            TextView textView = (TextView)alert.getWindow().getDecorView().findViewById(android.R.id.message);
-                            textView.setTextIsSelectable(true);
-                        }
-                        catch(Exception e)
-                        {
-                        }
+                        show_group_message_dialog(c, m, group_peer_pubkey_name_txt, tox_group_peer_pubkey_syncer_01_name_txt, tox_group_peer_pubkey_syncer_02_name_txt);
                         // @formatter:on
                     }
                     catch (Exception e)
@@ -1015,6 +951,76 @@ public class HelperMessage
         catch (Exception e2)
         {
             e2.printStackTrace();
+        }
+    }
+
+    /** Part of show_select_group_message_info(): shows the details dialog of a group message. */
+    private static void show_group_message_dialog(final Context c, final GroupMessage m, final String group_peer_pubkey_name_txt, final String tox_group_peer_pubkey_syncer_01_name_txt, final String tox_group_peer_pubkey_syncer_02_name_txt) throws Exception
+    {
+        String tox_group_peer_pubkey_syncer_03_name_txt = tox_group_peer_get_name__wrapper(m.group_identifier, m.tox_group_peer_pubkey_syncer_03);
+        if ((tox_group_peer_pubkey_syncer_03_name_txt == null) || (tox_group_peer_pubkey_syncer_03_name_txt.equals("")) || (tox_group_peer_pubkey_syncer_03_name_txt.equals("-1")))
+        {
+            tox_group_peer_pubkey_syncer_03_name_txt = m.tox_group_peer_pubkey_syncer_03;
+        }
+
+        // @formatter:off
+        final AlertDialog.Builder builder = new AlertDialog.Builder(c);
+        builder.
+                setMessage(
+                        "id:"+m.id+"\n"+
+                        "message_id_tox:"+m.message_id_tox+"\n"+
+                        "direction:"+m.direction+"\n"+
+                        "private_message:"+m.private_message+"\n"+
+                        "was_synced:"+m.was_synced+"\n"+
+                        "TRIFA_SYNC_TYPE:"+trfia_sync_type_to_str(m.TRIFA_SYNC_TYPE)+"\n"+
+                        "sync_confirmations:"+m.sync_confirmations+"\n"+
+                        "sync_1:"+tox_group_peer_pubkey_syncer_01_name_txt+"\n"+
+                        "sync_1_sent_timestamp:"+m.tox_group_peer_pubkey_syncer_01_sent_timestamp+"\n"+
+                        "sync_1_sent_timestamp:"+long_date_time_format_or_empty(m.tox_group_peer_pubkey_syncer_01_sent_timestamp)+"\n"+
+                        "sync_2:"+tox_group_peer_pubkey_syncer_02_name_txt+"\n"+
+                        "sync_2_sent_timestamp:"+m.tox_group_peer_pubkey_syncer_02_sent_timestamp+"\n"+
+                        "sync_2_sent_timestamp:"+long_date_time_format_or_empty(m.tox_group_peer_pubkey_syncer_02_sent_timestamp)+"\n"+
+                        "sync_3:"+tox_group_peer_pubkey_syncer_03_name_txt+"\n"+
+                        "sync_3_sent_timestamp:"+m.tox_group_peer_pubkey_syncer_03_sent_timestamp+"\n"+
+                        "sync_3_sent_timestamp:"+long_date_time_format_or_empty(m.tox_group_peer_pubkey_syncer_03_sent_timestamp)+"\n"+
+                        "read:"+m.read+"\n"+
+                        "tox_group_peer_pubkey:"+group_peer_pubkey_name_txt+"\n"+
+                        "group_identifier:"+m.group_identifier+"\n"+
+                        "is_new:"+m.is_new+"\n"+
+                        "msg_id_hash:"+m.msg_id_hash+"\n"+
+                        "sent_timestamp:"+m.sent_timestamp+"\n"+
+                        "sent_timestamp:"+long_date_time_format_or_empty(m.sent_timestamp)+"\n"+
+                        "rcvd_timestamp:"+m.rcvd_timestamp+"\n"+
+                        "rcvd_timestamp:"+long_date_time_format_or_empty(m.rcvd_timestamp)+"\n"+
+                        "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"+
+                        "filename_fullpath:"+m.filename_fullpath+"\n"
+                ).
+                setTitle("Message Info").
+                setCancelable(false).
+                setPositiveButton("OK", new DialogInterface.OnClickListener()
+                {
+                    public void onClick(DialogInterface dialog, int id)
+                    {
+                        dialog.dismiss();
+                    }
+                }).
+                setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                {
+                    public void onClick(DialogInterface dialog, int id)
+                    {
+                        dialog.dismiss();
+                    }
+                });
+
+        final AlertDialog alert = builder.create();
+        alert.show();
+        try
+        {
+            TextView textView = (TextView)alert.getWindow().getDecorView().findViewById(android.R.id.message);
+            textView.setTextIsSelectable(true);
+        }
+        catch(Exception e)
+        {
         }
     }
 
@@ -1087,67 +1093,7 @@ public class HelperMessage
 
                 Iterator<Long> i = MainActivity.selected_messages_text_only.iterator();
 
-                if (i.hasNext())
-                {
-                    try
-                    {
-                        final Message m = (Message) orma.selectFromMessage().idEq(i.next()).get(0);
-
-                        // @formatter:off
-                        final AlertDialog.Builder builder = new AlertDialog.Builder(c);
-                        builder.
-                                setMessage(
-                                        "id:"+m.id+"\n"+
-                                        "message_id:"+m.message_id+"\n"+
-                                        "direction:"+m.direction+"\n"+
-                                        "state:"+m.state+"\n"+
-                                        "read:"+m.read+"\n"+
-                                        "msg_version:"+m.msg_version+"\n"+
-                                        "msg_at_relay:"+m.msg_at_relay+"\n"+
-                                        "sent_push:"+m.sent_push+"\n"+
-                                        "resend_count:"+m.resend_count+"\n"+
-                                        "send_retries:"+m.send_retries+"\n"+
-                                        "is_new:"+m.is_new+"\n"+
-                                        "msg_id_hash:"+m.msg_id_hash+"\n"+
-                                        "msg_idv3_hash:"+m.msg_idv3_hash+"\n"+
-                                        "sent_timestamp:"+m.sent_timestamp+"\n"+
-                                        "sent_timestamp_ms:"+m.sent_timestamp_ms+"\n"+
-                                        "sent_timestamp:"+long_date_time_format_or_empty(m.sent_timestamp)+"\n"+
-                                        "rcvd_timestamp:"+m.rcvd_timestamp+"\n"+
-                                        "rcvd_timestamp_ms:"+m.rcvd_timestamp_ms+"\n"+
-                                        "rcvd_timestamp:"+long_date_time_format_or_empty(m.rcvd_timestamp)+"\n"+
-                                        "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"
-                                           ).
-                                setTitle("Message Info").
-                                setCancelable(false).
-                                setPositiveButton("OK", new DialogInterface.OnClickListener()
-                                {
-                                    public void onClick(DialogInterface dialog, int id)
-                                    {
-                                        dialog.dismiss();
-                                    }
-                                }).
-                                setNegativeButton("Cancel", new DialogInterface.OnClickListener()
-                                {
-                                    public void onClick(DialogInterface dialog, int id)
-                                    {
-                                        dialog.dismiss();
-                                    }
-                                });
-
-                        final AlertDialog alert = builder.create();
-                        alert.show();
-                        // @formatter:on
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-
-                MainActivity.selected_messages.clear();
-                MainActivity.selected_messages_incoming_file.clear();
-                MainActivity.selected_messages_text_only.clear();
+                show_messages_dialog(c, i);
 
                 try
                 {
@@ -1161,115 +1107,7 @@ public class HelperMessage
             }
             else // --  filetransfer message --
             {
-                // sort ascending (lowest ID on top)
-                Collections.sort(MainActivity.selected_messages, new Comparator<Long>()
-                {
-                    public int compare(Long o1, Long o2)
-                    {
-                        return o1.compareTo(o2);
-                    }
-                });
-
-                Iterator<Long> i = MainActivity.selected_messages.iterator();
-
-                if (i.hasNext())
-                {
-                    try
-                    {
-                        final Message m = (Message) orma.selectFromMessage().idEq(i.next()).get(0);
-                        Filetransfer f = null;
-                        try
-                        {
-                            f = (Filetransfer) orma.selectFromFiletransfer().idEq(m.filetransfer_id).get(0);
-                        }
-                        catch (Exception e)
-                        {
-                        }
-
-                        // @formatter:off
-                        String ft_data="** NULL **"+"\n";
-                        if (f != null)
-                        {
-                            ft_data = "id:"+f.id+"\n"+
-                                      "message_id:"+f.message_id+"\n"+
-                                      "kind:"+f.kind+"\n"+
-                                      "state:"+f.state+"\n"+
-                                      "direction:"+f.direction+"\n"+
-                                      "file_number:"+f.file_number+"\n"+
-                                      "ft_accepted:"+f.ft_accepted+"\n"+
-                                      "ft_outgoing_started:"+f.ft_outgoing_started+"\n"+
-                                      "filesize:"+f.filesize+"\n"+
-                                      "current_position:"+f.current_position+"\n"+
-                                      "path_name:"+f.path_name+"\n"+
-                                      "storage_frame_work:"+f.storage_frame_work+"\n"
-                                      ;
-                        }
-
-                        final AlertDialog.Builder builder = new AlertDialog.Builder(c);
-                        builder.
-                                setMessage(
-                                        "  ------------ MSG ------------  \n"+
-                                        "id:"+m.id+"\n"+
-                                        "message_id:"+m.message_id+"\n"+
-                                        "direction:"+m.direction+"\n"+
-                                        "state:"+m.state+"\n"+
-                                        "read:"+m.read+"\n"+
-                                        "msg_version:"+m.msg_version+"\n"+
-                                        "msg_at_relay:"+m.msg_at_relay+"\n"+
-                                        "sent_push:"+m.sent_push+"\n"+
-                                        "resend_count:"+m.resend_count+"\n"+
-                                        "send_retries:"+m.send_retries+"\n"+
-                                        "is_new:"+m.is_new+"\n"+
-                                        "msg_id_hash:"+m.msg_id_hash+"\n"+
-                                        "msg_idv3_hash:"+m.msg_idv3_hash+"\n"+
-                                        "sent_timestamp:"+m.sent_timestamp+"\n"+
-                                        "sent_timestamp_ms:"+m.sent_timestamp_ms+"\n"+
-                                        "sent_timestamp:"+long_date_time_format_or_empty(m.sent_timestamp)+"\n"+
-                                        "rcvd_timestamp:"+m.rcvd_timestamp+"\n"+
-                                        "rcvd_timestamp_ms:"+m.rcvd_timestamp_ms+"\n"+
-                                        "rcvd_timestamp:"+long_date_time_format_or_empty(m.rcvd_timestamp)+"\n"+
-                                        "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"+
-                                        "  ------------ FTM ------------  \n"+
-                                        "ft_outgoing_queued:"+m.ft_outgoing_queued+"\n"+
-                                        "ft_outgoing_started:"+m.ft_outgoing_started+"\n"+
-                                        "ft_accepted:"+m.ft_accepted+"\n"+
-                                        "storage_frame_work:"+m.storage_frame_work+"\n"+
-                                        "filetransfer_id:"+m.filetransfer_id+"\n"+
-                                        "filedb_id:"+m.filedb_id+"\n"+
-                                        "filename_fullpath:"+m.filename_fullpath+"\n"+
-                                        "  ------------ FTR ------------  \n"+
-                                        ft_data
-                                ).
-                                setTitle("Filetransfer Info").
-                                setCancelable(false).
-                                setPositiveButton("OK", new DialogInterface.OnClickListener()
-                                {
-                                    public void onClick(DialogInterface dialog, int id)
-                                    {
-                                        dialog.dismiss();
-                                    }
-                                }).
-                                setNegativeButton("Cancel", new DialogInterface.OnClickListener()
-                                {
-                                    public void onClick(DialogInterface dialog, int id)
-                                    {
-                                        dialog.dismiss();
-                                    }
-                                });
-
-                        final AlertDialog alert = builder.create();
-                        alert.show();
-                        // @formatter:on
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-
-                MainActivity.selected_messages.clear();
-                MainActivity.selected_messages_incoming_file.clear();
-                MainActivity.selected_messages_text_only.clear();
+                collect_selected_messages(c);
 
                 try
                 {
@@ -1286,6 +1124,192 @@ public class HelperMessage
         {
             e2.printStackTrace();
         }
+    }
+
+    /** Part of show_select_message_info(): collects the selected messages sorted by id. */
+    private static void collect_selected_messages(final Context c) throws Exception
+    {
+        // sort ascending (lowest ID on top)
+        Collections.sort(MainActivity.selected_messages, new Comparator<Long>()
+        {
+            public int compare(Long o1, Long o2)
+            {
+                return o1.compareTo(o2);
+            }
+        });
+
+        Iterator<Long> i = MainActivity.selected_messages.iterator();
+
+        if (i.hasNext())
+        {
+            try
+            {
+                final Message m = (Message) orma.selectFromMessage().idEq(i.next()).get(0);
+                Filetransfer f = null;
+                try
+                {
+                    f = (Filetransfer) orma.selectFromFiletransfer().idEq(m.filetransfer_id).get(0);
+                }
+                catch (Exception e)
+                {
+                }
+
+                // @formatter:off
+                String ft_data="** NULL **"+"\n";
+                if (f != null)
+                {
+                    ft_data = "id:"+f.id+"\n"+
+                              "message_id:"+f.message_id+"\n"+
+                              "kind:"+f.kind+"\n"+
+                              "state:"+f.state+"\n"+
+                              "direction:"+f.direction+"\n"+
+                              "file_number:"+f.file_number+"\n"+
+                              "ft_accepted:"+f.ft_accepted+"\n"+
+                              "ft_outgoing_started:"+f.ft_outgoing_started+"\n"+
+                              "filesize:"+f.filesize+"\n"+
+                              "current_position:"+f.current_position+"\n"+
+                              "path_name:"+f.path_name+"\n"+
+                              "storage_frame_work:"+f.storage_frame_work+"\n"
+                              ;
+                }
+
+                show_message_dialog(c, m, ft_data);
+                // @formatter:on
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
+        MainActivity.selected_messages.clear();
+        MainActivity.selected_messages_incoming_file.clear();
+        MainActivity.selected_messages_text_only.clear();
+    }
+
+    /** Part of show_select_message_info(): shows the details dialog of a message. */
+    private static void show_message_dialog(final Context c, final Message m, final String ft_data) throws Exception
+    {
+        final AlertDialog.Builder builder = new AlertDialog.Builder(c);
+        builder.
+                setMessage(
+                        "  ------------ MSG ------------  \n"+
+                        "id:"+m.id+"\n"+
+                        "message_id:"+m.message_id+"\n"+
+                        "direction:"+m.direction+"\n"+
+                        "state:"+m.state+"\n"+
+                        "read:"+m.read+"\n"+
+                        "msg_version:"+m.msg_version+"\n"+
+                        "msg_at_relay:"+m.msg_at_relay+"\n"+
+                        "sent_push:"+m.sent_push+"\n"+
+                        "resend_count:"+m.resend_count+"\n"+
+                        "send_retries:"+m.send_retries+"\n"+
+                        "is_new:"+m.is_new+"\n"+
+                        "msg_id_hash:"+m.msg_id_hash+"\n"+
+                        "msg_idv3_hash:"+m.msg_idv3_hash+"\n"+
+                        "sent_timestamp:"+m.sent_timestamp+"\n"+
+                        "sent_timestamp_ms:"+m.sent_timestamp_ms+"\n"+
+                        "sent_timestamp:"+long_date_time_format_or_empty(m.sent_timestamp)+"\n"+
+                        "rcvd_timestamp:"+m.rcvd_timestamp+"\n"+
+                        "rcvd_timestamp_ms:"+m.rcvd_timestamp_ms+"\n"+
+                        "rcvd_timestamp:"+long_date_time_format_or_empty(m.rcvd_timestamp)+"\n"+
+                        "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"+
+                        "  ------------ FTM ------------  \n"+
+                        "ft_outgoing_queued:"+m.ft_outgoing_queued+"\n"+
+                        "ft_outgoing_started:"+m.ft_outgoing_started+"\n"+
+                        "ft_accepted:"+m.ft_accepted+"\n"+
+                        "storage_frame_work:"+m.storage_frame_work+"\n"+
+                        "filetransfer_id:"+m.filetransfer_id+"\n"+
+                        "filedb_id:"+m.filedb_id+"\n"+
+                        "filename_fullpath:"+m.filename_fullpath+"\n"+
+                        "  ------------ FTR ------------  \n"+
+                        ft_data
+                ).
+                setTitle("Filetransfer Info").
+                setCancelable(false).
+                setPositiveButton("OK", new DialogInterface.OnClickListener()
+                {
+                    public void onClick(DialogInterface dialog, int id)
+                    {
+                        dialog.dismiss();
+                    }
+                }).
+                setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                {
+                    public void onClick(DialogInterface dialog, int id)
+                    {
+                        dialog.dismiss();
+                    }
+                });
+
+        final AlertDialog alert = builder.create();
+        alert.show();
+    }
+
+    /** Part of show_select_message_info(): shows the details dialog of several messages. */
+    private static void show_messages_dialog(final Context c, final Iterator<Long> i) throws Exception
+    {
+        if (i.hasNext())
+        {
+            try
+            {
+                final Message m = (Message) orma.selectFromMessage().idEq(i.next()).get(0);
+
+                // @formatter:off
+                final AlertDialog.Builder builder = new AlertDialog.Builder(c);
+                builder.
+                        setMessage(
+                                "id:"+m.id+"\n"+
+                                "message_id:"+m.message_id+"\n"+
+                                "direction:"+m.direction+"\n"+
+                                "state:"+m.state+"\n"+
+                                "read:"+m.read+"\n"+
+                                "msg_version:"+m.msg_version+"\n"+
+                                "msg_at_relay:"+m.msg_at_relay+"\n"+
+                                "sent_push:"+m.sent_push+"\n"+
+                                "resend_count:"+m.resend_count+"\n"+
+                                "send_retries:"+m.send_retries+"\n"+
+                                "is_new:"+m.is_new+"\n"+
+                                "msg_id_hash:"+m.msg_id_hash+"\n"+
+                                "msg_idv3_hash:"+m.msg_idv3_hash+"\n"+
+                                "sent_timestamp:"+m.sent_timestamp+"\n"+
+                                "sent_timestamp_ms:"+m.sent_timestamp_ms+"\n"+
+                                "sent_timestamp:"+long_date_time_format_or_empty(m.sent_timestamp)+"\n"+
+                                "rcvd_timestamp:"+m.rcvd_timestamp+"\n"+
+                                "rcvd_timestamp_ms:"+m.rcvd_timestamp_ms+"\n"+
+                                "rcvd_timestamp:"+long_date_time_format_or_empty(m.rcvd_timestamp)+"\n"+
+                                "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"
+                                   ).
+                        setTitle("Message Info").
+                        setCancelable(false).
+                        setPositiveButton("OK", new DialogInterface.OnClickListener()
+                        {
+                            public void onClick(DialogInterface dialog, int id)
+                            {
+                                dialog.dismiss();
+                            }
+                        }).
+                        setNegativeButton("Cancel", new DialogInterface.OnClickListener()
+                        {
+                            public void onClick(DialogInterface dialog, int id)
+                            {
+                                dialog.dismiss();
+                            }
+                        });
+
+                final AlertDialog alert = builder.create();
+                alert.show();
+                // @formatter:on
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
+        MainActivity.selected_messages.clear();
+        MainActivity.selected_messages_incoming_file.clear();
+        MainActivity.selected_messages_text_only.clear();
     }
 
     static void save_selected_messages(Context c)
