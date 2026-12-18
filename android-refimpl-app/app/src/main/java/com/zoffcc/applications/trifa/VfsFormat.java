@@ -113,11 +113,11 @@ final class VfsFormat
     }
 
     /**
-     * "842 MB", "2.4 MB", "186 KB", "12 B": see HelperGeneric.format_bytes_for_ui().
+     * "842 MB", "2.4 MB", "186 KB", "12 B": see UiFormat.format_bytes_for_ui().
      */
     static String format_size(long bytes)
     {
-        return HelperGeneric.format_bytes_for_ui(bytes);
+        return UiFormat.format_bytes_for_ui(bytes);
     }
 
     /**

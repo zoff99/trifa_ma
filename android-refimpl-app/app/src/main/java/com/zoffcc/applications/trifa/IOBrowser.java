@@ -370,7 +370,7 @@ public class IOBrowser extends ListActivity
                 {
                     icon.setImageResource(R.drawable.iobrowser_text);
                     // the same size text as everywhere else in the app (rounded, not cut off)
-                    filesize.setText(HelperGeneric.format_bytes_for_ui(f.length()));
+                    filesize.setText(UiFormat.format_bytes_for_ui(f.length()));
                 }
             }
             catch (Exception e)

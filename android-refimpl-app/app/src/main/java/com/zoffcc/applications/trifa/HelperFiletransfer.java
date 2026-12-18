@@ -351,10 +351,10 @@ public class HelperFiletransfer
         }
     }
 
-    /** Human readable transfer speed, see HelperGeneric.format_bytes_per_second_for_ui(). */
+    /** Human readable transfer speed, see UiFormat.format_bytes_per_second_for_ui(). */
     public static String format_speed(float bytes_per_second)
     {
-        return HelperGeneric.format_bytes_per_second_for_ui(bytes_per_second);
+        return UiFormat.format_bytes_per_second_for_ui(bytes_per_second);
     }
 
     public static long get_filetransfer_filenum_from_id(long filetransfer_id)

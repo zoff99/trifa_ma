@@ -92,7 +92,7 @@ import static com.zoffcc.applications.trifa.HelperGeneric.display_toast;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 import static com.zoffcc.applications.trifa.HelperGeneric.get_trifa_build_str;
 import static com.zoffcc.applications.trifa.HelperGeneric.import_toxsave_file_unsecure;
-import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format_for_filename;
+import static com.zoffcc.applications.trifa.UiFormat.long_date_time_format_for_filename;
 import static com.zoffcc.applications.trifa.HelperGeneric.touch;
 import static com.zoffcc.applications.trifa.IOBrowser.getFilesInDir;
 import static com.zoffcc.applications.trifa.MainActivity.MAIN_DB_NAME;
@@ -2847,7 +2847,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                         // Log.i(TAG, "files_and_sizes_in_dir:file name=" + file.getName());
                         // Log.i(TAG, "files_and_sizes_in_dir:file len=" + file.length());
                         ret.append("\n").append(file.getName()).append("  \t").append(
-                                HelperGeneric.format_bytes_for_ui(file.length()));
+                                UiFormat.format_bytes_for_ui(file.length()));
                         size_sum = size_sum + file.length();
                         // Log.i(TAG, "files_and_sizes_in_dir:size_sum=" + size_sum);
                     }
@@ -2867,7 +2867,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             e.printStackTrace();
         }
 
-        ret.append("\nSize:  ").append(HelperGeneric.format_bytes_for_ui(size_sum));
+        ret.append("\nSize:  ").append(UiFormat.format_bytes_for_ui(size_sum));
 
         return ret.toString();
     }

@@ -897,16 +897,16 @@ public class NetProfiler extends AppCompatActivity
 
     // --- Formatting & Math Helpers ---
 
-    /** Human readable size, see HelperGeneric.format_bytes_for_ui(). */
+    /** Human readable size, see UiFormat.format_bytes_for_ui(). */
     public static String formatBytes(long bytes)
     {
-        return HelperGeneric.format_bytes_for_ui(bytes);
+        return UiFormat.format_bytes_for_ui(bytes);
     }
 
-    /** Human readable speed, see HelperGeneric.format_bytes_per_second_for_ui(). */
+    /** Human readable speed, see UiFormat.format_bytes_per_second_for_ui(). */
     public static String formatRate(long bytesPerSec)
     {
-        return HelperGeneric.format_bytes_per_second_for_ui(bytesPerSec);
+        return UiFormat.format_bytes_per_second_for_ui(bytesPerSec);
     }
 
     public static String formatCycles(long cps)

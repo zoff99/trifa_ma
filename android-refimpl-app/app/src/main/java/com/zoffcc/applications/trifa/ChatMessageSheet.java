@@ -15,7 +15,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.zoffcc.applications.sorm.Message;
 
 import static com.zoffcc.applications.trifa.HelperFriend.get_friend_name_from_pubkey;
-import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format_or_empty;
+import static com.zoffcc.applications.trifa.UiFormat.long_date_time_format_or_empty;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_FILE;
 
 /**

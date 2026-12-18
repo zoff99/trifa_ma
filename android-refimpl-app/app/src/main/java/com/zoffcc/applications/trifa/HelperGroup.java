@@ -623,7 +623,7 @@ public class HelperGroup
     {
         try
         {
-            final String short_id = HelperGeneric.pubkey_short_for_ui(group_identifier,
+            final String short_id = UiFormat.pubkey_short_for_ui(group_identifier,
                                                                       HelperGeneric.PUBKEY_SHORT_UI_ID_LEN);
             if (uppercase_result)
             {

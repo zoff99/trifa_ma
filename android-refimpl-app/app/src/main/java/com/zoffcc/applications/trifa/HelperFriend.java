@@ -705,7 +705,7 @@ public class HelperFriend
                 f.TOX_CONNECTION = 0;
                 f.TOX_CONNECTION_on_off = HelperGeneric.get_toxconnection_wrapper(f.TOX_CONNECTION);
                 // set name as the first 5 char of the publickey (until we get a proper name)
-                f.name = HelperGeneric.pubkey_short_for_ui(friend_public_key, HelperGeneric.PUBKEY_SHORT_UI_NAME_LEN);
+                f.name = UiFormat.pubkey_short_for_ui(friend_public_key, HelperGeneric.PUBKEY_SHORT_UI_NAME_LEN);
                 f.avatar_pathname = null;
                 f.avatar_filename = null;
                 f.capabilities = 0;
@@ -956,7 +956,7 @@ public class HelperFriend
             try
             {
                 // set name as the first 5 char of the publickey (until we get a name sent from friend)
-                f.name = HelperGeneric.pubkey_short_for_ui(friend_public_key, HelperGeneric.PUBKEY_SHORT_UI_NAME_LEN);
+                f.name = UiFormat.pubkey_short_for_ui(friend_public_key, HelperGeneric.PUBKEY_SHORT_UI_NAME_LEN);
             }
             catch (Exception e)
             {
@@ -1033,7 +1033,7 @@ public class HelperFriend
             try
             {
                 // set name as the first 5 char of the publickey (until we get a name sent from friend)
-                f.name = HelperGeneric.pubkey_short_for_ui(friend_public_key, HelperGeneric.PUBKEY_SHORT_UI_NAME_LEN);
+                f.name = UiFormat.pubkey_short_for_ui(friend_public_key, HelperGeneric.PUBKEY_SHORT_UI_NAME_LEN);
             }
             catch (Exception e)
             {

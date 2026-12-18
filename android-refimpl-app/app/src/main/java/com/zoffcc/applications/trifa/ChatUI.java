@@ -738,7 +738,7 @@ final class ChatUI
      */
     static String shortPeerId(String pubkey)
     {
-        return HelperGeneric.pubkey_short_for_ui(pubkey, HelperGeneric.PUBKEY_SHORT_UI_ID_LEN);
+        return UiFormat.pubkey_short_for_ui(pubkey, HelperGeneric.PUBKEY_SHORT_UI_ID_LEN);
 
 
 
@@ -1032,10 +1032,10 @@ final class ChatUI
         }
     }
 
-    /** Human readable file size, see HelperGeneric.format_bytes_for_ui(). */
+    /** Human readable file size, see UiFormat.format_bytes_for_ui(). */
     static String ftSize(long bytes)
     {
-        return HelperGeneric.format_bytes_for_ui(bytes);
+        return UiFormat.format_bytes_for_ui(bytes);
     }
 
     /** Short type label ("PDF", "Image", ...) for ongoing file-transfer bubbles. */

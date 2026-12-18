@@ -95,7 +95,7 @@ import static com.zoffcc.applications.trifa.HelperGeneric.display_toast;
 import static com.zoffcc.applications.trifa.HelperGeneric.do_fade_anim_on_fab;
 import static com.zoffcc.applications.trifa.HelperGeneric.get_g_opts;
 import static com.zoffcc.applications.trifa.HelperGeneric.get_uniq_tmp_filename;
-import static com.zoffcc.applications.trifa.HelperGeneric.seconds_time_format_or_empty;
+import static com.zoffcc.applications.trifa.UiFormat.seconds_time_format_or_empty;
 import static com.zoffcc.applications.trifa.HelperGeneric.set_g_opts;
 import static com.zoffcc.applications.trifa.HelperMessage.insert_into_message_db;
 import static com.zoffcc.applications.trifa.HelperMsgNotification.change_msg_notification;

@@ -94,7 +94,7 @@ import static com.zoffcc.applications.trifa.CustomVideoImageView.video_output_or
 import static com.zoffcc.applications.trifa.HeadsetStateReceiver.isBluetoothConnected;
 import static com.zoffcc.applications.trifa.HelperFriend.main_get_friend;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
-import static com.zoffcc.applications.trifa.HelperGeneric.format_timeduration_from_seconds;
+import static com.zoffcc.applications.trifa.UiFormat.format_timeduration_from_seconds;
 import static com.zoffcc.applications.trifa.AudioRouting.reset_audio_mode;
 import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_ear;
 import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_headset;

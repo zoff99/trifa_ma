@@ -296,7 +296,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
                 else
                 {
                     peer_name_text.setText(peer_name + " / " +
-                                           HelperGeneric.pubkey_short_for_ui(message__tox_peerpubkey,
+                                           UiFormat.pubkey_short_for_ui(message__tox_peerpubkey,
                                                                               HelperGeneric.PUBKEY_SHORT_UI_ID_LEN));
                 }
             }

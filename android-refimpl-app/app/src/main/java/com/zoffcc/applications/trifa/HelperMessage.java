@@ -46,7 +46,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import static com.zoffcc.applications.trifa.HelperFriend.send_friend_msg_receipt_v2_wrapper;
 import static com.zoffcc.applications.trifa.HelperGeneric.hexstring_to_bytebuffer;
-import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format_or_empty;
+import static com.zoffcc.applications.trifa.UiFormat.long_date_time_format_or_empty;
 import static com.zoffcc.applications.trifa.HelperGeneric.trfia_sync_type_to_str;
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_peer_get_name__wrapper;
 import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;

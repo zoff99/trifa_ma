@@ -468,7 +468,7 @@ public class HelperFullExport
     {
         String text = c.getString(R.string.full_export_notification_exporting_text,
                                   file_index, file_count, file_name,
-                                  HelperGeneric.format_bytes_for_ui(file_bytes_read));
+                                  UiFormat.format_bytes_for_ui(file_bytes_read));
 
         int progress_percent = -1;
         if (total_source_bytes > 0)

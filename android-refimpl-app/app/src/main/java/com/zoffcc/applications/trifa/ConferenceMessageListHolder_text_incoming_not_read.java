@@ -626,7 +626,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             try
             {
                 peer_name_text.setText(peer_name + " / " +
-                                       HelperGeneric.pubkey_short_for_ui(message__tox_peerpubkey,
+                                       UiFormat.pubkey_short_for_ui(message__tox_peerpubkey,
                                                                           HelperGeneric.PUBKEY_SHORT_UI_ID_LEN));
             }
             catch (Exception e2)

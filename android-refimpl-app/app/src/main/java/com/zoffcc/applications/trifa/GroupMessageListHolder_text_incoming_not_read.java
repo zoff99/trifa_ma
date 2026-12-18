@@ -648,7 +648,7 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
                 else
                 {
                     peer_name_text.setText(peer_name + " / " +
-                                           HelperGeneric.pubkey_short_for_ui(message__tox_peerpubkey,
+                                           UiFormat.pubkey_short_for_ui(message__tox_peerpubkey,
                                                                               HelperGeneric.PUBKEY_SHORT_UI_ID_LEN));
                 }
             }

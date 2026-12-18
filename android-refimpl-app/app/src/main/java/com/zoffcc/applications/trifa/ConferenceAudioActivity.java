@@ -1230,7 +1230,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 }
                 else
                 {
-                    name2 = HelperGeneric.pubkey_short_for_ui(peer_pubkey, HelperGeneric.PUBKEY_SHORT_UI_NAME_LEN);
+                    name2 = UiFormat.pubkey_short_for_ui(peer_pubkey, HelperGeneric.PUBKEY_SHORT_UI_NAME_LEN);
                 }
 
                 try
@@ -1363,7 +1363,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 }
                 else
                 {
-                    name2 = HelperGeneric.pubkey_short_for_ui(peer_pubkey, HelperGeneric.PUBKEY_SHORT_UI_NAME_LEN);
+                    name2 = UiFormat.pubkey_short_for_ui(peer_pubkey, HelperGeneric.PUBKEY_SHORT_UI_NAME_LEN);
                 }
 
                 try

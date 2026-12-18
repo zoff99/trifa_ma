@@ -423,6 +423,6 @@ final class GroupImageSendConfirm
             return a.getString(R.string.chat_group_send_unknown_size);
         }
         // the same size text as everywhere else in the app
-        return HelperGeneric.format_bytes_for_ui(bytes);
+        return UiFormat.format_bytes_for_ui(bytes);
     }
 }
