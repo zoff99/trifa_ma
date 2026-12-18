@@ -227,7 +227,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
         }
     }
 
-    /** Creates the player and starts it as soon as it is ready. */
+    /** Creates the player. When it is ready it shows the first picture and waits for play. */
     private void prepare_player()
     {
         try
@@ -276,7 +276,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
                     }
                     prepared = true;
                     duration_view.setText(ChatVoicePlayerView.format_time(mp.getDuration()));
-                    start_playing();
+                    show_paused_at_start();
                 }
             });
             media_player.setOnCompletionListener(new MediaPlayer.OnCompletionListener()
@@ -318,6 +318,30 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
         catch (Exception e)
         {
             return false;
+        }
+    }
+
+    /**
+     * The video does not start by itself: the first picture is shown with the
+     * play button in the middle, and the user starts it with a tap.
+     */
+    private void show_paused_at_start()
+    {
+        try
+        {
+            if ((media_player == null) || (!prepared))
+            {
+                return;
+            }
+            // a seek while the player is only prepared makes it draw one picture
+            media_player.seekTo(0);
+            handler.removeCallbacks(progress_tick);
+            center_play.setVisibility(View.VISIBLE);
+            update_progress();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
