@@ -235,6 +235,85 @@ public class ImageviewerActivity extends AppCompatActivity
         // Fallback: If no images were found in DB but we have a filename, show just that one
         if (imageMessages.isEmpty())
         {
+            show_single_image(image_filename, file_uri_extra, storage_frame_work);
+            currentImageIndex = 0;
+        }
+
+        if (currentImageIndex == -1)
+        {
+            currentImageIndex = 0;
+        }
+
+        setup_pager_and_buttons(recyclerView, btnShare, currentImageIndex);
+    }
+
+    /** Part of onCreate(): sets up the image pager and the share and info buttons. */
+    private void setup_pager_and_buttons(final RecyclerView recyclerView, final ImageButton btnShare, final int currentImageIndex)
+    {
+        try
+        {
+            layoutManager = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+            recyclerView.setLayoutManager(layoutManager);
+            recyclerView.setClipChildren(false);
+            recyclerView.setClipToPadding(false);
+
+            PagerSnapHelper snapHelper = new PagerSnapHelper();
+            snapHelper.attachToRecyclerView(recyclerView);
+
+            ImageViewerPagerAdapter adapter = new ImageViewerPagerAdapter(this, imageMessages);
+            recyclerView.setAdapter(adapter);
+
+            layoutManager.scrollToPositionWithOffset(currentImageIndex, 0);
+
+            // Show info for initial image
+            updateBottomInfo(currentImageIndex);
+
+            // Update info when user swipes to a different image
+            bindImageScrollListener(recyclerView);
+
+            // --- Share Button Logic ---
+            btnShare.setOnClickListener(v ->
+                                        {
+                                            int currentPosition = layoutManager.findFirstCompletelyVisibleItemPosition();
+                                            if (currentPosition == RecyclerView.NO_POSITION)
+                                            {
+                                                currentPosition = layoutManager.findFirstVisibleItemPosition();
+                                            }
+                                            if (currentPosition >= 0 && currentPosition < imageMessages.size())
+                                            {
+                                                Message_for_img msg = imageMessages.get(currentPosition);
+                                                shareImage(msg);
+                                            }
+                                        });
+
+            // --- Show in chat Button Logic ---
+            bind_show_in_chat_button();
+
+            // --- Info Button Logic ---
+            btnInfo.setOnClickListener(v ->
+                                       {
+                                           int currentPosition = layoutManager.findFirstCompletelyVisibleItemPosition();
+                                           if (currentPosition == RecyclerView.NO_POSITION)
+                                           {
+                                               currentPosition = layoutManager.findFirstVisibleItemPosition();
+                                           }
+                                           if (currentPosition >= 0 && currentPosition < imageMessages.size())
+                                           {
+                                               showImageDetailDialog(imageMessages.get(currentPosition));
+                                           }
+                                       });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): shows just the one image when nothing was found in the database. */
+    private void show_single_image(final String image_filename, final String file_uri_extra, final boolean storage_frame_work)
+    {
+        try
+        {
             Message_for_img singleImg = new Message_for_img();
             singleImg.filename_fullpath = image_filename;
             singleImg.storage_frame_work = storage_frame_work;
@@ -251,64 +330,11 @@ public class ImageviewerActivity extends AppCompatActivity
             }
 
             imageMessages.add(singleImg);
-            currentImageIndex = 0;
         }
-
-        if (currentImageIndex == -1)
+        catch (Exception e)
         {
-            currentImageIndex = 0;
+            e.printStackTrace();
         }
-
-        layoutManager = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
-        recyclerView.setLayoutManager(layoutManager);
-        recyclerView.setClipChildren(false);
-        recyclerView.setClipToPadding(false);
-
-        PagerSnapHelper snapHelper = new PagerSnapHelper();
-        snapHelper.attachToRecyclerView(recyclerView);
-
-        ImageViewerPagerAdapter adapter = new ImageViewerPagerAdapter(this, imageMessages);
-        recyclerView.setAdapter(adapter);
-
-        layoutManager.scrollToPositionWithOffset(currentImageIndex, 0);
-
-        // Show info for initial image
-        updateBottomInfo(currentImageIndex);
-
-        // Update info when user swipes to a different image
-        bindImageScrollListener(recyclerView);
-
-        // --- Share Button Logic ---
-        btnShare.setOnClickListener(v ->
-                                    {
-                                        int currentPosition = layoutManager.findFirstCompletelyVisibleItemPosition();
-                                        if (currentPosition == RecyclerView.NO_POSITION)
-                                        {
-                                            currentPosition = layoutManager.findFirstVisibleItemPosition();
-                                        }
-                                        if (currentPosition >= 0 && currentPosition < imageMessages.size())
-                                        {
-                                            Message_for_img msg = imageMessages.get(currentPosition);
-                                            shareImage(msg);
-                                        }
-                                    });
-
-        // --- Show in chat Button Logic ---
-        bind_show_in_chat_button();
-
-        // --- Info Button Logic ---
-        btnInfo.setOnClickListener(v ->
-                                   {
-                                       int currentPosition = layoutManager.findFirstCompletelyVisibleItemPosition();
-                                       if (currentPosition == RecyclerView.NO_POSITION)
-                                       {
-                                           currentPosition = layoutManager.findFirstVisibleItemPosition();
-                                       }
-                                       if (currentPosition >= 0 && currentPosition < imageMessages.size())
-                                       {
-                                           showImageDetailDialog(imageMessages.get(currentPosition));
-                                       }
-                                   });
     }
 
     /**
@@ -450,43 +476,7 @@ public class ImageviewerActivity extends AppCompatActivity
     {
         StringBuilder sb = new StringBuilder();
 
-        // Direction
-        boolean isOutgoing = msg.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value;
-        sb.append("Direction: ").append(isOutgoing ? "Outgoing" : "Incoming").append("\n\n");
-
-        // Full path
-        sb.append("Path:\n").append(msg.filename_fullpath != null ? msg.filename_fullpath : "N/A").append("\n\n");
-
-        // File URI (if different from path)
-        String uri = msg.getfile_uri();
-        if (uri != null && !uri.isEmpty() && !uri.equals(msg.filename_fullpath))
-        {
-            sb.append("URI:\n").append(uri).append("\n\n");
-        }
-
-        // Storage framework flag
-        //* this value is not correct *// sb.append("Storage Framework: ").append(msg.storage_frame_work ? "Yes" : "No").append("\n\n");
-
-        // Timestamps
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
-        if (msg.sent_timestamp > 0)
-        {
-            sb.append("Sent: ").append(sdf.format(new Date(msg.sent_timestamp))).append("\n");
-        }
-        sb.append("\n");
-
-        // Message ID
-        sb.append("Message ID: ").append(msg.id).append("\n\n");
-
-        // Chat context
-        if (currentGroupIdentifier != null && !currentGroupIdentifier.isEmpty())
-        {
-            sb.append("Group ID:\n").append(currentGroupIdentifier).append("\n");
-        }
-        else if (currentFriendPubkey != null && !currentFriendPubkey.isEmpty())
-        {
-            sb.append("Friend Pubkey:\n").append(currentFriendPubkey).append("\n");
-        }
+        add_detail_lines(msg, sb);
 
         // Extract display name for dialog title
         String displayName = msg.filename_fullpath;
@@ -537,6 +527,55 @@ public class ImageviewerActivity extends AppCompatActivity
                                                   android.widget.Toast.LENGTH_SHORT).show();
                 })
                 .show();
+    }
+
+    /** Part of showImageDetailDialog(): adds direction, path, time and ids to the details text. */
+    private void add_detail_lines(final Message_for_img msg, final StringBuilder sb)
+    {
+        try
+        {
+            // Direction
+            boolean isOutgoing = msg.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value;
+            sb.append("Direction: ").append(isOutgoing ? "Outgoing" : "Incoming").append("\n\n");
+
+            // Full path
+            sb.append("Path:\n").append(msg.filename_fullpath != null ? msg.filename_fullpath : "N/A").append("\n\n");
+
+            // File URI (if different from path)
+            String uri = msg.getfile_uri();
+            if (uri != null && !uri.isEmpty() && !uri.equals(msg.filename_fullpath))
+            {
+                sb.append("URI:\n").append(uri).append("\n\n");
+            }
+
+            // Storage framework flag
+            //* this value is not correct *// sb.append("Storage Framework: ").append(msg.storage_frame_work ? "Yes" : "No").append("\n\n");
+
+            // Timestamps
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
+            if (msg.sent_timestamp > 0)
+            {
+                sb.append("Sent: ").append(sdf.format(new Date(msg.sent_timestamp))).append("\n");
+            }
+            sb.append("\n");
+
+            // Message ID
+            sb.append("Message ID: ").append(msg.id).append("\n\n");
+
+            // Chat context
+            if (currentGroupIdentifier != null && !currentGroupIdentifier.isEmpty())
+            {
+                sb.append("Group ID:\n").append(currentGroupIdentifier).append("\n");
+            }
+            else if (currentFriendPubkey != null && !currentFriendPubkey.isEmpty())
+            {
+                sb.append("Friend Pubkey:\n").append(currentFriendPubkey).append("\n");
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private boolean isImage(String path)
