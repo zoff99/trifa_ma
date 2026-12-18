@@ -137,167 +137,209 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
 
         long group_number = tox_group_by_groupid__wrapper(fl.group_identifier);
 
-        itemView.setOnClickListener(this);
-        itemView.setOnLongClickListener(this);
+        bind_group_icons(fl);
 
-        // a tap on the avatar opens the info page instead of the chat;
-        // a long press there still starts the selection like on the row
-        avatar.setOnClickListener(this);
-        avatar.setOnLongClickListener(this);
+        bind_group_peer_counts(fl);
 
+        bind_group_state(fl, group_number);
+    }
+
+    /** Part of bindFriendList(): sets up the avatar tap and the icons of a group row. */
+    private void bind_group_icons(final GroupDB fl)
+    {
         try
         {
-            // Tapping anywhere in the right part of the row toggles the
-            // notifications, so the small bell does not have to be hit
-            // exactly. The left part still opens the chat.
-            if (f_notification_area != null)
-            {
-                f_notification_area.setOnClickListener(this);
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+            itemView.setOnClickListener(this);
+            itemView.setOnLongClickListener(this);
 
-        if (fl.notification_silent)
-        {
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_off).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
-            f_notification.setImageDrawable(d_notification);
-            f_notification.setOnClickListener(this);
-        }
-        else
-        {
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_active).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
-            f_notification.setImageDrawable(d_notification);
-            f_notification.setOnClickListener(this);
-        }
+            // a tap on the avatar opens the info page instead of the chat;
+            // a long press there still starts the selection like on the row
+            avatar.setOnClickListener(this);
+            avatar.setOnLongClickListener(this);
 
-        if (fl.privacy_state == ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PUBLIC.value)
-        {
-            f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_round_bg);
-            final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_public).
-                    color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
-            avatar.setImageDrawable(d_lock);
-        }
-        else
-        {
-            f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_round_bg);
-            final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_security).
-                    color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
-            avatar.setImageDrawable(d_lock);
-        }
-
-        try
-        {
-            long user_count = 0;
-            long offline_user_count = 0;
-            if (PREF__X_persistent_peerlist)
+            try
             {
-                user_count = tox_group_mid_online_count(fl.group_identifier);
-                offline_user_count = tox_group_mid_offline_count(fl.group_identifier);
-            }
-            else
-            {
-                user_count = tox_group_peer_count(fl.tox_group_number);
-                offline_user_count = tox_group_offline_peer_count(fl.tox_group_number);
-            }
-
-            if (user_count < 0)
-            {
-                user_count = 0;
-            }
-
-            String peer_num_text_color = "#000000";
-            if (PREF__dark_mode_pref == 1)
-            {
-                peer_num_text_color = "#ffffff";
-            }
-            String peer_num_text_color_text = "<font color=\"" + peer_num_text_color + "\">";
-            String peer_num_text_color_text_end = "</font>";
-            peer_num_text_color_text = "";
-            peer_num_text_color_text_end = "";
-
-            statusText.setText(Html.fromHtml("#" + fl.tox_group_number + " "
-                                             //
-                                             + group_identifier_short(fl.group_identifier, true)
-                                             //
-                                             + " " + "<b>" + peer_num_text_color_text + user_count + "(" +
-                                             offline_user_count + ")" + peer_num_text_color_text_end + "</b>"));
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            statusText.setText("#" + fl.tox_group_number);
-        }
-
-        try
-        {
-            if (is_group_we_left(fl.group_identifier))
-            {
-                imageView.setImageResource(R.drawable.circle_pink);
-            }
-            else
-            {
-                if (fl.group_active)
+                // Tapping anywhere in the right part of the row toggles the
+                // notifications, so the small bell does not have to be hit
+                // exactly. The left part still opens the chat.
+                if (f_notification_area != null)
                 {
-                    if (tox_group_is_connected(tox_group_by_groupid__wrapper(fl.group_identifier)) == TRIFAGlobals.TOX_GROUP_CONNECTION_STATUS.TOX_GROUP_CONNECTION_STATUS_CONNECTED.value)
+                    f_notification_area.setOnClickListener(this);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            if (fl.notification_silent)
+            {
+                final Drawable d_notification = new IconicsDrawable(context).
+                        icon(GoogleMaterial.Icon.gmd_notifications_off).
+                        color(context.getResources().
+                                getColor(R.color.icon_colors)).
+                        alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
+                f_notification.setImageDrawable(d_notification);
+                f_notification.setOnClickListener(this);
+            }
+            else
+            {
+                final Drawable d_notification = new IconicsDrawable(context).
+                        icon(GoogleMaterial.Icon.gmd_notifications_active).
+                        color(context.getResources().
+                                getColor(R.color.icon_colors)).
+                        alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
+                f_notification.setImageDrawable(d_notification);
+                f_notification.setOnClickListener(this);
+            }
+
+            if (fl.privacy_state == ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PUBLIC.value)
+            {
+                f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_round_bg);
+                final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_public).
+                        color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
+                avatar.setImageDrawable(d_lock);
+            }
+            else
+            {
+                f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_round_bg);
+                final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_security).
+                        color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
+                avatar.setImageDrawable(d_lock);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of bindFriendList(): shows the online and offline peer counts. */
+    private void bind_group_peer_counts(final GroupDB fl)
+    {
+        try
+        {
+            try
+            {
+                long user_count = 0;
+                long offline_user_count = 0;
+                if (PREF__X_persistent_peerlist)
+                {
+                    user_count = tox_group_mid_online_count(fl.group_identifier);
+                    offline_user_count = tox_group_mid_offline_count(fl.group_identifier);
+                }
+                else
+                {
+                    user_count = tox_group_peer_count(fl.tox_group_number);
+                    offline_user_count = tox_group_offline_peer_count(fl.tox_group_number);
+                }
+
+                if (user_count < 0)
+                {
+                    user_count = 0;
+                }
+
+                String peer_num_text_color = "#000000";
+                if (PREF__dark_mode_pref == 1)
+                {
+                    peer_num_text_color = "#ffffff";
+                }
+                String peer_num_text_color_text = "<font color=\"" + peer_num_text_color + "\">";
+                String peer_num_text_color_text_end = "</font>";
+                peer_num_text_color_text = "";
+                peer_num_text_color_text_end = "";
+
+                statusText.setText(Html.fromHtml("#" + fl.tox_group_number + " "
+                                                 //
+                                                 + group_identifier_short(fl.group_identifier, true)
+                                                 //
+                                                 + " " + "<b>" + peer_num_text_color_text + user_count + "(" +
+                                                 offline_user_count + ")" + peer_num_text_color_text_end + "</b>"));
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                statusText.setText("#" + fl.tox_group_number);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of bindFriendList(): shows the privacy, connection and left state. */
+    private void bind_group_state(final GroupDB fl, final long group_number)
+    {
+        try
+        {
+            try
+            {
+                if (is_group_we_left(fl.group_identifier))
+                {
+                    imageView.setImageResource(R.drawable.circle_pink);
+                }
+                else
+                {
+                    if (fl.group_active)
                     {
-                        imageView.setImageResource(R.drawable.circle_green);
+                        if (tox_group_is_connected(tox_group_by_groupid__wrapper(fl.group_identifier)) == TRIFAGlobals.TOX_GROUP_CONNECTION_STATUS.TOX_GROUP_CONNECTION_STATUS_CONNECTED.value)
+                        {
+                            imageView.setImageResource(R.drawable.circle_green);
+                        }
+                        else
+                        {
+                            imageView.setImageResource(R.drawable.circle_orange);
+                        }
                     }
                     else
                     {
-                        imageView.setImageResource(R.drawable.circle_orange);
+                        imageView.setImageResource(R.drawable.circle_red);
                     }
                 }
+            }
+            catch(Exception ignored)
+            {
+            }
+
+            String group_title = tox_group_get_name(group_number);
+            if (group_title == null)
+            {
+                group_title = "";
+            }
+            textView.setText(group_title);
+
+            imageView2.setVisibility(View.INVISIBLE);
+
+            try
+            {
+                int new_messages_count = orma.selectFromGroupMessage().
+                        group_identifierEq(fl.group_identifier.toLowerCase()).is_newEq(true).count();
+
+                HelperMsgNotification.set_unread_count_for_key(fl.group_identifier.toLowerCase(), new_messages_count);
+
+                if (new_messages_count > 0)
+                {
+                    if (new_messages_count > VALUE_99)
+                    {
+                        unread_count.setText("+"); //("∞");
+                    }
+                    else
+                    {
+                        unread_count.setText("" + new_messages_count);
+                    }
+                    unread_count.setVisibility(View.VISIBLE);
+                }
                 else
                 {
-                    imageView.setImageResource(R.drawable.circle_red);
+                    unread_count.setText("");
+                    unread_count.setVisibility(View.INVISIBLE);
                 }
             }
-        }
-        catch(Exception ignored)
-        {
-        }
-
-        String group_title = tox_group_get_name(group_number);
-        if (group_title == null)
-        {
-            group_title = "";
-        }
-        textView.setText(group_title);
-
-        imageView2.setVisibility(View.INVISIBLE);
-
-        try
-        {
-            int new_messages_count = orma.selectFromGroupMessage().
-                    group_identifierEq(fl.group_identifier.toLowerCase()).is_newEq(true).count();
-
-            HelperMsgNotification.set_unread_count_for_key(fl.group_identifier.toLowerCase(), new_messages_count);
-
-            if (new_messages_count > 0)
+            catch (Exception e)
             {
-                if (new_messages_count > VALUE_99)
-                {
-                    unread_count.setText("+"); //("∞");
-                }
-                else
-                {
-                    unread_count.setText("" + new_messages_count);
-                }
-                unread_count.setVisibility(View.VISIBLE);
-            }
-            else
-            {
+                e.printStackTrace();
+
                 unread_count.setText("");
                 unread_count.setVisibility(View.INVISIBLE);
             }
@@ -305,9 +347,6 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         catch (Exception e)
         {
             e.printStackTrace();
-
-            unread_count.setText("");
-            unread_count.setVisibility(View.INVISIBLE);
         }
     }
 
