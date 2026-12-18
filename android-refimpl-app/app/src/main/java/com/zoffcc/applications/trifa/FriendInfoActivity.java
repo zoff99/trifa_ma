@@ -106,118 +106,9 @@ public class FriendInfoActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_friendinfo);
+        on_create_setup_views(savedInstanceState);
 
-        Intent intent = getIntent();
-        friendnum = intent.getLongExtra("friendnum", -1);
-        friend_pubkey = tox_friend_get_public_key__wrapper(friendnum);
-
-        profile_icon = (de.hdodenhof.circleimageview.CircleImageView) findViewById(R.id.fi_profile_icon);
-
-        // size the avatar circle to about 70% of the view width
-        int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_70F);
-        ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
-        avatar_lp.width = avatar_size;
-        avatar_lp.height = avatar_size;
-        profile_icon.setLayoutParams(avatar_lp);
-        mytoxid = (TextView) findViewById(R.id.fi_toxprvkey_textview);
-        mynick = (TextView) findViewById(R.id.fi_nick_text);
-        mystatus_message = (TextView) findViewById(R.id.fi_status_message_text);
-        alias_text = (EditText) findViewById(R.id.fi_alias_text);
-        fi_relay_pubkey_textview = (TextView) findViewById(R.id.fi_relay_pubkey_textview);
-        fi_relay_text = (TextView) findViewById(R.id.fi_relay_text);
-        fi_ipaddr_text = (TextView) findViewById(R.id.fi_ipaddr_text);
-        remove_friend_relay_button = (Button) findViewById(R.id.remove_friend_relay_button);
-        fi_pushurl_textview = (TextView) findViewById(R.id.fi_pushurl_textview);
-        fi_pushurl_text = (TextView) findViewById(R.id.fi_pushurl_text);
-        remove_friend_pushurl_button = (Button) findViewById(R.id.remove_friend_pushurl_button);
-        fi_toxcapabilities_textview = (TextView) findViewById(R.id.fi_toxcapabilities_textview);
-        friend_num_msgs_text = (TextView) findViewById(R.id.friend_num_msgs_text);
-
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null)
-        {
-            getSupportActionBar().setTitle(R.string.info_friend_title);
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
-
-        // Keep the OS status bar the same color as the info screen header,
-        // instead of the old blue theme colorPrimaryDark.
-        HelperStatusBar.set_status_bar_color(this, R.color.info_header);
-
-        fi_presence_dot = findViewById(R.id.fi_presence_dot);
-        fi_presence_text = (TextView) findViewById(R.id.fi_presence_text);
-        fi_last_seen_text = (TextView) findViewById(R.id.fi_last_seen_text);
-
-        // copy-to-clipboard helpers for the long monospace values
-        ImageView copy_pubkey = (ImageView) findViewById(R.id.fi_copy_pubkey);
-        ImageView copy_relay = (ImageView) findViewById(R.id.fi_copy_relay);
-        ImageView copy_push = (ImageView) findViewById(R.id.fi_copy_push);
-        copy_pubkey.setOnClickListener(v -> copy_to_clipboard(friend_pubkey));
-        copy_relay.setOnClickListener(v -> copy_to_clipboard(get_relay_for_friend(friend_pubkey)));
-        copy_push.setOnClickListener(v -> copy_to_clipboard(get_pushurl_for_friend(friend_pubkey)));
-
-        mytoxid.setText("*error*");
-        mynick.setText("*error*");
-        mystatus_message.setText("*error*");
-
-        alias_text.setText("");
-
-        fi_ipaddr_text.setText("");
-        try
-        {
-            final String ip_str = tox_friend_get_connection_ip(tox_friend_by_public_key__wrapper(friend_pubkey));
-            final String f_ip_str = ip_str.replaceAll("\0", "");
-            fi_ipaddr_text.setText(f_ip_str);
-        }
-        catch(Exception ignored)
-        {
-        }
-
-        try
-        {
-            alias_text.setText(orma.selectFromFriendList().
-                    tox_public_key_stringEq(friend_pubkey).
-                    toList().get(0).alias_name);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        String msgv3_single_cap = "";
-
-        try
-        {
-            final FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(
-                    friend_pubkey).toList().get(0);
-
-            if (f.msgv3_capability == 1)
-            {
-                msgv3_single_cap = " MSGV3-lite";
-            }
-        }
-        catch (Exception e)
-        {
-        }
-
-        fi_toxcapabilities_textview.setText(TOX_CAPABILITY_DECODE_TO_STRING(TOX_CAPABILITY_DECODE(
-                get_friend_capabilities_from_pubkey(friend_pubkey))) +
-                                            msgv3_single_cap);
-
-        String friend_relay_pubkey = get_relay_for_friend(friend_pubkey);
-
-        fi_relay_pubkey_textview.setText("");
-
-        bindFriendRelayViews(copy_relay, friend_relay_pubkey);
-
-        String pushurl_for_friend = get_pushurl_for_friend(friend_pubkey);
-
-        fi_pushurl_textview.setText("");
-
-        bindFriendPushUrlViews(copy_push, pushurl_for_friend);
+        on_create_fill_values();
 
         final Drawable d1 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_face).color(
                 getResources().getColor(R.color.colorPrimaryDark)).sizeDp(200);
@@ -228,6 +119,141 @@ public class FriendInfoActivity extends AppCompatActivity
 
         bindFriendAvatarImage(d1);
 
+    }
+
+    /** Part of onCreate(): finds the views and sizes the avatar. */
+    private void on_create_setup_views(final Bundle savedInstanceState)
+    {
+        try
+        {
+            super.onCreate(savedInstanceState);
+            setContentView(R.layout.activity_friendinfo);
+
+            Intent intent = getIntent();
+            friendnum = intent.getLongExtra("friendnum", -1);
+            friend_pubkey = tox_friend_get_public_key__wrapper(friendnum);
+
+            profile_icon = (de.hdodenhof.circleimageview.CircleImageView) findViewById(R.id.fi_profile_icon);
+
+            // size the avatar circle to about 70% of the view width
+            int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_70F);
+            ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
+            avatar_lp.width = avatar_size;
+            avatar_lp.height = avatar_size;
+            profile_icon.setLayoutParams(avatar_lp);
+            mytoxid = (TextView) findViewById(R.id.fi_toxprvkey_textview);
+            mynick = (TextView) findViewById(R.id.fi_nick_text);
+            mystatus_message = (TextView) findViewById(R.id.fi_status_message_text);
+            alias_text = (EditText) findViewById(R.id.fi_alias_text);
+            fi_relay_pubkey_textview = (TextView) findViewById(R.id.fi_relay_pubkey_textview);
+            fi_relay_text = (TextView) findViewById(R.id.fi_relay_text);
+            fi_ipaddr_text = (TextView) findViewById(R.id.fi_ipaddr_text);
+            remove_friend_relay_button = (Button) findViewById(R.id.remove_friend_relay_button);
+            fi_pushurl_textview = (TextView) findViewById(R.id.fi_pushurl_textview);
+            fi_pushurl_text = (TextView) findViewById(R.id.fi_pushurl_text);
+            remove_friend_pushurl_button = (Button) findViewById(R.id.remove_friend_pushurl_button);
+            fi_toxcapabilities_textview = (TextView) findViewById(R.id.fi_toxcapabilities_textview);
+            friend_num_msgs_text = (TextView) findViewById(R.id.friend_num_msgs_text);
+
+            Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+            if (getSupportActionBar() != null)
+            {
+                getSupportActionBar().setTitle(R.string.info_friend_title);
+                getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            }
+
+            // Keep the OS status bar the same color as the info screen header,
+            // instead of the old blue theme colorPrimaryDark.
+            HelperStatusBar.set_status_bar_color(this, R.color.info_header);
+
+            fi_presence_dot = findViewById(R.id.fi_presence_dot);
+            fi_presence_text = (TextView) findViewById(R.id.fi_presence_text);
+            fi_last_seen_text = (TextView) findViewById(R.id.fi_last_seen_text);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): fills the friend values and copy buttons. */
+    private void on_create_fill_values()
+    {
+        try
+        {
+            // copy-to-clipboard helpers for the long monospace values
+            ImageView copy_pubkey = (ImageView) findViewById(R.id.fi_copy_pubkey);
+            ImageView copy_relay = (ImageView) findViewById(R.id.fi_copy_relay);
+            ImageView copy_push = (ImageView) findViewById(R.id.fi_copy_push);
+            copy_pubkey.setOnClickListener(v -> copy_to_clipboard(friend_pubkey));
+            copy_relay.setOnClickListener(v -> copy_to_clipboard(get_relay_for_friend(friend_pubkey)));
+            copy_push.setOnClickListener(v -> copy_to_clipboard(get_pushurl_for_friend(friend_pubkey)));
+
+            mytoxid.setText("*error*");
+            mynick.setText("*error*");
+            mystatus_message.setText("*error*");
+
+            alias_text.setText("");
+
+            fi_ipaddr_text.setText("");
+            try
+            {
+                final String ip_str = tox_friend_get_connection_ip(tox_friend_by_public_key__wrapper(friend_pubkey));
+                final String f_ip_str = ip_str.replaceAll("\0", "");
+                fi_ipaddr_text.setText(f_ip_str);
+            }
+            catch(Exception ignored)
+            {
+            }
+
+            try
+            {
+                alias_text.setText(orma.selectFromFriendList().
+                        tox_public_key_stringEq(friend_pubkey).
+                        toList().get(0).alias_name);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            String msgv3_single_cap = "";
+
+            try
+            {
+                final FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(
+                        friend_pubkey).toList().get(0);
+
+                if (f.msgv3_capability == 1)
+                {
+                    msgv3_single_cap = " MSGV3-lite";
+                }
+            }
+            catch (Exception e)
+            {
+            }
+
+            fi_toxcapabilities_textview.setText(TOX_CAPABILITY_DECODE_TO_STRING(TOX_CAPABILITY_DECODE(
+                    get_friend_capabilities_from_pubkey(friend_pubkey))) +
+                                                msgv3_single_cap);
+
+            String friend_relay_pubkey = get_relay_for_friend(friend_pubkey);
+
+            fi_relay_pubkey_textview.setText("");
+
+            bindFriendRelayViews(copy_relay, friend_relay_pubkey);
+
+            String pushurl_for_friend = get_pushurl_for_friend(friend_pubkey);
+
+            fi_pushurl_textview.setText("");
+
+            bindFriendPushUrlViews(copy_push, pushurl_for_friend);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----
