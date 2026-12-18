@@ -359,59 +359,7 @@ public class ChatVoicePlayerView extends LinearLayout
 
         try
         {
-            media_player = new MediaPlayer();
-            media_player.setAudioAttributes(new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build());
-
-            final int source = ChatVoiceWaveformExtractor.sourceOf(path);
-            if (source == ChatVoiceWaveformExtractor.SOURCE_SAF)
-            {
-                media_player.setDataSource(getContext(), Uri.parse(path));
-            }
-            else if (source == ChatVoiceWaveformExtractor.SOURCE_VFS)
-            {
-                vfs_file = new info.guardianproject.iocipher.RandomAccessFile(path, "r");
-                media_player.setDataSource(new VFileMediaDataSource(vfs_file));
-            }
-            else
-            {
-                media_player.setDataSource(path);
-            }
-
-            media_player.setOnPreparedListener(mp ->
-            {
-                if (mp != media_player)
-                {
-                    return;
-                }
-                preparing = false;
-                prepared = true;
-                try
-                {
-                    duration_ms = mp.getDuration();
-                }
-                catch (Exception ignored)
-                {
-                }
-                apply_speed();
-                if (pending_seek_fraction >= 0f)
-                {
-                    seek_to_fraction(pending_seek_fraction);
-                    pending_seek_fraction = -1f;
-                }
-                update_time_ui();
-                if (start_after_prepare)
-                {
-                    start_after_prepare = false;
-                    start_playback();
-                }
-                else
-                {
-                    update_play_icon();
-                }
-            });
+            create_media_player();
 
             media_player.setOnCompletionListener(mp ->
             {
@@ -456,6 +404,64 @@ public class ChatVoicePlayerView extends LinearLayout
             playing = false;
             update_play_icon();
         }
+    }
+
+    /** Part of prepare_player(): creates the media player and sets its data source. */
+    private void create_media_player() throws Exception
+    {
+        media_player = new MediaPlayer();
+        media_player.setAudioAttributes(new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build());
+
+        final int source = ChatVoiceWaveformExtractor.sourceOf(path);
+        if (source == ChatVoiceWaveformExtractor.SOURCE_SAF)
+        {
+            media_player.setDataSource(getContext(), Uri.parse(path));
+        }
+        else if (source == ChatVoiceWaveformExtractor.SOURCE_VFS)
+        {
+            vfs_file = new info.guardianproject.iocipher.RandomAccessFile(path, "r");
+            media_player.setDataSource(new VFileMediaDataSource(vfs_file));
+        }
+        else
+        {
+            media_player.setDataSource(path);
+        }
+
+        media_player.setOnPreparedListener(mp ->
+        {
+            if (mp != media_player)
+            {
+                return;
+            }
+            preparing = false;
+            prepared = true;
+            try
+            {
+                duration_ms = mp.getDuration();
+            }
+            catch (Exception ignored)
+            {
+            }
+            apply_speed();
+            if (pending_seek_fraction >= 0f)
+            {
+                seek_to_fraction(pending_seek_fraction);
+                pending_seek_fraction = -1f;
+            }
+            update_time_ui();
+            if (start_after_prepare)
+            {
+                start_after_prepare = false;
+                start_playback();
+            }
+            else
+            {
+                update_play_icon();
+            }
+        });
     }
 
     private void start_playback()
