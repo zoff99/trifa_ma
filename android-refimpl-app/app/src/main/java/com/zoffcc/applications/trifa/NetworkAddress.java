@@ -79,20 +79,6 @@ public class NetworkAddress
         return octets == VALUE_4;
     }
 
-    private static boolean isMaskValue(String component, int size)
-    {
-        try
-        {
-            int value = Integer.parseInt(component);
-
-            return value >= 0 && value <= size;
-        }
-        catch (NumberFormatException e)
-        {
-            return false;
-        }
-    }
-
     /**
      * Validate the given IPv6 address.
      *
