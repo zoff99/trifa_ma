@@ -33,8 +33,6 @@ public class HSL_RGB
     private static final float VALUE_3F = 3f;
     private static final int VALUE_255 = 255;
     private static final float VALUE_6F = 6f;
-    private static final float VALUE_255F = 255f;
-    private static final float VALUE_4_0F = 4.0f;
 
     /**
      * Converts an HSL color value to RGB. Conversion formula
