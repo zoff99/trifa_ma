@@ -339,7 +339,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     static View video_box_right_top_01 = null;
     final static String MIME_TYPE = "video/avc";   // H.264 Advanced Video Coding
     final static int FRAME_RATE = 20;              // ~ estimated fps
-    final static int IFRAME_INTERVAL = 1;          // n seconds between I-frames
     final static int IFRAME_INTERVAL_START = 1;          // n seconds between I-frames
     private static MediaCodec.BufferInfo mBufferInfo;
     private static MediaCodec mEncoder;
