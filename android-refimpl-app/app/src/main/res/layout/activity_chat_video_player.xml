@@ -25,33 +25,24 @@
         app:srcCompat="@drawable/chat_ic_play"
         app:tint="@android:color/white" />
 
-    <!-- top bar: back, file name, show in chat -->
+    <!-- top bar: file name, show in chat (back: the phone's back button) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
         android:background="#66000000"
         android:gravity="center_vertical"
+        android:minHeight="56dp"
         android:orientation="horizontal"
-        android:paddingStart="4dp"
+        android:paddingStart="12dp"
         android:paddingTop="4dp"
         android:paddingEnd="4dp"
         android:paddingBottom="4dp">
-
-        <ImageButton
-            android:id="@+id/chat_video_back"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/vfs_back_desc"
-            app:srcCompat="@drawable/chat_ic_arrow_back"
-            app:tint="@android:color/white" />
 
         <TextView
             android:id="@+id/chat_video_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:ellipsize="middle"
             android:maxLines="1"

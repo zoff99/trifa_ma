@@ -156,15 +156,6 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
         duration_view = findViewById(R.id.chat_video_duration);
         seek_bar.setMax(SEEK_BAR_MAX);
 
-        findViewById(R.id.chat_video_back).setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                finish();
-            }
-        });
-
         final View show_in_chat = findViewById(R.id.chat_video_show_in_chat);
         if (message_id >= 0)
         {
