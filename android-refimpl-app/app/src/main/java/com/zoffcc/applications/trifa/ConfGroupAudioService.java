@@ -50,7 +50,7 @@ import static com.zoffcc.applications.trifa.CallingActivity.audio_thread;
 import static com.zoffcc.applications.trifa.ConferenceAudioActivity.push_to_talk_active;
 import static com.zoffcc.applications.trifa.HeadsetStateReceiver.isBluetoothConnected;
 import static com.zoffcc.applications.trifa.HelperConference.tox_conference_by_confid__wrapper;
-import static com.zoffcc.applications.trifa.HelperGeneric.drawableToBitmap;
+import static com.zoffcc.applications.trifa.BitmapHelper.drawableToBitmap;
 import static com.zoffcc.applications.trifa.AudioRouting.reset_audio_mode;
 import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_headset;
 import static com.zoffcc.applications.trifa.AudioRouting.stop_audio_system;

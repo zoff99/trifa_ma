@@ -65,7 +65,7 @@ import static com.zoffcc.applications.trifa.CallingActivity.stop_active_call;
 import static com.zoffcc.applications.trifa.CallingActivity.trifa_is_MicrophoneMute;
 import static com.zoffcc.applications.trifa.HelperFriend.main_get_friend;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
-import static com.zoffcc.applications.trifa.HelperGeneric.drawableToBitmap;
+import static com.zoffcc.applications.trifa.BitmapHelper.drawableToBitmap;
 import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_ear;
 import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_loudspeaker;
 import static com.zoffcc.applications.trifa.MainActivity.audio_manager_s;

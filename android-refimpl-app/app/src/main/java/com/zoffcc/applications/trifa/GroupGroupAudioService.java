@@ -52,7 +52,7 @@ import static com.zoffcc.applications.trifa.ConferenceAudioActivity.push_to_talk
 import static com.zoffcc.applications.trifa.GroupMessageListActivity.init_native_audio_stuff;
 import static com.zoffcc.applications.trifa.GroupMessageListActivity.ngc_audio_in_queue;
 import static com.zoffcc.applications.trifa.HeadsetStateReceiver.isBluetoothConnected;
-import static com.zoffcc.applications.trifa.HelperGeneric.drawableToBitmap;
+import static com.zoffcc.applications.trifa.BitmapHelper.drawableToBitmap;
 import static com.zoffcc.applications.trifa.AudioRouting.reset_audio_mode;
 import static com.zoffcc.applications.trifa.AudioRouting.set_audio_to_headset;
 import static com.zoffcc.applications.trifa.AudioRouting.stop_ngc_audio_system;
