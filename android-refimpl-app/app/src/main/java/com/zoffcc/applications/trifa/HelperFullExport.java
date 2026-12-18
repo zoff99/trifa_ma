@@ -29,7 +29,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.DocumentsContract;
-import android.text.format.Formatter;
 
 import androidx.core.app.NotificationCompat;
 import androidx.documentfile.provider.DocumentFile;
@@ -447,7 +446,7 @@ public class HelperFullExport
     {
         String text = c.getString(R.string.full_export_notification_exporting_text,
                                   file_index, file_count, file_name,
-                                  Formatter.formatFileSize(c, file_bytes_read));
+                                  HelperGeneric.format_bytes_for_ui(file_bytes_read));
 
         int progress_percent = -1;
         if (total_source_bytes > 0)

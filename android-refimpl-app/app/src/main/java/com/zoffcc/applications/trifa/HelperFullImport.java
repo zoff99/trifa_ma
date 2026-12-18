@@ -31,7 +31,6 @@ import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Process;
-import android.text.format.Formatter;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.NotificationCompat;
@@ -740,7 +739,7 @@ public class HelperFullImport
         final long start_ms = System.currentTimeMillis();
 
         update_ongoing_notification(c, c.getString(R.string.full_import_notification_restoring_text,
-                                                   safe_name, Formatter.formatFileSize(c, 0)));
+                                                   safe_name, HelperGeneric.format_bytes_for_ui(0)));
         next_notification_ms = System.currentTimeMillis() + FULL_IMPORT_NOTIFICATION_UPDATE_INTERVAL_MS;
 
         try
@@ -778,13 +777,13 @@ public class HelperFullImport
                     continue;
                 }
                 update_ongoing_notification(c, c.getString(R.string.full_import_notification_restoring_text,
-                                                           safe_name, Formatter.formatFileSize(c, total_bytes)));
+                                                           safe_name, HelperGeneric.format_bytes_for_ui(total_bytes)));
                 next_notification_ms = now_ms + FULL_IMPORT_NOTIFICATION_UPDATE_INTERVAL_MS;
 
             }
             out.flush();
             update_ongoing_notification(c, c.getString(R.string.full_import_notification_restoring_text,
-                                                       safe_name, Formatter.formatFileSize(c, total_bytes)));
+                                                       safe_name, HelperGeneric.format_bytes_for_ui(total_bytes)));
             FullImportLog.info("stream_entry_to_file flushed: name=" + safe_name +
                                " bytes=" + total_bytes +
                                " elapsed_ms=" + (System.currentTimeMillis() - start_ms));
@@ -851,7 +850,7 @@ public class HelperFullImport
         }
 
         update_ongoing_notification(c, c.getString(notification_text_res,
-                                                   safe_name, Formatter.formatFileSize(c, 0)));
+                                                   safe_name, HelperGeneric.format_bytes_for_ui(0)));
         next_notification_ms = System.currentTimeMillis() + FULL_IMPORT_NOTIFICATION_UPDATE_INTERVAL_MS;
 
         while ((bytes_read = zip_in.read(chunk)) != -1)
@@ -873,13 +872,13 @@ public class HelperFullImport
                 continue;
             }
             update_ongoing_notification(c, c.getString(notification_text_res,
-                                                       safe_name, Formatter.formatFileSize(c, total_bytes)));
+                                                       safe_name, HelperGeneric.format_bytes_for_ui(total_bytes)));
             next_notification_ms = now_ms + FULL_IMPORT_NOTIFICATION_UPDATE_INTERVAL_MS;
 
         }
 
         update_ongoing_notification(c, c.getString(notification_text_res,
-                                                   safe_name, Formatter.formatFileSize(c, total_bytes)));
+                                                   safe_name, HelperGeneric.format_bytes_for_ui(total_bytes)));
         FullImportLog.info("discard_entry complete: name=" + safe_name +
                            " bytes=" + total_bytes +
                            " elapsed_ms=" + (System.currentTimeMillis() - start_ms));
