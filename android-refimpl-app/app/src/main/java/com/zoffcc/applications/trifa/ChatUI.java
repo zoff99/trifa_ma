@@ -65,7 +65,6 @@ final class ChatUI
     private static final int VALUE_220 = 220;
     private static final int VALUE_9 = 9;
     private static final int VALUE_7 = 7;
-    private static final int VALUE_17 = 17;
     private static final int VALUE_18 = 18;
     private static final int VALUE_42001 = 42001;
     private static final int VALUE_12 = 12;
