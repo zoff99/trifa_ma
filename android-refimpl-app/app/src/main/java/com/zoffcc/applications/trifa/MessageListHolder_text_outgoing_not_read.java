@@ -141,76 +141,7 @@ public class MessageListHolder_text_outgoing_not_read extends RecyclerView.ViewH
 
     public void bindMessageList(Message m)
     {
-        message_ = m;
-
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
-
-        is_selected = false;
-        if (selected_messages.isEmpty())
-        {
-            is_selected = false;
-        }
-        else
-        {
-            is_selected = selected_messages.contains(m.id);
-        }
-
-        if (is_selected)
-        {
-            layout_message_container.setBackgroundColor(Color.GRAY);
-        }
-        else
-        {
-            layout_message_container.setBackgroundColor(Color.TRANSPARENT);
-        }
-
-        // --------- message date header (show only if different from previous message) ---------
-        // --------- message date header (show only if different from previous message) ---------
-        // --------- message date header (show only if different from previous message) ---------
-        message_text_date.setVisibility(View.GONE);
-        int my_position = this.getAdapterPosition();
-        if (my_position != RecyclerView.NO_POSITION)
-        {
-            if (MainActivity.message_list_fragment != null)
-            {
-                if (MainActivity.message_list_fragment.adapter != null)
-                {
-                    String date_header = MainActivity.message_list_fragment.adapter.getPrecomputedDateHeader(my_position);
-                    if (date_header != null)
-                    {
-                        message_text_date_string.setText(date_header);
-                        message_text_date.setVisibility(View.VISIBLE);
-                    }
-                }
-            }
-        }
-        // --------- message date header (show only if different from previous message) ---------
-        // --------- message date header (show only if different from previous message) ---------
-        // --------- message date header (show only if different from previous message) ---------
-
-
-        itemView.setOnClickListener(this);
-        itemView.setOnLongClickListener(this);
-
-        layout_message_container.setOnClickListener(onclick_listener);
-        layout_message_container.setOnLongClickListener(onlongclick_listener);
-
-
-
-
-        date_time.setText(long_date_time_format(m.sent_timestamp));
-
-
-
-        if (is_only_emojis_cached_local(m.text))
-        {
-            // text consits only of emojis -> increase size
-            textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
-        }
-        else
-        {
-            textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_SIZE[PREF__global_font_size]));
-        }
+        bind_date_header_and_taps(m);
 
         if ((search_messages_text == null) || (search_messages_text.length() == 0))
         {
@@ -250,6 +181,88 @@ public class MessageListHolder_text_outgoing_not_read extends RecyclerView.ViewH
 
 
 
+    }
+
+    /** Part of bindMessageList(): shows the date header and sets up taps. */
+    private void bind_date_header_and_taps(final Message m)
+    {
+        try
+        {
+            message_ = m;
+
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
+
+            is_selected = false;
+            if (selected_messages.isEmpty())
+            {
+                is_selected = false;
+            }
+            else
+            {
+                is_selected = selected_messages.contains(m.id);
+            }
+
+            if (is_selected)
+            {
+                layout_message_container.setBackgroundColor(Color.GRAY);
+            }
+            else
+            {
+                layout_message_container.setBackgroundColor(Color.TRANSPARENT);
+            }
+
+            // --------- message date header (show only if different from previous message) ---------
+            // --------- message date header (show only if different from previous message) ---------
+            // --------- message date header (show only if different from previous message) ---------
+            message_text_date.setVisibility(View.GONE);
+            int my_position = this.getAdapterPosition();
+            if (my_position != RecyclerView.NO_POSITION)
+            {
+                if (MainActivity.message_list_fragment != null)
+                {
+                    if (MainActivity.message_list_fragment.adapter != null)
+                    {
+                        String date_header = MainActivity.message_list_fragment.adapter.getPrecomputedDateHeader(my_position);
+                        if (date_header != null)
+                        {
+                            message_text_date_string.setText(date_header);
+                            message_text_date.setVisibility(View.VISIBLE);
+                        }
+                    }
+                }
+            }
+            // --------- message date header (show only if different from previous message) ---------
+            // --------- message date header (show only if different from previous message) ---------
+            // --------- message date header (show only if different from previous message) ---------
+
+
+            itemView.setOnClickListener(this);
+            itemView.setOnLongClickListener(this);
+
+            layout_message_container.setOnClickListener(onclick_listener);
+            layout_message_container.setOnLongClickListener(onlongclick_listener);
+
+
+
+
+            date_time.setText(long_date_time_format(m.sent_timestamp));
+
+
+
+            if (is_only_emojis_cached_local(m.text))
+            {
+                // text consits only of emojis -> increase size
+                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
+            }
+            else
+            {
+                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_SIZE[PREF__global_font_size]));
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
