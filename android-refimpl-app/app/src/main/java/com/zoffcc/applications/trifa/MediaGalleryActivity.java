@@ -100,39 +100,7 @@ public class MediaGalleryActivity extends AppCompatActivity
                         .orderBySent_timestampDesc()
                         .toList();
 
-                for (GroupMessage gm : groupMsgs)
-                {
-                    if (!(gm.filename_fullpath != null && isImage(gm.filename_fullpath)))
-                    {
-                        continue;
-                    }
-                    Message_for_img m = new Message_for_img();
-                    m.filename_fullpath = gm.filename_fullpath;
-                    m.id = gm.id;
-                    m.sent_timestamp = gm.sent_timestamp;
-                    m.sent_timestamp_ms = 0;
-                    m.direction = gm.direction;
-
-                    boolean is_uri = gm.filename_fullpath.startsWith("content://") || gm.filename_fullpath.startsWith("file://");
-                    if (is_uri)
-                    {
-                        m.setfile_uri(gm.filename_fullpath);
-                        if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
-                        {
-                            m.storage_frame_work = true;
-                        }
-                    }
-                    else if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
-                    {
-                        if (gm.filename_fullpath.contains(MainActivity.SD_CARD_FILES_OUTGOING_WRAPPER_DIR))
-                        {
-                            m.storage_frame_work = true;
-                            m.setfile_uri(gm.filename_fullpath);
-                        }
-                    }
-                    allImages.add(m);
-
-                }
+                add_group_images(groupMsgs);
             }
             else if (friend_pubkey != null && !friend_pubkey.isEmpty())
             {
@@ -179,6 +147,44 @@ public class MediaGalleryActivity extends AppCompatActivity
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** Part of loadImages(): adds the group images to the list. */
+    private void add_group_images(final List<GroupMessage> groupMsgs) throws Exception
+    {
+        for (GroupMessage gm : groupMsgs)
+        {
+            if (!(gm.filename_fullpath != null && isImage(gm.filename_fullpath)))
+            {
+                continue;
+            }
+            Message_for_img m = new Message_for_img();
+            m.filename_fullpath = gm.filename_fullpath;
+            m.id = gm.id;
+            m.sent_timestamp = gm.sent_timestamp;
+            m.sent_timestamp_ms = 0;
+            m.direction = gm.direction;
+
+            boolean is_uri = gm.filename_fullpath.startsWith("content://") || gm.filename_fullpath.startsWith("file://");
+            if (is_uri)
+            {
+                m.setfile_uri(gm.filename_fullpath);
+                if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
+                {
+                    m.storage_frame_work = true;
+                }
+            }
+            else if (gm.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
+            {
+                if (gm.filename_fullpath.contains(MainActivity.SD_CARD_FILES_OUTGOING_WRAPPER_DIR))
+                {
+                    m.storage_frame_work = true;
+                    m.setfile_uri(gm.filename_fullpath);
+                }
+            }
+            allImages.add(m);
+
         }
     }
 
