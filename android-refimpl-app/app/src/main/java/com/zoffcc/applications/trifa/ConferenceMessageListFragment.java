@@ -641,23 +641,7 @@ public class ConferenceMessageListFragment extends Fragment
         Log.i(TAG, "update_all_messages");
         DebugLog.incmsgflow_log(TAG, "conf/update_all: start stay_at_top=" + stay_at_top + " paging=" + paging);
         final long perf_t0 = SystemClock.elapsedRealtime();
-        long perf_t = perf_t0;
-
-        mark_conference_messages_read(perf_t);
-        perf_t = SystemClock.elapsedRealtime();
-
-        // B: snapshot the full count BEFORE the SELECT (see group onCreateView note): "counted => fetched".
-        try
-        {
-            messages_count_at_last_load = get_messages_count_full();
-        }
-        catch (Exception e)
-        {
-            messages_count_at_last_load = -1;
-        }
-        DebugLog.perf_log(TAG, "conference/load:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        DebugLog.incmsgflow_log(TAG, "conf/update_all: count-before-select=" + messages_count_at_last_load);
-        perf_t = SystemClock.elapsedRealtime();
+        long perf_t = mark_read_and_count_messages(perf_t0);
         try
         {
             if (data_values != null)
@@ -738,39 +722,7 @@ public class ConferenceMessageListFragment extends Fragment
                 }
             }
 
-            DebugLog.perf_log(TAG, "conference/query:select rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-            DebugLog.incmsgflow_log(TAG, "conf/update_all: select rows=" + ((ml != null) ? ml.size() : -1));
-        perf_t = SystemClock.elapsedRealtime();
-            if (ml != null)
-            {
-                if (show_load_all_dummy)
-                {
-                    // dummy entry at the top: clicking it loads the full history
-                    ConferenceMessage m_load_all = new ConferenceMessage();
-                    m_load_all.tox_peerpubkey = TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY;
-                    m_load_all.is_new = false;
-                    m_load_all.direction = 0;
-                    m_load_all.message_id_tox = MESSAGE_PAGING_LOAD_ALL_HASH;
-                    m_load_all.text = "Load all messages (" + older_messages_count + " older)";
-                    ml.add(0, m_load_all);
-                }
-
-                adapter.add_list_clear(ml);
-                DebugLog.perf_log(TAG, "conference/load:add_list_clear +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-                DebugLog.perf_log_first_layout(TAG, "conference/load", listingsView, perf_t0);
-
-                if (stay_at_top)
-                {
-                    // used by the "load all messages" dummy entry: keep the user at the top
-                    is_at_bottom = false;
-                    listingsView.scrollToPosition(0);
-                }
-                else if (is_at_bottom)
-                {
-                    listingsView.scrollToPosition(adapter.getItemCount() - 1);
-                }
-            }
+            perf_t = show_messages_and_scroll(stay_at_top, perf_t0, perf_t, ml, show_load_all_dummy, older_messages_count);
         }
         catch (Exception e)
         {
@@ -782,6 +734,68 @@ public class ConferenceMessageListFragment extends Fragment
         MainActivity.conference_message_list_dirty_while_away = false;
         DebugLog.incmsgflow_log(TAG, "conf/update_all: done dirty=false");
 
+    }
+
+    /** Part of update_all_messages(): marks the messages as read and counts all messages. */
+    private long mark_read_and_count_messages(final long perf_t0)
+    {
+        long perf_t = perf_t0;
+
+        mark_conference_messages_read(perf_t);
+        perf_t = SystemClock.elapsedRealtime();
+
+        // B: snapshot the full count BEFORE the SELECT (see group onCreateView note): "counted => fetched".
+        try
+        {
+            messages_count_at_last_load = get_messages_count_full();
+        }
+        catch (Exception e)
+        {
+            messages_count_at_last_load = -1;
+        }
+        DebugLog.perf_log(TAG, "conference/load:count-full +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.incmsgflow_log(TAG, "conf/update_all: count-before-select=" + messages_count_at_last_load);
+        perf_t = SystemClock.elapsedRealtime();
+        return perf_t;
+    }
+
+    /** Part of update_all_messages(): shows the loaded messages and scrolls to the right place. */
+    private long show_messages_and_scroll(final boolean stay_at_top, final long perf_t0, long perf_t, final List<com.zoffcc.applications.sorm.ConferenceMessage> ml, final boolean show_load_all_dummy, final int older_messages_count) throws Exception
+    {
+        DebugLog.perf_log(TAG, "conference/query:select rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        DebugLog.incmsgflow_log(TAG, "conf/update_all: select rows=" + ((ml != null) ? ml.size() : -1));
+        perf_t = SystemClock.elapsedRealtime();
+        if (ml != null)
+        {
+            if (show_load_all_dummy)
+            {
+                // dummy entry at the top: clicking it loads the full history
+                ConferenceMessage m_load_all = new ConferenceMessage();
+                m_load_all.tox_peerpubkey = TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY;
+                m_load_all.is_new = false;
+                m_load_all.direction = 0;
+                m_load_all.message_id_tox = MESSAGE_PAGING_LOAD_ALL_HASH;
+                m_load_all.text = "Load all messages (" + older_messages_count + " older)";
+                ml.add(0, m_load_all);
+            }
+
+            adapter.add_list_clear(ml);
+            DebugLog.perf_log(TAG, "conference/load:add_list_clear +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        perf_t = SystemClock.elapsedRealtime();
+            DebugLog.perf_log_first_layout(TAG, "conference/load", listingsView, perf_t0);
+
+            if (stay_at_top)
+            {
+                // used by the "load all messages" dummy entry: keep the user at the top
+                is_at_bottom = false;
+                listingsView.scrollToPosition(0);
+            }
+            else if (is_at_bottom)
+            {
+                listingsView.scrollToPosition(adapter.getItemCount() - 1);
+            }
+        }
+        return perf_t;
     }
 
     /** Part of update_all_messages(): marks the messages of this conference as read. */
