@@ -1224,24 +1224,7 @@ public class HelperGroup
         // Log.i(TAG,
         //       "group_message_add_from_sync:cf_num=" + group_identifier + " pnum=" + peer_number2 + " msg=" + message);
 
-        long group_num_ = tox_group_by_groupid__wrapper(group_identifier);
-        int res = -1;
-        if (peer_number2 == -1)
-        {
-            res = -1;
-        }
-        else
-        {
-            final long my_peer_num = tox_group_self_get_peer_id(group_num_);
-            if (my_peer_num == peer_number2)
-            {
-                res = 1;
-            }
-            else
-            {
-                res = 0;
-            }
-        }
+        int res = get_own_peer_id(group_identifier, peer_number2);
 
         if (res == 1)
         {
@@ -1308,6 +1291,30 @@ public class HelperGroup
         {
             change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.group_identifier, groupname, m.text);
         }
+    }
+
+    /** Part of group_message_add_from_sync(): returns our own peer id in this group. */
+    private static int get_own_peer_id(final String group_identifier, final long peer_number2)
+    {
+        long group_num_ = tox_group_by_groupid__wrapper(group_identifier);
+        int res = -1;
+        if (peer_number2 == -1)
+        {
+            res = -1;
+        }
+        else
+        {
+            final long my_peer_num = tox_group_self_get_peer_id(group_num_);
+            if (my_peer_num == peer_number2)
+            {
+                res = 1;
+            }
+            else
+            {
+                res = 0;
+            }
+        }
+        return res;
     }
 
     /** Part of group_message_add_from_sync(): saves a synced group message. */
@@ -2002,25 +2009,7 @@ public class HelperGroup
             }
 
             ByteBuffer hash_bytes = ByteBuffer.allocateDirect(TOX_HASH_LENGTH);
-            hash_bytes.put(data, VALUE_8, VALUE_32);
-
-            // TODO: fix me!
-
-            String filename = "image.jpg";
-            try
-            {
-                ByteBuffer filename_bytes = ByteBuffer.allocateDirect(TOX_MAX_FILENAME_LENGTH);
-                filename_bytes.put(data, VALUE_8 + VALUE_32 + VALUE_4, TOX_MAX_FILENAME_LENGTH);
-                filename = utf8_string_from_bytes_with_padding(filename_bytes,
-                                                               TOX_MAX_FILENAME_LENGTH,
-                                                               "image.jpg");
-                Log.i(TAG,"group_custom_packet_cb:filename str=" + filename);
-
-            }
-            catch(Exception e)
-            {
-                e.printStackTrace();
-            }
+            String filename = read_file_name(data, hash_bytes);
 
             long file_size = length - header;
             if (file_size < 1)
@@ -2039,6 +2028,31 @@ public class HelperGroup
         {
             e.printStackTrace();
         }
+    }
+
+    /** Part of handle_incoming_group_file(): reads the file name from the packet. */
+    private static String read_file_name(final byte[] data, final ByteBuffer hash_bytes) throws Exception
+    {
+        hash_bytes.put(data, VALUE_8, VALUE_32);
+
+        // TODO: fix me!
+
+        String filename = "image.jpg";
+        try
+        {
+            ByteBuffer filename_bytes = ByteBuffer.allocateDirect(TOX_MAX_FILENAME_LENGTH);
+            filename_bytes.put(data, VALUE_8 + VALUE_32 + VALUE_4, TOX_MAX_FILENAME_LENGTH);
+            filename = utf8_string_from_bytes_with_padding(filename_bytes,
+                                                           TOX_MAX_FILENAME_LENGTH,
+                                                           "image.jpg");
+            Log.i(TAG,"group_custom_packet_cb:filename str=" + filename);
+
+        }
+        catch(Exception e)
+        {
+            e.printStackTrace();
+        }
+        return filename;
     }
 
     /** Part of handle_incoming_group_file(): saves an incoming group file message. */
@@ -2636,21 +2650,7 @@ public class HelperGroup
                 // Log.i(TAG, "handle_incoming_sync_group_message:gn=" + group_number + " peerid=" + peer_id + " ignoring myself as original sender");
                 return;
             }
-            //
-            //
-            // HINT: putting 4 bytes unsigned int in big endian format into a java "long" is more complex than i thought
-            ByteBuffer timestamp_byte_buffer = ByteBuffer.allocateDirect(VALUE_8);
-            timestamp_byte_buffer.put((byte)0x0);
-            timestamp_byte_buffer.put((byte)0x0);
-            timestamp_byte_buffer.put((byte)0x0);
-            timestamp_byte_buffer.put((byte)0x0);
-            timestamp_byte_buffer.put(data, VALUE_8+VALUE_4+VALUE_32, VALUE_4);
-            timestamp_byte_buffer.order(ByteOrder.BIG_ENDIAN);
-            timestamp_byte_buffer.rewind();
-            long timestamp = timestamp_byte_buffer.getLong();
-            //Log.i(TAG,"handle_incoming_sync_group_message:got_ts_bytes:" +
-            //          HelperGeneric.bytesToHex(data, 8+4+32, 4));
-            timestamp_byte_buffer.rewind();
+            long timestamp = read_packet_timestamp(data);
 
             // Log.i(TAG, "handle_incoming_sync_group_message:timestamp=" + timestamp);
 
@@ -2739,6 +2739,27 @@ public class HelperGroup
             e.printStackTrace();
             Log.i(TAG, "handle_incoming_sync_group_message:EE001:" + e.getMessage());
         }
+    }
+
+    /** Part of handle_incoming_sync_group_message(): reads the timestamp from the packet. */
+    private static long read_packet_timestamp(final byte[] data) throws Exception
+    {
+        //
+        //
+        // HINT: putting 4 bytes unsigned int in big endian format into a java "long" is more complex than i thought
+        ByteBuffer timestamp_byte_buffer = ByteBuffer.allocateDirect(VALUE_8);
+        timestamp_byte_buffer.put((byte)0x0);
+        timestamp_byte_buffer.put((byte)0x0);
+        timestamp_byte_buffer.put((byte)0x0);
+        timestamp_byte_buffer.put((byte)0x0);
+        timestamp_byte_buffer.put(data, VALUE_8+VALUE_4+VALUE_32, VALUE_4);
+        timestamp_byte_buffer.order(ByteOrder.BIG_ENDIAN);
+        timestamp_byte_buffer.rewind();
+        long timestamp = timestamp_byte_buffer.getLong();
+        //Log.i(TAG,"handle_incoming_sync_group_message:got_ts_bytes:" +
+        //          HelperGeneric.bytesToHex(data, 8+4+32, 4));
+        timestamp_byte_buffer.rewind();
+        return timestamp;
     }
 
     /** Part of handle_incoming_sync_group_message(): finds a message that is already saved. */
@@ -2858,21 +2879,7 @@ public class HelperGroup
                 // Log.i(TAG, "handle_incoming_sync_group_file:gn=" + group_number + " peerid=" + peer_id + " ignoring myself as original sender");
                 return;
             }
-            //
-            //
-            // HINT: putting 4 bytes unsigned int in big endian format into a java "long" is more complex than i thought
-            ByteBuffer timestamp_byte_buffer = ByteBuffer.allocateDirect(VALUE_8);
-            timestamp_byte_buffer.put((byte)0x0);
-            timestamp_byte_buffer.put((byte)0x0);
-            timestamp_byte_buffer.put((byte)0x0);
-            timestamp_byte_buffer.put((byte)0x0);
-            timestamp_byte_buffer.put(data, VALUE_8+VALUE_32+VALUE_32, VALUE_4);
-            timestamp_byte_buffer.order(ByteOrder.BIG_ENDIAN);
-            timestamp_byte_buffer.rewind();
-            long timestamp = timestamp_byte_buffer.getLong();
-            //Log.i(TAG,"handle_incoming_sync_group_file:got_ts_bytes:" +
-            //          HelperGeneric.bytesToHex(data, 8+32+32, 4));
-            timestamp_byte_buffer.rewind();
+            long timestamp = read_packet_timestamp_2(data);
 
             //Log.i(TAG, "handle_incoming_sync_group_file:timestamp=" + timestamp);
 
@@ -2965,6 +2972,27 @@ public class HelperGroup
             e.printStackTrace();
             Log.i(TAG, "handle_incoming_sync_group_file:EE001:" + e.getMessage());
         }
+    }
+
+    /** Part of handle_incoming_sync_group_file(): reads the timestamp from the packet. */
+    private static long read_packet_timestamp_2(final byte[] data) throws Exception
+    {
+        //
+        //
+        // HINT: putting 4 bytes unsigned int in big endian format into a java "long" is more complex than i thought
+        ByteBuffer timestamp_byte_buffer = ByteBuffer.allocateDirect(VALUE_8);
+        timestamp_byte_buffer.put((byte)0x0);
+        timestamp_byte_buffer.put((byte)0x0);
+        timestamp_byte_buffer.put((byte)0x0);
+        timestamp_byte_buffer.put((byte)0x0);
+        timestamp_byte_buffer.put(data, VALUE_8+VALUE_32+VALUE_32, VALUE_4);
+        timestamp_byte_buffer.order(ByteOrder.BIG_ENDIAN);
+        timestamp_byte_buffer.rewind();
+        long timestamp = timestamp_byte_buffer.getLong();
+        //Log.i(TAG,"handle_incoming_sync_group_file:got_ts_bytes:" +
+        //          HelperGeneric.bytesToHex(data, 8+32+32, 4));
+        timestamp_byte_buffer.rewind();
+        return timestamp;
     }
 
     // FLOW group-file | in | db | persist GroupMessage file row + refresh group UI
