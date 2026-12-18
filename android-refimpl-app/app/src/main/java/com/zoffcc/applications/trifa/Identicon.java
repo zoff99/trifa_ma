@@ -51,7 +51,6 @@ public class Identicon
     static int IDENTICON_ROWS = 5;
     static int ACTIVE_COLS = (IDENTICON_ROWS + 1) / 2;
     static int IDENTICON_COLOR_BYTES = 6;
-    static int HASH_MIN_LEN = ACTIVE_COLS * IDENTICON_ROWS + COLORS * IDENTICON_COLOR_BYTES;
 
     static class Identicon_data
     {
