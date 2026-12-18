@@ -107,33 +107,6 @@ public class WatchdogService extends Service
 
         if (intent == null)
         {
-            /*
-            try
-            {
-                Intent notificationIntent = new Intent(this, StartMainActivityWrapper.class);
-                notificationIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                notificationIntent.setAction(TRIFAGlobals.MY_PACKAGE_NAME + "." + (long) (Math.random() * 100000));
-                notificationIntent.putExtra("CLEAR_NEW_MESSAGE_NOTIFICATION", "1");
-                PendingIntent pendingIntent = PendingIntent.getActivity(this, 0,
-                                                                        notificationIntent, PendingIntent.FLAG_IMMUTABLE);
-
-                Notification notification = new NotificationCompat.
-                        Builder(this, channelId_newmessage_sound_and_vibrate).
-                        setContentTitle("TRIfA has stopped working!").
-                        setContentText("Start the app again by clicking here").
-                        setSmallIcon(R.mipmap.ic_launcher).
-                        setAutoCancel(true).
-                        setContentIntent(pendingIntent).
-                        setVisibility(NotificationCompat.VISIBILITY_PUBLIC).
-                        build();
-                NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-                nm.notify(Notification_watchdog_trifa_stopped_ID, notification);
-            }
-            catch(Exception e)
-            {
-                e.printStackTrace();
-            }
-            */
         }
 
         return START_STICKY;
