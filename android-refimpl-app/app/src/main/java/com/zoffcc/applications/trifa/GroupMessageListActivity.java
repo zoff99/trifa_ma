@@ -2617,22 +2617,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                     }
                 }
 
-                String role_char = ToxVars.Tox_Group_Role.value_char(peerrole);
-                String pubkey_prefix = (peer_pubkey_temp != null &&
-                                        peer_pubkey_temp.length() >= VALUE_6) ? peer_pubkey_temp.substring(0, VALUE_6) : (
-                        peer_pubkey_temp != null ? peer_pubkey_temp : "");
-
-                String peer_name_temp = role_char + " " + peer_name + " :" + i + ": " + pubkey_prefix;
-
-                group_list_peer glp = new group_list_peer();
-                glp.self = peer_pubkey_temp != null && peer_pubkey_temp.equalsIgnoreCase(self_pubkey);
-                glp.notification_silent = (peer_from_db != null) ? peer_from_db.notification_silent : false;
-                glp.peer_pubkey = peer_pubkey_temp;
-                glp.peer_num = i;
-                glp.peer_name = peer_name_temp;
-                glp.peer_connection_status = connection_status;
-
-                group_peers_combined.add(glp);
+                add_peer_entry(self_pubkey, group_peers_combined, i, peer_pubkey_temp, peer_name, peerrole, connection_status, peer_from_db);
                 i++;
             }
             catch (Exception ignored)
@@ -2657,6 +2642,27 @@ public class GroupMessageListActivity extends AppCompatActivity
         last_peer_list_db_version = db_version_at_build_start;
         next_new_tag_expiry = new_tag_expiry;
         HelperGeneric.perf_log(TAG, "peers:persistent-branch:TOTAL +" + (SystemClock.elapsedRealtime() - perf_t0) + "ms");
+    }
+
+    /** Part of bindPeerListPersistentMode(): adds one peer to the combined list. */
+    private void add_peer_entry(final String self_pubkey, final List<group_list_peer> group_peers_combined, final int i, final String peer_pubkey_temp, final String peer_name, final int peerrole, final int connection_status, final GroupPeerDB peer_from_db) throws Exception
+    {
+        String role_char = ToxVars.Tox_Group_Role.value_char(peerrole);
+        String pubkey_prefix = (peer_pubkey_temp != null &&
+                                peer_pubkey_temp.length() >= VALUE_6) ? peer_pubkey_temp.substring(0, VALUE_6) : (
+                peer_pubkey_temp != null ? peer_pubkey_temp : "");
+
+        String peer_name_temp = role_char + " " + peer_name + " :" + i + ": " + pubkey_prefix;
+
+        group_list_peer glp = new group_list_peer();
+        glp.self = peer_pubkey_temp != null && peer_pubkey_temp.equalsIgnoreCase(self_pubkey);
+        glp.notification_silent = (peer_from_db != null) ? peer_from_db.notification_silent : false;
+        glp.peer_pubkey = peer_pubkey_temp;
+        glp.peer_num = i;
+        glp.peer_name = peer_name_temp;
+        glp.peer_connection_status = connection_status;
+
+        group_peers_combined.add(glp);
     }
 
     // ---- extracted from bindPeerListPersistentMode ----
@@ -3611,85 +3617,9 @@ public class GroupMessageListActivity extends AppCompatActivity
                 // Concept A: with a private recipient selected the note goes
                 // only to that peer, never to the whole group.
                 final boolean private_send = (private_target_pubkey != null);
-                m.private_message = private_send ? 1 : 0;
-                m.sent_privately_to_tox_group_peer_pubkey = private_send ? private_target_pubkey : null;
-                m.group_identifier = group_id;
-                m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
-                m.sent_timestamp = System.currentTimeMillis();
-                m.rcvd_timestamp = System.currentTimeMillis(); // since we do not have anything better assume "now"
-                m.text = msg;
-                m.was_synced = false;
-                m.TRIFA_SYNC_TYPE = TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NONE.value;
+                fill_group_message(msg, m, private_send);
 
-                m.tox_group_peer_role = -1;
-                try
-                {
-                    int peer_role_get = tox_group_self_get_role(tox_group_by_groupid__wrapper(group_id));
-                    if (peer_role_get >= 0)
-                    {
-                        m.tox_group_peer_role = peer_role_get;
-                    }
-
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                if ((msg != null) && (!msg.equalsIgnoreCase("")))
-                {
-                    // -1 means "not sent". The tox call can also throw (for
-                    // example when the recipient disappeared between the
-                    // check and the send), so both cases end up here as -1
-                    // and are reported to the user below.
-                    long message_id = -1;
-                    try
-                    {
-                        if (private_send)
-                        {
-                            message_id = tox_group_send_private_message_by_peerpubkey(
-                                    tox_group_by_groupid__wrapper(group_id), private_target_pubkey, 0, msg);
-                        }
-                        else
-                        {
-                            // FLOW msg-group | out | nat | tox_group_send_message
-                            message_id = tox_group_send_message(tox_group_by_groupid__wrapper(group_id), 0, msg);
-                        }
-                    }
-                    catch (Exception send_error)
-                    {
-                        send_error.printStackTrace();
-                        message_id = -1;
-                    }
-                    // Log.i(TAG, "tox_group_send_message:result=" + message_id + " m=" + m);
-                    if (PREF__X_battery_saving_mode)
-                    {
-                        Log.i(TAG, "global_last_activity_for_battery_savings_ts:001:*PING*");
-                    }
-                    global_last_activity_for_battery_savings_ts = System.currentTimeMillis();
-                    global_last_activity_for_battery_savings_reason = "SEND_NGC_MSG";
-
-
-                    if (message_id > -1)
-                    {
-                        // message was sent OK
-                        m.message_id_tox = fourbytes_of_long_to_hex(message_id);
-                        // Log.i(TAG, "message_id_tox=" + m.message_id_tox + " message_id=" + message_id);
-                        // TODO: m.msg_id_hash = hex(peerpubkey + message_id)
-                        insert_into_group_message_db(m, true);
-                        ml_new_group_message.setText("");
-                        // keep the private recipient selected after sending,
-                        // so several private notes can be sent back and forth
-                        // without re-picking the peer; the banner X exits
-                    }
-                    else if (private_send)
-                    {
-                        // Most likely the recipient went offline. Keep the
-                        // text and the locked recipient so the user can
-                        // retry, and say clearly that it did not work.
-                        display_toast(getString(R.string.chat_private_send_failed), false, 0);
-                    }
-                }
+                send_group_text(msg, m, private_send);
             }
             catch (Exception e)
             {
@@ -3699,6 +3629,94 @@ public class GroupMessageListActivity extends AppCompatActivity
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** Part of send_message_onclick(): fills the fields of an outgoing group message. */
+    private void fill_group_message(final String msg, final GroupMessage m, final boolean private_send) throws Exception
+    {
+        m.private_message = private_send ? 1 : 0;
+        m.sent_privately_to_tox_group_peer_pubkey = private_send ? private_target_pubkey : null;
+        m.group_identifier = group_id;
+        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
+        m.sent_timestamp = System.currentTimeMillis();
+        m.rcvd_timestamp = System.currentTimeMillis(); // since we do not have anything better assume "now"
+        m.text = msg;
+        m.was_synced = false;
+        m.TRIFA_SYNC_TYPE = TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NONE.value;
+
+        m.tox_group_peer_role = -1;
+        try
+        {
+            int peer_role_get = tox_group_self_get_role(tox_group_by_groupid__wrapper(group_id));
+            if (peer_role_get >= 0)
+            {
+                m.tox_group_peer_role = peer_role_get;
+            }
+
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of send_message_onclick(): sends the group text message and saves the result. */
+    private void send_group_text(final String msg, final GroupMessage m, final boolean private_send) throws Exception
+    {
+        if ((msg != null) && (!msg.equalsIgnoreCase("")))
+        {
+            // -1 means "not sent". The tox call can also throw (for
+            // example when the recipient disappeared between the
+            // check and the send), so both cases end up here as -1
+            // and are reported to the user below.
+            long message_id = -1;
+            try
+            {
+                if (private_send)
+                {
+                    message_id = tox_group_send_private_message_by_peerpubkey(
+                            tox_group_by_groupid__wrapper(group_id), private_target_pubkey, 0, msg);
+                }
+                else
+                {
+                    // FLOW msg-group | out | nat | tox_group_send_message
+                    message_id = tox_group_send_message(tox_group_by_groupid__wrapper(group_id), 0, msg);
+                }
+            }
+            catch (Exception send_error)
+            {
+                send_error.printStackTrace();
+                message_id = -1;
+            }
+            // Log.i(TAG, "tox_group_send_message:result=" + message_id + " m=" + m);
+            if (PREF__X_battery_saving_mode)
+            {
+                Log.i(TAG, "global_last_activity_for_battery_savings_ts:001:*PING*");
+            }
+            global_last_activity_for_battery_savings_ts = System.currentTimeMillis();
+            global_last_activity_for_battery_savings_reason = "SEND_NGC_MSG";
+
+
+            if (message_id > -1)
+            {
+                // message was sent OK
+                m.message_id_tox = fourbytes_of_long_to_hex(message_id);
+                // Log.i(TAG, "message_id_tox=" + m.message_id_tox + " message_id=" + message_id);
+                // TODO: m.msg_id_hash = hex(peerpubkey + message_id)
+                insert_into_group_message_db(m, true);
+                ml_new_group_message.setText("");
+                // keep the private recipient selected after sending,
+                // so several private notes can be sent back and forth
+                // without re-picking the peer; the banner X exits
+            }
+            else if (private_send)
+            {
+                // Most likely the recipient went offline. Keep the
+                // text and the locked recipient so the user can
+                // retry, and say clearly that it did not work.
+                display_toast(getString(R.string.chat_private_send_failed), false, 0);
+            }
         }
     }
 
@@ -3872,67 +3890,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 else
                 {
                     Log.i(TAG, "add_outgoing_file:activity_group_num:FALSE");
-                    final Thread t2 = new Thread()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            Log.i(TAG, "add_outgoing_file:add_outgoing_file:thread_02");
-
-                            long loop = 0;
-                            while (loop < 100)
-                            {
-                                loop++;
-                                try
-                                {
-                                    Thread.sleep(20);
-                                }
-                                catch (InterruptedException e)
-                                {
-                                    e.printStackTrace();
-                                }
-
-                                if (!(MainActivity.group_message_list_activity != null))
-                                {
-                                    continue;
-                                }
-                                if (!(!MainActivity.group_message_list_activity.get_current_group_id().equals("-1")))
-                                {
-                                    continue;
-                                }
-                                // got friendnum
-                                Log.i(TAG, "add_outgoing_file:got groupnum:02");
-                                break;
-
-
-                            }
-
-                            loop = 0;
-                            while (loop < 1000)
-                            {
-                                loop++;
-                                try
-                                {
-                                    Thread.sleep(20);
-                                }
-                                catch (InterruptedException e)
-                                {
-                                    e.printStackTrace();
-                                }
-
-                                if (!(oncreate_finished))
-                                {
-                                    continue;
-                                }
-                                Log.i(TAG, "add_outgoing_file:oncreate_finished:02");
-                                break;
-
-                            }
-                            add_outgoing_file(c, groupid_local, data.getData().toString(), fileName_, data.getData(), 0,
-                                              false, activity_group_num, false);
-                        }
-                    };
-                    t2.start();
+                    wait_and_add_attachment(c, data, groupid_local, activity_group_num, fileName_);
                 }
             }
         }
@@ -3941,6 +3899,72 @@ public class GroupMessageListActivity extends AppCompatActivity
             e.printStackTrace();
             Log.i(TAG, "select_file:22:EE1:" + e.getMessage());
         }
+    }
+
+    /** Part of add_attachment_ngc_unchecked(): waits for the group id, then adds the attachment. */
+    private static void wait_and_add_attachment(final Context c, final Intent data, final String groupid_local, final boolean activity_group_num, final String fileName_) throws Exception
+    {
+        final Thread t2 = new Thread()
+        {
+            @Override
+            public void run()
+            {
+                Log.i(TAG, "add_outgoing_file:add_outgoing_file:thread_02");
+
+                long loop = 0;
+                while (loop < 100)
+                {
+                    loop++;
+                    try
+                    {
+                        Thread.sleep(20);
+                    }
+                    catch (InterruptedException e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    if (!(MainActivity.group_message_list_activity != null))
+                    {
+                        continue;
+                    }
+                    if (!(!MainActivity.group_message_list_activity.get_current_group_id().equals("-1")))
+                    {
+                        continue;
+                    }
+                    // got friendnum
+                    Log.i(TAG, "add_outgoing_file:got groupnum:02");
+                    break;
+
+
+                }
+
+                loop = 0;
+                while (loop < 1000)
+                {
+                    loop++;
+                    try
+                    {
+                        Thread.sleep(20);
+                    }
+                    catch (InterruptedException e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    if (!(oncreate_finished))
+                    {
+                        continue;
+                    }
+                    Log.i(TAG, "add_outgoing_file:oncreate_finished:02");
+                    break;
+
+                }
+                add_outgoing_file(c, groupid_local, data.getData().toString(), fileName_, data.getData(), 0,
+                                  false, activity_group_num, false);
+            }
+        };
+        t2.start();
     }
 
     static boolean onClick_message_helper(final View v, boolean is_selected, final GroupMessage message_)
@@ -3997,49 +4021,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 {
                     ChatUI.select(v, true);
                     is_selected = true;
-                    selected_group_messages.add(message_.id);
-
-                    if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value)
-                    {
-                        selected_group_messages_text_only.add(message_.id);
-                    }
-                    else if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_FILE.value)
-                    {
-                        if (message_.direction == 0)
-                        {
-                            selected_group_messages_incoming_file.add(message_.id);
-                        }
-                    }
-
-                    // show save when all selected rows are files, incoming or
-                    // outgoing (same test as the share action)
-                    if ((!selected_group_messages.isEmpty()) && selected_group_messages_text_only.isEmpty())
-                    {
-                        amode_save_menu_item.setVisible(true);
-                    }
-                    else
-                    {
-                        amode_save_menu_item.setVisible(false);
-                    }
-
-                    ToolbarActionMode.update_share_menu_visibility(amode);
-
-
-                    if (selected_group_messages.size() == 1)
-                    {
-                        amode_info_menu_item.setVisible(true);
-                        ToolbarActionMode.update_fullscreen_menu_visibility(amode);
-                    }
-                    else
-                    {
-                        amode_info_menu_item.setVisible(false);
-                        ToolbarActionMode.update_fullscreen_menu_visibility(amode);
-                    }
-
-                    if (amode != null)
-                    {
-                        amode.setTitle(MainActivity.context_s.getString(R.string.chat_selected, selected_group_messages.size()));
-                    }
+                    update_selection_menu(message_);
                 }
                 else
                 {
@@ -4058,6 +4040,54 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
         GroupMessageListFragment.refresh_selection_marks();
         return is_selected;
+    }
+
+    /** Part of onClick_message_helper(): updates the menu after a click while selecting. */
+    private static void update_selection_menu(final GroupMessage message_) throws Exception
+    {
+        selected_group_messages.add(message_.id);
+
+        if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value)
+        {
+            selected_group_messages_text_only.add(message_.id);
+        }
+        else if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_FILE.value)
+        {
+            if (message_.direction == 0)
+            {
+                selected_group_messages_incoming_file.add(message_.id);
+            }
+        }
+
+        // show save when all selected rows are files, incoming or
+        // outgoing (same test as the share action)
+        if ((!selected_group_messages.isEmpty()) && selected_group_messages_text_only.isEmpty())
+        {
+            amode_save_menu_item.setVisible(true);
+        }
+        else
+        {
+            amode_save_menu_item.setVisible(false);
+        }
+
+        ToolbarActionMode.update_share_menu_visibility(amode);
+
+
+        if (selected_group_messages.size() == 1)
+        {
+            amode_info_menu_item.setVisible(true);
+            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
+        }
+        else
+        {
+            amode_info_menu_item.setVisible(false);
+            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
+        }
+
+        if (amode != null)
+        {
+            amode.setTitle(MainActivity.context_s.getString(R.string.chat_selected, selected_group_messages.size()));
+        }
     }
 
     static class long_click_message_return
@@ -4082,61 +4112,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 {
                     try
                     {
-                        final ToolbarActionMode callback = new ToolbarActionMode(context);
-                        amode = MainActivity.group_message_list_activity.startSupportActionMode(callback);
-                        amode_callback = callback;
-                        // same select bar look as in the friend chat (header color, Material close)
-                        ChatUI.styleActionMode(MainActivity.group_message_list_activity);
-                        ChatUI.dimComposer(MainActivity.group_message_list_activity, true);
-                        amode_save_menu_item = amode.getMenu().findItem(R.id.action_save);
-                        amode_info_menu_item = amode.getMenu().findItem(R.id.action_info);
-                        ChatUI.select(v, true);
-                        ret.is_selected = true;
-                        selected_group_messages.add(message_.id);
-
-                        if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value)
-                        {
-                            selected_group_messages_text_only.add(message_.id);
-                        }
-                        else if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_FILE.value)
-                        {
-                            if (message_.direction == 0)
-                            {
-                                selected_group_messages_incoming_file.add(message_.id);
-                            }
-                        }
-
-                        // show save when all selected rows are files, incoming or
-                        // outgoing (same test as the share action)
-                        if ((!selected_group_messages.isEmpty()) && selected_group_messages_text_only.isEmpty())
-                        {
-                            amode_save_menu_item.setVisible(true);
-                        }
-                        else
-                        {
-                            amode_save_menu_item.setVisible(false);
-                        }
-
-                        ToolbarActionMode.update_share_menu_visibility(amode);
-
-
-                        if (selected_group_messages.size() == 1)
-                        {
-                            amode_info_menu_item.setVisible(true);
-                            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
-                        }
-                        else
-                        {
-                            amode_info_menu_item.setVisible(false);
-                            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
-                        }
-
-                        if (amode != null)
-                        {
-                            amode.setTitle(MainActivity.context_s.getString(R.string.chat_selected, selected_group_messages.size()));
-                        }
-                        GroupMessageListFragment.refresh_selection_marks();
-                        ret.ret_value = true;
+                        start_selection_mode(context, v, message_, ret);
                         return ret;
                     }
                     catch (Exception e)
@@ -4153,6 +4129,66 @@ public class GroupMessageListActivity extends AppCompatActivity
 
         ret.ret_value = true;
         return ret;
+    }
+
+    /** Part of onLongClick_message_helper(): starts selecting messages after a long press. */
+    private static void start_selection_mode(final Context context, final View v, final GroupMessage message_, final GroupMessageListActivity.long_click_message_return ret) throws Exception
+    {
+        final ToolbarActionMode callback = new ToolbarActionMode(context);
+        amode = MainActivity.group_message_list_activity.startSupportActionMode(callback);
+        amode_callback = callback;
+        // same select bar look as in the friend chat (header color, Material close)
+        ChatUI.styleActionMode(MainActivity.group_message_list_activity);
+        ChatUI.dimComposer(MainActivity.group_message_list_activity, true);
+        amode_save_menu_item = amode.getMenu().findItem(R.id.action_save);
+        amode_info_menu_item = amode.getMenu().findItem(R.id.action_info);
+        ChatUI.select(v, true);
+        ret.is_selected = true;
+        selected_group_messages.add(message_.id);
+
+        if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value)
+        {
+            selected_group_messages_text_only.add(message_.id);
+        }
+        else if (message_.TRIFA_MESSAGE_TYPE == TRIFA_MSG_FILE.value)
+        {
+            if (message_.direction == 0)
+            {
+                selected_group_messages_incoming_file.add(message_.id);
+            }
+        }
+
+        // show save when all selected rows are files, incoming or
+        // outgoing (same test as the share action)
+        if ((!selected_group_messages.isEmpty()) && selected_group_messages_text_only.isEmpty())
+        {
+            amode_save_menu_item.setVisible(true);
+        }
+        else
+        {
+            amode_save_menu_item.setVisible(false);
+        }
+
+        ToolbarActionMode.update_share_menu_visibility(amode);
+
+
+        if (selected_group_messages.size() == 1)
+        {
+            amode_info_menu_item.setVisible(true);
+            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
+        }
+        else
+        {
+            amode_info_menu_item.setVisible(false);
+            ToolbarActionMode.update_fullscreen_menu_visibility(amode);
+        }
+
+        if (amode != null)
+        {
+            amode.setTitle(MainActivity.context_s.getString(R.string.chat_selected, selected_group_messages.size()));
+        }
+        GroupMessageListFragment.refresh_selection_marks();
+        ret.ret_value = true;
     }
 
     @Override
@@ -4602,76 +4638,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                     y_buffer.get(y_data);
 
                     ByteBuffer u_buffer = image.getPlanes()[1].getBuffer();
-                    final int u_size_in_bytes = u_buffer.remaining();
-                    byte[] u_data = new byte[u_size_in_bytes];
-                    u_buffer.get(u_data);
-
-                    ByteBuffer v_buffer = image.getPlanes()[2].getBuffer();
-                    final int v_size_in_bytes = v_buffer.remaining();
-                    byte[] v_data = new byte[v_size_in_bytes];
-                    v_buffer.get(v_data);
-
-                    if ((upixelStride == 2) && (vpixelStride == upixelStride))
-                    {
-                        for (int b = 1; b < (u_size_in_bytes / upixelStride); b++)
-                        {
-                            u_data[b] = u_data[b * upixelStride];
-                            v_data[b] = v_data[b * vpixelStride];
-                        }
-                    }
-
-                    // Process the captured YUV frame data
-                    //Log.i(TAG, "IIIIIIIIII:camera_image:bytes=" + y_size_in_bytes + " " + u_size_in_bytes + " " +
-                    //           v_size_in_bytes);
-
-                    final byte[][] buf3 = {null};
-                    byte[] buf2 = new byte[((640 * 480) * 3 / 2)];
-                    buf3[0] = new byte[((640 * 480) * 3 / 2)];
-
-                    final int off_u = 640 * 480;
-                    final int off_v = (640 * 480) + (640 * 480) / 4;
-
-                    System.arraycopy(y_data, 0, buf2, 0, off_u);
-                    System.arraycopy(u_data, 0, buf2, off_u, (off_u / 4));
-                    System.arraycopy(v_data, 0, buf2, off_v, (off_u / 4));
-
-                    byte[] finalBuf = buf2;
-                    Runnable myRunnable = new Runnable()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            try
-                            {
-                                buf3[0] = YUV420rotate90(finalBuf, buf3[0], 640, 480);
-                                if (ngc_active_camera_type == NGC_FRONT_CAMERA_USED)
-                                {
-                                    // rotate 180 degrees more
-                                    byte[] buf4 = new byte[((640 * 480) * 3 / 2)];
-                                    buf4 = YUV420rotate90(buf3[0], buf4, 480, 640);
-                                    buf3[0] = YUV420rotate90(buf4, buf3[0], 640, 480);
-                                }
-                                convertYUVtoRGB_native(buf3[0], ngc_own_rgbPixels, 480, 640, 480, 240, 240);
-                                ngc_own_video_frame_image.setPixels(ngc_own_rgbPixels, 0, 480, 0, 0, 480, 640);
-                                ngc_video_own_view.setBitmap(ngc_own_video_frame_image);
-
-                                final int y_bytes_ = 640 * 480;
-                                final int uv_bytes_ = (640 / 2) * (480 / 2);
-                                System.arraycopy(buf3[0], 0, y_buf__, 0, y_bytes_);
-                                System.arraycopy(buf3[0], y_bytes_, u_buf__, 0, uv_bytes_);
-                                System.arraycopy(buf3[0], y_bytes_ + uv_bytes_, v_buf__, 0, uv_bytes_);
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-                    };
-
-                    if (main_handler_s != null)
-                    {
-                        main_handler_s.post(myRunnable);
-                    }
+                    copy_camera_frame(image, upixelStride, vpixelStride, y_data, u_buffer);
                 }
                 else
                 {
@@ -4682,6 +4649,81 @@ public class GroupMessageListActivity extends AppCompatActivity
             catch (Exception e)
             {
                 e.printStackTrace();
+            }
+        }
+
+        /** Part of onImageAvailable(): copies a camera frame and rotates it. */
+        private void copy_camera_frame(final Image image, final int upixelStride, final int vpixelStride, final byte[] y_data, final ByteBuffer u_buffer) throws Exception
+        {
+            final int u_size_in_bytes = u_buffer.remaining();
+            byte[] u_data = new byte[u_size_in_bytes];
+            u_buffer.get(u_data);
+
+            ByteBuffer v_buffer = image.getPlanes()[2].getBuffer();
+            final int v_size_in_bytes = v_buffer.remaining();
+            byte[] v_data = new byte[v_size_in_bytes];
+            v_buffer.get(v_data);
+
+            if ((upixelStride == 2) && (vpixelStride == upixelStride))
+            {
+                for (int b = 1; b < (u_size_in_bytes / upixelStride); b++)
+                {
+                    u_data[b] = u_data[b * upixelStride];
+                    v_data[b] = v_data[b * vpixelStride];
+                }
+            }
+
+            // Process the captured YUV frame data
+            //Log.i(TAG, "IIIIIIIIII:camera_image:bytes=" + y_size_in_bytes + " " + u_size_in_bytes + " " +
+            //           v_size_in_bytes);
+
+            final byte[][] buf3 = {null};
+            byte[] buf2 = new byte[((640 * 480) * 3 / 2)];
+            buf3[0] = new byte[((640 * 480) * 3 / 2)];
+
+            final int off_u = 640 * 480;
+            final int off_v = (640 * 480) + (640 * 480) / 4;
+
+            System.arraycopy(y_data, 0, buf2, 0, off_u);
+            System.arraycopy(u_data, 0, buf2, off_u, (off_u / 4));
+            System.arraycopy(v_data, 0, buf2, off_v, (off_u / 4));
+
+            byte[] finalBuf = buf2;
+            Runnable myRunnable = new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    try
+                    {
+                        buf3[0] = YUV420rotate90(finalBuf, buf3[0], 640, 480);
+                        if (ngc_active_camera_type == NGC_FRONT_CAMERA_USED)
+                        {
+                            // rotate 180 degrees more
+                            byte[] buf4 = new byte[((640 * 480) * 3 / 2)];
+                            buf4 = YUV420rotate90(buf3[0], buf4, 480, 640);
+                            buf3[0] = YUV420rotate90(buf4, buf3[0], 640, 480);
+                        }
+                        convertYUVtoRGB_native(buf3[0], ngc_own_rgbPixels, 480, 640, 480, 240, 240);
+                        ngc_own_video_frame_image.setPixels(ngc_own_rgbPixels, 0, 480, 0, 0, 480, 640);
+                        ngc_video_own_view.setBitmap(ngc_own_video_frame_image);
+
+                        final int y_bytes_ = 640 * 480;
+                        final int uv_bytes_ = (640 / 2) * (480 / 2);
+                        System.arraycopy(buf3[0], 0, y_buf__, 0, y_bytes_);
+                        System.arraycopy(buf3[0], y_bytes_, u_buf__, 0, uv_bytes_);
+                        System.arraycopy(buf3[0], y_bytes_ + uv_bytes_, v_buf__, 0, uv_bytes_);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+            };
+
+            if (main_handler_s != null)
+            {
+                main_handler_s.post(myRunnable);
             }
         }
     };
@@ -5097,25 +5139,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                     final byte[] high_seqnum = new byte[1];
                     try
                     {
-                        System.arraycopy(encoded_video_and_header, VALUE_14, yuv_frame_encoded_buf, 0,
-                                         yuv_frame_encoded_bytes);
-
-                        System.arraycopy(encoded_video_and_header, VALUE_11, low_seqnum, 0, 1);
-                        System.arraycopy(encoded_video_and_header, VALUE_12, high_seqnum, 0, 1);
-                        System.arraycopy(encoded_video_and_header, VALUE_13, chkskum, 0, 1);
-                        long seqnum = Byte.toUnsignedInt(low_seqnum[0]) + Integer.toUnsignedLong((high_seqnum[0] << VALUE_8));
-                        if (seqnum != (last_video_seq_num + 1))
-                        {
-                            //Log.i(TAG, "!!!!!!!seqnumber_missing!!!!! " + seqnum + " -> " + (last_video_seq_num + 1));
-                        }
-                        last_video_seq_num = seqnum;
-                        final long crc_8 = Integer.toUnsignedLong(calc_crc_8(yuv_frame_encoded_buf));
-                        if (Byte.toUnsignedInt(chkskum[0]) != crc_8)
-                        {
-                            //Log.i(TAG, "checksum=" + Byte.toUnsignedInt(chkskum[0])
-                            //       + " crc8=" + crc_8 + " seqnum=" + seqnum
-                            //       + " yuv_frame_encoded_bytes=" + (yuv_frame_encoded_bytes + 14));
-                        }
+                        check_video_sequence(encoded_video_and_header, yuv_frame_encoded_bytes, yuv_frame_encoded_buf, chkskum, low_seqnum, high_seqnum);
                         //
                         ystride = toxav_ngc_video_decode(yuv_frame_encoded_buf, yuv_frame_encoded_bytes, w2, h2, y_buf2,
                                                          u_buf2, v_buf2, flush_decoder);
@@ -5126,59 +5150,96 @@ public class GroupMessageListActivity extends AppCompatActivity
                         e.printStackTrace();
                         return;
                     }
-                    final int ystride_ = ystride;
-                    //
-                    Runnable myRunnable = new Runnable()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            try
-                            {
-                                if (ystride_ == -1)
-                                {
-                                    ngc_video_view.setImageResource(R.drawable.round_loading_animation);
-                                }
-                                else
-                                {
-                                    int w2_decoder = ystride_; // encoder stride
-                                    int w2_decoder_uv = ystride_ / 2; // encoder stride
-                                    int h2_decoder = VALUE_640; // 320;
-                                    int h2_decoder_uv = h2_decoder / 2;
-                                    final int y_bytes2_decoder = h2_decoder * w2_decoder;
-                                    final int u_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
-                                    final int v_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
-                                    // Native YUV to RGB conversion for incoming video.
-                                    // Construct a flat byte array to exactly match the memory layout
-                                    // that RenderScript's copyFrom expected.
-                                    final int totalBytes = y_bytes2_decoder + u_bytes2_decoder + v_bytes2_decoder;
-                                    byte[] yuvData = new byte[totalBytes];
-                                    System.arraycopy(y_buf2, 0, yuvData, 0, y_bytes2_decoder);
-                                    System.arraycopy(u_buf2, 0, yuvData, y_bytes2_decoder, u_bytes2_decoder);
-                                    System.arraycopy(v_buf2, 0, yuvData, y_bytes2_decoder + u_bytes2_decoder, v_bytes2_decoder);
-
-                                    // We pass logical width=480, height=640, but use the ACTUAL decoder strides
-                                    // (w2_decoder, w2_decoder_uv) so the native function skips the padding exactly
-                                    // as the original data layout intended.
-                                    convertYUVtoRGB_native(yuvData, ngc_rgbPixels, VALUE_480, VALUE_640, w2_decoder, w2_decoder_uv, w2_decoder_uv);
-                                    ngc_video_frame_image.setPixels(ngc_rgbPixels, 0, VALUE_480, 0, 0, VALUE_480, VALUE_640);
-                                    ngc_video_view.setBitmap(ngc_video_frame_image);
-                                }
-                                ngc_video_frame_last_incoming_ts = System.currentTimeMillis();
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-                    };
-
-                    if (main_handler_s != null)
-                    {
-                        main_handler_s.post(myRunnable);
-                    }
+                    show_decoded_frame(y_buf2, u_buf2, v_buf2, ystride);
                 }
             }
+        }
+    }
+
+    /** Part of show_ngc_incoming_video_frame_v2(): checks the frame sequence number of incoming video. */
+    private static void check_video_sequence(final byte[] encoded_video_and_header, final int yuv_frame_encoded_bytes, final byte[] yuv_frame_encoded_buf, final byte[] chkskum, final byte[] low_seqnum, final byte[] high_seqnum) throws Exception
+    {
+        System.arraycopy(encoded_video_and_header, VALUE_14, yuv_frame_encoded_buf, 0,
+                         yuv_frame_encoded_bytes);
+
+        System.arraycopy(encoded_video_and_header, VALUE_11, low_seqnum, 0, 1);
+        System.arraycopy(encoded_video_and_header, VALUE_12, high_seqnum, 0, 1);
+        System.arraycopy(encoded_video_and_header, VALUE_13, chkskum, 0, 1);
+        long seqnum = Byte.toUnsignedInt(low_seqnum[0]) + Integer.toUnsignedLong((high_seqnum[0] << VALUE_8));
+        if (seqnum != (last_video_seq_num + 1))
+        {
+            //Log.i(TAG, "!!!!!!!seqnumber_missing!!!!! " + seqnum + " -> " + (last_video_seq_num + 1));
+        }
+        last_video_seq_num = seqnum;
+        final long crc_8 = Integer.toUnsignedLong(calc_crc_8(yuv_frame_encoded_buf));
+        if (Byte.toUnsignedInt(chkskum[0]) != crc_8)
+        {
+            //Log.i(TAG, "checksum=" + Byte.toUnsignedInt(chkskum[0])
+            //       + " crc8=" + crc_8 + " seqnum=" + seqnum
+            //       + " yuv_frame_encoded_bytes=" + (yuv_frame_encoded_bytes + 14));
+        }
+    }
+
+    /** Part of show_ngc_incoming_video_frame_v2(): shows the decoded video frame. */
+    private static void show_decoded_frame(final byte[] y_buf2, final byte[] u_buf2, final byte[] v_buf2, final int ystride)
+    {
+        try
+        {
+            final int ystride_ = ystride;
+            //
+            Runnable myRunnable = new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    try
+                    {
+                        if (ystride_ == -1)
+                        {
+                            ngc_video_view.setImageResource(R.drawable.round_loading_animation);
+                        }
+                        else
+                        {
+                            int w2_decoder = ystride_; // encoder stride
+                            int w2_decoder_uv = ystride_ / 2; // encoder stride
+                            int h2_decoder = VALUE_640; // 320;
+                            int h2_decoder_uv = h2_decoder / 2;
+                            final int y_bytes2_decoder = h2_decoder * w2_decoder;
+                            final int u_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
+                            final int v_bytes2_decoder = (h2_decoder_uv * w2_decoder_uv);
+                            // Native YUV to RGB conversion for incoming video.
+                            // Construct a flat byte array to exactly match the memory layout
+                            // that RenderScript's copyFrom expected.
+                            final int totalBytes = y_bytes2_decoder + u_bytes2_decoder + v_bytes2_decoder;
+                            byte[] yuvData = new byte[totalBytes];
+                            System.arraycopy(y_buf2, 0, yuvData, 0, y_bytes2_decoder);
+                            System.arraycopy(u_buf2, 0, yuvData, y_bytes2_decoder, u_bytes2_decoder);
+                            System.arraycopy(v_buf2, 0, yuvData, y_bytes2_decoder + u_bytes2_decoder, v_bytes2_decoder);
+
+                            // We pass logical width=480, height=640, but use the ACTUAL decoder strides
+                            // (w2_decoder, w2_decoder_uv) so the native function skips the padding exactly
+                            // as the original data layout intended.
+                            convertYUVtoRGB_native(yuvData, ngc_rgbPixels, VALUE_480, VALUE_640, w2_decoder, w2_decoder_uv, w2_decoder_uv);
+                            ngc_video_frame_image.setPixels(ngc_rgbPixels, 0, VALUE_480, 0, 0, VALUE_480, VALUE_640);
+                            ngc_video_view.setBitmap(ngc_video_frame_image);
+                        }
+                        ngc_video_frame_last_incoming_ts = System.currentTimeMillis();
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+            };
+
+            if (main_handler_s != null)
+            {
+                main_handler_s.post(myRunnable);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -5305,145 +5366,164 @@ public class GroupMessageListActivity extends AppCompatActivity
                     e.printStackTrace();
                 }
 
+                record_and_send_audio_loop();
+            }
+
+            /** Part of run(): records audio and sends it to the group. */
+            private void record_and_send_audio_loop()
+            {
                 try
                 {
-                    Log.i(TAG, "NGC_Group_audio_record_thread:starting ...");
-                    NGC_Group_audio_record_thread_running = true;
-                    Log.i(TAG, "NGC_Group_audio_record_thread:true:003");
-                    while (NGC_Group_audio_record_thread_running)
+                    try
                     {
-                        try
+                        Log.i(TAG, "NGC_Group_audio_record_thread:starting ...");
+                        NGC_Group_audio_record_thread_running = true;
+                        Log.i(TAG, "NGC_Group_audio_record_thread:true:003");
+                        while (NGC_Group_audio_record_thread_running)
                         {
-                            if (ngc_audio_mute == true)
+                            try
                             {
-                                try
+                                if (ngc_audio_mute == true)
                                 {
-                                    ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
-                                    ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
-                                    ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
-                                }
-                                catch (Exception e)
-                                {
-                                }
-                                Thread.sleep(SLEEP_MS_120);
-                            }
-                            else
-                            {
-                                final int buffers_in_queue = ngc_audio_out_queue.size();
-                                // Log.i(TAG, "NGC_Group_audio_record_thread:buffers_in_queue=" + buffers_in_queue);
-                                if (buffers_in_queue > 2)
-                                {
-                                    final byte[] buf_out_1 = ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
-                                    // Log.i(TAG, "NGC_Group_audio_record_thread:buf1=" + bytes_to_hex(buf_out_1));
-                                    final byte[] buf_out_2 = ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
-                                    // Log.i(TAG, "NGC_Group_audio_record_thread:buf2=" + bytes_to_hex(buf_out_2));
-                                    final byte[] buf_out_3 = ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
-                                    // Log.i(TAG, "NGC_Group_audio_record_thread:buf3=" + bytes_to_hex(buf_out_3));
-                                    if ((buf_out_1 == null) || (buf_out_2 == null) || (buf_out_3 == null))
+                                    try
                                     {
-                                        Log.i(TAG, "NGC_Group_audio_record_thread:no data in buffers");
+                                        ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
+                                        ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
+                                        ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
                                     }
-                                    else if ((buf_out_1.length != NGC_AUDIO_PCM_BUFFER_BYTES) ||
-                                             (buf_out_2.length != NGC_AUDIO_PCM_BUFFER_BYTES) ||
-                                             (buf_out_3.length != NGC_AUDIO_PCM_BUFFER_BYTES))
+                                    catch (Exception e)
                                     {
-                                        Log.i(TAG, "NGC_Group_audio_record_thread:wrong buffer sizes");
                                     }
-                                    else
-                                    {
-                                        // send ngc audio packet
-                                        final byte[] pcm_audio_buffer = new byte[3 *
-                                                                                 NGC_AUDIO_PCM_BUFFER_BYTES]; // 3 x 3840 bytes pcm data
-                                        final int max_encoded_bytes = (MAX_GC_PACKET_CHUNK_SIZE - 10);
-                                        final byte[] encoded_aframe = new byte[max_encoded_bytes];
-                                        final int samples_per_120ms = NGC_AUDIO_PCM_BUFFER_SAMPLES;
-                                        // copy the 3 pcm buffers into new buffer ---------
-                                        System.arraycopy(buf_out_1, 0, pcm_audio_buffer, 0 * NGC_AUDIO_PCM_BUFFER_BYTES,
-                                                         NGC_AUDIO_PCM_BUFFER_BYTES);
-                                        System.arraycopy(buf_out_2, 0, pcm_audio_buffer, 1 * NGC_AUDIO_PCM_BUFFER_BYTES,
-                                                         NGC_AUDIO_PCM_BUFFER_BYTES);
-                                        System.arraycopy(buf_out_3, 0, pcm_audio_buffer, 2 * NGC_AUDIO_PCM_BUFFER_BYTES,
-                                                         NGC_AUDIO_PCM_BUFFER_BYTES);
-                                        // copy the 3 pcm buffers into new buffer ---------
-                                        int encoded_bytes = toxav_ngc_audio_encode(pcm_audio_buffer, samples_per_120ms,
-                                                                                   encoded_aframe);
-                                        if ((encoded_bytes < 1) || (encoded_bytes > max_encoded_bytes))
-                                        {
-                                            // some error with encoding
-                                        }
-                                        else
-                                        {
-                                            // Log.i(TAG, "NGC_Group_audio_record_thread:encoded bytes=" + encoded_bytes);
-                                            final int header_length = 6 + 1 + 1 + 1 + 1;
-                                            long data_length_ = header_length + encoded_bytes;
-                                            final int data_length = (int) data_length_;
-                                            //
-                                            try
-                                            {
-                                                ByteBuffer data_buf = ByteBuffer.allocateDirect(data_length);
-                                                data_buf.rewind();
-                                                //
-                                                data_buf.put((byte) VALUE_0X66);
-                                                data_buf.put((byte) VALUE_0X77);
-                                                data_buf.put((byte) VALUE_0X88);
-                                                data_buf.put((byte) VALUE_0X11);
-                                                data_buf.put((byte) VALUE_0X34);
-                                                data_buf.put((byte) VALUE_0X35);
-                                                //
-                                                data_buf.put((byte) 0x01);
-                                                //
-                                                data_buf.put((byte) VALUE_0X31);
-                                                //
-                                                data_buf.put((byte) 1); // always 1 (for MONO)
-                                                data_buf.put((byte) VALUE_48); // always 48 (for 48kHz)
-                                                //
-                                                data_buf.put(encoded_aframe, 0,
-                                                             encoded_bytes); // put encoded audio frame into buffer
-                                                //
-                                                byte[] data = new byte[data_length];
-                                                data_buf.rewind();
-                                                data_buf.get(data);
-                                                if (data_length < MAX_GC_PACKET_CHUNK_SIZE)
-                                                {
-                                                    tox_group_send_custom_packet(
-                                                            tox_group_by_groupid__wrapper(group_id), 0, data,
-                                                            data_length);  // kept for side effects (was assigned to unused variable "result")
-                                                    // Log.i(TAG, "NGC_Group_audio_record_thread:ls:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
-                                                }
-                                                else
-                                                {
-                                                    tox_group_send_custom_packet(
-                                                            tox_group_by_groupid__wrapper(group_id), 1, data,
-                                                            data_length);  // kept for side effects (was assigned to unused variable "result")
-                                                    // Log.i(TAG, "NGC_Group_audio_record_thread:LL:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
-                                                }
-                                            }
-                                            catch (Exception e)
-                                            {
-                                                e.printStackTrace();
-                                            }
-                                            //
-                                        }
-
-                                    }
+                                    Thread.sleep(SLEEP_MS_120);
                                 }
                                 else
                                 {
-                                    Thread.sleep(SLEEP_MS_60);
+                                    final int buffers_in_queue = ngc_audio_out_queue.size();
+                                    // Log.i(TAG, "NGC_Group_audio_record_thread:buffers_in_queue=" + buffers_in_queue);
+                                    if (buffers_in_queue > 2)
+                                    {
+                                        final byte[] buf_out_1 = ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
+                                        // Log.i(TAG, "NGC_Group_audio_record_thread:buf1=" + bytes_to_hex(buf_out_1));
+                                        final byte[] buf_out_2 = ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
+                                        // Log.i(TAG, "NGC_Group_audio_record_thread:buf2=" + bytes_to_hex(buf_out_2));
+                                        final byte[] buf_out_3 = ngc_audio_out_queue.poll(1, TimeUnit.MILLISECONDS);
+                                        // Log.i(TAG, "NGC_Group_audio_record_thread:buf3=" + bytes_to_hex(buf_out_3));
+                                        if ((buf_out_1 == null) || (buf_out_2 == null) || (buf_out_3 == null))
+                                        {
+                                            Log.i(TAG, "NGC_Group_audio_record_thread:no data in buffers");
+                                        }
+                                        else if ((buf_out_1.length != NGC_AUDIO_PCM_BUFFER_BYTES) ||
+                                                 (buf_out_2.length != NGC_AUDIO_PCM_BUFFER_BYTES) ||
+                                                 (buf_out_3.length != NGC_AUDIO_PCM_BUFFER_BYTES))
+                                        {
+                                            Log.i(TAG, "NGC_Group_audio_record_thread:wrong buffer sizes");
+                                        }
+                                        else
+                                        {
+                                            // send ngc audio packet
+                                            final byte[] pcm_audio_buffer = new byte[3 *
+                                                                                     NGC_AUDIO_PCM_BUFFER_BYTES]; // 3 x 3840 bytes pcm data
+                                            encode_and_send_audio(buf_out_1, buf_out_2, buf_out_3, pcm_audio_buffer);
+
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Thread.sleep(SLEEP_MS_60);
+                                    }
                                 }
                             }
-                        }
-                        catch (Exception e)
-                        {
+                            catch (Exception e)
+                            {
+                            }
                         }
                     }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    Log.i(TAG, "NGC_Group_audio_record_thread:finished");
                 }
                 catch (Exception e)
                 {
                     e.printStackTrace();
                 }
+            }
 
-                Log.i(TAG, "NGC_Group_audio_record_thread:finished");
+            /** Part of run(): encodes three audio buffers and sends them. */
+            private void encode_and_send_audio(final byte[] buf_out_1, final byte[] buf_out_2, final byte[] buf_out_3, final byte[] pcm_audio_buffer) throws Exception
+            {
+                final int max_encoded_bytes = (MAX_GC_PACKET_CHUNK_SIZE - 10);
+                final byte[] encoded_aframe = new byte[max_encoded_bytes];
+                final int samples_per_120ms = NGC_AUDIO_PCM_BUFFER_SAMPLES;
+                // copy the 3 pcm buffers into new buffer ---------
+                System.arraycopy(buf_out_1, 0, pcm_audio_buffer, 0 * NGC_AUDIO_PCM_BUFFER_BYTES,
+                                 NGC_AUDIO_PCM_BUFFER_BYTES);
+                System.arraycopy(buf_out_2, 0, pcm_audio_buffer, 1 * NGC_AUDIO_PCM_BUFFER_BYTES,
+                                 NGC_AUDIO_PCM_BUFFER_BYTES);
+                System.arraycopy(buf_out_3, 0, pcm_audio_buffer, 2 * NGC_AUDIO_PCM_BUFFER_BYTES,
+                                 NGC_AUDIO_PCM_BUFFER_BYTES);
+                // copy the 3 pcm buffers into new buffer ---------
+                int encoded_bytes = toxav_ngc_audio_encode(pcm_audio_buffer, samples_per_120ms,
+                                                           encoded_aframe);
+                if ((encoded_bytes < 1) || (encoded_bytes > max_encoded_bytes))
+                {
+                    // some error with encoding
+                }
+                else
+                {
+                    // Log.i(TAG, "NGC_Group_audio_record_thread:encoded bytes=" + encoded_bytes);
+                    final int header_length = 6 + 1 + 1 + 1 + 1;
+                    long data_length_ = header_length + encoded_bytes;
+                    final int data_length = (int) data_length_;
+                    //
+                    try
+                    {
+                        ByteBuffer data_buf = ByteBuffer.allocateDirect(data_length);
+                        data_buf.rewind();
+                        //
+                        data_buf.put((byte) VALUE_0X66);
+                        data_buf.put((byte) VALUE_0X77);
+                        data_buf.put((byte) VALUE_0X88);
+                        data_buf.put((byte) VALUE_0X11);
+                        data_buf.put((byte) VALUE_0X34);
+                        data_buf.put((byte) VALUE_0X35);
+                        //
+                        data_buf.put((byte) 0x01);
+                        //
+                        data_buf.put((byte) VALUE_0X31);
+                        //
+                        data_buf.put((byte) 1); // always 1 (for MONO)
+                        data_buf.put((byte) VALUE_48); // always 48 (for 48kHz)
+                        //
+                        data_buf.put(encoded_aframe, 0,
+                                     encoded_bytes); // put encoded audio frame into buffer
+                        //
+                        byte[] data = new byte[data_length];
+                        data_buf.rewind();
+                        data_buf.get(data);
+                        if (data_length < MAX_GC_PACKET_CHUNK_SIZE)
+                        {
+                            tox_group_send_custom_packet(
+                                    tox_group_by_groupid__wrapper(group_id), 0, data,
+                                    data_length);  // kept for side effects (was assigned to unused variable "result")
+                            // Log.i(TAG, "NGC_Group_audio_record_thread:ls:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
+                        }
+                        else
+                        {
+                            tox_group_send_custom_packet(
+                                    tox_group_by_groupid__wrapper(group_id), 1, data,
+                                    data_length);  // kept for side effects (was assigned to unused variable "result")
+                            // Log.i(TAG, "NGC_Group_audio_record_thread:LL:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                    //
+                }
             }
         };
     }
@@ -5489,56 +5569,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                         }
                         else
                         {
-                            final int header_length = 6 + 1 + 1 + 1 + 1 + 1 + 2 + 1;
-                            long data_length_ = header_length + encoded_bytes;
-                            final int data_length = (int) data_length_;
-                            //
-                            try
-                            {
-                                ByteBuffer data_buf = ByteBuffer.allocateDirect(data_length);
-                                data_buf.rewind();
-                                //
-                                data_buf.put((byte) VALUE_0X66);
-                                data_buf.put((byte) VALUE_0X77);
-                                data_buf.put((byte) VALUE_0X88);
-                                data_buf.put((byte) VALUE_0X11);
-                                data_buf.put((byte) VALUE_0X34);
-                                data_buf.put((byte) VALUE_0X35);
-                                //
-                                data_buf.put((byte) 0x02);
-                                //
-                                data_buf.put((byte) VALUE_0X21);
-                                //
-                                data_buf.put((byte) w); // width: always 480 --> LOL
-                                data_buf.put((byte) h); // height: always 640 --> LOL
-                                data_buf.put((byte) 1); // codec: always 1  (1 -> H264)
-                                //
-                                data_buf.put((byte) 1); // seq num low byte
-                                data_buf.put((byte) 0); // seq num high byte
-                                data_buf.put((byte) 0); // CRC8 checksum
-                                //
-                                data_buf.put(encoded_vframe, 0, encoded_bytes); // put encoded video frame into buffer
-                                //
-                                byte[] data = new byte[data_length];
-                                data_buf.rewind();
-                                data_buf.get(data);
-                                if (data_length < MAX_GC_PACKET_CHUNK_SIZE)
-                                {
-                                    tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
-                                                                              0, data, data_length);  // kept for side effects (was assigned to unused variable "result")
-                                    // Log.i(TAG, "toxav_ngc_video_encode:ls:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
-                                }
-                                else
-                                {
-                                    tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
-                                                                              1, data, data_length);  // kept for side effects (was assigned to unused variable "result")
-                                    // Log.i(TAG, "toxav_ngc_video_encode:LL:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
-                                }
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
+                            send_video_packet(w, h, encoded_vframe, encoded_bytes);
                             //
                             if ((ngc_video_frame_last_incoming_ts + (VALUE_5 * VALUE_1000)) < System.currentTimeMillis())
                             {
@@ -5580,6 +5611,61 @@ public class GroupMessageListActivity extends AppCompatActivity
                 }
 
                 Log.i(TAG, "NGC_Group_video_play_thread:finished");
+            }
+
+            /** Part of run(): sends an encoded video packet to the group. */
+            private void send_video_packet(final int w, final int h, final byte[] encoded_vframe, final int encoded_bytes) throws Exception
+            {
+                final int header_length = 6 + 1 + 1 + 1 + 1 + 1 + 2 + 1;
+                long data_length_ = header_length + encoded_bytes;
+                final int data_length = (int) data_length_;
+                //
+                try
+                {
+                    ByteBuffer data_buf = ByteBuffer.allocateDirect(data_length);
+                    data_buf.rewind();
+                    //
+                    data_buf.put((byte) VALUE_0X66);
+                    data_buf.put((byte) VALUE_0X77);
+                    data_buf.put((byte) VALUE_0X88);
+                    data_buf.put((byte) VALUE_0X11);
+                    data_buf.put((byte) VALUE_0X34);
+                    data_buf.put((byte) VALUE_0X35);
+                    //
+                    data_buf.put((byte) 0x02);
+                    //
+                    data_buf.put((byte) VALUE_0X21);
+                    //
+                    data_buf.put((byte) w); // width: always 480 --> LOL
+                    data_buf.put((byte) h); // height: always 640 --> LOL
+                    data_buf.put((byte) 1); // codec: always 1  (1 -> H264)
+                    //
+                    data_buf.put((byte) 1); // seq num low byte
+                    data_buf.put((byte) 0); // seq num high byte
+                    data_buf.put((byte) 0); // CRC8 checksum
+                    //
+                    data_buf.put(encoded_vframe, 0, encoded_bytes); // put encoded video frame into buffer
+                    //
+                    byte[] data = new byte[data_length];
+                    data_buf.rewind();
+                    data_buf.get(data);
+                    if (data_length < MAX_GC_PACKET_CHUNK_SIZE)
+                    {
+                        tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
+                                                                  0, data, data_length);  // kept for side effects (was assigned to unused variable "result")
+                        // Log.i(TAG, "toxav_ngc_video_encode:ls:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
+                    }
+                    else
+                    {
+                        tox_group_send_custom_packet(tox_group_by_groupid__wrapper(group_id),
+                                                                  1, data, data_length);  // kept for side effects (was assigned to unused variable "result")
+                        // Log.i(TAG, "toxav_ngc_video_encode:LL:tox_group_send_custom_packet:result=" + result + " bytes=" + encoded_bytes);
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
 
             /** Part of run(): names the video play thread and gives it priority. */
