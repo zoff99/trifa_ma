@@ -182,6 +182,58 @@ public class ToolbarActionMode implements ActionMode.Callback
         {
             Log.i(TAG, "update_fullscreen_menu_visibility:" + e.getMessage());
         }
+        // called at the same places, after every change of the selection
+        update_show_in_chat_menu_visibility(mode);
+    }
+
+    /**
+     * "Show in chat" is only shown while a chat tab (Media, Files, ...) is
+     * on screen and exactly one entry is selected.
+     */
+    public static void update_show_in_chat_menu_visibility(ActionMode mode)
+    {
+        try
+        {
+            if (mode == null)
+            {
+                return;
+            }
+            final MenuItem item = mode.getMenu().findItem(R.id.action_show_in_chat);
+            if (item == null)
+            {
+                return;
+            }
+            item.setVisible(get_show_in_chat_message_id() >= 0);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "update_show_in_chat_menu_visibility:" + e.getMessage());
+        }
+    }
+
+    /**
+     * The id of the one entry selected in a chat tab, or -1 when no chat tab
+     * is on screen or not exactly one entry is selected.
+     */
+    private static long get_show_in_chat_message_id()
+    {
+        if (!ChatTabPanel.open_panel_is_showing_tab())
+        {
+            return -1;
+        }
+        if (MainActivity.group_message_list_activity != null)
+        {
+            if (selected_group_messages.size() == 1)
+            {
+                return selected_group_messages.iterator().next();
+            }
+            return -1;
+        }
+        if ((MainActivity.message_list_activity != null) && (selected_messages.size() == 1))
+        {
+            return selected_messages.iterator().next();
+        }
+        return -1;
     }
 
     @Override
@@ -357,6 +409,18 @@ public class ToolbarActionMode implements ActionMode.Callback
                     show_select_conference_message_info(context);
                 }
                 mode.finish(); // Finish action mode
+                break;
+
+            case R.id.action_show_in_chat:
+                // jumping does not consume the selection: let the action
+                // mode cleanup clear it, so no rows stay highlighted
+                action_active = false;
+                final long show_id = get_show_in_chat_message_id();
+                mode.finish(); // Finish action mode
+                if (show_id >= 0)
+                {
+                    ChatTabPanel.show_in_open_chat(show_id);
+                }
                 break;
 
             case R.id.action_fullscreen:

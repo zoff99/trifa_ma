@@ -7,5 +7,6 @@
     <item android:id="@+id/action_share" android:icon="@drawable/chat_ic_am_share" android:title="@string/layout___share" android:visible="false" app:showAsAction="ifRoom"/>
     <item android:id="@+id/action_delete" android:icon="@drawable/chat_ic_am_delete" android:title="@string/layout___delete" app:showAsAction="always"/>
     <item android:id="@+id/action_info" android:icon="@drawable/chat_ic_am_info" android:title="@string/layout___info" android:visible="false" app:showAsAction="ifRoom"/>
+    <item android:id="@+id/action_show_in_chat" android:icon="@drawable/chat_ic_show_in_chat" android:title="@string/chat_show_in_chat" android:visible="false" app:showAsAction="ifRoom"/>
     <item android:id="@+id/action_fullscreen" android:icon="@drawable/chat_ic_am_fullscreen" android:title="@string/layout___fullscreen" android:visible="false" app:showAsAction="always"/>
 </menu>

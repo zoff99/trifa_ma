@@ -333,7 +333,7 @@ public class ChatTabPanel
         try
         {
             final ChatTabPanel panel = open_panel.get();
-            if ((panel == null) || (message_id < 0))
+            if ((panel == null) || (message_id < 0) || panel.activity.isFinishing())
             {
                 return;
             }
@@ -480,6 +480,20 @@ public class ChatTabPanel
         load_generation++;
         panel.setVisibility(View.GONE);
         empty_view.setVisibility(View.GONE);
+    }
+
+    /** True while the chat screen opened last shows one of the file tabs. */
+    static boolean open_panel_is_showing_tab()
+    {
+        try
+        {
+            final ChatTabPanel panel = open_panel.get();
+            return (panel != null) && (!panel.activity.isFinishing()) && panel.is_showing_tab();
+        }
+        catch (Exception e)
+        {
+            return false;
+        }
     }
 
     boolean is_showing_tab()
