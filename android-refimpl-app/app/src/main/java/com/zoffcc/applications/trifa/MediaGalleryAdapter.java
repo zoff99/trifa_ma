@@ -82,71 +82,7 @@ public class MediaGalleryAdapter extends RecyclerView.Adapter<MediaGalleryAdapte
             try
             {
                 RequestOptions req_options = new RequestOptions().centerCrop();
-                String path = msg.filename_fullpath;
-                String uriStr = msg.getfile_uri();
-                if (uriStr == null || uriStr.isEmpty())
-                {
-                    uriStr = path;
-                }
-
-                // Strictly check if it is an actual URI scheme
-                boolean is_uri = uriStr.startsWith("content://") || uriStr.startsWith("file://");
-
-                if (msg.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
-                {
-                    if (is_uri)
-                    {
-                        GlideApp.with(activity)
-                                .load(Uri.parse(uriStr))
-                                .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                                .skipMemoryCache(false)
-                                .apply(req_options)
-                                .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
-                                .placeholder(R.drawable.round_loading_animation)
-                                .error(R.drawable.round_loading_animation)
-                                .into(imageView);
-                    }
-                    else
-                    {
-                        // Raw local file path outgoing file
-                        GlideApp.with(activity)
-                                .load(new java.io.File(path))
-                                .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                                .skipMemoryCache(false)
-                                .apply(req_options)
-                                .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
-                                .placeholder(R.drawable.round_loading_animation)
-                                .error(R.drawable.round_loading_animation)
-                                .into(imageView);
-                    }
-                }
-                else
-                {
-                    if (is_uri)
-                    {
-                        GlideApp.with(activity)
-                                .load(Uri.parse(uriStr))
-                                .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                                .skipMemoryCache(false)
-                                .apply(req_options)
-                                .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
-                                .placeholder(R.drawable.round_loading_animation)
-                                .error(R.drawable.round_loading_animation)
-                                .into(imageView);
-                    }
-                    else
-                    {
-                        GlideApp.with(activity)
-                                .load(new info.guardianproject.iocipher.File(path))
-                                .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                                .skipMemoryCache(false)
-                                .apply(req_options)
-                                .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
-                                .placeholder(R.drawable.round_loading_animation)
-                                .error(R.drawable.round_loading_animation)
-                                .into(imageView);
-                    }
-                }
+                load_thumbnail_with_glide(msg, activity, req_options);
             }
             catch (Exception e)
             {
@@ -163,6 +99,76 @@ public class MediaGalleryAdapter extends RecyclerView.Adapter<MediaGalleryAdapte
                 else
                 {
                     vfsIndicator.setVisibility(View.GONE);
+                }
+            }
+        }
+
+        /** Part of bind(): loads the thumbnail, limited in size. */
+        private void load_thumbnail_with_glide(final Message_for_img msg, final MediaGalleryActivity activity, final RequestOptions req_options) throws Exception
+        {
+            String path = msg.filename_fullpath;
+            String uriStr = msg.getfile_uri();
+            if (uriStr == null || uriStr.isEmpty())
+            {
+                uriStr = path;
+            }
+
+            // Strictly check if it is an actual URI scheme
+            boolean is_uri = uriStr.startsWith("content://") || uriStr.startsWith("file://");
+
+            if (msg.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
+            {
+                if (is_uri)
+                {
+                    GlideApp.with(activity)
+                            .load(Uri.parse(uriStr))
+                            .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+                            .skipMemoryCache(false)
+                            .apply(req_options)
+                            .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
+                            .placeholder(R.drawable.round_loading_animation)
+                            .error(R.drawable.round_loading_animation)
+                            .into(imageView);
+                }
+                else
+                {
+                    // Raw local file path outgoing file
+                    GlideApp.with(activity)
+                            .load(new java.io.File(path))
+                            .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+                            .skipMemoryCache(false)
+                            .apply(req_options)
+                            .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
+                            .placeholder(R.drawable.round_loading_animation)
+                            .error(R.drawable.round_loading_animation)
+                            .into(imageView);
+                }
+            }
+            else
+            {
+                if (is_uri)
+                {
+                    GlideApp.with(activity)
+                            .load(Uri.parse(uriStr))
+                            .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+                            .skipMemoryCache(false)
+                            .apply(req_options)
+                            .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
+                            .placeholder(R.drawable.round_loading_animation)
+                            .error(R.drawable.round_loading_animation)
+                            .into(imageView);
+                }
+                else
+                {
+                    GlideApp.with(activity)
+                            .load(new info.guardianproject.iocipher.File(path))
+                            .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+                            .skipMemoryCache(false)
+                            .apply(req_options)
+                            .override((int) dp2px(VALUE_150), (int) dp2px(VALUE_150))
+                            .placeholder(R.drawable.round_loading_animation)
+                            .error(R.drawable.round_loading_animation)
+                            .into(imageView);
                 }
             }
         }
