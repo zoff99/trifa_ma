@@ -155,48 +155,62 @@ public class IncomingTextMessages
                                 return;
                             }
 
-                            // add FT message to UI
-                            Message m = new Message();
-
-                            save_relayed_message(msg_type, friend_message_text_utf8, original_sender_pubkey, friend_number_real_sender, do_badge_update, msg_id_buffer, ts_sec, ts_ms, msg_id_as_hex_string, pin_timestamp, m);
-
-                            String friendname = null;
-                            try
-                            {
-                                // update "new" status on friendlist fragment
-                                FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
-                                // HelperFriend.update_single_friend_in_friendlist_view(f);
-                                HelperFriend.add_all_friends_clear_wrapper(0);
-
-                                if (f.notification_silent)
-                                {
-                                    do_notification = false;
-                                }
-
-                                if (f.alias_name == null)
-                                {
-                                    friendname = f.name;
-                                }
-                                else if (f.alias_name.length() < 1)
-                                {
-                                    friendname = f.name;
-                                }
-                                else
-                                {
-                                    friendname = f.alias_name;
-                                }
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                                Log.i(TAG, "update *new* status:EE1:" + e.getMessage());
-                            }
-
-                            if (do_notification)
-                            {
-                                change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.tox_friendpubkey, friendname, m.text);
-                            }
+                            do_notification = save_relayed_and_update_new(msg_type, friend_message_text_utf8, original_sender_pubkey, friend_number_real_sender, do_notification, do_badge_update, msg_id_buffer, ts_sec, ts_ms, msg_id_as_hex_string, pin_timestamp);
                         }
+    }
+
+    /** Part of handleMsgV2Relayed(): saves a relayed message and updates the "new" mark. */
+    private static boolean save_relayed_and_update_new(final int msg_type, final String friend_message_text_utf8, final String original_sender_pubkey, final long friend_number_real_sender, boolean do_notification, final boolean do_badge_update, final ByteBuffer msg_id_buffer, final long ts_sec, final long ts_ms, final String msg_id_as_hex_string, final long pin_timestamp)
+    {
+        try
+        {
+            // add FT message to UI
+            Message m = new Message();
+
+            save_relayed_message(msg_type, friend_message_text_utf8, original_sender_pubkey, friend_number_real_sender, do_badge_update, msg_id_buffer, ts_sec, ts_ms, msg_id_as_hex_string, pin_timestamp, m);
+
+            String friendname = null;
+            try
+            {
+                // update "new" status on friendlist fragment
+                FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
+                // HelperFriend.update_single_friend_in_friendlist_view(f);
+                HelperFriend.add_all_friends_clear_wrapper(0);
+
+                if (f.notification_silent)
+                {
+                    do_notification = false;
+                }
+
+                if (f.alias_name == null)
+                {
+                    friendname = f.name;
+                }
+                else if (f.alias_name.length() < 1)
+                {
+                    friendname = f.name;
+                }
+                else
+                {
+                    friendname = f.alias_name;
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                Log.i(TAG, "update *new* status:EE1:" + e.getMessage());
+            }
+
+            if (do_notification)
+            {
+                change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.tox_friendpubkey, friendname, m.text);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return do_notification;
     }
 
     /** Part of handleMsgV2Relayed(): saves a message that came through a relay. */
@@ -309,46 +323,60 @@ public class IncomingTextMessages
             return;
         }
 
-        // add FT message to UI
-        Message m = new Message();
+        do_notification = save_direct_and_update_new(msg_type, friend_number, friend_message_text_utf8, do_notification, do_badge_update, msg_id_buffer, ts_sec, ts_ms, msg_id_as_hex_string, pin_timestamp);
+    }
 
-        save_direct_message(msg_type, friend_number, friend_message_text_utf8, do_badge_update, msg_id_buffer, ts_sec, ts_ms, msg_id_as_hex_string, pin_timestamp, m);
-        String friendname = null;
+    /** Part of handleMsgV2Direct(): saves a direct message and updates the "new" mark. */
+    private static boolean save_direct_and_update_new(final int msg_type, final long friend_number, final String friend_message_text_utf8, boolean do_notification, final boolean do_badge_update, final ByteBuffer msg_id_buffer, final long ts_sec, final long ts_ms, final String msg_id_as_hex_string, final long pin_timestamp)
+    {
         try
         {
-            // update "new" status on friendlist fragment
-            FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
-            // HelperFriend.update_single_friend_in_friendlist_view(f);
-            HelperFriend.add_all_friends_clear_wrapper(0);
+            // add FT message to UI
+            Message m = new Message();
 
-            if (f.notification_silent)
+            save_direct_message(msg_type, friend_number, friend_message_text_utf8, do_badge_update, msg_id_buffer, ts_sec, ts_ms, msg_id_as_hex_string, pin_timestamp, m);
+            String friendname = null;
+            try
             {
-                do_notification = false;
+                // update "new" status on friendlist fragment
+                FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
+                // HelperFriend.update_single_friend_in_friendlist_view(f);
+                HelperFriend.add_all_friends_clear_wrapper(0);
+
+                if (f.notification_silent)
+                {
+                    do_notification = false;
+                }
+
+                if (f.alias_name == null)
+                {
+                    friendname = f.name;
+                }
+                else if (f.alias_name.length() < 1)
+                {
+                    friendname = f.name;
+                }
+                else
+                {
+                    friendname = f.alias_name;
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                Log.i(TAG, "update *new* status:EE1:" + e.getMessage());
             }
 
-            if (f.alias_name == null)
+            if (do_notification)
             {
-                friendname = f.name;
-            }
-            else if (f.alias_name.length() < 1)
-            {
-                friendname = f.name;
-            }
-            else
-            {
-                friendname = f.alias_name;
+                change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.tox_friendpubkey, friendname, m.text);
             }
         }
         catch (Exception e)
         {
             e.printStackTrace();
-            Log.i(TAG, "update *new* status:EE1:" + e.getMessage());
         }
-
-        if (do_notification)
-        {
-            change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.tox_friendpubkey, friendname, m.text);
-        }
+        return do_notification;
     }
 
     /** Part of handleMsgV2Direct(): saves a message that came directly. */
@@ -467,6 +495,20 @@ public class IncomingTextMessages
 
         Message m = new Message();
 
+        long db_result = save_v1_message_to_db(friend_number, friend_message_text_utf8, message_timestamp, msgV3hash_hex_string, do_badge_update, m);
+
+        if (db_result == -1)
+        {
+            // error on inserting message into db, most likely msgV3 double message
+            return;
+        }
+
+        do_notification = update_new_status_v1(friend_number, msgV3hash_hex_string, do_notification, m);
+    }
+
+    /** Part of handleMsgV1Text(): saves the msgV1 message in the database. */
+    private static long save_v1_message_to_db(final long friend_number, final String friend_message_text_utf8, final long message_timestamp, final String msgV3hash_hex_string, final boolean do_badge_update, final Message m)
+    {
         save_v1_message(friend_number, friend_message_text_utf8, message_timestamp, msgV3hash_hex_string, do_badge_update, m);
 
         long db_result = -1;
@@ -486,54 +528,61 @@ public class IncomingTextMessages
         {
             db_result = HelperMessage.insert_into_message_db(m, false);
         }
+        return db_result;
+    }
 
-        if (db_result == -1)
-        {
-            // error on inserting message into db, most likely msgV3 double message
-            return;
-        }
-
-        String friendname = null;
+    /** Part of handleMsgV1Text(): updates the "new" mark of the friend. */
+    private static boolean update_new_status_v1(final long friend_number, final String msgV3hash_hex_string, boolean do_notification, final Message m)
+    {
         try
         {
-            // update "new" status on friendlist fragment
-            FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
-            // HelperFriend.update_single_friend_in_friendlist_view(f);
-            HelperFriend.add_all_friends_clear_wrapper(0);
+            String friendname = null;
+            try
+            {
+                // update "new" status on friendlist fragment
+                FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
+                // HelperFriend.update_single_friend_in_friendlist_view(f);
+                HelperFriend.add_all_friends_clear_wrapper(0);
 
-            if (f.notification_silent)
+                if (f.notification_silent)
+                {
+                    do_notification = false;
+                }
+
+                if (f.alias_name == null)
+                {
+                    friendname = f.name;
+                }
+                else if (f.alias_name.length() < 1)
+                {
+                    friendname = f.name;
+                }
+                else
+                {
+                    friendname = f.alias_name;
+                }
+            }
+            catch (Exception e)
             {
-                do_notification = false;
+                e.printStackTrace();
+                Log.i(TAG, "update *new* status:EE1:" + e.getMessage());
             }
 
-            if (f.alias_name == null)
+            if (do_notification)
             {
-                friendname = f.name;
+                change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.tox_friendpubkey, friendname, m.text);
             }
-            else if (f.alias_name.length() < 1)
+
+            if (msgV3hash_hex_string != null)
             {
-                friendname = f.name;
-            }
-            else
-            {
-                friendname = f.alias_name;
+                HelperMessage.send_msgv3_high_level_ack(friend_number, msgV3hash_hex_string);
             }
         }
         catch (Exception e)
         {
             e.printStackTrace();
-            Log.i(TAG, "update *new* status:EE1:" + e.getMessage());
         }
-
-        if (do_notification)
-        {
-            change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.tox_friendpubkey, friendname, m.text);
-        }
-
-        if (msgV3hash_hex_string != null)
-        {
-            HelperMessage.send_msgv3_high_level_ack(friend_number, msgV3hash_hex_string);
-        }
+        return do_notification;
     }
 
     /** Part of handleMsgV1Text(): remembers that the friend can do msgV3. */
