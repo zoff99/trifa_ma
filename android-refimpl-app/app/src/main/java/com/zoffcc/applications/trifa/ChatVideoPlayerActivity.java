@@ -272,9 +272,13 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
     }
 
     /**
-     * Makes the seek bar easier to hit: touches and slides in the invisible zone
-     * around it (the whole bottom bar and a strip above it) are passed on to the
-     * seek bar, as if the finger were on the bar at the same left-right position.
+     * Makes the seek bar easier to hit. The zone is the bottom bar plus a strip
+     * above it. A touch there that hits no control (the seek bar and the sound
+     * button handle their own touches) is passed on to the seek bar, as if the
+     * finger were on the bar at the same left-right position.
+     * <p>
+     * A touch that starts right of the seek bar (next to the sound button) is
+     * ignored, so it can not jump the video to its end by accident.
      */
     private void bind_seek_touch_zone()
     {
@@ -283,24 +287,44 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
             final View zone = findViewById(R.id.chat_video_seek_touch_zone);
             zone.setOnTouchListener(new View.OnTouchListener()
             {
+                /** True from finger down until finger up, when the touch started beside the bar. */
+                private boolean passing_on = false;
+
                 @Override
                 public boolean onTouch(final View v, final android.view.MotionEvent event)
                 {
                     android.view.MotionEvent for_seek_bar = null;
                     try
                     {
-                        // how far the seek bar starts to the right of the zone, on screen
+                        // where the finger is, measured from the left edge of the seek bar
                         final int[] zone_on_screen = new int[2];
                         final int[] bar_on_screen = new int[2];
                         v.getLocationOnScreen(zone_on_screen);
                         seek_bar.getLocationOnScreen(bar_on_screen);
                         final float x_in_bar = event.getX() + zone_on_screen[0] - bar_on_screen[0];
+
+                        final int action = event.getActionMasked();
+                        if (action == android.view.MotionEvent.ACTION_DOWN)
+                        {
+                            passing_on = (x_in_bar <= seek_bar.getWidth());
+                        }
+                        if (!passing_on)
+                        {
+                            return false;
+                        }
+
                         // up and down do not matter: always the middle of the bar
                         final float y_in_bar = seek_bar.getHeight() / 2.0f;
-
                         for_seek_bar = android.view.MotionEvent.obtain(event);
                         for_seek_bar.setLocation(x_in_bar, y_in_bar);
                         seek_bar.dispatchTouchEvent(for_seek_bar);
+
+                        if ((action == android.view.MotionEvent.ACTION_UP) ||
+                            (action == android.view.MotionEvent.ACTION_CANCEL))
+                        {
+                            passing_on = false;
+                        }
+                        return true;
                     }
                     catch (Exception e)
                     {
@@ -313,8 +337,7 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
                             for_seek_bar.recycle();
                         }
                     }
-                    // the touch is used up here, it must not reach the video behind the zone
-                    return true;
+                    return false;
                 }
             });
         }
