@@ -2181,4 +2181,58 @@ final class ChatUI
         }
         return false;
     }
+
+    /** Gives the time of the message that is shown in one row of a message list. */
+    interface RowTimestamps
+    {
+        long timestamp_at(int position);
+    }
+
+    /** How many neighbour rows are checked to find a row that has a time. */
+    private static final int SCROLL_DATE_SEARCH_ROWS = 4;
+
+    /**
+     * Text for the floating date header while a chat is scrolled.
+     * <p>
+     * Rows like "load all messages" are no real messages and have no time
+     * (0, which would show as 1 Jan 1970). For such a row the date of the
+     * next real message below is used, or else of the one above.
+     *
+     * @return the date text, or an empty text when no row with a time is near
+     */
+    static String scroll_date_text(final Context c, final RowTimestamps rows, final int row_count, final int position)
+    {
+        try
+        {
+            if ((rows == null) || (position < 0) || (position >= row_count))
+            {
+                return "";
+            }
+
+            // this row first, then the rows below it
+            for (int i = position; (i < row_count) && (i <= position + SCROLL_DATE_SEARCH_ROWS); i++)
+            {
+                final long timestamp = rows.timestamp_at(i);
+                if (timestamp > 0)
+                {
+                    return date(c, timestamp);
+                }
+            }
+
+            // nothing below: try the rows above
+            for (int i = position - 1; (i >= 0) && (i >= position - SCROLL_DATE_SEARCH_ROWS); i--)
+            {
+                final long timestamp = rows.timestamp_at(i);
+                if (timestamp > 0)
+                {
+                    return date(c, timestamp);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return "";
+    }
 }
