@@ -39,10 +39,7 @@ import com.zoffcc.applications.sorm.Message;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import static com.zoffcc.applications.trifa.HelperFiletransfer.check_if_incoming_file_was_exported;
 import static com.zoffcc.applications.trifa.HelperFiletransfer.try_to_open_incoming_encrypted_file;
-import static com.zoffcc.applications.trifa.HelperFiletransfer.try_to_share_incoming_encrypted_file;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__allow_open_encrypted_file_via_intent;
 import static com.zoffcc.applications.trifa.MainActivity.SD_CARD_FILES_EXPORT_DIR;
 import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
 import static com.zoffcc.applications.trifa.MainActivity.selected_messages;
@@ -235,53 +232,6 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
         {
             e.printStackTrace();
         }
-    }
-
-    /** Wires the export (to unencrypted storage) and share actions. */
-    private void bind_export_and_share(final Message message)
-    {
-        final String export_filename_with_path = check_if_incoming_file_was_exported(message);
-        if (export_filename_with_path == null)
-        {
-            ft_export_button.setImageResource(android.R.drawable.ic_menu_save);
-        }
-        else
-        {
-            ft_export_button.setImageResource(android.R.drawable.ic_menu_set_as);
-        }
-
-        if (PREF__allow_open_encrypted_file_via_intent)
-        {
-            ft_share_button.setVisibility(View.VISIBLE);
-        }
-        else
-        {
-            ft_share_button.setVisibility(View.GONE);
-        }
-
-        ft_export_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                confirm_export(v, message);
-            }
-        });
-
-        ft_share_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    try_to_share_incoming_encrypted_file(message, v.getContext());
-                }
-                catch (Exception ignored)
-                {
-                }
-            }
-        });
     }
 
     /** Asks for confirmation, then exports the received file in the background. */
