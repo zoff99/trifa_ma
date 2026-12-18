@@ -956,4 +956,14 @@
     <string name="group_info_left">Opuszczono grupę, ale możesz dołączyć ponownie</string>
     <string name="info_non_system_messages">Wiadomości niesystemowe:</string>
     <string name="info_system_messages">Wiadomości systemowe:</string>
+    <string name="group_send_audio_title">Wysłać dźwięk?</string>
+    <string name="group_send_audio_message">Czy chcesz wysłać tę wiadomość głosową do grupy?</string>
+    <string name="group_video_join_title">Dołączyć do wideo grupy?</string>
+    <string name="group_video_join_message">Czy naprawdę chcesz wysyłać swoje wideo i dźwięk do wszystkich w tej grupie?</string>
+    <string name="group_video_join_no">NIE!</string>
+    <string name="group_video_join_yes">Tak, chcę</string>
+    <string name="group_image_shrink_failed">Nie udało się zmniejszyć obrazu grupy</string>
+    <string name="group_peer_unknown">nieznany</string>
+    <string name="conf_userlist">Lista użytkowników</string>
+    <string name="chat_file_too_large">Plik jest za duży</string>
 </resources>

@@ -963,4 +963,14 @@
     <string name="group_info_left">Du lämnade gruppen, men kan gå med igen</string>
     <string name="info_non_system_messages">Icke-systemmeddelanden:</string>
     <string name="info_system_messages">Systemmeddelanden:</string>
+    <string name="group_send_audio_title">Skicka ljud?</string>
+    <string name="group_send_audio_message">Vill du skicka det här ljudmeddelandet till gruppen?</string>
+    <string name="group_video_join_title">Gå med i gruppvideo?</string>
+    <string name="group_video_join_message">Vill du verkligen skicka din video och ditt ljud till alla i den här gruppen?</string>
+    <string name="group_video_join_no">NEJ!</string>
+    <string name="group_video_join_yes">Ja, det vill jag</string>
+    <string name="group_image_shrink_failed">Det gick inte att förminska gruppbilden</string>
+    <string name="group_peer_unknown">okänd</string>
+    <string name="conf_userlist">Användarlista</string>
+    <string name="chat_file_too_large">Filen är för stor</string>
 </resources>

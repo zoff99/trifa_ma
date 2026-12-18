@@ -942,4 +942,14 @@
     <string name="group_info_left">Bạn đã rời nhóm, nhưng có thể tham gia lại</string>
     <string name="info_non_system_messages">Tin nhắn không phải của hệ thống:</string>
     <string name="info_system_messages">Tin nhắn hệ thống:</string>
+    <string name="group_send_audio_title">Gửi âm thanh?</string>
+    <string name="group_send_audio_message">Bạn có muốn gửi tin nhắn âm thanh này tới nhóm không?</string>
+    <string name="group_video_join_title">Tham gia video nhóm?</string>
+    <string name="group_video_join_message">Bạn có thật sự muốn gửi video và âm thanh của mình tới mọi người trong nhóm này không?</string>
+    <string name="group_video_join_no">KHÔNG!</string>
+    <string name="group_video_join_yes">Có, tôi muốn</string>
+    <string name="group_image_shrink_failed">Thu nhỏ ảnh nhóm thất bại</string>
+    <string name="group_peer_unknown">không rõ</string>
+    <string name="conf_userlist">Danh sách người dùng</string>
+    <string name="chat_file_too_large">Tệp quá lớn</string>
 </resources>

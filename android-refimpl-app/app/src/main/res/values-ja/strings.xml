@@ -942,4 +942,14 @@
     <string name="group_info_left">グループを退出しましたが、再参加できます</string>
     <string name="info_non_system_messages">システム以外のメッセージ:</string>
     <string name="info_system_messages">システムメッセージ:</string>
+    <string name="group_send_audio_title">音声を送信しますか?</string>
+    <string name="group_send_audio_message">この音声メッセージをグループに送信しますか?</string>
+    <string name="group_video_join_title">グループビデオに参加しますか?</string>
+    <string name="group_video_join_message">このグループの全員にあなたのビデオと音声を本当に送信しますか?</string>
+    <string name="group_video_join_no">いいえ!</string>
+    <string name="group_video_join_yes">はい、送信します</string>
+    <string name="group_image_shrink_failed">グループ画像の縮小に失敗しました</string>
+    <string name="group_peer_unknown">不明</string>
+    <string name="conf_userlist">ユーザーリスト</string>
+    <string name="chat_file_too_large">ファイルが大きすぎます</string>
 </resources>

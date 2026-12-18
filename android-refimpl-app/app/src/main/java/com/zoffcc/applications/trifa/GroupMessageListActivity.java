@@ -1304,8 +1304,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                                         {
                                             final AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
                                             builder.setMessage(
-                                                    "Do you want to send this Audio Message to the Group?").setTitle(
-                                                    "Send Audio?").setCancelable(false).setPositiveButton("OK",
+                                                    R.string.group_send_audio_message).setTitle(
+                                                    R.string.group_send_audio_title).setCancelable(false).setPositiveButton(android.R.string.ok,
                                                                                                           new DialogInterface.OnClickListener()
                                                                                                           {
                                                                                                               public void onClick(DialogInterface dialog, int id)
@@ -1352,7 +1352,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                                                                                                   dialog.dismiss();
                                                                                                               }
                                                                                                           }).setNegativeButton(
-                                                    "Cancel", new DialogInterface.OnClickListener()
+                                                    R.string.cancel, new DialogInterface.OnClickListener()
                                                     {
                                                         public void onClick(DialogInterface dialog, int id)
                                                         {
@@ -5542,11 +5542,11 @@ public class GroupMessageListActivity extends AppCompatActivity
         else
         {
             AlertDialog.Builder builder = new AlertDialog.Builder(view.getContext());
-            builder.setTitle("Join Group Video?");
-            builder.setMessage("Do you want really want to send your Video and Audio to everybody in this group?");
+            builder.setTitle(R.string.group_video_join_title);
+            builder.setMessage(R.string.group_video_join_message);
 
-            builder.setNegativeButton("NO!", null);
-            builder.setPositiveButton("Yes, I want", new DialogInterface.OnClickListener()
+            builder.setNegativeButton(R.string.group_video_join_no, null);
+            builder.setPositiveButton(R.string.group_video_join_yes, new DialogInterface.OnClickListener()
             {
                 @Override
                 public void onClick(DialogInterface dialog, int which)
@@ -5724,7 +5724,7 @@ public class GroupMessageListActivity extends AppCompatActivity
 
         if (file_size > FT_OUTGOING_FILESIZE_NGC_MAX_TOTAL)
         {
-            display_toast("File too large", true, VALUE_100);
+            display_toast(UiFormat.text(R.string.chat_file_too_large), true, VALUE_100);
             Log.i(TAG, "add_outgoing_file:documentFile:file_size=File too large");
             return;
         }

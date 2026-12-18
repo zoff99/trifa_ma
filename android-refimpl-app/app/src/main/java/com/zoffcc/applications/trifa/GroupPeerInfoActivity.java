@@ -206,7 +206,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             peer_toxid.setText(peer_pubkey);
             peer_name.setText(peer_name_txt);
 
-            peer_first_join_text.setText("unknown");
+            peer_first_join_text.setText(R.string.group_peer_unknown);
             try
             {
                GroupPeerDB peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(group_id).

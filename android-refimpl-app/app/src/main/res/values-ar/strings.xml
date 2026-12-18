@@ -978,4 +978,14 @@
     <string name="group_info_left">غادرت المجموعة، لكن يمكنك الانضمام إليها مجدداً</string>
     <string name="info_non_system_messages">الرسائل غير التابعة للنظام:</string>
     <string name="info_system_messages">رسائل النظام:</string>
+    <string name="group_send_audio_title">إرسال الصوت؟</string>
+    <string name="group_send_audio_message">هل تريد إرسال هذه الرسالة الصوتية إلى المجموعة؟</string>
+    <string name="group_video_join_title">الانضمام إلى فيديو المجموعة؟</string>
+    <string name="group_video_join_message">هل تريد فعلاً إرسال الفيديو والصوت الخاصين بك إلى كل من في هذه المجموعة؟</string>
+    <string name="group_video_join_no">لا!</string>
+    <string name="group_video_join_yes">نعم، أريد</string>
+    <string name="group_image_shrink_failed">فشل تصغير صورة المجموعة</string>
+    <string name="group_peer_unknown">غير معروف</string>
+    <string name="conf_userlist">قائمة المستخدمين</string>
+    <string name="chat_file_too_large">الملف كبير جداً</string>
 </resources>

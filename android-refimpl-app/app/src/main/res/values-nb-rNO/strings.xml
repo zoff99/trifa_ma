@@ -944,4 +944,14 @@
     <string name="group_info_left">Du forlot gruppen, men kan bli med igjen</string>
     <string name="info_non_system_messages">Ikke-systemmeldinger:</string>
     <string name="info_system_messages">Systemmeldinger:</string>
+    <string name="group_send_audio_title">Sende lyd?</string>
+    <string name="group_send_audio_message">Vil du sende denne lydmeldingen til gruppen?</string>
+    <string name="group_video_join_title">Bli med i gruppevideo?</string>
+    <string name="group_video_join_message">Vil du virkelig sende video og lyd til alle i denne gruppen?</string>
+    <string name="group_video_join_no">NEI!</string>
+    <string name="group_video_join_yes">Ja, det vil jeg</string>
+    <string name="group_image_shrink_failed">Kunne ikke forminske gruppebildet</string>
+    <string name="group_peer_unknown">ukjent</string>
+    <string name="conf_userlist">Brukerliste</string>
+    <string name="chat_file_too_large">Filen er for stor</string>
 </resources>

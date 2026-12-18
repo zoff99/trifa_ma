@@ -983,4 +983,14 @@
     <string name="group_info_left">你已离开该群组,但可以重新加入</string>
     <string name="info_non_system_messages">非系统消息:</string>
     <string name="info_system_messages">系统消息:</string>
+    <string name="group_send_audio_title">发送音频?</string>
+    <string name="group_send_audio_message">要把这条语音消息发送到群组吗?</string>
+    <string name="group_video_join_title">加入群组视频?</string>
+    <string name="group_video_join_message">你确定要把你的视频和音频发送给此群组中的所有人吗?</string>
+    <string name="group_video_join_no">不!</string>
+    <string name="group_video_join_yes">是的,我要</string>
+    <string name="group_image_shrink_failed">缩小群组图片失败</string>
+    <string name="group_peer_unknown">未知</string>
+    <string name="conf_userlist">用户列表</string>
+    <string name="chat_file_too_large">文件太大</string>
 </resources>

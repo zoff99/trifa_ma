@@ -944,4 +944,14 @@
     <string name="group_info_left">Je hebt de groep verlaten, maar kunt weer deelnemen</string>
     <string name="info_non_system_messages">Niet-systeemberichten:</string>
     <string name="info_system_messages">Systeemberichten:</string>
+    <string name="group_send_audio_title">Audio verzenden?</string>
+    <string name="group_send_audio_message">Wil je dit audiobericht naar de groep verzenden?</string>
+    <string name="group_video_join_title">Deelnemen aan groepsvideo?</string>
+    <string name="group_video_join_message">Wil je echt je video en audio naar iedereen in deze groep verzenden?</string>
+    <string name="group_video_join_no">NEE!</string>
+    <string name="group_video_join_yes">Ja, dat wil ik</string>
+    <string name="group_image_shrink_failed">Verkleinen van groepsafbeelding mislukt</string>
+    <string name="group_peer_unknown">onbekend</string>
+    <string name="conf_userlist">Gebruikerslijst</string>
+    <string name="chat_file_too_large">Bestand te groot</string>
 </resources>

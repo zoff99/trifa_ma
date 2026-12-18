@@ -944,4 +944,14 @@
     <string name="group_info_left">நீங்கள் குழுவை விட்டு வெளியேறினீர்கள், ஆனால் மீண்டும் சேரலாம்</string>
     <string name="info_non_system_messages">கணினி அல்லாத செய்திகள்:</string>
     <string name="info_system_messages">கணினிச் செய்திகள்:</string>
+    <string name="group_send_audio_title">ஆடியோவை அனுப்பவா?</string>
+    <string name="group_send_audio_message">இந்த ஆடியோ செய்தியைக் குழுவுக்கு அனுப்ப விரும்புகிறீர்களா?</string>
+    <string name="group_video_join_title">குழு வீடியோவில் சேரவா?</string>
+    <string name="group_video_join_message">உங்கள் வீடியோவையும் ஆடியோவையும் இந்தக் குழுவில் உள்ள அனைவருக்கும் அனுப்ப உண்மையில் விரும்புகிறீர்களா?</string>
+    <string name="group_video_join_no">வேண்டாம்!</string>
+    <string name="group_video_join_yes">ஆம், விரும்புகிறேன்</string>
+    <string name="group_image_shrink_failed">குழுப் படத்தைச் சிறிதாக்க முடியவில்லை</string>
+    <string name="group_peer_unknown">அறியப்படாதது</string>
+    <string name="conf_userlist">பயனர் பட்டியல்</string>
+    <string name="chat_file_too_large">கோப்பு மிகப் பெரியது</string>
 </resources>

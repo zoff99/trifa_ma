@@ -944,4 +944,14 @@
     <string name="group_info_left">तुम्ही गट सोडला, पण पुन्हा सामील होऊ शकता</string>
     <string name="info_non_system_messages">सिस्टम नसलेले संदेश:</string>
     <string name="info_system_messages">सिस्टम संदेश:</string>
+    <string name="group_send_audio_title">ऑडिओ पाठवायचा?</string>
+    <string name="group_send_audio_message">हा ऑडिओ संदेश गटाला पाठवायचा आहे का?</string>
+    <string name="group_video_join_title">गट व्हिडिओमध्ये सामील व्हायचे?</string>
+    <string name="group_video_join_message">तुम्हाला खरोखर तुमचा व्हिडिओ आणि ऑडिओ या गटातील सर्वांना पाठवायचा आहे का?</string>
+    <string name="group_video_join_no">नाही!</string>
+    <string name="group_video_join_yes">होय, मला हवे आहे</string>
+    <string name="group_image_shrink_failed">गट प्रतिमा लहान करणे अयशस्वी</string>
+    <string name="group_peer_unknown">अज्ञात</string>
+    <string name="conf_userlist">वापरकर्ता यादी</string>
+    <string name="chat_file_too_large">फाइल खूप मोठी आहे</string>
 </resources>

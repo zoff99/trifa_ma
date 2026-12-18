@@ -944,4 +944,14 @@
     <string name="group_info_left">Lahkusid rühmast, kuid saad uuesti liituda</string>
     <string name="info_non_system_messages">Mitte-süsteemisõnumid:</string>
     <string name="info_system_messages">Süsteemisõnumid:</string>
+    <string name="group_send_audio_title">Saata heli?</string>
+    <string name="group_send_audio_message">Kas soovid selle helisõnumi rühmale saata?</string>
+    <string name="group_video_join_title">Liituda rühmavideoga?</string>
+    <string name="group_video_join_message">Kas soovid tõesti saata oma videot ja heli kõigile selles rühmas?</string>
+    <string name="group_video_join_no">EI!</string>
+    <string name="group_video_join_yes">Jah, soovin</string>
+    <string name="group_image_shrink_failed">Rühmapildi vähendamine ebaõnnestus</string>
+    <string name="group_peer_unknown">tundmatu</string>
+    <string name="conf_userlist">Kasutajate loend</string>
+    <string name="chat_file_too_large">Fail on liiga suur</string>
 </resources>

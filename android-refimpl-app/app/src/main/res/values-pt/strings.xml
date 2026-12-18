@@ -954,4 +954,14 @@
     <string name="group_info_left">Saiu do grupo, mas pode voltar a entrar</string>
     <string name="info_non_system_messages">Mensagens que não são de sistema:</string>
     <string name="info_system_messages">Mensagens de sistema:</string>
+    <string name="group_send_audio_title">Enviar áudio?</string>
+    <string name="group_send_audio_message">Quer enviar esta mensagem de áudio para o grupo?</string>
+    <string name="group_video_join_title">Entrar no vídeo de grupo?</string>
+    <string name="group_video_join_message">Quer mesmo enviar o seu vídeo e áudio para todos neste grupo?</string>
+    <string name="group_video_join_no">NÃO!</string>
+    <string name="group_video_join_yes">Sim, quero</string>
+    <string name="group_image_shrink_failed">Falha ao reduzir a imagem de grupo</string>
+    <string name="group_peer_unknown">desconhecido</string>
+    <string name="conf_userlist">Lista de utilizadores</string>
+    <string name="chat_file_too_large">Ficheiro demasiado grande</string>
 </resources>

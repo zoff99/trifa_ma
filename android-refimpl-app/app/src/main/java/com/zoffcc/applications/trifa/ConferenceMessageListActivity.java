@@ -266,7 +266,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
                     color(getResources().getColor(R.color.md_dark_primary_text)).sizeDp(100);
 
             conference_message_profile_item = new ProfileDrawerItem().
-                    withName("Userlist").
+                    withName(R.string.conf_userlist).
                     withIcon(drawer_header_icon);
 
             // Create the AccountHeader

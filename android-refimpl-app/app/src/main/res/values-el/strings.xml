@@ -951,4 +951,14 @@
     <string name="group_info_left">Αποχωρήσατε από την ομάδα, αλλά μπορείτε να ξαναμπείτε</string>
     <string name="info_non_system_messages">Μηνύματα εκτός συστήματος:</string>
     <string name="info_system_messages">Μηνύματα συστήματος:</string>
+    <string name="group_send_audio_title">Αποστολή ήχου;</string>
+    <string name="group_send_audio_message">Θέλετε να στείλετε αυτό το ηχητικό μήνυμα στην ομάδα;</string>
+    <string name="group_video_join_title">Συμμετοχή στο βίντεο ομάδας;</string>
+    <string name="group_video_join_message">Θέλετε πραγματικά να στείλετε το βίντεο και τον ήχο σας σε όλους σε αυτή την ομάδα;</string>
+    <string name="group_video_join_no">ΟΧΙ!</string>
+    <string name="group_video_join_yes">Ναι, θέλω</string>
+    <string name="group_image_shrink_failed">Η σμίκρυνση της εικόνας ομάδας απέτυχε</string>
+    <string name="group_peer_unknown">άγνωστο</string>
+    <string name="conf_userlist">Λίστα χρηστών</string>
+    <string name="chat_file_too_large">Το αρχείο είναι πολύ μεγάλο</string>
 </resources>

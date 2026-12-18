@@ -2304,7 +2304,7 @@ public class MessageListActivity extends AppCompatActivity
 
         if (file_size > FT_OUTGOING_FILESIZE_FRIEND_MAX_TOTAL)
         {
-            display_toast("File too large", true, VALUE_100);
+            display_toast(UiFormat.text(R.string.chat_file_too_large), true, VALUE_100);
             Log.i(TAG, "add_outgoing_file:documentFile:file_size=File too large");
             return;
         }

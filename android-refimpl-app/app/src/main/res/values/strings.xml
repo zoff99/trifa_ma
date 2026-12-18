@@ -1095,4 +1095,14 @@
     <string name="group_info_left">You left the group, but can rejoin it</string>
     <string name="info_non_system_messages">Non System Messages:</string>
     <string name="info_system_messages">System Messages:</string>
+    <string name="group_send_audio_title">Send Audio?</string>
+    <string name="group_send_audio_message">Do you want to send this Audio Message to the Group?</string>
+    <string name="group_video_join_title">Join Group Video?</string>
+    <string name="group_video_join_message">Do you really want to send your Video and Audio to everybody in this group?</string>
+    <string name="group_video_join_no">NO!</string>
+    <string name="group_video_join_yes">Yes, I want</string>
+    <string name="group_image_shrink_failed">Group Image shrinking failed</string>
+    <string name="group_peer_unknown">unknown</string>
+    <string name="conf_userlist">Userlist</string>
+    <string name="chat_file_too_large">File too large</string>
 </resources>

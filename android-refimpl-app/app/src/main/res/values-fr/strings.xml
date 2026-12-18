@@ -976,4 +976,14 @@
     <string name="group_info_left">Vous avez quitté le groupe, mais pouvez le rejoindre</string>
     <string name="info_non_system_messages">Messages non système :</string>
     <string name="info_system_messages">Messages système :</string>
+    <string name="group_send_audio_title">Envoyer l\'audio ?</string>
+    <string name="group_send_audio_message">Voulez-vous envoyer ce message audio au groupe ?</string>
+    <string name="group_video_join_title">Rejoindre la vidéo de groupe ?</string>
+    <string name="group_video_join_message">Voulez-vous vraiment envoyer votre vidéo et votre audio à tous les membres de ce groupe ?</string>
+    <string name="group_video_join_no">NON !</string>
+    <string name="group_video_join_yes">Oui, je veux</string>
+    <string name="group_image_shrink_failed">Échec de la réduction de l\'image de groupe</string>
+    <string name="group_peer_unknown">inconnu</string>
+    <string name="conf_userlist">Liste des utilisateurs</string>
+    <string name="chat_file_too_large">Fichier trop volumineux</string>
 </resources>

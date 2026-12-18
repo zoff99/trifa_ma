@@ -985,4 +985,14 @@
     <string name="group_info_left">ನೀವು ಗುಂಪನ್ನು ತೊರೆದಿದ್ದೀರಿ, ಆದರೆ ಮತ್ತೆ ಸೇರಬಹುದು</string>
     <string name="info_non_system_messages">ಸಿಸ್ಟಮ್ ಅಲ್ಲದ ಸಂದೇಶಗಳು:</string>
     <string name="info_system_messages">ಸಿಸ್ಟಮ್ ಸಂದೇಶಗಳು:</string>
+    <string name="group_send_audio_title">ಆಡಿಯೋ ಕಳುಹಿಸಬೇಕೇ?</string>
+    <string name="group_send_audio_message">ಈ ಆಡಿಯೋ ಸಂದೇಶವನ್ನು ಗುಂಪಿಗೆ ಕಳುಹಿಸಲು ಬಯಸುತ್ತೀರಾ?</string>
+    <string name="group_video_join_title">ಗುಂಪು ವೀಡಿಯೊಗೆ ಸೇರಬೇಕೇ?</string>
+    <string name="group_video_join_message">ನಿಮ್ಮ ವೀಡಿಯೊ ಮತ್ತು ಆಡಿಯೋವನ್ನು ಈ ಗುಂಪಿನಲ್ಲಿರುವ ಎಲ್ಲರಿಗೂ ಕಳುಹಿಸಲು ನಿಜವಾಗಿಯೂ ಬಯಸುತ್ತೀರಾ?</string>
+    <string name="group_video_join_no">ಬೇಡ!</string>
+    <string name="group_video_join_yes">ಹೌದು, ನನಗೆ ಬೇಕು</string>
+    <string name="group_image_shrink_failed">ಗುಂಪು ಚಿತ್ರವನ್ನು ಚಿಕ್ಕದಾಗಿಸುವುದು ವಿಫಲವಾಗಿದೆ</string>
+    <string name="group_peer_unknown">ಅಪರಿಚಿತ</string>
+    <string name="conf_userlist">ಬಳಕೆದಾರರ ಪಟ್ಟಿ</string>
+    <string name="chat_file_too_large">ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ</string>
 </resources>

@@ -952,4 +952,14 @@
     <string name="group_info_left">Ви покинули групу, але можете приєднатися знову</string>
     <string name="info_non_system_messages">Несистемні повідомлення:</string>
     <string name="info_system_messages">Системні повідомлення:</string>
+    <string name="group_send_audio_title">Надіслати аудіо?</string>
+    <string name="group_send_audio_message">Надіслати це голосове повідомлення до групи?</string>
+    <string name="group_video_join_title">Приєднатися до групового відео?</string>
+    <string name="group_video_join_message">Ви справді хочете надсилати своє відео та аудіо всім у цій групі?</string>
+    <string name="group_video_join_no">НІ!</string>
+    <string name="group_video_join_yes">Так, хочу</string>
+    <string name="group_image_shrink_failed">Не вдалося зменшити зображення для групи</string>
+    <string name="group_peer_unknown">невідомо</string>
+    <string name="conf_userlist">Список користувачів</string>
+    <string name="chat_file_too_large">Файл завеликий</string>
 </resources>

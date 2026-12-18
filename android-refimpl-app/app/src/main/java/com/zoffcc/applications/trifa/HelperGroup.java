@@ -1745,7 +1745,7 @@ public class HelperGroup
 
             if (ff1.length() > TOX_MAX_NGC_FILESIZE)
             {
-                display_toast("Group Image shrinking failed", true, VALUE_50);
+                display_toast(UiFormat.text(R.string.group_image_shrink_failed), true, VALUE_50);
             }
         }
         catch (Exception e)
