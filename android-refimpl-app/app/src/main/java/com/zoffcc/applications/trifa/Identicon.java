@@ -163,25 +163,6 @@ public class Identicon
         return reta;
     }
 
-    //    static String integerToBinary(int in)
-    //    {
-    //        return Integer.toBinaryString(in);
-    //    }
-    //
-    //    static int binaryToInteger(String binary)
-    //    {
-    //        char[] numbers = binary.toCharArray();
-    //        int result = 0;
-    //        for (int i = numbers.length - 1; i >= 0; i--)
-    //        {
-    //            if (numbers[i] == '1')
-    //            {
-    //                result += Math.pow(2, (numbers.length - i - 1));
-    //            }
-    //        }
-    //        return result;
-    //    }
-
     /**
      * @return Value in the range of 0.0..1.0
      * @brief Converts a series of IDENTICON_COLOR_BYTES bytes to a value in the range 0.0..1.0
