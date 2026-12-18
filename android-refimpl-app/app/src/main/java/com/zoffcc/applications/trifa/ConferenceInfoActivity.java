@@ -19,15 +19,12 @@
 
 package com.zoffcc.applications.trifa;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.widget.ImageView;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -75,7 +72,7 @@ public class ConferenceInfoActivity extends AppCompatActivity
 
         // copy the conference id to the clipboard
         ImageView copy_id = (ImageView) findViewById(R.id.conf_copy_id);
-        copy_id.setOnClickListener(v -> copy_to_clipboard(conf_id));
+        copy_id.setOnClickListener(v -> ClipboardHelper.copy_text(ConferenceInfoActivity.this, conf_id));
 
         if ((conf_id == null) || (conf_id.equals("-1")))
         {
@@ -112,19 +109,6 @@ public class ConferenceInfoActivity extends AppCompatActivity
         finish();
         return true;
 
-    }
-
-    /** Copy a value to the clipboard and tell the user about it. */
-    private void copy_to_clipboard(String text)
-    {
-        if (text == null)
-        {
-            return;
-        }
-
-        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-        cm.setPrimaryClip(ClipData.newPlainText("tox", text));
-        Toast.makeText(this, R.string.info_copied, Toast.LENGTH_SHORT).show();
     }
 
     @Override
