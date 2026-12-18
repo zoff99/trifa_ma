@@ -1284,35 +1284,16 @@ public class HelperGroup
             return;
         }
 
-        String groupname = null;
-        try
+        final String groupname = group_temp.name;
+        if (!group_notification_wanted(group_temp, group_identifier, peer_pubkey))
         {
-            if (group_temp.notification_silent)
-            {
-                do_notification = false;
-            }
-            if (group_notification_silent_peer_get(group_identifier, peer_pubkey))
-            {
-                do_notification = false;
-            }
-            groupname = group_temp.name;
+            do_notification = false;
         }
-        catch (Exception e)
+        if (is_group_chat_open(group_identifier))
         {
-        }
-
-        if (group_message_list_activity != null)
-        {
-            // Log.i(TAG, "conference_message_add_from_sync:noti_and_badge:002conf:" +
-            //            conference_message_list_activity.get_current_conf_id() + ":" + conf_id);
-
-            if (group_message_list_activity.get_current_group_id().equals(group_identifier))
-            {
-                // Log.i(TAG, "noti_and_badge:003:");
-                // no notifcation and no badge update
-                do_notification = false;
-                do_badge_update = false;
-            }
+            // the chat is on screen: no notification and no badge update
+            do_notification = false;
+            do_badge_update = false;
         }
 
         GroupMessage m = new GroupMessage();
@@ -3030,33 +3011,16 @@ public class HelperGroup
                 return;
             }
 
-            String groupname = null;
-            try
+            final String groupname = group_temp.name;
+            if (!group_notification_wanted(group_temp, group_identifier, original_sender_peerpubkey))
             {
-                if (group_temp.notification_silent)
-                {
-                    do_notification = false;
-                }
-                if (group_notification_silent_peer_get(group_identifier, original_sender_peerpubkey))
-                {
-                    do_notification = false;
-                }
-                groupname = group_temp.name;
-            }
-            catch (Exception e)
-            {
-                // e.printStackTrace();
                 do_notification = false;
             }
-
-            if (group_message_list_activity != null)
+            if (is_group_chat_open(group_id))
             {
-                if (group_message_list_activity.get_current_group_id().equals(group_id))
-                {
-                    // no notifcation and no badge update
-                    do_notification = false;
-                    do_badge_update = false;
-                }
+                // the chat is on screen: no notification and no badge update
+                do_notification = false;
+                do_badge_update = false;
             }
 
             String filename_corrected = get_incoming_filetransfer_local_filename(filename, group_id.toLowerCase());
