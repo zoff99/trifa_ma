@@ -719,14 +719,13 @@ final class ChatUI
         }
     }
 
-    /** Last 6 hex chars of a peer pubkey, as used by the private msg chip. */
+    /**
+     * Short peer id for the UI (private msg chip, peer panel, ...):
+     * the FIRST 6 chars of the pubkey. Only for showing, never for checks.
+     */
     static String shortPeerId(String pubkey)
     {
-        if (pubkey == null)
-        {
-            return "";
-        }
-        return pubkey.length() >= VALUE_6 ? pubkey.substring(pubkey.length() - VALUE_6) : pubkey;
+        return HelperGeneric.pubkey_short_for_ui(pubkey, HelperGeneric.PUBKEY_SHORT_UI_ID_LEN);
 
 
 
@@ -856,7 +855,7 @@ final class ChatUI
             name = (!outgoing && m.tox_group_peername != null && m.tox_group_peername.length() > 0)
                     ? m.tox_group_peername : "*unknown*";
         }
-        final String shortId = pubkey.length() >= 6 ? pubkey.substring(pubkey.length() - 6) : pubkey;
+        final String shortId = shortPeerId(pubkey);
         final int peerColor = senderColor(c, pubkey);
         final int meta = metadataColor(c);
 
