@@ -956,4 +956,9 @@
     <string name="roundtrip_latency_ms">latency in ms =</string>
     <string name="conf_audio_out">Out</string>
     <string name="conf_audio_in">In</string>
+    <string name="crash_title">TRIfA crashed</string>
+    <string name="crash_restart">press to restart TRIfA</string>
+    <string name="crash_send_email">send Crashreport via Email</string>
+    <string name="crash_send_later">send Crashreport after restart\non the Maintenance Page</string>
+    <string name="crash_reading_info">reading crash info ...</string>
 </resources>

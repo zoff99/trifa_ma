@@ -803,4 +803,9 @@
     <string name="roundtrip_latency_ms">延遲(ms)=</string>
     <string name="conf_audio_out">輸出</string>
     <string name="conf_audio_in">輸入</string>
+    <string name="crash_title">TRIfA 已當機</string>
+    <string name="crash_restart">按下以重新啟動 TRIfA</string>
+    <string name="crash_send_email">透過電子郵件傳送當機報告</string>
+    <string name="crash_send_later">重新啟動後在「維護」頁面\n傳送當機報告</string>
+    <string name="crash_reading_info">正在讀取當機資訊 ...</string>
 </resources>

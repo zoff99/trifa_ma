@@ -837,4 +837,9 @@
     <string name="roundtrip_latency_ms">latence en ms =</string>
     <string name="conf_audio_out">Sortie</string>
     <string name="conf_audio_in">Entrée</string>
+    <string name="crash_title">TRIfA a planté</string>
+    <string name="crash_restart">appuyez pour redémarrer TRIfA</string>
+    <string name="crash_send_email">envoyer le rapport de plantage par e-mail</string>
+    <string name="crash_send_later">envoyer le rapport de plantage après le redémarrage\ndepuis la page Maintenance</string>
+    <string name="crash_reading_info">lecture des informations de plantage ...</string>
 </resources>

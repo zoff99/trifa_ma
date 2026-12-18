@@ -812,4 +812,9 @@
     <string name="roundtrip_latency_ms">καθυστέρηση σε ms =</string>
     <string name="conf_audio_out">Έξοδος</string>
     <string name="conf_audio_in">Είσοδος</string>
+    <string name="crash_title">Το TRIfA κατέρρευσε</string>
+    <string name="crash_restart">πατήστε για επανεκκίνηση του TRIfA</string>
+    <string name="crash_send_email">αποστολή αναφοράς σφάλματος με email</string>
+    <string name="crash_send_later">αποστολή της αναφοράς σφάλματος μετά την επανεκκίνηση\nαπό τη σελίδα Συντήρηση</string>
+    <string name="crash_reading_info">ανάγνωση πληροφοριών σφάλματος ...</string>
 </resources>

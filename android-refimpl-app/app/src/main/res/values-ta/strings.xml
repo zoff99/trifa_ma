@@ -805,4 +805,9 @@
     <string name="roundtrip_latency_ms">தாமதம் ms இல் =</string>
     <string name="conf_audio_out">வெளியீடு</string>
     <string name="conf_audio_in">உள்ளீடு</string>
+    <string name="crash_title">TRIfA செயலிழந்தது</string>
+    <string name="crash_restart">TRIfA-வை மீண்டும் தொடங்க அழுத்தவும்</string>
+    <string name="crash_send_email">செயலிழப்பு அறிக்கையை மின்னஞ்சலில் அனுப்பு</string>
+    <string name="crash_send_later">மீண்டும் தொடங்கிய பிறகு செயலிழப்பு அறிக்கையை\nபராமரிப்புப் பக்கத்தில் அனுப்பு</string>
+    <string name="crash_reading_info">செயலிழப்புத் தகவல் படிக்கப்படுகிறது ...</string>
 </resources>

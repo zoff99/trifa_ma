@@ -844,4 +844,9 @@
     <string name="roundtrip_latency_ms">延迟(ms)=</string>
     <string name="conf_audio_out">输出</string>
     <string name="conf_audio_in">输入</string>
+    <string name="crash_title">TRIfA 已崩溃</string>
+    <string name="crash_restart">按下以重新启动 TRIfA</string>
+    <string name="crash_send_email">通过电子邮件发送崩溃报告</string>
+    <string name="crash_send_later">重启后在“维护”页面\n发送崩溃报告</string>
+    <string name="crash_reading_info">正在读取崩溃信息 ...</string>
 </resources>

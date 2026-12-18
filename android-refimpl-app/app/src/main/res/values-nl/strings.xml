@@ -805,4 +805,9 @@
     <string name="roundtrip_latency_ms">vertraging in ms =</string>
     <string name="conf_audio_out">Uit</string>
     <string name="conf_audio_in">In</string>
+    <string name="crash_title">TRIfA is gecrasht</string>
+    <string name="crash_restart">druk om TRIfA opnieuw te starten</string>
+    <string name="crash_send_email">crashrapport per e-mail verzenden</string>
+    <string name="crash_send_later">crashrapport na het herstarten verzenden\nvia de pagina Onderhoud</string>
+    <string name="crash_reading_info">crashinformatie lezen ...</string>
 </resources>

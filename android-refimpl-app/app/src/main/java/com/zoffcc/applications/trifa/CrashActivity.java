@@ -68,7 +68,7 @@ public class CrashActivity extends AppCompatActivity implements Logging.AsyncRes
     {
         try
         {
-            progressDialog2 = ProgressDialog.show(CrashActivity.this, "", "reading crash info ...");
+            progressDialog2 = ProgressDialog.show(CrashActivity.this, "", getString(R.string.crash_reading_info));
             progressDialog2.setCanceledOnTouchOutside(false);
             progressDialog2.setOnCancelListener(new DialogInterface.OnCancelListener()
             {

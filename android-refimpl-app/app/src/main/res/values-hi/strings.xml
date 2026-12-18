@@ -829,4 +829,9 @@
     <string name="roundtrip_latency_ms">विलंब ms में =</string>
     <string name="conf_audio_out">आउट</string>
     <string name="conf_audio_in">इन</string>
+    <string name="crash_title">TRIfA क्रैश हो गया</string>
+    <string name="crash_restart">TRIfA फिर से शुरू करने के लिए दबाएँ</string>
+    <string name="crash_send_email">क्रैश रिपोर्ट ईमेल से भेजें</string>
+    <string name="crash_send_later">पुनः आरंभ के बाद क्रैश रिपोर्ट\nरखरखाव पृष्ठ से भेजें</string>
+    <string name="crash_reading_info">क्रैश जानकारी पढ़ी जा रही है ...</string>
 </resources>

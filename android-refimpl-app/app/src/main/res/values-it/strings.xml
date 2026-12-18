@@ -832,4 +832,9 @@
     <string name="roundtrip_latency_ms">latenza in ms =</string>
     <string name="conf_audio_out">Uscita</string>
     <string name="conf_audio_in">Ingresso</string>
+    <string name="crash_title">TRIfA si è arrestato in modo anomalo</string>
+    <string name="crash_restart">premi per riavviare TRIfA</string>
+    <string name="crash_send_email">invia il rapporto di arresto via email</string>
+    <string name="crash_send_later">invia il rapporto di arresto dopo il riavvio\ndalla pagina Manutenzione</string>
+    <string name="crash_reading_info">lettura delle informazioni sull\'arresto ...</string>
 </resources>

@@ -832,4 +832,9 @@
     <string name="roundtrip_latency_ms">ms cinsinden gecikme =</string>
     <string name="conf_audio_out">Çıkış</string>
     <string name="conf_audio_in">Giriş</string>
+    <string name="crash_title">TRIfA çöktü</string>
+    <string name="crash_restart">TRIfA\'yı yeniden başlatmak için basın</string>
+    <string name="crash_send_email">çökme raporunu e-postayla gönder</string>
+    <string name="crash_send_later">çökme raporunu yeniden başlattıktan sonra\nBakım sayfasından gönder</string>
+    <string name="crash_reading_info">çökme bilgisi okunuyor ...</string>
 </resources>

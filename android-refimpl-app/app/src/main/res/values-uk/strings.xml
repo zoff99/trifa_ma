@@ -813,4 +813,9 @@
     <string name="roundtrip_latency_ms">затримка в ms =</string>
     <string name="conf_audio_out">Вихід</string>
     <string name="conf_audio_in">Вхід</string>
+    <string name="crash_title">TRIfA аварійно завершилася</string>
+    <string name="crash_restart">натисніть, щоб перезапустити TRIfA</string>
+    <string name="crash_send_email">надіслати звіт про збій поштою</string>
+    <string name="crash_send_later">надіслати звіт про збій після перезапуску\nна сторінці «Обслуговування»</string>
+    <string name="crash_reading_info">читання інформації про збій ...</string>
 </resources>

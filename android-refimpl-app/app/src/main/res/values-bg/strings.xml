@@ -805,4 +805,9 @@
     <string name="roundtrip_latency_ms">закъснение в ms =</string>
     <string name="conf_audio_out">Изход</string>
     <string name="conf_audio_in">Вход</string>
+    <string name="crash_title">TRIfA се срина</string>
+    <string name="crash_restart">натиснете, за да рестартирате TRIfA</string>
+    <string name="crash_send_email">изпращане на доклад за срива по имейл</string>
+    <string name="crash_send_later">изпратете доклада за срива след рестартиране\nот страницата „Поддръжка“</string>
+    <string name="crash_reading_info">четене на информация за срива ...</string>
 </resources>

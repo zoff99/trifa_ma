@@ -839,4 +839,9 @@
     <string name="roundtrip_latency_ms">التأخير بوحدة ms =</string>
     <string name="conf_audio_out">خرج</string>
     <string name="conf_audio_in">دخل</string>
+    <string name="crash_title">تعطل TRIfA</string>
+    <string name="crash_restart">اضغط لإعادة تشغيل TRIfA</string>
+    <string name="crash_send_email">إرسال تقرير التعطل بالبريد الإلكتروني</string>
+    <string name="crash_send_later">إرسال تقرير التعطل بعد إعادة التشغيل\nمن صفحة الصيانة</string>
+    <string name="crash_reading_info">جارٍ قراءة معلومات التعطل ...</string>
 </resources>

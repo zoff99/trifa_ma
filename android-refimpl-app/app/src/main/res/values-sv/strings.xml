@@ -824,4 +824,9 @@
     <string name="roundtrip_latency_ms">fördröjning i ms =</string>
     <string name="conf_audio_out">Ut</string>
     <string name="conf_audio_in">In</string>
+    <string name="crash_title">TRIfA kraschade</string>
+    <string name="crash_restart">tryck för att starta om TRIfA</string>
+    <string name="crash_send_email">skicka kraschrapport via e-post</string>
+    <string name="crash_send_later">skicka kraschrapporten efter omstarten\npå sidan Underhåll</string>
+    <string name="crash_reading_info">läser kraschinformation ...</string>
 </resources>

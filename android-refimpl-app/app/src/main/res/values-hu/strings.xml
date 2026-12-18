@@ -894,4 +894,9 @@
     <string name="roundtrip_latency_ms">késleltetés ms-ban =</string>
     <string name="conf_audio_out">Kimenet</string>
     <string name="conf_audio_in">Bemenet</string>
+    <string name="crash_title">A TRIfA összeomlott</string>
+    <string name="crash_restart">nyomd meg a TRIfA újraindításához</string>
+    <string name="crash_send_email">hibajelentés küldése e-mailben</string>
+    <string name="crash_send_later">hibajelentés küldése az újraindítás után\na Karbantartás oldalon</string>
+    <string name="crash_reading_info">összeomlási adatok olvasása ...</string>
 </resources>

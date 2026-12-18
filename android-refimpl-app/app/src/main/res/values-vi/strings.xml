@@ -803,4 +803,9 @@
     <string name="roundtrip_latency_ms">độ trễ tính bằng ms =</string>
     <string name="conf_audio_out">Ra</string>
     <string name="conf_audio_in">Vào</string>
+    <string name="crash_title">TRIfA đã gặp sự cố</string>
+    <string name="crash_restart">nhấn để khởi động lại TRIfA</string>
+    <string name="crash_send_email">gửi báo cáo sự cố qua email</string>
+    <string name="crash_send_later">gửi báo cáo sự cố sau khi khởi động lại\ntrên trang Bảo trì</string>
+    <string name="crash_reading_info">đang đọc thông tin sự cố ...</string>
 </resources>

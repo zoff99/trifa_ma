@@ -832,4 +832,9 @@
     <string name="roundtrip_latency_ms">latencia en ms =</string>
     <string name="conf_audio_out">Salida</string>
     <string name="conf_audio_in">Entrada</string>
+    <string name="crash_title">TRIfA se ha bloqueado</string>
+    <string name="crash_restart">pulsa para reiniciar TRIfA</string>
+    <string name="crash_send_email">enviar informe de fallo por correo</string>
+    <string name="crash_send_later">enviar el informe de fallo tras reiniciar\ndesde la página de Mantenimiento</string>
+    <string name="crash_reading_info">leyendo información del fallo ...</string>
 </resources>

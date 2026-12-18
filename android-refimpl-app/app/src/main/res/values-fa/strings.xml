@@ -827,4 +827,9 @@
     <string name="roundtrip_latency_ms">تأخیر بر حسب ms =</string>
     <string name="conf_audio_out">خروجی</string>
     <string name="conf_audio_in">ورودی</string>
+    <string name="crash_title">TRIfA از کار افتاد</string>
+    <string name="crash_restart">برای راه‌اندازی دوباره TRIfA فشار دهید</string>
+    <string name="crash_send_email">ارسال گزارش خرابی با ایمیل</string>
+    <string name="crash_send_later">ارسال گزارش خرابی پس از راه‌اندازی دوباره\nدر صفحه نگهداری</string>
+    <string name="crash_reading_info">در حال خواندن اطلاعات خرابی ...</string>
 </resources>

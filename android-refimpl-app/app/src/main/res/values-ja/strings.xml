@@ -803,4 +803,9 @@
     <string name="roundtrip_latency_ms">遅延 (ms) =</string>
     <string name="conf_audio_out">出力</string>
     <string name="conf_audio_in">入力</string>
+    <string name="crash_title">TRIfA がクラッシュしました</string>
+    <string name="crash_restart">押すと TRIfA を再起動します</string>
+    <string name="crash_send_email">クラッシュレポートをメールで送信</string>
+    <string name="crash_send_later">再起動後に「メンテナンス」ページで\nクラッシュレポートを送信</string>
+    <string name="crash_reading_info">クラッシュ情報を読み込み中 ...</string>
 </resources>

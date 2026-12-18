@@ -846,4 +846,9 @@
     <string name="roundtrip_latency_ms">ವಿಳಂಬ ms ನಲ್ಲಿ =</string>
     <string name="conf_audio_out">ಔಟ್</string>
     <string name="conf_audio_in">ಇನ್</string>
+    <string name="crash_title">TRIfA ಕ್ರ್ಯಾಶ್ ಆಗಿದೆ</string>
+    <string name="crash_restart">TRIfA ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಲು ಒತ್ತಿರಿ</string>
+    <string name="crash_send_email">ಕ್ರ್ಯಾಶ್ ವರದಿಯನ್ನು ಇಮೇಲ್ ಮೂಲಕ ಕಳುಹಿಸಿ</string>
+    <string name="crash_send_later">ಮರುಪ್ರಾರಂಭದ ನಂತರ ಕ್ರ್ಯಾಶ್ ವರದಿಯನ್ನು\nನಿರ್ವಹಣೆ ಪುಟದಿಂದ ಕಳುಹಿಸಿ</string>
+    <string name="crash_reading_info">ಕ್ರ್ಯಾಶ್ ಮಾಹಿತಿಯನ್ನು ಓದಲಾಗುತ್ತಿದೆ ...</string>
 </resources>

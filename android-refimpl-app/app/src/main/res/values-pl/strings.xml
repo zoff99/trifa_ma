@@ -817,4 +817,9 @@
     <string name="roundtrip_latency_ms">opóźnienie w ms =</string>
     <string name="conf_audio_out">Wyjście</string>
     <string name="conf_audio_in">Wejście</string>
+    <string name="crash_title">TRIfA uległa awarii</string>
+    <string name="crash_restart">naciśnij, aby ponownie uruchomić TRIfA</string>
+    <string name="crash_send_email">wyślij raport o awarii e-mailem</string>
+    <string name="crash_send_later">wyślij raport o awarii po ponownym uruchomieniu\nna stronie Konserwacja</string>
+    <string name="crash_reading_info">odczytywanie informacji o awarii ...</string>
 </resources>
