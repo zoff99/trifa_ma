@@ -1780,99 +1780,9 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                     {
                         try
                         {
-                            if (nl_entry.getStatusUdp())
-                            {
-                                try
-                                {
-                                    com.zoffcc.applications.sorm.BootstrapNodeEntryDB bn2 = new com.zoffcc.applications.sorm.BootstrapNodeEntryDB();
-                                    bn2.ip = nl_entry.getIpv4();
-                                    bn2.port = nl_entry.getPort();
-                                    bn2.key_hex = nl_entry.getPublicKey().toUpperCase();
-                                    bn2.udp_node = true;
-                                    bn2.num = num_udp;
-                                    if ((bn2.ip != null) && (!bn2.ip.equalsIgnoreCase("none")) && (bn2.port > 0) && (bn2.key_hex != null))
-                                    {
-                                        orma.insertIntoBootstrapNodeEntryDB(bn2);
-                                        Log.i(TAG, "add UDP node:" + bn2);
-                                        num_udp++;
-                                    }
+                            num_udp = add_udp_node(num_udp, nl_entry);
 
-                                    com.zoffcc.applications.sorm.BootstrapNodeEntryDB bn2_ip6 = new com.zoffcc.applications.sorm.BootstrapNodeEntryDB();
-                                    bn2_ip6.ip = nl_entry.getIpv6();
-                                    bn2_ip6.port = nl_entry.getPort();
-                                    bn2_ip6.key_hex = nl_entry.getPublicKey().toUpperCase();
-                                    bn2_ip6.udp_node = true;
-                                    bn2_ip6.num = num_udp;
-                                    if ((!bn2_ip6.ip.equalsIgnoreCase("-")) && (bn2_ip6.port > 0) && (bn2_ip6.key_hex != null))
-                                    {
-                                        orma.insertIntoBootstrapNodeEntryDB(bn2_ip6);
-                                        Log.i(TAG, "add UDP ipv6 node:" + bn2_ip6);
-                                        num_udp++;
-                                    }
-                                }
-                                catch (Exception e)
-                                {
-                                    Log.i(TAG, "add UDP node:EE4:" + e.getMessage());
-                                    e.printStackTrace();
-                                }
-                            }
-
-                            if (nl_entry.getStatusTcp())
-                            {
-                                int k = 0;
-                                //for (k = 0; k < nl_entry.getTcpPorts().size(); k++)
-                                // HINT: use only the first port for now!
-                                {
-                                    try
-                                    {
-                                        com.zoffcc.applications.sorm.BootstrapNodeEntryDB bn2 = new com.zoffcc.applications.sorm.BootstrapNodeEntryDB();
-                                        bn2.ip = nl_entry.getIpv4();
-                                        int tcp_ports_count = nl_entry.getTcpPorts().size();
-                                        bn2.port = nl_entry.getTcpPorts().get(k);
-                                        bn2.key_hex = nl_entry.getPublicKey().toUpperCase();
-                                        bn2.udp_node = false;
-                                        if ((bn2.ip != null) && (!bn2.ip.equalsIgnoreCase("none")) && (bn2.port > 0) && (bn2.key_hex != null))
-                                        {
-                                            for (int p=0;p<tcp_ports_count;p++)
-                                            {
-                                                bn2.num = num_tcp;
-                                                bn2.port = nl_entry.getTcpPorts().get(p);
-                                                orma.insertIntoBootstrapNodeEntryDB(bn2);
-                                                Log.i(TAG, "add tcp node:" + bn2);
-                                                num_tcp++;
-                                            }
-                                        }
-
-                                        com.zoffcc.applications.sorm.BootstrapNodeEntryDB bn2_ip6 = new com.zoffcc.applications.sorm.BootstrapNodeEntryDB();
-                                        bn2_ip6.ip = nl_entry.getIpv6();
-                                        int tcp_ports_count_ip6 = nl_entry.getTcpPorts().size();
-                                        bn2_ip6.key_hex = nl_entry.getPublicKey().toUpperCase();
-                                        bn2_ip6.udp_node = false;
-                                        bn2_ip6.num = num_tcp;
-                                        if ((!bn2_ip6.ip.equalsIgnoreCase("-")) && (tcp_ports_count_ip6 > 0) && (bn2_ip6.key_hex != null))
-                                        {
-                                            for (int p=0;p<tcp_ports_count_ip6;p++)
-                                            {
-                                                com.zoffcc.applications.sorm.BootstrapNodeEntryDB bn2_ip6_ = new com.zoffcc.applications.sorm.BootstrapNodeEntryDB();
-                                                bn2_ip6_.ip = nl_entry.getIpv6();
-                                                bn2_ip6_.port = nl_entry.getTcpPorts().get(p);
-                                                bn2_ip6_.key_hex = nl_entry.getPublicKey().toUpperCase();
-                                                bn2_ip6_.udp_node = false;
-                                                bn2_ip6_.num = num_tcp;
-
-                                                orma.insertIntoBootstrapNodeEntryDB(bn2_ip6_);
-                                                Log.i(TAG, "add tcp ipv6 node:" + bn2_ip6_);
-                                                num_tcp++;
-                                            }
-                                        }
-                                    }
-                                    catch (Exception e)
-                                    {
-                                        Log.i(TAG, "add tcp node:EE5:" + e.getMessage());
-                                        e.printStackTrace();
-                                    }
-                                }
-                            }
+                            num_tcp = add_tcp_node(num_tcp, nl_entry);
                         }
                         catch (Exception e)
                         {
@@ -1899,6 +1809,110 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 catch(Exception e2)
                 {
                 }
+            }
+
+            /** Part of run(): adds the UDP bootstrap node and counts it. */
+            private int add_udp_node(int num_udp, final NodeJS nl_entry) throws Exception
+            {
+                if (nl_entry.getStatusUdp())
+                {
+                    try
+                    {
+                        com.zoffcc.applications.sorm.BootstrapNodeEntryDB bn2 = new com.zoffcc.applications.sorm.BootstrapNodeEntryDB();
+                        bn2.ip = nl_entry.getIpv4();
+                        bn2.port = nl_entry.getPort();
+                        bn2.key_hex = nl_entry.getPublicKey().toUpperCase();
+                        bn2.udp_node = true;
+                        bn2.num = num_udp;
+                        if ((bn2.ip != null) && (!bn2.ip.equalsIgnoreCase("none")) && (bn2.port > 0) && (bn2.key_hex != null))
+                        {
+                            orma.insertIntoBootstrapNodeEntryDB(bn2);
+                            Log.i(TAG, "add UDP node:" + bn2);
+                            num_udp++;
+                        }
+
+                        com.zoffcc.applications.sorm.BootstrapNodeEntryDB bn2_ip6 = new com.zoffcc.applications.sorm.BootstrapNodeEntryDB();
+                        bn2_ip6.ip = nl_entry.getIpv6();
+                        bn2_ip6.port = nl_entry.getPort();
+                        bn2_ip6.key_hex = nl_entry.getPublicKey().toUpperCase();
+                        bn2_ip6.udp_node = true;
+                        bn2_ip6.num = num_udp;
+                        if ((!bn2_ip6.ip.equalsIgnoreCase("-")) && (bn2_ip6.port > 0) && (bn2_ip6.key_hex != null))
+                        {
+                            orma.insertIntoBootstrapNodeEntryDB(bn2_ip6);
+                            Log.i(TAG, "add UDP ipv6 node:" + bn2_ip6);
+                            num_udp++;
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        Log.i(TAG, "add UDP node:EE4:" + e.getMessage());
+                        e.printStackTrace();
+                    }
+                }
+                return num_udp;
+            }
+
+            /** Part of run(): adds the TCP relay node and counts it. */
+            private int add_tcp_node(int num_tcp, final NodeJS nl_entry) throws Exception
+            {
+                if (nl_entry.getStatusTcp())
+                {
+                    int k = 0;
+                    //for (k = 0; k < nl_entry.getTcpPorts().size(); k++)
+                    // HINT: use only the first port for now!
+                    {
+                        try
+                        {
+                            com.zoffcc.applications.sorm.BootstrapNodeEntryDB bn2 = new com.zoffcc.applications.sorm.BootstrapNodeEntryDB();
+                            bn2.ip = nl_entry.getIpv4();
+                            int tcp_ports_count = nl_entry.getTcpPorts().size();
+                            bn2.port = nl_entry.getTcpPorts().get(k);
+                            bn2.key_hex = nl_entry.getPublicKey().toUpperCase();
+                            bn2.udp_node = false;
+                            if ((bn2.ip != null) && (!bn2.ip.equalsIgnoreCase("none")) && (bn2.port > 0) && (bn2.key_hex != null))
+                            {
+                                for (int p=0;p<tcp_ports_count;p++)
+                                {
+                                    bn2.num = num_tcp;
+                                    bn2.port = nl_entry.getTcpPorts().get(p);
+                                    orma.insertIntoBootstrapNodeEntryDB(bn2);
+                                    Log.i(TAG, "add tcp node:" + bn2);
+                                    num_tcp++;
+                                }
+                            }
+
+                            com.zoffcc.applications.sorm.BootstrapNodeEntryDB bn2_ip6 = new com.zoffcc.applications.sorm.BootstrapNodeEntryDB();
+                            bn2_ip6.ip = nl_entry.getIpv6();
+                            int tcp_ports_count_ip6 = nl_entry.getTcpPorts().size();
+                            bn2_ip6.key_hex = nl_entry.getPublicKey().toUpperCase();
+                            bn2_ip6.udp_node = false;
+                            bn2_ip6.num = num_tcp;
+                            if ((!bn2_ip6.ip.equalsIgnoreCase("-")) && (tcp_ports_count_ip6 > 0) && (bn2_ip6.key_hex != null))
+                            {
+                                for (int p=0;p<tcp_ports_count_ip6;p++)
+                                {
+                                    com.zoffcc.applications.sorm.BootstrapNodeEntryDB bn2_ip6_ = new com.zoffcc.applications.sorm.BootstrapNodeEntryDB();
+                                    bn2_ip6_.ip = nl_entry.getIpv6();
+                                    bn2_ip6_.port = nl_entry.getTcpPorts().get(p);
+                                    bn2_ip6_.key_hex = nl_entry.getPublicKey().toUpperCase();
+                                    bn2_ip6_.udp_node = false;
+                                    bn2_ip6_.num = num_tcp;
+
+                                    orma.insertIntoBootstrapNodeEntryDB(bn2_ip6_);
+                                    Log.i(TAG, "add tcp ipv6 node:" + bn2_ip6_);
+                                    num_tcp++;
+                                }
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            Log.i(TAG, "add tcp node:EE5:" + e.getMessage());
+                            e.printStackTrace();
+                        }
+                    }
+                }
+                return num_tcp;
             }
 
             /** Part of run(): deletes the old nodes after new ones were added. */
