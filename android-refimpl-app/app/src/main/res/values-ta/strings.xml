@@ -627,6 +627,8 @@
     <string name="conflist_leave_text">இந்த மாநாட்டிலிருந்து வெளியேற வேண்டுமா?</string>
     <string name="conflist_delete_title">மாநாட்டை நீக்கவா?</string>
     <string name="conflist_delete_text">இந்த மாநாட்டை எல்லா செய்திகளுடன் நீக்க வேண்டுமா?</string>
+    <string name="chat_show_in_chat">அரட்டையில் காட்டு</string>
+    <string name="chat_tab_search_hint">கோப்புப் பெயர்களைத் தேடு</string>
     <string name="chat_tab_sort_newest">புதியவை முதலில்</string>
     <string name="chat_tab_sort_largest">பெரியவை முதலில்</string>
     <string name="chat_tab_sort_smallest">சிறியவை முதலில்</string>

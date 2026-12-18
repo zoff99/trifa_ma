@@ -646,6 +646,8 @@
     <string name="conflist_leave_text">Vill du lämna den här konferensen?</string>
     <string name="conflist_delete_title">Radera konferensen?</string>
     <string name="conflist_delete_text">Vill du radera den här konferensen med alla meddelanden?</string>
+    <string name="chat_show_in_chat">Visa i chatten</string>
+    <string name="chat_tab_search_hint">Sök filnamn</string>
     <string name="chat_tab_sort_newest">Nyaste först</string>
     <string name="chat_tab_sort_largest">Största först</string>
     <string name="chat_tab_sort_smallest">Minsta först</string>

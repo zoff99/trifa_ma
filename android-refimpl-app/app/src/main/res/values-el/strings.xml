@@ -638,6 +638,8 @@
     <string name="conflist_leave_text">Θέλετε να αποχωρήσετε από αυτή τη διάσκεψη;</string>
     <string name="conflist_delete_title">Διαγραφή διάσκεψης;</string>
     <string name="conflist_delete_text">Θέλετε να διαγράψετε αυτή τη διάσκεψη μαζί με όλα τα μηνύματα;</string>
+    <string name="chat_show_in_chat">Εμφάνιση στη συνομιλία</string>
+    <string name="chat_tab_search_hint">Αναζήτηση ονομάτων αρχείων</string>
     <string name="chat_tab_sort_newest">Νεότερα πρώτα</string>
     <string name="chat_tab_sort_largest">Μεγαλύτερα πρώτα</string>
     <string name="chat_tab_sort_smallest">Μικρότερα πρώτα</string>

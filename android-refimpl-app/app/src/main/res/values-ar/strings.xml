@@ -664,6 +664,8 @@
     <string name="conflist_leave_text">هل تريد مغادرة هذا المؤتمر؟</string>
     <string name="conflist_delete_title">حذف المؤتمر؟</string>
     <string name="conflist_delete_text">هل تريد حذف هذا المؤتمر مع كل الرسائل؟</string>
+    <string name="chat_show_in_chat">عرض في المحادثة</string>
+    <string name="chat_tab_search_hint">البحث في أسماء الملفات</string>
     <string name="chat_tab_sort_newest">الأحدث أولا</string>
     <string name="chat_tab_sort_largest">الأكبر أولا</string>
     <string name="chat_tab_sort_smallest">الأصغر أولا</string>

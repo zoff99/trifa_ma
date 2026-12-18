@@ -658,6 +658,8 @@
     <string name="conflist_leave_text">Bu konferanstan çıkmak istiyor musunuz?</string>
     <string name="conflist_delete_title">Konferans silinsin mi?</string>
     <string name="conflist_delete_text">Bu konferansı tüm mesajlarıyla birlikte silmek istiyor musunuz?</string>
+    <string name="chat_show_in_chat">Sohbette göster</string>
+    <string name="chat_tab_search_hint">Dosya adlarında ara</string>
     <string name="chat_tab_sort_newest">Önce en yeni</string>
     <string name="chat_tab_sort_largest">Önce en büyük</string>
     <string name="chat_tab_sort_smallest">Önce en küçük</string>

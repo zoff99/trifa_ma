@@ -625,6 +625,8 @@
     <string name="conflist_leave_text">この会議から退出しますか?</string>
     <string name="conflist_delete_title">会議を削除しますか?</string>
     <string name="conflist_delete_text">この会議をすべてのメッセージごと削除しますか?</string>
+    <string name="chat_show_in_chat">チャットで表示</string>
+    <string name="chat_tab_search_hint">ファイル名を検索</string>
     <string name="chat_tab_sort_newest">新しい順</string>
     <string name="chat_tab_sort_largest">大きい順</string>
     <string name="chat_tab_sort_smallest">小さい順</string>

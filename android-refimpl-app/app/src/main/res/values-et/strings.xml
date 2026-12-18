@@ -627,6 +627,8 @@
     <string name="conflist_leave_text">Kas soovid sellelt konverentsilt lahkuda?</string>
     <string name="conflist_delete_title">Kustutada konverents?</string>
     <string name="conflist_delete_text">Kas soovid kustutada selle konverentsi koos kõigi sõnumitega?</string>
+    <string name="chat_show_in_chat">Näita vestluses</string>
+    <string name="chat_tab_search_hint">Otsi failinimesid</string>
     <string name="chat_tab_sort_newest">Uuemad enne</string>
     <string name="chat_tab_sort_largest">Suuremad enne</string>
     <string name="chat_tab_sort_smallest">Väiksemad enne</string>

@@ -627,6 +627,8 @@
     <string name="conflist_leave_text">Wil je deze conferentie verlaten?</string>
     <string name="conflist_delete_title">Conferentie verwijderen?</string>
     <string name="conflist_delete_text">Wil je deze conferentie met alle berichten verwijderen?</string>
+    <string name="chat_show_in_chat">In chat tonen</string>
+    <string name="chat_tab_search_hint">Bestandsnamen zoeken</string>
     <string name="chat_tab_sort_newest">Nieuwste eerst</string>
     <string name="chat_tab_sort_largest">Grootste eerst</string>
     <string name="chat_tab_sort_smallest">Kleinste eerst</string>

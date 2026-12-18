@@ -627,6 +627,8 @@
     <string name="conflist_leave_text">Vil du forlate denne konferansen?</string>
     <string name="conflist_delete_title">Slette konferansen?</string>
     <string name="conflist_delete_text">Vil du slette denne konferansen med alle meldinger?</string>
+    <string name="chat_show_in_chat">Vis i chatten</string>
+    <string name="chat_tab_search_hint">Søk i filnavn</string>
     <string name="chat_tab_sort_newest">Nyeste først</string>
     <string name="chat_tab_sort_largest">Største først</string>
     <string name="chat_tab_sort_smallest">Minste først</string>

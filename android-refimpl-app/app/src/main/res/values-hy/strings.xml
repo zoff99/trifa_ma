@@ -628,6 +628,8 @@
     <string name="conflist_leave_text">Ցանկանու՞մ եք լքել այս համաժողովը</string>
     <string name="conflist_delete_title">Ջնջե՞լ համաժողովը</string>
     <string name="conflist_delete_text">Ցանկանու՞մ եք ջնջել այս համաժողովը բոլոր հաղորդագրություններով</string>
+    <string name="chat_show_in_chat">Ցույց տալ զրույցում</string>
+    <string name="chat_tab_search_hint">Որոնել ֆայլերի անունները</string>
     <string name="chat_tab_sort_newest">Նորերը սկզբում</string>
     <string name="chat_tab_sort_largest">Մեծերը սկզբում</string>
     <string name="chat_tab_sort_smallest">Փոքրերը սկզբում</string>

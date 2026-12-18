@@ -664,6 +664,8 @@
     <string name="conflist_leave_text">Voulez-vous quitter cette conférence ?</string>
     <string name="conflist_delete_title">Supprimer la conférence ?</string>
     <string name="conflist_delete_text">Voulez-vous supprimer cette conférence avec tous ses messages ?</string>
+    <string name="chat_show_in_chat">Afficher dans le chat</string>
+    <string name="chat_tab_search_hint">Rechercher des noms de fichiers</string>
     <string name="chat_tab_sort_newest">Récents d\'abord</string>
     <string name="chat_tab_sort_largest">Plus gros d\'abord</string>
     <string name="chat_tab_sort_smallest">Plus petits d\'abord</string>

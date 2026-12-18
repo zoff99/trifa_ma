@@ -625,6 +625,8 @@
     <string name="conflist_leave_text">Bạn có muốn rời hội nghị này?</string>
     <string name="conflist_delete_title">Xóa hội nghị?</string>
     <string name="conflist_delete_text">Bạn có muốn xóa hội nghị này cùng mọi tin nhắn?</string>
+    <string name="chat_show_in_chat">Hiện trong trò chuyện</string>
+    <string name="chat_tab_search_hint">Tìm tên tệp</string>
     <string name="chat_tab_sort_newest">Mới nhất trước</string>
     <string name="chat_tab_sort_largest">Lớn nhất trước</string>
     <string name="chat_tab_sort_smallest">Nhỏ nhất trước</string>

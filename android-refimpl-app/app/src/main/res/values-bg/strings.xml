@@ -627,6 +627,8 @@
     <string name="conflist_leave_text">Искате ли да напуснете тази конференция?</string>
     <string name="conflist_delete_title">Изтриване на конференцията?</string>
     <string name="conflist_delete_text">Искате ли да изтриете тази конференция с всички съобщения?</string>
+    <string name="chat_show_in_chat">Покажи в чата</string>
+    <string name="chat_tab_search_hint">Търсене по име на файл</string>
     <string name="chat_tab_sort_newest">Първо новите</string>
     <string name="chat_tab_sort_largest">Първо големите</string>
     <string name="chat_tab_sort_smallest">Първо малките</string>

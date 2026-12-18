@@ -669,6 +669,8 @@
     <string name="conflist_leave_text">要退出此会议吗?</string>
     <string name="conflist_delete_title">删除会议?</string>
     <string name="conflist_delete_text">要删除此会议及其所有消息吗?</string>
+    <string name="chat_show_in_chat">在聊天中显示</string>
+    <string name="chat_tab_search_hint">搜索文件名</string>
     <string name="chat_tab_sort_newest">最新优先</string>
     <string name="chat_tab_sort_largest">最大优先</string>
     <string name="chat_tab_sort_smallest">最小优先</string>

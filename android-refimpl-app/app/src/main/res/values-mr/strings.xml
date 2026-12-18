@@ -628,6 +628,8 @@
     <string name="conflist_leave_text">ही परिषद सोडायची आहे का?</string>
     <string name="conflist_delete_title">परिषद हटवायची?</string>
     <string name="conflist_delete_text">ही परिषद सर्व संदेशांसह हटवायची आहे का?</string>
+    <string name="chat_show_in_chat">चॅटमध्ये दाखवा</string>
+    <string name="chat_tab_search_hint">फाइल नावे शोधा</string>
     <string name="chat_tab_sort_newest">नवीन आधी</string>
     <string name="chat_tab_sort_largest">मोठ्या आधी</string>
     <string name="chat_tab_sort_smallest">लहान आधी</string>

@@ -654,6 +654,8 @@
     <string name="conflist_leave_text">क्या आप यह कॉन्फ़्रेंस छोड़ना चाहते हैं?</string>
     <string name="conflist_delete_title">कॉन्फ़्रेंस हटाएँ?</string>
     <string name="conflist_delete_text">क्या आप इस कॉन्फ़्रेंस को सभी संदेशों सहित हटाना चाहते हैं?</string>
+    <string name="chat_show_in_chat">चैट में दिखाएँ</string>
+    <string name="chat_tab_search_hint">फ़ाइल नाम खोजें</string>
     <string name="chat_tab_sort_newest">नए पहले</string>
     <string name="chat_tab_sort_largest">बड़े पहले</string>
     <string name="chat_tab_sort_smallest">छोटे पहले</string>

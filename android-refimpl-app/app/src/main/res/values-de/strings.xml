@@ -652,6 +652,8 @@
     <string name="conflist_leave_text">Möchtest du diese Konferenz verlassen?</string>
     <string name="conflist_delete_title">Konferenz löschen?</string>
     <string name="conflist_delete_text">Möchtest du diese Konferenz mit allen Nachrichten löschen?</string>
+    <string name="chat_show_in_chat">Im Chat zeigen</string>
+    <string name="chat_tab_search_hint">Dateinamen suchen</string>
     <string name="chat_tab_sort_newest">Neueste zuerst</string>
     <string name="chat_tab_sort_largest">Größte zuerst</string>
     <string name="chat_tab_sort_smallest">Kleinste zuerst</string>

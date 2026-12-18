@@ -670,6 +670,8 @@
     <string name="conflist_leave_text">ಈ ಸಮ್ಮೇಳನವನ್ನು ತೊರೆಯಬೇಕೆ?</string>
     <string name="conflist_delete_title">ಸಮ್ಮೇಳನವನ್ನು ಅಳಿಸಬೇಕೆ?</string>
     <string name="conflist_delete_text">ಈ ಸಮ್ಮೇಳನವನ್ನು ಎಲ್ಲ ಸಂದೇಶಗಳ ಸಹಿತ ಅಳಿಸಬೇಕೆ?</string>
+    <string name="chat_show_in_chat">ಚಾಟ್‌ನಲ್ಲಿ ತೋರಿಸಿ</string>
+    <string name="chat_tab_search_hint">ಫೈಲ್ ಹೆಸರುಗಳನ್ನು ಹುಡುಕಿ</string>
     <string name="chat_tab_sort_newest">ಹೊಸದು ಮೊದಲು</string>
     <string name="chat_tab_sort_largest">ದೊಡ್ಡದು ಮೊದಲು</string>
     <string name="chat_tab_sort_smallest">ಚಿಕ್ಕದು ಮೊದಲು</string>

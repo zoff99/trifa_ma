@@ -649,6 +649,8 @@
     <string name="conflist_leave_text">آیا می‌خواهید از این کنفرانس خارج شوید؟</string>
     <string name="conflist_delete_title">کنفرانس حذف شود؟</string>
     <string name="conflist_delete_text">آیا می‌خواهید این کنفرانس را با همه پیام‌ها حذف کنید؟</string>
+    <string name="chat_show_in_chat">نمایش در گفتگو</string>
+    <string name="chat_tab_search_hint">جستجوی نام فایل‌ها</string>
     <string name="chat_tab_sort_newest">اول جدیدترها</string>
     <string name="chat_tab_sort_largest">اول بزرگ‌ترها</string>
     <string name="chat_tab_sort_smallest">اول کوچک‌ترها</string>

@@ -766,6 +766,9 @@
     <string name="conflist_leave_text">Do you want to leave this conference?</string>
     <string name="conflist_delete_title">Delete conference?</string>
     <string name="conflist_delete_text">Do you want to delete this conference including all messages?</string>
+    <!-- chat tabs: show in chat, file search -->
+    <string name="chat_show_in_chat">Show in chat</string>
+    <string name="chat_tab_search_hint">Search file names</string>
     <string name="chat_tab_sort_newest">Newest first</string>
     <string name="chat_tab_sort_largest">Largest first</string>
     <string name="chat_tab_sort_smallest">Smallest first</string>

@@ -716,6 +716,8 @@
     <string name="conflist_leave_text">Ki akarsz lépni ebből a konferenciából?</string>
     <string name="conflist_delete_title">Törlöd a konferenciát?</string>
     <string name="conflist_delete_text">Törlöd ezt a konferenciát az összes üzenetével együtt?</string>
+    <string name="chat_show_in_chat">Megjelenítés a csevegésben</string>
+    <string name="chat_tab_search_hint">Fájlnevek keresése</string>
     <string name="chat_tab_sort_newest">Legújabb elöl</string>
     <string name="chat_tab_sort_largest">Legnagyobb elöl</string>
     <string name="chat_tab_sort_smallest">Legkisebb elöl</string>
