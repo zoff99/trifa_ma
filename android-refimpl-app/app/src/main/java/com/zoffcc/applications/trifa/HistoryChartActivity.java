@@ -84,9 +84,6 @@ public class HistoryChartActivity extends AppCompatActivity
                 }
                 else if (!userIsTouching)
                 {
-                    // Keep the viewport glued to targetTimestamp: as the 24h window rolls,
-                    // that timestamp's x shrinks by minuteWidthPx/12 per 5s tick; follow it exactly.
-                    // We ONLY do this if the user is NOT actively touching the screen.
                     int newScrollX = (int) chartView.getXForTimestamp(targetTimestamp);
                     int maxScroll = Math.max(0, chartView.getWidth() - scrollView.getWidth());
                     if (newScrollX < 0)
