@@ -1143,4 +1143,8 @@
     <string name="select_empty_f">None of your friends is online right now.</string>
     <string name="select_empty_g">You have no friends yet.\n\nAdd a friend first.</string>
     <string name="select_empty_h">Wait for a friend to come online, or add a friend first.</string>
+    <string name="group_privacy_unknown">Unknown Group Privacy State</string>
+    <string name="group_privacy_public">Public Group</string>
+    <string name="group_privacy_private">Private (Invitation only) Group</string>
+    <string name="conf_unknown">Unknown Conference</string>
 </resources>

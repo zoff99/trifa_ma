@@ -1014,4 +1014,8 @@
     <string name="select_empty_f">هیچ‌یک از دوستان شما اکنون برخط نیست.</string>
     <string name="select_empty_g">هنوز هیچ دوستی ندارید.\n\nابتدا یک دوست اضافه کنید.</string>
     <string name="select_empty_h">صبر کنید تا دوستی برخط شود، یا ابتدا یک دوست اضافه کنید.</string>
+    <string name="group_privacy_unknown">وضعیت حریم خصوصی گروه ناشناخته است</string>
+    <string name="group_privacy_public">گروه عمومی</string>
+    <string name="group_privacy_private">گروه خصوصی (فقط با دعوت)</string>
+    <string name="conf_unknown">کنفرانس ناشناخته</string>
 </resources>

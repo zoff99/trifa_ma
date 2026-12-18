@@ -1014,4 +1014,8 @@
     <string name="select_empty_f">Keiner deiner Freunde ist gerade online.</string>
     <string name="select_empty_g">Du hast noch keine Freunde.\n\nFüge zuerst einen Freund hinzu.</string>
     <string name="select_empty_h">Warte, bis ein Freund online kommt, oder füge zuerst einen Freund hinzu.</string>
+    <string name="group_privacy_unknown">Unbekannter Gruppen-Datenschutzstatus</string>
+    <string name="group_privacy_public">Öffentliche Gruppe</string>
+    <string name="group_privacy_private">Private Gruppe (nur mit Einladung)</string>
+    <string name="conf_unknown">Unbekannte Konferenz</string>
 </resources>

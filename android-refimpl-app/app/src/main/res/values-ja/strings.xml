@@ -990,4 +990,8 @@
     <string name="select_empty_f">現在オンラインの友達はいません。</string>
     <string name="select_empty_g">友達がまだいません。\n\n先に友達を追加してください。</string>
     <string name="select_empty_h">友達がオンラインになるのを待つか、先に友達を追加してください。</string>
+    <string name="group_privacy_unknown">不明なグループプライバシー状態</string>
+    <string name="group_privacy_public">公開グループ</string>
+    <string name="group_privacy_private">非公開グループ (招待のみ)</string>
+    <string name="conf_unknown">不明な会議</string>
 </resources>

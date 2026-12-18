@@ -1011,4 +1011,8 @@
     <string name="select_empty_f">Ingen av dina vänner är online just nu.</string>
     <string name="select_empty_g">Du har inga vänner ännu.\n\nLägg till en vän först.</string>
     <string name="select_empty_h">Vänta tills en vän kommer online, eller lägg till en vän först.</string>
+    <string name="group_privacy_unknown">Okänd sekretesstatus för gruppen</string>
+    <string name="group_privacy_public">Offentlig grupp</string>
+    <string name="group_privacy_private">Privat grupp (endast inbjudan)</string>
+    <string name="conf_unknown">Okänd konferens</string>
 </resources>

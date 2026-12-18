@@ -1019,4 +1019,8 @@
     <string name="select_empty_f">Şu anda hiçbir arkadaşınız çevrimiçi değil.</string>
     <string name="select_empty_g">Henüz arkadaşınız yok.\n\nÖnce bir arkadaş ekleyin.</string>
     <string name="select_empty_h">Bir arkadaşın çevrimiçi olmasını bekleyin veya önce bir arkadaş ekleyin.</string>
+    <string name="group_privacy_unknown">Bilinmeyen grup gizlilik durumu</string>
+    <string name="group_privacy_public">Herkese açık grup</string>
+    <string name="group_privacy_private">Özel grup (yalnızca davetle)</string>
+    <string name="conf_unknown">Bilinmeyen konferans</string>
 </resources>

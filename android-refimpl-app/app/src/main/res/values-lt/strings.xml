@@ -1003,4 +1003,8 @@
     <string name="select_empty_f">Nė vienas jūsų draugas dabar neprisijungęs.</string>
     <string name="select_empty_g">Dar neturite draugų.\n\nPirmiausia pridėkite draugą.</string>
     <string name="select_empty_h">Palaukite, kol draugas prisijungs, arba pirmiausia pridėkite draugą.</string>
+    <string name="group_privacy_unknown">Nežinoma grupės privatumo būsena</string>
+    <string name="group_privacy_public">Vieša grupė</string>
+    <string name="group_privacy_private">Privati grupė (tik su pakvietimu)</string>
+    <string name="conf_unknown">Nežinoma konferencija</string>
 </resources>

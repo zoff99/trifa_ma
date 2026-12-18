@@ -1025,4 +1025,8 @@
     <string name="select_empty_f">Никто из ваших друзей сейчас не в сети.</string>
     <string name="select_empty_g">У вас пока нет друзей.\n\nСначала добавьте друга.</string>
     <string name="select_empty_h">Подождите, пока друг появится в сети, или сначала добавьте друга.</string>
+    <string name="group_privacy_unknown">Неизвестный статус приватности группы</string>
+    <string name="group_privacy_public">Публичная группа</string>
+    <string name="group_privacy_private">Закрытая группа (только по приглашению)</string>
+    <string name="conf_unknown">Неизвестная конференция</string>
 </resources>

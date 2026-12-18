@@ -1016,4 +1016,8 @@
     <string name="select_empty_f">आपका कोई मित्र अभी ऑनलाइन नहीं है।</string>
     <string name="select_empty_g">आपके पास अभी कोई मित्र नहीं है।\n\nपहले एक मित्र जोड़ें।</string>
     <string name="select_empty_h">किसी मित्र के ऑनलाइन आने की प्रतीक्षा करें, या पहले एक मित्र जोड़ें।</string>
+    <string name="group_privacy_unknown">समूह की गोपनीयता स्थिति अज्ञात है</string>
+    <string name="group_privacy_public">सार्वजनिक समूह</string>
+    <string name="group_privacy_private">निजी समूह (केवल आमंत्रण से)</string>
+    <string name="conf_unknown">अज्ञात कॉन्फ़्रेंस</string>
 </resources>

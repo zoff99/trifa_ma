@@ -999,4 +999,8 @@
     <string name="select_empty_f">Κανένας φίλος σας δεν είναι συνδεδεμένος αυτή τη στιγμή.</string>
     <string name="select_empty_g">Δεν έχετε ακόμη φίλους.\n\nΠροσθέστε πρώτα έναν φίλο.</string>
     <string name="select_empty_h">Περιμένετε να συνδεθεί ένας φίλος ή προσθέστε πρώτα έναν φίλο.</string>
+    <string name="group_privacy_unknown">Άγνωστη κατάσταση απορρήτου ομάδας</string>
+    <string name="group_privacy_public">Δημόσια ομάδα</string>
+    <string name="group_privacy_private">Ιδιωτική ομάδα (μόνο με πρόσκληση)</string>
+    <string name="conf_unknown">Άγνωστη διάσκεψη</string>
 </resources>

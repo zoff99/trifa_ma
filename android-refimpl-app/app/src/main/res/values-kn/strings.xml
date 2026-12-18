@@ -1033,4 +1033,8 @@
     <string name="select_empty_f">ನಿಮ್ಮ ಯಾವ ಸ್ನೇಹಿತರೂ ಈಗ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿಲ್ಲ.</string>
     <string name="select_empty_g">ನಿಮ್ಮಲ್ಲಿ ಇನ್ನೂ ಸ್ನೇಹಿತರಿಲ್ಲ.\n\nಮೊದಲು ಒಬ್ಬ ಸ್ನೇಹಿತರನ್ನು ಸೇರಿಸಿ.</string>
     <string name="select_empty_h">ಸ್ನೇಹಿತರು ಆನ್‌ಲೈನ್‌ಗೆ ಬರುವವರೆಗೆ ಕಾಯಿರಿ, ಅಥವಾ ಮೊದಲು ಒಬ್ಬ ಸ್ನೇಹಿತರನ್ನು ಸೇರಿಸಿ.</string>
+    <string name="group_privacy_unknown">ಅಪರಿಚಿತ ಗುಂಪು ಗೌಪ್ಯತೆ ಸ್ಥಿತಿ</string>
+    <string name="group_privacy_public">ಸಾರ್ವಜನಿಕ ಗುಂಪು</string>
+    <string name="group_privacy_private">ಖಾಸಗಿ ಗುಂಪು (ಆಹ್ವಾನದಿಂದ ಮಾತ್ರ)</string>
+    <string name="conf_unknown">ಅಪರಿಚಿತ ಕಾನ್ಫರೆನ್ಸ್</string>
 </resources>

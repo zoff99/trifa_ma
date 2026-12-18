@@ -1026,4 +1026,8 @@
     <string name="select_empty_f">لا أحد من أصدقائك متصل الآن.</string>
     <string name="select_empty_g">ليس لديك أصدقاء بعد.\n\nأضف صديقاً أولاً.</string>
     <string name="select_empty_h">انتظر حتى يتصل صديق، أو أضف صديقاً أولاً.</string>
+    <string name="group_privacy_unknown">حالة خصوصية المجموعة غير معروفة</string>
+    <string name="group_privacy_public">مجموعة عامة</string>
+    <string name="group_privacy_private">مجموعة خاصة (بالدعوة فقط)</string>
+    <string name="conf_unknown">مؤتمر غير معروف</string>
 </resources>

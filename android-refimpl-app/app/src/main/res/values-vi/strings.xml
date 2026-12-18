@@ -990,4 +990,8 @@
     <string name="select_empty_f">Không có bạn bè nào của bạn đang trực tuyến.</string>
     <string name="select_empty_g">Bạn chưa có bạn bè.\n\nHãy thêm một người bạn trước.</string>
     <string name="select_empty_h">Hãy chờ một người bạn trực tuyến, hoặc thêm một người bạn trước.</string>
+    <string name="group_privacy_unknown">Trạng thái riêng tư của nhóm không xác định</string>
+    <string name="group_privacy_public">Nhóm công khai</string>
+    <string name="group_privacy_private">Nhóm riêng tư (chỉ theo lời mời)</string>
+    <string name="conf_unknown">Hội nghị không xác định</string>
 </resources>

@@ -273,7 +273,7 @@ public class GroupInfoActivity extends AppCompatActivity
 
             bindGroupName();
 
-            String privacy_state_text = "Unknown Group Privacy State";
+            String privacy_state_text = getString(R.string.group_privacy_unknown);
 
             try
             {
@@ -283,11 +283,11 @@ public class GroupInfoActivity extends AppCompatActivity
 
                 if (privacy_state == ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PUBLIC.value)
                 {
-                    privacy_state_text = "Public Group";
+                    privacy_state_text = getString(R.string.group_privacy_public);
                 }
                 else if (privacy_state == ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PRIVATE.value)
                 {
-                    privacy_state_text = "Private (Invitation only) Group";
+                    privacy_state_text = getString(R.string.group_privacy_private);
                 }
             }
             catch (Exception e)

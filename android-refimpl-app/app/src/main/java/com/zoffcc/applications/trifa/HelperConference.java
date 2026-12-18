@@ -536,7 +536,7 @@ public class HelperConference
             if ((name == null) || (name.equals("-1")))
             {
                 Log.i(TAG, "get_conference_title_from_confid:Unknown Conference:1");
-                name = "Unknown Conference";
+                name = UiFormat.text(R.string.conf_unknown);
             }
 
             try
@@ -561,7 +561,7 @@ public class HelperConference
         }
 
         Log.i(TAG, "get_conference_title_from_confid:Unknown Conference:2");
-        return "Unknown Conference";
+        return UiFormat.text(R.string.conf_unknown);
     }
 
     /**

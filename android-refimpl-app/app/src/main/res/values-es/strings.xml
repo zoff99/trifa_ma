@@ -1019,4 +1019,8 @@
     <string name="select_empty_f">Ninguno de tus amigos está conectado en este momento.</string>
     <string name="select_empty_g">Aún no tienes amigos.\n\nAñade primero un amigo.</string>
     <string name="select_empty_h">Espera a que un amigo se conecte, o añade primero un amigo.</string>
+    <string name="group_privacy_unknown">Estado de privacidad del grupo desconocido</string>
+    <string name="group_privacy_public">Grupo público</string>
+    <string name="group_privacy_private">Grupo privado (solo por invitación)</string>
+    <string name="conf_unknown">Conferencia desconocida</string>
 </resources>

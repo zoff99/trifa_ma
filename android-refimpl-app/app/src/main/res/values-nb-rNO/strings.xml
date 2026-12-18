@@ -992,4 +992,8 @@
     <string name="select_empty_f">Ingen av vennene dine er pålogget akkurat nå.</string>
     <string name="select_empty_g">Du har ingen venner ennå.\n\nLegg til en venn først.</string>
     <string name="select_empty_h">Vent til en venn logger på, eller legg til en venn først.</string>
+    <string name="group_privacy_unknown">Ukjent personvernstatus for gruppen</string>
+    <string name="group_privacy_public">Offentlig gruppe</string>
+    <string name="group_privacy_private">Privat gruppe (kun invitasjon)</string>
+    <string name="conf_unknown">Ukjent konferanse</string>
 </resources>

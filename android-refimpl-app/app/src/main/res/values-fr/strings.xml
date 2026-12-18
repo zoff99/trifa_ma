@@ -1024,4 +1024,8 @@
     <string name="select_empty_f">Aucun de vos amis n\'est en ligne pour le moment.</string>
     <string name="select_empty_g">Vous n\'avez pas encore d\'amis.\n\nAjoutez d\'abord un ami.</string>
     <string name="select_empty_h">Attendez qu\'un ami se connecte, ou ajoutez d\'abord un ami.</string>
+    <string name="group_privacy_unknown">État de confidentialité du groupe inconnu</string>
+    <string name="group_privacy_public">Groupe public</string>
+    <string name="group_privacy_private">Groupe privé (sur invitation uniquement)</string>
+    <string name="conf_unknown">Conférence inconnue</string>
 </resources>

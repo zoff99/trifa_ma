@@ -990,4 +990,8 @@
     <string name="select_empty_f">你的好友現在都不在線上。</string>
     <string name="select_empty_g">你還沒有好友。\n\n請先新增一位好友。</string>
     <string name="select_empty_h">請等待好友上線,或先新增一位好友。</string>
+    <string name="group_privacy_unknown">未知的群組隱私狀態</string>
+    <string name="group_privacy_public">公開群組</string>
+    <string name="group_privacy_private">私人群組(僅限邀請)</string>
+    <string name="conf_unknown">未知會議</string>
 </resources>

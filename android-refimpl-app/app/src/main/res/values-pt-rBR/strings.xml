@@ -1002,4 +1002,8 @@
     <string name="select_empty_f">Nenhum dos seus amigos está online no momento.</string>
     <string name="select_empty_g">Você ainda não tem amigos.\n\nAdicione um amigo primeiro.</string>
     <string name="select_empty_h">Aguarde um amigo ficar online, ou adicione um amigo primeiro.</string>
+    <string name="group_privacy_unknown">Estado de privacidade do grupo desconhecido</string>
+    <string name="group_privacy_public">Grupo público</string>
+    <string name="group_privacy_private">Grupo privado (somente por convite)</string>
+    <string name="conf_unknown">Conferência desconhecida</string>
 </resources>
