@@ -143,73 +143,7 @@ public class GroupMessageListHolder_text_outgoing_read extends RecyclerView.View
 
     public void bindMessageList(GroupMessage m)
     {
-        message_ = m;
-
-        // Private messages are marked visually by ChatUI.bindPrivateGroup
-        // (accent bar + lock + recipient header), not by a text prefix.
-        String message__text = m.text;
-
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
-
-        is_selected = false;
-        if (selected_group_messages.isEmpty())
-        {
-            is_selected = false;
-        }
-        else
-        {
-            is_selected = selected_group_messages.contains(m.id);
-        }
-
-        if (is_selected)
-        {
-            layout_message_container.setBackgroundColor(Color.GRAY);
-        }
-        else
-        {
-            layout_message_container.setBackgroundColor(Color.TRANSPARENT);
-        }
-
-        layout_message_container.setOnClickListener(onclick_listener);
-        layout_message_container.setOnLongClickListener(onlongclick_listener);
-
-
-
-
-
-
-
-        if (is_only_emojis_cached_local(message__text))
-        {
-            // text consits only of emojis -> increase size
-            textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
-        }
-        else
-        {
-            textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_SIZE[PREF__global_font_size]));
-        }
-
-        if ((group_search_messages_text == null) || (group_search_messages_text.length() == 0))
-        {
-            textView.setAutoLinkText(message__text);
-        }
-        else
-        {
-            textView.setAutoLinkTextHighlight(message__text, group_search_messages_text);
-        }
-
-        date_time.setText(long_date_time_format(m.sent_timestamp));
-
-        if (!m.read)
-        {
-            // not yet read
-            imageView.setImageResource(R.drawable.circle_red);
-        }
-        else
-        {
-            // msg read by other party
-            imageView.setImageResource(R.drawable.circle_green);
-        }
+        bind_outgoing_text(m);
 
 
 
@@ -266,6 +200,85 @@ public class GroupMessageListHolder_text_outgoing_read extends RecyclerView.View
         // --------- timestamp (show only if different from previous message) ---------
 
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    /** Part of bindMessageList(): shows the text of an outgoing message. */
+    private void bind_outgoing_text(final GroupMessage m)
+    {
+        try
+        {
+            message_ = m;
+
+            // Private messages are marked visually by ChatUI.bindPrivateGroup
+            // (accent bar + lock + recipient header), not by a text prefix.
+            String message__text = m.text;
+
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
+
+            is_selected = false;
+            if (selected_group_messages.isEmpty())
+            {
+                is_selected = false;
+            }
+            else
+            {
+                is_selected = selected_group_messages.contains(m.id);
+            }
+
+            if (is_selected)
+            {
+                layout_message_container.setBackgroundColor(Color.GRAY);
+            }
+            else
+            {
+                layout_message_container.setBackgroundColor(Color.TRANSPARENT);
+            }
+
+            layout_message_container.setOnClickListener(onclick_listener);
+            layout_message_container.setOnLongClickListener(onlongclick_listener);
+
+
+
+
+
+
+
+            if (is_only_emojis_cached_local(message__text))
+            {
+                // text consits only of emojis -> increase size
+                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
+            }
+            else
+            {
+                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_SIZE[PREF__global_font_size]));
+            }
+
+            if ((group_search_messages_text == null) || (group_search_messages_text.length() == 0))
+            {
+                textView.setAutoLinkText(message__text);
+            }
+            else
+            {
+                textView.setAutoLinkTextHighlight(message__text, group_search_messages_text);
+            }
+
+            date_time.setText(long_date_time_format(m.sent_timestamp));
+
+            if (!m.read)
+            {
+                // not yet read
+                imageView.setImageResource(R.drawable.circle_red);
+            }
+            else
+            {
+                // msg read by other party
+                imageView.setImageResource(R.drawable.circle_green);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
