@@ -136,21 +136,7 @@ public class MessageListHolder_text_outgoing_not_read extends RecyclerView.ViewH
             // --------- message date header (show only if different from previous message) ---------
             message_text_date.setVisibility(View.GONE);
             int my_position = this.getAdapterPosition();
-            if (my_position != RecyclerView.NO_POSITION)
-            {
-                if (MainActivity.message_list_fragment != null)
-                {
-                    if (MainActivity.message_list_fragment.adapter != null)
-                    {
-                        String date_header = MainActivity.message_list_fragment.adapter.getPrecomputedDateHeader(my_position);
-                        if (date_header != null)
-                        {
-                            message_text_date_string.setText(date_header);
-                            message_text_date.setVisibility(View.VISIBLE);
-                        }
-                    }
-                }
-            }
+            MessagelistAdapter.show_date_header_for_row(my_position, message_text_date_string, message_text_date);
             // --------- message date header (show only if different from previous message) ---------
             // --------- message date header (show only if different from previous message) ---------
             // --------- message date header (show only if different from previous message) ---------
