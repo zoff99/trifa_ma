@@ -449,75 +449,88 @@ public class ConnectionManager extends BroadcastReceiver
             return;
         }
 
-        // Always read the latest state (never a captured value).
-        final InternetConnectivityState state = CURRENT_INTERNET_CONNECTIVITY_STATE;
+        apply_connection_state(iconView, textView);
+    }
 
-        int iconRes;
-        int textColor;
-        String displayText;
-        Context context = iconView.getContext();
-
-        switch (state)
+    /** Part of applyCurrentStateToViews(): shows icon and text for the current connection state. */
+    private static void apply_connection_state(final ImageView iconView, final TextView textView)
+    {
+        try
         {
-            case REGISTERED:
-                displayText = "Checking";
-                iconRes = R.drawable.ic_network_unknown;
-                textColor = ContextCompat.getColor(context, R.color.md_blue_700);
-                break;
+            // Always read the latest state (never a captured value).
+            final InternetConnectivityState state = CURRENT_INTERNET_CONNECTIVITY_STATE;
 
-            case UNREGISTERED:
-                displayText = "M. off";
-                iconRes = R.drawable.ic_network_unknown;
-                textColor = ContextCompat.getColor(context, R.color.md_grey_700);
-                break;
+            int iconRes;
+            int textColor;
+            String displayText;
+            Context context = iconView.getContext();
 
-            case VALIDATED:
-                displayText = "Online";
-                iconRes = R.drawable.ic_network_validated;
-                textColor = ContextCompat.getColor(context, R.color.md_green_700);
-                break;
+            switch (state)
+            {
+                case REGISTERED:
+                    displayText = "Checking";
+                    iconRes = R.drawable.ic_network_unknown;
+                    textColor = ContextCompat.getColor(context, R.color.md_blue_700);
+                    break;
 
-            case UNVALIDATED:
-                displayText = "Limited";
-                iconRes = R.drawable.ic_network_unvalidated;
-                textColor = ContextCompat.getColor(context, R.color.md_orange_700);
-                break;
+                case UNREGISTERED:
+                    displayText = "M. off";
+                    iconRes = R.drawable.ic_network_unknown;
+                    textColor = ContextCompat.getColor(context, R.color.md_grey_700);
+                    break;
 
-            case LOST:
-                displayText = "Offline";
-                iconRes = R.drawable.ic_network_offline;
-                textColor = ContextCompat.getColor(context, R.color.md_red_700);
-                break;
+                case VALIDATED:
+                    displayText = "Online";
+                    iconRes = R.drawable.ic_network_validated;
+                    textColor = ContextCompat.getColor(context, R.color.md_green_700);
+                    break;
 
-            case OLD_FALLBACK_COMBINED_CONNECTED:
-                displayText = "Legacy on";
-                iconRes = R.drawable.ic_network_validated;
-                textColor = ContextCompat.getColor(context, R.color.md_green_700);
-                break;
+                case UNVALIDATED:
+                    displayText = "Limited";
+                    iconRes = R.drawable.ic_network_unvalidated;
+                    textColor = ContextCompat.getColor(context, R.color.md_orange_700);
+                    break;
 
-            case OLD_FALLBACK_COMBINED_DISCONNECTED:
-                displayText = "Legacy off";
-                iconRes = R.drawable.ic_network_offline;
-                textColor = ContextCompat.getColor(context, R.color.md_red_700);
-                break;
+                case LOST:
+                    displayText = "Offline";
+                    iconRes = R.drawable.ic_network_offline;
+                    textColor = ContextCompat.getColor(context, R.color.md_red_700);
+                    break;
 
-            case ERROR_FALLBACK_ASSUME_CONNECTED:
-                displayText = "Assumed";
-                iconRes = R.drawable.ic_network_validated;
-                textColor = ContextCompat.getColor(context, R.color.md_amber_700);
-                break;
+                case OLD_FALLBACK_COMBINED_CONNECTED:
+                    displayText = "Legacy on";
+                    iconRes = R.drawable.ic_network_validated;
+                    textColor = ContextCompat.getColor(context, R.color.md_green_700);
+                    break;
 
-            default:
-                displayText = "??";
-                iconRes = R.drawable.ic_network_unknown;
-                textColor = ContextCompat.getColor(context, R.color.md_grey_700);
-                break;
+                case OLD_FALLBACK_COMBINED_DISCONNECTED:
+                    displayText = "Legacy off";
+                    iconRes = R.drawable.ic_network_offline;
+                    textColor = ContextCompat.getColor(context, R.color.md_red_700);
+                    break;
+
+                case ERROR_FALLBACK_ASSUME_CONNECTED:
+                    displayText = "Assumed";
+                    iconRes = R.drawable.ic_network_validated;
+                    textColor = ContextCompat.getColor(context, R.color.md_amber_700);
+                    break;
+
+                default:
+                    displayText = "??";
+                    iconRes = R.drawable.ic_network_unknown;
+                    textColor = ContextCompat.getColor(context, R.color.md_grey_700);
+                    break;
+            }
+            Log.i(TAG, "applyCurrentStateToViews: applying state=" + state.text + " text=" + displayText);
+
+            iconView.setImageResource(iconRes);
+            textView.setText(displayText);
+            textView.setTextColor(textColor);
         }
-        Log.i(TAG, "applyCurrentStateToViews: applying state=" + state.text + " text=" + displayText);
-
-        iconView.setImageResource(iconRes);
-        textView.setText(displayText);
-        textView.setTextColor(textColor);
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -742,42 +755,7 @@ public class ConnectionManager extends BroadcastReceiver
                 return;
             }
 
-            boolean hasInternet = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
-            boolean isValidated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
-
-            append_logger_msg(TAG + "::" + source +
-                              " hasInternet=" + hasInternet +
-                              " isValidated=" + isValidated +
-                              " caps=" + caps);
-
-            if (hasInternet && isValidated)
-            {
-                set_internet_conn_state_internal(InternetConnectivityState.VALIDATED, true, false);
-            }
-            else
-            {
-                set_internet_conn_state_internal(InternetConnectivityState.UNVALIDATED, false, false);
-            }
-
-            if (caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR))
-            {
-                if (hasInternet && isValidated)
-                {
-                    set_network_transport_type_internal(NetworkTransportType.MOBILE_NET);
-                }
-                else
-                {
-                    set_network_transport_type_internal(NetworkTransportType.MOBILE_BAD);
-                }
-            }
-            else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI))
-            {
-                set_network_transport_type_internal(NetworkTransportType.WIFI_NET);
-            }
-            else
-            {
-                set_network_transport_type_internal(NetworkTransportType.FALLBACK_ASSUME_CONNECTED);
-            }
+            update_transport_type(source, caps);
             // ---------------------------------------
         }
         catch (Exception e)
@@ -790,6 +768,47 @@ public class ConnectionManager extends BroadcastReceiver
                     InternetConnectivityState.ERROR_FALLBACK_ASSUME_CONNECTED,
                     true,
                     false);
+            set_network_transport_type_internal(NetworkTransportType.FALLBACK_ASSUME_CONNECTED);
+        }
+    }
+
+    /** Part of update_state_from_active_network(): reads wifi, mobile or other from the network. */
+    private static void update_transport_type(final String source, final NetworkCapabilities caps) throws Exception
+    {
+        boolean hasInternet = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        boolean isValidated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+
+        append_logger_msg(TAG + "::" + source +
+                          " hasInternet=" + hasInternet +
+                          " isValidated=" + isValidated +
+                          " caps=" + caps);
+
+        if (hasInternet && isValidated)
+        {
+            set_internet_conn_state_internal(InternetConnectivityState.VALIDATED, true, false);
+        }
+        else
+        {
+            set_internet_conn_state_internal(InternetConnectivityState.UNVALIDATED, false, false);
+        }
+
+        if (caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR))
+        {
+            if (hasInternet && isValidated)
+            {
+                set_network_transport_type_internal(NetworkTransportType.MOBILE_NET);
+            }
+            else
+            {
+                set_network_transport_type_internal(NetworkTransportType.MOBILE_BAD);
+            }
+        }
+        else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI))
+        {
+            set_network_transport_type_internal(NetworkTransportType.WIFI_NET);
+        }
+        else
+        {
             set_network_transport_type_internal(NetworkTransportType.FALLBACK_ASSUME_CONNECTED);
         }
     }
