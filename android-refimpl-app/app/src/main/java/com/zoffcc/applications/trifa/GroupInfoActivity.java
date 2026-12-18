@@ -101,96 +101,8 @@ public class GroupInfoActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_groupinfo);
-
-        Intent intent = getIntent();
-        group_id = intent.getStringExtra("group_id");
-
-        this_group_id = (TextView) findViewById(R.id.group_id_text);
-        group_mypubkey_text = (TextView) findViewById(R.id.group_mypubkey_text);
-        this_title = (EditText) findViewById(R.id.group_name_text);
-        group_myname_text = (EditText) findViewById(R.id.group_myname_text);
-        peer_limit_text = (EditText) findViewById(R.id.peer_limit_text);
-        this_privacy_status_text = (TextView) findViewById(R.id.group_privacy_status_text);
-        group_connection_status_text = (TextView) findViewById(R.id.group_connection_status_text);
-        group_myrole_text = (TextView) findViewById(R.id.group_myrole_text);
-        group_num_msgs_text = (TextView) findViewById(R.id.group_num_msgs_text);
-        group_num_system_msgs_text = (TextView) findViewById(R.id.group_num_system_msgs_text);
-        group_reconnect_button = (Button) findViewById(R.id.group_reconnect_button);
-        group_dumpofflinepeers_button = (Button) findViewById(R.id.group_dumpofflinepeers_button);
-        group_del_sysmsgs_button = (Button) findViewById(R.id.group_del_sysmsgs_button);
-        group_voicestate_select = findViewById(R.id.group_voicestate_select);
-        group_voicestate_set_button = findViewById(R.id.group_voicestate_set_button);
-
-        this.tox_ngc_group_voicestate_items = new String[]{"---", "FOUNDER", "MODERATOR", "ALL"};
-        ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(this, R.layout.info_spinner_item,
-                                                                tox_ngc_group_voicestate_items);
-        adapter.setDropDownViewResource(R.layout.info_spinner_dropdown_item);
-        group_voicestate_select.setAdapter(adapter);
-
-        int current_voicestate = 0;
-        try
-        {
-            current_voicestate = tox_group_get_voice_state(tox_group_by_groupid__wrapper(group_id));
-            Log.i(TAG, "current_voicestate:" + current_voicestate);
-            if (current_voicestate == ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_FOUNDER.value)
-            {
-                group_voicestate_select.setSelection(1);
-            }
-            else if (current_voicestate == ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_MODERATOR.value)
-            {
-                group_voicestate_select.setSelection(2);
-            }
-            else if (current_voicestate == ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_ALL.value)
-            {
-                group_voicestate_select.setSelection(VALUE_3);
-            }
-            else
-            {
-                // nothing valid selected
-                group_voicestate_select.setSelection(0);
-            }
-        }
-        catch(Exception e)
-        {
-        }
-
-        bindVoiceStateSelectListener();
-
-        bindVoiceStateSetButton();
-
-        try
-        {
-            group_reconnect_button.setVisibility(View.GONE);
-        }
-        catch(Exception ignored)
-        {
-        }
-
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null)
-        {
-            getSupportActionBar().setTitle(R.string.info_group_title);
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
-
-        // copy the long identifiers to the clipboard
-        ImageView copy_id = (ImageView) findViewById(R.id.group_copy_id);
-        copy_id.setOnClickListener(v -> copy_to_clipboard(group_id));
-        ImageView copy_mypubkey = (ImageView) findViewById(R.id.group_copy_mypubkey);
-        copy_mypubkey.setOnClickListener(v -> copy_to_clipboard(group_mypubkey_text.getText().toString()));
-
-        if ((group_id == null) || (group_id.equals("-1")))
-        {
-            this_group_id.setText("*error*");
-        }
-        else
-        {
-            this_group_id.setText(group_id.toLowerCase());
-        }
-        this_title.setText("*error*");
+        on_create_setup_views(savedInstanceState);
+        bind_copy_identifiers();
 
         long group_num = -1;
 
@@ -203,73 +115,200 @@ public class GroupInfoActivity extends AppCompatActivity
             e.printStackTrace();
         }
 
-        try
-        {
-            peer_limit_text.setText("" + tox_group_get_peer_limit(group_num));
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        try
-        {
-            group_myname_text.setText(tox_group_peer_get_name(group_num, tox_group_self_get_peer_id(group_num)));
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        try
-        {
-            group_mypubkey_text.setText(tox_group_self_get_public_key(group_num));
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        bindGroupName();
-
-        String privacy_state_text = "Unknown Group Privacy State";
-
-        try
-        {
-            final int privacy_state = orma.selectFromGroupDB().
-                    group_identifierEq(group_id.toLowerCase()).
-                    toList().get(0).privacy_state;
-
-            if (privacy_state == ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PUBLIC.value)
-            {
-                privacy_state_text = "Public Group";
-            }
-            else if (privacy_state == ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PRIVATE.value)
-            {
-                privacy_state_text = "Private (Invitation only) Group";
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        this_privacy_status_text.setText(privacy_state_text);
-
-        group_update_connected_status_on_groupinfo(group_num);
-
-        final long group_num_ = group_num;
-        bindReconnectButton(group_num_);
-
-
-        bindDumpOfflinePeersButton(group_num_);
-
-        bindDelSysmsgsButton();
+        fill_group_values(group_num);
 
         try
         {
             final int myrole = tox_group_self_get_role(group_num);
             group_myrole_text.setText(short_role_name(myrole));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): finds the views and the voice state choices. */
+    private void on_create_setup_views(final Bundle savedInstanceState)
+    {
+        try
+        {
+            super.onCreate(savedInstanceState);
+            setContentView(R.layout.activity_groupinfo);
+
+            Intent intent = getIntent();
+            group_id = intent.getStringExtra("group_id");
+
+            this_group_id = (TextView) findViewById(R.id.group_id_text);
+            group_mypubkey_text = (TextView) findViewById(R.id.group_mypubkey_text);
+            this_title = (EditText) findViewById(R.id.group_name_text);
+            group_myname_text = (EditText) findViewById(R.id.group_myname_text);
+            peer_limit_text = (EditText) findViewById(R.id.peer_limit_text);
+            this_privacy_status_text = (TextView) findViewById(R.id.group_privacy_status_text);
+            group_connection_status_text = (TextView) findViewById(R.id.group_connection_status_text);
+            group_myrole_text = (TextView) findViewById(R.id.group_myrole_text);
+            group_num_msgs_text = (TextView) findViewById(R.id.group_num_msgs_text);
+            group_num_system_msgs_text = (TextView) findViewById(R.id.group_num_system_msgs_text);
+            group_reconnect_button = (Button) findViewById(R.id.group_reconnect_button);
+            group_dumpofflinepeers_button = (Button) findViewById(R.id.group_dumpofflinepeers_button);
+            group_del_sysmsgs_button = (Button) findViewById(R.id.group_del_sysmsgs_button);
+            group_voicestate_select = findViewById(R.id.group_voicestate_select);
+            group_voicestate_set_button = findViewById(R.id.group_voicestate_set_button);
+
+            this.tox_ngc_group_voicestate_items = new String[]{"---", "FOUNDER", "MODERATOR", "ALL"};
+            ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(this, R.layout.info_spinner_item,
+                                                                    tox_ngc_group_voicestate_items);
+            adapter.setDropDownViewResource(R.layout.info_spinner_dropdown_item);
+            group_voicestate_select.setAdapter(adapter);
+
+            int current_voicestate = 0;
+            try
+            {
+                current_voicestate = tox_group_get_voice_state(tox_group_by_groupid__wrapper(group_id));
+                Log.i(TAG, "current_voicestate:" + current_voicestate);
+                if (current_voicestate == ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_FOUNDER.value)
+                {
+                    group_voicestate_select.setSelection(1);
+                }
+                else if (current_voicestate == ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_MODERATOR.value)
+                {
+                    group_voicestate_select.setSelection(2);
+                }
+                else if (current_voicestate == ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_ALL.value)
+                {
+                    group_voicestate_select.setSelection(VALUE_3);
+                }
+                else
+                {
+                    // nothing valid selected
+                    group_voicestate_select.setSelection(0);
+                }
+            }
+            catch(Exception e)
+            {
+            }
+
+            bindVoiceStateSelectListener();
+
+            bindVoiceStateSetButton();
+
+            try
+            {
+                group_reconnect_button.setVisibility(View.GONE);
+            }
+            catch(Exception ignored)
+            {
+            }
+
+            Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the copy buttons for the group ids. */
+    private void bind_copy_identifiers()
+    {
+        try
+        {
+            if (getSupportActionBar() != null)
+            {
+                getSupportActionBar().setTitle(R.string.info_group_title);
+                getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            }
+
+            // copy the long identifiers to the clipboard
+            ImageView copy_id = (ImageView) findViewById(R.id.group_copy_id);
+            copy_id.setOnClickListener(v -> copy_to_clipboard(group_id));
+            ImageView copy_mypubkey = (ImageView) findViewById(R.id.group_copy_mypubkey);
+            copy_mypubkey.setOnClickListener(v -> copy_to_clipboard(group_mypubkey_text.getText().toString()));
+
+            if ((group_id == null) || (group_id.equals("-1")))
+            {
+                this_group_id.setText("*error*");
+            }
+            else
+            {
+                this_group_id.setText(group_id.toLowerCase());
+            }
+            this_title.setText("*error*");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): fills peer limit, own name and keys of the group. */
+    private void fill_group_values(final long group_num)
+    {
+        try
+        {
+            try
+            {
+                peer_limit_text.setText("" + tox_group_get_peer_limit(group_num));
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            try
+            {
+                group_myname_text.setText(tox_group_peer_get_name(group_num, tox_group_self_get_peer_id(group_num)));
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            try
+            {
+                group_mypubkey_text.setText(tox_group_self_get_public_key(group_num));
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            bindGroupName();
+
+            String privacy_state_text = "Unknown Group Privacy State";
+
+            try
+            {
+                final int privacy_state = orma.selectFromGroupDB().
+                        group_identifierEq(group_id.toLowerCase()).
+                        toList().get(0).privacy_state;
+
+                if (privacy_state == ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PUBLIC.value)
+                {
+                    privacy_state_text = "Public Group";
+                }
+                else if (privacy_state == ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PRIVATE.value)
+                {
+                    privacy_state_text = "Private (Invitation only) Group";
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            this_privacy_status_text.setText(privacy_state_text);
+
+            group_update_connected_status_on_groupinfo(group_num);
+
+            final long group_num_ = group_num;
+            bindReconnectButton(group_num_);
+
+
+            bindDumpOfflinePeersButton(group_num_);
+
+            bindDelSysmsgsButton();
         }
         catch (Exception e)
         {
