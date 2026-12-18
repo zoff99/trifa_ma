@@ -14,15 +14,9 @@ import com.zoffcc.applications.sorm.GroupMessage;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import static com.zoffcc.applications.trifa.HelperGeneric.string_is_in_list;
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_peer_get_name__wrapper;
-import static com.zoffcc.applications.trifa.Identicon.bytesToHex;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__toxirc_muted_peers;
 import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
 import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.TOXIRC_NGC_PUBKEY;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.TOXIRC_TOKTOK_GROUPID;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.TOXIRC_TOKTOK_IRC_USER_PUBKEY;
 import static com.zoffcc.applications.trifa.TrifaToxService.MESSAGE_AUDIO_EXECUTOR;
 
 /**
@@ -41,10 +35,8 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
 {
     private static final String TAG = "trifa.GrpFileInHolder";
 
-    /** Used by correct_pubkey() (toxirc names). */
-    private static final int VALUE_3 = 3;
+    /** Used by GroupToxircNames.correct_pubkey() (toxirc names). */
     /** Length of the short public key after the peer name. */
-    private static final int VALUE_6 = 6;
 
     private GroupMessage message_;
     private final Context context;
@@ -207,7 +199,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         {
             String peername = m.tox_group_peername;
             String peerpubkey = m.tox_group_peer_pubkey;
-            final name_test_pk res = correct_pubkey(m);
+            final GroupToxircNames.CorrectedSender res = GroupToxircNames.correct_pubkey(m);
             if (res.changed)
             {
                 peername = res.tox_peername;
@@ -215,7 +207,7 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
             }
             bindPeerName(m, peername, peerpubkey);
             peer_name_text.setVisibility(View.GONE);
-            bindPeerNameVisibility(this.getAdapterPosition());
+            GroupToxircNames.show_peer_name_if_sender_changed(this.getAdapterPosition(), peer_name_text);
         }
         catch (Exception e)
         {
@@ -279,198 +271,6 @@ public class GroupMessageListHolder_file_incoming_state_cancel extends RecyclerV
         catch (Exception e)
         {
             e.printStackTrace();
-        }
-    }
-
-    // ---- group peer name chip visibility ----
-    private void bindPeerNameVisibility(int my_position)
-    {
-        if (my_position != RecyclerView.NO_POSITION)
-        {
-            try
-            {
-                if (MainActivity.group_message_list_fragment.adapter != null)
-                {
-                    if (my_position < 1)
-                    {
-                        peer_name_text.setVisibility(View.VISIBLE);
-                    }
-                    else
-                    {
-                        name_test_pk res2 = correct_pubkey(
-                                MainActivity.group_message_list_fragment.adapter.get_item(my_position));
-
-                        name_test_pk res3 = correct_pubkey(
-                                MainActivity.group_message_list_fragment.adapter.get_item(my_position - 1));
-
-                        String peer_cur = null;
-                        String peer_prev = null;
-
-                        if (res2.changed)
-                        {
-                            peer_cur = res2.tox_peerpubkey;
-                        }
-                        else
-                        {
-                            peer_cur = MainActivity.group_message_list_fragment.adapter.get_item(
-                                    my_position).tox_group_peer_pubkey;
-                        }
-
-                        if (res3.changed)
-                        {
-                            peer_prev = res3.tox_peerpubkey;
-                        }
-                        else
-                        {
-                            peer_prev = MainActivity.group_message_list_fragment.adapter.get_item(
-                                    my_position - 1).tox_group_peer_pubkey;
-                        }
-
-                        if ((peer_cur == null) || (peer_prev == null))
-                        {
-                            peer_name_text.setVisibility(View.VISIBLE);
-                        }
-                        else if (!peer_cur.equals(peer_prev))
-                        {
-                            peer_name_text.setVisibility(View.VISIBLE);
-                        }
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    class name_test_pk
-    {
-        boolean changed;
-        String tox_peername;
-        String text;
-        String tox_peerpubkey;
-    }
-
-    name_test_pk correct_pubkey(GroupMessage m)
-    {
-        name_test_pk ret = new name_test_pk();
-        ret.changed = false;
-
-        try
-        {
-            if (m.group_identifier.equals(TOXIRC_TOKTOK_GROUPID))
-            {
-                correct_irc_pubkey(m, ret);
-
-                try
-                {
-                    if (ret.tox_peerpubkey.equals(TOXIRC_TOKTOK_IRC_USER_PUBKEY) && ret.changed)
-                    {
-                        // toktok irc messages will be displayed in a special way
-                        if (ret.text.length() > (VALUE_3 + 1))
-                        {
-                            if (ret.text.startsWith("<"))
-                            {
-                                int start_pos = ret.text.indexOf("<");
-                                int end_pos = ret.text.indexOf("> ");
-
-                                if ((start_pos > -1) && (end_pos > -1) && (end_pos > start_pos))
-                                {
-                                    try
-                                    {
-                                        String peer_name_corrected = ret.text.substring(start_pos + 1, end_pos);
-
-                                        ret.tox_peername = peer_name_corrected;
-
-                                        if (string_is_in_list(peer_name_corrected, PREF__toxirc_muted_peers))
-                                        {
-                                            ret.text = "** muted **";
-                                        }
-                                        else
-                                        {
-                                            ret.text = ret.text.substring(end_pos + 2);
-                                        }
-
-                                        String new_fake_pubkey = bytesToHex(TrifaSetPatternActivity.sha256(
-                                                TrifaSetPatternActivity.StringToBytes2(
-                                                        ret.tox_peerpubkey + "--" + peer_name_corrected)));
-
-                                        new_fake_pubkey = new_fake_pubkey.substring(1, new_fake_pubkey.length() - 2);
-                                        ret.tox_peerpubkey = new_fake_pubkey;
-                                        ret.changed = true;
-                                    }
-                                    catch (Exception e)
-                                    {
-                                        e.printStackTrace();
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                catch (Exception ignored)
-                {
-                }
-            }
-        }
-        catch (Exception ignored)
-        {
-        }
-        return ret;
-    }
-
-    /** Part of correct_pubkey(): works out the real sender of a toxirc message. */
-    private void correct_irc_pubkey(final GroupMessage m, final name_test_pk ret) throws Exception
-    {
-        try
-        {
-            if (m.tox_group_peer_pubkey.equals(TOXIRC_NGC_PUBKEY))
-            {
-                // toxirc messages will be displayed in a special way
-                if (m.text.length() > (VALUE_3 + 1))
-                {
-                    if (m.text.startsWith("<"))
-                    {
-                        int start_pos = m.text.indexOf("<");
-                        int end_pos = m.text.indexOf("> ");
-
-                        if ((start_pos > -1) && (end_pos > -1) && (end_pos > start_pos))
-                        {
-                            try
-                            {
-                                String peer_name_corrected = m.text.substring(start_pos + 1, end_pos);
-
-                                ret.tox_peername = peer_name_corrected;
-
-                                if (string_is_in_list(peer_name_corrected, PREF__toxirc_muted_peers))
-                                {
-                                    ret.text = "** muted **";
-                                }
-                                else
-                                {
-                                    ret.text = m.text.substring(end_pos + 2);
-                                }
-
-                                String new_fake_pubkey = bytesToHex(TrifaSetPatternActivity.sha256(
-                                        TrifaSetPatternActivity.StringToBytes2(
-                                                m.tox_group_peer_pubkey + "--" + peer_name_corrected)));
-
-                                new_fake_pubkey = new_fake_pubkey.substring(1, new_fake_pubkey.length() - 2);
-                                ret.tox_peerpubkey = new_fake_pubkey;
-                                ret.changed = true;
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        catch (Exception ignored)
-        {
         }
     }
 
