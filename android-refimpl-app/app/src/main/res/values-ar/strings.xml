@@ -970,4 +970,12 @@
     <string name="join_group_no_id">لا يوجد معرّف للمجموعة</string>
     <string name="join_group_illegal_chars">معرّف المجموعة يحتوي على أحرف غير مسموح بها. المسموح به A-F و 0-9</string>
     <string name="join_group_bad_length">يجب أن يتكون معرّف المجموعة من 64 حرفاً سداسياً عشرياً</string>
+    <string name="group_info_del_sys_title">حذف رسائل النظام</string>
+    <string name="group_info_del_sys_message">هل تريد حذف كل الرسائل التي أنشأها النظام (مثل رسائل الانضمام/المغادرة) في هذه المجموعة نهائياً؟</string>
+    <string name="group_info_del_sys_yes">نعم، أريد حذفها!</string>
+    <string name="group_info_del_sys_starting">بدء الحذف، يرجى الانتظار ...</string>
+    <string name="group_info_del_sys_done">تم حذف رسائل النظام</string>
+    <string name="group_info_left">غادرت المجموعة، لكن يمكنك الانضمام إليها مجدداً</string>
+    <string name="info_non_system_messages">الرسائل غير التابعة للنظام:</string>
+    <string name="info_system_messages">رسائل النظام:</string>
 </resources>

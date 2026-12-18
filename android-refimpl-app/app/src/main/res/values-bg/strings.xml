@@ -936,4 +936,12 @@
     <string name="join_group_no_id">Няма ID на групата</string>
     <string name="join_group_illegal_chars">ID на групата съдържа непозволени знаци. Позволени са A-F и 0-9</string>
     <string name="join_group_bad_length">ID на групата трябва да е дълъг 64 шестнадесетични знака</string>
+    <string name="group_info_del_sys_title">Изтриване на системните съобщения</string>
+    <string name="group_info_del_sys_message">Искате ли да изтриете завинаги ВСИЧКИ съобщения, създадени от системата (като тези за влизане/напускане), в тази група?</string>
+    <string name="group_info_del_sys_yes">Да, искам да ги изтрия!</string>
+    <string name="group_info_del_sys_starting">започва изтриване, моля, изчакайте ...</string>
+    <string name="group_info_del_sys_done">Системните съобщения са изтрити</string>
+    <string name="group_info_left">Напуснахте групата, но можете да се присъедините отново</string>
+    <string name="info_non_system_messages">Несистемни съобщения:</string>
+    <string name="info_system_messages">Системни съобщения:</string>
 </resources>

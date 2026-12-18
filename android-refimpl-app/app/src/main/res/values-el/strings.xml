@@ -943,4 +943,12 @@
     <string name="join_group_no_id">Χωρίς ID ομάδας</string>
     <string name="join_group_illegal_chars">Το ID ομάδας περιέχει μη επιτρεπτούς χαρακτήρες. Επιτρέπονται A-F και 0-9</string>
     <string name="join_group_bad_length">Το ID ομάδας πρέπει να έχει μήκος 64 δεκαεξαδικών χαρακτήρων</string>
+    <string name="group_info_del_sys_title">Διαγραφή μηνυμάτων συστήματος</string>
+    <string name="group_info_del_sys_message">Θέλετε να διαγράψετε οριστικά ΟΛΑ τα μηνύματα που δημιουργεί το σύστημα (όπως μηνύματα εισόδου/αποχώρησης) σε αυτή την ομάδα;</string>
+    <string name="group_info_del_sys_yes">Ναι, θέλω να τα διαγράψω!</string>
+    <string name="group_info_del_sys_starting">ξεκινά η διαγραφή, περιμένετε ...</string>
+    <string name="group_info_del_sys_done">Τα μηνύματα συστήματος διαγράφηκαν</string>
+    <string name="group_info_left">Αποχωρήσατε από την ομάδα, αλλά μπορείτε να ξαναμπείτε</string>
+    <string name="info_non_system_messages">Μηνύματα εκτός συστήματος:</string>
+    <string name="info_system_messages">Μηνύματα συστήματος:</string>
 </resources>

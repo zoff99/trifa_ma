@@ -1025,4 +1025,12 @@
     <string name="join_group_no_id">Nincs csoportazonosító</string>
     <string name="join_group_illegal_chars">A csoportazonosító nem engedélyezett karaktereket tartalmaz. Engedélyezett: A-F és 0-9</string>
     <string name="join_group_bad_length">A csoportazonosítónak 64 hexadecimális karakter hosszúnak kell lennie</string>
+    <string name="group_info_del_sys_title">Rendszerüzenetek törlése</string>
+    <string name="group_info_del_sys_message">Véglegesen törölni akarod a rendszer által létrehozott ÖSSZES üzenetet (például a belépési/kilépési üzeneteket) ebben a csoportban?</string>
+    <string name="group_info_del_sys_yes">Igen, törölni akarom őket!</string>
+    <string name="group_info_del_sys_starting">törlés indítása, kérlek, várj ...</string>
+    <string name="group_info_del_sys_done">Rendszerüzenetek törölve</string>
+    <string name="group_info_left">Kiléptél a csoportból, de újra csatlakozhatsz</string>
+    <string name="info_non_system_messages">Nem rendszerüzenetek:</string>
+    <string name="info_system_messages">Rendszerüzenetek:</string>
 </resources>

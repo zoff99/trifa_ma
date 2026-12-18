@@ -960,4 +960,12 @@
     <string name="join_group_no_id">समूह ID नहीं है</string>
     <string name="join_group_illegal_chars">समूह ID में अमान्य वर्ण हैं। मान्य वर्ण A-F और 0-9 हैं</string>
     <string name="join_group_bad_length">समूह ID 64 हेक्स वर्ण लंबी होनी चाहिए</string>
+    <string name="group_info_del_sys_title">सिस्टम संदेश हटाएँ</string>
+    <string name="group_info_del_sys_message">क्या आप इस समूह में सिस्टम द्वारा बनाए गए सभी संदेश (जैसे शामिल होने/छोड़ने के संदेश) स्थायी रूप से हटाना चाहते हैं?</string>
+    <string name="group_info_del_sys_yes">हाँ, मैं उन्हें हटाना चाहता हूँ!</string>
+    <string name="group_info_del_sys_starting">हटाना शुरू हो रहा है, कृपया प्रतीक्षा करें ...</string>
+    <string name="group_info_del_sys_done">सिस्टम संदेश हटा दिए गए</string>
+    <string name="group_info_left">आपने समूह छोड़ दिया, पर फिर से शामिल हो सकते हैं</string>
+    <string name="info_non_system_messages">गैर-सिस्टम संदेश:</string>
+    <string name="info_system_messages">सिस्टम संदेश:</string>
 </resources>

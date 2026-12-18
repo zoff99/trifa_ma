@@ -958,4 +958,12 @@
     <string name="join_group_no_id">Keine Gruppen-ID</string>
     <string name="join_group_illegal_chars">Die Gruppen-ID enthält unzulässige Zeichen. Erlaubt sind A-F und 0-9</string>
     <string name="join_group_bad_length">Die Gruppen-ID muss 64 Hex-Zeichen lang sein</string>
+    <string name="group_info_del_sys_title">Systemnachrichten löschen</string>
+    <string name="group_info_del_sys_message">Willst du ALLE vom System erzeugten Nachrichten (wie Beitritts-/Austrittsnachrichten) in dieser Gruppe dauerhaft löschen?</string>
+    <string name="group_info_del_sys_yes">Ja, ich will sie löschen!</string>
+    <string name="group_info_del_sys_starting">Löschen beginnt, bitte warten ...</string>
+    <string name="group_info_del_sys_done">Systemnachrichten gelöscht</string>
+    <string name="group_info_left">Du hast die Gruppe verlassen, kannst ihr aber wieder beitreten</string>
+    <string name="info_non_system_messages">Nicht-Systemnachrichten:</string>
+    <string name="info_system_messages">Systemnachrichten:</string>
 </resources>

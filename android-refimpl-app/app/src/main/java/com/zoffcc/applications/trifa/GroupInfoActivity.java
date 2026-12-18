@@ -323,11 +323,10 @@ public class GroupInfoActivity extends AppCompatActivity
                 try
                 {
                     AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-                    builder.setTitle("Delete System Messages");
-                    builder.setMessage(
-                            "Do you want to delete ALL system generated messages (like join/leave/exit messages) in this group permanently?");
+                    builder.setTitle(R.string.group_info_del_sys_title);
+                    builder.setMessage(R.string.group_info_del_sys_message);
 
-                    builder.setPositiveButton("Yes, I want to delete them!", new DialogInterface.OnClickListener()
+                    builder.setPositiveButton(R.string.group_info_del_sys_yes, new DialogInterface.OnClickListener()
                     {
                         public void onClick(DialogInterface dialog, int id)
                         {
@@ -341,13 +340,13 @@ public class GroupInfoActivity extends AppCompatActivity
                                         try
                                         {
                                             Log.i(TAG, "del_group_system_messages:START:");
-                                            display_toast("starting to delete, please wait ...", true, 0);
+                                            display_toast(UiFormat.text(R.string.group_info_del_sys_starting), true, 0);
                                             orma.deleteFromGroupMessage().
                                                     group_identifierEq(group_id).
                                                     tox_group_peer_pubkeyEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
                                                     execute();
                                             Log.i(TAG, "del_group_system_messages:DONE:");
-                                            display_toast("System Messages deleted", true, 0);
+                                            display_toast(UiFormat.text(R.string.group_info_del_sys_done), true, 0);
                                             reload_message_counts(group_id);
                                         }
                                         catch (Exception e2)
@@ -365,7 +364,7 @@ public class GroupInfoActivity extends AppCompatActivity
                             }
                         }
                     });
-                    builder.setNegativeButton("Cancel", null);
+                    builder.setNegativeButton(R.string.cancel, null);
 
                     AlertDialog dialog = builder.create();
                     dialog.show();
@@ -635,7 +634,7 @@ public class GroupInfoActivity extends AppCompatActivity
             final int is_connected = tox_group_is_connected(group_num);
             if (is_group_we_left(group_id))
             {
-                group_connection_status_text.setText("You left the group, but can rejoin it");
+                group_connection_status_text.setText(R.string.group_info_left);
                 group_reconnect_button.setVisibility(View.VISIBLE);
             }
             else
@@ -696,8 +695,8 @@ public class GroupInfoActivity extends AppCompatActivity
                         {
                             try
                             {
-                                group_num_msgs_text.setText("Non System Messages: " + num_str_1);
-                                group_num_system_msgs_text.setText("System Messages: " + num_str_2);
+                                group_num_msgs_text.setText(UiFormat.text(R.string.info_non_system_messages) + " " + num_str_1);
+                                group_num_system_msgs_text.setText(UiFormat.text(R.string.info_system_messages) + " " + num_str_2);
                             }
                             catch (Exception e)
                             {

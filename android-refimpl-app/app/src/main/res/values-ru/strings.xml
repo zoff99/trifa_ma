@@ -969,4 +969,12 @@
     <string name="join_group_no_id">Нет ID группы</string>
     <string name="join_group_illegal_chars">ID группы содержит недопустимые символы. Допустимы A-F и 0-9</string>
     <string name="join_group_bad_length">ID группы должен состоять из 64 шестнадцатеричных символов</string>
+    <string name="group_info_del_sys_title">Удалить системные сообщения</string>
+    <string name="group_info_del_sys_message">Удалить ВСЕ созданные системой сообщения (например, о входе/выходе) в этой группе навсегда?</string>
+    <string name="group_info_del_sys_yes">Да, я хочу удалить их!</string>
+    <string name="group_info_del_sys_starting">начинается удаление, подождите ...</string>
+    <string name="group_info_del_sys_done">Системные сообщения удалены</string>
+    <string name="group_info_left">Вы покинули группу, но можете войти снова</string>
+    <string name="info_non_system_messages">Несистемные сообщения:</string>
+    <string name="info_system_messages">Системные сообщения:</string>
 </resources>

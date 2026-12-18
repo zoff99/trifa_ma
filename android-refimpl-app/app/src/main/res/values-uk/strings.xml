@@ -944,4 +944,12 @@
     <string name="join_group_no_id">Немає ID групи</string>
     <string name="join_group_illegal_chars">ID групи містить неприпустимі символи. Дозволені A-F і 0-9</string>
     <string name="join_group_bad_length">ID групи має складатися з 64 шістнадцяткових символів</string>
+    <string name="group_info_del_sys_title">Видалити системні повідомлення</string>
+    <string name="group_info_del_sys_message">Видалити ВСІ створені системою повідомлення (наприклад, про вхід/вихід) у цій групі назавжди?</string>
+    <string name="group_info_del_sys_yes">Так, я хочу видалити їх!</string>
+    <string name="group_info_del_sys_starting">починається видалення, зачекайте ...</string>
+    <string name="group_info_del_sys_done">Системні повідомлення видалено</string>
+    <string name="group_info_left">Ви покинули групу, але можете приєднатися знову</string>
+    <string name="info_non_system_messages">Несистемні повідомлення:</string>
+    <string name="info_system_messages">Системні повідомлення:</string>
 </resources>

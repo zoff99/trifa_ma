@@ -934,4 +934,12 @@
     <string name="join_group_no_id">沒有群組 ID</string>
     <string name="join_group_illegal_chars">群組 ID 包含不允許的字元。允許的字元為 A-F 和 0-9</string>
     <string name="join_group_bad_length">群組 ID 必須是 64 個十六進位字元</string>
+    <string name="group_info_del_sys_title">刪除系統訊息</string>
+    <string name="group_info_del_sys_message">要永久刪除此群組中所有由系統產生的訊息(如加入/離開訊息)嗎?</string>
+    <string name="group_info_del_sys_yes">是的,我要刪除它們!</string>
+    <string name="group_info_del_sys_starting">開始刪除,請稍候 ...</string>
+    <string name="group_info_del_sys_done">系統訊息已刪除</string>
+    <string name="group_info_left">你已離開該群組,但可以重新加入</string>
+    <string name="info_non_system_messages">非系統訊息:</string>
+    <string name="info_system_messages">系統訊息:</string>
 </resources>

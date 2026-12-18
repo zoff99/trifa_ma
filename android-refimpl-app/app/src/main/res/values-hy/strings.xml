@@ -936,4 +936,12 @@
     <string name="join_group_no_id">Խմբի ID չկա</string>
     <string name="join_group_illegal_chars">Խմբի ID-ն պարունակում է անթույլատրելի նիշեր։ Թույլատրելի են A-F և 0-9</string>
     <string name="join_group_bad_length">Խմբի ID-ն պետք է լինի 64 տասնվեցական նիշ</string>
+    <string name="group_info_del_sys_title">Ջնջել համակարգային հաղորդագրությունները</string>
+    <string name="group_info_del_sys_message">Ուզո՞ւմ եք ընդմիշտ ջնջել այս խմբում համակարգի ստեղծած ԲՈԼՈՐ հաղորդագրությունները (օրինակ՝ միանալու/լքելու հաղորդագրությունները):</string>
+    <string name="group_info_del_sys_yes">Այո, ուզում եմ ջնջել դրանք!</string>
+    <string name="group_info_del_sys_starting">ջնջումը սկսվում է, խնդրում ենք սպասել ...</string>
+    <string name="group_info_del_sys_done">Համակարգային հաղորդագրությունները ջնջվեցին</string>
+    <string name="group_info_left">Դուք լքել եք խումբը, բայց կարող եք նորից միանալ</string>
+    <string name="info_non_system_messages">Ոչ համակարգային հաղորդագրություններ:</string>
+    <string name="info_system_messages">Համակարգային հաղորդագրություններ:</string>
 </resources>

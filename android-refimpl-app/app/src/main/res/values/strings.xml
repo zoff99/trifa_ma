@@ -1087,4 +1087,12 @@
     <string name="join_group_no_id">No Group ID</string>
     <string name="join_group_illegal_chars">Group ID contains illegal characters. allowed are A-F and 0-9</string>
     <string name="join_group_bad_length">Group ID must be 64 hex characters long</string>
+    <string name="group_info_del_sys_title">Delete System Messages</string>
+    <string name="group_info_del_sys_message">Do you want to delete ALL system generated messages (like join/leave/exit messages) in this group permanently?</string>
+    <string name="group_info_del_sys_yes">Yes, I want to delete them!</string>
+    <string name="group_info_del_sys_starting">starting to delete, please wait ...</string>
+    <string name="group_info_del_sys_done">System Messages deleted</string>
+    <string name="group_info_left">You left the group, but can rejoin it</string>
+    <string name="info_non_system_messages">Non System Messages:</string>
+    <string name="info_system_messages">System Messages:</string>
 </resources>

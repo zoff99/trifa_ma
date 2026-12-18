@@ -977,4 +977,12 @@
     <string name="join_group_no_id">ಗುಂಪು ID ಇಲ್ಲ</string>
     <string name="join_group_illegal_chars">ಗುಂಪು ID ಯಲ್ಲಿ ಅನುಮತಿಸದ ಅಕ್ಷರಗಳಿವೆ. A-F ಮತ್ತು 0-9 ಅನುಮತಿಸಲಾಗಿದೆ</string>
     <string name="join_group_bad_length">ಗುಂಪು ID 64 ಹೆಕ್ಸ್ ಅಕ್ಷರಗಳ ಉದ್ದವಿರಬೇಕು</string>
+    <string name="group_info_del_sys_title">ಸಿಸ್ಟಮ್ ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಿ</string>
+    <string name="group_info_del_sys_message">ಈ ಗುಂಪಿನಲ್ಲಿ ಸಿಸ್ಟಮ್ ರಚಿಸಿದ ಎಲ್ಲಾ ಸಂದೇಶಗಳನ್ನು (ಸೇರುವ/ಬಿಡುವ ಸಂದೇಶಗಳಂತಹವು) ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲು ಬಯಸುತ್ತೀರಾ?</string>
+    <string name="group_info_del_sys_yes">ಹೌದು, ನಾನು ಅವುಗಳನ್ನು ಅಳಿಸಲು ಬಯಸುತ್ತೇನೆ!</string>
+    <string name="group_info_del_sys_starting">ಅಳಿಸುವಿಕೆ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ, ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ ...</string>
+    <string name="group_info_del_sys_done">ಸಿಸ್ಟಮ್ ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ</string>
+    <string name="group_info_left">ನೀವು ಗುಂಪನ್ನು ತೊರೆದಿದ್ದೀರಿ, ಆದರೆ ಮತ್ತೆ ಸೇರಬಹುದು</string>
+    <string name="info_non_system_messages">ಸಿಸ್ಟಮ್ ಅಲ್ಲದ ಸಂದೇಶಗಳು:</string>
+    <string name="info_system_messages">ಸಿಸ್ಟಮ್ ಸಂದೇಶಗಳು:</string>
 </resources>

@@ -946,4 +946,12 @@
     <string name="join_group_no_id">Sem ID de grupo</string>
     <string name="join_group_illegal_chars">O ID de grupo contém caracteres não permitidos. São permitidos A-F e 0-9</string>
     <string name="join_group_bad_length">O ID de grupo deve ter 64 caracteres hexadecimais</string>
+    <string name="group_info_del_sys_title">Eliminar mensagens de sistema</string>
+    <string name="group_info_del_sys_message">Quer eliminar permanentemente TODAS as mensagens geradas pelo sistema (como mensagens de entrada/saída) neste grupo?</string>
+    <string name="group_info_del_sys_yes">Sim, quero eliminá-las!</string>
+    <string name="group_info_del_sys_starting">a iniciar eliminação, aguarde ...</string>
+    <string name="group_info_del_sys_done">Mensagens de sistema eliminadas</string>
+    <string name="group_info_left">Saiu do grupo, mas pode voltar a entrar</string>
+    <string name="info_non_system_messages">Mensagens que não são de sistema:</string>
+    <string name="info_system_messages">Mensagens de sistema:</string>
 </resources>

@@ -955,4 +955,12 @@
     <string name="join_group_no_id">Inget grupp-ID</string>
     <string name="join_group_illegal_chars">Grupp-ID innehåller otillåtna tecken. Tillåtna är A-F och 0-9</string>
     <string name="join_group_bad_length">Grupp-ID måste vara 64 hextecken långt</string>
+    <string name="group_info_del_sys_title">Radera systemmeddelanden</string>
+    <string name="group_info_del_sys_message">Vill du radera ALLA systemgenererade meddelanden (som meddelanden om anslutning/utträde) i den här gruppen permanent?</string>
+    <string name="group_info_del_sys_yes">Ja, jag vill radera dem!</string>
+    <string name="group_info_del_sys_starting">börjar radera, vänta ...</string>
+    <string name="group_info_del_sys_done">Systemmeddelanden raderade</string>
+    <string name="group_info_left">Du lämnade gruppen, men kan gå med igen</string>
+    <string name="info_non_system_messages">Icke-systemmeddelanden:</string>
+    <string name="info_system_messages">Systemmeddelanden:</string>
 </resources>

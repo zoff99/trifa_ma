@@ -936,4 +936,12 @@
     <string name="join_group_no_id">குழு ID இல்லை</string>
     <string name="join_group_illegal_chars">குழு ID-இல் அனுமதிக்கப்படாத எழுத்துகள் உள்ளன. A-F மற்றும் 0-9 அனுமதிக்கப்படும்</string>
     <string name="join_group_bad_length">குழு ID 64 பதினறும எழுத்துகள் நீளமாக இருக்க வேண்டும்</string>
+    <string name="group_info_del_sys_title">கணினிச் செய்திகளை நீக்கு</string>
+    <string name="group_info_del_sys_message">இந்தக் குழுவில் கணினி உருவாக்கிய எல்லாச் செய்திகளையும் (சேர்தல்/வெளியேறுதல் செய்திகள் போன்றவை) நிரந்தரமாக நீக்க விரும்புகிறீர்களா?</string>
+    <string name="group_info_del_sys_yes">ஆம், அவற்றை நீக்க விரும்புகிறேன்!</string>
+    <string name="group_info_del_sys_starting">நீக்கம் தொடங்குகிறது, காத்திருக்கவும் ...</string>
+    <string name="group_info_del_sys_done">கணினிச் செய்திகள் நீக்கப்பட்டன</string>
+    <string name="group_info_left">நீங்கள் குழுவை விட்டு வெளியேறினீர்கள், ஆனால் மீண்டும் சேரலாம்</string>
+    <string name="info_non_system_messages">கணினி அல்லாத செய்திகள்:</string>
+    <string name="info_system_messages">கணினிச் செய்திகள்:</string>
 </resources>

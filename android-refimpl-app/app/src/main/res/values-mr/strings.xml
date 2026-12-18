@@ -936,4 +936,12 @@
     <string name="join_group_no_id">गट ID नाही</string>
     <string name="join_group_illegal_chars">गट ID मध्ये अवैध वर्ण आहेत. A-F आणि 0-9 वैध आहेत</string>
     <string name="join_group_bad_length">गट ID 64 हेक्स वर्णांचा असला पाहिजे</string>
+    <string name="group_info_del_sys_title">सिस्टम संदेश हटवा</string>
+    <string name="group_info_del_sys_message">या गटातील सिस्टमने तयार केलेले सर्व संदेश (जसे सामील होणे/सोडणे संदेश) कायमचे हटवायचे आहेत का?</string>
+    <string name="group_info_del_sys_yes">होय, मला ते हटवायचे आहेत!</string>
+    <string name="group_info_del_sys_starting">हटवणे सुरू होत आहे, कृपया प्रतीक्षा करा ...</string>
+    <string name="group_info_del_sys_done">सिस्टम संदेश हटवले</string>
+    <string name="group_info_left">तुम्ही गट सोडला, पण पुन्हा सामील होऊ शकता</string>
+    <string name="info_non_system_messages">सिस्टम नसलेले संदेश:</string>
+    <string name="info_system_messages">सिस्टम संदेश:</string>
 </resources>

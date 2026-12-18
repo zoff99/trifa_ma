@@ -963,4 +963,12 @@
     <string name="join_group_no_id">Nessun ID del gruppo</string>
     <string name="join_group_illegal_chars">L\'ID del gruppo contiene caratteri non ammessi. Sono ammessi A-F e 0-9</string>
     <string name="join_group_bad_length">L\'ID del gruppo deve essere lungo 64 caratteri esadecimali</string>
+    <string name="group_info_del_sys_title">Elimina messaggi di sistema</string>
+    <string name="group_info_del_sys_message">Vuoi eliminare definitivamente TUTTI i messaggi generati dal sistema (come i messaggi di entrata/uscita) in questo gruppo?</string>
+    <string name="group_info_del_sys_yes">Sì, voglio eliminarli!</string>
+    <string name="group_info_del_sys_starting">inizio eliminazione, attendere ...</string>
+    <string name="group_info_del_sys_done">Messaggi di sistema eliminati</string>
+    <string name="group_info_left">Hai lasciato il gruppo, ma puoi rientrare</string>
+    <string name="info_non_system_messages">Messaggi non di sistema:</string>
+    <string name="info_system_messages">Messaggi di sistema:</string>
 </resources>

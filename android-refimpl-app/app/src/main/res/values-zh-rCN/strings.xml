@@ -975,4 +975,12 @@
     <string name="join_group_no_id">没有群 ID</string>
     <string name="join_group_illegal_chars">群 ID 包含非法字符。允许的字符为 A-F 和 0-9</string>
     <string name="join_group_bad_length">群 ID 必须是 64 个十六进制字符</string>
+    <string name="group_info_del_sys_title">删除系统消息</string>
+    <string name="group_info_del_sys_message">要永久删除此群组中所有由系统生成的消息(如加入/离开消息)吗?</string>
+    <string name="group_info_del_sys_yes">是的,我要删除它们!</string>
+    <string name="group_info_del_sys_starting">开始删除,请稍候 ...</string>
+    <string name="group_info_del_sys_done">系统消息已删除</string>
+    <string name="group_info_left">你已离开该群组,但可以重新加入</string>
+    <string name="info_non_system_messages">非系统消息:</string>
+    <string name="info_system_messages">系统消息:</string>
 </resources>

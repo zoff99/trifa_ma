@@ -936,4 +936,12 @@
     <string name="join_group_no_id">Geen groeps-ID</string>
     <string name="join_group_illegal_chars">Groeps-ID bevat ongeldige tekens. Toegestaan zijn A-F en 0-9</string>
     <string name="join_group_bad_length">Groeps-ID moet 64 hex-tekens lang zijn</string>
+    <string name="group_info_del_sys_title">Systeemberichten verwijderen</string>
+    <string name="group_info_del_sys_message">Wil je ALLE door het systeem gemaakte berichten (zoals berichten over deelnemen/verlaten) in deze groep definitief verwijderen?</string>
+    <string name="group_info_del_sys_yes">Ja, ik wil ze verwijderen!</string>
+    <string name="group_info_del_sys_starting">verwijderen gestart, even geduld ...</string>
+    <string name="group_info_del_sys_done">Systeemberichten verwijderd</string>
+    <string name="group_info_left">Je hebt de groep verlaten, maar kunt weer deelnemen</string>
+    <string name="info_non_system_messages">Niet-systeemberichten:</string>
+    <string name="info_system_messages">Systeemberichten:</string>
 </resources>

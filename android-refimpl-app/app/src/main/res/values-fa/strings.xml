@@ -958,4 +958,12 @@
     <string name="join_group_no_id">شناسه گروه وارد نشده</string>
     <string name="join_group_illegal_chars">شناسه گروه نویسه‌های غیرمجاز دارد. مجاز: A-F و 0-9</string>
     <string name="join_group_bad_length">شناسه گروه باید 64 نویسه شانزده‌شانزدهی باشد</string>
+    <string name="group_info_del_sys_title">حذف پیام‌های سیستمی</string>
+    <string name="group_info_del_sys_message">آیا می‌خواهید همه پیام‌های ساخته‌شده توسط سیستم (مانند پیام‌های پیوستن/ترک) را در این گروه برای همیشه حذف کنید؟</string>
+    <string name="group_info_del_sys_yes">بله، می‌خواهم حذفشان کنم!</string>
+    <string name="group_info_del_sys_starting">حذف آغاز می‌شود، لطفاً صبر کنید ...</string>
+    <string name="group_info_del_sys_done">پیام‌های سیستمی حذف شدند</string>
+    <string name="group_info_left">شما گروه را ترک کردید، اما می‌توانید دوباره بپیوندید</string>
+    <string name="info_non_system_messages">پیام‌های غیرسیستمی:</string>
+    <string name="info_system_messages">پیام‌های سیستمی:</string>
 </resources>

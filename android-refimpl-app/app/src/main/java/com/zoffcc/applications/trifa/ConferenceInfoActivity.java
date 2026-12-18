@@ -155,8 +155,8 @@ public class ConferenceInfoActivity extends AppCompatActivity
                     {
                         try
                         {
-                            conf_num_msgs_text.setText("Non System Messages: " + num_str_1);
-                            conf_num_system_msgs_text.setText("System Messages: " + num_str_2);
+                            conf_num_msgs_text.setText(UiFormat.text(R.string.info_non_system_messages) + " " + num_str_1);
+                            conf_num_system_msgs_text.setText(UiFormat.text(R.string.info_system_messages) + " " + num_str_2);
                         }
                         catch (Exception e)
                         {

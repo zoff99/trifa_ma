@@ -934,4 +934,12 @@
     <string name="join_group_no_id">グループ ID がありません</string>
     <string name="join_group_illegal_chars">グループ ID に使用できない文字が含まれています。使用できるのは A-F と 0-9 です</string>
     <string name="join_group_bad_length">グループ ID は 64 文字の 16 進数である必要があります</string>
+    <string name="group_info_del_sys_title">システムメッセージを削除</string>
+    <string name="group_info_del_sys_message">このグループ内のシステムが生成したメッセージ (参加/退出メッセージなど) をすべて完全に削除しますか?</string>
+    <string name="group_info_del_sys_yes">はい、削除します!</string>
+    <string name="group_info_del_sys_starting">削除を開始します。お待ちください ...</string>
+    <string name="group_info_del_sys_done">システムメッセージを削除しました</string>
+    <string name="group_info_left">グループを退出しましたが、再参加できます</string>
+    <string name="info_non_system_messages">システム以外のメッセージ:</string>
+    <string name="info_system_messages">システムメッセージ:</string>
 </resources>

@@ -936,4 +936,12 @@
     <string name="join_group_no_id">Ingen gruppe-ID</string>
     <string name="join_group_illegal_chars">Gruppe-ID inneholder ugyldige tegn. Tillatt er A-F og 0-9</string>
     <string name="join_group_bad_length">Gruppe-ID må være 64 hex-tegn lang</string>
+    <string name="group_info_del_sys_title">Slett systemmeldinger</string>
+    <string name="group_info_del_sys_message">Vil du slette ALLE systemgenererte meldinger (som meldinger om inn-/utmelding) i denne gruppen permanent?</string>
+    <string name="group_info_del_sys_yes">Ja, jeg vil slette dem!</string>
+    <string name="group_info_del_sys_starting">starter sletting, vent ...</string>
+    <string name="group_info_del_sys_done">Systemmeldinger slettet</string>
+    <string name="group_info_left">Du forlot gruppen, men kan bli med igjen</string>
+    <string name="info_non_system_messages">Ikke-systemmeldinger:</string>
+    <string name="info_system_messages">Systemmeldinger:</string>
 </resources>

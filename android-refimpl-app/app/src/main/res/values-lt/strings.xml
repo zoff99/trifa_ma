@@ -947,4 +947,12 @@
     <string name="join_group_no_id">Nėra grupės ID</string>
     <string name="join_group_illegal_chars">Grupės ID yra neleistinų simbolių. Leidžiami A-F ir 0-9</string>
     <string name="join_group_bad_length">Grupės ID turi būti 64 šešioliktainių simbolių ilgio</string>
+    <string name="group_info_del_sys_title">Ištrinti sistemos žinutes</string>
+    <string name="group_info_del_sys_message">Ar norite visam laikui ištrinti VISAS sistemos sukurtas žinutes (pvz., prisijungimo/išėjimo žinutes) šioje grupėje?</string>
+    <string name="group_info_del_sys_yes">Taip, noriu jas ištrinti!</string>
+    <string name="group_info_del_sys_starting">pradedama trinti, palaukite ...</string>
+    <string name="group_info_del_sys_done">Sistemos žinutės ištrintos</string>
+    <string name="group_info_left">Palikote grupę, bet galite vėl prisijungti</string>
+    <string name="info_non_system_messages">Ne sistemos žinutės:</string>
+    <string name="info_system_messages">Sistemos žinutės:</string>
 </resources>

@@ -948,4 +948,12 @@
     <string name="join_group_no_id">Brak ID grupy</string>
     <string name="join_group_illegal_chars">ID grupy zawiera niedozwolone znaki. Dozwolone są A-F i 0-9</string>
     <string name="join_group_bad_length">ID grupy musi mieć 64 znaki szesnastkowe</string>
+    <string name="group_info_del_sys_title">Usuń wiadomości systemowe</string>
+    <string name="group_info_del_sys_message">Czy chcesz trwale usunąć WSZYSTKIE wiadomości wygenerowane przez system (np. o dołączeniu/opuszczeniu) w tej grupie?</string>
+    <string name="group_info_del_sys_yes">Tak, chcę je usunąć!</string>
+    <string name="group_info_del_sys_starting">rozpoczynanie usuwania, proszę czekać ...</string>
+    <string name="group_info_del_sys_done">Usunięto wiadomości systemowe</string>
+    <string name="group_info_left">Opuszczono grupę, ale możesz dołączyć ponownie</string>
+    <string name="info_non_system_messages">Wiadomości niesystemowe:</string>
+    <string name="info_system_messages">Wiadomości systemowe:</string>
 </resources>

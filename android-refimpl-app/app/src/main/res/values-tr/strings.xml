@@ -963,4 +963,12 @@
     <string name="join_group_no_id">Grup kimliği yok</string>
     <string name="join_group_illegal_chars">Grup kimliği izin verilmeyen karakterler içeriyor. İzin verilenler: A-F ve 0-9</string>
     <string name="join_group_bad_length">Grup kimliği 64 onaltılık karakter uzunluğunda olmalıdır</string>
+    <string name="group_info_del_sys_title">Sistem mesajlarını sil</string>
+    <string name="group_info_del_sys_message">Bu gruptaki sistem tarafından oluşturulan TÜM mesajları (katılma/ayrılma mesajları gibi) kalıcı olarak silmek istiyor musunuz?</string>
+    <string name="group_info_del_sys_yes">Evet, silmek istiyorum!</string>
+    <string name="group_info_del_sys_starting">silme başlıyor, lütfen bekleyin ...</string>
+    <string name="group_info_del_sys_done">Sistem mesajları silindi</string>
+    <string name="group_info_left">Gruptan ayrıldınız, ancak yeniden katılabilirsiniz</string>
+    <string name="info_non_system_messages">Sistem dışı mesajlar:</string>
+    <string name="info_system_messages">Sistem mesajları:</string>
 </resources>

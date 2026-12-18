@@ -934,4 +934,12 @@
     <string name="join_group_no_id">Chưa có ID nhóm</string>
     <string name="join_group_illegal_chars">ID nhóm chứa ký tự không hợp lệ. Cho phép A-F và 0-9</string>
     <string name="join_group_bad_length">ID nhóm phải dài 64 ký tự hex</string>
+    <string name="group_info_del_sys_title">Xóa tin nhắn hệ thống</string>
+    <string name="group_info_del_sys_message">Bạn có muốn xóa vĩnh viễn TẤT CẢ tin nhắn do hệ thống tạo (như tin nhắn tham gia/rời nhóm) trong nhóm này không?</string>
+    <string name="group_info_del_sys_yes">Có, tôi muốn xóa chúng!</string>
+    <string name="group_info_del_sys_starting">bắt đầu xóa, vui lòng chờ ...</string>
+    <string name="group_info_del_sys_done">Đã xóa tin nhắn hệ thống</string>
+    <string name="group_info_left">Bạn đã rời nhóm, nhưng có thể tham gia lại</string>
+    <string name="info_non_system_messages">Tin nhắn không phải của hệ thống:</string>
+    <string name="info_system_messages">Tin nhắn hệ thống:</string>
 </resources>

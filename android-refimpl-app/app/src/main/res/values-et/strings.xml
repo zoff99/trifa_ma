@@ -936,4 +936,12 @@
     <string name="join_group_no_id">Rühma ID puudub</string>
     <string name="join_group_illegal_chars">Rühma ID sisaldab lubamatuid märke. Lubatud on A-F ja 0-9</string>
     <string name="join_group_bad_length">Rühma ID peab olema 64 heksamärki pikk</string>
+    <string name="group_info_del_sys_title">Kustuta süsteemisõnumid</string>
+    <string name="group_info_del_sys_message">Kas soovid selles rühmas jäädavalt kustutada KÕIK süsteemi loodud sõnumid (nagu liitumise/lahkumise sõnumid)?</string>
+    <string name="group_info_del_sys_yes">Jah, soovin need kustutada!</string>
+    <string name="group_info_del_sys_starting">kustutamine algab, palun oota ...</string>
+    <string name="group_info_del_sys_done">Süsteemisõnumid kustutatud</string>
+    <string name="group_info_left">Lahkusid rühmast, kuid saad uuesti liituda</string>
+    <string name="info_non_system_messages">Mitte-süsteemisõnumid:</string>
+    <string name="info_system_messages">Süsteemisõnumid:</string>
 </resources>
