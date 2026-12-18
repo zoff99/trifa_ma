@@ -186,7 +186,7 @@ public class MessageListHolder_text_outgoing_not_read extends RecyclerView.ViewH
 
 
 
-            if (is_only_emojis_cached_local(m.text))
+            if (MessagelistAdapter.is_only_emojis_for_row(getAdapterPosition(), m.text))
             {
                 // text consits only of emojis -> increase size
                 textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
@@ -239,23 +239,4 @@ public class MessageListHolder_text_outgoing_not_read extends RecyclerView.ViewH
         }
     };
 
-
-    private boolean is_only_emojis_cached_local(String text)
-    {
-        try
-        {
-            if ((MainActivity.message_list_fragment != null) && (MainActivity.message_list_fragment.adapter != null))
-            {
-                int pos = getAdapterPosition();
-                if (pos != RecyclerView.NO_POSITION)
-                {
-                    return MainActivity.message_list_fragment.adapter.is_only_emojis_cached(pos, text);
-                }
-            }
-        }
-        catch (Exception ignored)
-        {
-        }
-        return com.vanniktech.emoji.EmojiUtils.isOnlyEmojis(text);
-    }
 }
