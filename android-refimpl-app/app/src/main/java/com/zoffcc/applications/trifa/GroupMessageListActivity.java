@@ -331,7 +331,6 @@ public class GroupMessageListActivity extends AppCompatActivity
     ImageButton ml_button_01 = null;
     ImageButton ml_button_recaudio = null;
     ImageButton audio_rec_popup_button = null;
-    ImageButton group_gallery_btn = null;
     static TextView audio_rec_popup_time = null;
     static ViewGroup audio_rec_popup_container = null;
     static boolean ml_is_recording = false;
@@ -411,7 +410,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         setup_message_search(perf_t);
         perf_t = SystemClock.elapsedRealtime();
 
-        setup_gallery_and_private_bar(perf_t);
+        setup_private_bar(perf_t);
         perf_t = SystemClock.elapsedRealtime();
         setup_camera_and_mic_buttons(perf_t);
         perf_t = SystemClock.elapsedRealtime();
@@ -757,14 +756,11 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    /** Part of onCreate(): sets up the gallery button and the private bar. */
-    private void setup_gallery_and_private_bar(final long perf_t)
+    /** Part of onCreate(): sets up the private bar and the notification channel. */
+    private void setup_private_bar(final long perf_t)
     {
         try
         {
-            group_gallery_btn = findViewById(R.id.group_gallery_btn);
-            setupGroupGalleryButtonListener();
-
             // Concept A: X on the private banner returns to normal group sending
             setupGroupPrivateBarExitListener();
 
@@ -795,7 +791,7 @@ public class GroupMessageListActivity extends AppCompatActivity
             {
                 com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
             }
-            DebugLog.perf_log(TAG, "group/act:onCreate:gallery+notif-channel +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+            DebugLog.perf_log(TAG, "group/act:onCreate:private-bar+notif-channel +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         }
         catch (Exception e)
         {
@@ -1850,18 +1846,6 @@ public class GroupMessageListActivity extends AppCompatActivity
             public void onClick(View v)
             {
                 exit_private_mode();
-            }
-        });
-    }
-
-    private void setupGroupGalleryButtonListener()
-    {
-        group_gallery_btn.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                open_group_media_gallery(v);
             }
         });
     }
@@ -5908,17 +5892,5 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
-    }
-
-    public void open_group_media_gallery(View v)
-    {
-        if ((group_id == null) || (group_id.equals("-1")))
-        {
-            return;
-        }
-
-        Intent intent = new Intent(this, MediaGalleryActivity.class);
-        intent.putExtra("group_identifier", group_id);
-        startActivity(intent);
     }
 }
