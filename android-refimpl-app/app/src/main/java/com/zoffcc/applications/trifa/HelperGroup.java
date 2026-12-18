@@ -625,18 +625,23 @@ public class HelperGroup
         }
     }
 
+    /**
+     * Short group id for the UI (for example "#A1B2C3" in the group list):
+     * the FIRST 6 chars of the group id. Only for showing, never for checks.
+     */
     static String group_identifier_short(String group_identifier, boolean uppercase_result)
     {
         try
         {
+            final String short_id = HelperGeneric.pubkey_short_for_ui(group_identifier,
+                                                                      HelperGeneric.PUBKEY_SHORT_UI_ID_LEN);
             if (uppercase_result)
             {
-                return (group_identifier.substring(group_identifier.length() - VALUE_6,
-                                                   group_identifier.length())).toUpperCase(Locale.ENGLISH);
+                return short_id.toUpperCase(Locale.ENGLISH);
             }
             else
             {
-                return group_identifier.substring(group_identifier.length() - VALUE_6, group_identifier.length());
+                return short_id;
             }
         }
         catch (Exception e)
