@@ -196,47 +196,11 @@ public class MessageListFragment extends Fragment
             @Override
             public void onScrolled(RecyclerView recyclerView, int dx, int dy)
             {
-                int visibleItemCount = linearLayoutManager.getChildCount();
-                int totalItemCount = linearLayoutManager.getItemCount();
-                int pastVisibleItems = linearLayoutManager.findFirstVisibleItemPosition();
-
-                scrollDateHeader.setText(adapter.getDateHeaderText(pastVisibleItems));
-
-                if (pastVisibleItems + visibleItemCount >= totalItemCount)
-                {
-                    // Bottom of the list
-                    if (!is_at_bottom)
-                    {
-                        // Log.i(TAG, "onScrolled:at bottom");
-                        is_at_bottom = true;
-                        try
-                        {
-                            do_fade_anim_on_fab(unread_messages_notice_button, false, this.getClass().getName());
-                            unread_messages_notice_button.setSupportBackgroundTintList(
-                                    (ContextCompat.getColorStateList(context_s,
-                                                                     R.color.message_list_scroll_to_bottom_fab_bg_normal)));
-                        }
-                        catch (Exception ignored)
-                        {
-                        }
-                    }
-                }
-                else
-                {
-                    if (is_at_bottom)
-                    {
-                        // Log.i(TAG, "onScrolled:NOT at bottom");
-                        is_at_bottom = false;
-                        try
-                        {
-                            do_fade_anim_on_fab(unread_messages_notice_button, true, this.getClass().getName());
-                            unread_messages_notice_button.setVisibility(View.VISIBLE);
-                        }
-                        catch (Exception ignored)
-                        {
-                        }
-                    }
-                }
+                scrollDateHeader.setText(adapter.getDateHeaderText(linearLayoutManager.findFirstVisibleItemPosition()));
+                // show or hide the "jump to the newest message" button
+                is_at_bottom = ChatScrollHelper.update_jump_to_bottom_button(linearLayoutManager, is_at_bottom,
+                                                                             unread_messages_notice_button, context_s,
+                                                                             this.getClass().getName());
             }
         };
 
