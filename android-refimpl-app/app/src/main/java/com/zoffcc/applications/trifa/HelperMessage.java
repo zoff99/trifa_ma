@@ -576,9 +576,6 @@ public class HelperMessage
             long ft_id = orma.selectFromFiletransfer().
                     tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
                     file_numberEq(file_number).orderByIdDesc().get(0).id;
-            // Log.i(TAG,
-            //       "set_message_state_from_friendnum_and_filenum:ft_id=" + ft_id + " friend_number=" + friend_number +
-            //       " file_number=" + file_number);
             set_message_state_from_id(orma.selectFromMessage().
                     filetransfer_idEq(ft_id).
                     tox_friendpubkeyEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
@@ -639,9 +636,6 @@ public class HelperMessage
                     file_numberEq(file_number).
                     orderByIdDesc().
                     get(0).id;
-            // Log.i(TAG,
-            //       "set_message_filedb_from_friendnum_and_filenum:ft_id=" + ft_id + " friend_number=" + friend_number +
-            //       " file_number=" + file_number);
             set_message_filedb_from_id(orma.selectFromMessage().
                     filetransfer_idEq(ft_id).
                     tox_friendpubkeyEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
@@ -724,9 +718,6 @@ public class HelperMessage
             return row_id;
         }
 
-        //    }
-        //};
-        //t.start();
     }
 
     static void delete_selected_messages(final Context c, final boolean update_message_list, final boolean update_friend_list, final String dialog_text)
