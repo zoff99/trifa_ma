@@ -154,76 +154,7 @@ public class IOBrowser extends ListActivity
         dir_items = new ArrayList<>();
 
         info.guardianproject.iocipher.File file = new info.guardianproject.iocipher.File(dirPath);
-        info.guardianproject.iocipher.File[] files = file.listFiles();
-        Arrays.sort(files);
-
-        if (!dirPath.equals(root))
-        {
-            at_root_dir = false;
-        }
-        else
-        {
-            at_root_dir = true;
-        }
-
-        for (File fileItem : files)
-        {
-            dir_item i2 = new dir_item();
-            i2 = new dir_item();
-            i2.set_path(fileItem.getPath());
-
-            String item_name = fileItem.getName();
-            String display_name = item_name;
-
-            if (fileItem.isDirectory())
-            {
-                // input name directory to array list
-                // Log.i(TAG, "dir:" + item_name);
-
-                if (item_name.length() == (TOX_PUBLIC_KEY_SIZE * 2))
-                {
-                    try
-                    {
-                        display_name = orma.selectFromFriendList().
-                                tox_public_key_stringEq(item_name).
-                                toList().get(0).name;
-
-                        String alias_name = orma.selectFromFriendList().
-                                tox_public_key_stringEq(item_name).
-                                toList().get(0).alias_name;
-
-                        if ((alias_name != null) && (alias_name.length() > 0))
-                        {
-                            display_name = alias_name;
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        // e.printStackTrace();
-                    }
-                }
-
-                i2.set_name("[" + display_name + "]");
-            }
-            else
-            {
-                // input name file to array list
-                i2.set_name(item_name);
-            }
-            dir_items.add(i2);
-        }
-        fileInfo.setText("Info: " + dirPath + " [ " + files.length + " item ]");
-
-        Collections.sort(dir_items, new Comparator<dir_item>()
-        {
-            @Override
-            public int compare(dir_item p1, dir_item p2)
-            {
-                String name1 = p1.get_name();
-                String name2 = p2.get_name();
-                return name1.compareToIgnoreCase(name2);
-            }
-        });
+        add_dir_entries(dirPath, file);
 
         if (!dirPath.equals(root))
         {
@@ -249,6 +180,88 @@ public class IOBrowser extends ListActivity
         }
 
         setListAdapter(new IconicList());
+    }
+
+    /** Part of getFileList(): adds the folders and files to the list. */
+    private void add_dir_entries(final String dirPath, final info.guardianproject.iocipher.File file)
+    {
+        try
+        {
+            info.guardianproject.iocipher.File[] files = file.listFiles();
+            Arrays.sort(files);
+
+            if (!dirPath.equals(root))
+            {
+                at_root_dir = false;
+            }
+            else
+            {
+                at_root_dir = true;
+            }
+
+            for (File fileItem : files)
+            {
+                dir_item i2 = new dir_item();
+                i2 = new dir_item();
+                i2.set_path(fileItem.getPath());
+
+                String item_name = fileItem.getName();
+                String display_name = item_name;
+
+                if (fileItem.isDirectory())
+                {
+                    // input name directory to array list
+                    // Log.i(TAG, "dir:" + item_name);
+
+                    if (item_name.length() == (TOX_PUBLIC_KEY_SIZE * 2))
+                    {
+                        try
+                        {
+                            display_name = orma.selectFromFriendList().
+                                    tox_public_key_stringEq(item_name).
+                                    toList().get(0).name;
+
+                            String alias_name = orma.selectFromFriendList().
+                                    tox_public_key_stringEq(item_name).
+                                    toList().get(0).alias_name;
+
+                            if ((alias_name != null) && (alias_name.length() > 0))
+                            {
+                                display_name = alias_name;
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            // e.printStackTrace();
+                        }
+                    }
+
+                    i2.set_name("[" + display_name + "]");
+                }
+                else
+                {
+                    // input name file to array list
+                    i2.set_name(item_name);
+                }
+                dir_items.add(i2);
+            }
+            fileInfo.setText("Info: " + dirPath + " [ " + files.length + " item ]");
+
+            Collections.sort(dir_items, new Comparator<dir_item>()
+            {
+                @Override
+                public int compare(dir_item p1, dir_item p2)
+                {
+                    String name1 = p1.get_name();
+                    String name2 = p2.get_name();
+                    return name1.compareToIgnoreCase(name2);
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @Override
