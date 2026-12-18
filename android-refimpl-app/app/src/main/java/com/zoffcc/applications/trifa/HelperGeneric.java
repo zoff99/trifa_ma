@@ -2341,16 +2341,6 @@ public class HelperGeneric
         }
     }
 
-    public static float getColorLuminance(int color)
-    {
-        double gamma = VALUE_2_2;
-        double r = Math.pow((Color.red(color) / VALUE_255_0), gamma);
-        double g = Math.pow((Color.green(color) / VALUE_255_0), gamma);
-        double b = Math.pow((Color.blue(color) / VALUE_255_0), gamma);
-
-        return (float) ((VALUE_0_2126 * r) + (VALUE_0_7152 * g) + (VALUE_0_0722 * b));
-    }
-
     public static boolean isColorDarkBrightness(int color)
     {
         double luminosity = Math.sqrt(Math.pow(Color.red(color), 2) * VALUE_0_299 + Math.pow(Color.green(color), 2) * VALUE_0_587 +
@@ -4053,23 +4043,6 @@ public class HelperGeneric
         }
 
         return octets == VALUE_4;
-    }
-
-    public static boolean isValidIPv4WithNetmask(String address)
-    {
-        int index = address.indexOf("/");
-        String mask = address.substring(index + 1);
-
-        return (index > 0) && isValidIPv4(address.substring(0, index)) && (isValidIPv4(mask) || isMaskValue(mask, VALUE_32));
-    }
-
-    public static boolean isValidIPv6WithNetmask(String address)
-    {
-        int index = address.indexOf("/");
-        String mask = address.substring(index + 1);
-
-        return (index > 0) &&
-               (isValidIPv6(address.substring(0, index)) && (isValidIPv6(mask) || isMaskValue(mask, VALUE_128)));
     }
 
     public static boolean isIPPortValid(String port)
