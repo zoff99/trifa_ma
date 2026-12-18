@@ -704,9 +704,6 @@ public class ConferenceMessageListFragment extends Fragment
 
                     if (ml != null)
                     {
-                        // newest N via index tail scan (DESC + LIMIT), then reverse to ascending.
-                        // the old ASC + OFFSET walked and discarded all "older" rows on every open,
-                        // and its stale offset could miss messages arriving between COUNT and SELECT.
                         Collections.reverse(ml);
                     }
 
