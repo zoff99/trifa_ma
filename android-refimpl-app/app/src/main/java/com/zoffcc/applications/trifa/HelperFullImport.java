@@ -1104,32 +1104,7 @@ public class HelperFullImport
 
             if ("int".equals(type))
             {
-                if ((!value.isJsonPrimitive()) || (!value.getAsJsonPrimitive().isNumber()))
-                {
-                    FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                       " reason=not_a_number");
-                    return false;
-                }
-                int int_value = value.getAsInt();
-                if ("mic_gain_factor".equals(key))
-                {
-                    boolean sane = (int_value >= 0) && (int_value <= FULL_IMPORT_MIC_GAIN_MAX);
-                    if (!sane)
-                    {
-                        FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                           " reason=int_out_of_range" +
-                                           " min=0 max=" + FULL_IMPORT_MIC_GAIN_MAX);
-                    }
-                    return sane;
-                }
-                boolean sane = (int_value >= 0) && (int_value <= FULL_IMPORT_NUMERIC_MAX);
-                if (!sane)
-                {
-                    FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                       " reason=int_out_of_range" +
-                                       " min=0 max=" + FULL_IMPORT_NUMERIC_MAX);
-                }
-                return sane;
+                return is_int_setting_sane(key, value, safe_key);
             }
 
             if ("string".equals(type))
@@ -1140,135 +1115,7 @@ public class HelperFullImport
                                        " reason=not_a_string");
                     return false;
                 }
-                String string_value = value.getAsString();
-
-                // length limits per key
-                int max_length = FULL_IMPORT_MAX_STRING_LENGTH;
-                if ("DB_secrect_key".equals(key))
-                {
-                    max_length = FULL_IMPORT_MAX_DB_KEY_LENGTH;
-                    if (string_value.isEmpty())
-                    {
-                        FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                           " reason=empty_db_key");
-                        return false;
-                    }
-                }
-                else if (("toxirc_muted_peers_01".equals(key)) || ("toxirc_muted_peers_02".equals(key)) ||
-                         ("toxirc_muted_peers_03".equals(key)) || ("custom_bootstrap_nodes".equals(key)))
-                {
-                    max_length = FULL_IMPORT_MAX_MUTED_PEERS_LENGTH;
-                }
-                else if ("MAIN_SEARCH_FILTER".equals(key))
-                {
-                    max_length = FULL_IMPORT_MAX_SEARCH_FILTER_LENGTH;
-                }
-                if (string_value.length() > max_length)
-                {
-                    FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                       " reason=string_too_long" +
-                                       " length=" + string_value.length() +
-                                       " max_length=" + max_length);
-                    return false;
-                }
-
-                // the incoming video aspect mode has only two possible values
-                if ("incoming_video_aspect_mode".equals(key))
-                {
-                    boolean sane = ("current".equals(string_value)) || ("correct".equals(string_value));
-                    if (!sane)
-                    {
-                        FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                           " reason=invalid_incoming_video_aspect_mode" +
-                                           " allowed=current,correct");
-                    }
-                    return sane;
-                }
-
-                // the camera preview format has only two possible values
-                if ("camera_get_preview_format".equals(key))
-                {
-                    boolean sane = ("YV12".equals(string_value)) || ("NV21".equals(string_value));
-                    if (!sane)
-                    {
-                        FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                           " reason=invalid_camera_preview_format" +
-                                           " allowed=YV12,NV21");
-                    }
-                    return sane;
-                }
-
-                // numeric strings must parse as a number in a sane range
-                if (HelperSettingsBackup.is_numeric_string_key(key))
-                {
-                    int number;
-                    try
-                    {
-                        number = Integer.parseInt(string_value);
-                    }
-                    catch (Exception e)
-                    {
-                        // Do not log the exception or the string: both could
-                        // contain the setting value.
-                        FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                           " reason=numeric_string_not_parseable");
-                        return false;
-                    }
-                    if ("global_font_size".equals(key))
-                    {
-                        boolean sane = (number >= 0) && (number <= FULL_IMPORT_FONT_SIZE_MAX);
-                        if (!sane)
-                        {
-                            FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                               " reason=numeric_string_out_of_range" +
-                                               " min=0 max=" + FULL_IMPORT_FONT_SIZE_MAX);
-                        }
-                        return sane;
-                    }
-                    if ("dark_mode_pref".equals(key))
-                    {
-                        boolean sane = (number >= 0) && (number <= FULL_IMPORT_DARK_MODE_MAX);
-                        if (!sane)
-                        {
-                            FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                               " reason=numeric_string_out_of_range" +
-                                               " min=0 max=" + FULL_IMPORT_DARK_MODE_MAX);
-                        }
-                        return sane;
-                    }
-                    if ("X_battery_saving_timeout".equals(key))
-                    {
-                        boolean sane = (number >= 1) && (number <= FULL_IMPORT_BATTERY_TIMEOUT_MAX);
-                        if (!sane)
-                        {
-                            FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                               " reason=numeric_string_out_of_range" +
-                                               " min=1 max=" + FULL_IMPORT_BATTERY_TIMEOUT_MAX);
-                        }
-                        return sane;
-                    }
-                    if ("message_paging_num_msgs_per_page".equals(key))
-                    {
-                        boolean sane = (number >= 1) && (number <= FULL_IMPORT_NUMERIC_MAX);
-                        if (!sane)
-                        {
-                            FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                               " reason=numeric_string_out_of_range" +
-                                               " min=1 max=" + FULL_IMPORT_NUMERIC_MAX);
-                        }
-                        return sane;
-                    }
-                    boolean sane = (number >= 0) && (number <= FULL_IMPORT_NUMERIC_MAX);
-                    if (!sane)
-                    {
-                        FullImportLog.warn("setting check rejected: key=" + safe_key +
-                                           " reason=numeric_string_out_of_range" +
-                                           " min=0 max=" + FULL_IMPORT_NUMERIC_MAX);
-                    }
-                    return sane;
-                }
-
-                return true;
+                return is_string_setting_sane(key, value, safe_key);
             }
 
             // any other type is not used by the current settings -> ignore it
@@ -1284,6 +1131,177 @@ public class HelperFullImport
                                " reason=exception exception_class=" + e.getClass().getName());
             return false;
         }
+    }
+
+    /** Part of is_setting_sane(): checks a setting of type string. */
+    private static boolean is_string_setting_sane(final String key, final JsonElement value, final String safe_key) throws Exception
+    {
+        String string_value = value.getAsString();
+
+        // length limits per key
+        int max_length = FULL_IMPORT_MAX_STRING_LENGTH;
+        if ("DB_secrect_key".equals(key))
+        {
+            max_length = FULL_IMPORT_MAX_DB_KEY_LENGTH;
+            if (string_value.isEmpty())
+            {
+                FullImportLog.warn("setting check rejected: key=" + safe_key +
+                                   " reason=empty_db_key");
+                return false;
+            }
+        }
+        else if (("toxirc_muted_peers_01".equals(key)) || ("toxirc_muted_peers_02".equals(key)) ||
+                 ("toxirc_muted_peers_03".equals(key)) || ("custom_bootstrap_nodes".equals(key)))
+        {
+            max_length = FULL_IMPORT_MAX_MUTED_PEERS_LENGTH;
+        }
+        else if ("MAIN_SEARCH_FILTER".equals(key))
+        {
+            max_length = FULL_IMPORT_MAX_SEARCH_FILTER_LENGTH;
+        }
+        if (string_value.length() > max_length)
+        {
+            FullImportLog.warn("setting check rejected: key=" + safe_key +
+                               " reason=string_too_long" +
+                               " length=" + string_value.length() +
+                               " max_length=" + max_length);
+            return false;
+        }
+
+        // the incoming video aspect mode has only two possible values
+        if ("incoming_video_aspect_mode".equals(key))
+        {
+            boolean sane = ("current".equals(string_value)) || ("correct".equals(string_value));
+            if (!sane)
+            {
+                FullImportLog.warn("setting check rejected: key=" + safe_key +
+                                   " reason=invalid_incoming_video_aspect_mode" +
+                                   " allowed=current,correct");
+            }
+            return sane;
+        }
+
+        // the camera preview format has only two possible values
+        if ("camera_get_preview_format".equals(key))
+        {
+            boolean sane = ("YV12".equals(string_value)) || ("NV21".equals(string_value));
+            if (!sane)
+            {
+                FullImportLog.warn("setting check rejected: key=" + safe_key +
+                                   " reason=invalid_camera_preview_format" +
+                                   " allowed=YV12,NV21");
+            }
+            return sane;
+        }
+
+        // numeric strings must parse as a number in a sane range
+        if (HelperSettingsBackup.is_numeric_string_key(key))
+        {
+            return is_numeric_string_setting_sane(key, safe_key, string_value);
+        }
+
+        return true;
+    }
+
+    /** Part of is_setting_sane(): checks a string setting that must hold a number in a range. */
+    private static boolean is_numeric_string_setting_sane(final String key, final String safe_key, final String string_value) throws Exception
+    {
+        int number;
+        try
+        {
+            number = Integer.parseInt(string_value);
+        }
+        catch (Exception e)
+        {
+            // Do not log the exception or the string: both could
+            // contain the setting value.
+            FullImportLog.warn("setting check rejected: key=" + safe_key +
+                               " reason=numeric_string_not_parseable");
+            return false;
+        }
+        if ("global_font_size".equals(key))
+        {
+            boolean sane = (number >= 0) && (number <= FULL_IMPORT_FONT_SIZE_MAX);
+            if (!sane)
+            {
+                FullImportLog.warn("setting check rejected: key=" + safe_key +
+                                   " reason=numeric_string_out_of_range" +
+                                   " min=0 max=" + FULL_IMPORT_FONT_SIZE_MAX);
+            }
+            return sane;
+        }
+        if ("dark_mode_pref".equals(key))
+        {
+            boolean sane = (number >= 0) && (number <= FULL_IMPORT_DARK_MODE_MAX);
+            if (!sane)
+            {
+                FullImportLog.warn("setting check rejected: key=" + safe_key +
+                                   " reason=numeric_string_out_of_range" +
+                                   " min=0 max=" + FULL_IMPORT_DARK_MODE_MAX);
+            }
+            return sane;
+        }
+        if ("X_battery_saving_timeout".equals(key))
+        {
+            boolean sane = (number >= 1) && (number <= FULL_IMPORT_BATTERY_TIMEOUT_MAX);
+            if (!sane)
+            {
+                FullImportLog.warn("setting check rejected: key=" + safe_key +
+                                   " reason=numeric_string_out_of_range" +
+                                   " min=1 max=" + FULL_IMPORT_BATTERY_TIMEOUT_MAX);
+            }
+            return sane;
+        }
+        if ("message_paging_num_msgs_per_page".equals(key))
+        {
+            boolean sane = (number >= 1) && (number <= FULL_IMPORT_NUMERIC_MAX);
+            if (!sane)
+            {
+                FullImportLog.warn("setting check rejected: key=" + safe_key +
+                                   " reason=numeric_string_out_of_range" +
+                                   " min=1 max=" + FULL_IMPORT_NUMERIC_MAX);
+            }
+            return sane;
+        }
+        boolean sane = (number >= 0) && (number <= FULL_IMPORT_NUMERIC_MAX);
+        if (!sane)
+        {
+            FullImportLog.warn("setting check rejected: key=" + safe_key +
+                               " reason=numeric_string_out_of_range" +
+                               " min=0 max=" + FULL_IMPORT_NUMERIC_MAX);
+        }
+        return sane;
+    }
+
+    /** Part of is_setting_sane(): checks a setting of type int. */
+    private static boolean is_int_setting_sane(final String key, final JsonElement value, final String safe_key) throws Exception
+    {
+        if ((!value.isJsonPrimitive()) || (!value.getAsJsonPrimitive().isNumber()))
+        {
+            FullImportLog.warn("setting check rejected: key=" + safe_key +
+                               " reason=not_a_number");
+            return false;
+        }
+        int int_value = value.getAsInt();
+        if ("mic_gain_factor".equals(key))
+        {
+            boolean sane = (int_value >= 0) && (int_value <= FULL_IMPORT_MIC_GAIN_MAX);
+            if (!sane)
+            {
+                FullImportLog.warn("setting check rejected: key=" + safe_key +
+                                   " reason=int_out_of_range" +
+                                   " min=0 max=" + FULL_IMPORT_MIC_GAIN_MAX);
+            }
+            return sane;
+        }
+        boolean sane = (int_value >= 0) && (int_value <= FULL_IMPORT_NUMERIC_MAX);
+        if (!sane)
+        {
+            FullImportLog.warn("setting check rejected: key=" + safe_key +
+                               " reason=int_out_of_range" +
+                               " min=0 max=" + FULL_IMPORT_NUMERIC_MAX);
+        }
+        return sane;
     }
 
     /**
