@@ -25,6 +25,7 @@ import android.util.Log;
 import android.util.SparseArray;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.TextView;
 import android.view.ViewGroup;
 
 import com.l4digital.fastscroll.FastScroller;
@@ -741,6 +742,32 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
         String result = ((position == 0) || (!h.equals(prev))) ? h : null;
         date_header_cache.put(position, result);
         return result;
+    }
+
+    /**
+     * Shows the date above a row of the open chat, when the row is the first
+     * one of its day. The caller hides the date first; here it is only shown.
+     */
+    static void show_date_header_for_row(final int pos, final TextView date_text, final View date_container)
+    {
+        try
+        {
+            if ((pos == RecyclerView.NO_POSITION) || (MainActivity.message_list_fragment == null)
+                || (MainActivity.message_list_fragment.adapter == null))
+            {
+                return;
+            }
+            final String date_header = MainActivity.message_list_fragment.adapter.getPrecomputedDateHeader(pos);
+            if (date_header != null)
+            {
+                date_text.setText(date_header);
+                date_container.setVisibility(View.VISIBLE);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
