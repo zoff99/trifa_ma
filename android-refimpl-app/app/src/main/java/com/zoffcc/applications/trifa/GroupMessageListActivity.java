@@ -495,19 +495,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
             }
 
-            setupAudioRecPopupButtonListener();
-            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-            {
-                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-            }
-
-            setupAudioRecPopupTimeListener();
-            if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
-            {
-                com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
-            }
-
-            setupAudioRecPopupContainerListener();
+            setupAudioRecPopupStopListeners();
             if (com.zoffcc.applications.trifa.MainActivity.INSANE_TRACE_LOGGING)
             {
                 com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
@@ -1183,40 +1171,21 @@ public class GroupMessageListActivity extends AppCompatActivity
         });
     }
 
-    private void setupAudioRecPopupContainerListener()
+    /** A tap anywhere on the recording popup stops the recording. */
+    private void setupAudioRecPopupStopListeners()
     {
-        audio_rec_popup_container.setOnClickListener(new View.OnClickListener()
+        final View.OnClickListener stop_on_tap = new View.OnClickListener()
         {
             @Override
             public void onClick(final View v)
             {
                 stop_recording_on_tap();
             }
-        });
-    }
+        };
 
-    private void setupAudioRecPopupTimeListener()
-    {
-        audio_rec_popup_time.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                stop_recording_on_tap();
-            }
-        });
-    }
-
-    private void setupAudioRecPopupButtonListener()
-    {
-        audio_rec_popup_button.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(final View v)
-            {
-                stop_recording_on_tap();
-            }
-        });
+        audio_rec_popup_container.setOnClickListener(stop_on_tap);
+        audio_rec_popup_time.setOnClickListener(stop_on_tap);
+        audio_rec_popup_button.setOnClickListener(stop_on_tap);
     }
 
     private void setupRecordAudioLongClickListener()
