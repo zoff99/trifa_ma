@@ -20,8 +20,6 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.DialogInterface;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -33,7 +31,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.zoffcc.applications.sorm.GroupPeerDB;
 
@@ -222,9 +219,9 @@ public class GroupInfoActivity extends AppCompatActivity
 
             // copy the long identifiers to the clipboard
             ImageView copy_id = (ImageView) findViewById(R.id.group_copy_id);
-            copy_id.setOnClickListener(v -> copy_to_clipboard(group_id));
+            copy_id.setOnClickListener(v -> ClipboardHelper.copy_text(GroupInfoActivity.this, group_id));
             ImageView copy_mypubkey = (ImageView) findViewById(R.id.group_copy_mypubkey);
-            copy_mypubkey.setOnClickListener(v -> copy_to_clipboard(group_mypubkey_text.getText().toString()));
+            copy_mypubkey.setOnClickListener(v -> ClipboardHelper.copy_text(GroupInfoActivity.this, group_mypubkey_text.getText().toString()));
 
             if ((group_id == null) || (group_id.equals("-1")))
             {
@@ -597,19 +594,6 @@ public class GroupInfoActivity extends AppCompatActivity
         finish();
         return true;
 
-    }
-
-    /** Copy a value to the clipboard and tell the user about it. */
-    private void copy_to_clipboard(String text)
-    {
-        if ((text == null) || (text.length() == 0))
-        {
-            return;
-        }
-
-        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-        cm.setPrimaryClip(ClipData.newPlainText("tox", text));
-        Toast.makeText(this, R.string.info_copied, Toast.LENGTH_SHORT).show();
     }
 
     /**
