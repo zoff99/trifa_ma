@@ -192,12 +192,6 @@ public class ConferencePeerInfoActivity extends AppCompatActivity
                         // we need to do the rounded corner background manually here, to change the color ---------------
                         GradientDrawable shape = new GradientDrawable();
                         shape.setShape(GradientDrawable.OVAL);
-                        //**// shape.setSize((int) dp2px(35), (int) dp2px(35));
-                        //**// shape.setCornerRadii(new float[]{CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX * 2,
-                        //**//         CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX *
-                        //**//         2, CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX,
-                        //**//         CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX * 2,
-                        //**//         CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX * 2});
                         shape.setColor(peer_color_bg);
                         profile_icon.setBackground(shape);
                         // we need to do the rounded corner background manually here, to change the color ---------------
