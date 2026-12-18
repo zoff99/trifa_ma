@@ -133,6 +133,17 @@ public class GroupMessageListHolder_file_outgoing_state_finished extends Recycle
             ft_preview_image.setVisibility(View.GONE);
             ChatUI.bind_group_file_tile(ft_preview_container, layout_message_container, message, onclick_listener,
                                         onlongclick_listener);
+
+            if (ChatVideoBubble.can_show(mime, message.filename_fullpath))
+            {
+                // one large picture with a play mark instead of the file row, tap opens the viewer.
+                // The file row above stays set up: it comes back if the video gives no picture
+                final Intent viewer_intent = ChatVideoBubble.viewer_intent(context, message.filename_fullpath,
+                                                                           message.storage_frame_work);
+                viewer_intent.putExtra("group_identifier", message.group_identifier);
+                ChatVideoBubble.show(itemView, message.filename_fullpath, viewer_intent,
+                                     layout_message_container, onclick_listener, onlongclick_listener, true);
+            }
         }
     }
 
