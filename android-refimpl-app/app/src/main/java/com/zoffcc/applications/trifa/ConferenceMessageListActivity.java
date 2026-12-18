@@ -1099,6 +1099,24 @@ public class ConferenceMessageListActivity extends AppCompatActivity
         }
     }
 
+    /** Click listener for one peer row in the drawer: opens the peer info screen. */
+    private Drawer.OnDrawerItemClickListener open_peer_info_on_click(final String peer_pubkey, final boolean offline)
+    {
+        return new Drawer.OnDrawerItemClickListener()
+        {
+            @Override
+            public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
+            {
+                Intent intent = new Intent(view.getContext(), ConferencePeerInfoActivity.class);
+                intent.putExtra("peer_pubkey", peer_pubkey);
+                intent.putExtra("conf_id", conf_id);
+                intent.putExtra("offline", offline);
+                view.getContext().startActivity(intent);
+                return true;
+            }
+        };
+    }
+
     synchronized void add_group_user(final String peer_pubkey, final long peernum, String name, boolean offline)
     {
         // Log.i(TAG, "add_group_user:peernum=" + peernum + " name=" + name + " offline=" + offline);
@@ -1197,20 +1215,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
                                         withBadge("" + peernum).withBadgeStyle(
                                         new BadgeStyle().withTextColor(Color.WHITE).withColorRes(
                                                 badge_color)).
-                                        withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener()
-                                        {
-                                            @Override
-                                            public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
-                                            {
-                                                Intent intent = new Intent(view.getContext(),
-                                                                           ConferencePeerInfoActivity.class);
-                                                intent.putExtra("peer_pubkey", peer_pubkey);
-                                                intent.putExtra("conf_id", conf_id);
-                                                intent.putExtra("offline", offline);
-                                                view.getContext().startActivity(intent);
-                                                return true;
-                                            }
-                                        });
+                                        withOnDrawerItemClickListener(open_peer_info_on_click(peer_pubkey, offline));
                             }
                             catch (Exception e)
                             {
@@ -1219,20 +1224,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
                                         withIdentifier(peernum).
                                         withName(name3).
                                         withIcon(GoogleMaterial.Icon.gmd_face).
-                                        withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener()
-                                        {
-                                            @Override
-                                            public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
-                                            {
-                                                Intent intent = new Intent(view.getContext(),
-                                                                           ConferencePeerInfoActivity.class);
-                                                intent.putExtra("peer_pubkey", peer_pubkey);
-                                                intent.putExtra("conf_id", conf_id);
-                                                intent.putExtra("offline", offline);
-                                                view.getContext().startActivity(intent);
-                                                return true;
-                                            }
-                                        });
+                                        withOnDrawerItemClickListener(open_peer_info_on_click(peer_pubkey, offline));
                             }
 
                             // Log.i(TAG, "conference_message_drawer.addItem:1:" + name3 + ":" + peernum);
