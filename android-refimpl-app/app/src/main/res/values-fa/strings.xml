@@ -832,4 +832,15 @@
     <string name="crash_send_email">ارسال گزارش خرابی با ایمیل</string>
     <string name="crash_send_later">ارسال گزارش خرابی پس از راه‌اندازی دوباره\nدر صفحه نگهداری</string>
     <string name="crash_reading_info">در حال خواندن اطلاعات خرابی ...</string>
+    <string name="export_tox_password">گذرواژه Tox:</string>
+    <string name="export_db_password">گذرواژه پایگاه داده:</string>
+    <string name="export_all_files">برون‌بری همه پرونده‌های داده</string>
+    <string name="export_all_title">برون‌بری همه پرونده‌های رمزگذاری‌شده</string>
+    <string name="export_all_message">پرونده‌های رمزگذاری‌شده شما به اینجا برون‌بری می‌شوند:</string>
+    <string name="export_yes">بله، می‌خواهم برون‌بری کنم</string>
+    <string name="export_running">در حال برون‌بری ...</string>
+    <string name="export_files_running">در حال برون‌بری پرونده‌ها ...</string>
+    <string name="export_error">!! خطا هنگام برون‌بری !!</string>
+    <string name="export_ready">برون‌بری آماده است</string>
+    <string name="export_cancelled_or_failed">برون‌بری لغو شد یا ناموفق بود:</string>
 </resources>

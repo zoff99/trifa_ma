@@ -842,4 +842,15 @@
     <string name="crash_send_email">envoyer le rapport de plantage par e-mail</string>
     <string name="crash_send_later">envoyer le rapport de plantage après le redémarrage\ndepuis la page Maintenance</string>
     <string name="crash_reading_info">lecture des informations de plantage ...</string>
+    <string name="export_tox_password">Mot de passe Tox :</string>
+    <string name="export_db_password">Mot de passe de la base de données :</string>
+    <string name="export_all_files">exporter tous les fichiers de données</string>
+    <string name="export_all_title">Exporter tous les fichiers chiffrés</string>
+    <string name="export_all_message">Vos fichiers chiffrés seront exportés vers :</string>
+    <string name="export_yes">Oui, je veux exporter</string>
+    <string name="export_running">export en cours ...</string>
+    <string name="export_files_running">export des fichiers ...</string>
+    <string name="export_error">!! ERREUR pendant l\'export !!</string>
+    <string name="export_ready">export terminé</string>
+    <string name="export_cancelled_or_failed">Export annulé ou échoué :</string>
 </resources>

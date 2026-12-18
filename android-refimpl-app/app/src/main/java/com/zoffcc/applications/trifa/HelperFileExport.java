@@ -148,7 +148,7 @@ public class HelperFileExport
                     ProgressDialog progress = null;
                     try
                     {
-                        progress = ProgressDialog.show(activity, "", "exporting files ...");
+                        progress = ProgressDialog.show(activity, "", activity.getString(R.string.export_files_running));
                         progress.setCanceledOnTouchOutside(false);
                     }
                     catch (Exception e)
@@ -182,7 +182,7 @@ public class HelperFileExport
                 public void onError(String message)
                 {
                     // picker cancelled or failed: drop the selection so no rows stay highlighted
-                    Toast.makeText(activity, "Export cancelled or failed: " + message, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, activity.getString(R.string.export_cancelled_or_failed) + " " + message, Toast.LENGTH_SHORT).show();
                     ToolbarActionMode.clear_all_message_selections();
                 }
             };

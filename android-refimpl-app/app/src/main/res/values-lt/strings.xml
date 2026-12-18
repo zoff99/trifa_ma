@@ -821,4 +821,15 @@
     <string name="crash_send_email">siųsti strigties ataskaitą el. paštu</string>
     <string name="crash_send_later">siųsti strigties ataskaitą po paleidimo iš naujo\npriežiūros puslapyje</string>
     <string name="crash_reading_info">skaitoma strigties informacija ...</string>
+    <string name="export_tox_password">Tox slaptažodis:</string>
+    <string name="export_db_password">Duomenų bazės slaptažodis:</string>
+    <string name="export_all_files">eksportuoti visus duomenų failus</string>
+    <string name="export_all_title">Eksportuoti visus šifruotus failus</string>
+    <string name="export_all_message">Jūsų šifruoti failai bus eksportuoti į:</string>
+    <string name="export_yes">Taip, noriu eksportuoti</string>
+    <string name="export_running">eksportuojama ...</string>
+    <string name="export_files_running">eksportuojami failai ...</string>
+    <string name="export_error">!! KLAIDA eksportuojant !!</string>
+    <string name="export_ready">eksportas baigtas</string>
+    <string name="export_cancelled_or_failed">Eksportas atšauktas arba nepavyko:</string>
 </resources>

@@ -817,4 +817,15 @@
     <string name="crash_send_email">αποστολή αναφοράς σφάλματος με email</string>
     <string name="crash_send_later">αποστολή της αναφοράς σφάλματος μετά την επανεκκίνηση\nαπό τη σελίδα Συντήρηση</string>
     <string name="crash_reading_info">ανάγνωση πληροφοριών σφάλματος ...</string>
+    <string name="export_tox_password">Κωδικός Tox:</string>
+    <string name="export_db_password">Κωδικός βάσης δεδομένων:</string>
+    <string name="export_all_files">εξαγωγή όλων των αρχείων δεδομένων</string>
+    <string name="export_all_title">Εξαγωγή όλων των κρυπτογραφημένων αρχείων</string>
+    <string name="export_all_message">Τα κρυπτογραφημένα αρχεία σας θα εξαχθούν στο:</string>
+    <string name="export_yes">Ναι, θέλω να κάνω εξαγωγή</string>
+    <string name="export_running">γίνεται εξαγωγή ...</string>
+    <string name="export_files_running">γίνεται εξαγωγή αρχείων ...</string>
+    <string name="export_error">!! ΣΦΑΛΜΑ κατά την εξαγωγή !!</string>
+    <string name="export_ready">η εξαγωγή είναι έτοιμη</string>
+    <string name="export_cancelled_or_failed">Η εξαγωγή ακυρώθηκε ή απέτυχε:</string>
 </resources>

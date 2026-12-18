@@ -820,4 +820,15 @@
     <string name="crash_send_email">enviar relatório de falha por e-mail</string>
     <string name="crash_send_later">enviar o relatório de falha após reiniciar\nna página de Manutenção</string>
     <string name="crash_reading_info">lendo informações da falha ...</string>
+    <string name="export_tox_password">Senha do Tox:</string>
+    <string name="export_db_password">Senha do banco de dados:</string>
+    <string name="export_all_files">exportar todos os arquivos de dados</string>
+    <string name="export_all_title">Exportar todos os arquivos criptografados</string>
+    <string name="export_all_message">Seus arquivos criptografados serão exportados para:</string>
+    <string name="export_yes">Sim, quero exportar</string>
+    <string name="export_running">exportando ...</string>
+    <string name="export_files_running">exportando arquivos ...</string>
+    <string name="export_error">!! ERRO na exportação !!</string>
+    <string name="export_ready">exportação concluída</string>
+    <string name="export_cancelled_or_failed">Exportação cancelada ou com falha:</string>
 </resources>

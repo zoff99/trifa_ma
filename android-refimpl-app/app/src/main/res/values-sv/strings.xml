@@ -829,4 +829,15 @@
     <string name="crash_send_email">skicka kraschrapport via e-post</string>
     <string name="crash_send_later">skicka kraschrapporten efter omstarten\npå sidan Underhåll</string>
     <string name="crash_reading_info">läser kraschinformation ...</string>
+    <string name="export_tox_password">Tox-lösenord:</string>
+    <string name="export_db_password">Databaslösenord:</string>
+    <string name="export_all_files">exportera alla datafiler</string>
+    <string name="export_all_title">Exportera alla krypterade filer</string>
+    <string name="export_all_message">Dina krypterade filer exporteras till:</string>
+    <string name="export_yes">Ja, jag vill exportera</string>
+    <string name="export_running">exporterar ...</string>
+    <string name="export_files_running">exporterar filer ...</string>
+    <string name="export_error">!! FEL vid export !!</string>
+    <string name="export_ready">exporten klar</string>
+    <string name="export_cancelled_or_failed">Exporten avbröts eller misslyckades:</string>
 </resources>

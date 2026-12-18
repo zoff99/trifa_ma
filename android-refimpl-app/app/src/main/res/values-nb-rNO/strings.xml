@@ -810,4 +810,15 @@
     <string name="crash_send_email">send krasjrapport på e-post</string>
     <string name="crash_send_later">send krasjrapporten etter omstart\npå siden Vedlikehold</string>
     <string name="crash_reading_info">leser krasjinformasjon ...</string>
+    <string name="export_tox_password">Tox-passord:</string>
+    <string name="export_db_password">Databasepassord:</string>
+    <string name="export_all_files">eksporter alle datafiler</string>
+    <string name="export_all_title">Eksporter alle krypterte filer</string>
+    <string name="export_all_message">De krypterte filene dine eksporteres til:</string>
+    <string name="export_yes">Ja, jeg vil eksportere</string>
+    <string name="export_running">eksporterer ...</string>
+    <string name="export_files_running">eksporterer filer ...</string>
+    <string name="export_error">!! FEIL ved eksport !!</string>
+    <string name="export_ready">eksporten er klar</string>
+    <string name="export_cancelled_or_failed">Eksporten ble avbrutt eller mislyktes:</string>
 </resources>

@@ -88,19 +88,19 @@ public class ExportActivity extends AppCompatActivity
                 try
                 {
                     AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-                    builder.setTitle("Export All Encrypted Files");
+                    builder.setTitle(R.string.export_all_title);
                     builder.setMessage(
-                            "Your Encrypted files will be exported to:" + "\n\n" +
+                            getString(R.string.export_all_message) + "\n\n" +
                             MainActivity.SD_CARD_FILES_EXPORT_DIR + SD_CARD_FULL_FILES_EXPORT_DIR);
 
-                    builder.setPositiveButton("Yes, I want to export", new DialogInterface.OnClickListener()
+                    builder.setPositiveButton(R.string.export_yes, new DialogInterface.OnClickListener()
                     {
                         public void onClick(DialogInterface dialog, int id)
                         {
                             export_all_files(v.getContext());
                         }
                     });
-                    builder.setNegativeButton("Cancel", null);
+                    builder.setNegativeButton(R.string.cancel, null);
 
                     AlertDialog dialog = builder.create();
                     dialog.show();
@@ -142,7 +142,7 @@ public class ExportActivity extends AppCompatActivity
 
             clear_group_peers();
 
-            dialog.setMessage("exporting ...");
+            dialog.setMessage(UiFormat.text(R.string.export_running));
             dialog.setCancelable(false);
             dialog.show();
         }
@@ -197,7 +197,7 @@ public class ExportActivity extends AppCompatActivity
             catch (Exception e)
             {
                 e.printStackTrace();
-                display_toast("!! ERROR on export !!", true, 0);
+                display_toast(UiFormat.text(R.string.export_error), true, 0);
                 return false;
             }
 
@@ -214,7 +214,7 @@ public class ExportActivity extends AppCompatActivity
 
             if (result)
             {
-                display_toast("export ready", true, 0);
+                display_toast(UiFormat.text(R.string.export_ready), true, 0);
             }
         }
     }

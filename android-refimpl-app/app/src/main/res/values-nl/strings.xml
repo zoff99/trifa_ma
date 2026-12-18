@@ -810,4 +810,15 @@
     <string name="crash_send_email">crashrapport per e-mail verzenden</string>
     <string name="crash_send_later">crashrapport na het herstarten verzenden\nvia de pagina Onderhoud</string>
     <string name="crash_reading_info">crashinformatie lezen ...</string>
+    <string name="export_tox_password">Tox-wachtwoord:</string>
+    <string name="export_db_password">Databasewachtwoord:</string>
+    <string name="export_all_files">alle gegevensbestanden exporteren</string>
+    <string name="export_all_title">Alle versleutelde bestanden exporteren</string>
+    <string name="export_all_message">Je versleutelde bestanden worden geëxporteerd naar:</string>
+    <string name="export_yes">Ja, ik wil exporteren</string>
+    <string name="export_running">exporteren ...</string>
+    <string name="export_files_running">bestanden exporteren ...</string>
+    <string name="export_error">!! FOUT bij exporteren !!</string>
+    <string name="export_ready">export gereed</string>
+    <string name="export_cancelled_or_failed">Export geannuleerd of mislukt:</string>
 </resources>

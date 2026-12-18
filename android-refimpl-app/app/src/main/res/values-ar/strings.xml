@@ -844,4 +844,15 @@
     <string name="crash_send_email">إرسال تقرير التعطل بالبريد الإلكتروني</string>
     <string name="crash_send_later">إرسال تقرير التعطل بعد إعادة التشغيل\nمن صفحة الصيانة</string>
     <string name="crash_reading_info">جارٍ قراءة معلومات التعطل ...</string>
+    <string name="export_tox_password">كلمة مرور Tox:</string>
+    <string name="export_db_password">كلمة مرور قاعدة البيانات:</string>
+    <string name="export_all_files">تصدير كل ملفات البيانات</string>
+    <string name="export_all_title">تصدير كل الملفات المشفرة</string>
+    <string name="export_all_message">سيتم تصدير ملفاتك المشفرة إلى:</string>
+    <string name="export_yes">نعم، أريد التصدير</string>
+    <string name="export_running">جارٍ التصدير ...</string>
+    <string name="export_files_running">جارٍ تصدير الملفات ...</string>
+    <string name="export_error">!! خطأ أثناء التصدير !!</string>
+    <string name="export_ready">اكتمل التصدير</string>
+    <string name="export_cancelled_or_failed">تم إلغاء التصدير أو فشل:</string>
 </resources>

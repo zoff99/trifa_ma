@@ -899,4 +899,15 @@
     <string name="crash_send_email">hibajelentés küldése e-mailben</string>
     <string name="crash_send_later">hibajelentés küldése az újraindítás után\na Karbantartás oldalon</string>
     <string name="crash_reading_info">összeomlási adatok olvasása ...</string>
+    <string name="export_tox_password">Tox jelszó:</string>
+    <string name="export_db_password">Adatbázis jelszó:</string>
+    <string name="export_all_files">minden adatfájl exportálása</string>
+    <string name="export_all_title">Minden titkosított fájl exportálása</string>
+    <string name="export_all_message">A titkosított fájljaid ide lesznek exportálva:</string>
+    <string name="export_yes">Igen, exportálni akarok</string>
+    <string name="export_running">exportálás ...</string>
+    <string name="export_files_running">fájlok exportálása ...</string>
+    <string name="export_error">!! HIBA az exportálás során !!</string>
+    <string name="export_ready">az export kész</string>
+    <string name="export_cancelled_or_failed">Az export megszakítva vagy sikertelen:</string>
 </resources>

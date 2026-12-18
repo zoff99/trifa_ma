@@ -849,4 +849,15 @@
     <string name="crash_send_email">通过电子邮件发送崩溃报告</string>
     <string name="crash_send_later">重启后在“维护”页面\n发送崩溃报告</string>
     <string name="crash_reading_info">正在读取崩溃信息 ...</string>
+    <string name="export_tox_password">Tox 密码:</string>
+    <string name="export_db_password">数据库密码:</string>
+    <string name="export_all_files">导出所有数据文件</string>
+    <string name="export_all_title">导出所有加密文件</string>
+    <string name="export_all_message">你的加密文件将导出到:</string>
+    <string name="export_yes">是的,我要导出</string>
+    <string name="export_running">正在导出 ...</string>
+    <string name="export_files_running">正在导出文件 ...</string>
+    <string name="export_error">!! 导出出错 !!</string>
+    <string name="export_ready">导出完成</string>
+    <string name="export_cancelled_or_failed">导出已取消或失败:</string>
 </resources>

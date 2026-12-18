@@ -810,4 +810,15 @@
     <string name="crash_send_email">изпращане на доклад за срива по имейл</string>
     <string name="crash_send_later">изпратете доклада за срива след рестартиране\nот страницата „Поддръжка“</string>
     <string name="crash_reading_info">четене на информация за срива ...</string>
+    <string name="export_tox_password">Парола за Tox:</string>
+    <string name="export_db_password">Парола за базата данни:</string>
+    <string name="export_all_files">експортиране на всички файлове с данни</string>
+    <string name="export_all_title">Експортиране на всички шифровани файлове</string>
+    <string name="export_all_message">Вашите шифровани файлове ще бъдат експортирани в:</string>
+    <string name="export_yes">Да, искам да експортирам</string>
+    <string name="export_running">експортиране ...</string>
+    <string name="export_files_running">експортиране на файлове ...</string>
+    <string name="export_error">!! ГРЕШКА при експортиране !!</string>
+    <string name="export_ready">експортът е готов</string>
+    <string name="export_cancelled_or_failed">Експортът е отменен или неуспешен:</string>
 </resources>

@@ -19,7 +19,7 @@
         android:layout_marginRight="25dp"
         android:layout_marginTop="10dp"
         android:padding="5dp"
-        android:text="Tox Password:"
+        android:text="@string/export_tox_password"
         android:textSize="16sp"/>
 
     <TextView
@@ -32,7 +32,7 @@
         android:layout_marginTop="10dp"
         android:textIsSelectable="true"
         android:padding="5dp"
-        android:text="xxxxx"
+        tools:text="xxxxx"
         android:textSize="16sp"/>
 
     <TextView
@@ -44,7 +44,7 @@
         android:layout_marginRight="25dp"
         android:layout_marginTop="10dp"
         android:padding="5dp"
-        android:text="Database Password:"
+        android:text="@string/export_db_password"
         android:textSize="16sp"/>
 
     <TextView
@@ -57,7 +57,7 @@
         android:layout_marginTop="10dp"
         android:padding="5dp"
         android:textIsSelectable="true"
-        android:text="xxxxx"
+        tools:text="xxxxx"
         android:textSize="16sp"/>
 
     <androidx.appcompat.widget.AppCompatButton
@@ -70,7 +70,7 @@
         android:layout_marginTop="40dp"
         android:textColor="@android:color/white"
         android:textAllCaps="false"
-        android:text="export all data files"
+        android:text="@string/export_all_files"
         android:textSize="14sp"/>
 
 </LinearLayout>

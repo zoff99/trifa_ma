@@ -837,4 +837,15 @@
     <string name="crash_send_email">çökme raporunu e-postayla gönder</string>
     <string name="crash_send_later">çökme raporunu yeniden başlattıktan sonra\nBakım sayfasından gönder</string>
     <string name="crash_reading_info">çökme bilgisi okunuyor ...</string>
+    <string name="export_tox_password">Tox parolası:</string>
+    <string name="export_db_password">Veritabanı parolası:</string>
+    <string name="export_all_files">tüm veri dosyalarını dışa aktar</string>
+    <string name="export_all_title">Tüm şifreli dosyaları dışa aktar</string>
+    <string name="export_all_message">Şifreli dosyalarınız şuraya aktarılacak:</string>
+    <string name="export_yes">Evet, dışa aktarmak istiyorum</string>
+    <string name="export_running">dışa aktarılıyor ...</string>
+    <string name="export_files_running">dosyalar dışa aktarılıyor ...</string>
+    <string name="export_error">!! Dışa aktarmada HATA !!</string>
+    <string name="export_ready">dışa aktarma hazır</string>
+    <string name="export_cancelled_or_failed">Dışa aktarma iptal edildi veya başarısız oldu:</string>
 </resources>
