@@ -778,32 +778,6 @@ public class HelperFiletransfer
                 execute();
     }
 
-    static void update_filetransfer_db_full_from_id(final Filetransfer f, long fid)
-    {
-        orma.updateFiletransfer().
-                idEq(fid).
-                tox_public_key_string(f.tox_public_key_string).
-                direction(f.direction).
-                file_number(f.file_number).
-                kind(f.kind).
-                state(f.state).
-                path_name(f.path_name).
-                message_id(f.message_id).
-                file_name(f.file_name).
-                fos_open(f.fos_open).
-                filesize(f.filesize).
-                current_position(f.current_position).
-                execute();
-    }
-
-    static void update_filetransfer_db_messageid_from_id(final Filetransfer f, long fid)
-    {
-        orma.updateFiletransfer().
-                idEq(fid).
-                message_id(f.message_id).
-                execute();
-    }
-
     // FLOW file-out | out | db | persist outgoing Filetransfer row
     // FLOW file-in | in | db | persist Filetransfer row
     static long insert_into_filetransfer_db(final Filetransfer f)
@@ -1219,42 +1193,6 @@ public class HelperFiletransfer
         catch (ActivityNotFoundException e)
         {
             Log.e(TAG, "share_local_file:No relevant Activity found", e);
-        }
-    }
-
-    static void open_local_file(final String filename_fullpath, final Context context)
-    {
-        try
-        {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
-            {
-                Uri file_uri = FileProvider.getUriForFile(context, TRIFAGlobals.STD_FILEPROVIDER_AUTHORITY,
-                                                          new java.io.File(filename_fullpath));
-                MimeTypeMap myMime = MimeTypeMap.getSingleton();
-                String mimeType = myMime.getMimeTypeFromExtension(getFileExtensionFromUrl(filename_fullpath));
-                Intent newIntent = new Intent(Intent.ACTION_VIEW);
-                newIntent.setDataAndType(file_uri, mimeType);
-                newIntent.setClipData(ClipData.newRawUri("", file_uri));
-                newIntent.putExtra(Intent.EXTRA_STREAM, file_uri);
-                newIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                // Log.i(TAG, "open_local_file:23:intent=" + newIntent);
-                context.startActivity(newIntent);
-            }
-            else
-            {
-                MimeTypeMap myMime = MimeTypeMap.getSingleton();
-                Intent newIntent = new Intent(Intent.ACTION_VIEW);
-                String mimeType = myMime.getMimeTypeFromExtension(getFileExtensionFromUrl(filename_fullpath));
-                Uri file_uri = Uri.parse(filename_fullpath);
-                newIntent.setDataAndType(file_uri, mimeType);
-                // Log.i(TAG, "open_local_file:lt23:intent=" + newIntent);
-                context.startActivity(newIntent);
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            display_toast("opening file failed", false, 0);
         }
     }
 
