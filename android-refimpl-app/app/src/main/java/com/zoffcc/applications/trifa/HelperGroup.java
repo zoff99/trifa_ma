@@ -182,31 +182,7 @@ public class HelperGroup
     {
         try
         {
-            // Log.i(TAG, "new_or_updated_group:" + "group_num=" + group_identifier);
-            final GroupDB conf2 = (GroupDB) orma.selectFromGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).toList().get(0);
-            // group already exists -> update and connect
-            orma.updateGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).
-                    privacy_state(privacy_state).
-                    tox_group_number(group_num).execute();
-
-            try
-            {
-                Log.i(TAG, "new_or_updated_group:*update*");
-                final GroupDB conf3 = (GroupDB) orma.selectFromGroupDB().
-                        group_identifierEq(group_identifier.toLowerCase()).toList().get(0);
-                // update or add to "friendlist"
-                CombinedFriendsAndConferences cc = new CombinedFriendsAndConferences();
-                cc.is_friend = COMBINED_IS_GROUP;
-                cc.group_item = (GroupDB) GroupDB.deep_copy(conf3);
-                MainActivity.friend_list_fragment.modify_friend(cc, cc.is_friend);
-            }
-            catch (Exception e3)
-            {
-                Log.i(TAG, "new_or_updated_group:EE3:" + e3.getMessage());
-                // e3.printStackTrace();
-            }
+            update_existing_group(group_num, group_identifier, privacy_state);
 
             return;
         }
@@ -269,6 +245,36 @@ public class HelperGroup
                 e1.printStackTrace();
                 Log.i(TAG, "new_or_updated_group:EE2:" + e1.getMessage());
             }
+        }
+    }
+
+    /** Part of new_or_updated_group(): updates an existing group and connects it. */
+    private static void update_existing_group(final long group_num, final String group_identifier, final int privacy_state) throws Exception
+    {
+        // Log.i(TAG, "new_or_updated_group:" + "group_num=" + group_identifier);
+        final GroupDB conf2 = (GroupDB) orma.selectFromGroupDB().
+                group_identifierEq(group_identifier.toLowerCase()).toList().get(0);
+        // group already exists -> update and connect
+        orma.updateGroupDB().
+                group_identifierEq(group_identifier.toLowerCase()).
+                privacy_state(privacy_state).
+                tox_group_number(group_num).execute();
+
+        try
+        {
+            Log.i(TAG, "new_or_updated_group:*update*");
+            final GroupDB conf3 = (GroupDB) orma.selectFromGroupDB().
+                    group_identifierEq(group_identifier.toLowerCase()).toList().get(0);
+            // update or add to "friendlist"
+            CombinedFriendsAndConferences cc = new CombinedFriendsAndConferences();
+            cc.is_friend = COMBINED_IS_GROUP;
+            cc.group_item = (GroupDB) GroupDB.deep_copy(conf3);
+            MainActivity.friend_list_fragment.modify_friend(cc, cc.is_friend);
+        }
+        catch (Exception e3)
+        {
+            Log.i(TAG, "new_or_updated_group:EE3:" + e3.getMessage());
+            // e3.printStackTrace();
         }
     }
 
@@ -1089,74 +1095,7 @@ public class HelperGroup
         }
 
         GroupMessage m = new GroupMessage();
-        m.is_new = do_badge_update;
-        // m.tox_friendnum = friend_number;
-        m.tox_group_peer_pubkey = peer_pubkey;
-        m.direction = 0; // msg received
-        m.TOX_MESSAGE_TYPE = 0;
-        m.read = false;
-        m.tox_group_peername = null;
-        if (is_private_message)
-        {
-            m.private_message = 1;
-        }
-        else
-        {
-            m.private_message = 0;
-        }
-        m.group_identifier = group_id.toLowerCase();
-        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
-        m.rcvd_timestamp = System.currentTimeMillis();
-        m.sent_timestamp = System.currentTimeMillis();
-        m.text = message_;
-        m.message_id_tox = message_id_;
-        m.was_synced = false;
-        m.TRIFA_SYNC_TYPE = TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NONE.value;
-        // Log.i(TAG, "message_id_tox=" + message_id_ + " message_id=" + message_id);
-
-        m.tox_group_peer_role = -1;
-        try
-        {
-            int peer_role_get = tox_group_peer_get_role(group_number, peer_id);
-            if (peer_role_get >= 0)
-            {
-                m.tox_group_peer_role = peer_role_get;
-            }
-
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        try
-        {
-            m.tox_group_peername = HelperGroup.tox_group_peer_get_name__wrapper(m.group_identifier,
-                                                                                m.tox_group_peer_pubkey);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        if (group_message_list_activity != null)
-        {
-            if (group_message_list_activity.get_current_group_id().equals(group_id.toLowerCase()))
-            {
-                HelperGroup.insert_into_group_message_db(m, true);
-            }
-            else
-            {
-                HelperGroup.insert_into_group_message_db(m, false);
-            }
-        }
-        else
-        {
-            long new_msg_id = HelperGroup.insert_into_group_message_db(m, false);
-            Log.i(TAG, "group_message_cb:new_msg_id=" + new_msg_id);
-        }
-
-        HelperFriend.add_all_friends_clear_wrapper(0);
+        save_group_message(group_number, peer_id, is_private_message, message_, message_id_, do_badge_update, group_id, peer_pubkey, m);
         if (m.is_new && !do_notification)
         {
             HelperMsgNotification.set_unread_count_for_key(m.group_identifier,
@@ -1165,6 +1104,86 @@ public class HelperGroup
         if (do_notification)
         {
             change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.group_identifier, groupname, m.text);
+        }
+    }
+
+    /** Part of android_tox_callback_group_message_cb_method_wrapper(): saves an incoming group message. */
+    private static void save_group_message(final long group_number, final long peer_id, final boolean is_private_message, final String message_, final String message_id_, final boolean do_badge_update, final String group_id, final String peer_pubkey, final GroupMessage m)
+    {
+        try
+        {
+            m.is_new = do_badge_update;
+            // m.tox_friendnum = friend_number;
+            m.tox_group_peer_pubkey = peer_pubkey;
+            m.direction = 0; // msg received
+            m.TOX_MESSAGE_TYPE = 0;
+            m.read = false;
+            m.tox_group_peername = null;
+            if (is_private_message)
+            {
+                m.private_message = 1;
+            }
+            else
+            {
+                m.private_message = 0;
+            }
+            m.group_identifier = group_id.toLowerCase();
+            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
+            m.rcvd_timestamp = System.currentTimeMillis();
+            m.sent_timestamp = System.currentTimeMillis();
+            m.text = message_;
+            m.message_id_tox = message_id_;
+            m.was_synced = false;
+            m.TRIFA_SYNC_TYPE = TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NONE.value;
+            // Log.i(TAG, "message_id_tox=" + message_id_ + " message_id=" + message_id);
+
+            m.tox_group_peer_role = -1;
+            try
+            {
+                int peer_role_get = tox_group_peer_get_role(group_number, peer_id);
+                if (peer_role_get >= 0)
+                {
+                    m.tox_group_peer_role = peer_role_get;
+                }
+
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            try
+            {
+                m.tox_group_peername = HelperGroup.tox_group_peer_get_name__wrapper(m.group_identifier,
+                                                                                    m.tox_group_peer_pubkey);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            if (group_message_list_activity != null)
+            {
+                if (group_message_list_activity.get_current_group_id().equals(group_id.toLowerCase()))
+                {
+                    HelperGroup.insert_into_group_message_db(m, true);
+                }
+                else
+                {
+                    HelperGroup.insert_into_group_message_db(m, false);
+                }
+            }
+            else
+            {
+                long new_msg_id = HelperGroup.insert_into_group_message_db(m, false);
+                Log.i(TAG, "group_message_cb:new_msg_id=" + new_msg_id);
+            }
+
+            HelperFriend.add_all_friends_clear_wrapper(0);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -1284,79 +1303,92 @@ public class HelperGroup
         }
 
         GroupMessage m = new GroupMessage();
-        m.is_new = do_badge_update;
-        m.tox_group_peer_pubkey = peer_pubkey;
-        m.direction = 0; // msg received
-        m.TOX_MESSAGE_TYPE = 0;
-        m.read = false;
-        m.tox_group_peername = peer_name;
-        m.group_identifier = group_identifier;
-        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
-        m.sent_timestamp = sent_timestamp_in_ms;
-        m.rcvd_timestamp = System.currentTimeMillis();
-        m.text = message;
-        m.message_id_tox = message_id;
-        m.was_synced = true;
-        m.TRIFA_SYNC_TYPE = sync_type;
-        Log.i(TAG, "add TRIFA_SYNC_TYPE=" + sync_type + " syncer_pubkey_01:" + syncer_pubkey);
-        m.tox_group_peer_pubkey_syncer_01 = syncer_pubkey;
-        m.tox_group_peer_pubkey_syncer_01_sent_timestamp = sent_timestamp_in_ms;
+        save_synced_group_message(group_identifier, syncer_pubkey, peer_pubkey, message, sent_timestamp_in_ms, message_id, sync_type, peer_name, do_notification, do_badge_update, m);
+        if (do_notification)
+        {
+            change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.group_identifier, groupname, m.text);
+        }
+    }
 
-        m.tox_group_peer_role = -1;
+    /** Part of group_message_add_from_sync(): saves a synced group message. */
+    private static void save_synced_group_message(final String group_identifier, final String syncer_pubkey, final String peer_pubkey, final String message, final long sent_timestamp_in_ms, final String message_id, final int sync_type, final String peer_name, final boolean do_notification, final boolean do_badge_update, final GroupMessage m)
+    {
         try
         {
-            int peer_role_get = tox_group_peer_get_role(tox_group_by_groupid__wrapper(group_identifier),
-                                                        get_group_peernum_from_peer_pubkey(group_identifier, peer_pubkey));
-            if (peer_role_get >= 0)
-            {
-                m.tox_group_peer_role = peer_role_get;
-            }
+            m.is_new = do_badge_update;
+            m.tox_group_peer_pubkey = peer_pubkey;
+            m.direction = 0; // msg received
+            m.TOX_MESSAGE_TYPE = 0;
+            m.read = false;
+            m.tox_group_peername = peer_name;
+            m.group_identifier = group_identifier;
+            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_TYPE_TEXT.value;
+            m.sent_timestamp = sent_timestamp_in_ms;
+            m.rcvd_timestamp = System.currentTimeMillis();
+            m.text = message;
+            m.message_id_tox = message_id;
+            m.was_synced = true;
+            m.TRIFA_SYNC_TYPE = sync_type;
+            Log.i(TAG, "add TRIFA_SYNC_TYPE=" + sync_type + " syncer_pubkey_01:" + syncer_pubkey);
+            m.tox_group_peer_pubkey_syncer_01 = syncer_pubkey;
+            m.tox_group_peer_pubkey_syncer_01_sent_timestamp = sent_timestamp_in_ms;
 
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-
-        if (m.tox_group_peername == null)
-        {
+            m.tox_group_peer_role = -1;
             try
             {
-                m.tox_group_peername = tox_group_peer_get_name__wrapper(m.group_identifier, m.tox_group_peer_pubkey);
+                int peer_role_get = tox_group_peer_get_role(tox_group_by_groupid__wrapper(group_identifier),
+                                                            get_group_peernum_from_peer_pubkey(group_identifier, peer_pubkey));
+                if (peer_role_get >= 0)
+                {
+                    m.tox_group_peer_role = peer_role_get;
+                }
+
             }
             catch (Exception e)
             {
                 e.printStackTrace();
             }
-        }
 
-        if (group_message_list_activity != null)
-        {
-            if (group_message_list_activity.get_current_group_id().equals(group_identifier))
+
+            if (m.tox_group_peername == null)
             {
-                insert_into_group_message_db(m, true);
+                try
+                {
+                    m.tox_group_peername = tox_group_peer_get_name__wrapper(m.group_identifier, m.tox_group_peer_pubkey);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            if (group_message_list_activity != null)
+            {
+                if (group_message_list_activity.get_current_group_id().equals(group_identifier))
+                {
+                    insert_into_group_message_db(m, true);
+                }
+                else
+                {
+                    insert_into_group_message_db(m, false);
+                }
             }
             else
             {
-                insert_into_group_message_db(m, false);
+                insert_into_group_message_db(m, false);  // kept for side effects (was assigned to unused variable "new_msg_id")
+                // Log.i(TAG, "conference_message_add_from_sync:new_msg_id=" + new_msg_id);
+            }
+
+            HelperFriend.add_all_friends_clear_wrapper(0);
+            if (m.is_new && !do_notification)
+            {
+                HelperMsgNotification.set_unread_count_for_key(m.group_identifier,
+                                                               (HelperMsgNotification.get_unread_count_for_key(m.group_identifier) + 1));
             }
         }
-        else
+        catch (Exception e)
         {
-            insert_into_group_message_db(m, false);  // kept for side effects (was assigned to unused variable "new_msg_id")
-            // Log.i(TAG, "conference_message_add_from_sync:new_msg_id=" + new_msg_id);
-        }
-
-        HelperFriend.add_all_friends_clear_wrapper(0);
-        if (m.is_new && !do_notification)
-        {
-            HelperMsgNotification.set_unread_count_for_key(m.group_identifier,
-                                                           (HelperMsgNotification.get_unread_count_for_key(m.group_identifier) + 1));
-        }
-        if (do_notification)
-        {
-            change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.group_identifier, groupname, m.text);
+            e.printStackTrace();
         }
     }
 
@@ -1395,100 +1427,126 @@ public class HelperGroup
 
         ByteBuffer data_buf = ByteBuffer.allocateDirect((int)data_length);
 
-        data_buf.rewind();
-        //
-        data_buf.put((byte)VALUE_0X66);
-        data_buf.put((byte)VALUE_0X77);
-        data_buf.put((byte)VALUE_0X88);
-        data_buf.put((byte)VALUE_0X11);
-        data_buf.put((byte)VALUE_0X34);
-        data_buf.put((byte)VALUE_0X35);
-        //
-        data_buf.put((byte)0x01);
-        //
-        data_buf.put((byte)VALUE_0X11);
-        //
+        fill_image_header(g, data_buf);
+
+
+
+
+        fill_image_data(g, data_length, data_buf);
+    }
+
+    /** Part of send_group_image(): fills the header of a group image packet. */
+    private static void fill_image_header(final GroupMessage g, final ByteBuffer data_buf)
+    {
         try
         {
-            data_buf.put(HelperGeneric.hex_to_bytes(g.msg_id_hash), 0, VALUE_32);
-        }
-        catch(Exception e)
-        {
-            for(int jj=0;jj<VALUE_32;jj++)
-            {
-                data_buf.put((byte)0x0);
-            }
-        }
-        //
-        // TODO: write actual timestamp into buffer
-        send_group_image_repeatedBlock1(data_buf);
-        data_buf.put((byte)0x0);
-        //
-        byte[] fn = "image.jpg".getBytes(StandardCharsets.UTF_8);
-        try
-        {
-            if (g.file_name.getBytes(StandardCharsets.UTF_8).length <= VALUE_255)
-            {
-                fn = g.file_name.getBytes(StandardCharsets.UTF_8);
-            }
-        }
-        catch(Exception ignored)
-        {
-        }
-        data_buf.put(fn);
-        for (int k=0;k<(VALUE_255 - fn.length);k++)
-        {
-            // fill with null bytes up to 255 for the filename
-            data_buf.put((byte) 0x0);
-        }
-
-
-
-
-        // -- now fill the data from file --
-        java.io.File img_file = new java.io.File(g.filename_fullpath);
-
-
-
-
-        long length_sum = 0;
-        java.io.FileInputStream is = null;
-        try
-        {
-            is = new java.io.FileInputStream(img_file);
-            byte[] buffer = new byte[BUFFER_SIZE_1024];
-            int length;
-
-            while ((length = is.read(buffer)) > 0)
-            {
-                data_buf.put(buffer, 0, length);
-                length_sum = length_sum + length;
-                Log.i(TAG,"put " + length + " bytes into buffer");
-            }
-        }
-        catch(Exception e)
-        {
-        }
-        finally
-        {
+            data_buf.rewind();
+            //
+            data_buf.put((byte)VALUE_0X66);
+            data_buf.put((byte)VALUE_0X77);
+            data_buf.put((byte)VALUE_0X88);
+            data_buf.put((byte)VALUE_0X11);
+            data_buf.put((byte)VALUE_0X34);
+            data_buf.put((byte)VALUE_0X35);
+            //
+            data_buf.put((byte)0x01);
+            //
+            data_buf.put((byte)VALUE_0X11);
+            //
             try
             {
-                is.close();
+                data_buf.put(HelperGeneric.hex_to_bytes(g.msg_id_hash), 0, VALUE_32);
             }
-            catch(Exception e2)
+            catch(Exception e)
+            {
+                for(int jj=0;jj<VALUE_32;jj++)
+                {
+                    data_buf.put((byte)0x0);
+                }
+            }
+            //
+            // TODO: write actual timestamp into buffer
+            send_group_image_repeatedBlock1(data_buf);
+            data_buf.put((byte)0x0);
+            //
+            byte[] fn = "image.jpg".getBytes(StandardCharsets.UTF_8);
+            try
+            {
+                if (g.file_name.getBytes(StandardCharsets.UTF_8).length <= VALUE_255)
+                {
+                    fn = g.file_name.getBytes(StandardCharsets.UTF_8);
+                }
+            }
+            catch(Exception ignored)
             {
             }
+            data_buf.put(fn);
+            for (int k=0;k<(VALUE_255 - fn.length);k++)
+            {
+                // fill with null bytes up to 255 for the filename
+                data_buf.put((byte) 0x0);
+            }
         }
-        Log.i(TAG,"put " + length_sum + " bytes TOTAL into buffer, and should match " + g.filesize);
-        // -- now fill the data from file --
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
 
-        byte[] data = new byte[(int)data_length];
-        data_buf.rewind();
-        data_buf.get(data);
-        tox_group_send_custom_packet(tox_group_by_groupid__wrapper(g.group_identifier),
-                                     1,
-                                     data,
-                                     (int)data_length);
+    /** Part of send_group_image(): fills the image data from the file. */
+    private static void fill_image_data(final GroupMessage g, final long data_length, final ByteBuffer data_buf)
+    {
+        try
+        {
+            // -- now fill the data from file --
+            java.io.File img_file = new java.io.File(g.filename_fullpath);
+
+
+
+
+            long length_sum = 0;
+            java.io.FileInputStream is = null;
+            try
+            {
+                is = new java.io.FileInputStream(img_file);
+                byte[] buffer = new byte[BUFFER_SIZE_1024];
+                int length;
+
+                while ((length = is.read(buffer)) > 0)
+                {
+                    data_buf.put(buffer, 0, length);
+                    length_sum = length_sum + length;
+                    Log.i(TAG,"put " + length + " bytes into buffer");
+                }
+            }
+            catch(Exception e)
+            {
+            }
+            finally
+            {
+                try
+                {
+                    is.close();
+                }
+                catch(Exception e2)
+                {
+                }
+            }
+            Log.i(TAG,"put " + length_sum + " bytes TOTAL into buffer, and should match " + g.filesize);
+            // -- now fill the data from file --
+
+            byte[] data = new byte[(int)data_length];
+            data_buf.rewind();
+            data_buf.get(data);
+            tox_group_send_custom_packet(tox_group_by_groupid__wrapper(g.group_identifier),
+                                         1,
+                                         data,
+                                         (int)data_length);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted repeated block (was duplicated 2 times in send_group_image) ----
@@ -1531,22 +1589,7 @@ public class HelperGroup
     {
         // 1) find the image size without loading the pixels
         final android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
-        options.inJustDecodeBounds = true;
-        android.graphics.BitmapFactory.decodeFile(image_file.getAbsolutePath(), options);
-
-        // scale down by a power of 2 while both sides stay at least as large as wanted
-        int sample_size = 1;
-        if ((options.outHeight > max_height) || (options.outWidth > max_width))
-        {
-            final int half_height = options.outHeight / 2;
-            final int half_width = options.outWidth / 2;
-            while (((half_height / sample_size) >= max_height) && ((half_width / sample_size) >= max_width))
-            {
-                sample_size = sample_size * 2;
-            }
-        }
-        options.inSampleSize = sample_size;
-        options.inJustDecodeBounds = false;
+        decode_scaled_bitmap(image_file, max_width, max_height, options);
         Bitmap bitmap = android.graphics.BitmapFactory.decodeFile(image_file.getAbsolutePath(), options);
         if (bitmap == null)
         {
@@ -1615,6 +1658,27 @@ public class HelperGroup
             }
         }
         return out_file;
+    }
+
+    /** Part of compress_image_to_cache_file(): decodes the image scaled down by a power of 2. */
+    private static void decode_scaled_bitmap(final java.io.File image_file, final int max_width, final int max_height, final android.graphics.BitmapFactory.Options options) throws java.io.IOException
+    {
+        options.inJustDecodeBounds = true;
+        android.graphics.BitmapFactory.decodeFile(image_file.getAbsolutePath(), options);
+
+        // scale down by a power of 2 while both sides stay at least as large as wanted
+        int sample_size = 1;
+        if ((options.outHeight > max_height) || (options.outWidth > max_width))
+        {
+            final int half_height = options.outHeight / 2;
+            final int half_width = options.outWidth / 2;
+            while (((half_height / sample_size) >= max_height) && ((half_width / sample_size) >= max_width))
+            {
+                sample_size = sample_size * 2;
+            }
+        }
+        options.inSampleSize = sample_size;
+        options.inJustDecodeBounds = false;
     }
 
     /**
@@ -1951,77 +2015,83 @@ public class HelperGroup
 
             // Log.i(TAG, "group_custom_packet_cb:filename=" + filename + " filename_corrected=" + filename_corrected);
 
-            GroupMessage m = new GroupMessage();
-            m.is_new = do_badge_update;
-            m.tox_group_peer_pubkey = peer_pubkey;
-            m.direction = 0; // msg received
-            m.TOX_MESSAGE_TYPE = 0;
-            m.read = false;
-            m.tox_group_peername = null;
-            m.private_message = 0;
-            m.group_identifier = group_id.toLowerCase();
-            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_FILE.value;
-            m.rcvd_timestamp = System.currentTimeMillis();
-            m.sent_timestamp = System.currentTimeMillis();
-            m.text = filename_corrected + "\n" + file_size + " bytes";
-            m.message_id_tox = "";
-            m.was_synced = false;
-            m.TRIFA_SYNC_TYPE = TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NONE.value;
-            m.path_name = VFS_PREFIX + VFS_FILE_DIR + "/" + m.group_identifier + "/";
-            m.file_name = filename_corrected;
-            m.filename_fullpath = m.path_name + m.file_name;
-            m.storage_frame_work = false;
-            m.msg_id_hash = bytebuffer_to_hexstring(hash_bytes, true);
-            m.filesize = file_size;
-
-            try
-            {
-                m.tox_group_peername = tox_group_peer_get_name__wrapper(m.group_identifier,
-                                                                        m.tox_group_peer_pubkey);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            info.guardianproject.iocipher.File f1 = new info.guardianproject.iocipher.File(
-                    m.path_name + "/" + m.file_name);
-            info.guardianproject.iocipher.File f2 = new info.guardianproject.iocipher.File(f1.getParent());
-            f2.mkdirs();
-
-            save_group_incoming_file(m.path_name, m.file_name, data, header, file_size);
-
-            if (group_message_list_activity != null)
-            {
-                if (group_message_list_activity.get_current_group_id().equals(group_id.toLowerCase()))
-                {
-                    insert_into_group_message_db(m, true);
-                }
-                else
-                {
-                    insert_into_group_message_db(m, false);
-                }
-            }
-            else
-            {
-                long new_msg_id = insert_into_group_message_db(m, false);
-                Log.i(TAG, "group_custom_packet_cb:new_msg_id=" + new_msg_id);
-            }
-
-            HelperFriend.add_all_friends_clear_wrapper(0);
-            if (m.is_new && !do_notification)
-            {
-                HelperMsgNotification.set_unread_count_for_key(m.group_identifier,
-                                                               (HelperMsgNotification.get_unread_count_for_key(m.group_identifier) + 1));
-            }
-            if (do_notification)
-            {
-                change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.group_identifier, groupname, m.text);
-            }
+            save_incoming_group_file(data, header, do_notification, do_badge_update, group_id, peer_pubkey, groupname, hash_bytes, file_size, filename_corrected);
         }
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** Part of handle_incoming_group_file(): saves an incoming group file message. */
+    private static void save_incoming_group_file(final byte[] data, final long header, final boolean do_notification, final boolean do_badge_update, final String group_id, final String peer_pubkey, final String groupname, final ByteBuffer hash_bytes, final long file_size, final String filename_corrected) throws Exception
+    {
+        GroupMessage m = new GroupMessage();
+        m.is_new = do_badge_update;
+        m.tox_group_peer_pubkey = peer_pubkey;
+        m.direction = 0; // msg received
+        m.TOX_MESSAGE_TYPE = 0;
+        m.read = false;
+        m.tox_group_peername = null;
+        m.private_message = 0;
+        m.group_identifier = group_id.toLowerCase();
+        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_FILE.value;
+        m.rcvd_timestamp = System.currentTimeMillis();
+        m.sent_timestamp = System.currentTimeMillis();
+        m.text = filename_corrected + "\n" + file_size + " bytes";
+        m.message_id_tox = "";
+        m.was_synced = false;
+        m.TRIFA_SYNC_TYPE = TRIFAGlobals.TRIFA_SYNC_TYPE.TRIFA_SYNC_TYPE_NONE.value;
+        m.path_name = VFS_PREFIX + VFS_FILE_DIR + "/" + m.group_identifier + "/";
+        m.file_name = filename_corrected;
+        m.filename_fullpath = m.path_name + m.file_name;
+        m.storage_frame_work = false;
+        m.msg_id_hash = bytebuffer_to_hexstring(hash_bytes, true);
+        m.filesize = file_size;
+
+        try
+        {
+            m.tox_group_peername = tox_group_peer_get_name__wrapper(m.group_identifier,
+                                                                    m.tox_group_peer_pubkey);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        info.guardianproject.iocipher.File f1 = new info.guardianproject.iocipher.File(
+                m.path_name + "/" + m.file_name);
+        info.guardianproject.iocipher.File f2 = new info.guardianproject.iocipher.File(f1.getParent());
+        f2.mkdirs();
+
+        save_group_incoming_file(m.path_name, m.file_name, data, header, file_size);
+
+        if (group_message_list_activity != null)
+        {
+            if (group_message_list_activity.get_current_group_id().equals(group_id.toLowerCase()))
+            {
+                insert_into_group_message_db(m, true);
+            }
+            else
+            {
+                insert_into_group_message_db(m, false);
+            }
+        }
+        else
+        {
+            long new_msg_id = insert_into_group_message_db(m, false);
+            Log.i(TAG, "group_custom_packet_cb:new_msg_id=" + new_msg_id);
+        }
+
+        HelperFriend.add_all_friends_clear_wrapper(0);
+        if (m.is_new && !do_notification)
+        {
+            HelperMsgNotification.set_unread_count_for_key(m.group_identifier,
+                                                           (HelperMsgNotification.get_unread_count_for_key(m.group_identifier) + 1));
+        }
+        if (do_notification)
+        {
+            change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.group_identifier, groupname, m.text);
         }
     }
 
@@ -2203,51 +2273,7 @@ public class HelperGroup
 
             ByteBuffer data_buf = ByteBuffer.allocateDirect(data_length);
 
-            data_buf.rewind();
-            //
-            data_buf.put((byte) VALUE_0X66);
-            data_buf.put((byte) VALUE_0X77);
-            data_buf.put((byte) VALUE_0X88);
-            data_buf.put((byte) VALUE_0X11);
-            data_buf.put((byte) VALUE_0X34);
-            data_buf.put((byte) VALUE_0X35);
-            //
-            data_buf.put((byte) 0x1);
-            //
-            data_buf.put((byte) 0x2);
-            // should be 4 bytes
-            try
-            {
-                data_buf.put(HelperGeneric.hex_to_bytes(m.message_id_tox), 0,VALUE_4);
-            }
-            catch (Exception e)
-            {
-                data_buf.put((byte) 0x0);
-                data_buf.put((byte) 0x0);
-                data_buf.put((byte) 0x0);
-                data_buf.put((byte) 0x0);
-            }
-            // should be 32 bytes
-            try
-            {
-                data_buf.put(HelperGeneric.hex_to_bytes(m.tox_group_peer_pubkey), 0, VALUE_32);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-                for(int jj=0;jj<VALUE_32;jj++)
-                {
-                    data_buf.put((byte) 0x0);
-                }
-            }
-            //
-            // unix timestamp
-            long timestamp_tmp = (m.sent_timestamp / VALUE_1000);
-            // Log.i(TAG,"send_ngch_syncmsg:outgoing_timestamp=" + timestamp_tmp);
-            ByteBuffer temp_buffer = ByteBuffer.allocate(VALUE_8);
-            temp_buffer.putLong(timestamp_tmp).order(ByteOrder.BIG_ENDIAN);
-            temp_buffer.position(VALUE_4);
-            data_buf.put(temp_buffer);
+            fill_syncmsg_header(m, data_buf);
             //Log.i(TAG,"send_ngch_syncmsg:send_ts_bytes:" +
             //         HelperGeneric.bytesToHex(temp_buffer.array(), temp_buffer.arrayOffset(), temp_buffer.limit()));
             //
@@ -2297,6 +2323,56 @@ public class HelperGroup
         }
     }
 
+    /** Part of send_ngch_syncmsg(): fills the header of a sync message packet. */
+    private static void fill_syncmsg_header(final GroupMessage m, final ByteBuffer data_buf) throws Exception
+    {
+        data_buf.rewind();
+        //
+        data_buf.put((byte) VALUE_0X66);
+        data_buf.put((byte) VALUE_0X77);
+        data_buf.put((byte) VALUE_0X88);
+        data_buf.put((byte) VALUE_0X11);
+        data_buf.put((byte) VALUE_0X34);
+        data_buf.put((byte) VALUE_0X35);
+        //
+        data_buf.put((byte) 0x1);
+        //
+        data_buf.put((byte) 0x2);
+        // should be 4 bytes
+        try
+        {
+            data_buf.put(HelperGeneric.hex_to_bytes(m.message_id_tox), 0,VALUE_4);
+        }
+        catch (Exception e)
+        {
+            data_buf.put((byte) 0x0);
+            data_buf.put((byte) 0x0);
+            data_buf.put((byte) 0x0);
+            data_buf.put((byte) 0x0);
+        }
+        // should be 32 bytes
+        try
+        {
+            data_buf.put(HelperGeneric.hex_to_bytes(m.tox_group_peer_pubkey), 0, VALUE_32);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            for(int jj=0;jj<VALUE_32;jj++)
+            {
+                data_buf.put((byte) 0x0);
+            }
+        }
+        //
+        // unix timestamp
+        long timestamp_tmp = (m.sent_timestamp / VALUE_1000);
+        // Log.i(TAG,"send_ngch_syncmsg:outgoing_timestamp=" + timestamp_tmp);
+        ByteBuffer temp_buffer = ByteBuffer.allocate(VALUE_8);
+        temp_buffer.putLong(timestamp_tmp).order(ByteOrder.BIG_ENDIAN);
+        temp_buffer.position(VALUE_4);
+        data_buf.put(temp_buffer);
+    }
+
     // FLOW group-file | out | wrap | build file packet -> native tox_group_send_custom_private_packet
     private static void send_ngch_syncfile(final String group_identifier, final String peer_pubkey, final GroupMessage m)
     {
@@ -2341,147 +2417,13 @@ public class HelperGroup
             final int data_length = (int)data_length_;
             ByteBuffer data_buf = ByteBuffer.allocateDirect(data_length);
 
-            data_buf.rewind();
-            //
-            data_buf.put((byte) VALUE_0X66);
-            data_buf.put((byte) VALUE_0X77);
-            data_buf.put((byte) VALUE_0X88);
-            data_buf.put((byte) VALUE_0X11);
-            data_buf.put((byte) VALUE_0X34);
-            data_buf.put((byte) VALUE_0X35);
-            //
-            data_buf.put((byte) 0x1);
-            //
-            data_buf.put((byte) VALUE_0X3);
-            // should be 32 bytes
-            try
-            {
-                data_buf.put(HelperGeneric.hex_to_bytes(m.msg_id_hash), 0,VALUE_32);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-                for(int jj=0;jj<VALUE_32;jj++)
-                {
-                    data_buf.put((byte) 0x0);
-                }
-            }
-            // should be 32 bytes
-            try
-            {
-                data_buf.put(HelperGeneric.hex_to_bytes(m.tox_group_peer_pubkey), 0, VALUE_32);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-                for(int jj=0;jj<VALUE_32;jj++)
-                {
-                    data_buf.put((byte) 0x0);
-                }
-            }
-            //
-            // unix timestamp
-            long timestamp_tmp = (m.sent_timestamp / VALUE_1000);
-            Log.i(TAG,"send_ngch_syncfile:outgoing_timestamp=" + timestamp_tmp);
-            ByteBuffer temp_buffer = ByteBuffer.allocate(VALUE_8);
-            temp_buffer.putLong(timestamp_tmp).order(ByteOrder.BIG_ENDIAN);
-            temp_buffer.position(VALUE_4);
-            data_buf.put(temp_buffer);
-            //Log.i(TAG,"send_ngch_syncmsg:send_ts_bytes:" +
-            //          HelperGeneric.bytesToHex(temp_buffer.array(), temp_buffer.arrayOffset(), temp_buffer.limit()));
-            //
-            byte[] fn = "peer".getBytes(StandardCharsets.UTF_8);
-            try
-            {
-                final String peer_name = tox_group_peer_get_name__wrapper(m.group_identifier, m.tox_group_peer_pubkey);
-                if (peer_name.getBytes(StandardCharsets.UTF_8).length > TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES)
-                {
-                    fn = Arrays.copyOfRange(peer_name.getBytes(StandardCharsets.UTF_8),0,TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES);
-                }
-                else
-                {
-                    fn = peer_name.getBytes(StandardCharsets.UTF_8);
-                }
-            }
-            catch(Exception e)
-            {
-            }
-            data_buf.put(fn);
-            for (int k=0;k<(TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES - fn.length);k++)
-            {
-                // fill with null bytes up to TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES for the peername
-                data_buf.put((byte) 0x0);
-            }
-            //
-            //
-            //
-            byte[] filename_bytes = "image.jpg".getBytes(StandardCharsets.UTF_8);
-            try
-            {
-                if (m.file_name.getBytes(StandardCharsets.UTF_8).length > TOX_MAX_FILENAME_LENGTH)
-                {
-                    filename_bytes = Arrays.copyOfRange(m.file_name.getBytes(StandardCharsets.UTF_8),0,TOX_MAX_FILENAME_LENGTH);
-                }
-                else
-                {
-                    filename_bytes = m.file_name.getBytes(StandardCharsets.UTF_8);
-                }
-            }
-            catch(Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            try
-            {
-                Log.i(TAG,"send_ngch_syncmsg:send_ts_bytes:filename_bytes=" +
-                      HelperGeneric.bytesToHex(filename_bytes, 0, filename_bytes.length));
-            }
-            catch(Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            data_buf.put(filename_bytes);
-            for (int k=0;k<(TOX_MAX_FILENAME_LENGTH - filename_bytes.length);k++)
-            {
-                // fill with null bytes up to TOX_MAX_FILENAME_LENGTH for the peername
-                data_buf.put((byte) 0x0);
-            }
+            fill_syncfile_header(m, data_buf);
+            fill_syncfile_data(m, data_buf);
             //
             //
             // -- now fill the file data --
 
-            byte[] file_raw_data = null;
-            if (m.direction == 1)
-            {
-                // outgoing file
-                java.io.FileInputStream inputStream = new java.io.FileInputStream(f2);
-                file_raw_data = new byte[(int)f2.length()];
-                inputStream.read(file_raw_data);
-                inputStream.close();
-            }
-            else
-            {
-                // incoming file
-                info.guardianproject.iocipher.FileInputStream inputStream = new info.guardianproject.iocipher.FileInputStream(f1);
-                file_raw_data = new byte[(int)f1.length()];
-                inputStream.read(file_raw_data);
-                inputStream.close();
-            }
-
-            data_buf.put(file_raw_data);
-            //
-            //
-            //
-            byte[] data = new byte[data_length];
-            data_buf.rewind();
-            data_buf.get(data);
-            // FLOW group-file | out | nat | tox_group_send_custom_private_packet (file bytes)
-            tox_group_send_custom_private_packet(tox_group_by_groupid__wrapper(group_identifier),
-                                                              get_group_peernum_from_peer_pubkey(group_identifier,
-                                                                                                 peer_pubkey), 1, data,
-                                                              data_length);  // kept for side effects (was assigned to unused variable "result")
+            send_syncfile_packet(group_identifier, peer_pubkey, m, f1, f2, data_length, data_buf);
             // Log.i(TAG, "send_ngch_syncfile: sending request:result=" + result);
         }
         catch(Exception e)
@@ -2489,6 +2431,158 @@ public class HelperGroup
             e.printStackTrace();
             Log.i(TAG, "send_ngch_syncfile:EE:" + e.getMessage());
         }
+    }
+
+    /** Part of send_ngch_syncfile(): fills the header of a sync file packet. */
+    private static void fill_syncfile_header(final GroupMessage m, final ByteBuffer data_buf) throws Exception
+    {
+        data_buf.rewind();
+        //
+        data_buf.put((byte) VALUE_0X66);
+        data_buf.put((byte) VALUE_0X77);
+        data_buf.put((byte) VALUE_0X88);
+        data_buf.put((byte) VALUE_0X11);
+        data_buf.put((byte) VALUE_0X34);
+        data_buf.put((byte) VALUE_0X35);
+        //
+        data_buf.put((byte) 0x1);
+        //
+        data_buf.put((byte) VALUE_0X3);
+        // should be 32 bytes
+        try
+        {
+            data_buf.put(HelperGeneric.hex_to_bytes(m.msg_id_hash), 0,VALUE_32);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            for(int jj=0;jj<VALUE_32;jj++)
+            {
+                data_buf.put((byte) 0x0);
+            }
+        }
+        // should be 32 bytes
+        try
+        {
+            data_buf.put(HelperGeneric.hex_to_bytes(m.tox_group_peer_pubkey), 0, VALUE_32);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            for(int jj=0;jj<VALUE_32;jj++)
+            {
+                data_buf.put((byte) 0x0);
+            }
+        }
+        //
+        // unix timestamp
+        long timestamp_tmp = (m.sent_timestamp / VALUE_1000);
+        Log.i(TAG,"send_ngch_syncfile:outgoing_timestamp=" + timestamp_tmp);
+        ByteBuffer temp_buffer = ByteBuffer.allocate(VALUE_8);
+        temp_buffer.putLong(timestamp_tmp).order(ByteOrder.BIG_ENDIAN);
+        temp_buffer.position(VALUE_4);
+        data_buf.put(temp_buffer);
+    }
+
+    /** Part of send_ngch_syncfile(): fills the file data of a sync file packet. */
+    private static void fill_syncfile_data(final GroupMessage m, final ByteBuffer data_buf) throws Exception
+    {
+        //Log.i(TAG,"send_ngch_syncmsg:send_ts_bytes:" +
+        //          HelperGeneric.bytesToHex(temp_buffer.array(), temp_buffer.arrayOffset(), temp_buffer.limit()));
+        //
+        byte[] fn = "peer".getBytes(StandardCharsets.UTF_8);
+        try
+        {
+            final String peer_name = tox_group_peer_get_name__wrapper(m.group_identifier, m.tox_group_peer_pubkey);
+            if (peer_name.getBytes(StandardCharsets.UTF_8).length > TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES)
+            {
+                fn = Arrays.copyOfRange(peer_name.getBytes(StandardCharsets.UTF_8),0,TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES);
+            }
+            else
+            {
+                fn = peer_name.getBytes(StandardCharsets.UTF_8);
+            }
+        }
+        catch(Exception e)
+        {
+        }
+        data_buf.put(fn);
+        for (int k=0;k<(TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES - fn.length);k++)
+        {
+            // fill with null bytes up to TOX_NGC_HISTORY_SYNC_MAX_PEERNAME_BYTES for the peername
+            data_buf.put((byte) 0x0);
+        }
+        //
+        //
+        //
+        byte[] filename_bytes = "image.jpg".getBytes(StandardCharsets.UTF_8);
+        try
+        {
+            if (m.file_name.getBytes(StandardCharsets.UTF_8).length > TOX_MAX_FILENAME_LENGTH)
+            {
+                filename_bytes = Arrays.copyOfRange(m.file_name.getBytes(StandardCharsets.UTF_8),0,TOX_MAX_FILENAME_LENGTH);
+            }
+            else
+            {
+                filename_bytes = m.file_name.getBytes(StandardCharsets.UTF_8);
+            }
+        }
+        catch(Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        try
+        {
+            Log.i(TAG,"send_ngch_syncmsg:send_ts_bytes:filename_bytes=" +
+                  HelperGeneric.bytesToHex(filename_bytes, 0, filename_bytes.length));
+        }
+        catch(Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        data_buf.put(filename_bytes);
+        for (int k=0;k<(TOX_MAX_FILENAME_LENGTH - filename_bytes.length);k++)
+        {
+            // fill with null bytes up to TOX_MAX_FILENAME_LENGTH for the peername
+            data_buf.put((byte) 0x0);
+        }
+    }
+
+    /** Part of send_ngch_syncfile(): sends the sync file packet to the peer. */
+    private static void send_syncfile_packet(final String group_identifier, final String peer_pubkey, final GroupMessage m, final info.guardianproject.iocipher.File f1, final java.io.File f2, final int data_length, final ByteBuffer data_buf) throws Exception
+    {
+        byte[] file_raw_data = null;
+        if (m.direction == 1)
+        {
+            // outgoing file
+            java.io.FileInputStream inputStream = new java.io.FileInputStream(f2);
+            file_raw_data = new byte[(int)f2.length()];
+            inputStream.read(file_raw_data);
+            inputStream.close();
+        }
+        else
+        {
+            // incoming file
+            info.guardianproject.iocipher.FileInputStream inputStream = new info.guardianproject.iocipher.FileInputStream(f1);
+            file_raw_data = new byte[(int)f1.length()];
+            inputStream.read(file_raw_data);
+            inputStream.close();
+        }
+
+        data_buf.put(file_raw_data);
+        //
+        //
+        //
+        byte[] data = new byte[data_length];
+        data_buf.rewind();
+        data_buf.get(data);
+        // FLOW group-file | out | nat | tox_group_send_custom_private_packet (file bytes)
+        tox_group_send_custom_private_packet(tox_group_by_groupid__wrapper(group_identifier),
+                                                          get_group_peernum_from_peer_pubkey(group_identifier,
+                                                                                             peer_pubkey), 1, data,
+                                                          data_length);  // kept for side effects (was assigned to unused variable "result")
     }
 
     static void handle_incoming_sync_group_message(final long group_number, final long peer_id, final byte[] data, final long length)
@@ -2916,75 +3010,7 @@ public class HelperGroup
             String filename_corrected = get_incoming_filetransfer_local_filename(filename, group_id.toLowerCase());
 
             GroupMessage m = new GroupMessage();
-            m.is_new = do_badge_update;
-            m.tox_group_peer_pubkey = original_sender_peerpubkey;
-            m.direction = 0; // msg received
-            m.TOX_MESSAGE_TYPE = 0;
-            m.read = false;
-            m.tox_group_peername = peer_name;
-            m.private_message = 0;
-            m.group_identifier = group_id.toLowerCase();
-            m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_FILE.value;
-            m.rcvd_timestamp = System.currentTimeMillis();
-            m.sent_timestamp = timestamp;
-            m.text = filename_corrected + "\n" + file_byte_buf.length + " bytes";
-            m.message_id_tox = "";
-            m.was_synced = true;
-            m.TRIFA_SYNC_TYPE = aTRIFA_SYNC_TYPE;
-            m.path_name = VFS_PREFIX + VFS_FILE_DIR + "/" + m.group_identifier + "/";
-            m.file_name = filename_corrected;
-            m.filename_fullpath = m.path_name + m.file_name;
-            m.storage_frame_work = false;
-            m.msg_id_hash = message_id_hash;
-            m.filesize = file_byte_buf.length;
-            m.tox_group_peer_pubkey_syncer_01 = syncer_pubkey;
-
-            m.tox_group_peer_role = -1;
-            try
-            {
-                int peer_role_get = tox_group_peer_get_role(tox_group_by_groupid__wrapper(group_identifier),
-                                                            get_group_peernum_from_peer_pubkey(group_identifier, original_sender_peerpubkey));
-                if (peer_role_get >= 0)
-                {
-                    m.tox_group_peer_role = peer_role_get;
-                }
-
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
-
-            info.guardianproject.iocipher.File f1 = new info.guardianproject.iocipher.File(
-                    m.path_name + "/" + m.file_name);
-            info.guardianproject.iocipher.File f2 = new info.guardianproject.iocipher.File(f1.getParent());
-            f2.mkdirs();
-
-            save_group_incoming_file(m.path_name, m.file_name, file_byte_buf, 0, file_byte_buf.length);
-
-            if (group_message_list_activity != null)
-            {
-                if (group_message_list_activity.get_current_group_id().equals(group_id.toLowerCase()))
-                {
-                    insert_into_group_message_db(m, true);
-                }
-                else
-                {
-                    insert_into_group_message_db(m, false);
-                }
-            }
-            else
-            {
-                long new_msg_id = insert_into_group_message_db(m, false);
-                Log.i(TAG, "group_file_add_from_sync:new_msg_id=" + new_msg_id);
-            }
-
-            HelperFriend.add_all_friends_clear_wrapper(0);
-            if (m.is_new && !do_notification)
-            {
-                HelperMsgNotification.set_unread_count_for_key(m.group_identifier,
-                                                               (HelperMsgNotification.get_unread_count_for_key(m.group_identifier) + 1));
-            }
+            save_synced_group_file(group_identifier, syncer_pubkey, original_sender_peerpubkey, file_byte_buf, peer_name, timestamp, message_id_hash, aTRIFA_SYNC_TYPE, filename_corrected, m, do_notification, do_badge_update, group_id);
             if (do_notification)
             {
                 change_msg_notification(NOTIFICATION_EDIT_ACTION_ADD.value, m.group_identifier, groupname, m.text);
@@ -2993,6 +3019,80 @@ public class HelperGroup
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** Part of group_file_add_from_sync(): saves a synced group file message. */
+    private static void save_synced_group_file(final String group_identifier, final String syncer_pubkey, final String original_sender_peerpubkey, final byte[] file_byte_buf, final String peer_name, final long timestamp, final String message_id_hash, final int aTRIFA_SYNC_TYPE, final String filename_corrected, final GroupMessage m, final boolean do_notification, final boolean do_badge_update, final String group_id) throws Exception
+    {
+        m.is_new = do_badge_update;
+        m.tox_group_peer_pubkey = original_sender_peerpubkey;
+        m.direction = 0; // msg received
+        m.TOX_MESSAGE_TYPE = 0;
+        m.read = false;
+        m.tox_group_peername = peer_name;
+        m.private_message = 0;
+        m.group_identifier = group_id.toLowerCase();
+        m.TRIFA_MESSAGE_TYPE = TRIFA_MSG_FILE.value;
+        m.rcvd_timestamp = System.currentTimeMillis();
+        m.sent_timestamp = timestamp;
+        m.text = filename_corrected + "\n" + file_byte_buf.length + " bytes";
+        m.message_id_tox = "";
+        m.was_synced = true;
+        m.TRIFA_SYNC_TYPE = aTRIFA_SYNC_TYPE;
+        m.path_name = VFS_PREFIX + VFS_FILE_DIR + "/" + m.group_identifier + "/";
+        m.file_name = filename_corrected;
+        m.filename_fullpath = m.path_name + m.file_name;
+        m.storage_frame_work = false;
+        m.msg_id_hash = message_id_hash;
+        m.filesize = file_byte_buf.length;
+        m.tox_group_peer_pubkey_syncer_01 = syncer_pubkey;
+
+        m.tox_group_peer_role = -1;
+        try
+        {
+            int peer_role_get = tox_group_peer_get_role(tox_group_by_groupid__wrapper(group_identifier),
+                                                        get_group_peernum_from_peer_pubkey(group_identifier, original_sender_peerpubkey));
+            if (peer_role_get >= 0)
+            {
+                m.tox_group_peer_role = peer_role_get;
+            }
+
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        info.guardianproject.iocipher.File f1 = new info.guardianproject.iocipher.File(
+                m.path_name + "/" + m.file_name);
+        info.guardianproject.iocipher.File f2 = new info.guardianproject.iocipher.File(f1.getParent());
+        f2.mkdirs();
+
+        save_group_incoming_file(m.path_name, m.file_name, file_byte_buf, 0, file_byte_buf.length);
+
+        if (group_message_list_activity != null)
+        {
+            if (group_message_list_activity.get_current_group_id().equals(group_id.toLowerCase()))
+            {
+                insert_into_group_message_db(m, true);
+            }
+            else
+            {
+                insert_into_group_message_db(m, false);
+            }
+        }
+        else
+        {
+            long new_msg_id = insert_into_group_message_db(m, false);
+            Log.i(TAG, "group_file_add_from_sync:new_msg_id=" + new_msg_id);
+        }
+
+        HelperFriend.add_all_friends_clear_wrapper(0);
+        if (m.is_new && !do_notification)
+        {
+            HelperMsgNotification.set_unread_count_for_key(m.group_identifier,
+                                                           (HelperMsgNotification.get_unread_count_for_key(m.group_identifier) + 1));
         }
     }
 
