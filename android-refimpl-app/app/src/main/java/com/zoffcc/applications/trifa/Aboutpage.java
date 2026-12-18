@@ -88,6 +88,22 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
         }
     }
 
+    /** Adds one row to the about page: the name of a library that opens its website. */
+    private void add_library_link(final AboutPage aboutPage, final String title, final String url)
+    {
+        try
+        {
+            final Element element = new Element();
+            element.setTitle(title);
+            element.setIntent(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            aboutPage.addItem(element);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     private void buildAboutPage()
     {
         try
@@ -101,7 +117,6 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
 
             //  --------------------------------
             Element el2 = null;
-            Intent link2 = null;
             //  --------------------------------
             //  --------------------------------
             //  --------------------------------
@@ -111,155 +126,55 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
             el2.setIconDrawable(R.drawable.about_icon_github);
             aboutPage.addItem(el2);
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.mikepenz:materialdrawer");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/mikepenz/MaterialDrawer"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.mikepenz:materialdrawer", "https://github.com/mikepenz/MaterialDrawer");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.mikepenz:google-material-typeface");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/mikepenz/Android-Iconics"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.mikepenz:google-material-typeface", "https://github.com/mikepenz/Android-Iconics");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.mikepenz:fontawesome-typeface");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/mikepenz/Android-Iconics"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.mikepenz:fontawesome-typeface", "https://github.com/mikepenz/Android-Iconics");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.mikepenz:material-design-iconic-typeface");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/mikepenz/Android-Iconics"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.mikepenz:material-design-iconic-typeface", "https://github.com/mikepenz/Android-Iconics");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.google.zxing:core");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/zxing/zxing"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.google.zxing:core", "https://github.com/zxing/zxing");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.github.piasy:rxandroidaudio");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Piasy/RxAndroidAudio"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.github.piasy:rxandroidaudio", "https://github.com/Piasy/RxAndroidAudio");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.daimajia.swipelayout:library");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/daimajia/AndroidSwipeLayout"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.daimajia.swipelayout:library", "https://github.com/daimajia/AndroidSwipeLayout");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.github.zoff99:pkgs_guardianprojectIOCipher");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/zoff99/pkgs_guardianprojectIOCipher"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.github.zoff99:pkgs_guardianprojectIOCipher", "https://github.com/zoff99/pkgs_guardianprojectIOCipher");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.github.zoff99:pkgs_zoffccAndroidJDBC");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/zoff99/pkgs_zoffccAndroidJDBC"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.github.zoff99:pkgs_zoffccAndroidJDBC", "https://github.com/zoff99/pkgs_zoffccAndroidJDBC");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.github.zoff99:pkgs_hotchemiPermissionsdispatcher");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/zoff99/pkgs_hotchemiPermissionsdispatcher"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.github.zoff99:pkgs_hotchemiPermissionsdispatcher", "https://github.com/zoff99/pkgs_hotchemiPermissionsdispatcher");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.github.angads25:filepicker");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Angads25/android-filepicker"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.github.angads25:filepicker", "https://github.com/Angads25/android-filepicker");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("io.github.l4digital:fastscroll");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/L4Digital/FastScroll"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "io.github.l4digital:fastscroll", "https://github.com/L4Digital/FastScroll");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.vanniktech:emoji-google");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/vanniktech/Emoji"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.vanniktech:emoji-google", "https://github.com/vanniktech/Emoji");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.github.bumptech.glide:glide");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/bumptech/glide"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.github.bumptech.glide:glide", "https://github.com/bumptech/glide");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.github.zoff99:pkgs_ToxAndroidRefImpl");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/zoff99/pkgs_ToxAndroidRefImpl"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.github.zoff99:pkgs_ToxAndroidRefImpl", "https://github.com/zoff99/pkgs_ToxAndroidRefImpl");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("info.guardianproject.netcipher");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/guardianproject/NetCipher"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "info.guardianproject.netcipher", "https://github.com/guardianproject/NetCipher");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.google.code.gson");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/google/gson"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.google.code.gson", "https://github.com/google/gson");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.github.medyo:android-about-page");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/medyo/android-about-page"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.github.medyo:android-about-page", "https://github.com/medyo/android-about-page");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("de.hdodenhof:circleimageview");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/hdodenhof/CircleImageView"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "de.hdodenhof:circleimageview", "https://github.com/hdodenhof/CircleImageView");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("me.zhanghai.android.patternlock:library");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/zhanghai/PatternLock"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "me.zhanghai.android.patternlock:library", "https://github.com/zhanghai/PatternLock");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.github.zoff99:pkgs_armchaAutoLinkTextView");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/zoff99/pkgs_armchaAutoLinkTextView"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.github.zoff99:pkgs_armchaAutoLinkTextView", "https://github.com/zoff99/pkgs_armchaAutoLinkTextView");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.squareup.okhttp3");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/square/okhttp"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.squareup.okhttp3", "https://github.com/square/okhttp");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.daimajia.numberprogressbar");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/daimajia/NumberProgressBar"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.daimajia.numberprogressbar", "https://github.com/daimajia/NumberProgressBar");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.github.lawloretienne:discreteslider");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/lawloretienne/DiscreteSlider"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.github.lawloretienne:discreteslider", "https://github.com/lawloretienne/DiscreteSlider");
             //  --------------------------------
-            el2 = new Element();
-            el2.setTitle("com.github.YarikSOffice:lingver");
-            link2 = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/YarikSOffice/lingver"));
-            el2.setIntent(link2);
-            aboutPage.addItem(el2);
+            add_library_link(aboutPage, "com.github.YarikSOffice:lingver", "https://github.com/YarikSOffice/lingver");
             //  --------------------------------
             //  --------- used libs ------------
 
