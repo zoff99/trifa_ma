@@ -791,56 +791,7 @@ public class ProfileActivity extends AppCompatActivity
             {
                 try
                 {
-                    String fileName1 = null;
-
-                    try
-                    {
-                        DocumentFile documentFile = DocumentFile.fromSingleUri(this.getApplicationContext(),
-                                                                               data.getData());
-                        fileName1 = documentFile.getName();
-                        ContentResolver cr = getApplicationContext().getContentResolver();
-                        Cursor metaCursor = cr.query(data.getData(), null, null, null, null);
-                        if (metaCursor != null)
-                        {
-                            try
-                            {
-                                if (metaCursor.moveToFirst())
-                                {
-                                    int j;
-                                    for (j = 0; j < metaCursor.getColumnNames().length; j++)
-                                    {
-                                        if (!(metaCursor.getColumnName(j).equals(
-                                                DocumentsContract.Document.COLUMN_DISPLAY_NAME)))
-                                        {
-                                            continue;
-                                        }
-                                        if (!(metaCursor.getString(j) != null))
-                                        {
-                                            continue;
-                                        }
-                                        if (!(metaCursor.getString(j).length() > 0))
-                                        {
-                                            continue;
-                                        }
-                                        fileName1 = metaCursor.getString(j);
-
-
-
-                                    }
-                                }
-                            }
-                            finally
-                            {
-                                metaCursor.close();
-                            }
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-
-                    final String fileName_ = fileName1;
+                    final String fileName_ = get_picked_file_name(data);
 
                     if (fileName_ != null)
                     {
@@ -886,6 +837,62 @@ public class ProfileActivity extends AppCompatActivity
                 }
             }
         }
+    }
+
+    /** Part of onActivityResult(): finds the file name of the picked file. */
+    private String get_picked_file_name(final Intent data) throws Exception
+    {
+        String fileName1 = null;
+
+        try
+        {
+            DocumentFile documentFile = DocumentFile.fromSingleUri(this.getApplicationContext(),
+                                                                   data.getData());
+            fileName1 = documentFile.getName();
+            ContentResolver cr = getApplicationContext().getContentResolver();
+            Cursor metaCursor = cr.query(data.getData(), null, null, null, null);
+            if (metaCursor != null)
+            {
+                try
+                {
+                    if (metaCursor.moveToFirst())
+                    {
+                        int j;
+                        for (j = 0; j < metaCursor.getColumnNames().length; j++)
+                        {
+                            if (!(metaCursor.getColumnName(j).equals(
+                                    DocumentsContract.Document.COLUMN_DISPLAY_NAME)))
+                            {
+                                continue;
+                            }
+                            if (!(metaCursor.getString(j) != null))
+                            {
+                                continue;
+                            }
+                            if (!(metaCursor.getString(j).length() > 0))
+                            {
+                                continue;
+                            }
+                            fileName1 = metaCursor.getString(j);
+
+
+
+                        }
+                    }
+                }
+                finally
+                {
+                    metaCursor.close();
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        final String fileName_ = fileName1;
+        return fileName_;
     }
 
     /** Part of onActivityResult(): scales and saves the picked avatar. */
