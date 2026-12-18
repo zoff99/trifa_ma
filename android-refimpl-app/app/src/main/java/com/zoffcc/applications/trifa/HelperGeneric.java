@@ -231,6 +231,16 @@ public class HelperGeneric
     static final int PUBKEY_SHORT_UI_ID_LEN = 6;
     static final int PUBKEY_SHORT_UI_NAME_LEN = 5;
 
+    // Human readable byte sizes for the UI (see format_bytes_for_ui).
+    // One step is 1024 bytes. A shown number never has 4 digits: from 1000
+    // on, the next unit is used ("1.0 MB" instead of "1023 KB").
+    private static final long BYTES_UI_UNIT_STEP = 1024L;
+    private static final double BYTES_UI_NEXT_UNIT_FROM = 1000.0;
+    // below this value one decimal is shown ("2.4 MB"), from it a whole number ("842 MB")
+    private static final double BYTES_UI_ONE_DECIMAL_BELOW = 9.95;
+    private static final double BYTES_UI_TENTHS = 10.0;
+    private static final String[] BYTES_UI_UNITS = {"B", "KB", "MB", "GB", "TB"};
+
     private static final String TAG = "trifa.Hlp.Generic";
 
     /*
@@ -6020,5 +6030,77 @@ public class HelperGeneric
             e.printStackTrace();
             return "";
         }
+    }
+
+    /**
+     * Human readable size for the UI, the same on every screen.
+     * <p>
+     * Rules: 1 KB = 1024 bytes. One decimal below 10, a whole number from 10.
+     * A number never has 4 digits: from 1000 on the next unit is used.
+     * The decimal sign is always a dot. Units are not translated.
+     * <p>
+     * Examples: 12 -> "12 B", 2500 -> "2.4 KB", 1048000 -> "1.0 MB",
+     * 13212057 -> "13 MB", 1610612736 -> "1.5 GB". Negative -> "0 B".
+     * <p>
+     * Only for showing to the user, never for storing or parsing.
+     */
+    static String format_bytes_for_ui(long bytes)
+    {
+        try
+        {
+            if (bytes < 0)
+            {
+                bytes = 0;
+            }
+            double value = bytes;
+            int unit = 0;
+            // go to the next unit while the shown number would be 1000 or more
+            while ((unit < (BYTES_UI_UNITS.length - 1)) && (shown_number(value, unit) >= BYTES_UI_NEXT_UNIT_FROM))
+            {
+                value = value / BYTES_UI_UNIT_STEP;
+                unit = unit + 1;
+            }
+            if (unit == 0)
+            {
+                return bytes + " " + BYTES_UI_UNITS[0];
+            }
+            if (value < BYTES_UI_ONE_DECIMAL_BELOW)
+            {
+                return String.format(java.util.Locale.US, "%.1f %s", value, BYTES_UI_UNITS[unit]);
+            }
+            return Math.round(value) + " " + BYTES_UI_UNITS[unit];
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            return bytes + " " + BYTES_UI_UNITS[0];
+        }
+    }
+
+    /**
+     * Human readable speed for the UI, same rules as format_bytes_for_ui(),
+     * for example "2.4 MB/s". Negative or not a number -> "0 B/s".
+     */
+    static String format_bytes_per_second_for_ui(double bytes_per_second)
+    {
+        if ((Double.isNaN(bytes_per_second)) || (bytes_per_second < 0))
+        {
+            bytes_per_second = 0;
+        }
+        return format_bytes_for_ui(Math.round(bytes_per_second)) + "/s";
+    }
+
+    /** The number format_bytes_for_ui() would show for this value and unit (after rounding). */
+    private static double shown_number(double value, int unit)
+    {
+        if (unit == 0)
+        {
+            return value;
+        }
+        if (value < BYTES_UI_ONE_DECIMAL_BELOW)
+        {
+            return Math.round(value * BYTES_UI_TENTHS) / BYTES_UI_TENTHS;
+        }
+        return Math.round(value);
     }
 }
