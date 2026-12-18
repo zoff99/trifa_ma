@@ -1,57 +1,15 @@
 package com.zoffcc.applications.trifa;
 
-import android.os.Build;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
-import androidx.core.view.ViewCompat;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.animation.Animation;
-import android.widget.LinearLayout;
 
 public class ViewUtil
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int VALUE_11 = 11;
-
-    public static void setY(final @NonNull View v, final int y)
-    {
-        if (Build.VERSION.SDK_INT >= VALUE_11)
-        {
-            ViewCompat.setY(v, y);
-        }
-        else
-        {
-            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
-            params.topMargin = y;
-            v.setLayoutParams(params);
-        }
-    }
-
-    public static float getY(final @NonNull View v)
-    {
-        if (Build.VERSION.SDK_INT >= VALUE_11)
-        {
-            return ViewCompat.getY(v);
-        }
-        else
-        {
-            return ((ViewGroup.MarginLayoutParams) v.getLayoutParams()).topMargin;
-        }
-    }
-
-    public static float getX(final @NonNull View v)
-    {
-        if (Build.VERSION.SDK_INT >= VALUE_11)
-        {
-            return ViewCompat.getX(v);
-        }
-        else
-        {
-            return ((LinearLayout.LayoutParams) v.getLayoutParams()).leftMargin;
-        }
-    }
 
 
     @SuppressWarnings("unchecked")
