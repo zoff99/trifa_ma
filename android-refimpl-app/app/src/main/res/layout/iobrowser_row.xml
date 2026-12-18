@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal">
@@ -21,7 +22,7 @@
         android:layout_gravity="center_vertical"
         android:layout_weight="100"
         android:gravity="left"
-        android:text="YYYYYYYYYY"
+        tools:text="YYYYYYYYYY"
         android:textSize="16sp"
         android:textStyle="bold" />
 
@@ -33,7 +34,7 @@
         android:layout_weight="0"
         android:gravity="right"
         android:paddingRight="8dp"
-        android:text="100KB"
+        tools:text="100KB"
         android:textSize="16sp"
         android:textStyle="bold" />
 
