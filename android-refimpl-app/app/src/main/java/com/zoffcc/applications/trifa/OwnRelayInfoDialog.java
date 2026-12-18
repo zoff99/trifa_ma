@@ -8,8 +8,6 @@
  */
 package com.zoffcc.applications.trifa;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
@@ -19,7 +17,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 
@@ -70,7 +67,7 @@ final class OwnRelayInfoDialog
                 @Override
                 public void onClick(View v)
                 {
-                    copy_to_clipboard(context, pubkey);
+                    ClipboardHelper.copy_text(context, pubkey);
                 }
             });
 
@@ -137,17 +134,5 @@ final class OwnRelayInfoDialog
         {
             dot.getBackground().mutate().setColorFilter(color, PorterDuff.Mode.SRC_IN);
         }
-    }
-
-    private static void copy_to_clipboard(Context context, String text)
-    {
-        if (text == null)
-        {
-            return;
-        }
-
-        ClipboardManager cm = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-        cm.setPrimaryClip(ClipData.newPlainText("tox", text));
-        Toast.makeText(context, R.string.info_copied, Toast.LENGTH_SHORT).show();
     }
 }
