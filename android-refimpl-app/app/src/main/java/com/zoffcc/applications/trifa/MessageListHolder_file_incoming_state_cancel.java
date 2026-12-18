@@ -150,6 +150,17 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
             ft_file_icon.setVisibility(View.VISIBLE);
             ft_preview_image.setVisibility(View.GONE);
             try_to_open_incoming_encrypted_file(message, ft_preview_container);
+
+            if (is_video && VFS_ENCRYPT && ChatVideoBubble.can_show(mime, message.filename_fullpath))
+            {
+                // one large picture with a play mark instead of the file row, tap opens the viewer.
+                // The file row above stays set up: it comes back if the video gives no picture
+                final Intent viewer_intent = ChatVideoBubble.viewer_intent(context, message.filename_fullpath,
+                                                                           false);
+                viewer_intent.putExtra("friend_pubkey", message.tox_friendpubkey);
+                ChatVideoBubble.show(itemView, message.filename_fullpath, viewer_intent,
+                                     layout_message_container, onclick_listener, onlongclick_listener, false);
+            }
         }
     }
 
