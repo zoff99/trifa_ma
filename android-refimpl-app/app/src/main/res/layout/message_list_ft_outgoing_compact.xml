@@ -115,14 +115,34 @@
                             android:visibility="gone" />
                     </LinearLayout>
 
-                    <!-- finished image: one large picture instead of the file row (blueprint sheet 07) -->
-                    <ImageView
-                        android:id="@+id/ft_big_image"
+                    <!-- finished image or video: one large picture instead of the file row (blueprint sheet 07).
+                         The frame is as high as its content, so it takes no room while both views are gone. -->
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/chat_ft_big_image_height"
-                        android:contentDescription="@string/chat_ft_preview"
-                        android:scaleType="centerCrop"
-                        android:visibility="gone" />
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:id="@+id/ft_big_image"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/chat_ft_big_image_height"
+                            android:contentDescription="@string/chat_ft_preview"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+
+                        <!-- videos: play icon (26dp) in a dark circle in the middle of the picture,
+                             the same mark as on the Media tab. It takes no taps, they go to the picture. -->
+                        <ImageView
+                            android:id="@+id/ft_big_image_play"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/chat_thumb_play_bg"
+                            android:importantForAccessibility="no"
+                            android:padding="7dp"
+                            android:visibility="gone"
+                            app:srcCompat="@drawable/chat_ic_play"
+                            app:tint="@android:color/white" />
+                    </FrameLayout>
 
                     <!-- finished audio: only the player instead of the file row, above the time row -->
                     <com.zoffcc.applications.trifa.ChatVoicePlayerView
