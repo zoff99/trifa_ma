@@ -25,7 +25,7 @@
         app:srcCompat="@drawable/chat_ic_play"
         app:tint="@android:color/white" />
 
-    <!-- top bar: file name, show in chat (back: the phone's back button) -->
+    <!-- top bar: VFS badge, file name, show in chat (back: the phone's back button) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -38,6 +38,26 @@
         android:paddingTop="4dp"
         android:paddingEnd="4dp"
         android:paddingBottom="4dp">
+
+        <!-- VFS badge: only shown for videos in the encrypted VFS -->
+        <TextView
+            android:id="@+id/chat_video_vfs_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/chat_vfs_badge_bg"
+            android:drawablePadding="3dp"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center_vertical"
+            android:paddingStart="6dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="2dp"
+            android:text="@string/vfs_badge"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:visibility="gone"
+            app:drawableStartCompat="@drawable/chat_ic_vfs_lock" />
 
         <TextView
             android:id="@+id/chat_video_title"

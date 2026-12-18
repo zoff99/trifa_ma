@@ -156,6 +156,17 @@ public class ChatVideoPlayerActivity extends AppCompatActivity implements Textur
         duration_view = findViewById(R.id.chat_video_duration);
         seek_bar.setMax(SEEK_BAR_MAX);
 
+        // green "VFS" badge before the file name: the video is in the encrypted VFS
+        try
+        {
+            final boolean in_vfs = (ChatVoiceWaveformExtractor.sourceOf(path) == ChatVoiceWaveformExtractor.SOURCE_VFS);
+            findViewById(R.id.chat_video_vfs_badge).setVisibility(in_vfs ? View.VISIBLE : View.GONE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
         final View show_in_chat = findViewById(R.id.chat_video_show_in_chat);
         if (message_id >= 0)
         {
