@@ -243,6 +243,56 @@ public class HelperFullImport
         runFullImportBody(activity, zip_uri, password, import_id, zip_check, zip_restore, tox_stopped, run_start_ms, app_context);
     }
 
+    /** What the validation pass found in the import zip. Nothing is changed while it is filled. */
+    private static final class ZipScan
+    {
+        final Set<String> entry_names = new HashSet<>();
+        String settings_json = null;
+        boolean has_outgoing_entries = false;
+        int entry_count = 0;
+        int directory_count = 0;
+    }
+
+    /**
+     * Validation pass: reads every entry of the import zip once and notes what
+     * is there. Changes nothing on the phone.
+     *
+     * @throws Exception when an entry has an unsafe outgoing path
+     */
+    private static ZipScan scan_zip_entries(final Activity activity, final long import_id, final ZipInputStream zip_check,
+                                            final Context app_context) throws Exception
+    {
+        final ZipScan scan = new ZipScan();
+        LocalFileHeader header;
+        while ((header = zip_check.getNextEntry()) != null)
+        {
+            scan.entry_count++;
+            String name = header.getFileName();
+            String safe_name = log_zip_entry(import_id, scan.entry_count, header, name);
+
+            if (header.isDirectory())
+            {
+                scan.directory_count++;
+                FullImportLog.info("validation directory skipped: import_id=" + import_id +
+                                   " name=" + safe_name);
+                continue;
+            }
+
+            if (name.startsWith(FULL_EXPORT_OUTGOING_ENTRY_PREFIX))
+            {
+                if (!is_safe_outgoing_entry_name(name))
+                {
+                    FullImportLog.error("validation failed: unsafe outgoing entry, import_id=" + import_id);
+                    throw new Exception(activity.getString(R.string.full_import_error_invalid));
+                }
+                scan.has_outgoing_entries = true;
+            }
+
+            scan.settings_json = read_settings_entry(import_id, zip_check, app_context, scan.entry_names, scan.settings_json, name, safe_name);
+        }
+        return scan;
+    }
+
     /**
      * Decides where one entry of the import zip is written to.
      * <p>
@@ -294,44 +344,14 @@ public class HelperFullImport
         {
             // ---------- 1. validation pass: read the zip, change nothing ----------
             FullImportLog.info("validation begin: import_id=" + import_id);
-            Set<String> entry_names = new HashSet<>();
-            String settings_json = null;
-            boolean has_outgoing_entries = false;
-            int entry_count = 0;
-            int directory_count = 0;
-
             zip_check = open_zip_stream(activity, zip_uri, password);
-            LocalFileHeader header;
-            while ((header = zip_check.getNextEntry()) != null)
-            {
-                entry_count++;
-                String name = header.getFileName();
-                String safe_name = log_zip_entry(import_id, entry_count, header, name);
-
-                if (header.isDirectory())
-                {
-                    directory_count++;
-                    FullImportLog.info("validation directory skipped: import_id=" + import_id +
-                                       " name=" + safe_name);
-                    continue;
-                }
-
-                if (name.startsWith(FULL_EXPORT_OUTGOING_ENTRY_PREFIX))
-                {
-                    if (!is_safe_outgoing_entry_name(name))
-                    {
-                        FullImportLog.error("validation failed: unsafe outgoing entry, import_id=" + import_id);
-                        throw new Exception(activity.getString(R.string.full_import_error_invalid));
-                    }
-                    has_outgoing_entries = true;
-                }
-
-                settings_json = read_settings_entry(import_id, zip_check, app_context, entry_names, settings_json, name, safe_name);
-            }
+            final ZipScan scan = scan_zip_entries(activity, import_id, zip_check, app_context);
             close_zip_stream(zip_check);
             zip_check = null;
 
-            ArrayList<JsonObject> checked_settings = check_entries_and_settings(activity, import_id, run_start_ms, entry_names, settings_json, has_outgoing_entries, entry_count, directory_count);
+            ArrayList<JsonObject> checked_settings = check_entries_and_settings(activity, import_id, run_start_ms, scan.entry_names,
+                                                                               scan.settings_json, scan.has_outgoing_entries,
+                                                                               scan.entry_count, scan.directory_count);
             zip_restore = open_zip_stream(activity, zip_uri, password);
             tox_stopped = close_database_for_import(import_id, tox_stopped, app_context);
 
@@ -354,6 +374,7 @@ public class HelperFullImport
             int restore_entry_count = 0;
             int restored_file_count = 0;
             int skipped_file_count = 0;
+            LocalFileHeader header;
             while ((header = zip_restore.getNextEntry()) != null)
             {
                 restore_entry_count++;
