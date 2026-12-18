@@ -90,18 +90,6 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
     View f_notification_area = null;
     private ViewGroup f_conf_container_parent;
 
-    synchronized static void remove_progress_dialog()
-    {
-        try
-        {
-            fl_loading_progressbar.setVisibility(View.GONE);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
     public GroupListHolder(View itemView, Context c)
     {
         super(itemView);
