@@ -307,9 +307,6 @@ public class HelperFullExport
         catch (Exception e)
         {
             e.printStackTrace();
-            // a disk-full error during writing also ends up here.
-            // the partial file in the selected folder is removed below,
-            // so the disk gets some room again.
             error_text = activity.getString(R.string.full_export_error_generic, e.getMessage());
         }
         finally
