@@ -2151,4 +2151,32 @@ final class ChatUI
         return result;
     }
 
+    /**
+     * True for the key press that sends the typed message: Enter (also on the
+     * number pad) going down without Shift. Shift + Enter makes a new line.
+     */
+    static boolean is_send_key_event(final android.view.KeyEvent event)
+    {
+        try
+        {
+            if (event.getAction() != android.view.KeyEvent.ACTION_DOWN)
+            {
+                return false;
+            }
+
+            final int key_code = event.getKeyCode();
+            if ((key_code != android.view.KeyEvent.KEYCODE_ENTER) &&
+                (key_code != android.view.KeyEvent.KEYCODE_NUMPAD_ENTER))
+            {
+                return false;
+            }
+
+            return !event.isShiftPressed();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return false;
+    }
 }
