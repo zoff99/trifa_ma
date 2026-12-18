@@ -104,76 +104,7 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
 
             photoView.setImageResource(R.drawable.round_loading_animation);
 
-            try
-            {
-                // Compromise: Load up to the configured limit for crisp zooming, but cap memory to prevent OOMs
-                RequestOptions req_options = new RequestOptions()
-                        .override(MAX_IMAGE_RESOLUTION_PX, MAX_IMAGE_RESOLUTION_PX)
-                        .downsample(DownsampleStrategy.CENTER_INSIDE);
-                String path = msg.filename_fullpath;
-                String uriStr = msg.getfile_uri();
-                if (uriStr == null || uriStr.isEmpty())
-                {
-                    uriStr = path;
-                }
-
-                boolean is_uri = uriStr.startsWith("content://") || uriStr.startsWith("file://");
-
-                if (msg.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
-                {
-                    if (is_uri)
-                    {
-                        GlideApp.with(activity)
-                                .load(Uri.parse(uriStr))
-                                .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                                .skipMemoryCache(false)
-                                .apply(req_options)
-                                .placeholder(R.drawable.round_loading_animation)
-                                .error(R.drawable.round_loading_animation)
-                                .into(photoView);
-                    }
-                    else
-                    {
-                        GlideApp.with(activity)
-                                .load(new java.io.File(path))
-                                .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                                .skipMemoryCache(false)
-                                .apply(req_options)
-                                .placeholder(R.drawable.round_loading_animation)
-                                .error(R.drawable.round_loading_animation)
-                                .into(photoView);
-                    }
-                }
-                else
-                {
-                    if (is_uri)
-                    {
-                        GlideApp.with(activity)
-                                .load(Uri.parse(uriStr))
-                                .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                                .skipMemoryCache(false)
-                                .apply(req_options)
-                                .placeholder(R.drawable.round_loading_animation)
-                                .error(R.drawable.round_loading_animation)
-                                .into(photoView);
-                    }
-                    else
-                    {
-                        GlideApp.with(activity)
-                                .load(new info.guardianproject.iocipher.File(path))
-                                .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                                .skipMemoryCache(false)
-                                .apply(req_options)
-                                .placeholder(R.drawable.round_loading_animation)
-                                .error(R.drawable.round_loading_animation)
-                                .into(photoView);
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
+            load_image_with_glide(msg, activity);
 
             if (vfsIndicator != null)
             {
@@ -185,6 +116,88 @@ public class ImageViewerPagerAdapter extends RecyclerView.Adapter<ImageViewerPag
                 {
                     vfsIndicator.setVisibility(View.GONE);
                 }
+            }
+        }
+
+        /** Part of bind(): loads the image, limited in size to avoid running out of memory. */
+        private void load_image_with_glide(final Message_for_img msg, final ImageviewerActivity activity)
+        {
+            try
+            {
+                try
+                {
+                    // Compromise: Load up to the configured limit for crisp zooming, but cap memory to prevent OOMs
+                    RequestOptions req_options = new RequestOptions()
+                            .override(MAX_IMAGE_RESOLUTION_PX, MAX_IMAGE_RESOLUTION_PX)
+                            .downsample(DownsampleStrategy.CENTER_INSIDE);
+                    String path = msg.filename_fullpath;
+                    String uriStr = msg.getfile_uri();
+                    if (uriStr == null || uriStr.isEmpty())
+                    {
+                        uriStr = path;
+                    }
+
+                    boolean is_uri = uriStr.startsWith("content://") || uriStr.startsWith("file://");
+
+                    if (msg.direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
+                    {
+                        if (is_uri)
+                        {
+                            GlideApp.with(activity)
+                                    .load(Uri.parse(uriStr))
+                                    .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+                                    .skipMemoryCache(false)
+                                    .apply(req_options)
+                                    .placeholder(R.drawable.round_loading_animation)
+                                    .error(R.drawable.round_loading_animation)
+                                    .into(photoView);
+                        }
+                        else
+                        {
+                            GlideApp.with(activity)
+                                    .load(new java.io.File(path))
+                                    .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+                                    .skipMemoryCache(false)
+                                    .apply(req_options)
+                                    .placeholder(R.drawable.round_loading_animation)
+                                    .error(R.drawable.round_loading_animation)
+                                    .into(photoView);
+                        }
+                    }
+                    else
+                    {
+                        if (is_uri)
+                        {
+                            GlideApp.with(activity)
+                                    .load(Uri.parse(uriStr))
+                                    .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+                                    .skipMemoryCache(false)
+                                    .apply(req_options)
+                                    .placeholder(R.drawable.round_loading_animation)
+                                    .error(R.drawable.round_loading_animation)
+                                    .into(photoView);
+                        }
+                        else
+                        {
+                            GlideApp.with(activity)
+                                    .load(new info.guardianproject.iocipher.File(path))
+                                    .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+                                    .skipMemoryCache(false)
+                                    .apply(req_options)
+                                    .placeholder(R.drawable.round_loading_animation)
+                                    .error(R.drawable.round_loading_animation)
+                                    .into(photoView);
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
             }
         }
     }
