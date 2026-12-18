@@ -171,7 +171,7 @@ public class ConferenceMessageListHolder_text_outgoing_read extends RecyclerView
 
 
 
-            if (is_only_emojis_cached_local(m.text))
+            if (ConferenceMessagelistAdapter.is_only_emojis_for_row(getAdapterPosition(), m.text))
             {
                 // text consits only of emojis -> increase size
                 textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
@@ -249,23 +249,4 @@ public class ConferenceMessageListHolder_text_outgoing_read extends RecyclerView
             return res.ret_value;
         }
     };
-
-    private boolean is_only_emojis_cached_local(String text)
-    {
-        try
-        {
-            if ((MainActivity.conference_message_list_fragment != null) && (MainActivity.conference_message_list_fragment.adapter != null))
-            {
-                int pos = getAdapterPosition();
-                if (pos != RecyclerView.NO_POSITION)
-                {
-                    return MainActivity.conference_message_list_fragment.adapter.is_only_emojis_cached(pos, text);
-                }
-            }
-        }
-        catch (Exception ignored)
-        {
-        }
-        return com.vanniktech.emoji.EmojiUtils.isOnlyEmojis(text);
-    }
 }
