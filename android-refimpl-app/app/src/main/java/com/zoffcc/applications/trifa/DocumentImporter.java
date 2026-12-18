@@ -162,61 +162,7 @@ public class DocumentImporter
         // the file is NOT copied anywhere.
         if (pendingUriCallback != null)
         {
-            final UriPickCallback callback = pendingUriCallback;
-            pendingUriCallback = null;
-            if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null)
-            {
-                FullImportLog.warn("DocumentImporter URI pick cancelled or invalid: result_code=" + resultCode +
-                                   " data_present=" + (data != null) +
-                                   " uri_present=" + (data != null && data.getData() != null));
-
-                boolean posted = mainHandler.post(new Runnable()
-                {
-                    @Override
-                    public void run()
-                    {
-                        FullImportLog.info("DocumentImporter invoking onError callback: callback=" +
-                                           FullImportLog.object_id(callback));
-                        try
-                        {
-                            callback.onError("File selection cancelled");
-                        }
-                        catch (RuntimeException e)
-                        {
-                            FullImportLog.error("DocumentImporter onError callback threw", e);
-                            throw e;
-                        }
-                    }
-                });
-                FullImportLog.info("DocumentImporter onError callback posted=" + posted);
-            }
-            else
-            {
-                final Uri picked_uri = data.getData();
-                FullImportLog.info("DocumentImporter URI pick succeeded: zip_uri=" +
-                                   FullImportLog.describe_uri(picked_uri));
-
-                boolean posted = mainHandler.post(new Runnable()
-                {
-                    @Override
-                    public void run()
-                    {
-                        FullImportLog.info("DocumentImporter invoking onUriPicked callback: callback=" +
-                                           FullImportLog.object_id(callback) +
-                                           " zip_uri=" + FullImportLog.describe_uri(picked_uri));
-                        try
-                        {
-                            callback.onUriPicked(picked_uri);
-                        }
-                        catch (RuntimeException e)
-                        {
-                            FullImportLog.error("DocumentImporter onUriPicked callback threw", e);
-                            throw e;
-                        }
-                    }
-                });
-                FullImportLog.info("DocumentImporter onUriPicked callback posted=" + posted);
-            }
+            import_selected_document(resultCode, data);
             return true;
         }
 
@@ -351,5 +297,72 @@ public class DocumentImporter
         }).start();
 
         return true;
+    }
+
+    /** Part of handleActivityResult(): imports the document the user picked. */
+    private void import_selected_document(final int resultCode, final Intent data)
+    {
+        try
+        {
+            final UriPickCallback callback = pendingUriCallback;
+            pendingUriCallback = null;
+            if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null)
+            {
+                FullImportLog.warn("DocumentImporter URI pick cancelled or invalid: result_code=" + resultCode +
+                                   " data_present=" + (data != null) +
+                                   " uri_present=" + (data != null && data.getData() != null));
+
+                boolean posted = mainHandler.post(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        FullImportLog.info("DocumentImporter invoking onError callback: callback=" +
+                                           FullImportLog.object_id(callback));
+                        try
+                        {
+                            callback.onError("File selection cancelled");
+                        }
+                        catch (RuntimeException e)
+                        {
+                            FullImportLog.error("DocumentImporter onError callback threw", e);
+                            throw e;
+                        }
+                    }
+                });
+                FullImportLog.info("DocumentImporter onError callback posted=" + posted);
+            }
+            else
+            {
+                final Uri picked_uri = data.getData();
+                FullImportLog.info("DocumentImporter URI pick succeeded: zip_uri=" +
+                                   FullImportLog.describe_uri(picked_uri));
+
+                boolean posted = mainHandler.post(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        FullImportLog.info("DocumentImporter invoking onUriPicked callback: callback=" +
+                                           FullImportLog.object_id(callback) +
+                                           " zip_uri=" + FullImportLog.describe_uri(picked_uri));
+                        try
+                        {
+                            callback.onUriPicked(picked_uri);
+                        }
+                        catch (RuntimeException e)
+                        {
+                            FullImportLog.error("DocumentImporter onUriPicked callback threw", e);
+                            throw e;
+                        }
+                    }
+                });
+                FullImportLog.info("DocumentImporter onUriPicked callback posted=" + posted);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 }
