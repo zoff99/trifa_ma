@@ -186,67 +186,7 @@ public class HelperFriend
             @Override
             public void run()
             {
-                try
-                {
-                    orma.updateFriendList().
-                            TOX_CONNECTION(0).
-                            execute();
-                }
-                catch (Exception e)
-                {
-                }
-
-                try
-                {
-                    orma.updateFriendList().
-                            TOX_CONNECTION_real(0).
-                            execute();
-                }
-                catch (Exception e)
-                {
-                }
-
-                try
-                {
-                    orma.updateFriendList().
-                            TOX_CONNECTION_on_off(0).
-                            execute();
-                }
-                catch (Exception e)
-                {
-                }
-
-                try
-                {
-                    orma.updateFriendList().
-                            TOX_CONNECTION_on_off_real(0).
-                            execute();
-                }
-                catch (Exception e)
-                {
-                }
-
-                try
-                {
-                    orma.updateFriendList().
-                            last_online_timestampEq(LAST_ONLINE_TIMSTAMP_ONLINE_NOW).
-                            last_online_timestamp(System.currentTimeMillis()).
-                            execute();
-                }
-                catch (Exception e)
-                {
-                }
-
-                try
-                {
-                    orma.updateFriendList().
-                            last_online_timestamp_realEq(LAST_ONLINE_TIMSTAMP_ONLINE_NOW).
-                            last_online_timestamp_real(System.currentTimeMillis()).
-                            execute();
-                }
-                catch (Exception e)
-                {
-                }
+                set_all_friends_offline_2();
 
                 // ------ DEBUG ------
                 // ------ set all friends to "never" seen online ------
@@ -270,6 +210,79 @@ public class HelperFriend
                 }
                 catch (Exception e)
                 {
+                }
+            }
+
+            /** Part of run(): marks all friends as offline in the database. */
+            private void set_all_friends_offline_2()
+            {
+                try
+                {
+                    try
+                    {
+                        orma.updateFriendList().
+                                TOX_CONNECTION(0).
+                                execute();
+                    }
+                    catch (Exception e)
+                    {
+                    }
+
+                    try
+                    {
+                        orma.updateFriendList().
+                                TOX_CONNECTION_real(0).
+                                execute();
+                    }
+                    catch (Exception e)
+                    {
+                    }
+
+                    try
+                    {
+                        orma.updateFriendList().
+                                TOX_CONNECTION_on_off(0).
+                                execute();
+                    }
+                    catch (Exception e)
+                    {
+                    }
+
+                    try
+                    {
+                        orma.updateFriendList().
+                                TOX_CONNECTION_on_off_real(0).
+                                execute();
+                    }
+                    catch (Exception e)
+                    {
+                    }
+
+                    try
+                    {
+                        orma.updateFriendList().
+                                last_online_timestampEq(LAST_ONLINE_TIMSTAMP_ONLINE_NOW).
+                                last_online_timestamp(System.currentTimeMillis()).
+                                execute();
+                    }
+                    catch (Exception e)
+                    {
+                    }
+
+                    try
+                    {
+                        orma.updateFriendList().
+                                last_online_timestamp_realEq(LAST_ONLINE_TIMSTAMP_ONLINE_NOW).
+                                last_online_timestamp_real(System.currentTimeMillis()).
+                                execute();
+                    }
+                    catch (Exception e)
+                    {
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
                 }
             }
         };
@@ -711,41 +724,54 @@ public class HelperFriend
                     return;
                 }
 
-                if (as_friends_relay)
-                {
-                    // add relay for friend to DB
-                    // Log.d(TAG, "add_friend_to_system:add_or_update_friend_relay");
-                    HelperRelay.add_or_update_friend_relay(friend_public_key, owner_public_key);
-                    // update friendlist on screen
-                    add_all_friends_clear_wrapper(SLEEP_MS_10);
-                }
-                else
-                {
-                    update_single_friend_in_friendlist_view(f);
-                }
+                add_friend_relay(f);
+            }
 
-                // ---- auto add all friends ----
-                // ---- auto add all friends ----
-                // ---- auto add all friends ----
-
+            /** Part of run(): adds the relay of a friend and refreshes the list. */
+            private void add_friend_relay(final FriendList f)
+            {
                 try
                 {
-                    Thread.sleep(SLEEP_MS_100);
+                    if (as_friends_relay)
+                    {
+                        // add relay for friend to DB
+                        // Log.d(TAG, "add_friend_to_system:add_or_update_friend_relay");
+                        HelperRelay.add_or_update_friend_relay(friend_public_key, owner_public_key);
+                        // update friendlist on screen
+                        add_all_friends_clear_wrapper(SLEEP_MS_10);
+                    }
+                    else
+                    {
+                        update_single_friend_in_friendlist_view(f);
+                    }
+
+                    // ---- auto add all friends ----
+                    // ---- auto add all friends ----
+                    // ---- auto add all friends ----
+
+                    try
+                    {
+                        Thread.sleep(SLEEP_MS_100);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    if (MainActivity.PREF__U_keep_nospam == false)
+                    {
+                        // ---- set new random nospam value after each added friend ----
+                        // ---- set new random nospam value after each added friend ----
+                        // ---- set new random nospam value after each added friend ----
+                        HelperGeneric.set_new_random_nospam_value();
+                        // ---- set new random nospam value after each added friend ----
+                        // ---- set new random nospam value after each added friend ----
+                        // ---- set new random nospam value after each added friend ----
+                    }
                 }
                 catch (Exception e)
                 {
                     e.printStackTrace();
-                }
-
-                if (MainActivity.PREF__U_keep_nospam == false)
-                {
-                    // ---- set new random nospam value after each added friend ----
-                    // ---- set new random nospam value after each added friend ----
-                    // ---- set new random nospam value after each added friend ----
-                    HelperGeneric.set_new_random_nospam_value();
-                    // ---- set new random nospam value after each added friend ----
-                    // ---- set new random nospam value after each added friend ----
-                    // ---- set new random nospam value after each added friend ----
                 }
             }
         };
@@ -1418,49 +1444,62 @@ public class HelperFriend
                     build();
         }
 
-        RequestBody formBody = new FormBody.Builder().
-                add("ping", "1").
-                build();
-
-        Request request = new Request.
-                Builder().
-                cacheControl(new CacheControl.Builder().noCache().build()).
-                url(pushurl_for_friend).
-                header("User-Agent", GENERIC_TOR_USERAGENT).
-                header("TTL", "" + GENERIC_UNIFIED_WEBPUSH_TTL_SECONDS).
-                header("Content-Encoding", GENERIC_UNIFIED_WEBPUSH_CONTENT_ENCODING).
-                post(formBody).
-                build();
-
-        try (Response response = client.newCall(request).execute())
-        {
-            Log.i(TAG, "friend_call_push_url"); // :url=" + pushurl_for_friend + " RES=" + response.code());
-            if (response.code() == VALUE_429)
-            {
-                // HINT: set timestamp of last 429 HTTP code (Error Too Many Requests)
-                ping_push_blocker_cache.put(pushurl_for_friend, System.currentTimeMillis());
-                if (ping_push_blocker_cache.size() >= VALUE_20000)
-                {
-                    // HINT: too many entries. just clear the hasmap.
-                    // but probably nobody will have 20k friends in this app in sum?
-                    ping_push_blocker_cache.clear();
-                }
-            }
-            else if ((response.code() < VALUE_300) && (response.code() > VALUE_199))
-            {
-                    if (update_message_flag)
-                    {
-                        update_message_in_db_sent_push_set(friend_pubkey, message_timestamp_circa);
-                    }
-            }
-        }
-        catch (Exception e1)
-        {
-            Log.i(TAG, "friend_call_push_url:EE1:" + e1.getMessage());
-            e1.printStackTrace();
-        }
+        call_push_url(friend_pubkey, pushurl_for_friend, message_timestamp_circa, update_message_flag, client);
 
         return false;
+    }
+
+    /** Part of friend_do_actual_weburl_call(): calls the push url of a friend and checks the answer. */
+    private static void call_push_url(final String friend_pubkey, final String pushurl_for_friend, final long message_timestamp_circa, final boolean update_message_flag, final OkHttpClient client)
+    {
+        try
+        {
+            RequestBody formBody = new FormBody.Builder().
+                    add("ping", "1").
+                    build();
+
+            Request request = new Request.
+                    Builder().
+                    cacheControl(new CacheControl.Builder().noCache().build()).
+                    url(pushurl_for_friend).
+                    header("User-Agent", GENERIC_TOR_USERAGENT).
+                    header("TTL", "" + GENERIC_UNIFIED_WEBPUSH_TTL_SECONDS).
+                    header("Content-Encoding", GENERIC_UNIFIED_WEBPUSH_CONTENT_ENCODING).
+                    post(formBody).
+                    build();
+
+            try (Response response = client.newCall(request).execute())
+            {
+                Log.i(TAG, "friend_call_push_url"); // :url=" + pushurl_for_friend + " RES=" + response.code());
+                if (response.code() == VALUE_429)
+                {
+                    // HINT: set timestamp of last 429 HTTP code (Error Too Many Requests)
+                    ping_push_blocker_cache.put(pushurl_for_friend, System.currentTimeMillis());
+                    if (ping_push_blocker_cache.size() >= VALUE_20000)
+                    {
+                        // HINT: too many entries. just clear the hasmap.
+                        // but probably nobody will have 20k friends in this app in sum?
+                        ping_push_blocker_cache.clear();
+                    }
+                }
+                else if ((response.code() < VALUE_300) && (response.code() > VALUE_199))
+                {
+                        if (update_message_flag)
+                        {
+                            update_message_in_db_sent_push_set(friend_pubkey, message_timestamp_circa);
+                        }
+                }
+            }
+            catch (Exception e1)
+            {
+                Log.i(TAG, "friend_call_push_url:EE1:" + e1.getMessage());
+                e1.printStackTrace();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // FLOW push | out | proc | trigger wake-up push to offline friend
