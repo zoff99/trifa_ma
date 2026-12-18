@@ -329,26 +329,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
                         e.printStackTrace();
                     }
 
-                    if ((f1 != null) && (fl_temp.avatar_pathname != null))
-                    {
-                        if (f1.length() > 0)
-                        {
-                            // img_avatar.setVisibility(View.VISIBLE);
-                            // Log.i(TAG, "have_avatar_for_pubkey:001");
-                            final RequestOptions glide_options = new RequestOptions().fitCenter();
-                            GlideApp.
-                                    with(context).
-                                    load(f1).
-                                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                                    skipMemoryCache(false).
-                                    signature(StringSignature2(
-                                            "_conf_avatar_" + fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename +
-                                            "_" + fl_temp.avatar_update_timestamp)).
-                                    apply(glide_options).
-                                    into(img_avatar);
-                            // Log.i(TAG, "have_avatar_for_pubkey:002");
-                        }
-                    }
+                    load_peer_avatar(fl_temp, f1);
                 }
             }
         }
@@ -367,6 +348,31 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
         bindSystemMessageAvatar(m, have_avatar_for_pubkey, smiley_face);
 
         HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    /** Part of bindMessageList(): loads the avatar of the peer. */
+    private void load_peer_avatar(final FriendList fl_temp, final info.guardianproject.iocipher.File f1) throws Exception
+    {
+        if ((f1 != null) && (fl_temp.avatar_pathname != null))
+        {
+            if (f1.length() > 0)
+            {
+                // img_avatar.setVisibility(View.VISIBLE);
+                // Log.i(TAG, "have_avatar_for_pubkey:001");
+                final RequestOptions glide_options = new RequestOptions().fitCenter();
+                GlideApp.
+                        with(context).
+                        load(f1).
+                        diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                        skipMemoryCache(false).
+                        signature(StringSignature2(
+                                "_conf_avatar_" + fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename +
+                                "_" + fl_temp.avatar_update_timestamp)).
+                        apply(glide_options).
+                        into(img_avatar);
+                // Log.i(TAG, "have_avatar_for_pubkey:002");
+            }
+        }
     }
 
     /** Part of bindMessageList(): shows the text and avatar of an incoming message. */
