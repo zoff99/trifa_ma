@@ -613,80 +613,7 @@ public class ConferenceMessageListFragment extends Fragment
                 data_values.clear();
             }
 
-            List<com.zoffcc.applications.sorm.ConferenceMessage> ml = null;
-            boolean show_load_all_dummy = false;
-            int older_messages_count = 0;
-
-            if ((paging) && (!load_all_messages) &&
-                ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0)))
-            {
-                // ---- message load limit: only load the newest N messages ----
-                int count_messages = orma.selectFromConferenceMessage().
-                        conference_identifierEq(current_conf_id).
-                        tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                        count();
-
-                DebugLog.perf_log(TAG, "conference/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
-        perf_t = SystemClock.elapsedRealtime();
-                if (count_messages > PREF__message_paging_num_msgs_per_page)
-                {
-                    older_messages_count = count_messages - PREF__message_paging_num_msgs_per_page;
-
-                    ml = orma.selectFromConferenceMessage().
-                            conference_identifierEq(current_conf_id).
-                            tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                            orderBySent_timestampDesc().
-                            limit(PREF__message_paging_num_msgs_per_page).
-                            toList();
-
-                    if (ml != null)
-                    {
-                        Collections.reverse(ml);
-                    }
-
-                    show_load_all_dummy = true;
-                }
-                else
-                {
-                    ml = orma.selectFromConferenceMessage().
-                            conference_identifierEq(current_conf_id).
-                            tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                            orderBySent_timestampAsc().
-                            toList();
-                }
-                // ---- message load limit ----
-            }
-            else
-            {
-                if ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0))
-                {
-                    ml = orma.selectFromConferenceMessage().
-                            conference_identifierEq(current_conf_id).
-                            tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                            orderBySent_timestampAsc().
-                            toList();
-                }
-                else
-                {
-                    /*
-                     searching for case-IN-sensitive non ascii chars is not working:
-
-                     https://sqlite.org/lang_expr.html#like
-
-                     Important Note: SQLite only understands upper/lower case for ASCII characters by default.
-                     The LIKE operator is case sensitive by default for unicode characters that are beyond
-                     the ASCII range. For example, the expression 'a' LIKE 'A' is TRUE but 'æ' LIKE 'Æ' is FALSE
-                     */
-                    ml = orma.selectFromConferenceMessage().
-                            conference_identifierEq(current_conf_id).
-                            tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                            orderBySent_timestampAsc().
-                            textLike(get_sqlite_search_string(conf_search_messages_text)).
-                            toList();
-                }
-            }
-
-            perf_t = show_messages_and_scroll(stay_at_top, perf_t0, perf_t, ml, show_load_all_dummy, older_messages_count);
+            perf_t = load_and_show_messages(stay_at_top, paging, perf_t0, perf_t);
         }
         catch (Exception e)
         {
@@ -698,6 +625,93 @@ public class ConferenceMessageListFragment extends Fragment
         MainActivity.conference_message_list_dirty_while_away = false;
         DebugLog.incmsgflow_log(TAG, "conf/update_all: done dirty=false");
 
+    }
+
+    /** Part of update_all_messages(): loads the newest messages and shows them. */
+    private long load_and_show_messages(final boolean stay_at_top, final boolean paging, final long perf_t0, long perf_t) throws Exception
+    {
+        List<com.zoffcc.applications.sorm.ConferenceMessage> ml = null;
+        boolean show_load_all_dummy = false;
+        int older_messages_count = 0;
+
+        if ((paging) && (!load_all_messages) &&
+            ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0)))
+        {
+            // ---- message load limit: only load the newest N messages ----
+            int count_messages = orma.selectFromConferenceMessage().
+                    conference_identifierEq(current_conf_id).
+                    tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
+                    count();
+
+            DebugLog.perf_log(TAG, "conference/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        perf_t = SystemClock.elapsedRealtime();
+            if (count_messages > PREF__message_paging_num_msgs_per_page)
+            {
+                older_messages_count = count_messages - PREF__message_paging_num_msgs_per_page;
+
+                ml = load_newest_messages(ml);
+
+                show_load_all_dummy = true;
+            }
+            else
+            {
+                ml = orma.selectFromConferenceMessage().
+                        conference_identifierEq(current_conf_id).
+                        tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
+                        orderBySent_timestampAsc().
+                        toList();
+            }
+            // ---- message load limit ----
+        }
+        else
+        {
+            if ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0))
+            {
+                ml = orma.selectFromConferenceMessage().
+                        conference_identifierEq(current_conf_id).
+                        tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
+                        orderBySent_timestampAsc().
+                        toList();
+            }
+            else
+            {
+                /*
+                 searching for case-IN-sensitive non ascii chars is not working:
+
+                 https://sqlite.org/lang_expr.html#like
+
+                 Important Note: SQLite only understands upper/lower case for ASCII characters by default.
+                 The LIKE operator is case sensitive by default for unicode characters that are beyond
+                 the ASCII range. For example, the expression 'a' LIKE 'A' is TRUE but 'æ' LIKE 'Æ' is FALSE
+                 */
+                ml = orma.selectFromConferenceMessage().
+                        conference_identifierEq(current_conf_id).
+                        tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
+                        orderBySent_timestampAsc().
+                        textLike(get_sqlite_search_string(conf_search_messages_text)).
+                        toList();
+            }
+        }
+
+        perf_t = show_messages_and_scroll(stay_at_top, perf_t0, perf_t, ml, show_load_all_dummy, older_messages_count);
+        return perf_t;
+    }
+
+    /** Part of update_all_messages(): loads only the newest messages of the conference. */
+    private List<com.zoffcc.applications.sorm.ConferenceMessage> load_newest_messages(List<com.zoffcc.applications.sorm.ConferenceMessage> ml) throws Exception
+    {
+        ml = orma.selectFromConferenceMessage().
+                conference_identifierEq(current_conf_id).
+                tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
+                orderBySent_timestampDesc().
+                limit(PREF__message_paging_num_msgs_per_page).
+                toList();
+
+        if (ml != null)
+        {
+            Collections.reverse(ml);
+        }
+        return ml;
     }
 
     /** Part of update_all_messages(): marks the messages as read and counts all messages. */
