@@ -475,9 +475,6 @@ public class MessageListFragment extends Fragment
                                     toList();
                         }
                     }
-                    // Log.i(TAG, "loading data:001");
-                    // Log.i(TAG, "current_friendpublic_key:data_values=" + data_values);
-                    // Log.i(TAG, "current_friendpublic_key:data_values size=" + data_values.size());
                 }
             }
             catch (Exception e)
@@ -932,9 +929,6 @@ public class MessageListFragment extends Fragment
 
                 if (ml != null)
                 {
-                    // newest N via index tail scan (DESC + LIMIT), then reverse to ascending.
-                    // the old ASC + OFFSET walked and discarded all "older" rows on every open,
-                    // and its stale offset could miss messages arriving between COUNT and SELECT.
                     Collections.reverse(ml);
 
                     // dummy entry at the top: clicking it loads the full history
