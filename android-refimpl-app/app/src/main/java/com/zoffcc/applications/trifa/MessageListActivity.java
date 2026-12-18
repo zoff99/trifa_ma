@@ -20,10 +20,8 @@
 package com.zoffcc.applications.trifa;
 
 import android.os.SystemClock;
-import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.ContentResolver;
-import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
@@ -32,11 +30,9 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.DocumentsContract;
-import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -2771,150 +2767,6 @@ public class MessageListActivity extends AppCompatActivity
     }
 
     /**
-     * Get a file path from a Uri. This will get the the path for Storage Access
-     * Framework Documents, as well as the _data field for the MediaStore and
-     * other file-based ContentProviders.
-     *
-     * @param context The context.
-     * @param uri     The Uri to query.
-     * @author paulburke
-     */
-    @TargetApi(Build.VERSION_CODES.KITKAT)
-    public static String getPath(final Context context, final Uri uri)
-    {
-        final boolean isKitKat = Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT;
-
-        // DocumentProvider
-        if (isKitKat && DocumentsContract.isDocumentUri(context, uri))
-        {
-            Log.i(TAG, "getPath:001:uri=" + uri);
-
-            // ExternalStorageProvider
-            if (isExternalStorageDocument(uri))
-            {
-                Log.i(TAG, "getPath:002");
-                final String docId = DocumentsContract.getDocumentId(uri);
-                Log.i(TAG, "getPath:003:docId=" + docId);
-                final String[] split = docId.split(":");
-                Log.i(TAG, "getPath:004:split=" + split[0] + " " + split[1]);
-                final String type = split[0];
-                Log.i(TAG, "getPath:005:type=" + type);
-
-                if ("primary".equalsIgnoreCase(type))
-                {
-                    return Environment.getExternalStorageDirectory() + "/" + split[1];
-                }
-                else
-                {
-                    // TODO handle non-primary volumes
-                    try
-                    {
-                        String strSDCardPath = System.getenv("SECONDARY_STORAGE");
-                        Log.i(TAG, "getPath:SECONDARY_STORAGE=" + strSDCardPath);
-
-                        if ((strSDCardPath == null) || (strSDCardPath.length() == 0))
-                        {
-                            Log.i(TAG, "getPath:006");
-                            strSDCardPath = System.getenv("EXTERNAL_SDCARD_STORAGE");
-                            Log.i(TAG, "getPath:EXTERNAL_SDCARD_STORAGE=" + strSDCardPath);
-                        }
-
-                        if (strSDCardPath == null)
-                        {
-                            // ok, last try
-                            strSDCardPath = "/storage/" + type;
-                            return strSDCardPath + "/" + split[1];
-                        }
-
-                        //If may get a full path that is not the right one, even if we don't have the SD Card there.
-                        //We just need the "/mnt/extSdCard/" i.e and check if it's writable
-                        Log.i(TAG, "getPath:007");
-                        if (strSDCardPath != null)
-                        {
-                            return sdcard_path_from_parts(split, strSDCardPath);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                        Log.i(TAG, "getPath:EE3:" + e.getMessage());
-                    }
-                }
-            }
-            // DownloadsProvider
-            else if (isDownloadsDocument(uri))
-            {
-
-                final String id = DocumentsContract.getDocumentId(uri);
-                final Uri contentUri = ContentUris.withAppendedId(Uri.parse("content://downloads/public_downloads"),
-                                                                  Long.valueOf(id));
-
-                return getDataColumn(context, contentUri, null, null);
-            }
-            // MediaProvider
-            else if (isMediaDocument(uri))
-            {
-                final String docId = DocumentsContract.getDocumentId(uri);
-                final String[] split = docId.split(":");
-                Uri contentUri = content_uri_for_media_type(split);
-
-                final String selection = "_id=?";
-                final String[] selectionArgs = new String[]{split[1]};
-
-                return getDataColumn(context, contentUri, selection, selectionArgs);
-            }
-        }
-        // MediaStore (and general)
-        else if ("content".equalsIgnoreCase(uri.getScheme()))
-        {
-            return getDataColumn(context, uri, null, null);
-        }
-        // File
-        else if ("file".equalsIgnoreCase(uri.getScheme()))
-        {
-            return uri.getPath();
-        }
-
-        return null;
-    }
-
-    /** Part of getPath(): builds the sd card path from the parts of the document id. */
-    private static String sdcard_path_from_parts(final String[] split, String strSDCardPath) throws Exception
-    {
-        Log.i(TAG, "getPath:008");
-        if (strSDCardPath.contains(":"))
-        {
-            Log.i(TAG, "getPath:009");
-            strSDCardPath = strSDCardPath.substring(0, strSDCardPath.indexOf(":"));
-        }
-        // File externalFilePath = new File(strSDCardPath);
-        Log.i(TAG, "getPath:strSDCardPath=" + strSDCardPath);
-
-        return strSDCardPath + "/" + split[1];
-    }
-
-    /** Part of getPath(): returns the media uri for image, video or audio. */
-    private static Uri content_uri_for_media_type(final String[] split)
-    {
-        final String type = split[0];
-
-        Uri contentUri = null;
-        if ("image".equals(type))
-        {
-            contentUri = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
-        }
-        else if ("video".equals(type))
-        {
-            contentUri = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
-        }
-        else if ("audio".equals(type))
-        {
-            contentUri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
-        }
-        return contentUri;
-    }
-
-    /**
      * Get the value of the data column for this Uri. This is useful for
      * MediaStore Uris, and other file-based ContentProviders.
      *
@@ -2924,59 +2776,6 @@ public class MessageListActivity extends AppCompatActivity
      * @param selectionArgs (Optional) Selection arguments used in the query.
      * @return The value of the _data column, which is typically a file path.
      */
-
-    public static String getDataColumn(Context context, Uri uri, String selection, String[] selectionArgs)
-    {
-
-        Cursor cursor = null;
-        final String column = "_data";
-        final String[] projection = {column};
-
-        try
-        {
-            cursor = context.getContentResolver().query(uri, projection, selection, selectionArgs, null);
-            if (cursor != null && cursor.moveToFirst())
-            {
-                final int column_index = cursor.getColumnIndexOrThrow(column);
-                return cursor.getString(column_index);
-            }
-        }
-        finally
-        {
-            if (cursor != null)
-            {
-                cursor.close();
-            }
-        }
-        return null;
-    }
-
-    /**
-     * @param uri The Uri to check.
-     * @return Whether the Uri authority is ExternalStorageProvider.
-     */
-    public static boolean isExternalStorageDocument(Uri uri)
-    {
-        return "com.android.externalstorage.documents".equals(uri.getAuthority());
-    }
-
-    /**
-     * @param uri The Uri to check.
-     * @return Whether the Uri authority is DownloadsProvider.
-     */
-    public static boolean isDownloadsDocument(Uri uri)
-    {
-        return "com.android.providers.downloads.documents".equals(uri.getAuthority());
-    }
-
-    /**
-     * @param uri The Uri to check.
-     * @return Whether the Uri authority is MediaProvider.
-     */
-    public static boolean isMediaDocument(Uri uri)
-    {
-        return "com.android.providers.media.documents".equals(uri.getAuthority());
-    }
 
     static boolean onClick_message_helper(final View v, boolean is_selected, final Message message_)
     {
