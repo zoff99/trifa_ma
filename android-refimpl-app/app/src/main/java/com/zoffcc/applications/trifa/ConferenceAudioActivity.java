@@ -1167,6 +1167,23 @@ public class ConferenceAudioActivity extends AppCompatActivity
         // Log.d(TAG, "remove_group_all_users:002");
     }
 
+    /** Click listener for one peer row in the drawer: opens the peer info screen. */
+    private Drawer.OnDrawerItemClickListener open_peer_info_on_click(final String peer_pubkey)
+    {
+        return new Drawer.OnDrawerItemClickListener()
+        {
+            @Override
+            public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
+            {
+                Intent intent = new Intent(view.getContext(), ConferencePeerInfoActivity.class);
+                intent.putExtra("peer_pubkey", peer_pubkey);
+                intent.putExtra("conf_id", conf_id);
+                view.getContext().startActivity(intent);
+                return true;
+            }
+        };
+    }
+
     synchronized void add_group_user(final String peer_pubkey, final long peernum, String name)
     {
         try
@@ -1250,19 +1267,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                                                                               peer_pubkey).
                                         withIdentifier(peernum).
                                         withName(name3).
-                                        withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener()
-                                        {
-                                            @Override
-                                            public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
-                                            {
-                                                Intent intent = new Intent(view.getContext(),
-                                                                           ConferencePeerInfoActivity.class);
-                                                intent.putExtra("peer_pubkey", peer_pubkey);
-                                                intent.putExtra("conf_id", conf_id);
-                                                view.getContext().startActivity(intent);
-                                                return true;
-                                            }
-                                        });
+                                        withOnDrawerItemClickListener(open_peer_info_on_click(peer_pubkey));
                             }
                             catch (Exception e)
                             {
@@ -1271,19 +1276,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                                         withIdentifier(peernum).
                                         withName(name3).
                                         withIcon(GoogleMaterial.Icon.gmd_face).
-                                        withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener()
-                                        {
-                                            @Override
-                                            public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
-                                            {
-                                                Intent intent = new Intent(view.getContext(),
-                                                                           ConferencePeerInfoActivity.class);
-                                                intent.putExtra("peer_pubkey", peer_pubkey);
-                                                intent.putExtra("conf_id", conf_id);
-                                                view.getContext().startActivity(intent);
-                                                return true;
-                                            }
-                                        });
+                                        withOnDrawerItemClickListener(open_peer_info_on_click(peer_pubkey));
                             }
 
                             // Log.i(TAG, "conference_message_drawer.addItem:1:" + name3 + ":" + peernum);
