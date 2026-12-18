@@ -154,103 +154,10 @@ public class ConferenceMessageListActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         final long perf_t0 = SystemClock.elapsedRealtime();
         long perf_t = perf_t0;
-        Log.i(TAG, "onCreate:002");
-
-        amode = null;
-        amode_save_menu_item = null;
-        amode_info_menu_item = null;
-        selected_conference_messages.clear();
-
-        try
-        {
-            // reset search and filter flags, sooner
-            conf_search_messages_text = null;
-        }
-        catch (Exception e)
-        {
-        }
-
-        conferences_handler = new Handler(getMainLooper());
-        conferences_handler_s = conferences_handler;
-
-        Intent intent = getIntent();
-        conf_id = intent.getStringExtra("conf_id");
-        // Log.i(TAG, "onCreate:003:conf_id=" + conf_id + " conf_id_prev=" + conf_id_prev);
-        conf_id_prev = conf_id;
-
-        setContentView(R.layout.activity_conference_message_list);
-        HelperGeneric.perf_log(TAG, "conference/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        on_create_read_intent(perf_t);
         perf_t = SystemClock.elapsedRealtime();
 
-        MainActivity.conference_message_list_activity = this;
-
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-
-        final Drawable drawer_header_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_group).
-                color(getResources().getColor(R.color.md_dark_primary_text)).sizeDp(100);
-
-        conference_message_profile_item = new ProfileDrawerItem().
-                withName("Userlist").
-                withIcon(drawer_header_icon);
-
-        // Create the AccountHeader
-        buildConferenceDrawerHeader();
-
-
-        // peers_in_list_next_num = 1;
-        lookup_peer_listnum_pubkey.clear();
-
-        // create the drawer and remember the `Drawer` result object
-        buildConferenceDrawer(toolbar);
-
-
-        rootView = (ViewGroup) findViewById(R.id.emoji_bar);
-        ml_new_conf_message = (com.vanniktech.emoji.EmojiEditText) findViewById(R.id.ml_new_message);
-
-        messageSearchView = (SearchView) findViewById(R.id.conf_search_view_messages);
-        messageSearchView.setQueryHint(getString(R.string.messages_search_default_text));
-        messageSearchView.setIconifiedByDefault(true);
-
-        try
-        {
-            // reset search and filter flags
-            messageSearchView.setQuery("", false);
-            messageSearchView.setIconified(true);
-            conf_search_messages_text = null;
-        }
-        catch (Exception e)
-        {
-        }
-
-        // give focus to text input
-        ml_new_conf_message.requestFocus();
-        try
-        {
-            // hide softkeyboard initially
-            // since it takes a lot of screen space
-            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
-        }
-        catch (Exception e)
-        {
-        }
-
-        insert_emoji = (ImageView) findViewById(R.id.insert_emoji);
-        ml_maintext = (TextView) findViewById(R.id.ml_maintext);
-        adjust_header_font_size();
-        ml_icon = (ImageView) findViewById(R.id.ml_icon);
-        ml_status_icon = (ImageView) findViewById(R.id.ml_status_icon);
-        ml_phone_icon = (ImageButton) findViewById(R.id.ml_phone_icon);
-        ml_button_01 = (ImageButton) findViewById(R.id.ml_button_01);
-
-        ml_phone_icon.setVisibility(View.GONE);
-        // Conferences have no calls at all, so the video (camera) button in
-        // the top bar must not be shown either.
-        findViewById(R.id.ml_video_icon).setVisibility(View.GONE);
-        ml_status_icon.setVisibility(View.INVISIBLE);
-
-        ml_icon.setImageResource(R.drawable.circle_red);
-        set_conference_connection_status_icon();
+        on_create_setup_header();
 
         bindMessageSearchListener();
 
@@ -310,6 +217,125 @@ public class ConferenceMessageListActivity extends AppCompatActivity
 
         ChatUI.setup(this, ChatUI.CONFERENCE, messageSearchView);
         Log.i(TAG, "onCreate:099");
+    }
+
+    /** Part of onCreate(): reads the conference id and resets search flags. */
+    private void on_create_read_intent(final long perf_t)
+    {
+        try
+        {
+            Log.i(TAG, "onCreate:002");
+
+            amode = null;
+            amode_save_menu_item = null;
+            amode_info_menu_item = null;
+            selected_conference_messages.clear();
+
+            try
+            {
+                // reset search and filter flags, sooner
+                conf_search_messages_text = null;
+            }
+            catch (Exception e)
+            {
+            }
+
+            conferences_handler = new Handler(getMainLooper());
+            conferences_handler_s = conferences_handler;
+
+            Intent intent = getIntent();
+            conf_id = intent.getStringExtra("conf_id");
+            // Log.i(TAG, "onCreate:003:conf_id=" + conf_id + " conf_id_prev=" + conf_id_prev);
+            conf_id_prev = conf_id;
+
+            setContentView(R.layout.activity_conference_message_list);
+            HelperGeneric.perf_log(TAG, "conference/act:onCreate:setContentView(incl-fragment) +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up the toolbar and the header icons. */
+    private void on_create_setup_header()
+    {
+        try
+        {
+            MainActivity.conference_message_list_activity = this;
+
+            Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+
+            final Drawable drawer_header_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_group).
+                    color(getResources().getColor(R.color.md_dark_primary_text)).sizeDp(100);
+
+            conference_message_profile_item = new ProfileDrawerItem().
+                    withName("Userlist").
+                    withIcon(drawer_header_icon);
+
+            // Create the AccountHeader
+            buildConferenceDrawerHeader();
+
+
+            // peers_in_list_next_num = 1;
+            lookup_peer_listnum_pubkey.clear();
+
+            // create the drawer and remember the `Drawer` result object
+            buildConferenceDrawer(toolbar);
+
+
+            rootView = (ViewGroup) findViewById(R.id.emoji_bar);
+            ml_new_conf_message = (com.vanniktech.emoji.EmojiEditText) findViewById(R.id.ml_new_message);
+
+            messageSearchView = (SearchView) findViewById(R.id.conf_search_view_messages);
+            messageSearchView.setQueryHint(getString(R.string.messages_search_default_text));
+            messageSearchView.setIconifiedByDefault(true);
+
+            try
+            {
+                // reset search and filter flags
+                messageSearchView.setQuery("", false);
+                messageSearchView.setIconified(true);
+                conf_search_messages_text = null;
+            }
+            catch (Exception e)
+            {
+            }
+
+            // give focus to text input
+            ml_new_conf_message.requestFocus();
+            try
+            {
+                // hide softkeyboard initially
+                // since it takes a lot of screen space
+                getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+            }
+            catch (Exception e)
+            {
+            }
+
+            insert_emoji = (ImageView) findViewById(R.id.insert_emoji);
+            ml_maintext = (TextView) findViewById(R.id.ml_maintext);
+            adjust_header_font_size();
+            ml_icon = (ImageView) findViewById(R.id.ml_icon);
+            ml_status_icon = (ImageView) findViewById(R.id.ml_status_icon);
+            ml_phone_icon = (ImageButton) findViewById(R.id.ml_phone_icon);
+            ml_button_01 = (ImageButton) findViewById(R.id.ml_button_01);
+
+            ml_phone_icon.setVisibility(View.GONE);
+            // Conferences have no calls at all, so the video (camera) button in
+            // the top bar must not be shown either.
+            findViewById(R.id.ml_video_icon).setVisibility(View.GONE);
+            ml_status_icon.setVisibility(View.INVISIBLE);
+
+            ml_icon.setImageResource(R.drawable.circle_red);
+            set_conference_connection_status_icon();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----
