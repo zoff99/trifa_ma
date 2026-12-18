@@ -365,214 +365,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
-        // startActivity called from non-Activity context
-        Log.i(TAG, "onCreate:01");
-
-        stopConfGroupAudioService();
-
-        setupShowWhenLockedFlags();
-
-        // The accept screen is now visible (either started directly, or by
-        // the system through the full screen intent). Remove the ringing
-        // "Incoming call" notification, it has done its job.
-        HelperIncomingCallNotification.cancel(this);
-
-        super.onCreate(savedInstanceState);
-
-        incoming_aspect_layout_applied = false;
-        incoming_video_original_background = null;
-
-        calling_activity_start_ms = System.currentTimeMillis();
-
-        Log.i(TAG, "onCreate:02");
-
-        dh = new DetectHeadset(this);
-
-        // Read the renderer choices before inflating the call layout, so
-        // every new call uses the current settings even when it is started
-        // directly from the background service.
-        MainActivity.reload_incoming_video_preferences(
-                PreferenceManager.getDefaultSharedPreferences(getApplicationContext()));
-
-        setContentView(R.layout.activity_calling);
-        apply_fullscreen();
-
-        SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        PREF__video_play_delay_ms = settings_cs1.getInt(GLOBAL_PLAY_DELAY_SETTING_NAME, GLOBAL_INIT_PLAY_DELAY);
-        Log.i(TAG, "pref:get:PREF__video_play_delay_ms=" + PREF__video_play_delay_ms);
-        PREF__audio_play_volume_percent = settings_cs1.getInt("audio_play_volume_percent", VALUE_100);
-        Log.i(TAG, "pref:get:PREF__audio_play_volume_percent=" + PREF__audio_play_volume_percent);
-
-        top_text_line = (TextView) findViewById(R.id.top_text_line);
-        call_subtitle = (TextView) findViewById(R.id.call_subtitle);
-        call_status_time = (TextView) findViewById(R.id.call_status_time);
-        call_status_battery = (TextView) findViewById(R.id.call_status_battery);
-        update_custom_status();
-        accept_button = (ImageButton) findViewById(R.id.accept_button);
-        bottom_bar_view = findViewById(R.id.bottom);
-        answer_target_static = findViewById(R.id.call_answer_target);
-        decline_target_static = findViewById(R.id.call_decline_target);
-        decline_rail_static = findViewById(R.id.call_decline_rail);
-        decline_hint_static = findViewById(R.id.call_decline_hint);
-        audio_meters_view = findViewById(R.id.call_audio_meters);
-        decline_button = (ImageButton) findViewById(R.id.decline_button);
-        answer_target = (ImageView) findViewById(R.id.call_answer_target);
-        answer_rail = findViewById(R.id.call_answer_rail);
-        answer_hint = (TextView) findViewById(R.id.call_answer_hint);
-        setup_answer_drag();
-        camera_toggle_button = (ImageButton) findViewById(R.id.camera_toggle_button);
-        mute_button = (ImageButton) findViewById(R.id.mute_button);
-        video_box_aec_button = findViewById(R.id.video_box_aec_button);
-        quality_toggle_button = findViewById(R.id.quality_toggle_button);
-        aspect_toggle_button = (ImageButton) findViewById(R.id.aspect_toggle_button);
-        video_box_aec = findViewById(R.id.video_box_aec);
-        audio_device_icon = (ImageView) findViewById(R.id.audio_device_icon);
-        misc_button = (ImageButton) findViewById(R.id.misc_button);
-        misc_button_pad = (TextView) findViewById(R.id.misc_button_pad);
-        calling_friend_online_status = (View) findViewById(R.id.calling_friend_online_status);
-
-        int conn_status = tox_friend_get_connection_status(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey));
-        updateFriendOnlineStatusColor(conn_status);
-
-        audio_bar_in_v = (BarLevelDrawable) findViewById(R.id.audio_bar_in_v);
-        audio_bar_out_v = (BarLevelDrawable) findViewById(R.id.audio_bar_out_v);
-        audio_bar_in_v.setModernStyle(true);
-        audio_bar_out_v.setModernStyle(true);
-
-        if (PREF__window_security)
-        {
-            // prevent screenshots and also dont show the window content in recent activity screen
-            initializeScreenshotSecurity(this);
-        }
-
-        trifa_is_MicrophoneMute = false;
-        self_preview_hidden_by_user = false;
-        ca = this;
-
-        sensor_manager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-        proximity_sensor = sensor_manager.getDefaultSensor(Sensor.TYPE_PROXIMITY);
-        accelerometer_sensor = sensor_manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
-        pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-
-        callactivity_handler = new Handler(getMainLooper());
-        callactivity_handler_s = callactivity_handler;
-
-        // set volume control -------------
-        System.out.println("AVCS:MUSIC:0");
-        setupVolumeControlStream();
-
-        // set volume control -------------
-
-        mContentView = (CustomVideoImageView) findViewById(R.id.video_view);
-
-        // (5) optional SurfaceView for native incoming-video rendering (default on)
-        incoming_video_surface_view = (SurfaceView) findViewById(R.id.incoming_video_surface);
-        setupIncomingVideoSurfaceView();
-        update_incoming_video_surface_visibility();
-
-        calling_activity_top_viewgroup_vg = (ViewGroup) findViewById(R.id.calling_activity_top_viewgroup);
-        update_incoming_video_aspect_layout();
-
-        caller_avatar_view = (ImageView) findViewById(R.id.caller_avatar_view);
-        call_contact_avatar = (ImageView) findViewById(R.id.call_contact_avatar);
-        call_contact_pill = findViewById(R.id.call_contact_pill);
-
-        video_box_self_preview_01 = findViewById(R.id.video_box_self_preview_01);
-        self_preview_content = findViewById(R.id.call_self_preview_content);
-        video_box_left_top_01 = findViewById(R.id.video_box_left_top_01);
-        video_box_right_top_01 = findViewById(R.id.video_box_right_top_01);
-
-        video_box_self_preview_01.setVisibility(View.INVISIBLE);
-        setupVideoBoxSelfPreview01ClickListener();
-        video_box_left_top_01.setVisibility(View.INVISIBLE);
-        video_box_right_top_01.setVisibility(View.INVISIBLE);
-
-        volume_slider_seekbar_01 = (SeekBar) findViewById(R.id.volume_slider_seekbar);
-        box_right_volumeslider_01 = (View) findViewById(R.id.video_box_right_volumeslider_01);
-        call_volume_handle = findViewById(R.id.call_volume_handle);
-        call_volume_percent = (TextView) findViewById(R.id.call_volume_percent);
-        call_volume_rail = findViewById(R.id.call_volume_rail);
-        call_toggle_aec_button = findViewById(R.id.call_toggle_aec_button);
-        call_toggle_ns_button = findViewById(R.id.call_toggle_ns_button);
-        call_toggle_aec_icon = (ImageView) findViewById(R.id.call_toggle_aec_icon);
-        call_toggle_ns_icon = (ImageView) findViewById(R.id.call_toggle_ns_icon);
-        call_toggle_aec_dot = findViewById(R.id.call_toggle_aec_dot);
-        call_toggle_ns_dot = findViewById(R.id.call_toggle_ns_dot);
-        call_toggle_aec_label = (TextView) findViewById(R.id.call_toggle_aec_label);
-        call_toggle_ns_label = (TextView) findViewById(R.id.call_toggle_ns_label);
-
-        // Design C volume rail: closed by default, opened only by the edge handle.
-        box_right_volumeslider_01.setVisibility(View.GONE);
-        box_right_volumeslider_01.setAlpha(1.0f);
-        init_add_call_ui();
-        init_second_call_ui();
-
-        setup_volume_rail();
-        update_volume_percent_ui(PREF__audio_play_volume_percent);
-
-        setupVolumeSliderSeekbar01SeekBarChangeListener();
-
-
-        box_right_video_add_delay_slider_01 = (View) findViewById(R.id.video_box_right_video_add_delay_slider_01);
-        box_right_video_add_delay_slider_01.setVisibility(View.VISIBLE);
-        box_right_video_add_delay_slider_01.setAlpha(slider_alpha);
-
-
-
-        refresh_call_avatars();
-
-        right_top_text_1 = (TextView) findViewById(R.id.right_top_text_1);
-        right_top_text_1b = (TextView) findViewById(R.id.right_top_text_1b);
-        right_top_text_2 = (TextView) findViewById(R.id.right_top_text_2);
-        right_top_text_3 = (TextView) findViewById(R.id.right_top_text_3);
-        right_top_text_4 = (TextView) findViewById(R.id.right_top_text_4);
-        call_debug_extra = (TextView) findViewById(R.id.call_debug_extra);
-        call_debug_panel = findViewById(R.id.call_debug_panel);
-        call_debug_panel.setVisibility(View.GONE);
-        setupCallDebugToggleClickListener();
-        right_left_text_1 = (TextView) findViewById(R.id.right_left_text_1);
-
-        debug001_text = (TextView) findViewById(R.id.debug001_text);
-        debug001_text.setText("VIDEO");
-        if (Callstate.get().audio_call)
-        {
-            debug001_text.setText("*AUDIO*");
-        }
-
-        // ------ only for debugging ------
-        debug001_text.setVisibility(View.INVISIBLE);
-        // ------ only for debugging ------
-
-        update_bitrates();
-        update_fps();
-        update_call_time();
-        set_video_delay_ms();
-        set_audio_play_volume();
-
-        update_quality_button();
-
-        setupLoudspeakerIfNoHeadset();
-        update_quality_button();
-
-        setupQualityToggleButtonClickListener();
-
-        setupAspectToggleButtonClickListener();
-        update_aspect_toggle_button();
-
-        try
-        {
-            video_box_aec_button.setText("AEC: " + get_aec_active());
-        }
-        catch (Exception e)
-        {
-        }
-        setupVideoBoxAecButtonTouchListener();
-
-
-        setupMiscActionButton();
-
-        update_mute_button();
-        setupMuteButtonTouchListener();
+        on_create_setup_window_and_call(savedInstanceState);
+        on_create_setup_screen_and_sensors();
+        on_create_setup_call_buttons();
 
         // on startup always use front camera
         active_camera_type = FRONT_CAMERA_USED;
@@ -605,6 +400,250 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         setupDeclineButtonTouchListener();
 
         Log.i(TAG, "onCreate:99");
+    }
+
+    /** Part of onCreate(): reads settings, shows over the lock screen and finds the views. */
+    private void on_create_setup_window_and_call(final Bundle savedInstanceState)
+    {
+        try
+        {
+            // startActivity called from non-Activity context
+            Log.i(TAG, "onCreate:01");
+
+            stopConfGroupAudioService();
+
+            setupShowWhenLockedFlags();
+
+            // The accept screen is now visible (either started directly, or by
+            // the system through the full screen intent). Remove the ringing
+            // "Incoming call" notification, it has done its job.
+            HelperIncomingCallNotification.cancel(this);
+
+            super.onCreate(savedInstanceState);
+
+            incoming_aspect_layout_applied = false;
+            incoming_video_original_background = null;
+
+            calling_activity_start_ms = System.currentTimeMillis();
+
+            Log.i(TAG, "onCreate:02");
+
+            dh = new DetectHeadset(this);
+
+            // Read the renderer choices before inflating the call layout, so
+            // every new call uses the current settings even when it is started
+            // directly from the background service.
+            MainActivity.reload_incoming_video_preferences(
+                    PreferenceManager.getDefaultSharedPreferences(getApplicationContext()));
+
+            setContentView(R.layout.activity_calling);
+            apply_fullscreen();
+
+            SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+            PREF__video_play_delay_ms = settings_cs1.getInt(GLOBAL_PLAY_DELAY_SETTING_NAME, GLOBAL_INIT_PLAY_DELAY);
+            Log.i(TAG, "pref:get:PREF__video_play_delay_ms=" + PREF__video_play_delay_ms);
+            PREF__audio_play_volume_percent = settings_cs1.getInt("audio_play_volume_percent", VALUE_100);
+            Log.i(TAG, "pref:get:PREF__audio_play_volume_percent=" + PREF__audio_play_volume_percent);
+
+            top_text_line = (TextView) findViewById(R.id.top_text_line);
+            call_subtitle = (TextView) findViewById(R.id.call_subtitle);
+            call_status_time = (TextView) findViewById(R.id.call_status_time);
+            call_status_battery = (TextView) findViewById(R.id.call_status_battery);
+            update_custom_status();
+            accept_button = (ImageButton) findViewById(R.id.accept_button);
+            bottom_bar_view = findViewById(R.id.bottom);
+            answer_target_static = findViewById(R.id.call_answer_target);
+            decline_target_static = findViewById(R.id.call_decline_target);
+            decline_rail_static = findViewById(R.id.call_decline_rail);
+            decline_hint_static = findViewById(R.id.call_decline_hint);
+            audio_meters_view = findViewById(R.id.call_audio_meters);
+            decline_button = (ImageButton) findViewById(R.id.decline_button);
+            answer_target = (ImageView) findViewById(R.id.call_answer_target);
+            answer_rail = findViewById(R.id.call_answer_rail);
+            answer_hint = (TextView) findViewById(R.id.call_answer_hint);
+            setup_answer_drag();
+            camera_toggle_button = (ImageButton) findViewById(R.id.camera_toggle_button);
+            mute_button = (ImageButton) findViewById(R.id.mute_button);
+            video_box_aec_button = findViewById(R.id.video_box_aec_button);
+            quality_toggle_button = findViewById(R.id.quality_toggle_button);
+            aspect_toggle_button = (ImageButton) findViewById(R.id.aspect_toggle_button);
+            video_box_aec = findViewById(R.id.video_box_aec);
+            audio_device_icon = (ImageView) findViewById(R.id.audio_device_icon);
+            misc_button = (ImageButton) findViewById(R.id.misc_button);
+            misc_button_pad = (TextView) findViewById(R.id.misc_button_pad);
+            calling_friend_online_status = (View) findViewById(R.id.calling_friend_online_status);
+
+            int conn_status = tox_friend_get_connection_status(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey));
+            updateFriendOnlineStatusColor(conn_status);
+
+            audio_bar_in_v = (BarLevelDrawable) findViewById(R.id.audio_bar_in_v);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): sets up screenshot protection, volume control and sensors. */
+    private void on_create_setup_screen_and_sensors()
+    {
+        try
+        {
+            audio_bar_out_v = (BarLevelDrawable) findViewById(R.id.audio_bar_out_v);
+            audio_bar_in_v.setModernStyle(true);
+            audio_bar_out_v.setModernStyle(true);
+
+            if (PREF__window_security)
+            {
+                // prevent screenshots and also dont show the window content in recent activity screen
+                initializeScreenshotSecurity(this);
+            }
+
+            trifa_is_MicrophoneMute = false;
+            self_preview_hidden_by_user = false;
+            ca = this;
+
+            sensor_manager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+            proximity_sensor = sensor_manager.getDefaultSensor(Sensor.TYPE_PROXIMITY);
+            accelerometer_sensor = sensor_manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+            pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+
+            callactivity_handler = new Handler(getMainLooper());
+            callactivity_handler_s = callactivity_handler;
+
+            // set volume control -------------
+            System.out.println("AVCS:MUSIC:0");
+            setupVolumeControlStream();
+
+            // set volume control -------------
+
+            mContentView = (CustomVideoImageView) findViewById(R.id.video_view);
+
+            // (5) optional SurfaceView for native incoming-video rendering (default on)
+            incoming_video_surface_view = (SurfaceView) findViewById(R.id.incoming_video_surface);
+            setupIncomingVideoSurfaceView();
+            update_incoming_video_surface_visibility();
+
+            calling_activity_top_viewgroup_vg = (ViewGroup) findViewById(R.id.calling_activity_top_viewgroup);
+            update_incoming_video_aspect_layout();
+
+            caller_avatar_view = (ImageView) findViewById(R.id.caller_avatar_view);
+            call_contact_avatar = (ImageView) findViewById(R.id.call_contact_avatar);
+            call_contact_pill = findViewById(R.id.call_contact_pill);
+
+            video_box_self_preview_01 = findViewById(R.id.video_box_self_preview_01);
+            self_preview_content = findViewById(R.id.call_self_preview_content);
+            video_box_left_top_01 = findViewById(R.id.video_box_left_top_01);
+            video_box_right_top_01 = findViewById(R.id.video_box_right_top_01);
+
+            video_box_self_preview_01.setVisibility(View.INVISIBLE);
+            setupVideoBoxSelfPreview01ClickListener();
+            video_box_left_top_01.setVisibility(View.INVISIBLE);
+            video_box_right_top_01.setVisibility(View.INVISIBLE);
+
+            volume_slider_seekbar_01 = (SeekBar) findViewById(R.id.volume_slider_seekbar);
+            box_right_volumeslider_01 = (View) findViewById(R.id.video_box_right_volumeslider_01);
+            call_volume_handle = findViewById(R.id.call_volume_handle);
+            call_volume_percent = (TextView) findViewById(R.id.call_volume_percent);
+            call_volume_rail = findViewById(R.id.call_volume_rail);
+            call_toggle_aec_button = findViewById(R.id.call_toggle_aec_button);
+            call_toggle_ns_button = findViewById(R.id.call_toggle_ns_button);
+            call_toggle_aec_icon = (ImageView) findViewById(R.id.call_toggle_aec_icon);
+            call_toggle_ns_icon = (ImageView) findViewById(R.id.call_toggle_ns_icon);
+            call_toggle_aec_dot = findViewById(R.id.call_toggle_aec_dot);
+            call_toggle_ns_dot = findViewById(R.id.call_toggle_ns_dot);
+            call_toggle_aec_label = (TextView) findViewById(R.id.call_toggle_aec_label);
+            call_toggle_ns_label = (TextView) findViewById(R.id.call_toggle_ns_label);
+
+            // Design C volume rail: closed by default, opened only by the edge handle.
+            box_right_volumeslider_01.setVisibility(View.GONE);
+            box_right_volumeslider_01.setAlpha(1.0f);
+            init_add_call_ui();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): shows the call buttons and the debug info. */
+    private void on_create_setup_call_buttons()
+    {
+        try
+        {
+            init_second_call_ui();
+
+            setup_volume_rail();
+            update_volume_percent_ui(PREF__audio_play_volume_percent);
+
+            setupVolumeSliderSeekbar01SeekBarChangeListener();
+
+
+            box_right_video_add_delay_slider_01 = (View) findViewById(R.id.video_box_right_video_add_delay_slider_01);
+            box_right_video_add_delay_slider_01.setVisibility(View.VISIBLE);
+            box_right_video_add_delay_slider_01.setAlpha(slider_alpha);
+
+
+
+            refresh_call_avatars();
+
+            right_top_text_1 = (TextView) findViewById(R.id.right_top_text_1);
+            right_top_text_1b = (TextView) findViewById(R.id.right_top_text_1b);
+            right_top_text_2 = (TextView) findViewById(R.id.right_top_text_2);
+            right_top_text_3 = (TextView) findViewById(R.id.right_top_text_3);
+            right_top_text_4 = (TextView) findViewById(R.id.right_top_text_4);
+            call_debug_extra = (TextView) findViewById(R.id.call_debug_extra);
+            call_debug_panel = findViewById(R.id.call_debug_panel);
+            call_debug_panel.setVisibility(View.GONE);
+            setupCallDebugToggleClickListener();
+            right_left_text_1 = (TextView) findViewById(R.id.right_left_text_1);
+
+            debug001_text = (TextView) findViewById(R.id.debug001_text);
+            debug001_text.setText("VIDEO");
+            if (Callstate.get().audio_call)
+            {
+                debug001_text.setText("*AUDIO*");
+            }
+
+            // ------ only for debugging ------
+            debug001_text.setVisibility(View.INVISIBLE);
+            // ------ only for debugging ------
+
+            update_bitrates();
+            update_fps();
+            update_call_time();
+            set_video_delay_ms();
+            set_audio_play_volume();
+
+            update_quality_button();
+
+            setupLoudspeakerIfNoHeadset();
+            update_quality_button();
+
+            setupQualityToggleButtonClickListener();
+
+            setupAspectToggleButtonClickListener();
+            update_aspect_toggle_button();
+
+            try
+            {
+                video_box_aec_button.setText("AEC: " + get_aec_active());
+            }
+            catch (Exception e)
+            {
+            }
+            setupVideoBoxAecButtonTouchListener();
+
+
+            setupMiscActionButton();
+
+            update_mute_button();
+            setupMuteButtonTouchListener();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from onCreate ----
@@ -1387,73 +1426,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     {
         try
         {
-            if (bottom_bar_view != null)
-            {
-                ViewGroup.LayoutParams params = bottom_bar_view.getLayoutParams();
-                if (params instanceof ViewGroup.MarginLayoutParams)
-                {
-                    ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) params;
-                    int wanted_bottom_margin = dp(BOTTOM_BAR_MARGIN_DP_RUNNING_CALL);
-                    if (incoming_answer_screen)
-                    {
-                        wanted_bottom_margin = dp(BOTTOM_BAR_MARGIN_DP_INCOMING_ANSWER);
-                    }
-                    if (margins.bottomMargin != wanted_bottom_margin)
-                    {
-                        margins.bottomMargin = wanted_bottom_margin;
-                        bottom_bar_view.setLayoutParams(margins);
-                    }
-                }
-            }
-
-            if (audio_meters_view != null)
-            {
-                audio_meters_view.setVisibility(incoming_answer_screen ? View.GONE : View.VISIBLE);
-            }
-
-            int button_size_dp = ANSWER_BUTTON_SIZE_DP_RUNNING_CALL;
-            int button_padding_dp = ANSWER_BUTTON_PADDING_DP_RUNNING_CALL;
-            if (incoming_answer_screen)
-            {
-                button_size_dp = ANSWER_BUTTON_SIZE_DP_INCOMING_ANSWER;
-                button_padding_dp = ANSWER_BUTTON_PADDING_DP_INCOMING_ANSWER;
-            }
-
-            if (bottom_bar_view != null)
-            {
-                // the button and the box around it (the box must grow too)
-                set_answer_button_size(bottom_bar_view.findViewById(R.id.decline_button),
-                        bottom_bar_view.findViewById(R.id.call_action_end), button_size_dp, button_padding_dp);
-                set_answer_button_size(accept_button,
-                        bottom_bar_view.findViewById(R.id.call_action_accept), button_size_dp, button_padding_dp);
-            }
-
-            // the ring at the end of the drag has the size of the button
-            if (answer_target_static != null)
-            {
-                set_view_size_dp(answer_target_static, button_size_dp);
-            }
-
-            // the red button has its own ring, rail and hint, but only
-            // while a call waits for an answer
-            int decline_affordance_visibility = View.GONE;
-            if (incoming_answer_screen)
-            {
-                decline_affordance_visibility = View.VISIBLE;
-            }
-            if (decline_target_static != null)
-            {
-                set_view_size_dp(decline_target_static, button_size_dp);
-                decline_target_static.setVisibility(decline_affordance_visibility);
-            }
-            if (decline_rail_static != null)
-            {
-                decline_rail_static.setVisibility(decline_affordance_visibility);
-            }
-            if (decline_hint_static != null)
-            {
-                decline_hint_static.setVisibility(decline_affordance_visibility);
-            }
+            resize_incoming_answer_views(incoming_answer_screen);
             if (!incoming_answer_screen && (bottom_bar_view != null))
             {
                 // the red button must sit at its normal place in a running call
@@ -1468,6 +1441,78 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** Part of update_incoming_answer_layout(): resizes the answer button and its box. */
+    private static void resize_incoming_answer_views(final boolean incoming_answer_screen) throws Exception
+    {
+        if (bottom_bar_view != null)
+        {
+            ViewGroup.LayoutParams params = bottom_bar_view.getLayoutParams();
+            if (params instanceof ViewGroup.MarginLayoutParams)
+            {
+                ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) params;
+                int wanted_bottom_margin = dp(BOTTOM_BAR_MARGIN_DP_RUNNING_CALL);
+                if (incoming_answer_screen)
+                {
+                    wanted_bottom_margin = dp(BOTTOM_BAR_MARGIN_DP_INCOMING_ANSWER);
+                }
+                if (margins.bottomMargin != wanted_bottom_margin)
+                {
+                    margins.bottomMargin = wanted_bottom_margin;
+                    bottom_bar_view.setLayoutParams(margins);
+                }
+            }
+        }
+
+        if (audio_meters_view != null)
+        {
+            audio_meters_view.setVisibility(incoming_answer_screen ? View.GONE : View.VISIBLE);
+        }
+
+        int button_size_dp = ANSWER_BUTTON_SIZE_DP_RUNNING_CALL;
+        int button_padding_dp = ANSWER_BUTTON_PADDING_DP_RUNNING_CALL;
+        if (incoming_answer_screen)
+        {
+            button_size_dp = ANSWER_BUTTON_SIZE_DP_INCOMING_ANSWER;
+            button_padding_dp = ANSWER_BUTTON_PADDING_DP_INCOMING_ANSWER;
+        }
+
+        if (bottom_bar_view != null)
+        {
+            // the button and the box around it (the box must grow too)
+            set_answer_button_size(bottom_bar_view.findViewById(R.id.decline_button),
+                    bottom_bar_view.findViewById(R.id.call_action_end), button_size_dp, button_padding_dp);
+            set_answer_button_size(accept_button,
+                    bottom_bar_view.findViewById(R.id.call_action_accept), button_size_dp, button_padding_dp);
+        }
+
+        // the ring at the end of the drag has the size of the button
+        if (answer_target_static != null)
+        {
+            set_view_size_dp(answer_target_static, button_size_dp);
+        }
+
+        // the red button has its own ring, rail and hint, but only
+        // while a call waits for an answer
+        int decline_affordance_visibility = View.GONE;
+        if (incoming_answer_screen)
+        {
+            decline_affordance_visibility = View.VISIBLE;
+        }
+        if (decline_target_static != null)
+        {
+            set_view_size_dp(decline_target_static, button_size_dp);
+            decline_target_static.setVisibility(decline_affordance_visibility);
+        }
+        if (decline_rail_static != null)
+        {
+            decline_rail_static.setVisibility(decline_affordance_visibility);
+        }
+        if (decline_hint_static != null)
+        {
+            decline_hint_static.setVisibility(decline_affordance_visibility);
         }
     }
 
@@ -2361,76 +2406,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             return;
         }
 
-        tox_set_onion_active(0);
-        Callstate.get().incoming_one_on_one_call = false;
-
-        try
-        {
-            SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(this);
-            MainActivity.PREF__camera_get_preview_format = settings.getString("camera_get_preview_format", "YV12");
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2)
-        {
-            if (PREF__use_H264_hw_encoding)
-            {
-                prepareEncoder();
-                // prepareDecoder();
-            }
-        }
-        activity_state = 1;
-        MainActivity.video_render_visible = true;
-        update_incoming_video_aspect_layout();
-
-        // ------ set audio device ------
-        // ------ set audio device ------
-        // ------ set audio device ------
-        AudioManager manager = (AudioManager) this.getSystemService(Context.AUDIO_SERVICE);
-        audio_device_icon.setVisibility(View.VISIBLE);
-        try
-        {
-            // AAAAAAAAAAAAUDIO:1111111
-            if (dh._Detect())
-            {
-                if (isBluetoothConnected())
-                {
-                    Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
-                    manager.startBluetoothSco();
-                    // manager.setBluetoothScoOn(true);
-                    Callstate.get().audio_device = 2;
-                    update_audio_device_icon();
-                }
-                else
-                {
-                    // headset plugged in
-                    Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
-                    Callstate.get().audio_device = 1;
-                    set_audio_to_headset(manager);
-                    update_audio_device_icon();
-                    // manager.setBluetoothScoOn(false);
-                }
-            }
-            else
-            {
-                audio_device_icon.setImageDrawable(null);
-                Log.i(TAG, "onReceive:headset:setImageDrawable:null1");
-            }
-        }
-        catch (Exception ee)
-        {
-            ee.printStackTrace();
-            audio_device_icon.setImageDrawable(null);
-            Log.i(TAG, "onReceive:headset:setImageDrawable:null2");
-        }
-        // ------ set audio device ------
-        // ------ set audio device ------
-        // ------ set audio device ------
-
-        sensor_manager.registerListener(this, proximity_sensor, SensorManager.SENSOR_DELAY_NORMAL);
+        on_resume_set_audio_device();
         sensor_manager.registerListener(this, accelerometer_sensor, SensorManager.SENSOR_DELAY_NORMAL);
 
         Log.i(TAG, "restart_audio_system__normal_call:101");
@@ -2515,6 +2491,88 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         // ------- start audio calling service and notification -------
 
         Log.i(TAG, "onResume:99");
+    }
+
+    /** Part of onResume(): picks the audio output device when the call screen comes back. */
+    private void on_resume_set_audio_device()
+    {
+        try
+        {
+            tox_set_onion_active(0);
+            Callstate.get().incoming_one_on_one_call = false;
+
+            try
+            {
+                SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(this);
+                MainActivity.PREF__camera_get_preview_format = settings.getString("camera_get_preview_format", "YV12");
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2)
+            {
+                if (PREF__use_H264_hw_encoding)
+                {
+                    prepareEncoder();
+                    // prepareDecoder();
+                }
+            }
+            activity_state = 1;
+            MainActivity.video_render_visible = true;
+            update_incoming_video_aspect_layout();
+
+            // ------ set audio device ------
+            // ------ set audio device ------
+            // ------ set audio device ------
+            AudioManager manager = (AudioManager) this.getSystemService(Context.AUDIO_SERVICE);
+            audio_device_icon.setVisibility(View.VISIBLE);
+            try
+            {
+                // AAAAAAAAAAAAUDIO:1111111
+                if (dh._Detect())
+                {
+                    if (isBluetoothConnected())
+                    {
+                        Log.i(TAG, "AUDIOROUTE:startBluetoothSco");
+                        manager.startBluetoothSco();
+                        // manager.setBluetoothScoOn(true);
+                        Callstate.get().audio_device = 2;
+                        update_audio_device_icon();
+                    }
+                    else
+                    {
+                        // headset plugged in
+                        Log.i(TAG, "AUDIOROUTE:onReceive:headset:plugged in");
+                        Callstate.get().audio_device = 1;
+                        set_audio_to_headset(manager);
+                        update_audio_device_icon();
+                        // manager.setBluetoothScoOn(false);
+                    }
+                }
+                else
+                {
+                    audio_device_icon.setImageDrawable(null);
+                    Log.i(TAG, "onReceive:headset:setImageDrawable:null1");
+                }
+            }
+            catch (Exception ee)
+            {
+                ee.printStackTrace();
+                audio_device_icon.setImageDrawable(null);
+                Log.i(TAG, "onReceive:headset:setImageDrawable:null2");
+            }
+            // ------ set audio device ------
+            // ------ set audio device ------
+            // ------ set audio device ------
+
+            sensor_manager.registerListener(this, proximity_sensor, SensorManager.SENSOR_DELAY_NORMAL);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
@@ -3775,74 +3833,80 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 return;
             }
 
-            // Available box in the video's own (unrotated) coordinates.
-            final int avail_w = rotated_90_or_270 ? box_h : screen_w;
-            final int avail_h = rotated_90_or_270 ? screen_w : box_h;
-
-            // Scale that shows the whole frame inside the available box.
-            double fit_scale = Math.min((double) avail_w / (double) video_w,
-                                        (double) avail_h / (double) video_h);
-            int fit_w = Math.max(1, (int) Math.round(fit_scale * video_w));
-            int fit_h = Math.max(1, (int) Math.round(fit_scale * video_h));
-
-            int layout_w;
-            int layout_h;
-            int gravity;
-            int bottom_margin = 0;
-            ImageView.ScaleType scale_type;
-
-            if (MainActivity.incoming_video_correct_aspect())
-            {
-                // Fit mode: show 100% of the frame.
-                layout_w = fit_w;
-                layout_h = fit_h;
-                gravity = two_call_split_active ? (Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL) : Gravity.CENTER;
-                scale_type = ImageView.ScaleType.FIT_CENTER;
-            }
-            else
-            {
-                // Adaptive fill: a box twice as large as the fit box shows 50%
-                // of the frame area. Grow toward the screen box, but stop at
-                // that limit so the visible area never drops below the minimum.
-                int limit_w = (int) Math.floor(fit_scale * video_w / CURRENT_MODE_MIN_VISIBLE_AREA);
-                int limit_h = (int) Math.floor(fit_scale * video_h / CURRENT_MODE_MIN_VISIBLE_AREA);
-                layout_w = Math.min(avail_w, Math.max(1, limit_w));
-                layout_h = Math.min(avail_h, Math.max(1, limit_h));
-                gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-                // Center the (possibly rotated) view inside the box it owns.
-                bottom_margin = Math.max(0, (box_h - layout_h) / 2);
-                scale_type = ImageView.ScaleType.CENTER_CROP;
-            }
-
-            if (incoming_video_original_background == null)
-            {
-                incoming_video_original_background = calling_activity_top_viewgroup_vg.getBackground();
-                calling_activity_top_viewgroup_vg.setBackgroundColor(Color.BLACK);
-            }
-
-            FrameLayout.LayoutParams image_lp = new FrameLayout.LayoutParams(layout_w, layout_h, gravity);
-            image_lp.bottomMargin = bottom_margin;
-            mContentView.setLayoutParams(image_lp);
-            mContentView.setScaleType(scale_type);
-            mContentView.setScaleX(1.0f);
-            mContentView.setScaleY(1.0f);
-            mContentView.setRotation(rot_needed);
-
-            if (incoming_video_surface_view != null)
-            {
-                FrameLayout.LayoutParams surface_lp = new FrameLayout.LayoutParams(layout_w, layout_h, gravity);
-                surface_lp.bottomMargin = bottom_margin;
-                incoming_video_surface_view.setLayoutParams(surface_lp);
-                incoming_video_surface_view.setRotation(rot_needed);
-            }
-
-            incoming_aspect_layout_applied = true;
-            CustomVideoImageView.video_output_orentation_update();
+            apply_incoming_video_layout(screen_w, box_h, rot_needed, rotated_90_or_270, video_w, video_h);
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    /** Part of update_incoming_video_aspect_layout(): sizes and rotates the incoming video view. */
+    private static void apply_incoming_video_layout(final int screen_w, final int box_h, final int rot_needed, final boolean rotated_90_or_270, final int video_w, final int video_h) throws Exception
+    {
+        // Available box in the video's own (unrotated) coordinates.
+        final int avail_w = rotated_90_or_270 ? box_h : screen_w;
+        final int avail_h = rotated_90_or_270 ? screen_w : box_h;
+
+        // Scale that shows the whole frame inside the available box.
+        double fit_scale = Math.min((double) avail_w / (double) video_w,
+                                    (double) avail_h / (double) video_h);
+        int fit_w = Math.max(1, (int) Math.round(fit_scale * video_w));
+        int fit_h = Math.max(1, (int) Math.round(fit_scale * video_h));
+
+        int layout_w;
+        int layout_h;
+        int gravity;
+        int bottom_margin = 0;
+        ImageView.ScaleType scale_type;
+
+        if (MainActivity.incoming_video_correct_aspect())
+        {
+            // Fit mode: show 100% of the frame.
+            layout_w = fit_w;
+            layout_h = fit_h;
+            gravity = two_call_split_active ? (Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL) : Gravity.CENTER;
+            scale_type = ImageView.ScaleType.FIT_CENTER;
+        }
+        else
+        {
+            // Adaptive fill: a box twice as large as the fit box shows 50%
+            // of the frame area. Grow toward the screen box, but stop at
+            // that limit so the visible area never drops below the minimum.
+            int limit_w = (int) Math.floor(fit_scale * video_w / CURRENT_MODE_MIN_VISIBLE_AREA);
+            int limit_h = (int) Math.floor(fit_scale * video_h / CURRENT_MODE_MIN_VISIBLE_AREA);
+            layout_w = Math.min(avail_w, Math.max(1, limit_w));
+            layout_h = Math.min(avail_h, Math.max(1, limit_h));
+            gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+            // Center the (possibly rotated) view inside the box it owns.
+            bottom_margin = Math.max(0, (box_h - layout_h) / 2);
+            scale_type = ImageView.ScaleType.CENTER_CROP;
+        }
+
+        if (incoming_video_original_background == null)
+        {
+            incoming_video_original_background = calling_activity_top_viewgroup_vg.getBackground();
+            calling_activity_top_viewgroup_vg.setBackgroundColor(Color.BLACK);
+        }
+
+        FrameLayout.LayoutParams image_lp = new FrameLayout.LayoutParams(layout_w, layout_h, gravity);
+        image_lp.bottomMargin = bottom_margin;
+        mContentView.setLayoutParams(image_lp);
+        mContentView.setScaleType(scale_type);
+        mContentView.setScaleX(1.0f);
+        mContentView.setScaleY(1.0f);
+        mContentView.setRotation(rot_needed);
+
+        if (incoming_video_surface_view != null)
+        {
+            FrameLayout.LayoutParams surface_lp = new FrameLayout.LayoutParams(layout_w, layout_h, gravity);
+            surface_lp.bottomMargin = bottom_margin;
+            incoming_video_surface_view.setLayoutParams(surface_lp);
+            incoming_video_surface_view.setRotation(rot_needed);
+        }
+
+        incoming_aspect_layout_applied = true;
+        CustomVideoImageView.video_output_orentation_update();
     }
 
     public void turnOnScreen()
@@ -5451,6 +5515,84 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
              *
              */
 
+            create_video_encoder();
+
+
+            choose_encoder_color_format();
+
+        }
+    }
+
+    /** Part of prepareEncoder(): picks a color format the video encoder supports. */
+    private static void choose_encoder_color_format()
+    {
+        try
+        {
+            MediaCodecInfo.CodecCapabilities capabilities = mEncoder.getCodecInfo().getCapabilitiesForType(MIME_TYPE);
+            int selectedColorFormat = 0;
+
+            for (int i = 0; i < capabilities.colorFormats.length && selectedColorFormat == 0; i++)
+            {
+                int format = capabilities.colorFormats[i];
+                switch (format)
+                {
+                    case MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420SemiPlanar:
+                        selectedColorFormat = format;
+                        Log.i(TAG, "prepareEncoder:1a:using format [" + i + "] " + format);
+                        break;
+                    default:
+                        Log.i(TAG, "prepareEncoder:1a:Unsupported color format [" + i + "] " + format);
+                        break;
+                }
+            }
+
+            for (int i = 0; i < capabilities.colorFormats.length && selectedColorFormat == 0; i++)
+            {
+                int format = capabilities.colorFormats[i];
+                switch (format)
+                {
+                    case MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible:
+                        selectedColorFormat = format;
+                        Log.i(TAG, "prepareEncoder:1b:using format [" + i + "] " + format);
+                        break;
+                    default:
+                        Log.i(TAG, "prepareEncoder:1b:Unsupported color format [" + i + "] " + format);
+                        break;
+                }
+            }
+
+            for (int i = 0; i < capabilities.colorFormats.length && selectedColorFormat == 0; i++)
+            {
+                int format = capabilities.colorFormats[i];
+                switch (format)
+                {
+                    case MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Planar:
+                    case MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420PackedPlanar:
+                    case MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420PackedSemiPlanar:
+                    case MediaCodecInfo.CodecCapabilities.COLOR_TI_FormatYUV420PackedSemiPlanar:
+                    case MediaCodecInfo.CodecCapabilities.COLOR_QCOM_FormatYUV420SemiPlanar:
+                        selectedColorFormat = format;
+                        Log.i(TAG, "prepareEncoder:2:using format [" + i + "] " + format);
+                        break;
+                    default:
+                        Log.i(TAG, "prepareEncoder:2:Unsupported color format [" + i + "] " + format);
+                        break;
+                }
+            }
+
+            configure_and_start_encoder(selectedColorFormat);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of prepareEncoder(): creates the video encoder format and encoder. */
+    private static void create_video_encoder()
+    {
+        try
+        {
             mBufferInfo = new MediaCodec.BufferInfo();
             Log.d(TAG, "prepareEncoder:before:w,h:" + video_encoder_width + "," + video_encoder_height);
             video_encoder_format = MediaFormat.createVideoFormat(MIME_TYPE, video_encoder_width, video_encoder_height);
@@ -5510,60 +5652,18 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
 
             Log.d(TAG, "prepareEncoder:video_encoder_format: " + video_encoder_format);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
 
-
-            MediaCodecInfo.CodecCapabilities capabilities = mEncoder.getCodecInfo().getCapabilitiesForType(MIME_TYPE);
-            int selectedColorFormat = 0;
-
-            for (int i = 0; i < capabilities.colorFormats.length && selectedColorFormat == 0; i++)
-            {
-                int format = capabilities.colorFormats[i];
-                switch (format)
-                {
-                    case MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420SemiPlanar:
-                        selectedColorFormat = format;
-                        Log.i(TAG, "prepareEncoder:1a:using format [" + i + "] " + format);
-                        break;
-                    default:
-                        Log.i(TAG, "prepareEncoder:1a:Unsupported color format [" + i + "] " + format);
-                        break;
-                }
-            }
-
-            for (int i = 0; i < capabilities.colorFormats.length && selectedColorFormat == 0; i++)
-            {
-                int format = capabilities.colorFormats[i];
-                switch (format)
-                {
-                    case MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible:
-                        selectedColorFormat = format;
-                        Log.i(TAG, "prepareEncoder:1b:using format [" + i + "] " + format);
-                        break;
-                    default:
-                        Log.i(TAG, "prepareEncoder:1b:Unsupported color format [" + i + "] " + format);
-                        break;
-                }
-            }
-
-            for (int i = 0; i < capabilities.colorFormats.length && selectedColorFormat == 0; i++)
-            {
-                int format = capabilities.colorFormats[i];
-                switch (format)
-                {
-                    case MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Planar:
-                    case MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420PackedPlanar:
-                    case MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420PackedSemiPlanar:
-                    case MediaCodecInfo.CodecCapabilities.COLOR_TI_FormatYUV420PackedSemiPlanar:
-                    case MediaCodecInfo.CodecCapabilities.COLOR_QCOM_FormatYUV420SemiPlanar:
-                        selectedColorFormat = format;
-                        Log.i(TAG, "prepareEncoder:2:using format [" + i + "] " + format);
-                        break;
-                    default:
-                        Log.i(TAG, "prepareEncoder:2:Unsupported color format [" + i + "] " + format);
-                        break;
-                }
-            }
-
+    /** Part of prepareEncoder(): configures and starts the video encoder. */
+    private static void configure_and_start_encoder(final int selectedColorFormat)
+    {
+        try
+        {
             if (selectedColorFormat != 0)
             {
                 video_encoder_format.setInteger(MediaFormat.KEY_COLOR_FORMAT, selectedColorFormat);
@@ -5592,7 +5692,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 Log.i(DEBUG_VIDEO_CAPTURE_TAG, "prepareEncoder:mEncoder.configure and start done selectedColorFormat=" + selectedColorFormat);
             }
-
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
