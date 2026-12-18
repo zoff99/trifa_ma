@@ -97,93 +97,111 @@ public class ConferencePeerInfoActivity extends AppCompatActivity
                 have_avatar_for_pubkey = false;
             }
 
-            try
-            {
-                if ((have_avatar_for_pubkey) && (fl_temp != null))
-                {
-                    if (VFS_ENCRYPT)
-                    {
-                        info.guardianproject.iocipher.File f1 = null;
-                        try
-                        {
-                            f1 = new info.guardianproject.iocipher.File(
-                                fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename);
-                        }
-                        catch (Exception e)
-                        {
-                            e.printStackTrace();
-                        }
-
-                        if ((f1 != null) && (fl_temp.avatar_pathname != null))
-                        {
-                            if (f1.length() > 0)
-                            {
-                                final RequestOptions glide_options = new RequestOptions().
-                                    fitCenter().
-                                    circleCrop();
-
-                                GlideApp.
-                                    with(this).
-                                    load(f1).
-                                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
-                                    signature(StringSignature2(
-                                        "_conf_avatar_" + fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename +
-                                        "_" + fl_temp.avatar_update_timestamp)).
-                                    priority(Priority.HIGH).
-                                    placeholder(R.drawable.round_loading_animation).
-                                    skipMemoryCache(false).
-                                    apply(glide_options).
-                                    into(profile_icon);
-                            }
-                        }
-                    }
-                }
-                else
-                {
-                    try
-                    {
-                        int peer_color_fg = getResources().getColor(R.color.colorPrimaryDark);
-                        int peer_color_bg = getResources().getColor(R.color.material_drawer_background);
-
-                        peer_color_bg = ChatColors.get_shade(
-                            ChatColors.PeerAvatarColors[hash_to_bucket(peer_pubkey, ChatColors.get_size())],
-                            peer_pubkey);
-
-                        final Drawable smiley_face = new IconicsDrawable(context_s).
-                            icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
-                            backgroundColor(Color.TRANSPARENT).
-                            color(peer_color_fg).sizeDp(70);
-
-                        profile_icon.setPadding((int) dp2px(0), (int) dp2px(0), (int) dp2px(0), (int) dp2px(0));
-                        profile_icon.setImageDrawable(smiley_face);
-
-                        //**//LinearLayout.LayoutParams parameter = new LinearLayout.LayoutParams((int) dp2px(35), (int) dp2px(35));
-                        //**//parameter.setMargins(parameter.leftMargin, (int) dp2px(6), (int) dp2px(10),
-                        //**//                     (int) dp2px(0)); // left, top, right, bottom
-                        //**//profile_icon.setLayoutParams(parameter);
-
-                        // we need to do the rounded corner background manually here, to change the color ---------------
-                        GradientDrawable shape = new GradientDrawable();
-                        shape.setShape(GradientDrawable.OVAL);
-                        shape.setColor(peer_color_bg);
-                        profile_icon.setBackground(shape);
-                        // we need to do the rounded corner background manually here, to change the color ---------------
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
+            show_peer_avatar_or_color(fl_temp, have_avatar_for_pubkey);
         }
         catch (Exception e2)
         {
             e2.printStackTrace();
         }
+    }
+
+    /** Part of onCreate(): shows the peer avatar or a colored circle. */
+    private void show_peer_avatar_or_color(final FriendList fl_temp, final boolean have_avatar_for_pubkey) throws Exception
+    {
+        try
+        {
+            if ((have_avatar_for_pubkey) && (fl_temp != null))
+            {
+                if (VFS_ENCRYPT)
+                {
+                    info.guardianproject.iocipher.File f1 = null;
+                    try
+                    {
+                        f1 = new info.guardianproject.iocipher.File(
+                            fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+
+                    load_avatar_with_glide(fl_temp, f1);
+                }
+            }
+            else
+            {
+                try
+                {
+                    int peer_color_fg = getResources().getColor(R.color.colorPrimaryDark);
+                    show_color_icon(peer_color_fg);
+                    // we need to do the rounded corner background manually here, to change the color ---------------
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): loads the avatar image. */
+    private void load_avatar_with_glide(final FriendList fl_temp, final info.guardianproject.iocipher.File f1) throws Exception
+    {
+        if ((f1 != null) && (fl_temp.avatar_pathname != null))
+        {
+            if (f1.length() > 0)
+            {
+                final RequestOptions glide_options = new RequestOptions().
+                    fitCenter().
+                    circleCrop();
+
+                GlideApp.
+                    with(this).
+                    load(f1).
+                    diskCacheStrategy(DiskCacheStrategy.RESOURCE).
+                    signature(StringSignature2(
+                        "_conf_avatar_" + fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename +
+                        "_" + fl_temp.avatar_update_timestamp)).
+                    priority(Priority.HIGH).
+                    placeholder(R.drawable.round_loading_animation).
+                    skipMemoryCache(false).
+                    apply(glide_options).
+                    into(profile_icon);
+            }
+        }
+    }
+
+    /** Part of onCreate(): shows the colored peer icon. */
+    private void show_color_icon(final int peer_color_fg) throws Exception
+    {
+        int peer_color_bg = getResources().getColor(R.color.material_drawer_background);
+
+        peer_color_bg = ChatColors.get_shade(
+            ChatColors.PeerAvatarColors[hash_to_bucket(peer_pubkey, ChatColors.get_size())],
+            peer_pubkey);
+
+        final Drawable smiley_face = new IconicsDrawable(context_s).
+            icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
+            backgroundColor(Color.TRANSPARENT).
+            color(peer_color_fg).sizeDp(70);
+
+        profile_icon.setPadding((int) dp2px(0), (int) dp2px(0), (int) dp2px(0), (int) dp2px(0));
+        profile_icon.setImageDrawable(smiley_face);
+
+        //**//LinearLayout.LayoutParams parameter = new LinearLayout.LayoutParams((int) dp2px(35), (int) dp2px(35));
+        //**//parameter.setMargins(parameter.leftMargin, (int) dp2px(6), (int) dp2px(10),
+        //**//                     (int) dp2px(0)); // left, top, right, bottom
+        //**//profile_icon.setLayoutParams(parameter);
+
+        // we need to do the rounded corner background manually here, to change the color ---------------
+        GradientDrawable shape = new GradientDrawable();
+        shape.setShape(GradientDrawable.OVAL);
+        shape.setColor(peer_color_bg);
+        profile_icon.setBackground(shape);
     }
 
     /** Part of onCreate(): shows the name and keys of the conference peer. */
