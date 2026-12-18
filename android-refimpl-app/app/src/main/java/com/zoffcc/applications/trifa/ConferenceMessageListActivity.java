@@ -53,7 +53,6 @@ import com.vanniktech.emoji.listeners.OnEmojiPopupShownListener;
 import com.vanniktech.emoji.listeners.OnSoftKeyboardCloseListener;
 import com.vanniktech.emoji.listeners.OnSoftKeyboardOpenListener;
 import com.zoffcc.applications.sorm.ConferenceMessage;
-import com.zoffcc.applications.sorm.FriendList;
 
 import androidx.annotation.Px;
 import androidx.appcompat.app.AppCompatActivity;
@@ -1161,44 +1160,8 @@ public class ConferenceMessageListActivity extends AppCompatActivity
                         try
                         {
                             ConferenceCustomDrawerPeerItem new_item = null;
-                            FriendList fl_temp = null;
-                            boolean have_avatar_for_pubkey = false;
-
-                            try
-                            {
-                                fl_temp = (FriendList) orma.selectFromFriendList().
-                                        tox_public_key_stringEq(peer_pubkey).toList().get(0);
-
-                                if ((fl_temp.avatar_filename != null) && (fl_temp.avatar_pathname != null))
-                                {
-                                    info.guardianproject.iocipher.File f1 = null;
-                                    try
-                                    {
-                                        f1 = new info.guardianproject.iocipher.File(
-                                                fl_temp.avatar_pathname + "/" + fl_temp.avatar_filename);
-                                        if (f1.length() > 0)
-                                        {
-                                            have_avatar_for_pubkey = true;
-                                        }
-                                    }
-                                    catch (Exception e)
-                                    {
-                                        e.printStackTrace();
-                                    }
-                                }
-                                else
-                                {
-                                    have_avatar_for_pubkey = false;
-                                    fl_temp = null;
-                                }
-                            }
-                            catch (Exception e)
-                            {
-                                // e.printStackTrace();
-                                have_avatar_for_pubkey = false;
-                                // Log.i(TAG, "have_avatar_for_pubkey:00a04:" + have_avatar_for_pubkey);
-                                fl_temp = null;
-                            }
+                            final boolean have_avatar_for_pubkey =
+                                    (AvatarHelper.friend_with_avatar_file(peer_pubkey) != null);
 
                             try
                             {
