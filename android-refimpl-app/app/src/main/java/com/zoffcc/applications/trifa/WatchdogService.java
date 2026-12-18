@@ -21,8 +21,6 @@ package com.zoffcc.applications.trifa;
 
 import android.app.ForegroundServiceStartNotAllowedException;
 import android.app.Notification;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Intent;
 import android.content.ServiceConnection;
@@ -35,9 +33,7 @@ import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.ServiceCompat;
 
-import static com.zoffcc.applications.trifa.MainActivity.Notification_watchdog_trifa_stopped_ID;
 import static com.zoffcc.applications.trifa.MainActivity.WATCHDOG_NOTIFICATION_ID;
-import static com.zoffcc.applications.trifa.MainActivity.channelId_newmessage_sound_and_vibrate;
 import static com.zoffcc.applications.trifa.MainActivity.channelId_toxservice;
 
 public class WatchdogService extends Service

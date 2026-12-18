@@ -20,7 +20,6 @@
 package com.zoffcc.applications.trifa;
 
 
-import android.telecom.Call;
 import android.util.Log;
 
 import static com.zoffcc.applications.trifa.CallingActivity.set_debug_text;

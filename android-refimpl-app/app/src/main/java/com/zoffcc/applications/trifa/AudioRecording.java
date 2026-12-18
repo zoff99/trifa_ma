@@ -41,10 +41,8 @@ import static com.zoffcc.applications.trifa.ConferenceAudioActivity.update_group
 import static com.zoffcc.applications.trifa.GroupMessageListActivity.ngc_audio_mute;
 import static com.zoffcc.applications.trifa.GroupMessageListActivity.ngc_audio_out_queue;
 import static com.zoffcc.applications.trifa.HelperConference.tox_conference_by_confid__wrapper;
-import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
 import static com.zoffcc.applications.trifa.HelperGeneric.bytebuffer_to_bytearray;
 import static com.zoffcc.applications.trifa.HelperGeneric.bytesToHex;
-import static com.zoffcc.applications.trifa.HelperGeneric.bytes_to_hex;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__X_audio_recording_frame_size;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__min_audio_samplingrate_out;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__mic_gain_factor_toggle;
