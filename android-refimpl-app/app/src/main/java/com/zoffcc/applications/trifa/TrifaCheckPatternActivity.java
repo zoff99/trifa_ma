@@ -88,9 +88,6 @@ public class TrifaCheckPatternActivity extends ConfirmPatternActivity
     @Override
     protected void onForgotPassword()
     {
-        // startActivity(new Intent(this, YourResetPatternActivity.class));
-        // Finish with RESULT_FORGOT_PASSWORD.
-        // super.onForgotPassword();
 
         // ok open main activity
         Intent main_act = new Intent(this, MainActivity.class);
