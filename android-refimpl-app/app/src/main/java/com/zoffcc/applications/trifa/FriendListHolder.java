@@ -174,37 +174,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         // Log.i(TAG, "bindFriendList:" + fl.name + " alias=" + fl.alias_name);
 
-        this.friendlist = fl;
-
-        itemView.setOnClickListener(this);
-        itemView.setOnLongClickListener(this);
-
-        // a tap on the avatar opens the info page instead of the chat;
-        // a long press there still starts the selection like on the row
-        avatar.setOnClickListener(this);
-        avatar.setOnLongClickListener(this);
-
-        bindRowTapToggle();
-
-        bindFirstIpAddress(fl);
-
-        friend_line_container.setBackground(null);
-        bindOnlineOfflineBackground(fl);
-
-        // Log.i(TAG, "lot=" + fl.last_online_timestamp + " -> " + LAST_ONLINE_TIMSTAMP_ONLINE_NOW);
-        bindLastOnlineNowText(fl);
-
-        // no empty chip bubble when there is no timestamp text
-        if (f_last_online_timestamp.getText().length() == 0)
-        {
-            f_last_online_timestamp.setVisibility(View.GONE);
-        }
-        else
-        {
-            f_last_online_timestamp.setVisibility(View.VISIBLE);
-        }
-
-        bindNotificationSilentIcon(fl);
+        bind_row_taps_and_state(fl);
 
         final Drawable d_lock = new IconicsDrawable(context).
                 icon(FontAwesome.Icon.faw_lock).color(context.getResources().
@@ -264,6 +234,49 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         bindUnreadMessageCount(fl);
 
 
+    }
+
+    /** Part of bindFriendList(): sets up taps and the online look of a friend row. */
+    private void bind_row_taps_and_state(final FriendList fl)
+    {
+        try
+        {
+            this.friendlist = fl;
+
+            itemView.setOnClickListener(this);
+            itemView.setOnLongClickListener(this);
+
+            // a tap on the avatar opens the info page instead of the chat;
+            // a long press there still starts the selection like on the row
+            avatar.setOnClickListener(this);
+            avatar.setOnLongClickListener(this);
+
+            bindRowTapToggle();
+
+            bindFirstIpAddress(fl);
+
+            friend_line_container.setBackground(null);
+            bindOnlineOfflineBackground(fl);
+
+            // Log.i(TAG, "lot=" + fl.last_online_timestamp + " -> " + LAST_ONLINE_TIMSTAMP_ONLINE_NOW);
+            bindLastOnlineNowText(fl);
+
+            // no empty chip bubble when there is no timestamp text
+            if (f_last_online_timestamp.getText().length() == 0)
+            {
+                f_last_online_timestamp.setVisibility(View.GONE);
+            }
+            else
+            {
+                f_last_online_timestamp.setVisibility(View.VISIBLE);
+            }
+
+            bindNotificationSilentIcon(fl);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted from bindFriendList ----
