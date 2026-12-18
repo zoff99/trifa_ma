@@ -164,52 +164,6 @@ public class HelperFriend
         }
     }
 
-    static int is_friend_online_real_and_has_msgv3(long friendnum)
-    {
-        try
-        {
-            final FriendList f = (FriendList) orma.selectFromFriendList().
-                    tox_public_key_stringEq(tox_friend_get_public_key__wrapper(friendnum)).
-                    toList().get(0);
-            if ((f.TOX_CONNECTION_real != 0) && (f.msgv3_capability == 1))
-            {
-                return 1;
-            }
-            else
-            {
-                return 0;
-            }
-        }
-        catch (Exception e)
-        {
-            // e.printStackTrace();
-            return 0;
-        }
-    }
-
-    static int is_friend_online_real_and_hasnot_msgv3(long friendnum)
-    {
-        try
-        {
-            final FriendList f = (FriendList) orma.selectFromFriendList().
-                    tox_public_key_stringEq(tox_friend_get_public_key__wrapper(friendnum)).
-                    toList().get(0);
-            if ((f.TOX_CONNECTION_real != 0) && (f.msgv3_capability != 1))
-            {
-                return 1;
-            }
-            else
-            {
-                return 0;
-            }
-        }
-        catch (Exception e)
-        {
-            // e.printStackTrace();
-            return 0;
-        }
-    }
-
     static int is_friend_online_real(long friendnum)
     {
         try
@@ -320,18 +274,6 @@ public class HelperFriend
             }
         };
         t.start();
-    }
-
-    synchronized static void update_friend_in_db(FriendList f)
-    {
-        orma.updateFriendList().
-                tox_public_key_string(f.tox_public_key_string).
-                name(f.name).
-                status_message(f.status_message).
-                TOX_CONNECTION(f.TOX_CONNECTION).
-                TOX_CONNECTION_on_off(f.TOX_CONNECTION_on_off).
-                TOX_USER_STATUS(f.TOX_USER_STATUS).
-                execute();
     }
 
     // FLOW presence | in | db | persist friend status message -> FriendList
