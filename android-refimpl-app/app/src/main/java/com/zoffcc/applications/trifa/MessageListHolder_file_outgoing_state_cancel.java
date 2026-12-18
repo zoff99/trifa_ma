@@ -97,33 +97,7 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
         message_ = m;
         final Message message = m;
 
-        ft_audio_player.setVisibility(View.GONE);
-
-        // --------- selection highlight (same as the text message holders) ---------
-        is_selected = false;
-        if (!selected_messages.isEmpty())
-        {
-            is_selected = selected_messages.contains(m.id);
-        }
-
-        if (is_selected)
-        {
-            layout_message_container.setBackgroundColor(Color.GRAY);
-        }
-        else
-        {
-            layout_message_container.setBackgroundColor(Color.TRANSPARENT);
-        }
-
-        itemView.setOnClickListener(this);
-        itemView.setOnLongClickListener(this);
-
-        layout_message_container.setOnClickListener(onclick_listener);
-        layout_message_container.setOnLongClickListener(onlongclick_listener);
-
-        date_time.setText(long_date_time_format(m.sent_timestamp));
-
-        ChatFtOutgoingCard.bind_date_header(this, message_text_date, message_text_date_string);
+        bind_selection_and_taps(m);
 
         // --------- file name, type and size ---------
         String filename = ChatFtOutgoingCard.filename_of(context, message.filename_fullpath,
@@ -142,6 +116,64 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
             // --------- transfer was canceled somewhere ---------
             ChatFtOutgoingCard.show_state(itemView, ChatFtOutgoingCard.STATE_CANCELED);
 
+            bind_canceled_image(message, mime, is_image);
+        }
+        else
+        {
+            // --------- file transferred OK ---------
+            ChatFtOutgoingCard.show_state(itemView, ChatFtOutgoingCard.STATE_SENT);
+
+            bind_canceled_media(message, is_image, is_audio);
+        }
+
+        HelperGeneric.fill_own_avatar_icon(context, img_avatar);
+        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+    }
+
+    /** Part of bindMessageList(): sets up the selection highlight and taps. */
+    private void bind_selection_and_taps(final Message m)
+    {
+        try
+        {
+            ft_audio_player.setVisibility(View.GONE);
+
+            // --------- selection highlight (same as the text message holders) ---------
+            is_selected = false;
+            if (!selected_messages.isEmpty())
+            {
+                is_selected = selected_messages.contains(m.id);
+            }
+
+            if (is_selected)
+            {
+                layout_message_container.setBackgroundColor(Color.GRAY);
+            }
+            else
+            {
+                layout_message_container.setBackgroundColor(Color.TRANSPARENT);
+            }
+
+            itemView.setOnClickListener(this);
+            itemView.setOnLongClickListener(this);
+
+            layout_message_container.setOnClickListener(onclick_listener);
+            layout_message_container.setOnLongClickListener(onlongclick_listener);
+
+            date_time.setText(long_date_time_format(m.sent_timestamp));
+
+            ChatFtOutgoingCard.bind_date_header(this, message_text_date, message_text_date_string);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of bindMessageList(): shows the dimmed picture of a canceled image. */
+    private void bind_canceled_image(final Message message, final String mime, final boolean is_image)
+    {
+        try
+        {
             // the local file still exists, so canceled images keep their
             // (dimmed) thumbnail instead of falling back to the type icon
             View tile = itemView.findViewById(R.id.ft_preview_container);
@@ -167,11 +199,17 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
                 bindMessageList_repeatedBlock1();
             }
         }
-        else
+        catch (Exception e)
         {
-            // --------- file transferred OK ---------
-            ChatFtOutgoingCard.show_state(itemView, ChatFtOutgoingCard.STATE_SENT);
+            e.printStackTrace();
+        }
+    }
 
+    /** Part of bindMessageList(): shows the player or picture of a canceled file. */
+    private void bind_canceled_media(final Message message, final boolean is_image, final boolean is_audio)
+    {
+        try
+        {
             if (is_audio)
             {
                 // only the player, no file row
@@ -214,9 +252,10 @@ public class MessageListHolder_file_outgoing_state_cancel extends RecyclerView.V
                 ft_preview_container_tap_opens_file(message);
             }
         }
-
-        HelperGeneric.fill_own_avatar_icon(context, img_avatar);
-        HelperGeneric.set_avatar_img_height_in_chat(img_avatar);
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // ---- extracted repeated block (was duplicated 3 times in bindMessageList) ----
