@@ -44,6 +44,26 @@ public class UiFormat
         return "";
     }
 
+    /**
+     * Like text(int), but first uses the given Context (for example a Service
+     * that runs before the main screen was ever opened). Never throws.
+     */
+    public static String text(final android.content.Context c, final int string_res_id)
+    {
+        try
+        {
+            if (c != null)
+            {
+                return c.getString(string_res_id);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return text(string_res_id);
+    }
+
     public static String format_timeduration_from_seconds(long seconds)
     {
         String positive = "";

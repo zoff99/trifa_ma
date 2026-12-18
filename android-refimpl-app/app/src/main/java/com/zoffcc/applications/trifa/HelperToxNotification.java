@@ -73,11 +73,11 @@ public class HelperToxNotification
         String title;
         if (PREF__orbot_enabled)
         {
-            title = service_text(R.string.tox_service_offline) + "  [Tor Proxy]";
+            title = service_text(c, R.string.tox_service_offline) + "  [Tor Proxy]";
         }
         else
         {
-            title = service_text(R.string.tox_service_offline);
+            title = service_text(c, R.string.tox_service_offline);
         }
 
         Notification notification2 = build_notification(c, pendingIntent, 0, title);
@@ -122,7 +122,7 @@ public class HelperToxNotification
         notificationIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent pendingIntent = PendingIntent.getActivity(c, 0, notificationIntent, PendingIntent.FLAG_IMMUTABLE);
 
-        String title = connection_state_title(a_TOXCONNECTION, message, battery_saving_mode_active);
+        String title = connection_state_title(c, a_TOXCONNECTION, message, battery_saving_mode_active);
 
         // ------ post the notification, but only if something changed ------
         // The "signature" contains everything the user can see:
@@ -162,23 +162,23 @@ public class HelperToxNotification
     }
 
     /** Part of tox_notification_change(): returns the notification title for the connection state. */
-    private static String connection_state_title(final int a_TOXCONNECTION, final String message, final boolean battery_saving_mode_active)
+    private static String connection_state_title(final Context c, final int a_TOXCONNECTION, final String message, final boolean battery_saving_mode_active)
     {
         String title;
         if ((manually_logged_out) || (a_TOXCONNECTION == CONNECTION_STATUS_MANUAL_LOGOUT))
         {
-            title = service_text(R.string.tox_service_offline_manually);
+            title = service_text(c, R.string.tox_service_offline_manually);
         }
         else if (bootstrapping)
         {
             Log.i(TrifaToxService.TAG, "change_notification_fg:bootstrapping=true");
             if (PREF__orbot_enabled)
             {
-                title = service_text(R.string.tox_service_bootstrapping) + " [Tor Proxy] " + message;
+                title = service_text(c, R.string.tox_service_bootstrapping) + " [Tor Proxy] " + message;
             }
             else
             {
-                title = service_text(R.string.tox_service_bootstrapping) + " " + message;
+                title = service_text(c, R.string.tox_service_bootstrapping) + " " + message;
             }
         }
         else if (a_TOXCONNECTION == 0)
@@ -190,24 +190,24 @@ public class HelperToxNotification
             }
             if (PREF__orbot_enabled)
             {
-                title = service_text(offline_text_id) + " [Tor Proxy] " + message;
+                title = service_text(c, offline_text_id) + " [Tor Proxy] " + message;
             }
             else
             {
-                title = service_text(offline_text_id) + " " + message;
+                title = service_text(c, offline_text_id) + " " + message;
             }
         }
         else if (PREF__orbot_enabled)
         {
-            title = service_text(R.string.tox_service_online) + " [Tor Proxy] " + message;
+            title = service_text(c, R.string.tox_service_online) + " [Tor Proxy] " + message;
         }
         else if (a_TOXCONNECTION == 1)
         {
-            title = service_text(R.string.tox_service_online) + " [TCP] " + message;
+            title = service_text(c, R.string.tox_service_online) + " [TCP] " + message;
         }
         else
         {
-            title = service_text(R.string.tox_service_online) + " [UDP] " + message;
+            title = service_text(c, R.string.tox_service_online) + " [UDP] " + message;
         }
         return title;
     }
@@ -322,8 +322,8 @@ public class HelperToxNotification
      * Builds the start of the service notification title, like "Tox Service: ONLINE".
      * state_text_id is the string resource of the state word.
      */
-    private static String service_text(final int state_text_id)
+    private static String service_text(final Context c, final int state_text_id)
     {
-        return UiFormat.text(R.string.tox_service_prefix) + " " + UiFormat.text(state_text_id);
+        return UiFormat.text(c, R.string.tox_service_prefix) + " " + UiFormat.text(c, state_text_id);
     }
 }
