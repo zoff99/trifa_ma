@@ -130,11 +130,6 @@ public class FriendListFragment extends Fragment
             // right threshold (pin vs unpin) when the finger is released.
             private float last_swipe_dx = 0f;
 
-            // "armed" = the swipe has passed the commit threshold for its direction.
-            // while armed the reveal icon lights up and grows a little; dropping back
-            // under the threshold returns it to its calm idle look. we remember the
-            // state so the color/scale animation is only triggered on the crossing,
-            // not on every single draw frame.
             private boolean swipe_armed = false;
             private int last_swipe_dir = 0; // -1 = left (unpin), +1 = right (pin), 0 = none
 
