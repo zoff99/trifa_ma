@@ -823,4 +823,13 @@
     <string name="export_cancelled_or_failed">Export geannuleerd of mislukt:</string>
     <string name="imageviewer_file_details">Bestandsdetails</string>
     <string name="imageviewer_copy_all">Alles kopiëren</string>
+    <string name="main_network_status">Netwerkstatus</string>
+    <string name="main_tox_network_health">Toestand van het Tox-netwerk</string>
+    <string name="main_tox_group_health">Toestand van Tox-groepschats</string>
+    <string name="conn_state_checking">Controleren</string>
+    <string name="conn_state_monitor_off">M. uit</string>
+    <string name="conn_state_limited">Beperkt</string>
+    <string name="conn_state_legacy_on">Legacy aan</string>
+    <string name="conn_state_legacy_off">Legacy uit</string>
+    <string name="conn_state_assumed">Aangenomen</string>
 </resources>

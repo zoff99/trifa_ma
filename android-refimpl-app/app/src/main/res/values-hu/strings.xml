@@ -912,4 +912,13 @@
     <string name="export_cancelled_or_failed">Az export megszakítva vagy sikertelen:</string>
     <string name="imageviewer_file_details">Fájl részletei</string>
     <string name="imageviewer_copy_all">Összes másolása</string>
+    <string name="main_network_status">Hálózat állapota</string>
+    <string name="main_tox_network_health">A Tox hálózat állapota</string>
+    <string name="main_tox_group_health">A Tox csoportos csevegések állapota</string>
+    <string name="conn_state_checking">Ellenőrzés</string>
+    <string name="conn_state_monitor_off">F. ki</string>
+    <string name="conn_state_limited">Korlátozott</string>
+    <string name="conn_state_legacy_on">Legacy be</string>
+    <string name="conn_state_legacy_off">Legacy ki</string>
+    <string name="conn_state_assumed">Feltételezett</string>
 </resources>

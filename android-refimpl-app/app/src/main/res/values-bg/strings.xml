@@ -823,4 +823,13 @@
     <string name="export_cancelled_or_failed">Експортът е отменен или неуспешен:</string>
     <string name="imageviewer_file_details">Подробности за файла</string>
     <string name="imageviewer_copy_all">Копиране на всичко</string>
+    <string name="main_network_status">Състояние на мрежата</string>
+    <string name="main_tox_network_health">Състояние на мрежата Tox</string>
+    <string name="main_tox_group_health">Състояние на груповите чатове на Tox</string>
+    <string name="conn_state_checking">Проверка</string>
+    <string name="conn_state_monitor_off">М. изкл</string>
+    <string name="conn_state_limited">Ограничено</string>
+    <string name="conn_state_legacy_on">Legacy вкл</string>
+    <string name="conn_state_legacy_off">Legacy изкл</string>
+    <string name="conn_state_assumed">Предполага се</string>
 </resources>

@@ -831,4 +831,13 @@
     <string name="export_cancelled_or_failed">Експорт скасовано або не вдався:</string>
     <string name="imageviewer_file_details">Відомості про файл</string>
     <string name="imageviewer_copy_all">Копіювати все</string>
+    <string name="main_network_status">Стан мережі</string>
+    <string name="main_tox_network_health">Стан мережі Tox</string>
+    <string name="main_tox_group_health">Стан групових чатів Tox</string>
+    <string name="conn_state_checking">Перевірка</string>
+    <string name="conn_state_monitor_off">М. вимк</string>
+    <string name="conn_state_limited">Обмежено</string>
+    <string name="conn_state_legacy_on">Legacy увімк</string>
+    <string name="conn_state_legacy_off">Legacy вимк</string>
+    <string name="conn_state_assumed">Припущено</string>
 </resources>

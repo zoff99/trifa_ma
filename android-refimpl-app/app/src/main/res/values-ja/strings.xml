@@ -821,4 +821,13 @@
     <string name="export_cancelled_or_failed">エクスポートがキャンセルまたは失敗しました:</string>
     <string name="imageviewer_file_details">ファイルの詳細</string>
     <string name="imageviewer_copy_all">すべてコピー</string>
+    <string name="main_network_status">ネットワーク状態</string>
+    <string name="main_tox_network_health">Tox ネットワークの状態</string>
+    <string name="main_tox_group_health">Tox グループチャットの状態</string>
+    <string name="conn_state_checking">確認中</string>
+    <string name="conn_state_monitor_off">監視オフ</string>
+    <string name="conn_state_limited">制限あり</string>
+    <string name="conn_state_legacy_on">Legacy オン</string>
+    <string name="conn_state_legacy_off">Legacy オフ</string>
+    <string name="conn_state_assumed">推定</string>
 </resources>

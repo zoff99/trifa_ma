@@ -856,4 +856,13 @@
     <string name="export_cancelled_or_failed">Экспорт отменён или не удался:</string>
     <string name="imageviewer_file_details">Сведения о файле</string>
     <string name="imageviewer_copy_all">Копировать всё</string>
+    <string name="main_network_status">Состояние сети</string>
+    <string name="main_tox_network_health">Состояние сети Tox</string>
+    <string name="main_tox_group_health">Состояние групповых чатов Tox</string>
+    <string name="conn_state_checking">Проверка</string>
+    <string name="conn_state_monitor_off">М. выкл</string>
+    <string name="conn_state_limited">Ограничено</string>
+    <string name="conn_state_legacy_on">Legacy вкл</string>
+    <string name="conn_state_legacy_off">Legacy выкл</string>
+    <string name="conn_state_assumed">Предположено</string>
 </resources>

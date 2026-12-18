@@ -855,4 +855,13 @@
     <string name="export_cancelled_or_failed">Export annulé ou échoué :</string>
     <string name="imageviewer_file_details">Détails du fichier</string>
     <string name="imageviewer_copy_all">Tout copier</string>
+    <string name="main_network_status">État du réseau</string>
+    <string name="main_tox_network_health">État du réseau Tox</string>
+    <string name="main_tox_group_health">État des discussions de groupe Tox</string>
+    <string name="conn_state_checking">Vérification</string>
+    <string name="conn_state_monitor_off">S. off</string>
+    <string name="conn_state_limited">Limité</string>
+    <string name="conn_state_legacy_on">Legacy on</string>
+    <string name="conn_state_legacy_off">Legacy off</string>
+    <string name="conn_state_assumed">Supposé</string>
 </resources>

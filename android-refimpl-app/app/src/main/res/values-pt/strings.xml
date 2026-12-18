@@ -833,4 +833,13 @@
     <string name="export_cancelled_or_failed">Exportação cancelada ou falhada:</string>
     <string name="imageviewer_file_details">Detalhes do ficheiro</string>
     <string name="imageviewer_copy_all">Copiar tudo</string>
+    <string name="main_network_status">Estado da rede</string>
+    <string name="main_tox_network_health">Estado da rede Tox</string>
+    <string name="main_tox_group_health">Estado das conversas de grupo Tox</string>
+    <string name="conn_state_checking">A verificar</string>
+    <string name="conn_state_monitor_off">M. off</string>
+    <string name="conn_state_limited">Limitada</string>
+    <string name="conn_state_legacy_on">Legacy on</string>
+    <string name="conn_state_legacy_off">Legacy off</string>
+    <string name="conn_state_assumed">Presumida</string>
 </resources>

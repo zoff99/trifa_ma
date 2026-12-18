@@ -835,4 +835,13 @@
     <string name="export_cancelled_or_failed">Eksport anulowany lub nieudany:</string>
     <string name="imageviewer_file_details">Szczegóły pliku</string>
     <string name="imageviewer_copy_all">Kopiuj wszystko</string>
+    <string name="main_network_status">Stan sieci</string>
+    <string name="main_tox_network_health">Stan sieci Tox</string>
+    <string name="main_tox_group_health">Stan czatów grupowych Tox</string>
+    <string name="conn_state_checking">Sprawdzanie</string>
+    <string name="conn_state_monitor_off">M. wył.</string>
+    <string name="conn_state_limited">Ograniczone</string>
+    <string name="conn_state_legacy_on">Legacy wł.</string>
+    <string name="conn_state_legacy_off">Legacy wył.</string>
+    <string name="conn_state_assumed">Przyjęte</string>
 </resources>

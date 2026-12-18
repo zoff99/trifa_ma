@@ -468,49 +468,49 @@ public class ConnectionManager extends BroadcastReceiver
             switch (state)
             {
                 case REGISTERED:
-                    displayText = "Checking";
+                    displayText = context.getString(R.string.conn_state_checking);
                     iconRes = R.drawable.ic_network_unknown;
                     textColor = ContextCompat.getColor(context, R.color.md_blue_700);
                     break;
 
                 case UNREGISTERED:
-                    displayText = "M. off";
+                    displayText = context.getString(R.string.conn_state_monitor_off);
                     iconRes = R.drawable.ic_network_unknown;
                     textColor = ContextCompat.getColor(context, R.color.md_grey_700);
                     break;
 
                 case VALIDATED:
-                    displayText = "Online";
+                    displayText = context.getString(R.string.chat_online);
                     iconRes = R.drawable.ic_network_validated;
                     textColor = ContextCompat.getColor(context, R.color.md_green_700);
                     break;
 
                 case UNVALIDATED:
-                    displayText = "Limited";
+                    displayText = context.getString(R.string.conn_state_limited);
                     iconRes = R.drawable.ic_network_unvalidated;
                     textColor = ContextCompat.getColor(context, R.color.md_orange_700);
                     break;
 
                 case LOST:
-                    displayText = "Offline";
+                    displayText = context.getString(R.string.chat_offline);
                     iconRes = R.drawable.ic_network_offline;
                     textColor = ContextCompat.getColor(context, R.color.md_red_700);
                     break;
 
                 case OLD_FALLBACK_COMBINED_CONNECTED:
-                    displayText = "Legacy on";
+                    displayText = context.getString(R.string.conn_state_legacy_on);
                     iconRes = R.drawable.ic_network_validated;
                     textColor = ContextCompat.getColor(context, R.color.md_green_700);
                     break;
 
                 case OLD_FALLBACK_COMBINED_DISCONNECTED:
-                    displayText = "Legacy off";
+                    displayText = context.getString(R.string.conn_state_legacy_off);
                     iconRes = R.drawable.ic_network_offline;
                     textColor = ContextCompat.getColor(context, R.color.md_red_700);
                     break;
 
                 case ERROR_FALLBACK_ASSUME_CONNECTED:
-                    displayText = "Assumed";
+                    displayText = context.getString(R.string.conn_state_assumed);
                     iconRes = R.drawable.ic_network_validated;
                     textColor = ContextCompat.getColor(context, R.color.md_amber_700);
                     break;

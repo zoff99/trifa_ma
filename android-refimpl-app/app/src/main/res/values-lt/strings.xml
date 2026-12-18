@@ -834,4 +834,13 @@
     <string name="export_cancelled_or_failed">Eksportas atšauktas arba nepavyko:</string>
     <string name="imageviewer_file_details">Failo informacija</string>
     <string name="imageviewer_copy_all">Kopijuoti viską</string>
+    <string name="main_network_status">Tinklo būsena</string>
+    <string name="main_tox_network_health">Tox tinklo būklė</string>
+    <string name="main_tox_group_health">Tox grupių pokalbių būklė</string>
+    <string name="conn_state_checking">Tikrinama</string>
+    <string name="conn_state_monitor_off">S. išj.</string>
+    <string name="conn_state_limited">Ribota</string>
+    <string name="conn_state_legacy_on">Legacy įj.</string>
+    <string name="conn_state_legacy_off">Legacy išj.</string>
+    <string name="conn_state_assumed">Numanoma</string>
 </resources>

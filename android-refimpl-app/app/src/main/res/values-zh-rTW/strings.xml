@@ -821,4 +821,13 @@
     <string name="export_cancelled_or_failed">匯出已取消或失敗:</string>
     <string name="imageviewer_file_details">檔案詳細資料</string>
     <string name="imageviewer_copy_all">全部複製</string>
+    <string name="main_network_status">網路狀態</string>
+    <string name="main_tox_network_health">Tox 網路健康狀況</string>
+    <string name="main_tox_group_health">Tox 群組聊天健康狀況</string>
+    <string name="conn_state_checking">檢查中</string>
+    <string name="conn_state_monitor_off">監控關</string>
+    <string name="conn_state_limited">受限</string>
+    <string name="conn_state_legacy_on">Legacy 開</string>
+    <string name="conn_state_legacy_off">Legacy 關</string>
+    <string name="conn_state_assumed">推定</string>
 </resources>

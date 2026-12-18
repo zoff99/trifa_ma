@@ -823,4 +823,13 @@
     <string name="export_cancelled_or_failed">Eksport tühistati või ebaõnnestus:</string>
     <string name="imageviewer_file_details">Faili üksikasjad</string>
     <string name="imageviewer_copy_all">Kopeeri kõik</string>
+    <string name="main_network_status">Võrgu olek</string>
+    <string name="main_tox_network_health">Toxi võrgu seisund</string>
+    <string name="main_tox_group_health">Toxi rühmavestluste seisund</string>
+    <string name="conn_state_checking">Kontroll</string>
+    <string name="conn_state_monitor_off">J. väljas</string>
+    <string name="conn_state_limited">Piiratud</string>
+    <string name="conn_state_legacy_on">Legacy sees</string>
+    <string name="conn_state_legacy_off">Legacy väljas</string>
+    <string name="conn_state_assumed">Eeldatud</string>
 </resources>

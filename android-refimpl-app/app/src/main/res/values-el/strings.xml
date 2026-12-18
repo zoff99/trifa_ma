@@ -830,4 +830,13 @@
     <string name="export_cancelled_or_failed">Η εξαγωγή ακυρώθηκε ή απέτυχε:</string>
     <string name="imageviewer_file_details">Λεπτομέρειες αρχείου</string>
     <string name="imageviewer_copy_all">Αντιγραφή όλων</string>
+    <string name="main_network_status">Κατάσταση δικτύου</string>
+    <string name="main_tox_network_health">Κατάσταση του δικτύου Tox</string>
+    <string name="main_tox_group_health">Κατάσταση ομαδικών συνομιλιών Tox</string>
+    <string name="conn_state_checking">Έλεγχος</string>
+    <string name="conn_state_monitor_off">Π. off</string>
+    <string name="conn_state_limited">Περιορισμένο</string>
+    <string name="conn_state_legacy_on">Legacy on</string>
+    <string name="conn_state_legacy_off">Legacy off</string>
+    <string name="conn_state_assumed">Υποτίθεται</string>
 </resources>

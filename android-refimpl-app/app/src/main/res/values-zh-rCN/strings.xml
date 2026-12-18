@@ -862,4 +862,13 @@
     <string name="export_cancelled_or_failed">导出已取消或失败:</string>
     <string name="imageviewer_file_details">文件详情</string>
     <string name="imageviewer_copy_all">全部复制</string>
+    <string name="main_network_status">网络状态</string>
+    <string name="main_tox_network_health">Tox 网络健康状况</string>
+    <string name="main_tox_group_health">Tox 群聊健康状况</string>
+    <string name="conn_state_checking">检查中</string>
+    <string name="conn_state_monitor_off">监控关</string>
+    <string name="conn_state_limited">受限</string>
+    <string name="conn_state_legacy_on">Legacy 开</string>
+    <string name="conn_state_legacy_off">Legacy 关</string>
+    <string name="conn_state_assumed">推定</string>
 </resources>

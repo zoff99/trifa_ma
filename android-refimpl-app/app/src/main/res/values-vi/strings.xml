@@ -821,4 +821,13 @@
     <string name="export_cancelled_or_failed">Việc xuất bị hủy hoặc thất bại:</string>
     <string name="imageviewer_file_details">Chi tiết tệp</string>
     <string name="imageviewer_copy_all">Sao chép tất cả</string>
+    <string name="main_network_status">Trạng thái mạng</string>
+    <string name="main_tox_network_health">Tình trạng mạng Tox</string>
+    <string name="main_tox_group_health">Tình trạng trò chuyện nhóm Tox</string>
+    <string name="conn_state_checking">Đang kiểm tra</string>
+    <string name="conn_state_monitor_off">G. tắt</string>
+    <string name="conn_state_limited">Hạn chế</string>
+    <string name="conn_state_legacy_on">Legacy bật</string>
+    <string name="conn_state_legacy_off">Legacy tắt</string>
+    <string name="conn_state_assumed">Giả định</string>
 </resources>

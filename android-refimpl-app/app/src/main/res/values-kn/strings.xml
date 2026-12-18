@@ -864,4 +864,13 @@
     <string name="export_cancelled_or_failed">ರಫ್ತು ರದ್ದಾಗಿದೆ ಅಥವಾ ವಿಫಲವಾಗಿದೆ:</string>
     <string name="imageviewer_file_details">ಫೈಲ್ ವಿವರಗಳು</string>
     <string name="imageviewer_copy_all">ಎಲ್ಲವನ್ನೂ ನಕಲಿಸಿ</string>
+    <string name="main_network_status">ನೆಟ್‌ವರ್ಕ್ ಸ್ಥಿತಿ</string>
+    <string name="main_tox_network_health">Tox ನೆಟ್‌ವರ್ಕ್‌ನ ಸ್ಥಿತಿ</string>
+    <string name="main_tox_group_health">Tox ಗುಂಪು ಚಾಟ್‌ಗಳ ಸ್ಥಿತಿ</string>
+    <string name="conn_state_checking">ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="conn_state_monitor_off">ನಿಗಾ ಆಫ್</string>
+    <string name="conn_state_limited">ಸೀಮಿತ</string>
+    <string name="conn_state_legacy_on">Legacy ಆನ್</string>
+    <string name="conn_state_legacy_off">Legacy ಆಫ್</string>
+    <string name="conn_state_assumed">ಊಹಿಸಲಾಗಿದೆ</string>
 </resources>

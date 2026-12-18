@@ -847,4 +847,13 @@
     <string name="export_cancelled_or_failed">निर्यात रद्द हुआ या विफल रहा:</string>
     <string name="imageviewer_file_details">फ़ाइल विवरण</string>
     <string name="imageviewer_copy_all">सब कॉपी करें</string>
+    <string name="main_network_status">नेटवर्क स्थिति</string>
+    <string name="main_tox_network_health">Tox नेटवर्क की स्थिति</string>
+    <string name="main_tox_group_health">Tox समूह चैट की स्थिति</string>
+    <string name="conn_state_checking">जाँच हो रही है</string>
+    <string name="conn_state_monitor_off">निगरानी बंद</string>
+    <string name="conn_state_limited">सीमित</string>
+    <string name="conn_state_legacy_on">Legacy चालू</string>
+    <string name="conn_state_legacy_off">Legacy बंद</string>
+    <string name="conn_state_assumed">अनुमानित</string>
 </resources>

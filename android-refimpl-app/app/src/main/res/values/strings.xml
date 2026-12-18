@@ -974,4 +974,13 @@
     <string name="export_cancelled_or_failed">Export cancelled or failed:</string>
     <string name="imageviewer_file_details">File details</string>
     <string name="imageviewer_copy_all">Copy All</string>
+    <string name="main_network_status">Network Status</string>
+    <string name="main_tox_network_health">Tox Network Health</string>
+    <string name="main_tox_group_health">Tox Group Chat Health</string>
+    <string name="conn_state_checking">Checking</string>
+    <string name="conn_state_monitor_off">M. off</string>
+    <string name="conn_state_limited">Limited</string>
+    <string name="conn_state_legacy_on">Legacy on</string>
+    <string name="conn_state_legacy_off">Legacy off</string>
+    <string name="conn_state_assumed">Assumed</string>
 </resources>

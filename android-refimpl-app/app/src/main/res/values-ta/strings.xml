@@ -823,4 +823,13 @@
     <string name="export_cancelled_or_failed">ஏற்றுமதி ரத்தானது அல்லது தோல்வியடைந்தது:</string>
     <string name="imageviewer_file_details">கோப்பு விவரங்கள்</string>
     <string name="imageviewer_copy_all">அனைத்தையும் நகலெடு</string>
+    <string name="main_network_status">பிணைய நிலை</string>
+    <string name="main_tox_network_health">Tox பிணையத்தின் நிலை</string>
+    <string name="main_tox_group_health">Tox குழு அரட்டைகளின் நிலை</string>
+    <string name="conn_state_checking">சரிபார்க்கிறது</string>
+    <string name="conn_state_monitor_off">கண். ஆஃப்</string>
+    <string name="conn_state_limited">வரம்புடையது</string>
+    <string name="conn_state_legacy_on">Legacy ஆன்</string>
+    <string name="conn_state_legacy_off">Legacy ஆஃப்</string>
+    <string name="conn_state_assumed">ஊகிக்கப்பட்டது</string>
 </resources>

@@ -842,4 +842,13 @@
     <string name="export_cancelled_or_failed">Exporten avbröts eller misslyckades:</string>
     <string name="imageviewer_file_details">Filinformation</string>
     <string name="imageviewer_copy_all">Kopiera allt</string>
+    <string name="main_network_status">Nätverksstatus</string>
+    <string name="main_tox_network_health">Tox-nätverkets tillstånd</string>
+    <string name="main_tox_group_health">Tillstånd för Tox-gruppchattar</string>
+    <string name="conn_state_checking">Kontrollerar</string>
+    <string name="conn_state_monitor_off">Ö. av</string>
+    <string name="conn_state_limited">Begränsad</string>
+    <string name="conn_state_legacy_on">Legacy på</string>
+    <string name="conn_state_legacy_off">Legacy av</string>
+    <string name="conn_state_assumed">Antagen</string>
 </resources>

@@ -845,4 +845,13 @@
     <string name="export_cancelled_or_failed">برون‌بری لغو شد یا ناموفق بود:</string>
     <string name="imageviewer_file_details">جزئیات پرونده</string>
     <string name="imageviewer_copy_all">رونوشت از همه</string>
+    <string name="main_network_status">وضعیت شبکه</string>
+    <string name="main_tox_network_health">سلامت شبکه Tox</string>
+    <string name="main_tox_group_health">سلامت گفتگوهای گروهی Tox</string>
+    <string name="conn_state_checking">در حال بررسی</string>
+    <string name="conn_state_monitor_off">پایش خاموش</string>
+    <string name="conn_state_limited">محدود</string>
+    <string name="conn_state_legacy_on">Legacy روشن</string>
+    <string name="conn_state_legacy_off">Legacy خاموش</string>
+    <string name="conn_state_assumed">فرض‌شده</string>
 </resources>

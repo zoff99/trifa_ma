@@ -845,4 +845,13 @@
     <string name="export_cancelled_or_failed">Export abgebrochen oder fehlgeschlagen:</string>
     <string name="imageviewer_file_details">Dateidetails</string>
     <string name="imageviewer_copy_all">Alles kopieren</string>
+    <string name="main_network_status">Netzwerkstatus</string>
+    <string name="main_tox_network_health">Zustand des Tox-Netzwerks</string>
+    <string name="main_tox_group_health">Zustand der Tox-Gruppenchats</string>
+    <string name="conn_state_checking">Prüfe</string>
+    <string name="conn_state_monitor_off">M. aus</string>
+    <string name="conn_state_limited">Begrenzt</string>
+    <string name="conn_state_legacy_on">Legacy an</string>
+    <string name="conn_state_legacy_off">Legacy aus</string>
+    <string name="conn_state_assumed">Vermutet</string>
 </resources>

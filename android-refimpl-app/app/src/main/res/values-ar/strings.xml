@@ -857,4 +857,13 @@
     <string name="export_cancelled_or_failed">تم إلغاء التصدير أو فشل:</string>
     <string name="imageviewer_file_details">تفاصيل الملف</string>
     <string name="imageviewer_copy_all">نسخ الكل</string>
+    <string name="main_network_status">حالة الشبكة</string>
+    <string name="main_tox_network_health">حالة شبكة Tox</string>
+    <string name="main_tox_group_health">حالة محادثات مجموعات Tox</string>
+    <string name="conn_state_checking">جارٍ الفحص</string>
+    <string name="conn_state_monitor_off">المراقبة متوقفة</string>
+    <string name="conn_state_limited">محدود</string>
+    <string name="conn_state_legacy_on">Legacy يعمل</string>
+    <string name="conn_state_legacy_off">Legacy متوقف</string>
+    <string name="conn_state_assumed">مفترض</string>
 </resources>
