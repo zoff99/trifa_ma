@@ -4104,35 +4104,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 {
                     Log.i(TAG, "AUDIOROUTE:onSensorChanged:--> speaker");
 
-                    try
-                    {
-                        if (!dh._Detect())
-                        {
-                            try
-                            {
-                                if (PREF__use_software_aec)
-                                {
-                                    set_aec_active(1); // --ACTIVE--
-                                }
-                                else
-                                {
-                                    set_aec_active(0);
-                                }
-                            }
-                            catch (Throwable t)
-                            {
-                                // Native audio may not be ready yet; never crash call setup.
-                                t.printStackTrace();
-                            }
-                            AudioManager manager = (AudioManager) context_s.getSystemService(Context.AUDIO_SERVICE);
-                            set_audio_to_loudspeaker(manager);
-                            turnOnScreen();
-                            Log.i(TAG, "AUDIOROUTE:onSensorChanged:--> speaker:turnOnScreen()");
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                    }
+                    switch_to_speaker_when_away();
                 }
             }
         }
@@ -4148,52 +4120,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     synchronized(VIDEO_ROTATION_LOCK)
                     {
                         float x = event.values[0];
-                        float y = event.values[1];
-
-                        if (x < VALUE_5 && x > -VALUE_5 && y > VALUE_5)
-                        {
-                            if (device_orientation != 0)
-                            {
-                                device_orientation = 0;
-                                //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
-                                CameraWrapper.camera_video_rotate_angle = getRotation();
-                                video_output_orentation_update();
-                                update_incoming_video_surface_rotation();
-                            }
-                        }
-                        else if (x < -VALUE_5 && y < VALUE_5 && y > -VALUE_5)
-                        {
-                            if (device_orientation != VALUE_90)
-                            {
-                                device_orientation = VALUE_90;
-                                //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
-                                CameraWrapper.camera_video_rotate_angle = getRotation();
-                                video_output_orentation_update();
-                                update_incoming_video_surface_rotation();
-                            }
-                        }
-                        else if (x < VALUE_5 && x > -VALUE_5 && y < -VALUE_5)
-                        {
-                            if (device_orientation != VALUE_180)
-                            {
-                                device_orientation = VALUE_180;
-                                //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
-                                CameraWrapper.camera_video_rotate_angle = getRotation();
-                                video_output_orentation_update();
-                                update_incoming_video_surface_rotation();
-                            }
-                        }
-                        else if (x > VALUE_5 && y < VALUE_5 && y > -VALUE_5)
-                        {
-                            if (device_orientation != VALUE_270)
-                            {
-                                device_orientation = VALUE_270;
-                                //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
-                                CameraWrapper.camera_video_rotate_angle = getRotation();
-                                video_output_orentation_update();
-                                update_incoming_video_surface_rotation();
-                            }
-                        }
+                        update_device_orientation(event, x);
                     }
                 }
             }
@@ -4201,6 +4128,98 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 e.printStackTrace();
             }
+        }
+    }
+
+    /** Part of onSensorChanged(): updates the video orientation when the phone turns. */
+    private void update_device_orientation(final SensorEvent event, final float x) throws Exception
+    {
+        float y = event.values[1];
+
+        if (x < VALUE_5 && x > -VALUE_5 && y > VALUE_5)
+        {
+            if (device_orientation != 0)
+            {
+                device_orientation = 0;
+                //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
+                CameraWrapper.camera_video_rotate_angle = getRotation();
+                video_output_orentation_update();
+                update_incoming_video_surface_rotation();
+            }
+        }
+        else if (x < -VALUE_5 && y < VALUE_5 && y > -VALUE_5)
+        {
+            if (device_orientation != VALUE_90)
+            {
+                device_orientation = VALUE_90;
+                //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
+                CameraWrapper.camera_video_rotate_angle = getRotation();
+                video_output_orentation_update();
+                update_incoming_video_surface_rotation();
+            }
+        }
+        else if (x < VALUE_5 && x > -VALUE_5 && y < -VALUE_5)
+        {
+            if (device_orientation != VALUE_180)
+            {
+                device_orientation = VALUE_180;
+                //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
+                CameraWrapper.camera_video_rotate_angle = getRotation();
+                video_output_orentation_update();
+                update_incoming_video_surface_rotation();
+            }
+        }
+        else if (x > VALUE_5 && y < VALUE_5 && y > -VALUE_5)
+        {
+            if (device_orientation != VALUE_270)
+            {
+                device_orientation = VALUE_270;
+                //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
+                CameraWrapper.camera_video_rotate_angle = getRotation();
+                video_output_orentation_update();
+                update_incoming_video_surface_rotation();
+            }
+        }
+    }
+
+    /** Part of onSensorChanged(): turns the screen on and uses the speaker when the phone moves away from the ear. */
+    private void switch_to_speaker_when_away()
+    {
+        try
+        {
+            try
+            {
+                if (!dh._Detect())
+                {
+                    try
+                    {
+                        if (PREF__use_software_aec)
+                        {
+                            set_aec_active(1); // --ACTIVE--
+                        }
+                        else
+                        {
+                            set_aec_active(0);
+                        }
+                    }
+                    catch (Throwable t)
+                    {
+                        // Native audio may not be ready yet; never crash call setup.
+                        t.printStackTrace();
+                    }
+                    AudioManager manager = (AudioManager) context_s.getSystemService(Context.AUDIO_SERVICE);
+                    set_audio_to_loudspeaker(manager);
+                    turnOnScreen();
+                    Log.i(TAG, "AUDIOROUTE:onSensorChanged:--> speaker:turnOnScreen()");
+                }
+            }
+            catch (Exception e)
+            {
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -5324,55 +5343,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 }
                 else
                 {
-                    // Log.d(TAG, "fetch_from_h264_encoder:Dequeue output index: " + encoderStatus);
-                    // It's usually necessary to adjust the ByteBuffer values to match BufferInfo.
-                    compressed.position(info.offset);
-                    compressed.limit(info.offset + info.size);
-                    /* Copy to byte array for further processing */
-                    ret.data_len = compressed.remaining();
-
-                    if (arr_h264_enc == null)
-                    {
-                        arr_h264_enc = new byte[ret.data_len];
-                    }
-                    else if (arr_h264_enc.length < ret.data_len)
-                    {
-                        arr_h264_enc = new byte[ret.data_len];
-                    }
-                    compressed.get(arr_h264_enc, 0, ret.data_len);
-                    compressed.position(info.offset);
-
-                    if ((info.flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0)
-                    {
-                        if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                        {
-                            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:got BUFFER_FLAG_CODEC_CONFIG (SPS/PPS) len=" + ret.data_len);
-                        }
-                        // Codec config info.  Only expected on first packet.  One way to
-                        // handle this is to manually stuff the data into the MediaFormat
-                        // and pass that to configure().  We do that here to exercise the API.
-                        //**// MediaFormat video_encoder_format = MediaFormat.createVideoFormat(MIME_TYPE, mWidth, mHeight);
-                        //**// video_encoder_format.setByteBuffer("csd-0", compressed);
-                        //
-                        // --> "csd-0" or SPS/PPS data
-                        //
-                        ret.sps_pps = arr_h264_enc;
-                        //System.out.println(
-                        //        "fetch_from_h264_encoder:SPS_PPS:len=" + arr.length + " data=" + arr.toString());
-                    }
-                    else
-                    {
-                        // Get a decoder input buffer, blocking until it's available.
-                    }
-
-                    /* Release MediaCodec buffer */
-                    mEncoder.releaseOutputBuffer(encoderStatus, false);
-                    ret.data = arr_h264_enc;
-                    ret.pts = (info.presentationTimeUs / VALUE_1000);
-                    if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
-                    {
-                        Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:returning data_len=" + ret.data_len + " has_sps_pps=" + (ret.sps_pps != null) + " pts=" + ret.pts + " flags=" + info.flags);
-                    }
+                    copy_encoder_output(ret, info, encoderStatus, compressed);
                     return ret;
                 }
             }
@@ -5383,6 +5354,67 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         }
 
         return ret;
+    }
+
+    /** Part of fetch_from_h264_encoder(): copies one encoded video packet out of the encoder. */
+    private static void copy_encoder_output(final h264_encoder_output_data ret, final MediaCodec.BufferInfo info, final int encoderStatus, final ByteBuffer compressed)
+    {
+        try
+        {
+            // Log.d(TAG, "fetch_from_h264_encoder:Dequeue output index: " + encoderStatus);
+            // It's usually necessary to adjust the ByteBuffer values to match BufferInfo.
+            compressed.position(info.offset);
+            compressed.limit(info.offset + info.size);
+            /* Copy to byte array for further processing */
+            ret.data_len = compressed.remaining();
+
+            if (arr_h264_enc == null)
+            {
+                arr_h264_enc = new byte[ret.data_len];
+            }
+            else if (arr_h264_enc.length < ret.data_len)
+            {
+                arr_h264_enc = new byte[ret.data_len];
+            }
+            compressed.get(arr_h264_enc, 0, ret.data_len);
+            compressed.position(info.offset);
+
+            if ((info.flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0)
+            {
+                if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+                {
+                    Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:got BUFFER_FLAG_CODEC_CONFIG (SPS/PPS) len=" + ret.data_len);
+                }
+                // Codec config info.  Only expected on first packet.  One way to
+                // handle this is to manually stuff the data into the MediaFormat
+                // and pass that to configure().  We do that here to exercise the API.
+                //**// MediaFormat video_encoder_format = MediaFormat.createVideoFormat(MIME_TYPE, mWidth, mHeight);
+                //**// video_encoder_format.setByteBuffer("csd-0", compressed);
+                //
+                // --> "csd-0" or SPS/PPS data
+                //
+                ret.sps_pps = arr_h264_enc;
+                //System.out.println(
+                //        "fetch_from_h264_encoder:SPS_PPS:len=" + arr.length + " data=" + arr.toString());
+            }
+            else
+            {
+                // Get a decoder input buffer, blocking until it's available.
+            }
+
+            /* Release MediaCodec buffer */
+            mEncoder.releaseOutputBuffer(encoderStatus, false);
+            ret.data = arr_h264_enc;
+            ret.pts = (info.presentationTimeUs / VALUE_1000);
+            if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
+            {
+                Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:returning data_len=" + ret.data_len + " has_sps_pps=" + (ret.sps_pps != null) + " pts=" + ret.pts + " flags=" + info.flags);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
