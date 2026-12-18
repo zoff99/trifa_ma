@@ -113,76 +113,89 @@ public class HelperShare
             uriStr = path;
         }
 
-        // Strictly check if the strings are actual URI schemes
-        boolean is_uri = uriStr != null
-                         && (uriStr.startsWith("content://") || uriStr.startsWith("file://"));
-        boolean path_is_uri = path != null
-                              && (path.startsWith("content://") || path.startsWith("file://"));
-
-        if (direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
-        {
-            if (is_uri || path_is_uri)
-            {
-                // It's a SAF / content URI. Do NOT wrap in java.io.File!
-                String actualUriStr = path;
-                if (is_uri)
-                {
-                    actualUriStr = uriStr;
-                }
-                share.uri = Uri.parse(actualUriStr);
-
-                // Try to get MIME type from ContentResolver
-                try
-                {
-                    String type = activity.getContentResolver().getType(share.uri);
-                    if (type != null)
-                    {
-                        share.mime_type = type;
-                    }
-                }
-                catch (Exception ignored)
-                {
-                }
-            }
-            else if (path != null)
-            {
-                // It's a real local file path
-                File file = new File(path);
-                if (file.exists())
-                {
-                    share.uri = FileProvider.getUriForFile(activity, TRIFAGlobals.EXT2_PROVIDER_AUTHORITY,
-                                                           file);
-                    share.mime_type = mime_type_from_filename(file.getName(), fallback_mime);
-                }
-            }
-        }
-        else
-        {
-            // Incoming file (VFS)
-            if (path != null && !path_is_uri)
-            {
-                share.uri = Uri.parse(IOCipherContentProvider.FILES_URI + path);
-                share.mime_type = mime_type_from_filename(path, fallback_mime);
-            }
-            else if (path_is_uri)
-            {
-                // Rare case: incoming URI
-                share.uri = Uri.parse(path);
-                try
-                {
-                    String type = activity.getContentResolver().getType(share.uri);
-                    if (type != null)
-                    {
-                        share.mime_type = type;
-                    }
-                }
-                catch (Exception ignored)
-                {
-                }
-            }
-        }
+        parse_share_uri(activity, path, direction, fallback_mime, share, uriStr);
 
         return share;
+    }
+
+    /** Part of build_share_uri(): turns the path into a content uri and finds its type. */
+    private static void parse_share_uri(final Activity activity, final String path, final int direction, final String fallback_mime, final ShareUriAndType share, final String uriStr)
+    {
+        try
+        {
+            // Strictly check if the strings are actual URI schemes
+            boolean is_uri = uriStr != null
+                             && (uriStr.startsWith("content://") || uriStr.startsWith("file://"));
+            boolean path_is_uri = path != null
+                                  && (path.startsWith("content://") || path.startsWith("file://"));
+
+            if (direction == TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value)
+            {
+                if (is_uri || path_is_uri)
+                {
+                    // It's a SAF / content URI. Do NOT wrap in java.io.File!
+                    String actualUriStr = path;
+                    if (is_uri)
+                    {
+                        actualUriStr = uriStr;
+                    }
+                    share.uri = Uri.parse(actualUriStr);
+
+                    // Try to get MIME type from ContentResolver
+                    try
+                    {
+                        String type = activity.getContentResolver().getType(share.uri);
+                        if (type != null)
+                        {
+                            share.mime_type = type;
+                        }
+                    }
+                    catch (Exception ignored)
+                    {
+                    }
+                }
+                else if (path != null)
+                {
+                    // It's a real local file path
+                    File file = new File(path);
+                    if (file.exists())
+                    {
+                        share.uri = FileProvider.getUriForFile(activity, TRIFAGlobals.EXT2_PROVIDER_AUTHORITY,
+                                                               file);
+                        share.mime_type = mime_type_from_filename(file.getName(), fallback_mime);
+                    }
+                }
+            }
+            else
+            {
+                // Incoming file (VFS)
+                if (path != null && !path_is_uri)
+                {
+                    share.uri = Uri.parse(IOCipherContentProvider.FILES_URI + path);
+                    share.mime_type = mime_type_from_filename(path, fallback_mime);
+                }
+                else if (path_is_uri)
+                {
+                    // Rare case: incoming URI
+                    share.uri = Uri.parse(path);
+                    try
+                    {
+                        String type = activity.getContentResolver().getType(share.uri);
+                        if (type != null)
+                        {
+                            share.mime_type = type;
+                        }
+                    }
+                    catch (Exception ignored)
+                    {
+                    }
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // Detect the MIME type from the file extension, with a fallback.
