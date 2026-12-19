@@ -54,6 +54,12 @@
             android:dependency="notifications_new_message"
             android:key="notifications_new_message_vibrate"
             android:title="@string/pref_title_vibrate" />
+        <!-- read by DndHelper when a call rings; also in HelperSettingsBackup -->
+        <SwitchPreference
+            android:defaultValue="true"
+            android:key="follow_dnd"
+            android:summary="@string/pref_description_follow_dnd"
+            android:title="@string/pref_title_follow_dnd" />
     </com.zoffcc.applications.trifa.CollapsiblePreferenceCategory>
 
     <com.zoffcc.applications.trifa.CollapsiblePreferenceCategory
