@@ -61,7 +61,15 @@ final class VfsDeleter
             @Override
             public void run()
             {
-                delete_all(paths_copy);
+                try
+                {
+                    delete_all(paths_copy);
+                }
+                catch (Throwable t)
+                {
+                    // also errors like a missing native library: never crash the app
+                    t.printStackTrace();
+                }
             }
         });
         thread.setName("vfs-deleter");

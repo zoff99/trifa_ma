@@ -60,7 +60,15 @@ final class VfsDirLoader
             @Override
             public void run()
             {
-                load(dir_path);
+                try
+                {
+                    load(dir_path);
+                }
+                catch (Throwable t)
+                {
+                    // also errors like a missing native library: never crash the app
+                    t.printStackTrace();
+                }
             }
         });
         thread.setName("vfs-dir-loader");

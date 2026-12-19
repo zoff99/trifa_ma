@@ -64,7 +64,15 @@ final class VfsSearcher
             @Override
             public void run()
             {
-                search(needle);
+                try
+                {
+                    search(needle);
+                }
+                catch (Throwable t)
+                {
+                    // also errors like a missing native library: never crash the app
+                    t.printStackTrace();
+                }
             }
         });
         thread.setName("vfs-searcher");

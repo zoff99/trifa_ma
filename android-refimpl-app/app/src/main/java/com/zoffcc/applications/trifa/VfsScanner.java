@@ -113,7 +113,15 @@ final class VfsScanner
             @Override
             public void run()
             {
-                scan();
+                try
+                {
+                    scan();
+                }
+                catch (Throwable t)
+                {
+                    // also errors like a missing native library: never crash the app
+                    t.printStackTrace();
+                }
             }
         });
         thread.setName("vfs-scanner");
