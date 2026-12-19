@@ -248,9 +248,8 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             super.onCreate(savedInstanceState);
             setContentView(R.layout.activity_maintenance);
 
-            FullImportLog.info("MaintenanceActivity.onCreate: activity=" + FullImportLog.describe_activity(this) +
-                               " saved_instance_state_present=" + (savedInstanceState != null) +
-                               " full_import_importer=" + FullImportLog.object_id(full_import_importer));
+            log_full_import_state("MaintenanceActivity.onCreate", this,
+                                  " saved_instance_state_present=" + (savedInstanceState != null));
 
             button_clear_glide_cache = (Button) findViewById(R.id.button_clear_glide_cache);
             button_set_app_language = (Button) findViewById(R.id.button_set_app_language);
@@ -1897,9 +1896,8 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     @Override
     public void onPause()
     {
-        FullImportLog.info("MaintenanceActivity.onPause: activity=" + FullImportLog.describe_activity(this) +
-                           " full_import_importer=" + FullImportLog.object_id(full_import_importer) +
-                           " changing_configurations=" + isChangingConfigurations());
+        log_full_import_state("MaintenanceActivity.onPause", this,
+                              " changing_configurations=" + isChangingConfigurations());
 
         button_test_ringtone_start = true;
         try
@@ -1936,13 +1934,13 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     public void onResume()
     {
         super.onResume();
-        log_full_import_state("MaintenanceActivity.onResume", this);
+        log_full_import_state("MaintenanceActivity.onResume", this, "");
     }
 
     @Override
     public void onDestroy()
     {
-        log_full_import_state("MaintenanceActivity.onDestroy", this);
+        log_full_import_state("MaintenanceActivity.onDestroy", this, "");
         super.onDestroy();
     }
 
@@ -1950,11 +1948,17 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
      * Logs the activity instance and the static full-import picker instance.
      * This makes it visible when the picker result comes back to a different
      * activity instance than the one that started the picker.
+     * Only while a full import has been started (its picker exists): opening
+     * or leaving this screen alone must not write FULL_IMPORT lines.
      */
-    private static void log_full_import_state(String where, Activity activity)
+    private static void log_full_import_state(String where, Activity activity, String extra)
     {
+        if (full_import_importer == null)
+        {
+            return;
+        }
         FullImportLog.info(where + ": activity=" + FullImportLog.describe_activity(activity) +
-                           " full_import_importer=" + FullImportLog.object_id(full_import_importer));
+                           " full_import_importer=" + FullImportLog.object_id(full_import_importer) + extra);
     }
 
     /**
