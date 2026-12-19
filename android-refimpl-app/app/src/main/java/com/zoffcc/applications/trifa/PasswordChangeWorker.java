@@ -300,9 +300,14 @@ final class PasswordChangeWorker
             throw new JobEnd(STATE_FAILED, "start: missing key");
         }
         final int[] parts = find_keys_of_parts(c, old_key, new_key_is_new_random ? null : new_key);
+        int on_old = 0;
         for (int i = 0; i < PART_COUNT; i++)
         {
-            if ((parts[i] != PART_ON_OLD_KEY) && (parts[i] != PART_MISSING))
+            if (parts[i] == PART_ON_OLD_KEY)
+            {
+                on_old++;
+            }
+            else if (parts[i] != PART_MISSING)
             {
                 if (direction == PasswordChangeState.DIRECTION_TO_AUTO_KEY)
                 {
@@ -311,6 +316,15 @@ final class PasswordChangeWorker
                 }
                 throw new JobEnd(STATE_FAILED, "start: part " + i + " does not open with the stored key");
             }
+        }
+        if (on_old == 0)
+        {
+            // nothing proves the old key (or the typed current password): never change anything then
+            if (direction == PasswordChangeState.DIRECTION_TO_AUTO_KEY)
+            {
+                throw new JobEnd(STATE_WRONG_PASSWORD, "start: nothing opens with the typed password");
+            }
+            throw new JobEnd(STATE_FAILED, "start: nothing opens with the stored key");
         }
         check_free_space(c);
 
@@ -375,6 +389,18 @@ final class PasswordChangeWorker
         }
         else
         {
+            if (on_new == 0)
+            {
+                /*
+                 * No part has the pending random key yet, so nothing proves that this
+                 * app really started the change. Never convert the data to a key that
+                 * only the preferences know then: somebody who can write into the app's
+                 * folder could have put a marker and a key of his own there. Give up,
+                 * the password stays active and the user can start a change again.
+                 */
+                give_up_unchanged(c);
+                throw new JobEnd(STATE_CANCELLED, "finish: no part has the pending key yet");
+            }
             if (on_none > 0)
             {
                 if (old_key == null)
