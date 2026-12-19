@@ -144,6 +144,11 @@ public class VfsCompactActivity extends AppCompatActivity
         try
         {
             at_start = getIntent().getBooleanExtra(EXTRA_AT_START, false);
+            if ((!at_start) && PasswordChangeRestart.continue_restart_now(this))
+            {
+                // shown again by Android after a restart: the start screen is opened now
+                return;
+            }
             if (at_start)
             {
                 // a password is typed here: no screenshots, not in the list of recent apps

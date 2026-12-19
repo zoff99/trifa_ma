@@ -158,7 +158,10 @@ public class VfsBrowserActivity extends AppCompatActivity
             // after a restart of the app). There the files are not open yet,
             // and reading them would crash: just close this screen.
             Log.i(TAG, "onCreate:files are not mounted, closing the file browser");
-            finish();
+            if (!PasswordChangeRestart.continue_restart_now(this))
+            {
+                finish();
+            }
             return;
         }
         setContentView(R.layout.activity_vfs_browser);

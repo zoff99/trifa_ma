@@ -212,6 +212,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     {
         on_create_setup_views(savedInstanceState);
 
+        if (PasswordChangeRestart.continue_restart_now(this))
+        {
+            // shown again by Android after a restart: the start screen is opened now
+            return;
+        }
+
         setup_maintenance_buttons();
 
         show_debug_versions();
