@@ -670,18 +670,10 @@
     <string name="vfs_search_stopped">Search stopped at %1$d results</string>
     <string name="vfs_nothing_found">Nothing found</string>
     <string name="vfs_menu_compact">Compact storage ...</string>
-    <string name="vfs_compact_title">Compact encrypted storage?</string>
     <string name="vfs_compact_intro">This rewrites the whole storage file to free the space of deleted files.</string>
-    <string name="vfs_compact_estimate">About %1$s can be freed (estimate).</string>
-    <string name="vfs_compact_estimate_little">About %1$s can be freed (estimate). Compacting is probably not worth it now.</string>
-    <string name="vfs_compact_estimate_unknown">The estimate is not ready: the storage scan is still running.</string>
-    <string name="vfs_compact_needs">It can take several minutes (longer for a big storage) and needs free phone space of up to twice the size of the storage file (%1$s). Keep the app open.</string>
     <string name="vfs_compact_start">Compact</string>
-    <string name="vfs_compact_running">Compacting storage ...\nKeep the app open.\nThis can take several minutes.</string>
-    <string name="vfs_compact_done">Storage compacted: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Compact failed</string>
     <string name="vfs_compact_failed_message">The storage could not be compacted. Nothing was changed. Check that the phone has enough free space and try again.</string>
-    <string name="vfs_compact_no_space">There is not enough free space on the phone. Compact needs about %1$s, but only %2$s is free. Nothing was changed.</string>
     <string name="vfs_compact_busy">Another job (for example an export) is running. Try again later.</string>
     <!-- compact storage screen (VfsCompactActivity) -->
     <string name="vfs_compact_screen_title">Compact encrypted storage</string>
