@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Bottom sheet that asks before a call is started (CallConfirmSheet):
+    big icon, "Call Anna?", a short text, the main button and Cancel.
+    Same background and grab handle as the other sheets.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/chat_sheet_bg"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="12dp">
+
+    <View
+        android:layout_width="38dp"
+        android:layout_height="4dp"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/chat_sheet_grab" />
+
+    <FrameLayout
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/sheet_icon_circle">
+
+        <ImageView
+            android:id="@+id/call_sheet_icon"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:tint="@color/chat_accent_text" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/call_sheet_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center_horizontal"
+        android:textColor="@color/chat_text"
+        android:textSize="19sp" />
+
+    <TextView
+        android:id="@+id/call_sheet_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_horizontal"
+        android:lineSpacingMultiplier="1.15"
+        android:textColor="@color/chat_metadata"
+        android:textSize="14.5sp" />
+
+    <!-- the main button: starts the call -->
+    <Button
+        android:id="@+id/call_sheet_start"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/sheet_button_pill"
+        android:fontFamily="sans-serif-medium"
+        android:minHeight="52dp"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/call_sheet_cancel"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="4dp"
+        android:background="?attr/selectableItemBackground"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:text="@android:string/cancel"
+        android:textColor="@color/chat_accent_text"
+        android:textSize="15.5sp" />
+</LinearLayout>
