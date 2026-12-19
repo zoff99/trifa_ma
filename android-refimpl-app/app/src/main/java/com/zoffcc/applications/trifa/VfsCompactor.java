@@ -9,6 +9,8 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
+import android.system.Os;
+import android.system.StructStat;
 import android.util.Log;
 
 import org.json.JSONArray;
@@ -38,6 +40,10 @@ final class VfsCompactor
     private static final String TAG = "trifa.VfsCompactor";
     // every compact gets a number, so its log lines can be found together
     private static volatile int run_number = 0;
+    // while the compact runs, the file sizes are logged this often
+    private static final long SIZE_WATCH_INTERVAL_MS = 5000L;
+    // st_blocks of stat() counts blocks of this size
+    private static final long STAT_BLOCK_SIZE_BYTES = 512L;
 
     // compact may fail with a "busy" error while other threads write, so try again
     private static final int MAX_TRIES = 3;
@@ -243,11 +249,81 @@ final class VfsCompactor
             final String path = context.getDir("vfs", Context.MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_VFS_NAME;
             final long main_bytes = new File(path).length();
             final long wal_bytes = new File(path + WAL_FILE_EXTENSION).length();
-            return "main_file=" + main_bytes + " wal_file=" + wal_bytes + " sum=" + (main_bytes + wal_bytes);
+            return "main_file=" + main_bytes + " wal_file=" + wal_bytes + " sum=" + (main_bytes + wal_bytes) + " " +
+                   stat_for_log(path);
         }
         catch (Exception e)
         {
             return "sizes_unknown:" + e.getClass().getSimpleName();
+        }
+    }
+
+    /**
+     * For the log: inode number, hard link count and the space the storage
+     * file really uses on the disk. Shows if the file is sparse, or if it
+     * was replaced on the disk while it is mounted. No paths are logged.
+     */
+    private static String stat_for_log(String path)
+    {
+        try
+        {
+            final StructStat st = Os.stat(path);
+            return "inode=" + st.st_ino + " links=" + st.st_nlink + " on_disk=" + (st.st_blocks * STAT_BLOCK_SIZE_BYTES);
+        }
+        catch (Exception e)
+        {
+            return "stat_unknown:" + e.getClass().getSimpleName();
+        }
+    }
+
+    /**
+     * For the log only: a thread that logs the file sizes every
+     * SIZE_WATCH_INTERVAL_MS while the compact runs. It only reads file
+     * sizes (no database access), so it can not disturb the compact.
+     */
+    private static Thread start_size_watcher(final Context context)
+    {
+        final Thread watcher = new Thread(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                try
+                {
+                    while (!Thread.currentThread().isInterrupted())
+                    {
+                        Thread.sleep(SIZE_WATCH_INTERVAL_MS);
+                        log_info("watch " + sizes_for_log(context));
+                    }
+                }
+                catch (InterruptedException e)
+                {
+                    // the compact is over: end quietly
+                }
+                catch (Exception e)
+                {
+                    log_info("watch:EE:" + e.getClass().getSimpleName());
+                }
+            }
+        });
+        watcher.setName("vfs-compact-watch");
+        watcher.start();
+        return watcher;
+    }
+
+    /** Stops the size watcher (null is ok). */
+    private static void stop_size_watcher(Thread watcher)
+    {
+        try
+        {
+            if (watcher != null)
+            {
+                watcher.interrupt();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
@@ -424,9 +500,11 @@ final class VfsCompactor
         {
             log_info("read_space_info:pages not usable, page_count=" + page_count + " freelist_count=" + freelist_count);
         }
-        // only for the log: the real page size and the auto vacuum mode of the storage
-        read_pragma_long("page_size");
+        // only for the log: the real page size (SQLCipher answers it as "cipher_page_size"),
+        // the auto vacuum mode and the journal mode of the storage
+        read_pragma_long("page_size", "cipher_page_size");
         read_pragma_long("auto_vacuum");
+        log_pragma_raw("journal_mode");
 
         info.needed_bytes = (info.kept_bytes * FREE_SPACE_FACTOR) + FREE_SPACE_MARGIN_BYTES;
 
@@ -491,7 +569,17 @@ final class VfsCompactor
             read_pragma_long("temp_store");
             read_pragma_long("cipher_default_page_size");
             log_pages("BEFORE_VACUUM");
-            compact_with_retries();
+            log_pragma_raw("wal_checkpoint(TRUNCATE)");
+            log_info("before compact() " + sizes_for_log(context));
+            final Thread watcher = start_size_watcher(context);
+            try
+            {
+                compact_with_retries();
+            }
+            finally
+            {
+                stop_size_watcher(watcher);
+            }
             log_info("after compact() " + sizes_for_log(context));
             log_pages("AFTER_VACUUM");
         }
@@ -579,10 +667,19 @@ final class VfsCompactor
      */
     private static long read_pragma_long(String pragma_name)
     {
+        return read_pragma_long(pragma_name, pragma_name);
+    }
+
+    /**
+     * Like read_pragma_long(name), for a pragma whose answer uses another
+     * column name (SQLCipher answers "page_size" as "cipher_page_size").
+     */
+    private static long read_pragma_long(String pragma_name, String answer_key)
+    {
         try
         {
             final String json = vfs.rawQuery("PRAGMA " + pragma_name + ";");
-            final long value = new JSONArray(json).getJSONObject(0).getLong(pragma_name);
+            final long value = new JSONArray(json).getJSONObject(0).getLong(answer_key);
             // the answer of a number pragma holds only its name and the number
             log_info("pragma " + pragma_name + "=" + value + " raw=" + json);
             return value;
@@ -592,6 +689,22 @@ final class VfsCompactor
             log_info("pragma " + pragma_name + ":EE:" + e.getClass().getSimpleName() + ":" + e.getMessage());
         }
         return -1L;
+    }
+
+    /**
+     * For the log only: the raw answer of a pragma. Only use it for pragmas
+     * that answer with modes or numbers (journal_mode, wal_checkpoint).
+     */
+    private static void log_pragma_raw(String pragma_name)
+    {
+        try
+        {
+            log_info("pragma " + pragma_name + " raw=" + vfs.rawQuery("PRAGMA " + pragma_name + ";"));
+        }
+        catch (Exception e)
+        {
+            log_info("pragma " + pragma_name + ":EE:" + e.getClass().getSimpleName() + ":" + e.getMessage());
+        }
     }
 
     private static void compact_with_retries() throws Exception
