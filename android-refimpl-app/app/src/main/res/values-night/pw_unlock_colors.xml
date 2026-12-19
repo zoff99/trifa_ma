@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Colors of the unlock screen (CheckPasswordActivity), night values.
+    At night the fills are neutral (a little white), and only the bright
+    mint accent is green: green on green looks muddy on the dark background.
+-->
+<resources>
+    <color name="pw_accent">#3FBFA8</color>
+    <!-- dark text on the bright mint button reads better than white -->
+    <color name="pw_on_accent">#04342C</color>
+    <!-- white at about 8 % -->
+    <color name="pw_icon_fill">#14FFFFFF</color>
+    <!-- white at about 6 % -->
+    <color name="pw_note_fill">#0FFFFFFF</color>
+    <color name="pw_note_text">#B1C7BE</color>
+    <color name="pw_field_frame">#6E8A80</color>
+</resources>

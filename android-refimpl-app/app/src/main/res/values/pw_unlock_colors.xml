@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Colors of the unlock screen (CheckPasswordActivity), day values.
+    The night values are in values-night/pw_unlock_colors.xml.
+-->
+<resources>
+    <!-- lock icon, field frame and label, cursor, button -->
+    <color name="pw_accent">#168574</color>
+    <!-- text on the button -->
+    <color name="pw_on_accent">#FFFFFF</color>
+    <!-- circle behind the lock icon -->
+    <color name="pw_icon_fill">#E2EEEA</color>
+    <!-- background and text of the "no recovery" note -->
+    <color name="pw_note_fill">#E2EEEA</color>
+    <color name="pw_note_text">#168574</color>
+    <!-- frame of the field when it is not focused -->
+    <color name="pw_field_frame">#8A9B94</color>
+</resources>
