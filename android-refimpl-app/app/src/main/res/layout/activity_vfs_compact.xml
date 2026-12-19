@@ -102,6 +102,39 @@
             android:textColor="@color/chat_metadata"
             android:textSize="13sp" />
 
+        <!-- result only: the file stayed big (SQLite / SQLCipher 2 GB limit on Android) -->
+        <LinearLayout
+            android:id="@+id/vfs_compact_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/vfs_compact_info_bg"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="10dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginEnd="10dp"
+                android:contentDescription="@null"
+                android:src="@drawable/chat_ic_info"
+                app:tint="@color/chat_accent_text" />
+
+            <TextView
+                android:id="@+id/vfs_compact_info_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:lineSpacingMultiplier="1.15"
+                android:text="@string/vfs_compact_not_shrunk_note"
+                android:textColor="@color/chat_accent_text"
+                android:textSize="13sp" />
+        </LinearLayout>
+
         <!-- ================= the progress list (while it runs) ================= -->
         <LinearLayout
             android:id="@+id/vfs_compact_progress"
