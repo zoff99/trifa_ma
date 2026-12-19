@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- colors of the friend picker, night mode -->
+<resources>
+    <color name="picker_preview_bg">#1A2926</color>
+    <color name="picker_tag_bg">#1F3A34</color>
+    <color name="picker_tag_text">#8FD3C2</color>
+</resources>
