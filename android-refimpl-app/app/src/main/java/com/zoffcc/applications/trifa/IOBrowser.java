@@ -274,27 +274,28 @@ public class IOBrowser extends ListActivity
         {
             // Log.i(TAG, "open URL: " + Uri.parse(IOCipherContentProvider.FILES_URI + cur_path + "/" + file.getName()));
             final Uri uri = Uri.parse(IOCipherContentProvider.FILES_URI + cur_path + "/" + file.getName());
-            new AlertDialog.Builder(this).setIcon(R.mipmap.ic_launcher).setTitle(file.getName()).setNeutralButton(
-                    R.string.vfs_act_view, new DialogInterface.OnClickListener()
-                    {
-                        @Override
-                        public void onClick(DialogInterface dialog, int which)
-                        {
-                            try
-                            {
-                                Intent sendIntent = new Intent(Intent.ACTION_VIEW, uri);
-                                startActivity(sendIntent);
-                            }
-                            catch (ActivityNotFoundException e)
-                            {
-                                Log.e(TAG, "No relevant Activity found", e);
-                            }
-                        }
-                    }).setPositiveButton(R.string.layout___share, new DialogInterface.OnClickListener()
+            // a bottom sheet: the file name, View and Share (cancel: swipe down or tap outside)
+            final TrifaSheet sheet = TrifaSheet.create(this, file.getName(), null);
+            sheet.action(R.drawable.sheet_ic_view, R.string.vfs_act_view, new Runnable()
             {
-
                 @Override
-                public void onClick(DialogInterface dialog, int which)
+                public void run()
+                {
+                    try
+                    {
+                        Intent sendIntent = new Intent(Intent.ACTION_VIEW, uri);
+                        startActivity(sendIntent);
+                    }
+                    catch (ActivityNotFoundException e)
+                    {
+                        Log.e(TAG, "No relevant Activity found", e);
+                    }
+                }
+            });
+            sheet.action(R.drawable.chat_ic_share, R.string.layout___share, new Runnable()
+            {
+                @Override
+                public void run()
                 {
                     Intent intent = new Intent(Intent.ACTION_SEND, uri);
                     // intent.putExtra(Intent.EXTRA_STREAM, uri);
@@ -315,7 +316,8 @@ public class IOBrowser extends ListActivity
                         Log.e(TAG, "No relevant Activity found", e);
                     }
                 }
-            }).show();
+            });
+            sheet.show();
         }
     }
 
