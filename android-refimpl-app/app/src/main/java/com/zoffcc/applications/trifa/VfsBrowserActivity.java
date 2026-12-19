@@ -19,6 +19,7 @@ import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.Button;
 import android.widget.EditText;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -1408,9 +1409,9 @@ public class VfsBrowserActivity extends AppCompatActivity
     }
 
     /**
-     * Dialog where a SQL statement can be typed and run on the database
+     * Bottom sheet where a SQL statement can be typed and run on the database
      * of the storage, for example "ANALYZE". The result is shown in the
-     * dialog.
+     * sheet, which stays open after "Run".
      */
     private void show_sql_dialog()
     {
@@ -1420,16 +1421,28 @@ public class VfsBrowserActivity extends AppCompatActivity
         final TextView sql_result = content.findViewById(R.id.vfs_sql_result);
         sql_input.setText(SQL_DEFAULT_STATEMENT);
 
-        final AlertDialog dialog = new AlertDialog.Builder(this).
-                setTitle(R.string.vfs_sql_title).
-                setView(content).
-                setNegativeButton(R.string.vfs_sql_close, null).
-                setPositiveButton(R.string.vfs_sql_run, null).
-                create();
-        dialog.show();
+        final View buttons = getLayoutInflater().inflate(R.layout.sheet_two_buttons, null);
+        final TextView close_button = buttons.findViewById(R.id.sheet_button_secondary);
+        final Button run_button = buttons.findViewById(R.id.sheet_button_primary);
+        close_button.setText(R.string.vfs_sql_close);
+        run_button.setText(R.string.vfs_sql_run);
 
-        // set the click listener after show(), so the dialog stays open after "Run"
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(new View.OnClickListener()
+        final TrifaSheet sheet = TrifaSheet.create(this, getString(R.string.vfs_sql_title), null);
+        sheet.view(content);
+        sheet.view(buttons);
+        sheet.expanded();
+        sheet.show();
+
+        close_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                sheet.dialog().dismiss();
+            }
+        });
+        // "Run" does not close the sheet: the result is shown below the input
+        run_button.setOnClickListener(new View.OnClickListener()
         {
             @Override
             public void onClick(View v)
