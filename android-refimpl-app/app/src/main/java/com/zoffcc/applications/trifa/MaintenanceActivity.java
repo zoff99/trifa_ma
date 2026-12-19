@@ -167,7 +167,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     Button button_audio_roundtrip_test_start;
     Button button_export_savedata;
     Button button_export_encrypted_files;
-    Button button_export_encrypted_chats;
     Button button_import_savedata;
     Button button_full_export;
     Button button_full_import;
@@ -280,7 +279,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             button_audio_roundtrip_test_start = (Button) findViewById(R.id.button_audio_roundtrip_test_start);
             button_export_savedata = (Button) findViewById(R.id.button_export_savedata);
             button_export_encrypted_files = (Button) findViewById(R.id.button_export_encrypted_files);
-            button_export_encrypted_chats = (Button) findViewById(R.id.button_export_encrypted_chats);
             button_import_savedata = (Button) findViewById(R.id.button_import_savedata);
             button_full_export = (Button) findViewById(R.id.button_full_export);
             button_full_import = (Button) findViewById(R.id.button_full_import);
@@ -335,8 +333,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             setupReportIssueClickListener(this_context);
 
             setupExportEncryptedFilesClickListener(this_context);
-
-            setupExportEncryptedChatsClickListener(this_context);
 
             setupFullImportClickListener(this_context, this_activity);
 
@@ -900,41 +896,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 catch (Exception e)
                 {
                     FullImportLog.error("first import warning dialog failed", e);
-                }
-            }
-        });
-    }
-
-    private void setupExportEncryptedChatsClickListener(Context this_context)
-    {
-        button_export_encrypted_chats.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle(R.string.maint_export_chats_title);
-                    builder.setMessage(UiFormat.text(R.string.maint_export_chats_message) + "\n\n" +
-                                       MainActivity.SD_CARD_FILES_EXPORT_DIR + SD_CARD_ENC_CHATS_EXPORT_DIR);
-
-                    builder.setPositiveButton(R.string.export_yes, new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int id)
-                        {
-                            export_encrypted_chats_unsecure(this_context);
-                            return;
-                        }
-                    });
-                    builder.setNegativeButton(R.string.cancel, null);
-
-                    AlertDialog dialog = builder.create();
-                    dialog.show();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
                 }
             }
         });
@@ -2587,17 +2548,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         display_toast(message, false, VALUE_800);
     }
 
-    public static void export_encrypted_chats_unsecure(final Context context)
-    {
-        try
-        {
-            new export_enc_chats_async_task(context).execute();
-        }
-        catch (Exception e)
-        {
-        }
-    }
-
     public static void export_encrypted_files_unsecure(final Context context)
     {
         try
@@ -2632,195 +2582,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         catch (Exception e)
         {
             e.printStackTrace();
-        }
-    }
-
-    private static class export_enc_chats_async_task extends AsyncTask<Void, Void, Void>
-    {
-        private ProgressDialog dialog;
-        private final Context c;
-
-        public export_enc_chats_async_task(Context c)
-        {
-            this.c = c;
-            dialog = new ProgressDialog(c);
-        }
-
-        @Override
-        protected void onPreExecute()
-        {
-            dialog.setMessage(UiFormat.text(R.string.export_running));
-            dialog.setCancelable(false);
-            dialog.show();
-        }
-
-        @Override
-        protected Void doInBackground(Void... args)
-        {
-            String export_dir_string = MainActivity.SD_CARD_FILES_EXPORT_DIR + SD_CARD_ENC_CHATS_EXPORT_DIR;
-
-            try
-            {
-                export_friend_chats(export_dir_string);
-
-                export_conference_chats(export_dir_string);
-                final String sql_export_filename = export_dir_string + "/" + "export.sqlite";
-
-                try
-                {
-                    new java.io.File(sql_export_filename).delete();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-
-                touch(new java.io.File(sql_export_filename));
-                String sql_01 = "ATTACH DATABASE '" + sql_export_filename + "' AS export KEY '';";
-                String sql_02 = "SELECT sqlcipher_export('export');";
-                String sql_03 = "DETACH DATABASE export;";
-                OrmaDatabase.run_query_for_single_result(sql_01);
-                OrmaDatabase.run_query_for_single_result(sql_02);
-                OrmaDatabase.run_query_for_single_result(sql_03);
-                // now dump the DB to file in SQL format -------------
-                // now dump the DB to file in SQL format -------------
-            }
-            catch (Exception e)
-            {
-                Log.i(TAG, "export:chats:EE01:" + e.getMessage());
-                e.printStackTrace();
-            }
-
-            return null;
-        }
-
-        /** Part of doInBackground(): exports the chats of all friends. */
-        private void export_friend_chats(final String export_dir_string) throws Exception
-        {
-            File export_dir = new File(export_dir_string);
-            export_dir.mkdirs();
-
-            List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
-                is_relayEq(false).
-                orderByTox_public_key_stringAsc().
-                toList();
-            // Log.i(TAG, "export_friends:" + fl.size());
-            for (com.zoffcc.applications.sorm.FriendList f : fl)
-            {
-                String dirpath = export_dir_string + "/" + f.tox_public_key_string + "_" +
-                                 filter_out_specials_from_filepath_stricter(f.name);
-                // Log.i(TAG, "friend:xxx:F:" + dirpath);
-                new File(dirpath).mkdirs();
-
-                List<com.zoffcc.applications.sorm.Message> ml = orma.selectFromMessage().tox_friendpubkeyEq(f.tox_public_key_string).toList();
-                // Log.i(TAG, "export_messages_count:" + ml.size() + " friend=" + f.tox_public_key_string);
-                long counter = 0;
-                for (Message m : ml)
-                {
-                    counter++;
-                    // Log.i(TAG, "export_message:" + m.text + " friend=" + f.tox_public_key_string);
-
-                    long ts = 0;
-                    String msg_type_state = "";
-                    if (m.direction == 0)
-                    {
-                        // incoming msg
-                        ts = m.rcvd_timestamp;
-                        msg_type_state = "I_";
-                    }
-                    else
-                    {
-                        // outgoing msg
-                        ts = m.sent_timestamp;
-                        if (m.read)
-                        {
-                            msg_type_state = "OR";
-                        }
-                        else
-                        {
-                            msg_type_state = "OU";
-                        }
-                    }
-                    String msg_path = dirpath + "/" + long_date_time_format_for_filename(ts) + "_" + String.format("%03d", counter) + "_" + msg_type_state + ".txt";
-                    // Log.i(TAG, "friend:xxx:F:M:" + msg_path);
-
-                    try
-                    {
-                        PrintWriter pr = new PrintWriter(msg_path, "UTF-8");
-                        pr.print(m.text);
-                        pr.close();
-                    }
-                    catch (Exception e)
-                    {
-                    }
-                }
-            }
-        }
-
-        /** Part of doInBackground(): exports the chats of all conferences. */
-        private void export_conference_chats(final String export_dir_string) throws Exception
-        {
-            List<com.zoffcc.applications.sorm.ConferenceDB> cl = orma.selectFromConferenceDB().kindEq(
-                    TOX_CONFERENCE_TYPE_TEXT.value).orderByConference_identifierAsc().toList();
-            long counter = 0;
-            for (ConferenceDB conf : cl)
-            {
-                counter++;
-                String dirpath = export_dir_string + "/" + conf.conference_identifier + "_" +
-                                 filter_out_specials_from_filepath_stricter(conf.name);
-                // Log.i(TAG, "friend:xxx:C:" + dirpath);
-                new File(dirpath).mkdirs();
-
-                List<com.zoffcc.applications.sorm.ConferenceMessage> cml = orma.selectFromConferenceMessage().conference_identifierEq(
-                        conf.conference_identifier).toList();
-                for (ConferenceMessage cm : cml)
-                {
-                    long ts = 0;
-                    String msg_type_state = "";
-                    if (cm.direction == 0)
-                    {
-                        // incoming msg
-                        ts = cm.rcvd_timestamp;
-                        msg_type_state = "I_";
-                    }
-                    else
-                    {
-                        // outgoing msg
-                        ts = cm.sent_timestamp;
-                        if (cm.read)
-                        {
-                            msg_type_state = "OR";
-                        }
-                        else
-                        {
-                            msg_type_state = "OU";
-                        }
-                    }
-                    String msg_path = dirpath + "/" + long_date_time_format_for_filename(ts) + "_" + String.format("%03d", counter) + "_" + msg_type_state + "_" +
-                                      cm.tox_peerpubkey + "_" + filter_out_specials_from_filepath_stricter(cm.tox_peername) + ".txt";
-                    // Log.i(TAG, "friend:xxx:C:M:" + msg_path);
-
-                    try
-                    {
-                        PrintWriter pr = new PrintWriter(msg_path, "UTF-8");
-                        pr.print(cm.text);
-                        pr.close();
-                    }
-                    catch (Exception e)
-                    {
-                    }
-                }
-            }
-
-            // now dump the DB to file in SQL format -------------
-            // now dump the DB to file in SQL format -------------
-            final String dbs_path = c.getDir("dbs", MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_DB_NAME;
-        }
-
-        @Override
-        protected void onPostExecute(Void result)
-        {
-            finish_export_task(dialog, c);
         }
     }
 
