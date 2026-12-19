@@ -1033,6 +1033,43 @@
     <string name="unpin_sheet_keep">Maradjon rögzítve</string>
     <string name="friend_select_nothing">Nincs mit kiválasztani</string>
     <string name="friend_select_group_tag">CSOPORT</string>
+    <string name="picker_section_pinned">Rögzítettek</string>
+    <string name="picker_section_online">Online</string>
+    <string name="picker_section_offline">Offline</string>
+    <string name="picker_sub_online">Online</string>
+    <string name="picker_sub_offline">Offline</string>
+    <string name="picker_sub_connected">Csatlakozva</string>
+    <string name="picker_sub_not_connected">Nincs csatlakozva</string>
+    <string name="picker_tag_group">Csoport</string>
+    <string name="picker_title_invite_to">Meghívás ide: %1$s</string>
+    <string name="picker_title_invite">Barát meghívása</string>
+    <string name="picker_title_send">Küldés neki</string>
+    <string name="picker_back">Vissza</string>
+    <string name="picker_search">Keresés</string>
+    <string name="picker_search_hint">Név keresése</string>
+    <string name="picker_search_close">Keresés bezárása</string>
+    <string name="picker_bar_invite_to">%1$s meghívása ide: %2$s</string>
+    <string name="picker_bar_invite">%1$s meghívása</string>
+    <string name="picker_bar_send_text">Szöveg küldése neki: %1$s</string>
+    <string name="picker_btn_invite">Meghívás</string>
+    <string name="picker_btn_send">Küldés</string>
+    <string name="picker_preview_text">Szöveg</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d fotó</item>
+        <item quantity="other">%1$d fotó</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d fájl</item>
+        <item quantity="other">%1$d fájl</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">%1$d fotó küldése neki: %2$s</item>
+        <item quantity="other">%1$d fotó küldése neki: %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">%1$d fájl küldése neki: %2$s</item>
+        <item quantity="other">%1$d fájl küldése neki: %2$s</item>
+    </plurals>
     <string name="gas_mute_play">Némítás/Lejátszás</string>
     <string name="gas_playing">GroupAudio lejátszása ...</string>
     <string name="info_error_marker">* Hiba *</string>

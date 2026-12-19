@@ -944,6 +944,43 @@
     <string name="unpin_sheet_keep">Остави закачено</string>
     <string name="friend_select_nothing">Няма нищо за избор</string>
     <string name="friend_select_group_tag">ГРУПА</string>
+    <string name="picker_section_pinned">Закачени</string>
+    <string name="picker_section_online">На линия</string>
+    <string name="picker_section_offline">Извън линия</string>
+    <string name="picker_sub_online">На линия</string>
+    <string name="picker_sub_offline">Извън линия</string>
+    <string name="picker_sub_connected">Свързан</string>
+    <string name="picker_sub_not_connected">Не е свързан</string>
+    <string name="picker_tag_group">Група</string>
+    <string name="picker_title_invite_to">Покана в %1$s</string>
+    <string name="picker_title_invite">Покани приятел</string>
+    <string name="picker_title_send">Изпрати на</string>
+    <string name="picker_back">Назад</string>
+    <string name="picker_search">Търсене</string>
+    <string name="picker_search_hint">Търсене на име</string>
+    <string name="picker_search_close">Затвори търсенето</string>
+    <string name="picker_bar_invite_to">Покани %1$s в %2$s</string>
+    <string name="picker_bar_invite">Покани %1$s</string>
+    <string name="picker_bar_send_text">Изпрати текста на %1$s</string>
+    <string name="picker_btn_invite">Покани</string>
+    <string name="picker_btn_send">Изпрати</string>
+    <string name="picker_preview_text">Текст</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d снимка</item>
+        <item quantity="other">%1$d снимки</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="other">%1$d файла</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">Изпрати %1$d снимка на %2$s</item>
+        <item quantity="other">Изпрати %1$d снимки на %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">Изпрати %1$d файл на %2$s</item>
+        <item quantity="other">Изпрати %1$d файла на %2$s</item>
+    </plurals>
     <string name="gas_mute_play">Без звук/Пускане</string>
     <string name="gas_playing">Възпроизвежда се GroupAudio ...</string>
     <string name="info_error_marker">* Грешка *</string>

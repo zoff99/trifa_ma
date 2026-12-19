@@ -944,6 +944,43 @@
     <string name="unpin_sheet_keep">Vastgezet laten</string>
     <string name="friend_select_nothing">Niets te selecteren</string>
     <string name="friend_select_group_tag">GROEP</string>
+    <string name="picker_section_pinned">Vastgezet</string>
+    <string name="picker_section_online">Online</string>
+    <string name="picker_section_offline">Offline</string>
+    <string name="picker_sub_online">Online</string>
+    <string name="picker_sub_offline">Offline</string>
+    <string name="picker_sub_connected">Verbonden</string>
+    <string name="picker_sub_not_connected">Niet verbonden</string>
+    <string name="picker_tag_group">Groep</string>
+    <string name="picker_title_invite_to">Uitnodigen voor %1$s</string>
+    <string name="picker_title_invite">Vriend uitnodigen</string>
+    <string name="picker_title_send">Versturen naar</string>
+    <string name="picker_back">Terug</string>
+    <string name="picker_search">Zoeken</string>
+    <string name="picker_search_hint">Naam zoeken</string>
+    <string name="picker_search_close">Zoeken sluiten</string>
+    <string name="picker_bar_invite_to">%1$s uitnodigen voor %2$s</string>
+    <string name="picker_bar_invite">%1$s uitnodigen</string>
+    <string name="picker_bar_send_text">Tekst naar %1$s versturen</string>
+    <string name="picker_btn_invite">Uitnodigen</string>
+    <string name="picker_btn_send">Versturen</string>
+    <string name="picker_preview_text">Tekst</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d foto\'s</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d bestand</item>
+        <item quantity="other">%1$d bestanden</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">%1$d foto naar %2$s versturen</item>
+        <item quantity="other">%1$d foto\'s naar %2$s versturen</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">%1$d bestand naar %2$s versturen</item>
+        <item quantity="other">%1$d bestanden naar %2$s versturen</item>
+    </plurals>
     <string name="gas_mute_play">Dempen/Afspelen</string>
     <string name="gas_playing">GroupAudio wordt afgespeeld ...</string>
     <string name="info_error_marker">* Fout *</string>

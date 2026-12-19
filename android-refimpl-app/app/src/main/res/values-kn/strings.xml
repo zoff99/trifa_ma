@@ -985,6 +985,43 @@
     <string name="unpin_sheet_keep">ಪಿನ್ ಆಗಿಯೇ ಇರಲಿ</string>
     <string name="friend_select_nothing">ಆಯ್ಕೆ ಮಾಡಲು ಏನೂ ಇಲ್ಲ</string>
     <string name="friend_select_group_tag">ಗುಂಪು</string>
+    <string name="picker_section_pinned">ಪಿನ್ ಮಾಡಿದವು</string>
+    <string name="picker_section_online">ಆನ್‌ಲೈನ್</string>
+    <string name="picker_section_offline">ಆಫ್‌ಲೈನ್</string>
+    <string name="picker_sub_online">ಆನ್‌ಲೈನ್</string>
+    <string name="picker_sub_offline">ಆಫ್‌ಲೈನ್</string>
+    <string name="picker_sub_connected">ಸಂಪರ್ಕಗೊಂಡಿದೆ</string>
+    <string name="picker_sub_not_connected">ಸಂಪರ್ಕವಿಲ್ಲ</string>
+    <string name="picker_tag_group">ಗುಂಪು</string>
+    <string name="picker_title_invite_to">%1$s ಗೆ ಆಹ್ವಾನಿಸಿ</string>
+    <string name="picker_title_invite">ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ</string>
+    <string name="picker_title_send">ಯಾರಿಗೆ ಕಳುಹಿಸಬೇಕು</string>
+    <string name="picker_back">ಹಿಂದೆ</string>
+    <string name="picker_search">ಹುಡುಕಿ</string>
+    <string name="picker_search_hint">ಹೆಸರು ಹುಡುಕಿ</string>
+    <string name="picker_search_close">ಹುಡುಕಾಟ ಮುಚ್ಚಿ</string>
+    <string name="picker_bar_invite_to">%1$s ಅವರನ್ನು %2$s ಗೆ ಆಹ್ವಾನಿಸಿ</string>
+    <string name="picker_bar_invite">%1$s ಅವರನ್ನು ಆಹ್ವಾನಿಸಿ</string>
+    <string name="picker_bar_send_text">%1$s ಅವರಿಗೆ ಪಠ್ಯ ಕಳುಹಿಸಿ</string>
+    <string name="picker_btn_invite">ಆಹ್ವಾನಿಸಿ</string>
+    <string name="picker_btn_send">ಕಳುಹಿಸಿ</string>
+    <string name="picker_preview_text">ಪಠ್ಯ</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d ಫೋಟೋ</item>
+        <item quantity="other">%1$d ಫೋಟೋಗಳು</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d ಫೈಲ್</item>
+        <item quantity="other">%1$d ಫೈಲ್‌ಗಳು</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">%2$s ಅವರಿಗೆ %1$d ಫೋಟೋ ಕಳುಹಿಸಿ</item>
+        <item quantity="other">%2$s ಅವರಿಗೆ %1$d ಫೋಟೋಗಳನ್ನು ಕಳುಹಿಸಿ</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">%2$s ಅವರಿಗೆ %1$d ಫೈಲ್ ಕಳುಹಿಸಿ</item>
+        <item quantity="other">%2$s ಅವರಿಗೆ %1$d ಫೈಲ್‌ಗಳನ್ನು ಕಳುಹಿಸಿ</item>
+    </plurals>
     <string name="gas_mute_play">ಮ್ಯೂಟ್/ಪ್ಲೇ</string>
     <string name="gas_playing">GroupAudio ಪ್ಲೇ ಆಗುತ್ತಿದೆ ...</string>
     <string name="info_error_marker">* ದೋಷ *</string>

@@ -944,6 +944,43 @@
     <string name="unpin_sheet_keep">Jäta kinnitatuks</string>
     <string name="friend_select_nothing">Pole midagi valida</string>
     <string name="friend_select_group_tag">RÜHM</string>
+    <string name="picker_section_pinned">Kinnitatud</string>
+    <string name="picker_section_online">Võrgus</string>
+    <string name="picker_section_offline">Võrguühenduseta</string>
+    <string name="picker_sub_online">Võrgus</string>
+    <string name="picker_sub_offline">Võrguühenduseta</string>
+    <string name="picker_sub_connected">Ühendatud</string>
+    <string name="picker_sub_not_connected">Pole ühendatud</string>
+    <string name="picker_tag_group">Grupp</string>
+    <string name="picker_title_invite_to">Kutsu: %1$s</string>
+    <string name="picker_title_invite">Kutsu sõber</string>
+    <string name="picker_title_send">Kellele saata</string>
+    <string name="picker_back">Tagasi</string>
+    <string name="picker_search">Otsi</string>
+    <string name="picker_search_hint">Otsi nime</string>
+    <string name="picker_search_close">Sulge otsing</string>
+    <string name="picker_bar_invite_to">Kutsu %1$s: %2$s</string>
+    <string name="picker_bar_invite">Kutsu %1$s</string>
+    <string name="picker_bar_send_text">Saada tekst: %1$s</string>
+    <string name="picker_btn_invite">Kutsu</string>
+    <string name="picker_btn_send">Saada</string>
+    <string name="picker_preview_text">Tekst</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d fotot</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d fail</item>
+        <item quantity="other">%1$d faili</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">Saada %1$d foto: %2$s</item>
+        <item quantity="other">Saada %1$d fotot: %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">Saada %1$d fail: %2$s</item>
+        <item quantity="other">Saada %1$d faili: %2$s</item>
+    </plurals>
     <string name="gas_mute_play">Vaigista/Esita</string>
     <string name="gas_playing">GroupAudio esitamine ...</string>
     <string name="info_error_marker">* Viga *</string>

@@ -963,6 +963,43 @@
     <string name="unpin_sheet_keep">Behåll fäst</string>
     <string name="friend_select_nothing">Inget att välja</string>
     <string name="friend_select_group_tag">GRUPP</string>
+    <string name="picker_section_pinned">Fästa</string>
+    <string name="picker_section_online">Online</string>
+    <string name="picker_section_offline">Offline</string>
+    <string name="picker_sub_online">Online</string>
+    <string name="picker_sub_offline">Offline</string>
+    <string name="picker_sub_connected">Ansluten</string>
+    <string name="picker_sub_not_connected">Inte ansluten</string>
+    <string name="picker_tag_group">Grupp</string>
+    <string name="picker_title_invite_to">Bjud in till %1$s</string>
+    <string name="picker_title_invite">Bjud in en vän</string>
+    <string name="picker_title_send">Skicka till</string>
+    <string name="picker_back">Tillbaka</string>
+    <string name="picker_search">Sök</string>
+    <string name="picker_search_hint">Sök namn</string>
+    <string name="picker_search_close">Stäng sökning</string>
+    <string name="picker_bar_invite_to">Bjud in %1$s till %2$s</string>
+    <string name="picker_bar_invite">Bjud in %1$s</string>
+    <string name="picker_bar_send_text">Skicka texten till %1$s</string>
+    <string name="picker_btn_invite">Bjud in</string>
+    <string name="picker_btn_send">Skicka</string>
+    <string name="picker_preview_text">Text</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d foton</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d fil</item>
+        <item quantity="other">%1$d filer</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">Skicka %1$d foto till %2$s</item>
+        <item quantity="other">Skicka %1$d foton till %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">Skicka %1$d fil till %2$s</item>
+        <item quantity="other">Skicka %1$d filer till %2$s</item>
+    </plurals>
     <string name="gas_mute_play">Tyst/Spela</string>
     <string name="gas_playing">Spelar GroupAudio ...</string>
     <string name="info_error_marker">* Fel *</string>

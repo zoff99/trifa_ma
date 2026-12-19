@@ -1102,6 +1102,43 @@
     <string name="unpin_sheet_keep">Keep pinned</string>
     <string name="friend_select_nothing">Nothing to select</string>
     <string name="friend_select_group_tag">GROUP</string>
+    <string name="picker_section_pinned">Pinned</string>
+    <string name="picker_section_online">Online</string>
+    <string name="picker_section_offline">Offline</string>
+    <string name="picker_sub_online">Online</string>
+    <string name="picker_sub_offline">Offline</string>
+    <string name="picker_sub_connected">Connected</string>
+    <string name="picker_sub_not_connected">Not connected</string>
+    <string name="picker_tag_group">Group</string>
+    <string name="picker_title_invite_to">Invite to %1$s</string>
+    <string name="picker_title_invite">Invite a friend</string>
+    <string name="picker_title_send">Send to</string>
+    <string name="picker_back">Back</string>
+    <string name="picker_search">Search</string>
+    <string name="picker_search_hint">Search name</string>
+    <string name="picker_search_close">Close search</string>
+    <string name="picker_bar_invite_to">Invite %1$s to %2$s</string>
+    <string name="picker_bar_invite">Invite %1$s</string>
+    <string name="picker_bar_send_text">Send the text to %1$s</string>
+    <string name="picker_btn_invite">Invite</string>
+    <string name="picker_btn_send">Send</string>
+    <string name="picker_preview_text">Text</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d photo</item>
+        <item quantity="other">%1$d photos</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">Send %1$d photo to %2$s</item>
+        <item quantity="other">Send %1$d photos to %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">Send %1$d file to %2$s</item>
+        <item quantity="other">Send %1$d files to %2$s</item>
+    </plurals>
     <string name="gas_mute_play">Mute/Play</string>
     <string name="gas_playing">GroupAudio playing ...</string>
     <string name="info_error_marker">* Error *</string>

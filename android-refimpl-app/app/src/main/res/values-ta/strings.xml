@@ -944,6 +944,43 @@
     <string name="unpin_sheet_keep">பின் செய்தபடி வை</string>
     <string name="friend_select_nothing">தேர்ந்தெடுக்க எதுவும் இல்லை</string>
     <string name="friend_select_group_tag">குழு</string>
+    <string name="picker_section_pinned">பின் செய்தவை</string>
+    <string name="picker_section_online">ஆன்லைன்</string>
+    <string name="picker_section_offline">ஆஃப்லைன்</string>
+    <string name="picker_sub_online">ஆன்லைன்</string>
+    <string name="picker_sub_offline">ஆஃப்லைன்</string>
+    <string name="picker_sub_connected">இணைக்கப்பட்டது</string>
+    <string name="picker_sub_not_connected">இணைக்கப்படவில்லை</string>
+    <string name="picker_tag_group">குழு</string>
+    <string name="picker_title_invite_to">%1$s இல் அழை</string>
+    <string name="picker_title_invite">நண்பரை அழை</string>
+    <string name="picker_title_send">யாருக்கு அனுப்ப</string>
+    <string name="picker_back">பின்</string>
+    <string name="picker_search">தேடு</string>
+    <string name="picker_search_hint">பெயரைத் தேடு</string>
+    <string name="picker_search_close">தேடலை மூடு</string>
+    <string name="picker_bar_invite_to">%1$s ஐ %2$s இல் அழை</string>
+    <string name="picker_bar_invite">%1$s ஐ அழை</string>
+    <string name="picker_bar_send_text">%1$s க்கு உரையை அனுப்பு</string>
+    <string name="picker_btn_invite">அழை</string>
+    <string name="picker_btn_send">அனுப்பு</string>
+    <string name="picker_preview_text">உரை</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d படம்</item>
+        <item quantity="other">%1$d படங்கள்</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d கோப்பு</item>
+        <item quantity="other">%1$d கோப்புகள்</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">%2$s க்கு %1$d படத்தை அனுப்பு</item>
+        <item quantity="other">%2$s க்கு %1$d படங்களை அனுப்பு</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">%2$s க்கு %1$d கோப்பை அனுப்பு</item>
+        <item quantity="other">%2$s க்கு %1$d கோப்புகளை அனுப்பு</item>
+    </plurals>
     <string name="gas_mute_play">ஒலியடக்கு/இயக்கு</string>
     <string name="gas_playing">GroupAudio இயங்குகிறது ...</string>
     <string name="info_error_marker">* பிழை *</string>

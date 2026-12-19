@@ -954,6 +954,47 @@
     <string name="unpin_sheet_keep">Manter fixado</string>
     <string name="friend_select_nothing">Nada para selecionar</string>
     <string name="friend_select_group_tag">GRUPO</string>
+    <string name="picker_section_pinned">Fixados</string>
+    <string name="picker_section_online">Online</string>
+    <string name="picker_section_offline">Offline</string>
+    <string name="picker_sub_online">Online</string>
+    <string name="picker_sub_offline">Offline</string>
+    <string name="picker_sub_connected">Conectado</string>
+    <string name="picker_sub_not_connected">Não conectado</string>
+    <string name="picker_tag_group">Grupo</string>
+    <string name="picker_title_invite_to">Convidar para %1$s</string>
+    <string name="picker_title_invite">Convidar um amigo</string>
+    <string name="picker_title_send">Enviar para</string>
+    <string name="picker_back">Voltar</string>
+    <string name="picker_search">Buscar</string>
+    <string name="picker_search_hint">Buscar nome</string>
+    <string name="picker_search_close">Fechar busca</string>
+    <string name="picker_bar_invite_to">Convidar %1$s para %2$s</string>
+    <string name="picker_bar_invite">Convidar %1$s</string>
+    <string name="picker_bar_send_text">Enviar o texto para %1$s</string>
+    <string name="picker_btn_invite">Convidar</string>
+    <string name="picker_btn_send">Enviar</string>
+    <string name="picker_preview_text">Texto</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="many">%1$d de fotos</item>
+        <item quantity="other">%1$d fotos</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d arquivo</item>
+        <item quantity="many">%1$d de arquivos</item>
+        <item quantity="other">%1$d arquivos</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">Enviar %1$d foto para %2$s</item>
+        <item quantity="many">Enviar %1$d de fotos para %2$s</item>
+        <item quantity="other">Enviar %1$d fotos para %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">Enviar %1$d arquivo para %2$s</item>
+        <item quantity="many">Enviar %1$d de arquivos para %2$s</item>
+        <item quantity="other">Enviar %1$d arquivos para %2$s</item>
+    </plurals>
     <string name="gas_mute_play">Silenciar/Reproduzir</string>
     <string name="gas_playing">Reproduzindo GroupAudio ...</string>
     <string name="info_error_marker">* Erro *</string>

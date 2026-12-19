@@ -966,6 +966,43 @@
     <string name="unpin_sheet_keep">سنجاق بماند</string>
     <string name="friend_select_nothing">چیزی برای انتخاب نیست</string>
     <string name="friend_select_group_tag">گروه</string>
+    <string name="picker_section_pinned">سنجاق‌شده</string>
+    <string name="picker_section_online">آنلاین</string>
+    <string name="picker_section_offline">آفلاین</string>
+    <string name="picker_sub_online">آنلاین</string>
+    <string name="picker_sub_offline">آفلاین</string>
+    <string name="picker_sub_connected">متصل</string>
+    <string name="picker_sub_not_connected">متصل نیست</string>
+    <string name="picker_tag_group">گروه</string>
+    <string name="picker_title_invite_to">دعوت به %1$s</string>
+    <string name="picker_title_invite">دعوت از یک دوست</string>
+    <string name="picker_title_send">ارسال به</string>
+    <string name="picker_back">بازگشت</string>
+    <string name="picker_search">جستجو</string>
+    <string name="picker_search_hint">جستجوی نام</string>
+    <string name="picker_search_close">بستن جستجو</string>
+    <string name="picker_bar_invite_to">دعوت از %1$s به %2$s</string>
+    <string name="picker_bar_invite">دعوت از %1$s</string>
+    <string name="picker_bar_send_text">ارسال متن به %1$s</string>
+    <string name="picker_btn_invite">دعوت</string>
+    <string name="picker_btn_send">ارسال</string>
+    <string name="picker_preview_text">متن</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d عکس</item>
+        <item quantity="other">%1$d عکس</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d فایل</item>
+        <item quantity="other">%1$d فایل</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">ارسال %1$d عکس به %2$s</item>
+        <item quantity="other">ارسال %1$d عکس به %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">ارسال %1$d فایل به %2$s</item>
+        <item quantity="other">ارسال %1$d فایل به %2$s</item>
+    </plurals>
     <string name="gas_mute_play">بی‌صدا/پخش</string>
     <string name="gas_playing">در حال پخش GroupAudio ...</string>
     <string name="info_error_marker">* خطا *</string>

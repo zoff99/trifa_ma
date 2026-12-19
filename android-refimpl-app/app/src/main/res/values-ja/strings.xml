@@ -942,6 +942,39 @@
     <string name="unpin_sheet_keep">固定したままにする</string>
     <string name="friend_select_nothing">選択できるものがありません</string>
     <string name="friend_select_group_tag">グループ</string>
+    <string name="picker_section_pinned">ピン留め</string>
+    <string name="picker_section_online">オンライン</string>
+    <string name="picker_section_offline">オフライン</string>
+    <string name="picker_sub_online">オンライン</string>
+    <string name="picker_sub_offline">オフライン</string>
+    <string name="picker_sub_connected">接続済み</string>
+    <string name="picker_sub_not_connected">未接続</string>
+    <string name="picker_tag_group">グループ</string>
+    <string name="picker_title_invite_to">%1$s に招待</string>
+    <string name="picker_title_invite">友達を招待</string>
+    <string name="picker_title_send">送信先</string>
+    <string name="picker_back">戻る</string>
+    <string name="picker_search">検索</string>
+    <string name="picker_search_hint">名前を検索</string>
+    <string name="picker_search_close">検索を閉じる</string>
+    <string name="picker_bar_invite_to">%1$s を %2$s に招待</string>
+    <string name="picker_bar_invite">%1$s を招待</string>
+    <string name="picker_bar_send_text">%1$s にテキストを送信</string>
+    <string name="picker_btn_invite">招待</string>
+    <string name="picker_btn_send">送信</string>
+    <string name="picker_preview_text">テキスト</string>
+    <plurals name="picker_n_photos">
+        <item quantity="other">写真 %1$d 枚</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="other">ファイル %1$d 件</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="other">%2$s に写真 %1$d 枚を送信</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="other">%2$s にファイル %1$d 件を送信</item>
+    </plurals>
     <string name="gas_mute_play">ミュート/再生</string>
     <string name="gas_playing">GroupAudio を再生中 ...</string>
     <string name="info_error_marker">* エラー *</string>

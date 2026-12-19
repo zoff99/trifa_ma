@@ -944,6 +944,43 @@
     <string name="unpin_sheet_keep">Թողնել ամրացված</string>
     <string name="friend_select_nothing">Ընտրելու ոչինչ չկա</string>
     <string name="friend_select_group_tag">ԽՈՒՄԲ</string>
+    <string name="picker_section_pinned">Ամրացվածներ</string>
+    <string name="picker_section_online">Առցանց</string>
+    <string name="picker_section_offline">Անցանց</string>
+    <string name="picker_sub_online">Առցանց</string>
+    <string name="picker_sub_offline">Անցանց</string>
+    <string name="picker_sub_connected">Միացված է</string>
+    <string name="picker_sub_not_connected">Միացված չէ</string>
+    <string name="picker_tag_group">Խումբ</string>
+    <string name="picker_title_invite_to">Հրավեր՝ %1$s</string>
+    <string name="picker_title_invite">Հրավիրել ընկերոջ</string>
+    <string name="picker_title_send">Ում ուղարկել</string>
+    <string name="picker_back">Հետ</string>
+    <string name="picker_search">Որոնել</string>
+    <string name="picker_search_hint">Որոնել անունը</string>
+    <string name="picker_search_close">Փակել որոնումը</string>
+    <string name="picker_bar_invite_to">Հրավիրել %1$s-ին՝ %2$s</string>
+    <string name="picker_bar_invite">Հրավիրել %1$s-ին</string>
+    <string name="picker_bar_send_text">Ուղարկել տեքստը %1$s-ին</string>
+    <string name="picker_btn_invite">Հրավիրել</string>
+    <string name="picker_btn_send">Ուղարկել</string>
+    <string name="picker_preview_text">Տեքստ</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d լուսանկար</item>
+        <item quantity="other">%1$d լուսանկար</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d ֆայլ</item>
+        <item quantity="other">%1$d ֆայլ</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">Ուղարկել %1$d լուսանկար %2$s-ին</item>
+        <item quantity="other">Ուղարկել %1$d լուսանկար %2$s-ին</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">Ուղարկել %1$d ֆայլ %2$s-ին</item>
+        <item quantity="other">Ուղարկել %1$d ֆայլ %2$s-ին</item>
+    </plurals>
     <string name="gas_mute_play">Լռեցնել/Նվագարկել</string>
     <string name="gas_playing">GroupAudio-ն նվագարկվում է ...</string>
     <string name="info_error_marker">* Սխալ *</string>

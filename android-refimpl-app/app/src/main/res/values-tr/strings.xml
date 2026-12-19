@@ -971,6 +971,43 @@
     <string name="unpin_sheet_keep">Sabit kalsın</string>
     <string name="friend_select_nothing">Seçilecek bir şey yok</string>
     <string name="friend_select_group_tag">GRUP</string>
+    <string name="picker_section_pinned">Sabitlenenler</string>
+    <string name="picker_section_online">Çevrimiçi</string>
+    <string name="picker_section_offline">Çevrimdışı</string>
+    <string name="picker_sub_online">Çevrimiçi</string>
+    <string name="picker_sub_offline">Çevrimdışı</string>
+    <string name="picker_sub_connected">Bağlı</string>
+    <string name="picker_sub_not_connected">Bağlı değil</string>
+    <string name="picker_tag_group">Grup</string>
+    <string name="picker_title_invite_to">Davet et: %1$s</string>
+    <string name="picker_title_invite">Arkadaş davet et</string>
+    <string name="picker_title_send">Kime gönderilsin</string>
+    <string name="picker_back">Geri</string>
+    <string name="picker_search">Ara</string>
+    <string name="picker_search_hint">Ad ara</string>
+    <string name="picker_search_close">Aramayı kapat</string>
+    <string name="picker_bar_invite_to">%1$s kişisini davet et: %2$s</string>
+    <string name="picker_bar_invite">%1$s kişisini davet et</string>
+    <string name="picker_bar_send_text">Metni gönder: %1$s</string>
+    <string name="picker_btn_invite">Davet et</string>
+    <string name="picker_btn_send">Gönder</string>
+    <string name="picker_preview_text">Metin</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d fotoğraf</item>
+        <item quantity="other">%1$d fotoğraf</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d dosya</item>
+        <item quantity="other">%1$d dosya</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">%1$d fotoğraf gönder: %2$s</item>
+        <item quantity="other">%1$d fotoğraf gönder: %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">%1$d dosya gönder: %2$s</item>
+        <item quantity="other">%1$d dosya gönder: %2$s</item>
+    </plurals>
     <string name="gas_mute_play">Sessiz/Oynat</string>
     <string name="gas_playing">GroupAudio oynatılıyor ...</string>
     <string name="info_error_marker">* Hata *</string>

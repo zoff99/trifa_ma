@@ -951,6 +951,43 @@
     <string name="unpin_sheet_keep">Να μείνει καρφιτσωμένο</string>
     <string name="friend_select_nothing">Τίποτα για επιλογή</string>
     <string name="friend_select_group_tag">ΟΜΑΔΑ</string>
+    <string name="picker_section_pinned">Καρφιτσωμένα</string>
+    <string name="picker_section_online">Σε σύνδεση</string>
+    <string name="picker_section_offline">Εκτός σύνδεσης</string>
+    <string name="picker_sub_online">Σε σύνδεση</string>
+    <string name="picker_sub_offline">Εκτός σύνδεσης</string>
+    <string name="picker_sub_connected">Σε σύνδεση</string>
+    <string name="picker_sub_not_connected">Χωρίς σύνδεση</string>
+    <string name="picker_tag_group">Ομάδα</string>
+    <string name="picker_title_invite_to">Πρόσκληση στο %1$s</string>
+    <string name="picker_title_invite">Πρόσκληση φίλου</string>
+    <string name="picker_title_send">Αποστολή σε</string>
+    <string name="picker_back">Πίσω</string>
+    <string name="picker_search">Αναζήτηση</string>
+    <string name="picker_search_hint">Αναζήτηση ονόματος</string>
+    <string name="picker_search_close">Κλείσιμο αναζήτησης</string>
+    <string name="picker_bar_invite_to">Πρόσκληση χρήστη %1$s στο %2$s</string>
+    <string name="picker_bar_invite">Πρόσκληση χρήστη %1$s</string>
+    <string name="picker_bar_send_text">Αποστολή κειμένου σε %1$s</string>
+    <string name="picker_btn_invite">Πρόσκληση</string>
+    <string name="picker_btn_send">Αποστολή</string>
+    <string name="picker_preview_text">Κείμενο</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d φωτογραφία</item>
+        <item quantity="other">%1$d φωτογραφίες</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d αρχείο</item>
+        <item quantity="other">%1$d αρχεία</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">Αποστολή %1$d φωτογραφίας σε %2$s</item>
+        <item quantity="other">Αποστολή %1$d φωτογραφιών σε %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">Αποστολή %1$d αρχείου σε %2$s</item>
+        <item quantity="other">Αποστολή %1$d αρχείων σε %2$s</item>
+    </plurals>
     <string name="gas_mute_play">Σίγαση/Αναπαραγωγή</string>
     <string name="gas_playing">Αναπαραγωγή GroupAudio ...</string>
     <string name="info_error_marker">* Σφάλμα *</string>

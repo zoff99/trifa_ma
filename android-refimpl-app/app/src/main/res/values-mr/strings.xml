@@ -944,6 +944,43 @@
     <string name="unpin_sheet_keep">पिन केलेले ठेवा</string>
     <string name="friend_select_nothing">निवडण्यासाठी काहीही नाही</string>
     <string name="friend_select_group_tag">गट</string>
+    <string name="picker_section_pinned">पिन केलेले</string>
+    <string name="picker_section_online">ऑनलाइन</string>
+    <string name="picker_section_offline">ऑफलाइन</string>
+    <string name="picker_sub_online">ऑनलाइन</string>
+    <string name="picker_sub_offline">ऑफलाइन</string>
+    <string name="picker_sub_connected">कनेक्ट केलेले</string>
+    <string name="picker_sub_not_connected">कनेक्ट नाही</string>
+    <string name="picker_tag_group">गट</string>
+    <string name="picker_title_invite_to">%1$s मध्ये आमंत्रित करा</string>
+    <string name="picker_title_invite">मित्राला आमंत्रित करा</string>
+    <string name="picker_title_send">कोणाला पाठवायचे</string>
+    <string name="picker_back">मागे</string>
+    <string name="picker_search">शोधा</string>
+    <string name="picker_search_hint">नाव शोधा</string>
+    <string name="picker_search_close">शोध बंद करा</string>
+    <string name="picker_bar_invite_to">%1$s ला %2$s मध्ये आमंत्रित करा</string>
+    <string name="picker_bar_invite">%1$s ला आमंत्रित करा</string>
+    <string name="picker_bar_send_text">%1$s ला मजकूर पाठवा</string>
+    <string name="picker_btn_invite">आमंत्रित करा</string>
+    <string name="picker_btn_send">पाठवा</string>
+    <string name="picker_preview_text">मजकूर</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d फोटो</item>
+        <item quantity="other">%1$d फोटो</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d फाइल</item>
+        <item quantity="other">%1$d फाइल्स</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">%2$s ला %1$d फोटो पाठवा</item>
+        <item quantity="other">%2$s ला %1$d फोटो पाठवा</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">%2$s ला %1$d फाइल पाठवा</item>
+        <item quantity="other">%2$s ला %1$d फाइल्स पाठवा</item>
+    </plurals>
     <string name="gas_mute_play">म्यूट/प्ले</string>
     <string name="gas_playing">GroupAudio वाजत आहे ...</string>
     <string name="info_error_marker">* त्रुटी *</string>

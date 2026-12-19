@@ -942,6 +942,39 @@
     <string name="unpin_sheet_keep">保持釘選</string>
     <string name="friend_select_nothing">沒有可選擇的項目</string>
     <string name="friend_select_group_tag">群組</string>
+    <string name="picker_section_pinned">已釘選</string>
+    <string name="picker_section_online">線上</string>
+    <string name="picker_section_offline">離線</string>
+    <string name="picker_sub_online">線上</string>
+    <string name="picker_sub_offline">離線</string>
+    <string name="picker_sub_connected">已連線</string>
+    <string name="picker_sub_not_connected">未連線</string>
+    <string name="picker_tag_group">群組</string>
+    <string name="picker_title_invite_to">邀請加入 %1$s</string>
+    <string name="picker_title_invite">邀請好友</string>
+    <string name="picker_title_send">傳送給</string>
+    <string name="picker_back">返回</string>
+    <string name="picker_search">搜尋</string>
+    <string name="picker_search_hint">搜尋名稱</string>
+    <string name="picker_search_close">關閉搜尋</string>
+    <string name="picker_bar_invite_to">邀請 %1$s 加入 %2$s</string>
+    <string name="picker_bar_invite">邀請 %1$s</string>
+    <string name="picker_bar_send_text">將文字傳送給 %1$s</string>
+    <string name="picker_btn_invite">邀請</string>
+    <string name="picker_btn_send">傳送</string>
+    <string name="picker_preview_text">文字</string>
+    <plurals name="picker_n_photos">
+        <item quantity="other">%1$d 張相片</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="other">%1$d 個檔案</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="other">將 %1$d 張相片傳送給 %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="other">將 %1$d 個檔案傳送給 %2$s</item>
+    </plurals>
     <string name="gas_mute_play">靜音/播放</string>
     <string name="gas_playing">正在播放 GroupAudio ...</string>
     <string name="info_error_marker">* 錯誤 *</string>

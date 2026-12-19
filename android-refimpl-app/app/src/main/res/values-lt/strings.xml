@@ -955,6 +955,51 @@
     <string name="unpin_sheet_keep">Palikti prisegtą</string>
     <string name="friend_select_nothing">Nėra ką pasirinkti</string>
     <string name="friend_select_group_tag">GRUPĖ</string>
+    <string name="picker_section_pinned">Prisegti</string>
+    <string name="picker_section_online">Tinkle</string>
+    <string name="picker_section_offline">Ne tinkle</string>
+    <string name="picker_sub_online">Tinkle</string>
+    <string name="picker_sub_offline">Ne tinkle</string>
+    <string name="picker_sub_connected">Prijungta</string>
+    <string name="picker_sub_not_connected">Neprijungta</string>
+    <string name="picker_tag_group">Grupė</string>
+    <string name="picker_title_invite_to">Pakviesti į %1$s</string>
+    <string name="picker_title_invite">Pakviesti draugą</string>
+    <string name="picker_title_send">Kam siųsti</string>
+    <string name="picker_back">Atgal</string>
+    <string name="picker_search">Ieškoti</string>
+    <string name="picker_search_hint">Ieškoti vardo</string>
+    <string name="picker_search_close">Uždaryti paiešką</string>
+    <string name="picker_bar_invite_to">Pakviesti (%2$s): %1$s</string>
+    <string name="picker_bar_invite">Pakviesti: %1$s</string>
+    <string name="picker_bar_send_text">Siųsti tekstą: %1$s</string>
+    <string name="picker_btn_invite">Pakviesti</string>
+    <string name="picker_btn_send">Siųsti</string>
+    <string name="picker_preview_text">Tekstas</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d nuotrauka</item>
+        <item quantity="few">%1$d nuotraukos</item>
+        <item quantity="many">%1$d nuotraukos</item>
+        <item quantity="other">%1$d nuotraukų</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d failas</item>
+        <item quantity="few">%1$d failai</item>
+        <item quantity="many">%1$d failo</item>
+        <item quantity="other">%1$d failų</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">Siųsti %1$d nuotrauką: %2$s</item>
+        <item quantity="few">Siųsti %1$d nuotraukas: %2$s</item>
+        <item quantity="many">Siųsti %1$d nuotraukos: %2$s</item>
+        <item quantity="other">Siųsti %1$d nuotraukų: %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">Siųsti %1$d failą: %2$s</item>
+        <item quantity="few">Siųsti %1$d failus: %2$s</item>
+        <item quantity="many">Siųsti %1$d failo: %2$s</item>
+        <item quantity="other">Siųsti %1$d failų: %2$s</item>
+    </plurals>
     <string name="gas_mute_play">Nutildyti/Leisti</string>
     <string name="gas_playing">Leidžiamas GroupAudio ...</string>
     <string name="info_error_marker">* Klaida *</string>

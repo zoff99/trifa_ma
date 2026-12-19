@@ -944,6 +944,43 @@
     <string name="unpin_sheet_keep">Behold festet</string>
     <string name="friend_select_nothing">Ingenting å velge</string>
     <string name="friend_select_group_tag">GRUPPE</string>
+    <string name="picker_section_pinned">Festet</string>
+    <string name="picker_section_online">Pålogget</string>
+    <string name="picker_section_offline">Avlogget</string>
+    <string name="picker_sub_online">Pålogget</string>
+    <string name="picker_sub_offline">Avlogget</string>
+    <string name="picker_sub_connected">Tilkoblet</string>
+    <string name="picker_sub_not_connected">Ikke tilkoblet</string>
+    <string name="picker_tag_group">Gruppe</string>
+    <string name="picker_title_invite_to">Inviter til %1$s</string>
+    <string name="picker_title_invite">Inviter en venn</string>
+    <string name="picker_title_send">Send til</string>
+    <string name="picker_back">Tilbake</string>
+    <string name="picker_search">Søk</string>
+    <string name="picker_search_hint">Søk etter navn</string>
+    <string name="picker_search_close">Lukk søk</string>
+    <string name="picker_bar_invite_to">Inviter %1$s til %2$s</string>
+    <string name="picker_bar_invite">Inviter %1$s</string>
+    <string name="picker_bar_send_text">Send teksten til %1$s</string>
+    <string name="picker_btn_invite">Inviter</string>
+    <string name="picker_btn_send">Send</string>
+    <string name="picker_preview_text">Tekst</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d bilde</item>
+        <item quantity="other">%1$d bilder</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d fil</item>
+        <item quantity="other">%1$d filer</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">Send %1$d bilde til %2$s</item>
+        <item quantity="other">Send %1$d bilder til %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">Send %1$d fil til %2$s</item>
+        <item quantity="other">Send %1$d filer til %2$s</item>
+    </plurals>
     <string name="gas_mute_play">Demp/Spill av</string>
     <string name="gas_playing">Spiller GroupAudio ...</string>
     <string name="info_error_marker">* Feil *</string>

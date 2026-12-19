@@ -952,6 +952,51 @@
     <string name="unpin_sheet_keep">Залишити закріпленим</string>
     <string name="friend_select_nothing">Нічого вибирати</string>
     <string name="friend_select_group_tag">ГРУПА</string>
+    <string name="picker_section_pinned">Закріплені</string>
+    <string name="picker_section_online">В мережі</string>
+    <string name="picker_section_offline">Не в мережі</string>
+    <string name="picker_sub_online">В мережі</string>
+    <string name="picker_sub_offline">Не в мережі</string>
+    <string name="picker_sub_connected">Підключено</string>
+    <string name="picker_sub_not_connected">Не підключено</string>
+    <string name="picker_tag_group">Група</string>
+    <string name="picker_title_invite_to">Запросити до %1$s</string>
+    <string name="picker_title_invite">Запросити друга</string>
+    <string name="picker_title_send">Кому надіслати</string>
+    <string name="picker_back">Назад</string>
+    <string name="picker_search">Пошук</string>
+    <string name="picker_search_hint">Пошук за ім\'ям</string>
+    <string name="picker_search_close">Закрити пошук</string>
+    <string name="picker_bar_invite_to">Запросити до %2$s: %1$s</string>
+    <string name="picker_bar_invite">Запросити: %1$s</string>
+    <string name="picker_bar_send_text">Надіслати текст: %1$s</string>
+    <string name="picker_btn_invite">Запросити</string>
+    <string name="picker_btn_send">Надіслати</string>
+    <string name="picker_preview_text">Текст</string>
+    <plurals name="picker_n_photos">
+        <item quantity="one">%1$d фото</item>
+        <item quantity="few">%1$d фото</item>
+        <item quantity="many">%1$d фото</item>
+        <item quantity="other">%1$d фото</item>
+    </plurals>
+    <plurals name="picker_n_files">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="few">%1$d файли</item>
+        <item quantity="many">%1$d файлів</item>
+        <item quantity="other">%1$d файлу</item>
+    </plurals>
+    <plurals name="picker_bar_send_photos">
+        <item quantity="one">Надіслати %1$d фото: %2$s</item>
+        <item quantity="few">Надіслати %1$d фото: %2$s</item>
+        <item quantity="many">Надіслати %1$d фото: %2$s</item>
+        <item quantity="other">Надіслати %1$d фото: %2$s</item>
+    </plurals>
+    <plurals name="picker_bar_send_files">
+        <item quantity="one">Надіслати %1$d файл: %2$s</item>
+        <item quantity="few">Надіслати %1$d файли: %2$s</item>
+        <item quantity="many">Надіслати %1$d файлів: %2$s</item>
+        <item quantity="other">Надіслати %1$d файлу: %2$s</item>
+    </plurals>
     <string name="gas_mute_play">Без звуку/Грати</string>
     <string name="gas_playing">Відтворюється GroupAudio ...</string>
     <string name="info_error_marker">* Помилка *</string>
