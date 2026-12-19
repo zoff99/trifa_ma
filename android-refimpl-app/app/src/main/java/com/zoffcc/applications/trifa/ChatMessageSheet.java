@@ -475,9 +475,16 @@ public class ChatMessageSheet
         ((TextView) content.findViewById(R.id.chat_sheet_preview_meta)).setText(meta);
     }
 
-    /** Adds one tappable action row. The dialog closes, then the action runs. */
-    private static void add_action(Context context, final BottomSheetDialog dialog, LinearLayout rows, int icon,
-                                   int label, boolean is_delete, final Runnable action)
+    /** Adds one tappable action row. The dialog closes, then the action runs. Used by TrifaSheet too. */
+    static void add_action(Context context, final BottomSheetDialog dialog, LinearLayout rows, int icon,
+                           int label, boolean is_delete, final Runnable action)
+    {
+        add_action(context, dialog, rows, icon, context.getString(label), is_delete, action);
+    }
+
+    /** Same as above, with a label text that is already made (for example a file name). */
+    static void add_action(Context context, final BottomSheetDialog dialog, LinearLayout rows, int icon,
+                           String label, boolean is_delete, final Runnable action)
     {
         final View row = LayoutInflater.from(context).inflate(R.layout.chat_sheet_action, rows, false);
         final int color = ChatUI.color(context, is_delete ? R.color.chat_ft_cancel : R.color.chat_accent_text);
@@ -506,7 +513,13 @@ public class ChatMessageSheet
         rows.addView(row);
     }
 
-    private static void add_info_row(Context context, LinearLayout rows, int label, String value)
+    static void add_info_row(Context context, LinearLayout rows, int label, String value)
+    {
+        add_info_row(context, rows, context.getString(label), value);
+    }
+
+    /** One "label ... value" row of an info sheet. Used by TrifaSheet too. */
+    static void add_info_row(Context context, LinearLayout rows, String label, String value)
     {
         final View row = LayoutInflater.from(context).inflate(R.layout.chat_sheet_info_row, rows, false);
         ((TextView) row.findViewById(R.id.chat_info_label)).setText(label);
@@ -521,7 +534,7 @@ public class ChatMessageSheet
         MessageListActivity.run_action_mode_item(action_id);
     }
 
-    private static void copy_text(Context context, String text)
+    static void copy_text(Context context, String text)
     {
         try
         {
@@ -542,7 +555,7 @@ public class ChatMessageSheet
      * when it is laid out, so before every draw the frame is made
      * transparent again (only if it got a background).
      */
-    private static void make_sheet_background_transparent(final View content)
+    static void make_sheet_background_transparent(final View content)
     {
         try
         {
