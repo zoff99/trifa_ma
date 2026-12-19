@@ -616,13 +616,19 @@ public class VfsCompactActivity extends AppCompatActivity
     {
         try
         {
-            if (s.step != VfsCompactor.STEP_REWRITE)
+            if (s.step < VfsCompactor.STEP_REWRITE)
             {
                 rewrite_bar.setVisibility(View.GONE);
                 rewrite_numbers.setVisibility(View.GONE);
                 return;
             }
             rewrite_bar.setVisibility(View.VISIBLE);
+            if (s.step > VfsCompactor.STEP_REWRITE)
+            {
+                // the rewrite is done (now "Shrink storage file" and after): a full bar
+                show_rewrite_done(s);
+                return;
+            }
 
             final long expected_bytes = VfsCompactor.expected_wal_bytes(s);
             if (expected_bytes <= 0L)
@@ -655,6 +661,25 @@ public class VfsCompactActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
+    }
+
+    /** The rewrite step is finished: the bar is full and shows "100 %". */
+    private void show_rewrite_done(VfsCompactor.Status s)
+    {
+        set_rewrite_bar_moving(false);
+        rewrite_bar.setProgress(REWRITE_BAR_MAX);
+        final long expected_bytes = VfsCompactor.expected_wal_bytes(s);
+        if (expected_bytes <= 0L)
+        {
+            rewrite_numbers.setVisibility(View.GONE);
+            return;
+        }
+        rewrite_numbers.setVisibility(View.VISIBLE);
+        // the real written size if it was seen, else the expected size
+        final long done_bytes = (rewrite_bytes_seen > 0L) ? rewrite_bytes_seen : expected_bytes;
+        rewrite_amount.setText(VfsFormat.format_size(done_bytes) + AMOUNT_SEPARATOR +
+                               VfsFormat.format_size(expected_bytes));
+        rewrite_percent.setText(PERCENT + PERCENT_SIGN);
     }
 
     /** Switches the bar between "moving" and "shows the progress", only if it changes. */
