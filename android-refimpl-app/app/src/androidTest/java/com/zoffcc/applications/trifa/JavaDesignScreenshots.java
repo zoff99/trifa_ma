@@ -263,6 +263,10 @@ public class JavaDesignScreenshots
     private static final String PEER_CAROL_NAME = "Carol";
     private static final String PEER_DAVE_NAME = "Dave";
     private static final String PEER_EVE_NAME = "Eve";
+    /** Connection of the example peers: the three dot colors of the peer panel. */
+    private static final int PEER_CONNECTION_UDP = ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value;
+    private static final int PEER_CONNECTION_TCP = ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP.value;
+    private static final int PEER_CONNECTION_NONE = ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE.value;
 
     /** Example messages are spaced one minute apart, the newest one is "now". */
     private static final long EXAMPLE_MESSAGE_STEP_MS = 60L * 1000L;
@@ -672,13 +676,19 @@ public class JavaDesignScreenshots
                 final int online_count = 4;
                 final int offline_count = 2;
                 panel.clear(online_count, offline_count);
-                // pubkey, name, role, online, self, muted, new
-                panel.add_peer(PEER_ALICE_KEY, PEER_ALICE_NAME, ChatPeerPanel.ROLE_FOUNDER, true, false, false, false);
-                panel.add_peer(PEER_BOB_KEY, PEER_BOB_NAME, ChatPeerPanel.ROLE_MODERATOR, true, false, false, false);
-                panel.add_peer(PEER_CAROL_KEY, PEER_CAROL_NAME, ChatPeerPanel.ROLE_USER, true, false, false, true);
-                panel.add_peer(PEER_SELF_KEY, TEST_GROUP_SELF_NAME, ChatPeerPanel.ROLE_USER, true, true, false, false);
-                panel.add_peer(PEER_EVE_KEY, PEER_EVE_NAME, ChatPeerPanel.ROLE_OBSERVER, false, false, true, true);
-                panel.add_peer(PEER_DAVE_KEY, PEER_DAVE_NAME, "", false, false, false, false);
+                // pubkey, name, role, connection (UDP / TCP / none), self, muted, new
+                panel.add_peer(PEER_ALICE_KEY, PEER_ALICE_NAME, ChatPeerPanel.ROLE_FOUNDER, PEER_CONNECTION_UDP,
+                               false, false, false);
+                panel.add_peer(PEER_BOB_KEY, PEER_BOB_NAME, ChatPeerPanel.ROLE_MODERATOR, PEER_CONNECTION_UDP,
+                               false, false, false);
+                panel.add_peer(PEER_CAROL_KEY, PEER_CAROL_NAME, ChatPeerPanel.ROLE_USER, PEER_CONNECTION_TCP,
+                               false, false, true);
+                panel.add_peer(PEER_SELF_KEY, TEST_GROUP_SELF_NAME, ChatPeerPanel.ROLE_USER, PEER_CONNECTION_UDP,
+                               true, false, false);
+                panel.add_peer(PEER_EVE_KEY, PEER_EVE_NAME, ChatPeerPanel.ROLE_OBSERVER, PEER_CONNECTION_NONE,
+                               false, true, true);
+                panel.add_peer(PEER_DAVE_KEY, PEER_DAVE_NAME, "", PEER_CONNECTION_NONE,
+                               false, false, false);
             }
         });
     }
