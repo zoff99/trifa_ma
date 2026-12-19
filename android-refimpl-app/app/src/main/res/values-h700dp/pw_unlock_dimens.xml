@@ -15,10 +15,6 @@
     <dimen name="pw_unlock_title_margin_top">20dp</dimen>
     <!-- the title -->
     <dimen name="pw_unlock_title_text_size">29sp</dimen>
-    <!-- the text under the title -->
-    <dimen name="pw_unlock_text_text_size">23sp</dimen>
-    <!-- extra side space of that text (it wraps like the design) -->
-    <dimen name="pw_unlock_text_padding_side">20dp</dimen>
     <!-- space above the password field -->
     <dimen name="pw_unlock_field_margin_top">34dp</dimen>
     <!-- inner space above and below the password -->
