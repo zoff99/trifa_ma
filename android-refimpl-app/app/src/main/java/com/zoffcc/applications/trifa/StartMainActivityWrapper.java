@@ -144,6 +144,8 @@ public class StartMainActivityWrapper extends AppCompatActivity
                 return true;
             }
             Log.i(TAG, "route_to_password_change:open the change screen");
+            // the app is started now: the restart alarm must not open this screen a second time
+            PasswordChangeRestart.cancel_restart_alarm(getApplicationContext());
             final Intent intent = new Intent(this, PasswordChangeActivity.class);
             startActivity(intent);
             finish();
@@ -177,6 +179,8 @@ public class StartMainActivityWrapper extends AppCompatActivity
                 return true;
             }
             Log.i(TAG, "route_to_vfs_compact:open the compact screen");
+            // the app is started now: the restart alarm must not open this screen a second time
+            PasswordChangeRestart.cancel_restart_alarm(getApplicationContext());
             final Intent intent = new Intent(this, VfsCompactActivity.class);
             intent.putExtra(VfsCompactActivity.EXTRA_AT_START, true);
             startActivity(intent);
