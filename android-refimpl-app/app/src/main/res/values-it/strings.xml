@@ -175,7 +175,6 @@
     <string name="layout___enter_pass_longtext">Inserisci la password \nNESSUNA opzione di recupero!</string>
     <string name="layout___unlock">Sbloccare</string>
     <string name="pw_unlock_title">Sblocca TRIfA</string>
-    <string name="pw_unlock_text">Inserisci la password per aprire i tuoi messaggi e file.</string>
     <string name="pw_unlock_no_recovery">Non esiste alcun modo per recuperare una password dimenticata.</string>
     <string name="layout___name">Nome</string>
     <string name="layout___push_to_talk">Premi per parlare</string>

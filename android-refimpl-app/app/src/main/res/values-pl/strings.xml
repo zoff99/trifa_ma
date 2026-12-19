@@ -178,7 +178,6 @@
 \nBrak możliwości odzyskania utraconego hasła!</string>
     <string name="layout___unlock">Odblokuj</string>
     <string name="pw_unlock_title">Odblokuj TRIfA</string>
-    <string name="pw_unlock_text">Wpisz hasło, aby otworzyć swoje wiadomości i pliki.</string>
     <string name="pw_unlock_no_recovery">Nie ma sposobu na odzyskanie zapomnianego hasła.</string>
     <string name="layout___remove_friends_relay">usuń węzeł Kontaktu</string>
     <string name="layout___export_tox_savedata_unsecure">wyeksportuj zachowane dane tox *niebezpieczne*</string>

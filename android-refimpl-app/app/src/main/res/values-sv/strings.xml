@@ -172,7 +172,6 @@
     <string name="layout___enter_pass_longtext">Ange lösenord \nDet finns inget återställningsalternativ!</string>
     <string name="layout___unlock">Låsa upp</string>
     <string name="pw_unlock_title">Lås upp TRIfA</string>
-    <string name="pw_unlock_text">Ange ditt lösenord för att öppna dina meddelanden och filer.</string>
     <string name="pw_unlock_no_recovery">Det finns inget sätt att återställa ett glömt lösenord.</string>
     <string name="layout___name">namn</string>
     <string name="layout___push_to_talk">Tryck för att prata</string>

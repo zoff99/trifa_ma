@@ -360,7 +360,6 @@
     <string name="layout___enter_pass_longtext">Введіть пароль\nВідновлення НЕМОЖЛИВЕ!</string>
     <string name="layout___unlock">Розблокувати</string>
     <string name="pw_unlock_title">Розблокувати TRIfA</string>
-    <string name="pw_unlock_text">Введіть пароль, щоб відкрити свої повідомлення та файли.</string>
     <string name="pw_unlock_no_recovery">Відновити забутий пароль неможливо.</string>
     <string name="layout___name">Ім\'я</string>
     <string name="layout___push_to_talk">Рація</string>

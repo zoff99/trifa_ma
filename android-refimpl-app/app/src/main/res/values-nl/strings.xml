@@ -355,7 +355,6 @@
     <string name="layout___enter_pass_longtext">Wachtwoord invoeren\nEr is GEEN herstelmogelijkheid!</string>
     <string name="layout___unlock">Ontgrendelen</string>
     <string name="pw_unlock_title">TRIfA ontgrendelen</string>
-    <string name="pw_unlock_text">Voer je wachtwoord in om je berichten en bestanden te openen.</string>
     <string name="pw_unlock_no_recovery">Een vergeten wachtwoord kan op geen enkele manier worden hersteld.</string>
     <string name="layout___name">Naam</string>
     <string name="layout___push_to_talk">Push to talk</string>

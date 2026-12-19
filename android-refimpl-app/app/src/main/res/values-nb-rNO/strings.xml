@@ -369,7 +369,6 @@
     <string name="layout___enter_pass_longtext">Skriv passord\nDet finnes INGEN gjenoppretting!</string>
     <string name="layout___unlock">Lås opp</string>
     <string name="pw_unlock_title">Lås opp TRIfA</string>
-    <string name="pw_unlock_text">Skriv inn passordet ditt for å åpne meldingene og filene dine.</string>
     <string name="pw_unlock_no_recovery">Det finnes ingen måte å gjenopprette et glemt passord på.</string>
     <string name="layout___name">Navn</string>
     <string name="layout___push_to_talk">Trykk for å snakke</string>

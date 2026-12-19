@@ -94,7 +94,6 @@
     <string name="pref_title_set_fps">Limitar a 15 fps</string>
     <string name="layout___unlock">Desbloquear</string>
     <string name="pw_unlock_title">Desbloquear o TRIfA</string>
-    <string name="pw_unlock_text">Digite sua senha para abrir suas mensagens e arquivos.</string>
     <string name="pw_unlock_no_recovery">Não há como recuperar uma senha esquecida.</string>
     <string name="layout___name">Nome</string>
     <string name="layout___push_to_talk">Pressione para falar</string>

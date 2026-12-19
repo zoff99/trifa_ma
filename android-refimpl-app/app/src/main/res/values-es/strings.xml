@@ -175,7 +175,6 @@
     <string name="layout___enter_pass_longtext">Ingrese la contraseña \n¡No hay opción de recuperación!</string>
     <string name="layout___unlock">desbloquear</string>
     <string name="pw_unlock_title">Desbloquear TRIfA</string>
-    <string name="pw_unlock_text">Introduce tu contraseña para abrir tus mensajes y archivos.</string>
     <string name="pw_unlock_no_recovery">No hay forma de recuperar una contraseña olvidada.</string>
     <string name="layout___name">Nombre</string>
     <string name="layout___push_to_talk">Empuja para hablar</string>

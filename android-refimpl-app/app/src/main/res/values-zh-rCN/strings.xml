@@ -197,7 +197,6 @@
     <string name="layout___enter_pass_longtext">输入密码\n没有恢复选项！</string>
     <string name="layout___unlock">解锁</string>
     <string name="pw_unlock_title">解锁 TRIfA</string>
-    <string name="pw_unlock_text">输入您的密码以打开您的消息和文件。</string>
     <string name="pw_unlock_no_recovery">忘记的密码无法找回。</string>
     <string name="layout___name">姓名</string>
     <string name="layout___push_to_talk">按住说话</string>

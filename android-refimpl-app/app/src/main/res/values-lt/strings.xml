@@ -54,7 +54,6 @@
     <string name="layout___name">Vardas</string>
     <string name="layout___unlock">Atrakinti</string>
     <string name="pw_unlock_title">Atrakinti TRIfA</string>
-    <string name="pw_unlock_text">Įveskite slaptažodį, kad atvertumėte savo žinutes ir failus.</string>
     <string name="pw_unlock_no_recovery">Pamiršto slaptažodžio atkurti niekaip neįmanoma.</string>
     <string name="layout___enter_pass_longtext">Įvesti slaptažodį
 \nNĖRA slaptažodžio susigrąžinimo būdo!</string>

@@ -172,7 +172,6 @@
     <string name="layout___enter_pass_longtext">Passwort eingeben \nEs gibt KEINE Wiederherstellungsoption!</string>
     <string name="layout___unlock">Freischalten</string>
     <string name="pw_unlock_title">TRIfA entsperren</string>
-    <string name="pw_unlock_text">Gib dein Passwort ein, um deine Nachrichten und Dateien zu öffnen.</string>
     <string name="pw_unlock_no_recovery">Ein vergessenes Passwort kann nicht wiederhergestellt werden.</string>
     <string name="layout___name">Name</string>
     <string name="layout___push_to_talk">Drücken, um zu sprechen</string>
