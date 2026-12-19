@@ -445,8 +445,6 @@
     <string name="invite_friend_success">Barátkérést kaptál</string>
     <string name="invite_join_group_success">Meghívtak egy csoportba</string>
     <string name="invite_join_conference_success">Meghívtak egy konferencia csoportba</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">Értesítés váltása</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Átváltod ennek a barátnak az értesítés némítását?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">Fájlátvitel megszakítása</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Megszakítod ezt a fájlátvitelt?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">Fájlátvitel megszakítása</string>
@@ -455,8 +453,6 @@
     <string name="MainActivity_manually_logged_out_false">kijelentkezés</string>
     <string name="MainActivity_join_trifa_groupchat">Info csoportba lép</string>
     <string name="main_list_toggle_notification_title">Értesítések</string>
-    <string name="main_list_toggle_notification_conference">Átváltod ennek a konferenciának az értesítés némítását?</string>
-    <string name="main_list_toggle_notification_group">Átváltod ennek a csoportnak az értesítés némítását?</string>
     <string name="MainActivity_yes_button">igen</string>
     <string name="MainActivity_new_noti_token_dialog_title">Token</string>
     <string name="MainActivity_new_noti_token_dialog_text">Új értesítési token érkezett. Használjuk ezt?</string>

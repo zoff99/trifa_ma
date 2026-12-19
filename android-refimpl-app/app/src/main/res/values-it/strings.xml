@@ -270,7 +270,6 @@
     <string name="pref_title_allow_open_encrypted_file_via_intent">Apri file cifrati con altre app</string>
     <string name="pref_title_custom_bootstrap_nodes">Nodo bootstrap personalizzato</string>
     <string name="pref_description_allow_open_encrypted_file_via_intent">Consenti ad altre app di aprire file direttamente dall\'archivio cifrato di TRIfA.\n\nAttenzione: un\'app malevola potrebbe usarlo per leggere altri file del tuo archivio cifrato. Attivalo solo se serve.</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">attiva/disattiva Notifica</string>
     <string name="add_friend_success">Hai aggiunto un nuovo amico</string>
     <string name="layout___load_network_connections">caricare le connessioni di rete</string>
     <string name="layout___add_friend">Aggiungi amico</string>
@@ -282,7 +281,6 @@
     <string name="pref_description_allow_push_server_ntfy">Usa ntfy.sh per le notifiche push.\n\nAttenzione: ntfy.sh non ha account né autenticazione. Chi conosce il tuo token push può iscriversi e vedere quando ricevi push (metadati temporali). Attivalo solo se lo accetti.</string>
     <string name="add_public_group_success">Hai creato un gruppo pubblico</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Vuoi annullare questo trasferimento di file\?</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Vuoi attivare/disattivare il silenzio delle notifiche per questo amico\?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">annullare il trasferimento di file</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Vuoi annullare questo trasferimento di file\?</string>
     <string name="layout___create_new_public_group">Creare un nuovo gruppo pubblico</string>
@@ -422,8 +420,6 @@
     <string name="pref_title_use_surface_incoming_video">Rendering nativo del video in arrivo (sperimentale)</string>
     <string name="pref_description_use_surface_incoming_video">Mostra il video ricevuto direttamente su una superficie invece di usare bitmap. Vale dalla prossima chiamata. Lo zoom con due dita usa il renderer standard. Disattiva se il video in arrivo non si vede correttamente.</string>
     <string name="main_list_toggle_notification_title">Notifiche</string>
-    <string name="main_list_toggle_notification_conference">Vuoi attivare o silenziare le notifiche per questa conferenza?</string>
-    <string name="main_list_toggle_notification_group">Vuoi attivare o silenziare le notifiche per questo gruppo?</string>
     <string name="MainActivity_battery_optimization_title">Ottimizzazione batteria</string>
     <string name="MainActivity_exact_alarm_title">Sveglie e promemoria</string>
     <string name="MainActivity_exact_alarm_message">TRIfA usa una sveglia per uscire dalla modalità risparmio batteria, così continui a ricevere messaggi. Consenti a TRIfA di impostare sveglie e promemoria.</string>

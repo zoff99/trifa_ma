@@ -291,8 +291,6 @@
     <string name="add_group_activity_add">Créer un groupe</string>
     <string name="layout___create_new_private_group">Créer un nouveau groupe privé</string>
     <string name="layout___add_friend">Ajouter un ami</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">activer/désactiver notifications</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Voulez-vous activer/désactiver le silence des notifications pour cet ami \?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">annuler le transfert de fichiers</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Voulez-vous annuler ce transfert de fichiers \?</string>
     <string name="pref_title_allow_open_encrypted_file_via_intent">Ouvrir les fichiers chiffrés dans d\'autres applis</string>
@@ -427,8 +425,6 @@
     <string name="pref_title_use_surface_incoming_video">Rendu natif de la vidéo entrante (expérimental)</string>
     <string name="pref_description_use_surface_incoming_video">Afficher la vidéo reçue directement sur une surface au lieu d\'utiliser des bitmaps. S\'applique au prochain appel. Le zoom à deux doigts utilise le rendu standard. Désactivez si la vidéo entrante ne s\'affiche pas correctement.</string>
     <string name="main_list_toggle_notification_title">Notifications</string>
-    <string name="main_list_toggle_notification_conference">Voulez-vous activer ou couper les notifications de cette conférence ?</string>
-    <string name="main_list_toggle_notification_group">Voulez-vous activer ou couper les notifications de ce groupe ?</string>
     <string name="MainActivity_battery_optimization_title">Optimisation batterie</string>
     <string name="MainActivity_exact_alarm_title">Alarmes et rappels</string>
     <string name="MainActivity_exact_alarm_message">TRIfA utilise une alarme pour sortir du mode économie batterie, afin que vous continuiez à recevoir des messages. Veuillez autoriser TRIfA à définir des alarmes et rappels.</string>

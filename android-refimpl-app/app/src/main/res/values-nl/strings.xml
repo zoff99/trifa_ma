@@ -286,8 +286,6 @@
     <string name="invite_friend_success">Je hebt een vriendverzoek ontvangen</string>
     <string name="invite_join_group_success">Je bent uitgenodigd voor een groep</string>
     <string name="invite_join_conference_success">Je bent uitgenodigd voor een conferentiegroep</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">Melding wisselen</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Wil je het dempen van meldingen voor deze vriend wisselen?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">Overdracht annuleren</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Wil je deze bestandsoverdracht annuleren?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">Overdracht annuleren</string>
@@ -304,8 +302,6 @@
     <string name="MainActivity_away">Afwezig</string>
     <string name="MainActivity_busy">Bezet</string>
     <string name="main_list_toggle_notification_title">Meldingen</string>
-    <string name="main_list_toggle_notification_conference">Wil je het dempen van meldingen voor deze conferentie wisselen?</string>
-    <string name="main_list_toggle_notification_group">Wil je het dempen van meldingen voor deze groep wisselen?</string>
     <string name="MainActivity_no_button">nee</string>
     <string name="MainActivity_yes_button">ja</string>
     <string name="MainActivity_ok_take_me_there_button">OK, breng me erheen</string>

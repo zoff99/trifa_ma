@@ -262,8 +262,6 @@
     <string name="invite_join_group_success">لقد تمت دعوتك إلى مجموعة</string>
     <string name="invite_join_conference_success">لقد تمت دعوتك إلى مجموعة المؤتمر</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">هل تريد إلغاء هذا الملف؟</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">تبديل الإعلام</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">هل تريد تبديل صمت الإشعارات لهذا الصديق؟</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">هل تريد ازالة صورة حسابك؟</string>
     <string name="pref_title_message_paging_num_msgs_per_page">الرسائل المحملة لكل محادثة</string>
     <string name="pref_description_message_paging_num_msgs_per_page">افتح المحادثات أسرع بتحميل أحدث N رسالة فقط. 0 يحمّل كل شيء. يظهر زر لتحميل كل الرسائل عند وجود رسائل أقدم.</string>
@@ -415,8 +413,6 @@
     <string name="MainActivity_manually_logged_out_true">تفعيل</string>
     <string name="MainActivity_manually_logged_out_false">تسجيل الخروج</string>
     <string name="main_list_toggle_notification_title">الإشعارات</string>
-    <string name="main_list_toggle_notification_conference">هل تريد تبديل كتم الإشعارات لهذا المؤتمر؟</string>
-    <string name="main_list_toggle_notification_group">هل تريد تبديل كتم الإشعارات لهذه المجموعة؟</string>
     <string name="MainActivity_battery_optimization_title">تحسين البطارية</string>
     <string name="MainActivity_exact_alarm_title">المنبهات والتذكيرات</string>
     <string name="MainActivity_exact_alarm_message">يستخدم TRIfA منبها للخروج من وضع توفير البطارية، لكي تستمر في استلام الرسائل. اسمح لـ TRIfA بضبط المنبهات والتذكيرات.</string>

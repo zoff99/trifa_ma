@@ -391,8 +391,6 @@
     <string name="invite_friend_success">You have received a Friendrequest</string>
     <string name="invite_join_group_success">You have been invited to a Group</string>
     <string name="invite_join_conference_success">You have been invited to a Conference Group</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">toggle Notification</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Do you want to toggle Notification Silence for this Friend?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">cancel Filetransfer</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Do you want to cancel this Filetransfer?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">cancel Filetransfer</string>
@@ -417,8 +415,6 @@
     <string name="MainActivity_away">Away</string>
     <string name="MainActivity_busy">Busy</string>
     <string name="main_list_toggle_notification_title">Toggle notifications</string>
-    <string name="main_list_toggle_notification_conference">Do you want to toggle notification silence for this conference?</string>
-    <string name="main_list_toggle_notification_group">Do you want to toggle notification silence for this group?</string>
     <string name="MainActivity_no_button">no</string>
     <string name="MainActivity_yes_button">yes</string>
     <string name="MainActivity_ok_take_me_there_button">OK, take me there</string>

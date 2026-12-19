@@ -70,7 +70,6 @@
     <string name="invite_friend_success">நீங்கள் ஒரு நண்பர் கோரிக்கையைப் பெற்றுள்ளீர்கள்</string>
     <string name="invite_join_group_success">நீங்கள் ஒரு குழுவிற்கு அழைக்கப்பட்டுள்ளீர்கள்</string>
     <string name="invite_join_conference_success">நீங்கள் ஒரு மாநாட்டு குழுவுக்கு அழைக்கப்பட்டுள்ளீர்கள்</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">அறிவிப்பை மாற்றவும்</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">FileTransfer ஐ ரத்துசெய்</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">இந்த ஃபைல்ட்ரான்ச்ஃபரை ரத்து செய்ய விரும்புகிறீர்களா?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">FileTransfer ஐ ரத்துசெய்</string>
@@ -243,7 +242,6 @@
     <string name="add_private_group_success">நீங்கள் ஒரு தனியார் குழுவை உருவாக்கியுள்ளீர்கள்</string>
     <string name="add_friend_failed">நண்பரைச் சேர்ப்பது தோல்வியடைந்தது</string>
     <string name="add_friend_success">நீங்கள் ஒரு புதிய நண்பரைச் சேர்த்துள்ளீர்கள்</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">இந்த நண்பருக்கான அறிவிப்பு ஒலியை முடக்கவா அல்லது இயக்கவா?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">இந்த ஃபைல்ட்ரான்ச்ஃபரை ரத்து செய்ய விரும்புகிறீர்களா?</string>
     <string name="MainActivity_maint">பராமரிப்பு</string>
     <string name="MainActivity_add_to_batt_opt">பேட்டரிஆபிச்டிமேசனுக்கான விதிவிலக்கு பட்டியலில் ட்ரிஃபாவைச் சேர்க்கவும்!</string>
@@ -394,8 +392,6 @@
         <item>48000 Hz</item>
     </string-array>
     <string name="main_list_toggle_notification_title">அறிவிப்புகள்</string>
-    <string name="main_list_toggle_notification_conference">இந்த மாநாட்டுக்கான அறிவிப்பு அமைதியை மாற்றவா?</string>
-    <string name="main_list_toggle_notification_group">இந்தக் குழுவுக்கான அறிவிப்பு அமைதியை மாற்றவா?</string>
     <string name="MainActivity_battery_optimization_title">பேட்டரி மேம்படுத்தல்</string>
     <string name="MainActivity_exact_alarm_title">அலாரம், நினைவூட்டல்</string>
     <string name="MainActivity_exact_alarm_message">பேட்டரி சேமிப்பு நிலையிலிருந்து விழிக்க TRIfA ஒரு அலாரத்தைப் பயன்படுத்துகிறது, இதனால் நீங்கள் செய்திகளைப் பெறுவீர்கள். TRIfA அலாரம், நினைவூட்டல் அமைக்க அனுமதிக்கவும்.</string>

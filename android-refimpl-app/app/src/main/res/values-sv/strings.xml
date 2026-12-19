@@ -375,8 +375,6 @@
     <string name="invite_friend_success">Du har fått en vänförfrågan</string>
     <string name="invite_join_group_success">Du har bjudits in till en grupp</string>
     <string name="invite_join_conference_success">Du har bjudits in till en konferensgrupp</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">Växla avisering</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Vill du växla tyst avisering för den här vännen?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">Avbryt filöverföring</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Vill du avbryta den här filöverföringen?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">Avbryt filöverföring</string>
@@ -385,8 +383,6 @@
     <string name="MainActivity_manually_logged_out_false">logga ut</string>
     <string name="MainActivity_join_trifa_groupchat">Gå med i Info-gruppen</string>
     <string name="main_list_toggle_notification_title">Aviseringar</string>
-    <string name="main_list_toggle_notification_conference">Vill du växla tyst avisering för den här konferensen?</string>
-    <string name="main_list_toggle_notification_group">Vill du växla tyst avisering för den här gruppen?</string>
     <string name="MainActivity_yes_button">ja</string>
     <string name="MainActivity_new_noti_token_dialog_title">Token</string>
     <string name="MainActivity_new_noti_token_dialog_text">Ny aviseringstoken mottagen. Använd denna token?</string>

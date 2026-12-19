@@ -148,7 +148,6 @@
     <string name="invite_join_conference_success">Zostałeś zaproszony do Grupy Konferencyjnej</string>
     <string name="layout___set_app_language">ustaw język Aplikacji</string>
     <string name="layout___online">Online</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">włącz/wyłącz Powiadomienia</string>
     <string name="layout___conf_title">Tytuł:</string>
     <string name="messages_search_default_text">wyszukaj ...</string>
     <string name="layout___info">Informacje</string>
@@ -240,7 +239,6 @@
     <string name="layout___push_to_talk">Naciśnij i mów</string>
     <string name="layout___nick">Pseudonim:</string>
     <string name="add_friend_failed">Nie udało się dodać Kontaktu</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Czy chcesz wł/wył Powiadomienia dla tego Kontaktu\?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Czy chcesz przerwać transfer tego pliku\?</string>
     <string name="MainActivity_no_email_app_found">Nie znaleziono aplikacji do obsługi poczty Email</string>
     <string name="Aboutpage_0">Log awarii TRIfA</string>
@@ -399,8 +397,6 @@
     <string name="MainActivity_manually_logged_out_false">wyloguj</string>
     <string name="MainActivity_join_trifa_groupchat">Dołącz do grupy Info</string>
     <string name="main_list_toggle_notification_title">Powiadomienia</string>
-    <string name="main_list_toggle_notification_conference">Czy przełączyć wyciszenie powiadomień dla tej konferencji?</string>
-    <string name="main_list_toggle_notification_group">Czy przełączyć wyciszenie powiadomień dla tej grupy?</string>
     <string name="MainActivity_battery_optimization_title">Optymalizacja baterii</string>
     <string name="MainActivity_exact_alarm_title">Alarmy i przypomnienia</string>
     <string name="MainActivity_exact_alarm_message">TRIfA używa alarmu, aby wybudzać się z trybu oszczędzania baterii, żebyś dalej dostawał wiadomości. Pozwól TRIfA ustawiać alarmy i przypomnienia.</string>

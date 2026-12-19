@@ -286,8 +286,6 @@
     <string name="add_private_group_success">Has creado un Grupo Privado</string>
     <string name="add_group_activity_name">Crear grupo privado</string>
     <string name="group_message_list_activity_name">Grupo</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">habilitar/deshabilitar notificaciones</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">¿Desea habilitar/deshabilitar el silencio de notificaciones para este amigo\?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">cancelar la transferencia de archivos</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">¿Desea cancelar esta transferencia de archivos\?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">cancelar la transferencia de archivos</string>
@@ -422,8 +420,6 @@
     <string name="pref_title_use_surface_incoming_video">Renderizado nativo del vídeo entrante (experimental)</string>
     <string name="pref_description_use_surface_incoming_video">Mostrar el vídeo recibido directamente en una superficie en lugar de usar mapas de bits. Se aplica a la próxima llamada. El zoom con dos dedos usa el renderizado estándar. Desactívalo si el vídeo entrante no se ve bien.</string>
     <string name="main_list_toggle_notification_title">Notificaciones</string>
-    <string name="main_list_toggle_notification_conference">¿Quieres activar o silenciar las notificaciones de esta conferencia?</string>
-    <string name="main_list_toggle_notification_group">¿Quieres activar o silenciar las notificaciones de este grupo?</string>
     <string name="MainActivity_battery_optimization_title">Optimización de batería</string>
     <string name="MainActivity_exact_alarm_title">Alarmas y recordatorios</string>
     <string name="MainActivity_exact_alarm_message">TRIfA usa una alarma para salir del modo de ahorro de batería y que sigas recibiendo mensajes. Permite que TRIfA configure alarmas y recordatorios.</string>

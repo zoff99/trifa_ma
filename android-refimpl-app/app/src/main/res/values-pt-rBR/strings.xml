@@ -255,8 +255,6 @@
     <string name="group_message_list_activity_name">Grupo</string>
     <string name="layout___group_name">Nome do Grupo</string>
     <string name="pref_title_allow_open_encrypted_file_via_intent">Abrir arquivos criptografados em outros apps</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">ativar/desativar Notificações</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Deseja ativar/desativar o Silêncio de Notificações para este Amigo\?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">cancelar transferência de arquivos</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Deseja cancelar esta transferência de arquivos\?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">cancelar a transferência de arquivos</string>
@@ -405,8 +403,6 @@
         <item>48000 Hz</item>
     </string-array>
     <string name="main_list_toggle_notification_title">Notificações</string>
-    <string name="main_list_toggle_notification_conference">Quer ativar ou silenciar as notificações desta conferência?</string>
-    <string name="main_list_toggle_notification_group">Quer ativar ou silenciar as notificações deste grupo?</string>
     <string name="MainActivity_battery_optimization_title">Otimização de bateria</string>
     <string name="MainActivity_exact_alarm_title">Alarmes e lembretes</string>
     <string name="MainActivity_exact_alarm_message">O TRIfA usa um alarme para sair do modo de economia de bateria, para você continuar recebendo mensagens. Permita que o TRIfA defina alarmes e lembretes.</string>

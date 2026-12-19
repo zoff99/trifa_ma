@@ -308,8 +308,6 @@
     <string name="invite_friend_success">Du har fått en venneforespørsel</string>
     <string name="invite_join_group_success">Du er invitert til en gruppe</string>
     <string name="invite_join_conference_success">Du er invitert til en konferansegruppe</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">slå varsel av/på</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Vil du slå lydløse varsler av eller på for denne vennen?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">avbryt filoverføring</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Vil du avbryte denne filoverføringen?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">avbryt filoverføring</string>
@@ -322,8 +320,6 @@
     <string name="MainActivity_maint">Vedlikehold</string>
     <string name="MainActivity_about">Om</string>
     <string name="main_list_toggle_notification_title">Varsler</string>
-    <string name="main_list_toggle_notification_conference">Vil du slå lydløse varsler av eller på for denne konferansen?</string>
-    <string name="main_list_toggle_notification_group">Vil du slå lydløse varsler av eller på for denne gruppen?</string>
     <string name="MainActivity_ok_take_me_there_button">OK, ta meg dit</string>
     <string name="MainActivity_new_noti_token_dialog_text">Nytt varseltoken mottatt. Bruke dette tokenet?</string>
     <string name="MainActivity_add_to_batt_opt">Legg TRIfA til i unntakslisten for batterioptimalisering!</string>

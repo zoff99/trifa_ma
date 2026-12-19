@@ -286,8 +286,6 @@
     <string name="invite_friend_success">Դուք ստացել եք ընկերության հարցում</string>
     <string name="invite_join_group_success">Ձեզ հրավիրել են խումբ</string>
     <string name="invite_join_conference_success">Ձեզ հրավիրել են կոնֆերանսի խումբ</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">փոխել ծանուցումը</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Փոխե՞լ այս ընկերոջ ծանուցումների լռեցումը։</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">չեղարկել փոխանցումը</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Չեղարկե՞լ այս ֆայլի փոխանցումը։</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">չեղարկել փոխանցումը</string>
@@ -304,8 +302,6 @@
     <string name="MainActivity_away">Բացակա</string>
     <string name="MainActivity_busy">Զբաղված</string>
     <string name="main_list_toggle_notification_title">Ծանուցումներ</string>
-    <string name="main_list_toggle_notification_conference">Փոխե՞լ այս կոնֆերանսի ծանուցումների լռեցումը։</string>
-    <string name="main_list_toggle_notification_group">Փոխե՞լ այս խմբի ծանուցումների լռեցումը։</string>
     <string name="MainActivity_no_button">ոչ</string>
     <string name="MainActivity_yes_button">այո</string>
     <string name="MainActivity_ok_take_me_there_button">OK, տար ինձ այնտեղ</string>

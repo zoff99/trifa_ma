@@ -242,7 +242,6 @@
     <string name="join_public_group_activity_help">Entrar num Grupo Público com o ID de Grupo dado.</string>
     <string name="add_group_activity_add">Criar Grupo</string>
     <string name="join_group_activity_join">Entrar no Grupo</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Deseja ativar/desativar o Silêncio de Notificações para este Amigo\?</string>
     <string name="layout___add_friend">Adicionar Amigo</string>
     <string name="layout___audio_roundtrip_test_start">Teste de Latência de Áudio</string>
     <string name="layout___load_network_connections">carregar conexões de rede</string>
@@ -250,7 +249,6 @@
     <string name="pref_description_mic_gain_factor_toggle">Se o microfone for demasiado alto ou sensível, ative isto para que o controlo de ganho acima baixe o volume em vez de o subir.</string>
     <string name="join_public_group_joined">Entrou no grupo público</string>
     <string name="add_public_group_failed">Falha ao criar um grupo público</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">ativar/desativar Notificações</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">cancelar transferência de ficheiros</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">cancelar a transferência de ficheiros</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Deseja cancelar esta transferência de ficheiros\?</string>
@@ -398,8 +396,6 @@
     <string name="MainActivity_manually_logged_out_true">ativar</string>
     <string name="MainActivity_manually_logged_out_false">sair</string>
     <string name="main_list_toggle_notification_title">Notificações</string>
-    <string name="main_list_toggle_notification_conference">Quer ativar ou silenciar as notificações desta conferência?</string>
-    <string name="main_list_toggle_notification_group">Quer ativar ou silenciar as notificações deste grupo?</string>
     <string name="MainActivity_battery_optimization_title">Otimização da bateria</string>
     <string name="MainActivity_exact_alarm_title">Alarmes e lembretes</string>
     <string name="MainActivity_exact_alarm_message">O TRIfA usa um alarme para sair do modo de poupança de bateria, para continuar a receber mensagens. Permita que o TRIfA defina alarmes e lembretes.</string>

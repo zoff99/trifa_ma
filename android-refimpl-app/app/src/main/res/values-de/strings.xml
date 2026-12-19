@@ -279,7 +279,6 @@
     <string name="join_public_group_failed">Der Beitritt zur öffentlichen Gruppe ist fehlgeschlagen</string>
     <string name="add_public_group_success">Sie haben eine öffentliche Gruppe erstellt</string>
     <string name="invite_friend_success">Sie haben eine Freundschaftsanfrage erhalten</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Möchten Sie die Benachrichtigungsstummschaltung für diesen Freund umschalten\?</string>
     <string name="invite_join_group_success">Sie wurden zu einer Gruppe eingeladen</string>
     <string name="invite_join_conference_success">Sie wurden zu einer Konferenzgruppe eingeladen</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Möchten Sie diese Dateiübertragung abbrechen\?</string>
@@ -292,7 +291,6 @@
     <string name="MessageListHolder_file_incoming_cancel_ft_title">Dateiübertragung abbrechen</string>
     <string name="add_group_activity_help">Erstellen Sie eine neue private Gruppe (nur auf Einladung) mit einem bestimmten Gruppennamen.</string>
     <string name="join_public_group_activity_help">Tritt einer öffentlichen Gruppe mit der angegebenen Gruppen-ID bei.</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">Benachrichtigung umschalten</string>
     <string name="layout___group_name">Gruppenname</string>
     <string name="layout___load_network_connections">Netzwerkverbindungen laden</string>
     <string name="pref_description_mic_gain_factor_toggle">Wenn dein Mikrofon zu laut oder empfindlich ist, schalte dies ein: Der Verstärkungsregler oben senkt dann die Lautstärke, statt sie zu erhöhen.</string>
@@ -414,8 +412,6 @@
     <string name="pref_title_use_surface_incoming_video">Natives Rendern eingehender Videos (experimentell)</string>
     <string name="pref_description_use_surface_incoming_video">Empfangenes Video direkt auf eine Fläche rendern statt Bitmaps zu verwenden. Gilt ab dem nächsten Anruf. Pinch-Zoom nutzt den Standard-Renderer. Schalte dies aus, wenn eingehendes Video nicht richtig angezeigt wird.</string>
     <string name="main_list_toggle_notification_title">Benachrichtigungen</string>
-    <string name="main_list_toggle_notification_conference">Möchtest du die Stummschaltung der Benachrichtigungen für diese Konferenz umschalten?</string>
-    <string name="main_list_toggle_notification_group">Möchtest du die Stummschaltung der Benachrichtigungen für diese Gruppe umschalten?</string>
     <string name="MainActivity_battery_optimization_title">Akku-Optimierung</string>
     <string name="MainActivity_exact_alarm_title">Wecker &amp; Erinnerungen</string>
     <string name="MainActivity_exact_alarm_message">TRIfA nutzt einen Wecker, um aus dem Akku-Sparmodus aufzuwachen, damit du weiter Nachrichten bekommst. Bitte erlaube TRIfA, Wecker und Erinnerungen zu stellen.</string>

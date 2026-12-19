@@ -287,8 +287,6 @@
     <string name="invite_friend_success">友達リクエストを受け取りました</string>
     <string name="invite_join_group_success">グループに招待されました</string>
     <string name="invite_join_conference_success">会議グループに招待されました</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">通知の切替</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">この友達の通知ミュートを切り替えますか？</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">転送をキャンセル</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">このファイル転送をキャンセルしますか？</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">転送をキャンセル</string>
@@ -305,8 +303,6 @@
     <string name="MainActivity_away">離席中</string>
     <string name="MainActivity_busy">取込み中</string>
     <string name="main_list_toggle_notification_title">通知の切替</string>
-    <string name="main_list_toggle_notification_conference">この会議の通知ミュートを切り替えますか？</string>
-    <string name="main_list_toggle_notification_group">このグループの通知ミュートを切り替えますか？</string>
     <string name="MainActivity_no_button">いいえ</string>
     <string name="MainActivity_yes_button">はい</string>
     <string name="MainActivity_ok_take_me_there_button">OK、移動する</string>

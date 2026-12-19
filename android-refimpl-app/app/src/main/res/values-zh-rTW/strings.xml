@@ -286,8 +286,6 @@
     <string name="invite_friend_success">你收到好友邀請</string>
     <string name="invite_join_group_success">你被邀請加入群組</string>
     <string name="invite_join_conference_success">你被邀請加入會議群組</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">切換通知</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">要切換此好友的通知靜音嗎？</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">取消檔案傳輸</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">要取消此檔案傳輸嗎？</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">取消檔案傳輸</string>
@@ -304,8 +302,6 @@
     <string name="MainActivity_away">離開</string>
     <string name="MainActivity_busy">忙碌</string>
     <string name="main_list_toggle_notification_title">切換通知</string>
-    <string name="main_list_toggle_notification_conference">要切換此會議的通知靜音嗎？</string>
-    <string name="main_list_toggle_notification_group">要切換此群組的通知靜音嗎？</string>
     <string name="MainActivity_no_button">否</string>
     <string name="MainActivity_yes_button">是</string>
     <string name="MainActivity_ok_take_me_there_button">好，帶我過去</string>

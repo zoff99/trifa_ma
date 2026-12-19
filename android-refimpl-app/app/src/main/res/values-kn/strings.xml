@@ -260,7 +260,6 @@
     <string name="layout___iobrowser_start">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಸಂಗ್ರಹಣೆಯನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ</string>
     <string name="layout___create_new_public_group">ಹೊಸ ಸಾರ್ವಜನಿಕ ಸಮೂಹ ರಚಿಸಿ</string>
     <string name="layout___join_public_group">ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರಿಕೊಳ್ಳಿ</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">ಅಧಿಸೂಚನೆಯನ್ನು ಟಾಗಲ್ ಮಾಡಿ</string>
     <string name="pref_description_use_incognito_keyboard2">ನೀವು ಟೈಪ್ ಮಾಡುವ ಪದಗಳನ್ನು ಕಲಿಯದಂತೆ ಅಥವಾ ಉಳಿಸದಂತೆ ಕೀಬೋರ್ಡ್‌ಗೆ ಕೇಳುತ್ತದೆ. ಎಲ್ಲ ಕೀಬೋರ್ಡ್‌ಗಳು ಇದನ್ನು ಪಾಲಿಸುವುದಿಲ್ಲ.</string>
     <string name="pref_title_use_push_service">ಪುಶ್ ಸೇವೆ ಬಳಸಿ</string>
     <string name="pref_title_allow_open_encrypted_file_via_intent">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ಇತರ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ತೆರೆಯಿರಿ</string>
@@ -268,7 +267,6 @@
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">ಹಂಚಿದ ಫೈಲ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸಿ</string>
     <string name="pref_description_allow_open_encrypted_file_via_intent">TRIfA ದ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಸಂಗ್ರಹಣೆಯಿಂದ ನೇರವಾಗಿ ಫೈಲ್‌ಗಳನ್ನು ತೆರೆಯಲು ಇತರ ಆ್ಯಪ್‌ಗಳಿಗೆ ಅನುಮತಿಸಿ.\n\nಎಚ್ಚರಿಕೆ: ದುರುದ್ದೇಶಪೂರಿತ ಆ್ಯಪ್ ಇದನ್ನು ಬಳಸಿ ನಿಮ್ಮ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಸಂಗ್ರಹಣೆಯ ಇತರ ಫೈಲ್‌ಗಳನ್ನು ಓದಬಹುದು. ಅಗತ್ಯವಿದ್ದರೆ ಮಾತ್ರ ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
     <string name="pref_description_X_audio_play_buffer_custom">ತುಂಡಾಗುವ ಅಥವಾ ತಡವಾದ ಕರೆ ಧ್ವನಿಯನ್ನು ಸರಿಪಡಿಸಲು ಆಡಿಯೋ ಪ್ಲೇಬ್ಯಾಕ್ ಬಫರ್ ಗಾತ್ರವನ್ನು (ಬೈಟ್‌ಗಳಲ್ಲಿ) ಹೊಂದಿಸಿ. 0 ಸ್ವಯಂ ಡೀಫಾಲ್ಟ್ ಬಳಸುತ್ತದೆ. ಪ್ಲೇಬ್ಯಾಕ್ ಸಮಸ್ಯೆ ಇದ್ದರೆ ಮಾತ್ರ ಬದಲಿಸಿ.</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">ನೀವು ಈ ಸ್ನೇಹಿತನಿಗೆ ಅಧಿಸೂಚನೆ ಮೌನವನ್ನು ಟಾಗಲ್ ಮಾಡಲು ಬಯಸುವಿರಾ\?</string>
     <string name="layout___remove_own_pushurl">ಪುಶ್ URL ಅನ್ನು ತೆಗೆದುಹಾಕಿ</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಚಿತ್ರವನ್ನು ನೀವು ತೆಗೆದುಹಾಕಲು ಬಯಸುವಿರಾ\?</string>
     <string name="title_activity_grouppeerinfo">ಗುಂಪು ಪೀರಿನ್ಫೋ</string>
@@ -429,8 +427,6 @@
     <string name="MainActivity_manually_logged_out_false">ಲಾಗ್ ಔಟ್</string>
     <string name="MainActivity_join_trifa_groupchat">Info ಗುಂಪಿಗೆ ಸೇರಿ</string>
     <string name="main_list_toggle_notification_title">ಅಧಿಸೂಚನೆಗಳು</string>
-    <string name="main_list_toggle_notification_conference">ಈ ಸಮ್ಮೇಳನದ ಅಧಿಸೂಚನೆ ಮೌನ ಬದಲಿಸಬೇಕೇ?</string>
-    <string name="main_list_toggle_notification_group">ಈ ಗುಂಪಿನ ಅಧಿಸೂಚನೆ ಮೌನ ಬದಲಿಸಬೇಕೇ?</string>
     <string name="MainActivity_battery_optimization_title">ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್</string>
     <string name="MainActivity_exact_alarm_title">ಅಲಾರಾಂ ಮತ್ತು ಜ್ಞಾಪನೆ</string>
     <string name="MainActivity_exact_alarm_message">ಬ್ಯಾಟರಿ ಉಳಿತಾಯ ಮೋಡ್‌ನಿಂದ ಎಚ್ಚರಗೊಳ್ಳಲು TRIfA ಅಲಾರಾಂ ಬಳಸುತ್ತದೆ, ಇದರಿಂದ ನಿಮಗೆ ಸಂದೇಶಗಳು ಬರುತ್ತಿರುತ್ತವೆ. ದಯವಿಟ್ಟು TRIfA ಗೆ ಅಲಾರಾಂ ಮತ್ತು ಜ್ಞಾಪನೆ ಹೊಂದಿಸಲು ಅನುಮತಿಸಿ.</string>

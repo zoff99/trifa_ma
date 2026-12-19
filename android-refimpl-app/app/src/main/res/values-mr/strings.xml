@@ -286,8 +286,6 @@
     <string name="invite_friend_success">तुम्हाला मैत्री विनंती आली</string>
     <string name="invite_join_group_success">तुम्हाला गटात आमंत्रित केले</string>
     <string name="invite_join_conference_success">तुम्हाला परिषद गटात आमंत्रित केले</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">सूचना बदला</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">या मित्रासाठी सूचना शांतता बदलायची?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">हस्तांतरण रद्द करा</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">हे फाइल हस्तांतरण रद्द करायचे?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">हस्तांतरण रद्द करा</string>
@@ -304,8 +302,6 @@
     <string name="MainActivity_away">दूर</string>
     <string name="MainActivity_busy">व्यस्त</string>
     <string name="main_list_toggle_notification_title">सूचना</string>
-    <string name="main_list_toggle_notification_conference">या परिषदेसाठी सूचना शांतता बदलायची?</string>
-    <string name="main_list_toggle_notification_group">या गटासाठी सूचना शांतता बदलायची?</string>
     <string name="MainActivity_no_button">नाही</string>
     <string name="MainActivity_yes_button">होय</string>
     <string name="MainActivity_ok_take_me_there_button">ठीक, तिथे न्या</string>

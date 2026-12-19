@@ -310,8 +310,6 @@
     <string name="invite_friend_success">Вы получили запрос на добавление в друзья</string>
     <string name="invite_join_group_success">Вы приглашены в группу</string>
     <string name="invite_join_conference_success">Вы приглашены в конференцию</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">Переключить уведомления</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Вы хотите отключить/включить звук уведомлений для этого друга?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">Отменить передачу</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Вы хотите отменить передачу этого файла?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">Отменить передачу</string>
@@ -423,8 +421,6 @@
     <string name="pref_title_use_surface_incoming_video">Нативный вывод входящего видео (эксперимент)</string>
     <string name="pref_description_use_surface_incoming_video">Выводить полученное видео прямо на поверхность вместо растровых картинок. Применится к следующему звонку. Масштаб щипком использует обычный вывод. Отключите, если входящее видео показывается неправильно.</string>
     <string name="main_list_toggle_notification_title">Уведомления</string>
-    <string name="main_list_toggle_notification_conference">Включить или отключить уведомления для этой конференции?</string>
-    <string name="main_list_toggle_notification_group">Включить или отключить уведомления для этой группы?</string>
     <string name="MainActivity_battery_optimization_title">Оптимизация батареи</string>
     <string name="MainActivity_exact_alarm_title">Будильники и напомин.</string>
     <string name="MainActivity_exact_alarm_message">TRIfA использует будильник, чтобы выходить из режима экономии батареи и вы продолжали получать сообщения. Разрешите TRIfA ставить будильники и напоминания.</string>

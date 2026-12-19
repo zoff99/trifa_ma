@@ -247,7 +247,6 @@
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">दूसरे ऐप को Android शेयर मेनू से TRIfA में फ़ाइलें शेयर करने दें।</string>
     <string name="add_public_group_activity_help">दिए गए समूह नाम के साथ एक नया सार्वजनिक समूह बनाएं।</string>
     <string name="join_public_group_failed">सार्वजनिक समूह में शामिल होना विफल रहा</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">अधिसूचना टॉगल (toggle) करें</string>
     <string name="add_friend_success">आपने एक नया मित्र जोड़ा है</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">क्या आप इस फ़ाइल स्थानांतरण को रद्द करना चाहते हैं\?</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">पार्श्वचित्र चित्र हटाएं</string>
@@ -260,7 +259,6 @@
     <string name="MainActivity_setup_push_tip_text">आपने पुश नोटिफिकेशन ऐप इंस्टॉल नहीं किया है और पुश नोटिफिकेशन सेटअप नहीं किया है। TRIfA पुश अधिसूचना के बिना पूरी तरह से काम करेगा, लेकिन संदेश प्राप्त करने के लिए इसे लगातार ऑनलाइन रहने की आवश्यकता है। पुश अधिसूचना के साथ आप बैटरी और इंटरनेट बैंडविड्थ बचा सकते हैं।
 \n
 \nक्या आप देखना चाहते हैं कि अब आप पुश अधिसूचना कैसे सेटअप कर सकते हैं\?</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">क्या आप इस मित्र के लिए नोटिफिकेशन साइलेंस को टॉगल करना चाहते हैं\?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">फ़ाइल स्थानांतरण रद्द करें</string>
     <string name="pref_title_speakerphone_tweak">स्पीकरफ़ोन सुधार</string>
     <string name="MainActivity_setup_push_tip_title">Push Notification स्थापित करे</string>
@@ -412,8 +410,6 @@
     <string name="MainActivity_manually_logged_out_false">लॉग आउट</string>
     <string name="MainActivity_join_trifa_groupchat">Info ग्रुप जॉइन करें</string>
     <string name="main_list_toggle_notification_title">सूचनाएं</string>
-    <string name="main_list_toggle_notification_conference">क्या इस कॉन्फ़्रेंस के लिए सूचना म्यूट बदलना है?</string>
-    <string name="main_list_toggle_notification_group">क्या इस ग्रुप के लिए सूचना म्यूट बदलना है?</string>
     <string name="MainActivity_battery_optimization_title">बैटरी ऑप्टिमाइज़ेशन</string>
     <string name="MainActivity_exact_alarm_title">अलार्म और रिमाइंडर</string>
     <string name="MainActivity_exact_alarm_message">TRIfA बैटरी बचत मोड से जागने के लिए अलार्म इस्तेमाल करता है, ताकि आपको संदेश मिलते रहें। कृपया TRIfA को अलार्म और रिमाइंडर सेट करने दें।</string>

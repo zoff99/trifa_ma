@@ -378,8 +378,6 @@
     <string name="invite_friend_success">یک درخواست دوستی گرفتید</string>
     <string name="invite_join_group_success">به یک گروه دعوت شدید</string>
     <string name="invite_join_conference_success">به یک گروه کنفرانس دعوت شدید</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">تغییر اعلان</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">می‌خواهید بی‌صدایی اعلان این دوست را تغییر دهید؟</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">لغو انتقال فایل</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">می‌خواهید این انتقال فایل را لغو کنید؟</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">لغو انتقال فایل</string>
@@ -388,8 +386,6 @@
     <string name="MainActivity_manually_logged_out_false">خروج</string>
     <string name="MainActivity_join_trifa_groupchat">پیوستن به گروه Info</string>
     <string name="main_list_toggle_notification_title">اعلان‌ها</string>
-    <string name="main_list_toggle_notification_conference">می‌خواهید بی‌صدایی اعلان این کنفرانس را تغییر دهید؟</string>
-    <string name="main_list_toggle_notification_group">می‌خواهید بی‌صدایی اعلان این گروه را تغییر دهید؟</string>
     <string name="MainActivity_yes_button">بله</string>
     <string name="MainActivity_new_noti_token_dialog_title">توکن</string>
     <string name="MainActivity_new_noti_token_dialog_text">توکن اعلان تازه رسید. از این توکن استفاده شود؟</string>

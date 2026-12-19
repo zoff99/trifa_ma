@@ -249,8 +249,6 @@
     <string name="invite_join_conference_success">Получихте покана за присъединяване към групов разговор</string>
     <string name="invite_join_group_success">Получихте покана за присъединяване към група</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">Отказ от файла</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">Превключване на известия</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Желаете ли да превключите известията за този контакт?</string>
     <string name="join_public_group_joined">Присъединихте се към отворената група</string>
     <string name="add_public_group_activity_help">Създаване на отворена група с указаното име.</string>
     <string name="join_public_group_failed">Грешка при присъединяване към отворена група</string>
@@ -395,8 +393,6 @@
         <item>48000 Hz</item>
     </string-array>
     <string name="main_list_toggle_notification_title">Известия</string>
-    <string name="main_list_toggle_notification_conference">Да се включат или заглушат известията за тази конференция?</string>
-    <string name="main_list_toggle_notification_group">Да се включат или заглушат известията за тази група?</string>
     <string name="MainActivity_battery_optimization_title">Оптимизация батерия</string>
     <string name="MainActivity_exact_alarm_title">Аларми и напомняния</string>
     <string name="MainActivity_exact_alarm_message">TRIfA използва аларма, за да излиза от режима за пестене на батерия, за да продължите да получавате съобщения. Разрешете на TRIfA да задава аларми и напомняния.</string>

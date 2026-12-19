@@ -230,8 +230,6 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Ar norite atšaukti šį failų perdavimą\?</string>
     <string name="layout___group_name">Grupės pavadinimas</string>
     <string name="layout___group_id">Grupės ID</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">Perjungti pranešimą</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Ar norite perjungti šio draugo pranešimų garsą\?</string>
     <string name="pref_title_message_paging_num_msgs_per_page">Įkeliamos žinutės pokalbyje</string>
     <string name="pref_title_allow_push_server_ntfy">Leisti ntfy.sh push serverį</string>
     <string name="pref_description_message_paging_num_msgs_per_page">Atverti pokalbius greičiau įkeliant tik naujausias N žinučių. 0 įkelia viską. Jei yra senesnių žinučių, atsiranda mygtukas joms visoms įkelti.</string>
@@ -397,8 +395,6 @@
     <string name="MainActivity_manually_logged_out_false">atsijungti</string>
     <string name="MainActivity_join_trifa_groupchat">Į Info grupę</string>
     <string name="main_list_toggle_notification_title">Pranešimai</string>
-    <string name="main_list_toggle_notification_conference">Ar perjungti šios konferencijos pranešimų tylą?</string>
-    <string name="main_list_toggle_notification_group">Ar perjungti šios grupės pranešimų tylą?</string>
     <string name="MainActivity_battery_optimization_title">Baterijos optimizavimas</string>
     <string name="MainActivity_exact_alarm_title">Žadintuvai ir priminimai</string>
     <string name="MainActivity_exact_alarm_message">TRIfA naudoja žadintuvą, kad pabustų iš baterijos taupymo režimo ir jūs toliau gautumėte žinutes. Leiskite TRIfA nustatyti žadintuvus ir priminimus.</string>

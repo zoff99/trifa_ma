@@ -385,8 +385,6 @@
     <string name="invite_friend_success">Λάβατε αίτημα φιλίας</string>
     <string name="invite_join_group_success">Λάβατε πρόσκληση σε ομάδα</string>
     <string name="invite_join_conference_success">Λάβατε πρόσκληση σε ομάδα συνδιάσκεψης</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">Ειδοποιήσεις</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">Θέλετε να αλλάξετε τη σίγαση ειδοποιήσεων για αυτόν τον φίλο;</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">Ακύρωση μεταφοράς</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Θέλετε να ακυρώσετε αυτή τη μεταφορά αρχείου;</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">Ακύρωση μεταφοράς</string>
@@ -395,8 +393,6 @@
     <string name="MainActivity_manually_logged_out_false">αποσύνδεση</string>
     <string name="MainActivity_join_trifa_groupchat">Ομάδα Info</string>
     <string name="main_list_toggle_notification_title">Ειδοποιήσεις</string>
-    <string name="main_list_toggle_notification_conference">Θέλετε να αλλάξετε τη σίγαση ειδοποιήσεων για αυτή τη συνδιάσκεψη;</string>
-    <string name="main_list_toggle_notification_group">Θέλετε να αλλάξετε τη σίγαση ειδοποιήσεων για αυτή την ομάδα;</string>
     <string name="MainActivity_battery_optimization_title">Βελτιστ. μπαταρίας</string>
     <string name="MainActivity_exact_alarm_title">Ξυπνητήρια και υπενθ.</string>
     <string name="MainActivity_exact_alarm_message">Το TRIfA χρησιμοποιεί ξυπνητήρι για να βγαίνει από τη λειτουργία εξοικονόμησης μπαταρίας, ώστε να συνεχίζετε να λαμβάνετε μηνύματα. Επιτρέψτε στο TRIfA να ορίζει ξυπνητήρια και υπενθυμίσεις.</string>

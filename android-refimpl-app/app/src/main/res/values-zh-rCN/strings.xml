@@ -302,8 +302,6 @@
     <string name="add_public_group_success">你已创建了一个公开群</string>
     <string name="title_activity_grouppeerinfo">群组人员信息</string>
     <string name="pref_title_custom_bootstrap_nodes">自定义引导节点</string>
-    <string name="FriendListHolder_toggle_notification_silent_title">切换通知</string>
-    <string name="FriendListHolder_toggle_notification_silent_message">你要为此好友切换“通知静音”吗？</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">取消文件传输</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">你想取消此文件传输吗？</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">取消文件传输</string>
@@ -438,8 +436,6 @@
     <string name="pref_title_use_surface_incoming_video">原生渲染来电视频（实验性）</string>
     <string name="pref_description_use_surface_incoming_video">将收到的视频直接渲染到界面上，而不是使用位图。下次通话生效。双指缩放使用标准渲染器。如果来电视频显示不正常，请关闭此项。</string>
     <string name="main_list_toggle_notification_title">通知开关</string>
-    <string name="main_list_toggle_notification_conference">要切换此会议的通知静音吗？</string>
-    <string name="main_list_toggle_notification_group">要切换此群组的通知静音吗？</string>
     <string name="MainActivity_battery_optimization_title">电池优化</string>
     <string name="MainActivity_exact_alarm_title">闹钟和提醒</string>
     <string name="MainActivity_exact_alarm_message">TRIfA 使用闹钟从省电模式唤醒，以便你继续接收消息。请允许 TRIfA 设置闹钟和提醒。</string>
