@@ -9,12 +9,15 @@ import android.os.SystemClock;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.TextView;
 
 import org.junit.Assert;
+import org.junit.FixMethodOrder;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.junit.runners.MethodSorters;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -41,32 +44,37 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static androidx.test.espresso.screenshot.ViewInteractionCapture.captureToBitmap;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static androidx.test.runner.lifecycle.Stage.RESUMED;
-import static com.zoffcc.applications.trifa.MainActivity.HALT_TOX_THREAD;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__window_security;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.global_my_toxid;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 import static com.zoffcc.applications.trifa.TrifaToxService.vfs;
 
 /**
- * Compacts the encrypted storage through the storage browser menu and the
- * compact screen, with screenshots of every screen:
+ * Compacts the encrypted storage, with screenshots of every screen.
+ * The compact runs at the NEXT app start (the app restarts for it), so
+ * this test has two steps, and each step must run in its OWN test run
+ * (a fresh app process), one after the other, without removing the app:
  * <ol>
- * <li>start the app ("skip" on the first start)</li>
- * <li>write FILE_COUNT test files into the encrypted storage, then delete
- * every second one (so there is space to free)</li>
- * <li>storage browser, menu, "Compact storage ..."</li>
- * <li>compact screen: numbers, "Compact", the steps, the result</li>
- * <li>check: the storage file got smaller, every kept file still has the
- * same bytes, tox runs again</li>
+ * <li>step1: start the app ("skip" on the first start), write FILE_COUNT
+ * test files into the encrypted storage, delete every second one (so there
+ * is space to free), storage browser, menu, compact screen with the
+ * numbers. Then the compact request is stored (the button would restart
+ * the app with System.exit(), which would end this test).</li>
+ * <li>step2: the fresh start opens the compact screen first: the steps,
+ * the result. Checks: the storage file got smaller, the request is gone,
+ * "Start TRIfA" opens the app, every kept file still has the same bytes.</li>
  * </ol>
  * Run it with:
  * <pre>
  * ./gradlew app:connectedAndroidTest \
- *   -Pandroid.testInstrumentationRunnerArguments.class=com.zoffcc.applications.trifa.VfsCompactTest
+ *   -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true \
+ *   -Pandroid.testInstrumentationRunnerArguments.class=com.zoffcc.applications.trifa.VfsCompactTest#step1_ask_for_compact
+ * (then the same with step2_compact_at_start)
  * </pre>
  */
 @RunWith(AndroidJUnit4.class)
 @LargeTest
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class VfsCompactTest
 {
     private static final String TAG = "TEST021";
@@ -109,9 +117,9 @@ public class VfsCompactTest
     private Activity currentActivity = null;
 
     @Test
-    public void compact_storage() throws Exception
+    public void step1_ask_for_compact() throws Exception
     {
-        Log.i(TAG, "compact_storage");
+        Log.i(TAG, "step1_ask_for_compact");
         no_window_security();
 
         // ---- start the app ----
@@ -144,11 +152,31 @@ public class VfsCompactTest
         wait_for_numbers();
         screenshot("compact_003_start");
 
-        // ---- start it, the steps ----
-        onView(withId(R.id.vfs_compact_button_primary)).perform(scrollTo(), click());
-        wait_for_title(R.string.vfs_compact_running_title, RUNNING_TIMEOUT_SECONDS);
-        wait_(1);
-        screenshot("compact_004_running");
+        // "Restart and compact" would end this test (System.exit()), so only the
+        // request is stored here, like the button does. The next test run is the
+        // fresh start, and the compact screen comes first there.
+        HelperGeneric.update_savedata_file_wrapper();
+        VfsCompactor.set_request(context());
+        Assert.assertTrue("compact request not stored", VfsCompactor.is_request_pending(context()));
+        Log.i(TAG, "step1_ask_for_compact:OK");
+    }
+
+    @Test
+    public void step2_compact_at_start() throws Exception
+    {
+        Log.i(TAG, "step2_compact_at_start");
+        no_window_security();
+
+        // ---- the fresh start opens the compact screen first ("skip" mode: no password) ----
+        wait_for_screen(SCREEN_COMPACT, APP_START_TIMEOUT_SECONDS);
+        allow_screenshots();
+        // a small storage can be done before the test sees the steps: then no screenshot of them
+        wait_for_one_of_titles(R.string.vfs_compact_running_title, R.string.vfs_compact_done_title,
+                               RUNNING_TIMEOUT_SECONDS);
+        if (context().getString(R.string.vfs_compact_running_title).equals(view_text(R.id.vfs_compact_title)))
+        {
+            screenshot("compact_004_running");
+        }
 
         // ---- the result ----
         wait_for_title(R.string.vfs_compact_done_title, COMPACT_TIMEOUT_SECONDS);
@@ -159,17 +187,23 @@ public class VfsCompactTest
         Log.i(TAG, "result:before=" + s.bytes_before + " after=" + s.bytes_after);
         Assert.assertEquals("compact did not end with DONE", VfsCompactor.STATE_DONE, s.state);
         Assert.assertTrue("the storage file did not get smaller", s.bytes_after < s.bytes_before);
-        Assert.assertFalse("tox is still halted after the compact", HALT_TOX_THREAD);
+        Assert.assertFalse("the compact request is still there", VfsCompactor.is_request_pending(context()));
+
+        // ---- "Start TRIfA": the app starts normally ----
+        onView(withId(R.id.vfs_compact_button_primary)).perform(scrollTo(), click());
+        wait_until_app_ready();
         check_kept_files();
 
-        // ---- back to the browser, it scans again ----
-        onView(withId(R.id.vfs_compact_button_primary)).perform(scrollTo(), click());
+        // ---- the storage browser after the compact ----
+        final Intent intent = new Intent(context(), VfsBrowserActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        getInstrumentation().startActivitySync(intent);
         wait_for_screen(SCREEN_BROWSER, SCREEN_TIMEOUT_SECONDS);
         wait_(3);
         screenshot("compact_006_browser_after");
 
         delete_kept_files();
-        Log.i(TAG, "compact_storage:OK");
+        Log.i(TAG, "step2_compact_at_start:OK");
     }
 
     // ======================== the test files ========================
@@ -357,6 +391,54 @@ public class VfsCompactTest
             SystemClock.sleep(POLL_INTERVAL_MS);
         }
         Assert.fail("the numbers did not show");
+    }
+
+    /** Waits until the compact screen shows one of these two titles. */
+    private void wait_for_one_of_titles(int title_1, int title_2, int timeout_seconds)
+    {
+        final String wanted_1 = context().getString(title_1);
+        final String wanted_2 = context().getString(title_2);
+        final long end_ms = SystemClock.uptimeMillis() + (timeout_seconds * MS_PER_SECOND);
+        while (SystemClock.uptimeMillis() < end_ms)
+        {
+            final String shown = view_text(R.id.vfs_compact_title);
+            if (wanted_1.equals(shown) || wanted_2.equals(shown))
+            {
+                Log.i(TAG, "wait_for_one_of_titles:showing:" + shown);
+                return;
+            }
+            SystemClock.sleep(POLL_INTERVAL_MS);
+        }
+        Assert.fail("none of the titles showed (showing: " + view_text(R.id.vfs_compact_title) + ")");
+    }
+
+    /**
+     * The compact screen at the app start sets FLAG_SECURE (a password can be
+     * typed there). Only for this test it is removed again, so the screen can
+     * be captured. Nothing secret is shown in "skip" mode.
+     */
+    private void allow_screenshots()
+    {
+        try
+        {
+            final Activity activity = getActivityInstance();
+            if (activity == null)
+            {
+                return;
+            }
+            getInstrumentation().runOnMainSync(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "allow_screenshots:EE:" + e.getMessage());
+        }
     }
 
     /** Waits until the compact screen shows this title. */
