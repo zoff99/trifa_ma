@@ -19,6 +19,7 @@
 
 package com.zoffcc.applications.trifa;
 
+import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
@@ -27,6 +28,8 @@ import android.os.Build;
 import android.util.Log;
 
 import com.zoffcc.applications.sorm.OrmaDatabase;
+
+import info.guardianproject.iocipher.VirtualFileSystem;
 
 /**
  * Restarts the app for a change of the password protection.
@@ -123,20 +126,107 @@ final class PasswordChangeRestart
         }
     }
 
+    /** The start screen in a new, empty task: what the restart opens. */
+    private static Intent make_restart_intent(Context app_context)
+    {
+        final Intent restart_intent = new Intent(app_context, StartMainActivityWrapper.class);
+        restart_intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        return restart_intent;
+    }
+
+    /** Cancels the restart alarm, if it is still waiting. Never throws. */
+    private static void cancel_restart_alarm(Context app_context)
+    {
+        try
+        {
+            int flags = PendingIntent.FLAG_NO_CREATE;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
+            {
+                flags = flags | PendingIntent.FLAG_IMMUTABLE;
+            }
+            final PendingIntent pending = PendingIntent.getActivity(app_context, RESTART_REQUEST_CODE,
+                                                                    make_restart_intent(app_context), flags);
+            if (pending == null)
+            {
+                return;
+            }
+            final AlarmManager alarm_manager = (AlarmManager) app_context.getSystemService(Context.ALARM_SERVICE);
+            if (alarm_manager != null)
+            {
+                alarm_manager.cancel(pending);
+            }
+            pending.cancel();
+        }
+        catch (Throwable t)
+        {
+            t.printStackTrace();
+        }
+    }
+
+    /** True only if the encrypted files are open in this process. Never throws. */
+    private static boolean is_vfs_mounted()
+    {
+        try
+        {
+            return VirtualFileSystem.get().isMounted();
+        }
+        catch (Throwable t)
+        {
+            t.printStackTrace();
+            return false;
+        }
+    }
+
+    /**
+     * After the restart, Android shows the old screens again (for example
+     * the maintenance screen) until the restart alarm comes, and that alarm
+     * can be late by many seconds. Call this at the start of onCreate() of
+     * such a screen: if a restart is waiting (compact or password change)
+     * and the files are not open, it opens the start screen right now,
+     * cancels the alarm and closes this screen. Returns true then.
+     * Never throws.
+     */
+    static boolean continue_restart_now(Activity activity)
+    {
+        try
+        {
+            if (is_vfs_mounted())
+            {
+                return false;
+            }
+            final Context app_context = activity.getApplicationContext();
+            final boolean restart_waiting = VfsCompactor.is_request_pending(app_context) ||
+                                            PasswordChangeState.is_request_pending(app_context) ||
+                                            PasswordChangeState.has_change_in_progress_file(app_context);
+            if (!restart_waiting)
+            {
+                return false;
+            }
+            Log.i(TAG, "continue_restart_now:old screen shown again, open the start screen now");
+            cancel_restart_alarm(app_context);
+            activity.startActivity(make_restart_intent(app_context));
+            activity.finish();
+            return true;
+        }
+        catch (Throwable t)
+        {
+            t.printStackTrace();
+            return false;
+        }
+    }
+
     /** Schedules a new start of the app and ends this process. Never returns. */
     static void restart(Context app_context)
     {
         try
         {
-            final Intent restart_intent = new Intent(app_context, StartMainActivityWrapper.class);
-            restart_intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             int flags = PendingIntent.FLAG_CANCEL_CURRENT;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
             {
                 flags = flags | PendingIntent.FLAG_IMMUTABLE;
             }
             final PendingIntent pending = PendingIntent.getActivity(app_context, RESTART_REQUEST_CODE,
-                                                                    restart_intent, flags);
+                                                                    make_restart_intent(app_context), flags);
             final AlarmManager alarm_manager = (AlarmManager) app_context.getSystemService(Context.ALARM_SERVICE);
             if (alarm_manager != null)
             {
