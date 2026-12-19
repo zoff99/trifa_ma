@@ -78,6 +78,10 @@ final class VfsCompactor
     private static final long FREE_SPACE_FACTOR = 2L;
     // some extra free space on top, so the phone does not get totally full
     private static final long FREE_SPACE_MARGIN_BYTES = 100L * 1024L * 1024L;
+    // the write ahead log: one header at the start, then every page with a
+    // small header of its own. VACUUM writes every kept page into it once.
+    private static final long WAL_HEADER_BYTES = 32L;
+    private static final long WAL_FRAME_HEADER_BYTES = 24L;
 
     /**
      * Thrown when the phone has not enough free space for the compact.
@@ -346,6 +350,35 @@ final class VfsCompactor
     static boolean is_tox_thread_halted_by_someone_else()
     {
         return HALT_TOX_THREAD;
+    }
+
+    /**
+     * For the progress bar: how big the write ahead log gets while the
+     * storage is rewritten (every kept page once). Returns -1 if the size
+     * of the kept data is not known yet.
+     */
+    static long expected_wal_bytes(Status s)
+    {
+        if ((s == null) || (s.kept_bytes <= 0L))
+        {
+            return -1L;
+        }
+        final long kept_pages = s.kept_bytes / CIPHER_PAGE_SIZE_BYTES;
+        return WAL_HEADER_BYTES + (kept_pages * (CIPHER_PAGE_SIZE_BYTES + WAL_FRAME_HEADER_BYTES));
+    }
+
+    /** For the progress bar: the size of the write ahead log now. Never throws. */
+    static long wal_file_bytes(Context context)
+    {
+        try
+        {
+            return new File(storage_path(context) + WAL_FILE_EXTENSION).length();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return 0L;
     }
 
     /**
