@@ -42,6 +42,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.mikepenz.fontawesome_typeface_library.FontAwesome;
 import com.mikepenz.iconics.IconicsDrawable;
@@ -392,6 +393,9 @@ public class SettingsActivity extends AppCompatActivity
             setWarningIcon("allow_push_server_ntfy", R.color.md_orange_600);
             setWarningIcon("allow_push_server_sunup", R.color.md_orange_600);
 
+            // ---- password protection (restart into PasswordChangeActivity) ----
+            bindPasswordProtectionPref(findPreference("pw_protection"));
+
             // ---- unsafe: keep nospam (warning icon when enabled) ----
             final SwitchPreference pref_keepnpspam = (SwitchPreference) findPreference("U_keep_nospam");
 
@@ -489,6 +493,76 @@ public class SettingsActivity extends AppCompatActivity
                     return true;
                 }
             });
+        }
+
+        /**
+         * The "password protection" entry: shows if a password is used, and a tap
+         * asks to restart into the change screen (PasswordChangeActivity).
+         */
+        private void bindPasswordProtectionPref(final Preference pref)
+        {
+            if (pref == null)
+            {
+                return;
+            }
+            try
+            {
+                if (PasswordChangeState.is_password_mode(pref.getContext()))
+                {
+                    pref.setSummary(R.string.pw_protection_summary_on);
+                }
+                else
+                {
+                    pref.setSummary(R.string.pw_protection_summary_off);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            pref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
+            {
+                @Override
+                public boolean onPreferenceClick(Preference preference)
+                {
+                    try
+                    {
+                        show_password_protection_restart_dialog(preference.getContext());
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                    return true;
+                }
+            });
+        }
+
+        /** Asks before the restart: the change itself runs on the screen after the restart. */
+        private void show_password_protection_restart_dialog(final Context context)
+        {
+            new AlertDialog.Builder(context)
+                    .setTitle(R.string.pw_protection_title)
+                    .setMessage(R.string.pw_protection_restart_text)
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(R.string.pw_protection_restart_button, new DialogInterface.OnClickListener()
+                    {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which)
+                        {
+                            try
+                            {
+                                PasswordChangeRestart.request_change_and_restart(context);
+                            }
+                            catch (Exception e)
+                            {
+                                // the request could not be stored: nothing was changed, nothing restarts
+                                e.printStackTrace();
+                                Toast.makeText(context, R.string.pw_change_failed, Toast.LENGTH_LONG).show();
+                            }
+                        }
+                    })
+                    .show();
         }
 
         private void bindCustomBootstrapNodesListener(Preference pref_custom_bootstrap_nodes, SharedPreferences settings)

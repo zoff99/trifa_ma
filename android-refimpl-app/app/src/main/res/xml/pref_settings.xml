@@ -125,6 +125,11 @@
         android:title="@string/settings_section_privacy_security"
         android:summary="@string/settings_section_privacy_security_summary"
         app:defaultExpanded="false">
+        <!-- password protection: opens PasswordChangeActivity after a restart, the summary is set in the code -->
+        <Preference
+            android:key="pw_protection"
+            android:persistent="false"
+            android:title="@string/pw_protection_title" />
         <SwitchPreference
             android:defaultValue="true"
             android:key="use_incognito_keyboard"
