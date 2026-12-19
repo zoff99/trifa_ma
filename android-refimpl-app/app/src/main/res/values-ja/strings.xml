@@ -100,7 +100,7 @@
     <string name="pw_change_cancelled">まだ何も変更されていませんでした。設定から変更をもう一度開始できます。</string>
     <string name="pw_change_done">パスワード保護を変更しました。</string>
     <string name="pw_change_confirm_lock">パスワード保護を変更するには画面ロックを確認してください。</string>
-    <string name="export_confirm_lock">パスワードの表示とデータのエクスポートには画面ロックを確認してください。</string>
+    <string name="export_confirm_lock">パスワードを表示するには画面ロックを確認してください。</string>
     <string name="lock_check_failed">画面ロックを確認できませんでした。</string>
     <string name="title_activity_calling">通話</string>
     <string name="title_activity_profile">プロフィール</string>

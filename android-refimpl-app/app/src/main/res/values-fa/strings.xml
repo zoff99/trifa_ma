@@ -45,7 +45,7 @@
     <string name="pw_change_cancelled">هنوز چیزی تغییر نکرده بود. می‌توانید تغییر را در تنظیمات دوباره شروع کنید.</string>
     <string name="pw_change_done">محافظت با گذرواژه تغییر کرد.</string>
     <string name="pw_change_confirm_lock">برای تغییر محافظت با گذرواژه، قفل صفحه را تأیید کنید.</string>
-    <string name="export_confirm_lock">برای نمایش گذرواژه‌ها و برون‌بری داده‌هایتان، قفل صفحه را تأیید کنید.</string>
+    <string name="export_confirm_lock">برای نمایش گذرواژه‌ها، قفل صفحه را تأیید کنید.</string>
     <string name="lock_check_failed">قفل صفحه بررسی نشد.</string>
     <string name="title_activity_calling">زنگ زدن</string>
     <string name="title_activity_profile">مشخصات</string>

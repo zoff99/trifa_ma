@@ -45,7 +45,7 @@
     <string name="pw_change_cancelled">لم يتغير شيء بعد. يمكنك بدء التغيير من جديد في الإعدادات.</string>
     <string name="pw_change_done">تم تغيير الحماية بكلمة مرور.</string>
     <string name="pw_change_confirm_lock">أكّد قفل الشاشة لتغيير الحماية بكلمة مرور.</string>
-    <string name="export_confirm_lock">أكّد قفل الشاشة لعرض كلمات المرور وتصدير بياناتك.</string>
+    <string name="export_confirm_lock">أكّد قفل الشاشة لعرض كلمات المرور.</string>
     <string name="lock_check_failed">تعذّر التحقق من قفل الشاشة.</string>
     <string name="title_activity_calling">مكالمة</string>
     <string name="title_activity_profile">الملف الشخصي</string>

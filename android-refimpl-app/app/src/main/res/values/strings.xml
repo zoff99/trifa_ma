@@ -101,7 +101,7 @@
     <string name="pw_change_cancelled">Nothing had been changed yet. You can start the change again in the settings.</string>
     <string name="pw_change_done">The password protection was changed.</string>
     <string name="pw_change_confirm_lock">Confirm your screen lock to change the password protection.</string>
-    <string name="export_confirm_lock">Confirm your screen lock to show your passwords and to export your data.</string>
+    <string name="export_confirm_lock">Confirm your screen lock to show your passwords.</string>
     <string name="lock_check_failed">The screen lock could not be checked.</string>
 
     <string name="title_activity_calling">Call</string>

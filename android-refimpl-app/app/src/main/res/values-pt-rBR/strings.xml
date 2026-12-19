@@ -163,7 +163,7 @@
     <string name="pw_change_cancelled">Nada tinha sido alterado ainda. Você pode iniciar a alteração de novo nas configurações.</string>
     <string name="pw_change_done">A proteção por senha foi alterada.</string>
     <string name="pw_change_confirm_lock">Confirme o bloqueio de tela para alterar a proteção por senha.</string>
-    <string name="export_confirm_lock">Confirme o bloqueio de tela para mostrar suas senhas e exportar seus dados.</string>
+    <string name="export_confirm_lock">Confirme o bloqueio de tela para mostrar suas senhas.</string>
     <string name="lock_check_failed">Não foi possível verificar o bloqueio de tela.</string>
     <string name="set_password_message_password_invalid">Senha muito curta</string>
     <string name="set_password_message_empty">O campo de senha está vazio</string>

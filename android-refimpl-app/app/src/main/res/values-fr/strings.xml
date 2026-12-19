@@ -45,7 +45,7 @@
     <string name="pw_change_cancelled">Rien n\'a encore été modifié. Vous pouvez relancer la modification dans les paramètres.</string>
     <string name="pw_change_done">La protection par mot de passe a été modifiée.</string>
     <string name="pw_change_confirm_lock">Confirmez le verrouillage de votre écran pour modifier la protection par mot de passe.</string>
-    <string name="export_confirm_lock">Confirmez le verrouillage de votre écran pour afficher vos mots de passe et exporter vos données.</string>
+    <string name="export_confirm_lock">Confirmez le verrouillage de votre écran pour afficher vos mots de passe.</string>
     <string name="lock_check_failed">Le verrouillage de l\'écran n\'a pas pu être vérifié.</string>
     <string name="title_activity_calling">Appel</string>
     <string name="title_activity_profile">Profil</string>

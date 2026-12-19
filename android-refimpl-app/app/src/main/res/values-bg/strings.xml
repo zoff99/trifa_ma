@@ -49,7 +49,7 @@
     <string name="pw_change_cancelled">Все още нищо не беше променено. Можете да започнете промяната отново от настройките.</string>
     <string name="pw_change_done">Защитата с парола беше променена.</string>
     <string name="pw_change_confirm_lock">Потвърдете заключването на екрана, за да промените защитата с парола.</string>
-    <string name="export_confirm_lock">Потвърдете заключването на екрана, за да покажете паролите си и да експортирате данните си.</string>
+    <string name="export_confirm_lock">Потвърдете заключването на екрана, за да покажете паролите си.</string>
     <string name="lock_check_failed">Заключването на екрана не можа да бъде проверено.</string>
     <string name="title_activity_calling">Обаждане</string>
     <string name="title_activity_profile">Профил</string>

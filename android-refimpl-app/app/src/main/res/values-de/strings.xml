@@ -47,7 +47,7 @@
     <string name="pw_change_cancelled">Es wurde noch nichts geändert. Du kannst die Änderung in den Einstellungen neu starten.</string>
     <string name="pw_change_done">Der Passwortschutz wurde geändert.</string>
     <string name="pw_change_confirm_lock">Bestätige deine Displaysperre, um den Passwortschutz zu ändern.</string>
-    <string name="export_confirm_lock">Bestätige deine Displaysperre, um deine Passwörter anzuzeigen und deine Daten zu exportieren.</string>
+    <string name="export_confirm_lock">Bestätige deine Displaysperre, um deine Passwörter anzuzeigen.</string>
     <string name="lock_check_failed">Die Displaysperre konnte nicht geprüft werden.</string>
     <string name="title_activity_calling">Anruf</string>
     <string name="title_activity_profile">Profil</string>
