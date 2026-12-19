@@ -19,7 +19,6 @@
 
 package com.zoffcc.applications.trifa;
 
-import android.app.ActivityManager;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
@@ -124,40 +123,6 @@ final class PasswordChangeRestart
         }
     }
 
-    /**
-     * Removes all screens of the app before the process ends. Without this,
-     * Android sees "System.exit()" as a crash, starts the process again and
-     * recreates the old screens (for example the file browser) in a process
-     * where the files are not mounted: they crash. Never throws.
-     */
-    private static void remove_app_tasks(Context app_context)
-    {
-        try
-        {
-            final ActivityManager activity_manager = (ActivityManager) app_context.getSystemService(
-                    Context.ACTIVITY_SERVICE);
-            if (activity_manager == null)
-            {
-                return;
-            }
-            for (ActivityManager.AppTask task : activity_manager.getAppTasks())
-            {
-                try
-                {
-                    task.finishAndRemoveTask();
-                }
-                catch (Throwable t)
-                {
-                    t.printStackTrace();
-                }
-            }
-        }
-        catch (Throwable t)
-        {
-            t.printStackTrace();
-        }
-    }
-
     /** Schedules a new start of the app and ends this process. Never returns. */
     static void restart(Context app_context)
     {
@@ -184,7 +149,6 @@ final class PasswordChangeRestart
             // without the alarm the user starts the app by hand: the request is still remembered
             t.printStackTrace();
         }
-        remove_app_tasks(app_context);
         Log.i(TAG, "restart:exit");
         System.exit(0);
     }
