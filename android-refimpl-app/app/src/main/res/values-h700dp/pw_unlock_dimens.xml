@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Sizes of the unlock screen (CheckPasswordActivity): the sizes of the
+    agreed design, for screens with at least 700 dp of height (most phones).
+    Smaller screens use the compact sizes in values/pw_unlock_dimens.xml.
+-->
+<resources>
+    <!-- space above the lock circle -->
+    <dimen name="pw_unlock_form_padding_top">32dp</dimen>
+    <!-- the circle behind the lock -->
+    <dimen name="pw_unlock_circle_size">103dp</dimen>
+    <!-- the lock icon -->
+    <dimen name="pw_unlock_icon_size">44dp</dimen>
+    <!-- space above the title -->
+    <dimen name="pw_unlock_title_margin_top">20dp</dimen>
+    <!-- the title -->
+    <dimen name="pw_unlock_title_text_size">32sp</dimen>
+    <!-- the text under the title -->
+    <dimen name="pw_unlock_text_text_size">26sp</dimen>
+    <!-- extra side space of that text (it wraps like the design) -->
+    <dimen name="pw_unlock_text_padding_side">20dp</dimen>
+    <!-- space above the password field -->
+    <dimen name="pw_unlock_field_margin_top">34dp</dimen>
+    <!-- inner space above and below the password -->
+    <dimen name="pw_unlock_field_padding_vertical">25dp</dimen>
+    <!-- the password (and the hint) -->
+    <dimen name="pw_unlock_field_text_size">24sp</dimen>
+    <!-- space above the Unlock button -->
+    <dimen name="pw_unlock_button_margin_top">24dp</dimen>
+    <!-- the Unlock button -->
+    <dimen name="pw_unlock_button_height">66dp</dimen>
+    <!-- the text on the Unlock button -->
+    <dimen name="pw_unlock_button_text_size">23sp</dimen>
+    <!-- smallest space above the note -->
+    <dimen name="pw_unlock_note_min_space">35dp</dimen>
+    <!-- inner space above and below the note text -->
+    <dimen name="pw_unlock_note_padding_vertical">19dp</dimen>
+    <!-- the info icon of the note -->
+    <dimen name="pw_unlock_note_icon_size">23dp</dimen>
+    <!-- the note text -->
+    <dimen name="pw_unlock_note_text_size">27sp</dimen>
+</resources>
