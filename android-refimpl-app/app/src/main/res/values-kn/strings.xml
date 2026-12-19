@@ -454,7 +454,7 @@
     <string name="layout___audio_roundtrip_test_start">ಆಡಿಯೋ ವಿಳಂಬ ಪರೀಕ್ಷೆ</string>
     <string name="layout___report_issue">ದೋಷ ಅಥವಾ ಸಮಸ್ಯೆ ವರದಿ</string>
     <string name="layout___share_crash_report">ಕ್ರ್ಯಾಶ್ ವರದಿ ಹಂಚಿ (!ಖಾಸಗಿ ಡೇಟಾ ಇರಬಹುದು!)</string>
-    <string name="layout___reveal_passwords">ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ ಮತ್ತು ರಫ್ತು</string>
+    <string name="layout___reveal_passwords">ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ</string>
     <string name="layout___delete_group_system_msgs">ಸಿಸ್ಟಮ್ ಸಂದೇಶ ಅಳಿಸಿ</string>
     <string name="layout___load_network_connections">ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕ ಲೋಡ್ ಮಾಡಿ</string>
     <string name="layout___delete_messages_files_only">ಸಂದೇಶ ಮತ್ತು ಫೈಲ್ ಮಾತ್ರ ಅಳಿಸಿ</string>

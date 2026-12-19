@@ -389,7 +389,7 @@
     <string name="layout___export_tox_savedata_unsecure">tox savedata निर्यात *असुरक्षित*</string>
     <string name="layout___im_port_tox_savadata_unsecure">TOX SAVEDATA आयात *असुरक्षित*</string>
     <string name="layout___share_crash_report">क्रॅश अहवाल शेअर करा (!खाजगी डेटा असू शकतो!)</string>
-    <string name="layout___reveal_passwords">पासवर्ड दाखवा आणि निर्यात</string>
+    <string name="layout___reveal_passwords">पासवर्ड दाखवा</string>
     <string name="layout___delete_group_system_msgs">सिस्टम संदेश हटवा</string>
     <string name="layout___remove_own_relay">स्वतःचा रिले काढा</string>
     <string name="layout___load_network_connections">नेटवर्क जोडण्या लोड करा</string>

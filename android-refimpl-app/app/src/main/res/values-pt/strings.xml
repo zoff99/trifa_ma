@@ -422,7 +422,7 @@
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___report_issue">comunicar erro ou problema</string>
     <string name="layout___share_crash_report">partilhar relatório de falha (!pode conter dados privados!)</string>
-    <string name="layout___reveal_passwords">mostrar palavras-passe e exportar</string>
+    <string name="layout___reveal_passwords">mostrar palavras-passe</string>
     <string name="layout___delete_group_system_msgs">Apagar mensagens do sistema</string>
     <string name="layout___delete_messages_files_only">Apagar só mensagens e ficheiros</string>
     <string name="layout___fullscreen">Ecrã inteiro</string>

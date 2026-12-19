@@ -318,7 +318,7 @@
     <string name="pref_title_rnnoise_active">Soppressione rumore (RNNoise)</string>
     <string name="pref_description_rnnoise_active">Riduci il rumore di fondo (tastiera, ventole, strada) con RNNoise per rendere la tua voce più chiara.</string>
     <string name="layout___report_issue">segnalare un bug o un problema</string>
-    <string name="layout___reveal_passwords">rivelare password ed esportare</string>
+    <string name="layout___reveal_passwords">rivelare password</string>
     <string name="pref_title_use_H264_hw_encoding">H264 codifica hardware</string>
     <string name="pref_description_use_H264_hw_encoding">Utilizzare l\'accelerazione hardware per la codifica video H264</string>
     <string name="pref_title_allow_push_server_sunup">Consenti server push Mozilla sunup</string>

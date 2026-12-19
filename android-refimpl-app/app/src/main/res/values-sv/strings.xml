@@ -423,7 +423,7 @@
     <string name="layout___audio_roundtrip_test_start">Ljudlatenstest</string>
     <string name="layout___report_issue">rapportera fel eller problem</string>
     <string name="layout___share_crash_report">dela kraschrapport (!kan innehålla privata data!)</string>
-    <string name="layout___reveal_passwords">visa lösenord och exportera</string>
+    <string name="layout___reveal_passwords">visa lösenord</string>
     <string name="layout___delete_group_system_msgs">Ta bort systemmeddelanden</string>
     <string name="layout___load_network_connections">ladda nätverksanslutningar</string>
     <string name="layout___remove_own_pushurl">ta bort push-URL</string>

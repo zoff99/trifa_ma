@@ -323,7 +323,7 @@
     <string name="pref_description_gainprocessing_active">Ajuster automatiquement le volume du micro pour un son régulier. En cas de problème audio en appel, désactivez ceci.</string>
     <string name="pref_title_rnnoise_active">Réduction du bruit (RNNoise)</string>
     <string name="pref_description_rnnoise_active">Réduire le bruit de fond (clavier, ventilateurs, rue) avec RNNoise pour une voix plus claire.</string>
-    <string name="layout___reveal_passwords">révéler les mots de passe et les exporter</string>
+    <string name="layout___reveal_passwords">révéler les mots de passe</string>
     <string name="pref_description_allow_push_server_sunup">Utiliser le serveur Mozilla sunup pour les notifications push.\n\nAttention : sunup n\'a ni comptes ni authentification. Quiconque connaît votre jeton push peut s\'abonner et voir quand vous recevez des pushs (métadonnées temporelles). N\'activez que si vous l\'acceptez.</string>
     <string name="layout___share_crash_report">Partager un rapport d\'incident ( !peut contenir des données personnelles !)</string>
     <string name="pref_title_use_H264_hw_encoding">Encodage matériel H.264</string>

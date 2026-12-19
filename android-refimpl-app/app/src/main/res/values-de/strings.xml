@@ -437,7 +437,7 @@
     <string name="layout___toxprofiler_start">Tox-Profiler</string>
     <string name="layout___report_issue">Fehler oder Problem melden</string>
     <string name="layout___share_crash_report">Absturzbericht teilen (!kann private Daten enthalten!)</string>
-    <string name="layout___reveal_passwords">Passwörter zeigen und exportieren</string>
+    <string name="layout___reveal_passwords">Passwörter zeigen</string>
     <string name="layout___delete_messages_files_only">Nur Nachrichten und Dateien löschen</string>
     <string name="layout___fullscreen">Vollbild</string>
     <string name="message_fullscreen_activity_name">Nachricht</string>

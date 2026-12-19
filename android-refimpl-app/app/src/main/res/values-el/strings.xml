@@ -420,7 +420,7 @@
     <string name="layout___audio_roundtrip_test_start">Τεστ καθυστέρησης ήχου</string>
     <string name="layout___report_issue">αναφορά σφάλματος</string>
     <string name="layout___share_crash_report">κοινοποίηση αναφοράς σφάλματος (!ίσως περιέχει ιδιωτικά δεδομένα!)</string>
-    <string name="layout___reveal_passwords">εμφάνιση κωδικών και εξαγωγή</string>
+    <string name="layout___reveal_passwords">εμφάνιση κωδικών</string>
     <string name="layout___delete_group_system_msgs">Διαγραφή μηνυμάτων συστήματος</string>
     <string name="layout___load_network_connections">φόρτωση συνδέσεων δικτύου</string>
     <string name="layout___delete_messages_files_only">Διαγραφή μόνο μηνυμάτων και αρχείων</string>

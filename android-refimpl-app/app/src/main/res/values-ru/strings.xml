@@ -320,7 +320,7 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">долгое нажатие для записи аудиосообщения</string>
     <string name="layout___audio_roundtrip_test_start">Тест задержки звука</string>
     <string name="layout___report_issue">Сообщить о баге или проблеме</string>
-    <string name="layout___reveal_passwords">Показать пароли и экспорт</string>
+    <string name="layout___reveal_passwords">Показать пароли</string>
     <string name="layout___delete_group_system_msgs">Удалить системные сообщения</string>
     <string name="layout___load_network_connections">загрузить сетевые подключения</string>
     <string name="layout___full_export">Полный экспорт (всё в zip)</string>

@@ -389,7 +389,7 @@
     <string name="layout___export_tox_savedata_unsecure">արտահանել tox savedata *անապահով*</string>
     <string name="layout___im_port_tox_savadata_unsecure">ՆԵՐՄՈՒԾԵԼ TOX SAVEDATA *ԱՆԱՊԱՀՈՎ*</string>
     <string name="layout___share_crash_report">կիսվել վթարի հաշվետվությամբ (!կարող է պարունակել անձնական տվյալներ!)</string>
-    <string name="layout___reveal_passwords">ցույց տալ գաղտնաբառերը և արտահանել</string>
+    <string name="layout___reveal_passwords">ցույց տալ գաղտնաբառերը</string>
     <string name="layout___delete_group_system_msgs">Ջնջել համակարգային հաղ.</string>
     <string name="layout___remove_own_relay">հեռացնել իմ ռելեն</string>
     <string name="layout___load_network_connections">բեռնել ցանցային կապերը</string>

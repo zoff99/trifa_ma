@@ -389,7 +389,7 @@
     <string name="layout___export_tox_savedata_unsecure">ekspordi tox savedata *ohtlik*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IMPORDI TOX SAVEDATA *OHTLIK*</string>
     <string name="layout___share_crash_report">jaga krahhiaruannet (!võib sisaldada privaatandmeid!)</string>
-    <string name="layout___reveal_passwords">näita paroole ja ekspordi</string>
+    <string name="layout___reveal_passwords">näita paroole</string>
     <string name="layout___delete_group_system_msgs">Kustuta süsteemisõnumid</string>
     <string name="layout___remove_own_relay">eemalda oma relee</string>
     <string name="layout___load_network_connections">laadi võrguühendused</string>

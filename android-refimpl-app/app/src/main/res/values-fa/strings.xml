@@ -426,7 +426,7 @@
     <string name="layout___audio_roundtrip_test_start">آزمون تأخیر صدا</string>
     <string name="layout___report_issue">گزارش خطا یا مشکل</string>
     <string name="layout___share_crash_report">اشتراک گزارش خرابی (!ممکن است داده خصوصی داشته باشد!)</string>
-    <string name="layout___reveal_passwords">نمایش رمزها و خروجی</string>
+    <string name="layout___reveal_passwords">نمایش رمزها</string>
     <string name="layout___delete_group_system_msgs">حذف پیام‌های سیستم</string>
     <string name="layout___load_network_connections">بارگذاری اتصال‌های شبکه</string>
     <string name="layout___remove_own_pushurl">حذف URL push</string>

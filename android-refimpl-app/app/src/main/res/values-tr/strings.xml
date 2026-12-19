@@ -442,7 +442,7 @@
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___report_issue">Hata veya sorun bildir</string>
     <string name="layout___share_crash_report">Çökme raporunu paylaş (!özel veri içerebilir!)</string>
-    <string name="layout___reveal_passwords">Şifreleri göster ve dışa aktar</string>
+    <string name="layout___reveal_passwords">Şifreleri göster</string>
     <string name="layout___delete_messages_files_only">Yalnızca mesajları ve dosyaları sil</string>
     <string name="layout___fullscreen">Tam ekran</string>
     <string name="message_fullscreen_activity_name">Mesaj</string>

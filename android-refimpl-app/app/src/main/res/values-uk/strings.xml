@@ -394,7 +394,7 @@
     <string name="layout___export_tox_savedata_unsecure">експорт tox savedata *небезпечно*</string>
     <string name="layout___im_port_tox_savadata_unsecure">ІМПОРТ TOX SAVEDATA *НЕБЕЗПЕЧНО*</string>
     <string name="layout___share_crash_report">поділитися звітом про збій (!може містити особисті дані!)</string>
-    <string name="layout___reveal_passwords">показати паролі й експорт</string>
+    <string name="layout___reveal_passwords">показати паролі</string>
     <string name="layout___delete_group_system_msgs">Видалити системні повідомл.</string>
     <string name="layout___remove_own_relay">видалити свій релей</string>
     <string name="layout___load_network_connections">завантажити з\'єднання мережі</string>

@@ -226,7 +226,7 @@
     <string name="title_activity_settings">Настройки</string>
     <string name="layout___delete_group_system_msgs">Премахване на системните съобщения</string>
     <string name="title_activity_export">Изнасяне</string>
-    <string name="layout___reveal_passwords">Показване на паролите и изнасяне</string>
+    <string name="layout___reveal_passwords">Показване на паролите</string>
     <string name="title_activity_grouppeerinfo">Сведения за участниците в групата</string>
     <string name="pref_title_rnnoise_active">Потискане на шума (RNNoise)</string>
     <string name="pref_description_rnnoise_active">Намалява фоновия шум (клавиатура, вентилатори, улица) с RNNoise, за да е по-ясен гласът ви.</string>

@@ -318,7 +318,7 @@
     <string name="pref_description_gainprocessing_active">Ajusta automáticamente el volumen del micrófono para que suenes uniforme. Si las llamadas tienen problemas de audio, desactívalo.</string>
     <string name="pref_description_rnnoise_active">Reduce el ruido de fondo (teclado, ventiladores, calle) con RNNoise para que tu voz se oiga más clara.</string>
     <string name="layout___report_issue">reportar un error o problema</string>
-    <string name="layout___reveal_passwords">revelar contraseñas y exportar</string>
+    <string name="layout___reveal_passwords">revelar contraseñas</string>
     <string name="pref_title_use_H264_hw_encoding">Codificación de hardware H264</string>
     <string name="pref_description_use_H264_hw_encoding">Usa la aceleración del hardware para la codificación de vídeo H264</string>
     <string name="pref_title_allow_push_server_sunup">Permitir servidor push Mozilla sunup</string>

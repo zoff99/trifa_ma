@@ -423,7 +423,7 @@
     <string name="layout___toxprofiler_start">Profiler Tox</string>
     <string name="layout___report_issue">zgłoś błąd lub problem</string>
     <string name="layout___share_crash_report">udostępnij raport awarii (!może zawierać prywatne dane!)</string>
-    <string name="layout___reveal_passwords">pokaż hasła i eksportuj</string>
+    <string name="layout___reveal_passwords">pokaż hasła</string>
     <string name="layout___delete_messages_files_only">Usuń tylko wiadomości i pliki</string>
     <string name="layout___fullscreen">Pełny ekran</string>
     <string name="message_fullscreen_activity_name">Wiadomość</string>

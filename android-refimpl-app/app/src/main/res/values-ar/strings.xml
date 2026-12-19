@@ -439,7 +439,7 @@
     <string name="layout___toxprofiler_start">محلل Tox</string>
     <string name="layout___report_issue">الإبلاغ عن خطأ أو مشكلة</string>
     <string name="layout___share_crash_report">مشاركة تقرير الانهيار (!قد يحتوي بيانات خاصة!)</string>
-    <string name="layout___reveal_passwords">إظهار كلمات المرور والتصدير</string>
+    <string name="layout___reveal_passwords">إظهار كلمات المرور</string>
     <string name="layout___delete_group_system_msgs">حذف رسائل النظام</string>
     <string name="layout___delete_messages_files_only">حذف الرسائل والملفات فقط</string>
     <string name="layout___fullscreen">ملء الشاشة</string>

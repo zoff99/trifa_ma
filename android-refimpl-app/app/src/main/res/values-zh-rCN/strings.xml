@@ -333,7 +333,7 @@
     <string name="pref_title_rnnoise_active">降噪（RNNoise）</string>
     <string name="pref_description_rnnoise_active">使用 RNNoise 减少背景噪音（键盘、风扇、街道），让你的声音更清晰。</string>
     <string name="title_activity_export">导出</string>
-    <string name="layout___reveal_passwords">显示密码并导出</string>
+    <string name="layout___reveal_passwords">显示密码</string>
     <string name="layout___report_issue">报告故障或问题</string>
     <string name="pref_title_use_H264_hw_encoding">H264 硬件编码</string>
     <string name="pref_description_use_H264_hw_encoding">对 H 264 视频编码使用硬件加速</string>

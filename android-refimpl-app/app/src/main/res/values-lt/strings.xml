@@ -421,7 +421,7 @@
     <string name="layout___toxprofiler_start">Tox profiliuotojas</string>
     <string name="layout___report_issue">pranešti apie klaidą</string>
     <string name="layout___share_crash_report">bendrinti strigties ataskaitą (!gali būti privačių duomenų!)</string>
-    <string name="layout___reveal_passwords">rodyti slaptažodžius ir eksportuoti</string>
+    <string name="layout___reveal_passwords">rodyti slaptažodžius</string>
     <string name="layout___delete_group_system_msgs">Trinti sistemos žinutes</string>
     <string name="layout___delete_messages_files_only">Trinti tik žinutes ir failus</string>
     <string name="layout___fullscreen">Visas ekranas</string>

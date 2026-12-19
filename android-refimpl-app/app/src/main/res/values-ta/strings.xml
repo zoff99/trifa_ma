@@ -125,7 +125,7 @@
     <string name="layout___test_ringtone_sound">ரிங்டோன் ஒலி சோதனை</string>
     <string name="layout___iobrowser_start">மறைகுறியாக்கப்பட்ட சேமிப்பகத்தை உலாவுக</string>
     <string name="layout___im_port_tox_savadata_unsecure">tox சேமிப்புத் தரவை இறக்குமதி *பாதுகாப்பற்றது*</string>
-    <string name="layout___reveal_passwords">கடவுச்சொற்களை வெளிப்படுத்தி ஏற்றுமதி</string>
+    <string name="layout___reveal_passwords">கடவுச்சொற்களை வெளிப்படுத்து</string>
     <string name="layout___delete_group_system_msgs">கணினி செய்திகளை நீக்கு</string>
     <string name="layout___remove_own_relay">சொந்த ரிலேவை அகற்று</string>
     <string name="layout___load_network_connections">பிணைய இணைப்புகளை ஏற்றவும்</string>

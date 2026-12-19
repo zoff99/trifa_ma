@@ -390,7 +390,7 @@
     <string name="layout___export_tox_savedata_unsecure">tox savedata をエクスポート *危険*</string>
     <string name="layout___im_port_tox_savadata_unsecure">TOX SAVEDATA をインポート *危険*</string>
     <string name="layout___share_crash_report">クラッシュ報告を共有（!個人データを含む場合あり!）</string>
-    <string name="layout___reveal_passwords">パスワードを表示して出力</string>
+    <string name="layout___reveal_passwords">パスワードを表示</string>
     <string name="layout___delete_group_system_msgs">システムメッセージ削除</string>
     <string name="layout___remove_own_relay">自分のリレーを削除</string>
     <string name="layout___load_network_connections">ネットワーク接続を読込</string>

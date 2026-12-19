@@ -389,7 +389,7 @@
     <string name="layout___export_tox_savedata_unsecure">xuất tox savedata *không an toàn*</string>
     <string name="layout___im_port_tox_savadata_unsecure">NHẬP TOX SAVEDATA *KHÔNG AN TOÀN*</string>
     <string name="layout___share_crash_report">chia sẻ báo cáo lỗi (!có thể chứa dữ liệu riêng tư!)</string>
-    <string name="layout___reveal_passwords">hiện mật khẩu và xuất</string>
+    <string name="layout___reveal_passwords">hiện mật khẩu</string>
     <string name="layout___delete_group_system_msgs">Xóa tin nhắn hệ thống</string>
     <string name="layout___remove_own_relay">xóa relay riêng</string>
     <string name="layout___load_network_connections">tải kết nối mạng</string>
