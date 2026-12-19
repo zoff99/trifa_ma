@@ -29,6 +29,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.l4digital.fastscroll.FastScrollRecyclerView;
+import com.zoffcc.applications.sorm.ConferenceDB;
 import com.zoffcc.applications.sorm.FriendList;
 import com.zoffcc.applications.sorm.GroupDB;
 
@@ -60,6 +61,9 @@ public class FriendSelectSingleActivity extends AppCompatActivity
 
     // true: invite a friend to a conference or group. false: pick who gets a share.
     private boolean invite_mode = false;
+
+    // invite only: the name of the conference or group, or null if not known
+    private String invite_target_name = null;
 
     // what is shared (share only), filled by SharePreview in ShareActivity
     private int share_kind = SharePreview.KIND_NONE;
@@ -271,7 +275,15 @@ public class FriendSelectSingleActivity extends AppCompatActivity
             final TextView title = (TextView) findViewById(R.id.picker_title);
             if (invite_mode)
             {
-                title.setText(R.string.picker_title_invite);
+                invite_target_name = load_invite_target_name(extras);
+                if (invite_target_name != null)
+                {
+                    title.setText(getString(R.string.picker_title_invite_to, invite_target_name));
+                }
+                else
+                {
+                    title.setText(R.string.picker_title_invite);
+                }
             }
             else
             {
@@ -294,6 +306,48 @@ public class FriendSelectSingleActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
+    }
+
+    /** the name of the conference or group a friend is invited to, or null if not found */
+    @Nullable
+    private static String load_invite_target_name(Bundle extras)
+    {
+        String name = null;
+        try
+        {
+            final String conf_id = extras.getString("conf_id");
+            final String group_id = extras.getString("group_id");
+            if (conf_id != null)
+            {
+                final List<ConferenceDB> confs = orma.selectFromConferenceDB().
+                        conference_identifierEq(conf_id).
+                        toList();
+                if ((confs != null) && (confs.size() > 0))
+                {
+                    name = confs.get(0).name;
+                }
+            }
+            else if (group_id != null)
+            {
+                final List<GroupDB> groups = orma.selectFromGroupDB().
+                        group_identifierEq(group_id.toLowerCase(Locale.ENGLISH)).
+                        toList();
+                if ((groups != null) && (groups.size() > 0))
+                {
+                    name = groups.get(0).name;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        if ((name == null) || (name.trim().length() == 0) || (name.equals("-1")))
+        {
+            return null;
+        }
+        return name.trim();
     }
 
     /** Part of onCreate(): the card on top that shows what is shared (share only). */
