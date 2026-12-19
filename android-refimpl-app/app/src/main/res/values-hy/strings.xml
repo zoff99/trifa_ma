@@ -539,7 +539,7 @@
     <string name="vfs_compact_estimate">Կարելի է ազատել մոտ %1$s (գնահատում)։</string>
     <string name="vfs_compact_estimate_little">Կարելի է ազատել մոտ %1$s (գնահատում)։ Հիմա սեղմելը հավանաբար արժե չէ։</string>
     <string name="vfs_compact_estimate_unknown">Գնահատումը պատրաստ չէ. պահոցի սկանավորումը դեռ ընթանում է։</string>
-    <string name="vfs_compact_needs">Կարող է տևել մի քանի րոպե և պահանջում է ազատ տեղ մոտավորապես պահոցի ֆայլի չափով (%1$s)։ Հավելվածը բաց պահեք։</string>
+    <string name="vfs_compact_needs">Կարող է տևել մի քանի րոպե (մեծ պահոցի դեպքում ավելի երկար) և պահանջում է ազատ տեղ մինչև պահոցի ֆայլի կրկնակի չափը (%1$s)։ Հավելվածը բաց պահեք։</string>
     <string name="vfs_compact_start">Սեղմել</string>
     <string name="vfs_compact_running">Պահոցի սեղմում...\nՀավելվածը բաց պահեք։\nԿարող է տևել մի քանի րոպե։</string>
     <string name="vfs_compact_done">Պահոցը սեղմված է: %1$s - %2$s</string>

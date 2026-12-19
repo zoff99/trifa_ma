@@ -675,7 +675,7 @@
     <string name="vfs_compact_estimate">About %1$s can be freed (estimate).</string>
     <string name="vfs_compact_estimate_little">About %1$s can be freed (estimate). Compacting is probably not worth it now.</string>
     <string name="vfs_compact_estimate_unknown">The estimate is not ready: the storage scan is still running.</string>
-    <string name="vfs_compact_needs">It can take several minutes and needs free phone space of about the size of the storage file (%1$s). Keep the app open.</string>
+    <string name="vfs_compact_needs">It can take several minutes (longer for a big storage) and needs free phone space of up to twice the size of the storage file (%1$s). Keep the app open.</string>
     <string name="vfs_compact_start">Compact</string>
     <string name="vfs_compact_running">Compacting storage ...\nKeep the app open.\nThis can take several minutes.</string>
     <string name="vfs_compact_done">Storage compacted: %1$s - %2$s</string>

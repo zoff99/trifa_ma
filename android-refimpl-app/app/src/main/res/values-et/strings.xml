@@ -539,7 +539,7 @@
     <string name="vfs_compact_estimate">Umbes %1$s saab vabastada (hinnang).</string>
     <string name="vfs_compact_estimate_little">Umbes %1$s saab vabastada (hinnang). Tihendamine pole praegu ilmselt seda väärt.</string>
     <string name="vfs_compact_estimate_unknown">Hinnang pole valmis: salvesti skannimine käib veel.</string>
-    <string name="vfs_compact_needs">See võib võtta mitu minutit ja vajab telefonis vaba ruumi umbes salvestifaili suuruses (%1$s). Hoia rakendus avatuna.</string>
+    <string name="vfs_compact_needs">See võib võtta mitu minutit (suure salvesti puhul kauem) ja vajab telefonis vaba ruumi kuni kahekordse salvestifaili suuruse (%1$s). Hoia rakendus avatuna.</string>
     <string name="vfs_compact_start">Tihenda</string>
     <string name="vfs_compact_running">Tihendan salvestit...\nHoia rakendus avatuna.\nSee võib võtta mitu minutit.</string>
     <string name="vfs_compact_done">Salvesti tihendatud: %1$s - %2$s</string>

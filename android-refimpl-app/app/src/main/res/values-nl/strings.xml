@@ -539,7 +539,7 @@
     <string name="vfs_compact_estimate">Ongeveer %1$s kan vrijkomen (schatting).</string>
     <string name="vfs_compact_estimate_little">Ongeveer %1$s kan vrijkomen (schatting). Comprimeren loont nu waarschijnlijk niet.</string>
     <string name="vfs_compact_estimate_unknown">De schatting is nog niet klaar: de opslagscan loopt nog.</string>
-    <string name="vfs_compact_needs">Dit kan enkele minuten duren en vraagt vrije ruimte van ongeveer de grootte van het opslagbestand (%1$s). Houd de app open.</string>
+    <string name="vfs_compact_needs">Dit kan enkele minuten duren (langer bij grote opslag) en vraagt vrije ruimte tot het dubbele van de grootte van het opslagbestand (%1$s). Houd de app open.</string>
     <string name="vfs_compact_start">Comprimeren</string>
     <string name="vfs_compact_running">Opslag comprimeren...\nHoud de app open.\nDit kan enkele minuten duren.</string>
     <string name="vfs_compact_done">Opslag gecomprimeerd: %1$s - %2$s</string>

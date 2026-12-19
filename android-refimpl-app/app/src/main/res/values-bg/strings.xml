@@ -539,7 +539,7 @@
     <string name="vfs_compact_estimate">Може да се освободят около %1$s (оценка).</string>
     <string name="vfs_compact_estimate_little">Може да се освободят около %1$s (оценка). Компактирането сега едва ли си струва.</string>
     <string name="vfs_compact_estimate_unknown">Оценката не е готова: сканирането още тече.</string>
-    <string name="vfs_compact_needs">Може да отнеме няколко минути и изисква свободно място около размера на файла на хранилището (%1$s). Дръжте приложението отворено.</string>
+    <string name="vfs_compact_needs">Може да отнеме няколко минути (повече при голямо хранилище) и изисква свободно място до двойния размер на файла на хранилището (%1$s). Дръжте приложението отворено.</string>
     <string name="vfs_compact_start">Компактирай</string>
     <string name="vfs_compact_running">Компактиране на хранилището...\nДръжте приложението отворено.\nМоже да отнеме няколко минути.</string>
     <string name="vfs_compact_done">Хранилището е компактирано: %1$s - %2$s</string>

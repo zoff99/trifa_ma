@@ -551,7 +551,7 @@
     <string name="vfs_compact_estimate">Można zwolnić około %1$s (szacunek).</string>
     <string name="vfs_compact_estimate_little">Można zwolnić około %1$s (szacunek). Kompaktowanie raczej się teraz nie opłaca.</string>
     <string name="vfs_compact_estimate_unknown">Szacunek nie jest gotowy: skanowanie pamięci wciąż trwa.</string>
-    <string name="vfs_compact_needs">To może potrwać kilka minut i wymaga wolnego miejsca w telefonie mniej więcej wielkości pliku pamięci (%1$s). Nie zamykaj aplikacji.</string>
+    <string name="vfs_compact_needs">To może potrwać kilka minut (dłużej przy dużej pamięci) i wymaga wolnego miejsca w telefonie do dwukrotności rozmiaru pliku pamięci (%1$s). Nie zamykaj aplikacji.</string>
     <string name="vfs_compact_start">Kompaktuj</string>
     <string name="vfs_compact_running">Kompaktowanie pamięci...\nNie zamykaj aplikacji.\nTo może potrwać kilka minut.</string>
     <string name="vfs_compact_done">Pamięć skompaktowana: %1$s - %2$s</string>

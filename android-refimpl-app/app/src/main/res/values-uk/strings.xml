@@ -547,7 +547,7 @@
     <string name="vfs_compact_estimate">Можна звільнити близько %1$s (оцінка).</string>
     <string name="vfs_compact_estimate_little">Можна звільнити близько %1$s (оцінка). Стискати зараз, мабуть, не варто.</string>
     <string name="vfs_compact_estimate_unknown">Оцінка ще не готова: сканування сховища триває.</string>
-    <string name="vfs_compact_needs">Це може тривати кілька хвилин і потребує вільного місця приблизно розміром з файл сховища (%1$s). Не закривайте програму.</string>
+    <string name="vfs_compact_needs">Це може тривати кілька хвилин (довше для великого сховища) і потребує вільного місця до подвійного розміру файлу сховища (%1$s). Не закривайте програму.</string>
     <string name="vfs_compact_start">Стиснути</string>
     <string name="vfs_compact_running">Стиснення сховища...\nНе закривайте програму.\nЦе може тривати кілька хвилин.</string>
     <string name="vfs_compact_done">Сховище стиснуто: %1$s - %2$s</string>

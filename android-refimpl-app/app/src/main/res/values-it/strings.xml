@@ -566,7 +566,7 @@
     <string name="vfs_compact_estimate">Si possono liberare circa %1$s (stima).</string>
     <string name="vfs_compact_estimate_little">Si possono liberare circa %1$s (stima). Compattare ora probabilmente non conviene.</string>
     <string name="vfs_compact_estimate_unknown">La stima non è pronta: l\'analisi dell\'archivio è ancora in corso.</string>
-    <string name="vfs_compact_needs">Può richiedere diversi minuti e serve spazio libero sul telefono pari circa alla dimensione del file di archivio (%1$s). Tieni aperta l\'app.</string>
+    <string name="vfs_compact_needs">Può richiedere diversi minuti (di più con un archivio grande) e serve spazio libero sul telefono fino al doppio della dimensione del file di archivio (%1$s). Tieni aperta l\'app.</string>
     <string name="vfs_compact_start">Compatta</string>
     <string name="vfs_compact_running">Compatto l\'archivio...\nTieni aperta l\'app.\nPuò richiedere diversi minuti.</string>
     <string name="vfs_compact_done">Archivio compattato: %1$s - %2$s</string>

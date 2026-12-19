@@ -550,7 +550,7 @@
     <string name="vfs_compact_estimate">Galima atlaisvinti apie %1$s (įvertis).</string>
     <string name="vfs_compact_estimate_little">Galima atlaisvinti apie %1$s (įvertis). Spausti dabar turbūt neverta.</string>
     <string name="vfs_compact_estimate_unknown">Įvertis neparuoštas: saugyklos skenavimas dar vyksta.</string>
-    <string name="vfs_compact_needs">Tai gali užtrukti kelias minutes ir reikia laisvos vietos telefone maždaug saugyklos failo dydžio (%1$s). Neuždarykite programos.</string>
+    <string name="vfs_compact_needs">Tai gali užtrukti kelias minutes (didelei saugyklai ilgiau) ir reikia laisvos vietos telefone iki dvigubo saugyklos failo dydžio (%1$s). Neuždarykite programos.</string>
     <string name="vfs_compact_start">Suspausti</string>
     <string name="vfs_compact_running">Spaudžiama saugykla...\nNeuždarykite programos.\nTai gali užtrukti kelias minutes.</string>
     <string name="vfs_compact_done">Saugykla suspausta: %1$s - %2$s</string>

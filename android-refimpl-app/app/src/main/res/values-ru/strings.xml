@@ -572,7 +572,7 @@
     <string name="vfs_compact_estimate">Можно освободить около %1$s (оценка).</string>
     <string name="vfs_compact_estimate_little">Можно освободить около %1$s (оценка). Сжимать сейчас, скорее всего, не стоит.</string>
     <string name="vfs_compact_estimate_unknown">Оценка ещё не готова: сканирование хранилища продолжается.</string>
-    <string name="vfs_compact_needs">Это может занять несколько минут и требует свободного места примерно размером с файл хранилища (%1$s). Не закрывайте приложение.</string>
+    <string name="vfs_compact_needs">Это может занять несколько минут (дольше для большого хранилища) и требует свободного места до двойного размера файла хранилища (%1$s). Не закрывайте приложение.</string>
     <string name="vfs_compact_start">Сжать</string>
     <string name="vfs_compact_running">Сжатие хранилища...\nНе закрывайте приложение.\nЭто может занять несколько минут.</string>
     <string name="vfs_compact_done">Хранилище сжато: %1$s - %2$s</string>

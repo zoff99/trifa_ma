@@ -539,7 +539,7 @@
     <string name="vfs_compact_estimate">सुमारे %1$s मोकळे होऊ शकते (अंदाज).</string>
     <string name="vfs_compact_estimate_little">सुमारे %1$s मोकळे होऊ शकते (अंदाज). आत्ता संक्षिप्त करणे बहुधा फायदेशीर नाही.</string>
     <string name="vfs_compact_estimate_unknown">अंदाज तयार नाही: स्टोरेज स्कॅन अजून चालू आहे.</string>
-    <string name="vfs_compact_needs">यास काही मिनिटे लागू शकतात आणि फोनवर स्टोरेज फाइलइतकी (%1$s) मोकळी जागा लागते. ॲप उघडे ठेवा.</string>
+    <string name="vfs_compact_needs">यास काही मिनिटे लागू शकतात (मोठ्या स्टोरेजसाठी जास्त) आणि फोनवर स्टोरेज फाइलच्या (%1$s) दुप्पटपर्यंत मोकळी जागा लागते. ॲप उघडे ठेवा.</string>
     <string name="vfs_compact_start">संक्षिप्त</string>
     <string name="vfs_compact_running">स्टोरेज संक्षिप्त होत आहे...\nॲप उघडे ठेवा.\nयास काही मिनिटे लागू शकतात.</string>
     <string name="vfs_compact_done">स्टोरेज संक्षिप्त: %1$s - %2$s</string>

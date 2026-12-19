@@ -539,7 +539,7 @@
     <string name="vfs_compact_estimate">Omtrent %1$s kan frigjøres (anslag).</string>
     <string name="vfs_compact_estimate_little">Omtrent %1$s kan frigjøres (anslag). Komprimering lønner seg nok ikke nå.</string>
     <string name="vfs_compact_estimate_unknown">Anslaget er ikke klart: skanningen pågår fortsatt.</string>
-    <string name="vfs_compact_needs">Det kan ta flere minutter og krever ledig plass omtrent like stor som lagringsfilen (%1$s). Hold appen åpen.</string>
+    <string name="vfs_compact_needs">Det kan ta flere minutter (lenger for stor lagring) og krever ledig plass opptil dobbelt så stor som lagringsfilen (%1$s). Hold appen åpen.</string>
     <string name="vfs_compact_start">Komprimer</string>
     <string name="vfs_compact_running">Komprimerer lagringen...\nHold appen åpen.\nDet kan ta flere minutter.</string>
     <string name="vfs_compact_done">Lagring komprimert: %1$s - %2$s</string>

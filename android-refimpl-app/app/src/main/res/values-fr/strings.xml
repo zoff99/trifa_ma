@@ -571,7 +571,7 @@
     <string name="vfs_compact_estimate">Environ %1$s peuvent être libérés (estimation).</string>
     <string name="vfs_compact_estimate_little">Environ %1$s peuvent être libérés (estimation). Compacter n\'en vaut sans doute pas la peine.</string>
     <string name="vfs_compact_estimate_unknown">L\'estimation n\'est pas prête : l\'analyse du stockage est en cours.</string>
-    <string name="vfs_compact_needs">Cela peut prendre plusieurs minutes et demande de l\'espace libre d\'environ la taille du fichier de stockage (%1$s). Gardez l\'app ouverte.</string>
+    <string name="vfs_compact_needs">Cela peut prendre plusieurs minutes (plus pour un grand stockage) et demande de l\'espace libre jusqu\'au double de la taille du fichier de stockage (%1$s). Gardez l\'app ouverte.</string>
     <string name="vfs_compact_start">Compacter</string>
     <string name="vfs_compact_running">Compactage du stockage...\nGardez l\'app ouverte.\nCela peut prendre plusieurs minutes.</string>
     <string name="vfs_compact_done">Stockage compacté : %1$s - %2$s</string>

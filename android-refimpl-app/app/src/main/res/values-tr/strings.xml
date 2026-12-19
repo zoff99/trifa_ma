@@ -566,7 +566,7 @@
     <string name="vfs_compact_estimate">Yaklaşık %1$s boşaltılabilir (tahmin).</string>
     <string name="vfs_compact_estimate_little">Yaklaşık %1$s boşaltılabilir (tahmin). Sıkıştırmak şu an muhtemelen değmez.</string>
     <string name="vfs_compact_estimate_unknown">Tahmin hazır değil: depolama taraması sürüyor.</string>
-    <string name="vfs_compact_needs">Birkaç dakika sürebilir ve depolama dosyası boyutunda (%1$s) boş telefon alanı gerekir. Uygulamayı açık tutun.</string>
+    <string name="vfs_compact_needs">Birkaç dakika sürebilir (büyük depolamada daha uzun) ve depolama dosyası boyutunun (%1$s) iki katına kadar boş telefon alanı gerekir. Uygulamayı açık tutun.</string>
     <string name="vfs_compact_start">Sıkıştır</string>
     <string name="vfs_compact_running">Depolama sıkıştırılıyor...\nUygulamayı açık tutun.\nBirkaç dakika sürebilir.</string>
     <string name="vfs_compact_done">Depolama sıkıştırıldı: %1$s - %2$s</string>

@@ -549,7 +549,7 @@
     <string name="vfs_compact_estimate">Cerca de %1$s podem ser liberados (estimativa).</string>
     <string name="vfs_compact_estimate_little">Cerca de %1$s podem ser liberados (estimativa). Compactar agora provavelmente não vale a pena.</string>
     <string name="vfs_compact_estimate_unknown">A estimativa não está pronta: a verificação ainda está em andamento.</string>
-    <string name="vfs_compact_needs">Pode levar vários minutos e precisa de espaço livre no celular de cerca do tamanho do arquivo de armazenamento (%1$s). Mantenha o app aberto.</string>
+    <string name="vfs_compact_needs">Pode levar vários minutos (mais com um armazenamento grande) e precisa de espaço livre no celular de até o dobro do tamanho do arquivo de armazenamento (%1$s). Mantenha o app aberto.</string>
     <string name="vfs_compact_start">Compactar</string>
     <string name="vfs_compact_running">Compactando armazenamento...\nMantenha o app aberto.\nPode levar vários minutos.</string>
     <string name="vfs_compact_done">Armazenamento compactado: %1$s - %2$s</string>

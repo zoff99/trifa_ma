@@ -537,7 +537,7 @@
     <string name="vfs_compact_estimate">約可釋放 %1$s（估計）。</string>
     <string name="vfs_compact_estimate_little">約可釋放 %1$s（估計）。現在壓縮可能不太值得。</string>
     <string name="vfs_compact_estimate_unknown">估計尚未完成：儲存空間掃描仍在進行中。</string>
-    <string name="vfs_compact_needs">可能需要幾分鐘，並需要約等於儲存檔案大小（%1$s）的手機可用空間。請保持應用程式開啟。</string>
+    <string name="vfs_compact_needs">可能需要幾分鐘（儲存空間較大時更久），並需要最多為儲存檔案大小（%1$s）兩倍的手機可用空間。請保持應用程式開啟。</string>
     <string name="vfs_compact_start">壓縮</string>
     <string name="vfs_compact_running">正在壓縮儲存空間...\n請保持應用程式開啟。\n可能需要幾分鐘。</string>
     <string name="vfs_compact_done">儲存空間已壓縮：%1$s - %2$s</string>

@@ -561,7 +561,7 @@
     <string name="vfs_compact_estimate">Etwa %1$s können frei werden (Schätzung).</string>
     <string name="vfs_compact_estimate_little">Etwa %1$s können frei werden (Schätzung). Verdichten lohnt sich jetzt wohl nicht.</string>
     <string name="vfs_compact_estimate_unknown">Die Schätzung ist noch nicht fertig: der Speicher wird noch gelesen.</string>
-    <string name="vfs_compact_needs">Das kann einige Minuten dauern und braucht freien Telefonspeicher etwa in Größe der Speicherdatei (%1$s). Lass die App offen.</string>
+    <string name="vfs_compact_needs">Das kann einige Minuten dauern (länger bei großem Speicher) und braucht freien Telefonspeicher bis zur doppelten Größe der Speicherdatei (%1$s). Lass die App offen.</string>
     <string name="vfs_compact_start">Verdichten</string>
     <string name="vfs_compact_running">Speicher wird verdichtet...\nLass die App offen.\nDas kann einige Minuten dauern.</string>
     <string name="vfs_compact_done">Speicher verdichtet: %1$s - %2$s</string>

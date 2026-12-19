@@ -546,7 +546,7 @@
     <string name="vfs_compact_estimate">Μπορούν να ελευθερωθούν περίπου %1$s (εκτίμηση).</string>
     <string name="vfs_compact_estimate_little">Μπορούν να ελευθερωθούν περίπου %1$s (εκτίμηση). Η συμπίεση μάλλον δεν αξίζει τώρα.</string>
     <string name="vfs_compact_estimate_unknown">Η εκτίμηση δεν είναι έτοιμη: η σάρωση συνεχίζεται.</string>
-    <string name="vfs_compact_needs">Μπορεί να πάρει μερικά λεπτά και χρειάζεται ελεύθερο χώρο περίπου όσο το αρχείο αποθήκευσης (%1$s). Κρατήστε την εφαρμογή ανοιχτή.</string>
+    <string name="vfs_compact_needs">Μπορεί να πάρει μερικά λεπτά (περισσότερο για μεγάλο χώρο αποθήκευσης) και χρειάζεται ελεύθερο χώρο έως το διπλάσιο του αρχείου αποθήκευσης (%1$s). Κρατήστε την εφαρμογή ανοιχτή.</string>
     <string name="vfs_compact_start">Συμπίεση</string>
     <string name="vfs_compact_running">Συμπίεση αποθήκευσης...\nΚρατήστε την εφαρμογή ανοιχτή.\nΜπορεί να πάρει μερικά λεπτά.</string>
     <string name="vfs_compact_done">Συμπιέστηκε: %1$s - %2$s</string>

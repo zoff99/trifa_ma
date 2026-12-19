@@ -561,7 +561,7 @@
     <string name="vfs_compact_estimate">حدود %1$s آزاد می‌شود (تخمین).</string>
     <string name="vfs_compact_estimate_little">حدود %1$s آزاد می‌شود (تخمین). فشرده‌سازی الان احتمالاً ارزش ندارد.</string>
     <string name="vfs_compact_estimate_unknown">تخمین آماده نیست: پویش حافظه هنوز در جریان است.</string>
-    <string name="vfs_compact_needs">ممکن است چند دقیقه طول بکشد و به فضای آزادی حدوداً به اندازه فایل حافظه (%1$s) نیاز دارد. برنامه را باز نگه دارید.</string>
+    <string name="vfs_compact_needs">ممکن است چند دقیقه طول بکشد (برای حافظه بزرگ بیشتر) و به فضای آزادی تا دو برابر اندازه فایل حافظه (%1$s) نیاز دارد. برنامه را باز نگه دارید.</string>
     <string name="vfs_compact_start">فشرده‌سازی</string>
     <string name="vfs_compact_running">فشرده‌سازی حافظه...\nبرنامه را باز نگه دارید.\nممکن است چند دقیقه طول بکشد.</string>
     <string name="vfs_compact_done">حافظه فشرده شد: %1$s - %2$s</string>

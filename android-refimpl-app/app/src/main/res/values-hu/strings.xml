@@ -628,7 +628,7 @@
     <string name="vfs_compact_estimate">Kb. %1$s szabadítható fel (becslés).</string>
     <string name="vfs_compact_estimate_little">Kb. %1$s szabadítható fel (becslés). A tömörítés most valószínűleg nem éri meg.</string>
     <string name="vfs_compact_estimate_unknown">A becslés nincs kész: a tárhely vizsgálata még tart.</string>
-    <string name="vfs_compact_needs">Több percig tarthat, és nagyjából a tárhelyfájl méretének (%1$s) megfelelő szabad hely kell a telefonon. Tartsd nyitva az alkalmazást.</string>
+    <string name="vfs_compact_needs">Több percig tarthat (nagy tárhelynél tovább), és a tárhelyfájl méretének (%1$s) akár kétszeresét kitevő szabad hely kell a telefonon. Tartsd nyitva az alkalmazást.</string>
     <string name="vfs_compact_start">Tömörítés</string>
     <string name="vfs_compact_running">Tárhely tömörítése...\nTartsd nyitva az alkalmazást.\nTöbb percig tarthat.</string>
     <string name="vfs_compact_done">Tárhely tömörítve: %1$s - %2$s</string>

@@ -539,7 +539,7 @@
     <string name="vfs_compact_estimate">சுமார் %1$s விடுவிக்கலாம் (மதிப்பீடு).</string>
     <string name="vfs_compact_estimate_little">சுமார் %1$s விடுவிக்கலாம் (மதிப்பீடு). இப்போது சுருக்குவது பயனில்லை.</string>
     <string name="vfs_compact_estimate_unknown">மதிப்பீடு தயாரில்லை: ஸ்கேன் இன்னும் நடக்கிறது.</string>
-    <string name="vfs_compact_needs">சில நிமிடங்கள் ஆகலாம், சேமிப்பு கோப்பு அளவு (%1$s) அளவுக்கு போனில் இடம் தேவை. செயலியைத் திறந்து வையுங்கள்.</string>
+    <string name="vfs_compact_needs">சில நிமிடங்கள் ஆகலாம் (பெரிய சேமிப்பிற்கு அதிகம்), சேமிப்பு கோப்பு அளவின் (%1$s) இரு மடங்கு வரை போனில் இடம் தேவை. செயலியைத் திறந்து வையுங்கள்.</string>
     <string name="vfs_compact_start">சுருக்கு</string>
     <string name="vfs_compact_running">சேமிப்பு சுருக்கப்படுகிறது...\nசெயலியைத் திறந்து வையுங்கள்.\nசில நிமிடங்கள் ஆகலாம்.</string>
     <string name="vfs_compact_done">சுருக்கப்பட்டது: %1$s - %2$s</string>

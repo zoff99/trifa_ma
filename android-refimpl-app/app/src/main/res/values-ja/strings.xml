@@ -537,7 +537,7 @@
     <string name="vfs_compact_estimate">約 %1$s 空きます（推定）。</string>
     <string name="vfs_compact_estimate_little">約 %1$s 空きます（推定）。今は圧縮する価値はなさそうです。</string>
     <string name="vfs_compact_estimate_unknown">推定はまだです: ストレージを走査中です。</string>
-    <string name="vfs_compact_needs">数分かかることがあり、ストレージファイルとほぼ同じ大きさ（%1$s）の空き容量が必要です。アプリを開いたままにしてください。</string>
+    <string name="vfs_compact_needs">数分かかることがあり（大きなストレージではさらに長く）、ストレージファイル（%1$s）の最大2倍の空き容量が必要です。アプリを開いたままにしてください。</string>
     <string name="vfs_compact_start">圧縮</string>
     <string name="vfs_compact_running">ストレージを圧縮中...\nアプリを開いたままにしてください。\n数分かかることがあります。</string>
     <string name="vfs_compact_done">圧縮しました: %1$s - %2$s</string>
