@@ -231,6 +231,14 @@
             android:label="@string/title_activity_check_password"
             android:launchMode="singleTask">
         </activity>
+        <!-- change of the password protection, opened only by StartMainActivityWrapper -->
+        <activity
+            android:name=".PasswordChangeActivity"
+            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
+            android:exported="false"
+            android:label="@string/pw_protection_title"
+            android:launchMode="singleTask">
+        </activity>
         <activity
             android:name=".FriendSelectSingleActivity"
             android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden">
