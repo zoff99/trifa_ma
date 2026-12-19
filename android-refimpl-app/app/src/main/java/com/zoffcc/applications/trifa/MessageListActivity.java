@@ -2450,8 +2450,8 @@ public class MessageListActivity extends AppCompatActivity
     private static boolean wanted_audio_only = false;
 
     /**
-     * Ask "Call Alice?" before a call is started. Only the "Call" button
-     * starts the call, cancel or a tap outside does nothing.
+     * Ask "Call Alice?" (as a bottom sheet) before a call is started. Only the
+     * "Call" button starts the call, cancel or a tap outside does nothing.
      */
     void confirm_call_to_friend(final View view, final boolean audio_only)
     {
@@ -2462,26 +2462,34 @@ public class MessageListActivity extends AppCompatActivity
             final int message = audio_only ? R.string.chat_call_audio_message : R.string.chat_call_video_message;
             final int icon = audio_only ? R.drawable.chat_ic_phone : R.drawable.chat_ic_video;
 
-            final android.graphics.drawable.Drawable icon_drawable = ContextCompat.getDrawable(this, icon).mutate();
-            icon_drawable.setTint(ContextCompat.getColor(this, R.color.chat_accent));
-
-            new androidx.appcompat.app.AlertDialog.Builder(this).
-                    setIcon(icon_drawable).
-                    setTitle(getString(title, friend_name)).
-                    setMessage(message).
-                    setPositiveButton(R.string.chat_call_start, (dialog, which) ->
+            final boolean shown = CallConfirmSheet.show(this, icon, getString(title, friend_name), getString(message),
+                                                        getString(R.string.chat_call_start), new Runnable()
                     {
-                        if (audio_only)
+                        @Override
+                        public void run()
                         {
-                            start_audio_call_to_friend(view);
+                            if (audio_only)
+                            {
+                                start_audio_call_to_friend(view);
+                            }
+                            else
+                            {
+                                start_video_call_to_friend(view);
+                            }
                         }
-                        else
-                        {
-                            start_video_call_to_friend(view);
-                        }
-                    }).
-                    setNegativeButton(android.R.string.cancel, null).
-                    show();
+                    });
+            if (!shown)
+            {
+                // never leave the user without a call button: start directly
+                if (audio_only)
+                {
+                    start_audio_call_to_friend(view);
+                }
+                else
+                {
+                    start_video_call_to_friend(view);
+                }
+            }
         }
         catch (Exception e)
         {
