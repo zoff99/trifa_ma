@@ -185,6 +185,7 @@ public class VfsCompactActivity extends AppCompatActivity
 
     private void show_start()
     {
+        Log.i(TAG, "screen:START");
         mode = MODE_START;
         keep_screen_on(false);
         set_icon(R.drawable.vfs_ic_compress);
@@ -256,6 +257,8 @@ public class VfsCompactActivity extends AppCompatActivity
             {
                 info = new VfsCompactor.SpaceInfo();
             }
+            Log.i(TAG, "screen:START numbers: storage=" + info.container_bytes + " can_free=" + info.freeable_bytes +
+                       " needed=" + info.needed_bytes + " free=" + info.free_bytes);
             set_row_value(row_1, size_text(info.container_bytes), R.color.chat_text);
             set_row_value(row_2, size_text(info.freeable_bytes), R.color.chat_accent_text);
             set_row_value(row_3, size_text(info.needed_bytes), R.color.chat_text);
@@ -273,6 +276,7 @@ public class VfsCompactActivity extends AppCompatActivity
 
     private void show_running(VfsCompactor.Status s)
     {
+        Log.i(TAG, "screen:RUNNING step=" + s.step);
         mode = MODE_RUNNING;
         keep_screen_on(true);
         set_icon(R.drawable.pw_ic_autorenew);
@@ -335,6 +339,9 @@ public class VfsCompactActivity extends AppCompatActivity
 
     private void show_result(VfsCompactor.Status s)
     {
+        Log.i(TAG, "screen:RESULT state=" + s.state + " before=" + s.bytes_before + " after=" + s.bytes_after +
+                   " freed_shown=" + Math.max(0L, s.bytes_before - s.bytes_after) + " ms=" +
+                   (s.finished_ms - s.started_ms) + " needed=" + s.space_needed_bytes + " free=" + s.space_free_bytes);
         keep_screen_on(false);
         text.setVisibility(View.VISIBLE);
         progress.setVisibility(View.GONE);
@@ -469,6 +476,7 @@ public class VfsCompactActivity extends AppCompatActivity
         if (VfsCompactor.is_running() || VfsCompactor.is_tox_thread_halted_by_someone_else())
         {
             // another job (for example an export) has stopped tox: do not start now
+            Log.i(TAG, "start_compact:busy, not started");
             Toast.makeText(this, R.string.vfs_compact_busy, Toast.LENGTH_LONG).show();
             return;
         }
