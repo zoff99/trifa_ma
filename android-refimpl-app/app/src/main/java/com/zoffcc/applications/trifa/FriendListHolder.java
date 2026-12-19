@@ -883,22 +883,8 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
             if (v.equals(f_notification) || v.equals(f_notification_area))
             {
-                AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-                builder.setTitle(v.getContext().getString(R.string.FriendListHolder_toggle_notification_silent_title));
-                builder.setMessage(v.getContext().getString(R.string.FriendListHolder_toggle_notification_silent_message));
-
-                builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
-                builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button), new DialogInterface.OnClickListener()
-                {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which)
-                    {
-                        friend_toggle_notification_silent();
-                    }
-                });
-
-                AlertDialog dialog = builder.create();
-                dialog.show();
+                // the bell opens the item sheet: its "Notifications" switch replaces the old yes/no dialog
+                show_item_menu(v, false);
             }
             else
             {
@@ -1154,8 +1140,9 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         final FriendList f2 = this.friendlist;
 
+        // the PopupMenu is only built for its items: ItemMenuSheet shows them as a bottom sheet
         PopupMenu menu = new PopupMenu(v.getContext(), v);
-        menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener()
+        final PopupMenu.OnMenuItemClickListener on_item = new PopupMenu.OnMenuItemClickListener()
         {
             @Override
             public boolean onMenuItemClick(MenuItem item)
@@ -1361,7 +1348,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                     e.printStackTrace();
                 }
             }
-        });
+        };
 
         menu.inflate(R.menu.menu_friendlist_item);
         MenuItem add_toxproxy_item = menu.getMenu().findItem(R.id.item_add_toxproxy);
@@ -1381,9 +1368,37 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
             menu.getMenu().removeItem(R.id.item_delete);
         }
 
-        menu.show();
+        ItemMenuSheet.show(v.getContext(), name_for_sheet(), menu.getMenu(), on_item,
+                           !this.friendlist.notification_silent, new TrifaSheet.OnToggle()
+                {
+                    @Override
+                    public void changed(boolean on)
+                    {
+                        try
+                        {
+                            friend_toggle_notification_silent();
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                });
 
         return true;
+    }
+
+    /** The name in the list row, as the title of the item sheet. */
+    private String name_for_sheet()
+    {
+        try
+        {
+            return textView.getText().toString();
+        }
+        catch (Exception e)
+        {
+            return "";
+        }
     }
 
     static void show_messagelist_acticvity_for_friend(Context c, String friend_pubkey)
