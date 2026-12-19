@@ -1366,8 +1366,42 @@ public class HelperFiletransfer
         show_open_file_dialog(context, uri, filename_without_path);
     }
 
+    /** Opens the file in another app (the "View" row of the open file sheet). Never throws. */
+    private static void open_with_other_app(final Context context, final android.net.Uri uri,
+                                            final String finalMimeType)
+    {
+        try
+        {
+            android.content.Intent viewIntent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
+            viewIntent.setDataAndType(uri, finalMimeType);
+            viewIntent.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+            // CRITICAL FIX: Attach ClipData so permissions are granted reliably
+            viewIntent.setClipData(android.content.ClipData.newRawUri("", uri));
+
+            // Ensure we start it as a new task if context is not an Activity
+            if (!(context instanceof android.app.Activity))
+            {
+                viewIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            }
+
+            context.startActivity(viewIntent);
+        }
+        catch (android.content.ActivityNotFoundException e)
+        {
+            Toast.makeText(context, R.string.ft_no_app,
+                           Toast.LENGTH_LONG).show();
+        }
+        catch (Exception e)
+        {
+            Log.e(TAG, "OpenFile: Failed to start view intent", e);
+            Toast.makeText(context, R.string.ft_error_opening,
+                           Toast.LENGTH_SHORT).show();
+        }
+    }
+
     /**
-     * Shows the "View / Cancel" dialog for a file and opens it in another
+     * Shows the "View" bottom sheet for a file and opens it in another
      * app. Used for all kinds of files: encrypted (incoming), storage
      * framework and normal files (outgoing).
      */
@@ -1411,46 +1445,17 @@ public class HelperFiletransfer
             // 7. Show confirmation dialog before opening
             try
             {
-                new android.app.AlertDialog.Builder(context)
-                        .setIcon(android.R.drawable.ic_menu_view) // Safe standard icon
-                        .setTitle(finalFilename)
-                        .setNeutralButton(R.string.vfs_act_view, new android.content.DialogInterface.OnClickListener()
-                        {
-                            @Override
-                            public void onClick(android.content.DialogInterface dialog, int which)
-                            {
-                                try
-                                {
-                                    android.content.Intent viewIntent = new android.content.Intent(android.content.Intent.ACTION_VIEW);
-                                    viewIntent.setDataAndType(uri, finalMimeType);
-                                    viewIntent.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-                                    // CRITICAL FIX: Attach ClipData so permissions are granted reliably
-                                    viewIntent.setClipData(android.content.ClipData.newRawUri("", uri));
-
-                                    // Ensure we start it as a new task if context is not an Activity
-                                    if (!(context instanceof android.app.Activity))
-                                    {
-                                        viewIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    }
-
-                                    context.startActivity(viewIntent);
-                                }
-                                catch (android.content.ActivityNotFoundException e)
-                                {
-                                    Toast.makeText(context, R.string.ft_no_app,
-                                                   Toast.LENGTH_LONG).show();
-                                }
-                                catch (Exception e)
-                                {
-                                    Log.e(TAG, "OpenFile: Failed to start view intent", e);
-                                    Toast.makeText(context, R.string.ft_error_opening,
-                                                   Toast.LENGTH_SHORT).show();
-                                }
-                            }
-                        })
-                        .setNegativeButton(R.string.cancel, null)
-                        .show();
+                // a bottom sheet: the file name and "View" (cancel: swipe down or tap outside)
+                final TrifaSheet sheet = TrifaSheet.create(context, finalFilename, null);
+                sheet.action(R.drawable.sheet_ic_view, R.string.vfs_act_view, new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        open_with_other_app(context, uri, finalMimeType);
+                    }
+                });
+                sheet.show();
             }
             catch (Exception e)
             {
