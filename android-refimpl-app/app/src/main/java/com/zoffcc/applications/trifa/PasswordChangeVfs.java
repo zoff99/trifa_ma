@@ -52,6 +52,9 @@ final class PasswordChangeVfs
 
     /** A rollback journal for the rekey. The next normal mount switches back to WAL. */
     private static final String SQL_JOURNAL_DELETE = "PRAGMA journal_mode = DELETE;";
+    /** For the progress bar: the number of pages, and the size of one page. */
+    private static final String SQL_PAGE_COUNT = "PRAGMA page_count;";
+    private static final String SQL_PAGE_SIZE = "PRAGMA page_size;";
     /** SQLCipher checks the HMAC of every page. */
     private static final String SQL_CIPHER_INTEGRITY_CHECK = "PRAGMA cipher_integrity_check;";
     /** rawQuery() answers rows as a JSON array: no rows means every page is fine. */
@@ -113,6 +116,25 @@ final class PasswordChangeVfs
     }
 
     /**
+     * For the progress bar: tells the worker how big the journal of the rekey
+     * gets. Only reads two numbers. Never throws: the rekey runs anyway.
+     */
+    private static void report_expected_journal_size(VirtualFileSystem vfs)
+    {
+        try
+        {
+            final long page_count = JournalSize.number_of_json_answer(vfs.rawQuery(SQL_PAGE_COUNT));
+            final long page_size = JournalSize.number_of_json_answer(vfs.rawQuery(SQL_PAGE_SIZE));
+            PasswordChangeWorker.set_journal_expected_bytes(PasswordChangeWorker.STEP_FILES,
+                                                            JournalSize.expected_bytes(page_count, page_size));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
      * Changes the key of the container from old to new, then mounts it
      * again with the new key and checks every page. Throws if anything is
      * wrong. Call only from the worker thread, and only if is_mounted() is false.
@@ -131,6 +153,7 @@ final class PasswordChangeVfs
         try
         {
             vfs.mount(vfs_file(c).getAbsolutePath(), old_key);
+            report_expected_journal_size(vfs);
             // this thread now holds the only connection: leave WAL mode, then rekey on it
             vfs.execSQL(SQL_JOURNAL_DELETE);
             vfs.execSQL("PRAGMA rekey = '" + quote(new_key) + "';");
