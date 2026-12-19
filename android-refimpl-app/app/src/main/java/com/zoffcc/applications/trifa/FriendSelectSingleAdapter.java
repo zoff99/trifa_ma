@@ -20,10 +20,8 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -50,8 +48,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import static com.zoffcc.applications.trifa.HelperFriend.main_get_friend;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
-import static com.zoffcc.applications.trifa.HelperGeneric.is_nightmode_active;
-import static com.zoffcc.applications.trifa.HelperGroup.group_identifier_short;
 import static com.zoffcc.applications.trifa.HelperRelay.get_pushurl_for_friend;
 import static com.zoffcc.applications.trifa.HelperRelay.get_relay_for_friend;
 import static com.zoffcc.applications.trifa.Identicon.create_avatar_identicon_for_pubkey;
@@ -60,8 +56,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.FRIEND_AVATAR_FILENAME;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_FILE_DIR;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_PREFIX;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE;
-import static com.zoffcc.applications.trifa.ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP;
-import static com.zoffcc.applications.trifa.ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP;
 
 public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
         implements FastScroller.SectionIndexer
@@ -70,11 +64,8 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int VALUE_4 = 4;
     private static final int VALUE_16 = 16;
-    private static final int VALUE_8 = 8;
-    private static final float VALUE_11F = 11f;
-    private static final int VALUE_11 = 11;
-    private static final int VALUE_6 = 6;
     private static final int VALUE_12 = 12;
+    private static final float SECTION_TEXT_SIZE_SP = 13f;
 
 
     private static final int VIEW_TYPE_FRIEND = 0;
@@ -110,6 +101,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         ImageView f_status_icon;
         ImageView f_relay_icon;      // friend layout only
         TextView f_group_subtext;    // group layout only
+        TextView f_sub_text;         // friend layout only: "Online" / "Offline"
 
         EntryViewHolder(@NonNull View itemView)
         {
@@ -119,6 +111,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
             f_status_icon = (ImageView) itemView.findViewById(R.id.f_status_icon);
             f_relay_icon = (ImageView) itemView.findViewById(R.id.f_relay_icon);
             f_group_subtext = (TextView) itemView.findViewById(R.id.f_group_subtext);
+            f_sub_text = (TextView) itemView.findViewById(R.id.f_sub_text);
         }
     }
 
@@ -244,6 +237,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         else
         {
             bind_friend(h, entry.friend_item);
+            bind_friend_sub_text(h, entry);
         }
 
         h.itemView.setOnClickListener(new View.OnClickListener()
@@ -299,7 +293,6 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         {
             holder.f_status_icon.setVisibility(View.INVISIBLE);
             holder.f_relay_icon.setVisibility(View.INVISIBLE);
-            set_connection_border(holder.avatar, TOX_CONNECTION_NONE.value, VALUE_4);
             return;
         }
 
@@ -524,8 +517,6 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
             {
                 e.printStackTrace();
             }
-
-            set_connection_border(holder.avatar, fl.TOX_CONNECTION_real, VALUE_4);
         }
         catch (Exception e)
         {
@@ -573,57 +564,37 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
             holder.f_status_icon.setImageResource(R.drawable.circle_red);
         }
 
-        // subtext: "#ABC123 · public" / "#ABC123 · private"
+        // sub text: "Connected" / "Not connected"
         if (holder.f_group_subtext != null)
         {
-            String sub = "";
-            try
+            if (friend_entry.online)
             {
-                if (g != null)
-                {
-                    sub = "#" + group_identifier_short(g.group_identifier, true);
-                }
+                holder.f_group_subtext.setText(R.string.picker_sub_connected);
             }
-            catch (Exception ignored)
+            else
             {
+                holder.f_group_subtext.setText(R.string.picker_sub_not_connected);
             }
-            sub = sub + " · " + (is_public ? "public" : "private");
-            holder.f_group_subtext.setText(sub);
         }
-
-        set_connection_border(holder.avatar,
-                              friend_entry.online ? TOX_CONNECTION_UDP.value : TOX_CONNECTION_NONE.value, 2);
     }
 
-    // ------------------------------------------------------------------
-    // helpers
-    // ------------------------------------------------------------------
-
-    /**
-     * avatar border colors taken from the main friend list (FriendListHolder),
-     * including the night mode variants.
-     */
-    private void set_connection_border(@NonNull de.hdodenhof.circleimageview.CircleImageView avatar,
-                                       int connection, int border_dp)
+    /** Part of onBindViewHolder(): "Online" / "Offline" under the friend name. */
+    private void bind_friend_sub_text(@NonNull EntryViewHolder holder, @NonNull FriendSelectSingle entry)
     {
         try
         {
-            final boolean night = is_nightmode_active(context);
-
-            if (connection == TOX_CONNECTION_NONE.value)
+            if (holder.f_sub_text == null)
             {
-                avatar.setBorderColor(Color.parseColor("#40000000"));
+                return;
             }
-            else if (connection == TOX_CONNECTION_TCP.value)
+            if (entry.online)
             {
-                avatar.setBorderColor(Color.parseColor(night ? "#A8FFCE00" : "#FFCE00"));
+                holder.f_sub_text.setText(R.string.picker_sub_online);
             }
-            else // UDP
+            else
             {
-                avatar.setBorderColor(Color.parseColor(night ? "#A804B431" : "#04B431"));
+                holder.f_sub_text.setText(R.string.picker_sub_offline);
             }
-
-            avatar.setBorderWidth((int) dp2px(border_dp));
         }
         catch (Exception e)
         {
@@ -631,55 +602,26 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         }
     }
 
-    /**
-     * same look as the "Pinned" separator in the main friend list
-     * (FriendlistAdapter.buildPinnedSeparatorView), just a bit tighter.
-     */
+    // ------------------------------------------------------------------
+    // helpers
+    // ------------------------------------------------------------------
+
+    /** a section title ("Pinned", "Online", "Offline") in the accent color, like the main list */
     private View build_separator_view(String text)
     {
-        final boolean dark = is_nightmode_active(context);
-        final int line_color = dark ? Color.parseColor("#4A4A4A") : Color.parseColor("#DDDDDD");
-        final int accent = dark ? Color.parseColor("#9E9E9E") : Color.parseColor("#8A8A8A");
-
-        LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding((int) dp2px(VALUE_16), (int) dp2px(VALUE_8), (int) dp2px(VALUE_16), (int) dp2px(VALUE_8));
-
-        // left line
-        View left_line = new View(context);
-        left_line.setBackgroundColor(line_color);
-        row.addView(left_line, new LinearLayout.LayoutParams(0, (int) dp2px(1), 1f));
-
-        // centered label with pin icon
-        TextView label = new TextView(context);
+        final TextView label = new TextView(context);
         label.setText(text);
-        label.setTextSize(VALUE_11F);
-        label.setTextColor(accent);
+        label.setTextSize(SECTION_TEXT_SIZE_SP);
         label.setTypeface(label.getTypeface(), Typeface.BOLD);
-        label.setAllCaps(true);
         try
         {
-            Drawable pin = new IconicsDrawable(context).
-                    icon(FontAwesome.Icon.faw_thumbtack).color(accent).sizeDp(VALUE_11);
-            label.setCompoundDrawablesWithIntrinsicBounds(pin, null, null, null);
-            label.setCompoundDrawablePadding((int) dp2px(VALUE_6));
+            label.setTextColor(context.getResources().getColor(R.color.main_list_accent));
         }
-        catch (Exception ignored)
+        catch (Exception e)
         {
+            e.printStackTrace();
         }
-
-        LinearLayout.LayoutParams label_lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        label_lp.leftMargin = (int) dp2px(VALUE_12);
-        label_lp.rightMargin = (int) dp2px(VALUE_12);
-        row.addView(label, label_lp);
-
-        // right line
-        View right_line = new View(context);
-        right_line.setBackgroundColor(line_color);
-        row.addView(right_line, new LinearLayout.LayoutParams(0, (int) dp2px(1), 1f));
-
-        return row;
+        label.setPadding((int) dp2px(VALUE_16), (int) dp2px(VALUE_12), (int) dp2px(VALUE_16), (int) dp2px(VALUE_4));
+        return label;
     }
 }
