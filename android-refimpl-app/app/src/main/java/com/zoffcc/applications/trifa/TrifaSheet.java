@@ -259,6 +259,28 @@ final class TrifaSheet
         return this;
     }
 
+    /**
+     * Opens the sheet fully at once (not half), for sheets with an input
+     * field: the keyboard then pushes the whole sheet up.
+     */
+    TrifaSheet expanded()
+    {
+        try
+        {
+            dialog.getBehavior().setSkipCollapsed(true);
+            dialog.getBehavior().setState(com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED);
+            if (dialog.getWindow() != null)
+            {
+                dialog.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return this;
+    }
+
     /** The dialog, for the rare case that a caller must close it itself. */
     BottomSheetDialog dialog()
     {
