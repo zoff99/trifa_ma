@@ -1948,12 +1948,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
      * Logs the activity instance and the static full-import picker instance.
      * This makes it visible when the picker result comes back to a different
      * activity instance than the one that started the picker.
-     * Only while a full import has been started (its picker exists): opening
-     * or leaving this screen alone must not write FULL_IMPORT lines.
+     * Only while the file picker of a full import is open: opening or
+     * leaving this screen alone must not write FULL_IMPORT lines.
      */
     private static void log_full_import_state(String where, Activity activity, String extra)
     {
-        if (full_import_importer == null)
+        if ((full_import_importer == null) || (!full_import_importer.is_waiting_for_pick()))
         {
             return;
         }

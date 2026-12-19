@@ -374,6 +374,12 @@ public class DocumentImporter
         }
     }
 
+    /** True while the file picker is open and its answer has not come back yet. */
+    boolean is_waiting_for_pick()
+    {
+        return (pendingUriCallback != null) || pendingAction;
+    }
+
     private static void log_info(String message)
     {
         Log.i(TAG, message);
