@@ -40,4 +40,10 @@
     <dimen name="pw_unlock_note_icon_size">20dp</dimen>
     <!-- the note text -->
     <dimen name="pw_unlock_note_text_size">20sp</dimen>
+    <!-- inner space left and right of the password -->
+    <dimen name="pw_unlock_field_padding_side">20dp</dimen>
+    <!-- the label "Password" above the field frame -->
+    <dimen name="pw_unlock_field_label_text_size">24sp</dimen>
+    <!-- round corners of the field frame -->
+    <dimen name="pw_unlock_field_corner_radius">11dp</dimen>
 </resources>
