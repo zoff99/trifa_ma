@@ -337,7 +337,7 @@ public class JavaDesignScreenshots
     /** Types into the search box of the chat (R.id of the SearchView is different for friend and group). */
     private static void type_search(final int search_view_id, final String text)
     {
-        onView(allOf(withId(androidx.appcompat.R.id.search_src_text),
+        onView(allOf(withId(R.id.search_src_text),
                      isDescendantOfA(withId(search_view_id)))).perform(replaceText(text));
         Espresso.closeSoftKeyboard();
         wait_(WAIT_UI_SECONDS);
