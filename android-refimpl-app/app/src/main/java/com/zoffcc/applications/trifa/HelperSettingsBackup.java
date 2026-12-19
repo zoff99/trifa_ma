@@ -72,6 +72,7 @@ public class HelperSettingsBackup
         m.put("auto_accept_image", true);
         m.put("auto_accept_video", false);
         m.put("conference_show_system_messages", false);
+        m.put("follow_dnd", true);
         m.put("force_udp_only", false);
         m.put("fps_half", false);
         m.put("gainprocessing_active", true);
