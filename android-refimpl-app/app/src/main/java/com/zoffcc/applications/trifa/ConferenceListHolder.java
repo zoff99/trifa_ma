@@ -386,8 +386,8 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
 
             if (v.equals(f_notification) || v.equals(f_notification_area))
             {
-                // Ask first, exactly like the bell on a friend entry.
-                show_toggle_notification_confirm_dialog(v);
+                // the bell opens the item sheet: its "Notifications" switch replaces the old yes/no dialog
+                show_item_menu(v, false);
             }
             else
             {
@@ -437,13 +437,27 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
      * include_delete_items = false hides the delete entries, because
      * the selection bar already has the delete buttons.
      */
+    /** The name in the list row, as the title of the item sheet. */
+    private String name_for_sheet()
+    {
+        try
+        {
+            return textView.getText().toString();
+        }
+        catch (Exception e)
+        {
+            return "";
+        }
+    }
+
     public boolean show_item_menu(final View v, final boolean include_delete_items)
     {
 
         final ConferenceDB f2 = this.conference;
 
+        // the PopupMenu is only built for its items: ItemMenuSheet shows them as a bottom sheet
         PopupMenu menu = new PopupMenu(v.getContext(), v);
-        menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener()
+        final PopupMenu.OnMenuItemClickListener on_item = new PopupMenu.OnMenuItemClickListener()
         {
             @Override
             public boolean onMenuItemClick(MenuItem item)
@@ -473,7 +487,7 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
                 }
                 return true;
             }
-        });
+        };
         menu.inflate(R.menu.menu_conferencelist_item);
 
         try
@@ -493,7 +507,22 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
             menu.getMenu().removeItem(R.id.item_delete);
         }
 
-        menu.show();
+        ItemMenuSheet.show(v.getContext(), name_for_sheet(), menu.getMenu(), on_item,
+                           !this.conference.notification_silent, new TrifaSheet.OnToggle()
+                {
+                    @Override
+                    public void changed(boolean on)
+                    {
+                        try
+                        {
+                            conference_toggle_notification_silent();
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                });
 
         return true;
 
