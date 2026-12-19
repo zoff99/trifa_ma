@@ -166,7 +166,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     Button button_netprofiler_start;
     Button button_audio_roundtrip_test_start;
     Button button_export_savedata;
-    Button button_export_encrypted_files;
     Button button_import_savedata;
     Button button_full_export;
     Button button_full_import;
@@ -278,7 +277,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             button_iobrowser_start = (Button) findViewById(R.id.button_iobrowser_start);
             button_audio_roundtrip_test_start = (Button) findViewById(R.id.button_audio_roundtrip_test_start);
             button_export_savedata = (Button) findViewById(R.id.button_export_savedata);
-            button_export_encrypted_files = (Button) findViewById(R.id.button_export_encrypted_files);
             button_import_savedata = (Button) findViewById(R.id.button_import_savedata);
             button_full_export = (Button) findViewById(R.id.button_full_export);
             button_full_import = (Button) findViewById(R.id.button_full_import);
@@ -331,8 +329,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             setupExportSavedataClickListener(this_activity);
 
             setupReportIssueClickListener(this_context);
-
-            setupExportEncryptedFilesClickListener(this_context);
 
             setupFullImportClickListener(this_context, this_activity);
 
@@ -896,42 +892,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 catch (Exception e)
                 {
                     FullImportLog.error("first import warning dialog failed", e);
-                }
-            }
-        });
-    }
-
-    private void setupExportEncryptedFilesClickListener(Context this_context)
-    {
-        button_export_encrypted_files.setOnClickListener(new View.OnClickListener()
-        {
-            @Override
-            public void onClick(View v)
-            {
-                try
-                {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(this_context);
-                    builder.setTitle(R.string.maint_export_files_title);
-                    builder.setMessage(
-                            UiFormat.text(R.string.maint_export_files_message) + "\n\n" +
-                            MainActivity.SD_CARD_FILES_EXPORT_DIR + SD_CARD_ENC_FILES_EXPORT_DIR);
-
-                    builder.setPositiveButton(R.string.export_yes, new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int id)
-                        {
-                            export_encrypted_files_unsecure(this_context);
-                            return;
-                        }
-                    });
-                    builder.setNegativeButton(R.string.cancel, null);
-
-                    AlertDialog dialog = builder.create();
-                    dialog.show();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
                 }
             }
         });
@@ -2546,125 +2506,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     private static void showSuccess(final Activity activity, final String message)
     {
         display_toast(message, false, VALUE_800);
-    }
-
-    public static void export_encrypted_files_unsecure(final Context context)
-    {
-        try
-        {
-            new export_enc_files_async_task(context).execute();
-        }
-        catch (Exception e)
-        {
-        }
-    }
-
-    /** Shared end of both export tasks: closes the progress dialog and tells the user. */
-    private static void finish_export_task(final ProgressDialog dialog, final Context c)
-    {
-        try
-        {
-            if ((dialog != null) && (dialog.isShowing()))
-            {
-                dialog.dismiss();
-            }
-        }
-        catch (Exception e)
-        {
-            // the screen was closed while the export ran: there is no dialog to close
-            e.printStackTrace();
-        }
-
-        try
-        {
-            Toast.makeText(c, R.string.export_ready, Toast.LENGTH_LONG).show();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    private static class export_enc_files_async_task extends AsyncTask<Void, Void, Void>
-    {
-        private ProgressDialog dialog;
-        private final Context c;
-
-        public export_enc_files_async_task(Context c)
-        {
-            this.c = c;
-            dialog = new ProgressDialog(c);
-        }
-
-        @Override
-        protected void onPreExecute()
-        {
-            dialog.setMessage(UiFormat.text(R.string.export_running));
-            dialog.setCancelable(false);
-            dialog.show();
-        }
-
-        @Override
-        protected Void doInBackground(Void... args)
-        {
-            String export_dir_string = MainActivity.SD_CARD_FILES_EXPORT_DIR + SD_CARD_ENC_FILES_EXPORT_DIR;
-
-            try
-            {
-                File export_dir = new File(export_dir_string);
-                export_dir.mkdirs();
-                List<IOBrowser.dir_item> l = getFilesInDir("/datadir/files/");
-
-                for (IOBrowser.dir_item friend_dir : l)
-                {
-                    if (!(friend_dir.get_is_dir()))
-                    {
-                        continue;
-                    }
-                    File export_friend_dir = new File(export_dir_string + "/" + friend_dir.get_path());
-                    // Log.i(TAG, "export:mkdir1:" + export_friend_dir);
-                    export_friend_dir.mkdirs();
-                    List<IOBrowser.dir_item> f = getFilesInDir("/datadir/files/" + friend_dir.get_path());
-
-                    for (IOBrowser.dir_item friend_file : f)
-                    {
-                        if (friend_file.get_is_dir())
-                        {
-                            continue;
-                        }
-                        // Log.i(TAG, "export:mkdir2:" + export_friend_dir);
-                        export_friend_dir.mkdirs();
-
-                        //Log.i(TAG, "export:2:" +
-                        //           ("/datadir/files/" + friend_dir.get_path() + "/" + friend_file.get_path()) +
-                        //           " --> " + export_friend_dir + "/" + friend_file.get_path());
-
-                        try
-                        {
-                            HelperGeneric.export_vfs_file_to_real_file(
-                                    "/datadir/files/" + friend_dir.get_path() + "/", friend_file.get_path(),
-                                    export_friend_dir + "/", friend_file.get_path());
-                        }
-                        catch (Exception e)
-                        {
-                        }
-
-                    }
-
-                }
-            }
-            catch (Exception e)
-            {
-            }
-
-            return null;
-        }
-
-        @Override
-        protected void onPostExecute(Void result)
-        {
-            finish_export_task(dialog, c);
-        }
     }
 
     public static String files_and_sizes_in_dir(File directory)
