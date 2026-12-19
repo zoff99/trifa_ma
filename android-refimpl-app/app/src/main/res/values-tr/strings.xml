@@ -46,6 +46,7 @@
     <string name="pw_change_try_again">Tekrar dene</string>
     <string name="pw_change_cancelled">Henüz hiçbir şey değiştirilmemişti. Değişikliği ayarlardan yeniden başlatabilirsiniz.</string>
     <string name="pw_change_done">Parola koruması değiştirildi.</string>
+    <string name="pw_change_confirm_lock">Parola korumasını değiştirmek için ekran kilidinizi doğrulayın.</string>
     <string name="title_activity_calling">Ara</string>
     <string name="title_activity_profile">Profil</string>
     <string name="title_activity_settings">Ayarlar</string>

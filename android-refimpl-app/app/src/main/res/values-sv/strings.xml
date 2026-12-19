@@ -46,6 +46,7 @@
     <string name="pw_change_try_again">Försök igen</string>
     <string name="pw_change_cancelled">Inget hade ändrats ännu. Du kan starta ändringen igen i inställningarna.</string>
     <string name="pw_change_done">Lösenordsskyddet har ändrats.</string>
+    <string name="pw_change_confirm_lock">Bekräfta skärmlåset för att ändra lösenordsskyddet.</string>
     <string name="title_activity_calling">Ring upp</string>
     <string name="title_activity_profile">Profil</string>
     <string name="title_activity_settings">inställningar</string>

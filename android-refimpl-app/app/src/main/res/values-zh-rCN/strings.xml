@@ -45,6 +45,7 @@
     <string name="pw_change_try_again">重试</string>
     <string name="pw_change_cancelled">尚未更改任何内容。你可以在设置中重新开始更改。</string>
     <string name="pw_change_done">密码保护已更改。</string>
+    <string name="pw_change_confirm_lock">请验证屏幕锁定以更改密码保护。</string>
     <string name="title_activity_calling">呼叫</string>
     <string name="title_activity_profile">个人信息</string>
     <string name="title_activity_settings">设置</string>

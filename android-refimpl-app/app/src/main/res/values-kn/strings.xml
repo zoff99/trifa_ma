@@ -45,6 +45,7 @@
     <string name="pw_change_try_again">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="pw_change_cancelled">ಇನ್ನೂ ಏನನ್ನೂ ಬದಲಾಯಿಸಲಾಗಿರಲಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಬದಲಾವಣೆಯನ್ನು ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಬಹುದು.</string>
     <string name="pw_change_done">ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಣೆ ಬದಲಾಗಿದೆ.</string>
+    <string name="pw_change_confirm_lock">ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಣೆಯನ್ನು ಬದಲಾಯಿಸಲು ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಅನ್ನು ದೃಢೀಕರಿಸಿ.</string>
     <string name="title_activity_calling">ಕರೆ</string>
     <string name="title_activity_profile">ಪ್ರೊಫೈಲ್</string>
     <string name="title_activity_settings">ಸಂಯೋಜನೆ</string>

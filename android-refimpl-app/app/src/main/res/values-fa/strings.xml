@@ -44,6 +44,7 @@
     <string name="pw_change_try_again">تلاش دوباره</string>
     <string name="pw_change_cancelled">هنوز چیزی تغییر نکرده بود. می‌توانید تغییر را در تنظیمات دوباره شروع کنید.</string>
     <string name="pw_change_done">محافظت با گذرواژه تغییر کرد.</string>
+    <string name="pw_change_confirm_lock">برای تغییر محافظت با گذرواژه، قفل صفحه را تأیید کنید.</string>
     <string name="title_activity_calling">زنگ زدن</string>
     <string name="title_activity_profile">مشخصات</string>
     <string name="title_activity_settings">تنظیمات</string>

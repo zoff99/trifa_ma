@@ -98,6 +98,7 @@
     <string name="pw_change_try_again">Proovi uuesti</string>
     <string name="pw_change_cancelled">Midagi polnud veel muudetud. Saad muutmise seadetes uuesti alustada.</string>
     <string name="pw_change_done">Paroolikaitse on muudetud.</string>
+    <string name="pw_change_confirm_lock">Kinnita oma ekraanilukk, et paroolikaitset muuta.</string>
     <string name="title_activity_calling">Helista</string>
     <string name="title_activity_profile">Profiil</string>
     <string name="title_activity_settings">Seaded</string>

@@ -58,6 +58,7 @@
     <string name="pw_change_try_again">重試</string>
     <string name="pw_change_cancelled">尚未變更任何內容。你可以在設定中重新開始變更。</string>
     <string name="pw_change_done">密碼保護已變更。</string>
+    <string name="pw_change_confirm_lock">請驗證螢幕鎖定以變更密碼保護。</string>
     <string name="title_activity_settings">設定</string>
     <string name="title_activity_friendinfo">對方信息</string>
     <string name="title_activity_conferenceinfo">會議信息</string>

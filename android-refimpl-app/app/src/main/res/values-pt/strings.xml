@@ -183,6 +183,7 @@
     <string name="pw_change_try_again">Tentar novamente</string>
     <string name="pw_change_cancelled">Ainda não tinha sido alterado nada. Pode iniciar a alteração de novo nas definições.</string>
     <string name="pw_change_done">A proteção por palavra-passe foi alterada.</string>
+    <string name="pw_change_confirm_lock">Confirme o bloqueio de ecrã para alterar a proteção por palavra-passe.</string>
     <string name="set_password_message_password_invalid">A palavra-passe é muito curta</string>
     <string name="set_password_message_empty">O campo de palavra-passe está vazio</string>
     <string name="conference_audio_activity_player_name">Reprodutor de Audioconferência</string>

@@ -41,6 +41,7 @@
     <string name="pw_change_try_again">Opnieuw proberen</string>
     <string name="pw_change_cancelled">Er was nog niets gewijzigd. Je kunt de wijziging opnieuw starten in de instellingen.</string>
     <string name="pw_change_done">De wachtwoordbeveiliging is gewijzigd.</string>
+    <string name="pw_change_confirm_lock">Bevestig je schermvergrendeling om de wachtwoordbeveiliging te wijzigen.</string>
     <string name="title_activity_calling">Bellen</string>
     <string name="title_activity_profile">Profiel</string>
     <string name="title_activity_settings">Instellingen</string>

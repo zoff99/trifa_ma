@@ -65,6 +65,7 @@
     <string name="pw_change_try_again">पुन्हा प्रयत्न करा</string>
     <string name="pw_change_cancelled">अजून काहीही बदलले नव्हते. तुम्ही सेटिंग्जमध्ये बदल पुन्हा सुरू करू शकता.</string>
     <string name="pw_change_done">पासवर्ड संरक्षण बदलले.</string>
+    <string name="pw_change_confirm_lock">पासवर्ड संरक्षण बदलण्यासाठी तुमचे स्क्रीन लॉक पुष्टी करा.</string>
     <string name="settings_toolbar_title">समायोजन</string>
     <string name="pref_description_auto_accept_video">येणारे 40 MB पर्यंतचे व्हिडिओ आपोआप डाउनलोड करा.</string>
     <string name="title_activity_check_password">खूणेचा शब्द प्रविष्ट करा</string>

@@ -44,6 +44,7 @@
     <string name="pw_change_try_again">Riprova</string>
     <string name="pw_change_cancelled">Non era ancora stato cambiato nulla. Puoi riavviare la modifica nelle impostazioni.</string>
     <string name="pw_change_done">La protezione con password è stata cambiata.</string>
+    <string name="pw_change_confirm_lock">Conferma il blocco schermo per cambiare la protezione con password.</string>
     <string name="title_activity_calling">Chiamata</string>
     <string name="title_activity_profile">Profilo</string>
     <string name="title_activity_settings">impostazioni</string>

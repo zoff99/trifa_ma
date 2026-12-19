@@ -70,6 +70,7 @@
     <string name="pw_change_try_again">Prøv igjen</string>
     <string name="pw_change_cancelled">Ingenting var endret ennå. Du kan starte endringen på nytt i innstillingene.</string>
     <string name="pw_change_done">Passordbeskyttelsen er endret.</string>
+    <string name="pw_change_confirm_lock">Bekreft skjermlåsen for å endre passordbeskyttelsen.</string>
     <string name="conference_audio_activity_name">Lydkonferanse</string>
     <string name="layout___create_new_public_group">Opprett en ny offentlig gruppe</string>
     <string name="layout___join_public_group">Ta del i offentlig gruppe</string>

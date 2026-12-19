@@ -98,6 +98,7 @@
     <string name="pw_change_try_again">Thử lại</string>
     <string name="pw_change_cancelled">Chưa có gì bị thay đổi. Bạn có thể bắt đầu lại việc thay đổi trong phần cài đặt.</string>
     <string name="pw_change_done">Đã thay đổi bảo vệ bằng mật khẩu.</string>
+    <string name="pw_change_confirm_lock">Xác nhận khóa màn hình để thay đổi bảo vệ bằng mật khẩu.</string>
     <string name="title_activity_calling">Gọi</string>
     <string name="title_activity_profile">Hồ sơ</string>
     <string name="title_activity_settings">Cài đặt</string>

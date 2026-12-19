@@ -100,6 +100,7 @@
     <string name="pw_change_try_again">Try again</string>
     <string name="pw_change_cancelled">Nothing had been changed yet. You can start the change again in the settings.</string>
     <string name="pw_change_done">The password protection was changed.</string>
+    <string name="pw_change_confirm_lock">Confirm your screen lock to change the password protection.</string>
 
     <string name="title_activity_calling">Call</string>
     <string name="title_activity_profile">Profile</string>

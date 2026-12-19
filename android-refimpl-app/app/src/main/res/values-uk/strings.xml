@@ -41,6 +41,7 @@
     <string name="pw_change_try_again">Спробувати знову</string>
     <string name="pw_change_cancelled">Ще нічого не було змінено. Ви можете знову почати зміну в налаштуваннях.</string>
     <string name="pw_change_done">Захист паролем змінено.</string>
+    <string name="pw_change_confirm_lock">Підтвердьте блокування екрана, щоб змінити захист паролем.</string>
     <string name="set_password_message_password_invalid">Пароль закороткий</string>
     <string name="set_password_message_empty">Пароль не задано</string>
     <string name="conference_audio_activity_player_name">Програвач аудіоконференцій</string>

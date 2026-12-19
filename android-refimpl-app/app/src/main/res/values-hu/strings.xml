@@ -45,6 +45,7 @@
     <string name="pw_change_try_again">Újra</string>
     <string name="pw_change_cancelled">Még semmi sem változott. A módosítást a beállításokban újra elindíthatod.</string>
     <string name="pw_change_done">A jelszavas védelem módosult.</string>
+    <string name="pw_change_confirm_lock">Erősítsd meg a képernyőzárat a jelszavas védelem módosításához.</string>
 
     <string name="title_activity_calling">Hívás</string>
     <string name="title_activity_profile">Profil</string>
