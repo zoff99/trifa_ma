@@ -80,6 +80,29 @@ final class VfsCompactor
         }
     }
 
+    /**
+     * The numbers of the storage, for the compact screen and the free space
+     * check. A value of -1 means "could not be read".
+     */
+    static final class SpaceInfo
+    {
+        // size of the storage file and its write ahead log on the disk now
+        long container_bytes = -1L;
+        // space of deleted files inside the storage: what compact can free
+        long freeable_bytes = -1L;
+        // size of the data that stays
+        long kept_bytes = -1L;
+        // free phone space the compact needs
+        long needed_bytes = -1L;
+        // free phone space now
+        long free_bytes = -1L;
+
+        boolean is_enough_space()
+        {
+            return (needed_bytes >= 0L) && (free_bytes >= needed_bytes);
+        }
+    }
+
     interface Listener
     {
         /**
@@ -176,7 +199,7 @@ final class VfsCompactor
                 try
                 {
                     // check first, before the tox thread is halted
-                    check_free_space(app_context, bytes_before);
+                    check_free_space(app_context);
 
                     // wake the tox thread up, then stop it. while the flag is
                     // set it can not go back to battery saving sleep.
@@ -229,40 +252,52 @@ final class VfsCompactor
     }
 
     /**
-     * Throws NotEnoughSpaceException if the phone has too little free space.
-     * The storage can be many GB, so this is checked before anything starts.
-     * Needed: twice the size of the data that is kept, plus a margin.
+     * Reads the numbers of the storage. This runs SQL on the storage, so
+     * call it on a background thread, never on the main thread.
+     * Needed space: twice the size of the data that is kept, plus a margin.
      * The temp copy (app cache) and the write ahead log (vfs folder) are
      * normally on the same disk, so the smaller free space of both counts.
      */
-    private static void check_free_space(Context context, long container_bytes) throws NotEnoughSpaceException
+    static SpaceInfo read_space_info(Context context)
     {
-        long kept_bytes = container_bytes;
+        final SpaceInfo info = new SpaceInfo();
+        info.container_bytes = container_size_bytes(context);
+        // if the pages can not be read: use the whole storage file size (bigger, so safe)
+        info.kept_bytes = info.container_bytes;
+
         final long page_count = read_pragma_long("page_count");
         final long freelist_count = read_pragma_long("freelist_count");
         if ((page_count > 0L) && (freelist_count >= 0L) && (freelist_count <= page_count))
         {
-            kept_bytes = (page_count - freelist_count) * CIPHER_PAGE_SIZE_BYTES;
+            info.kept_bytes = (page_count - freelist_count) * CIPHER_PAGE_SIZE_BYTES;
+            info.freeable_bytes = freelist_count * CIPHER_PAGE_SIZE_BYTES;
         }
-        // else: can not tell, use the whole storage file size (bigger, so safe)
 
-        final long needed_bytes = (kept_bytes * FREE_SPACE_FACTOR) + FREE_SPACE_MARGIN_BYTES;
+        info.needed_bytes = (info.kept_bytes * FREE_SPACE_FACTOR) + FREE_SPACE_MARGIN_BYTES;
 
-        long free_bytes = 0L;
         try
         {
             final long free_vfs_dir = context.getDir("vfs", Context.MODE_PRIVATE).getUsableSpace();
             final long free_cache_dir = context.getCacheDir().getUsableSpace();
-            free_bytes = Math.min(free_vfs_dir, free_cache_dir);
+            info.free_bytes = Math.min(free_vfs_dir, free_cache_dir);
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+        return info;
+    }
 
-        if (free_bytes < needed_bytes)
+    /**
+     * Throws NotEnoughSpaceException if the phone has too little free space.
+     * The storage can be many GB, so this is checked before anything starts.
+     */
+    private static void check_free_space(Context context) throws NotEnoughSpaceException
+    {
+        final SpaceInfo info = read_space_info(context);
+        if (!info.is_enough_space())
         {
-            throw new NotEnoughSpaceException(needed_bytes, free_bytes);
+            throw new NotEnoughSpaceException(info.needed_bytes, Math.max(0L, info.free_bytes));
         }
     }
 
