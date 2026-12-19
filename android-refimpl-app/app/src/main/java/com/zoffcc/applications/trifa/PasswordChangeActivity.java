@@ -19,8 +19,6 @@
 
 package com.zoffcc.applications.trifa;
 
-import android.app.KeyguardManager;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -267,42 +265,21 @@ public class PasswordChangeActivity extends AppCompatActivity
             // already open (this screen was recreated meanwhile): wait for its answer
             return true;
         }
-        Intent intent = null;
-        try
+        final int result = DeviceLockCheck.open(this, REQUEST_CODE_DEVICE_LOCK,
+                                                getString(R.string.pw_protection_title),
+                                                getString(R.string.pw_change_confirm_lock));
+        if (result == DeviceLockCheck.RESULT_NO_LOCK)
         {
-            final KeyguardManager keyguard = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
-            if (keyguard == null)
-            {
-                throw new Exception("no KeyguardManager");
-            }
-            // null means: the phone has no secure screen lock
-            intent = keyguard.createConfirmDeviceCredentialIntent(getString(R.string.pw_protection_title),
-                                                                  getString(R.string.pw_change_confirm_lock));
-        }
-        catch (Exception e)
-        {
-            // the lock could not be checked: never skip the check then, refuse the change
-            e.printStackTrace();
-            refuse_without_lock_check();
-            return true;
-        }
-        if (intent == null)
-        {
-            Log.i(TAG, "ask_for_device_lock:the phone has no screen lock");
             device_lock_confirmed = true;
             return false;
         }
-        try
+        if (result == DeviceLockCheck.RESULT_CHECK_OPENED)
         {
             device_lock_check_open = true;
-            startActivityForResult(intent, REQUEST_CODE_DEVICE_LOCK);
+            return true;
         }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            device_lock_check_open = false;
-            refuse_without_lock_check();
-        }
+        // a lock is set but could not be checked: never skip the check then, refuse the change
+        refuse_without_lock_check();
         return true;
     }
 
@@ -310,7 +287,7 @@ public class PasswordChangeActivity extends AppCompatActivity
     private void refuse_without_lock_check()
     {
         PasswordChangeState.clear_request(this);
-        show_message(getString(R.string.pw_change_failed), MESSAGE_ACTION_GO_ON);
+        show_message(getString(R.string.lock_check_failed), MESSAGE_ACTION_GO_ON);
     }
 
     @Override
