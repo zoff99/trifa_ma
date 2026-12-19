@@ -22,6 +22,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.util.Log;
 import android.view.View;
 import android.widget.PopupMenu;
 import android.widget.TextView;
@@ -39,6 +40,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+
+import info.guardianproject.iocipher.VirtualFileSystem;
 
 /**
  * Browser of the encrypted storage (VFS).
@@ -58,6 +61,7 @@ public class VfsBrowserActivity extends AppCompatActivity
     private static final String EXPORT_PREFS_KEY = "vfs_browser_export_dir";
     private static final int EXPORT_REQUEST_CODE = 8020;
     // the compact storage screen answers with this request code
+    private static final String TAG = "trifa.VfsBrowserAct";
     private static final int COMPACT_REQUEST_CODE = 8021;
 
     // the list is filtered this long after the last typed letter
@@ -148,6 +152,15 @@ public class VfsBrowserActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+        if (!is_vfs_mounted())
+        {
+            // Android can recreate this screen in a new process (for example
+            // after a restart of the app). There the files are not open yet,
+            // and reading them would crash: just close this screen.
+            Log.i(TAG, "onCreate:files are not mounted, closing the file browser");
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_vfs_browser);
 
         total_text = findViewById(R.id.vfs_total_text);
@@ -189,6 +202,21 @@ public class VfsBrowserActivity extends AppCompatActivity
         show_tab(TAB_FOLDERS);
         start_scan_or_use_last_result();
         load_dir(ROOT_PATH);
+    }
+
+    /** True only if the encrypted files are open in this process. Never throws. */
+    private static boolean is_vfs_mounted()
+    {
+        try
+        {
+            // get() also loads the native library of IOCipher
+            return VirtualFileSystem.get().isMounted();
+        }
+        catch (Throwable t)
+        {
+            t.printStackTrace();
+            return false;
+        }
     }
 
     @Override
