@@ -676,6 +676,14 @@ public class HelperFullExport
         Map<String, ?> stored_settings = PreferenceManager.getDefaultSharedPreferences(c).getAll();
         for (Map.Entry<String, ?> entry : stored_settings.entrySet())
         {
+            if (PasswordChangeState.PREF_PENDING_DB_KEY.equals(entry.getKey()))
+            {
+                // the key of an unfinished password change belongs only to this
+                // phone and must never leave it (the marker FILES of a password
+                // change or a compact are never exported either: add_export_files()
+                // only takes the files it names)
+                continue;
+            }
             effective_settings.put(entry.getKey(), entry.getValue());
         }
 
