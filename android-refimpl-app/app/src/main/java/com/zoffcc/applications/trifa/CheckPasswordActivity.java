@@ -28,6 +28,7 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -44,6 +45,8 @@ public class CheckPasswordActivity extends AppCompatActivity
 
     // UI references.
     private EditText mPasswordView1;
+    // set when MainActivity is started: a second tap or Enter does nothing then
+    private boolean unlock_started = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
@@ -60,6 +63,18 @@ public class CheckPasswordActivity extends AppCompatActivity
             @Override
             public boolean onEditorAction(TextView textView, int id, KeyEvent keyEvent)
             {
+                try
+                {
+                    if (is_unlock_key(id, keyEvent))
+                    {
+                        // the "Done" key of the keyboard (or Enter) works like the Unlock button
+                        attemptUnlock_new(textView.getContext(), false, mPasswordView1.getText().toString());
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
                 return true;
             }
         });
@@ -100,8 +115,30 @@ public class CheckPasswordActivity extends AppCompatActivity
         Log.i(TAG, "006");
     }
 
+    /**
+     * True for the "Done" key of the on-screen keyboard, and for the Enter key
+     * of a real keyboard (only when it goes down, so it counts once).
+     */
+    private static boolean is_unlock_key(int action_id, KeyEvent key_event)
+    {
+        if (action_id == EditorInfo.IME_ACTION_DONE)
+        {
+            return true;
+        }
+        if (key_event == null)
+        {
+            return false;
+        }
+        return (key_event.getKeyCode() == KeyEvent.KEYCODE_ENTER) && (key_event.getAction() == KeyEvent.ACTION_DOWN);
+    }
+
     private void attemptUnlock_new(Context c, boolean auto_generated_pass, String pass)
     {
+        if (unlock_started)
+        {
+            // MainActivity is already being started
+            return;
+        }
         if (TextUtils.isEmpty(pass))
         {
             return;
@@ -135,6 +172,7 @@ public class CheckPasswordActivity extends AppCompatActivity
 
         PREF__DB_secrect_key__user_hash = try_password_hash;
 
+        unlock_started = true;
         Intent main_act = new Intent(c, MainActivity.class);
         startActivity(main_act);
         finish();
