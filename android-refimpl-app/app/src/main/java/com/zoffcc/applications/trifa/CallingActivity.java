@@ -5900,13 +5900,23 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     {
         try
         {
+            // Do Not Disturb: the setting "Follow Do Not Disturb" decides (see DndHelper)
+            if (!DndHelper.should_ring(this))
+            {
+                Log.i(TAG, "start_ringtone:silent because of Do Not Disturb");
+                return;
+            }
+            // DnD on and the setting off: ring on the alarm stream, which DnD does not mute
+            final int ring_stream = DndHelper.ring_through_dnd(this) ? AudioManager.STREAM_ALARM :
+                                    AudioManager.STREAM_RING;
+
             Uri ringtone_uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
             mMediaPlayer = new MediaPlayer();
             mMediaPlayer.setDataSource(getApplicationContext(), ringtone_uri);
             final AudioManager audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-            if (audioManager.getStreamVolume(AudioManager.STREAM_RING) != 0)
+            if (audioManager.getStreamVolume(ring_stream) != 0)
             {
-                mMediaPlayer.setAudioStreamType(AudioManager.STREAM_RING);
+                mMediaPlayer.setAudioStreamType(ring_stream);
                 mMediaPlayer.setLooping(true);
 
                 // prepareAsync() loads the ringtone on a background thread so
