@@ -624,6 +624,8 @@
     <string name="link_dialog_idn_warning">Attenzione: questo indirizzo usa lettere di altri alfabeti. Potrebbe imitare un altro sito web.</string>
     <string name="link_dialog_title_email">Inviare email?</string>
     <string name="link_dialog_title_toxid">Aggiungere il ToxID come amico?</string>
+    <string name="link_sheet_open">Apri link</string>
+    <string name="link_sheet_send_email">Invia email</string>
     <string name="dialog_yes">Sì</string>
     <string name="friendlist_delete_msgs_title">Eliminare messaggi e file?</string>
     <string name="friendlist_delete_msgs_text">Vuoi eliminare tutti i messaggi e i file di questo amico? L\'amico non verrà eliminato.</string>

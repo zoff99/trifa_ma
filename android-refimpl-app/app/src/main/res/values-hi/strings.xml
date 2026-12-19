@@ -621,6 +621,8 @@
     <string name="link_dialog_idn_warning">सावधान: इस पते में दूसरी वर्णमालाओं के अक्षर हैं। यह किसी दूसरी वेबसाइट की नकल हो सकता है।</string>
     <string name="link_dialog_title_email">ईमेल भेजें?</string>
     <string name="link_dialog_title_toxid">ToxID को मित्र के रूप में जोड़ें?</string>
+    <string name="link_sheet_open">लिंक खोलें</string>
+    <string name="link_sheet_send_email">ईमेल भेजें</string>
     <string name="dialog_yes">हाँ</string>
     <string name="friendlist_delete_msgs_title">संदेश और फ़ाइलें हटाएँ?</string>
     <string name="friendlist_delete_msgs_text">क्या आप इस मित्र के सभी संदेश और फ़ाइलें हटाना चाहते हैं? मित्र स्वयं नहीं हटाया जाएगा।</string>

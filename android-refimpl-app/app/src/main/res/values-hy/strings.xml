@@ -597,6 +597,8 @@
     <string name="link_dialog_idn_warning">Զգույշ եղեք․ այս հասցեում կան այլ այբուբենների տառեր։ Այն կարող է նմանակել այլ կայք։</string>
     <string name="link_dialog_title_email">Ուղարկե՞լ նամակ</string>
     <string name="link_dialog_title_toxid">Ավելացնե՞լ ToxID-ն որպես ընկեր</string>
+    <string name="link_sheet_open">Բացել հղումը</string>
+    <string name="link_sheet_send_email">Ուղարկել էլ. նամակ</string>
     <string name="dialog_yes">Այո</string>
     <string name="friendlist_delete_msgs_title">Ջնջե՞լ հաղորդագրություններն ու ֆայլերը</string>
     <string name="friendlist_delete_msgs_text">Ցանկանու՞մ եք ջնջել այս ընկերոջ բոլոր հաղորդագրություններն ու ֆայլերը։ Ընկերը ինքը չի ջնջվի։</string>

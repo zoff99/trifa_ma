@@ -595,6 +595,8 @@
     <string name="link_dialog_idn_warning">注意: 此位址包含其他字母系統的字母, 可能在仿冒其他網站。</string>
     <string name="link_dialog_title_email">傳送電子郵件?</string>
     <string name="link_dialog_title_toxid">將 ToxID 加為好友?</string>
+    <string name="link_sheet_open">開啟連結</string>
+    <string name="link_sheet_send_email">傳送郵件</string>
     <string name="dialog_yes">是</string>
     <string name="friendlist_delete_msgs_title">刪除訊息和檔案?</string>
     <string name="friendlist_delete_msgs_text">要刪除此好友的所有訊息和檔案嗎? 好友本身不會被刪除。</string>

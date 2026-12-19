@@ -630,6 +630,8 @@
     <string name="link_dialog_idn_warning">Осторожно: адрес содержит буквы из других алфавитов. Он может подделывать другой сайт.</string>
     <string name="link_dialog_title_email">Отправить письмо?</string>
     <string name="link_dialog_title_toxid">Добавить ToxID в друзья?</string>
+    <string name="link_sheet_open">Открыть ссылку</string>
+    <string name="link_sheet_send_email">Отправить письмо</string>
     <string name="dialog_yes">Да</string>
     <string name="friendlist_delete_msgs_title">Удалить сообщения и файлы?</string>
     <string name="friendlist_delete_msgs_text">Удалить все сообщения и файлы этого друга? Сам друг не будет удалён.</string>

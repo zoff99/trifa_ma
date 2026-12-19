@@ -740,6 +740,9 @@
     <string name="link_dialog_idn_warning">Careful: this address uses letters from other alphabets. It may imitate another website.</string>
     <string name="link_dialog_title_email">Send email?</string>
     <string name="link_dialog_title_toxid">Add ToxID as friend?</string>
+    <!-- link sheet (tap on a link, email or ToxID in a message) -->
+    <string name="link_sheet_open">Open link</string>
+    <string name="link_sheet_send_email">Send email</string>
     <string name="dialog_yes">Yes</string>
     <string name="friendlist_delete_msgs_title">Delete messages and files?</string>
     <string name="friendlist_delete_msgs_text">Do you want to delete all messages and files of this friend? The friend will not be deleted.</string>

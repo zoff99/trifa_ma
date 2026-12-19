@@ -619,6 +619,8 @@
     <string name="link_dialog_idn_warning">Achtung: Diese Adresse enthält Buchstaben aus anderen Alphabeten. Sie könnte eine andere Webseite nachahmen.</string>
     <string name="link_dialog_title_email">E-Mail senden?</string>
     <string name="link_dialog_title_toxid">ToxID als Freund hinzufügen?</string>
+    <string name="link_sheet_open">Link öffnen</string>
+    <string name="link_sheet_send_email">E-Mail senden</string>
     <string name="dialog_yes">Ja</string>
     <string name="friendlist_delete_msgs_title">Nachrichten und Dateien löschen?</string>
     <string name="friendlist_delete_msgs_text">Möchtest du alle Nachrichten und Dateien dieses Freundes löschen? Der Freund selbst wird nicht gelöscht.</string>

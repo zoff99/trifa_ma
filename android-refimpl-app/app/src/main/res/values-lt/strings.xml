@@ -608,6 +608,8 @@
     <string name="link_dialog_idn_warning">Atsargiai: šiame adrese yra raidžių iš kitų abėcėlių. Jis gali apsimesti kita svetaine.</string>
     <string name="link_dialog_title_email">Siųsti el. laišką?</string>
     <string name="link_dialog_title_toxid">Pridėti ToxID kaip draugą?</string>
+    <string name="link_sheet_open">Atidaryti nuorodą</string>
+    <string name="link_sheet_send_email">Siųsti el. laišką</string>
     <string name="dialog_yes">Taip</string>
     <string name="friendlist_delete_msgs_title">Ištrinti žinutes ir failus?</string>
     <string name="friendlist_delete_msgs_text">Ar norite ištrinti visas šio draugo žinutes ir failus? Pats draugas nebus ištrintas.</string>

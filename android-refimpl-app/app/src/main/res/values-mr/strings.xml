@@ -597,6 +597,8 @@
     <string name="link_dialog_idn_warning">सावधान: या पत्त्यात इतर वर्णमालांची अक्षरे आहेत. तो दुसऱ्या वेबसाइटची नक्कल असू शकतो.</string>
     <string name="link_dialog_title_email">ईमेल पाठवायचा?</string>
     <string name="link_dialog_title_toxid">ToxID मित्र म्हणून जोडायचा?</string>
+    <string name="link_sheet_open">लिंक उघडा</string>
+    <string name="link_sheet_send_email">ईमेल पाठवा</string>
     <string name="dialog_yes">होय</string>
     <string name="friendlist_delete_msgs_title">संदेश आणि फाइल्स हटवायच्या?</string>
     <string name="friendlist_delete_msgs_text">या मित्राचे सर्व संदेश आणि फाइल्स हटवायच्या आहेत का? मित्र स्वतः हटवला जाणार नाही.</string>

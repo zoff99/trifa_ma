@@ -616,6 +616,8 @@
     <string name="link_dialog_idn_warning">Varning: adressen innehåller bokstäver från andra alfabet. Den kan härma en annan webbplats.</string>
     <string name="link_dialog_title_email">Skicka e-post?</string>
     <string name="link_dialog_title_toxid">Lägg till ToxID som vän?</string>
+    <string name="link_sheet_open">Öppna länk</string>
+    <string name="link_sheet_send_email">Skicka e-post</string>
     <string name="dialog_yes">Ja</string>
     <string name="friendlist_delete_msgs_title">Radera meddelanden och filer?</string>
     <string name="friendlist_delete_msgs_text">Vill du radera alla meddelanden och filer från den här vännen? Vännen raderas inte.</string>
