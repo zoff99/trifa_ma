@@ -425,13 +425,13 @@ final class PasswordChangeWorker
             throws Exception
     {
         set_step(STEP_PROFILE);
-        if (parts[PART_PROFILE] == PART_ON_OLD_KEY)
+        // always called, also when the profile has the new key already or is missing: the native
+        // function first removes every older copy (temp files) of the profile and its mid file
+        final String profile_from_key = (parts[PART_PROFILE] == PART_ON_OLD_KEY) ? old_key : new_key;
+        final int res = PasswordChangeToxSave.change(c, profile_from_key, new_key);
+        if (!PasswordChangeToxSave.change_worked(res))
         {
-            final int res = PasswordChangeToxSave.change(c, old_key, new_key);
-            if (!PasswordChangeToxSave.change_worked(res))
-            {
-                throw new JobEnd(STATE_FAILED, "profile: result " + res);
-            }
+            throw new JobEnd(STATE_FAILED, "profile: result " + res);
         }
 
         set_step(STEP_FILES);

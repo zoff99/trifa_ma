@@ -102,7 +102,9 @@ final class PasswordChangeToxSave
 
     /**
      * Re-encrypts savedata.tox and its mid file from the old to the new
-     * database key (both are turned into tox passphrases here).
+     * database key (both are turned into tox passphrases here). Before that
+     * the native code removes every older copy of both files (temp files),
+     * so no file with the old key stays. With old == new it only removes them.
      * Returns a RESULT_* number.
      */
     static int change(Context c, String old_db_key, String new_db_key)
