@@ -294,27 +294,6 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
     }
 
     /**
-     * Ask the user to confirm before the notifications of this conference
-     * are muted or unmuted.
-     */
-    private void show_toggle_notification_confirm_dialog(View v)
-    {
-        AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-        builder.setTitle(v.getContext().getString(R.string.main_list_toggle_notification_title));
-        builder.setMessage(v.getContext().getString(R.string.main_list_toggle_notification_conference));
-        builder.setNegativeButton(v.getContext().getString(R.string.MainActivity_no_button), null);
-        builder.setPositiveButton(v.getContext().getString(R.string.MainActivity_yes_button), new DialogInterface.OnClickListener()
-        {
-            @Override
-            public void onClick(DialogInterface dialog, int which)
-            {
-                conference_toggle_notification_silent();
-            }
-        });
-        builder.create().show();
-    }
-
-    /**
      * Really flip the "notifications silent" flag of this conference and
      * update the bell icon.
      */
