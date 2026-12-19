@@ -70,6 +70,11 @@ public class StartMainActivityWrapper extends AppCompatActivity
             return;
         }
 
+        if (route_to_vfs_compact(already_mounted))
+        {
+            return;
+        }
+
         if (already_mounted)
         {
             Log.i(TAG, "0008");
@@ -140,6 +145,40 @@ public class StartMainActivityWrapper extends AppCompatActivity
             }
             Log.i(TAG, "route_to_password_change:open the change screen");
             final Intent intent = new Intent(this, PasswordChangeActivity.class);
+            startActivity(intent);
+            finish();
+            return true;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    /**
+     * A compact of the storage was asked for: then the compact screen comes
+     * first, before anything opens the storage (it must be the only user).
+     * If this process has the data open already, it restarts first.
+     * Returns true if it took over.
+     */
+    private boolean route_to_vfs_compact(boolean already_mounted)
+    {
+        try
+        {
+            if (!VfsCompactor.is_request_pending(this))
+            {
+                return false;
+            }
+            if (already_mounted || (TrifaToxService.orma != null))
+            {
+                Log.i(TAG, "route_to_vfs_compact:data is open, restart first");
+                PasswordChangeRestart.restart(getApplicationContext());
+                return true;
+            }
+            Log.i(TAG, "route_to_vfs_compact:open the compact screen");
+            final Intent intent = new Intent(this, VfsCompactActivity.class);
+            intent.putExtra(VfsCompactActivity.EXTRA_AT_START, true);
             startActivity(intent);
             finish();
             return true;
