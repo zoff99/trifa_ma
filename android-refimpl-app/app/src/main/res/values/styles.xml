@@ -108,4 +108,10 @@
         <item name="colorControlActivated">@color/pw_accent</item>
     </style>
 
+    <!-- Unlock screen: the label of the password field above its frame (design size). -->
+    <style name="PwUnlockFieldLabel" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
 </resources>
