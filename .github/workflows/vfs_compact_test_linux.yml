@@ -80,7 +80,9 @@ jobs:
             adb logcat -c || echo "NOERR"
             adb logcat > /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app/logcat.txt &
             adb shell settings put secure immersive_mode_confirmations confirmed
-            cd /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app && ./gradlew app:connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.zoffcc.applications.trifa.VfsCompactTest || echo "NOERR"
+            # the compact runs at the next app start: every step is its own test run (a fresh app process), the app stays installed in between
+            cd /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app && ./gradlew app:connectedAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true -Pandroid.testInstrumentationRunnerArguments.class=com.zoffcc.applications.trifa.VfsCompactTest#step1_ask_for_compact || echo "NOERR"
+            cd /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app && ./gradlew app:connectedAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true -Pandroid.testInstrumentationRunnerArguments.class=com.zoffcc.applications.trifa.VfsCompactTest#step2_compact_at_start || echo "NOERR"
             cat /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app/logcat.txt | grep -E "TEST021|trifa.VfsCompact" || echo "NOERR"
             cd /home/runner/work/trifa_ma/trifa_ma && adb pull /sdcard/googletest/test_outputfiles .
             ls -al /home/runner/work/trifa_ma/trifa_ma/test_outputfiles/*.png || echo "NOERR"
