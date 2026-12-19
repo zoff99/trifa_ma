@@ -941,7 +941,6 @@
     <string name="unpin_sheet_unpin">Bỏ ghim</string>
     <string name="unpin_sheet_keep">Giữ ghim</string>
     <string name="friend_select_nothing">Không có gì để chọn</string>
-    <string name="friend_select_group_tag">NHÓM</string>
     <string name="picker_section_pinned">Đã ghim</string>
     <string name="picker_section_online">Trực tuyến</string>
     <string name="picker_section_offline">Ngoại tuyến</string>

@@ -970,7 +970,6 @@
     <string name="unpin_sheet_unpin">Desfijar</string>
     <string name="unpin_sheet_keep">Mantener fijado</string>
     <string name="friend_select_nothing">Nada que seleccionar</string>
-    <string name="friend_select_group_tag">GRUPO</string>
     <string name="picker_section_pinned">Fijados</string>
     <string name="picker_section_online">En línea</string>
     <string name="picker_section_offline">Sin conexión</string>

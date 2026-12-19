@@ -1101,7 +1101,6 @@
     <string name="unpin_sheet_unpin">Unpin</string>
     <string name="unpin_sheet_keep">Keep pinned</string>
     <string name="friend_select_nothing">Nothing to select</string>
-    <string name="friend_select_group_tag">GROUP</string>
     <string name="picker_section_pinned">Pinned</string>
     <string name="picker_section_online">Online</string>
     <string name="picker_section_offline">Offline</string>

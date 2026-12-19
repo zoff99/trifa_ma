@@ -954,7 +954,6 @@
     <string name="unpin_sheet_unpin">Atsegti</string>
     <string name="unpin_sheet_keep">Palikti prisegtą</string>
     <string name="friend_select_nothing">Nėra ką pasirinkti</string>
-    <string name="friend_select_group_tag">GRUPĖ</string>
     <string name="picker_section_pinned">Prisegti</string>
     <string name="picker_section_online">Tinkle</string>
     <string name="picker_section_offline">Ne tinkle</string>

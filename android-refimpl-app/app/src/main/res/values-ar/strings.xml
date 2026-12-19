@@ -976,7 +976,6 @@
     <string name="unpin_sheet_unpin">إلغاء التثبيت</string>
     <string name="unpin_sheet_keep">إبقاء التثبيت</string>
     <string name="friend_select_nothing">لا يوجد شيء للاختيار</string>
-    <string name="friend_select_group_tag">مجموعة</string>
     <string name="picker_section_pinned">المثبّتة</string>
     <string name="picker_section_online">متصل</string>
     <string name="picker_section_offline">غير متصل</string>

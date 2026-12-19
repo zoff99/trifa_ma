@@ -965,7 +965,6 @@
     <string name="unpin_sheet_unpin">Lösen</string>
     <string name="unpin_sheet_keep">Angeheftet lassen</string>
     <string name="friend_select_nothing">Nichts zum Auswählen</string>
-    <string name="friend_select_group_tag">GRUPPE</string>
     <string name="picker_section_pinned">Angeheftet</string>
     <string name="picker_section_online">Online</string>
     <string name="picker_section_offline">Offline</string>

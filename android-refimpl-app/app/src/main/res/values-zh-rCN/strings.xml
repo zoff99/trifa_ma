@@ -982,7 +982,6 @@
     <string name="unpin_sheet_unpin">取消置顶</string>
     <string name="unpin_sheet_keep">保持置顶</string>
     <string name="friend_select_nothing">没有可选择的内容</string>
-    <string name="friend_select_group_tag">群组</string>
     <string name="picker_section_pinned">已置顶</string>
     <string name="picker_section_online">在线</string>
     <string name="picker_section_offline">离线</string>

@@ -967,7 +967,6 @@
     <string name="unpin_sheet_unpin">अनपिन करें</string>
     <string name="unpin_sheet_keep">पिन रहने दें</string>
     <string name="friend_select_nothing">चुनने के लिए कुछ नहीं</string>
-    <string name="friend_select_group_tag">समूह</string>
     <string name="picker_section_pinned">पिन किए गए</string>
     <string name="picker_section_online">ऑनलाइन</string>
     <string name="picker_section_offline">ऑफ़लाइन</string>

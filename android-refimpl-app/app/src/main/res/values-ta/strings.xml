@@ -943,7 +943,6 @@
     <string name="unpin_sheet_unpin">பின் நீக்கு</string>
     <string name="unpin_sheet_keep">பின் செய்தபடி வை</string>
     <string name="friend_select_nothing">தேர்ந்தெடுக்க எதுவும் இல்லை</string>
-    <string name="friend_select_group_tag">குழு</string>
     <string name="picker_section_pinned">பின் செய்தவை</string>
     <string name="picker_section_online">ஆன்லைன்</string>
     <string name="picker_section_offline">ஆஃப்லைன்</string>

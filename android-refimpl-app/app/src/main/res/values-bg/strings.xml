@@ -943,7 +943,6 @@
     <string name="unpin_sheet_unpin">Откачи</string>
     <string name="unpin_sheet_keep">Остави закачено</string>
     <string name="friend_select_nothing">Няма нищо за избор</string>
-    <string name="friend_select_group_tag">ГРУПА</string>
     <string name="picker_section_pinned">Закачени</string>
     <string name="picker_section_online">На линия</string>
     <string name="picker_section_offline">Извън линия</string>

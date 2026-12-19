@@ -943,7 +943,6 @@
     <string name="unpin_sheet_unpin">Løsne</string>
     <string name="unpin_sheet_keep">Behold festet</string>
     <string name="friend_select_nothing">Ingenting å velge</string>
-    <string name="friend_select_group_tag">GRUPPE</string>
     <string name="picker_section_pinned">Festet</string>
     <string name="picker_section_online">Pålogget</string>
     <string name="picker_section_offline">Avlogget</string>

@@ -970,7 +970,6 @@
     <string name="unpin_sheet_unpin">Sabitlemeyi kaldır</string>
     <string name="unpin_sheet_keep">Sabit kalsın</string>
     <string name="friend_select_nothing">Seçilecek bir şey yok</string>
-    <string name="friend_select_group_tag">GRUP</string>
     <string name="picker_section_pinned">Sabitlenenler</string>
     <string name="picker_section_online">Çevrimiçi</string>
     <string name="picker_section_offline">Çevrimdışı</string>

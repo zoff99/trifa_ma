@@ -943,7 +943,6 @@
     <string name="unpin_sheet_unpin">Ապամրացնել</string>
     <string name="unpin_sheet_keep">Թողնել ամրացված</string>
     <string name="friend_select_nothing">Ընտրելու ոչինչ չկա</string>
-    <string name="friend_select_group_tag">ԽՈՒՄԲ</string>
     <string name="picker_section_pinned">Ամրացվածներ</string>
     <string name="picker_section_online">Առցանց</string>
     <string name="picker_section_offline">Անցանց</string>

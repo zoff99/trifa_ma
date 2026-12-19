@@ -943,7 +943,6 @@
     <string name="unpin_sheet_unpin">Losmaken</string>
     <string name="unpin_sheet_keep">Vastgezet laten</string>
     <string name="friend_select_nothing">Niets te selecteren</string>
-    <string name="friend_select_group_tag">GROEP</string>
     <string name="picker_section_pinned">Vastgezet</string>
     <string name="picker_section_online">Online</string>
     <string name="picker_section_offline">Offline</string>
