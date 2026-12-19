@@ -592,11 +592,8 @@
     <string name="chat_ft_kind_doc">Документи</string>
     <string name="chat_ft_kind_archive">Архиви</string>
     <string name="chat_ft_kind_other">Други</string>
-    <string name="link_dialog_title_open">Отваряне на връзката?</string>
     <string name="link_dialog_site">Сайт:</string>
     <string name="link_dialog_idn_warning">Внимание: адресът съдържа букви от други азбуки. Може да имитира друг сайт.</string>
-    <string name="link_dialog_title_email">Изпращане на имейл?</string>
-    <string name="link_dialog_title_toxid">Добавяне на ToxID като приятел?</string>
     <string name="link_sheet_open">Отвори връзката</string>
     <string name="link_sheet_send_email">Изпрати имейл</string>
     <string name="dialog_yes">Да</string>

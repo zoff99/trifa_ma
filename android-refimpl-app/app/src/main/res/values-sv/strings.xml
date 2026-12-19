@@ -611,11 +611,8 @@
     <string name="chat_ft_kind_doc">Dokument</string>
     <string name="chat_ft_kind_archive">Arkiv</string>
     <string name="chat_ft_kind_other">Övrigt</string>
-    <string name="link_dialog_title_open">Öppna länken?</string>
     <string name="link_dialog_site">Webbplats:</string>
     <string name="link_dialog_idn_warning">Varning: adressen innehåller bokstäver från andra alfabet. Den kan härma en annan webbplats.</string>
-    <string name="link_dialog_title_email">Skicka e-post?</string>
-    <string name="link_dialog_title_toxid">Lägg till ToxID som vän?</string>
     <string name="link_sheet_open">Öppna länk</string>
     <string name="link_sheet_send_email">Skicka e-post</string>
     <string name="dialog_yes">Ja</string>

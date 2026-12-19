@@ -616,11 +616,8 @@
     <string name="chat_ft_kind_doc">दस्तावेज़</string>
     <string name="chat_ft_kind_archive">आर्काइव</string>
     <string name="chat_ft_kind_other">अन्य</string>
-    <string name="link_dialog_title_open">लिंक खोलें?</string>
     <string name="link_dialog_site">वेबसाइट:</string>
     <string name="link_dialog_idn_warning">सावधान: इस पते में दूसरी वर्णमालाओं के अक्षर हैं। यह किसी दूसरी वेबसाइट की नकल हो सकता है।</string>
-    <string name="link_dialog_title_email">ईमेल भेजें?</string>
-    <string name="link_dialog_title_toxid">ToxID को मित्र के रूप में जोड़ें?</string>
     <string name="link_sheet_open">लिंक खोलें</string>
     <string name="link_sheet_send_email">ईमेल भेजें</string>
     <string name="dialog_yes">हाँ</string>

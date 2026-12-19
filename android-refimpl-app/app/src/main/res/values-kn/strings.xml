@@ -633,11 +633,8 @@
     <string name="chat_ft_kind_doc">ದಾಖಲೆಗಳು</string>
     <string name="chat_ft_kind_archive">ಆರ್ಕೈವ್‌ಗಳು</string>
     <string name="chat_ft_kind_other">ಇತರೆ</string>
-    <string name="link_dialog_title_open">ಲಿಂಕ್ ತೆರೆಯಬೇಕೆ?</string>
     <string name="link_dialog_site">ವೆಬ್‌ಸೈಟ್:</string>
     <string name="link_dialog_idn_warning">ಎಚ್ಚರಿಕೆ: ಈ ವಿಳಾಸದಲ್ಲಿ ಬೇರೆ ವರ್ಣಮಾಲೆಗಳ ಅಕ್ಷರಗಳಿವೆ. ಇದು ಬೇರೆ ವೆಬ್‌ಸೈಟ್‌ನ ನಕಲಾಗಿರಬಹುದು.</string>
-    <string name="link_dialog_title_email">ಇಮೇಲ್ ಕಳುಹಿಸಬೇಕೆ?</string>
-    <string name="link_dialog_title_toxid">ToxID ಅನ್ನು ಸ್ನೇಹಿತರಾಗಿ ಸೇರಿಸಬೇಕೆ?</string>
     <string name="link_sheet_open">ಲಿಂಕ್ ತೆರೆಯಿರಿ</string>
     <string name="link_sheet_send_email">ಇಮೇಲ್ ಕಳುಹಿಸಿ</string>
     <string name="dialog_yes">ಹೌದು</string>

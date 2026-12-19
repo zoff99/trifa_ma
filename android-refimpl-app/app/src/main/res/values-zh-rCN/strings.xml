@@ -631,11 +631,8 @@
     <string name="chat_ft_kind_doc">文档</string>
     <string name="chat_ft_kind_archive">压缩包</string>
     <string name="chat_ft_kind_other">其他</string>
-    <string name="link_dialog_title_open">打开链接?</string>
     <string name="link_dialog_site">网站:</string>
     <string name="link_dialog_idn_warning">注意: 此地址包含其他字母表的字母, 可能在仿冒其他网站。</string>
-    <string name="link_dialog_title_email">发送邮件?</string>
-    <string name="link_dialog_title_toxid">将 ToxID 添加为好友?</string>
     <string name="link_sheet_open">打开链接</string>
     <string name="link_sheet_send_email">发送邮件</string>
     <string name="dialog_yes">是</string>

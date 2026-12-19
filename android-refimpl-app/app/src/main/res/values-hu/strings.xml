@@ -681,11 +681,8 @@
     <string name="chat_ft_kind_doc">Dokumentumok</string>
     <string name="chat_ft_kind_archive">Archívumok</string>
     <string name="chat_ft_kind_other">Egyéb</string>
-    <string name="link_dialog_title_open">Megnyitod a linket?</string>
     <string name="link_dialog_site">Weboldal:</string>
     <string name="link_dialog_idn_warning">Vigyázat: a cím más ábécék betűit is tartalmazza. Egy másik weboldalt utánozhat.</string>
-    <string name="link_dialog_title_email">E-mail küldése?</string>
-    <string name="link_dialog_title_toxid">Hozzáadod a ToxID-t barátként?</string>
     <string name="link_sheet_open">Hivatkozás megnyitása</string>
     <string name="link_sheet_send_email">E-mail küldése</string>
     <string name="dialog_yes">Igen</string>

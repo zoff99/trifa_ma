@@ -590,11 +590,8 @@
     <string name="chat_ft_kind_doc">文書</string>
     <string name="chat_ft_kind_archive">アーカイブ</string>
     <string name="chat_ft_kind_other">その他</string>
-    <string name="link_dialog_title_open">リンクを開きますか?</string>
     <string name="link_dialog_site">サイト:</string>
     <string name="link_dialog_idn_warning">注意: このアドレスには他の文字体系の文字が含まれています。別のサイトを装っている可能性があります。</string>
-    <string name="link_dialog_title_email">メールを送信しますか?</string>
-    <string name="link_dialog_title_toxid">ToxID を友達として追加しますか?</string>
     <string name="link_sheet_open">リンクを開く</string>
     <string name="link_sheet_send_email">メールを送信</string>
     <string name="dialog_yes">はい</string>

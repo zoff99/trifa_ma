@@ -614,11 +614,8 @@
     <string name="chat_ft_kind_doc">Dokumente</string>
     <string name="chat_ft_kind_archive">Archive</string>
     <string name="chat_ft_kind_other">Andere</string>
-    <string name="link_dialog_title_open">Link öffnen?</string>
     <string name="link_dialog_site">Webseite:</string>
     <string name="link_dialog_idn_warning">Achtung: Diese Adresse enthält Buchstaben aus anderen Alphabeten. Sie könnte eine andere Webseite nachahmen.</string>
-    <string name="link_dialog_title_email">E-Mail senden?</string>
-    <string name="link_dialog_title_toxid">ToxID als Freund hinzufügen?</string>
     <string name="link_sheet_open">Link öffnen</string>
     <string name="link_sheet_send_email">E-Mail senden</string>
     <string name="dialog_yes">Ja</string>

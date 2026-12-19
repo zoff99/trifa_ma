@@ -624,11 +624,8 @@
     <string name="chat_ft_kind_doc">Documents</string>
     <string name="chat_ft_kind_archive">Archives</string>
     <string name="chat_ft_kind_other">Autres</string>
-    <string name="link_dialog_title_open">Ouvrir le lien ?</string>
     <string name="link_dialog_site">Site web :</string>
     <string name="link_dialog_idn_warning">Attention : cette adresse contient des lettres d\'autres alphabets. Elle peut imiter un autre site web.</string>
-    <string name="link_dialog_title_email">Envoyer un e-mail ?</string>
-    <string name="link_dialog_title_toxid">Ajouter ce ToxID comme ami ?</string>
     <string name="link_sheet_open">Ouvrir le lien</string>
     <string name="link_sheet_send_email">Envoyer un e-mail</string>
     <string name="dialog_yes">Oui</string>

@@ -590,11 +590,8 @@
     <string name="chat_ft_kind_doc">Tài liệu</string>
     <string name="chat_ft_kind_archive">Tệp nén</string>
     <string name="chat_ft_kind_other">Khác</string>
-    <string name="link_dialog_title_open">Mở liên kết?</string>
     <string name="link_dialog_site">Trang web:</string>
     <string name="link_dialog_idn_warning">Cẩn thận: địa chỉ này dùng chữ cái của bảng chữ khác. Nó có thể giả mạo một trang web khác.</string>
-    <string name="link_dialog_title_email">Gửi email?</string>
-    <string name="link_dialog_title_toxid">Thêm ToxID làm bạn?</string>
     <string name="link_sheet_open">Mở liên kết</string>
     <string name="link_sheet_send_email">Gửi email</string>
     <string name="dialog_yes">Có</string>

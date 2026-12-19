@@ -625,11 +625,8 @@
     <string name="chat_ft_kind_doc">مستندات</string>
     <string name="chat_ft_kind_archive">أرشيفات</string>
     <string name="chat_ft_kind_other">أخرى</string>
-    <string name="link_dialog_title_open">فتح الرابط؟</string>
     <string name="link_dialog_site">الموقع:</string>
     <string name="link_dialog_idn_warning">انتبه: هذا العنوان يستخدم حروفا من أبجديات أخرى. قد يقلد موقعا آخر.</string>
-    <string name="link_dialog_title_email">إرسال بريد إلكتروني؟</string>
-    <string name="link_dialog_title_toxid">إضافة ToxID كصديق؟</string>
     <string name="link_sheet_open">فتح الرابط</string>
     <string name="link_sheet_send_email">إرسال بريد إلكتروني</string>
     <string name="dialog_yes">نعم</string>

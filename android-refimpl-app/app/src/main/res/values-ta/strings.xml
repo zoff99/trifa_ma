@@ -592,11 +592,8 @@
     <string name="chat_ft_kind_doc">ஆவணங்கள்</string>
     <string name="chat_ft_kind_archive">காப்பகங்கள்</string>
     <string name="chat_ft_kind_other">மற்றவை</string>
-    <string name="link_dialog_title_open">இணைப்பைத் திறக்கவா?</string>
     <string name="link_dialog_site">இணையதளம்:</string>
     <string name="link_dialog_idn_warning">கவனம்: இந்த முகவரியில் பிற எழுத்துமுறைகளின் எழுத்துகள் உள்ளன. இது வேறொரு இணையதளத்தைப் போலியாகக் காட்டலாம்.</string>
-    <string name="link_dialog_title_email">மின்னஞ்சல் அனுப்பவா?</string>
-    <string name="link_dialog_title_toxid">ToxID ஐ நண்பராகச் சேர்க்கவா?</string>
     <string name="link_sheet_open">இணைப்பைத் திற</string>
     <string name="link_sheet_send_email">மின்னஞ்சல் அனுப்பு</string>
     <string name="dialog_yes">ஆம்</string>

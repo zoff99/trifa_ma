@@ -599,11 +599,8 @@
     <string name="chat_ft_kind_doc">Έγγραφα</string>
     <string name="chat_ft_kind_archive">Αρχεία συμπίεσης</string>
     <string name="chat_ft_kind_other">Άλλα</string>
-    <string name="link_dialog_title_open">Άνοιγμα συνδέσμου;</string>
     <string name="link_dialog_site">Ιστότοπος:</string>
     <string name="link_dialog_idn_warning">Προσοχή: η διεύθυνση έχει γράμματα από άλλα αλφάβητα. Μπορεί να μιμείται άλλον ιστότοπο.</string>
-    <string name="link_dialog_title_email">Αποστολή email;</string>
-    <string name="link_dialog_title_toxid">Προσθήκη του ToxID ως φίλου;</string>
     <string name="link_sheet_open">Άνοιγμα συνδέσμου</string>
     <string name="link_sheet_send_email">Αποστολή email</string>
     <string name="dialog_yes">Ναι</string>

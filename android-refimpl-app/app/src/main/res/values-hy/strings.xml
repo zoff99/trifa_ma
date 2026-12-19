@@ -592,11 +592,8 @@
     <string name="chat_ft_kind_doc">Փաստաթղթեր</string>
     <string name="chat_ft_kind_archive">Արխիվներ</string>
     <string name="chat_ft_kind_other">Այլ</string>
-    <string name="link_dialog_title_open">Բացե՞լ հղումը</string>
     <string name="link_dialog_site">Կայք՝</string>
     <string name="link_dialog_idn_warning">Զգույշ եղեք․ այս հասցեում կան այլ այբուբենների տառեր։ Այն կարող է նմանակել այլ կայք։</string>
-    <string name="link_dialog_title_email">Ուղարկե՞լ նամակ</string>
-    <string name="link_dialog_title_toxid">Ավելացնե՞լ ToxID-ն որպես ընկեր</string>
     <string name="link_sheet_open">Բացել հղումը</string>
     <string name="link_sheet_send_email">Ուղարկել էլ. նամակ</string>
     <string name="dialog_yes">Այո</string>

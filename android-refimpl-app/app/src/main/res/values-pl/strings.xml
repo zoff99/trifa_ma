@@ -604,11 +604,8 @@
     <string name="chat_ft_kind_doc">Dokumenty</string>
     <string name="chat_ft_kind_archive">Archiwa</string>
     <string name="chat_ft_kind_other">Inne</string>
-    <string name="link_dialog_title_open">Otworzyć link?</string>
     <string name="link_dialog_site">Strona:</string>
     <string name="link_dialog_idn_warning">Uwaga: ten adres zawiera litery z innych alfabetów. Może podszywać się pod inną stronę.</string>
-    <string name="link_dialog_title_email">Wysłać e-mail?</string>
-    <string name="link_dialog_title_toxid">Dodać ToxID jako znajomego?</string>
     <string name="link_sheet_open">Otwórz link</string>
     <string name="link_sheet_send_email">Wyślij e-mail</string>
     <string name="dialog_yes">Tak</string>

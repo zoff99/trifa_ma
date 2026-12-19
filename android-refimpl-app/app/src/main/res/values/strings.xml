@@ -735,11 +735,8 @@
     <string name="chat_ft_kind_archive">Archives</string>
     <string name="chat_ft_kind_other">Other</string>
     <!-- dialogs: open link, friend/group/conference list -->
-    <string name="link_dialog_title_open">Open link?</string>
     <string name="link_dialog_site">Website:</string>
     <string name="link_dialog_idn_warning">Careful: this address uses letters from other alphabets. It may imitate another website.</string>
-    <string name="link_dialog_title_email">Send email?</string>
-    <string name="link_dialog_title_toxid">Add ToxID as friend?</string>
     <!-- link sheet (tap on a link, email or ToxID in a message) -->
     <string name="link_sheet_open">Open link</string>
     <string name="link_sheet_send_email">Send email</string>

@@ -614,11 +614,8 @@
     <string name="chat_ft_kind_doc">سند</string>
     <string name="chat_ft_kind_archive">آرشیو</string>
     <string name="chat_ft_kind_other">دیگر</string>
-    <string name="link_dialog_title_open">پیوند باز شود؟</string>
     <string name="link_dialog_site">وب‌سایت:</string>
     <string name="link_dialog_idn_warning">مراقب باشید: این نشانی از حروف الفباهای دیگر استفاده می‌کند. ممکن است از وب‌سایت دیگری تقلید کند.</string>
-    <string name="link_dialog_title_email">ایمیل فرستاده شود؟</string>
-    <string name="link_dialog_title_toxid">ToxID به‌عنوان دوست افزوده شود؟</string>
     <string name="link_sheet_open">باز کردن پیوند</string>
     <string name="link_sheet_send_email">ارسال ایمیل</string>
     <string name="dialog_yes">بله</string>

@@ -602,11 +602,8 @@
     <string name="chat_ft_kind_doc">Documentos</string>
     <string name="chat_ft_kind_archive">Arquivos</string>
     <string name="chat_ft_kind_other">Outros</string>
-    <string name="link_dialog_title_open">Abrir ligação?</string>
     <string name="link_dialog_site">Site:</string>
     <string name="link_dialog_idn_warning">Cuidado: este endereço usa letras de outros alfabetos. Pode imitar outro site.</string>
-    <string name="link_dialog_title_email">Enviar email?</string>
-    <string name="link_dialog_title_toxid">Adicionar ToxID como amigo?</string>
     <string name="link_sheet_open">Abrir ligação</string>
     <string name="link_sheet_send_email">Enviar e-mail</string>
     <string name="dialog_yes">Sim</string>

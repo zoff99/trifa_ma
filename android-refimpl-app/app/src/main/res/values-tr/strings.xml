@@ -619,11 +619,8 @@
     <string name="chat_ft_kind_doc">Belgeler</string>
     <string name="chat_ft_kind_archive">Arşivler</string>
     <string name="chat_ft_kind_other">Diğer</string>
-    <string name="link_dialog_title_open">Bağlantı açılsın mı?</string>
     <string name="link_dialog_site">Web sitesi:</string>
     <string name="link_dialog_idn_warning">Dikkat: bu adres başka alfabelerden harfler içeriyor. Başka bir web sitesini taklit ediyor olabilir.</string>
-    <string name="link_dialog_title_email">E-posta gönderilsin mi?</string>
-    <string name="link_dialog_title_toxid">ToxID arkadaş olarak eklensin mi?</string>
     <string name="link_sheet_open">Bağlantıyı aç</string>
     <string name="link_sheet_send_email">E-posta gönder</string>
     <string name="dialog_yes">Evet</string>
