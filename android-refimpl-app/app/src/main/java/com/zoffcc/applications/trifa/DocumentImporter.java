@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -20,6 +21,13 @@ public class DocumentImporter
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int BUFFER_SIZE_8192 = 8192;
+
+    /**
+     * Own log tag: this picker is used for several imports (not only the full
+     * import), so its lines must not carry the FULL_IMPORT prefix. The lines
+     * contain the request code, so one import can still be followed.
+     */
+    private static final String TAG = "trifa.DocImporter";
 
     private final Activity activity;
     private final int requestCode;
@@ -100,7 +108,7 @@ public class DocumentImporter
      */
     public void pickFileUri(String mimeType, UriPickCallback callback)
     {
-        FullImportLog.info("DocumentImporter.pickFileUri begin: importer=" + FullImportLog.object_id(this) +
+        log_info("DocumentImporter.pickFileUri begin: importer=" + FullImportLog.object_id(this) +
                            " activity=" + FullImportLog.describe_activity(activity) +
                            " request_code=" + requestCode +
                            " mime_type=" + mimeType +
@@ -115,15 +123,15 @@ public class DocumentImporter
             intent.addCategory(Intent.CATEGORY_OPENABLE);
             intent.setType((mimeType != null && !mimeType.isEmpty()) ? mimeType : "*/*");
 
-            FullImportLog.info("DocumentImporter.pickFileUri launching picker: request_code=" + requestCode +
+            log_info("DocumentImporter.pickFileUri launching picker: request_code=" + requestCode +
                                " intent_type=" + intent.getType());
             activity.startActivityForResult(intent, requestCode);
-            FullImportLog.info("DocumentImporter.pickFileUri startActivityForResult returned: request_code=" +
+            log_info("DocumentImporter.pickFileUri startActivityForResult returned: request_code=" +
                                requestCode);
         }
         catch (Exception e)
         {
-            FullImportLog.error("DocumentImporter.pickFileUri failed: request_code=" + requestCode, e);
+            log_error("DocumentImporter.pickFileUri failed: request_code=" + requestCode, e);
             pendingUriCallback = null;
             if (callback != null)
             {
@@ -131,7 +139,7 @@ public class DocumentImporter
             }
             else
             {
-                FullImportLog.warn("DocumentImporter.pickFileUri failed and callback is null");
+                log_warn("DocumentImporter.pickFileUri failed and callback is null");
             }
         }
     }
@@ -142,7 +150,7 @@ public class DocumentImporter
      */
     public boolean handleActivityResult(int requestCode, int resultCode, Intent data)
     {
-        FullImportLog.info("DocumentImporter.handleActivityResult: importer=" + FullImportLog.object_id(this) +
+        log_info("DocumentImporter.handleActivityResult: importer=" + FullImportLog.object_id(this) +
                            " activity=" + FullImportLog.describe_activity(activity) +
                            " request_code=" + requestCode +
                            " expected_request_code=" + this.requestCode +
@@ -154,7 +162,7 @@ public class DocumentImporter
 
         if (requestCode != this.requestCode)
         {
-            FullImportLog.info("DocumentImporter.handleActivityResult request code mismatch");
+            log_info("DocumentImporter.handleActivityResult request code mismatch");
             return false;
         }
 
@@ -168,7 +176,7 @@ public class DocumentImporter
 
         if (!pendingAction)
         {
-            FullImportLog.warn("DocumentImporter.handleActivityResult has no pending URI callback and no pending copy action");
+            log_warn("DocumentImporter.handleActivityResult has no pending URI callback and no pending copy action");
             return false;
         }
 
@@ -308,7 +316,7 @@ public class DocumentImporter
             pendingUriCallback = null;
             if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null)
             {
-                FullImportLog.warn("DocumentImporter URI pick cancelled or invalid: result_code=" + resultCode +
+                log_warn("DocumentImporter URI pick cancelled or invalid: result_code=" + resultCode +
                                    " data_present=" + (data != null) +
                                    " uri_present=" + (data != null && data.getData() != null));
 
@@ -317,7 +325,7 @@ public class DocumentImporter
                     @Override
                     public void run()
                     {
-                        FullImportLog.info("DocumentImporter invoking onError callback: callback=" +
+                        log_info("DocumentImporter invoking onError callback: callback=" +
                                            FullImportLog.object_id(callback));
                         try
                         {
@@ -325,17 +333,17 @@ public class DocumentImporter
                         }
                         catch (RuntimeException e)
                         {
-                            FullImportLog.error("DocumentImporter onError callback threw", e);
+                            log_error("DocumentImporter onError callback threw", e);
                             throw e;
                         }
                     }
                 });
-                FullImportLog.info("DocumentImporter onError callback posted=" + posted);
+                log_info("DocumentImporter onError callback posted=" + posted);
             }
             else
             {
                 final Uri picked_uri = data.getData();
-                FullImportLog.info("DocumentImporter URI pick succeeded: zip_uri=" +
+                log_info("DocumentImporter URI pick succeeded: zip_uri=" +
                                    FullImportLog.describe_uri(picked_uri));
 
                 boolean posted = mainHandler.post(new Runnable()
@@ -343,7 +351,7 @@ public class DocumentImporter
                     @Override
                     public void run()
                     {
-                        FullImportLog.info("DocumentImporter invoking onUriPicked callback: callback=" +
+                        log_info("DocumentImporter invoking onUriPicked callback: callback=" +
                                            FullImportLog.object_id(callback) +
                                            " zip_uri=" + FullImportLog.describe_uri(picked_uri));
                         try
@@ -352,17 +360,32 @@ public class DocumentImporter
                         }
                         catch (RuntimeException e)
                         {
-                            FullImportLog.error("DocumentImporter onUriPicked callback threw", e);
+                            log_error("DocumentImporter onUriPicked callback threw", e);
                             throw e;
                         }
                     }
                 });
-                FullImportLog.info("DocumentImporter onUriPicked callback posted=" + posted);
+                log_info("DocumentImporter onUriPicked callback posted=" + posted);
             }
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    private static void log_info(String message)
+    {
+        Log.i(TAG, message);
+    }
+
+    private static void log_warn(String message)
+    {
+        Log.w(TAG, message);
+    }
+
+    private static void log_error(String message, Throwable error)
+    {
+        Log.e(TAG, message, error);
     }
 }
