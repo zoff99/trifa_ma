@@ -968,7 +968,6 @@
     <string name="group_send_audio_message">Ar norite siųsti šią garso žinutę grupei?</string>
     <string name="group_video_join_title">Prisijungti prie grupės vaizdo?</string>
     <string name="group_video_join_message">Ar tikrai norite siųsti savo vaizdą ir garsą visiems šioje grupėje?</string>
-    <string name="group_video_join_no">NE!</string>
     <string name="group_video_join_yes">Taip, noriu</string>
     <string name="group_image_shrink_failed">Nepavyko sumažinti grupės paveikslėlio</string>
     <string name="group_peer_unknown">nežinoma</string>

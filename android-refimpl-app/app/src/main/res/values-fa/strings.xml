@@ -979,7 +979,6 @@
     <string name="group_send_audio_message">آیا می‌خواهید این پیام صوتی را به گروه بفرستید؟</string>
     <string name="group_video_join_title">پیوستن به ویدیوی گروه؟</string>
     <string name="group_video_join_message">آیا واقعاً می‌خواهید ویدیو و صدای خود را برای همه در این گروه بفرستید؟</string>
-    <string name="group_video_join_no">نه!</string>
     <string name="group_video_join_yes">بله، می‌خواهم</string>
     <string name="group_image_shrink_failed">کوچک کردن تصویر گروه ناموفق بود</string>
     <string name="group_peer_unknown">ناشناخته</string>

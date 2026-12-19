@@ -984,7 +984,6 @@
     <string name="group_send_audio_message">Vuoi inviare questo messaggio audio al gruppo?</string>
     <string name="group_video_join_title">Partecipare al video di gruppo?</string>
     <string name="group_video_join_message">Vuoi davvero inviare il tuo video e audio a tutti in questo gruppo?</string>
-    <string name="group_video_join_no">NO!</string>
     <string name="group_video_join_yes">Sì, voglio</string>
     <string name="group_image_shrink_failed">Riduzione dell\'immagine di gruppo non riuscita</string>
     <string name="group_peer_unknown">sconosciuto</string>

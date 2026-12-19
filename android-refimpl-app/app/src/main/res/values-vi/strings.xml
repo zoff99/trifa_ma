@@ -955,7 +955,6 @@
     <string name="group_send_audio_message">Bạn có muốn gửi tin nhắn âm thanh này tới nhóm không?</string>
     <string name="group_video_join_title">Tham gia video nhóm?</string>
     <string name="group_video_join_message">Bạn có thật sự muốn gửi video và âm thanh của mình tới mọi người trong nhóm này không?</string>
-    <string name="group_video_join_no">KHÔNG!</string>
     <string name="group_video_join_yes">Có, tôi muốn</string>
     <string name="group_image_shrink_failed">Thu nhỏ ảnh nhóm thất bại</string>
     <string name="group_peer_unknown">không rõ</string>

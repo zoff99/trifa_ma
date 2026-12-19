@@ -955,7 +955,6 @@
     <string name="group_send_audio_message">要把這則語音訊息傳送到群組嗎?</string>
     <string name="group_video_join_title">加入群組視訊?</string>
     <string name="group_video_join_message">你確定要把你的視訊和音訊傳送給此群組中的所有人嗎?</string>
-    <string name="group_video_join_no">不!</string>
     <string name="group_video_join_yes">是的,我要</string>
     <string name="group_image_shrink_failed">縮小群組圖片失敗</string>
     <string name="group_peer_unknown">未知</string>

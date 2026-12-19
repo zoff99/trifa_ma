@@ -984,7 +984,6 @@
     <string name="group_send_audio_message">Bu sesli mesajı gruba göndermek istiyor musunuz?</string>
     <string name="group_video_join_title">Grup videosuna katılınsın mı?</string>
     <string name="group_video_join_message">Videonuzu ve sesinizi bu gruptaki herkese göndermeyi gerçekten istiyor musunuz?</string>
-    <string name="group_video_join_no">HAYIR!</string>
     <string name="group_video_join_yes">Evet, istiyorum</string>
     <string name="group_image_shrink_failed">Grup resmi küçültülemedi</string>
     <string name="group_peer_unknown">bilinmiyor</string>

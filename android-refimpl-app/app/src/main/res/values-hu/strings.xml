@@ -1046,7 +1046,6 @@
     <string name="group_send_audio_message">El akarod küldeni ezt a hangüzenetet a csoportnak?</string>
     <string name="group_video_join_title">Csatlakozás a csoportvideóhoz?</string>
     <string name="group_video_join_message">Tényleg el akarod küldeni a videódat és a hangodat mindenkinek ebben a csoportban?</string>
-    <string name="group_video_join_no">NEM!</string>
     <string name="group_video_join_yes">Igen, akarom</string>
     <string name="group_image_shrink_failed">A csoportkép kicsinyítése sikertelen</string>
     <string name="group_peer_unknown">ismeretlen</string>

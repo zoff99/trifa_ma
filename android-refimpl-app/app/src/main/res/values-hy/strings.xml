@@ -957,7 +957,6 @@
     <string name="group_send_audio_message">Ուզո՞ւմ եք ուղարկել այս ձայնային հաղորդագրությունը խմբին:</string>
     <string name="group_video_join_title">Միանա՞լ խմբային տեսազանգին:</string>
     <string name="group_video_join_message">Իսկապե՞ս ուզում եք ուղարկել ձեր տեսանյութն ու ձայնը այս խմբի բոլոր անդամներին:</string>
-    <string name="group_video_join_no">ՈՉ!</string>
     <string name="group_video_join_yes">Այո, ուզում եմ</string>
     <string name="group_image_shrink_failed">Խմբի պատկերի փոքրացումը ձախողվեց</string>
     <string name="group_peer_unknown">անհայտ</string>

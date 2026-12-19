@@ -964,7 +964,6 @@
     <string name="group_send_audio_message">Θέλετε να στείλετε αυτό το ηχητικό μήνυμα στην ομάδα;</string>
     <string name="group_video_join_title">Συμμετοχή στο βίντεο ομάδας;</string>
     <string name="group_video_join_message">Θέλετε πραγματικά να στείλετε το βίντεο και τον ήχο σας σε όλους σε αυτή την ομάδα;</string>
-    <string name="group_video_join_no">ΟΧΙ!</string>
     <string name="group_video_join_yes">Ναι, θέλω</string>
     <string name="group_image_shrink_failed">Η σμίκρυνση της εικόνας ομάδας απέτυχε</string>
     <string name="group_peer_unknown">άγνωστο</string>

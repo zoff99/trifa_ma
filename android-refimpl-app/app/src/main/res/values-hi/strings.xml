@@ -981,7 +981,6 @@
     <string name="group_send_audio_message">क्या आप यह ऑडियो संदेश समूह को भेजना चाहते हैं?</string>
     <string name="group_video_join_title">समूह वीडियो में शामिल हों?</string>
     <string name="group_video_join_message">क्या आप सच में अपना वीडियो और ऑडियो इस समूह में सभी को भेजना चाहते हैं?</string>
-    <string name="group_video_join_no">नहीं!</string>
     <string name="group_video_join_yes">हाँ, मैं चाहता हूँ</string>
     <string name="group_image_shrink_failed">समूह चित्र छोटा करना विफल रहा</string>
     <string name="group_peer_unknown">अज्ञात</string>
