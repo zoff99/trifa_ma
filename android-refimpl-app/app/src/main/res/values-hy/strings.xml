@@ -354,6 +354,9 @@
     <string name="layout___scan_qr_code">սկանավորել QR</string>
     <string name="layout___enter_pass_longtext">Մուտքագրեք գաղտնաբառը\nՎերականգնման տարբերակ ՉԿԱ։</string>
     <string name="layout___unlock">Բացել</string>
+    <string name="pw_unlock_title">Ապակողպել TRIfA-ն</string>
+    <string name="pw_unlock_text">Մուտքագրեք գաղտնաբառը՝ ձեր հաղորդագրություններն ու ֆայլերը բացելու համար։</string>
+    <string name="pw_unlock_no_recovery">Մոռացված գաղտնաբառը վերականգնելու ոչ մի եղանակ չկա։</string>
     <string name="layout___name">Անուն</string>
     <string name="layout___push_to_talk">Սեղմիր ու խոսիր</string>
     <string name="layout___nick">Մականուն:</string>

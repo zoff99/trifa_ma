@@ -355,6 +355,9 @@
     <string name="layout___scan_qr_code">QR コード読取</string>
     <string name="layout___enter_pass_longtext">パスワードを入力\n復元方法はありません！</string>
     <string name="layout___unlock">解除</string>
+    <string name="pw_unlock_title">TRIfA のロック解除</string>
+    <string name="pw_unlock_text">メッセージとファイルを開くにはパスワードを入力してください。</string>
+    <string name="pw_unlock_no_recovery">忘れたパスワードを復元する方法はありません。</string>
     <string name="layout___name">名前</string>
     <string name="layout___push_to_talk">プッシュトーク</string>
     <string name="layout___nick">ニック:</string>

@@ -354,6 +354,9 @@
     <string name="layout___scan_qr_code">quét mã QR</string>
     <string name="layout___enter_pass_longtext">Nhập mật khẩu\nKHÔNG có cách khôi phục!</string>
     <string name="layout___unlock">Mở khóa</string>
+    <string name="pw_unlock_title">Mở khóa TRIfA</string>
+    <string name="pw_unlock_text">Nhập mật khẩu để mở tin nhắn và tệp của bạn.</string>
+    <string name="pw_unlock_no_recovery">Không có cách nào khôi phục mật khẩu đã quên.</string>
     <string name="layout___name">Tên</string>
     <string name="layout___push_to_talk">Push to talk</string>
     <string name="layout___nick">Biệt danh:</string>

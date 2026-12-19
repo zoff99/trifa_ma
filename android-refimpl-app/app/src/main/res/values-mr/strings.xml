@@ -354,6 +354,9 @@
     <string name="layout___scan_qr_code">QR कोड स्कॅन</string>
     <string name="layout___enter_pass_longtext">पासवर्ड टाका\nपुनर्प्राप्तीचा पर्याय नाही!</string>
     <string name="layout___unlock">अनलॉक</string>
+    <string name="pw_unlock_title">TRIfA अनलॉक करा</string>
+    <string name="pw_unlock_text">तुमचे संदेश आणि फाइल्स उघडण्यासाठी तुमचा पासवर्ड टाका.</string>
+    <string name="pw_unlock_no_recovery">विसरलेला पासवर्ड परत मिळवण्याचा कोणताही मार्ग नाही.</string>
     <string name="layout___name">नाव</string>
     <string name="layout___push_to_talk">दाबा व बोला</string>
     <string name="layout___nick">टोपणनाव:</string>

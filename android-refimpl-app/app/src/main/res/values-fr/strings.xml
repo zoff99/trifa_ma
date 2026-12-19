@@ -175,6 +175,9 @@
     <string name="layout___enter_pass_longtext">Entrez le mot de passe
 \nIl n\'y a AUCUNE option de récupération !</string>
     <string name="layout___unlock">Ouvrir</string>
+    <string name="pw_unlock_title">Déverrouiller TRIfA</string>
+    <string name="pw_unlock_text">Saisissez votre mot de passe pour ouvrir vos messages et vos fichiers.</string>
+    <string name="pw_unlock_no_recovery">Il n\'existe aucun moyen de récupérer un mot de passe oublié.</string>
     <string name="layout___name">Nom</string>
     <string name="layout___push_to_talk">Poussez pour parler</string>
     <string name="layout___nick">Pseudo :</string>

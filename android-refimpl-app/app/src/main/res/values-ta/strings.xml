@@ -112,6 +112,9 @@
     <string name="messages_search_default_text">தேடுங்கள் ...</string>
     <string name="layout___scan_qr_code">QR குறியீட்டை ச்கேன் செய்யுங்கள்</string>
     <string name="layout___unlock">திறக்க</string>
+    <string name="pw_unlock_title">TRIfA ஐத் திறக்கவும்</string>
+    <string name="pw_unlock_text">உங்கள் செய்திகளையும் கோப்புகளையும் திறக்க உங்கள் கடவுச்சொல்லை உள்ளிடவும்.</string>
+    <string name="pw_unlock_no_recovery">மறந்த கடவுச்சொல்லை மீட்டெடுக்க எந்த வழியும் இல்லை.</string>
     <string name="layout___conf_title">தலைப்பு:</string>
     <string name="layout___pubkey">பியூக்ச்:</string>
     <string name="layout___remove_friends_relay">நண்பர்கள் ரிலேவை அகற்று</string>

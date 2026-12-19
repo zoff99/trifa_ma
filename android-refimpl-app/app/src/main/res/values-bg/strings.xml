@@ -152,6 +152,9 @@
     <string name="layout___scan_qr_code">Сканиране на QR</string>
     <string name="layout___enter_pass_longtext">Въведете паролата\nНЯМА възможност за възстановяване!</string>
     <string name="layout___unlock">Отключване</string>
+    <string name="pw_unlock_title">Отключване на TRIfA</string>
+    <string name="pw_unlock_text">Въведете паролата си, за да отворите съобщенията и файловете си.</string>
+    <string name="pw_unlock_no_recovery">Няма начин да се възстанови забравена парола.</string>
     <string name="layout___name">Име</string>
     <string name="layout___push_to_talk">Докоснете, за да говорите</string>
     <string name="layout___nick">Прякор:</string>

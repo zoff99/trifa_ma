@@ -482,6 +482,10 @@
     <string name="layout___scan_qr_code">scan QR Code</string>
     <string name="layout___enter_pass_longtext">Enter Password\nThere is NO recovery option!</string>
     <string name="layout___unlock">Unlock</string>
+    <!-- unlock screen (CheckPasswordActivity) -->
+    <string name="pw_unlock_title">Unlock TRIfA</string>
+    <string name="pw_unlock_text">Enter your password to open your messages and files.</string>
+    <string name="pw_unlock_no_recovery">There is no way to recover a forgotten password.</string>
     <string name="layout___name">Name</string>
     <string name="layout___push_to_talk">Push to talk</string>
     <string name="layout___nick">Nick:</string>

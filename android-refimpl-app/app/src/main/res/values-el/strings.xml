@@ -129,6 +129,9 @@
     <string name="layout___push_to_talk">Πίεση πλήκτρου για ομιλία</string>
     <string name="layout___name">\'Ονομα</string>
     <string name="layout___unlock">Ξεκλείδωμα</string>
+    <string name="pw_unlock_title">Ξεκλείδωμα TRIfA</string>
+    <string name="pw_unlock_text">Εισαγάγετε τον κωδικό σας για να ανοίξετε τα μηνύματα και τα αρχεία σας.</string>
+    <string name="pw_unlock_no_recovery">Δεν υπάρχει τρόπος ανάκτησης ενός ξεχασμένου κωδικού.</string>
     <string name="layout___enter_pass_longtext">Εισαγωγή κωδικού πρόσβασης
 \nΔΕΝ υπάρχει επιλογή ανάκτησης!</string>
     <string name="layout___scan_qr_code">Σάρωση Κωδικού QR</string>

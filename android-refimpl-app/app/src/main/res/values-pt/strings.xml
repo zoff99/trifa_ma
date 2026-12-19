@@ -39,6 +39,9 @@
     <string name="layout___push_to_talk">Pressione para falar</string>
     <string name="layout___name">Nome</string>
     <string name="layout___unlock">Desbloquear</string>
+    <string name="pw_unlock_title">Desbloquear o TRIfA</string>
+    <string name="pw_unlock_text">Introduza a sua palavra-passe para abrir as suas mensagens e ficheiros.</string>
+    <string name="pw_unlock_no_recovery">Não há forma de recuperar uma palavra-passe esquecida.</string>
     <string name="layout___enter_pass_longtext">Digite a palavra-passe
 \nNÃO há opção de recuperação!</string>
     <string name="layout___scan_qr_code">escanear código QR</string>

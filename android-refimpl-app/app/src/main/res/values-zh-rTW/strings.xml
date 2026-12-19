@@ -354,6 +354,9 @@
     <string name="layout___scan_qr_code">掃描 QR 碼</string>
     <string name="layout___enter_pass_longtext">輸入密碼\n無法復原！</string>
     <string name="layout___unlock">解鎖</string>
+    <string name="pw_unlock_title">解鎖 TRIfA</string>
+    <string name="pw_unlock_text">輸入您的密碼以開啟您的訊息和檔案。</string>
+    <string name="pw_unlock_no_recovery">忘記的密碼無法找回。</string>
     <string name="layout___name">名稱</string>
     <string name="layout___push_to_talk">按鍵通話</string>
     <string name="layout___nick">暱稱：</string>

@@ -174,6 +174,9 @@
     <string name="layout___scan_qr_code">क्यू आर कोड स्कैन करें</string>
     <string name="layout___enter_pass_longtext">पासवर्ड दर्ज करें \nकोई पुनर्प्राप्ति विकल्प नहीं है!</string>
     <string name="layout___unlock">अनलॉक</string>
+    <string name="pw_unlock_title">TRIfA अनलॉक करें</string>
+    <string name="pw_unlock_text">अपने संदेश और फ़ाइलें खोलने के लिए अपना पासवर्ड डालें।</string>
+    <string name="pw_unlock_no_recovery">भूले हुए पासवर्ड को वापस पाने का कोई तरीका नहीं है।</string>
     <string name="layout___name">नाम</string>
     <string name="layout___push_to_talk">बोलने के लिए दबाएं</string>
     <string name="layout___nick">निक:</string>

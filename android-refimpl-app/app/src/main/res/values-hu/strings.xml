@@ -239,6 +239,9 @@
     <string name="layout___scan_qr_code">QR kód beolvasása</string>
     <string name="layout___enter_pass_longtext">Írja be a jelszót\nNINCS helyreállítási lehetőség!</string>
     <string name="layout___unlock">Kinyit</string>
+    <string name="pw_unlock_title">TRIfA feloldása</string>
+    <string name="pw_unlock_text">Add meg a jelszavad az üzeneteid és fájljaid megnyitásához.</string>
+    <string name="pw_unlock_no_recovery">Az elfelejtett jelszót semmilyen módon nem lehet visszaállítani.</string>
     <string name="layout___name">Név</string>
     <string name="layout___push_to_talk">Push to talk</string>
     <string name="layout___nick">Nick:</string>
