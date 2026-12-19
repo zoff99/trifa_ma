@@ -20,6 +20,7 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -80,6 +81,15 @@ public class VfsCompactActivity extends AppCompatActivity
     /** How often the progress is read while it runs. */
     private static final long POLL_INTERVAL_MS = 300;
     private static final long MS_PER_SECOND = 1000;
+    // the rewrite bar counts in tenths of a percent (android:max="1000" in the layout)
+    private static final int REWRITE_BAR_MAX = 1000;
+    // the bar and the percent stop here while the rewrite still runs: SQLite
+    // then still copies the data back, so never show "100 %" too early
+    private static final int REWRITE_BAR_LIMIT = 990;
+    private static final int REWRITE_PERCENT_LIMIT = 99;
+    private static final long PERCENT = 100L;
+    private static final String PERCENT_SIGN = " %";
+    private static final String AMOUNT_SEPARATOR = " / ~";
     /** Shown while a number is still being read, and if it could not be read. */
     private static final String VALUE_LOADING = "...";
     private static final String VALUE_UNKNOWN = "?";
@@ -110,7 +120,12 @@ public class VfsCompactActivity extends AppCompatActivity
     private View step_open;
     private View step_space;
     private View step_rewrite;
-    private View rewrite_bar;
+    private ProgressBar rewrite_bar;
+    private View rewrite_numbers;
+    private TextView rewrite_amount;
+    private TextView rewrite_percent;
+    // the most of the write ahead log seen in this run: the bar never goes back
+    private long rewrite_bytes_seen = 0L;
     private View step_shrink;
     private View step_close;
     private TextView elapsed;
@@ -542,6 +557,7 @@ public class VfsCompactActivity extends AppCompatActivity
             return;
         }
         db_key = key;
+        rewrite_bytes_seen = 0L;
         VfsCompactor.reset();
         if (!VfsCompactor.start(this, key))
         {
@@ -580,8 +596,7 @@ public class VfsCompactActivity extends AppCompatActivity
         set_step(step_rewrite, rewrite_name, VfsCompactor.STEP_REWRITE, s.step);
         set_step(step_shrink, getString(R.string.vfs_compact_step_shrink_file), VfsCompactor.STEP_SHRINK, s.step);
         set_step(step_close, getString(R.string.vfs_compact_step_close), VfsCompactor.STEP_CLOSE, s.step);
-        // SQLite tells no progress while it rewrites: only a moving bar during that step
-        rewrite_bar.setVisibility((s.step == VfsCompactor.STEP_REWRITE) ? View.VISIBLE : View.GONE);
+        update_rewrite_bar(s);
 
         long seconds = 0L;
         if (s.started_ms > 0L)
@@ -589,6 +604,66 @@ public class VfsCompactActivity extends AppCompatActivity
             seconds = Math.max(0L, (System.currentTimeMillis() - s.started_ms) / MS_PER_SECOND);
         }
         elapsed.setText(getString(R.string.pw_change_running_for) + ": " + DateUtils.formatElapsedTime(seconds));
+    }
+
+    /**
+     * The bar under "Rewrite storage". VACUUM writes every kept page once into
+     * the write ahead log, so its size against the expected end size is the
+     * progress. Before the log starts to grow (SQLite builds its temp copy
+     * first, which can not be measured) the bar just moves. Never throws.
+     */
+    private void update_rewrite_bar(VfsCompactor.Status s)
+    {
+        try
+        {
+            if (s.step != VfsCompactor.STEP_REWRITE)
+            {
+                rewrite_bar.setVisibility(View.GONE);
+                rewrite_numbers.setVisibility(View.GONE);
+                return;
+            }
+            rewrite_bar.setVisibility(View.VISIBLE);
+
+            final long expected_bytes = VfsCompactor.expected_wal_bytes(s);
+            if (expected_bytes <= 0L)
+            {
+                // the size of the kept data is not known yet: no numbers
+                set_rewrite_bar_moving(true);
+                rewrite_numbers.setVisibility(View.GONE);
+                return;
+            }
+            // the log is emptied at the very end of the step: keep the most seen
+            rewrite_bytes_seen = Math.max(rewrite_bytes_seen, VfsCompactor.wal_file_bytes(this));
+            rewrite_numbers.setVisibility(View.VISIBLE);
+            rewrite_amount.setText(VfsFormat.format_size(rewrite_bytes_seen) + AMOUNT_SEPARATOR +
+                                   VfsFormat.format_size(expected_bytes));
+            if (rewrite_bytes_seen <= 0L)
+            {
+                // still building the temp copy: nothing to measure yet
+                set_rewrite_bar_moving(true);
+                rewrite_percent.setText("");
+                return;
+            }
+            set_rewrite_bar_moving(false);
+            final long bar_value = Math.min((long) REWRITE_BAR_LIMIT,
+                                            (rewrite_bytes_seen * REWRITE_BAR_MAX) / expected_bytes);
+            rewrite_bar.setProgress((int) bar_value);
+            final long percent = Math.min((long) REWRITE_PERCENT_LIMIT, (rewrite_bytes_seen * PERCENT) / expected_bytes);
+            rewrite_percent.setText(percent + PERCENT_SIGN);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Switches the bar between "moving" and "shows the progress", only if it changes. */
+    private void set_rewrite_bar_moving(boolean moving)
+    {
+        if (rewrite_bar.isIndeterminate() != moving)
+        {
+            rewrite_bar.setIndeterminate(moving);
+        }
     }
 
     /** One row of the step list: done, running now, or still waiting. Same look as the password change. */
@@ -882,6 +957,9 @@ public class VfsCompactActivity extends AppCompatActivity
         step_space = findViewById(R.id.vfs_compact_step_space);
         step_rewrite = findViewById(R.id.vfs_compact_step_rewrite);
         rewrite_bar = findViewById(R.id.vfs_compact_rewrite_bar);
+        rewrite_numbers = findViewById(R.id.vfs_compact_rewrite_numbers);
+        rewrite_amount = findViewById(R.id.vfs_compact_rewrite_amount);
+        rewrite_percent = findViewById(R.id.vfs_compact_rewrite_percent);
         step_shrink = findViewById(R.id.vfs_compact_step_shrink);
         step_close = findViewById(R.id.vfs_compact_step_close);
         elapsed = findViewById(R.id.vfs_compact_elapsed);
