@@ -48,6 +48,10 @@ import androidx.appcompat.widget.SwitchCompat;
  */
 final class TrifaSheet
 {
+    // the long text of text_block(): font size and side space
+    private static final float TEXT_BLOCK_SIZE_SP = 12f;
+    private static final float TEXT_BLOCK_SIDE_DP = 22f;
+
     private final Context context;
     private final BottomSheetDialog dialog;
     private final View content;
@@ -237,6 +241,35 @@ final class TrifaSheet
                 }
             });
             rows.addView(row);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return this;
+    }
+
+    /**
+     * A long text (for example all database fields of a message) in a small
+     * monospace font. It can be selected and copied, and it scrolls inside
+     * the sheet when it is long.
+     */
+    TrifaSheet text_block(String text)
+    {
+        try
+        {
+            final float density = context.getResources().getDisplayMetrics().density;
+            final TextView text_view = new TextView(context);
+            text_view.setText(text);
+            text_view.setTextIsSelectable(true);
+            text_view.setTypeface(android.graphics.Typeface.MONOSPACE);
+            text_view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, TEXT_BLOCK_SIZE_SP);
+            text_view.setTextColor(ChatUI.color(context, R.color.chat_text));
+            final int side = Math.round(TEXT_BLOCK_SIDE_DP * density);
+            text_view.setPadding(side, 0, side, 0);
+            final androidx.core.widget.NestedScrollView scroll = new androidx.core.widget.NestedScrollView(context);
+            scroll.addView(text_view);
+            rows.addView(scroll);
         }
         catch (Exception e)
         {
