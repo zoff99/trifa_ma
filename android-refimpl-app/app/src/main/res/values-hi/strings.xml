@@ -232,7 +232,6 @@
     <string name="layout___group_id">ग्रुप आईडी</string>
     <string name="layout___group_name">समूह का नाम</string>
     <string name="layout___remove_friends_pushurl">remove Friends Push URL</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">एन्क्रिप्टेड फ़ाइलों को निर्यात करें *असुरक्षित*</string>
     <string name="layout___join_public_group">सार्वजनिक समूह में शामिल हों</string>
     <string name="layout___create_new_public_group">नया सार्वजनिक समूह बनाएं</string>
     <string name="layout___migdb_do_not_close">इस स्क्रीन को बंद न करें</string>
@@ -252,7 +251,6 @@
     <string name="ProfileActivity_delete_avatar_dialog_title">पार्श्वचित्र चित्र हटाएं</string>
     <string name="layout___migdb_text">डेटाबेस फ़ाइलों को स्थानांतरित किया जा रहा हैं</string>
     <string name="wrong_credentials_error">गलत प्रामाणिकताएं</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">एन्क्रिप्टेड चैट को निर्यात करें *असुरक्षित*</string>
     <string name="layout___add_friend">मित्र जोड़ें</string>
     <string name="join_public_activity_name">सार्वजनिक समूह में शामिल हों</string>
     <string name="add_public_group_activity_name">सार्वजनिक समूह बनाएं</string>
@@ -911,10 +909,6 @@
     <string name="maint_import_message">आयात करने के लिए Tox सेव डेटा फ़ाइल चुनें। इससे सारा मौजूदा डेटा मिट जाएगा और आयात की गई प्रति से बदल दिया जाएगा।</string>
     <string name="maint_import_select">फ़ाइल चुनें &amp; आयात करें</string>
     <string name="maint_import_failed">आयात विफल:</string>
-    <string name="maint_export_chats_title">एन्क्रिप्टेड चैट निर्यात करें</string>
-    <string name="maint_export_chats_message">आपकी एन्क्रिप्टेड चैट बिना एन्क्रिप्शन के इस स्थान पर निर्यात होंगी:</string>
-    <string name="maint_export_files_title">एन्क्रिप्टेड फ़ाइलें निर्यात करें</string>
-    <string name="maint_export_files_message">आपकी प्राप्त एन्क्रिप्टेड फ़ाइलें बिना एन्क्रिप्शन के इस स्थान पर निर्यात होंगी:</string>
     <string name="maint_bug_title">बग की रिपोर्ट करें</string>
     <string name="maint_bug_message">इससे github.com पर वेब ब्राउज़र खुलेगा जहाँ आप बग या समस्या की रिपोर्ट कर सकते हैं</string>
     <string name="maint_bug_yes">हाँ, मैं बग की रिपोर्ट करना चाहता हूँ</string>

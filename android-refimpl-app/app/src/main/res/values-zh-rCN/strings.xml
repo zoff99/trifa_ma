@@ -254,8 +254,6 @@
     <string name="layout___iobrowser_start">浏览加密的存储</string>
     <string name="pref_description_start_on_boot">手机开机后自动启动 TRIfA。\n\n在 Android 10 及更高版本上，还需为 TRIfA 允许\"显示在其他应用上层\"；启用时会有对话框说明。</string>
     <string name="pref_title_start_on_boot">开机启动</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">*不安全地*导出加密聊天</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">*不安全地*导出加密文件</string>
     <string name="pref_description_window_security">在截屏、录屏和最近应用预览中隐藏 TRIfA 内容（Android FLAG_SECURE）。</string>
     <string name="pref_title_window_security">禁止截屏</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">允许其他应用通过 Android 分享菜单向 TRIfA 分享文件。</string>
@@ -926,10 +924,6 @@
     <string name="maint_import_message">选择要导入的 Tox 存档数据文件。这将清除所有当前数据,并用导入的存档替换。</string>
     <string name="maint_import_select">选择文件 &amp; 导入</string>
     <string name="maint_import_failed">导入失败:</string>
-    <string name="maint_export_chats_title">导出加密聊天</string>
-    <string name="maint_export_chats_message">你的加密聊天将以未加密形式导出到此位置:</string>
-    <string name="maint_export_files_title">导出加密文件</string>
-    <string name="maint_export_files_message">你收到的加密文件将以未加密形式导出到此位置:</string>
     <string name="maint_bug_title">报告错误</string>
     <string name="maint_bug_message">这将打开网页浏览器访问 github.com,让你报告错误或问题</string>
     <string name="maint_bug_yes">是的,我要报告错误</string>

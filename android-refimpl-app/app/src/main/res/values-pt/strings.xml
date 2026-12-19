@@ -207,8 +207,6 @@
     <string name="pref_description_auto_accept_all_upto">Transferir automaticamente ficheiros recebidos de qualquer tipo até 200 MB.</string>
     <string name="pref_title_auto_accept_all_upto">Aceitar todos os ficheiros automaticamente</string>
     <string name="layout___remove_own_pushurl">remover a URL de Push</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">exportar chats criptografados *inseguro*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">exportar ficheiros criptografados *inseguro*</string>
     <string name="layout___remove_friends_pushurl">remover URL de envio de amigos</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Permitir que outras apps partilhem ficheiros com o TRIfA pelo menu de partilha do Android.</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Receber ficheiros partilhados</string>
@@ -897,10 +895,6 @@
     <string name="maint_import_message">Selecione um ficheiro de dados do Tox para importar. Isto apagará todos os dados atuais e substitui-los-á pela cópia importada.</string>
     <string name="maint_import_select">Escolher ficheiro &amp; importar</string>
     <string name="maint_import_failed">Importação falhou:</string>
-    <string name="maint_export_chats_title">Exportar conversas encriptadas</string>
-    <string name="maint_export_chats_message">As suas conversas encriptadas serão exportadas sem encriptação para esta localização:</string>
-    <string name="maint_export_files_title">Exportar ficheiros encriptados</string>
-    <string name="maint_export_files_message">Os seus ficheiros recebidos encriptados serão exportados sem encriptação para esta localização:</string>
     <string name="maint_bug_title">Reportar um erro</string>
     <string name="maint_bug_message">Isto abrirá um navegador web em github.com para reportar um erro ou problema</string>
     <string name="maint_bug_yes">Sim, quero reportar um erro</string>

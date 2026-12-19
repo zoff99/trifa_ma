@@ -515,8 +515,6 @@
     <string name="layout___audio_roundtrip_test_start">Audio Latency Test</string>
     <string name="layout___report_issue">report a bug or issue</string>
     <string name="layout___export_tox_savedata_unsecure">export tox savedata *unsecure*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">export encrypted files *unsecure*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">export encrypted chats *unsecure*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA *UNSECURE*</string>
     <string name="layout___share_crash_report">share crash report (!may contain private data!)</string>
     <string name="layout___reveal_passwords">reveal passwords and export</string>
@@ -1039,10 +1037,6 @@
     <string name="maint_import_message">Select a Tox Savedata file to import. This will wipe all current data and replace it with the imported save.</string>
     <string name="maint_import_select">Select File &amp; Import</string>
     <string name="maint_import_failed">Import failed:</string>
-    <string name="maint_export_chats_title">Export Encrypted Chats</string>
-    <string name="maint_export_chats_message">Your Encrypted Chats will be exported unencrypted to this location:</string>
-    <string name="maint_export_files_title">Export Encrypted Files</string>
-    <string name="maint_export_files_message">Your Encrypted received files will be exported unencrypted to this location:</string>
     <string name="maint_bug_title">Report a bug</string>
     <string name="maint_bug_message">This will open a webbrowser to github.com and let you report a bug or issue</string>
     <string name="maint_bug_yes">Yes, I want to report a bug</string>

@@ -274,9 +274,7 @@
     <string name="join_public_activity_name">Присоединиться к открытой группе</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Разрешить другим приложениям передавать файлы в TRIfA через меню \"Поделиться\" Android.</string>
     <string name="layout___group_name">Название группы</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">экспортировать зашифрованные чаты *небезопасно*</string>
     <string name="layout___add_friend">Добавить друга</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">экспортировать зашифрованные файлы *небезопасно*</string>
     <string name="layout___create_new_private_group">Создать новую частную группу</string>
     <string name="pref_title_download_push_msg_app">Установить Tox Push Message</string>
     <string name="pref_title_use_push_service">Использовать push-сервис</string>
@@ -920,10 +918,6 @@
     <string name="maint_import_message">Выберите файл данных Tox для импорта. Все текущие данные будут стёрты и заменены импортированной копией.</string>
     <string name="maint_import_select">Выбрать файл &amp; импортировать</string>
     <string name="maint_import_failed">Импорт не удался:</string>
-    <string name="maint_export_chats_title">Экспорт зашифрованных чатов</string>
-    <string name="maint_export_chats_message">Ваши зашифрованные чаты будут экспортированы без шифрования в это место:</string>
-    <string name="maint_export_files_title">Экспорт зашифрованных файлов</string>
-    <string name="maint_export_files_message">Ваши зашифрованные полученные файлы будут экспортированы без шифрования в это место:</string>
     <string name="maint_bug_title">Сообщить об ошибке</string>
     <string name="maint_bug_message">Откроется веб-браузер на github.com, где можно сообщить об ошибке или проблеме</string>
     <string name="maint_bug_yes">Да, я хочу сообщить об ошибке</string>

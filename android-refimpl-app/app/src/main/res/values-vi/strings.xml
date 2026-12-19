@@ -387,8 +387,6 @@
     <string name="layout___audio_roundtrip_test_start">Thử độ trễ âm thanh</string>
     <string name="layout___report_issue">báo lỗi hoặc vấn đề</string>
     <string name="layout___export_tox_savedata_unsecure">xuất tox savedata *không an toàn*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">xuất tệp mã hóa *không an toàn*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">xuất trò chuyện mã hóa *không an toàn*</string>
     <string name="layout___im_port_tox_savadata_unsecure">NHẬP TOX SAVEDATA *KHÔNG AN TOÀN*</string>
     <string name="layout___share_crash_report">chia sẻ báo cáo lỗi (!có thể chứa dữ liệu riêng tư!)</string>
     <string name="layout___reveal_passwords">hiện mật khẩu và xuất</string>
@@ -885,10 +883,6 @@
     <string name="maint_import_message">Chọn một tệp dữ liệu Tox để nhập. Thao tác này sẽ xóa toàn bộ dữ liệu hiện tại và thay bằng bản sao đã nhập.</string>
     <string name="maint_import_select">Chọn tệp &amp; nhập</string>
     <string name="maint_import_failed">Nhập thất bại:</string>
-    <string name="maint_export_chats_title">Xuất các cuộc trò chuyện đã mã hóa</string>
-    <string name="maint_export_chats_message">Các cuộc trò chuyện đã mã hóa của bạn sẽ được xuất không mã hóa tới vị trí này:</string>
-    <string name="maint_export_files_title">Xuất các tệp đã mã hóa</string>
-    <string name="maint_export_files_message">Các tệp đã nhận được mã hóa của bạn sẽ được xuất không mã hóa tới vị trí này:</string>
     <string name="maint_bug_title">Báo lỗi</string>
     <string name="maint_bug_message">Thao tác này sẽ mở trình duyệt web tới github.com để bạn báo lỗi hoặc sự cố</string>
     <string name="maint_bug_yes">Có, tôi muốn báo lỗi</string>

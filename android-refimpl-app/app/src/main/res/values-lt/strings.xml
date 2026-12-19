@@ -196,8 +196,6 @@
     <string name="title_activity_wrong_credentials">Neteisingi įgaliojimai</string>
     <string name="wrong_credentials_error">Neteisingi įgaliojimai</string>
     <string name="layout___migdb_text">Duomenų bazės failų perkėlimas</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">eksportuoti šifruotus susirašinėjimus *nesaugu*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">eksportuoti šifruotus failus *nesaugu*</string>
     <string name="layout___iobrowser_start">naršyti užšifruotą saugyklą</string>
     <string name="MainActivity_new_noti_token_dialog_text">Gautas naujas pranešimo Token. Naudoti šį Token\?</string>
     <string name="MainActivity_new_noti_token_dialog_title">Token</string>
@@ -898,10 +896,6 @@
     <string name="maint_import_message">Pasirinkite importuojamą Tox duomenų failą. Visi dabartiniai duomenys bus ištrinti ir pakeisti importuota kopija.</string>
     <string name="maint_import_select">Pasirinkti failą &amp; importuoti</string>
     <string name="maint_import_failed">Importas nepavyko:</string>
-    <string name="maint_export_chats_title">Eksportuoti šifruotus pokalbius</string>
-    <string name="maint_export_chats_message">Jūsų šifruoti pokalbiai bus eksportuoti nešifruoti į šią vietą:</string>
-    <string name="maint_export_files_title">Eksportuoti šifruotus failus</string>
-    <string name="maint_export_files_message">Jūsų šifruoti gauti failai bus eksportuoti nešifruoti į šią vietą:</string>
     <string name="maint_bug_title">Pranešti apie klaidą</string>
     <string name="maint_bug_message">Bus atverta naršyklė su github.com, kur galėsite pranešti apie klaidą ar problemą</string>
     <string name="maint_bug_yes">Taip, noriu pranešti apie klaidą</string>

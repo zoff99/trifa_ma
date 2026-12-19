@@ -214,8 +214,6 @@
     <string name="layout___remove_friends_pushurl">Премахване адрес за Push на контакт-ретранслатор</string>
     <string name="layout___run_vacuum_on_sql_database">Изпълняване на VACUUM на SQLite</string>
     <string name="layout___run_analyze_on_sql_database">Изпълняване на ANALYZE на SQLite</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">Изнасяне на шифрованите файлове – *несигурно*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">Изнасяне на шифрованите разговори – *несигурно*</string>
     <string name="layout___set_password_or_skip">Задайте парола или пропуснете.\n\nАко пропуснете, паролата\nще бъде създадена автоматично.\nНяма възможност за възстановяване!</string>
     <string name="layout___test_notification_sound">Проверяване на звука при известие</string>
     <string name="layout___im_port_tox_savadata_unsecure">Внасяне на „tox savedata“ – *несигурно*</string>
@@ -887,10 +885,6 @@
     <string name="maint_import_message">Изберете файл с данни на Tox за импортиране. Всички текущи данни ще бъдат изтрити и заменени с импортираното копие.</string>
     <string name="maint_import_select">Избор на файл &amp; импортиране</string>
     <string name="maint_import_failed">Импортът е неуспешен:</string>
-    <string name="maint_export_chats_title">Експортиране на шифрованите чатове</string>
-    <string name="maint_export_chats_message">Вашите шифровани чатове ще бъдат експортирани нешифровани на това място:</string>
-    <string name="maint_export_files_title">Експортиране на шифрованите файлове</string>
-    <string name="maint_export_files_message">Вашите шифровани получени файлове ще бъдат експортирани нешифровани на това място:</string>
     <string name="maint_bug_title">Докладване на грешка</string>
     <string name="maint_bug_message">Ще се отвори уеб браузър на github.com, където можете да докладвате грешка или проблем</string>
     <string name="maint_bug_yes">Да, искам да докладвам грешка</string>

@@ -124,9 +124,7 @@
     <string name="layout___update_bootstrapnodes_from_internet">இணையத்திலிருந்து பூட்ச்ட்ராப்னோட்களைப் புதுப்பிக்கவும்</string>
     <string name="layout___test_ringtone_sound">ரிங்டோன் ஒலி சோதனை</string>
     <string name="layout___iobrowser_start">மறைகுறியாக்கப்பட்ட சேமிப்பகத்தை உலாவுக</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">மறைகுறியாக்கப்பட்ட அரட்டைகளை ஏற்றுமதி *பாதுகாப்பற்றது *</string>
     <string name="layout___im_port_tox_savadata_unsecure">tox சேமிப்புத் தரவை இறக்குமதி *பாதுகாப்பற்றது*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">மறைகுறியாக்கப்பட்ட கோப்புகளை ஏற்றுமதி *பாதுகாப்பற்றது *</string>
     <string name="layout___reveal_passwords">கடவுச்சொற்களை வெளிப்படுத்தி ஏற்றுமதி</string>
     <string name="layout___delete_group_system_msgs">கணினி செய்திகளை நீக்கு</string>
     <string name="layout___remove_own_relay">சொந்த ரிலேவை அகற்று</string>
@@ -887,10 +885,6 @@
     <string name="maint_import_message">இறக்குமதி செய்ய ஒரு Tox சேமிப்புத் தரவுக் கோப்பைத் தேர்ந்தெடுக்கவும். இது தற்போதைய எல்லாத் தரவையும் அழித்து, இறக்குமதி செய்த நகலால் மாற்றும்.</string>
     <string name="maint_import_select">கோப்பைத் தேர்ந்தெடு &amp; இறக்குமதி செய்</string>
     <string name="maint_import_failed">இறக்குமதி தோல்வி:</string>
-    <string name="maint_export_chats_title">மறையாக்கப்பட்ட அரட்டைகளை ஏற்றுமதி செய்</string>
-    <string name="maint_export_chats_message">உங்கள் மறையாக்கப்பட்ட அரட்டைகள் மறையாக்கமின்றி இந்த இடத்திற்கு ஏற்றுமதி செய்யப்படும்:</string>
-    <string name="maint_export_files_title">மறையாக்கப்பட்ட கோப்புகளை ஏற்றுமதி செய்</string>
-    <string name="maint_export_files_message">நீங்கள் பெற்ற மறையாக்கப்பட்ட கோப்புகள் மறையாக்கமின்றி இந்த இடத்திற்கு ஏற்றுமதி செய்யப்படும்:</string>
     <string name="maint_bug_title">பிழையைப் புகாரளி</string>
     <string name="maint_bug_message">இது github.com இல் ஒரு இணைய உலாவியைத் திறக்கும்; அங்கு பிழை அல்லது சிக்கலைப் புகாரளிக்கலாம்</string>
     <string name="maint_bug_yes">ஆம், பிழையைப் புகாரளிக்க விரும்புகிறேன்</string>

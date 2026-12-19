@@ -108,8 +108,6 @@
     <string name="layout___remove_own_pushurl">Κατάργηση διεύθυνσης URL ώθησης</string>
     <string name="layout___remove_own_relay">αφαιρέστε το δικό σας Relay</string>
     <string name="layout___im_port_tox_savadata_unsecure">εισαγωγή αποθηκευμένων δεδομένων tox *μη ασφαλές*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">εξαγωγή κρυπτογραφημένων συνομιλιών *μη ασφαλής*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">εξαγωγή κρυπτογραφημένων αρχείων *μη ασφαλής*</string>
     <string name="layout___export_tox_savedata_unsecure">Εξαγωγή tox savedata *μη ασφαλές*</string>
     <string name="layout___iobrowser_start">περιήγηση στον κρυπτογραφημένο αποθηκευτικό χώρο</string>
     <string name="layout___test_ringtone_sound">δοκιμή ήχου κλήσης</string>
@@ -894,10 +892,6 @@
     <string name="maint_import_message">Επιλέξτε ένα αρχείο δεδομένων Tox για εισαγωγή. Όλα τα τρέχοντα δεδομένα θα διαγραφούν και θα αντικατασταθούν από το εισαγόμενο αντίγραφο.</string>
     <string name="maint_import_select">Επιλογή αρχείου &amp; εισαγωγή</string>
     <string name="maint_import_failed">Η εισαγωγή απέτυχε:</string>
-    <string name="maint_export_chats_title">Εξαγωγή κρυπτογραφημένων συνομιλιών</string>
-    <string name="maint_export_chats_message">Οι κρυπτογραφημένες συνομιλίες σας θα εξαχθούν χωρίς κρυπτογράφηση σε αυτή τη θέση:</string>
-    <string name="maint_export_files_title">Εξαγωγή κρυπτογραφημένων αρχείων</string>
-    <string name="maint_export_files_message">Τα κρυπτογραφημένα ληφθέντα αρχεία σας θα εξαχθούν χωρίς κρυπτογράφηση σε αυτή τη θέση:</string>
     <string name="maint_bug_title">Αναφορά σφάλματος</string>
     <string name="maint_bug_message">Θα ανοίξει ένα πρόγραμμα περιήγησης στο github.com για να αναφέρετε ένα σφάλμα ή πρόβλημα</string>
     <string name="maint_bug_yes">Ναι, θέλω να αναφέρω ένα σφάλμα</string>

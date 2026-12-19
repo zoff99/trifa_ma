@@ -181,7 +181,6 @@
     <string name="layout___export_tox_savedata_unsecure">wyeksportuj zachowane dane tox *niebezpieczne*</string>
     <string name="layout___iobrowser_start">przeglądaj Magazyn zaszyfrowany</string>
     <string name="layout___audio_roundtrip_test_start">Testuj opóźnienia Audio</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">wyeksportuj zaszyfrowane czaty *niebezpieczne*</string>
     <string name="layout___im_port_tox_savadata_unsecure">zaimportuj zapisane dane tox *niebezpieczne*</string>
     <string name="layout___remove_own_relay">usuń własny Węzeł</string>
     <string name="layout___load_network_connections">załaduj połączenia sieciowe</string>
@@ -248,7 +247,6 @@
     <string name="layout___run_vacuum_on_sql_database">uruchom oczyszczanie bazy SQL</string>
     <string name="layout___remove_friends_pushurl">usuń adres Push Kontaktu</string>
     <string name="layout___test_notification_sound">testuj dźwięk Powiadomień</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">wyeksportuj zaszyfrowane pliki *niebezpieczne*</string>
     <string name="layout___copy">Kopiuj</string>
     <string name="layout___migdb_text">Migruj plik bazy danych</string>
     <string name="layout___add_as_toxproxy">dodaj jako ToxProxy</string>
@@ -899,10 +897,6 @@
     <string name="maint_import_message">Wybierz plik danych Tox do zaimportowania. Wszystkie bieżące dane zostaną usunięte i zastąpione zaimportowaną kopią.</string>
     <string name="maint_import_select">Wybierz plik &amp; importuj</string>
     <string name="maint_import_failed">Import nieudany:</string>
-    <string name="maint_export_chats_title">Eksportuj zaszyfrowane czaty</string>
-    <string name="maint_export_chats_message">Twoje zaszyfrowane czaty zostaną wyeksportowane bez szyfrowania do tej lokalizacji:</string>
-    <string name="maint_export_files_title">Eksportuj zaszyfrowane pliki</string>
-    <string name="maint_export_files_message">Twoje zaszyfrowane odebrane pliki zostaną wyeksportowane bez szyfrowania do tej lokalizacji:</string>
     <string name="maint_bug_title">Zgłoś błąd</string>
     <string name="maint_bug_message">Zostanie otwarta przeglądarka ze stroną github.com, gdzie możesz zgłosić błąd lub problem</string>
     <string name="maint_bug_yes">Tak, chcę zgłosić błąd</string>

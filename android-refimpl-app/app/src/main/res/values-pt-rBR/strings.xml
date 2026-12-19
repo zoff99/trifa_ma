@@ -206,8 +206,6 @@
     <string name="pref_title_auto_accept_all_upto">Aceitar todos os arquivos automaticamente</string>
     <string name="pref_description_start_on_boot">Iniciar o TRIfA automaticamente quando o celular ligar.\n\nNo Android 10 ou mais novo você também precisa permitir \"Sobrepor a outros apps\" para o TRIfA; um diálogo explica isso ao ativar.</string>
     <string name="pref_title_start_on_boot">Iniciar ao ligar</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">exportar chats criptografados *inseguro*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">exportar arquivos criptografados *inseguro*</string>
     <string name="pref_description_window_security">Esconder o conteúdo do TRIfA em capturas de tela, gravações de tela e na prévia de apps recentes (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">Bloquear capturas de tela</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Permitir que outros apps compartilhem arquivos com o TRIfA pelo menu de compartilhar do Android.</string>
@@ -897,10 +895,6 @@
     <string name="maint_import_message">Selecione um arquivo de dados do Tox para importar. Isso apagará todos os dados atuais e os substituirá pela cópia importada.</string>
     <string name="maint_import_select">Escolher arquivo &amp; importar</string>
     <string name="maint_import_failed">Falha na importação:</string>
-    <string name="maint_export_chats_title">Exportar chats criptografados</string>
-    <string name="maint_export_chats_message">Seus chats criptografados serão exportados sem criptografia para este local:</string>
-    <string name="maint_export_files_title">Exportar arquivos criptografados</string>
-    <string name="maint_export_files_message">Seus arquivos recebidos criptografados serão exportados sem criptografia para este local:</string>
     <string name="maint_bug_title">Relatar um bug</string>
     <string name="maint_bug_message">Isso abrirá um navegador em github.com para você relatar um bug ou problema</string>
     <string name="maint_bug_yes">Sim, quero relatar um bug</string>

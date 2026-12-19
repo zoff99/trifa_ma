@@ -240,8 +240,6 @@
     <string name="layout___iobrowser_start">şifrelenmiş depolamaya göz at</string>
     <string name="pref_description_start_on_boot">Telefon açıldıktan sonra TRIfA\'yı otomatik başlat.\n\nAndroid 10 ve sonrasında TRIfA için \"Diğer uygulamaların üzerinde göster\" izni de vermelisiniz; etkinleştirdiğinizde bir pencere bunu açıklar.</string>
     <string name="pref_title_start_on_boot">Açılışta başlat</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">şifreli sohbetleri dışa aktar *güvenli değil*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">şifreli dosyaları dışa aktar *güvenli değil*</string>
     <string name="pref_description_window_security">TRIfA içeriğini ekran görüntülerinde, ekran kayıtlarında ve son uygulamalar önizlemesinde gizle (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">Ekran görüntülerini engelle</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Diğer uygulamaların Android paylaşım menüsüyle TRIfA\'ya dosya paylaşmasına izin ver.</string>
@@ -914,10 +912,6 @@
     <string name="maint_import_message">İçe aktarılacak bir Tox veri dosyası seçin. Bu işlem tüm mevcut verileri siler ve içe aktarılan yedekle değiştirir.</string>
     <string name="maint_import_select">Dosya seç &amp; içe aktar</string>
     <string name="maint_import_failed">İçe aktarma başarısız:</string>
-    <string name="maint_export_chats_title">Şifreli sohbetleri dışa aktar</string>
-    <string name="maint_export_chats_message">Şifreli sohbetleriniz şifresiz olarak şu konuma aktarılacak:</string>
-    <string name="maint_export_files_title">Şifreli dosyaları dışa aktar</string>
-    <string name="maint_export_files_message">Alınan şifreli dosyalarınız şifresiz olarak şu konuma aktarılacak:</string>
     <string name="maint_bug_title">Hata bildir</string>
     <string name="maint_bug_message">Bu işlem github.com adresinde bir web tarayıcısı açar ve hata veya sorun bildirmenizi sağlar</string>
     <string name="maint_bug_yes">Evet, hata bildirmek istiyorum</string>

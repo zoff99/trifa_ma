@@ -387,8 +387,6 @@
     <string name="layout___audio_roundtrip_test_start">ऑडिओ विलंब चाचणी</string>
     <string name="layout___report_issue">बग किंवा अडचण कळवा</string>
     <string name="layout___export_tox_savedata_unsecure">tox savedata निर्यात *असुरक्षित*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">एन्क्रिप्टेड फाइली निर्यात *असुरक्षित*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">एन्क्रिप्टेड चॅट निर्यात *असुरक्षित*</string>
     <string name="layout___im_port_tox_savadata_unsecure">TOX SAVEDATA आयात *असुरक्षित*</string>
     <string name="layout___share_crash_report">क्रॅश अहवाल शेअर करा (!खाजगी डेटा असू शकतो!)</string>
     <string name="layout___reveal_passwords">पासवर्ड दाखवा आणि निर्यात</string>
@@ -887,10 +885,6 @@
     <string name="maint_import_message">आयात करण्यासाठी Tox सेव्ह डेटा फाइल निवडा. यामुळे सध्याचा सर्व डेटा पुसला जाईल आणि आयात केलेल्या प्रतीने बदलला जाईल.</string>
     <string name="maint_import_select">फाइल निवडा &amp; आयात करा</string>
     <string name="maint_import_failed">आयात अयशस्वी:</string>
-    <string name="maint_export_chats_title">एन्क्रिप्टेड चॅट निर्यात करा</string>
-    <string name="maint_export_chats_message">तुमच्या एन्क्रिप्टेड चॅट एन्क्रिप्शनशिवाय या ठिकाणी निर्यात होतील:</string>
-    <string name="maint_export_files_title">एन्क्रिप्टेड फाइल्स निर्यात करा</string>
-    <string name="maint_export_files_message">तुम्हाला मिळालेल्या एन्क्रिप्टेड फाइल्स एन्क्रिप्शनशिवाय या ठिकाणी निर्यात होतील:</string>
     <string name="maint_bug_title">बग नोंदवा</string>
     <string name="maint_bug_message">यामुळे github.com वर वेब ब्राउझर उघडेल जेथे तुम्ही बग किंवा समस्या नोंदवू शकता</string>
     <string name="maint_bug_yes">होय, मला बग नोंदवायचा आहे</string>

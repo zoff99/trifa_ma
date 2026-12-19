@@ -256,8 +256,6 @@
     <string name="MainActivity_yes_button">ಹೌದು</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">ಪ್ರೊಫೈಲ್ ಚಿತ್ರವನ್ನು ತೆಗೆದುಹಾಕಿ</string>
     <string name="layout___iobrowser_start">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಸಂಗ್ರಹಣೆಯನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ *ಅಸುರಕ್ಷಿತ*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ *ಅಸುರಕ್ಷಿತ*</string>
     <string name="layout___create_new_public_group">ಹೊಸ ಸಾರ್ವಜನಿಕ ಸಮೂಹ ರಚಿಸಿ</string>
     <string name="layout___join_public_group">ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರಿಕೊಳ್ಳಿ</string>
     <string name="FriendListHolder_toggle_notification_silent_title">ಅಧಿಸೂಚನೆಯನ್ನು ಟಾಗಲ್ ಮಾಡಿ</string>
@@ -928,10 +926,6 @@
     <string name="maint_import_message">ಆಮದು ಮಾಡಲು Tox ಸೇವ್ ಡೇಟಾ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ. ಇದು ಪ್ರಸ್ತುತ ಎಲ್ಲಾ ಡೇಟಾವನ್ನು ಅಳಿಸಿ ಆಮದು ಮಾಡಿದ ಪ್ರತಿಯಿಂದ ಬದಲಾಯಿಸುತ್ತದೆ.</string>
     <string name="maint_import_select">ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ &amp; ಆಮದು ಮಾಡಿ</string>
     <string name="maint_import_failed">ಆಮದು ವಿಫಲವಾಗಿದೆ:</string>
-    <string name="maint_export_chats_title">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ</string>
-    <string name="maint_export_chats_message">ನಿಮ್ಮ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಷನ್ ಇಲ್ಲದೆ ಈ ಸ್ಥಳಕ್ಕೆ ರಫ್ತು ಮಾಡಲಾಗುತ್ತದೆ:</string>
-    <string name="maint_export_files_title">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ</string>
-    <string name="maint_export_files_message">ನೀವು ಸ್ವೀಕರಿಸಿದ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಷನ್ ಇಲ್ಲದೆ ಈ ಸ್ಥಳಕ್ಕೆ ರಫ್ತು ಮಾಡಲಾಗುತ್ತದೆ:</string>
     <string name="maint_bug_title">ದೋಷವನ್ನು ವರದಿ ಮಾಡಿ</string>
     <string name="maint_bug_message">ಇದು github.com ನಲ್ಲಿ ವೆಬ್ ಬ್ರೌಸರ್ ತೆರೆಯುತ್ತದೆ; ಅಲ್ಲಿ ನೀವು ದೋಷ ಅಥವಾ ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಬಹುದು</string>
     <string name="maint_bug_yes">ಹೌದು, ನಾನು ದೋಷವನ್ನು ವರದಿ ಮಾಡಲು ಬಯಸುತ್ತೇನೆ</string>

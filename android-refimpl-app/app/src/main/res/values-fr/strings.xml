@@ -243,8 +243,6 @@
     <string name="pref_title_auto_accept_all_upto">Accepter tous les fichiers auto.</string>
     <string name="pref_description_start_on_boot">Lancer TRIfA automatiquement après le démarrage du téléphone.\n\nSur Android 10 et plus récent, vous devez aussi autoriser \"Afficher par-dessus les autres applis\" pour TRIfA ; une fenêtre l\'explique à l\'activation.</string>
     <string name="pref_title_start_on_boot">Lancer au démarrage</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">exporter des conversations cryptées *non sécurisé*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">exporter des fichiers cryptés *non sécurisé*</string>
     <string name="pref_description_window_security">Masquer le contenu de TRIfA dans les captures, enregistrements d\'écran et l\'aperçu des applis récentes (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">Bloquer les captures d\'écran</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Permettre à d\'autres applis de partager des fichiers vers TRIfA via le menu de partage Android.</string>
@@ -919,10 +917,6 @@
     <string name="maint_import_message">Sélectionnez un fichier de données Tox à importer. Toutes les données actuelles seront effacées et remplacées par la sauvegarde importée.</string>
     <string name="maint_import_select">Choisir le fichier &amp; importer</string>
     <string name="maint_import_failed">Échec de l\'import :</string>
-    <string name="maint_export_chats_title">Exporter les discussions chiffrées</string>
-    <string name="maint_export_chats_message">Vos discussions chiffrées seront exportées non chiffrées vers cet emplacement :</string>
-    <string name="maint_export_files_title">Exporter les fichiers chiffrés</string>
-    <string name="maint_export_files_message">Vos fichiers reçus chiffrés seront exportés non chiffrés vers cet emplacement :</string>
     <string name="maint_bug_title">Signaler un bogue</string>
     <string name="maint_bug_message">Ceci ouvrira un navigateur web sur github.com pour vous permettre de signaler un bogue ou un problème</string>
     <string name="maint_bug_yes">Oui, je veux signaler un bogue</string>

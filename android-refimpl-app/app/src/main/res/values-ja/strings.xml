@@ -388,8 +388,6 @@
     <string name="layout___audio_roundtrip_test_start">音声遅延テスト</string>
     <string name="layout___report_issue">不具合を報告</string>
     <string name="layout___export_tox_savedata_unsecure">tox savedata をエクスポート *危険*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">暗号化ファイルをエクスポート *危険*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">暗号化チャットをエクスポート *危険*</string>
     <string name="layout___im_port_tox_savadata_unsecure">TOX SAVEDATA をインポート *危険*</string>
     <string name="layout___share_crash_report">クラッシュ報告を共有（!個人データを含む場合あり!）</string>
     <string name="layout___reveal_passwords">パスワードを表示して出力</string>
@@ -885,10 +883,6 @@
     <string name="maint_import_message">インポートする Tox セーブデータファイルを選択してください。現在のデータはすべて消去され、インポートしたデータに置き換えられます。</string>
     <string name="maint_import_select">ファイルを選択 &amp; インポート</string>
     <string name="maint_import_failed">インポート失敗:</string>
-    <string name="maint_export_chats_title">暗号化チャットをエクスポート</string>
-    <string name="maint_export_chats_message">暗号化されたチャットは暗号化されずに次の場所へエクスポートされます:</string>
-    <string name="maint_export_files_title">暗号化ファイルをエクスポート</string>
-    <string name="maint_export_files_message">暗号化された受信ファイルは暗号化されずに次の場所へエクスポートされます:</string>
     <string name="maint_bug_title">バグを報告</string>
     <string name="maint_bug_message">ウェブブラウザで github.com を開き、バグや問題を報告できます</string>
     <string name="maint_bug_yes">はい、バグを報告します</string>

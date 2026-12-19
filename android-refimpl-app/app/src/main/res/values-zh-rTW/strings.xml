@@ -387,8 +387,6 @@
     <string name="layout___audio_roundtrip_test_start">音訊延遲測試</string>
     <string name="layout___report_issue">回報錯誤或問題</string>
     <string name="layout___export_tox_savedata_unsecure">匯出 tox savedata *不安全*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">匯出加密檔案 *不安全*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">匯出加密聊天 *不安全*</string>
     <string name="layout___im_port_tox_savadata_unsecure">匯入 TOX SAVEDATA *不安全*</string>
     <string name="layout___share_crash_report">分享當機報告（!可能含私人資料!）</string>
     <string name="layout___reveal_passwords">顯示密碼並匯出</string>
@@ -885,10 +883,6 @@
     <string name="maint_import_message">選擇要匯入的 Tox 存檔資料檔案。這將清除所有目前的資料,並以匯入的存檔取代。</string>
     <string name="maint_import_select">選擇檔案 &amp; 匯入</string>
     <string name="maint_import_failed">匯入失敗:</string>
-    <string name="maint_export_chats_title">匯出加密聊天</string>
-    <string name="maint_export_chats_message">你的加密聊天將以未加密形式匯出到此位置:</string>
-    <string name="maint_export_files_title">匯出加密檔案</string>
-    <string name="maint_export_files_message">你收到的加密檔案將以未加密形式匯出到此位置:</string>
     <string name="maint_bug_title">回報錯誤</string>
     <string name="maint_bug_message">這將開啟網頁瀏覽器前往 github.com,讓你回報錯誤或問題</string>
     <string name="maint_bug_yes">是的,我要回報錯誤</string>

@@ -237,8 +237,6 @@
     <string name="pref_title_start_on_boot">Beim Booten starten</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Anderen Apps erlauben, Dateien über das Android-Teilen-Menü an TRIfA zu senden.</string>
     <string name="layout___remove_friends_pushurl">Freunde Push-URL entfernen</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">Verschlüsselte Chats exportieren *unsicher*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">Verschlüsselte Dateien exportieren *unsicher*</string>
     <string name="layout___remove_own_pushurl">Push-URL entfernen</string>
     <string name="pref_title_use_push_service">Push-Dienst verwenden</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Geteilte Dateien empfangen</string>
@@ -909,10 +907,6 @@
     <string name="maint_import_message">Wähle eine Tox-Savedata-Datei zum Importieren. Dabei werden alle aktuellen Daten gelöscht und durch die importierte Sicherung ersetzt.</string>
     <string name="maint_import_select">Datei wählen &amp; importieren</string>
     <string name="maint_import_failed">Import fehlgeschlagen:</string>
-    <string name="maint_export_chats_title">Verschlüsselte Chats exportieren</string>
-    <string name="maint_export_chats_message">Deine verschlüsselten Chats werden unverschlüsselt an diesen Ort exportiert:</string>
-    <string name="maint_export_files_title">Verschlüsselte Dateien exportieren</string>
-    <string name="maint_export_files_message">Deine verschlüsselten empfangenen Dateien werden unverschlüsselt an diesen Ort exportiert:</string>
     <string name="maint_bug_title">Fehler melden</string>
     <string name="maint_bug_message">Dies öffnet einen Webbrowser mit github.com, wo du einen Fehler oder ein Problem melden kannst</string>
     <string name="maint_bug_yes">Ja, ich will einen Fehler melden</string>

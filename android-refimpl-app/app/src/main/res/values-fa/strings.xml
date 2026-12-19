@@ -425,8 +425,6 @@
     <string name="layout___toxprofiler_start">پروفایلر Tox</string>
     <string name="layout___audio_roundtrip_test_start">آزمون تأخیر صدا</string>
     <string name="layout___report_issue">گزارش خطا یا مشکل</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">خروجی فایل‌های رمزشده *ناامن*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">خروجی گفتگوهای رمزشده *ناامن*</string>
     <string name="layout___share_crash_report">اشتراک گزارش خرابی (!ممکن است داده خصوصی داشته باشد!)</string>
     <string name="layout___reveal_passwords">نمایش رمزها و خروجی</string>
     <string name="layout___delete_group_system_msgs">حذف پیام‌های سیستم</string>
@@ -909,10 +907,6 @@
     <string name="maint_import_message">یک پرونده داده ذخیره‌شده Tox را برای درون‌ریزی انتخاب کنید. این کار همه داده‌های کنونی را پاک و با نسخه درون‌ریزی‌شده جایگزین می‌کند.</string>
     <string name="maint_import_select">انتخاب پرونده &amp; درون‌ریزی</string>
     <string name="maint_import_failed">درون‌ریزی ناموفق بود:</string>
-    <string name="maint_export_chats_title">برون‌بری گفتگوهای رمزگذاری‌شده</string>
-    <string name="maint_export_chats_message">گفتگوهای رمزگذاری‌شده شما بدون رمزگذاری به این مکان برون‌بری می‌شوند:</string>
-    <string name="maint_export_files_title">برون‌بری پرونده‌های رمزگذاری‌شده</string>
-    <string name="maint_export_files_message">پرونده‌های دریافتی رمزگذاری‌شده شما بدون رمزگذاری به این مکان برون‌بری می‌شوند:</string>
     <string name="maint_bug_title">گزارش اشکال</string>
     <string name="maint_bug_message">این کار یک مرورگر وب را در github.com باز می‌کند تا بتوانید اشکال یا مشکلی را گزارش دهید</string>
     <string name="maint_bug_yes">بله، می‌خواهم اشکالی را گزارش دهم</string>

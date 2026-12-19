@@ -272,8 +272,6 @@
     <string name="pref_title_window_security">منع لقطات الشاشة</string>
     <string name="layout___create_new_private_group">إنشاء مجموعة خاصة جديدة</string>
     <string name="layout___audio_roundtrip_test_start">اختبار الكمون الصوتي</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">تصدير الملفات المشفرة
-\n\"غير آمن\"</string>
     <string name="layout___load_network_connections">تحميل اتصالات الشبكة</string>
     <string name="layout___remove_own_pushurl">إزالة Push URL</string>
     <string name="layout___group_id">معرف مجموعة</string>
@@ -282,7 +280,6 @@
     <string name="title_activity_grouppeerinfo">مجموعة الأقران</string>
     <string name="pref_description_window_security">إخفاء محتوى TRIfA من لقطات الشاشة وتسجيل الشاشة ومعاينة التطبيقات الأخيرة (Android FLAG_SECURE).</string>
     <string name="join_public_activity_name">انضم إلى المجموعة العامة</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">تصدير المحادثات المشفرة *غير آمن*</string>
     <string name="MainActivity_setup_push_tip_text">لم تقم بتثبيت تطبيق Push Notification وإعداد إعلام Push Notification. ستعمل TRIfA بشكل كامل بدون إشعار الدفع ، ولكن يجب أن تكون متصلاً بالإنترنت باستمرار لتلقي الرسائل. مع التنبيه الفوري يمكنك حفظ البطارية وعرض النطاق الترددي للإنترنت.
 \n
 \nهل تريد أن ترى كيف يمكنك إعداد إشعارات الدفع الآن؟</string>
@@ -921,10 +918,6 @@
     <string name="maint_import_message">اختر ملف بيانات Tox محفوظة للاستيراد. سيمسح هذا كل البيانات الحالية ويستبدلها بالنسخة المستوردة.</string>
     <string name="maint_import_select">اختر الملف &amp; استورد</string>
     <string name="maint_import_failed">فشل الاستيراد:</string>
-    <string name="maint_export_chats_title">تصدير المحادثات المشفرة</string>
-    <string name="maint_export_chats_message">سيتم تصدير محادثاتك المشفرة بدون تشفير إلى هذا الموقع:</string>
-    <string name="maint_export_files_title">تصدير الملفات المشفرة</string>
-    <string name="maint_export_files_message">سيتم تصدير ملفاتك المستلمة المشفرة بدون تشفير إلى هذا الموقع:</string>
     <string name="maint_bug_title">الإبلاغ عن خطأ</string>
     <string name="maint_bug_message">سيفتح هذا متصفح ويب على github.com لتتمكن من الإبلاغ عن خطأ أو مشكلة</string>
     <string name="maint_bug_yes">نعم، أريد الإبلاغ عن خطأ</string>

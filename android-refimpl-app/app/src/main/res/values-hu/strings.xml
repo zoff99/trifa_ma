@@ -492,8 +492,6 @@
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___audio_roundtrip_test_start">Hangkésleltetés teszt</string>
     <string name="layout___report_issue">hiba vagy probléma jelentése</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">titkosított fájlok exportja *nem biztonságos*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">titkosított csevegések exportja *nem biztonságos*</string>
     <string name="layout___share_crash_report">összeomlási jelentés megosztása (!privát adatot tartalmazhat!)</string>
     <string name="layout___reveal_passwords">jelszavak mutatása és export</string>
     <string name="layout___delete_group_system_msgs">Rendszerüzenetek törlése</string>
@@ -976,10 +974,6 @@
     <string name="maint_import_message">Válassz egy importálandó Tox adatfájlt. Ez minden jelenlegi adatot töröl, és az importált mentéssel helyettesíti.</string>
     <string name="maint_import_select">Fájl kiválasztása &amp; importálás</string>
     <string name="maint_import_failed">Az importálás sikertelen:</string>
-    <string name="maint_export_chats_title">Titkosított csevegések exportálása</string>
-    <string name="maint_export_chats_message">A titkosított csevegéseid titkosítatlanul lesznek exportálva erre a helyre:</string>
-    <string name="maint_export_files_title">Titkosított fájlok exportálása</string>
-    <string name="maint_export_files_message">A titkosított fogadott fájljaid titkosítatlanul lesznek exportálva erre a helyre:</string>
     <string name="maint_bug_title">Hiba bejelentése</string>
     <string name="maint_bug_message">Ez megnyit egy böngészőt a github.com oldalon, ahol hibát vagy problémát jelenthetsz be</string>
     <string name="maint_bug_yes">Igen, hibát akarok bejelenteni</string>

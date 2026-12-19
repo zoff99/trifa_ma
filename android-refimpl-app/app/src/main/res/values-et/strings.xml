@@ -387,8 +387,6 @@
     <string name="layout___audio_roundtrip_test_start">Heli latentsuse test</string>
     <string name="layout___report_issue">teata veast või probleemist</string>
     <string name="layout___export_tox_savedata_unsecure">ekspordi tox savedata *ohtlik*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">ekspordi krüpteeritud failid *ohtlik*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">ekspordi krüpteeritud vestlused *ohtlik*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IMPORDI TOX SAVEDATA *OHTLIK*</string>
     <string name="layout___share_crash_report">jaga krahhiaruannet (!võib sisaldada privaatandmeid!)</string>
     <string name="layout___reveal_passwords">näita paroole ja ekspordi</string>
@@ -887,10 +885,6 @@
     <string name="maint_import_message">Vali imporditav Toxi andmefail. See kustutab kõik praegused andmed ja asendab need imporditud koopiaga.</string>
     <string name="maint_import_select">Vali fail &amp; impordi</string>
     <string name="maint_import_failed">Import ebaõnnestus:</string>
-    <string name="maint_export_chats_title">Ekspordi krüptitud vestlused</string>
-    <string name="maint_export_chats_message">Sinu krüptitud vestlused eksporditakse krüptimata kujul sellesse asukohta:</string>
-    <string name="maint_export_files_title">Ekspordi krüptitud failid</string>
-    <string name="maint_export_files_message">Sinu krüptitud vastuvõetud failid eksporditakse krüptimata kujul sellesse asukohta:</string>
     <string name="maint_bug_title">Teata veast</string>
     <string name="maint_bug_message">See avab veebibrauseris lehe github.com, kus saad veast või probleemist teatada</string>
     <string name="maint_bug_yes">Jah, soovin veast teatada</string>

@@ -422,8 +422,6 @@
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___audio_roundtrip_test_start">Ljudlatenstest</string>
     <string name="layout___report_issue">rapportera fel eller problem</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">exportera krypterade filer *osäkert*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">exportera krypterade chattar *osäkert*</string>
     <string name="layout___share_crash_report">dela kraschrapport (!kan innehålla privata data!)</string>
     <string name="layout___reveal_passwords">visa lösenord och exportera</string>
     <string name="layout___delete_group_system_msgs">Ta bort systemmeddelanden</string>
@@ -906,10 +904,6 @@
     <string name="maint_import_message">Välj en Tox-sparfil att importera. Detta raderar all nuvarande data och ersätter den med den importerade kopian.</string>
     <string name="maint_import_select">Välj fil &amp; importera</string>
     <string name="maint_import_failed">Importen misslyckades:</string>
-    <string name="maint_export_chats_title">Exportera krypterade chattar</string>
-    <string name="maint_export_chats_message">Dina krypterade chattar exporteras okrypterade till den här platsen:</string>
-    <string name="maint_export_files_title">Exportera krypterade filer</string>
-    <string name="maint_export_files_message">Dina krypterade mottagna filer exporteras okrypterade till den här platsen:</string>
     <string name="maint_bug_title">Rapportera ett fel</string>
     <string name="maint_bug_message">Detta öppnar en webbläsare på github.com där du kan rapportera ett fel eller problem</string>
     <string name="maint_bug_yes">Ja, jag vill rapportera ett fel</string>

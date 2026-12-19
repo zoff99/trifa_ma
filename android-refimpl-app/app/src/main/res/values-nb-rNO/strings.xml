@@ -400,8 +400,6 @@
     <string name="layout___audio_roundtrip_test_start">Lydforsinkelsestest</string>
     <string name="layout___report_issue">rapporter feil eller problem</string>
     <string name="layout___export_tox_savedata_unsecure">eksporter tox savedata *usikkert*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">eksporter krypterte filer *usikkert*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">eksporter krypterte chatter *usikkert*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IMPORTER TOX SAVEDATA *USIKKERT*</string>
     <string name="layout___share_crash_report">del krasjrapport (!kan inneholde private data!)</string>
     <string name="layout___reveal_passwords">vis passord og eksporter</string>
@@ -887,10 +885,6 @@
     <string name="maint_import_message">Velg en Tox-lagringsfil som skal importeres. Dette sletter alle nåværende data og erstatter dem med den importerte kopien.</string>
     <string name="maint_import_select">Velg fil &amp; importer</string>
     <string name="maint_import_failed">Importen mislyktes:</string>
-    <string name="maint_export_chats_title">Eksporter krypterte samtaler</string>
-    <string name="maint_export_chats_message">De krypterte samtalene dine eksporteres ukryptert til denne plasseringen:</string>
-    <string name="maint_export_files_title">Eksporter krypterte filer</string>
-    <string name="maint_export_files_message">De krypterte mottatte filene dine eksporteres ukryptert til denne plasseringen:</string>
     <string name="maint_bug_title">Rapporter en feil</string>
     <string name="maint_bug_message">Dette åpner en nettleser på github.com der du kan rapportere en feil eller et problem</string>
     <string name="maint_bug_yes">Ja, jeg vil rapportere en feil</string>

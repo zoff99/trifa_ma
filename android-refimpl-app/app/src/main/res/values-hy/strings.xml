@@ -387,8 +387,6 @@
     <string name="layout___audio_roundtrip_test_start">Ձայնի ուշացման թեստ</string>
     <string name="layout___report_issue">հայտնել սխալի մասին</string>
     <string name="layout___export_tox_savedata_unsecure">արտահանել tox savedata *անապահով*</string>
-    <string name="layout___export_tox_encrypted_files_unsecure">արտահանել գաղտնագրված ֆայլերը *անապահով*</string>
-    <string name="layout___export_tox_encrypted_chats_unsecure">արտահանել գաղտնագրված զրույցները *անապահով*</string>
     <string name="layout___im_port_tox_savadata_unsecure">ՆԵՐՄՈՒԾԵԼ TOX SAVEDATA *ԱՆԱՊԱՀՈՎ*</string>
     <string name="layout___share_crash_report">կիսվել վթարի հաշվետվությամբ (!կարող է պարունակել անձնական տվյալներ!)</string>
     <string name="layout___reveal_passwords">ցույց տալ գաղտնաբառերը և արտահանել</string>
@@ -887,10 +885,6 @@
     <string name="maint_import_message">Ընտրեք ներմուծվող Tox-ի պահված տվյալների ֆայլը։ Սա կջնջի բոլոր ընթացիկ տվյալները և կփոխարինի ներմուծված պատճենով։</string>
     <string name="maint_import_select">Ընտրել ֆայլը &amp; ներմուծել</string>
     <string name="maint_import_failed">Ներմուծումը ձախողվեց:</string>
-    <string name="maint_export_chats_title">Արտահանել գաղտնագրված զրույցները</string>
-    <string name="maint_export_chats_message">Ձեր գաղտնագրված զրույցները կարտահանվեն չգաղտնագրված այս վայրում:</string>
-    <string name="maint_export_files_title">Արտահանել գաղտնագրված ֆայլերը</string>
-    <string name="maint_export_files_message">Ձեր ստացած գաղտնագրված ֆայլերը կարտահանվեն չգաղտնագրված այս վայրում:</string>
     <string name="maint_bug_title">Հայտնել սխալի մասին</string>
     <string name="maint_bug_message">Սա կբացի վեբ դիտարկիչ github.com կայքում, որտեղ կարող եք հայտնել սխալի կամ խնդրի մասին</string>
     <string name="maint_bug_yes">Այո, ուզում եմ հայտնել սխալի մասին</string>
