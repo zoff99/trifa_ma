@@ -553,6 +553,7 @@
     <string name="vfs_compact_keep_open">Houd TRIfA open. Bij een onderbreking gaat niets verloren: de opslag blijft zoals hij was.</string>
     <string name="vfs_compact_done_title">Opslag gecomprimeerd</string>
     <string name="vfs_compact_done_text">De ruimte van verwijderde bestanden is weer vrij.</string>
+    <string name="vfs_compact_not_shrunk_note">Het opslagbestand kon niet kleiner worden. Dit is een bekende beperking van SQLite / SQLCipher op Android: bestanden groter dan 2 GB worden nooit ingekort. Je gegevens zijn volledig en veilig. De vrije ruimte in het bestand wordt opnieuw gebruikt voor nieuwe bestanden.</string>
     <string name="vfs_compact_no_space_text">Er is niet genoeg vrije ruimte op de telefoon. Er is niets gewijzigd. Verwijder enkele bestanden en probeer het opnieuw.</string>
     <string name="vfs_compact_try_again">Opnieuw proberen</string>
     <string name="vfs_compact_restart_button">Herstarten en comprimeren</string>

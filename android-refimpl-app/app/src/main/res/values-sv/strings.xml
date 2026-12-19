@@ -572,6 +572,7 @@
     <string name="vfs_compact_keep_open">Håll TRIfA öppen. Om det avbryts går inget förlorat: lagringen förblir som den var.</string>
     <string name="vfs_compact_done_title">Lagringen komprimerad</string>
     <string name="vfs_compact_done_text">Utrymmet för raderade filer är ledigt igen.</string>
+    <string name="vfs_compact_not_shrunk_note">Lagringsfilen kunde inte bli mindre. Detta är en känd begränsning i SQLite / SQLCipher på Android: filer större än 2 GB görs aldrig kortare. Dina data är kompletta och säkra. Det lediga utrymmet i filen används igen för nya filer.</string>
     <string name="vfs_compact_no_space_text">Det finns inte tillräckligt med ledigt utrymme på telefonen. Inget har ändrats. Radera några filer och försök igen.</string>
     <string name="vfs_compact_try_again">Försök igen</string>
     <string name="vfs_compact_restart_button">Starta om och komprimera</string>

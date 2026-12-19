@@ -553,6 +553,7 @@
     <string name="vfs_compact_keep_open">TRIfA ஐத் திறந்து வையுங்கள். இடையில் நின்றால் எதுவும் இழக்கப்படாது: சேமிப்பு முன்பு போலவே இருக்கும்.</string>
     <string name="vfs_compact_done_title">சேமிப்பு சுருக்கப்பட்டது</string>
     <string name="vfs_compact_done_text">நீக்கிய கோப்புகளின் இடம் மீண்டும் காலியாக உள்ளது.</string>
+    <string name="vfs_compact_not_shrunk_note">சேமிப்பகக் கோப்பை சிறியதாக்க முடியவில்லை. இது Android இல் SQLite / SQLCipher இன் அறியப்பட்ட வரம்பு: 2 GB க்கு மேற்பட்ட கோப்புகள் ஒருபோதும் சுருக்கப்படுவதில்லை. உங்கள் தரவு முழுமையானதும் பாதுகாப்பானதும் ஆகும். கோப்பினுள் உள்ள காலி இடம் புதிய கோப்புகளுக்கு மீண்டும் பயன்படுத்தப்படுகிறது.</string>
     <string name="vfs_compact_no_space_text">போனில் போதுமான காலி இடம் இல்லை. எதுவும் மாற்றப்படவில்லை. சில கோப்புகளை நீக்கி மீண்டும் முயலவும்.</string>
     <string name="vfs_compact_try_again">மீண்டும் முயல்</string>
     <string name="vfs_compact_restart_button">மறுதொடக்கம் செய்து சுருக்கு</string>

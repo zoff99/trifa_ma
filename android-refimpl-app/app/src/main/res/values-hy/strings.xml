@@ -553,6 +553,7 @@
     <string name="vfs_compact_keep_open">Պահեք TRIfA-ն բաց։ Ընդհատվելու դեպքում ոչինչ չի կորչում. պահոցը մնում է նույնը։</string>
     <string name="vfs_compact_done_title">Պահոցը սեղմված է</string>
     <string name="vfs_compact_done_text">Ջնջված ֆայլերի տեղը կրկին ազատ է։</string>
+    <string name="vfs_compact_not_shrunk_note">Պահոցի ֆայլը չհաջողվեց փոքրացնել։ Սա SQLite / SQLCipher-ի հայտնի սահմանափակում է Android-ում. 2 GB-ից մեծ ֆայլերը երբեք չեն կարճացվում։ Ձեր տվյալները ամբողջական են և ապահով։ Ֆայլի ներսում ազատ տարածքը կրկին օգտագործվում է նոր ֆայլերի համար։</string>
     <string name="vfs_compact_no_space_text">Հեռախոսում բավարար ազատ տեղ չկա։ Ոչինչ չի փոխվել։ Ջնջեք որոշ ֆայլեր և նորից փորձեք։</string>
     <string name="vfs_compact_try_again">Կրկին փորձել</string>
     <string name="vfs_compact_restart_button">Վերագործարկել և սեղմել</string>

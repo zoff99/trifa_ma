@@ -580,6 +580,7 @@
     <string name="vfs_compact_keep_open">Mantén TRIfA abierta. Si se interrumpe, no se pierde nada: el almacenamiento queda como estaba.</string>
     <string name="vfs_compact_done_title">Almacenamiento compactado</string>
     <string name="vfs_compact_done_text">El espacio de los archivos borrados vuelve a estar libre.</string>
+    <string name="vfs_compact_not_shrunk_note">El archivo de almacenamiento no pudo hacerse más pequeño. Es un límite conocido de SQLite / SQLCipher en Android: los archivos de más de 2 GB nunca se acortan. Tus datos están completos y seguros. El espacio libre dentro del archivo se vuelve a usar para archivos nuevos.</string>
     <string name="vfs_compact_no_space_text">No hay suficiente espacio libre en el teléfono. No se ha cambiado nada. Borra algunos archivos e inténtalo de nuevo.</string>
     <string name="vfs_compact_try_again">Reintentar</string>
     <string name="vfs_compact_restart_button">Reiniciar y compactar</string>

@@ -594,6 +594,7 @@
     <string name="vfs_compact_keep_open">TRIfA ತೆರೆದಿಡಿ. ಅಡಚಣೆಯಾದರೆ ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ: ಸಂಗ್ರಹ ಹಾಗೆಯೇ ಉಳಿಯುತ್ತದೆ.</string>
     <string name="vfs_compact_done_title">ಸಂಗ್ರಹ ಸಂಕುಚಿಸಲಾಗಿದೆ</string>
     <string name="vfs_compact_done_text">ಅಳಿಸಿದ ಫೈಲ್‌ಗಳ ಜಾಗ ಮತ್ತೆ ಖಾಲಿಯಾಗಿದೆ.</string>
+    <string name="vfs_compact_not_shrunk_note">ಸಂಗ್ರಹಣೆ ಫೈಲ್ ಅನ್ನು ಚಿಕ್ಕದಾಗಿಸಲು ಆಗಲಿಲ್ಲ. ಇದು Android ನಲ್ಲಿ SQLite / SQLCipher ನ ತಿಳಿದಿರುವ ಮಿತಿ: 2 GB ಗಿಂತ ದೊಡ್ಡ ಫೈಲ್‌ಗಳನ್ನು ಎಂದಿಗೂ ಚಿಕ್ಕದಾಗಿಸಲಾಗುವುದಿಲ್ಲ. ನಿಮ್ಮ ಡೇಟಾ ಸಂಪೂರ್ಣ ಮತ್ತು ಸುರಕ್ಷಿತವಾಗಿದೆ. ಫೈಲ್‌ನೊಳಗಿನ ಖಾಲಿ ಜಾಗವನ್ನು ಹೊಸ ಫೈಲ್‌ಗಳಿಗೆ ಮತ್ತೆ ಬಳಸಲಾಗುತ್ತದೆ.</string>
     <string name="vfs_compact_no_space_text">ಫೋನ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಖಾಲಿ ಜಾಗವಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ. ಕೆಲವು ಫೈಲ್‌ಗಳನ್ನು ಅಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="vfs_compact_try_again">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="vfs_compact_restart_button">ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಸಂಕುಚಿಸಿ</string>

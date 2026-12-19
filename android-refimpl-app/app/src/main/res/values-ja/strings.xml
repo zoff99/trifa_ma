@@ -551,6 +551,7 @@
     <string name="vfs_compact_keep_open">TRIfA を開いたままにしてください。中断されても何も失われません。ストレージは元のままです。</string>
     <string name="vfs_compact_done_title">ストレージを圧縮しました</string>
     <string name="vfs_compact_done_text">削除したファイルの領域が再び空きました。</string>
+    <string name="vfs_compact_not_shrunk_note">ストレージファイルを小さくできませんでした。これは Android 上の SQLite / SQLCipher の既知の制限です：2 GB を超えるファイルは短くされません。データはすべて揃っていて安全です。ファイル内の空き領域は新しいファイルに再利用されます。</string>
     <string name="vfs_compact_no_space_text">スマートフォンの空き容量が足りません。何も変更されていません。ファイルをいくつか削除してもう一度お試しください。</string>
     <string name="vfs_compact_try_again">再試行</string>
     <string name="vfs_compact_restart_button">再起動して圧縮</string>

@@ -575,6 +575,7 @@
     <string name="vfs_compact_keep_open">TRIfA را باز نگه دارید. اگر قطع شود، چیزی از دست نمی‌رود: حافظه همان‌طور که بود می‌ماند.</string>
     <string name="vfs_compact_done_title">حافظه فشرده شد</string>
     <string name="vfs_compact_done_text">فضای فایل‌های حذف‌شده دوباره آزاد است.</string>
+    <string name="vfs_compact_not_shrunk_note">فایل ذخیره‌سازی کوچک‌تر نشد. این یک محدودیت شناخته‌شده SQLite / SQLCipher در Android است: فایل‌های بزرگ‌تر از 2 GB هرگز کوتاه نمی‌شوند. داده‌های شما کامل و امن هستند. فضای خالی داخل فایل دوباره برای فایل‌های جدید استفاده می‌شود.</string>
     <string name="vfs_compact_no_space_text">فضای آزاد کافی در گوشی نیست. چیزی تغییر نکرد. چند فایل را حذف کنید و دوباره تلاش کنید.</string>
     <string name="vfs_compact_try_again">تلاش دوباره</string>
     <string name="vfs_compact_restart_button">راه‌اندازی مجدد و فشرده‌سازی</string>

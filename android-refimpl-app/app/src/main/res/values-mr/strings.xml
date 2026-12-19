@@ -553,6 +553,7 @@
     <string name="vfs_compact_keep_open">TRIfA उघडे ठेवा. खंड पडल्यास काहीही हरवत नाही: स्टोरेज आधीसारखेच राहते.</string>
     <string name="vfs_compact_done_title">स्टोरेज संक्षिप्त झाले</string>
     <string name="vfs_compact_done_text">हटवलेल्या फाइल्सची जागा पुन्हा मोकळी आहे.</string>
+    <string name="vfs_compact_not_shrunk_note">स्टोरेज फाइल लहान करता आली नाही. ही Android वरील SQLite / SQLCipher ची ज्ञात मर्यादा आहे: 2 GB पेक्षा मोठ्या फाइल्स कधीही लहान केल्या जात नाहीत. तुमचा डेटा पूर्ण आणि सुरक्षित आहे. फाइलमधील मोकळी जागा नवीन फाइल्ससाठी पुन्हा वापरली जाते.</string>
     <string name="vfs_compact_no_space_text">फोनवर पुरेशी मोकळी जागा नाही. काहीही बदलले नाही. काही फाइल्स हटवा आणि पुन्हा प्रयत्न करा.</string>
     <string name="vfs_compact_try_again">पुन्हा प्रयत्न करा</string>
     <string name="vfs_compact_restart_button">रीस्टार्ट करा आणि संक्षिप्त करा</string>

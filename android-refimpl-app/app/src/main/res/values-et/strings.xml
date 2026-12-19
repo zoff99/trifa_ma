@@ -553,6 +553,7 @@
     <string name="vfs_compact_keep_open">Hoia TRIfA avatuna. Katkestamisel ei lähe midagi kaduma: salvesti jääb nagu oli.</string>
     <string name="vfs_compact_done_title">Salvesti tihendatud</string>
     <string name="vfs_compact_done_text">Kustutatud failide ruum on jälle vaba.</string>
+    <string name="vfs_compact_not_shrunk_note">Salvestusfaili ei õnnestunud väiksemaks teha. See on SQLite / SQLCipheri teadaolev piirang Androidis: üle 2 GB faile ei lühendata kunagi. Sinu andmed on täielikud ja turvalised. Faili sees olevat vaba ruumi kasutatakse uute failide jaoks uuesti.</string>
     <string name="vfs_compact_no_space_text">Telefonis pole piisavalt vaba ruumi. Midagi ei muudetud. Kustuta mõned failid ja proovi uuesti.</string>
     <string name="vfs_compact_try_again">Proovi uuesti</string>
     <string name="vfs_compact_restart_button">Taaskäivita ja tihenda</string>

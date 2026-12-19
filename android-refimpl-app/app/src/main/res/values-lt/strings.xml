@@ -564,6 +564,7 @@
     <string name="vfs_compact_keep_open">Neuždarykite TRIfA. Jei nutrūktų, niekas neprarandama: saugykla lieka tokia, kokia buvo.</string>
     <string name="vfs_compact_done_title">Saugykla suspausta</string>
     <string name="vfs_compact_done_text">Ištrintų failų vieta vėl laisva.</string>
+    <string name="vfs_compact_not_shrunk_note">Saugyklos failo nepavyko sumažinti. Tai žinomas SQLite / SQLCipher apribojimas Android sistemoje: didesni nei 2 GB failai niekada netrumpinami. Jūsų duomenys yra išsamūs ir saugūs. Laisva vieta failo viduje vėl naudojama naujiems failams.</string>
     <string name="vfs_compact_no_space_text">Telefone nepakanka laisvos vietos. Niekas nepakeista. Ištrinkite kelis failus ir bandykite dar kartą.</string>
     <string name="vfs_compact_try_again">Bandyti dar kartą</string>
     <string name="vfs_compact_restart_button">Paleisti iš naujo ir suspausti</string>

@@ -560,6 +560,7 @@
     <string name="vfs_compact_keep_open">Κρατήστε το TRIfA ανοιχτό. Αν διακοπεί, δεν χάνεται τίποτα: η αποθήκευση μένει όπως ήταν.</string>
     <string name="vfs_compact_done_title">Η αποθήκευση συμπιέστηκε</string>
     <string name="vfs_compact_done_text">Ο χώρος των διαγραμμένων αρχείων είναι ξανά ελεύθερος.</string>
+    <string name="vfs_compact_not_shrunk_note">Το αρχείο αποθήκευσης δεν μπόρεσε να μικρύνει. Αυτό είναι γνωστό όριο του SQLite / SQLCipher στο Android: αρχεία μεγαλύτερα από 2 GB δεν μικραίνουν ποτέ. Τα δεδομένα σας είναι πλήρη και ασφαλή. Ο ελεύθερος χώρος μέσα στο αρχείο χρησιμοποιείται ξανά για νέα αρχεία.</string>
     <string name="vfs_compact_no_space_text">Δεν υπάρχει αρκετός ελεύθερος χώρος στο τηλέφωνο. Δεν άλλαξε τίποτα. Διαγράψτε μερικά αρχεία και δοκιμάστε ξανά.</string>
     <string name="vfs_compact_try_again">Δοκιμάστε ξανά</string>
     <string name="vfs_compact_restart_button">Επανεκκίνηση και συμπίεση</string>

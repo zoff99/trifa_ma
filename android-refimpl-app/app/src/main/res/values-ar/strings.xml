@@ -586,6 +586,7 @@
     <string name="vfs_compact_keep_open">أبقِ TRIfA مفتوحا. إذا توقف، لا يضيع شيء: يبقى التخزين كما كان.</string>
     <string name="vfs_compact_done_title">تم ضغط التخزين</string>
     <string name="vfs_compact_done_text">أصبحت مساحة الملفات المحذوفة متاحة من جديد.</string>
+    <string name="vfs_compact_not_shrunk_note">تعذّر تصغير ملف التخزين. هذا قيد معروف في SQLite / SQLCipher على Android: الملفات الأكبر من 2 GB لا يتم تقصيرها أبدًا. بياناتك كاملة وآمنة. المساحة الحرة داخل الملف تُستخدم مجددًا للملفات الجديدة.</string>
     <string name="vfs_compact_no_space_text">لا توجد مساحة فارغة كافية في الهاتف. لم يتغير شيء. احذف بعض الملفات وحاول مرة أخرى.</string>
     <string name="vfs_compact_try_again">حاول مرة أخرى</string>
     <string name="vfs_compact_restart_button">إعادة التشغيل والضغط</string>

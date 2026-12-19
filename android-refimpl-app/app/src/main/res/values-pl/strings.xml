@@ -565,6 +565,7 @@
     <string name="vfs_compact_keep_open">Nie zamykaj TRIfA. Jeśli zostanie przerwane, nic nie zginie: pamięć pozostanie bez zmian.</string>
     <string name="vfs_compact_done_title">Pamięć skompaktowana</string>
     <string name="vfs_compact_done_text">Miejsce po usuniętych plikach jest znowu wolne.</string>
+    <string name="vfs_compact_not_shrunk_note">Nie udało się zmniejszyć pliku pamięci. To znane ograniczenie SQLite / SQLCipher na Androidzie: pliki większe niż 2 GB nigdy nie są skracane. Twoje dane są kompletne i bezpieczne. Wolne miejsce w pliku jest ponownie używane dla nowych plików.</string>
     <string name="vfs_compact_no_space_text">W telefonie brakuje wolnego miejsca. Nic nie zostało zmienione. Usuń kilka plików i spróbuj ponownie.</string>
     <string name="vfs_compact_try_again">Spróbuj ponownie</string>
     <string name="vfs_compact_restart_button">Uruchom ponownie i kompaktuj</string>

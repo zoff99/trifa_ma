@@ -575,6 +575,7 @@
     <string name="vfs_compact_keep_open">Lass TRIfA offen. Wird es unterbrochen, geht nichts verloren: der Speicher bleibt wie er war.</string>
     <string name="vfs_compact_done_title">Speicher verdichtet</string>
     <string name="vfs_compact_done_text">Der Platz gelöschter Dateien ist wieder frei.</string>
+    <string name="vfs_compact_not_shrunk_note">Die Speicherdatei konnte nicht kleiner werden. Das ist eine bekannte Grenze von SQLite / SQLCipher unter Android: Dateien größer als 2 GB werden nie gekürzt. Deine Daten sind vollständig und sicher. Der freie Platz in der Datei wird für neue Dateien wieder verwendet.</string>
     <string name="vfs_compact_no_space_text">Auf dem Telefon ist nicht genug Speicher frei. Es wurde nichts geändert. Lösche einige Dateien und versuche es erneut.</string>
     <string name="vfs_compact_try_again">Erneut versuchen</string>
     <string name="vfs_compact_restart_button">Neu starten und verdichten</string>

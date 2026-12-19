@@ -592,6 +592,7 @@
     <string name="vfs_compact_keep_open">请保持 TRIfA 打开。如果中断，不会丢失任何内容：存储保持原样。</string>
     <string name="vfs_compact_done_title">存储已压缩</string>
     <string name="vfs_compact_done_text">已删除文件的空间已重新释放。</string>
+    <string name="vfs_compact_not_shrunk_note">存储文件无法变小。这是 Android 上 SQLite / SQLCipher 的已知限制：大于 2 GB 的文件永远不会被缩短。您的数据完整且安全。文件内的空闲空间会被重新用于新文件。</string>
     <string name="vfs_compact_no_space_text">手机可用空间不足。没有任何更改。请删除一些文件后重试。</string>
     <string name="vfs_compact_try_again">重试</string>
     <string name="vfs_compact_restart_button">重新启动并压缩</string>

@@ -586,6 +586,7 @@
     <string name="vfs_compact_keep_open">Не закрывайте TRIfA. Если процесс прервётся, ничего не потеряется: хранилище останется прежним.</string>
     <string name="vfs_compact_done_title">Хранилище сжато</string>
     <string name="vfs_compact_done_text">Место удалённых файлов снова свободно.</string>
+    <string name="vfs_compact_not_shrunk_note">Файл хранилища не удалось уменьшить. Это известное ограничение SQLite / SQLCipher на Android: файлы больше 2 GB никогда не укорачиваются. Ваши данные полны и в безопасности. Свободное место внутри файла снова используется для новых файлов.</string>
     <string name="vfs_compact_no_space_text">На телефоне недостаточно свободного места. Ничего не изменено. Удалите несколько файлов и попробуйте снова.</string>
     <string name="vfs_compact_try_again">Повторить</string>
     <string name="vfs_compact_restart_button">Перезапустить и сжать</string>
