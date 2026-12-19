@@ -148,16 +148,21 @@ public class FriendListFragment extends Fragment
                     return SWIPE_UNPIN_THRESHOLD;
                 }
                 return SWIPE_PIN_THRESHOLD;
+            }
 
+            @Override
+            public float getSwipeEscapeVelocity(float defaultValue)
+            {
+                // a short fast flick must NOT pin or unpin. only the distance counts:
+                // the row has to be dragged past the threshold for its direction.
+                return Float.MAX_VALUE;
+            }
 
-
-
-
-
-
-
-
-
+            @Override
+            public float getSwipeVelocityThreshold(float defaultValue)
+            {
+                // same as above: never let the finger speed decide the swipe
+                return Float.MAX_VALUE;
             }
 
             @Override
