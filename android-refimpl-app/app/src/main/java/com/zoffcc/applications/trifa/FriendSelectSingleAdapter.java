@@ -41,6 +41,7 @@ import com.zoffcc.applications.sorm.FriendList;
 import com.zoffcc.applications.sorm.GroupDB;
 
 import java.util.List;
+import java.util.Locale;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -49,6 +50,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import static com.zoffcc.applications.trifa.HelperFriend.main_get_friend;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
+import static com.zoffcc.applications.trifa.HelperGroup.group_identifier_short;
 import static com.zoffcc.applications.trifa.HelperRelay.get_pushurl_for_friend;
 import static com.zoffcc.applications.trifa.HelperRelay.get_relay_for_friend;
 import static com.zoffcc.applications.trifa.Identicon.create_avatar_identicon_for_pubkey;
@@ -67,6 +69,8 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
     private static final int VALUE_16 = 16;
     private static final int VALUE_12 = 12;
     private static final float SECTION_TEXT_SIZE_SP = 13f;
+    // "Online \u00B7 1A2B3C", the same separator as in the chats
+    private static final String SHORT_ID_SEPARATOR = " \u00B7 ";
 
 
     private static final int VIEW_TYPE_FRIEND = 0;
@@ -574,14 +578,34 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         // sub text: "Connected" / "Not connected"
         if (holder.f_group_subtext != null)
         {
+            String status = context.getString(R.string.picker_sub_not_connected);
             if (friend_entry.online)
             {
-                holder.f_group_subtext.setText(R.string.picker_sub_connected);
+                status = context.getString(R.string.picker_sub_connected);
             }
-            else
+            holder.f_group_subtext.setText(status + SHORT_ID_SEPARATOR + short_id(friend_entry));
+        }
+    }
+
+    /**
+     * the short key, so two friends or groups with the same name can be told apart:
+     * the first 6 characters of the friend pubkey or the group id, in upper case.
+     * the same short id as in the chats and in the main list.
+     */
+    static String short_id(@NonNull FriendSelectSingle entry)
+    {
+        try
+        {
+            if (entry.getType() == FriendSelectSingle.TYPE_NGC_GROUP)
             {
-                holder.f_group_subtext.setText(R.string.picker_sub_not_connected);
+                return group_identifier_short(entry.pubkey, true);
             }
+            return UiFormat.pubkey_short_for_ui(entry.pubkey, HelperGeneric.PUBKEY_SHORT_UI_ID_LEN).toUpperCase(Locale.ENGLISH);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            return "";
         }
     }
 
@@ -633,14 +657,12 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
             {
                 return;
             }
+            String status = context.getString(R.string.picker_sub_offline);
             if (entry.online)
             {
-                holder.f_sub_text.setText(R.string.picker_sub_online);
+                status = context.getString(R.string.picker_sub_online);
             }
-            else
-            {
-                holder.f_sub_text.setText(R.string.picker_sub_offline);
-            }
+            holder.f_sub_text.setText(status + SHORT_ID_SEPARATOR + short_id(entry));
         }
         catch (Exception e)
         {
