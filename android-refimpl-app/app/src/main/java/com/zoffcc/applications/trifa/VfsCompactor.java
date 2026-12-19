@@ -103,6 +103,58 @@ final class VfsCompactor
         }
     }
 
+    // the state of the compact, for the compact screen
+    static final int STATE_IDLE = 0;
+    static final int STATE_RUNNING = 1;
+    static final int STATE_DONE = 2;
+    static final int STATE_NO_SPACE = 3;
+    static final int STATE_FAILED = 4;
+
+    // the steps while it runs, in this order
+    static final int STEP_NONE = 0;
+    static final int STEP_CHECK_SPACE = 1;
+    static final int STEP_PAUSE_TOX = 2;
+    static final int STEP_REWRITE = 3;
+    static final int STEP_SHRINK_LOG = 4;
+    static final int STEP_RESUME_TOX = 5;
+    static final int STEP_FINISHED = 6;
+
+    /**
+     * What the compact does now, or how it ended. get_status() gives a copy,
+     * so the screen can read it without any locking.
+     */
+    static final class Status
+    {
+        int state = STATE_IDLE;
+        int step = STEP_NONE;
+        long started_ms = 0L;
+        long finished_ms = 0L;
+        long bytes_before = 0L;
+        long bytes_after = 0L;
+        long kept_bytes = 0L;
+        long space_needed_bytes = 0L;
+        long space_free_bytes = 0L;
+
+        Status copy()
+        {
+            final Status c = new Status();
+            c.state = state;
+            c.step = step;
+            c.started_ms = started_ms;
+            c.finished_ms = finished_ms;
+            c.bytes_before = bytes_before;
+            c.bytes_after = bytes_after;
+            c.kept_bytes = kept_bytes;
+            c.space_needed_bytes = space_needed_bytes;
+            c.space_free_bytes = space_free_bytes;
+            return c;
+        }
+    }
+
+    // guards "status": written by the compact thread, read by the screen
+    private static final Object status_lock = new Object();
+    private static final Status status = new Status();
+
     interface Listener
     {
         /**
@@ -128,6 +180,42 @@ final class VfsCompactor
     static boolean is_running()
     {
         return running.get();
+    }
+
+    /**
+     * A copy of what the compact does now, or how it ended.
+     */
+    static Status get_status()
+    {
+        synchronized (status_lock)
+        {
+            return status.copy();
+        }
+    }
+
+    /**
+     * Forget the result of the last compact (after the screen showed it).
+     * Does nothing while a compact runs.
+     */
+    static void reset()
+    {
+        synchronized (status_lock)
+        {
+            if (status.state != STATE_RUNNING)
+            {
+                status.state = STATE_IDLE;
+                status.step = STEP_NONE;
+            }
+        }
+    }
+
+    private static void set_step(int step)
+    {
+        synchronized (status_lock)
+        {
+            status.step = step;
+        }
+        Log.i(TAG, "step:" + step);
     }
 
     /**
@@ -195,6 +283,18 @@ final class VfsCompactor
                 long space_needed_bytes = 0L;
                 long space_free_bytes = 0L;
                 final long bytes_before = container_size_bytes(app_context);
+                synchronized (status_lock)
+                {
+                    status.state = STATE_RUNNING;
+                    status.step = STEP_CHECK_SPACE;
+                    status.started_ms = System.currentTimeMillis();
+                    status.finished_ms = 0L;
+                    status.bytes_before = bytes_before;
+                    status.bytes_after = 0L;
+                    status.kept_bytes = 0L;
+                    status.space_needed_bytes = 0L;
+                    status.space_free_bytes = 0L;
+                }
 
                 try
                 {
@@ -203,11 +303,13 @@ final class VfsCompactor
 
                     // wake the tox thread up, then stop it. while the flag is
                     // set it can not go back to battery saving sleep.
+                    set_step(STEP_PAUSE_TOX);
                     trigger_proper_wakeup_outside_tox_service_thread("VFS_COMPACT");
                     HALT_TOX_THREAD = true;
                     // let the running tox iteration finish
                     Thread.sleep(HALT_TOX_THREAD_SLEEP_MS);
 
+                    set_step(STEP_REWRITE);
                     compact_with_temp_file(app_context);
                     success = true;
                 }
@@ -227,7 +329,30 @@ final class VfsCompactor
                 finally
                 {
                     // ALWAYS let the tox thread run again, also after an error
+                    set_step(STEP_RESUME_TOX);
                     HALT_TOX_THREAD = false;
+                    final long bytes_after_now = container_size_bytes(app_context);
+                    synchronized (status_lock)
+                    {
+                        if (success)
+                        {
+                            status.state = STATE_DONE;
+                        }
+                        else if (space_needed_bytes > 0L)
+                        {
+                            status.state = STATE_NO_SPACE;
+                        }
+                        else
+                        {
+                            status.state = STATE_FAILED;
+                        }
+                        status.step = STEP_FINISHED;
+                        status.finished_ms = System.currentTimeMillis();
+                        status.bytes_after = bytes_after_now;
+                        status.space_needed_bytes = space_needed_bytes;
+                        status.space_free_bytes = space_free_bytes;
+                    }
+                    // only now: the screen never sees "not running" without a result
                     running.set(false);
                 }
 
@@ -295,6 +420,10 @@ final class VfsCompactor
     private static void check_free_space(Context context) throws NotEnoughSpaceException
     {
         final SpaceInfo info = read_space_info(context);
+        synchronized (status_lock)
+        {
+            status.kept_bytes = info.kept_bytes;
+        }
         if (!info.is_enough_space())
         {
             throw new NotEnoughSpaceException(info.needed_bytes, Math.max(0L, info.free_bytes));
@@ -330,6 +459,7 @@ final class VfsCompactor
      */
     private static void undo_temp_file_settings(long old_default_page_size)
     {
+        set_step(STEP_SHRINK_LOG);
         try
         {
             vfs.execSQL("PRAGMA temp_store = DEFAULT;");
