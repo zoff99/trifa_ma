@@ -50,6 +50,8 @@ final class VfsCompactor
     private static final long RETRY_WAIT_MS = 1500L;
     // the storage file may have a write ahead log file next to it
     private static final String WAL_FILE_EXTENSION = "-wal";
+    // and a shared memory file (the index of the write ahead log)
+    private static final String SHM_FILE_EXTENSION = "-shm";
 
     // VACUUM builds a full copy of the storage. SQLCipher is built with
     // SQLITE_TEMP_STORE=2, so by default this copy is kept in RAM: a storage
@@ -249,8 +251,9 @@ final class VfsCompactor
             final String path = context.getDir("vfs", Context.MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_VFS_NAME;
             final long main_bytes = new File(path).length();
             final long wal_bytes = new File(path + WAL_FILE_EXTENSION).length();
-            return "main_file=" + main_bytes + " wal_file=" + wal_bytes + " sum=" + (main_bytes + wal_bytes) + " " +
-                   stat_for_log(path);
+            final long shm_bytes = new File(path + SHM_FILE_EXTENSION).length();
+            return "main_file=" + main_bytes + " wal_file=" + wal_bytes + " shm_file=" + shm_bytes + " sum=" +
+                   (main_bytes + wal_bytes) + " " + stat_for_log(path);
         }
         catch (Exception e)
         {
