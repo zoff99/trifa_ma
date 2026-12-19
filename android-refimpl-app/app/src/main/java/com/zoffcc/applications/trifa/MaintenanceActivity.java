@@ -2421,6 +2421,23 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         }
     }
 
+    /** Deletes the unencrypted temp file of the profile export, if it is there. Never throws. */
+    private static void delete_unencrypted_export_temp_file(final String path)
+    {
+        try
+        {
+            final File f = new File(path);
+            if (f.exists() && (!f.delete()))
+            {
+                Log.i(TAG, "delete_unencrypted_export_temp_file:could not delete");
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /**
      * Helper method to handle the actual export logic, preventing code duplication.
      */
@@ -2476,6 +2493,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                         {
                             e.printStackTrace();
                             showError(activity, activity.getString(R.string.export_failed) + " " + e.getMessage());
+                        }
+                        finally
+                        {
+                            // the temp file holds the profile WITHOUT encryption: it must never stay,
+                            // also not when the export failed
+                            delete_unencrypted_export_temp_file(tempFilePath);
                         }
                     }
 
