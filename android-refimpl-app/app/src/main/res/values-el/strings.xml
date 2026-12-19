@@ -945,6 +945,10 @@
     <string name="history_title">Κατάσταση εφαρμογής 24h</string>
     <string name="friend_list_please_wait">Περιμένετε ...</string>
     <string name="friend_list_pinned">Καρφιτσωμένο</string>
+    <string name="unpin_sheet_title">Ξεκαρφίτσωμα του %1$s;</string>
+    <string name="unpin_sheet_meta">Επιστρέφει στη συνηθισμένη του θέση στη λίστα.</string>
+    <string name="unpin_sheet_unpin">Ξεκαρφίτσωμα</string>
+    <string name="unpin_sheet_keep">Να μείνει καρφιτσωμένο</string>
     <string name="friend_select_nothing">Τίποτα για επιλογή</string>
     <string name="friend_select_group_tag">ΟΜΑΔΑ</string>
     <string name="gas_mute_play">Σίγαση/Αναπαραγωγή</string>

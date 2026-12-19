@@ -946,6 +946,10 @@
     <string name="history_title">Стан застосунку за 24h</string>
     <string name="friend_list_please_wait">Зачекайте ...</string>
     <string name="friend_list_pinned">Закріплено</string>
+    <string name="unpin_sheet_title">Відкріпити %1$s?</string>
+    <string name="unpin_sheet_meta">Елемент повернеться на своє звичайне місце у списку.</string>
+    <string name="unpin_sheet_unpin">Відкріпити</string>
+    <string name="unpin_sheet_keep">Залишити закріпленим</string>
     <string name="friend_select_nothing">Нічого вибирати</string>
     <string name="friend_select_group_tag">ГРУПА</string>
     <string name="gas_mute_play">Без звуку/Грати</string>

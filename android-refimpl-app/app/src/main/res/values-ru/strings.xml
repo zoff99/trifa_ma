@@ -971,6 +971,10 @@
     <string name="history_title">Состояние приложения за 24h</string>
     <string name="friend_list_please_wait">Подождите ...</string>
     <string name="friend_list_pinned">Закреплено</string>
+    <string name="unpin_sheet_title">Открепить %1$s?</string>
+    <string name="unpin_sheet_meta">Элемент вернётся на своё обычное место в списке.</string>
+    <string name="unpin_sheet_unpin">Открепить</string>
+    <string name="unpin_sheet_keep">Оставить закреплённым</string>
     <string name="friend_select_nothing">Нечего выбирать</string>
     <string name="friend_select_group_tag">ГРУППА</string>
     <string name="gas_mute_play">Без звука/Играть</string>

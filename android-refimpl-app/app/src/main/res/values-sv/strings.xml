@@ -957,6 +957,10 @@
     <string name="history_title">Appens tillstånd 24h</string>
     <string name="friend_list_please_wait">Vänta ...</string>
     <string name="friend_list_pinned">Fäst</string>
+    <string name="unpin_sheet_title">Lossa %1$s?</string>
+    <string name="unpin_sheet_meta">Den går tillbaka till sin vanliga plats i listan.</string>
+    <string name="unpin_sheet_unpin">Lossa</string>
+    <string name="unpin_sheet_keep">Behåll fäst</string>
     <string name="friend_select_nothing">Inget att välja</string>
     <string name="friend_select_group_tag">GRUPP</string>
     <string name="gas_mute_play">Tyst/Spela</string>

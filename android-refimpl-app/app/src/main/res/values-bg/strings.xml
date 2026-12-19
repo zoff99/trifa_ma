@@ -938,6 +938,10 @@
     <string name="history_title">Състояние на приложението за 24h</string>
     <string name="friend_list_please_wait">Моля, изчакайте ...</string>
     <string name="friend_list_pinned">Закачено</string>
+    <string name="unpin_sheet_title">Откачване на %1$s?</string>
+    <string name="unpin_sheet_meta">Връща се на обичайното си място в списъка.</string>
+    <string name="unpin_sheet_unpin">Откачи</string>
+    <string name="unpin_sheet_keep">Остави закачено</string>
     <string name="friend_select_nothing">Няма нищо за избор</string>
     <string name="friend_select_group_tag">ГРУПА</string>
     <string name="gas_mute_play">Без звук/Пускане</string>

@@ -949,6 +949,10 @@
     <string name="history_title">Programos būsena 24h</string>
     <string name="friend_list_please_wait">Palaukite ...</string>
     <string name="friend_list_pinned">Prisegta</string>
+    <string name="unpin_sheet_title">Atsegti %1$s?</string>
+    <string name="unpin_sheet_meta">Grįžta į įprastą vietą sąraše.</string>
+    <string name="unpin_sheet_unpin">Atsegti</string>
+    <string name="unpin_sheet_keep">Palikti prisegtą</string>
     <string name="friend_select_nothing">Nėra ką pasirinkti</string>
     <string name="friend_select_group_tag">GRUPĖ</string>
     <string name="gas_mute_play">Nutildyti/Leisti</string>

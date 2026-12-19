@@ -970,6 +970,10 @@
     <string name="history_title">État de l\'application sur 24h</string>
     <string name="friend_list_please_wait">Veuillez patienter ...</string>
     <string name="friend_list_pinned">Épinglé</string>
+    <string name="unpin_sheet_title">Désépingler %1$s ?</string>
+    <string name="unpin_sheet_meta">Il retourne à sa place habituelle dans la liste.</string>
+    <string name="unpin_sheet_unpin">Désépingler</string>
+    <string name="unpin_sheet_keep">Garder épinglé</string>
     <string name="friend_select_nothing">Rien à sélectionner</string>
     <string name="friend_select_group_tag">GROUPE</string>
     <string name="gas_mute_play">Muet/Lecture</string>

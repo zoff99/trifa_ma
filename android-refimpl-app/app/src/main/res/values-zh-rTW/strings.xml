@@ -936,6 +936,10 @@
     <string name="history_title">24h 應用程式狀態</string>
     <string name="friend_list_please_wait">請稍候 ...</string>
     <string name="friend_list_pinned">已釘選</string>
+    <string name="unpin_sheet_title">取消釘選 %1$s?</string>
+    <string name="unpin_sheet_meta">它會回到清單中的正常位置。</string>
+    <string name="unpin_sheet_unpin">取消釘選</string>
+    <string name="unpin_sheet_keep">保持釘選</string>
     <string name="friend_select_nothing">沒有可選擇的項目</string>
     <string name="friend_select_group_tag">群組</string>
     <string name="gas_mute_play">靜音/播放</string>

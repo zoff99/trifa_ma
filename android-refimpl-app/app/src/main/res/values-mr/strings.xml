@@ -938,6 +938,10 @@
     <string name="history_title">24h अ‍ॅप स्थिती</string>
     <string name="friend_list_please_wait">कृपया प्रतीक्षा करा ...</string>
     <string name="friend_list_pinned">पिन केले</string>
+    <string name="unpin_sheet_title">%1$s अनपिन करायचे?</string>
+    <string name="unpin_sheet_meta">ते यादीतील आपल्या नेहमीच्या जागी परत जाईल.</string>
+    <string name="unpin_sheet_unpin">अनपिन करा</string>
+    <string name="unpin_sheet_keep">पिन केलेले ठेवा</string>
     <string name="friend_select_nothing">निवडण्यासाठी काहीही नाही</string>
     <string name="friend_select_group_tag">गट</string>
     <string name="gas_mute_play">म्यूट/प्ले</string>

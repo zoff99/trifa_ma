@@ -977,6 +977,10 @@
     <string name="history_title">24h 应用状态</string>
     <string name="friend_list_please_wait">请稍候 ...</string>
     <string name="friend_list_pinned">已置顶</string>
+    <string name="unpin_sheet_title">取消置顶 %1$s?</string>
+    <string name="unpin_sheet_meta">它会回到列表中的正常位置。</string>
+    <string name="unpin_sheet_unpin">取消置顶</string>
+    <string name="unpin_sheet_keep">保持置顶</string>
     <string name="friend_select_nothing">没有可选择的内容</string>
     <string name="friend_select_group_tag">群组</string>
     <string name="gas_mute_play">静音/播放</string>

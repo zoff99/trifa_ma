@@ -938,6 +938,10 @@
     <string name="history_title">App-toestand 24h</string>
     <string name="friend_list_please_wait">Even geduld ...</string>
     <string name="friend_list_pinned">Vastgezet</string>
+    <string name="unpin_sheet_title">%1$s losmaken?</string>
+    <string name="unpin_sheet_meta">Het gaat terug naar de normale plek in de lijst.</string>
+    <string name="unpin_sheet_unpin">Losmaken</string>
+    <string name="unpin_sheet_keep">Vastgezet laten</string>
     <string name="friend_select_nothing">Niets te selecteren</string>
     <string name="friend_select_group_tag">GROEP</string>
     <string name="gas_mute_play">Dempen/Afspelen</string>

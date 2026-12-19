@@ -936,6 +936,10 @@
     <string name="history_title">24h アプリ状態</string>
     <string name="friend_list_please_wait">お待ちください ...</string>
     <string name="friend_list_pinned">ピン留め</string>
+    <string name="unpin_sheet_title">%1$s の固定を解除しますか?</string>
+    <string name="unpin_sheet_meta">リストの通常の位置に戻ります。</string>
+    <string name="unpin_sheet_unpin">固定を解除</string>
+    <string name="unpin_sheet_keep">固定したままにする</string>
     <string name="friend_select_nothing">選択できるものがありません</string>
     <string name="friend_select_group_tag">グループ</string>
     <string name="gas_mute_play">ミュート/再生</string>

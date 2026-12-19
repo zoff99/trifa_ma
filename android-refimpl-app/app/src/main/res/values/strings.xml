@@ -1096,6 +1096,10 @@
     <string name="history_title">24h App State</string>
     <string name="friend_list_please_wait">Please wait ...</string>
     <string name="friend_list_pinned">Pinned</string>
+    <string name="unpin_sheet_title">Unpin %1$s?</string>
+    <string name="unpin_sheet_meta">It goes back to its normal place in the list.</string>
+    <string name="unpin_sheet_unpin">Unpin</string>
+    <string name="unpin_sheet_keep">Keep pinned</string>
     <string name="friend_select_nothing">Nothing to select</string>
     <string name="friend_select_group_tag">GROUP</string>
     <string name="gas_mute_play">Mute/Play</string>

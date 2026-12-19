@@ -938,6 +938,10 @@
     <string name="history_title">Rakenduse olek 24h</string>
     <string name="friend_list_please_wait">Palun oota ...</string>
     <string name="friend_list_pinned">Kinnitatud</string>
+    <string name="unpin_sheet_title">Kas vabastada %1$s?</string>
+    <string name="unpin_sheet_meta">See naaseb oma tavalisele kohale loendis.</string>
+    <string name="unpin_sheet_unpin">Vabasta</string>
+    <string name="unpin_sheet_keep">Jäta kinnitatuks</string>
     <string name="friend_select_nothing">Pole midagi valida</string>
     <string name="friend_select_group_tag">RÜHM</string>
     <string name="gas_mute_play">Vaigista/Esita</string>

@@ -950,6 +950,10 @@
     <string name="history_title">Stan aplikacji 24h</string>
     <string name="friend_list_please_wait">Proszę czekać ...</string>
     <string name="friend_list_pinned">Przypięte</string>
+    <string name="unpin_sheet_title">Odpiąć %1$s?</string>
+    <string name="unpin_sheet_meta">Wróci na swoje zwykłe miejsce na liście.</string>
+    <string name="unpin_sheet_unpin">Odepnij</string>
+    <string name="unpin_sheet_keep">Pozostaw przypięte</string>
     <string name="friend_select_nothing">Nie ma nic do wybrania</string>
     <string name="friend_select_group_tag">GRUPA</string>
     <string name="gas_mute_play">Wycisz/Odtwarzaj</string>
