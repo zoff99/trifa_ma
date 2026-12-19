@@ -96,6 +96,8 @@
     <string name="pw_change_cancelled">Δεν είχε αλλάξει ακόμα τίποτα. Μπορείτε να ξεκινήσετε ξανά την αλλαγή από τις ρυθμίσεις.</string>
     <string name="pw_change_done">Η προστασία με κωδικό άλλαξε.</string>
     <string name="pw_change_confirm_lock">Επιβεβαιώστε το κλείδωμα οθόνης για να αλλάξετε την προστασία με κωδικό.</string>
+    <string name="export_confirm_lock">Επιβεβαιώστε το κλείδωμα οθόνης για να εμφανιστούν οι κωδικοί σας και να εξαγάγετε τα δεδομένα σας.</string>
+    <string name="lock_check_failed">Δεν ήταν δυνατός ο έλεγχος του κλειδώματος οθόνης.</string>
     <string name="set_password_message_password_invalid">Ο κωδικός έχει μικρό μήκος</string>
     <string name="set_password_message_empty">Ο κωδικός πρόσβασης είναι κενός</string>
     <string name="conference_audio_activity_player_name">Πρόγραμμα αναπαραγωγής διασκέψεων ήχου</string>

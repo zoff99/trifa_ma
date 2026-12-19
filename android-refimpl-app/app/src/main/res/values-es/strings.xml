@@ -45,6 +45,8 @@
     <string name="pw_change_cancelled">Todavía no se había cambiado nada. Puedes volver a iniciar el cambio en los ajustes.</string>
     <string name="pw_change_done">Se cambió la protección con contraseña.</string>
     <string name="pw_change_confirm_lock">Confirma el bloqueo de pantalla para cambiar la protección con contraseña.</string>
+    <string name="export_confirm_lock">Confirma el bloqueo de pantalla para mostrar tus contraseñas y exportar tus datos.</string>
+    <string name="lock_check_failed">No se pudo comprobar el bloqueo de pantalla.</string>
     <string name="title_activity_calling">Llamada</string>
     <string name="title_activity_profile">Perfil</string>
     <string name="title_activity_settings">Ajustes</string>

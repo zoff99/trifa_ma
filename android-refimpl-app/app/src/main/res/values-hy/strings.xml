@@ -41,6 +41,8 @@
     <string name="pw_change_cancelled">Դեռ ոչինչ չէր փոխվել։ Փոփոխությունը կարող եք նորից սկսել կարգավորումներում։</string>
     <string name="pw_change_done">Գաղտնաբառով պաշտպանությունը փոխվեց։</string>
     <string name="pw_change_confirm_lock">Հաստատեք էկրանի կողպումը՝ գաղտնաբառով պաշտպանությունը փոխելու համար։</string>
+    <string name="export_confirm_lock">Հաստատեք էկրանի կողպումը՝ ձեր գաղտնաբառերը ցուցադրելու և տվյալներն արտահանելու համար։</string>
+    <string name="lock_check_failed">Չհաջողվեց ստուգել էկրանի կողպումը։</string>
     <string name="title_activity_profile">Պրոֆիլ</string>
     <string name="title_activity_settings">Կարգավորումներ</string>
     <string name="title_activity_crash">Վթար</string>

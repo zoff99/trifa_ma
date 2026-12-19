@@ -45,6 +45,8 @@
     <string name="pw_change_cancelled">Ничего ещё не было изменено. Вы можете снова начать изменение в настройках.</string>
     <string name="pw_change_done">Защита паролем изменена.</string>
     <string name="pw_change_confirm_lock">Подтвердите блокировку экрана, чтобы изменить защиту паролем.</string>
+    <string name="export_confirm_lock">Подтвердите блокировку экрана, чтобы показать пароли и экспортировать данные.</string>
+    <string name="lock_check_failed">Не удалось проверить блокировку экрана.</string>
     <string name="title_activity_calling">Вызов</string>
     <string name="title_activity_profile">Профиль</string>
     <string name="title_activity_settings">Настройки</string>

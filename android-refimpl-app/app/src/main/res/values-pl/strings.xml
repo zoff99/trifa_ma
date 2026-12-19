@@ -43,6 +43,8 @@
     <string name="pw_change_cancelled">Nic jeszcze nie zostało zmienione. Możesz ponownie rozpocząć zmianę w ustawieniach.</string>
     <string name="pw_change_done">Ochrona hasłem została zmieniona.</string>
     <string name="pw_change_confirm_lock">Potwierdź blokadę ekranu, aby zmienić ochronę hasłem.</string>
+    <string name="export_confirm_lock">Potwierdź blokadę ekranu, aby pokazać hasła i wyeksportować dane.</string>
+    <string name="lock_check_failed">Nie udało się sprawdzić blokady ekranu.</string>
     <string name="set_password_message_password_invalid">Hasło za krótkie</string>
     <string name="set_password_message_empty">Hasło jest puste</string>
     <string name="conference_audio_activity_name">Konferencja audio</string>
