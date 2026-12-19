@@ -39,8 +39,6 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import static com.zoffcc.applications.trifa.MainActivity.getRandomString;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.LEN_TRIFA_AUTOGEN_PASSWORD;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.LEN_TRIFA_MANUAL_PASSWORD_MIN_LEN;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.PREF__DB_secrect_key__user_hash;
 
@@ -158,13 +156,11 @@ public class SetPasswordActivity extends AppCompatActivity
 
     void auto_create_password()
     {
-        // this does NOT need to be crpytographically secure, since it will be saved cleartext
-        // it is just used if the user does not want to set a real password
-
-        // create new key -------------
-        String key = getRandomString(LEN_TRIFA_AUTOGEN_PASSWORD);
+        // used if the user does not want to set a real password. The key is stored in the
+        // preferences, but it still comes from SecureRandom: anyone who gets only the data
+        // files (not the preferences) must not be able to guess it
+        String key = PasswordKeys.new_auto_key();
         settings.edit().putString("DB_secrect_key", key).commit();
-        // create new key -------------
     }
 
     private void check_password_validity()
