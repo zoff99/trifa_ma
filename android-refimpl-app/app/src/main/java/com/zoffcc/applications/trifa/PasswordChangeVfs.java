@@ -119,14 +119,15 @@ final class PasswordChangeVfs
      * For the progress bar: tells the worker how big the journal of the rekey
      * gets. Only reads two numbers. Never throws: the rekey runs anyway.
      */
-    private static void report_expected_journal_size(VirtualFileSystem vfs)
+    private static void report_expected_journal_size(Context c, VirtualFileSystem vfs)
     {
         try
         {
             final long page_count = JournalSize.number_of_json_answer(vfs.rawQuery(SQL_PAGE_COUNT));
             final long page_size = JournalSize.number_of_json_answer(vfs.rawQuery(SQL_PAGE_SIZE));
             PasswordChangeWorker.set_journal_expected_bytes(PasswordChangeWorker.STEP_FILES,
-                                                            JournalSize.expected_bytes(page_count, page_size));
+                                                            JournalSize.expected_bytes_for_file(vfs_file(c), page_count,
+                                                                                                page_size));
         }
         catch (Exception e)
         {
@@ -153,9 +154,10 @@ final class PasswordChangeVfs
         try
         {
             vfs.mount(vfs_file(c).getAbsolutePath(), old_key);
-            report_expected_journal_size(vfs);
             // this thread now holds the only connection: leave WAL mode, then rekey on it
             vfs.execSQL(SQL_JOURNAL_DELETE);
+            // after leaving WAL mode: the WAL is written into the file now, so its size is final
+            report_expected_journal_size(c, vfs);
             vfs.execSQL("PRAGMA rekey = '" + quote(new_key) + "';");
         }
         catch (Exception e)
