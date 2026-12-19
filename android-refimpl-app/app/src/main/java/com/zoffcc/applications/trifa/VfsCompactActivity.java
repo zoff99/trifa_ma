@@ -87,6 +87,9 @@ public class VfsCompactActivity extends AppCompatActivity
     // then still copies the data back, so never show "100 %" too early
     private static final int REWRITE_BAR_LIMIT = 990;
     private static final int REWRITE_PERCENT_LIMIT = 99;
+    // the result shows the info about the SQLite / SQLCipher 2 GB limit only if
+    // the file is still this much bigger than the data that is kept in it
+    private static final long NOT_SHRUNK_MARGIN_BYTES = 64L * 1024L * 1024L;
     private static final long PERCENT = 100L;
     private static final String PERCENT_SIGN = " %";
     private static final String AMOUNT_SEPARATOR = " / ~";
@@ -116,6 +119,7 @@ public class VfsCompactActivity extends AppCompatActivity
     private View row_3;
     private View row_4;
     private TextView note;
+    private View info_box;
     private View progress;
     private View step_open;
     private View step_space;
@@ -578,6 +582,7 @@ public class VfsCompactActivity extends AppCompatActivity
         password_layout.setVisibility(View.GONE);
         rows.setVisibility(View.GONE);
         note.setVisibility(View.GONE);
+        info_box.setVisibility(View.GONE);
         progress.setVisibility(View.VISIBLE);
         button_primary.setVisibility(View.GONE);
         button_secondary.setVisibility(View.GONE);
@@ -725,6 +730,7 @@ public class VfsCompactActivity extends AppCompatActivity
         password_layout.setVisibility(View.GONE);
         progress.setVisibility(View.GONE);
         note.setVisibility(View.GONE);
+        info_box.setVisibility(View.GONE);
         button_primary.setText(R.string.vfs_compact_start_trifa);
         button_primary.setVisibility(View.VISIBLE);
         button_secondary.setVisibility(View.GONE);
@@ -746,6 +752,10 @@ public class VfsCompactActivity extends AppCompatActivity
                 seconds = (s.finished_ms - s.started_ms) / MS_PER_SECOND;
             }
             set_row(row_4, R.string.vfs_compact_row_took, DateUtils.formatElapsedTime(seconds), R.color.chat_text);
+            if (is_file_still_too_big(s))
+            {
+                info_box.setVisibility(View.VISIBLE);
+            }
         }
         else if (s.state == VfsCompactor.STATE_NO_SPACE)
         {
@@ -773,6 +783,22 @@ public class VfsCompactActivity extends AppCompatActivity
                 button_secondary.setVisibility(View.VISIBLE);
             }
         }
+    }
+
+    /**
+     * True if the storage file is still much bigger than the data kept in it.
+     * On Android, SQLite / SQLCipher never makes a file over 2 GB shorter, so
+     * the free space stays inside the file (it is used again for new files).
+     */
+    private static boolean is_file_still_too_big(VfsCompactor.Status s)
+    {
+        if ((s.kept_bytes <= 0L) || (s.bytes_after <= 0L))
+        {
+            return false;
+        }
+        final boolean too_big = (s.bytes_after > (s.kept_bytes + NOT_SHRUNK_MARGIN_BYTES));
+        Log.i(TAG, "is_file_still_too_big:" + too_big + " after=" + s.bytes_after + " kept=" + s.kept_bytes);
+        return too_big;
     }
 
     // ---------------- going on into the app ----------------
@@ -978,6 +1004,7 @@ public class VfsCompactActivity extends AppCompatActivity
         row_4 = findViewById(R.id.vfs_compact_row_4);
         note = findViewById(R.id.vfs_compact_note);
         progress = findViewById(R.id.vfs_compact_progress);
+        info_box = findViewById(R.id.vfs_compact_info);
         step_open = findViewById(R.id.vfs_compact_step_open);
         step_space = findViewById(R.id.vfs_compact_step_space);
         step_rewrite = findViewById(R.id.vfs_compact_step_rewrite);
