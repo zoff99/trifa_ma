@@ -356,6 +356,11 @@ final class VfsCompactor
                     running.set(false);
                 }
 
+                if (listener == null)
+                {
+                    // the compact screen reads the result with get_status()
+                    return;
+                }
                 final long bytes_after = container_size_bytes(app_context);
                 final boolean success_final = success;
                 final String error_final = error_text;

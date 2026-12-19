@@ -308,6 +308,13 @@
         </activity>
 
         <activity
+            android:name=".VfsCompactActivity"
+            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
+            android:exported="false"
+            android:label="@string/vfs_compact_screen_title">
+        </activity>
+
+        <activity
             android:name=".VfsBrowserActivity"
             android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
             android:label="@string/vfs_title">
