@@ -60,8 +60,18 @@ final class PasswordChangeRestart
      */
     static void request_change_and_restart(Context context) throws Exception
     {
+        PasswordChangeState.set_request(context.getApplicationContext());
+        close_and_restart(context);
+    }
+
+    /**
+     * Closes everything (tox, database, files) on a background thread and
+     * starts the app again. Used for the password change and for the
+     * compact of the storage: both must run in a fresh process.
+     */
+    static void close_and_restart(Context context)
+    {
         final Context app_context = context.getApplicationContext();
-        PasswordChangeState.set_request(app_context);
         final Thread t = new Thread(new Runnable()
         {
             @Override
