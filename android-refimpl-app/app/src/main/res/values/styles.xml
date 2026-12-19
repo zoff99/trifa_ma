@@ -114,4 +114,10 @@
         <item name="android:fontFamily">sans-serif</item>
     </style>
 
+    <!-- Switches in the bottom sheets: the accent of the chat screens, not the pink colorAccent of AppTheme. -->
+    <style name="ChatSheetSwitchOverlay" parent="">
+        <item name="colorControlActivated">@color/chat_accent_text</item>
+        <item name="colorAccent">@color/chat_accent_text</item>
+    </style>
+
 </resources>

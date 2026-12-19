@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    One row of a bottom sheet with a switch at the end (for example
+    "Notifications"). Same size and look as chat_sheet_action.xml.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal"
+    android:paddingStart="22dp"
+    android:paddingEnd="16dp">
+
+    <ImageView
+        android:id="@+id/chat_sheet_switch_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginEnd="18dp"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/chat_sheet_switch_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="@color/chat_text"
+        android:textSize="15.5sp" />
+
+    <!-- the row handles the tap: the switch itself only shows the state -->
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/chat_sheet_switch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="false"
+        android:focusable="false"
+        android:theme="@style/ChatSheetSwitchOverlay" />
+</LinearLayout>
