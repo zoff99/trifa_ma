@@ -182,6 +182,27 @@ public class FriendListFragment extends Fragment
                 int position = viewHolder.getBindingAdapterPosition();
                 CombinedFriendsAndConferences cfac = (position == RecyclerView.NO_POSITION) ? null : adapter.getItem(position);
 
+                if (swipeDir == ItemTouchHelper.LEFT)
+                {
+                    // UNPIN: never unpin right away. first put the row back in place,
+                    // then ask with a bottom sheet. only "Unpin" there really unpins.
+                    CombinedFriendsAndConferences to_unpin = null;
+                    if ((cfac != null) && ((swipe_started_item == null) || FriendlistAdapter.same_item(cfac, swipe_started_item)))
+                    {
+                        if (is_item_pinned(cfac))
+                        {
+                            to_unpin = cfac;
+                        }
+                    }
+                    adapter.swipe_remove_visible(position);
+                    add_all_friends_clear_real(0);
+                    if (to_unpin != null)
+                    {
+                        show_unpin_sheet(to_unpin);
+                    }
+                    return;
+                }
+
                 final boolean newPinnedState = (swipeDir == ItemTouchHelper.RIGHT);
                 boolean pin_write_ok = false;
 
@@ -960,6 +981,140 @@ public class FriendListFragment extends Fragment
             hide_loading_progress();
 
             Log.i(TAG, "onResume");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // true if the friend, conference or group of this row is pinned
+    private static boolean is_item_pinned(CombinedFriendsAndConferences item)
+    {
+        if (item == null)
+        {
+            return false;
+        }
+        if (item.is_friend == COMBINED_IS_FRIEND)
+        {
+            return (item.friend_item != null) && item.friend_item.pinned;
+        }
+        if (item.is_friend == COMBINED_IS_CONFERENCE)
+        {
+            return (item.conference_item != null) && item.conference_item.pinned;
+        }
+        if (item.is_friend == COMBINED_IS_GROUP)
+        {
+            return (item.group_item != null) && item.group_item.pinned;
+        }
+        return false;
+    }
+
+    // the name shown in the list: for a friend the alias first, then the name
+    private static String item_display_name(CombinedFriendsAndConferences item)
+    {
+        String name = null;
+        try
+        {
+            if ((item.is_friend == COMBINED_IS_FRIEND) && (item.friend_item != null))
+            {
+                name = item.friend_item.alias_name;
+                if ((name == null) || (name.trim().length() == 0))
+                {
+                    name = item.friend_item.name;
+                }
+            }
+            else if ((item.is_friend == COMBINED_IS_CONFERENCE) && (item.conference_item != null))
+            {
+                name = item.conference_item.name;
+            }
+            else if ((item.is_friend == COMBINED_IS_GROUP) && (item.group_item != null))
+            {
+                name = item.group_item.name;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        if (name == null)
+        {
+            return "";
+        }
+        return name.trim();
+    }
+
+    // asks "Unpin <name>?". "Unpin" unpins, "Keep pinned" or closing the sheet changes nothing.
+    private void show_unpin_sheet(final CombinedFriendsAndConferences item)
+    {
+        try
+        {
+            final Activity activity = getActivity();
+            if ((activity == null) || activity.isFinishing())
+            {
+                return;
+            }
+            final String title = activity.getString(R.string.unpin_sheet_title, item_display_name(item));
+            final TrifaSheet sheet = TrifaSheet.create(activity, title, activity.getString(R.string.unpin_sheet_meta));
+            sheet.danger(R.drawable.sheet_ic_unpin, R.string.unpin_sheet_unpin, new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    unpin_item(item);
+                }
+            });
+            sheet.action(R.drawable.sheet_ic_pin, R.string.unpin_sheet_keep, new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    // nothing to do: the row is already back in place
+                }
+            });
+            sheet.show();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    // writes pinned = false to the DB, then rebuilds the list so the row moves to its normal place
+    private void unpin_item(final CombinedFriendsAndConferences item)
+    {
+        try
+        {
+            if (item.is_friend == COMBINED_IS_FRIEND)
+            {
+                item.friend_item.pinned = false;
+                orma.updateFriendList()
+                        .tox_public_key_stringEq(item.friend_item.tox_public_key_string)
+                        .pinned(false).execute();
+            }
+            else if (item.is_friend == COMBINED_IS_CONFERENCE)
+            {
+                item.conference_item.pinned = false;
+                orma.updateConferenceDB()
+                        .conference_identifierEq(item.conference_item.conference_identifier)
+                        .pinned(false).execute();
+            }
+            else if (item.is_friend == COMBINED_IS_GROUP)
+            {
+                item.group_item.pinned = false;
+                orma.updateGroupDB()
+                        .group_identifierEq(item.group_item.group_identifier)
+                        .pinned(false).execute();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        try
+        {
+            add_all_friends_clear_real(0);
         }
         catch (Exception e)
         {
