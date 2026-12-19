@@ -1,6 +1,7 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
@@ -69,6 +70,39 @@ public class ChatTabs
         }
         selected_tab = tab;
         redraw();
+        scroll_to_selected();
+    }
+
+    /**
+     * With large system text the tabs can be wider than the screen and the
+     * bar scrolls sideways: then make sure the selected tab is visible.
+     * Never throws.
+     */
+    private void scroll_to_selected()
+    {
+        try
+        {
+            final TextView view = tab_views[selected_tab];
+            view.post(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    try
+                    {
+                        view.requestRectangleOnScreen(new Rect(0, 0, view.getWidth(), view.getHeight()), false);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /** Sets the counts of the Media, Files and Voice tabs. */
@@ -92,9 +126,9 @@ public class ChatTabs
                 final SpannableStringBuilder text = new SpannableStringBuilder(context.getString(tab_labels[i]));
                 if (i != MessageListFragment.TAB_ALL)
                 {
-                    text.append(' ');
                     if (counts[i] == COUNT_UNKNOWN)
                     {
+                        text.append(' ');
                         final Drawable pill = context.getDrawable(R.drawable.chat_tab_count_placeholder);
                         pill.setBounds(0, 0, pill.getIntrinsicWidth(), pill.getIntrinsicHeight());
                         final int start = text.length();
@@ -104,7 +138,17 @@ public class ChatTabs
                     }
                     else
                     {
-                        text.append(String.valueOf(counts[i]));
+                        // the count as a small pill on the same line (the pill brings its own gap)
+                        final String count_text = String.valueOf(counts[i]);
+                        final int start = text.length();
+                        text.append(count_text);
+                        text.setSpan(new ChatTabCountSpan(count_text, ChatUI.color(context, selected ?
+                                                                                            R.color.info_accent_soft :
+                                                                                            R.color.chat_ft_track),
+                                                          ChatUI.color(context, selected ? R.color.chat_accent_text :
+                                                                                R.color.chat_metadata),
+                                                          context.getResources().getDisplayMetrics().density), start,
+                                     text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                     }
                 }
                 view.setText(text);
