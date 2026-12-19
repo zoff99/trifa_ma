@@ -5,4 +5,5 @@
     <color name="picker_preview_bg">#F0F2F5</color>
     <color name="picker_tag_bg">#E7F3F1</color>
     <color name="picker_tag_text">#0F5E52</color>
+    <color name="picker_on_header_hint">#B3FFFFFF</color>
 </resources>

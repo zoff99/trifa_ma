@@ -23,6 +23,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
 
 import com.l4digital.fastscroll.FastScrollRecyclerView;
 import com.zoffcc.applications.sorm.FriendList;
@@ -54,11 +56,15 @@ public class FriendSelectSingleActivity extends AppCompatActivity
 
     List<FriendSelectSingle> friends_list;
 
+    // true: invite a friend to a conference or group. false: pick who gets a share.
+    private boolean invite_mode = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.friend_select_single_layout);
+        setup_app_bar();
 
         Log.i(TAG, "onCreate:001");
 
@@ -238,6 +244,42 @@ public class FriendSelectSingleActivity extends AppCompatActivity
             listingsView.setAdapter(adapter);
 
             Log.i(TAG, "onCreate:010");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): back button, title and the status bar color of the app bar. */
+    private void setup_app_bar()
+    {
+        try
+        {
+            final Bundle extras = getIntent().getExtras();
+            invite_mode = (extras != null) && ((extras.getString("conf_id") != null) || (extras.getString("group_id") != null));
+
+            final TextView title = (TextView) findViewById(R.id.picker_title);
+            if (invite_mode)
+            {
+                title.setText(R.string.picker_title_invite);
+            }
+            else
+            {
+                title.setText(R.string.picker_title_send);
+            }
+
+            findViewById(R.id.picker_back).setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    // same as the system back key: nothing picked
+                    finish();
+                }
+            });
+
+            getWindow().setStatusBarColor(getResources().getColor(R.color.main_list_header));
         }
         catch (Exception e)
         {
