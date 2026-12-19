@@ -10,20 +10,18 @@ package com.zoffcc.applications.trifa;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import com.zoffcc.applications.sorm.FriendList;
 
@@ -64,9 +62,10 @@ class AddCallDialog
                 return;
             }
 
-            final Dialog dialog = new Dialog(activity);
-            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-            dialog.setContentView(R.layout.dialog_add_call);
+            // a real bottom sheet: it can be swiped down to close
+            final BottomSheetDialog dialog = new BottomSheetDialog(activity);
+            final View content = LayoutInflater.from(activity).inflate(R.layout.dialog_add_call, null);
+            dialog.setContentView(content);
 
             limit_list_height(activity, dialog);
             fill_friend_list(activity, dialog);
@@ -88,7 +87,8 @@ class AddCallDialog
 
             open_dialog = dialog;
             dialog.show();
-            stretch_to_screen_width(dialog);
+            // let the rounded top corners of call_add_sheet_bg show through
+            ChatMessageSheet.make_sheet_background_transparent(content);
         }
         catch (Exception e)
         {
@@ -225,7 +225,7 @@ class AddCallDialog
         });
     }
 
-    /** Put the sheet at the bottom of the screen. */
+    /** Window settings of the sheet (the bottom sheet places itself at the bottom). */
     private static void setup_window(final Activity activity, final Dialog dialog)
     {
         final Window window = dialog.getWindow();
@@ -235,23 +235,9 @@ class AddCallDialog
             return;
         }
 
-        window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        window.setGravity(Gravity.BOTTOM);
-
         // if the call screen blocks screenshots, the sheet must block them too
         final int activity_flags = activity.getWindow().getAttributes().flags;
         window.addFlags(activity_flags & WindowManager.LayoutParams.FLAG_SECURE);
-    }
-
-    /** This only works after the dialog is shown. */
-    private static void stretch_to_screen_width(final Dialog dialog)
-    {
-        final Window window = dialog.getWindow();
-
-        if (window != null)
-        {
-            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        }
     }
 
     /** Close the sheet if it is open. Safe to call from any thread. */
