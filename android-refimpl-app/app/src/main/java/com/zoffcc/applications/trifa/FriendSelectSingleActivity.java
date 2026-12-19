@@ -22,9 +22,14 @@ package com.zoffcc.applications.trifa;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.text.format.Formatter;
 import android.util.Log;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -68,6 +73,10 @@ public class FriendSelectSingleActivity extends AppCompatActivity
     private FriendSelectSingleAdapter adapter = null;
     // the row the user picked. it is only returned when the confirm button is pressed.
     private FriendSelectSingle picked_entry = null;
+
+    // search: the full list (with section titles), so the shown list can be filtered and restored
+    private final List<FriendSelectSingle> all_entries = new ArrayList<>();
+    private boolean search_open = false;
 
     // what is shared (share only), filled by SharePreview in ShareActivity
     private int share_kind = SharePreview.KIND_NONE;
@@ -147,6 +156,11 @@ public class FriendSelectSingleActivity extends AppCompatActivity
         build_selectable_entries(fl, gr, entries);
 
         show_entries_or_hint(also_offline_friends, also_ngc_groups, fl, gr, entries);
+
+        if (entries.size() > 0)
+        {
+            setup_search();
+        }
     }
 
     /** Part of onCreate(): builds the list of friends and groups to pick from. */
@@ -428,6 +442,162 @@ public class FriendSelectSingleActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
+    }
+
+    /** Part of onCreate(): the search button in the app bar filters the list by name. */
+    private void setup_search()
+    {
+        try
+        {
+            all_entries.clear();
+            all_entries.addAll(friends_list);
+
+            final EditText field = (EditText) findViewById(R.id.picker_search_field);
+            field.addTextChangedListener(new TextWatcher()
+            {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after)
+                {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count)
+                {
+                }
+
+                @Override
+                public void afterTextChanged(Editable s)
+                {
+                    filter_list(s.toString());
+                }
+            });
+
+            findViewById(R.id.picker_search_button).setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    open_search();
+                }
+            });
+            findViewById(R.id.picker_search_close).setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    close_search();
+                }
+            });
+
+            findViewById(R.id.picker_search_button).setVisibility(View.VISIBLE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    private void open_search()
+    {
+        try
+        {
+            search_open = true;
+            final EditText field = (EditText) findViewById(R.id.picker_search_field);
+            findViewById(R.id.picker_title).setVisibility(View.GONE);
+            findViewById(R.id.picker_search_button).setVisibility(View.GONE);
+            field.setVisibility(View.VISIBLE);
+            findViewById(R.id.picker_search_close).setVisibility(View.VISIBLE);
+            field.requestFocus();
+            final InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null)
+            {
+                imm.showSoftInput(field, InputMethodManager.SHOW_IMPLICIT);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    private void close_search()
+    {
+        try
+        {
+            search_open = false;
+            final EditText field = (EditText) findViewById(R.id.picker_search_field);
+            final InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null)
+            {
+                imm.hideSoftInputFromWindow(field.getWindowToken(), 0);
+            }
+            field.setText("");
+            field.setVisibility(View.GONE);
+            findViewById(R.id.picker_search_close).setVisibility(View.GONE);
+            findViewById(R.id.picker_title).setVisibility(View.VISIBLE);
+            findViewById(R.id.picker_search_button).setVisibility(View.VISIBLE);
+            filter_list("");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * shows only the rows whose name contains the search text (upper/lower case does not matter).
+     * a section title stays only if at least one of its rows is shown.
+     */
+    private void filter_list(String query)
+    {
+        try
+        {
+            final String q = query.trim().toLowerCase(Locale.ROOT);
+            final List<FriendSelectSingle> shown = new ArrayList<>();
+            FriendSelectSingle pending_section = null;
+            for (FriendSelectSingle e : all_entries)
+            {
+                if (e.getType() == FriendSelectSingle.TYPE_SEPARATOR)
+                {
+                    pending_section = e;
+                    continue;
+                }
+                final String name = (e.getName() == null) ? "" : e.getName().toLowerCase(Locale.ROOT);
+                if ((q.length() == 0) || name.contains(q))
+                {
+                    if (pending_section != null)
+                    {
+                        shown.add(pending_section);
+                        pending_section = null;
+                    }
+                    shown.add(e);
+                }
+            }
+
+            // friends_list is the list the adapter shows
+            friends_list.clear();
+            friends_list.addAll(shown);
+            if (adapter != null)
+            {
+                adapter.notifyDataSetChanged();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void onBackPressed()
+    {
+        // back closes the search first, a second back leaves the picker
+        if (search_open)
+        {
+            close_search();
+            return;
+        }
+        super.onBackPressed();
     }
 
     /** a tap on a row only picks it. the confirm bar below asks before anything is sent. */
