@@ -22,8 +22,10 @@ package com.zoffcc.applications.trifa;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.format.Formatter;
 import android.util.Log;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.l4digital.fastscroll.FastScrollRecyclerView;
@@ -59,12 +61,19 @@ public class FriendSelectSingleActivity extends AppCompatActivity
     // true: invite a friend to a conference or group. false: pick who gets a share.
     private boolean invite_mode = false;
 
+    // what is shared (share only), filled by SharePreview in ShareActivity
+    private int share_kind = SharePreview.KIND_NONE;
+    private int share_count = 0;
+    private String share_title = null;
+    private long share_bytes = SharePreview.BYTES_UNKNOWN;
+
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.friend_select_single_layout);
         setup_app_bar();
+        setup_share_preview();
 
         Log.i(TAG, "onCreate:001");
 
@@ -280,6 +289,82 @@ public class FriendSelectSingleActivity extends AppCompatActivity
             });
 
             getWindow().setStatusBarColor(getResources().getColor(R.color.main_list_header));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): the card on top that shows what is shared (share only). */
+    private void setup_share_preview()
+    {
+        try
+        {
+            final Bundle extras = getIntent().getExtras();
+            if (invite_mode || (extras == null))
+            {
+                return;
+            }
+            share_kind = extras.getInt(SharePreview.EXTRA_KIND, SharePreview.KIND_NONE);
+            share_count = extras.getInt(SharePreview.EXTRA_COUNT, 0);
+            share_title = extras.getString(SharePreview.EXTRA_TITLE);
+            share_bytes = extras.getLong(SharePreview.EXTRA_BYTES, SharePreview.BYTES_UNKNOWN);
+            if ((share_kind == SharePreview.KIND_NONE) || (share_count < 1))
+            {
+                share_kind = SharePreview.KIND_NONE;
+                return;
+            }
+
+            final ImageView icon = (ImageView) findViewById(R.id.picker_preview_icon);
+            final TextView title = (TextView) findViewById(R.id.picker_preview_title);
+            final TextView sub = (TextView) findViewById(R.id.picker_preview_sub);
+
+            if (share_kind == SharePreview.KIND_TEXT)
+            {
+                icon.setImageResource(R.drawable.picker_ic_text);
+                title.setText(share_title);
+                sub.setText(R.string.picker_preview_text);
+            }
+            else
+            {
+                // "1 file, 2.4 MB" or "3 photos, 7.1 MB". the size only if it is known.
+                int plural = R.plurals.picker_n_files;
+                icon.setImageResource(R.drawable.chat_ic_ft_file);
+                if (share_kind == SharePreview.KIND_PHOTOS)
+                {
+                    plural = R.plurals.picker_n_photos;
+                    icon.setImageResource(R.drawable.chat_ic_ft_image);
+                }
+                final String count_text = getResources().getQuantityString(plural, share_count, share_count);
+
+                String sub_text = count_text;
+                if (share_bytes >= 0)
+                {
+                    sub_text = count_text + ", " + Formatter.formatShortFileSize(this, share_bytes);
+                }
+
+                if ((share_count == 1) && (share_title != null) && (share_title.length() > 0))
+                {
+                    title.setText(share_title);
+                    sub.setText(sub_text);
+                }
+                else
+                {
+                    // several files: the count is the title, the size goes below
+                    title.setText(count_text);
+                    if (share_bytes >= 0)
+                    {
+                        sub.setText(Formatter.formatShortFileSize(this, share_bytes));
+                    }
+                    else
+                    {
+                        sub.setVisibility(View.GONE);
+                    }
+                }
+            }
+
+            findViewById(R.id.picker_preview).setVisibility(View.VISIBLE);
         }
         catch (Exception e)
         {
