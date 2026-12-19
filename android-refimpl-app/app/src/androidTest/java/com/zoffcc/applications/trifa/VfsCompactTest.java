@@ -87,7 +87,9 @@ public class VfsCompactTest
     private static final long POLL_INTERVAL_MS = 200;
     private static final long MS_PER_SECOND = 1000;
 
-    // the screens, as getLocalClassName() gives them
+    // the screens, as getClass().getSimpleName() gives them.
+    // NOT getLocalClassName(): the app id (com.zoffcc.applications.trifama) is not
+    // the java package (com.zoffcc.applications.trifa), so that gives the full name.
     private static final String SCREEN_SET_PASSWORD = "SetPasswordActivity";
     private static final String SCREEN_MAIN = "MainActivity";
     private static final String SCREEN_BROWSER = "VfsBrowserActivity";
@@ -457,7 +459,7 @@ public class VfsCompactTest
             final Activity activity = getActivityInstance();
             if (activity != null)
             {
-                return activity.getLocalClassName();
+                return activity.getClass().getSimpleName();
             }
         }
         catch (Exception e)

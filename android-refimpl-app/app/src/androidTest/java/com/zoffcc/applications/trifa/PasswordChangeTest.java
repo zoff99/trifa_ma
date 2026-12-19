@@ -90,7 +90,9 @@ public class PasswordChangeTest
     private static final long POLL_INTERVAL_MS = 500;
     private static final long MS_PER_SECOND = 1000;
 
-    // the screens, as getLocalClassName() gives them
+    // the screens, as getClass().getSimpleName() gives them.
+    // NOT getLocalClassName(): the app id (com.zoffcc.applications.trifama) is not
+    // the java package (com.zoffcc.applications.trifa), so that gives the full name.
     private static final String SCREEN_SET_PASSWORD = "SetPasswordActivity";
     private static final String SCREEN_CHECK_PASSWORD = "CheckPasswordActivity";
     private static final String SCREEN_PASSWORD_CHANGE = "PasswordChangeActivity";
@@ -503,7 +505,7 @@ public class PasswordChangeTest
             final Activity activity = getActivityInstance();
             if (activity != null)
             {
-                return activity.getLocalClassName();
+                return activity.getClass().getSimpleName();
             }
         }
         catch (Exception e)
