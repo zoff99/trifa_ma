@@ -1,19 +1,14 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
-import android.content.DialogInterface;
-import android.content.Intent;
 import android.graphics.Color;
-import android.net.Uri;
 import android.view.View;
 
 import com.luseen.autolinklibrary.AutoLinkMode;
 import com.luseen.autolinklibrary.AutoLinkOnClickListener;
 import com.luseen.autolinklibrary.EmojiTextViewLinks;
 
-import androidx.appcompat.app.AlertDialog;
 
-import static com.zoffcc.applications.trifa.HelperFriend.add_friend_real;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TOXURL_PATTERN;
 
 /**
@@ -104,103 +99,25 @@ final class ChatTextLinks
             final String text = matchedText.replaceFirst(LEADING_SPACE_REGEX, "");
             if (autoLinkMode == AutoLinkMode.MODE_URL)
             {
-                HelperGeneric.show_open_url_dialog(context, text);
+                LinkSheet.show_url(context, text);
             }
             else if (autoLinkMode == AutoLinkMode.MODE_EMAIL)
             {
-                show_email_dialog(context, context.getString(R.string.link_dialog_title_email), text);
+                LinkSheet.show_email(context, text);
             }
             else if (autoLinkMode == AutoLinkMode.MODE_MENTION)
             {
-                HelperGeneric.show_open_url_dialog(context, TWITTER_URL + text.replaceFirst(MENTION_PREFIX_REGEX, ""));
+                LinkSheet.show_url(context, TWITTER_URL + text.replaceFirst(MENTION_PREFIX_REGEX, ""));
             }
             else if (autoLinkMode == AutoLinkMode.MODE_HASHTAG)
             {
-                HelperGeneric.show_open_url_dialog(context, TWITTER_HASHTAG_URL + text.replaceFirst(HASHTAG_PREFIX_REGEX, ""));
+                LinkSheet.show_url(context, TWITTER_HASHTAG_URL + text.replaceFirst(HASHTAG_PREFIX_REGEX, ""));
             }
             else if (autoLinkMode == AutoLinkMode.MODE_CUSTOM)
             {
                 // tox: urls
-                show_toxid_dialog(context, context.getString(R.string.link_dialog_title_toxid), text);
+                LinkSheet.show_toxid(context, text);
             }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    /** Asks "Send email?" and then opens the email app for this address. */
-    static void show_email_dialog(final Context c, final String title, final String email_addr)
-    {
-        try
-        {
-            final AlertDialog.Builder builder = new AlertDialog.Builder(c);
-            builder.setMessage(email_addr).setTitle(title).setCancelable(false);
-            builder.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
-            {
-                public void onClick(DialogInterface dialog, int id)
-                {
-                    try
-                    {
-                        Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email_addr, null));
-                        emailIntent.setType("message/rfc822");
-                        c.startActivity(Intent.createChooser(emailIntent, null));
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                    dialog.dismiss();
-                }
-            });
-            builder.setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener()
-            {
-                public void onClick(DialogInterface dialog, int id)
-                {
-                }
-            });
-            final AlertDialog alert = builder.create();
-            alert.show();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-    /** Asks "Add ToxID as friend?" and then sends the friend request. */
-    static void show_toxid_dialog(final Context c, final String title, final String toxid)
-    {
-        try
-        {
-            final AlertDialog.Builder builder = new AlertDialog.Builder(c);
-            builder.setMessage(toxid.toUpperCase()).setTitle(title).setCancelable(false);
-            builder.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
-            {
-                public void onClick(DialogInterface dialog, int id)
-                {
-                    try
-                    {
-                        String friend_tox_id = toxid.toUpperCase().replace(" ", "").
-                                replaceFirst("tox:", "").replaceFirst("TOX:", "").replaceFirst("Tox:", "");
-                        add_friend_real(friend_tox_id);
-                    }
-                    catch (Exception e)
-                    {
-                        e.printStackTrace();
-                    }
-                    dialog.dismiss();
-                }
-            });
-            builder.setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener()
-            {
-                public void onClick(DialogInterface dialog, int id)
-                {
-                }
-            });
-            final AlertDialog alert = builder.create();
-            alert.show();
         }
         catch (Exception e)
         {
