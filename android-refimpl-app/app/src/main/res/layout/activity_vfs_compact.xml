@@ -112,11 +112,11 @@
             android:visibility="gone">
 
             <include
-                android:id="@+id/vfs_compact_step_space"
+                android:id="@+id/vfs_compact_step_open"
                 layout="@layout/password_change_step" />
 
             <include
-                android:id="@+id/vfs_compact_step_pause"
+                android:id="@+id/vfs_compact_step_space"
                 layout="@layout/password_change_step" />
 
             <include
@@ -140,7 +140,7 @@
                 layout="@layout/password_change_step" />
 
             <include
-                android:id="@+id/vfs_compact_step_resume"
+                android:id="@+id/vfs_compact_step_close"
                 layout="@layout/password_change_step" />
 
             <TextView

@@ -9,6 +9,7 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -17,9 +18,12 @@ import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.google.android.material.textfield.TextInputLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -27,17 +31,25 @@ import androidx.core.widget.ImageViewCompat;
 
 /**
  * The screen that compacts the encrypted storage (frees the space of
- * deleted files). Opened from the menu of the storage browser.
- * <p>
+ * deleted files). It is used twice:
+ * <ol>
+ * <li>In the running app (opened from the storage browser menu): it shows
+ * the numbers, and "Restart and compact" stores a request and restarts
+ * the app. While the app runs, the storage file can not get smaller:
+ * every thread keeps its own connection to the storage open.</li>
+ * <li>At the next app start (opened by StartMainActivityWrapper with
+ * EXTRA_AT_START, before anything has opened the storage): the phone's
+ * screen lock, then the password (only in password mode), then the
+ * compact, then the result. "Start TRIfA" goes on into the app.</li>
+ * </ol>
  * The work is done by VfsCompactor on its own thread; this screen only
- * shows the numbers, starts it, and reads its progress every
- * POLL_INTERVAL_MS. So turning the phone or leaving the screen does not
- * disturb the compact: when the screen comes back it shows the progress
- * or the result again.
+ * starts it and reads its progress every POLL_INTERVAL_MS.
  * <p>
  * Screens (the "mode"):
  * <ul>
- * <li>MODE_START: the numbers and the "Compact" button</li>
+ * <li>MODE_START: the numbers and "Restart and compact" (running app)</li>
+ * <li>MODE_WAIT_LOCK: the phone's screen lock check is open</li>
+ * <li>MODE_PASSWORD: the password, before the compact (password mode only)</li>
  * <li>MODE_RUNNING: the list of steps</li>
  * <li>MODE_DONE: it worked, with the sizes before and after</li>
  * <li>MODE_NO_SPACE: it did not start, the phone has too little free space</li>
@@ -48,11 +60,22 @@ public class VfsCompactActivity extends AppCompatActivity
 {
     private static final String TAG = "trifa.VfsCompactAct";
 
+    /** Set by StartMainActivityWrapper: this is the app start with a compact request. */
+    static final String EXTRA_AT_START = "vfs_compact_at_start";
+
     private static final int MODE_START = 1;
-    private static final int MODE_RUNNING = 2;
-    private static final int MODE_DONE = 3;
-    private static final int MODE_NO_SPACE = 4;
-    private static final int MODE_FAILED = 5;
+    private static final int MODE_WAIT_LOCK = 2;
+    private static final int MODE_PASSWORD = 3;
+    private static final int MODE_RUNNING = 4;
+    private static final int MODE_DONE = 5;
+    private static final int MODE_NO_SPACE = 6;
+    private static final int MODE_FAILED = 7;
+
+    /** Request code of the phone's screen lock check (the password change uses 4576). */
+    private static final int REQUEST_CODE_DEVICE_LOCK = 4577;
+    /** Saved over a recreation of this screen (for example when the phone turns). */
+    private static final String STATE_LOCK_CONFIRMED = "vfs_compact_lock_confirmed";
+    private static final String STATE_LOCK_CHECK_OPEN = "vfs_compact_lock_check_open";
 
     /** How often the progress is read while it runs. */
     private static final long POLL_INTERVAL_MS = 300;
@@ -62,10 +85,21 @@ public class VfsCompactActivity extends AppCompatActivity
     private static final String VALUE_UNKNOWN = "?";
 
     private int mode = 0;
+    /** True if this is the app start with a compact request (not the running app). */
+    private boolean at_start = false;
+    private boolean device_lock_confirmed = false;
+    private boolean device_lock_check_open = false;
+    /**
+     * The storage key of this compact. Only in memory, never saved or logged.
+     * After the compact it opens the app without asking for the password again.
+     */
+    private String db_key = null;
 
     private ImageView icon;
     private TextView title;
     private TextView text;
+    private TextInputLayout password_layout;
+    private EditText password_field;
     private View rows;
     private View row_1;
     private View row_2;
@@ -73,12 +107,12 @@ public class VfsCompactActivity extends AppCompatActivity
     private View row_4;
     private TextView note;
     private View progress;
+    private View step_open;
     private View step_space;
-    private View step_pause;
     private View step_rewrite;
     private View rewrite_bar;
     private View step_shrink;
-    private View step_resume;
+    private View step_close;
     private TextView elapsed;
     private Button button_primary;
     private Button button_secondary;
@@ -109,6 +143,17 @@ public class VfsCompactActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         try
         {
+            at_start = getIntent().getBooleanExtra(EXTRA_AT_START, false);
+            if (at_start)
+            {
+                // a password is typed here: no screenshots, not in the list of recent apps
+                getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            }
+            if (savedInstanceState != null)
+            {
+                device_lock_confirmed = savedInstanceState.getBoolean(STATE_LOCK_CONFIRMED, false);
+                device_lock_check_open = savedInstanceState.getBoolean(STATE_LOCK_CHECK_OPEN, false);
+            }
             setContentView(R.layout.activity_vfs_compact);
             find_views();
             setup_buttons();
@@ -119,6 +164,14 @@ public class VfsCompactActivity extends AppCompatActivity
             e.printStackTrace();
             finish();
         }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out_state)
+    {
+        super.onSaveInstanceState(out_state);
+        out_state.putBoolean(STATE_LOCK_CONFIRMED, device_lock_confirmed);
+        out_state.putBoolean(STATE_LOCK_CHECK_OPEN, device_lock_check_open);
     }
 
     @Override
@@ -141,14 +194,19 @@ public class VfsCompactActivity extends AppCompatActivity
     @Override
     public void onBackPressed()
     {
-        if (mode == MODE_RUNNING)
+        if ((mode == MODE_RUNNING) || (mode == MODE_WAIT_LOCK))
         {
             // a compact can not be stopped halfway: stay on this screen
             return;
         }
+        if (mode == MODE_PASSWORD)
+        {
+            skip_and_start_normally();
+            return;
+        }
         if ((mode == MODE_DONE) || (mode == MODE_NO_SPACE) || (mode == MODE_FAILED))
         {
-            leave_after_result();
+            open_app();
             return;
         }
         super.onBackPressed();
@@ -156,7 +214,7 @@ public class VfsCompactActivity extends AppCompatActivity
 
     // ---------------- which screen ----------------
 
-    /** The screen that fits what the compactor does now. */
+    /** The screen that fits what is going on now. */
     private void choose_screen()
     {
         final VfsCompactor.Status s = VfsCompactor.get_status();
@@ -164,15 +222,31 @@ public class VfsCompactActivity extends AppCompatActivity
         {
             show_running(s);
             start_polling();
+            return;
         }
-        else if (is_result(s.state))
+        if (is_result(s.state))
         {
             show_result(s);
+            return;
         }
-        else
+        if (!at_start)
         {
             show_start();
+            return;
         }
+        // the app start with a compact request
+        if (!VfsCompactor.is_request_pending(this))
+        {
+            Log.i(TAG, "choose_screen:no request (any more), start normally");
+            start_app_normally();
+            return;
+        }
+        if ((!device_lock_confirmed) && ask_for_device_lock())
+        {
+            // the phone's screen lock check is open: onActivityResult() goes on
+            return;
+        }
+        after_device_lock();
     }
 
     private static boolean is_result(int state)
@@ -181,7 +255,103 @@ public class VfsCompactActivity extends AppCompatActivity
                (state == VfsCompactor.STATE_FAILED);
     }
 
-    // ---------------- the start screen ----------------
+    // ---------------- the phone's screen lock ----------------
+
+    /**
+     * The compact starts only after the phone's own screen lock (PIN, pattern,
+     * password, fingerprint) was confirmed, the same way as the password change.
+     * Returns true if the check was opened (then wait for onActivityResult()),
+     * false if the phone has no screen lock: then there is nothing to check.
+     */
+    private boolean ask_for_device_lock()
+    {
+        if (device_lock_check_open)
+        {
+            // already open (this screen was recreated meanwhile): wait for its answer
+            mode = MODE_WAIT_LOCK;
+            return true;
+        }
+        final int result = DeviceLockCheck.open(this, REQUEST_CODE_DEVICE_LOCK,
+                                                getString(R.string.vfs_compact_screen_title),
+                                                getString(R.string.vfs_compact_confirm_lock));
+        if (result == DeviceLockCheck.RESULT_NO_LOCK)
+        {
+            device_lock_confirmed = true;
+            return false;
+        }
+        if (result == DeviceLockCheck.RESULT_CHECK_OPENED)
+        {
+            device_lock_check_open = true;
+            mode = MODE_WAIT_LOCK;
+            show_waiting_for_lock();
+            return true;
+        }
+        // a lock is set but could not be checked: never skip the check, no compact
+        Log.i(TAG, "ask_for_device_lock:the lock could not be checked, no compact");
+        VfsCompactor.clear_request(this);
+        Toast.makeText(this, R.string.lock_check_failed, Toast.LENGTH_LONG).show();
+        start_app_normally();
+        return true;
+    }
+
+    @Override
+    protected void onActivityResult(int request_code, int result_code, Intent data)
+    {
+        super.onActivityResult(request_code, result_code, data);
+        if (request_code != REQUEST_CODE_DEVICE_LOCK)
+        {
+            return;
+        }
+        device_lock_check_open = false;
+        try
+        {
+            if (result_code == RESULT_OK)
+            {
+                device_lock_confirmed = true;
+                after_device_lock();
+            }
+            else
+            {
+                // not confirmed (or cancelled): no compact, start the app as usual
+                Log.i(TAG, "onActivityResult:screen lock not confirmed, no compact");
+                skip_and_start_normally();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            skip_and_start_normally();
+        }
+    }
+
+    /** Behind the phone's screen lock check: only the icon and the title. */
+    private void show_waiting_for_lock()
+    {
+        set_icon(R.drawable.vfs_ic_compress);
+        title.setText(R.string.vfs_compact_screen_title);
+        text.setVisibility(View.GONE);
+        password_layout.setVisibility(View.GONE);
+        rows.setVisibility(View.GONE);
+        note.setVisibility(View.GONE);
+        progress.setVisibility(View.GONE);
+        button_primary.setVisibility(View.GONE);
+        button_secondary.setVisibility(View.GONE);
+    }
+
+    /** The screen lock is confirmed (or there is none): password, or start right away. */
+    private void after_device_lock()
+    {
+        if (PasswordChangeState.is_password_mode(this))
+        {
+            show_password(null);
+            return;
+        }
+        // "skip" mode: the key is the random key in the preferences
+        final String key = PasswordChangeState.get_pref(this, PasswordChangeState.PREF_DB_KEY);
+        start_compact(key);
+    }
+
+    // ---------------- the start screen (running app) ----------------
 
     private void show_start()
     {
@@ -192,6 +362,7 @@ public class VfsCompactActivity extends AppCompatActivity
         title.setText(R.string.vfs_compact_screen_title);
         text.setText(R.string.vfs_compact_intro);
         text.setVisibility(View.VISIBLE);
+        password_layout.setVisibility(View.GONE);
 
         rows.setVisibility(View.VISIBLE);
         set_row(row_1, R.string.vfs_compact_row_storage, VALUE_LOADING, R.color.chat_text);
@@ -199,11 +370,11 @@ public class VfsCompactActivity extends AppCompatActivity
         set_row(row_3, R.string.vfs_compact_row_needed, VALUE_LOADING, R.color.chat_text);
         set_row(row_4, R.string.vfs_compact_row_free, VALUE_LOADING, R.color.chat_text);
 
-        note.setText(R.string.vfs_compact_start_note);
+        note.setText(R.string.vfs_compact_restart_note);
         note.setVisibility(View.VISIBLE);
         progress.setVisibility(View.GONE);
 
-        button_primary.setText(R.string.vfs_compact_start);
+        button_primary.setText(R.string.vfs_compact_restart_button);
         button_primary.setVisibility(View.VISIBLE);
         button_secondary.setText(R.string.vfs_cancel);
         button_secondary.setVisibility(View.VISIBLE);
@@ -257,10 +428,17 @@ public class VfsCompactActivity extends AppCompatActivity
             {
                 info = new VfsCompactor.SpaceInfo();
             }
-            Log.i(TAG, "screen:START numbers: storage=" + info.container_bytes + " can_free=" + info.freeable_bytes +
+            // what can be freed: the free pages inside, plus the part of the file after
+            // the end of the data (that part is only cut off by the compact at the start)
+            long can_free = -1L;
+            if ((info.container_bytes >= 0L) && (info.kept_bytes >= 0L))
+            {
+                can_free = Math.max(0L, info.container_bytes - info.kept_bytes);
+            }
+            Log.i(TAG, "screen:START numbers: storage=" + info.container_bytes + " can_free=" + can_free +
                        " needed=" + info.needed_bytes + " free=" + info.free_bytes);
             set_row_value(row_1, size_text(info.container_bytes), R.color.chat_text);
-            set_row_value(row_2, size_text(info.freeable_bytes), R.color.chat_accent_text);
+            set_row_value(row_2, size_text(can_free), R.color.chat_accent_text);
             set_row_value(row_3, size_text(info.needed_bytes), R.color.chat_text);
             // red if there is not enough free space (the compact would not start)
             set_row_value(row_4, size_text(info.free_bytes),
@@ -272,7 +450,101 @@ public class VfsCompactActivity extends AppCompatActivity
         }
     }
 
+    /** "Restart and compact": store the request, then close everything and restart. */
+    private void restart_and_compact()
+    {
+        if (VfsCompactor.is_tox_thread_halted_by_someone_else())
+        {
+            // another job (for example an export) has stopped tox: do not restart now
+            Log.i(TAG, "restart_and_compact:busy, no restart");
+            Toast.makeText(this, R.string.vfs_compact_busy, Toast.LENGTH_LONG).show();
+            return;
+        }
+        try
+        {
+            VfsCompactor.set_request(this);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Toast.makeText(this, R.string.vfs_compact_failed_message, Toast.LENGTH_LONG).show();
+            return;
+        }
+        Log.i(TAG, "restart_and_compact:request stored, restarting");
+        button_primary.setEnabled(false);
+        button_secondary.setEnabled(false);
+        PasswordChangeRestart.close_and_restart(this);
+    }
+
+    // ---------------- the password (app start, password mode) ----------------
+
+    private void show_password(String error_text)
+    {
+        Log.i(TAG, "screen:PASSWORD error=" + (error_text != null));
+        mode = MODE_PASSWORD;
+        keep_screen_on(false);
+        set_icon(R.drawable.vfs_ic_compress);
+        title.setText(R.string.vfs_compact_screen_title);
+        text.setText(R.string.vfs_compact_password_text);
+        text.setVisibility(View.VISIBLE);
+        password_layout.setVisibility(View.VISIBLE);
+        password_layout.setError(error_text);
+        rows.setVisibility(View.GONE);
+        note.setVisibility(View.GONE);
+        progress.setVisibility(View.GONE);
+        button_primary.setText(R.string.vfs_compact_now);
+        button_primary.setVisibility(View.VISIBLE);
+        button_secondary.setText(R.string.vfs_compact_skip_start);
+        button_secondary.setVisibility(View.VISIBLE);
+    }
+
+    /** "Compact now" with the typed password. The field is emptied right away. */
+    private void compact_with_typed_password()
+    {
+        final String password = password_field.getText().toString();
+        password_field.setText("");
+        if (!PasswordKeys.is_password_long_enough(password))
+        {
+            show_password(getString(R.string.pw_change_wrong_password));
+            return;
+        }
+        String key = null;
+        try
+        {
+            key = PasswordKeys.db_key_from_password(password);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        if (key == null)
+        {
+            show_password(getString(R.string.pw_change_wrong_password));
+            return;
+        }
+        start_compact(key);
+    }
+
     // ---------------- the progress screen ----------------
+
+    /** Starts the compact with this storage key (app start only). */
+    private void start_compact(String key)
+    {
+        if ((key == null) || (key.length() == 0))
+        {
+            Log.i(TAG, "start_compact:no key, start normally");
+            skip_and_start_normally();
+            return;
+        }
+        db_key = key;
+        VfsCompactor.reset();
+        if (!VfsCompactor.start(this, key))
+        {
+            Log.i(TAG, "start_compact:a compact runs already");
+        }
+        show_running(VfsCompactor.get_status());
+        start_polling();
+    }
 
     private void show_running(VfsCompactor.Status s)
     {
@@ -282,6 +554,7 @@ public class VfsCompactActivity extends AppCompatActivity
         set_icon(R.drawable.pw_ic_autorenew);
         title.setText(R.string.vfs_compact_running_title);
         text.setVisibility(View.GONE);
+        password_layout.setVisibility(View.GONE);
         rows.setVisibility(View.GONE);
         note.setVisibility(View.GONE);
         progress.setVisibility(View.VISIBLE);
@@ -292,16 +565,16 @@ public class VfsCompactActivity extends AppCompatActivity
 
     private void update_progress(VfsCompactor.Status s)
     {
+        set_step(step_open, getString(R.string.vfs_compact_step_open), VfsCompactor.STEP_OPEN, s.step);
         set_step(step_space, getString(R.string.vfs_compact_step_space), VfsCompactor.STEP_CHECK_SPACE, s.step);
-        set_step(step_pause, getString(R.string.vfs_compact_step_pause), VfsCompactor.STEP_PAUSE_TOX, s.step);
         String rewrite_name = getString(R.string.vfs_compact_step_rewrite);
         if (s.kept_bytes > 0L)
         {
             rewrite_name = rewrite_name + " (" + VfsFormat.format_size(s.kept_bytes) + ")";
         }
         set_step(step_rewrite, rewrite_name, VfsCompactor.STEP_REWRITE, s.step);
-        set_step(step_shrink, getString(R.string.vfs_compact_step_shrink), VfsCompactor.STEP_SHRINK_LOG, s.step);
-        set_step(step_resume, getString(R.string.vfs_compact_step_resume), VfsCompactor.STEP_RESUME_TOX, s.step);
+        set_step(step_shrink, getString(R.string.vfs_compact_step_shrink_file), VfsCompactor.STEP_SHRINK, s.step);
+        set_step(step_close, getString(R.string.vfs_compact_step_close), VfsCompactor.STEP_CLOSE, s.step);
         // SQLite tells no progress while it rewrites: only a moving bar during that step
         rewrite_bar.setVisibility((s.step == VfsCompactor.STEP_REWRITE) ? View.VISIBLE : View.GONE);
 
@@ -344,8 +617,10 @@ public class VfsCompactActivity extends AppCompatActivity
                    (s.finished_ms - s.started_ms) + " needed=" + s.space_needed_bytes + " free=" + s.space_free_bytes);
         keep_screen_on(false);
         text.setVisibility(View.VISIBLE);
+        password_layout.setVisibility(View.GONE);
         progress.setVisibility(View.GONE);
         note.setVisibility(View.GONE);
+        button_primary.setText(R.string.vfs_compact_start_trifa);
         button_primary.setVisibility(View.VISIBLE);
         button_secondary.setVisibility(View.GONE);
 
@@ -366,7 +641,6 @@ public class VfsCompactActivity extends AppCompatActivity
                 seconds = (s.finished_ms - s.started_ms) / MS_PER_SECOND;
             }
             set_row(row_4, R.string.vfs_compact_row_took, DateUtils.formatElapsedTime(seconds), R.color.chat_text);
-            button_primary.setText(R.string.vfs_compact_done_button);
         }
         else if (s.state == VfsCompactor.STATE_NO_SPACE)
         {
@@ -379,7 +653,6 @@ public class VfsCompactActivity extends AppCompatActivity
             set_row(row_2, R.string.vfs_compact_row_free, size_text(s.space_free_bytes), R.color.pw_error_text);
             row_3.setVisibility(View.GONE);
             row_4.setVisibility(View.GONE);
-            button_primary.setText(R.string.vfs_ok);
         }
         else
         {
@@ -388,20 +661,74 @@ public class VfsCompactActivity extends AppCompatActivity
             title.setText(R.string.vfs_compact_failed_title);
             text.setText(R.string.vfs_compact_failed_message);
             rows.setVisibility(View.GONE);
-            button_primary.setText(R.string.vfs_compact_try_again);
-            button_secondary.setText(R.string.vfs_cancel);
-            button_secondary.setVisibility(View.VISIBLE);
+            if (db_key != null)
+            {
+                // the key is still known: the compact can run once more right here
+                button_secondary.setText(R.string.vfs_compact_try_again);
+                button_secondary.setVisibility(View.VISIBLE);
+            }
         }
     }
 
-    /** Leave a result screen: forget the result, tell the browser to scan again if it worked. */
-    private void leave_after_result()
+    // ---------------- going on into the app ----------------
+
+    /**
+     * After the compact (or a result): open the app. In password mode the key
+     * of this compact is handed to MainActivity, the same way as the password
+     * change does, so the password is not asked again. Without a key: the
+     * normal start (which asks for the password).
+     */
+    private void open_app()
     {
-        if (mode == MODE_DONE)
-        {
-            setResult(RESULT_OK);
-        }
         VfsCompactor.reset();
+        if (!at_start)
+        {
+            finish();
+            return;
+        }
+        if ((db_key == null) || (!PasswordChangeState.is_password_mode(this)))
+        {
+            db_key = null;
+            start_app_normally();
+            return;
+        }
+        TRIFAGlobals.PREF__DB_secrect_key__user_hash = db_key;
+        db_key = null;
+        try
+        {
+            final Intent intent = new Intent(this, MainActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        finish();
+    }
+
+    /** No compact now: forget the request and start the app as usual. */
+    private void skip_and_start_normally()
+    {
+        Log.i(TAG, "skip_and_start_normally");
+        VfsCompactor.clear_request(this);
+        db_key = null;
+        start_app_normally();
+    }
+
+    /** The normal start (StartMainActivityWrapper: password screen or main screen). */
+    private void start_app_normally()
+    {
+        try
+        {
+            final Intent intent = new Intent(this, StartMainActivityWrapper.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
         finish();
     }
 
@@ -445,50 +772,33 @@ public class VfsCompactActivity extends AppCompatActivity
     {
         if (mode == MODE_START)
         {
-            start_compact();
+            restart_and_compact();
         }
-        else if (mode == MODE_FAILED)
+        else if (mode == MODE_PASSWORD)
         {
-            // try again: back to the start screen, with fresh numbers
-            VfsCompactor.reset();
-            show_start();
+            compact_with_typed_password();
         }
-        else if ((mode == MODE_DONE) || (mode == MODE_NO_SPACE))
+        else if ((mode == MODE_DONE) || (mode == MODE_NO_SPACE) || (mode == MODE_FAILED))
         {
-            leave_after_result();
+            open_app();
         }
     }
 
     private void on_secondary_button()
     {
-        if (mode == MODE_FAILED)
-        {
-            leave_after_result();
-        }
-        else if (mode == MODE_START)
+        if (mode == MODE_START)
         {
             finish();
         }
-    }
-
-    private void start_compact()
-    {
-        if (VfsCompactor.is_running() || VfsCompactor.is_tox_thread_halted_by_someone_else())
+        else if (mode == MODE_PASSWORD)
         {
-            // another job (for example an export) has stopped tox: do not start now
-            Log.i(TAG, "start_compact:busy, not started");
-            Toast.makeText(this, R.string.vfs_compact_busy, Toast.LENGTH_LONG).show();
-            return;
+            skip_and_start_normally();
         }
-        VfsCompactor.reset();
-        if (!VfsCompactor.start(this))
+        else if ((mode == MODE_FAILED) && (db_key != null))
         {
-            Toast.makeText(this, R.string.vfs_compact_busy, Toast.LENGTH_LONG).show();
-            return;
+            // try again with the same key
+            start_compact(db_key);
         }
-        Log.i(TAG, "start_compact:started");
-        show_running(VfsCompactor.get_status());
-        start_polling();
     }
 
     // ---------------- polling ----------------
@@ -525,13 +835,20 @@ public class VfsCompactActivity extends AppCompatActivity
                 return;
             }
             stop_polling();
-            if (is_result(s.state))
+            if (s.state == VfsCompactor.STATE_WRONG_KEY)
+            {
+                // nothing was changed, the request is still there: ask again
+                db_key = null;
+                VfsCompactor.reset();
+                show_password(getString(R.string.pw_change_wrong_password));
+            }
+            else if (is_result(s.state))
             {
                 show_result(s);
             }
             else
             {
-                show_start();
+                choose_screen();
             }
         }
         catch (Exception e)
@@ -547,6 +864,8 @@ public class VfsCompactActivity extends AppCompatActivity
         icon = findViewById(R.id.vfs_compact_icon);
         title = findViewById(R.id.vfs_compact_title);
         text = findViewById(R.id.vfs_compact_text);
+        password_layout = findViewById(R.id.vfs_compact_password_layout);
+        password_field = findViewById(R.id.vfs_compact_password);
         rows = findViewById(R.id.vfs_compact_rows);
         row_1 = findViewById(R.id.vfs_compact_row_1);
         row_2 = findViewById(R.id.vfs_compact_row_2);
@@ -554,12 +873,12 @@ public class VfsCompactActivity extends AppCompatActivity
         row_4 = findViewById(R.id.vfs_compact_row_4);
         note = findViewById(R.id.vfs_compact_note);
         progress = findViewById(R.id.vfs_compact_progress);
+        step_open = findViewById(R.id.vfs_compact_step_open);
         step_space = findViewById(R.id.vfs_compact_step_space);
-        step_pause = findViewById(R.id.vfs_compact_step_pause);
         step_rewrite = findViewById(R.id.vfs_compact_step_rewrite);
         rewrite_bar = findViewById(R.id.vfs_compact_rewrite_bar);
         step_shrink = findViewById(R.id.vfs_compact_step_shrink);
-        step_resume = findViewById(R.id.vfs_compact_step_resume);
+        step_close = findViewById(R.id.vfs_compact_step_close);
         elapsed = findViewById(R.id.vfs_compact_elapsed);
         button_primary = findViewById(R.id.vfs_compact_button_primary);
         button_secondary = findViewById(R.id.vfs_compact_button_secondary);

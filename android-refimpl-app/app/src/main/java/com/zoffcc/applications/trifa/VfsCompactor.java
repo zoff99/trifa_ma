@@ -19,21 +19,25 @@ import java.io.File;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import static com.zoffcc.applications.trifa.HelperGeneric.trigger_proper_wakeup_outside_tox_service_thread;
+import info.guardianproject.iocipher.VirtualFileSystem;
+
 import static com.zoffcc.applications.trifa.MainActivity.HALT_TOX_THREAD;
 import static com.zoffcc.applications.trifa.MainActivity.MAIN_VFS_NAME;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.HALT_TOX_THREAD_SLEEP_MS;
-import static com.zoffcc.applications.trifa.TrifaToxService.vfs;
 
 /**
  * "Compact" of the encrypted storage: frees the space of deleted files
  * (SQLite VACUUM, done by VirtualFileSystem.compact() of IOCipher).
- *
+ * <p>
+ * It runs at the NEXT app start, in a fresh process, before anything else
+ * opens the storage (the user asks for it, the app restarts). Then the
+ * compact is the only connection to the storage, and when it closes the
+ * storage, SQLite cuts the storage file to its real size. While the app
+ * runs this is not possible: every thread keeps its own connection open,
+ * and the storage file would not get smaller.
+ * <p>
  * This can take several minutes for a big storage, so it runs on a
- * background thread. While it runs, the tox thread is halted with
- * HALT_TOX_THREAD (the same flag the full export uses), and the flag is
- * ALWAYS released at the end, also if the compact failed.
- * The progress and the result are read with get_status() (VfsCompactActivity).
+ * background thread. The progress and the result are read with
+ * get_status() (VfsCompactActivity).
  */
 final class VfsCompactor
 {
@@ -48,6 +52,9 @@ final class VfsCompactor
     // compact may fail with a "busy" error while other threads write, so try again
     private static final int MAX_TRIES = 3;
     private static final long RETRY_WAIT_MS = 1500L;
+    // the marker file in the app's files folder: "compact at the next start".
+    // it holds nothing, it only exists or not.
+    private static final String REQUEST_FILE_NAME = "vfs_compact_request";
     // the storage file may have a write ahead log file next to it
     private static final String WAL_FILE_EXTENSION = "-wal";
     // and a shared memory file (the index of the write ahead log)
@@ -117,14 +124,16 @@ final class VfsCompactor
     static final int STATE_DONE = 2;
     static final int STATE_NO_SPACE = 3;
     static final int STATE_FAILED = 4;
+    // the storage did not open with the given key (wrong password): nothing changed
+    static final int STATE_WRONG_KEY = 5;
 
     // the steps while it runs, in this order
     static final int STEP_NONE = 0;
-    static final int STEP_CHECK_SPACE = 1;
-    static final int STEP_PAUSE_TOX = 2;
+    static final int STEP_OPEN = 1;
+    static final int STEP_CHECK_SPACE = 2;
     static final int STEP_REWRITE = 3;
-    static final int STEP_SHRINK_LOG = 4;
-    static final int STEP_RESUME_TOX = 5;
+    static final int STEP_SHRINK = 4;
+    static final int STEP_CLOSE = 5;
     static final int STEP_FINISHED = 6;
 
     /**
@@ -216,16 +225,16 @@ final class VfsCompactor
     {
         switch (step)
         {
+            case STEP_OPEN:
+                return "OPEN";
             case STEP_CHECK_SPACE:
                 return "CHECK_SPACE";
-            case STEP_PAUSE_TOX:
-                return "PAUSE_TOX";
             case STEP_REWRITE:
                 return "REWRITE";
-            case STEP_SHRINK_LOG:
-                return "SHRINK_LOG";
-            case STEP_RESUME_TOX:
-                return "RESUME_TOX";
+            case STEP_SHRINK:
+                return "SHRINK";
+            case STEP_CLOSE:
+                return "CLOSE";
             case STEP_FINISHED:
                 return "FINISHED";
             default:
@@ -331,9 +340,8 @@ final class VfsCompactor
     }
 
     /**
-     * True if something else has halted the tox thread (e.g. a full
-     * export). Compact must not start then: it would release the flag
-     * of the other job when it finishes.
+     * True if something has halted the tox thread (e.g. a full export runs).
+     * The app must not restart for a compact then: it would stop that job.
      */
     static boolean is_tox_thread_halted_by_someone_else()
     {
@@ -360,10 +368,16 @@ final class VfsCompactor
     }
 
     /**
-     * Starts the compact on its own thread. Its progress and result are read
-     * with get_status(). Returns false if a compact runs already.
+     * Starts the compact on its own thread. Call it ONLY at the app start,
+     * in a fresh process, before anything has opened the storage (see
+     * VfsCompactActivity): then this compact is the only connection, and
+     * when it closes the storage at the end, SQLite cuts the storage file
+     * to its real size. Its progress and result are read with get_status().
+     * <p>
+     * The key is only kept in memory for the time of the compact, and it is
+     * never logged. Returns false if a compact runs already.
      */
-    static boolean start(final Context context)
+    static boolean start(final Context context, final String db_key)
     {
         if (!running.compareAndSet(false, true))
         {
@@ -377,88 +391,7 @@ final class VfsCompactor
             @Override
             public void run()
             {
-                boolean success = false;
-                long space_needed_bytes = 0L;
-                long space_free_bytes = 0L;
-                run_number++;
-                final long run_start_ms = System.currentTimeMillis();
-                log_info("START " + sizes_for_log(app_context));
-                final long bytes_before = container_size_bytes(app_context);
-                synchronized (status_lock)
-                {
-                    status.state = STATE_RUNNING;
-                    status.step = STEP_CHECK_SPACE;
-                    status.started_ms = System.currentTimeMillis();
-                    status.finished_ms = 0L;
-                    status.bytes_before = bytes_before;
-                    status.bytes_after = 0L;
-                    status.kept_bytes = 0L;
-                    status.space_needed_bytes = 0L;
-                    status.space_free_bytes = 0L;
-                }
-
-                try
-                {
-                    // check first, before the tox thread is halted
-                    check_free_space(app_context);
-
-                    // wake the tox thread up, then stop it. while the flag is
-                    // set it can not go back to battery saving sleep.
-                    set_step(STEP_PAUSE_TOX);
-                    trigger_proper_wakeup_outside_tox_service_thread("VFS_COMPACT");
-                    HALT_TOX_THREAD = true;
-                    // let the running tox iteration finish
-                    Thread.sleep(HALT_TOX_THREAD_SLEEP_MS);
-                    log_info("tox halted, waited_ms=" + HALT_TOX_THREAD_SLEEP_MS);
-
-                    set_step(STEP_REWRITE);
-                    compact_with_temp_file(app_context);
-                    success = true;
-                }
-                catch (NotEnoughSpaceException e)
-                {
-                    log_info("NOT ENOUGH SPACE: " + e.getMessage());
-                    space_needed_bytes = e.needed_bytes;
-                    space_free_bytes = e.free_bytes;
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                    log_info("FAILED: " + e.getClass().getSimpleName() + ":" + e.getMessage());
-                }
-                finally
-                {
-                    // ALWAYS let the tox thread run again, also after an error
-                    set_step(STEP_RESUME_TOX);
-                    HALT_TOX_THREAD = false;
-                    final long bytes_after_now = container_size_bytes(app_context);
-                    log_info("END success=" + success + " duration_ms=" + (System.currentTimeMillis() - run_start_ms) +
-                             " before_sum=" + bytes_before + " after_sum=" + bytes_after_now + " freed=" +
-                             (bytes_before - bytes_after_now) + " " + sizes_for_log(app_context));
-                    log_pages("END");
-                    synchronized (status_lock)
-                    {
-                        if (success)
-                        {
-                            status.state = STATE_DONE;
-                        }
-                        else if (space_needed_bytes > 0L)
-                        {
-                            status.state = STATE_NO_SPACE;
-                        }
-                        else
-                        {
-                            status.state = STATE_FAILED;
-                        }
-                        status.step = STEP_FINISHED;
-                        status.finished_ms = System.currentTimeMillis();
-                        status.bytes_after = bytes_after_now;
-                        status.space_needed_bytes = space_needed_bytes;
-                        status.space_free_bytes = space_free_bytes;
-                    }
-                    // only now: the screen never sees "not running" without a result
-                    running.set(false);
-                }
+                run_compact(app_context, db_key);
             }
         });
         thread.setName("vfs-compactor");
@@ -474,6 +407,184 @@ final class VfsCompactor
             return false;
         }
         return true;
+    }
+
+    /**
+     * The compact itself, on the compact thread. The steps:
+     * open the storage alone, check the free space, rewrite (VACUUM),
+     * shrink the storage file, close the storage. The storage is ALWAYS
+     * closed at the end, also after an error.
+     */
+    private static void run_compact(Context app_context, String db_key)
+    {
+        int end_state = STATE_FAILED;
+        long space_needed_bytes = 0L;
+        long space_free_bytes = 0L;
+        boolean mounted_here = false;
+        run_number++;
+        final long run_start_ms = System.currentTimeMillis();
+        log_info("START " + sizes_for_log(app_context));
+        final long bytes_before = container_size_bytes(app_context);
+        synchronized (status_lock)
+        {
+            status.state = STATE_RUNNING;
+            status.step = STEP_OPEN;
+            status.started_ms = run_start_ms;
+            status.finished_ms = 0L;
+            status.bytes_before = bytes_before;
+            status.bytes_after = 0L;
+            status.kept_bytes = 0L;
+            status.space_needed_bytes = 0L;
+            status.space_free_bytes = 0L;
+        }
+
+        try
+        {
+            // ---- open the storage alone ----
+            set_step(STEP_OPEN);
+            final VirtualFileSystem v = VirtualFileSystem.get();
+            if (v.isMounted())
+            {
+                // somebody has opened the storage already: then this is not the only
+                // connection, and the storage file could not get smaller. do nothing.
+                throw new Exception("the storage is open already");
+            }
+            try
+            {
+                v.mount(storage_path(app_context), db_key);
+                mounted_here = true;
+            }
+            catch (Exception e)
+            {
+                // never pass on the message: it could contain the key
+                log_info("open: the storage did not open with this key (" + e.getClass().getSimpleName() + ")");
+                end_state = STATE_WRONG_KEY;
+                return;
+            }
+            log_info("open: ok, this is the only connection");
+            // from here on the compact really runs: forget the request now, so that a
+            // crash or a killed app can never lead to a restart loop. VACUUM is one
+            // transaction: if it is stopped, the storage stays as it was.
+            clear_request(app_context);
+
+            // ---- check the free space ----
+            set_step(STEP_CHECK_SPACE);
+            check_free_space(app_context);
+
+            // ---- rewrite, then shrink ----
+            set_step(STEP_REWRITE);
+            compact_with_temp_file(app_context);
+            end_state = STATE_DONE;
+        }
+        catch (NotEnoughSpaceException e)
+        {
+            log_info("NOT ENOUGH SPACE: " + e.getMessage());
+            space_needed_bytes = e.needed_bytes;
+            space_free_bytes = e.free_bytes;
+            end_state = STATE_NO_SPACE;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            log_info("FAILED: " + e.getClass().getSimpleName() + ":" + e.getMessage());
+        }
+        finally
+        {
+            // ---- close the storage: the last connection cuts the file to its real size ----
+            if (mounted_here)
+            {
+                set_step(STEP_CLOSE);
+                unmount_quietly();
+            }
+            final long bytes_after_now = container_size_bytes(app_context);
+            log_info("END state=" + end_state + " duration_ms=" + (System.currentTimeMillis() - run_start_ms) +
+                     " before_sum=" + bytes_before + " after_sum=" + bytes_after_now + " freed=" +
+                     (bytes_before - bytes_after_now) + " " + sizes_for_log(app_context));
+            synchronized (status_lock)
+            {
+                status.state = end_state;
+                status.step = STEP_FINISHED;
+                status.finished_ms = System.currentTimeMillis();
+                status.bytes_after = bytes_after_now;
+                status.space_needed_bytes = space_needed_bytes;
+                status.space_free_bytes = space_free_bytes;
+            }
+            // only now: the screen never sees "not running" without a result
+            running.set(false);
+        }
+    }
+
+    /** Closes the storage. Never throws. */
+    private static void unmount_quietly()
+    {
+        try
+        {
+            final VirtualFileSystem v = VirtualFileSystem.get();
+            if (v.isMounted())
+            {
+                v.unmount();
+            }
+            log_info("close: ok");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            log_info("close:EE:" + e.getClass().getSimpleName());
+        }
+    }
+
+    /** The storage file, the same path that MainActivity uses. */
+    private static String storage_path(Context context)
+    {
+        return context.getDir("vfs", Context.MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_VFS_NAME;
+    }
+
+    // ---------------- the request (compact at the next app start) ----------------
+
+    /** True if the user asked to compact the storage at the next app start. */
+    static boolean is_request_pending(Context c)
+    {
+        try
+        {
+            return new File(c.getFilesDir(), REQUEST_FILE_NAME).exists();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    /** Remembers that the user asked for a compact. Throws if it could not be written. */
+    static void set_request(Context c) throws Exception
+    {
+        final File f = new File(c.getFilesDir(), REQUEST_FILE_NAME);
+        if ((!f.exists()) && (!f.createNewFile()))
+        {
+            throw new IOException("could not write the compact request");
+        }
+        log_info("request: set");
+    }
+
+    /** Forgets the request (compact started, or cancelled). Never throws. */
+    static void clear_request(Context c)
+    {
+        try
+        {
+            final File f = new File(c.getFilesDir(), REQUEST_FILE_NAME);
+            if (f.exists() && (!f.delete()))
+            {
+                log_info("request: could not delete it");
+            }
+            else
+            {
+                log_info("request: cleared");
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -565,9 +676,9 @@ final class VfsCompactor
         final long old_default_page_size = read_pragma_long("cipher_default_page_size");
         try
         {
-            vfs.execSQL("PRAGMA temp_store_directory = '" + sql_quote(temp_dir.getAbsolutePath()) + "';");
-            vfs.execSQL("PRAGMA temp_store = FILE;");
-            vfs.execSQL("PRAGMA cipher_default_page_size = " + CIPHER_PAGE_SIZE_BYTES + ";");
+            VirtualFileSystem.get().execSQL("PRAGMA temp_store_directory = '" + sql_quote(temp_dir.getAbsolutePath()) + "';");
+            VirtualFileSystem.get().execSQL("PRAGMA temp_store = FILE;");
+            VirtualFileSystem.get().execSQL("PRAGMA cipher_default_page_size = " + CIPHER_PAGE_SIZE_BYTES + ";");
             log_info("temp settings set");
             read_pragma_long("temp_store");
             read_pragma_long("cipher_default_page_size");
@@ -598,10 +709,10 @@ final class VfsCompactor
      */
     private static void undo_temp_file_settings(long old_default_page_size)
     {
-        set_step(STEP_SHRINK_LOG);
+        set_step(STEP_SHRINK);
         try
         {
-            vfs.execSQL("PRAGMA temp_store = DEFAULT;");
+            VirtualFileSystem.get().execSQL("PRAGMA temp_store = DEFAULT;");
         }
         catch (Exception e)
         {
@@ -615,7 +726,7 @@ final class VfsCompactor
             {
                 page_size = DEFAULT_CIPHER_PAGE_SIZE_BYTES;
             }
-            vfs.execSQL("PRAGMA cipher_default_page_size = " + page_size + ";");
+            VirtualFileSystem.get().execSQL("PRAGMA cipher_default_page_size = " + page_size + ";");
         }
         catch (Exception e)
         {
@@ -627,7 +738,7 @@ final class VfsCompactor
             // a failed compact can leave a big write ahead log file: shrink it again.
             // the answer is [{"busy":0,"log":N,"checkpointed":N}]: busy=1 means other
             // connections still read, then the storage file can not get smaller yet.
-            final String checkpoint = vfs.rawQuery("PRAGMA wal_checkpoint(TRUNCATE);");
+            final String checkpoint = VirtualFileSystem.get().rawQuery("PRAGMA wal_checkpoint(TRUNCATE);");
             log_info("wal_checkpoint(TRUNCATE) result=" + checkpoint);
         }
         catch (Exception e)
@@ -681,7 +792,7 @@ final class VfsCompactor
     {
         try
         {
-            final String json = vfs.rawQuery("PRAGMA " + pragma_name + ";");
+            final String json = VirtualFileSystem.get().rawQuery("PRAGMA " + pragma_name + ";");
             final long value = new JSONArray(json).getJSONObject(0).getLong(answer_key);
             // the answer of a number pragma holds only its name and the number
             log_info("pragma " + pragma_name + "=" + value + " raw=" + json);
@@ -702,7 +813,7 @@ final class VfsCompactor
     {
         try
         {
-            log_info("pragma " + pragma_name + " raw=" + vfs.rawQuery("PRAGMA " + pragma_name + ";"));
+            log_info("pragma " + pragma_name + " raw=" + VirtualFileSystem.get().rawQuery("PRAGMA " + pragma_name + ";"));
         }
         catch (Exception e)
         {
@@ -719,7 +830,7 @@ final class VfsCompactor
             try
             {
                 log_info("vfs.compact() try " + (i + 1) + " of " + MAX_TRIES);
-                vfs.compact();
+                VirtualFileSystem.get().compact();
                 log_info("vfs.compact() try " + (i + 1) + " OK, ms=" + (System.currentTimeMillis() - try_start_ms));
                 return;
             }
