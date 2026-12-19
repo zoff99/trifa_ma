@@ -29,11 +29,16 @@ import java.util.Iterator;
  * Sizes of the rollback journal of a password change (PRAGMA rekey with
  * journal_mode = DELETE), for the progress bars of the change screen.
  * <p>
- * The rekey rewrites every page of the database. Before a page is changed,
+ * The rekey rewrites every page of the database FILE. Before a page is changed,
  * SQLite copies the old page into the journal file ("name-journal"): the
  * page number (4 bytes), the page, and a check sum (4 bytes). So the journal
- * grows from 0 to about page_count * (page_size + 8) bytes, and its size now
+ * grows from 0 to about pages * (page_size + 8) bytes, and its size now
  * against that end size is the progress. At the end SQLite deletes it.
+ * <p>
+ * The number of pages comes from the file size, not from "PRAGMA page_count":
+ * the rekey goes through every page of the file (SQLite takes that number
+ * from the file size). On Android a file over 2 GB is never made shorter by
+ * SQLite / SQLCipher, so the file can have many more pages than page_count.
  */
 final class JournalSize
 {
@@ -54,6 +59,31 @@ final class JournalSize
             return -1L;
         }
         return page_count * (page_size + JOURNAL_PAGE_EXTRA_BYTES);
+    }
+
+    /**
+     * How big the journal of the rekey of this database file gets: the pages
+     * of the file (from its size now), but never fewer than page_count.
+     * Call it in journal_mode DELETE, right before the rekey. Returns -1 if a
+     * number is not usable. Never throws.
+     */
+    static long expected_bytes_for_file(File db_file, long page_count, long page_size)
+    {
+        try
+        {
+            if (page_size <= 0L)
+            {
+                return -1L;
+            }
+            // a part of a page at the end counts as a whole page, like SQLite does it
+            final long file_pages = (db_file.length() + page_size - 1L) / page_size;
+            return expected_bytes(Math.max(page_count, file_pages), page_size);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return -1L;
     }
 
     /** The size of the journal of this database file now (0 if there is none). Never throws. */
