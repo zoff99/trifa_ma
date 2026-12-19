@@ -65,6 +65,11 @@ public class StartMainActivityWrapper extends AppCompatActivity
 
         Log.i(TAG, "0007");
 
+        if (route_to_password_change(already_mounted))
+        {
+            return;
+        }
+
         if (already_mounted)
         {
             Log.i(TAG, "0008");
@@ -111,6 +116,39 @@ public class StartMainActivityWrapper extends AppCompatActivity
                 finish();
             }
         }
+    }
+
+    /**
+     * A change of the password protection was asked for, or has not finished:
+     * then the change screen comes first, before anything is opened.
+     * If this process has the data open already, it restarts first (the
+     * change must run in a fresh process). Returns true if it took over.
+     */
+    private boolean route_to_password_change(boolean already_mounted)
+    {
+        try
+        {
+            if (!PasswordChangeState.must_block_main_activity(this))
+            {
+                return false;
+            }
+            if (already_mounted || (TrifaToxService.orma != null))
+            {
+                Log.i(TAG, "route_to_password_change:data is open, restart first");
+                PasswordChangeRestart.restart(getApplicationContext());
+                return true;
+            }
+            Log.i(TAG, "route_to_password_change:open the change screen");
+            final Intent intent = new Intent(this, PasswordChangeActivity.class);
+            startActivity(intent);
+            finish();
+            return true;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return false;
     }
 
     /** Part of onCreate(): handles the extras the app was started with. */
