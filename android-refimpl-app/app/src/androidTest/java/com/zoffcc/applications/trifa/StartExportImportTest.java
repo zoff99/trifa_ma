@@ -307,7 +307,9 @@ public class StartExportImportTest
         }
 
         screenshot("005");
-        dialog_press_positive(3);
+        // the export asks with a bottom sheet now: tap its row
+        // ("Select Folder & Export" the first time, "Export" if a folder is already set)
+        sheet_press_row(R.string.maint_export_save_select, R.string.layout___export);
 
         wait_(1, "for tox save file to export");
 
@@ -355,6 +357,28 @@ public class StartExportImportTest
         screenshot("008");
         Log.i(TAG, "Pressing \"YES\" button to restart TRIfA");
         dialog_press_positive(8);
+    }
+
+    /** Taps the bottom sheet row with the first text, or else the row with the second text. */
+    private static void sheet_press_row(final int first_text, final int second_text)
+    {
+        try
+        {
+            onView(withText(first_text)).check(matches(isDisplayed())).perform(click());
+            Log.i(TAG, "sheet: row clicked (first text)");
+        }
+        catch (Throwable t)
+        {
+            try
+            {
+                onView(withText(second_text)).check(matches(isDisplayed())).perform(click());
+                Log.i(TAG, "sheet: row clicked (second text)");
+            }
+            catch (Throwable t2)
+            {
+                Log.i(TAG, "sheet: row not found");
+            }
+        }
     }
 
     private static void dialog_press_positive(final int errnum)

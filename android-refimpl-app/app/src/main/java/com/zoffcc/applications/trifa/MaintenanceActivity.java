@@ -2293,25 +2293,26 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             // Check if a valid directory is already saved and has permissions
             final boolean hasDir = exporter.hasDirectorySelected();
 
-            AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-            builder.setTitle(R.string.maint_export_save_title);
-
+            // a bottom sheet: the title, the warning that the file is NOT encrypted, and the choices
+            final TrifaSheet sheet = TrifaSheet.create(activity, activity.getString(R.string.maint_export_save_title),
+                                                       activity.getString(hasDir ?
+                                                                          R.string.maint_export_save_prev_folder :
+                                                                          R.string.maint_export_save_select_msg));
             if (hasDir)
             {
-                builder.setMessage(R.string.maint_export_save_prev_folder);
-
-                builder.setPositiveButton(R.string.layout___export, new DialogInterface.OnClickListener()
+                sheet.action(R.drawable.chat_ic_export, R.string.layout___export, new Runnable()
                 {
-                    public void onClick(DialogInterface dialog, int id)
+                    @Override
+                    public void run()
                     {
                         // Just export using the existing directory
                         runExport(activity, exporter, tempFilePath, fileName, false);
                     }
                 });
-
-                builder.setNeutralButton(R.string.maint_export_save_change_dir, new DialogInterface.OnClickListener()
+                sheet.action(R.drawable.ic_vfs_folder, R.string.maint_export_save_change_dir, new Runnable()
                 {
-                    public void onClick(DialogInterface dialog, int id)
+                    @Override
+                    public void run()
                     {
                         // Force the folder picker to open, then export
                         runExport(activity, exporter, tempFilePath, fileName, true);
@@ -2320,21 +2321,17 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             }
             else
             {
-                builder.setMessage(R.string.maint_export_save_select_msg);
-
-                builder.setPositiveButton(R.string.maint_export_save_select, new DialogInterface.OnClickListener()
+                sheet.action(R.drawable.ic_vfs_folder, R.string.maint_export_save_select, new Runnable()
                 {
-                    public void onClick(DialogInterface dialog, int id)
+                    @Override
+                    public void run()
                     {
                         // Open folder picker, then export
                         runExport(activity, exporter, tempFilePath, fileName, false);
                     }
                 });
             }
-
-            builder.setNegativeButton(R.string.cancel, null);
-            AlertDialog dialog = builder.create();
-            dialog.show();
+            sheet.show();
         }
         catch (Exception e)
         {
