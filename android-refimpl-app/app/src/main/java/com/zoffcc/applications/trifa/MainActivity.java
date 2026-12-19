@@ -5137,6 +5137,11 @@ public class MainActivity extends AppCompatActivity
 
     public static native void export_savedata_file_unsecure(String tox_encrypt_passphrase_hash, String export_full_path_of_file);
 
+    // the tox save file passphrase, only while tox is not running. See PasswordChangeToxSave.
+    public static native int tox_savedata_check_passphrase(String datadir, String tox_encrypt_passphrase_hash);
+
+    public static native int tox_savedata_change_passphrase(String datadir, String old_tox_encrypt_passphrase_hash, String new_tox_encrypt_passphrase_hash);
+
     public static native String get_my_toxid();
 
     public static native String tox_get_all_tcp_relays();
