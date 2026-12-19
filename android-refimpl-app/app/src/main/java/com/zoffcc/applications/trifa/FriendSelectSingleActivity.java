@@ -185,15 +185,15 @@ public class FriendSelectSingleActivity extends AppCompatActivity
                 {
                     if (bucket == BUCKET_PINNED)
                     {
-                        friends_list.add(FriendSelectSingle.separator("Pinned"));
+                        friends_list.add(FriendSelectSingle.separator(getString(R.string.picker_section_pinned)));
                     }
                     else if (bucket == BUCKET_ONLINE)
                     {
-                        friends_list.add(FriendSelectSingle.separator("Online"));
+                        friends_list.add(FriendSelectSingle.separator(getString(R.string.picker_section_online)));
                     }
                     else
                     {
-                        friends_list.add(FriendSelectSingle.separator("Offline"));
+                        friends_list.add(FriendSelectSingle.separator(getString(R.string.picker_section_offline)));
                     }
                     last_bucket = bucket;
                 }
