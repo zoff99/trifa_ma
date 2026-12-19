@@ -19,6 +19,8 @@
 
 package com.zoffcc.applications.trifa;
 
+import android.app.KeyguardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -73,12 +75,22 @@ public class PasswordChangeActivity extends AppCompatActivity
     private static final int MESSAGE_ACTION_GO_ON = 1;
     private static final int MESSAGE_ACTION_SHOW_SCREEN_AGAIN = 2;
 
+    /** Request code of the phone's screen lock check. */
+    private static final int REQUEST_CODE_DEVICE_LOCK = 4576;
+    /** Keys of the saved state, if Android recreates this screen while the lock check is open. */
+    private static final String STATE_LOCK_CONFIRMED = "pw_lock_confirmed";
+    private static final String STATE_LOCK_CHECK_OPEN = "pw_lock_check_open";
+
     /** How often the progress is read while the work runs. */
     private static final long POLL_INTERVAL_MS = 300;
     private static final long MS_PER_SECOND = 1000;
 
     private int mode = 0;
     private int message_action = MESSAGE_ACTION_GO_ON;
+    /** The user has confirmed the phone's screen lock (or the phone has none). */
+    private boolean device_lock_confirmed = false;
+    /** The phone's screen lock check is open right now: wait for its answer. */
+    private boolean device_lock_check_open = false;
 
     private ImageView icon;
     private TextView title;
@@ -134,6 +146,11 @@ public class PasswordChangeActivity extends AppCompatActivity
             setContentView(R.layout.activity_password_change);
             find_views();
             setup_buttons();
+            if (savedInstanceState != null)
+            {
+                device_lock_confirmed = savedInstanceState.getBoolean(STATE_LOCK_CONFIRMED, false);
+                device_lock_check_open = savedInstanceState.getBoolean(STATE_LOCK_CHECK_OPEN, false);
+            }
             choose_first_screen();
         }
         catch (Exception e)
@@ -142,6 +159,14 @@ public class PasswordChangeActivity extends AppCompatActivity
             e.printStackTrace();
             finish();
         }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out_state)
+    {
+        super.onSaveInstanceState(out_state);
+        out_state.putBoolean(STATE_LOCK_CONFIRMED, device_lock_confirmed);
+        out_state.putBoolean(STATE_LOCK_CHECK_OPEN, device_lock_check_open);
     }
 
     @Override
@@ -205,6 +230,11 @@ public class PasswordChangeActivity extends AppCompatActivity
                 show_message(getString(R.string.pw_change_not_available), MESSAGE_ACTION_GO_ON);
                 return;
             }
+            if ((!device_lock_confirmed) && ask_for_device_lock())
+            {
+                // the phone's screen lock check is open: onActivityResult() goes on
+                return;
+            }
             if (PasswordChangeState.is_password_mode(this))
             {
                 show_form(MODE_REMOVE, null);
@@ -217,6 +247,100 @@ public class PasswordChangeActivity extends AppCompatActivity
         }
         // nothing to do here
         go_on_normally();
+    }
+
+    // ---------------- the phone's screen lock ----------------
+
+    /**
+     * A new change starts only after the phone's own screen lock (PIN, pattern,
+     * password, fingerprint) was confirmed, so that nobody who just picks up the
+     * unlocked phone can set or remove the password.
+     * <p>
+     * Returns true if the check was opened (then wait for onActivityResult()),
+     * false if the phone has no screen lock: then there is nothing to check, and
+     * whoever holds the phone has full access anyway.
+     */
+    private boolean ask_for_device_lock()
+    {
+        if (device_lock_check_open)
+        {
+            // already open (this screen was recreated meanwhile): wait for its answer
+            return true;
+        }
+        Intent intent = null;
+        try
+        {
+            final KeyguardManager keyguard = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
+            if (keyguard == null)
+            {
+                throw new Exception("no KeyguardManager");
+            }
+            // null means: the phone has no secure screen lock
+            intent = keyguard.createConfirmDeviceCredentialIntent(getString(R.string.pw_protection_title),
+                                                                  getString(R.string.pw_change_confirm_lock));
+        }
+        catch (Exception e)
+        {
+            // the lock could not be checked: never skip the check then, refuse the change
+            e.printStackTrace();
+            refuse_without_lock_check();
+            return true;
+        }
+        if (intent == null)
+        {
+            Log.i(TAG, "ask_for_device_lock:the phone has no screen lock");
+            device_lock_confirmed = true;
+            return false;
+        }
+        try
+        {
+            device_lock_check_open = true;
+            startActivityForResult(intent, REQUEST_CODE_DEVICE_LOCK);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            device_lock_check_open = false;
+            refuse_without_lock_check();
+        }
+        return true;
+    }
+
+    /** The screen lock is set, but could not be checked: no change. */
+    private void refuse_without_lock_check()
+    {
+        PasswordChangeState.clear_request(this);
+        show_message(getString(R.string.pw_change_failed), MESSAGE_ACTION_GO_ON);
+    }
+
+    @Override
+    protected void onActivityResult(int request_code, int result_code, Intent data)
+    {
+        super.onActivityResult(request_code, result_code, data);
+        if (request_code != REQUEST_CODE_DEVICE_LOCK)
+        {
+            return;
+        }
+        device_lock_check_open = false;
+        try
+        {
+            if (result_code == RESULT_OK)
+            {
+                device_lock_confirmed = true;
+                choose_first_screen();
+            }
+            else
+            {
+                // not confirmed (or cancelled): no change, start the app as usual
+                Log.i(TAG, "onActivityResult:screen lock not confirmed");
+                cancel_request();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            cancel_request();
+        }
     }
 
     /** After a result that needs the user again: the form that fits what is on disk now. */
