@@ -222,7 +222,7 @@ public class VfsCompactActivity extends AppCompatActivity
                 VfsCompactor.SpaceInfo info = null;
                 try
                 {
-                    info = VfsCompactor.read_space_info(app_context);
+                    info = VfsCompactor.read_space_info(app_context, "start_screen");
                 }
                 catch (Exception e)
                 {

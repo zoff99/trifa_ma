@@ -36,6 +36,8 @@ import static com.zoffcc.applications.trifa.TrifaToxService.vfs;
 final class VfsCompactor
 {
     private static final String TAG = "trifa.VfsCompactor";
+    // every compact gets a number, so its log lines can be found together
+    private static volatile int run_number = 0;
 
     // compact may fail with a "busy" error while other threads write, so try again
     private static final int MAX_TRIES = 3;
@@ -198,7 +200,55 @@ final class VfsCompactor
         {
             status.step = step;
         }
-        Log.i(TAG, "step:" + step);
+        log_info("step:" + step_name(step));
+    }
+
+    /** The name of a step, for the log. */
+    private static String step_name(int step)
+    {
+        switch (step)
+        {
+            case STEP_CHECK_SPACE:
+                return "CHECK_SPACE";
+            case STEP_PAUSE_TOX:
+                return "PAUSE_TOX";
+            case STEP_REWRITE:
+                return "REWRITE";
+            case STEP_SHRINK_LOG:
+                return "SHRINK_LOG";
+            case STEP_RESUME_TOX:
+                return "RESUME_TOX";
+            case STEP_FINISHED:
+                return "FINISHED";
+            default:
+                return "NONE";
+        }
+    }
+
+    /**
+     * One line in the log. ONLY numbers, steps, times and SQLite error
+     * codes are logged here: never file names, folder paths, keys or any
+     * content of the storage.
+     */
+    private static void log_info(String msg)
+    {
+        Log.i(TAG, "compact#" + run_number + ":" + msg);
+    }
+
+    /** The sizes of the storage file and its write ahead log, for the log (no paths). */
+    private static String sizes_for_log(Context context)
+    {
+        try
+        {
+            final String path = context.getDir("vfs", Context.MODE_PRIVATE).getAbsolutePath() + "/" + MAIN_VFS_NAME;
+            final long main_bytes = new File(path).length();
+            final long wal_bytes = new File(path + WAL_FILE_EXTENSION).length();
+            return "main_file=" + main_bytes + " wal_file=" + wal_bytes + " sum=" + (main_bytes + wal_bytes);
+        }
+        catch (Exception e)
+        {
+            return "sizes_unknown:" + e.getClass().getSimpleName();
+        }
     }
 
     /**
@@ -251,6 +301,9 @@ final class VfsCompactor
                 boolean success = false;
                 long space_needed_bytes = 0L;
                 long space_free_bytes = 0L;
+                run_number++;
+                final long run_start_ms = System.currentTimeMillis();
+                log_info("START " + sizes_for_log(app_context));
                 final long bytes_before = container_size_bytes(app_context);
                 synchronized (status_lock)
                 {
@@ -277,6 +330,7 @@ final class VfsCompactor
                     HALT_TOX_THREAD = true;
                     // let the running tox iteration finish
                     Thread.sleep(HALT_TOX_THREAD_SLEEP_MS);
+                    log_info("tox halted, waited_ms=" + HALT_TOX_THREAD_SLEEP_MS);
 
                     set_step(STEP_REWRITE);
                     compact_with_temp_file(app_context);
@@ -284,14 +338,14 @@ final class VfsCompactor
                 }
                 catch (NotEnoughSpaceException e)
                 {
-                    Log.i(TAG, "compact:" + e.getMessage());
+                    log_info("NOT ENOUGH SPACE: " + e.getMessage());
                     space_needed_bytes = e.needed_bytes;
                     space_free_bytes = e.free_bytes;
                 }
                 catch (Exception e)
                 {
                     e.printStackTrace();
-                    Log.i(TAG, "compact:EE:" + e.getMessage());
+                    log_info("FAILED: " + e.getClass().getSimpleName() + ":" + e.getMessage());
                 }
                 finally
                 {
@@ -299,6 +353,10 @@ final class VfsCompactor
                     set_step(STEP_RESUME_TOX);
                     HALT_TOX_THREAD = false;
                     final long bytes_after_now = container_size_bytes(app_context);
+                    log_info("END success=" + success + " duration_ms=" + (System.currentTimeMillis() - run_start_ms) +
+                             " before_sum=" + bytes_before + " after_sum=" + bytes_after_now + " freed=" +
+                             (bytes_before - bytes_after_now) + " " + sizes_for_log(app_context));
+                    log_pages("END");
                     synchronized (status_lock)
                     {
                         if (success)
@@ -346,8 +404,10 @@ final class VfsCompactor
      * The temp copy (app cache) and the write ahead log (vfs folder) are
      * normally on the same disk, so the smaller free space of both counts.
      */
-    static SpaceInfo read_space_info(Context context)
+    static SpaceInfo read_space_info(Context context, String reason)
     {
+        log_info("read_space_info:for=" + reason + " thread=" + Thread.currentThread().getName() + " " +
+                 sizes_for_log(context));
         final SpaceInfo info = new SpaceInfo();
         info.container_bytes = container_size_bytes(context);
         // if the pages can not be read: use the whole storage file size (bigger, so safe)
@@ -360,6 +420,13 @@ final class VfsCompactor
             info.kept_bytes = (page_count - freelist_count) * CIPHER_PAGE_SIZE_BYTES;
             info.freeable_bytes = freelist_count * CIPHER_PAGE_SIZE_BYTES;
         }
+        else
+        {
+            log_info("read_space_info:pages not usable, page_count=" + page_count + " freelist_count=" + freelist_count);
+        }
+        // only for the log: the real page size and the auto vacuum mode of the storage
+        read_pragma_long("page_size");
+        read_pragma_long("auto_vacuum");
 
         info.needed_bytes = (info.kept_bytes * FREE_SPACE_FACTOR) + FREE_SPACE_MARGIN_BYTES;
 
@@ -368,12 +435,23 @@ final class VfsCompactor
             final long free_vfs_dir = context.getDir("vfs", Context.MODE_PRIVATE).getUsableSpace();
             final long free_cache_dir = context.getCacheDir().getUsableSpace();
             info.free_bytes = Math.min(free_vfs_dir, free_cache_dir);
+            log_info("read_space_info:free_vfs_dir=" + free_vfs_dir + " free_cache_dir=" + free_cache_dir);
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+        log_info("read_space_info:container=" + info.container_bytes + " freeable=" + info.freeable_bytes + " kept=" +
+                 info.kept_bytes + " needed=" + info.needed_bytes + " free=" + info.free_bytes + " enough=" +
+                 info.is_enough_space());
         return info;
+    }
+
+    /** For the log: page count and free pages of the storage now. */
+    private static void log_pages(String where)
+    {
+        log_info("pages:" + where + " page_count=" + read_pragma_long("page_count") + " freelist_count=" +
+                 read_pragma_long("freelist_count"));
     }
 
     /**
@@ -382,7 +460,7 @@ final class VfsCompactor
      */
     private static void check_free_space(Context context) throws NotEnoughSpaceException
     {
-        final SpaceInfo info = read_space_info(context);
+        final SpaceInfo info = read_space_info(context, "free_space_check");
         synchronized (status_lock)
         {
             status.kept_bytes = info.kept_bytes;
@@ -402,13 +480,20 @@ final class VfsCompactor
     private static void compact_with_temp_file(Context context) throws Exception
     {
         final File temp_dir = get_temp_dir(context);
+        log_info("temp folder ok, free_bytes=" + temp_dir.getUsableSpace());
         final long old_default_page_size = read_pragma_long("cipher_default_page_size");
         try
         {
             vfs.execSQL("PRAGMA temp_store_directory = '" + sql_quote(temp_dir.getAbsolutePath()) + "';");
             vfs.execSQL("PRAGMA temp_store = FILE;");
             vfs.execSQL("PRAGMA cipher_default_page_size = " + CIPHER_PAGE_SIZE_BYTES + ";");
+            log_info("temp settings set");
+            read_pragma_long("temp_store");
+            read_pragma_long("cipher_default_page_size");
+            log_pages("BEFORE_VACUUM");
             compact_with_retries();
+            log_info("after compact() " + sizes_for_log(context));
+            log_pages("AFTER_VACUUM");
         }
         finally
         {
@@ -448,12 +533,16 @@ final class VfsCompactor
 
         try
         {
-            // a failed compact can leave a big write ahead log file: shrink it again
-            vfs.execSQL("PRAGMA wal_checkpoint(TRUNCATE);");
+            // a failed compact can leave a big write ahead log file: shrink it again.
+            // the answer is [{"busy":0,"log":N,"checkpointed":N}]: busy=1 means other
+            // connections still read, then the storage file can not get smaller yet.
+            final String checkpoint = vfs.rawQuery("PRAGMA wal_checkpoint(TRUNCATE);");
+            log_info("wal_checkpoint(TRUNCATE) result=" + checkpoint);
         }
         catch (Exception e)
         {
             e.printStackTrace();
+            log_info("wal_checkpoint:EE:" + e.getClass().getSimpleName() + ":" + e.getMessage());
         }
     }
 
@@ -493,11 +582,14 @@ final class VfsCompactor
         try
         {
             final String json = vfs.rawQuery("PRAGMA " + pragma_name + ";");
-            return new JSONArray(json).getJSONObject(0).getLong(pragma_name);
+            final long value = new JSONArray(json).getJSONObject(0).getLong(pragma_name);
+            // the answer of a number pragma holds only its name and the number
+            log_info("pragma " + pragma_name + "=" + value + " raw=" + json);
+            return value;
         }
         catch (Exception e)
         {
-            Log.i(TAG, "read_pragma_long:EE:" + pragma_name + ":" + e.getMessage());
+            log_info("pragma " + pragma_name + ":EE:" + e.getClass().getSimpleName() + ":" + e.getMessage());
         }
         return -1L;
     }
@@ -507,15 +599,19 @@ final class VfsCompactor
         Exception last_error = null;
         for (int i = 0; i < MAX_TRIES; i++)
         {
+            final long try_start_ms = System.currentTimeMillis();
             try
             {
+                log_info("vfs.compact() try " + (i + 1) + " of " + MAX_TRIES);
                 vfs.compact();
+                log_info("vfs.compact() try " + (i + 1) + " OK, ms=" + (System.currentTimeMillis() - try_start_ms));
                 return;
             }
             catch (Exception e)
             {
                 last_error = e;
-                Log.i(TAG, "compact:try " + (i + 1) + " failed:" + e.getMessage());
+                log_info("vfs.compact() try " + (i + 1) + " FAILED, ms=" + (System.currentTimeMillis() - try_start_ms) +
+                         " " + e.getClass().getSimpleName() + ":" + e.getMessage());
                 Thread.sleep(RETRY_WAIT_MS);
             }
         }
