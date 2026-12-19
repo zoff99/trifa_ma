@@ -241,6 +241,20 @@ public class FriendListFragment extends Fragment
             @Override
             public int getMovementFlags(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder)
             {
+                try
+                {
+                    if (MainListSelection.is_active())
+                    {
+                        // while entries are selected a swipe would be confusing:
+                        // no drag and no swipe at all until the selection is cleared
+                        return makeMovementFlags(0, 0);
+                    }
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+
                 int position = viewHolder.getBindingAdapterPosition();
                 if (position != RecyclerView.NO_POSITION)
                 {
