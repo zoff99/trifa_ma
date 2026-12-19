@@ -134,8 +134,13 @@ final class PasswordChangeRestart
         return restart_intent;
     }
 
-    /** Cancels the restart alarm, if it is still waiting. Never throws. */
-    private static void cancel_restart_alarm(Context app_context)
+    /**
+     * Cancels the restart alarm, if it is still waiting. Called when the app is
+     * already started again some other way (for example Android shows the old
+     * main screen again, and that opens the start screen): then the alarm must
+     * not open the start screen a second time. Never throws.
+     */
+    static void cancel_restart_alarm(Context app_context)
     {
         try
         {
@@ -148,8 +153,10 @@ final class PasswordChangeRestart
                                                                     make_restart_intent(app_context), flags);
             if (pending == null)
             {
+                // no alarm waiting (normal when the alarm itself started the app)
                 return;
             }
+            Log.i(TAG, "cancel_restart_alarm:alarm cancelled");
             final AlarmManager alarm_manager = (AlarmManager) app_context.getSystemService(Context.ALARM_SERVICE);
             if (alarm_manager != null)
             {
