@@ -822,10 +822,9 @@ public class HelperMessage
                         final ConferenceMessage m = (ConferenceMessage) orma.selectFromConferenceMessage().idEq((Long) i.next()).get(0);
 
                         // @formatter:off
-                        final AlertDialog.Builder builder = new AlertDialog.Builder(c);
-                        builder.
-                                setMessage(
-                                        "id:"+m.id+"\n"+
+                        // a bottom sheet with the text and "Copy all" (was a dialog with OK and Cancel)
+                        InfoTextSheet.show(c, R.string.msg_info_title,
+                                "id:"+m.id+"\n"+
                                         "message_id_tox:"+m.message_id_tox+"\n"+
                                         "direction:"+m.direction+"\n"+
                                         "was_synced:"+m.was_synced+"\n"+
@@ -837,27 +836,7 @@ public class HelperMessage
                                         "sent_timestamp:"+long_date_time_format_or_empty(m.sent_timestamp)+"\n"+
                                         "rcvd_timestamp:"+m.rcvd_timestamp+"\n"+
                                         "rcvd_timestamp:"+long_date_time_format_or_empty(m.rcvd_timestamp)+"\n"+
-                                        "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"
-                                ).
-                                setTitle(R.string.msg_info_title).
-                                setCancelable(false).
-                                setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
-                                {
-                                    public void onClick(DialogInterface dialog, int id)
-                                    {
-                                        dialog.dismiss();
-                                    }
-                                }).
-                                setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener()
-                                {
-                                    public void onClick(DialogInterface dialog, int id)
-                                    {
-                                        dialog.dismiss();
-                                    }
-                                });
-
-                        final AlertDialog alert = builder.create();
-                        alert.show();
+                                        "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n");
                         // @formatter:on
                     }
                     catch (Exception e)
@@ -964,10 +943,9 @@ public class HelperMessage
         }
 
         // @formatter:off
-        final AlertDialog.Builder builder = new AlertDialog.Builder(c);
-        builder.
-                setMessage(
-                        "id:"+m.id+"\n"+
+        // a bottom sheet with the text and "Copy all" (was a dialog with OK and Cancel)
+        InfoTextSheet.show(c, R.string.msg_info_title,
+                "id:"+m.id+"\n"+
                         "message_id_tox:"+m.message_id_tox+"\n"+
                         "direction:"+m.direction+"\n"+
                         "private_message:"+m.private_message+"\n"+
@@ -993,35 +971,8 @@ public class HelperMessage
                         "rcvd_timestamp:"+m.rcvd_timestamp+"\n"+
                         "rcvd_timestamp:"+long_date_time_format_or_empty(m.rcvd_timestamp)+"\n"+
                         "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"+
-                        "filename_fullpath:"+m.filename_fullpath+"\n"
-                ).
-                setTitle(R.string.msg_info_title).
-                setCancelable(false).
-                setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
-                {
-                    public void onClick(DialogInterface dialog, int id)
-                    {
-                        dialog.dismiss();
-                    }
-                }).
-                setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener()
-                {
-                    public void onClick(DialogInterface dialog, int id)
-                    {
-                        dialog.dismiss();
-                    }
-                });
-
-        final AlertDialog alert = builder.create();
-        alert.show();
-        try
-        {
-            TextView textView = (TextView)alert.getWindow().getDecorView().findViewById(android.R.id.message);
-            textView.setTextIsSelectable(true);
-        }
-        catch(Exception e)
-        {
-        }
+                        "filename_fullpath:"+m.filename_fullpath+"\n");
+        // the text of the sheet can be selected already (TrifaSheet.text_block)
     }
 
     // open the single selected text message in the fullscreen reader.
@@ -1190,10 +1141,9 @@ public class HelperMessage
     /** Part of show_select_message_info(): shows the details dialog of a message. */
     private static void show_message_dialog(final Context c, final Message m, final String ft_data) throws Exception
     {
-        final AlertDialog.Builder builder = new AlertDialog.Builder(c);
-        builder.
-                setMessage(
-                        "  ------------ MSG ------------  \n"+
+        // a bottom sheet with the text and "Copy all" (was a dialog with OK and Cancel)
+        InfoTextSheet.show(c, R.string.ft_info_title,
+                "  ------------ MSG ------------  \n"+
                         "id:"+m.id+"\n"+
                         "message_id:"+m.message_id+"\n"+
                         "direction:"+m.direction+"\n"+
@@ -1223,27 +1173,7 @@ public class HelperMessage
                         "filedb_id:"+m.filedb_id+"\n"+
                         "filename_fullpath:"+m.filename_fullpath+"\n"+
                         "  ------------ FTR ------------  \n"+
-                        ft_data
-                ).
-                setTitle(R.string.ft_info_title).
-                setCancelable(false).
-                setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
-                {
-                    public void onClick(DialogInterface dialog, int id)
-                    {
-                        dialog.dismiss();
-                    }
-                }).
-                setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener()
-                {
-                    public void onClick(DialogInterface dialog, int id)
-                    {
-                        dialog.dismiss();
-                    }
-                });
-
-        final AlertDialog alert = builder.create();
-        alert.show();
+                        ft_data);
     }
 
     /** Part of show_select_message_info(): shows the details dialog of several messages. */
@@ -1256,10 +1186,9 @@ public class HelperMessage
                 final Message m = (Message) orma.selectFromMessage().idEq(i.next()).get(0);
 
                 // @formatter:off
-                final AlertDialog.Builder builder = new AlertDialog.Builder(c);
-                builder.
-                        setMessage(
-                                "id:"+m.id+"\n"+
+                // a bottom sheet with the text and "Copy all" (was a dialog with OK and Cancel)
+                InfoTextSheet.show(c, R.string.msg_info_title,
+                        "id:"+m.id+"\n"+
                                 "message_id:"+m.message_id+"\n"+
                                 "direction:"+m.direction+"\n"+
                                 "state:"+m.state+"\n"+
@@ -1278,27 +1207,7 @@ public class HelperMessage
                                 "rcvd_timestamp:"+m.rcvd_timestamp+"\n"+
                                 "rcvd_timestamp_ms:"+m.rcvd_timestamp_ms+"\n"+
                                 "rcvd_timestamp:"+long_date_time_format_or_empty(m.rcvd_timestamp)+"\n"+
-                                "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n"
-                                   ).
-                        setTitle(R.string.msg_info_title).
-                        setCancelable(false).
-                        setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener()
-                        {
-                            public void onClick(DialogInterface dialog, int id)
-                            {
-                                dialog.dismiss();
-                            }
-                        }).
-                        setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener()
-                        {
-                            public void onClick(DialogInterface dialog, int id)
-                            {
-                                dialog.dismiss();
-                            }
-                        });
-
-                final AlertDialog alert = builder.create();
-                alert.show();
+                                "TOX_MESSAGE_TYPE:"+m.TOX_MESSAGE_TYPE+"\n");
                 // @formatter:on
             }
             catch (Exception e)
