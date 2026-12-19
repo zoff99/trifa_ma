@@ -5475,24 +5475,20 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
         else
         {
-            AlertDialog.Builder builder = new AlertDialog.Builder(view.getContext());
-            builder.setTitle(R.string.group_video_join_title);
-            builder.setMessage(R.string.group_video_join_message);
-
-            builder.setNegativeButton(R.string.group_video_join_no, null);
-            builder.setPositiveButton(R.string.group_video_join_yes, new DialogInterface.OnClickListener()
-            {
-                @Override
-                public void onClick(DialogInterface dialog, int which)
-                {
-                    ngc_incoming_video_peer_toggle_current_index = 0;
-                    flush_decoder = 1;
-                    start_group_video(view.getContext());
-                }
-            });
-
-            AlertDialog dialog = builder.create();
-            dialog.show();
+            // ask first (as a bottom sheet): only the main button starts sending the own video
+            final Context c = view.getContext();
+            CallConfirmSheet.show(c, R.drawable.chat_ic_video, c.getString(R.string.group_video_join_title),
+                                  c.getString(R.string.group_video_join_message),
+                                  c.getString(R.string.group_video_join_yes), new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            ngc_incoming_video_peer_toggle_current_index = 0;
+                            flush_decoder = 1;
+                            start_group_video(c);
+                        }
+                    });
         }
     }
 
