@@ -125,6 +125,10 @@ final class PasswordChangeWorker
     private static long files_bytes = 0;
     private static long messages_bytes = 0;
     private static String detail = "";
+    // for the progress bars: how big the journal of the files and of the
+    // messages gets during their rekey. -1 while not known (or no rekey).
+    private static long files_journal_expected_bytes = -1L;
+    private static long messages_journal_expected_bytes = -1L;
 
     /** Thrown inside a job to end it with a given state. */
     private static final class JobEnd extends Exception
@@ -151,6 +155,43 @@ final class PasswordChangeWorker
         {
             return new Status(state, step, started_ms, free_bytes, needed_bytes, files_bytes, messages_bytes, detail);
         }
+    }
+
+    /**
+     * Called by the rekey of the files (STEP_FILES) or of the messages
+     * (STEP_MESSAGES): how big its journal will get. Other steps are ignored.
+     */
+    static void set_journal_expected_bytes(int part_step, long bytes)
+    {
+        synchronized (LOCK)
+        {
+            if (part_step == STEP_FILES)
+            {
+                files_journal_expected_bytes = bytes;
+            }
+            else if (part_step == STEP_MESSAGES)
+            {
+                messages_journal_expected_bytes = bytes;
+            }
+        }
+        Log.i(TAG, "journal_expected_bytes:step=" + part_step + " bytes=" + bytes);
+    }
+
+    /** For the progress bars: see set_journal_expected_bytes(). -1 if not known. */
+    static long get_journal_expected_bytes(int part_step)
+    {
+        synchronized (LOCK)
+        {
+            if (part_step == STEP_FILES)
+            {
+                return files_journal_expected_bytes;
+            }
+            if (part_step == STEP_MESSAGES)
+            {
+                return messages_journal_expected_bytes;
+            }
+        }
+        return -1L;
     }
 
     /** True while a job runs. */
@@ -197,6 +238,8 @@ final class PasswordChangeWorker
             step = STEP_NONE;
             started_ms = System.currentTimeMillis();
             detail = "";
+            files_journal_expected_bytes = -1L;
+            messages_journal_expected_bytes = -1L;
         }
         final Context app_context = context.getApplicationContext();
         final Thread t = new Thread(new Runnable()
