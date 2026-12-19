@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Compact of the encrypted storage (VfsCompactActivity).
+    One layout for all screens: VfsCompactActivity shows either the start
+    screen (numbers and the "Compact" button), the progress list while it
+    runs, or the result (done, not enough space, failed), and fills in the
+    texts. Same look as the password change screen.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/chat_surface"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="24dp"
+        android:paddingTop="32dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="24dp">
+
+        <!-- compress, sync, done or warning icon (set in the code) -->
+        <ImageView
+            android:id="@+id/vfs_compact_icon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:importantForAccessibility="no"
+            app:srcCompat="@drawable/vfs_ic_compress"
+            app:tint="@color/chat_accent" />
+
+        <TextView
+            android:id="@+id/vfs_compact_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/chat_text"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/vfs_compact_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:lineSpacingMultiplier="1.15"
+            android:textColor="@color/chat_metadata"
+            android:textSize="14sp" />
+
+        <!-- ================= the numbers (start and result screens) ================= -->
+        <LinearLayout
+            android:id="@+id/vfs_compact_rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/vfs_compact_row_1"
+                layout="@layout/vfs_compact_row" />
+
+            <include
+                android:id="@+id/vfs_compact_row_2"
+                layout="@layout/vfs_compact_row" />
+
+            <include
+                android:id="@+id/vfs_compact_row_3"
+                layout="@layout/vfs_compact_row" />
+
+            <include
+                android:id="@+id/vfs_compact_row_4"
+                layout="@layout/vfs_compact_row" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/vfs_compact_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:lineSpacingMultiplier="1.15"
+            android:textColor="@color/chat_metadata"
+            android:textSize="13sp" />
+
+        <!-- ================= the progress list (while it runs) ================= -->
+        <LinearLayout
+            android:id="@+id/vfs_compact_progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <include
+                android:id="@+id/vfs_compact_step_space"
+                layout="@layout/password_change_step" />
+
+            <include
+                android:id="@+id/vfs_compact_step_pause"
+                layout="@layout/password_change_step" />
+
+            <include
+                android:id="@+id/vfs_compact_step_rewrite"
+                layout="@layout/password_change_step" />
+
+            <!-- SQLite tells no progress while it rewrites: only a moving bar, no percent -->
+            <ProgressBar
+                android:id="@+id/vfs_compact_rewrite_bar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_marginStart="30dp"
+                android:layout_marginBottom="4dp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/chat_accent"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/vfs_compact_step_shrink"
+                layout="@layout/password_change_step" />
+
+            <include
+                android:id="@+id/vfs_compact_step_resume"
+                layout="@layout/password_change_step" />
+
+            <TextView
+                android:id="@+id/vfs_compact_elapsed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/chat_metadata"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/vfs_compact_keep_open"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/vfs_compact_keep_open"
+                android:textColor="@color/chat_metadata"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- ================= the buttons ================= -->
+        <Button
+            android:id="@+id/vfs_compact_button_primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/chat_accent"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white" />
+
+        <Button
+            android:id="@+id/vfs_compact_button_secondary"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/vfs_cancel"
+            android:textAllCaps="false"
+            android:textColor="@color/chat_accent_text" />
+    </LinearLayout>
+</ScrollView>
