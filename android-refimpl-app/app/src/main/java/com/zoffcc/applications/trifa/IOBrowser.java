@@ -127,26 +127,6 @@ public class IOBrowser extends ListActivity
     }
 
 
-    public static List<dir_item> getFilesInDir(String dirPath)
-    {
-        List<dir_item> items = new ArrayList<>();
-
-        info.guardianproject.iocipher.File file = new info.guardianproject.iocipher.File(dirPath);
-        info.guardianproject.iocipher.File[] files = file.listFiles();
-        Arrays.sort(files);
-
-        for (info.guardianproject.iocipher.File fileItem : files)
-        {
-            // Log.i(TAG, "file:" + fileItem.getName() + " : " + fileItem.isDirectory());
-            dir_item i = new dir_item();
-            i.set_path(fileItem.getName());
-            i.set_is_dir(fileItem.isDirectory());
-            items.add(i);
-        }
-
-        return items;
-    }
-
     public void getFileList(String dirPath)
     {
 
