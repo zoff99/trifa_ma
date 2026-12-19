@@ -9,16 +9,15 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.PorterDuff;
-import android.graphics.drawable.ColorDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+
 
 import static com.zoffcc.applications.trifa.HelperRelay.get_own_relay_connection_status_real;
 import static com.zoffcc.applications.trifa.HelperRelay.get_own_relay_pubkey;
@@ -50,9 +49,8 @@ final class OwnRelayInfoDialog
         final TextView hint = content.findViewById(R.id.relay_dialog_hint);
         final Button close_button = content.findViewById(R.id.relay_dialog_close);
 
-        final AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setView(content);
-        final AlertDialog dialog = builder.create();
+        // a bottom sheet (the same content and cards as before)
+        final BottomSheetDialog dialog = new BottomSheetDialog(context);
 
         if (have_own_relay())
         {
@@ -91,13 +89,11 @@ final class OwnRelayInfoDialog
             }
         });
 
+        dialog.setContentView(content);
         dialog.show();
 
-        // let the rounded corners of info_dialog_bg show through
-        if (dialog.getWindow() != null)
-        {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
+        // let the rounded top corners of info_sheet_bg show through
+        ChatMessageSheet.make_sheet_background_transparent(content);
     }
 
     /**

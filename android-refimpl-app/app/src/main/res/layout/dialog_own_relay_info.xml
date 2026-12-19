@@ -1,12 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Popup shown when the app icon in the main list top bar is tapped.
+<!-- Bottom sheet shown when the app icon in the main list top bar is tapped.
      It uses the same cards, colors and fonts as the info pages. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/info_dialog_bg"
+    android:background="@drawable/info_sheet_bg"
     android:orientation="vertical"
-    android:padding="18dp">
+    android:paddingStart="18dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="18dp">
+
+    <!-- the grab handle of the bottom sheet -->
+    <View
+        android:layout_width="38dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/chat_sheet_grab" />
 
     <TextView
         android:id="@+id/relay_dialog_title"
