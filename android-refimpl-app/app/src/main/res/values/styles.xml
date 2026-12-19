@@ -101,4 +101,11 @@
     <!--<item name="contentInsetEnd">0dp</item>-->
     <!--</style>-->
 
+    <!-- Unlock screen: the password field uses the accent of the screen for its cursor,
+         text selection and handles, not the pink colorAccent of AppTheme. -->
+    <style name="PwUnlockFieldOverlay" parent="">
+        <item name="colorAccent">@color/pw_accent</item>
+        <item name="colorControlActivated">@color/pw_accent</item>
+    </style>
+
 </resources>
