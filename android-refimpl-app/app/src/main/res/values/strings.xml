@@ -369,6 +369,9 @@
     <string name="pref_ringtone_silent">Silent</string>
 
     <string name="pref_title_vibrate">Vibrate</string>
+    <!-- setting: follow Do Not Disturb (call ringing) -->
+    <string name="pref_title_follow_dnd">Follow Do Not Disturb</string>
+    <string name="pref_description_follow_dnd">On: while Do Not Disturb is on, calls only ring if Do Not Disturb lets calls from anyone through. Off: calls always ring.</string>
     <string name="pref_title_sound">Sound</string>
     <string name="add_friend_activity_help">Paste friend\'s Tox ID in the text box above or tap the
     QR code button to scan friend\'s code with a camera.</string>

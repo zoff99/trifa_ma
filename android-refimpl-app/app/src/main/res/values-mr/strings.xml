@@ -265,6 +265,8 @@
     <string name="pref_title_ringtone">रिंगटोन</string>
     <string name="pref_ringtone_silent">शांत</string>
     <string name="pref_title_vibrate">कंपन</string>
+    <string name="pref_title_follow_dnd">व्यत्यय आणू नका मोडचे पालन करा</string>
+    <string name="pref_description_follow_dnd">चालू: व्यत्यय आणू नका चालू असताना, सर्वांचे कॉल येऊ दिले तरच कॉल वाजतात. बंद: कॉल नेहमी वाजतात.</string>
     <string name="pref_title_sound">आवाज</string>
     <string name="add_friend_activity_help">मित्राचा Tox ID वरील मजकूर पेटीत पेस्ट करा किंवा कॅमेऱ्याने मित्राचा कोड स्कॅन करण्यासाठी QR कोड बटणावर टॅप करा.</string>
     <string name="add_friend_activity_add">मित्र जोडा</string>

@@ -113,6 +113,8 @@
     <string name="pref_title_ringtone">Dzwonek</string>
     <string name="pref_ringtone_silent">Cichy</string>
     <string name="pref_title_vibrate">Wibracja</string>
+    <string name="pref_title_follow_dnd">Przestrzegaj trybu Nie przeszkadzać</string>
+    <string name="pref_description_follow_dnd">Wł.: gdy tryb Nie przeszkadzać jest włączony, połączenia dzwonią tylko, jeśli dopuszcza on połączenia od wszystkich. Wył.: połączenia zawsze dzwonią.</string>
     <string name="add_friend_activity_add">Dodaj znajomego</string>
     <string name="cancel">Anuluj</string>
     <string name="MainActivity_settings">Ustawienia</string>

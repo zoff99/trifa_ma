@@ -266,6 +266,8 @@
     <string name="pref_title_ringtone">着信音</string>
     <string name="pref_ringtone_silent">無音</string>
     <string name="pref_title_vibrate">振動</string>
+    <string name="pref_title_follow_dnd">サイレントモードに従う</string>
+    <string name="pref_description_follow_dnd">オン: サイレントモード中は、すべての人からの着信が許可されている場合のみ着信音が鳴ります。オフ: 着信音は常に鳴ります。</string>
     <string name="pref_title_sound">音</string>
     <string name="add_friend_activity_help">上の欄に友達の Tox ID を貼り付けるか、QR コードボタンをタップしてカメラで友達のコードを読み取ってください。</string>
     <string name="add_friend_activity_add">友達を追加</string>

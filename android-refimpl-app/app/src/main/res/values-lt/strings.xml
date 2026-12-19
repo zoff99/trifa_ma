@@ -94,6 +94,8 @@
     <string name="add_friend_activity_help">Įklijuoti draugo TOX ID teksto lauke viršuje arba spauskite QR kodo mygtuką, kad kamera nuskenuotumėte draugo kodą.</string>
     <string name="pref_title_sound">Garsas</string>
     <string name="pref_title_vibrate">Vibruoti</string>
+    <string name="pref_title_follow_dnd">Laikytis režimo „Netrukdyti“</string>
+    <string name="pref_description_follow_dnd">Įjungta: kol „Netrukdyti“ įjungtas, skambučiai skamba tik jei leidžiami skambučiai iš visų. Išjungta: skambučiai skamba visada.</string>
     <string name="pref_ringtone_silent">Tylus</string>
     <string name="pref_title_ringtone">Skambėjimo garsas</string>
     <string name="pref_title_new_message_notifications">Naujų žinučių pranešimai</string>

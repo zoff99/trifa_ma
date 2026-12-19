@@ -133,6 +133,8 @@
     <string name="pref_title_ringtone">Zil sesi</string>
     <string name="pref_ringtone_silent">Sessiz</string>
     <string name="pref_title_vibrate">Titreşim</string>
+    <string name="pref_title_follow_dnd">Rahatsız Etmeyin modunu izle</string>
+    <string name="pref_description_follow_dnd">Açık: Rahatsız Etmeyin açıkken aramalar yalnızca herkesten gelen aramalara izin veriliyorsa çalar. Kapalı: aramalar her zaman çalar.</string>
     <string name="pref_title_sound">Ses</string>
     <string name="add_friend_activity_help">Arkadaşınızın Tox ID\'sini yukarıdaki metin kutusuna yapıştırın veya bir kamerayla arkadaşınızın kodunu taramak için QR kodu düğmesine dokunun.</string>
     <string name="add_friend_activity_add">Arkadaş Ekle</string>

@@ -136,6 +136,8 @@
     <string name="pref_title_ringtone">रिंगटोन</string>
     <string name="pref_ringtone_silent">मूक</string>
     <string name="pref_title_vibrate">कांपना</string>
+    <string name="pref_title_follow_dnd">परेशान न करें मोड का पालन करें</string>
+    <string name="pref_description_follow_dnd">चालू: परेशान न करें चालू होने पर कॉल तभी बजती हैं जब यह सभी की कॉल आने देता है। बंद: कॉल हमेशा बजती हैं।</string>
     <string name="pref_title_sound">ध्वनि</string>
     <string name="add_friend_activity_help">ऊपर दिए गए टेक्स्ट बॉक्स में दोस्त की टोक्स आईडी पेस्ट करें या टैप करें     QR कोड बटन एक कैमरे के साथ दोस्त के कोड को स्कैन करने के लिए।</string>
     <string name="add_friend_activity_add">दोस्त जोड़ें</string>

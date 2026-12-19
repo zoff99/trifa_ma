@@ -265,6 +265,8 @@
     <string name="pref_title_ringtone">鈴聲</string>
     <string name="pref_ringtone_silent">靜音</string>
     <string name="pref_title_vibrate">震動</string>
+    <string name="pref_title_follow_dnd">遵循零打擾模式</string>
+    <string name="pref_description_follow_dnd">開啟：零打擾模式開啟時，只有在允許所有人來電的情況下來電才會響鈴。關閉：來電一律響鈴。</string>
     <string name="pref_title_sound">聲音</string>
     <string name="add_friend_activity_help">將好友的 Tox ID 貼到上方文字框，或輕觸 QR 碼按鈕用相機掃描好友的條碼。</string>
     <string name="add_friend_activity_add">添加好友</string>

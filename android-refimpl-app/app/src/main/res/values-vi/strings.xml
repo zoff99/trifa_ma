@@ -265,6 +265,8 @@
     <string name="pref_title_ringtone">Nhạc chuông</string>
     <string name="pref_ringtone_silent">Im lặng</string>
     <string name="pref_title_vibrate">Rung</string>
+    <string name="pref_title_follow_dnd">Tuân theo chế độ Không làm phiền</string>
+    <string name="pref_description_follow_dnd">Bật: khi Không làm phiền đang bật, cuộc gọi chỉ đổ chuông nếu chế độ này cho phép cuộc gọi từ mọi người. Tắt: cuộc gọi luôn đổ chuông.</string>
     <string name="pref_title_sound">Âm thanh</string>
     <string name="add_friend_activity_help">Dán Tox ID của bạn bè vào ô văn bản bên trên hoặc chạm nút mã QR để quét mã của bạn bè bằng camera.</string>
     <string name="add_friend_activity_add">Thêm bạn</string>

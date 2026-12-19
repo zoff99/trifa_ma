@@ -136,6 +136,8 @@
     <string name="pref_title_ringtone">Suoneria</string>
     <string name="pref_ringtone_silent">Silenzioso</string>
     <string name="pref_title_vibrate">Vibrare</string>
+    <string name="pref_title_follow_dnd">Rispetta Non disturbare</string>
+    <string name="pref_description_follow_dnd">Attivo: mentre Non disturbare è attivo, le chiamate squillano solo se Non disturbare lascia passare le chiamate da chiunque. Disattivo: le chiamate squillano sempre.</string>
     <string name="pref_title_sound">Suono</string>
     <string name="add_friend_activity_help">Incolla l\'ID Tox dell\'amico nella casella di testo sopra o tocca     Pulsante codice QR per scansionare il codice di un amico con una videocamera.</string>
     <string name="add_friend_activity_add">Aggiungi amico</string>

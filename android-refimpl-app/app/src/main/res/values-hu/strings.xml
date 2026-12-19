@@ -181,6 +181,8 @@
     <string name="pref_ringtone_silent">Csendes</string>
 
     <string name="pref_title_vibrate">Rezeg</string>
+    <string name="pref_title_follow_dnd">A Ne zavarjanak mód követése</string>
+    <string name="pref_description_follow_dnd">Be: amíg a Ne zavarjanak be van kapcsolva, a hívások csak akkor csörögnek, ha bárkitől engedi a hívásokat. Ki: a hívások mindig csörögnek.</string>
     <string name="pref_title_sound">Hang</string>
     <string name="add_friend_activity_help">Illessze be barátja Tox-azonosítóját a fenti szövegmezőbe, vagy koppintson a     QR-kód gomb a barátkód beolvasásához egy kamerával.</string>
     <string name="add_friend_activity_add">Ismerős hozzáadása</string>

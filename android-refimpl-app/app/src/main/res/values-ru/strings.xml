@@ -136,6 +136,8 @@
     <string name="pref_title_ringtone">Мелодия звонка</string>
     <string name="pref_ringtone_silent">Тишина</string>
     <string name="pref_title_vibrate">Вибрация</string>
+    <string name="pref_title_follow_dnd">Учитывать режим «Не беспокоить»</string>
+    <string name="pref_description_follow_dnd">Вкл.: пока включён режим «Не беспокоить», звонки звучат, только если он пропускает звонки от всех. Выкл.: звонки звучат всегда.</string>
     <string name="pref_title_sound">Звук</string>
     <string name="add_friend_activity_help">Вставьте Tox ID друга в текстовое поле выше или нажмите кнопку QR-кода для сканирования кода друга с помощью камеры.</string>
     <string name="add_friend_activity_add">Добавить друга</string>

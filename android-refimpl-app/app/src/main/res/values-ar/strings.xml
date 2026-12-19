@@ -136,6 +136,8 @@
     <string name="pref_title_ringtone">نغمة الرنين</string>
     <string name="pref_ringtone_silent">صامتة</string>
     <string name="pref_title_vibrate">تذبذب</string>
+    <string name="pref_title_follow_dnd">اتباع وضع عدم الإزعاج</string>
+    <string name="pref_description_follow_dnd">تشغيل: أثناء تفعيل عدم الإزعاج، ترن المكالمات فقط إذا كان وضع عدم الإزعاج يسمح بالمكالمات من أي شخص. إيقاف: ترن المكالمات دائمًا.</string>
     <string name="pref_title_sound">صوت</string>
     <string name="add_friend_activity_help">الصق معرف التوكس لصديقك في مربع النص أعلاه أو اضغط على     زر رمز الاستجابة السريعة لمسح رمز الصديق باستخدام الكاميرا.</string>
     <string name="add_friend_activity_add">أضف صديق</string>

@@ -111,6 +111,8 @@
     <string name="pref_description_X_battery_saving_timeout">Колко дълго Tox спи между проверките в режим на пестене на батерия. По подразбиране: 15 минути.</string>
     <string name="pref_ringtone_silent">Без звук</string>
     <string name="pref_title_vibrate">Вибриране</string>
+    <string name="pref_title_follow_dnd">Следване на „Не безпокойте“</string>
+    <string name="pref_description_follow_dnd">Вкл.: докато „Не безпокойте“ е включено, обажданията звънят само ако то пропуска обаждания от всички. Изкл.: обажданията винаги звънят.</string>
     <string name="pref_title_sound">Звук</string>
     <string name="add_friend_activity_add">Добавяне на контакт</string>
     <string name="cancel">Отказ</string>

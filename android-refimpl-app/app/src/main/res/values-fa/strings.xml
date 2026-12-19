@@ -136,6 +136,8 @@
     <string name="pref_title_ringtone">آهنگ زنگ</string>
     <string name="pref_ringtone_silent">بی صدا</string>
     <string name="pref_title_vibrate">لرزش</string>
+    <string name="pref_title_follow_dnd">پیروی از حالت مزاحم نشوید</string>
+    <string name="pref_description_follow_dnd">روشن: وقتی مزاحم نشوید فعال است، تماس‌ها فقط زمانی زنگ می‌زنند که تماس از همه مجاز باشد. خاموش: تماس‌ها همیشه زنگ می‌زنند.</string>
     <string name="pref_title_sound">صدا</string>
     <string name="add_friend_activity_help">شناسه Tox دوست خود را در کادر متن بالا جای‌گذاری کنید یا روی دکمه کد QR بزنید تا کد دوست را با دوربین اسکن کنید.</string>
     <string name="add_friend_activity_add">اضافه کردن دوست</string>

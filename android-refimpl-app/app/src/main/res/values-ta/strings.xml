@@ -226,6 +226,8 @@
     <string name="pref_title_X_battery_saving_timeout">பேட்டரி சேமிப்பு இடைவெளி (சோதனை)</string>
     <string name="pref_ringtone_silent">அமைதியாக</string>
     <string name="pref_title_vibrate">அதிர்வு</string>
+    <string name="pref_title_follow_dnd">தொந்தரவு செய்ய வேண்டாம் பயன்முறையைப் பின்பற்று</string>
+    <string name="pref_description_follow_dnd">இயக்கம்: தொந்தரவு செய்ய வேண்டாம் இயக்கத்தில் இருக்கும்போது, அனைவரின் அழைப்புகளும் அனுமதிக்கப்பட்டால் மட்டுமே அழைப்புகள் ஒலிக்கும். முடக்கம்: அழைப்புகள் எப்போதும் ஒலிக்கும்.</string>
     <string name="pref_title_sound">ஒலி</string>
     <string name="add_friend_activity_help">மேலே உள்ள உரை பெட்டியில் நண்பரின் டக்ச் ஐடியை ஒட்டவும் அல்லது கேமராவுடன் நண்பரின் குறியீட்டை ச்கேன் செய்ய QR குறியீடு பொத்தானைத் தட்டவும்.</string>
     <string name="add_friend_activity_add">நண்பரைச் சேர்க்கவும்</string>

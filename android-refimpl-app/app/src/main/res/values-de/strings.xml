@@ -133,6 +133,8 @@
     <string name="pref_title_ringtone">Klingelton</string>
     <string name="pref_ringtone_silent">Leise</string>
     <string name="pref_title_vibrate">Vibrieren</string>
+    <string name="pref_title_follow_dnd">„Bitte nicht stören“ beachten</string>
+    <string name="pref_description_follow_dnd">An: Solange „Bitte nicht stören“ aktiv ist, klingeln Anrufe nur, wenn Anrufe von allen durchgelassen werden. Aus: Anrufe klingeln immer.</string>
     <string name="pref_title_sound">Klang</string>
     <string name="add_friend_activity_help">Fügen Sie die Tox-ID eines Freundes in das Textfeld oben ein oder tippen Sie auf     QR-Code-Taste zum Scannen des Codes eines Freundes mit einer Kamera.</string>
     <string name="add_friend_activity_add">Freund hinzufügen</string>

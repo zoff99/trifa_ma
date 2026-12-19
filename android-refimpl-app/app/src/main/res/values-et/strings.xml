@@ -265,6 +265,8 @@
     <string name="pref_title_ringtone">Helin</string>
     <string name="pref_ringtone_silent">Vaikne</string>
     <string name="pref_title_vibrate">Värin</string>
+    <string name="pref_title_follow_dnd">Järgi režiimi Mitte segada</string>
+    <string name="pref_description_follow_dnd">Sees: kui Mitte segada on sees, helisevad kõned ainult siis, kui see lubab kõnesid kõigilt. Väljas: kõned helisevad alati.</string>
     <string name="pref_title_sound">Heli</string>
     <string name="add_friend_activity_help">Kleebi sõbra Tox ID ülal olevasse tekstikasti või puuduta QR-koodi nuppu, et skannida sõbra kood kaameraga.</string>
     <string name="add_friend_activity_add">Lisa sõber</string>

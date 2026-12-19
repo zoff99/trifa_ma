@@ -136,6 +136,8 @@
     <string name="pref_title_ringtone">Tono de llamada</string>
     <string name="pref_ringtone_silent">Silencio</string>
     <string name="pref_title_vibrate">Vibrar</string>
+    <string name="pref_title_follow_dnd">Respetar No molestar</string>
+    <string name="pref_description_follow_dnd">Activado: mientras No molestar está activo, las llamadas solo suenan si No molestar deja pasar llamadas de cualquiera. Desactivado: las llamadas siempre suenan.</string>
     <string name="pref_title_sound">Sonido</string>
     <string name="add_friend_activity_help">Pegue la ID de Tox de un amigo en el cuadro de texto de arriba o toque el     Botón de código QR para escanear el código de un amigo con una cámara.</string>
     <string name="add_friend_activity_add">Añadir amigo</string>
