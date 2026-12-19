@@ -162,6 +162,20 @@ final class TrifaSheet
         return this;
     }
 
+    /** A red action row with a label text that is already made. */
+    TrifaSheet danger(int icon, String label, Runnable action)
+    {
+        try
+        {
+            ChatMessageSheet.add_action(context, dialog, rows, icon, label, true, action);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return this;
+    }
+
     /** A "label ... value" row. */
     TrifaSheet info(int label, String value)
     {
