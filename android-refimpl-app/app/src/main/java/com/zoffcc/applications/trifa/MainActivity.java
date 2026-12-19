@@ -453,9 +453,6 @@ public class MainActivity extends AppCompatActivity
     static String SD_CARD_FILES_EXPORT_DIR = "";
     static String SD_CARD_FILES_DEBUG_DIR = "";
     static String SD_CARD_FILES_OUTGOING_WRAPPER_DIR = "";
-    static String SD_CARD_ENC_FILES_EXPORT_DIR = "/unenc_files/";
-    static String SD_CARD_ENC_CHATS_EXPORT_DIR = "/unenc_chats/";
-    static String SD_CARD_FULL_FILES_EXPORT_DIR = "/fullexport/";
     static String SD_CARD_TMP_DUMMYFILE = null;
     final static int AddFriendActivity_ID = 10001;
     final static int CallingActivity_ID = 10002;
