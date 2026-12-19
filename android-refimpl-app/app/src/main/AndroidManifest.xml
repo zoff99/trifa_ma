@@ -229,7 +229,9 @@
             android:name=".CheckPasswordActivity"
             android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
             android:label="@string/title_activity_check_password"
-            android:launchMode="singleTask">
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <!-- adjustResize: the keyboard makes the window smaller, the form then scrolls -->
         </activity>
         <!-- change of the password protection, opened only by StartMainActivityWrapper -->
         <activity
