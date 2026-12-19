@@ -561,6 +561,16 @@
     <string name="vfs_compact_done_button">Klaar</string>
     <string name="vfs_compact_no_space_text">Er is niet genoeg vrije ruimte op de telefoon. Er is niets gewijzigd. Verwijder enkele bestanden en probeer het opnieuw.</string>
     <string name="vfs_compact_try_again">Opnieuw proberen</string>
+    <string name="vfs_compact_restart_button">Herstarten en comprimeren</string>
+    <string name="vfs_compact_restart_note">TRIfA herstart en comprimeert voordat er iets anders opent. Je bent offline tot het klaar is.</string>
+    <string name="vfs_compact_confirm_lock">om de versleutelde opslag te comprimeren</string>
+    <string name="vfs_compact_password_text">Voer je wachtwoord in. De opslag wordt alleen voor het comprimeren geopend.</string>
+    <string name="vfs_compact_now">Nu comprimeren</string>
+    <string name="vfs_compact_skip_start">Overslaan en normaal starten</string>
+    <string name="vfs_compact_step_open">Alleen de opslag openen</string>
+    <string name="vfs_compact_step_shrink_file">Opslagbestand verkleinen</string>
+    <string name="vfs_compact_step_close">Opslag sluiten</string>
+    <string name="vfs_compact_start_trifa">TRIfA starten</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">SQL uitvoeren...</string>
     <string name="vfs_sql_title">SQL uitvoeren</string>

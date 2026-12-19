@@ -559,6 +559,16 @@
     <string name="vfs_compact_done_button">Xong</string>
     <string name="vfs_compact_no_space_text">Điện thoại không đủ chỗ trống. Không có gì bị thay đổi. Hãy xóa bớt tệp và thử lại.</string>
     <string name="vfs_compact_try_again">Thử lại</string>
+    <string name="vfs_compact_restart_button">Khởi động lại và nén</string>
+    <string name="vfs_compact_restart_note">TRIfA khởi động lại và nén trước khi mở bất cứ thứ gì khác. Bạn ngoại tuyến cho đến khi xong.</string>
+    <string name="vfs_compact_confirm_lock">để nén bộ nhớ mã hóa</string>
+    <string name="vfs_compact_password_text">Nhập mật khẩu. Bộ nhớ chỉ được mở để nén.</string>
+    <string name="vfs_compact_now">Nén ngay</string>
+    <string name="vfs_compact_skip_start">Bỏ qua và khởi động bình thường</string>
+    <string name="vfs_compact_step_open">Chỉ mở bộ nhớ</string>
+    <string name="vfs_compact_step_shrink_file">Thu nhỏ tệp bộ nhớ</string>
+    <string name="vfs_compact_step_close">Đóng bộ nhớ</string>
+    <string name="vfs_compact_start_trifa">Khởi động TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Chạy SQL...</string>
     <string name="vfs_sql_title">Chạy SQL</string>

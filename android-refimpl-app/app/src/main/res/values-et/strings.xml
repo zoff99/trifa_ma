@@ -561,6 +561,16 @@
     <string name="vfs_compact_done_button">Valmis</string>
     <string name="vfs_compact_no_space_text">Telefonis pole piisavalt vaba ruumi. Midagi ei muudetud. Kustuta mõned failid ja proovi uuesti.</string>
     <string name="vfs_compact_try_again">Proovi uuesti</string>
+    <string name="vfs_compact_restart_button">Taaskäivita ja tihenda</string>
+    <string name="vfs_compact_restart_note">TRIfA taaskäivitub ja tihendab enne, kui midagi muud avatakse. Oled seni võrguühenduseta.</string>
+    <string name="vfs_compact_confirm_lock">krüpteeritud salvesti tihendamiseks</string>
+    <string name="vfs_compact_password_text">Sisesta parool. Salvesti avatakse ainult tihendamiseks.</string>
+    <string name="vfs_compact_now">Tihenda kohe</string>
+    <string name="vfs_compact_skip_start">Jäta vahele ja käivita tavaliselt</string>
+    <string name="vfs_compact_step_open">Ava ainult salvesti</string>
+    <string name="vfs_compact_step_shrink_file">Vähenda salvestifaili</string>
+    <string name="vfs_compact_step_close">Sulge salvesti</string>
+    <string name="vfs_compact_start_trifa">Käivita TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Käivita SQL...</string>
     <string name="vfs_sql_title">Käivita SQL</string>

@@ -602,6 +602,16 @@
     <string name="vfs_compact_done_button">ಮುಗಿದಿದೆ</string>
     <string name="vfs_compact_no_space_text">ಫೋನ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಖಾಲಿ ಜಾಗವಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ. ಕೆಲವು ಫೈಲ್‌ಗಳನ್ನು ಅಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="vfs_compact_try_again">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="vfs_compact_restart_button">ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಸಂಕುಚಿಸಿ</string>
+    <string name="vfs_compact_restart_note">ಬೇರೆ ಏನಾದರೂ ತೆರೆಯುವ ಮೊದಲು TRIfA ಮರುಪ್ರಾರಂಭವಾಗಿ ಸಂಕುಚಿಸುತ್ತದೆ. ಮುಗಿಯುವವರೆಗೆ ನೀವು ಆಫ್‌ಲೈನ್.</string>
+    <string name="vfs_compact_confirm_lock">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಸಂಗ್ರಹವನ್ನು ಸಂಕುಚಿಸಲು</string>
+    <string name="vfs_compact_password_text">ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ. ಸಂಗ್ರಹವನ್ನು ಸಂಕುಚಿಸಲು ಮಾತ್ರ ತೆರೆಯಲಾಗುತ್ತದೆ.</string>
+    <string name="vfs_compact_now">ಈಗ ಸಂಕುಚಿಸಿ</string>
+    <string name="vfs_compact_skip_start">ಬಿಟ್ಟು ಸಾಮಾನ್ಯವಾಗಿ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="vfs_compact_step_open">ಸಂಗ್ರಹವನ್ನು ಮಾತ್ರ ತೆರೆಯಿರಿ</string>
+    <string name="vfs_compact_step_shrink_file">ಸಂಗ್ರಹ ಫೈಲ್ ಚಿಕ್ಕದು ಮಾಡಿ</string>
+    <string name="vfs_compact_step_close">ಸಂಗ್ರಹ ಮುಚ್ಚಿ</string>
+    <string name="vfs_compact_start_trifa">TRIfA ಪ್ರಾರಂಭಿಸಿ</string>
     <string name="vfs_ok">ಸರಿ</string>
     <string name="vfs_menu_sql">SQL ಚಲಾಯಿಸಿ...</string>
     <string name="vfs_sql_title">SQL ಚಲಾಯಿಸಿ</string>

@@ -588,6 +588,16 @@
     <string name="vfs_compact_done_button">Fatto</string>
     <string name="vfs_compact_no_space_text">Non c\'è abbastanza spazio libero sul telefono. Non è stato modificato nulla. Elimina alcuni file e riprova.</string>
     <string name="vfs_compact_try_again">Riprova</string>
+    <string name="vfs_compact_restart_button">Riavvia e compatta</string>
+    <string name="vfs_compact_restart_note">TRIfA si riavvia e compatta prima che si apra qualsiasi altra cosa. Sei offline fino alla fine.</string>
+    <string name="vfs_compact_confirm_lock">per compattare l\'archivio cifrato</string>
+    <string name="vfs_compact_password_text">Inserisci la password. L\'archivio viene aperto solo per la compattazione.</string>
+    <string name="vfs_compact_now">Compatta ora</string>
+    <string name="vfs_compact_skip_start">Salta e avvia normalmente</string>
+    <string name="vfs_compact_step_open">Apri solo l\'archivio</string>
+    <string name="vfs_compact_step_shrink_file">Riduci il file di archivio</string>
+    <string name="vfs_compact_step_close">Chiudi l\'archivio</string>
+    <string name="vfs_compact_start_trifa">Avvia TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Esegui SQL...</string>
     <string name="vfs_sql_title">Esegui SQL</string>

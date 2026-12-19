@@ -561,6 +561,16 @@
     <string name="vfs_compact_done_button">Готово</string>
     <string name="vfs_compact_no_space_text">Няма достатъчно свободно място на телефона. Нищо не е променено. Изтрийте някои файлове и опитайте отново.</string>
     <string name="vfs_compact_try_again">Опитай отново</string>
+    <string name="vfs_compact_restart_button">Рестарт и компактиране</string>
+    <string name="vfs_compact_restart_note">TRIfA се рестартира и компактира, преди да се отвори нещо друго. Офлайн сте, докато приключи.</string>
+    <string name="vfs_compact_confirm_lock">за компактиране на шифрованото хранилище</string>
+    <string name="vfs_compact_password_text">Въведете паролата си. Хранилището се отваря само за компактирането.</string>
+    <string name="vfs_compact_now">Компактирай сега</string>
+    <string name="vfs_compact_skip_start">Пропусни и стартирай нормално</string>
+    <string name="vfs_compact_step_open">Отваряне само на хранилището</string>
+    <string name="vfs_compact_step_shrink_file">Смаляване на файла на хранилището</string>
+    <string name="vfs_compact_step_close">Затваряне на хранилището</string>
+    <string name="vfs_compact_start_trifa">Стартирай TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Изпълни SQL...</string>
     <string name="vfs_sql_title">Изпълни SQL</string>

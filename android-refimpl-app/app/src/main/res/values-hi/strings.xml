@@ -585,6 +585,16 @@
     <string name="vfs_compact_done_button">हो गया</string>
     <string name="vfs_compact_no_space_text">फ़ोन में पर्याप्त खाली जगह नहीं है। कुछ भी नहीं बदला गया। कुछ फ़ाइलें हटाएँ और फिर कोशिश करें।</string>
     <string name="vfs_compact_try_again">फिर कोशिश करें</string>
+    <string name="vfs_compact_restart_button">रीस्टार्ट करें और छोटा करें</string>
+    <string name="vfs_compact_restart_note">TRIfA कुछ और खुलने से पहले रीस्टार्ट होकर स्टोरेज छोटा करता है। तब तक आप ऑफ़लाइन रहेंगे।</string>
+    <string name="vfs_compact_confirm_lock">एन्क्रिप्टेड स्टोरेज छोटा करने के लिए</string>
+    <string name="vfs_compact_password_text">अपना पासवर्ड डालें। स्टोरेज केवल छोटा करने के लिए खोला जाता है।</string>
+    <string name="vfs_compact_now">अभी छोटा करें</string>
+    <string name="vfs_compact_skip_start">छोड़ें और सामान्य रूप से शुरू करें</string>
+    <string name="vfs_compact_step_open">केवल स्टोरेज खोलें</string>
+    <string name="vfs_compact_step_shrink_file">स्टोरेज फ़ाइल छोटी करें</string>
+    <string name="vfs_compact_step_close">स्टोरेज बंद करें</string>
+    <string name="vfs_compact_start_trifa">TRIfA शुरू करें</string>
     <string name="vfs_ok">ठीक</string>
     <string name="vfs_menu_sql">SQL चलाएं...</string>
     <string name="vfs_sql_title">SQL चलाएं</string>

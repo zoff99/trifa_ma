@@ -559,6 +559,16 @@
     <string name="vfs_compact_done_button">完了</string>
     <string name="vfs_compact_no_space_text">スマートフォンの空き容量が足りません。何も変更されていません。ファイルをいくつか削除してもう一度お試しください。</string>
     <string name="vfs_compact_try_again">再試行</string>
+    <string name="vfs_compact_restart_button">再起動して圧縮</string>
+    <string name="vfs_compact_restart_note">TRIfA は再起動し、ほかのものを開く前に圧縮します。完了するまでオフラインです。</string>
+    <string name="vfs_compact_confirm_lock">暗号化ストレージを圧縮するため</string>
+    <string name="vfs_compact_password_text">パスワードを入力してください。ストレージは圧縮のためだけに開かれます。</string>
+    <string name="vfs_compact_now">今すぐ圧縮</string>
+    <string name="vfs_compact_skip_start">スキップして通常どおり起動</string>
+    <string name="vfs_compact_step_open">ストレージだけを開く</string>
+    <string name="vfs_compact_step_shrink_file">ストレージファイルを縮小</string>
+    <string name="vfs_compact_step_close">ストレージを閉じる</string>
+    <string name="vfs_compact_start_trifa">TRIfA を起動</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">SQL を実行...</string>
     <string name="vfs_sql_title">SQL 実行</string>

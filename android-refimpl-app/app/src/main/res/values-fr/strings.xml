@@ -593,6 +593,16 @@
     <string name="vfs_compact_done_button">Terminé</string>
     <string name="vfs_compact_no_space_text">Il n\'y a pas assez d\'espace libre sur le téléphone. Rien n\'a été modifié. Supprimez des fichiers et réessayez.</string>
     <string name="vfs_compact_try_again">Réessayer</string>
+    <string name="vfs_compact_restart_button">Redémarrer et compacter</string>
+    <string name="vfs_compact_restart_note">TRIfA redémarre et compacte avant que quoi que ce soit d\'autre s\'ouvre. Vous êtes hors ligne jusqu\'à la fin.</string>
+    <string name="vfs_compact_confirm_lock">pour compacter le stockage chiffré</string>
+    <string name="vfs_compact_password_text">Saisissez votre mot de passe. Le stockage n\'est ouvert que pour le compactage.</string>
+    <string name="vfs_compact_now">Compacter maintenant</string>
+    <string name="vfs_compact_skip_start">Passer et démarrer normalement</string>
+    <string name="vfs_compact_step_open">Ouvrir le stockage seul</string>
+    <string name="vfs_compact_step_shrink_file">Réduire le fichier de stockage</string>
+    <string name="vfs_compact_step_close">Fermer le stockage</string>
+    <string name="vfs_compact_start_trifa">Démarrer TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Exécuter SQL...</string>
     <string name="vfs_sql_title">Exéc. SQL</string>

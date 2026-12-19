@@ -588,6 +588,16 @@
     <string name="vfs_compact_done_button">Tamam</string>
     <string name="vfs_compact_no_space_text">Telefonda yeterli boş alan yok. Hiçbir şey değiştirilmedi. Bazı dosyaları silin ve tekrar deneyin.</string>
     <string name="vfs_compact_try_again">Tekrar dene</string>
+    <string name="vfs_compact_restart_button">Yeniden başlat ve sıkıştır</string>
+    <string name="vfs_compact_restart_note">TRIfA, başka bir şey açılmadan önce yeniden başlar ve sıkıştırır. Bitene kadar çevrimdışısınız.</string>
+    <string name="vfs_compact_confirm_lock">şifreli depolamayı sıkıştırmak için</string>
+    <string name="vfs_compact_password_text">Parolanızı girin. Depolama yalnızca sıkıştırma için açılır.</string>
+    <string name="vfs_compact_now">Şimdi sıkıştır</string>
+    <string name="vfs_compact_skip_start">Atla ve normal başlat</string>
+    <string name="vfs_compact_step_open">Yalnızca depolamayı aç</string>
+    <string name="vfs_compact_step_shrink_file">Depolama dosyasını küçült</string>
+    <string name="vfs_compact_step_close">Depolamayı kapat</string>
+    <string name="vfs_compact_start_trifa">TRIfA\'yı başlat</string>
     <string name="vfs_ok">Tamam</string>
     <string name="vfs_menu_sql">SQL çalıştır...</string>
     <string name="vfs_sql_title">SQL çalış.</string>

@@ -561,6 +561,16 @@
     <string name="vfs_compact_done_button">झाले</string>
     <string name="vfs_compact_no_space_text">फोनवर पुरेशी मोकळी जागा नाही. काहीही बदलले नाही. काही फाइल्स हटवा आणि पुन्हा प्रयत्न करा.</string>
     <string name="vfs_compact_try_again">पुन्हा प्रयत्न करा</string>
+    <string name="vfs_compact_restart_button">रीस्टार्ट करा आणि संक्षिप्त करा</string>
+    <string name="vfs_compact_restart_note">इतर काहीही उघडण्यापूर्वी TRIfA रीस्टार्ट होऊन संक्षिप्त करते. ते पूर्ण होईपर्यंत तुम्ही ऑफलाइन आहात.</string>
+    <string name="vfs_compact_confirm_lock">एन्क्रिप्टेड स्टोरेज संक्षिप्त करण्यासाठी</string>
+    <string name="vfs_compact_password_text">तुमचा पासवर्ड टाका. स्टोरेज फक्त संक्षिप्त करण्यासाठी उघडले जाते.</string>
+    <string name="vfs_compact_now">आता संक्षिप्त करा</string>
+    <string name="vfs_compact_skip_start">वगळा आणि नेहमीप्रमाणे सुरू करा</string>
+    <string name="vfs_compact_step_open">फक्त स्टोरेज उघडा</string>
+    <string name="vfs_compact_step_shrink_file">स्टोरेज फाइल लहान करा</string>
+    <string name="vfs_compact_step_close">स्टोरेज बंद करा</string>
+    <string name="vfs_compact_start_trifa">TRIfA सुरू करा</string>
     <string name="vfs_ok">ठीक</string>
     <string name="vfs_menu_sql">SQL चालवा...</string>
     <string name="vfs_sql_title">SQL चालवा</string>

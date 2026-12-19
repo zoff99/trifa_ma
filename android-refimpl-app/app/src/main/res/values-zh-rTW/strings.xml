@@ -559,6 +559,16 @@
     <string name="vfs_compact_done_button">完成</string>
     <string name="vfs_compact_no_space_text">手機可用空間不足。沒有任何變更。請刪除一些檔案後再試一次。</string>
     <string name="vfs_compact_try_again">再試一次</string>
+    <string name="vfs_compact_restart_button">重新啟動並壓縮</string>
+    <string name="vfs_compact_restart_note">TRIfA 會重新啟動，並在開啟其他任何內容之前進行壓縮。完成前你處於離線狀態。</string>
+    <string name="vfs_compact_confirm_lock">以壓縮加密儲存空間</string>
+    <string name="vfs_compact_password_text">請輸入密碼。儲存空間只為壓縮而開啟。</string>
+    <string name="vfs_compact_now">立即壓縮</string>
+    <string name="vfs_compact_skip_start">略過並正常啟動</string>
+    <string name="vfs_compact_step_open">單獨開啟儲存空間</string>
+    <string name="vfs_compact_step_shrink_file">縮小儲存檔案</string>
+    <string name="vfs_compact_step_close">關閉儲存空間</string>
+    <string name="vfs_compact_start_trifa">啟動 TRIfA</string>
     <string name="vfs_ok">確定</string>
     <string name="vfs_menu_sql">執行 SQL...</string>
     <string name="vfs_sql_title">執行 SQL</string>

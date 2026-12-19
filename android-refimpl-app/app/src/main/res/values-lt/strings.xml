@@ -572,6 +572,16 @@
     <string name="vfs_compact_done_button">Atlikta</string>
     <string name="vfs_compact_no_space_text">Telefone nepakanka laisvos vietos. Niekas nepakeista. Ištrinkite kelis failus ir bandykite dar kartą.</string>
     <string name="vfs_compact_try_again">Bandyti dar kartą</string>
+    <string name="vfs_compact_restart_button">Paleisti iš naujo ir suspausti</string>
+    <string name="vfs_compact_restart_note">TRIfA pasileidžia iš naujo ir suspaudžia prieš atidarant ką nors kita. Iki tol esate neprisijungę.</string>
+    <string name="vfs_compact_confirm_lock">šifruotai saugyklai suspausti</string>
+    <string name="vfs_compact_password_text">Įveskite slaptažodį. Saugykla atidaroma tik suspaudimui.</string>
+    <string name="vfs_compact_now">Suspausti dabar</string>
+    <string name="vfs_compact_skip_start">Praleisti ir paleisti įprastai</string>
+    <string name="vfs_compact_step_open">Atidaryti tik saugyklą</string>
+    <string name="vfs_compact_step_shrink_file">Sumažinti saugyklos failą</string>
+    <string name="vfs_compact_step_close">Uždaryti saugyklą</string>
+    <string name="vfs_compact_start_trifa">Paleisti TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Vykdyti SQL...</string>
     <string name="vfs_sql_title">Vykdyti SQL</string>

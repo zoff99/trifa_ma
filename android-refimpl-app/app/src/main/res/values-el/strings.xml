@@ -568,6 +568,16 @@
     <string name="vfs_compact_done_button">Τέλος</string>
     <string name="vfs_compact_no_space_text">Δεν υπάρχει αρκετός ελεύθερος χώρος στο τηλέφωνο. Δεν άλλαξε τίποτα. Διαγράψτε μερικά αρχεία και δοκιμάστε ξανά.</string>
     <string name="vfs_compact_try_again">Δοκιμάστε ξανά</string>
+    <string name="vfs_compact_restart_button">Επανεκκίνηση και συμπίεση</string>
+    <string name="vfs_compact_restart_note">Το TRIfA κάνει επανεκκίνηση και συμπίεση πριν ανοίξει οτιδήποτε άλλο. Είστε εκτός σύνδεσης μέχρι να τελειώσει.</string>
+    <string name="vfs_compact_confirm_lock">για συμπίεση της κρυπτογραφημένης αποθήκευσης</string>
+    <string name="vfs_compact_password_text">Εισαγάγετε τον κωδικό σας. Η αποθήκευση ανοίγει μόνο για τη συμπίεση.</string>
+    <string name="vfs_compact_now">Συμπίεση τώρα</string>
+    <string name="vfs_compact_skip_start">Παράλειψη και κανονική εκκίνηση</string>
+    <string name="vfs_compact_step_open">Άνοιγμα μόνο της αποθήκευσης</string>
+    <string name="vfs_compact_step_shrink_file">Σμίκρυνση αρχείου αποθήκευσης</string>
+    <string name="vfs_compact_step_close">Κλείσιμο αποθήκευσης</string>
+    <string name="vfs_compact_start_trifa">Εκκίνηση TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Εκτέλεση SQL...</string>
     <string name="vfs_sql_title">Εκτέλεση SQL</string>

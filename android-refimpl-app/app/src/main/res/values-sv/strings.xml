@@ -580,6 +580,16 @@
     <string name="vfs_compact_done_button">Klar</string>
     <string name="vfs_compact_no_space_text">Det finns inte tillräckligt med ledigt utrymme på telefonen. Inget har ändrats. Radera några filer och försök igen.</string>
     <string name="vfs_compact_try_again">Försök igen</string>
+    <string name="vfs_compact_restart_button">Starta om och komprimera</string>
+    <string name="vfs_compact_restart_note">TRIfA startar om och komprimerar innan något annat öppnas. Du är offline tills det är klart.</string>
+    <string name="vfs_compact_confirm_lock">för att komprimera den krypterade lagringen</string>
+    <string name="vfs_compact_password_text">Ange ditt lösenord. Lagringen öppnas bara för komprimeringen.</string>
+    <string name="vfs_compact_now">Komprimera nu</string>
+    <string name="vfs_compact_skip_start">Hoppa över och starta normalt</string>
+    <string name="vfs_compact_step_open">Öppna bara lagringen</string>
+    <string name="vfs_compact_step_shrink_file">Krymp lagringsfilen</string>
+    <string name="vfs_compact_step_close">Stäng lagringen</string>
+    <string name="vfs_compact_start_trifa">Starta TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Kör SQL...</string>
     <string name="vfs_sql_title">Kör SQL</string>

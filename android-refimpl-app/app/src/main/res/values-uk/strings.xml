@@ -569,6 +569,16 @@
     <string name="vfs_compact_done_button">Готово</string>
     <string name="vfs_compact_no_space_text">На телефоні недостатньо вільного місця. Нічого не змінено. Видаліть кілька файлів і спробуйте знову.</string>
     <string name="vfs_compact_try_again">Спробувати знову</string>
+    <string name="vfs_compact_restart_button">Перезапустити й стиснути</string>
+    <string name="vfs_compact_restart_note">TRIfA перезапускається і стискає сховище, перш ніж відкриється щось інше. До завершення ви не в мережі.</string>
+    <string name="vfs_compact_confirm_lock">щоб стиснути зашифроване сховище</string>
+    <string name="vfs_compact_password_text">Введіть пароль. Сховище відкривається лише для стиснення.</string>
+    <string name="vfs_compact_now">Стиснути зараз</string>
+    <string name="vfs_compact_skip_start">Пропустити й запустити звичайно</string>
+    <string name="vfs_compact_step_open">Відкрити лише сховище</string>
+    <string name="vfs_compact_step_shrink_file">Зменшити файл сховища</string>
+    <string name="vfs_compact_step_close">Закрити сховище</string>
+    <string name="vfs_compact_start_trifa">Запустити TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Виконати SQL...</string>
     <string name="vfs_sql_title">Виконати SQL</string>

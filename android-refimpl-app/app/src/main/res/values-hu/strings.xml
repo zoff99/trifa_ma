@@ -650,6 +650,16 @@
     <string name="vfs_compact_done_button">Kész</string>
     <string name="vfs_compact_no_space_text">Nincs elég szabad hely a telefonon. Semmi sem változott. Törölj néhány fájlt, és próbáld újra.</string>
     <string name="vfs_compact_try_again">Újra</string>
+    <string name="vfs_compact_restart_button">Újraindítás és tömörítés</string>
+    <string name="vfs_compact_restart_note">A TRIfA újraindul, és tömörít, mielőtt bármi más megnyílna. Addig offline vagy.</string>
+    <string name="vfs_compact_confirm_lock">a titkosított tárhely tömörítéséhez</string>
+    <string name="vfs_compact_password_text">Add meg a jelszavad. A tárhely csak a tömörítéshez nyílik meg.</string>
+    <string name="vfs_compact_now">Tömörítés most</string>
+    <string name="vfs_compact_skip_start">Kihagyás és normál indítás</string>
+    <string name="vfs_compact_step_open">Csak a tárhely megnyitása</string>
+    <string name="vfs_compact_step_shrink_file">Tárhelyfájl kicsinyítése</string>
+    <string name="vfs_compact_step_close">Tárhely bezárása</string>
+    <string name="vfs_compact_start_trifa">TRIfA indítása</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">SQL futtatása...</string>
     <string name="vfs_sql_title">SQL futtat.</string>

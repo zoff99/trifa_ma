@@ -583,6 +583,16 @@
     <string name="vfs_compact_done_button">تمام</string>
     <string name="vfs_compact_no_space_text">فضای آزاد کافی در گوشی نیست. چیزی تغییر نکرد. چند فایل را حذف کنید و دوباره تلاش کنید.</string>
     <string name="vfs_compact_try_again">تلاش دوباره</string>
+    <string name="vfs_compact_restart_button">راه‌اندازی مجدد و فشرده‌سازی</string>
+    <string name="vfs_compact_restart_note">TRIfA پیش از باز شدن هر چیز دیگری دوباره راه‌اندازی و فشرده‌سازی می‌کند. تا پایان آن آفلاین هستید.</string>
+    <string name="vfs_compact_confirm_lock">برای فشرده‌سازی حافظه رمزشده</string>
+    <string name="vfs_compact_password_text">رمز خود را وارد کنید. حافظه فقط برای فشرده‌سازی باز می‌شود.</string>
+    <string name="vfs_compact_now">اکنون فشرده کن</string>
+    <string name="vfs_compact_skip_start">رد شدن و شروع عادی</string>
+    <string name="vfs_compact_step_open">باز کردن حافظه به‌تنهایی</string>
+    <string name="vfs_compact_step_shrink_file">کوچک کردن فایل حافظه</string>
+    <string name="vfs_compact_step_close">بستن حافظه</string>
+    <string name="vfs_compact_start_trifa">شروع TRIfA</string>
     <string name="vfs_ok">باشه</string>
     <string name="vfs_menu_sql">اجرای SQL...</string>
     <string name="vfs_sql_title">اجرای SQL</string>

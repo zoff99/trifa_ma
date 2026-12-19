@@ -698,6 +698,17 @@
     <string name="vfs_compact_done_button">Done</string>
     <string name="vfs_compact_no_space_text">There is not enough free space on the phone. Nothing was changed. Delete some files and try again.</string>
     <string name="vfs_compact_try_again">Try again</string>
+    <!-- compact storage at the next start -->
+    <string name="vfs_compact_restart_button">Restart and compact</string>
+    <string name="vfs_compact_restart_note">TRIfA restarts and compacts before anything else opens. You are offline until it is done.</string>
+    <string name="vfs_compact_confirm_lock">to compact the encrypted storage</string>
+    <string name="vfs_compact_password_text">Enter your password. The storage is opened only for the compact.</string>
+    <string name="vfs_compact_now">Compact now</string>
+    <string name="vfs_compact_skip_start">Skip and start normally</string>
+    <string name="vfs_compact_step_open">Open storage alone</string>
+    <string name="vfs_compact_step_shrink_file">Shrink storage file</string>
+    <string name="vfs_compact_step_close">Close storage</string>
+    <string name="vfs_compact_start_trifa">Start TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Run SQL ...</string>
     <string name="vfs_sql_title">Run SQL</string>

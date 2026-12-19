@@ -571,6 +571,16 @@
     <string name="vfs_compact_done_button">Concluído</string>
     <string name="vfs_compact_no_space_text">Não há espaço livre suficiente no telemóvel. Nada foi alterado. Apague alguns ficheiros e tente novamente.</string>
     <string name="vfs_compact_try_again">Tentar novamente</string>
+    <string name="vfs_compact_restart_button">Reiniciar e compactar</string>
+    <string name="vfs_compact_restart_note">A TRIfA reinicia e compacta antes de abrir qualquer outra coisa. Fica offline até terminar.</string>
+    <string name="vfs_compact_confirm_lock">para compactar o armazenamento encriptado</string>
+    <string name="vfs_compact_password_text">Introduza a sua palavra-passe. O armazenamento é aberto só para a compactação.</string>
+    <string name="vfs_compact_now">Compactar agora</string>
+    <string name="vfs_compact_skip_start">Ignorar e iniciar normalmente</string>
+    <string name="vfs_compact_step_open">Abrir só o armazenamento</string>
+    <string name="vfs_compact_step_shrink_file">Reduzir ficheiro de armazenamento</string>
+    <string name="vfs_compact_step_close">Fechar armazenamento</string>
+    <string name="vfs_compact_start_trifa">Iniciar TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Executar SQL...</string>
     <string name="vfs_sql_title">Exec. SQL</string>

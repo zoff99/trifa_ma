@@ -594,6 +594,16 @@
     <string name="vfs_compact_done_button">تم</string>
     <string name="vfs_compact_no_space_text">لا توجد مساحة فارغة كافية في الهاتف. لم يتغير شيء. احذف بعض الملفات وحاول مرة أخرى.</string>
     <string name="vfs_compact_try_again">حاول مرة أخرى</string>
+    <string name="vfs_compact_restart_button">إعادة التشغيل والضغط</string>
+    <string name="vfs_compact_restart_note">يعيد TRIfA التشغيل ويضغط التخزين قبل فتح أي شيء آخر. تكون غير متصل حتى ينتهي.</string>
+    <string name="vfs_compact_confirm_lock">لضغط التخزين المشفر</string>
+    <string name="vfs_compact_password_text">أدخل كلمة المرور. يُفتح التخزين فقط من أجل الضغط.</string>
+    <string name="vfs_compact_now">اضغط الآن</string>
+    <string name="vfs_compact_skip_start">تخطَّ وابدأ بشكل عادي</string>
+    <string name="vfs_compact_step_open">فتح التخزين وحده</string>
+    <string name="vfs_compact_step_shrink_file">تصغير ملف التخزين</string>
+    <string name="vfs_compact_step_close">إغلاق التخزين</string>
+    <string name="vfs_compact_start_trifa">بدء TRIfA</string>
     <string name="vfs_ok">موافق</string>
     <string name="vfs_menu_sql">تشغيل SQL...</string>
     <string name="vfs_sql_title">تشغيل SQL</string>

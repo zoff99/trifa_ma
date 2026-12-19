@@ -573,6 +573,16 @@
     <string name="vfs_compact_done_button">Gotowe</string>
     <string name="vfs_compact_no_space_text">W telefonie brakuje wolnego miejsca. Nic nie zostało zmienione. Usuń kilka plików i spróbuj ponownie.</string>
     <string name="vfs_compact_try_again">Spróbuj ponownie</string>
+    <string name="vfs_compact_restart_button">Uruchom ponownie i kompaktuj</string>
+    <string name="vfs_compact_restart_note">TRIfA uruchamia się ponownie i kompaktuje, zanim otworzy się cokolwiek innego. Do końca jesteś offline.</string>
+    <string name="vfs_compact_confirm_lock">aby skompaktować szyfrowaną pamięć</string>
+    <string name="vfs_compact_password_text">Wpisz hasło. Pamięć jest otwierana tylko do kompaktowania.</string>
+    <string name="vfs_compact_now">Kompaktuj teraz</string>
+    <string name="vfs_compact_skip_start">Pomiń i uruchom normalnie</string>
+    <string name="vfs_compact_step_open">Otwórz tylko pamięć</string>
+    <string name="vfs_compact_step_shrink_file">Zmniejsz plik pamięci</string>
+    <string name="vfs_compact_step_close">Zamknij pamięć</string>
+    <string name="vfs_compact_start_trifa">Uruchom TRIfA</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Uruchom SQL...</string>
     <string name="vfs_sql_title">Uruchom SQL</string>

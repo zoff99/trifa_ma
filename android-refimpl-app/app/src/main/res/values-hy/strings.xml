@@ -561,6 +561,16 @@
     <string name="vfs_compact_done_button">Պատրաստ է</string>
     <string name="vfs_compact_no_space_text">Հեռախոսում բավարար ազատ տեղ չկա։ Ոչինչ չի փոխվել։ Ջնջեք որոշ ֆայլեր և նորից փորձեք։</string>
     <string name="vfs_compact_try_again">Կրկին փորձել</string>
+    <string name="vfs_compact_restart_button">Վերագործարկել և սեղմել</string>
+    <string name="vfs_compact_restart_note">TRIfA-ն վերագործարկվում է և սեղմում, նախքան որևէ այլ բան բացվի։ Մինչ այդ դուք անցանց եք։</string>
+    <string name="vfs_compact_confirm_lock">գաղտնագրված պահոցը սեղմելու համար</string>
+    <string name="vfs_compact_password_text">Մուտքագրեք գաղտնաբառը։ Պահոցը բացվում է միայն սեղմելու համար։</string>
+    <string name="vfs_compact_now">Սեղմել հիմա</string>
+    <string name="vfs_compact_skip_start">Բաց թողնել և սկսել սովորական</string>
+    <string name="vfs_compact_step_open">Բացել միայն պահոցը</string>
+    <string name="vfs_compact_step_shrink_file">Փոքրացնել պահոցի ֆայլը</string>
+    <string name="vfs_compact_step_close">Փակել պահոցը</string>
+    <string name="vfs_compact_start_trifa">Սկսել TRIfA-ն</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Գործարկել SQL...</string>
     <string name="vfs_sql_title">Գործարկել SQL</string>

@@ -583,6 +583,16 @@
     <string name="vfs_compact_done_button">Fertig</string>
     <string name="vfs_compact_no_space_text">Auf dem Telefon ist nicht genug Speicher frei. Es wurde nichts geändert. Lösche einige Dateien und versuche es erneut.</string>
     <string name="vfs_compact_try_again">Erneut versuchen</string>
+    <string name="vfs_compact_restart_button">Neu starten und verdichten</string>
+    <string name="vfs_compact_restart_note">TRIfA startet neu und verdichtet, bevor etwas anderes geöffnet wird. Bis dahin bist du offline.</string>
+    <string name="vfs_compact_confirm_lock">um den verschlüsselten Speicher zu verdichten</string>
+    <string name="vfs_compact_password_text">Gib dein Passwort ein. Der Speicher wird nur für das Verdichten geöffnet.</string>
+    <string name="vfs_compact_now">Jetzt verdichten</string>
+    <string name="vfs_compact_skip_start">Überspringen und normal starten</string>
+    <string name="vfs_compact_step_open">Speicher allein öffnen</string>
+    <string name="vfs_compact_step_shrink_file">Speicherdatei verkleinern</string>
+    <string name="vfs_compact_step_close">Speicher schließen</string>
+    <string name="vfs_compact_start_trifa">TRIfA starten</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">SQL ausführen...</string>
     <string name="vfs_sql_title">SQL ausf.</string>

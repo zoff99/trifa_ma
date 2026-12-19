@@ -561,6 +561,16 @@
     <string name="vfs_compact_done_button">முடிந்தது</string>
     <string name="vfs_compact_no_space_text">போனில் போதுமான காலி இடம் இல்லை. எதுவும் மாற்றப்படவில்லை. சில கோப்புகளை நீக்கி மீண்டும் முயலவும்.</string>
     <string name="vfs_compact_try_again">மீண்டும் முயல்</string>
+    <string name="vfs_compact_restart_button">மறுதொடக்கம் செய்து சுருக்கு</string>
+    <string name="vfs_compact_restart_note">வேறு எதுவும் திறக்கும் முன் TRIfA மறுதொடக்கம் செய்து சுருக்குகிறது. முடியும் வரை நீங்கள் ஆஃப்லைன்.</string>
+    <string name="vfs_compact_confirm_lock">மறையாக்க சேமிப்பைச் சுருக்க</string>
+    <string name="vfs_compact_password_text">உங்கள் கடவுச்சொல்லை உள்ளிடவும். சேமிப்பு சுருக்குவதற்கு மட்டுமே திறக்கப்படும்.</string>
+    <string name="vfs_compact_now">இப்போது சுருக்கு</string>
+    <string name="vfs_compact_skip_start">தவிர்த்து வழக்கம்போல் தொடங்கு</string>
+    <string name="vfs_compact_step_open">சேமிப்பை மட்டும் திற</string>
+    <string name="vfs_compact_step_shrink_file">சேமிப்பு கோப்பைச் சிறிதாக்கு</string>
+    <string name="vfs_compact_step_close">சேமிப்பை மூடு</string>
+    <string name="vfs_compact_start_trifa">TRIfA ஐத் தொடங்கு</string>
     <string name="vfs_ok">சரி</string>
     <string name="vfs_menu_sql">SQL இயக்கு...</string>
     <string name="vfs_sql_title">SQL இயக்கு</string>
