@@ -55,6 +55,9 @@ final class PasswordChangeDb
     private static final String SQL_READ_SCHEMA = "SELECT count(*) FROM sqlite_master;";
     /** A rollback journal for the rekey (WAL would also work, but this is the simpler, well known way). */
     private static final String SQL_JOURNAL_DELETE = "PRAGMA journal_mode = DELETE;";
+    /** For the progress bar: the number of pages, and the size of one page. */
+    private static final String SQL_PAGE_COUNT = "PRAGMA page_count;";
+    private static final String SQL_PAGE_SIZE = "PRAGMA page_size;";
     /** SQLCipher checks the HMAC of every page: no row means every page is fine. */
     private static final String SQL_CIPHER_INTEGRITY_CHECK = "PRAGMA cipher_integrity_check;";
     /** What PRAGMA rekey answers when it worked. */
@@ -122,6 +125,7 @@ final class PasswordChangeDb
         {
             conn = open(c, old_key);
             stmt = conn.createStatement();
+            report_expected_journal_size(stmt);
             // also ends a WAL file of the last run: its pages are written into the database first
             stmt.execute(SQL_JOURNAL_DELETE);
             final ResultSet rs = stmt.executeQuery("PRAGMA rekey = '" + quote(new_key) + "';");
@@ -147,6 +151,58 @@ final class PasswordChangeDb
         }
         verify(c, new_key);
         Log.i(TAG, "rekey:done");
+    }
+
+    /**
+     * For the progress bar: tells the worker how big the journal of the rekey
+     * gets. Only reads two numbers. Never throws: the rekey runs anyway.
+     */
+    private static void report_expected_journal_size(Statement stmt)
+    {
+        try
+        {
+            final long page_count = read_number(stmt, SQL_PAGE_COUNT);
+            final long page_size = read_number(stmt, SQL_PAGE_SIZE);
+            PasswordChangeWorker.set_journal_expected_bytes(PasswordChangeWorker.STEP_MESSAGES,
+                                                            JournalSize.expected_bytes(page_count, page_size));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** The number of a one-number answer (a PRAGMA), or -1. Never throws. */
+    private static long read_number(Statement stmt, String sql)
+    {
+        ResultSet rs = null;
+        try
+        {
+            rs = stmt.executeQuery(sql);
+            if (rs.next())
+            {
+                return Long.parseLong(rs.getString(1).trim());
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        finally
+        {
+            try
+            {
+                if (rs != null)
+                {
+                    rs.close();
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+        return -1L;
     }
 
     /** Opens with the key and lets SQLCipher check every page. Throws if not fine. */
