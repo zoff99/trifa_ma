@@ -882,6 +882,17 @@ public class MainActivity extends AppCompatActivity
     {
         Log.i(TAG, "M:STARTUP:super onCreate");
         super.onCreate(savedInstanceState);
+
+        // a change of the password protection is asked for or not finished:
+        // the data must not be opened now (parts can have different keys)
+        if (PasswordChangeState.must_block_main_activity(this))
+        {
+            Log.i(TAG, "M:STARTUP:password change pending, go to the start screen");
+            startActivity(new Intent(this, StartMainActivityWrapper.class));
+            finish();
+            return;
+        }
+
         Log.i(TAG, "M:STARTUP:onCreate");
         Log.i(TAG, "onCreate");
 
