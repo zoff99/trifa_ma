@@ -79,6 +79,7 @@ public class ShareActivity extends AppCompatActivity
                 {
                     Intent intent_friend_selection = new Intent(this, FriendSelectSingleActivity.class);
                     intent_friend_selection.putExtra("offline", 1);
+                    SharePreview.put_extras(this, intent, action, type, intent_friend_selection);
                     startActivityForResult(intent_friend_selection, SelectFriendSingleActivity_ID);
                 }
                 else
@@ -86,6 +87,7 @@ public class ShareActivity extends AppCompatActivity
                     Intent intent_friend_selection = new Intent(this, FriendSelectSingleActivity.class);
                     intent_friend_selection.putExtra("offline", 1);
                     intent_friend_selection.putExtra("ngc_groups", 1);
+                    SharePreview.put_extras(this, intent, action, type, intent_friend_selection);
                     startActivityForResult(intent_friend_selection, SelectFriendSingleActivity_ID);
                 }
             }
@@ -95,6 +97,7 @@ public class ShareActivity extends AppCompatActivity
                 {
                     Intent intent_friend_selection = new Intent(this, FriendSelectSingleActivity.class);
                     intent_friend_selection.putExtra("offline", 1);
+                    SharePreview.put_extras(this, intent, action, type, intent_friend_selection);
                     startActivityForResult(intent_friend_selection, SelectFriendSingleActivity_ID);
                 }
                 else
@@ -102,6 +105,7 @@ public class ShareActivity extends AppCompatActivity
                     Intent intent_friend_selection = new Intent(this, FriendSelectSingleActivity.class);
                     intent_friend_selection.putExtra("offline", 1);
                     intent_friend_selection.putExtra("ngc_groups", 1);
+                    SharePreview.put_extras(this, intent, action, type, intent_friend_selection);
                     startActivityForResult(intent_friend_selection, SelectFriendSingleActivity_ID);
                 }
             }
