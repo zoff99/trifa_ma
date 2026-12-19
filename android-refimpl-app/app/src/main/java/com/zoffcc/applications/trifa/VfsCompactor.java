@@ -9,8 +9,6 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
 import android.util.Log;
 
 import org.json.JSONArray;
@@ -33,7 +31,7 @@ import static com.zoffcc.applications.trifa.TrifaToxService.vfs;
  * background thread. While it runs, the tox thread is halted with
  * HALT_TOX_THREAD (the same flag the full export uses), and the flag is
  * ALWAYS released at the end, also if the compact failed.
- * The result is reported on the main thread.
+ * The progress and the result are read with get_status() (VfsCompactActivity).
  */
 final class VfsCompactor
 {
@@ -155,21 +153,6 @@ final class VfsCompactor
     private static final Object status_lock = new Object();
     private static final Status status = new Status();
 
-    interface Listener
-    {
-        /**
-         * @param success      true if compact worked
-         * @param bytes_before size of the storage file(s) before
-         * @param bytes_after  size of the storage file(s) after
-         * @param error_text   the error if it failed, else null
-         * @param space_needed_bytes if it did not start because of too little
-         *                           free space: the space it needs, else 0
-         * @param space_free_bytes   the free space then, else 0
-         */
-        void on_finished(boolean success, long bytes_before, long bytes_after, String error_text,
-                         long space_needed_bytes, long space_free_bytes);
-    }
-
     // only one compact at a time
     private static final AtomicBoolean running = new AtomicBoolean(false);
 
@@ -248,29 +231,16 @@ final class VfsCompactor
     }
 
     /**
-     * Rough guess how much a compact can free: the storage file minus
-     * the bytes of all the files (from the storage scan). The real value
-     * differs a bit, because the database needs some space for itself.
-     * Never below 0.
+     * Starts the compact on its own thread. Its progress and result are read
+     * with get_status(). Returns false if a compact runs already.
      */
-    static long estimate_reclaimable_bytes(long container_bytes, long files_total_bytes)
-    {
-        final long estimate = container_bytes - files_total_bytes;
-        if (estimate < 0L)
-        {
-            return 0L;
-        }
-        return estimate;
-    }
-
-    static void start(final Context context, final Listener listener)
+    static boolean start(final Context context)
     {
         if (!running.compareAndSet(false, true))
         {
-            return;
+            return false;
         }
 
-        final Handler main_handler = new Handler(Looper.getMainLooper());
         final Context app_context = context.getApplicationContext();
 
         final Thread thread = new Thread(new Runnable()
@@ -279,7 +249,6 @@ final class VfsCompactor
             public void run()
             {
                 boolean success = false;
-                String error_text = null;
                 long space_needed_bytes = 0L;
                 long space_free_bytes = 0L;
                 final long bytes_before = container_size_bytes(app_context);
@@ -316,7 +285,6 @@ final class VfsCompactor
                 catch (NotEnoughSpaceException e)
                 {
                     Log.i(TAG, "compact:" + e.getMessage());
-                    error_text = e.getMessage();
                     space_needed_bytes = e.needed_bytes;
                     space_free_bytes = e.free_bytes;
                 }
@@ -324,7 +292,6 @@ final class VfsCompactor
                 {
                     e.printStackTrace();
                     Log.i(TAG, "compact:EE:" + e.getMessage());
-                    error_text = e.getMessage();
                 }
                 finally
                 {
@@ -355,30 +322,11 @@ final class VfsCompactor
                     // only now: the screen never sees "not running" without a result
                     running.set(false);
                 }
-
-                if (listener == null)
-                {
-                    // the compact screen reads the result with get_status()
-                    return;
-                }
-                final long bytes_after = container_size_bytes(app_context);
-                final boolean success_final = success;
-                final String error_final = error_text;
-                final long space_needed_final = space_needed_bytes;
-                final long space_free_final = space_free_bytes;
-                main_handler.post(new Runnable()
-                {
-                    @Override
-                    public void run()
-                    {
-                        listener.on_finished(success_final, bytes_before, bytes_after, error_final,
-                                             space_needed_final, space_free_final);
-                    }
-                });
             }
         });
         thread.setName("vfs-compactor");
         thread.start();
+        return true;
     }
 
     /**

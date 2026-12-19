@@ -473,7 +473,7 @@ public class VfsCompactActivity extends AppCompatActivity
             return;
         }
         VfsCompactor.reset();
-        VfsCompactor.start(this, null);
+        VfsCompactor.start(this);
         Log.i(TAG, "start_compact:started");
         show_running(VfsCompactor.get_status());
         start_polling();

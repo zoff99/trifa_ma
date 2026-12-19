@@ -57,6 +57,8 @@ public class VfsBrowserActivity extends AppCompatActivity
     // the export folder is remembered under this key
     private static final String EXPORT_PREFS_KEY = "vfs_browser_export_dir";
     private static final int EXPORT_REQUEST_CODE = 8020;
+    // the compact storage screen answers with this request code
+    private static final int COMPACT_REQUEST_CODE = 8021;
 
     // the list is filtered this long after the last typed letter
     private static final long SEARCH_DELAY_MS = 250L;
@@ -86,9 +88,6 @@ public class VfsBrowserActivity extends AppCompatActivity
     // the "run SQL" menu entry is not shown at all for now.
     // set this to true to show and use it again.
     private static final boolean SQL_MENU_ENABLED = false;
-
-    // below this the compact is "probably not worth it" (100 MB)
-    private static final long COMPACT_LITTLE_BYTES = 100L * 1024L * 1024L;
 
     // views
     private TextView total_text;
@@ -131,7 +130,6 @@ public class VfsBrowserActivity extends AppCompatActivity
     private VfsDeleter deleter = null;
     private ProgressDialog delete_dialog = null;
     private DocumentExporter file_exporter = null;
-    private ProgressDialog compact_dialog = null;
 
     // search: the typed text filters the shown list, "search all folders"
     // reads every folder in the background
@@ -213,12 +211,6 @@ public class VfsBrowserActivity extends AppCompatActivity
         if (searcher != null)
         {
             searcher.cancel();
-        }
-        if (compact_dialog != null)
-        {
-            // the compact itself goes on in the background and frees the tox thread at its end
-            compact_dialog.dismiss();
-            compact_dialog = null;
         }
         if (delete_dialog != null)
         {
@@ -602,114 +594,28 @@ public class VfsBrowserActivity extends AppCompatActivity
     // ------------------------------------------------------------------
 
     /**
-     * Ask first: compact can take several minutes. The dialog says how
-     * much it can probably free (storage file size minus the size of all files).
+     * Opens the compact storage screen. It shows the numbers, asks, runs the
+     * compact and shows the result. When it worked, the storage is scanned
+     * again (see onActivityResult()).
      */
-    private void confirm_compact()
-    {
-        if (VfsCompactor.is_running() || VfsCompactor.is_tox_thread_halted_by_someone_else())
-        {
-            Toast.makeText(this, R.string.vfs_compact_busy, Toast.LENGTH_LONG).show();
-            return;
-        }
-
-        final long container_bytes = VfsCompactor.container_size_bytes(this);
-
-        final String estimate_text;
-        if ((scan_snapshot != null) && scan_snapshot.finished && (!scan_snapshot.cancelled))
-        {
-            final long reclaimable = VfsCompactor.estimate_reclaimable_bytes(container_bytes, scan_snapshot.total_bytes);
-            if (reclaimable < COMPACT_LITTLE_BYTES)
-            {
-                estimate_text = getString(R.string.vfs_compact_estimate_little, VfsFormat.format_size(reclaimable));
-            }
-            else
-            {
-                estimate_text = getString(R.string.vfs_compact_estimate, VfsFormat.format_size(reclaimable));
-            }
-        }
-        else
-        {
-            estimate_text = getString(R.string.vfs_compact_estimate_unknown);
-        }
-
-        final String message = getString(R.string.vfs_compact_intro) + "\n\n" + estimate_text + "\n\n" +
-                               getString(R.string.vfs_compact_needs, VfsFormat.format_size(container_bytes));
-
-        new AlertDialog.Builder(this).
-                setTitle(R.string.vfs_compact_title).
-                setMessage(message).
-                setNegativeButton(R.string.vfs_cancel, null).
-                setPositiveButton(R.string.vfs_compact_start, new DialogInterface.OnClickListener()
-                {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which)
-                    {
-                        run_compact();
-                    }
-                }).
-                show();
-    }
-
-    private void run_compact()
-    {
-        // a dialog that can not be closed: the compact can not be stopped halfway
-        compact_dialog = new ProgressDialog(this);
-        compact_dialog.setMessage(getString(R.string.vfs_compact_running));
-        compact_dialog.setIndeterminate(true);
-        compact_dialog.setCancelable(false);
-        compact_dialog.show();
-
-        VfsCompactor.start(this, new VfsCompactor.Listener()
-        {
-            @Override
-            public void on_finished(boolean success, long bytes_before, long bytes_after, String error_text,
-                                    long space_needed_bytes, long space_free_bytes)
-            {
-                finish_compact(success, bytes_before, bytes_after, space_needed_bytes, space_free_bytes);
-            }
-        });
-    }
-
-    private void finish_compact(boolean success, long bytes_before, long bytes_after, long space_needed_bytes,
-                                long space_free_bytes)
+    private void open_compact_screen()
     {
         try
         {
-            if (compact_dialog != null)
-            {
-                compact_dialog.dismiss();
-                compact_dialog = null;
-            }
-
-            if (success)
-            {
-                Toast.makeText(this, getString(R.string.vfs_compact_done, VfsFormat.format_size(bytes_before),
-                                               VfsFormat.format_size(bytes_after)), Toast.LENGTH_LONG).show();
-            }
-            else if (space_needed_bytes > 0L)
-            {
-                // it did not start: too little free space. nothing was changed.
-                new AlertDialog.Builder(this).
-                        setTitle(R.string.vfs_compact_failed_title).
-                        setMessage(getString(R.string.vfs_compact_no_space, VfsFormat.format_size(space_needed_bytes),
-                                             VfsFormat.format_size(space_free_bytes))).
-                        setPositiveButton(R.string.vfs_ok, null).
-                        show();
-            }
-            else
-            {
-                new AlertDialog.Builder(this).
-                        setTitle(R.string.vfs_compact_failed_title).
-                        setMessage(R.string.vfs_compact_failed_message).
-                        setPositiveButton(R.string.vfs_ok, null).
-                        show();
-            }
+            startActivityForResult(new Intent(this, VfsCompactActivity.class), COMPACT_REQUEST_CODE);
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    /** After a compact the sizes have changed: scan again. */
+    private void rescan_all()
+    {
+        VfsScanner.invalidate_last_result();
+        start_scan();
+        load_dir(current_dir);
     }
 
     // ------------------------------------------------------------------
@@ -851,6 +757,11 @@ public class VfsBrowserActivity extends AppCompatActivity
         {
             // result of the folder picker
             file_exporter.handleActivityResult(requestCode, resultCode, data);
+        }
+        else if ((requestCode == COMPACT_REQUEST_CODE) && (resultCode == RESULT_OK))
+        {
+            // the compact worked
+            rescan_all();
         }
     }
 
@@ -1550,13 +1461,11 @@ public class VfsBrowserActivity extends AppCompatActivity
             {
                 if (item.getItemId() == MENU_ID_RESCAN)
                 {
-                    VfsScanner.invalidate_last_result();
-                    start_scan();
-                    load_dir(current_dir);
+                    rescan_all();
                 }
                 else if ((item.getItemId() == MENU_ID_COMPACT) && (COMPACT_MENU_ENABLED))
                 {
-                    confirm_compact();
+                    open_compact_screen();
                 }
                 else if ((item.getItemId() == MENU_ID_SQL) && (SQL_MENU_ENABLED))
                 {
