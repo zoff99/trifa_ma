@@ -325,7 +325,17 @@ final class VfsCompactor
             }
         });
         thread.setName("vfs-compactor");
-        thread.start();
+        try
+        {
+            thread.start();
+        }
+        catch (Throwable t)
+        {
+            // the thread could not start: nothing runs, so allow a new try
+            t.printStackTrace();
+            running.set(false);
+            return false;
+        }
         return true;
     }
 
