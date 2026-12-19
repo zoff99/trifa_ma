@@ -65,6 +65,10 @@ public class FriendSelectSingleActivity extends AppCompatActivity
     // invite only: the name of the conference or group, or null if not known
     private String invite_target_name = null;
 
+    private FriendSelectSingleAdapter adapter = null;
+    // the row the user picked. it is only returned when the confirm button is pressed.
+    private FriendSelectSingle picked_entry = null;
+
     // what is shared (share only), filled by SharePreview in ShareActivity
     private int share_kind = SharePreview.KIND_NONE;
     private int share_count = 0;
@@ -243,13 +247,13 @@ public class FriendSelectSingleActivity extends AppCompatActivity
             listingsView.setItemAnimator(new DefaultItemAnimator());
             listingsView.setHasFixedSize(true);
 
-            final FriendSelectSingleAdapter adapter = new FriendSelectSingleAdapter(this, friends_list,
+            adapter = new FriendSelectSingleAdapter(this, friends_list,
                                                                                     new FriendSelectSingleAdapter.OnEntrySelectedListener()
                                                                                     {
                                                                                         @Override
                                                                                         public void onEntrySelected(FriendSelectSingle entry)
                                                                                         {
-                                                                                            return_selected_entry(entry);
+                                                                                            pick_entry(entry);
                                                                                         }
                                                                                     });
 
@@ -424,6 +428,105 @@ public class FriendSelectSingleActivity extends AppCompatActivity
         {
             e.printStackTrace();
         }
+    }
+
+    /** a tap on a row only picks it. the confirm bar below asks before anything is sent. */
+    private void pick_entry(FriendSelectSingle entry)
+    {
+        try
+        {
+            if (entry == null)
+            {
+                return;
+            }
+            picked_entry = entry;
+            if (adapter != null)
+            {
+                adapter.set_selected(entry);
+            }
+            update_confirm_bar();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** Part of pick_entry(): fills and shows the confirm bar for the picked row. */
+    private void update_confirm_bar()
+    {
+        try
+        {
+            final View bar = findViewById(R.id.picker_confirm_bar);
+            if (picked_entry == null)
+            {
+                bar.setVisibility(View.GONE);
+                return;
+            }
+
+            final TextView text = (TextView) findViewById(R.id.picker_confirm_text);
+            final TextView button_text = (TextView) findViewById(R.id.picker_confirm_button_text);
+            final String name = picked_entry.getName();
+
+            if (invite_mode)
+            {
+                button_text.setText(R.string.picker_btn_invite);
+                if (invite_target_name != null)
+                {
+                    text.setText(getString(R.string.picker_bar_invite_to, name, invite_target_name));
+                }
+                else
+                {
+                    text.setText(getString(R.string.picker_bar_invite, name));
+                }
+            }
+            else
+            {
+                button_text.setText(R.string.picker_btn_send);
+                text.setText(share_confirm_text(name));
+            }
+
+            findViewById(R.id.picker_confirm_button).setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    return_selected_entry(picked_entry);
+                }
+            });
+
+            bar.setVisibility(View.VISIBLE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** "Send 1 photo to Alice", "Send 3 files to Alice", "Send the text to Alice" */
+    private String share_confirm_text(String name)
+    {
+        try
+        {
+            if (share_kind == SharePreview.KIND_TEXT)
+            {
+                return getString(R.string.picker_bar_send_text, name);
+            }
+            if (share_kind == SharePreview.KIND_PHOTOS)
+            {
+                return getResources().getQuantityString(R.plurals.picker_bar_send_photos, share_count, share_count, name);
+            }
+            if (share_kind == SharePreview.KIND_FILES)
+            {
+                return getResources().getQuantityString(R.plurals.picker_bar_send_files, share_count, share_count, name);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        // nothing known about the share: the button alone says enough
+        return "";
     }
 
     private void return_selected_entry(FriendSelectSingle entry)

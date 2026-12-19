@@ -20,6 +20,7 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
@@ -77,6 +78,9 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
     private final List<FriendSelectSingle> datalist;
     private final OnEntrySelectedListener listener;
 
+    // the row the user picked. it gets the check circle and the tint.
+    private FriendSelectSingle selected_entry = null;
+
     public interface OnEntrySelectedListener
     {
         void onEntrySelected(FriendSelectSingle entry);
@@ -102,6 +106,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         ImageView f_relay_icon;      // friend layout only
         TextView f_group_subtext;    // group layout only
         TextView f_sub_text;         // friend layout only: "Online" / "Offline"
+        View f_select_check;
 
         EntryViewHolder(@NonNull View itemView)
         {
@@ -112,6 +117,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
             f_relay_icon = (ImageView) itemView.findViewById(R.id.f_relay_icon);
             f_group_subtext = (TextView) itemView.findViewById(R.id.f_group_subtext);
             f_sub_text = (TextView) itemView.findViewById(R.id.f_sub_text);
+            f_select_check = itemView.findViewById(R.id.f_select_check);
         }
     }
 
@@ -239,6 +245,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
             bind_friend(h, entry.friend_item);
             bind_friend_sub_text(h, entry);
         }
+        bind_selection(h, entry);
 
         h.itemView.setOnClickListener(new View.OnClickListener()
         {
@@ -575,6 +582,45 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
             {
                 holder.f_group_subtext.setText(R.string.picker_sub_not_connected);
             }
+        }
+    }
+
+    /** marks this row as picked (or nothing picked with null) and redraws the list */
+    void set_selected(@Nullable FriendSelectSingle entry)
+    {
+        selected_entry = entry;
+        notifyDataSetChanged();
+    }
+
+    /** Part of onBindViewHolder(): check circle and tint for the picked row. */
+    private void bind_selection(@NonNull EntryViewHolder holder, @NonNull FriendSelectSingle entry)
+    {
+        try
+        {
+            final boolean picked = (selected_entry != null) && (selected_entry == entry);
+            if (holder.f_select_check != null)
+            {
+                if (picked)
+                {
+                    holder.f_select_check.setVisibility(View.VISIBLE);
+                }
+                else
+                {
+                    holder.f_select_check.setVisibility(View.GONE);
+                }
+            }
+            if (picked)
+            {
+                holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.main_list_selected_tint));
+            }
+            else
+            {
+                holder.itemView.setBackgroundColor(Color.TRANSPARENT);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
