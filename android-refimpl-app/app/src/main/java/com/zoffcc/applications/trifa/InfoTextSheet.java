@@ -37,7 +37,20 @@ final class InfoTextSheet
     {
         try
         {
-            final TrifaSheet sheet = TrifaSheet.create(c, c.getString(title), null);
+            show(c, c.getString(title), text);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /** title: the title text (for example a file name). text: the long text. Never throws. */
+    static void show(final Context c, String title, final String text)
+    {
+        try
+        {
+            final TrifaSheet sheet = TrifaSheet.create(c, title, null);
             sheet.text_block(text);
             sheet.action(R.drawable.chat_ic_copy, R.string.imageviewer_copy_all, new Runnable()
             {

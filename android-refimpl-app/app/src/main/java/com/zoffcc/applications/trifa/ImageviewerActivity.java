@@ -604,8 +604,8 @@ public class ImageviewerActivity extends AppCompatActivity
     }
 
     /**
-     * Shows a detail dialog with all available metadata for the current image.
-     * Uses a custom ScrollView + TextView for reliable scrolling and text selection.
+     * Shows a bottom sheet with all available metadata for the current image
+     * (InfoTextSheet: selectable text that scrolls, and "Copy all").
      */
     private void showImageDetailDialog(Message_for_img msg)
     {
@@ -624,44 +624,9 @@ public class ImageviewerActivity extends AppCompatActivity
             }
         }
 
-        // Build custom scrollable, selectable content view
-        android.widget.ScrollView scrollView = new android.widget.ScrollView(this);
-        scrollView.setPadding(
-                (int) (VALUE_10 * getResources().getDisplayMetrics().density),
-                (int) (VALUE_8 * getResources().getDisplayMetrics().density),
-                (int) (VALUE_10 * getResources().getDisplayMetrics().density),
-                0
-        );
-        scrollView.setFillViewport(true);
-
-        TextView contentView = new TextView(this);
-        contentView.setText(sb.toString());
-        contentView.setTextSize(VALUE_13);
-
-        // Use theme-resolved text color instead of hardcoded light/dark
-        android.util.TypedValue typedValue = new android.util.TypedValue();
-        getTheme().resolveAttribute(android.R.attr.textColorPrimary, typedValue, true);
-        contentView.setTextColor(typedValue.data);
-
-        contentView.setTextIsSelectable(true);
-        contentView.setAutoLinkMask(android.text.util.Linkify.ALL);
-        contentView.setTypeface(android.graphics.Typeface.MONOSPACE);
-
-        scrollView.addView(contentView);
-
-        new AlertDialog.Builder(this)
-                .setTitle(displayName != null ? displayName : getString(R.string.imageviewer_file_details))
-                .setView(scrollView)
-                .setPositiveButton(android.R.string.ok, null)
-                .setNeutralButton(R.string.imageviewer_copy_all, (dialog, which) ->
-                {
-                    android.content.ClipboardManager clipboard =
-                            (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-                    clipboard.setPrimaryClip(android.content.ClipData.newPlainText("file_info", sb.toString()));
-                    android.widget.Toast.makeText(this, R.string.info_copied,
-                                                  android.widget.Toast.LENGTH_SHORT).show();
-                })
-                .show();
+        // a bottom sheet with the details (selectable, scrolls) and "Copy all"
+        InfoTextSheet.show(this, displayName != null ? displayName : getString(R.string.imageviewer_file_details),
+                           sb.toString());
     }
 
     /** Part of showImageDetailDialog(): adds direction, path, time and ids to the details text. */
