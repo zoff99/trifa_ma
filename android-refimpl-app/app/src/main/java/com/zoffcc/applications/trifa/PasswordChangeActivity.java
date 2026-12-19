@@ -138,8 +138,9 @@ public class PasswordChangeActivity extends AppCompatActivity
         }
         catch (Exception e)
         {
+            // never go back to the start screen from here: it would open this screen again and again
             e.printStackTrace();
-            go_on_normally();
+            finish();
         }
     }
 
