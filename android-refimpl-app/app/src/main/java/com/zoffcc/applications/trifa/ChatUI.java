@@ -45,6 +45,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.recyclerview.widget.RecyclerView;
+import com.vanniktech.emoji.EmojiEditText;
 
 /** Presentation only: existing adapters keep ownership of data and click handlers. */
 final class ChatUI
@@ -483,6 +484,9 @@ final class ChatUI
     // read, above 30sp five lines would eat too much of the screen while typing.
     static final int COMPOSER_TEXT_SIZE_MIN_SP = 16;
     static final int COMPOSER_TEXT_SIZE_MAX_SP = 30;
+    // emoji in the message input are this much bigger than its text, so they
+    // stand out a bit like in the bubbles (the bubbles use about 1.6)
+    static final float COMPOSER_EMOJI_SCALE = 1.35f;
 
     /**
      * Text size for the message input box, following the app setting
@@ -523,6 +527,32 @@ final class ChatUI
         if (input != null)
         {
             input.setTextSize(TypedValue.COMPLEX_UNIT_SP, composerTextSize());
+            applyComposerEmojiSize(input);
+        }
+    }
+
+    /**
+     * The emoji in the message input follow its text size (COMPOSER_EMOJI_SCALE
+     * times the text). The emoji library only takes the size once, when the
+     * field is made, so it is set here every time the text size is set.
+     * Emoji that are already in the field are drawn again. Never throws.
+     */
+    private static void applyComposerEmojiSize(EditText input)
+    {
+        try
+        {
+            if (!(input instanceof EmojiEditText))
+            {
+                return;
+            }
+            final float emoji_px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,
+                                                             composerTextSize() * COMPOSER_EMOJI_SCALE,
+                                                             input.getResources().getDisplayMetrics());
+            ((EmojiEditText) input).setEmojiSize(Math.round(emoji_px), true);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
