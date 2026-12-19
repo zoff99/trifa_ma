@@ -13,7 +13,10 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import org.json.JSONArray;
+
 import java.io.File;
+import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import static com.zoffcc.applications.trifa.HelperGeneric.trigger_proper_wakeup_outside_tox_service_thread;
@@ -41,6 +44,20 @@ final class VfsCompactor
     private static final long RETRY_WAIT_MS = 1500L;
     // the storage file may have a write ahead log file next to it
     private static final String WAL_FILE_EXTENSION = "-wal";
+
+    // VACUUM builds a full copy of the storage. SQLCipher is built with
+    // SQLITE_TEMP_STORE=2, so by default this copy is kept in RAM: a storage
+    // of many GB then kills the app. With "temp_store = FILE" the copy goes
+    // into an encrypted temp file in this folder (inside the app cache).
+    private static final String TEMP_DIR_NAME = "vfs_compact_tmp";
+    // must be the same as "PRAGMA cipher_page_size = 8192" in sqlfs.c.
+    // with another value the temp copy can not be read (SQLite error 11).
+    private static final long CIPHER_PAGE_SIZE_BYTES = 8192L;
+    // NOT the page size of the storage (that is 8192, see above). This is
+    // the built-in SQLCipher default for NEW databases, like the temp copy
+    // ("PRAGMA cipher_default_page_size" gives 4096). It is put back after
+    // the compact, and this value is used if the old one can not be read.
+    private static final long DEFAULT_CIPHER_PAGE_SIZE_BYTES = 4096L;
 
     interface Listener
     {
@@ -138,7 +155,7 @@ final class VfsCompactor
                     // let the running tox iteration finish
                     Thread.sleep(HALT_TOX_THREAD_SLEEP_MS);
 
-                    compact_with_retries();
+                    compact_with_temp_file(app_context);
                     success = true;
                 }
                 catch (Exception e)
@@ -169,6 +186,114 @@ final class VfsCompactor
         });
         thread.setName("vfs-compactor");
         thread.start();
+    }
+
+    /**
+     * Runs the compact with the temporary copy of the storage in an
+     * encrypted temp file, not in RAM. All settings are made on the
+     * database connection of THIS thread, the same one compact() uses.
+     * They are undone at the end, also after an error.
+     */
+    private static void compact_with_temp_file(Context context) throws Exception
+    {
+        final File temp_dir = get_temp_dir(context);
+        final long old_default_page_size = read_pragma_long("cipher_default_page_size");
+        try
+        {
+            vfs.execSQL("PRAGMA temp_store_directory = '" + sql_quote(temp_dir.getAbsolutePath()) + "';");
+            vfs.execSQL("PRAGMA temp_store = FILE;");
+            vfs.execSQL("PRAGMA cipher_default_page_size = " + CIPHER_PAGE_SIZE_BYTES + ";");
+            compact_with_retries();
+        }
+        finally
+        {
+            undo_temp_file_settings(old_default_page_size);
+        }
+    }
+
+    /**
+     * Undo the settings of compact_with_temp_file(). Every step has its
+     * own try/catch, so one failing step does not skip the others.
+     */
+    private static void undo_temp_file_settings(long old_default_page_size)
+    {
+        try
+        {
+            vfs.execSQL("PRAGMA temp_store = DEFAULT;");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        try
+        {
+            long page_size = old_default_page_size;
+            if (page_size <= 0L)
+            {
+                page_size = DEFAULT_CIPHER_PAGE_SIZE_BYTES;
+            }
+            vfs.execSQL("PRAGMA cipher_default_page_size = " + page_size + ";");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        try
+        {
+            // a failed compact can leave a big write ahead log file: shrink it again
+            vfs.execSQL("PRAGMA wal_checkpoint(TRUNCATE);");
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * The folder for the temp copy. SQLite deletes the temp file right
+     * after it opens it, so nothing is left there after the compact.
+     */
+    private static File get_temp_dir(Context context) throws IOException
+    {
+        final File temp_dir = new File(context.getCacheDir(), TEMP_DIR_NAME);
+        if (!temp_dir.isDirectory())
+        {
+            if (!temp_dir.mkdirs())
+            {
+                throw new IOException("can not create the temp folder");
+            }
+        }
+        return temp_dir;
+    }
+
+    /**
+     * Makes a text safe to put between single quotes in SQL.
+     */
+    private static String sql_quote(String text)
+    {
+        return text.replace("'", "''");
+    }
+
+    /**
+     * Reads a number from a "PRAGMA name;" query of the storage database.
+     * rawQuery() gives JSON like [{"page_count":57719}].
+     *
+     * @return the number, or -1 if it can not be read
+     */
+    private static long read_pragma_long(String pragma_name)
+    {
+        try
+        {
+            final String json = vfs.rawQuery("PRAGMA " + pragma_name + ";");
+            return new JSONArray(json).getJSONObject(0).getLong(pragma_name);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "read_pragma_long:EE:" + pragma_name + ":" + e.getMessage());
+        }
+        return -1L;
     }
 
     private static void compact_with_retries() throws Exception
