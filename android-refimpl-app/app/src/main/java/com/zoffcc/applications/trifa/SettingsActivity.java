@@ -78,6 +78,8 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.TOX_PUSH_MSG_APP_WEBDOW
 
 public class SettingsActivity extends AppCompatActivity
 {
+    // the name of the place where the push message app can be downloaded (a name: not translated)
+    private static final String DOWNLOAD_PLACE_GITHUB = "GitHub";
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final float VALUE_0_70F = 0.70f;
@@ -681,21 +683,28 @@ public class SettingsActivity extends AppCompatActivity
                 @Override
                 public boolean onPreferenceClick(Preference preference)
                 {
-                    String[] destinations = {"Github"};
-
-                    AlertDialog.Builder builder = new AlertDialog.Builder(preference.getContext());
-                    builder.setTitle("Download from:");
-                    builder.setItems(destinations, new DialogInterface.OnClickListener()
+                    // a bottom sheet: the title of this setting, the address, and one row per download place
+                    final TrifaSheet sheet = TrifaSheet.create(preference.getContext(),
+                                                               String.valueOf(preference.getTitle()),
+                                                               TOX_PUSH_MSG_APP_WEBDOWNLOAD);
+                    sheet.action(R.drawable.sheet_ic_open, DOWNLOAD_PLACE_GITHUB, new Runnable()
                     {
                         @Override
-                        public void onClick(DialogInterface dialog, int which)
+                        public void run()
                         {
-                            Intent i = new Intent(Intent.ACTION_VIEW);
-                            i.setData(Uri.parse(TOX_PUSH_MSG_APP_WEBDOWNLOAD));
-                            startActivity(i);
+                            try
+                            {
+                                Intent i = new Intent(Intent.ACTION_VIEW);
+                                i.setData(Uri.parse(TOX_PUSH_MSG_APP_WEBDOWNLOAD));
+                                startActivity(i);
+                            }
+                            catch (Exception e)
+                            {
+                                e.printStackTrace();
+                            }
                         }
                     });
-                    builder.show();
+                    sheet.show();
 
                     return true;
                 }
