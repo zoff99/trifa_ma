@@ -478,11 +478,11 @@ final class ChatUI
         }
     }
 
-    // The message input grows with the "font size" setting, but only within
-    // these limits: below 16sp it would be hard to read, above 22sp it would
-    // eat the whole screen while typing.
+    // The message input grows with the "font size" setting (like the text
+    // bubbles), but only within these limits: below 16sp it would be hard to
+    // read, above 30sp five lines would eat too much of the screen while typing.
     static final int COMPOSER_TEXT_SIZE_MIN_SP = 16;
-    static final int COMPOSER_TEXT_SIZE_MAX_SP = 22;
+    static final int COMPOSER_TEXT_SIZE_MAX_SP = 30;
 
     /**
      * Text size for the message input box, following the app setting
