@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors of the password protection change screen (PasswordChangeActivity). Dark mode: values-night. -->
+<resources>
+    <!-- warning box: light amber with dark amber text -->
+    <color name="pw_warning_bg">#FFF3D6</color>
+    <color name="pw_warning_text">#7A4B00</color>
+    <!-- error text under the fields -->
+    <color name="pw_error_text">#C62828</color>
+</resources>

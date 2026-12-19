@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark mode colors of the password protection change screen. -->
+<resources>
+    <color name="pw_warning_bg">#3B3020</color>
+    <color name="pw_warning_text">#F2D28B</color>
+    <color name="pw_error_text">#FF8A80</color>
+</resources>
