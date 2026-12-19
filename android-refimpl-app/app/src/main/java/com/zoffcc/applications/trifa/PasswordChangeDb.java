@@ -125,9 +125,10 @@ final class PasswordChangeDb
         {
             conn = open(c, old_key);
             stmt = conn.createStatement();
-            report_expected_journal_size(stmt);
             // also ends a WAL file of the last run: its pages are written into the database first
             stmt.execute(SQL_JOURNAL_DELETE);
+            // after leaving WAL mode: the WAL is written into the file now, so its size is final
+            report_expected_journal_size(c, stmt);
             final ResultSet rs = stmt.executeQuery("PRAGMA rekey = '" + quote(new_key) + "';");
             String answer = "";
             if (rs.next())
@@ -157,14 +158,15 @@ final class PasswordChangeDb
      * For the progress bar: tells the worker how big the journal of the rekey
      * gets. Only reads two numbers. Never throws: the rekey runs anyway.
      */
-    private static void report_expected_journal_size(Statement stmt)
+    private static void report_expected_journal_size(Context c, Statement stmt)
     {
         try
         {
             final long page_count = read_number(stmt, SQL_PAGE_COUNT);
             final long page_size = read_number(stmt, SQL_PAGE_SIZE);
             PasswordChangeWorker.set_journal_expected_bytes(PasswordChangeWorker.STEP_MESSAGES,
-                                                            JournalSize.expected_bytes(page_count, page_size));
+                                                            JournalSize.expected_bytes_for_file(db_file(c), page_count,
+                                                                                                page_size));
         }
         catch (Exception e)
         {
