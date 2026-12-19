@@ -40,6 +40,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.ImageViewCompat;
 
+import java.io.File;
+
 /**
  * The screen that changes the password protection (set a password, remove
  * the password, or finish a change that was interrupted).
@@ -108,6 +110,9 @@ public class PasswordChangeActivity extends AppCompatActivity
     private View step_profile;
     private View step_files;
     private View step_messages;
+    // the progress bars under "Files" and "Messages"
+    private SizeProgressRow files_bar;
+    private SizeProgressRow messages_bar;
     private View step_check;
     private TextView elapsed;
 
@@ -449,8 +454,39 @@ public class PasswordChangeActivity extends AppCompatActivity
         set_step(step_messages, with_size(getString(R.string.pw_change_step_messages), s.messages_bytes),
                  PasswordChangeWorker.STEP_MESSAGES, s.step);
         set_step(step_check, getString(R.string.pw_change_step_check), PasswordChangeWorker.STEP_CHECK, s.step);
+        update_part_bar(files_bar, PasswordChangeWorker.STEP_FILES, s.step, PasswordChangeVfs.vfs_file(this));
+        update_part_bar(messages_bar, PasswordChangeWorker.STEP_MESSAGES, s.step, PasswordChangeDb.db_file(this));
         final long seconds = Math.max(0, (System.currentTimeMillis() - s.started_ms) / MS_PER_SECOND);
         elapsed.setText(getString(R.string.pw_change_running_for) + ": " + DateUtils.formatElapsedTime(seconds));
+    }
+
+    /**
+     * The bar under "Files" or "Messages": the rekey of that part writes its
+     * journal (the old pages) next to the database file. Its size against the
+     * expected end size is the progress. Never throws.
+     */
+    private void update_part_bar(SizeProgressRow row, int part_step, int current_step, File db_file)
+    {
+        try
+        {
+            final long expected_bytes = PasswordChangeWorker.get_journal_expected_bytes(part_step);
+            if (current_step < part_step)
+            {
+                row.hide();
+            }
+            else if (current_step == part_step)
+            {
+                row.show_running(expected_bytes, JournalSize.file_bytes(db_file));
+            }
+            else
+            {
+                row.show_done(expected_bytes);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /** One row of the progress list: done, running now, or still waiting. */
@@ -646,6 +682,8 @@ public class PasswordChangeActivity extends AppCompatActivity
         // the password stays only in the worker; the fields are emptied right away
         field_1.setText("");
         field_2.setText("");
+        files_bar.reset();
+        messages_bar.reset();
         if (!PasswordChangeWorker.start(this, job, direction, password))
         {
             Log.i(TAG, "start_work:a job runs already");
@@ -801,6 +839,10 @@ public class PasswordChangeActivity extends AppCompatActivity
         step_files = findViewById(R.id.pw_step_files);
         step_messages = findViewById(R.id.pw_step_messages);
         step_check = findViewById(R.id.pw_step_check);
+        files_bar = new SizeProgressRow(this, R.id.pw_files_bar, R.id.pw_files_numbers, R.id.pw_files_amount,
+                                        R.id.pw_files_percent);
+        messages_bar = new SizeProgressRow(this, R.id.pw_messages_bar, R.id.pw_messages_numbers,
+                                           R.id.pw_messages_amount, R.id.pw_messages_percent);
         elapsed = findViewById(R.id.pw_elapsed);
     }
 
