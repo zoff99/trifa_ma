@@ -77,10 +77,11 @@ public class VfsBrowserActivity extends AppCompatActivity
     // the SQL box starts with this statement
     private static final String SQL_DEFAULT_STATEMENT = "ANALYZE";
 
-    // the compact menu entry is not shown at all, because compact (VACUUM) can
-    // run out of memory on a big storage and kill the app.
-    // set this to true to show and use it again.
-    private static final boolean COMPACT_MENU_ENABLED = false;
+    // shows the "compact storage" menu entry. compact (VACUUM) used to run
+    // out of memory on a big storage and kill the app. VfsCompactor now keeps
+    // the temp copy in a file and checks the free space first.
+    // set this to false to hide the entry again.
+    private static final boolean COMPACT_MENU_ENABLED = true;
 
     // the "run SQL" menu entry is not shown at all for now.
     // set this to true to show and use it again.
