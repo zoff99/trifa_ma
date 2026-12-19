@@ -533,7 +533,6 @@
     <string name="vfs_nothing_found">見つかりません</string>
     <string name="vfs_menu_compact">ストレージ圧縮...</string>
     <string name="vfs_compact_intro">削除したファイルの領域を空けるため、ストレージファイル全体を書き直します。</string>
-    <string name="vfs_compact_start">圧縮</string>
     <string name="vfs_compact_failed_title">圧縮に失敗</string>
     <string name="vfs_compact_failed_message">ストレージを圧縮できませんでした。何も変更していません。端末に十分な空きがあるか確認して、もう一度試してください。</string>
     <string name="vfs_compact_busy">別の処理（エクスポートなど）を実行中です。後でもう一度試してください。</string>
@@ -546,17 +545,12 @@
     <string name="vfs_compact_row_after">後</string>
     <string name="vfs_compact_row_freed">解放された容量</string>
     <string name="vfs_compact_row_took">所要時間</string>
-    <string name="vfs_compact_start_note">数分かかることがあります（大きなストレージではさらに長く）。実行中は Tox が一時停止します。</string>
     <string name="vfs_compact_running_title">ストレージを圧縮中</string>
     <string name="vfs_compact_step_space">空き容量を確認</string>
-    <string name="vfs_compact_step_pause">Tox を一時停止</string>
     <string name="vfs_compact_step_rewrite">ストレージを書き直し</string>
-    <string name="vfs_compact_step_shrink">ログファイルを縮小</string>
-    <string name="vfs_compact_step_resume">Tox を再開</string>
     <string name="vfs_compact_keep_open">TRIfA を開いたままにしてください。中断されても何も失われません。ストレージは元のままです。</string>
     <string name="vfs_compact_done_title">ストレージを圧縮しました</string>
     <string name="vfs_compact_done_text">削除したファイルの領域が再び空きました。</string>
-    <string name="vfs_compact_done_button">完了</string>
     <string name="vfs_compact_no_space_text">スマートフォンの空き容量が足りません。何も変更されていません。ファイルをいくつか削除してもう一度お試しください。</string>
     <string name="vfs_compact_try_again">再試行</string>
     <string name="vfs_compact_restart_button">再起動して圧縮</string>

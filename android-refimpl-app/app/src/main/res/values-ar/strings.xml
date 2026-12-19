@@ -568,7 +568,6 @@
     <string name="vfs_nothing_found">لم يُعثر على شيء</string>
     <string name="vfs_menu_compact">ضغط التخزين...</string>
     <string name="vfs_compact_intro">يعيد هذا كتابة ملف التخزين كاملا لتحرير مساحة الملفات المحذوفة.</string>
-    <string name="vfs_compact_start">ضغط</string>
     <string name="vfs_compact_failed_title">فشل الضغط</string>
     <string name="vfs_compact_failed_message">تعذر ضغط التخزين. لم يتغير شيء. تأكد من وجود مساحة فارغة كافية في الهاتف وحاول مجددا.</string>
     <string name="vfs_compact_busy">مهمة أخرى (مثل تصدير) قيد التشغيل. حاول لاحقا.</string>
@@ -581,17 +580,12 @@
     <string name="vfs_compact_row_after">بعد</string>
     <string name="vfs_compact_row_freed">تم تحريره</string>
     <string name="vfs_compact_row_took">استغرق</string>
-    <string name="vfs_compact_start_note">قد يستغرق عدة دقائق (أطول للتخزين الكبير). يتوقف Tox مؤقتا أثناء التشغيل.</string>
     <string name="vfs_compact_running_title">جارٍ ضغط التخزين</string>
     <string name="vfs_compact_step_space">فحص المساحة الفارغة</string>
-    <string name="vfs_compact_step_pause">إيقاف Tox مؤقتا</string>
     <string name="vfs_compact_step_rewrite">إعادة كتابة التخزين</string>
-    <string name="vfs_compact_step_shrink">تصغير ملف السجل</string>
-    <string name="vfs_compact_step_resume">استئناف Tox</string>
     <string name="vfs_compact_keep_open">أبقِ TRIfA مفتوحا. إذا توقف، لا يضيع شيء: يبقى التخزين كما كان.</string>
     <string name="vfs_compact_done_title">تم ضغط التخزين</string>
     <string name="vfs_compact_done_text">أصبحت مساحة الملفات المحذوفة متاحة من جديد.</string>
-    <string name="vfs_compact_done_button">تم</string>
     <string name="vfs_compact_no_space_text">لا توجد مساحة فارغة كافية في الهاتف. لم يتغير شيء. احذف بعض الملفات وحاول مرة أخرى.</string>
     <string name="vfs_compact_try_again">حاول مرة أخرى</string>
     <string name="vfs_compact_restart_button">إعادة التشغيل والضغط</string>

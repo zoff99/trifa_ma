@@ -535,7 +535,6 @@
     <string name="vfs_nothing_found">काही सापडले नाही</string>
     <string name="vfs_menu_compact">स्टोरेज संक्षिप्त...</string>
     <string name="vfs_compact_intro">हे हटवलेल्या फाइलींची जागा मोकळी करण्यासाठी संपूर्ण स्टोरेज फाइल पुन्हा लिहिते.</string>
-    <string name="vfs_compact_start">संक्षिप्त</string>
     <string name="vfs_compact_failed_title">संक्षेप अयशस्वी</string>
     <string name="vfs_compact_failed_message">स्टोरेज संक्षिप्त करता आले नाही. काहीही बदलले नाही. फोनवर पुरेशी मोकळी जागा आहे का ते पाहा आणि पुन्हा प्रयत्न करा.</string>
     <string name="vfs_compact_busy">दुसरे काम (उदा. निर्यात) चालू आहे. नंतर पुन्हा प्रयत्न करा.</string>
@@ -548,17 +547,12 @@
     <string name="vfs_compact_row_after">नंतर</string>
     <string name="vfs_compact_row_freed">मोकळी झाली</string>
     <string name="vfs_compact_row_took">लागलेला वेळ</string>
-    <string name="vfs_compact_start_note">यास काही मिनिटे लागू शकतात (मोठ्या स्टोरेजसाठी जास्त). चालू असताना Tox थांबवले जाते.</string>
     <string name="vfs_compact_running_title">स्टोरेज संक्षिप्त होत आहे</string>
     <string name="vfs_compact_step_space">मोकळी जागा तपासा</string>
-    <string name="vfs_compact_step_pause">Tox थांबवा</string>
     <string name="vfs_compact_step_rewrite">स्टोरेज पुन्हा लिहा</string>
-    <string name="vfs_compact_step_shrink">लॉग फाइल लहान करा</string>
-    <string name="vfs_compact_step_resume">Tox पुन्हा सुरू करा</string>
     <string name="vfs_compact_keep_open">TRIfA उघडे ठेवा. खंड पडल्यास काहीही हरवत नाही: स्टोरेज आधीसारखेच राहते.</string>
     <string name="vfs_compact_done_title">स्टोरेज संक्षिप्त झाले</string>
     <string name="vfs_compact_done_text">हटवलेल्या फाइल्सची जागा पुन्हा मोकळी आहे.</string>
-    <string name="vfs_compact_done_button">झाले</string>
     <string name="vfs_compact_no_space_text">फोनवर पुरेशी मोकळी जागा नाही. काहीही बदलले नाही. काही फाइल्स हटवा आणि पुन्हा प्रयत्न करा.</string>
     <string name="vfs_compact_try_again">पुन्हा प्रयत्न करा</string>
     <string name="vfs_compact_restart_button">रीस्टार्ट करा आणि संक्षिप्त करा</string>

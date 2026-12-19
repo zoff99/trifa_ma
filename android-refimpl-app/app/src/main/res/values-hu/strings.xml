@@ -624,7 +624,6 @@
     <string name="vfs_nothing_found">Nincs találat</string>
     <string name="vfs_menu_compact">Tárhely tömörítése...</string>
     <string name="vfs_compact_intro">Ez újraírja a teljes tárhelyfájlt, hogy felszabadítsa a törölt fájlok helyét.</string>
-    <string name="vfs_compact_start">Tömörítés</string>
     <string name="vfs_compact_failed_title">Tömörítési hiba</string>
     <string name="vfs_compact_failed_message">A tárhely nem tömöríthető. Semmi sem változott. Ellenőrizd, hogy van-e elég szabad hely a telefonon, és próbáld újra.</string>
     <string name="vfs_compact_busy">Másik feladat (például egy export) fut. Próbáld később.</string>
@@ -637,17 +636,12 @@
     <string name="vfs_compact_row_after">Utána</string>
     <string name="vfs_compact_row_freed">Felszabadult</string>
     <string name="vfs_compact_row_took">Időtartam</string>
-    <string name="vfs_compact_start_note">Több percig tarthat (nagy tárhelynél tovább). A Tox közben szünetel.</string>
     <string name="vfs_compact_running_title">Tárhely tömörítése</string>
     <string name="vfs_compact_step_space">Szabad hely ellenőrzése</string>
-    <string name="vfs_compact_step_pause">Tox szüneteltetése</string>
     <string name="vfs_compact_step_rewrite">Tárhely újraírása</string>
-    <string name="vfs_compact_step_shrink">Naplófájl kicsinyítése</string>
-    <string name="vfs_compact_step_resume">Tox folytatása</string>
     <string name="vfs_compact_keep_open">Tartsd nyitva a TRIfA-t. Ha megszakad, semmi sem vész el: a tárhely olyan marad, amilyen volt.</string>
     <string name="vfs_compact_done_title">Tárhely tömörítve</string>
     <string name="vfs_compact_done_text">A törölt fájlok helye újra szabad.</string>
-    <string name="vfs_compact_done_button">Kész</string>
     <string name="vfs_compact_no_space_text">Nincs elég szabad hely a telefonon. Semmi sem változott. Törölj néhány fájlt, és próbáld újra.</string>
     <string name="vfs_compact_try_again">Újra</string>
     <string name="vfs_compact_restart_button">Újraindítás és tömörítés</string>

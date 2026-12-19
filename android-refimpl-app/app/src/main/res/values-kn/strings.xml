@@ -576,7 +576,6 @@
     <string name="vfs_nothing_found">ಏನೂ ಸಿಗಲಿಲ್ಲ</string>
     <string name="vfs_menu_compact">ಸಂಗ್ರಹ ಸಂಕುಚಿಸಿ...</string>
     <string name="vfs_compact_intro">ಅಳಿಸಿದ ಫೈಲ್‌ಗಳ ಜಾಗ ಬಿಡುಗಡೆ ಮಾಡಲು ಇದು ಸಂಪೂರ್ಣ ಸಂಗ್ರಹ ಫೈಲ್ ಅನ್ನು ಮರುಬರೆಯುತ್ತದೆ.</string>
-    <string name="vfs_compact_start">ಸಂಕುಚಿಸಿ</string>
     <string name="vfs_compact_failed_title">ಸಂಕುಚನ ವಿಫಲ</string>
     <string name="vfs_compact_failed_message">ಸಂಗ್ರಹ ಸಂಕುಚಿಸಲಾಗಲಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ. ಫೋನ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಜಾಗ ಇದೆಯೇ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="vfs_compact_busy">ಬೇರೆ ಕೆಲಸ (ಉದಾ. ರಫ್ತು) ನಡೆಯುತ್ತಿದೆ. ನಂತರ ಪ್ರಯತ್ನಿಸಿ.</string>
@@ -589,17 +588,12 @@
     <string name="vfs_compact_row_after">ನಂತರ</string>
     <string name="vfs_compact_row_freed">ಖಾಲಿಯಾಯಿತು</string>
     <string name="vfs_compact_row_took">ತೆಗೆದುಕೊಂಡ ಸಮಯ</string>
-    <string name="vfs_compact_start_note">ಕೆಲವು ನಿಮಿಷ ಬೇಕಾಗಬಹುದು (ದೊಡ್ಡ ಸಂಗ್ರಹಕ್ಕೆ ಹೆಚ್ಚು). ಇದು ನಡೆಯುವಾಗ Tox ನಿಲ್ಲಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="vfs_compact_running_title">ಸಂಗ್ರಹ ಸಂಕುಚಿಸಲಾಗುತ್ತಿದೆ</string>
     <string name="vfs_compact_step_space">ಖಾಲಿ ಜಾಗ ಪರಿಶೀಲಿಸಿ</string>
-    <string name="vfs_compact_step_pause">Tox ನಿಲ್ಲಿಸಿ</string>
     <string name="vfs_compact_step_rewrite">ಸಂಗ್ರಹ ಮರುಬರೆಯಿರಿ</string>
-    <string name="vfs_compact_step_shrink">ಲಾಗ್ ಫೈಲ್ ಚಿಕ್ಕದು ಮಾಡಿ</string>
-    <string name="vfs_compact_step_resume">Tox ಮುಂದುವರಿಸಿ</string>
     <string name="vfs_compact_keep_open">TRIfA ತೆರೆದಿಡಿ. ಅಡಚಣೆಯಾದರೆ ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ: ಸಂಗ್ರಹ ಹಾಗೆಯೇ ಉಳಿಯುತ್ತದೆ.</string>
     <string name="vfs_compact_done_title">ಸಂಗ್ರಹ ಸಂಕುಚಿಸಲಾಗಿದೆ</string>
     <string name="vfs_compact_done_text">ಅಳಿಸಿದ ಫೈಲ್‌ಗಳ ಜಾಗ ಮತ್ತೆ ಖಾಲಿಯಾಗಿದೆ.</string>
-    <string name="vfs_compact_done_button">ಮುಗಿದಿದೆ</string>
     <string name="vfs_compact_no_space_text">ಫೋನ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಖಾಲಿ ಜಾಗವಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ. ಕೆಲವು ಫೈಲ್‌ಗಳನ್ನು ಅಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="vfs_compact_try_again">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="vfs_compact_restart_button">ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಸಂಕುಚಿಸಿ</string>

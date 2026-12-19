@@ -545,7 +545,6 @@
     <string name="vfs_nothing_found">Nada encontrado</string>
     <string name="vfs_menu_compact">Compactar armaz...</string>
     <string name="vfs_compact_intro">Isto reescreve todo o ficheiro de armazenamento para libertar o espaço dos ficheiros apagados.</string>
-    <string name="vfs_compact_start">Compactar</string>
     <string name="vfs_compact_failed_title">Falha ao compactar</string>
     <string name="vfs_compact_failed_message">Não foi possível compactar o armazenamento. Nada foi alterado. Verifique se o telemóvel tem espaço livre suficiente e tente de novo.</string>
     <string name="vfs_compact_busy">Outra tarefa (por exemplo uma exportação) está em curso. Tente mais tarde.</string>
@@ -558,17 +557,12 @@
     <string name="vfs_compact_row_after">Depois</string>
     <string name="vfs_compact_row_freed">Libertado</string>
     <string name="vfs_compact_row_took">Duração</string>
-    <string name="vfs_compact_start_note">Pode demorar vários minutos (mais com um armazenamento grande). O Tox fica em pausa durante a operação.</string>
     <string name="vfs_compact_running_title">A compactar o armazenamento</string>
     <string name="vfs_compact_step_space">Verificar espaço livre</string>
-    <string name="vfs_compact_step_pause">Pausar Tox</string>
     <string name="vfs_compact_step_rewrite">Reescrever armazenamento</string>
-    <string name="vfs_compact_step_shrink">Reduzir ficheiro de registo</string>
-    <string name="vfs_compact_step_resume">Retomar Tox</string>
     <string name="vfs_compact_keep_open">Mantenha a TRIfA aberta. Se for interrompido, nada se perde: o armazenamento fica como estava.</string>
     <string name="vfs_compact_done_title">Armazenamento compactado</string>
     <string name="vfs_compact_done_text">O espaço dos ficheiros apagados está novamente livre.</string>
-    <string name="vfs_compact_done_button">Concluído</string>
     <string name="vfs_compact_no_space_text">Não há espaço livre suficiente no telemóvel. Nada foi alterado. Apague alguns ficheiros e tente novamente.</string>
     <string name="vfs_compact_try_again">Tentar novamente</string>
     <string name="vfs_compact_restart_button">Reiniciar e compactar</string>

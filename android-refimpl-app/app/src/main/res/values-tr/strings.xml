@@ -562,7 +562,6 @@
     <string name="vfs_nothing_found">Bir şey bulunamadı</string>
     <string name="vfs_menu_compact">Depolamayı sıkıştır...</string>
     <string name="vfs_compact_intro">Bu, silinen dosyaların yerini boşaltmak için tüm depolama dosyasını yeniden yazar.</string>
-    <string name="vfs_compact_start">Sıkıştır</string>
     <string name="vfs_compact_failed_title">Sıkıştırma hatası</string>
     <string name="vfs_compact_failed_message">Depolama sıkıştırılamadı. Hiçbir şey değişmedi. Telefonda yeterli boş alan olduğunu kontrol edip tekrar deneyin.</string>
     <string name="vfs_compact_busy">Başka bir iş (örneğin bir dışa aktarım) sürüyor. Daha sonra tekrar deneyin.</string>
@@ -575,17 +574,12 @@
     <string name="vfs_compact_row_after">Sonra</string>
     <string name="vfs_compact_row_freed">Boşaltıldı</string>
     <string name="vfs_compact_row_took">Süre</string>
-    <string name="vfs_compact_start_note">Birkaç dakika sürebilir (büyük depolamada daha uzun). Çalışırken Tox duraklatılır.</string>
     <string name="vfs_compact_running_title">Depolama sıkıştırılıyor</string>
     <string name="vfs_compact_step_space">Boş alanı kontrol et</string>
-    <string name="vfs_compact_step_pause">Tox\'u duraklat</string>
     <string name="vfs_compact_step_rewrite">Depolamayı yeniden yaz</string>
-    <string name="vfs_compact_step_shrink">Günlük dosyasını küçült</string>
-    <string name="vfs_compact_step_resume">Tox\'u sürdür</string>
     <string name="vfs_compact_keep_open">TRIfA\'yı açık tutun. Kesintiye uğrarsa hiçbir şey kaybolmaz: depolama olduğu gibi kalır.</string>
     <string name="vfs_compact_done_title">Depolama sıkıştırıldı</string>
     <string name="vfs_compact_done_text">Silinen dosyaların alanı yeniden boş.</string>
-    <string name="vfs_compact_done_button">Tamam</string>
     <string name="vfs_compact_no_space_text">Telefonda yeterli boş alan yok. Hiçbir şey değiştirilmedi. Bazı dosyaları silin ve tekrar deneyin.</string>
     <string name="vfs_compact_try_again">Tekrar dene</string>
     <string name="vfs_compact_restart_button">Yeniden başlat ve sıkıştır</string>

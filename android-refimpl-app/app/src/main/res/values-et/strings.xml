@@ -535,7 +535,6 @@
     <string name="vfs_nothing_found">Midagi ei leitud</string>
     <string name="vfs_menu_compact">Tihenda salvesti...</string>
     <string name="vfs_compact_intro">See kirjutab kogu salvestifaili uuesti, et vabastada kustutatud failide ruum.</string>
-    <string name="vfs_compact_start">Tihenda</string>
     <string name="vfs_compact_failed_title">Tihendus nurjus</string>
     <string name="vfs_compact_failed_message">Salvestit ei saanud tihendada. Midagi ei muudetud. Kontrolli, et telefonis oleks piisavalt vaba ruumi, ja proovi uuesti.</string>
     <string name="vfs_compact_busy">Teine töö (näiteks eksport) käib. Proovi hiljem uuesti.</string>
@@ -548,17 +547,12 @@
     <string name="vfs_compact_row_after">Pärast</string>
     <string name="vfs_compact_row_freed">Vabastatud</string>
     <string name="vfs_compact_row_took">Kestus</string>
-    <string name="vfs_compact_start_note">See võib võtta mitu minutit (suure salvesti puhul kauem). Tox on selle ajal peatatud.</string>
     <string name="vfs_compact_running_title">Salvesti tihendamine</string>
     <string name="vfs_compact_step_space">Vaba ruumi kontroll</string>
-    <string name="vfs_compact_step_pause">Tox peatamine</string>
     <string name="vfs_compact_step_rewrite">Salvesti ümberkirjutamine</string>
-    <string name="vfs_compact_step_shrink">Logifaili vähendamine</string>
-    <string name="vfs_compact_step_resume">Tox jätkamine</string>
     <string name="vfs_compact_keep_open">Hoia TRIfA avatuna. Katkestamisel ei lähe midagi kaduma: salvesti jääb nagu oli.</string>
     <string name="vfs_compact_done_title">Salvesti tihendatud</string>
     <string name="vfs_compact_done_text">Kustutatud failide ruum on jälle vaba.</string>
-    <string name="vfs_compact_done_button">Valmis</string>
     <string name="vfs_compact_no_space_text">Telefonis pole piisavalt vaba ruumi. Midagi ei muudetud. Kustuta mõned failid ja proovi uuesti.</string>
     <string name="vfs_compact_try_again">Proovi uuesti</string>
     <string name="vfs_compact_restart_button">Taaskäivita ja tihenda</string>

@@ -535,7 +535,6 @@
     <string name="vfs_nothing_found">எதுவும் இல்லை</string>
     <string name="vfs_menu_compact">சுருக்கு...</string>
     <string name="vfs_compact_intro">நீக்கிய கோப்புகளின் இடத்தை விடுவிக்க முழு சேமிப்பு கோப்பையும் மீண்டும் எழுதும்.</string>
-    <string name="vfs_compact_start">சுருக்கு</string>
     <string name="vfs_compact_failed_title">சுருக்கம் தோல்வி</string>
     <string name="vfs_compact_failed_message">சேமிப்பைச் சுருக்க முடியவில்லை. எதுவும் மாறவில்லை. போனில் போதுமான இடம் உள்ளதா எனப் பார்த்து மீண்டும் முயலவும்.</string>
     <string name="vfs_compact_busy">வேறொரு பணி (எ.கா. ஏற்றுமதி) நடக்கிறது. பிறகு முயலவும்.</string>
@@ -548,17 +547,12 @@
     <string name="vfs_compact_row_after">பின்</string>
     <string name="vfs_compact_row_freed">விடுவிக்கப்பட்டது</string>
     <string name="vfs_compact_row_took">எடுத்த நேரம்</string>
-    <string name="vfs_compact_start_note">சில நிமிடங்கள் ஆகலாம் (பெரிய சேமிப்பிற்கு அதிகம்). இயங்கும் போது Tox நிறுத்தப்படும்.</string>
     <string name="vfs_compact_running_title">சேமிப்பு சுருக்கப்படுகிறது</string>
     <string name="vfs_compact_step_space">காலி இடத்தைச் சரிபார்</string>
-    <string name="vfs_compact_step_pause">Tox ஐ நிறுத்து</string>
     <string name="vfs_compact_step_rewrite">சேமிப்பை மீண்டும் எழுது</string>
-    <string name="vfs_compact_step_shrink">பதிவுக் கோப்பைச் சிறிதாக்கு</string>
-    <string name="vfs_compact_step_resume">Tox ஐத் தொடர்</string>
     <string name="vfs_compact_keep_open">TRIfA ஐத் திறந்து வையுங்கள். இடையில் நின்றால் எதுவும் இழக்கப்படாது: சேமிப்பு முன்பு போலவே இருக்கும்.</string>
     <string name="vfs_compact_done_title">சேமிப்பு சுருக்கப்பட்டது</string>
     <string name="vfs_compact_done_text">நீக்கிய கோப்புகளின் இடம் மீண்டும் காலியாக உள்ளது.</string>
-    <string name="vfs_compact_done_button">முடிந்தது</string>
     <string name="vfs_compact_no_space_text">போனில் போதுமான காலி இடம் இல்லை. எதுவும் மாற்றப்படவில்லை. சில கோப்புகளை நீக்கி மீண்டும் முயலவும்.</string>
     <string name="vfs_compact_try_again">மீண்டும் முயல்</string>
     <string name="vfs_compact_restart_button">மறுதொடக்கம் செய்து சுருக்கு</string>

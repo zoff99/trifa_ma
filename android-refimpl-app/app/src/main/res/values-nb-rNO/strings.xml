@@ -535,7 +535,6 @@
     <string name="vfs_nothing_found">Ingenting funnet</string>
     <string name="vfs_menu_compact">Komprimer lagring...</string>
     <string name="vfs_compact_intro">Dette skriver hele lagringsfilen på nytt for å frigjøre plassen til slettede filer.</string>
-    <string name="vfs_compact_start">Komprimer</string>
     <string name="vfs_compact_failed_title">Komprimering feilet</string>
     <string name="vfs_compact_failed_message">Lagringen kunne ikke komprimeres. Ingenting ble endret. Sjekk at telefonen har nok ledig plass og prøv igjen.</string>
     <string name="vfs_compact_busy">En annen jobb (for eksempel en eksport) kjører. Prøv igjen senere.</string>
@@ -548,17 +547,12 @@
     <string name="vfs_compact_row_after">Etter</string>
     <string name="vfs_compact_row_freed">Frigjort</string>
     <string name="vfs_compact_row_took">Tok</string>
-    <string name="vfs_compact_start_note">Det kan ta flere minutter (lenger for stor lagring). Tox er satt på pause mens det kjører.</string>
     <string name="vfs_compact_running_title">Komprimerer lagring</string>
     <string name="vfs_compact_step_space">Sjekk ledig plass</string>
-    <string name="vfs_compact_step_pause">Sett Tox på pause</string>
     <string name="vfs_compact_step_rewrite">Skriv lagringen på nytt</string>
-    <string name="vfs_compact_step_shrink">Krymp loggfilen</string>
-    <string name="vfs_compact_step_resume">Fortsett Tox</string>
     <string name="vfs_compact_keep_open">Hold TRIfA åpen. Hvis det blir avbrutt, går ingenting tapt: lagringen forblir som den var.</string>
     <string name="vfs_compact_done_title">Lagring komprimert</string>
     <string name="vfs_compact_done_text">Plassen til slettede filer er ledig igjen.</string>
-    <string name="vfs_compact_done_button">Ferdig</string>
     <string name="vfs_compact_no_space_text">Det er ikke nok ledig plass på telefonen. Ingenting ble endret. Slett noen filer og prøv igjen.</string>
     <string name="vfs_compact_try_again">Prøv igjen</string>
     <string name="vfs_compact_restart_button">Start på nytt og komprimer</string>

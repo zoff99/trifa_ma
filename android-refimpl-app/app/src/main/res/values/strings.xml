@@ -671,7 +671,6 @@
     <string name="vfs_nothing_found">Nothing found</string>
     <string name="vfs_menu_compact">Compact storage ...</string>
     <string name="vfs_compact_intro">This rewrites the whole storage file to free the space of deleted files.</string>
-    <string name="vfs_compact_start">Compact</string>
     <string name="vfs_compact_failed_title">Compact failed</string>
     <string name="vfs_compact_failed_message">The storage could not be compacted. Nothing was changed. Check that the phone has enough free space and try again.</string>
     <string name="vfs_compact_busy">Another job (for example an export) is running. Try again later.</string>
@@ -685,17 +684,12 @@
     <string name="vfs_compact_row_after">After</string>
     <string name="vfs_compact_row_freed">Freed</string>
     <string name="vfs_compact_row_took">Took</string>
-    <string name="vfs_compact_start_note">It can take several minutes (longer for a big storage). Tox is paused while it runs.</string>
     <string name="vfs_compact_running_title">Compacting storage</string>
     <string name="vfs_compact_step_space">Check free space</string>
-    <string name="vfs_compact_step_pause">Pause Tox</string>
     <string name="vfs_compact_step_rewrite">Rewrite storage</string>
-    <string name="vfs_compact_step_shrink">Shrink log file</string>
-    <string name="vfs_compact_step_resume">Resume Tox</string>
     <string name="vfs_compact_keep_open">Keep TRIfA open. If it is interrupted, nothing is lost: the storage stays as it was.</string>
     <string name="vfs_compact_done_title">Storage compacted</string>
     <string name="vfs_compact_done_text">The space of deleted files is free again.</string>
-    <string name="vfs_compact_done_button">Done</string>
     <string name="vfs_compact_no_space_text">There is not enough free space on the phone. Nothing was changed. Delete some files and try again.</string>
     <string name="vfs_compact_try_again">Try again</string>
     <!-- compact storage at the next start -->

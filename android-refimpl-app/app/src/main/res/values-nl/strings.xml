@@ -535,7 +535,6 @@
     <string name="vfs_nothing_found">Niets gevonden</string>
     <string name="vfs_menu_compact">Opslag comprimeren...</string>
     <string name="vfs_compact_intro">Dit herschrijft het hele opslagbestand om de ruimte van verwijderde bestanden vrij te maken.</string>
-    <string name="vfs_compact_start">Comprimeren</string>
     <string name="vfs_compact_failed_title">Comprimeren mislukt</string>
     <string name="vfs_compact_failed_message">De opslag kon niet worden gecomprimeerd. Er is niets gewijzigd. Controleer of de telefoon genoeg vrije ruimte heeft en probeer opnieuw.</string>
     <string name="vfs_compact_busy">Een andere taak (bijvoorbeeld een export) loopt. Probeer later opnieuw.</string>
@@ -548,17 +547,12 @@
     <string name="vfs_compact_row_after">Na</string>
     <string name="vfs_compact_row_freed">Vrijgekomen</string>
     <string name="vfs_compact_row_took">Duur</string>
-    <string name="vfs_compact_start_note">Dit kan enkele minuten duren (langer bij grote opslag). Tox is gepauzeerd zolang het loopt.</string>
     <string name="vfs_compact_running_title">Opslag wordt gecomprimeerd</string>
     <string name="vfs_compact_step_space">Vrije ruimte controleren</string>
-    <string name="vfs_compact_step_pause">Tox pauzeren</string>
     <string name="vfs_compact_step_rewrite">Opslag herschrijven</string>
-    <string name="vfs_compact_step_shrink">Logbestand verkleinen</string>
-    <string name="vfs_compact_step_resume">Tox hervatten</string>
     <string name="vfs_compact_keep_open">Houd TRIfA open. Bij een onderbreking gaat niets verloren: de opslag blijft zoals hij was.</string>
     <string name="vfs_compact_done_title">Opslag gecomprimeerd</string>
     <string name="vfs_compact_done_text">De ruimte van verwijderde bestanden is weer vrij.</string>
-    <string name="vfs_compact_done_button">Klaar</string>
     <string name="vfs_compact_no_space_text">Er is niet genoeg vrije ruimte op de telefoon. Er is niets gewijzigd. Verwijder enkele bestanden en probeer het opnieuw.</string>
     <string name="vfs_compact_try_again">Opnieuw proberen</string>
     <string name="vfs_compact_restart_button">Herstarten en comprimeren</string>

@@ -542,7 +542,6 @@
     <string name="vfs_nothing_found">Δεν βρέθηκε τίποτα</string>
     <string name="vfs_menu_compact">Συμπίεση χώρου...</string>
     <string name="vfs_compact_intro">Ξαναγράφει όλο το αρχείο αποθήκευσης για να ελευθερωθεί ο χώρος των διαγραμμένων αρχείων.</string>
-    <string name="vfs_compact_start">Συμπίεση</string>
     <string name="vfs_compact_failed_title">Σφάλμα συμπίεσης</string>
     <string name="vfs_compact_failed_message">Η αποθήκευση δεν συμπιέστηκε. Δεν άλλαξε τίποτα. Ελέγξτε ότι το κινητό έχει αρκετό ελεύθερο χώρο και δοκιμάστε ξανά.</string>
     <string name="vfs_compact_busy">Εκτελείται άλλη εργασία (π.χ. εξαγωγή). Δοκιμάστε αργότερα.</string>
@@ -555,17 +554,12 @@
     <string name="vfs_compact_row_after">Μετά</string>
     <string name="vfs_compact_row_freed">Ελευθερώθηκε</string>
     <string name="vfs_compact_row_took">Διάρκεια</string>
-    <string name="vfs_compact_start_note">Μπορεί να πάρει μερικά λεπτά (περισσότερο για μεγάλο χώρο). Το Tox σταματά προσωρινά όσο τρέχει.</string>
     <string name="vfs_compact_running_title">Συμπίεση αποθήκευσης</string>
     <string name="vfs_compact_step_space">Έλεγχος ελεύθερου χώρου</string>
-    <string name="vfs_compact_step_pause">Παύση Tox</string>
     <string name="vfs_compact_step_rewrite">Επανεγγραφή αποθήκευσης</string>
-    <string name="vfs_compact_step_shrink">Σμίκρυνση αρχείου καταγραφής</string>
-    <string name="vfs_compact_step_resume">Συνέχιση Tox</string>
     <string name="vfs_compact_keep_open">Κρατήστε το TRIfA ανοιχτό. Αν διακοπεί, δεν χάνεται τίποτα: η αποθήκευση μένει όπως ήταν.</string>
     <string name="vfs_compact_done_title">Η αποθήκευση συμπιέστηκε</string>
     <string name="vfs_compact_done_text">Ο χώρος των διαγραμμένων αρχείων είναι ξανά ελεύθερος.</string>
-    <string name="vfs_compact_done_button">Τέλος</string>
     <string name="vfs_compact_no_space_text">Δεν υπάρχει αρκετός ελεύθερος χώρος στο τηλέφωνο. Δεν άλλαξε τίποτα. Διαγράψτε μερικά αρχεία και δοκιμάστε ξανά.</string>
     <string name="vfs_compact_try_again">Δοκιμάστε ξανά</string>
     <string name="vfs_compact_restart_button">Επανεκκίνηση και συμπίεση</string>

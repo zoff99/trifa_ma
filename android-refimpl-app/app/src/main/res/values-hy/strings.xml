@@ -535,7 +535,6 @@
     <string name="vfs_nothing_found">Ոչինչ չգտնվեց</string>
     <string name="vfs_menu_compact">Սեղմել պահոցը...</string>
     <string name="vfs_compact_intro">Սա վերագրում է ամբողջ պահոցի ֆայլը՝ ջնջված ֆայլերի տեղը ազատելու համար։</string>
-    <string name="vfs_compact_start">Սեղմել</string>
     <string name="vfs_compact_failed_title">Սեղմումը ձախողվեց</string>
     <string name="vfs_compact_failed_message">Չհաջողվեց սեղմել պահոցը։ Ոչինչ չի փոխվել։ Ստուգեք, որ հեռախոսում բավարար ազատ տեղ կա, և նորից փորձեք։</string>
     <string name="vfs_compact_busy">Մեկ այլ աշխատանք (օրինակ՝ արտահանում) ընթանում է։ Փորձեք ավելի ուշ։</string>
@@ -548,17 +547,12 @@
     <string name="vfs_compact_row_after">Հետո</string>
     <string name="vfs_compact_row_freed">Ազատվեց</string>
     <string name="vfs_compact_row_took">Տևեց</string>
-    <string name="vfs_compact_start_note">Կարող է տևել մի քանի րոպե (մեծ պահոցի դեպքում ավելի երկար)։ Այդ ընթացքում Tox-ը դադարեցվում է։</string>
     <string name="vfs_compact_running_title">Պահոցի սեղմում</string>
     <string name="vfs_compact_step_space">Ստուգել ազատ տեղը</string>
-    <string name="vfs_compact_step_pause">Դադարեցնել Tox-ը</string>
     <string name="vfs_compact_step_rewrite">Վերագրել պահոցը</string>
-    <string name="vfs_compact_step_shrink">Փոքրացնել մատյանի ֆայլը</string>
-    <string name="vfs_compact_step_resume">Վերսկսել Tox-ը</string>
     <string name="vfs_compact_keep_open">Պահեք TRIfA-ն բաց։ Ընդհատվելու դեպքում ոչինչ չի կորչում. պահոցը մնում է նույնը։</string>
     <string name="vfs_compact_done_title">Պահոցը սեղմված է</string>
     <string name="vfs_compact_done_text">Ջնջված ֆայլերի տեղը կրկին ազատ է։</string>
-    <string name="vfs_compact_done_button">Պատրաստ է</string>
     <string name="vfs_compact_no_space_text">Հեռախոսում բավարար ազատ տեղ չկա։ Ոչինչ չի փոխվել։ Ջնջեք որոշ ֆայլեր և նորից փորձեք։</string>
     <string name="vfs_compact_try_again">Կրկին փորձել</string>
     <string name="vfs_compact_restart_button">Վերագործարկել և սեղմել</string>

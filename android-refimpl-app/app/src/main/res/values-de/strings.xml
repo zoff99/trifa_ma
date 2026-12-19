@@ -557,7 +557,6 @@
     <string name="vfs_nothing_found">Nichts gefunden</string>
     <string name="vfs_menu_compact">Speicher verdichten...</string>
     <string name="vfs_compact_intro">Das schreibt die ganze Speicherdatei neu, um den Platz gelöschter Dateien freizugeben.</string>
-    <string name="vfs_compact_start">Verdichten</string>
     <string name="vfs_compact_failed_title">Fehler: Verdichten</string>
     <string name="vfs_compact_failed_message">Der Speicher konnte nicht verdichtet werden. Nichts wurde geändert. Prüfe, ob das Telefon genug freien Platz hat, und versuche es erneut.</string>
     <string name="vfs_compact_busy">Ein anderer Vorgang (z. B. ein Export) läuft. Versuche es später erneut.</string>
@@ -570,17 +569,12 @@
     <string name="vfs_compact_row_after">Nachher</string>
     <string name="vfs_compact_row_freed">Frei geworden</string>
     <string name="vfs_compact_row_took">Dauer</string>
-    <string name="vfs_compact_start_note">Das kann einige Minuten dauern (länger bei großem Speicher). Tox ist währenddessen pausiert.</string>
     <string name="vfs_compact_running_title">Speicher wird verdichtet</string>
     <string name="vfs_compact_step_space">Freien Platz prüfen</string>
-    <string name="vfs_compact_step_pause">Tox pausieren</string>
     <string name="vfs_compact_step_rewrite">Speicher neu schreiben</string>
-    <string name="vfs_compact_step_shrink">Protokolldatei verkleinern</string>
-    <string name="vfs_compact_step_resume">Tox fortsetzen</string>
     <string name="vfs_compact_keep_open">Lass TRIfA offen. Wird es unterbrochen, geht nichts verloren: der Speicher bleibt wie er war.</string>
     <string name="vfs_compact_done_title">Speicher verdichtet</string>
     <string name="vfs_compact_done_text">Der Platz gelöschter Dateien ist wieder frei.</string>
-    <string name="vfs_compact_done_button">Fertig</string>
     <string name="vfs_compact_no_space_text">Auf dem Telefon ist nicht genug Speicher frei. Es wurde nichts geändert. Lösche einige Dateien und versuche es erneut.</string>
     <string name="vfs_compact_try_again">Erneut versuchen</string>
     <string name="vfs_compact_restart_button">Neu starten und verdichten</string>

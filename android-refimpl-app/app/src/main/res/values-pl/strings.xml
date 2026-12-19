@@ -547,7 +547,6 @@
     <string name="vfs_nothing_found">Nic nie znaleziono</string>
     <string name="vfs_menu_compact">Kompaktuj pamięć...</string>
     <string name="vfs_compact_intro">To zapisuje od nowa cały plik pamięci, aby zwolnić miejsce po usuniętych plikach.</string>
-    <string name="vfs_compact_start">Kompaktuj</string>
     <string name="vfs_compact_failed_title">Błąd kompaktowania</string>
     <string name="vfs_compact_failed_message">Nie można skompaktować pamięci. Nic nie zmieniono. Sprawdź, czy telefon ma dość wolnego miejsca, i spróbuj ponownie.</string>
     <string name="vfs_compact_busy">Trwa inne zadanie (na przykład eksport). Spróbuj później.</string>
@@ -560,17 +559,12 @@
     <string name="vfs_compact_row_after">Po</string>
     <string name="vfs_compact_row_freed">Zwolniono</string>
     <string name="vfs_compact_row_took">Trwało</string>
-    <string name="vfs_compact_start_note">To może potrwać kilka minut (dłużej przy dużej pamięci). Tox jest w tym czasie wstrzymany.</string>
     <string name="vfs_compact_running_title">Kompaktowanie pamięci</string>
     <string name="vfs_compact_step_space">Sprawdź wolne miejsce</string>
-    <string name="vfs_compact_step_pause">Wstrzymaj Tox</string>
     <string name="vfs_compact_step_rewrite">Przepisz pamięć</string>
-    <string name="vfs_compact_step_shrink">Zmniejsz plik dziennika</string>
-    <string name="vfs_compact_step_resume">Wznów Tox</string>
     <string name="vfs_compact_keep_open">Nie zamykaj TRIfA. Jeśli zostanie przerwane, nic nie zginie: pamięć pozostanie bez zmian.</string>
     <string name="vfs_compact_done_title">Pamięć skompaktowana</string>
     <string name="vfs_compact_done_text">Miejsce po usuniętych plikach jest znowu wolne.</string>
-    <string name="vfs_compact_done_button">Gotowe</string>
     <string name="vfs_compact_no_space_text">W telefonie brakuje wolnego miejsca. Nic nie zostało zmienione. Usuń kilka plików i spróbuj ponownie.</string>
     <string name="vfs_compact_try_again">Spróbuj ponownie</string>
     <string name="vfs_compact_restart_button">Uruchom ponownie i kompaktuj</string>

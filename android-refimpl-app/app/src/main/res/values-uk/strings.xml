@@ -543,7 +543,6 @@
     <string name="vfs_nothing_found">Нічого не знайдено</string>
     <string name="vfs_menu_compact">Стиснути сховище...</string>
     <string name="vfs_compact_intro">Увесь файл сховища буде перезаписано, щоб звільнити місце видалених файлів.</string>
-    <string name="vfs_compact_start">Стиснути</string>
     <string name="vfs_compact_failed_title">Помилка стиснення</string>
     <string name="vfs_compact_failed_message">Не вдалося стиснути сховище. Нічого не змінено. Перевірте, що на телефоні достатньо місця, і спробуйте ще раз.</string>
     <string name="vfs_compact_busy">Триває інше завдання (наприклад, експорт). Спробуйте пізніше.</string>
@@ -556,17 +555,12 @@
     <string name="vfs_compact_row_after">Після</string>
     <string name="vfs_compact_row_freed">Звільнено</string>
     <string name="vfs_compact_row_took">Тривало</string>
-    <string name="vfs_compact_start_note">Це може тривати кілька хвилин (довше для великого сховища). На цей час Tox призупиняється.</string>
     <string name="vfs_compact_running_title">Стиснення сховища</string>
     <string name="vfs_compact_step_space">Перевірка вільного місця</string>
-    <string name="vfs_compact_step_pause">Пауза Tox</string>
     <string name="vfs_compact_step_rewrite">Перезапис сховища</string>
-    <string name="vfs_compact_step_shrink">Зменшення файлу журналу</string>
-    <string name="vfs_compact_step_resume">Відновлення Tox</string>
     <string name="vfs_compact_keep_open">Не закривайте TRIfA. Якщо процес перерветься, нічого не втратиться: сховище залишиться як було.</string>
     <string name="vfs_compact_done_title">Сховище стиснуто</string>
     <string name="vfs_compact_done_text">Місце видалених файлів знову вільне.</string>
-    <string name="vfs_compact_done_button">Готово</string>
     <string name="vfs_compact_no_space_text">На телефоні недостатньо вільного місця. Нічого не змінено. Видаліть кілька файлів і спробуйте знову.</string>
     <string name="vfs_compact_try_again">Спробувати знову</string>
     <string name="vfs_compact_restart_button">Перезапустити й стиснути</string>

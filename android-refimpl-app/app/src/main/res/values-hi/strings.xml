@@ -559,7 +559,6 @@
     <string name="vfs_nothing_found">कुछ नहीं मिला</string>
     <string name="vfs_menu_compact">स्टोरेज छोटा करें...</string>
     <string name="vfs_compact_intro">यह हटाई गई फ़ाइलों की जगह खाली करने के लिए पूरी स्टोरेज फ़ाइल फिर से लिखता है।</string>
-    <string name="vfs_compact_start">छोटा करें</string>
     <string name="vfs_compact_failed_title">छोटा करना विफल</string>
     <string name="vfs_compact_failed_message">स्टोरेज छोटा नहीं हो सका। कुछ नहीं बदला। देखें कि फ़ोन में काफ़ी खाली जगह है और फिर कोशिश करें।</string>
     <string name="vfs_compact_busy">कोई और काम (जैसे एक्सपोर्ट) चल रहा है। बाद में कोशिश करें।</string>
@@ -572,17 +571,12 @@
     <string name="vfs_compact_row_after">बाद में</string>
     <string name="vfs_compact_row_freed">खाली हुआ</string>
     <string name="vfs_compact_row_took">समय लगा</string>
-    <string name="vfs_compact_start_note">इसमें कुछ मिनट लग सकते हैं (बड़े स्टोरेज में ज़्यादा)। चलते समय Tox रुका रहता है।</string>
     <string name="vfs_compact_running_title">स्टोरेज छोटा किया जा रहा है</string>
     <string name="vfs_compact_step_space">खाली जगह जाँचें</string>
-    <string name="vfs_compact_step_pause">Tox रोकें</string>
     <string name="vfs_compact_step_rewrite">स्टोरेज दोबारा लिखें</string>
-    <string name="vfs_compact_step_shrink">लॉग फ़ाइल छोटी करें</string>
-    <string name="vfs_compact_step_resume">Tox फिर शुरू करें</string>
     <string name="vfs_compact_keep_open">TRIfA खुला रखें। अगर यह रुक जाए, तो कुछ नहीं खोता: स्टोरेज पहले जैसा रहता है।</string>
     <string name="vfs_compact_done_title">स्टोरेज छोटा हो गया</string>
     <string name="vfs_compact_done_text">हटाई गई फ़ाइलों की जगह फिर से खाली है।</string>
-    <string name="vfs_compact_done_button">हो गया</string>
     <string name="vfs_compact_no_space_text">फ़ोन में पर्याप्त खाली जगह नहीं है। कुछ भी नहीं बदला गया। कुछ फ़ाइलें हटाएँ और फिर कोशिश करें।</string>
     <string name="vfs_compact_try_again">फिर कोशिश करें</string>
     <string name="vfs_compact_restart_button">रीस्टार्ट करें और छोटा करें</string>

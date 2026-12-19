@@ -546,7 +546,6 @@
     <string name="vfs_nothing_found">Nieko nerasta</string>
     <string name="vfs_menu_compact">Suspausti saugyklą...</string>
     <string name="vfs_compact_intro">Tai perrašo visą saugyklos failą, kad atlaisvintų ištrintų failų vietą.</string>
-    <string name="vfs_compact_start">Suspausti</string>
     <string name="vfs_compact_failed_title">Klaida spaudžiant</string>
     <string name="vfs_compact_failed_message">Saugyklos suspausti nepavyko. Niekas nepakeista. Patikrinkite, ar telefone pakanka vietos, ir bandykite dar kartą.</string>
     <string name="vfs_compact_busy">Vyksta kita užduotis (pvz., eksportas). Bandykite vėliau.</string>
@@ -559,17 +558,12 @@
     <string name="vfs_compact_row_after">Po</string>
     <string name="vfs_compact_row_freed">Atlaisvinta</string>
     <string name="vfs_compact_row_took">Truko</string>
-    <string name="vfs_compact_start_note">Tai gali užtrukti kelias minutes (didelei saugyklai ilgiau). Kol vyksta, Tox pristabdomas.</string>
     <string name="vfs_compact_running_title">Saugykla suspaudžiama</string>
     <string name="vfs_compact_step_space">Patikrinti laisvą vietą</string>
-    <string name="vfs_compact_step_pause">Pristabdyti Tox</string>
     <string name="vfs_compact_step_rewrite">Perrašyti saugyklą</string>
-    <string name="vfs_compact_step_shrink">Sumažinti žurnalo failą</string>
-    <string name="vfs_compact_step_resume">Tęsti Tox</string>
     <string name="vfs_compact_keep_open">Neuždarykite TRIfA. Jei nutrūktų, niekas neprarandama: saugykla lieka tokia, kokia buvo.</string>
     <string name="vfs_compact_done_title">Saugykla suspausta</string>
     <string name="vfs_compact_done_text">Ištrintų failų vieta vėl laisva.</string>
-    <string name="vfs_compact_done_button">Atlikta</string>
     <string name="vfs_compact_no_space_text">Telefone nepakanka laisvos vietos. Niekas nepakeista. Ištrinkite kelis failus ir bandykite dar kartą.</string>
     <string name="vfs_compact_try_again">Bandyti dar kartą</string>
     <string name="vfs_compact_restart_button">Paleisti iš naujo ir suspausti</string>
