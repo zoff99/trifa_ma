@@ -136,22 +136,30 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- ===== the list ===== -->
-    <com.l4digital.fastscroll.FastScrollRecyclerView
-        android:id="@+id/friend_select_rv_list"
+    <!-- ===== the list =====
+         the fast scroller needs a FrameLayout (or Relative/Coordinator/Constraint)
+         as the direct parent of the list. a LinearLayout parent crashes the app. -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:divider="@null"
-        android:dividerHeight="0dp"
-        app:bubbleColor="@color/fast_scroller_color"
-        app:bubbleSize="small"
-        app:bubbleTextColor="#ffffff"
-        app:bubbleTextSize="20sp"
-        app:handleColor="@color/fast_scroller_color"
-        app:hideScrollbar="true"
-        app:showTrack="false"
-        app:trackColor="@color/fast_scroller_color" />
+        android:layout_weight="1">
+
+        <com.l4digital.fastscroll.FastScrollRecyclerView
+            android:id="@+id/friend_select_rv_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            app:bubbleColor="@color/fast_scroller_color"
+            app:bubbleSize="small"
+            app:bubbleTextColor="#ffffff"
+            app:bubbleTextSize="20sp"
+            app:handleColor="@color/fast_scroller_color"
+            app:hideScrollbar="true"
+            app:showTrack="false"
+            app:trackColor="@color/fast_scroller_color" />
+
+    </FrameLayout>
 
     <!-- ===== confirm bar, shown after a row is picked ===== -->
     <LinearLayout
