@@ -555,6 +555,7 @@
     <string name="vfs_compact_done">Armazenamento compactado: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Falha ao compactar</string>
     <string name="vfs_compact_failed_message">Não foi possível compactar o armazenamento. Nada foi alterado. Verifique se o celular tem espaço livre suficiente e tente de novo.</string>
+    <string name="vfs_compact_no_space">Não há espaço livre suficiente no celular. Compactar precisa de cerca de %1$s, mas só há %2$s livres. Nada foi alterado.</string>
     <string name="vfs_compact_busy">Outra tarefa (por exemplo uma exportação) está em andamento. Tente mais tarde.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Executar SQL...</string>

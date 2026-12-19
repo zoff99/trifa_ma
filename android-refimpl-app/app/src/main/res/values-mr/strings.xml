@@ -545,6 +545,7 @@
     <string name="vfs_compact_done">स्टोरेज संक्षिप्त: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">संक्षेप अयशस्वी</string>
     <string name="vfs_compact_failed_message">स्टोरेज संक्षिप्त करता आले नाही. काहीही बदलले नाही. फोनवर पुरेशी मोकळी जागा आहे का ते पाहा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="vfs_compact_no_space">फोनवर पुरेशी मोकळी जागा नाही. कॉम्पॅक्ट करण्यासाठी सुमारे %1$s लागते, पण फक्त %2$s मोकळी आहे. काहीही बदलले नाही.</string>
     <string name="vfs_compact_busy">दुसरे काम (उदा. निर्यात) चालू आहे. नंतर पुन्हा प्रयत्न करा.</string>
     <string name="vfs_ok">ठीक</string>
     <string name="vfs_menu_sql">SQL चालवा...</string>

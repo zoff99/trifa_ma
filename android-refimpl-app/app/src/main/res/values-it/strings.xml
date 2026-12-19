@@ -572,6 +572,7 @@
     <string name="vfs_compact_done">Archivio compattato: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Errore compatt.</string>
     <string name="vfs_compact_failed_message">Impossibile compattare l\'archivio. Non è cambiato nulla. Verifica che il telefono abbia spazio libero sufficiente e riprova.</string>
+    <string name="vfs_compact_no_space">Non c\'è abbastanza spazio libero sul telefono. La compattazione richiede circa %1$s, ma sono liberi solo %2$s. Non è stato modificato nulla.</string>
     <string name="vfs_compact_busy">Un altro lavoro (per esempio un\'esportazione) è in corso. Riprova più tardi.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Esegui SQL...</string>

@@ -543,6 +543,7 @@
     <string name="vfs_compact_done">Đã nén bộ nhớ: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Nén thất bại</string>
     <string name="vfs_compact_failed_message">Không thể nén bộ nhớ. Không có gì thay đổi. Hãy kiểm tra điện thoại còn đủ chỗ trống rồi thử lại.</string>
+    <string name="vfs_compact_no_space">Điện thoại không đủ chỗ trống. Thu gọn cần khoảng %1$s, nhưng chỉ còn trống %2$s. Không có gì bị thay đổi.</string>
     <string name="vfs_compact_busy">Một tác vụ khác (ví dụ xuất) đang chạy. Hãy thử lại sau.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Chạy SQL...</string>

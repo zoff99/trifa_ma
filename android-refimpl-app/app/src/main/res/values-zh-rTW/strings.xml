@@ -543,6 +543,7 @@
     <string name="vfs_compact_done">儲存空間已壓縮：%1$s - %2$s</string>
     <string name="vfs_compact_failed_title">壓縮失敗</string>
     <string name="vfs_compact_failed_message">無法壓縮儲存空間。未做任何變更。請確認手機有足夠的可用空間後再試一次。</string>
+    <string name="vfs_compact_no_space">手機可用空間不足。壓縮需要約 %1$s，但只有 %2$s 可用。沒有任何變更。</string>
     <string name="vfs_compact_busy">另一項工作（例如匯出）正在執行。請稍後再試。</string>
     <string name="vfs_ok">確定</string>
     <string name="vfs_menu_sql">執行 SQL...</string>

@@ -569,6 +569,7 @@
     <string name="vfs_compact_done">स्टोरेज छोटा हुआ: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">छोटा करना विफल</string>
     <string name="vfs_compact_failed_message">स्टोरेज छोटा नहीं हो सका। कुछ नहीं बदला। देखें कि फ़ोन में काफ़ी खाली जगह है और फिर कोशिश करें।</string>
+    <string name="vfs_compact_no_space">फ़ोन में पर्याप्त खाली जगह नहीं है। कॉम्पैक्ट करने के लिए लगभग %1$s चाहिए, पर केवल %2$s खाली है। कुछ भी नहीं बदला गया।</string>
     <string name="vfs_compact_busy">कोई और काम (जैसे एक्सपोर्ट) चल रहा है। बाद में कोशिश करें।</string>
     <string name="vfs_ok">ठीक</string>
     <string name="vfs_menu_sql">SQL चलाएं...</string>

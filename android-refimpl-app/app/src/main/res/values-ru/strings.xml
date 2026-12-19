@@ -578,6 +578,7 @@
     <string name="vfs_compact_done">Хранилище сжато: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Ошибка сжатия</string>
     <string name="vfs_compact_failed_message">Не удалось сжать хранилище. Ничего не изменено. Проверьте, что на телефоне достаточно места, и попробуйте снова.</string>
+    <string name="vfs_compact_no_space">На телефоне недостаточно свободного места. Для сжатия нужно около %1$s, но свободно только %2$s. Ничего не изменено.</string>
     <string name="vfs_compact_busy">Идёт другая задача (например, экспорт). Попробуйте позже.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Выполнить SQL...</string>

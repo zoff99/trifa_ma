@@ -557,6 +557,7 @@
     <string name="vfs_compact_done">Pamięć skompaktowana: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Błąd kompaktowania</string>
     <string name="vfs_compact_failed_message">Nie można skompaktować pamięci. Nic nie zmieniono. Sprawdź, czy telefon ma dość wolnego miejsca, i spróbuj ponownie.</string>
+    <string name="vfs_compact_no_space">W telefonie brakuje wolnego miejsca. Kompaktowanie wymaga około %1$s, a wolne jest tylko %2$s. Nic nie zostało zmienione.</string>
     <string name="vfs_compact_busy">Trwa inne zadanie (na przykład eksport). Spróbuj później.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Uruchom SQL...</string>

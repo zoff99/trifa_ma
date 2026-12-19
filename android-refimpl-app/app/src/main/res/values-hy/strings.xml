@@ -545,6 +545,7 @@
     <string name="vfs_compact_done">Պահոցը սեղմված է: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Սեղմումը ձախողվեց</string>
     <string name="vfs_compact_failed_message">Չհաջողվեց սեղմել պահոցը։ Ոչինչ չի փոխվել։ Ստուգեք, որ հեռախոսում բավարար ազատ տեղ կա, և նորից փորձեք։</string>
+    <string name="vfs_compact_no_space">Հեռախոսում բավարար ազատ տեղ չկա։ Սեղմելու համար անհրաժեշտ է մոտ %1$s, բայց ազատ է միայն %2$s։ Ոչինչ չի փոխվել։</string>
     <string name="vfs_compact_busy">Մեկ այլ աշխատանք (օրինակ՝ արտահանում) ընթանում է։ Փորձեք ավելի ուշ։</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Գործարկել SQL...</string>

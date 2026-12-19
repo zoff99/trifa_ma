@@ -578,6 +578,7 @@
     <string name="vfs_compact_done">تم ضغط التخزين: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">فشل الضغط</string>
     <string name="vfs_compact_failed_message">تعذر ضغط التخزين. لم يتغير شيء. تأكد من وجود مساحة فارغة كافية في الهاتف وحاول مجددا.</string>
+    <string name="vfs_compact_no_space">لا توجد مساحة فارغة كافية في الهاتف. يحتاج الضغط إلى نحو %1$s، لكن المتاح %2$s فقط. لم يتغير شيء.</string>
     <string name="vfs_compact_busy">مهمة أخرى (مثل تصدير) قيد التشغيل. حاول لاحقا.</string>
     <string name="vfs_ok">موافق</string>
     <string name="vfs_menu_sql">تشغيل SQL...</string>

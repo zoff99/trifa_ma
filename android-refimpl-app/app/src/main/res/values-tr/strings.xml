@@ -572,6 +572,7 @@
     <string name="vfs_compact_done">Depolama sıkıştırıldı: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Sıkıştırma hatası</string>
     <string name="vfs_compact_failed_message">Depolama sıkıştırılamadı. Hiçbir şey değişmedi. Telefonda yeterli boş alan olduğunu kontrol edip tekrar deneyin.</string>
+    <string name="vfs_compact_no_space">Telefonda yeterli boş alan yok. Sıkıştırma yaklaşık %1$s gerektirir, ancak yalnızca %2$s boş. Hiçbir şey değiştirilmedi.</string>
     <string name="vfs_compact_busy">Başka bir iş (örneğin bir dışa aktarım) sürüyor. Daha sonra tekrar deneyin.</string>
     <string name="vfs_ok">Tamam</string>
     <string name="vfs_menu_sql">SQL çalıştır...</string>

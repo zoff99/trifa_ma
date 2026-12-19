@@ -567,6 +567,7 @@
     <string name="vfs_compact_done">Speicher verdichtet: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Fehler: Verdichten</string>
     <string name="vfs_compact_failed_message">Der Speicher konnte nicht verdichtet werden. Nichts wurde geändert. Prüfe, ob das Telefon genug freien Platz hat, und versuche es erneut.</string>
+    <string name="vfs_compact_no_space">Auf dem Telefon ist nicht genug Speicher frei. Das Komprimieren braucht etwa %1$s, frei sind aber nur %2$s. Es wurde nichts geändert.</string>
     <string name="vfs_compact_busy">Ein anderer Vorgang (z. B. ein Export) läuft. Versuche es später erneut.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">SQL ausführen...</string>

@@ -662,14 +662,16 @@ public class VfsBrowserActivity extends AppCompatActivity
         VfsCompactor.start(this, new VfsCompactor.Listener()
         {
             @Override
-            public void on_finished(boolean success, long bytes_before, long bytes_after, String error_text)
+            public void on_finished(boolean success, long bytes_before, long bytes_after, String error_text,
+                                    long space_needed_bytes, long space_free_bytes)
             {
-                finish_compact(success, bytes_before, bytes_after, error_text);
+                finish_compact(success, bytes_before, bytes_after, space_needed_bytes, space_free_bytes);
             }
         });
     }
 
-    private void finish_compact(boolean success, long bytes_before, long bytes_after, String error_text)
+    private void finish_compact(boolean success, long bytes_before, long bytes_after, long space_needed_bytes,
+                                long space_free_bytes)
     {
         try
         {
@@ -683,6 +685,16 @@ public class VfsBrowserActivity extends AppCompatActivity
             {
                 Toast.makeText(this, getString(R.string.vfs_compact_done, VfsFormat.format_size(bytes_before),
                                                VfsFormat.format_size(bytes_after)), Toast.LENGTH_LONG).show();
+            }
+            else if (space_needed_bytes > 0L)
+            {
+                // it did not start: too little free space. nothing was changed.
+                new AlertDialog.Builder(this).
+                        setTitle(R.string.vfs_compact_failed_title).
+                        setMessage(getString(R.string.vfs_compact_no_space, VfsFormat.format_size(space_needed_bytes),
+                                             VfsFormat.format_size(space_free_bytes))).
+                        setPositiveButton(R.string.vfs_ok, null).
+                        show();
             }
             else
             {

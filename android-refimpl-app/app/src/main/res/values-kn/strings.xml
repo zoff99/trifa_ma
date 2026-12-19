@@ -586,6 +586,7 @@
     <string name="vfs_compact_done">ಸಂಗ್ರಹ ಸಂಕುಚಿತ: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">ಸಂಕುಚನ ವಿಫಲ</string>
     <string name="vfs_compact_failed_message">ಸಂಗ್ರಹ ಸಂಕುಚಿಸಲಾಗಲಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ. ಫೋನ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಜಾಗ ಇದೆಯೇ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="vfs_compact_no_space">ಫೋನ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಖಾಲಿ ಜಾಗವಿಲ್ಲ. ಸಂಕುಚಿಸಲು ಸುಮಾರು %1$s ಬೇಕು, ಆದರೆ ಕೇವಲ %2$s ಖಾಲಿ ಇದೆ. ಏನೂ ಬದಲಾಗಿಲ್ಲ.</string>
     <string name="vfs_compact_busy">ಬೇರೆ ಕೆಲಸ (ಉದಾ. ರಫ್ತು) ನಡೆಯುತ್ತಿದೆ. ನಂತರ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="vfs_ok">ಸರಿ</string>
     <string name="vfs_menu_sql">SQL ಚಲಾಯಿಸಿ...</string>

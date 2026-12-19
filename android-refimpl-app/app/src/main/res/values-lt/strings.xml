@@ -556,6 +556,7 @@
     <string name="vfs_compact_done">Saugykla suspausta: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Klaida spaudžiant</string>
     <string name="vfs_compact_failed_message">Saugyklos suspausti nepavyko. Niekas nepakeista. Patikrinkite, ar telefone pakanka vietos, ir bandykite dar kartą.</string>
+    <string name="vfs_compact_no_space">Telefone nepakanka laisvos vietos. Suspaudimui reikia apie %1$s, bet laisva tik %2$s. Niekas nepakeista.</string>
     <string name="vfs_compact_busy">Vyksta kita užduotis (pvz., eksportas). Bandykite vėliau.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Vykdyti SQL...</string>

@@ -58,6 +58,27 @@ final class VfsCompactor
     // ("PRAGMA cipher_default_page_size" gives 4096). It is put back after
     // the compact, and this value is used if the old one can not be read.
     private static final long DEFAULT_CIPHER_PAGE_SIZE_BYTES = 4096L;
+    // compact needs free space twice the size of the data that is kept:
+    // once for the temp copy and once for the write ahead log
+    private static final long FREE_SPACE_FACTOR = 2L;
+    // some extra free space on top, so the phone does not get totally full
+    private static final long FREE_SPACE_MARGIN_BYTES = 100L * 1024L * 1024L;
+
+    /**
+     * Thrown when the phone has not enough free space for the compact.
+     */
+    static final class NotEnoughSpaceException extends Exception
+    {
+        final long needed_bytes;
+        final long free_bytes;
+
+        NotEnoughSpaceException(long needed_bytes, long free_bytes)
+        {
+            super("not enough free space: needed=" + needed_bytes + " free=" + free_bytes);
+            this.needed_bytes = needed_bytes;
+            this.free_bytes = free_bytes;
+        }
+    }
 
     interface Listener
     {
@@ -66,8 +87,12 @@ final class VfsCompactor
          * @param bytes_before size of the storage file(s) before
          * @param bytes_after  size of the storage file(s) after
          * @param error_text   the error if it failed, else null
+         * @param space_needed_bytes if it did not start because of too little
+         *                           free space: the space it needs, else 0
+         * @param space_free_bytes   the free space then, else 0
          */
-        void on_finished(boolean success, long bytes_before, long bytes_after, String error_text);
+        void on_finished(boolean success, long bytes_before, long bytes_after, String error_text,
+                         long space_needed_bytes, long space_free_bytes);
     }
 
     // only one compact at a time
@@ -144,10 +169,15 @@ final class VfsCompactor
             {
                 boolean success = false;
                 String error_text = null;
+                long space_needed_bytes = 0L;
+                long space_free_bytes = 0L;
                 final long bytes_before = container_size_bytes(app_context);
 
                 try
                 {
+                    // check first, before the tox thread is halted
+                    check_free_space(app_context, bytes_before);
+
                     // wake the tox thread up, then stop it. while the flag is
                     // set it can not go back to battery saving sleep.
                     trigger_proper_wakeup_outside_tox_service_thread("VFS_COMPACT");
@@ -157,6 +187,13 @@ final class VfsCompactor
 
                     compact_with_temp_file(app_context);
                     success = true;
+                }
+                catch (NotEnoughSpaceException e)
+                {
+                    Log.i(TAG, "compact:" + e.getMessage());
+                    error_text = e.getMessage();
+                    space_needed_bytes = e.needed_bytes;
+                    space_free_bytes = e.free_bytes;
                 }
                 catch (Exception e)
                 {
@@ -174,18 +211,59 @@ final class VfsCompactor
                 final long bytes_after = container_size_bytes(app_context);
                 final boolean success_final = success;
                 final String error_final = error_text;
+                final long space_needed_final = space_needed_bytes;
+                final long space_free_final = space_free_bytes;
                 main_handler.post(new Runnable()
                 {
                     @Override
                     public void run()
                     {
-                        listener.on_finished(success_final, bytes_before, bytes_after, error_final);
+                        listener.on_finished(success_final, bytes_before, bytes_after, error_final,
+                                             space_needed_final, space_free_final);
                     }
                 });
             }
         });
         thread.setName("vfs-compactor");
         thread.start();
+    }
+
+    /**
+     * Throws NotEnoughSpaceException if the phone has too little free space.
+     * The storage can be many GB, so this is checked before anything starts.
+     * Needed: twice the size of the data that is kept, plus a margin.
+     * The temp copy (app cache) and the write ahead log (vfs folder) are
+     * normally on the same disk, so the smaller free space of both counts.
+     */
+    private static void check_free_space(Context context, long container_bytes) throws NotEnoughSpaceException
+    {
+        long kept_bytes = container_bytes;
+        final long page_count = read_pragma_long("page_count");
+        final long freelist_count = read_pragma_long("freelist_count");
+        if ((page_count > 0L) && (freelist_count >= 0L) && (freelist_count <= page_count))
+        {
+            kept_bytes = (page_count - freelist_count) * CIPHER_PAGE_SIZE_BYTES;
+        }
+        // else: can not tell, use the whole storage file size (bigger, so safe)
+
+        final long needed_bytes = (kept_bytes * FREE_SPACE_FACTOR) + FREE_SPACE_MARGIN_BYTES;
+
+        long free_bytes = 0L;
+        try
+        {
+            final long free_vfs_dir = context.getDir("vfs", Context.MODE_PRIVATE).getUsableSpace();
+            final long free_cache_dir = context.getCacheDir().getUsableSpace();
+            free_bytes = Math.min(free_vfs_dir, free_cache_dir);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        if (free_bytes < needed_bytes)
+        {
+            throw new NotEnoughSpaceException(needed_bytes, free_bytes);
+        }
     }
 
     /**

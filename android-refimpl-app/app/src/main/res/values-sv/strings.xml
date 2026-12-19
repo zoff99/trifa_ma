@@ -564,6 +564,7 @@
     <string name="vfs_compact_done">Lagringen komprimerad: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Komprim. misslyckad</string>
     <string name="vfs_compact_failed_message">Lagringen kunde inte komprimeras. Inget ändrades. Kontrollera att telefonen har tillräckligt ledigt utrymme och försök igen.</string>
+    <string name="vfs_compact_no_space">Det finns inte tillräckligt med ledigt utrymme på telefonen. Komprimering behöver ungefär %1$s, men bara %2$s är ledigt. Inget har ändrats.</string>
     <string name="vfs_compact_busy">Ett annat jobb (till exempel en export) pågår. Försök igen senare.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Kör SQL...</string>

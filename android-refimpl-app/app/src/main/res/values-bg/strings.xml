@@ -545,6 +545,7 @@
     <string name="vfs_compact_done">Хранилището е компактирано: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Грешка компакт.</string>
     <string name="vfs_compact_failed_message">Хранилището не може да се компактира. Нищо не е променено. Проверете дали телефонът има достатъчно място и опитайте отново.</string>
+    <string name="vfs_compact_no_space">Няма достатъчно свободно място на телефона. Компактирането изисква около %1$s, но свободни са само %2$s. Нищо не е променено.</string>
     <string name="vfs_compact_busy">Друга задача (например експорт) тече. Опитайте по-късно.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Изпълни SQL...</string>

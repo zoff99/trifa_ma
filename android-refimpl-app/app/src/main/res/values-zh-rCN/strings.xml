@@ -584,6 +584,7 @@
     <string name="vfs_compact_done">存储已压缩：%1$s - %2$s</string>
     <string name="vfs_compact_failed_title">压缩失败</string>
     <string name="vfs_compact_failed_message">无法压缩存储。未做任何更改。请确认手机有足够的可用空间后重试。</string>
+    <string name="vfs_compact_no_space">手机可用空间不足。压缩需要约 %1$s，但只有 %2$s 可用。没有任何更改。</string>
     <string name="vfs_compact_busy">另一个任务（例如导出）正在运行。请稍后再试。</string>
     <string name="vfs_ok">确定</string>
     <string name="vfs_menu_sql">运行 SQL...</string>

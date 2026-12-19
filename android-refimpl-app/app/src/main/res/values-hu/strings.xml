@@ -634,6 +634,7 @@
     <string name="vfs_compact_done">Tárhely tömörítve: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Tömörítési hiba</string>
     <string name="vfs_compact_failed_message">A tárhely nem tömöríthető. Semmi sem változott. Ellenőrizd, hogy van-e elég szabad hely a telefonon, és próbáld újra.</string>
+    <string name="vfs_compact_no_space">Nincs elég szabad hely a telefonon. A tömörítéshez kb. %1$s kell, de csak %2$s szabad. Semmi sem változott.</string>
     <string name="vfs_compact_busy">Másik feladat (például egy export) fut. Próbáld később.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">SQL futtatása...</string>

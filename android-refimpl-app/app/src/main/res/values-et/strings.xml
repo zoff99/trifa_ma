@@ -545,6 +545,7 @@
     <string name="vfs_compact_done">Salvesti tihendatud: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Tihendus nurjus</string>
     <string name="vfs_compact_failed_message">Salvestit ei saanud tihendada. Midagi ei muudetud. Kontrolli, et telefonis oleks piisavalt vaba ruumi, ja proovi uuesti.</string>
+    <string name="vfs_compact_no_space">Telefonis pole piisavalt vaba ruumi. Tihendamine vajab umbes %1$s, kuid vaba on ainult %2$s. Midagi ei muudetud.</string>
     <string name="vfs_compact_busy">Teine töö (näiteks eksport) käib. Proovi hiljem uuesti.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">Käivita SQL...</string>

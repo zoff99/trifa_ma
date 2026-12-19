@@ -545,6 +545,7 @@
     <string name="vfs_compact_done">Opslag gecomprimeerd: %1$s - %2$s</string>
     <string name="vfs_compact_failed_title">Comprimeren mislukt</string>
     <string name="vfs_compact_failed_message">De opslag kon niet worden gecomprimeerd. Er is niets gewijzigd. Controleer of de telefoon genoeg vrije ruimte heeft en probeer opnieuw.</string>
+    <string name="vfs_compact_no_space">Er is niet genoeg vrije ruimte op de telefoon. Comprimeren heeft ongeveer %1$s nodig, maar er is maar %2$s vrij. Er is niets gewijzigd.</string>
     <string name="vfs_compact_busy">Een andere taak (bijvoorbeeld een export) loopt. Probeer later opnieuw.</string>
     <string name="vfs_ok">OK</string>
     <string name="vfs_menu_sql">SQL uitvoeren...</string>
