@@ -429,7 +429,7 @@ public class HelperFullImport
                 outgoing_dir = new File(external_files_dir, FULL_EXPORT_OUTGOING_DIR_NAME).getAbsolutePath();
             }
 
-            delete_old_side_files(import_id, dbs_dir, vfs_dir, prefs_dir, outgoing_dir);
+            delete_old_side_files(import_id, dbs_dir, vfs_dir, prefs_dir, outgoing_dir, app_context);
 
             // stream every entry straight into its final location
             final RestoreCounts counts = restore_zip_entries(import_id, zip_restore, app_context, dbs_dir, vfs_dir,
@@ -633,7 +633,7 @@ public class HelperFullImport
     }
 
     /** Part of runFullImportBody(): deletes old database side files before the import. */
-    private static void delete_old_side_files(final long import_id, final String dbs_dir, final String vfs_dir, final String prefs_dir, final String outgoing_dir) throws Exception
+    private static void delete_old_side_files(final long import_id, final String dbs_dir, final String vfs_dir, final String prefs_dir, final String outgoing_dir, final Context app_context) throws Exception
     {
         FullImportLog.info("restore destinations: import_id=" + import_id +
                            " dbs_dir=" + dbs_dir +
@@ -657,6 +657,17 @@ public class HelperFullImport
         // written below; if it does not, the old files stay deleted.
         delete_quietly(new File(prefs_dir + "/" + FULL_EXPORT_PREF_EMOJI_RECENT_FILENAME));
         delete_quietly(new File(prefs_dir + "/" + FULL_EXPORT_PREF_LINGVER_FILENAME));
+
+        // Delete the marker files of the OLD data: a password change request or an
+        // unfinished password change (and its pending key), and a compact request.
+        // They belong to the old data and must never act on the imported data.
+        // (They are never in an export, and the import never restores them.)
+        final int password_change_markers = PasswordChangeState.delete_all_for_import(app_context);
+        final boolean had_compact_request = VfsCompactor.is_request_pending(app_context);
+        VfsCompactor.clear_request(app_context);
+        FullImportLog.info("old markers deleted: import_id=" + import_id +
+                           " password_change_markers=" + password_change_markers +
+                           " compact_request=" + had_compact_request);
     }
 
     /** Part of runFullImportBody(): restores the settings from the import. */

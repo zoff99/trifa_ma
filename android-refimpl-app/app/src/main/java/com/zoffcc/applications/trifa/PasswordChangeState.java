@@ -103,6 +103,48 @@ final class PasswordChangeState
         delete_quietly(file_of(c, REQUEST_FILE_NAME));
     }
 
+    /**
+     * For the full import: removes everything of a password change of the OLD
+     * data on this phone (both marker files, their ".tmp" files, and the pending
+     * random key preference). They belong to the old data and must never act on
+     * the imported data. Never throws. Returns how many were there (for the log).
+     */
+    static int delete_all_for_import(Context c)
+    {
+        int found = 0;
+        final String[] names = {REQUEST_FILE_NAME, REQUEST_FILE_NAME + TMP_FILE_ENDING, STATE_FILE_NAME,
+                                STATE_FILE_NAME + TMP_FILE_ENDING};
+        for (String name : names)
+        {
+            try
+            {
+                final File f = file_of(c, name);
+                if (f.exists())
+                {
+                    found++;
+                    delete_quietly(f);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+        try
+        {
+            if (get_pref(c, PREF_PENDING_DB_KEY).length() > 0)
+            {
+                found++;
+                remove_pref(c, PREF_PENDING_DB_KEY);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return found;
+    }
+
     // ---------------- change in progress ----------------
 
     /** The direction of a change that has started and is not finished, or DIRECTION_NONE. */
