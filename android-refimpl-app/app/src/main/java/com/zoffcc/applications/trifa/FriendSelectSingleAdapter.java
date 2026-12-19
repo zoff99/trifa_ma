@@ -23,6 +23,7 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -69,6 +70,10 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
     private static final int VALUE_16 = 16;
     private static final int VALUE_12 = 12;
     private static final float SECTION_TEXT_SIZE_SP = 13f;
+    // sizes at the default font setting. they grow with the setting "Font size"
+    // exactly like the main list (MainListUI): name like the chat text, the rest at half rate.
+    private static final float SUB_TEXT_SIZE_SP = 13f;
+    private static final float TAG_TEXT_SIZE_SP = 11f;
     // "Online \u00B7 1A2B3C", the same separator as in the chats
     private static final String SHORT_ID_SEPARATOR = " \u00B7 ";
 
@@ -110,6 +115,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         ImageView f_relay_icon;      // friend layout only
         TextView f_group_subtext;    // group layout only
         TextView f_sub_text;         // friend layout only: "Online" / "Offline"
+        TextView f_group_type_badge; // group layout only: the "Group" tag
         View f_select_check;
 
         EntryViewHolder(@NonNull View itemView)
@@ -121,6 +127,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
             f_relay_icon = (ImageView) itemView.findViewById(R.id.f_relay_icon);
             f_group_subtext = (TextView) itemView.findViewById(R.id.f_group_subtext);
             f_sub_text = (TextView) itemView.findViewById(R.id.f_sub_text);
+            f_group_type_badge = (TextView) itemView.findViewById(R.id.f_group_type_badge);
             f_select_check = itemView.findViewById(R.id.f_select_check);
         }
     }
@@ -250,6 +257,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
             bind_friend_sub_text(h, entry);
         }
         bind_selection(h, entry);
+        apply_text_sizes(h);
 
         h.itemView.setOnClickListener(new View.OnClickListener()
         {
@@ -616,6 +624,35 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         notifyDataSetChanged();
     }
 
+    /** Part of onBindViewHolder(): text sizes from the setting "Font size", like the main list. */
+    private void apply_text_sizes(@NonNull EntryViewHolder holder)
+    {
+        try
+        {
+            final float other_scale = MainListUI.otherTextScale();
+            if (holder.textViewName != null)
+            {
+                holder.textViewName.setTextSize(TypedValue.COMPLEX_UNIT_SP, MainListUI.nameTextSizeSp());
+            }
+            if (holder.f_sub_text != null)
+            {
+                holder.f_sub_text.setTextSize(TypedValue.COMPLEX_UNIT_SP, SUB_TEXT_SIZE_SP * other_scale);
+            }
+            if (holder.f_group_subtext != null)
+            {
+                holder.f_group_subtext.setTextSize(TypedValue.COMPLEX_UNIT_SP, SUB_TEXT_SIZE_SP * other_scale);
+            }
+            if (holder.f_group_type_badge != null)
+            {
+                holder.f_group_type_badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, TAG_TEXT_SIZE_SP * other_scale);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
     /** Part of onBindViewHolder(): check circle and tint for the picked row. */
     private void bind_selection(@NonNull EntryViewHolder holder, @NonNull FriendSelectSingle entry)
     {
@@ -679,7 +716,16 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
     {
         final TextView label = new TextView(context);
         label.setText(text);
-        label.setTextSize(SECTION_TEXT_SIZE_SP);
+        float section_size = SECTION_TEXT_SIZE_SP;
+        try
+        {
+            section_size = SECTION_TEXT_SIZE_SP * MainListUI.otherTextScale();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, section_size);
         label.setTypeface(label.getTypeface(), Typeface.BOLD);
         try
         {
