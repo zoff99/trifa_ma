@@ -847,14 +847,7 @@
     <string name="crash_reading_info">đang đọc thông tin sự cố ...</string>
     <string name="export_tox_password">Mật khẩu Tox:</string>
     <string name="export_db_password">Mật khẩu cơ sở dữ liệu:</string>
-    <string name="export_all_files">xuất tất cả tệp dữ liệu</string>
-    <string name="export_all_title">Xuất tất cả tệp đã mã hóa</string>
-    <string name="export_all_message">Các tệp đã mã hóa của bạn sẽ được xuất tới:</string>
-    <string name="export_yes">Có, tôi muốn xuất</string>
-    <string name="export_running">đang xuất ...</string>
     <string name="export_files_running">đang xuất tệp ...</string>
-    <string name="export_error">!! LỖI khi xuất !!</string>
-    <string name="export_ready">xuất xong</string>
     <string name="export_cancelled_or_failed">Việc xuất bị hủy hoặc thất bại:</string>
     <string name="imageviewer_file_details">Chi tiết tệp</string>
     <string name="imageviewer_copy_all">Sao chép tất cả</string>

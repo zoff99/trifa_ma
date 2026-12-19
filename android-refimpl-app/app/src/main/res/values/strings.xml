@@ -1001,14 +1001,7 @@
     <string name="crash_reading_info">reading crash info ...</string>
     <string name="export_tox_password">Tox Password:</string>
     <string name="export_db_password">Database Password:</string>
-    <string name="export_all_files">export all data files</string>
-    <string name="export_all_title">Export All Encrypted Files</string>
-    <string name="export_all_message">Your Encrypted files will be exported to:</string>
-    <string name="export_yes">Yes, I want to export</string>
-    <string name="export_running">exporting ...</string>
     <string name="export_files_running">exporting files ...</string>
-    <string name="export_error">!! ERROR on export !!</string>
-    <string name="export_ready">export ready</string>
     <string name="export_cancelled_or_failed">Export cancelled or failed:</string>
     <string name="imageviewer_file_details">File details</string>
     <string name="imageviewer_copy_all">Copy All</string>

@@ -849,14 +849,7 @@
     <string name="crash_reading_info">क्रॅश माहिती वाचत आहे ...</string>
     <string name="export_tox_password">Tox पासवर्ड:</string>
     <string name="export_db_password">डेटाबेस पासवर्ड:</string>
-    <string name="export_all_files">सर्व डेटा फाइल्स निर्यात करा</string>
-    <string name="export_all_title">सर्व एन्क्रिप्टेड फाइल्स निर्यात करा</string>
-    <string name="export_all_message">तुमच्या एन्क्रिप्टेड फाइल्स येथे निर्यात होतील:</string>
-    <string name="export_yes">होय, मला निर्यात करायचे आहे</string>
-    <string name="export_running">निर्यात होत आहे ...</string>
     <string name="export_files_running">फाइल्स निर्यात होत आहेत ...</string>
-    <string name="export_error">!! निर्यात करताना त्रुटी !!</string>
-    <string name="export_ready">निर्यात तयार आहे</string>
     <string name="export_cancelled_or_failed">निर्यात रद्द झाली किंवा अयशस्वी झाली:</string>
     <string name="imageviewer_file_details">फाइल तपशील</string>
     <string name="imageviewer_copy_all">सर्व कॉपी करा</string>

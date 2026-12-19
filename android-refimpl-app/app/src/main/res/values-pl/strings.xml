@@ -861,14 +861,7 @@
     <string name="crash_reading_info">odczytywanie informacji o awarii ...</string>
     <string name="export_tox_password">Hasło Tox:</string>
     <string name="export_db_password">Hasło bazy danych:</string>
-    <string name="export_all_files">eksportuj wszystkie pliki danych</string>
-    <string name="export_all_title">Eksportuj wszystkie zaszyfrowane pliki</string>
-    <string name="export_all_message">Twoje zaszyfrowane pliki zostaną wyeksportowane do:</string>
-    <string name="export_yes">Tak, chcę eksportować</string>
-    <string name="export_running">eksportowanie ...</string>
     <string name="export_files_running">eksportowanie plików ...</string>
-    <string name="export_error">!! BŁĄD podczas eksportu !!</string>
-    <string name="export_ready">eksport gotowy</string>
     <string name="export_cancelled_or_failed">Eksport anulowany lub nieudany:</string>
     <string name="imageviewer_file_details">Szczegóły pliku</string>
     <string name="imageviewer_copy_all">Kopiuj wszystko</string>

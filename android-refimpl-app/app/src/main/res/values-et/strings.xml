@@ -849,14 +849,7 @@
     <string name="crash_reading_info">krahhiteabe lugemine ...</string>
     <string name="export_tox_password">Toxi parool:</string>
     <string name="export_db_password">Andmebaasi parool:</string>
-    <string name="export_all_files">ekspordi kõik andmefailid</string>
-    <string name="export_all_title">Ekspordi kõik krüptitud failid</string>
-    <string name="export_all_message">Sinu krüptitud failid eksporditakse asukohta:</string>
-    <string name="export_yes">Jah, soovin eksportida</string>
-    <string name="export_running">eksportimine ...</string>
     <string name="export_files_running">failide eksportimine ...</string>
-    <string name="export_error">!! VIGA eksportimisel !!</string>
-    <string name="export_ready">eksport valmis</string>
     <string name="export_cancelled_or_failed">Eksport tühistati või ebaõnnestus:</string>
     <string name="imageviewer_file_details">Faili üksikasjad</string>
     <string name="imageviewer_copy_all">Kopeeri kõik</string>

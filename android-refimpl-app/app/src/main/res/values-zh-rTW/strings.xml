@@ -847,14 +847,7 @@
     <string name="crash_reading_info">正在讀取當機資訊 ...</string>
     <string name="export_tox_password">Tox 密碼:</string>
     <string name="export_db_password">資料庫密碼:</string>
-    <string name="export_all_files">匯出所有資料檔案</string>
-    <string name="export_all_title">匯出所有加密檔案</string>
-    <string name="export_all_message">你的加密檔案將匯出到:</string>
-    <string name="export_yes">是的,我要匯出</string>
-    <string name="export_running">正在匯出 ...</string>
     <string name="export_files_running">正在匯出檔案 ...</string>
-    <string name="export_error">!! 匯出發生錯誤 !!</string>
-    <string name="export_ready">匯出完成</string>
     <string name="export_cancelled_or_failed">匯出已取消或失敗:</string>
     <string name="imageviewer_file_details">檔案詳細資料</string>
     <string name="imageviewer_copy_all">全部複製</string>

@@ -890,14 +890,7 @@
     <string name="crash_reading_info">ಕ್ರ್ಯಾಶ್ ಮಾಹಿತಿಯನ್ನು ಓದಲಾಗುತ್ತಿದೆ ...</string>
     <string name="export_tox_password">Tox ಪಾಸ್‌ವರ್ಡ್:</string>
     <string name="export_db_password">ಡೇಟಾಬೇಸ್ ಪಾಸ್‌ವರ್ಡ್:</string>
-    <string name="export_all_files">ಎಲ್ಲಾ ಡೇಟಾ ಫೈಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ</string>
-    <string name="export_all_title">ಎಲ್ಲಾ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ</string>
-    <string name="export_all_message">ನಿಮ್ಮ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ಇಲ್ಲಿಗೆ ರಫ್ತು ಮಾಡಲಾಗುತ್ತದೆ:</string>
-    <string name="export_yes">ಹೌದು, ನಾನು ರಫ್ತು ಮಾಡಲು ಬಯಸುತ್ತೇನೆ</string>
-    <string name="export_running">ರಫ್ತು ಮಾಡಲಾಗುತ್ತಿದೆ ...</string>
     <string name="export_files_running">ಫೈಲ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಲಾಗುತ್ತಿದೆ ...</string>
-    <string name="export_error">!! ರಫ್ತಿನಲ್ಲಿ ದೋಷ !!</string>
-    <string name="export_ready">ರಫ್ತು ಸಿದ್ಧವಾಗಿದೆ</string>
     <string name="export_cancelled_or_failed">ರಫ್ತು ರದ್ದಾಗಿದೆ ಅಥವಾ ವಿಫಲವಾಗಿದೆ:</string>
     <string name="imageviewer_file_details">ಫೈಲ್ ವಿವರಗಳು</string>
     <string name="imageviewer_copy_all">ಎಲ್ಲವನ್ನೂ ನಕಲಿಸಿ</string>

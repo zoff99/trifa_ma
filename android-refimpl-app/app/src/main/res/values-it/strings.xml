@@ -876,14 +876,7 @@
     <string name="crash_reading_info">lettura delle informazioni sull\'arresto ...</string>
     <string name="export_tox_password">Password Tox:</string>
     <string name="export_db_password">Password del database:</string>
-    <string name="export_all_files">esporta tutti i file di dati</string>
-    <string name="export_all_title">Esporta tutti i file cifrati</string>
-    <string name="export_all_message">I tuoi file cifrati saranno esportati in:</string>
-    <string name="export_yes">Sì, voglio esportare</string>
-    <string name="export_running">esportazione ...</string>
     <string name="export_files_running">esportazione dei file ...</string>
-    <string name="export_error">!! ERRORE durante l\'esportazione !!</string>
-    <string name="export_ready">esportazione pronta</string>
     <string name="export_cancelled_or_failed">Esportazione annullata o non riuscita:</string>
     <string name="imageviewer_file_details">Dettagli del file</string>
     <string name="imageviewer_copy_all">Copia tutto</string>

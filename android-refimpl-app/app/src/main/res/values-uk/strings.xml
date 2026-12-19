@@ -857,14 +857,7 @@
     <string name="crash_reading_info">читання інформації про збій ...</string>
     <string name="export_tox_password">Пароль Tox:</string>
     <string name="export_db_password">Пароль бази даних:</string>
-    <string name="export_all_files">експортувати всі файли даних</string>
-    <string name="export_all_title">Експорт усіх зашифрованих файлів</string>
-    <string name="export_all_message">Ваші зашифровані файли буде експортовано до:</string>
-    <string name="export_yes">Так, я хочу експортувати</string>
-    <string name="export_running">експорт ...</string>
     <string name="export_files_running">експорт файлів ...</string>
-    <string name="export_error">!! ПОМИЛКА під час експорту !!</string>
-    <string name="export_ready">експорт готовий</string>
     <string name="export_cancelled_or_failed">Експорт скасовано або не вдався:</string>
     <string name="imageviewer_file_details">Відомості про файл</string>
     <string name="imageviewer_copy_all">Копіювати все</string>

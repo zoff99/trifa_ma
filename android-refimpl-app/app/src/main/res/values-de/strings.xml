@@ -871,14 +871,7 @@
     <string name="crash_reading_info">Absturzinfo wird gelesen ...</string>
     <string name="export_tox_password">Tox-Passwort:</string>
     <string name="export_db_password">Datenbank-Passwort:</string>
-    <string name="export_all_files">alle Datendateien exportieren</string>
-    <string name="export_all_title">Alle verschlüsselten Dateien exportieren</string>
-    <string name="export_all_message">Deine verschlüsselten Dateien werden exportiert nach:</string>
-    <string name="export_yes">Ja, ich will exportieren</string>
-    <string name="export_running">Export läuft ...</string>
     <string name="export_files_running">Dateien werden exportiert ...</string>
-    <string name="export_error">!! FEHLER beim Export !!</string>
-    <string name="export_ready">Export fertig</string>
     <string name="export_cancelled_or_failed">Export abgebrochen oder fehlgeschlagen:</string>
     <string name="imageviewer_file_details">Dateidetails</string>
     <string name="imageviewer_copy_all">Alles kopieren</string>

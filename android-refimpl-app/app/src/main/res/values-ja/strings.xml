@@ -847,14 +847,7 @@
     <string name="crash_reading_info">クラッシュ情報を読み込み中 ...</string>
     <string name="export_tox_password">Tox パスワード:</string>
     <string name="export_db_password">データベースパスワード:</string>
-    <string name="export_all_files">すべてのデータファイルをエクスポート</string>
-    <string name="export_all_title">暗号化されたすべてのファイルをエクスポート</string>
-    <string name="export_all_message">暗号化されたファイルのエクスポート先:</string>
-    <string name="export_yes">はい、エクスポートします</string>
-    <string name="export_running">エクスポート中 ...</string>
     <string name="export_files_running">ファイルをエクスポート中 ...</string>
-    <string name="export_error">!! エクスポートでエラー !!</string>
-    <string name="export_ready">エクスポート完了</string>
     <string name="export_cancelled_or_failed">エクスポートがキャンセルまたは失敗しました:</string>
     <string name="imageviewer_file_details">ファイルの詳細</string>
     <string name="imageviewer_copy_all">すべてコピー</string>

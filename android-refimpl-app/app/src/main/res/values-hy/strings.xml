@@ -849,14 +849,7 @@
     <string name="crash_reading_info">կարդացվում է խափանման տեղեկությունը ...</string>
     <string name="export_tox_password">Tox գաղտնաբառ:</string>
     <string name="export_db_password">Տվյալների բազայի գաղտնաբառ:</string>
-    <string name="export_all_files">արտահանել բոլոր տվյալների ֆայլերը</string>
-    <string name="export_all_title">Արտահանել բոլոր գաղտնագրված ֆայլերը</string>
-    <string name="export_all_message">Ձեր գաղտնագրված ֆայլերը կարտահանվեն այստեղ:</string>
-    <string name="export_yes">Այո, ուզում եմ արտահանել</string>
-    <string name="export_running">արտահանվում է ...</string>
     <string name="export_files_running">ֆայլերն արտահանվում են ...</string>
-    <string name="export_error">!! ՍԽԱԼ արտահանելիս !!</string>
-    <string name="export_ready">արտահանումը պատրաստ է</string>
     <string name="export_cancelled_or_failed">Արտահանումը չեղարկվեց կամ ձախողվեց:</string>
     <string name="imageviewer_file_details">Ֆայլի մանրամասներ</string>
     <string name="imageviewer_copy_all">Պատճենել բոլորը</string>

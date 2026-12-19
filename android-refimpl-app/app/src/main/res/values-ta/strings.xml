@@ -849,14 +849,7 @@
     <string name="crash_reading_info">செயலிழப்புத் தகவல் படிக்கப்படுகிறது ...</string>
     <string name="export_tox_password">Tox கடவுச்சொல்:</string>
     <string name="export_db_password">தரவுத்தள கடவுச்சொல்:</string>
-    <string name="export_all_files">அனைத்து தரவுக் கோப்புகளையும் ஏற்றுமதி செய்</string>
-    <string name="export_all_title">அனைத்து மறையாக்கப்பட்ட கோப்புகளையும் ஏற்றுமதி செய்</string>
-    <string name="export_all_message">உங்கள் மறையாக்கப்பட்ட கோப்புகள் இங்கு ஏற்றுமதி செய்யப்படும்:</string>
-    <string name="export_yes">ஆம், ஏற்றுமதி செய்ய விரும்புகிறேன்</string>
-    <string name="export_running">ஏற்றுமதி செய்யப்படுகிறது ...</string>
     <string name="export_files_running">கோப்புகள் ஏற்றுமதி செய்யப்படுகின்றன ...</string>
-    <string name="export_error">!! ஏற்றுமதியில் பிழை !!</string>
-    <string name="export_ready">ஏற்றுமதி தயார்</string>
     <string name="export_cancelled_or_failed">ஏற்றுமதி ரத்தானது அல்லது தோல்வியடைந்தது:</string>
     <string name="imageviewer_file_details">கோப்பு விவரங்கள்</string>
     <string name="imageviewer_copy_all">அனைத்தையும் நகலெடு</string>
