@@ -325,4 +325,23 @@ final class DBHelperGroupMessage
                 msg_id_hashEq(msg_id_hash).
                 toList();
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ? and tox_group_peer_pubkey != ? and text like ?
+     * order by sent_timestamp asc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.GroupMessage> __db__list_group_messages_by_id_peer_not_text_like(
+            final String group_identifier,
+            final String tox_group_peer_pubkey_not,
+            final String text_like)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                tox_group_peer_pubkeyNotEq(tox_group_peer_pubkey_not).
+                orderBySent_timestampAsc().
+                textLike(text_like).
+                toList();
+    }
 }
