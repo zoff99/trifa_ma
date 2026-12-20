@@ -58,9 +58,9 @@ public class HelperRelay
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_5 = 5;
-    private static final int VALUE_10 = 10;
-    private static final int VALUE_300 = 300;
+    private static final int URL_LEN_MIN = 5;
+    private static final int TOKEN_LEN_MIN = 10;
+    private static final int TOKEN_LEN_MAX = 300;
 
     private static final String TAG = "trifa.Hlp.Relay";
 
@@ -403,7 +403,7 @@ public class HelperRelay
             if (get_g_opts(NOTIFICATION_TOKEN_DB_KEY) != null)
             {
                 final String tmp = get_g_opts(NOTIFICATION_TOKEN_DB_KEY);
-                if (tmp.length() > VALUE_5)
+                if (tmp.length() > URL_LEN_MIN)
                 {
                     return true;
                 }
@@ -700,8 +700,8 @@ public class HelperRelay
 
         if (TRIFAGlobals.global_notification_token != null)
         {
-            if ((TRIFAGlobals.global_notification_token.length() > VALUE_10) &&
-                (TRIFAGlobals.global_notification_token.length() < VALUE_300))
+            if ((TRIFAGlobals.global_notification_token.length() > TOKEN_LEN_MIN) &&
+                (TRIFAGlobals.global_notification_token.length() < TOKEN_LEN_MAX))
             {
                 final String notification_push_url = push_token_to_push_url(TRIFAGlobals.global_notification_token);
 
