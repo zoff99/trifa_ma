@@ -1585,9 +1585,7 @@ public class HelperFriend
 
         try
         {
-            List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
-                    is_relayNotEq(true).
-                    toList();
+            List<com.zoffcc.applications.sorm.FriendList> fl = DBHelperFriend.__db__list_friends_by_is_relay_not(true);
 
             if (fl != null)
             {

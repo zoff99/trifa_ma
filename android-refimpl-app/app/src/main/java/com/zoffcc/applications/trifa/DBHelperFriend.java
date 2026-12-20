@@ -136,4 +136,17 @@ final class DBHelperFriend
         return orma.selectFromFriendList().
                 toList();
     }
+
+    /**
+     * select from FriendList
+     * where is_relay != ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.FriendList> __db__list_friends_by_is_relay_not(
+            final boolean is_relay_not)
+    {
+        return orma.selectFromFriendList().
+                is_relayNotEq(is_relay_not).
+                toList();
+    }
 }

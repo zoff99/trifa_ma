@@ -183,7 +183,7 @@ public class HelperRelay
     // FLOW toxproxy | out | wrap | announce own toxproxy pubkey to all friends
     static void send_relay_pubkey_to_all_friends(String relay_public_key_string)
     {
-        List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().is_relayNotEq(true).toList();
+        List<com.zoffcc.applications.sorm.FriendList> fl = DBHelperFriend.__db__list_friends_by_is_relay_not(true);
 
         if (fl != null)
         {
@@ -208,7 +208,7 @@ public class HelperRelay
     // FLOW toxproxy | out | wrap | send all friend pubkeys to own toxproxy
     static void send_all_friend_pubkeys_to_relay(String relay_public_key_string)
     {
-        List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().is_relayNotEq(true).toList();
+        List<com.zoffcc.applications.sorm.FriendList> fl = DBHelperFriend.__db__list_friends_by_is_relay_not(true);
 
         if (fl != null)
         {
