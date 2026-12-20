@@ -294,4 +294,17 @@ final class DBHelperFiletransfer
                 tox_file_id_hex(new_tox_file_id_hex).
                 execute();
     }
+
+    /**
+     * update Filetransfer
+     * set file_number, state
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_filetransfer_file_number_and_state(final long new_file_number, final int new_state)
+    {
+        orma.updateFiletransfer().
+                file_number(new_file_number).
+                state(new_state).
+                execute();
+    }
 }

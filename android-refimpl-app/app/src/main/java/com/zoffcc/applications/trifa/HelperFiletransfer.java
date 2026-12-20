@@ -704,10 +704,7 @@ public class HelperFiletransfer
                 cancel_filetransfer_f((Filetransfer) f);
             }
 
-            orma.updateFiletransfer().
-                    file_number(-1).
-                    state(TOX_FILE_CONTROL_CANCEL.value).
-                    execute();
+            DBHelperFiletransfer.__db__set_filetransfer_file_number_and_state(-1, TOX_FILE_CONTROL_CANCEL.value);
             Log.i(TAG, "set_all_filetransfers_inactive");
         }
         catch (Exception e)
