@@ -32,7 +32,7 @@ public class Callstate
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_100 = 100;
+    private static final int GAIN_PERCENT_DEF = 100;
 
     private static final String TAG = "trifa.Callstate";
 
@@ -179,7 +179,7 @@ public class Callstate
     volatile long friend_number = -1;
     // Playback volume of THIS call, 0..100 percent. Applied in native code
     // before the two calls are mixed, so muting one call keeps the other.
-    int play_gain_percent = VALUE_100;
+    int play_gain_percent = GAIN_PERCENT_DEF;
     boolean incoming_one_on_one_call = false;
     String friend_alias_name = "";
     volatile int other_audio_enabled = 1;
@@ -259,7 +259,7 @@ public class Callstate
         friend_pubkey = "-1";
         HelperCall.native_clear_call_slot(friend_number);
         friend_number = -1;
-        play_gain_percent = VALUE_100;
+        play_gain_percent = GAIN_PERCENT_DEF;
         incoming_one_on_one_call = false;
         friend_alias_name = "";
         other_audio_enabled = 1;
