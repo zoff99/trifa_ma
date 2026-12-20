@@ -266,7 +266,7 @@ public class HelperMessage
 
                         try
                         {
-                            Message m = (Message) orma.selectFromMessage().idEq(message_id).orderByIdDesc().get(0);
+                            Message m = (Message) DBHelperMessage.__db__get_message_by_id_sorted_row(message_id);
 
                             if (m.id != -1)
                             {
@@ -363,7 +363,7 @@ public class HelperMessage
                         {
                             try
                             {
-                                Message m = (Message) orma.selectFromMessage().idEq(message_id).orderByIdDesc().get(0);
+                                Message m = (Message) DBHelperMessage.__db__get_message_by_id_sorted_row(message_id);
 
                                 if (m.id != -1)
                                 {
