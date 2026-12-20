@@ -112,4 +112,19 @@ final class DBHelperGroupMessage
                 group_identifierEq(group_identifier).
                 execute();
     }
+
+    /**
+     * delete from GroupMessage
+     * where group_identifier = ? and tox_group_peer_pubkey = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_group_messages_by_group_id_and_peer_pubkey(
+            final String group_identifier,
+            final String tox_group_peer_pubkey)
+    {
+        orma.deleteFromGroupMessage().
+                group_identifierEq(group_identifier).
+                tox_group_peer_pubkeyEq(tox_group_peer_pubkey).
+                execute();
+    }
 }

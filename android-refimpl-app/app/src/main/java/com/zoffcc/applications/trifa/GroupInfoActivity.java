@@ -67,7 +67,6 @@ import static com.zoffcc.applications.trifa.MainActivity.tox_group_self_set_name
 import static com.zoffcc.applications.trifa.TRIFAGlobals.NGC_NEW_PEERS_TIMEDELTA_IN_MS;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY;
 import static com.zoffcc.applications.trifa.ToxVars.GC_MAX_SAVED_PEERS;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class GroupInfoActivity extends AppCompatActivity
 {
@@ -339,10 +338,7 @@ public class GroupInfoActivity extends AppCompatActivity
                                         {
                                             Log.i(TAG, "del_group_system_messages:START:");
                                             display_toast(UiFormat.text(R.string.group_info_del_sys_starting), true, 0);
-                                            orma.deleteFromGroupMessage().
-                                                    group_identifierEq(group_id).
-                                                    tox_group_peer_pubkeyEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                                                    execute();
+                                            DBHelperGroupMessage.__db__delete_group_messages_by_group_id_and_peer_pubkey(group_id, TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
                                             Log.i(TAG, "del_group_system_messages:DONE:");
                                             display_toast(UiFormat.text(R.string.group_info_del_sys_done), true, 0);
                                             reload_message_counts(group_id);
