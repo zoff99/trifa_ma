@@ -45,7 +45,7 @@ public class CallingWaitingActivity extends AppCompatActivity
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int NAME_LEN_MAX = 80;
-    private static final int SLEEP_MS_60 = 60;
+    private static final int PING_SLEEP_MS = 60;
 
     private static final String TAG = "trifa.CallWtActivity";
 
@@ -175,7 +175,7 @@ public class CallingWaitingActivity extends AppCompatActivity
                                     sent_ping_message = true;
                                 }
                             }
-                            Thread.sleep(SLEEP_MS_60);
+                            Thread.sleep(PING_SLEEP_MS);
                         }
                         catch (Exception ignored)
                         {
