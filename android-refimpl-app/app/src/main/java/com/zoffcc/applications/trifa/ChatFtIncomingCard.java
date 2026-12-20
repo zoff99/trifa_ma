@@ -36,7 +36,7 @@ final class ChatFtIncomingCard
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final float VALUE_0_55F = 0.55f;
+    private static final float DIM_ALPHA = 0.55f;
 
     static final int STATE_ACCEPT = 0;
     static final int STATE_PAUSED = 1;
@@ -136,9 +136,9 @@ final class ChatFtIncomingCard
 
             // dim the file row and strike through the file name
             name.setPaintFlags(name.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-            name.setAlpha(VALUE_0_55F);
-            meta.setAlpha(VALUE_0_55F);
-            file_icon.setAlpha(VALUE_0_55F);
+            name.setAlpha(DIM_ALPHA);
+            meta.setAlpha(DIM_ALPHA);
+            file_icon.setAlpha(DIM_ALPHA);
         }
         else if (state == STATE_RECEIVED)
         {
