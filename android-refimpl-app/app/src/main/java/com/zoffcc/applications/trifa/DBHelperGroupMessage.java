@@ -224,4 +224,21 @@ final class DBHelperGroupMessage
                 orderBySent_timestampAsc().
                 toList();
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ? and text like ?
+     * order by sent_timestamp asc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.GroupMessage> __db__list_group_messages_by_group_id_and_text_like_sorted(
+            final String group_identifier,
+            final String text_like)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                orderBySent_timestampAsc().
+                textLike(text_like).
+                toList();
+    }
 }
