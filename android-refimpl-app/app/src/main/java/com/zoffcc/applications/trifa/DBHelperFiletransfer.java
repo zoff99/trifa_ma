@@ -149,4 +149,19 @@ final class DBHelperFiletransfer
                 orderByIdDesc().
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from Filetransfer
+     * where tox_public_key_string = ? and file_number = ?
+     * returns: the first matching row (read with "limit 0,1"). throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.Filetransfer __db__get_filetransfer_by_pubkey_and_file_number_row(
+            final String tox_public_key_string,
+            final long file_number)
+    {
+        return orma.selectFromFiletransfer().
+                tox_public_key_stringEq(tox_public_key_string).
+                file_numberEq(file_number).
+                get(FIRST_ROW);
+    }
 }

@@ -270,9 +270,7 @@ public class HelperFiletransfer
     {
         try
         {
-            delete_filetransfer_tmpfile(orma.selectFromFiletransfer().tox_public_key_stringEq(
-                    HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).file_numberEq(
-                    file_number).get(0).id);
+            delete_filetransfer_tmpfile(DBHelperFiletransfer.__db__get_filetransfer_by_pubkey_and_file_number_row(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), file_number).id);
         }
         catch (Exception e)
         {
