@@ -355,7 +355,7 @@ public class HelperFiletransfer
     {
         try
         {
-            if (orma.selectFromFiletransfer().idEq(filetransfer_id).count() == 1)
+            if (DBHelperFiletransfer.__db__count_filetransfers_by_id(filetransfer_id) == 1)
             {
                 return orma.selectFromFiletransfer().idEq(filetransfer_id).get(0).file_number;
             }
@@ -375,7 +375,7 @@ public class HelperFiletransfer
     {
         try
         {
-            if (orma.selectFromFiletransfer().idEq(filetransfer_id).count() == 1)
+            if (DBHelperFiletransfer.__db__count_filetransfers_by_id(filetransfer_id) == 1)
             {
                 return orma.selectFromFiletransfer().idEq(filetransfer_id).get(0).filesize;
             }
@@ -395,7 +395,7 @@ public class HelperFiletransfer
     {
         try
         {
-            if (orma.selectFromFiletransfer().idEq(filetransfer_id).count() == 1)
+            if (DBHelperFiletransfer.__db__count_filetransfers_by_id(filetransfer_id) == 1)
             {
                 return orma.selectFromFiletransfer().idEq(filetransfer_id).get(0).state;
             }
@@ -415,7 +415,7 @@ public class HelperFiletransfer
     {
         try
         {
-            if (orma.selectFromFiletransfer().idEq(filetransfer_id).count() == 1)
+            if (DBHelperFiletransfer.__db__count_filetransfers_by_id(filetransfer_id) == 1)
             {
                 return orma.selectFromFiletransfer().idEq(filetransfer_id).get(0).file_name;
             }
@@ -435,7 +435,7 @@ public class HelperFiletransfer
     {
         try
         {
-            if (orma.selectFromFiletransfer().idEq(filetransfer_id).count() == 1)
+            if (DBHelperFiletransfer.__db__count_filetransfers_by_id(filetransfer_id) == 1)
             {
                 return orma.selectFromFiletransfer().idEq(filetransfer_id).get(0).path_name;
             }

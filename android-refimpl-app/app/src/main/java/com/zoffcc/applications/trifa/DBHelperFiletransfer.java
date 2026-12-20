@@ -45,4 +45,16 @@ final class DBHelperFiletransfer
     private DBHelperFiletransfer()
     {
     }
+
+    /**
+     * select from Filetransfer
+     * where id = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_filetransfers_by_id(final long id)
+    {
+        return orma.selectFromFiletransfer().
+                idEq(id).
+                count();
+    }
 }
