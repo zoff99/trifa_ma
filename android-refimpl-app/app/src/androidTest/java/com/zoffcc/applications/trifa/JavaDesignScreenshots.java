@@ -235,6 +235,8 @@ public class JavaDesignScreenshots
         close_overlays();
         shot("main_list");
 
+        font_size_at_start = MainActivity.PREF__global_font_size;
+
         tour_main_list();
         go_to_main_list();
         tour_friend_chat();
@@ -267,6 +269,15 @@ public class JavaDesignScreenshots
     /** Waiting for the files of the test friend: 120 tries, 2 seconds apart. */
     private static final long FILE_WAIT_MAX_LOOPS = 120;
     private static final long FILE_WAIT_LOOP_SECONDS = 2;
+
+    /** A link for the link sheet. */
+    private static final String EXAMPLE_LINK = "https://github.com/zoff99/trifa_ma";
+
+    /** The setting "Font size" for the large font screenshot (index into the size table). */
+    private static final int FONT_SIZE_LARGE = 5;
+
+    /** The setting "Font size" when the tour started, to put it back afterwards. */
+    private static int font_size_at_start = MainActivity.PREF_GLOBAL_FONT_SIZE_DEFAULT;
 
     /** Text typed into the search box of the main list: a letter most names contain. */
     private static final String MAIN_LIST_SEARCH_TEXT = "e";
@@ -836,6 +847,99 @@ public class JavaDesignScreenshots
             }
         });
 
+        step("friend: call confirm sheet", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(withId(R.id.ml_phone_icon)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("friend_call_confirm_sheet");
+                // back = no call
+                back();
+            }
+        });
+
+        step("friend: emoji picker", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(withId(R.id.insert_emoji)).perform(click());
+                wait_(WAIT_UI_SECONDS);
+                shot("friend_emoji_picker");
+                // the same button closes the emoji picker again
+                onView(withId(R.id.insert_emoji)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                Espresso.closeSoftKeyboard();
+                wait_(WAIT_SHORT_SECONDS);
+            }
+        });
+
+        step("friend: link sheet", new Step()
+        {
+            @Override
+            public void run()
+            {
+                // the same sheet a tap on a link in a message opens
+                getInstrumentation().runOnMainSync(new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        LinkSheet.show_url(resumed_activity(), EXAMPLE_LINK);
+                    }
+                });
+                wait_(WAIT_SHORT_SECONDS);
+                shot("friend_link_sheet");
+                back();
+            }
+        });
+
+        step("friend: large font size", new Step()
+        {
+            @Override
+            public void run()
+            {
+                // bubbles and the message input grow with the setting "Font size".
+                // reopen the chat, so it is drawn with the new size.
+                set_font_size(FONT_SIZE_LARGE);
+                try
+                {
+                    back();
+                    open_test_friend_chat();
+                    onView(withId(R.id.ml_new_message)).perform(replaceText("Large text \uD83D\uDE00 " + SEARCH_WORD));
+                    Espresso.closeSoftKeyboard();
+                    wait_(WAIT_SHORT_SECONDS);
+                    shot("friend_chat_large_font");
+                    onView(withId(R.id.ml_new_message)).perform(replaceText(""));
+                }
+                finally
+                {
+                    // always put the setting back, also when a part above failed
+                    set_font_size(font_size_at_start);
+                }
+                back();
+                open_test_friend_chat();
+            }
+        });
+
+        step("friend: info screen", new Step()
+        {
+            @Override
+            public void run()
+            {
+                final com.zoffcc.applications.sorm.FriendList f = test_friend();
+                final Activity activity = resumed_activity();
+                final Intent intent = new Intent(activity, FriendInfoActivity.class);
+                intent.putExtra("friendnum", HelperFriend.tox_friend_by_public_key__wrapper(f.tox_public_key_string));
+                activity.startActivity(intent);
+                wait_(WAIT_UI_SECONDS);
+                shot("friend_info_screen");
+                back();
+            }
+        });
+
         step("friend: leave chat", new Step()
         {
             @Override
@@ -1151,6 +1255,16 @@ public class JavaDesignScreenshots
     // ------------------------------------------------------------------
     // dark mode (last, because it restarts the screens)
     // ------------------------------------------------------------------
+
+    /** Sets the setting "Font size" (saved, so a restart of a screen keeps it). */
+    private static void set_font_size(final int size_index)
+    {
+        final SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(
+                getInstrumentation().getTargetContext());
+        settings.edit().putString("global_font_size", "" + size_index).commit();
+        MainActivity.PREF__global_font_size = size_index;
+        Log.i(TAG, "font size set to " + size_index);
+    }
 
     private static void set_night_mode(final int mode)
     {
