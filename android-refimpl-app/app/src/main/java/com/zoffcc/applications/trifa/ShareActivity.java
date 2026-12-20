@@ -46,8 +46,9 @@ public class ShareActivity extends AppCompatActivity
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_5 = 5;
-    private static final int VALUE_4 = 4;
+    private static final int TOX_URI_LEN_MIN = 5;
+    private static final int LOG_KEY_LEN = 5;
+    private static final int TOX_PREFIX_LEN = 4;
 
     private static final String TAG = "trifa.ShareActivity";
 
@@ -146,9 +147,9 @@ public class ShareActivity extends AppCompatActivity
         // Log.i(TAG, "onCreate:shareWith=" + shareWith);
 
         // handle tox:......... URL
-        if ((dataString != null) && (dataString.length() > VALUE_5) && (dataString.startsWith("tox:")))
+        if ((dataString != null) && (dataString.length() > TOX_URI_LEN_MIN) && (dataString.startsWith("tox:")))
         {
-            t1.setText("ToxID:" + dataString.substring(VALUE_4));
+            t1.setText("ToxID:" + dataString.substring(TOX_PREFIX_LEN));
 
             // TODO:
             // check if app is running and unlocked -> otherwise start and unlock it
@@ -346,7 +347,7 @@ public class ShareActivity extends AppCompatActivity
     {
         try
         {
-            Log.i(TAG, "handleToxFriendInvite:ngc_group_pubkey=" + ngc_group_pubkey.substring(0, VALUE_5));
+            Log.i(TAG, "handleToxFriendInvite:ngc_group_pubkey=" + ngc_group_pubkey.substring(0, LOG_KEY_LEN));
         }
         catch(Exception ignored)
         {
