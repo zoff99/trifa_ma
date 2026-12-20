@@ -70,7 +70,7 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_99 = 99;
+    private static final int BADGE_MAX = 99;
 
     private static final String TAG = "trifa.GroupLstHldr";
 
@@ -305,7 +305,7 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
 
                 if (new_messages_count > 0)
                 {
-                    if (new_messages_count > VALUE_99)
+                    if (new_messages_count > BADGE_MAX)
                     {
                         unread_count.setText("+"); //("∞");
                     }
