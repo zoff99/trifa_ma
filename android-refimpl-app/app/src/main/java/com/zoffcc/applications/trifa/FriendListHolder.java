@@ -99,7 +99,6 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_CONFERENCE_TYPE.TOX_CONF
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONFERENCE_TYPE.TOX_CONFERENCE_TYPE_TEXT;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class FriendListHolder extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
@@ -271,8 +270,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     {
         try
         {
-            int new_messages_count = orma.selectFromMessage().tox_friendpubkeyEq(
-                    fl.tox_public_key_string).is_newEq(true).count();
+            int new_messages_count = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_is_new(fl.tox_public_key_string, true);
 
             HelperMsgNotification.set_unread_count_for_key(fl.tox_public_key_string, new_messages_count);
 

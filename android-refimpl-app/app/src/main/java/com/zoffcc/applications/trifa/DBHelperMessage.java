@@ -74,4 +74,17 @@ final class DBHelperMessage
                 tox_friendpubkeyEq(tox_friendpubkey).
                 count();
     }
+
+    /**
+     * select from Message
+     * where tox_friendpubkey = ? and is_new = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_messages_by_friend_pubkey_and_is_new(final String tox_friendpubkey, final boolean is_new)
+    {
+        return orma.selectFromMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                is_newEq(is_new).
+                count();
+    }
 }

@@ -471,7 +471,7 @@ public class MessageListFragment extends Fragment
             if (orma != null)
             {
                 String friend_pubkey = tox_friend_get_public_key__wrapper(current_friendnum);
-                int count_read = orma.selectFromMessage().tox_friendpubkeyEq(friend_pubkey).is_newEq(true).count();
+                int count_read = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_is_new(friend_pubkey, true);
                 orma.updateMessage().
                         tox_friendpubkeyEq(friend_pubkey).
                         is_newEq(true).
@@ -546,7 +546,7 @@ public class MessageListFragment extends Fragment
                 if (orma != null)
                 {
                     String friend_pubkey = tox_friend_get_public_key__wrapper(current_friendnum);
-                    int count_read = orma.selectFromMessage().tox_friendpubkeyEq(friend_pubkey).is_newEq(true).count();
+                    int count_read = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_is_new(friend_pubkey, true);
                     orma.updateMessage().tox_friendpubkeyEq(friend_pubkey).
                             is_newEq(true).is_new(false).execute();
                     HelperMsgNotification.subtract_unread_count_for_key(friend_pubkey, count_read);
@@ -747,7 +747,7 @@ public class MessageListFragment extends Fragment
                 if ((search_messages_text == null) || (search_messages_text.length() == 0))
                 {
                     String friend_pubkey = tox_friend_get_public_key__wrapper(current_friendnum);
-                    int count_read = orma.selectFromMessage().tox_friendpubkeyEq(friend_pubkey).is_newEq(true).count();
+                    int count_read = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_is_new(friend_pubkey, true);
                     orma.updateMessage().tox_friendpubkeyEq(friend_pubkey).
                             is_newEq(true).is_new(false).execute();
                     HelperMsgNotification.subtract_unread_count_for_key(friend_pubkey, count_read);

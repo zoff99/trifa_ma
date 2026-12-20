@@ -1248,8 +1248,7 @@ public class FriendListFragment extends Fragment
 
                     try
                     {
-                        int new_messages_count = orma.selectFromMessage().tox_friendpubkeyEq(
-                                n.tox_public_key_string).is_newEq(true).count();
+                        int new_messages_count = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_is_new(n.tox_public_key_string, true);
                         if (new_messages_count > 0)
                         {
                             CombinedFriendsAndConferences cfac = new CombinedFriendsAndConferences();
@@ -1367,8 +1366,7 @@ public class FriendListFragment extends Fragment
                     int new_messages_count = 0;
                     try
                     {
-                        new_messages_count = orma.selectFromMessage().tox_friendpubkeyEq(
-                                n.tox_public_key_string).is_newEq(true).count();
+                        new_messages_count = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_is_new(n.tox_public_key_string, true);
                     }
                     catch (Exception e)
                     {
