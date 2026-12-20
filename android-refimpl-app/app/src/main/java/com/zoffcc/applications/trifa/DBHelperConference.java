@@ -149,4 +149,17 @@ final class DBHelperConference
                 tox_conference_numberNotEq(tox_conference_number_not).
                 toList();
     }
+
+    /**
+     * select from ConferenceDB
+     * where conference_identifier = ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.ConferenceDB> __db__list_conferences_by_conference_id(
+            final String conference_identifier)
+    {
+        return orma.selectFromConferenceDB().
+                conference_identifierEq(conference_identifier).
+                toList();
+    }
 }

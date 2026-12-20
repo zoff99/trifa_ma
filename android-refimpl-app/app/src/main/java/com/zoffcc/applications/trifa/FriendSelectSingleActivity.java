@@ -52,7 +52,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_by_groupid__wrapper;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_is_connected;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class FriendSelectSingleActivity extends AppCompatActivity
 {
@@ -319,9 +318,7 @@ public class FriendSelectSingleActivity extends AppCompatActivity
             final String group_id = extras.getString("group_id");
             if (conf_id != null)
             {
-                final List<ConferenceDB> confs = orma.selectFromConferenceDB().
-                        conference_identifierEq(conf_id).
-                        toList();
+                final List<ConferenceDB> confs = DBHelperConference.__db__list_conferences_by_conference_id(conf_id);
                 if ((confs != null) && (confs.size() > 0))
                 {
                     name = confs.get(0).name;
