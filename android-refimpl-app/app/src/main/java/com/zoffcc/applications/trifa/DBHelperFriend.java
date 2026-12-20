@@ -455,4 +455,20 @@ final class DBHelperFriend
                 is_relay(new_is_relay).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set last_online_timestamp
+     * where last_online_timestamp = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_last_online_by_last_online(
+            final long last_online_timestamp,
+            final long new_last_online_timestamp)
+    {
+        orma.updateFriendList().
+                last_online_timestampEq(last_online_timestamp).
+                last_online_timestamp(new_last_online_timestamp).
+                execute();
+    }
 }
