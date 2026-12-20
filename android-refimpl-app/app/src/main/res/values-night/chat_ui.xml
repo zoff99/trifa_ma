@@ -41,4 +41,6 @@
     <color name="chat_role_moderator_fg">#8AB8FF</color>
     <color name="chat_swipe_accent">#20A18A</color>
     <color name="chat_swipe_on_accent">#06201B</color>
+    <!-- line between the emoji tabs and the emoji of the emoji picker -->
+    <color name="chat_emoji_divider">#2A3B38</color>
 </resources>

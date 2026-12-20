@@ -111,4 +111,6 @@
     <color name="chat_peer_conn_udp">#1FA34A</color>
     <color name="chat_peer_conn_tcp">#F08C00</color>
     <color name="chat_peer_conn_none">#C9D0CE</color>
+    <!-- line between the emoji tabs and the emoji of the emoji picker -->
+    <color name="chat_emoji_divider">#DDD8CF</color>
 </resources>

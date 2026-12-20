@@ -46,6 +46,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.recyclerview.widget.RecyclerView;
 import com.vanniktech.emoji.EmojiEditText;
+import com.vanniktech.emoji.EmojiPopup;
 
 /** Presentation only: existing adapters keep ownership of data and click handlers. */
 final class ChatUI
@@ -2220,5 +2221,29 @@ final class ChatUI
             e.printStackTrace();
         }
         return "";
+    }
+
+    /**
+     * The emoji picker of the chats, in the colors of the message input bar.
+     * The library's own defaults ignore the night mode (always white,
+     * with the pink theme accent on the selected tab), so all colors are set here.
+     */
+    static EmojiPopup.Builder emojiPickerBuilder(final View rootView)
+    {
+        final EmojiPopup.Builder builder = EmojiPopup.Builder.fromRootView(rootView);
+        try
+        {
+            final Context c = rootView.getContext();
+            builder.setBackgroundColor(ContextCompat.getColor(c, R.color.chat_composer));
+            builder.setIconColor(ContextCompat.getColor(c, R.color.chat_metadata));
+            builder.setSelectedIconColor(ContextCompat.getColor(c, R.color.chat_accent));
+            builder.setDividerColor(ContextCompat.getColor(c, R.color.chat_emoji_divider));
+        }
+        catch (Exception e)
+        {
+            // the picker still works, just in the library's default colors
+            e.printStackTrace();
+        }
+        return builder;
     }
 }
