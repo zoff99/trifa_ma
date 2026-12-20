@@ -543,9 +543,7 @@ public class HelperMessage
     {
         try
         {
-            List<com.zoffcc.applications.sorm.Message> m = orma.selectFromMessage().
-                    filetransfer_idEq(filetransfer_id).
-                    orderByIdDesc().toList();
+            List<com.zoffcc.applications.sorm.Message> m = DBHelperMessage.__db__list_messages_by_filetransfer_id_sorted(filetransfer_id);
 
             if (m.size() == 0)
             {
