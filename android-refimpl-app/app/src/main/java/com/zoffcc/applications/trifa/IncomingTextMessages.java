@@ -25,7 +25,7 @@ public class IncomingTextMessages
 {
     private static final String TAG = "trifa.IncomingTextMessages";
 
-    private static final int VALUE_1000 = 1000;
+    private static final int MS_PER_SEC = 1000;
 
     /** Part of HelperGeneric.conference_message_add_from_sync(): saves a synced conference message. */
     static void save_synced_conference_message(final String peer_pubkey, final String message, final long sent_timestamp_in_ms, final String message_id, final boolean do_notification, final boolean do_badge_update, final String conf_id, final String conference_name)
@@ -148,7 +148,7 @@ public class IncomingTextMessages
                                 //      msg_id_as_hex_string);
                                 // FLOW receipt-out | out | proc | auto read-receipt back to sender on incoming message
                                 HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number_real_sender, msg_type, msg_id_buffer,
-                                                                                (pin_timestamp / VALUE_1000));
+                                                                                (pin_timestamp / MS_PER_SEC));
                                 return;
                             }
 
@@ -236,7 +236,7 @@ public class IncomingTextMessages
             m.ft_accepted = false;
             m.ft_outgoing_started = false;
             m.ft_outgoing_queued = false;
-            m.sent_timestamp = (ts_sec * VALUE_1000); // sent time as unix timestamp -> convert to milliseconds
+            m.sent_timestamp = (ts_sec * MS_PER_SEC); // sent time as unix timestamp -> convert to milliseconds
             m.sent_timestamp_ms = ts_ms; // "ms" part of timestamp (could be just an increasing number)
             m.rcvd_timestamp = pin_timestamp;
             m.rcvd_timestamp_ms = 0;
@@ -267,7 +267,7 @@ public class IncomingTextMessages
             // Log.i(TAG, "receive_incoming_message:ACK2:" + get_friend_name_from_num(friend_number_real_sender) + " " +
             //           msg_id_as_hex_string);
             HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number_real_sender, msg_type, msg_id_buffer,
-                                                            (pin_timestamp / VALUE_1000));
+                                                            (pin_timestamp / MS_PER_SEC));
         }
         catch (Exception e)
         {
@@ -314,7 +314,7 @@ public class IncomingTextMessages
             // send message receipt v2, most likely the other party did not get it yet
             // TODO: use received timstamp, not "now" here!
             HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number, msg_type, msg_id_buffer,
-                                                            (pin_timestamp / VALUE_1000));
+                                                            (pin_timestamp / MS_PER_SEC));
             return;
         }
 
@@ -400,7 +400,7 @@ public class IncomingTextMessages
             m.ft_accepted = false;
             m.ft_outgoing_started = false;
             m.ft_outgoing_queued = false;
-            m.sent_timestamp = (ts_sec * VALUE_1000); // sent time as unix timestamp -> convert to milliseconds
+            m.sent_timestamp = (ts_sec * MS_PER_SEC); // sent time as unix timestamp -> convert to milliseconds
             m.sent_timestamp_ms = ts_ms; // "ms" part of timestamp (could be just an increasing number)
             m.rcvd_timestamp = pin_timestamp;
             m.rcvd_timestamp_ms = 0;
@@ -427,7 +427,7 @@ public class IncomingTextMessages
             }
 
             HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number, msg_type, msg_id_buffer,
-                                                            (pin_timestamp / VALUE_1000));
+                                                            (pin_timestamp / MS_PER_SEC));
         }
         catch (Exception e)
         {
@@ -636,7 +636,7 @@ public class IncomingTextMessages
             m.rcvd_timestamp_ms = 0;
             if (message_timestamp > 0)
             {
-                m.sent_timestamp = message_timestamp * VALUE_1000;
+                m.sent_timestamp = message_timestamp * MS_PER_SEC;
             }
             else
             {
