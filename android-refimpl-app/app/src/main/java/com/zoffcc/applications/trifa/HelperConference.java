@@ -38,7 +38,6 @@ import androidx.annotation.NonNull;
 
 import static com.zoffcc.applications.trifa.CombinedFriendsAndConferences.COMBINED_IS_CONFERENCE;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.CONFERENCE_ID_LENGTH;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class HelperConference
 {
@@ -354,7 +353,7 @@ public class HelperConference
     // FLOW msg-conf | in | db | write ConferenceMessage row + refresh conf UI
     static long insert_into_conference_message_db(final ConferenceMessage m, final boolean update_conference_view_flag)
     {
-        long row_id = orma.insertIntoConferenceMessage(m);
+        long row_id = DBHelperConferenceMessage.__db__insert_conference_message(m);
         DebugLog.incmsgflow_log(TAG, "conf/insert_db: row=" + row_id + " view_flag=" + update_conference_view_flag +
                                       " type=" + m.TRIFA_MESSAGE_TYPE + " dir=" + m.direction);
 

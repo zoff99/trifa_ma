@@ -153,4 +153,14 @@ final class DBHelperConferenceMessage
                 toList().
                 get(FIRST_ROW);
     }
+
+    /**
+     * inserts the row into ConferenceMessage.
+     * returns: the row id of the new row.
+     */
+    static long __db__insert_conference_message(
+            final com.zoffcc.applications.sorm.ConferenceMessage conferencemessage_row)
+    {
+        return orma.insertIntoConferenceMessage(conferencemessage_row);
+    }
 }
