@@ -327,4 +327,13 @@ final class DBHelperMessage
                 toList().
                 get(FIRST_ROW);
     }
+
+    /**
+     * inserts the row into Message.
+     * returns: the row id of the new row.
+     */
+    static long __db__insert_message(final com.zoffcc.applications.sorm.Message message_row)
+    {
+        return orma.insertIntoMessage(message_row);
+    }
 }

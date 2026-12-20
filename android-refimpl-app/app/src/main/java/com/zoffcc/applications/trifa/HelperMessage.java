@@ -676,7 +676,7 @@ public class HelperMessage
         long row_id = -1;
         try
         {
-            row_id = orma.insertIntoMessage(m);
+            row_id = DBHelperMessage.__db__insert_message(m);
         }
         catch (Exception e)
         {
