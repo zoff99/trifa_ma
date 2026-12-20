@@ -164,7 +164,7 @@ public class HelperRelay
 
                 try
                 {
-                    orma.deleteFromRelayListDB().tox_public_key_string_of_ownerEq(friend_pubkey).execute();
+                    DBHelperRelay.__db__delete_relays_by_tox_public_key_string_of_owner(friend_pubkey);
                 }
                 catch (Exception e1)
                 {
@@ -635,7 +635,7 @@ public class HelperRelay
 
                 try
                 {
-                    orma.deleteFromRelayListDB().tox_public_key_string_of_ownerEq(friend_pubkey).execute();
+                    DBHelperRelay.__db__delete_relays_by_tox_public_key_string_of_owner(friend_pubkey);
                 }
                 catch (Exception e3)
                 {

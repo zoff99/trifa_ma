@@ -81,4 +81,16 @@ final class DBHelperRelay
                 tox_public_key_stringEq(tox_public_key_string).
                 execute();
     }
+
+    /**
+     * delete from RelayListDB
+     * where tox_public_key_string_of_owner = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_relays_by_tox_public_key_string_of_owner(final String tox_public_key_string_of_owner)
+    {
+        orma.deleteFromRelayListDB().
+                tox_public_key_string_of_ownerEq(tox_public_key_string_of_owner).
+                execute();
+    }
 }
