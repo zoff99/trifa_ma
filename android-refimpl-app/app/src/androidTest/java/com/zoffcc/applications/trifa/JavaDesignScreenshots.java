@@ -245,6 +245,8 @@ public class JavaDesignScreenshots
         go_to_main_list();
         tour_share();
         go_to_main_list();
+        tour_screens();
+        go_to_main_list();
         tour_dark_mode();
 
         Log.i(TAG, "design screenshot tour finished");
@@ -274,6 +276,9 @@ public class JavaDesignScreenshots
 
     /** A photo for the share preview. It does not need to exist: the preview shows its name. */
     private static final String EXAMPLE_PHOTO_URI = "file:///sdcard/Pictures/holiday_2026.jpg";
+
+    /** Screens that load a list or a chart first. */
+    private static final long WAIT_SLOW_SCREEN_SECONDS = 5;
 
     /** A link for the link sheet. */
     private static final String EXAMPLE_LINK = "https://github.com/zoff99/trifa_ma";
@@ -1377,6 +1382,43 @@ public class JavaDesignScreenshots
         go_to_main_list();
     }
 
+    // ------------------------------------------------------------------
+    // other screens, opened directly
+    // ------------------------------------------------------------------
+
+    /** Opens a screen that needs no extras, takes a screenshot and goes back. */
+    private static void screen_shot_of(final String name, final Class<?> activity_class, final long wait_seconds)
+    {
+        step("screen: " + name, new Step()
+        {
+            @Override
+            public void run()
+            {
+                final Activity activity = resumed_activity();
+                activity.startActivity(new Intent(activity, activity_class));
+                wait_(wait_seconds);
+                Espresso.closeSoftKeyboard();
+                wait_(WAIT_SHORT_SECONDS);
+                shot("screen_" + name);
+            }
+        });
+        go_to_main_list();
+    }
+
+    private void tour_screens()
+    {
+        screen_shot_of("settings", SettingsActivity.class, WAIT_UI_SECONDS);
+        screen_shot_of("profile", ProfileActivity.class, WAIT_UI_SECONDS);
+        screen_shot_of("add_friend", AddFriendActivity.class, WAIT_UI_SECONDS);
+        screen_shot_of("add_private_group", AddPrivateGroupActivity.class, WAIT_UI_SECONDS);
+        screen_shot_of("add_public_group", AddPublicGroupActivity.class, WAIT_UI_SECONDS);
+        screen_shot_of("maintenance", MaintenanceActivity.class, WAIT_UI_SECONDS);
+        screen_shot_of("encrypted_storage", VfsBrowserActivity.class, WAIT_SLOW_SCREEN_SECONDS);
+        screen_shot_of("change_password", PasswordChangeActivity.class, WAIT_UI_SECONDS);
+        screen_shot_of("language", SelectLanguageActivity.class, WAIT_UI_SECONDS);
+        screen_shot_of("statistics", HistoryChartActivity.class, WAIT_SLOW_SCREEN_SECONDS);
+        screen_shot_of("export", ExportActivity.class, WAIT_UI_SECONDS);
+    }
 
     // ------------------------------------------------------------------
     // dark mode (last, because it restarts the screens)
