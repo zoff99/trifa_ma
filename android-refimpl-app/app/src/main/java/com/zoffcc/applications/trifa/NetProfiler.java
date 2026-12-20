@@ -40,33 +40,37 @@ public class NetProfiler extends AppCompatActivity
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_120 = 120;
-    private static final int VALUE_1000 = 1000;
-    private static final int VALUE_12 = 12;
-    private static final int VALUE_30 = 30;
-    private static final double VALUE_1000_0 = 1000.0;
-    private static final double VALUE_86400000_0 = 86400000.0;
-    private static final double VALUE_100_0 = 100.0;
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_10 = 10;
-    private static final int VALUE_5 = 5;
-    private static final int VALUE_60 = 60;
-    private static final int VALUE_24 = 24;
-    private static final double VALUE_500_0 = 500.0;
-    private static final double VALUE_1024_0 = 1024.0;
-    private static final double VALUE_0_02 = 0.02;
-    private static final double VALUE_3_000_000_000_0 = 3_000_000_000.0;
-    private static final int VALUE_3600 = 3600;
-    private static final float VALUE_0_05F = 0.05f;
-    private static final double VALUE_3_0 = 3.0;
-    private static final double VALUE_10_000_000_0 = 10_000_000.0;
-    private static final float VALUE_0_25F = 0.25f;
-    private static final float VALUE_0_5F = 0.5f;
-    private static final float VALUE_0_75F = 0.75f;
-    private static final int VALUE_180 = 180;
-    private static final int VALUE_255 = 255;
-    private static final int VALUE_200 = 200;
-    private static final float VALUE_0_6F = 0.6f;
+    private static final int TILE_MIN_W_DP = 120;
+    private static final int KILO = 1000;
+    private static final int POLL_MS = 1000;
+    private static final int MS_PER_SEC = 1000;
+    private static final int LOG_TEXT_SP = 12;
+    private static final int REASON_LEN_MAX = 12;
+    private static final int LOG_PAD_PX = 30;
+    private static final double KILO_D = 1000.0;
+    private static final double MS_PER_SEC_D = 1000.0;
+    private static final double MS_PER_DAY_D = 86400000.0;
+    private static final double PERCENT_D = 100.0;
+    private static final int EXC_PREFIX_LEN = 4;
+    private static final int EXC_LEN_MAX = 10;
+    private static final int ALARM_PREFIX_LEN = 5;
+    private static final int TIME_BASE_60 = 60;
+    private static final int HOURS_PER_DAY = 24;
+    private static final double HEAT_MAX_KBPS = 500.0;
+    private static final double BYTES_PER_KB_D = 1024.0;
+    private static final double BAR_RATIO_MIN = 0.02;
+    private static final double CPU_MAX_CPS = 3_000_000_000.0;
+    private static final int SEC_PER_HOUR = 3600;
+    private static final float HEAT_RATIO_MIN = 0.05f;
+    private static final double CPU_LOG_DECADES = 3.0;
+    private static final double CPU_LOG_BASE_CPS = 10_000_000.0;
+    private static final float HEAT_STEP = 0.25f;
+    private static final float HEAT_MID = 0.5f;
+    private static final float HEAT_HIGH = 0.75f;
+    private static final int TRANSPORT_TEXT_ALPHA = 180;
+    private static final int COLOR_MAX = 255;
+    private static final int SUB_TEXT_ALPHA = 200;
+    private static final float HEAT_DARK_TEXT_MIN = 0.6f;
 
 
     // Exporter configuration
@@ -125,7 +129,7 @@ public class NetProfiler extends AppCompatActivity
         rvPackets = findViewById(R.id.rv_packets);
 
         // Setup RecyclerView (Auto-fit columns based on screen width, min 120dp per box)
-        int spanCount = getResources().getDisplayMetrics().widthPixels / dpToPx(VALUE_120);
+        int spanCount = getResources().getDisplayMetrics().widthPixels / dpToPx(TILE_MIN_W_DP);
         if (spanCount < 2)
         {
             spanCount = 2;
@@ -238,7 +242,7 @@ public class NetProfiler extends AppCompatActivity
         if (executor == null || executor.isShutdown())
         {
             executor = Executors.newSingleThreadScheduledExecutor();
-            executor.scheduleWithFixedDelay(this::pollNetworkStats, 0, VALUE_1000, TimeUnit.MILLISECONDS);
+            executor.scheduleWithFixedDelay(this::pollNetworkStats, 0, POLL_MS, TimeUnit.MILLISECONDS);
         }
     }
 
@@ -302,8 +306,8 @@ public class NetProfiler extends AppCompatActivity
 
         textView.setText(hasData ? logDump : getString(R.string.netprof_no_log_entries));
         textView.setTypeface(android.graphics.Typeface.MONOSPACE);
-        textView.setTextSize(VALUE_12); // Smaller text for better log readability
-        textView.setPadding(VALUE_30, VALUE_30, VALUE_30, VALUE_30);
+        textView.setTextSize(LOG_TEXT_SP); // Smaller text for better log readability
+        textView.setPadding(LOG_PAD_PX, LOG_PAD_PX, LOG_PAD_PX, LOG_PAD_PX);
         textView.setTextIsSelectable(true); // Allow user to long-press and copy text
 
         scrollView.addView(textView);
@@ -334,7 +338,7 @@ public class NetProfiler extends AppCompatActivity
         }
 
         long currentTime = System.currentTimeMillis();
-        double deltaTimeSec = (currentTime - prevTimestamp) / VALUE_1000_0;
+        double deltaTimeSec = (currentTime - prevTimestamp) / MS_PER_SEC_D;
 
         int typeTcp = ToxVars.TOX_NETPROF_PACKET_TYPE.TOX_NETPROF_PACKET_TYPE_TCP.value;
         int typeUdp = ToxVars.TOX_NETPROF_PACKET_TYPE.TOX_NETPROF_PACKET_TYPE_UDP.value;
@@ -492,7 +496,7 @@ public class NetProfiler extends AppCompatActivity
         tvUptimeValue.setText(formatUptime(uptimeMillis));
 
         // Calculate Network Averages & 24h Estimate ---
-        double uptimeSec = uptimeMillis / VALUE_1000_0;
+        double uptimeSec = uptimeMillis / MS_PER_SEC_D;
         long avgSentBps = 0;
         long avgRecvBps = 0;
         long total24hBytes = 0;
@@ -504,7 +508,7 @@ public class NetProfiler extends AppCompatActivity
 
             long totalNetBytes = sentBytes + recvBytes;
             // (total bytes / ms since start) * ms in 24 hours (86400000)
-            total24hBytes = (long) ((double) totalNetBytes / uptimeMillis * VALUE_86400000_0);
+            total24hBytes = (long) ((double) totalNetBytes / uptimeMillis * MS_PER_DAY_D);
         }
 
         // formatRate handles B/s -> KB/s -> MB/s -> GB/s automatically
@@ -533,7 +537,7 @@ public class NetProfiler extends AppCompatActivity
         long totalDeepSleepMs = currentElapsed - currentUptime;
         long totalBootMs = currentElapsed;
 
-        double sleepPct = (totalBootMs > 0) ? (totalDeepSleepMs * VALUE_100_0) / totalBootMs : 0.0;
+        double sleepPct = (totalBootMs > 0) ? (totalDeepSleepMs * PERCENT_D) / totalBootMs : 0.0;
         String humanDeepSleep = formatDuration(totalDeepSleepMs);
 
         tvDeepSleepValue.setText(humanDeepSleep + " (" + String.format(Locale.US, "%.1f%%", sleepPct) + ")");
@@ -598,15 +602,15 @@ public class NetProfiler extends AppCompatActivity
 
         if (reason.startsWith("INT:"))
         {
-            String exc = reason.substring(VALUE_4);
+            String exc = reason.substring(EXC_PREFIX_LEN);
             int colon = exc.indexOf(':');
             if (colon > 0)
             {
                 exc = exc.substring(0, colon);
             }
-            if (exc.length() > VALUE_10)
+            if (exc.length() > EXC_LEN_MAX)
             {
-                exc = exc.substring(0, VALUE_10);
+                exc = exc.substring(0, EXC_LEN_MAX);
             }
             return "⚠️" + exc;
         }
@@ -616,7 +620,7 @@ public class NetProfiler extends AppCompatActivity
         }
         if (reason.startsWith("PUSH_"))
         {
-            return "🔔" + reason.substring(VALUE_5).toLowerCase(Locale.US);
+            return "🔔" + reason.substring(ALARM_PREFIX_LEN).toLowerCase(Locale.US);
         }
 
         switch (reason)
@@ -642,9 +646,9 @@ public class NetProfiler extends AppCompatActivity
             case "TRIG_UNKNOWN": return "❓trig";
             default:
                 String r = reason.toLowerCase(Locale.US);
-                if (r.length() > VALUE_12)
+                if (r.length() > REASON_LEN_MAX)
                 {
-                    r = r.substring(0, VALUE_12);
+                    r = r.substring(0, REASON_LEN_MAX);
                 }
                 return r;
         }
@@ -715,23 +719,23 @@ public class NetProfiler extends AppCompatActivity
         {
             ms = 0;
         }
-        long sec = ms / VALUE_1000;
-        if (sec < VALUE_60)
+        long sec = ms / MS_PER_SEC;
+        if (sec < TIME_BASE_60)
         {
             return sec + "s";
         }
-        long min = sec / VALUE_60;
-        if (min < VALUE_60)
+        long min = sec / TIME_BASE_60;
+        if (min < TIME_BASE_60)
         {
             return min + "m";
         }
-        long hr = min / VALUE_60;
-        if (hr < VALUE_24)
+        long hr = min / TIME_BASE_60;
+        if (hr < HOURS_PER_DAY)
         {
-            return hr + "h " + (min % VALUE_60) + "m";
+            return hr + "h " + (min % TIME_BASE_60) + "m";
         }
-        long days = hr / VALUE_24;
-        return days + "d " + (hr % VALUE_24) + "h";
+        long days = hr / HOURS_PER_DAY;
+        return days + "d " + (hr % HOURS_PER_DAY) + "h";
     }
 
     private String formatTimeAgo(long ms)
@@ -740,22 +744,22 @@ public class NetProfiler extends AppCompatActivity
         {
             ms = 0;
         }
-        long sec = ms / VALUE_1000;
-        if (sec < VALUE_60)
+        long sec = ms / MS_PER_SEC;
+        if (sec < TIME_BASE_60)
         {
             return sec + "s";
         }
-        long min = sec / VALUE_60;
-        if (min < VALUE_60)
+        long min = sec / TIME_BASE_60;
+        if (min < TIME_BASE_60)
         {
             return min + "m";
         }
-        long hr = min / VALUE_60;
-        if (hr < VALUE_24)
+        long hr = min / TIME_BASE_60;
+        if (hr < HOURS_PER_DAY)
         {
             return hr + "h";
         }
-        long days = hr / VALUE_24;
+        long days = hr / HOURS_PER_DAY;
         return days + "d";
     }
 
@@ -770,14 +774,14 @@ public class NetProfiler extends AppCompatActivity
         {
             sleepMs = 0;
         }
-        long seconds = sleepMs / VALUE_1000;
-        long minutes = seconds / VALUE_60;
-        long hours = minutes / VALUE_60;
-        long days = hours / VALUE_24;
+        long seconds = sleepMs / MS_PER_SEC;
+        long minutes = seconds / TIME_BASE_60;
+        long hours = minutes / TIME_BASE_60;
+        long days = hours / HOURS_PER_DAY;
 
-        seconds = seconds % VALUE_60;
-        minutes = minutes % VALUE_60;
-        hours = hours % VALUE_24;
+        seconds = seconds % TIME_BASE_60;
+        minutes = minutes % TIME_BASE_60;
+        hours = hours % HOURS_PER_DAY;
 
         String timeStr;
         if (days > 0)
@@ -797,7 +801,7 @@ public class NetProfiler extends AppCompatActivity
             timeStr = String.format(Locale.US, "%02ds", seconds);
         }
 
-        double pct = (uptimeMs > 0) ? (sleepMs * VALUE_100_0) / uptimeMs : 0.0;
+        double pct = (uptimeMs > 0) ? (sleepMs * PERCENT_D) / uptimeMs : 0.0;
         return timeStr + " (" + String.format(Locale.US, "%.1f%%", pct) + ")";
     }
 
@@ -812,9 +816,9 @@ public class NetProfiler extends AppCompatActivity
         int cpuColor = getHeatColor(cpuRatio);
 
         // Linear width based on 500KB/s max for network
-        double maxBpsLinear = VALUE_500_0 * VALUE_1024_0;
-        float sentWidthRatio = (float) Math.min(Math.max(sentBps / maxBpsLinear, VALUE_0_02), 1.0);
-        float recvWidthRatio = (float) Math.min(Math.max(recvBps / maxBpsLinear, VALUE_0_02), 1.0);
+        double maxBpsLinear = HEAT_MAX_KBPS * BYTES_PER_KB_D;
+        float sentWidthRatio = (float) Math.min(Math.max(sentBps / maxBpsLinear, BAR_RATIO_MIN), 1.0);
+        float recvWidthRatio = (float) Math.min(Math.max(recvBps / maxBpsLinear, BAR_RATIO_MIN), 1.0);
         if (sentBps == 0)
         {
             sentWidthRatio = 0;
@@ -825,8 +829,8 @@ public class NetProfiler extends AppCompatActivity
         }
 
         // Linear width based on 3 Gc/s max for CPU
-        double maxCpsLinear = VALUE_3_000_000_000_0;
-        float cpuWidthRatio = (float) Math.min(Math.max(cpuCps / maxCpsLinear, VALUE_0_02), 1.0);
+        double maxCpsLinear = CPU_MAX_CPS;
+        float cpuWidthRatio = (float) Math.min(Math.max(cpuCps / maxCpsLinear, BAR_RATIO_MIN), 1.0);
         if (cpuCps == 0)
         {
             cpuWidthRatio = 0;
@@ -915,21 +919,21 @@ public class NetProfiler extends AppCompatActivity
         {
             return "0 c/s";
         }
-        if (cps < VALUE_1000)
+        if (cps < KILO)
         {
             return cps + " c/s";
         }
-        double k = cps / VALUE_1000_0;
-        if (k < VALUE_1000)
+        double k = cps / KILO_D;
+        if (k < KILO)
         {
             return String.format(Locale.US, "%.1f Kc/s", k);
         }
-        double m = k / VALUE_1000_0;
-        if (m < VALUE_1000)
+        double m = k / KILO_D;
+        if (m < KILO)
         {
             return String.format(Locale.US, "%.1f Mc/s", m);
         }
-        double g = m / VALUE_1000_0;
+        double g = m / KILO_D;
         return String.format(Locale.US, "%.2f Gc/s", g);
     }
 
@@ -939,10 +943,10 @@ public class NetProfiler extends AppCompatActivity
         {
             return "00:00:00";
         }
-        long totalSeconds = millis / VALUE_1000;
-        long hours = totalSeconds / VALUE_3600;
-        long minutes = (totalSeconds % VALUE_3600) / VALUE_60;
-        long seconds = totalSeconds % VALUE_60;
+        long totalSeconds = millis / MS_PER_SEC;
+        long hours = totalSeconds / SEC_PER_HOUR;
+        long minutes = (totalSeconds % SEC_PER_HOUR) / TIME_BASE_60;
+        long seconds = totalSeconds % TIME_BASE_60;
         return String.format(Locale.US, "%02d:%02d:%02d", hours, minutes, seconds);
     }
 
@@ -955,14 +959,14 @@ public class NetProfiler extends AppCompatActivity
         {
             ms = 0;
         }
-        long seconds = ms / VALUE_1000;
-        long minutes = seconds / VALUE_60;
-        long hours = minutes / VALUE_60;
-        long days = hours / VALUE_24;
+        long seconds = ms / MS_PER_SEC;
+        long minutes = seconds / TIME_BASE_60;
+        long hours = minutes / TIME_BASE_60;
+        long days = hours / HOURS_PER_DAY;
 
-        seconds = seconds % VALUE_60;
-        minutes = minutes % VALUE_60;
-        hours = hours % VALUE_24;
+        seconds = seconds % TIME_BASE_60;
+        minutes = minutes % TIME_BASE_60;
+        hours = hours % HOURS_PER_DAY;
 
         if (days > 0)
         {
@@ -988,11 +992,11 @@ public class NetProfiler extends AppCompatActivity
         {
             return 0f;
         }
-        double maxBps = VALUE_500_0 * VALUE_1024_0;
+        double maxBps = HEAT_MAX_KBPS * BYTES_PER_KB_D;
         double logMax = Math.log10(maxBps);
         double logVal = Math.log10(Math.max(bytesPerSec, 1.0));
         float ratio = (float) Math.min(Math.max(logVal / logMax, 0.0), 1.0);
-        return Math.max(ratio, VALUE_0_05F);
+        return Math.max(ratio, HEAT_RATIO_MIN);
     }
 
     /**
@@ -1005,10 +1009,10 @@ public class NetProfiler extends AppCompatActivity
         {
             return 0f;
         } // Below 10 Mc/s is essentially idle
-        double logMax = VALUE_3_0; // 10 Mc/s to 10 Gc/s is 3 decades
-        double logVal = Math.log10(cps / VALUE_10_000_000_0);
+        double logMax = CPU_LOG_DECADES; // 10 Mc/s to 10 Gc/s is 3 decades
+        double logVal = Math.log10(cps / CPU_LOG_BASE_CPS);
         float ratio = (float) Math.min(Math.max(logVal / logMax, 0.0), 1.0);
-        return Math.max(ratio, VALUE_0_05F);
+        return Math.max(ratio, HEAT_RATIO_MIN);
     }
 
     public static int lerpColor(int c1, int c2, float t)
@@ -1035,19 +1039,19 @@ public class NetProfiler extends AppCompatActivity
         {
             return C_NONE;
         }
-        if (r < VALUE_0_25F)
+        if (r < HEAT_STEP)
         {
-            return lerpColor(C_LOW1, C_LOW2, r / VALUE_0_25F);
+            return lerpColor(C_LOW1, C_LOW2, r / HEAT_STEP);
         }
-        if (r < VALUE_0_5F)
+        if (r < HEAT_MID)
         {
-            return lerpColor(C_LOW2, C_MED, (r - VALUE_0_25F) / VALUE_0_25F);
+            return lerpColor(C_LOW2, C_MED, (r - HEAT_STEP) / HEAT_STEP);
         }
-        if (r < VALUE_0_75F)
+        if (r < HEAT_HIGH)
         {
-            return lerpColor(C_MED, C_HIGH, (r - VALUE_0_5F) / VALUE_0_25F);
+            return lerpColor(C_MED, C_HIGH, (r - HEAT_MID) / HEAT_STEP);
         }
-        return lerpColor(C_HIGH, C_MAX, (r - VALUE_0_75F) / VALUE_0_25F);
+        return lerpColor(C_HIGH, C_MAX, (r - HEAT_HIGH) / HEAT_STEP);
 
 
 
@@ -1136,9 +1140,9 @@ public class NetProfiler extends AppCompatActivity
                     tvRatePkts.setText("S: " + formatBytes(stat.sentBytes) + "\n" + "R: " + formatBytes(stat.recvBytes));
                     layoutPacket.setBackgroundColor(Color.parseColor("#9C27B0"));
                     tvName.setTextColor(Color.WHITE);
-                    tvTransport.setTextColor(Color.argb(VALUE_180, VALUE_255, VALUE_255, VALUE_255));
+                    tvTransport.setTextColor(Color.argb(TRANSPORT_TEXT_ALPHA, COLOR_MAX, COLOR_MAX, COLOR_MAX));
                     tvBytes.setTextColor(Color.WHITE);
-                    tvRatePkts.setTextColor(Color.argb(VALUE_200, VALUE_255, VALUE_255, VALUE_255));
+                    tvRatePkts.setTextColor(Color.argb(SUB_TEXT_ALPHA, COLOR_MAX, COLOR_MAX, COLOR_MAX));
                 }
                 else
                 {
@@ -1153,8 +1157,8 @@ public class NetProfiler extends AppCompatActivity
                     int bgColor = getHeatColor(heatRatio);
                     layoutPacket.setBackgroundColor(bgColor);
 
-                    int textColor = heatRatio > VALUE_0_6F ? Color.BLACK : Color.WHITE;
-                    int subTextColor = heatRatio > VALUE_0_6F ? Color.argb(VALUE_200, 0, 0, 0) : Color.argb(VALUE_200, VALUE_255, VALUE_255, VALUE_255);
+                    int textColor = heatRatio > HEAT_DARK_TEXT_MIN ? Color.BLACK : Color.WHITE;
+                    int subTextColor = heatRatio > HEAT_DARK_TEXT_MIN ? Color.argb(SUB_TEXT_ALPHA, 0, 0, 0) : Color.argb(SUB_TEXT_ALPHA, COLOR_MAX, COLOR_MAX, COLOR_MAX);
 
                     tvName.setTextColor(textColor);
                     tvTransport.setTextColor(subTextColor);
