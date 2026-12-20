@@ -521,4 +521,18 @@ final class DBHelperMessage
                 filetransfer_id(new_filetransfer_id).
                 execute();
     }
+
+    /**
+     * update Message
+     * set filetransfer_kind
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_filetransfer_kind_by_id(final long id, final int new_filetransfer_kind)
+    {
+        orma.updateMessage().
+                idEq(id).
+                filetransfer_kind(new_filetransfer_kind).
+                execute();
+    }
 }

@@ -162,10 +162,7 @@ public class HelperMessage
     {
         try
         {
-            orma.updateMessage().
-                    idEq(m.id).
-                    filetransfer_kind(m.filetransfer_kind).
-                    execute();
+            DBHelperMessage.__db__set_message_filetransfer_kind_by_id(m.id, m.filetransfer_kind);
         }
         catch (Exception e)
         {
