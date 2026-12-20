@@ -10,7 +10,7 @@ public class ConversationDateHeader extends HeaderViewHolder
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_100 = 100;
+    private static final int ANIM_MS = 100;
     private static final int DELAY_MS_400 = 400;
 
 
@@ -27,8 +27,8 @@ public class ConversationDateHeader extends HeaderViewHolder
         this.animateIn = AnimationUtils.loadAnimation(context, R.anim.slide_from_top);
         this.animateOut = AnimationUtils.loadAnimation(context, R.anim.slide_to_top);
 
-        this.animateIn.setDuration(VALUE_100);
-        this.animateOut.setDuration(VALUE_100);
+        this.animateIn.setDuration(ANIM_MS);
+        this.animateOut.setDuration(ANIM_MS);
     }
 
     public void show()
