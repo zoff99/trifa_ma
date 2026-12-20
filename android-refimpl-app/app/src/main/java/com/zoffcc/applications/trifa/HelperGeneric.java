@@ -122,24 +122,22 @@ public class HelperGeneric
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int SLEEP_MS_400 = 400;
-    private static final int VALUE_16 = 16;
+    private static final int HEX_BASE = 16;
     private static final int BUFFER_SIZE_1024 = 1024;
     private static final int BUFFER_SIZE_8192 = 8192;
-    private static final int VALUE_10 = 10;
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_1000 = 1000;
-    private static final int VALUE_3 = 3;
-    private static final double VALUE_0_5 = 0.5;
-    private static final int VALUE_9999 = 9999;
-    private static final int VALUE_9991 = 9991;
-    private static final int VALUE_31 = 31;
-    private static final int VALUE_1_000_000 = 1_000_000;
-    private static final int VALUE_2000 = 2000;
+    private static final int UNMOUNT_SLEEP_MS = 10;
+    private static final int GIT_HASH_LEN = 4;
+    private static final int NIBBLE_BITS = 4;
+    private static final int MS_PER_SEC = 1000;
+    private static final int LIB_HASH_LEN = 3;
+    private static final int ERR_9999 = 9999;
+    private static final int ERR_9991 = 9991;
+    private static final int INT_SIGN_BIT = 31;
+    private static final int NS_PER_MS = 1_000_000;
+    private static final int SAVE_SLOW_MS = 2000;
     private static final int SLEEP_MS_50 = 50;
-    private static final int VALUE_65535 = 65535;
-    private static final int VALUE_6 = 6;
-    private static final int VALUE_80 = 80;
-    private static final int VALUE_99 = 99;
+    private static final int PORT_MAX = 65535;
+    private static final int ROW_ID_UNSET = 99;
 
     // Short form of a public key, ONLY for showing in the UI (see pubkey_short_for_ui).
     // 6 chars for "Name / abc123" labels and short ids, 5 chars for placeholder names.
@@ -999,7 +997,7 @@ public class HelperGeneric
         for (int j = start; j < (start + len); j++)
         {
             int v = bytes[j] & 0xFF;
-            hexChars[(j - start) * 2] = MainActivity.hexArray[v >>> VALUE_4];
+            hexChars[(j - start) * 2] = MainActivity.hexArray[v >>> NIBBLE_BITS];
             hexChars[(j - start) * 2 + 1] = MainActivity.hexArray[v & 0x0F];
         }
 
@@ -1055,7 +1053,7 @@ public class HelperGeneric
 
         for (int i = 0; i < len; i += 2)
         {
-            data[i / 2] = (byte) ((Character.digit(s.charAt(i), VALUE_16) << VALUE_4) + Character.digit(s.charAt(i + 1), VALUE_16));
+            data[i / 2] = (byte) ((Character.digit(s.charAt(i), HEX_BASE) << NIBBLE_BITS) + Character.digit(s.charAt(i + 1), HEX_BASE));
         }
 
         return data;
@@ -1348,7 +1346,7 @@ public class HelperGeneric
         ByteBuffer hash_bytes = hexstring_to_bytebuffer(m.msg_idv3_hash);
         long res = MainActivity.tox_messagev3_friend_send_message(tox_friend_by_public_key__wrapper(m.tox_friendpubkey),
                                                                   TRIFA_MSG_TYPE_TEXT.value, m.text, hash_bytes,
-                                                                  (m.sent_timestamp / VALUE_1000));
+                                                                  (m.sent_timestamp / MS_PER_SEC));
 
         m.resend_count++;
         m.message_id = res;
@@ -1455,7 +1453,7 @@ public class HelperGeneric
 
             result.error_num = res;
 
-            if (res == -VALUE_9999)
+            if (res == -ERR_9999)
             {
                 // msg V2 OK
                 result.msg_num = MESSAGE_V2_MSG_SENT_OK;
@@ -1507,7 +1505,7 @@ public class HelperGeneric
     {
         try
         {
-            if (res == -VALUE_9991)
+            if (res == -ERR_9991)
             {
                 result.msg_num = -1;
             }
@@ -1536,7 +1534,7 @@ public class HelperGeneric
         // Log.i(TAG, "old NOSPAM=" + MainActivity.tox_self_get_nospam());
         // SecureRandom: the new NOSPAM must not be guessable from earlier values
         final Random random = new java.security.SecureRandom();
-        long new_nospam = (long) random.nextInt() + (1L << VALUE_31);
+        long new_nospam = (long) random.nextInt() + (1L << INT_SIGN_BIT);
         // Log.i(TAG, "generated NOSPAM=" + new_nospam);
         MainActivity.tox_self_set_nospam(new_nospam);
         update_savedata_file_wrapper(); // set new random nospam
@@ -1600,7 +1598,7 @@ public class HelperGeneric
         {
             try
             {
-                long t1 = System.nanoTime() / VALUE_1_000_000;
+                long t1 = System.nanoTime() / NS_PER_MS;
 
                 MainActivity.semaphore_tox_savedata.acquire();
                 System.currentTimeMillis();  // kept for side effects (was assigned to unused variable "start_timestamp")
@@ -1612,8 +1610,8 @@ public class HelperGeneric
                 // Log.i(TAG,
                 //      "update_savedata_file() took:" + (((float) (end_timestamp - start_timestamp)) / 1000f) + "s");
 
-                long t2 = System.nanoTime() / VALUE_1_000_000;
-                if ((t2 - t1) > VALUE_2000)
+                long t2 = System.nanoTime() / NS_PER_MS;
+                if ((t2 - t1) > SAVE_SLOW_MS)
                 {
                     HelperGeneric.battery_sleep_log_add("SLOW_SAVEFILE:part=toxsave|dur=" + (t2 - t1) + "ms");
                 }
@@ -1884,11 +1882,11 @@ public class HelperGeneric
         {
             return "ONLINE_TS_UNSET";
         }
-        if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) >= System.currentTimeMillis())
+        if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * MS_PER_SEC) >= System.currentTimeMillis())
         {
             return "RECENTLY_ONLINE";
         }
-        if ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) >= System.currentTimeMillis())
+        if ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * MS_PER_SEC) >= System.currentTimeMillis())
         {
             return "RECENT_ACTIVITY";
         }
@@ -1950,17 +1948,17 @@ public class HelperGeneric
         {
             cat = "NOT_YET_ONLINE";
         }
-        else if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) >= now)
+        else if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * MS_PER_SEC) >= now)
         {
             cat = "RECENTLY_ONLINE";
             fields = "elapsed=" + (now - global_self_last_went_online_timestamp) + "ms" +
-                     "|remaining=" + ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) - now) + "ms";
+                     "|remaining=" + ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * MS_PER_SEC) - now) + "ms";
         }
-        else if ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) >= now)
+        else if ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * MS_PER_SEC) >= now)
         {
             cat = "RECENT_ACTIVITY";
             fields = "elapsed=" + (now - global_last_activity_for_battery_savings_ts) + "ms" +
-                     "|remaining=" + ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * VALUE_1000) - now) + "ms";
+                     "|remaining=" + ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * MS_PER_SEC) - now) + "ms";
             if (global_last_activity_for_battery_savings_reason != null && !global_last_activity_for_battery_savings_reason.isEmpty())
             {
                 fields = fields + "|sub=" + global_last_activity_for_battery_savings_reason;
@@ -2009,8 +2007,8 @@ public class HelperGeneric
                                     "|ngc=" + (Callstate.get().audio_ngc_group_active ? "T" : "F") +
                                     "|conn=" + global_self_connection_status +
                                     "|online_ago=" + (global_self_last_went_online_timestamp == -1 ? "n/a"
-                        : ((now - global_self_last_went_online_timestamp) / VALUE_1000) + "s") +
-                                    "|activity_ago=" + ((now - global_last_activity_for_battery_savings_ts) / VALUE_1000) + "s";
+                        : ((now - global_self_last_went_online_timestamp) / MS_PER_SEC) + "s") +
+                                    "|activity_ago=" + ((now - global_last_activity_for_battery_savings_ts) / MS_PER_SEC) + "s";
 
                 battery_saving_can_sleep_repeatedBlock1(ring_entry);
                 last_prevented_sleep_reason = cat;
@@ -2083,7 +2081,7 @@ public class HelperGeneric
             }
             Log.i(TAG, "VFS:unmount:2:OK");
 
-            Thread.sleep(VALUE_10);
+            Thread.sleep(UNMOUNT_SLEEP_MS);
             Log.i(TAG, "VFS:unmount:END");
         }
         catch (Exception e5)
@@ -2215,7 +2213,7 @@ public class HelperGeneric
         try
         {
             int port_int = Integer.parseInt(port);
-            if ((port_int > 0) && (port_int < VALUE_65535))
+            if ((port_int > 0) && (port_int < PORT_MAX))
             {
                 return true;
             }
@@ -2492,7 +2490,7 @@ public class HelperGeneric
 
         try
         {
-            build_str = build_str + BuildConfig.GitHash.substring(0, VALUE_4);
+            build_str = build_str + BuildConfig.GitHash.substring(0, GIT_HASH_LEN);
         }
         catch (Exception e)
         {
@@ -2501,7 +2499,7 @@ public class HelperGeneric
 
         try
         {
-            build_str = build_str + "-" + MainActivity.getNativeLibTOXGITHASH().substring(0, VALUE_3);
+            build_str = build_str + "-" + MainActivity.getNativeLibTOXGITHASH().substring(0, LIB_HASH_LEN);
         }
         catch (Exception e)
         {
@@ -2510,7 +2508,7 @@ public class HelperGeneric
 
         try
         {
-            build_str = build_str + "-" + MainActivity.getNativeLibGITHASH().substring(0, VALUE_3);
+            build_str = build_str + "-" + MainActivity.getNativeLibGITHASH().substring(0, LIB_HASH_LEN);
         }
         catch (Exception e)
         {
@@ -2620,7 +2618,7 @@ public class HelperGeneric
         m.msg_id_hash = "";
         m.raw_msgv2_bytes = "";
 
-        long row_id = -VALUE_99;
+        long row_id = -ROW_ID_UNSET;
         if (MainActivity.message_list_activity != null)
         {
             final long friend_number_ = tox_friend_by_public_key__wrapper(log_friend_pubkey);
