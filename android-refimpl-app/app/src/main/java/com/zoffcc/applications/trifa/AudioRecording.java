@@ -58,11 +58,11 @@ public class AudioRecording extends Thread
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int SEND_RES_UNSET = 9999;
-    private static final int SLEEP_MS_100 = 100;
+    private static final int ENGINE_WAIT_MS = 100;
     private static final float SAMPLE_RATE_F = 48000.0f;
     private static final float MS_PER_SEC_F = 1000.0f;
     private static final int MS_PER_SEC = 1000;
-    private static final int SLEEP_MS_500 = 500;
+    private static final int IDLE_SLEEP_MS = 500;
     private static final int SAMPLE_RATE = 48000;
     private static final int LATENCY_MIN_MS = 30;
 
@@ -134,7 +134,7 @@ public class AudioRecording extends Thread
             {
                 try
                 {
-                    Thread.sleep(SLEEP_MS_500);
+                    Thread.sleep(IDLE_SLEEP_MS);
                 }
                 catch (Exception e)
                 {
@@ -218,7 +218,7 @@ public class AudioRecording extends Thread
                     {
                         try
                         {
-                            Thread.sleep(SLEEP_MS_100);
+                            Thread.sleep(ENGINE_WAIT_MS);
                         }
                         catch (Exception e)
                         {
