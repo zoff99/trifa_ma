@@ -337,10 +337,7 @@ public class ConferenceMessageListFragment extends Fragment
             if (orma != null)
             {
                 int count_read = DBHelperConferenceMessage.__db__count_conference_messages_by_conference_id_and_is_new(current_conf_id, true);
-                orma.updateConferenceMessage().
-                        conference_identifierEq(current_conf_id).
-                        is_newEq(true).
-                        is_new(false).execute();
+                DBHelperConferenceMessage.__db__set_conference_messages_is_new_by_id_and_is_new(current_conf_id, true, false);
                 HelperMsgNotification.subtract_unread_count_for_key(current_conf_id, count_read);
             }
             // reset "new" flags for messages -------
@@ -441,10 +438,7 @@ public class ConferenceMessageListFragment extends Fragment
                     if (orma != null)
                     {
                         int count_read = DBHelperConferenceMessage.__db__count_conference_messages_by_conference_id_and_is_new(current_conf_id, true);
-                        orma.updateConferenceMessage().
-                                conference_identifierEq(current_conf_id).
-                                is_newEq(true).
-                                is_new(false).execute();
+                        DBHelperConferenceMessage.__db__set_conference_messages_is_new_by_id_and_is_new(current_conf_id, true, false);
                         HelperMsgNotification.subtract_unread_count_for_key(current_conf_id, count_read);
                         // Log.i(TAG, "loading data:002");
                     }
@@ -765,10 +759,7 @@ public class ConferenceMessageListFragment extends Fragment
                 if ((orma != null) && ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0)))
                 {
                     int count_read = DBHelperConferenceMessage.__db__count_conference_messages_by_conference_id_and_is_new(current_conf_id, true);
-                    orma.updateConferenceMessage().
-                            conference_identifierEq(current_conf_id).
-                            is_newEq(true).
-                            is_new(false).execute();
+                    DBHelperConferenceMessage.__db__set_conference_messages_is_new_by_id_and_is_new(current_conf_id, true, false);
                     HelperMsgNotification.subtract_unread_count_for_key(current_conf_id, count_read);
                 }
                 // reset "new" flags for messages -------

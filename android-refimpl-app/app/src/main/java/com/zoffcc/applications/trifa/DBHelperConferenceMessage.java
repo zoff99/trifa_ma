@@ -219,4 +219,22 @@ final class DBHelperConferenceMessage
                 limit(rowcount).
                 toList();
     }
+
+    /**
+     * update ConferenceMessage
+     * set is_new
+     * where conference_identifier = ? and is_new = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_conference_messages_is_new_by_id_and_is_new(
+            final String conference_identifier,
+            final boolean is_new,
+            final boolean new_is_new)
+    {
+        orma.updateConferenceMessage().
+                conference_identifierEq(conference_identifier).
+                is_newEq(is_new).
+                is_new(new_is_new).
+                execute();
+    }
 }
