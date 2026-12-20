@@ -248,4 +248,26 @@ final class DBHelperGroup
                 notification_silent(new_notification_silent).
                 execute();
     }
+
+    /**
+     * update GroupPeerDB
+     * set peer_name, Tox_Group_Role, last_update_timestamp
+     * where group_identifier = ? and tox_group_peer_pubkey = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_peer_name_role_and_ts_by_group_and_peer(
+            final String group_identifier,
+            final String tox_group_peer_pubkey,
+            final String new_peer_name,
+            final int new_Tox_Group_Role,
+            final long new_last_update_timestamp)
+    {
+        orma.updateGroupPeerDB().
+                group_identifierEq(group_identifier).
+                tox_group_peer_pubkeyEq(tox_group_peer_pubkey).
+                peer_name(new_peer_name).
+                Tox_Group_Role(new_Tox_Group_Role).
+                last_update_timestamp(new_last_update_timestamp).
+                execute();
+    }
 }

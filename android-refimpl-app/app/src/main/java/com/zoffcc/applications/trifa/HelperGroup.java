@@ -775,11 +775,7 @@ public class HelperGroup
             if (group_identifier != null)
             {
                 final String peer_name = tox_group_peer_get_name__wrapper(group_identifier, group_peer_pubkey);
-                orma.updateGroupPeerDB().group_identifierEq(group_identifier).tox_group_peer_pubkeyEq(group_peer_pubkey).
-                        peer_name(peer_name).
-                        Tox_Group_Role(aTox_Group_Role).
-                        last_update_timestamp(System.currentTimeMillis()).
-                        execute();
+                DBHelperGroup.__db__set_group_peer_name_role_and_ts_by_group_and_peer(group_identifier, group_peer_pubkey, peer_name, aTox_Group_Role, System.currentTimeMillis());
                 MainActivity.group_peer_db_write_version.incrementAndGet();
             }
 
