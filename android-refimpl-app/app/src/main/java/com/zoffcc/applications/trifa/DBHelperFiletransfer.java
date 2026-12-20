@@ -208,4 +208,21 @@ final class DBHelperFiletransfer
     {
         return orma.insertIntoFiletransfer(filetransfer_row);
     }
+
+    /**
+     * select from FileDB
+     * where tox_public_key_string = ? and direction = ? and is_in_VFS = ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.FileDB> __db__list_files_by_pubkey_and_direction_and_is_in_vfs(
+            final String tox_public_key_string,
+            final int direction,
+            final boolean is_in_VFS)
+    {
+        return orma.selectFromFileDB().
+                tox_public_key_stringEq(tox_public_key_string).
+                directionEq(direction).
+                is_in_VFSEq(is_in_VFS).
+                toList();
+    }
 }

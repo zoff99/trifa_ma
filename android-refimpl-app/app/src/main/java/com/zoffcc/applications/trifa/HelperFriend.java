@@ -752,10 +752,7 @@ public class HelperFriend
     {
         try
         {
-            Iterator<FileDB> i1 = orma.selectFromFileDB().tox_public_key_stringEq(friend_pubkey).
-                    directionEq(TRIFA_FT_DIRECTION_INCOMING.value).
-                    is_in_VFSEq(true).
-                    toList().iterator();
+            Iterator<FileDB> i1 = DBHelperFiletransfer.__db__list_files_by_pubkey_and_direction_and_is_in_vfs(friend_pubkey, TRIFA_FT_DIRECTION_INCOMING.value, true).iterator();
             MainActivity.selected_messages.clear();
             MainActivity.selected_messages_text_only.clear();
             MainActivity.selected_messages_incoming_file.clear();
