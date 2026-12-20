@@ -117,4 +117,13 @@ final class DBHelperFriend
                 tox_public_key_stringEq(tox_public_key_string).
                 get(FIRST_ROW);
     }
+
+    /**
+     * inserts the row into FriendList.
+     * returns: the row id of the new row.
+     */
+    static long __db__insert_friend(final com.zoffcc.applications.sorm.FriendList friend_row)
+    {
+        return orma.insertIntoFriendList(friend_row);
+    }
 }

@@ -703,7 +703,7 @@ public class HelperFriend
                 {
                     // Log.i(TAG, "friend_request:insert:001:f=" + f);
                     f.added_timestamp = System.currentTimeMillis();
-                    long res = orma.insertIntoFriendList(f);
+                    long res = DBHelperFriend.__db__insert_friend(f);
                     Log.i(TAG, "friend_request:insert:002:res=" + res);
                 }
                 catch (Exception e)
@@ -803,7 +803,7 @@ public class HelperFriend
             {
                 f.added_timestamp = System.currentTimeMillis();
                 f.push_url = null;
-                orma.insertIntoFriendList(f);
+                DBHelperFriend.__db__insert_friend(f);
                 // Log.i(TAG, "friend added to DB: " + f.tox_public_key_string);
             }
             else
