@@ -136,45 +136,66 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_640 = 640;
-    private static final int VALUE_480 = 480;
-    private static final int VALUE_20 = 20;
-    private static final int VALUE_1000 = 1000;
-    private static final int VALUE_100 = 100;
-    private static final float VALUE_0_3F = 0.3f;
-    private static final int VALUE_27 = 27;
-    private static final int VALUE_3 = 3;
-    private static final int VALUE_28 = 28;
-    private static final int VALUE_30 = 30;
-    private static final float VALUE_90_0F = 90.0f;
-    private static final float VALUE_140_0F = 140.0f;
-    private static final double VALUE_1_5 = 1.5;
-    private static final int VALUE_180 = 180;
-    private static final float VALUE_0_7F = 0.7f;
-    private static final int VALUE_150 = 150;
-    private static final int VALUE_4 = 4;
-    private static final float VALUE_0_4F = 0.4f;
-    private static final int VALUE_64 = 64;
-    private static final int VALUE_90 = 90;
-    private static final int VALUE_12 = 12;
-    private static final int VALUE_168 = 168;
-    private static final int VALUE_224 = 224;
-    private static final int VALUE_8 = 8;
-    private static final int VALUE_96 = 96;
-    private static final int VALUE_16 = 16;
-    private static final int VALUE_10 = 10;
-    private static final int VALUE_44 = 44;
-    private static final int VALUE_70 = 70;
-    private static final int VALUE_6 = 6;
-    private static final int VALUE_300 = 300;
-    private static final int VALUE_160 = 160;
-    private static final int VALUE_120 = 120;
-    private static final int VALUE_270 = 270;
-    private static final int VALUE_5 = 5;
-    private static final float VALUE_100F = 100f;
-    private static final int VALUE_24 = 24;
-    private static final int VALUE_140 = 140;
-    private static final float VALUE_0_9F = 0.9f;
+    private static final int ENC_W_INIT = 640;
+    private static final int ENC_H_INIT = 480;
+    private static final int V_BITRATE_INIT_KBIT = 20;
+    private static final int BUBBLE_RETRY_MAX = 20;
+    private static final int BITS_PER_KBIT = 1000;
+    private static final int US_PER_MS = 1000;
+    private static final int MS_PER_SEC = 1000;
+    private static final int VDELAY_EVERY_FRAMES = 100;
+    private static final int LOOPS_PER_SEC = 100;
+    private static final int BATTERY_SCALE_DEF = 100;
+    private static final int PERCENT_MAX = 100;
+    private static final float SLIDER_ALPHA = 0.3f;
+    private static final float TARGET_ALPHA_GAIN = 0.3f;
+    private static final int SDK_O_MR1 = 27;
+    private static final int QUALITY_COUNT = 3;
+    private static final int DRAG_THRESH_NUM = 3;
+    private static final int YUV420_NUM = 3;
+    private static final int TOP_LINE_3 = 3;
+    private static final int SDK_P = 28;
+    private static final int SDK_R = 30;
+    private static final float VU_IN_MAX = 90.0f;
+    private static final float VU_OUT_MAX = 140.0f;
+    private static final double BITRATE_BOOST = 1.5;
+    private static final int SNAP_BACK_MS = 180;
+    private static final int VOL_HANDLE_TOP_DP = 180;
+    private static final int ROT_180 = 180;
+    private static final float TARGET_ALPHA_MIN = 0.7f;
+    private static final int DRAG_DIST_DP = 150;
+    private static final int SPLIT_PREVIEW_BOTTOM_DP = 150;
+    private static final int BITRATE_MIN = 150;
+    private static final int DRAG_THRESH_DEN = 4;
+    private static final int TOP_LINE_4 = 4;
+    private static final float MUTED_ALPHA = 0.4f;
+    private static final int SPLIT_PREVIEW_W_DP = 64;
+    private static final int SPLIT_PREVIEW_H_DP = 90;
+    private static final int ROT_90 = 90;
+    private static final int SPLIT_PREVIEW_RIGHT_DP = 12;
+    private static final int PREVIEW_W_DP = 168;
+    private static final int PREVIEW_H_DP = 224;
+    private static final int PREVIEW_RIGHT_DP = 8;
+    private static final int PREVIEW_BOTTOM_DP = 96;
+    private static final int PILL_LEFT_DP = 16;
+    private static final int SPLIT_PILL_TOP_DP = 10;
+    private static final int POLL_SLEEP_MS = 10;
+    private static final int PTS_OFFSET_US = 10;
+    private static final int PILL_TOP_DP = 44;
+    private static final int SPLIT_VOL_HANDLE_TOP_DP = 70;
+    private static final int VOL_GAP_DP = 6;
+    private static final int RAIL_MAX_DP = 300;
+    private static final int RAIL_MIN_DP = 160;
+    private static final int RAIL_OPEN_MS = 160;
+    private static final int RAIL_TOP_DP = 120;
+    private static final int HANDLE_FADE_MS = 120;
+    private static final int ROT_270 = 270;
+    private static final int INTRA_REFRESH_PERIOD = 5;
+    private static final int TILT_MIN = 5;
+    private static final float PERCENT_F = 100f;
+    private static final int RAIL_SLIDE_DP = 24;
+    private static final int RAIL_CLOSE_MS = 140;
+    private static final float HANDLE_ALPHA = 0.9f;
     private static final int DELAY_MS_50 = 50;
 
     static final int FRONT_CAMERA_USED = 1;
@@ -341,16 +362,16 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     private static MediaCodec mEncoder;
     private static MediaPlayer mMediaPlayer = null;
     private static MediaFormat video_encoder_format = null;
-    private static int video_encoder_width = VALUE_640; // start a dummy start value, DO NOT CHANGE
-    private static int video_encoder_height = VALUE_480; // start a dummy start value, DO NOT CHANGE
-    private static int v_bitrate_bits_per_second = VALUE_20 * VALUE_1000; // video bitrate <n> bps, in bits per second
+    private static int video_encoder_width = ENC_W_INIT; // start a dummy start value, DO NOT CHANGE
+    private static int video_encoder_height = ENC_H_INIT; // start a dummy start value, DO NOT CHANGE
+    private static int v_bitrate_bits_per_second = V_BITRATE_INIT_KBIT * BITS_PER_KBIT; // video bitrate <n> bps, in bits per second
     private static long encode_last_v_bitrate_change = -1;
     public static byte[] global_sps_pps_nal_unit_bytes = null;
     public static int send_sps_pps_every_x_frames_current = 0;
     public static int send_sps_pps_every_x_frames = 2;
     public static int set_vdelay_every_x_frames_current = 0;
-    public static int set_vdelay_every_x_frames = VALUE_100;
-    private static float slider_alpha = VALUE_0_3F;
+    public static int set_vdelay_every_x_frames = VDELAY_EVERY_FRAMES;
+    private static float slider_alpha = SLIDER_ALPHA;
     static boolean camera_toggle_button_pressed = false;
     static byte[] arr_h264_enc = null;
     private static int volume_bubble_retries = 0;
@@ -442,7 +463,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             SharedPreferences settings_cs1 = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
             PREF__video_play_delay_ms = settings_cs1.getInt(GLOBAL_PLAY_DELAY_SETTING_NAME, GLOBAL_INIT_PLAY_DELAY);
             Log.i(TAG, "pref:get:PREF__video_play_delay_ms=" + PREF__video_play_delay_ms);
-            PREF__audio_play_volume_percent = settings_cs1.getInt("audio_play_volume_percent", VALUE_100);
+            PREF__audio_play_volume_percent = settings_cs1.getInt("audio_play_volume_percent", PERCENT_MAX);
             Log.i(TAG, "pref:get:PREF__audio_play_volume_percent=" + PREF__audio_play_volume_percent);
 
             top_text_line = (TextView) findViewById(R.id.top_text_line);
@@ -881,7 +902,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
     private void setupShowWhenLockedFlags()
     {
-        if (Build.VERSION.SDK_INT >= VALUE_27)
+        if (Build.VERSION.SDK_INT >= SDK_O_MR1)
         {
             setShowWhenLocked(true);
             setTurnScreenOn(true);
@@ -1107,7 +1128,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 try
                 {
                     // Cycle low -> medium -> high -> low.
-                    int next_quality = (PREF__video_call_quality + 1) % VALUE_3;
+                    int next_quality = (PREF__video_call_quality + 1) % QUALITY_COUNT;
                     change_video_quality(next_quality);
                 }
                 catch (Exception e)
@@ -1125,7 +1146,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             @Override
             public void onProgressChanged(SeekBar s, int progress_value, boolean from_user)
             {
-                if ((progress_value >= 0) && (progress_value <= VALUE_100))
+                if ((progress_value >= 0) && (progress_value <= PERCENT_MAX))
                 {
                     PREF__audio_play_volume_percent = progress_value;
                     try
@@ -1204,14 +1225,14 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                                  WindowManager.LayoutParams.FLAG_FULLSCREEN);
             getWindow().setStatusBarColor(Color.TRANSPARENT);
             getWindow().setNavigationBarColor(Color.TRANSPARENT);
-            if (Build.VERSION.SDK_INT >= VALUE_28)
+            if (Build.VERSION.SDK_INT >= SDK_P)
             {
                 WindowManager.LayoutParams lp = getWindow().getAttributes();
                 lp.layoutInDisplayCutoutMode =
                         WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
                 getWindow().setAttributes(lp);
             }
-            if (Build.VERSION.SDK_INT >= VALUE_30)
+            if (Build.VERSION.SDK_INT >= SDK_R)
             {
                 getWindow().setDecorFitsSystemWindows(false);
                 WindowInsetsController controller = getWindow().getInsetsController();
@@ -1256,9 +1277,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         {
             if (trifa_is_MicrophoneMute == false)
             {
-                audio_bar_in_v.setLevel(get_vu_in() / VALUE_90_0F);
+                audio_bar_in_v.setLevel(get_vu_in() / VU_IN_MAX);
             }
-            audio_bar_out_v.setLevel(get_vu_out() / VALUE_140_0F);
+            audio_bar_out_v.setLevel(get_vu_out() / VU_OUT_MAX);
         }
         catch (Exception e)
         {
@@ -1290,7 +1311,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
             else if (PREF__video_cam_resolution == 1)
             {
-                value1 = (int) (value1 * VALUE_1_5);
+                value1 = (int) (value1 * BITRATE_BOOST);
             }
 
             int res = toxav_option_set(tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey),
@@ -1581,7 +1602,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     else
                     {
                         // A tap or a short drag must NOT decline: spring back.
-                        decline_button.animate().translationY(0f).setDuration(VALUE_180).start();
+                        decline_button.animate().translationY(0f).setDuration(SNAP_BACK_MS).start();
                         update_decline_drag_feedback(0f);
                     }
                 }
@@ -1616,7 +1637,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         {
             progress = 1f;
         }
-        decline_target_static.setAlpha(VALUE_0_7F + (VALUE_0_3F * progress));
+        decline_target_static.setAlpha(TARGET_ALPHA_MIN + (TARGET_ALPHA_GAIN * progress));
     }
 
     /** Returns the red button and its affordance to the resting state. */
@@ -1641,13 +1662,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     {
         try
         {
-            answer_drag_distance_px = dp(VALUE_150);
-            answer_drag_threshold_px = answer_drag_distance_px * VALUE_3 / VALUE_4;
+            answer_drag_distance_px = dp(DRAG_DIST_DP);
+            answer_drag_threshold_px = answer_drag_distance_px * DRAG_THRESH_NUM / DRAG_THRESH_DEN;
 
             if (answer_target != null)
             {
                 answer_target.setTranslationY(-answer_drag_distance_px);
-                answer_target.setAlpha(VALUE_0_7F);
+                answer_target.setAlpha(TARGET_ALPHA_MIN);
             }
             if (answer_rail != null)
             {
@@ -1672,7 +1693,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             if (decline_target_static != null)
             {
                 decline_target_static.setTranslationY(-answer_drag_distance_px);
-                decline_target_static.setAlpha(VALUE_0_7F);
+                decline_target_static.setAlpha(TARGET_ALPHA_MIN);
             }
             if (decline_rail_static != null)
             {
@@ -1757,7 +1778,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     else
                     {
                         // A tap or a short drag must NOT answer: spring back.
-                        accept_button.animate().translationY(0f).setDuration(VALUE_180).start();
+                        accept_button.animate().translationY(0f).setDuration(SNAP_BACK_MS).start();
                         update_answer_drag_feedback(0f);
                     }
                 }
@@ -1792,7 +1813,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         {
             progress = 1f;
         }
-        answer_target.setAlpha(VALUE_0_7F + (VALUE_0_3F * progress));
+        answer_target.setAlpha(TARGET_ALPHA_MIN + (TARGET_ALPHA_GAIN * progress));
     }
 
     /** Returns the accept button and its affordance to the resting state. */
@@ -1839,7 +1860,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 update_camera_button();
 
                 String a = "" +
-                           (int) ((Callstate.get().call_start_timestamp - Callstate.get().call_init_timestamp) / VALUE_1000) +
+                           (int) ((Callstate.get().call_start_timestamp - Callstate.get().call_init_timestamp) / MS_PER_SEC) +
                            "s";
                 top_text_line_str2 = a;
                 update_top_text_line();
@@ -2121,7 +2142,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
             else if (PREF__video_cam_resolution == 1)
             {
-                max_bitrate = (int) (max_bitrate * VALUE_1_5);
+                max_bitrate = (int) (max_bitrate * BITRATE_BOOST);
             }
 
             long friendnum = tox_friend_by_public_key__wrapper(Callstate.get().friend_pubkey);
@@ -2250,7 +2271,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     synchronized public static void update_top_text_line()
     {
         // Log.i(TAG, "update_top_text_line(1):top_text_line_str3=" + top_text_line_str3);
-        update_top_text_line(top_text_line_str3, VALUE_3);
+        update_top_text_line(top_text_line_str3, TOP_LINE_3);
     }
 
     synchronized public static void update_calling_friend_connection_status(final int conn_status)
@@ -2286,11 +2307,11 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     synchronized public static void update_top_text_line(String text2, int linenum)
     {
 
-        if (linenum == VALUE_3)
+        if (linenum == TOP_LINE_3)
         {
             top_text_line_str3 = text2;
         }
-        else if (linenum == VALUE_4)
+        else if (linenum == TOP_LINE_4)
         {
             top_text_line_str4 = text2;
         }
@@ -2406,10 +2427,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 update_call_time();
                 if (activity_state != 0)
                 {
-                    ha.postDelayed(this, VALUE_1000);
+                    ha.postDelayed(this, MS_PER_SEC);
                 }
             }
-        }, VALUE_1000);
+        }, MS_PER_SEC);
         // update call time every second -----------
 
         // update every x times per second -----------
@@ -2425,10 +2446,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 update_call_audio_bars();
                 if (activity_state != 0)
                 {
-                    ha2.postDelayed(this, VALUE_1000 / update_per_sec);
+                    ha2.postDelayed(this, MS_PER_SEC / update_per_sec);
                 }
             }
-        }, VALUE_1000 / update_per_sec);
+        }, MS_PER_SEC / update_per_sec);
         // update every x times per second -----------
 
         if (Callstate.get().audio_call)
@@ -2832,7 +2853,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     if (second_call_mute_button != null)
                     {
                         final boolean muted = (call.play_gain_percent == 0);
-                        second_call_mute_button.setAlpha(muted ? VALUE_0_4F : 1.0f);
+                        second_call_mute_button.setAlpha(muted ? MUTED_ALPHA : 1.0f);
                         second_call_mute_button.setContentDescription(
                             context_s.getString(muted ? R.string.call_second_unmute : R.string.call_second_mute));
                     }
@@ -2972,20 +2993,20 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 // Main-bottom split: the self preview belongs to the bottom
                 // (main) half. Keep a clear gap above the bottom end-call
                 // button so the two never touch or overlap.
-                lp = new FrameLayout.LayoutParams(dp(VALUE_64), dp(VALUE_90), Gravity.BOTTOM | Gravity.END);
+                lp = new FrameLayout.LayoutParams(dp(SPLIT_PREVIEW_W_DP), dp(SPLIT_PREVIEW_H_DP), Gravity.BOTTOM | Gravity.END);
                 lp.topMargin = 0;
-                lp.rightMargin = dp(VALUE_12);
-                lp.bottomMargin = dp(VALUE_150);
+                lp.rightMargin = dp(SPLIT_PREVIEW_RIGHT_DP);
+                lp.bottomMargin = dp(SPLIT_PREVIEW_BOTTOM_DP);
             }
             else
             {
                 // Single call: bottom-right corner, close to the screen edge
                 // and just above the bottom action buttons. Keep in sync with
                 // activity_calling.xml (video_box_self_preview_01).
-                lp = new FrameLayout.LayoutParams(dp(VALUE_168), dp(VALUE_224), Gravity.BOTTOM | Gravity.END);
+                lp = new FrameLayout.LayoutParams(dp(PREVIEW_W_DP), dp(PREVIEW_H_DP), Gravity.BOTTOM | Gravity.END);
                 lp.topMargin = 0;
-                lp.rightMargin = dp(VALUE_8);
-                lp.bottomMargin = dp(VALUE_96);
+                lp.rightMargin = dp(PREVIEW_RIGHT_DP);
+                lp.bottomMargin = dp(PREVIEW_BOTTOM_DP);
             }
 
             video_box_self_preview_01.setLayoutParams(lp);
@@ -3014,8 +3035,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
                                                  FrameLayout.LayoutParams.WRAP_CONTENT,
                                                  Gravity.TOP | Gravity.START);
-            lp.leftMargin = dp(VALUE_16);
-            lp.topMargin = split ? (half_h + dp(VALUE_10)) : dp(VALUE_44);
+            lp.leftMargin = dp(PILL_LEFT_DP);
+            lp.topMargin = split ? (half_h + dp(SPLIT_PILL_TOP_DP)) : dp(PILL_TOP_DP);
             call_contact_pill.setLayoutParams(lp);
         }
         catch (Throwable e)
@@ -3042,7 +3063,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             if (vlp instanceof ViewGroup.MarginLayoutParams)
             {
                 final ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) vlp;
-                lp.topMargin = split ? (half_h + dp(VALUE_70)) : dp(VALUE_180);
+                lp.topMargin = split ? (half_h + dp(SPLIT_VOL_HANDLE_TOP_DP)) : dp(VOL_HANDLE_TOP_DP);
                 call_volume_handle.setLayoutParams(lp);
             }
         }
@@ -3084,15 +3105,15 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     // Bottom limit: just above the normal bottom button bar.
                     final int top = half_h + dp(6);
                     final int bottom_limit = root_h - dp(112);
-                    int rail_h = bottom_limit - top - dp(VALUE_6);
-                    rail_h = Math.min(dp(VALUE_300), Math.max(dp(VALUE_160), rail_h));
+                    int rail_h = bottom_limit - top - dp(VOL_GAP_DP);
+                    rail_h = Math.min(dp(RAIL_MAX_DP), Math.max(dp(RAIL_MIN_DP), rail_h));
                     lp.height = rail_h;
                     lp.topMargin = top;
                 }
                 else
                 {
-                    lp.height = dp(VALUE_300);
-                    lp.topMargin = dp(VALUE_120);
+                    lp.height = dp(RAIL_MAX_DP);
+                    lp.topMargin = dp(RAIL_TOP_DP);
                 }
                 box_right_volumeslider_01.setLayoutParams(lp);
             }
@@ -3432,7 +3453,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                             return;
                         }
 
-                        HelperCall.set_call_play_gain(call, (call.play_gain_percent == 0) ? VALUE_100 : 0);
+                        HelperCall.set_call_play_gain(call, (call.play_gain_percent == 0) ? PERCENT_MAX : 0);
                         update_second_call_tile();
                     }
                 });
@@ -3549,7 +3570,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     // wait for 1 seconds to actually get a camera preview. if not, restart camera
                     int WAIT_SECONDS = 2;
                     long startup_ts = System.currentTimeMillis();
-                    for (int j = 0; j < VALUE_100 * WAIT_SECONDS; j++)
+                    for (int j = 0; j < LOOPS_PER_SEC * WAIT_SECONDS; j++)
                     {
                         // Log.i(TAG, "onStart:01:ts=" + camera_preview_call_back_ts_first_frame + " " +
                         //            camera_preview_call_back_start_ts);
@@ -3568,7 +3589,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
                         try
                         {
-                            Thread.sleep(VALUE_10);
+                            Thread.sleep(POLL_SLEEP_MS);
                         }
                         catch (Exception e)
                         {
@@ -3685,24 +3706,24 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
             float rot_needed = 0;
 
-            if (device_orientation == VALUE_90)
+            if (device_orientation == ROT_90)
             {
-                rot_needed = VALUE_270;
+                rot_needed = ROT_270;
             }
-            else if (device_orientation == VALUE_270)
+            else if (device_orientation == ROT_270)
             {
-                rot_needed = VALUE_90;
+                rot_needed = ROT_90;
             }
-            else if (device_orientation == VALUE_180)
+            else if (device_orientation == ROT_180)
             {
-                rot_needed = VALUE_180;
+                rot_needed = ROT_180;
             }
 
             float scale = 1.0f;
             final int view_w = second_call_video_view.getWidth();
             final int view_h = second_call_video_view.getHeight();
 
-            if (((rot_needed == VALUE_90) || (rot_needed == VALUE_270)) && (view_w > 0) && (view_h > 0))
+            if (((rot_needed == ROT_90) || (rot_needed == ROT_270)) && (view_w > 0) && (view_h > 0))
             {
                 scale = Math.min((float) view_w / (float) view_h, (float) view_h / (float) view_w);
             }
@@ -3729,17 +3750,17 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 return;
             }
             int rot_needed = 0;
-            if (device_orientation == VALUE_90)
+            if (device_orientation == ROT_90)
             {
-                rot_needed = VALUE_270;
+                rot_needed = ROT_270;
             }
-            else if (device_orientation == VALUE_270)
+            else if (device_orientation == ROT_270)
             {
-                rot_needed = VALUE_90;
+                rot_needed = ROT_90;
             }
-            else if (device_orientation == VALUE_180)
+            else if (device_orientation == ROT_180)
             {
-                rot_needed = VALUE_180;
+                rot_needed = ROT_180;
             }
             incoming_video_surface_view.setRotation(rot_needed);
             update_incoming_video_aspect_layout();
@@ -3793,17 +3814,17 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
 
             int rot_needed = 0;
-            if (device_orientation == VALUE_90)
+            if (device_orientation == ROT_90)
             {
-                rot_needed = VALUE_270;
+                rot_needed = ROT_270;
             }
-            else if (device_orientation == VALUE_270)
+            else if (device_orientation == ROT_270)
             {
-                rot_needed = VALUE_90;
+                rot_needed = ROT_90;
             }
-            else if (device_orientation == VALUE_180)
+            else if (device_orientation == ROT_180)
             {
-                rot_needed = VALUE_180;
+                rot_needed = ROT_180;
             }
             final boolean rotated_90_or_270 = (rot_needed == 90) || (rot_needed == 270);
 
@@ -4118,7 +4139,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     {
         float y = event.values[1];
 
-        if (x < VALUE_5 && x > -VALUE_5 && y > VALUE_5)
+        if (x < TILT_MIN && x > -TILT_MIN && y > TILT_MIN)
         {
             if (device_orientation != 0)
             {
@@ -4129,33 +4150,33 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 update_incoming_video_surface_rotation();
             }
         }
-        else if (x < -VALUE_5 && y < VALUE_5 && y > -VALUE_5)
+        else if (x < -TILT_MIN && y < TILT_MIN && y > -TILT_MIN)
         {
-            if (device_orientation != VALUE_90)
+            if (device_orientation != ROT_90)
             {
-                device_orientation = VALUE_90;
+                device_orientation = ROT_90;
                 //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
                 CameraWrapper.camera_video_rotate_angle = getRotation();
                 video_output_orentation_update();
                 update_incoming_video_surface_rotation();
             }
         }
-        else if (x < VALUE_5 && x > -VALUE_5 && y < -VALUE_5)
+        else if (x < TILT_MIN && x > -TILT_MIN && y < -TILT_MIN)
         {
-            if (device_orientation != VALUE_180)
+            if (device_orientation != ROT_180)
             {
-                device_orientation = VALUE_180;
+                device_orientation = ROT_180;
                 //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
                 CameraWrapper.camera_video_rotate_angle = getRotation();
                 video_output_orentation_update();
                 update_incoming_video_surface_rotation();
             }
         }
-        else if (x > VALUE_5 && y < VALUE_5 && y > -VALUE_5)
+        else if (x > TILT_MIN && y < TILT_MIN && y > -TILT_MIN)
         {
-            if (device_orientation != VALUE_270)
+            if (device_orientation != ROT_270)
             {
-                device_orientation = VALUE_270;
+                device_orientation = ROT_270;
                 //Log.d(TAG, "onSensorChanged:device_orientation=" + device_orientation);
                 CameraWrapper.camera_video_rotate_angle = getRotation();
                 video_output_orentation_update();
@@ -4393,10 +4414,10 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                 if (battery != null)
                 {
                     int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
-                    int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, VALUE_100);
+                    int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, BATTERY_SCALE_DEF);
                     if (level >= 0 && scale > 0)
                     {
-                        int pct = Math.round(level * VALUE_100F / scale);
+                        int pct = Math.round(level * PERCENT_F / scale);
                         call_status_battery.setText(pct + "%");
                     }
                 }
@@ -4419,7 +4440,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
 
                 String duration = format_timeduration_from_seconds(
-                        (System.currentTimeMillis() - Callstate.get().call_start_timestamp) / VALUE_1000);
+                        (System.currentTimeMillis() - Callstate.get().call_start_timestamp) / MS_PER_SEC);
                 right_left_text_1.setText(duration);
                 if (call_subtitle != null)
                 {
@@ -4679,12 +4700,12 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             update_audio_toggle_ui();
             box_right_volumeslider_01.setVisibility(View.VISIBLE);
             box_right_volumeslider_01.setAlpha(0f);
-            box_right_volumeslider_01.setTranslationX(dp(VALUE_24));
-            box_right_volumeslider_01.animate().alpha(1f).translationX(0f).setDuration(VALUE_160).start();
+            box_right_volumeslider_01.setTranslationX(dp(RAIL_SLIDE_DP));
+            box_right_volumeslider_01.animate().alpha(1f).translationX(0f).setDuration(RAIL_OPEN_MS).start();
 
             if (call_volume_handle != null)
             {
-                call_volume_handle.animate().alpha(0f).setDuration(VALUE_120).withEndAction(new Runnable()
+                call_volume_handle.animate().alpha(0f).setDuration(HANDLE_FADE_MS).withEndAction(new Runnable()
                 {
                     @Override
                     public void run()
@@ -4715,7 +4736,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             }
             if (box_right_volumeslider_01 != null)
             {
-                box_right_volumeslider_01.animate().alpha(0f).translationX(dp(VALUE_24)).setDuration(VALUE_140)
+                box_right_volumeslider_01.animate().alpha(0f).translationX(dp(RAIL_SLIDE_DP)).setDuration(RAIL_CLOSE_MS)
                         .withEndAction(new Runnable()
                         {
                             @Override
@@ -4732,7 +4753,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 call_volume_handle.setVisibility(View.VISIBLE);
                 call_volume_handle.setAlpha(0f);
-                call_volume_handle.animate().alpha(VALUE_0_9F).setDuration(VALUE_140).start();
+                call_volume_handle.animate().alpha(HANDLE_ALPHA).setDuration(RAIL_CLOSE_MS).start();
             }
         }
         catch (Exception e)
@@ -4920,7 +4941,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 position_volume_rail_for_preview();
                 call_volume_handle.setVisibility(View.VISIBLE);
-                call_volume_handle.setAlpha(VALUE_0_9F);
+                call_volume_handle.setAlpha(HANDLE_ALPHA);
             }
             else
             {
@@ -4946,9 +4967,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 percent = 0;
             }
-            if (percent > VALUE_100)
+            if (percent > PERCENT_MAX)
             {
-                percent = VALUE_100;
+                percent = PERCENT_MAX;
             }
             call_volume_percent.setText("" + percent + "%");
 
@@ -4987,7 +5008,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 // Not laid out yet. Retry a bounded number of times with a REAL
                 // delay; never re-post with 0 delay (that pegs the main thread).
-                if (volume_bubble_retries < VALUE_20)
+                if (volume_bubble_retries < BUBBLE_RETRY_MAX)
                 {
                     volume_bubble_retries++;
                     call_volume_percent.postDelayed(new Runnable()
@@ -5005,7 +5026,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             volume_bubble_retries = 0;
             final float center_x = (call_volume_rail.getWidth() - call_volume_percent.getWidth()) / 2f;
             call_volume_percent.setTranslationX(center_x);
-            call_volume_percent.setTranslationY(-(call_volume_percent.getHeight() + dp(VALUE_6)));
+            call_volume_percent.setTranslationY(-(call_volume_percent.getHeight() + dp(VOL_GAP_DP)));
         }
         catch (Exception e)
         {
@@ -5211,7 +5232,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                         BUFFER_DEQUEUE_FEEDER_TIMEOUT_US); // This method will return immediately if timeoutUs == 0
                 if (inputBufferIndex >= 0)
                 {
-                    int validLength = frame_width_px * frame_height_px * VALUE_3 / 2;
+                    int validLength = frame_width_px * frame_height_px * YUV420_NUM / 2;
                     if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
                     {
                         Log.i(DEBUG_VIDEO_CAPTURE_TAG, "feed_h264_encoder:inputBufferIndex=" + inputBufferIndex + " queuing validLength=" + validLength + " buf.length=" + buf.length + " ptsUsec=" + computePresentationTime(pts));
@@ -5393,7 +5414,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             /* Release MediaCodec buffer */
             mEncoder.releaseOutputBuffer(encoderStatus, false);
             ret.data = arr_h264_enc;
-            ret.pts = (info.presentationTimeUs / VALUE_1000);
+            ret.pts = (info.presentationTimeUs / US_PER_MS);
             if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
             {
                 Log.i(DEBUG_VIDEO_CAPTURE_TAG, "fetch_from_h264_encoder:returning data_len=" + ret.data_len + " has_sps_pps=" + (ret.sps_pps != null) + " pts=" + ret.pts + " flags=" + info.flags);
@@ -5412,9 +5433,9 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     {
         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
         {
-            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "computePresentationTime:ts=" + ts + " returning=" + ((System.currentTimeMillis() * VALUE_1000) + VALUE_10));
+            Log.i(DEBUG_VIDEO_CAPTURE_TAG, "computePresentationTime:ts=" + ts + " returning=" + ((System.currentTimeMillis() * US_PER_MS) + PTS_OFFSET_US));
         }
-        return (System.currentTimeMillis() * VALUE_1000) + VALUE_10;
+        return (System.currentTimeMillis() * US_PER_MS) + PTS_OFFSET_US;
     }
 
     static void reconfigure_h264_encoder(int bitrate_bits_per_second, int width, int height)
@@ -5429,11 +5450,11 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             try
             {
                 // change encoder bitrate only every x seconds max.
-                if ((encode_last_v_bitrate_change + VALUE_1000) < System.currentTimeMillis())
+                if ((encode_last_v_bitrate_change + MS_PER_SEC) < System.currentTimeMillis())
                 {
                     encode_last_v_bitrate_change = System.currentTimeMillis();
                     v_bitrate_bits_per_second = bitrate_bits_per_second;
-                    if (bitrate_bits_per_second >= VALUE_150)
+                    if (bitrate_bits_per_second >= BITRATE_MIN)
                     {
                         if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
                         {
@@ -5662,7 +5683,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             {
                 if (PREF__h264_encoder_use_intra_refresh)
                 {
-                    video_encoder_format.setInteger(MediaFormat.KEY_INTRA_REFRESH_PERIOD, VALUE_5);
+                    video_encoder_format.setInteger(MediaFormat.KEY_INTRA_REFRESH_PERIOD, INTRA_REFRESH_PERIOD);
                 }
             }
 
