@@ -258,10 +258,7 @@ public class HelperGroup
         // Log.i(TAG, "new_or_updated_group:" + "group_num=" + group_identifier);
         final GroupDB conf2 = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(group_identifier.toLowerCase());
         // group already exists -> update and connect
-        orma.updateGroupDB().
-                group_identifierEq(group_identifier.toLowerCase()).
-                privacy_state(privacy_state).
-                tox_group_number(group_num).execute();
+        DBHelperGroup.__db__set_group_privacy_and_number_by_group_id(group_identifier.toLowerCase(), privacy_state, group_num);
 
         try
         {

@@ -304,4 +304,22 @@ final class DBHelperGroup
                 pinned(new_pinned).
                 execute();
     }
+
+    /**
+     * update GroupDB
+     * set privacy_state, tox_group_number
+     * where group_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_privacy_and_number_by_group_id(
+            final String group_identifier,
+            final int new_privacy_state,
+            final long new_tox_group_number)
+    {
+        orma.updateGroupDB().
+                group_identifierEq(group_identifier).
+                privacy_state(new_privacy_state).
+                tox_group_number(new_tox_group_number).
+                execute();
+    }
 }
