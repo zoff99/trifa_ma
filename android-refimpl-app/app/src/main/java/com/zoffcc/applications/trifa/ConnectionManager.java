@@ -27,7 +27,7 @@ public class ConnectionManager extends BroadcastReceiver
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_0XFF888888 = 0xFF888888;
+    private static final int GREY_FALLBACK = 0xFF888888;
 
     private static final String TAG = "trifa.ConManager";
 
@@ -117,7 +117,7 @@ public class ConnectionManager extends BroadcastReceiver
             this.text = text;
             this.color = (value >= 0 && value < TRANSPORT_PALETTE.COLORS.length)
                     ? TRANSPORT_PALETTE.COLORS[value]
-                    : VALUE_0XFF888888; // fallback grey
+                    : GREY_FALLBACK; // fallback grey
         }
 
         public static NetworkTransportType fromInt(int value)
@@ -140,7 +140,7 @@ public class ConnectionManager extends BroadcastReceiver
             {
                 return TRANSPORT_PALETTE.COLORS[stateValue];
             }
-            return VALUE_0XFF888888;
+            return GREY_FALLBACK;
 
 
 
