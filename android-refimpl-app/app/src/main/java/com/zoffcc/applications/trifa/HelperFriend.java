@@ -917,9 +917,7 @@ public class HelperFriend
         //    {
                 try
                 {
-                    orma.deleteFromFriendList().
-                        tox_public_key_stringEq(friend_pubkey).
-                        execute();
+                    DBHelperFriend.__db__delete_friends_by_pubkey(friend_pubkey);
                 }
                 catch (Exception e)
                 {

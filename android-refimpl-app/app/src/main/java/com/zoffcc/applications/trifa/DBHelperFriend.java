@@ -80,4 +80,16 @@ final class DBHelperFriend
         orma.deleteFromFriendList().
                 execute();
     }
+
+    /**
+     * delete from FriendList
+     * where tox_public_key_string = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_friends_by_pubkey(final String tox_public_key_string)
+    {
+        orma.deleteFromFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                execute();
+    }
 }
