@@ -762,12 +762,7 @@ public class FriendListFragment extends Fragment
                 {
                     // reload friendlist
                     Log.i(TAG, "onResume:AA");
-                    List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
-                            is_relayNotEq(true).
-                            orderByTOX_CONNECTION_on_offDesc().
-                            orderByNotification_silentAsc().
-                            orderByLast_online_timestampDesc().
-                            toList();
+                    List<com.zoffcc.applications.sorm.FriendList> fl = DBHelperFriend.__db__list_friends_by_relay_not_sorted_online_silent(true);
 
                     add_friend_rows(fl);
 
@@ -887,12 +882,7 @@ public class FriendListFragment extends Fragment
     {
         // reload friendlist
         Log.i(TAG, "onResume:AA");
-        List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
-                is_relayNotEq(true).
-                orderByTOX_CONNECTION_on_offDesc().
-                orderByNotification_silentAsc().
-                orderByLast_online_timestampDesc().
-                toList();
+        List<com.zoffcc.applications.sorm.FriendList> fl = DBHelperFriend.__db__list_friends_by_relay_not_sorted_online_silent(true);
 
         if (fl != null)
         {
