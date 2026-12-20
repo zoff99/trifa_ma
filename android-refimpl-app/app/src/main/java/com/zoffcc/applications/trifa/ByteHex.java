@@ -13,12 +13,12 @@ public class ByteHex
 {
     private static final String TAG = "trifa.ByteHex";
 
-    private static final int VALUE_16 = 16;
-    private static final int VALUE_48 = 48;
-    private static final int VALUE_57 = 57;
-    private static final int VALUE_65 = 65;
-    private static final int VALUE_10 = 10;
-    private static final int VALUE_97 = 97;
+    private static final int HEX_BASE = 16;
+    private static final int CHAR_0 = 48;
+    private static final int CHAR_9 = 57;
+    private static final int CHAR_A_UP = 65;
+    private static final int HEX_A_VAL = 10;
+    private static final int CHAR_A_LOW = 97;
 
     public static byte[] bytebuffer_to_bytearray(ByteBuffer in)
     {
@@ -34,30 +34,30 @@ public class ByteHex
         // ascii:0 .. 9 -> byte:48 ..  57
         // ascii:A .. F -> byte:65 ..  70
         // ascii:a .. f -> byte:97 .. 102
-        if (VALUE_48 <= b1 && b1 <= VALUE_57)
+        if (CHAR_0 <= b1 && b1 <= CHAR_9)
         {
-            res = b1 - VALUE_48;
+            res = b1 - CHAR_0;
         }
         else if ('A' <= b1 && b1 <= 'F')
         {
-            res = b1 - VALUE_65 + VALUE_10;
+            res = b1 - CHAR_A_UP + HEX_A_VAL;
         }
         else if ('a' <= b1 && b1 <= 'f')
         {
-            res = b1 - VALUE_97 + VALUE_10;
+            res = b1 - CHAR_A_LOW + HEX_A_VAL;
         }
 
-        if (VALUE_48 <= b2 && b2 <= VALUE_57)
+        if (CHAR_0 <= b2 && b2 <= CHAR_9)
         {
-            res = res + ((b2 - VALUE_48) * VALUE_16);
+            res = res + ((b2 - CHAR_0) * HEX_BASE);
         }
         else if ('A' <= b2 && b2 <= 'F')
         {
-            res = res + ((b2 - VALUE_65 + VALUE_10) * VALUE_16);
+            res = res + ((b2 - CHAR_A_UP + HEX_A_VAL) * HEX_BASE);
         }
         else if ('a' <= b2 && b2 <= 'f')
         {
-            res = res + ((b2 - VALUE_97 + VALUE_10) * VALUE_16);
+            res = res + ((b2 - CHAR_A_LOW + HEX_A_VAL) * HEX_BASE);
         }
 
         return res;
