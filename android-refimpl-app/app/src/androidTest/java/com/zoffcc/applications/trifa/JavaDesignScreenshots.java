@@ -243,6 +243,8 @@ public class JavaDesignScreenshots
         go_to_main_list();
         tour_group_chat();
         go_to_main_list();
+        tour_share();
+        go_to_main_list();
         tour_dark_mode();
 
         Log.i(TAG, "design screenshot tour finished");
@@ -269,6 +271,9 @@ public class JavaDesignScreenshots
     /** Waiting for the files of the test friend: 120 tries, 2 seconds apart. */
     private static final long FILE_WAIT_MAX_LOOPS = 120;
     private static final long FILE_WAIT_LOOP_SECONDS = 2;
+
+    /** A photo for the share preview. It does not need to exist: the preview shows its name. */
+    private static final String EXAMPLE_PHOTO_URI = "file:///sdcard/Pictures/holiday_2026.jpg";
 
     /** A link for the link sheet. */
     private static final String EXAMPLE_LINK = "https://github.com/zoff99/trifa_ma";
@@ -1293,6 +1298,83 @@ public class JavaDesignScreenshots
                 back();
             }
         });
+    }
+
+    // ------------------------------------------------------------------
+    // share to TRIfA (friend picker with the preview of what is shared)
+    // ------------------------------------------------------------------
+
+    /** Starts the share screen like another app does. Nothing is sent: the picker is left with back. */
+    private static void start_share(final String type, final String text, final android.net.Uri stream)
+    {
+        final Activity activity = resumed_activity();
+        final Intent intent = new Intent(activity, ShareActivity.class);
+        intent.setAction(Intent.ACTION_SEND);
+        intent.setType(type);
+        if (text != null)
+        {
+            intent.putExtra(Intent.EXTRA_TEXT, text);
+        }
+        if (stream != null)
+        {
+            intent.putExtra(Intent.EXTRA_STREAM, stream);
+        }
+        activity.startActivity(intent);
+        wait_(WAIT_UI_SECONDS);
+        Espresso.closeSoftKeyboard();
+    }
+
+    private void tour_share()
+    {
+        step("share: text, picker", new Step()
+        {
+            @Override
+            public void run()
+            {
+                start_share("text/plain", "Look at this " + SEARCH_WORD + ": " + EXAMPLE_LINK, null);
+                shot("share_text_picker");
+            }
+        });
+
+        step("share: text, friend picked", new Step()
+        {
+            @Override
+            public void run()
+            {
+                // only picks the row: it is sent only with the button, which is not pressed
+                onView(first(withId(R.id.textViewName))).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("share_text_picker_picked");
+            }
+        });
+
+        step("share: picker search", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(withId(R.id.picker_search_button)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                onView(withId(R.id.picker_search_field)).perform(replaceText(MAIN_LIST_SEARCH_TEXT));
+                Espresso.closeSoftKeyboard();
+                wait_(WAIT_SHORT_SECONDS);
+                shot("share_picker_search");
+            }
+        });
+
+        go_to_main_list();
+
+        step("share: photo, picker", new Step()
+        {
+            @Override
+            public void run()
+            {
+                start_share("image/jpeg", null, android.net.Uri.parse(EXAMPLE_PHOTO_URI));
+                shot("share_photo_picker");
+            }
+        });
+
+        go_to_main_list();
     }
 
 
