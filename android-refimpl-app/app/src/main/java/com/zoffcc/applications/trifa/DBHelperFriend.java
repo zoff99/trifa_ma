@@ -311,4 +311,22 @@ final class DBHelperFriend
                 avatar_update_timestamp(new_avatar_update_timestamp).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set avatar_update, avatar_update_timestamp
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_avatar_update_by_pubkey(
+            final String tox_public_key_string,
+            final boolean new_avatar_update,
+            final long new_avatar_update_timestamp)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                avatar_update(new_avatar_update).
+                avatar_update_timestamp(new_avatar_update_timestamp).
+                execute();
+    }
 }

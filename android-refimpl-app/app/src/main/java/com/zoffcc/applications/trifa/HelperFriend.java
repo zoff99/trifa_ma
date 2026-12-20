@@ -591,10 +591,7 @@ public class HelperFriend
     {
         try
         {
-            orma.updateFriendList().tox_public_key_stringEq(friend_pubkey).
-                    avatar_update(avatar_update_value).
-                    avatar_update_timestamp(System.currentTimeMillis()).
-                    execute();
+            DBHelperFriend.__db__set_friend_avatar_update_by_pubkey(friend_pubkey, avatar_update_value, System.currentTimeMillis());
         }
         catch (Exception e)
         {
