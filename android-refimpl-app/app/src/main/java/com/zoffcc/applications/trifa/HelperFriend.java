@@ -270,10 +270,7 @@ public class HelperFriend
     // FLOW presence | in | db | persist friend status message -> FriendList
     synchronized static void update_friend_in_db_status_message(FriendList f)
     {
-        orma.updateFriendList().
-                tox_public_key_stringEq(f.tox_public_key_string).
-                status_message(f.status_message).
-                execute();
+        DBHelperFriend.__db__set_friend_status_message_by_pubkey(f.tox_public_key_string, f.status_message);
     }
 
     // FLOW presence | in | db | persist friend status -> FriendList

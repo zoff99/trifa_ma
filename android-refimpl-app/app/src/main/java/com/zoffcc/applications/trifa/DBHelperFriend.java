@@ -593,4 +593,20 @@ final class DBHelperFriend
                 push_url(new_push_url).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set status_message
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_status_message_by_pubkey(
+            final String tox_public_key_string,
+            final String new_status_message)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                status_message(new_status_message).
+                execute();
+    }
 }
