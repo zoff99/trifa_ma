@@ -657,4 +657,22 @@ final class DBHelperMessage
                 resend_count(new_resend_count).
                 execute();
     }
+
+    /**
+     * update Message
+     * set sent_push
+     * where tox_friendpubkey = ? and id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_sent_push_by_friend_pubkey_and_id(
+            final String tox_friendpubkey,
+            final long id,
+            final int new_sent_push)
+    {
+        orma.updateMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                idEq(id).
+                sent_push(new_sent_push).
+                execute();
+    }
 }

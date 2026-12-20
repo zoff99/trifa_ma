@@ -1305,11 +1305,7 @@ public class HelperMessage
 
             // Log.i(TAG, "update_message_in_db_sent_push_set:ts=" + sent_timestamp + " m=" + m);
 
-            orma.updateMessage().
-                    tox_friendpubkeyEq(friend_pubkey).
-                    idEq(m.id).
-                    sent_push(1).
-                    execute();
+            DBHelperMessage.__db__set_message_sent_push_by_friend_pubkey_and_id(friend_pubkey, m.id, 1);
 
             m.sent_push = 1;
 
