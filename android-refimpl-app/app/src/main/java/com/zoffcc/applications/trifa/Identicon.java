@@ -35,15 +35,14 @@ public class Identicon
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_12 = 12;
-    private static final float VALUE_0_3F = 0.3f;
-    private static final float VALUE_0_5F = 0.5f;
-    private static final int VALUE_40 = 40;
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_256 = 256;
-    private static final int VALUE_100 = 100;
-    private static final int VALUE_275 = 275;
-    private static final int VALUE_200 = 200;
+    private static final int COLOR_HEX_LEN = 12;
+    private static final float LIGHT_MIN = 0.3f;
+    private static final float SATURATION = 0.5f;
+    private static final int HASH_HEX_LEN = 40;
+    private static final int NIBBLE_BITS = 4;
+    private static final int PNG_QUALITY = 100;
+    private static final int IMAGE_PX = 275;
+    private static final int ICON_PX = 200;
 
     private static final String TAG = "trifa.Identicon";
 
@@ -85,13 +84,13 @@ public class Identicon
         {
             // 79d2cb856b57
             String hashpart_as_hex_string = bytesToHex(hash).toLowerCase().
-                    substring(bytesToHex(hash).length() - (VALUE_12 * (colorIndex + 1)), bytesToHex(hash).length() - (VALUE_12 * colorIndex));
+                    substring(bytesToHex(hash).length() - (COLOR_HEX_LEN * (colorIndex + 1)), bytesToHex(hash).length() - (COLOR_HEX_LEN * colorIndex));
 
             float hue = bytesToColor(hashpart_as_hex_string);
             // Log.i(TAG, "create_identicon:hue=" + hue);
 
-            float lig = (float) colorIndex / (float) COLORS + VALUE_0_3F; // 0.5 and 0.8
-            float sat = VALUE_0_5F;
+            float lig = (float) colorIndex / (float) COLORS + LIGHT_MIN; // 0.5 and 0.8
+            float sat = SATURATION;
 
             // Log.i(TAG, "create_identicon:sat=" + sat);
             // Log.i(TAG, "create_identicon:lig=" + lig);
@@ -108,7 +107,7 @@ public class Identicon
 
         ret.dot_color = new boolean[IDENTICON_ROWS][ACTIVE_COLS];
 
-        String first_20_hex_bytes = bytesToHex(hash).toLowerCase().substring(0, VALUE_40);
+        String first_20_hex_bytes = bytesToHex(hash).toLowerCase().substring(0, HASH_HEX_LEN);
         // Log.i(TAG, "create_identicon:20bytes=" + first_20_hex_bytes);
 
         // compute the block colors from the hash
@@ -145,7 +144,7 @@ public class Identicon
         for (int j = 0; j < bytes.length; j++)
         {
             int v = bytes[j] & 0xFF;
-            hexChars[j * 2] = hexArray[v >>> VALUE_4];
+            hexChars[j * 2] = hexArray[v >>> NIBBLE_BITS];
             hexChars[j * 2 + 1] = hexArray[v & 0x0F];
         }
         return new String(hexChars);
@@ -185,7 +184,7 @@ public class Identicon
         try
         {
             out = new info.guardianproject.iocipher.FileOutputStream(imageFile);
-            bitmap.compress(Bitmap.CompressFormat.PNG, VALUE_100, out);
+            bitmap.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, out);
             out.flush();
             out.close();
 
@@ -221,10 +220,10 @@ public class Identicon
     /** Part of create_avatar_identicon_for_pubkey(): draws the identicon into a bitmap. */
     private static void draw_identicon(final String pubkey, final Identicon.Identicon_data id_data) throws Exception
     {
-        int w = VALUE_275;
-        int h = VALUE_275;
-        int w_icon = VALUE_200;
-        int h_icon = VALUE_200;
+        int w = IMAGE_PX;
+        int h = IMAGE_PX;
+        int w_icon = ICON_PX;
+        int h_icon = ICON_PX;
         int w_offset = (w - w_icon) / 2;
         int h_offset = (h - h_icon) / 2;
 
