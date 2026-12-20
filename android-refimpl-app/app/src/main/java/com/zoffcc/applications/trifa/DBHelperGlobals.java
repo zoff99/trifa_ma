@@ -90,4 +90,18 @@ final class DBHelperGlobals
     {
         return orma.insertIntoTRIFADatabaseGlobalsNew(global_row);
     }
+
+    /**
+     * update TRIFADatabaseGlobalsNew
+     * set value
+     * where key = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_global_value_by_key(final String key, final String new_value)
+    {
+        orma.updateTRIFADatabaseGlobalsNew().
+                keyEq(key).
+                value(new_value).
+                execute();
+    }
 }

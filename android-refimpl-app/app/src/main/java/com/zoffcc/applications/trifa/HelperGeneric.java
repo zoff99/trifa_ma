@@ -727,7 +727,7 @@ public class HelperGeneric
                 // e.printStackTrace();
                 try
                 {
-                    orma.updateTRIFADatabaseGlobalsNew().keyEq(key).value(value).execute();
+                    DBHelperGlobals.__db__set_global_value_by_key(key, value);
                     Log.i(TAG, "set_g_opts:(UPDATE):key=" + key + " value=" + "xxxxxxxxxxxxxxx");
                 }
                 catch (Exception e2)
