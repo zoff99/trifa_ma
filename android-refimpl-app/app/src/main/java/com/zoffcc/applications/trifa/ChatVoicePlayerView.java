@@ -61,8 +61,8 @@ public class ChatVoicePlayerView extends LinearLayout
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final float VALUE_0_4F = 0.4f;
-    private static final int VALUE_1000 = 1000;
+    private static final float DISABLED_ALPHA = 0.4f;
+    private static final int MS_PER_SEC = 1000;
 
     private static final float[] SPEEDS = {1f, 1.5f, 2f};
     private static final long TICK_MS = 200;
@@ -278,7 +278,7 @@ public class ChatVoicePlayerView extends LinearLayout
         }
 
         play_button.setEnabled(!unsupported_source);
-        play_button.setAlpha(unsupported_source ? VALUE_0_4F : 1f);
+        play_button.setAlpha(unsupported_source ? DISABLED_ALPHA : 1f);
         update_play_icon();
 
         if ((path != null) && (!unsupported_source))
@@ -715,7 +715,7 @@ public class ChatVoicePlayerView extends LinearLayout
 
     static String format_time(long ms)
     {
-        long total_seconds = ms / VALUE_1000;
+        long total_seconds = ms / MS_PER_SEC;
         final long hours = total_seconds / 3600;
         final long minutes = (total_seconds % 3600) / 60;
         final long seconds = total_seconds % 60;
