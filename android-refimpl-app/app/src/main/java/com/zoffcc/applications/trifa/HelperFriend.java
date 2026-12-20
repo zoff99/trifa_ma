@@ -784,7 +784,7 @@ public class HelperFriend
 
         try
         {
-            orma.deleteFromFileDB().tox_public_key_stringEq(friend_pubkey).execute();
+            DBHelperFiletransfer.__db__delete_files_by_pubkey(friend_pubkey);
         }
         catch (Exception e)
         {

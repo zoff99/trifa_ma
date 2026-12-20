@@ -57,4 +57,16 @@ final class DBHelperFiletransfer
                 idEq(id).
                 count();
     }
+
+    /**
+     * delete from FileDB
+     * where tox_public_key_string = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_files_by_pubkey(final String tox_public_key_string)
+    {
+        orma.deleteFromFileDB().
+                tox_public_key_stringEq(tox_public_key_string).
+                execute();
+    }
 }
