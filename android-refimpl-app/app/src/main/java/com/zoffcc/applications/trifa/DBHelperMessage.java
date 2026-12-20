@@ -153,4 +153,16 @@ final class DBHelperMessage
                 orderBySent_timestamp_msAsc().
                 count();
     }
+
+    /**
+     * delete from Message
+     * where tox_friendpubkey = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_messages_by_friend_pubkey(final String tox_friendpubkey)
+    {
+        orma.deleteFromMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                execute();
+    }
 }

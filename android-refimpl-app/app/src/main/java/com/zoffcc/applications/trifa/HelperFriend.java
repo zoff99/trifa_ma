@@ -815,7 +815,7 @@ public class HelperFriend
             {
                 try
                 {
-                    orma.deleteFromMessage().tox_friendpubkeyEq(friend_pubkey).execute();
+                    DBHelperMessage.__db__delete_messages_by_friend_pubkey(friend_pubkey);
                 }
                 catch (Exception e)
                 {
