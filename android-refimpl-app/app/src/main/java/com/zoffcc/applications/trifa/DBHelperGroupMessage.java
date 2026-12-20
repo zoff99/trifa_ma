@@ -70,4 +70,19 @@ final class DBHelperGroupMessage
                 is_newEq(is_new).
                 count();
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ? and tox_group_peer_pubkey = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_group_messages_by_group_id_and_peer_pubkey(
+            final String group_identifier,
+            final String tox_group_peer_pubkey)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                tox_group_peer_pubkeyEq(tox_group_peer_pubkey).
+                count();
+    }
 }

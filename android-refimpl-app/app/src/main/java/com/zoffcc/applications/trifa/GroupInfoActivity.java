@@ -672,8 +672,7 @@ public class GroupInfoActivity extends AppCompatActivity
 
                     try
                     {
-                        num_str2 = "" + orma.selectFromGroupMessage().group_identifierEq(group_id).tox_group_peer_pubkeyEq(
-                                TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).count();
+                        num_str2 = "" + DBHelperGroupMessage.__db__count_group_messages_by_group_id_and_peer_pubkey(group_id, TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
                     }
                     catch (Exception e)
                     {
