@@ -667,7 +667,7 @@ public class HelperConference
                 conf_new.tox_conference_number = conference_number;
                 conf_new.conference_active = true;
                 //
-                orma.insertIntoConferenceDB(conf_new);
+                DBHelperConference.__db__insert_conference(conf_new);
                 Log.i(TAG, "new_or_updated_conference:+ADD+");
 
                 try

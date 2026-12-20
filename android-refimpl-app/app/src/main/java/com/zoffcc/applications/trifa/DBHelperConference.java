@@ -125,4 +125,13 @@ final class DBHelperConference
                 toList().
                 get(FIRST_ROW);
     }
+
+    /**
+     * inserts the row into ConferenceDB.
+     * returns: the row id of the new row.
+     */
+    static long __db__insert_conference(final com.zoffcc.applications.sorm.ConferenceDB conference_row)
+    {
+        return orma.insertIntoConferenceDB(conference_row);
+    }
 }
