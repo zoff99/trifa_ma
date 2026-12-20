@@ -45,10 +45,10 @@ public class ChatVoiceWaveformView extends View
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_3 = 3;
-    private static final float VALUE_0_18F = 0.18f;
-    private static final float VALUE_0_12F = 0.12f;
-    private static final int VALUE_6 = 6;
+    private static final int BAR_W_DP = 3;
+    private static final float AMP_DEF = 0.18f;
+    private static final float AMP_MIN = 0.12f;
+    private static final int HANDLE_RADIUS_DP = 6;
 
     interface OnScrubListener
     {
@@ -164,7 +164,7 @@ public class ChatVoiceWaveformView extends View
 
         final int bars = bar_count();
         float gap = dp(2);
-        float bar_w = dp(VALUE_3);
+        float bar_w = dp(BAR_W_DP);
         float total = bars * bar_w + (bars - 1) * gap;
         if (total > w)
         {
@@ -185,14 +185,14 @@ public class ChatVoiceWaveformView extends View
 
         for (int i = 0; i < bars; i++)
         {
-            float amp = VALUE_0_18F;
+            float amp = AMP_DEF;
             if ((peaks != null) && (i < peaks.length))
             {
                 amp = peaks[i];
             }
-            if (amp < VALUE_0_12F)
+            if (amp < AMP_MIN)
             {
-                amp = VALUE_0_12F;
+                amp = AMP_MIN;
             }
             if (amp > 1f)
             {
@@ -208,7 +208,7 @@ public class ChatVoiceWaveformView extends View
         if (scrubbing)
         {
             handle_paint.setColor(handle_color);
-            canvas.drawCircle(played_x, mid, dp(VALUE_6), handle_paint);
+            canvas.drawCircle(played_x, mid, dp(HANDLE_RADIUS_DP), handle_paint);
         }
     }
 
