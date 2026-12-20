@@ -45,4 +45,14 @@ final class DBHelperGroup
     private DBHelperGroup()
     {
     }
+
+    /**
+     * delete from GroupDB
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_groups()
+    {
+        orma.deleteFromGroupDB().
+                execute();
+    }
 }
