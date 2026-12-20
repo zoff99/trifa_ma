@@ -471,4 +471,20 @@ final class DBHelperFriend
                 last_online_timestamp(new_last_online_timestamp).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set last_online_timestamp_real
+     * where last_online_timestamp_real = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_last_online_real_by_last_online_real(
+            final long last_online_timestamp_real,
+            final long new_last_online_timestamp_real)
+    {
+        orma.updateFriendList().
+                last_online_timestamp_realEq(last_online_timestamp_real).
+                last_online_timestamp_real(new_last_online_timestamp_real).
+                execute();
+    }
 }

@@ -252,10 +252,7 @@ public class HelperFriend
 
                     try
                     {
-                        orma.updateFriendList().
-                                last_online_timestamp_realEq(LAST_ONLINE_TIMSTAMP_ONLINE_NOW).
-                                last_online_timestamp_real(System.currentTimeMillis()).
-                                execute();
+                        DBHelperFriend.__db__set_friend_last_online_real_by_last_online_real(LAST_ONLINE_TIMSTAMP_ONLINE_NOW, System.currentTimeMillis());
                     }
                     catch (Exception e)
                     {
