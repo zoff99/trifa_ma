@@ -44,7 +44,6 @@ import static com.zoffcc.applications.trifa.MainActivity.selected_messages;
 import static com.zoffcc.applications.trifa.MessageListActivity.onClick_message_helper;
 import static com.zoffcc.applications.trifa.MessageListActivity.onLongClick_message_helper;
 import static com.zoffcc.applications.trifa.TrifaToxService.MESSAGE_AUDIO_EXECUTOR;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
  * Incoming file transfer that has finished: either "canceled" (no file was
@@ -264,7 +263,7 @@ public class MessageListHolder_file_incoming_state_cancel extends RecyclerView.V
             final RecyclerView.Adapter<? extends RecyclerView.ViewHolder> adapter = getBindingAdapter();
 
             final String export_filename = SD_CARD_FILES_EXPORT_DIR + "/" + message.tox_friendpubkey + "/";
-            final FileDB file_ = (FileDB) orma.selectFromFileDB().idEq(message.filedb_id).get(0);
+            final FileDB file_ = (FileDB) DBHelperFiletransfer.__db__get_file_by_id_row(message.filedb_id);
 
             ProgressDialog progressDialog2 = null;
             try

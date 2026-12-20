@@ -1213,7 +1213,7 @@ public class HelperMessage
                     if (m.direction == TRIFA_FT_DIRECTION_INCOMING.value)
                     {
                         // received file: read it from the encrypted VFS
-                        FileDB file_ = (FileDB) orma.selectFromFileDB().idEq(m.filedb_id).get(0);
+                        FileDB file_ = (FileDB) DBHelperFiletransfer.__db__get_file_by_id_row(m.filedb_id);
                         f.vfs_path = file_.path_name + "/" + file_.file_name;
                         f.file_name = file_.file_name;
                     }

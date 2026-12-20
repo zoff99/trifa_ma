@@ -218,7 +218,7 @@ final class ChatFtOutgoingCard
             try
             {
                 final com.zoffcc.applications.sorm.FileDB file_db =
-                        (com.zoffcc.applications.sorm.FileDB) orma.selectFromFileDB().idEq(m.filedb_id).get(0);
+                        (com.zoffcc.applications.sorm.FileDB) DBHelperFiletransfer.__db__get_file_by_id_row(m.filedb_id);
                 if ((file_db != null) && (file_db.filesize > 0))
                 {
                     return file_db.filesize;

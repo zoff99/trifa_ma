@@ -93,4 +93,16 @@ final class DBHelperFiletransfer
                 tox_public_key_stringEq(tox_public_key_string).
                 execute();
     }
+
+    /**
+     * select from FileDB
+     * where id = ?
+     * returns: the first matching row (read with "limit 0,1"). throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.FileDB __db__get_file_by_id_row(final long id)
+    {
+        return orma.selectFromFileDB().
+                idEq(id).
+                get(FIRST_ROW);
+    }
 }
