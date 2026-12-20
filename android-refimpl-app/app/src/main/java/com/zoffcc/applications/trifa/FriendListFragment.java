@@ -759,10 +759,7 @@ public class FriendListFragment extends Fragment
                     add_friend_rows(fl);
 
                     // reload conferences
-                    List<com.zoffcc.applications.sorm.ConferenceDB> confs = orma.selectFromConferenceDB().
-                            orderByConference_activeDesc().
-                            orderByNotification_silentAsc().
-                            toList();
+                    List<com.zoffcc.applications.sorm.ConferenceDB> confs = DBHelperConference.__db__list_conferences_sorted();
 
                     add_conference_rows(confs);
 
@@ -893,10 +890,7 @@ public class FriendListFragment extends Fragment
         }
 
         // reload conferences
-        List<com.zoffcc.applications.sorm.ConferenceDB> confs = orma.selectFromConferenceDB().
-                orderByConference_activeDesc().
-                orderByNotification_silentAsc().
-                toList();
+        List<com.zoffcc.applications.sorm.ConferenceDB> confs = DBHelperConference.__db__list_conferences_sorted();
 
         if (confs != null)
         {
@@ -1252,10 +1246,7 @@ public class FriendListFragment extends Fragment
         // ------------- add rest of friends (with new messages) -------------
 
         // ------------- add conferences (with new messages) -------------
-        List<com.zoffcc.applications.sorm.ConferenceDB> confsm = orma.selectFromConferenceDB().
-                orderByConference_activeDesc().
-                orderByNotification_silentAsc().
-                toList();
+        List<com.zoffcc.applications.sorm.ConferenceDB> confsm = DBHelperConference.__db__list_conferences_sorted();
 
         if (confsm != null)
         {
@@ -1368,10 +1359,7 @@ public class FriendListFragment extends Fragment
         // ------------- add rest of friends  -------------
 
         // ------------- add conferences -------------
-        List<com.zoffcc.applications.sorm.ConferenceDB> confs = orma.selectFromConferenceDB().
-                orderByConference_activeDesc().
-                orderByNotification_silentAsc().
-                toList();
+        List<com.zoffcc.applications.sorm.ConferenceDB> confs = DBHelperConference.__db__list_conferences_sorted();
         return confs;
     }
 

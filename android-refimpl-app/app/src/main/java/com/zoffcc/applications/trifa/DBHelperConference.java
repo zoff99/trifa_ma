@@ -162,4 +162,17 @@ final class DBHelperConference
                 conference_identifierEq(conference_identifier).
                 toList();
     }
+
+    /**
+     * select from ConferenceDB
+     * order by conference_active desc, notification_silent asc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.ConferenceDB> __db__list_conferences_sorted()
+    {
+        return orma.selectFromConferenceDB().
+                orderByConference_activeDesc().
+                orderByNotification_silentAsc().
+                toList();
+    }
 }
