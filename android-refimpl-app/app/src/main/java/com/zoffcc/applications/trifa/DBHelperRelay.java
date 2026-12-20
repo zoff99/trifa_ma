@@ -153,4 +153,19 @@ final class DBHelperRelay
     {
         return orma.insertIntoRelayListDB(relay_row);
     }
+
+    /**
+     * select from BootstrapNodeEntryDB
+     * where udp_node = ?
+     * order by num asc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.BootstrapNodeEntryDB> __db__list_bootstrap_nodes_by_udp_node_sorted(
+            final boolean udp_node)
+    {
+        return orma.selectFromBootstrapNodeEntryDB().
+                udp_nodeEq(udp_node).
+                orderByNumAsc().
+                toList();
+    }
 }

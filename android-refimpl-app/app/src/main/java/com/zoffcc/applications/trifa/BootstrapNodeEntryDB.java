@@ -32,7 +32,6 @@ import static com.zoffcc.applications.trifa.MainActivity.PREF__orbot_enabled;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.bootstrap_node_list;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.tcprelay_node_list;
 import static com.zoffcc.applications.trifa.TorHelper.TorResolve;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 @Table
 public class BootstrapNodeEntryDB extends com.zoffcc.applications.sorm.BootstrapNodeEntryDB
@@ -305,7 +304,7 @@ public class BootstrapNodeEntryDB extends com.zoffcc.applications.sorm.Bootstrap
         // fill tcprelay_node_list with values from DB -----------------
         try
         {
-            tcprelay_node_list.addAll(orma.selectFromBootstrapNodeEntryDB().udp_nodeEq(false).orderByNumAsc().toList());
+            tcprelay_node_list.addAll(DBHelperRelay.__db__list_bootstrap_nodes_by_udp_node_sorted(false));
             Log.i(TAG, "get_tcprelay_nodelist_from_db:tcprelay_node_list.addAll " + tcprelay_node_list);
 
             if (PREF__orbot_enabled)
@@ -351,7 +350,7 @@ public class BootstrapNodeEntryDB extends com.zoffcc.applications.sorm.Bootstrap
         // fill bootstrap_node_list with values from DB -----------------
         try
         {
-            bootstrap_node_list.addAll(orma.selectFromBootstrapNodeEntryDB().udp_nodeEq(true).orderByNumAsc().toList());
+            bootstrap_node_list.addAll(DBHelperRelay.__db__list_bootstrap_nodes_by_udp_node_sorted(true));
             Log.i(TAG, "get_udp_nodelist_from_db:bootstrap_node_list.addAll");
 
             if (PREF__orbot_enabled)
