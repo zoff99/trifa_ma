@@ -440,12 +440,7 @@ public class MessageListFragment extends Fragment
                          The LIKE operator is case sensitive by default for unicode characters that are beyond
                          the ASCII range. For example, the expression 'a' LIKE 'A' is TRUE but 'æ' LIKE 'Æ' is FALSE
                          */
-                            data_values = orma.selectFromMessage().tox_friendpubkeyEq(
-                                    tox_friend_get_public_key__wrapper(current_friendnum)).
-                                    orderBySent_timestampAsc().
-                                    orderBySent_timestamp_msAsc().
-                                    textLike(get_sqlite_search_string(search_messages_text)).
-                                    toList();
+                            data_values = DBHelperMessage.__db__list_messages_by_friend_pubkey_and_text_like_sorted(tox_friend_get_public_key__wrapper(current_friendnum), get_sqlite_search_string(search_messages_text));
                         }
                     }
                 }
@@ -960,12 +955,7 @@ public class MessageListFragment extends Fragment
                  The LIKE operator is case sensitive by default for unicode characters that are beyond
                  the ASCII range. For example, the expression 'a' LIKE 'A' is TRUE but 'æ' LIKE 'Æ' is FALSE
                  */
-                ml = orma.selectFromMessage().
-                        tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
-                        orderBySent_timestampAsc().
-                        orderBySent_timestamp_msAsc().
-                        textLike(get_sqlite_search_string(search_messages_text)).
-                        toList();
+                ml = DBHelperMessage.__db__list_messages_by_friend_pubkey_and_text_like_sorted(tox_friend_get_public_key__wrapper(current_friendnum), get_sqlite_search_string(search_messages_text));
             }
         }
         DebugLog.perf_log(TAG, "friend/query:select-full-or-search rows=" + ((ml != null) ? ml.size() : -1) + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms (total " + (SystemClock.elapsedRealtime() - perf_t0) + "ms)");
