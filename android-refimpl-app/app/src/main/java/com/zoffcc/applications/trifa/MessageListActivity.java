@@ -1652,7 +1652,7 @@ public class MessageListActivity extends AppCompatActivity
         //            Log.d(TAG, "Clicked on emoji");
         //        }})
 
-        emojiPopup = EmojiPopup.Builder.fromRootView(rootView).setOnEmojiBackspaceClickListener(
+        emojiPopup = ChatUI.emojiPickerBuilder(rootView).setOnEmojiBackspaceClickListener(
                 new OnEmojiBackspaceClickListener()
                 {
                     @Override
@@ -1693,7 +1693,6 @@ public class MessageListActivity extends AppCompatActivity
                 // Log.d(TAG, "Closed soft keyboard");
             }
         }).
-                setBackgroundColor(getResources().getColor(R.color.md_grey_800)).
                 build(ml_new_message);
     }
 
