@@ -673,9 +673,7 @@ public class FriendListFragment extends Fragment
                     {
                         // who_invited__tox_public_key_stringEq(cc.who_invited__tox_public_key_string).
                         // and().
-                        final ConferenceDB conf2 = (ConferenceDB) orma.selectFromConferenceDB().
-                                conference_identifierEq(cc.conference_identifier).
-                                toList().get(0);
+                        final ConferenceDB conf2 = (ConferenceDB) DBHelperConference.__db__get_conference_by_conference_id(cc.conference_identifier);
 
                         if (conf2 != null)
                         {

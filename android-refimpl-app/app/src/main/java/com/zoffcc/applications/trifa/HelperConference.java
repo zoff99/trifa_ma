@@ -274,9 +274,7 @@ public class HelperConference
     {
         try
         {
-            return (orma.selectFromConferenceDB().
-                    conference_identifierEq(conference_identifier).
-                    toList().get(0).conference_active);
+            return (DBHelperConference.__db__get_conference_by_conference_id(conference_identifier).conference_active);
         }
         catch (Exception e)
         {
@@ -628,8 +626,7 @@ public class HelperConference
         try
         {
             // Log.i(TAG, "new_or_updated_conference:" + "conference_number=" + conference_identifier);
-            final ConferenceDB conf2 = (ConferenceDB) orma.selectFromConferenceDB().
-                    conference_identifierEq(conference_identifier).toList().get(0);
+            final ConferenceDB conf2 = (ConferenceDB) DBHelperConference.__db__get_conference_by_conference_id(conference_identifier);
             // conference already exists -> update and connect
             orma.updateConferenceDB().
                     conference_identifierEq(conference_identifier).
@@ -640,8 +637,7 @@ public class HelperConference
             try
             {
                 Log.i(TAG, "new_or_updated_conference:*update*");
-                final ConferenceDB conf3 = (ConferenceDB) orma.selectFromConferenceDB().
-                        conference_identifierEq(conference_identifier).toList().get(0);
+                final ConferenceDB conf3 = (ConferenceDB) DBHelperConference.__db__get_conference_by_conference_id(conference_identifier);
                 // update or add to "friendlist"
                 CombinedFriendsAndConferences cc = new CombinedFriendsAndConferences();
                 cc.is_friend = COMBINED_IS_CONFERENCE;

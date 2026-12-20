@@ -86,9 +86,7 @@ public class ConferenceInfoActivity extends AppCompatActivity
 
         try
         {
-            String conference_name = orma.selectFromConferenceDB().
-                    conference_identifierEq(conf_id.toLowerCase()).
-                    toList().get(0).name;
+            String conference_name = DBHelperConference.__db__get_conference_by_conference_id(conf_id.toLowerCase()).name;
             this_title.setText(conference_name);
             conf_title_hero.setText(conference_name);
         }
