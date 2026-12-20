@@ -60,11 +60,11 @@ public class GroupGroupAudioService extends Service
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_5 = 5;
-    private static final int VALUE_1000000 = 1000000;
-    private static final int VALUE_5000 = 5000;
-    private static final int VALUE_50 = 50;
-    private static final int VALUE_999 = 999;
+    private static final int SLEEP_DRIFT_MAX_MS = 5;
+    private static final int NS_PER_MS = 1000000;
+    private static final int SLEEP_TRIM_NS = 5000;
+    private static final int ICON_DP = 50;
+    private static final int SEND_RES_ERR = 999;
 
     static final String TAG = "trifa.GRService";
     static String group_id = "-1";
@@ -304,12 +304,12 @@ public class GroupGroupAudioService extends Service
                             {
                                 sleep_millis_current = 1;
                             }
-                            else if (sleep_millis_current > sleep_millis + VALUE_5)
+                            else if (sleep_millis_current > sleep_millis + SLEEP_DRIFT_MAX_MS)
                             {
-                                sleep_millis_current = sleep_millis + VALUE_5;
+                                sleep_millis_current = sleep_millis + SLEEP_DRIFT_MAX_MS;
                             }
 
-                            Thread.sleep(sleep_millis_current - 1, (VALUE_1000000 - VALUE_5000)); // sleep
+                            Thread.sleep(sleep_millis_current - 1, (NS_PER_MS - SLEEP_TRIM_NS)); // sleep
                         }
                     }
                     catch (Exception e)
@@ -383,10 +383,10 @@ public class GroupGroupAudioService extends Service
         ngc_chronometer_base2 = SystemClock.elapsedRealtime();
 
         Drawable d_pause = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_pause).backgroundColor(
-                Color.TRANSPARENT).sizeDp(VALUE_50);
+                Color.TRANSPARENT).sizeDp(ICON_DP);
 
         Drawable d_stop = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_stop).backgroundColor(
-                Color.TRANSPARENT).sizeDp(VALUE_50);
+                Color.TRANSPARENT).sizeDp(ICON_DP);
 
         try
         {
@@ -488,7 +488,7 @@ public class GroupGroupAudioService extends Service
             }
         }
         GroupGroupAudioService.group_id = "-1";
-        AudioRecording.global_audio_group_send_res = -VALUE_999;
+        AudioRecording.global_audio_group_send_res = -SEND_RES_ERR;
 
         try
         {
