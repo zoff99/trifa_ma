@@ -17,7 +17,7 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.TOXIRC_TOKTOK_IRC_USER_
  */
 final class GroupToxircNames
 {
-    private static final int VALUE_3 = 3;
+    private static final int IRC_TEXT_LEN_MIN = 3;
 
     private GroupToxircNames()
     {
@@ -121,7 +121,7 @@ final class GroupToxircNames
                     if (ret.tox_peerpubkey.equals(TOXIRC_TOKTOK_IRC_USER_PUBKEY) && ret.changed)
                     {
                         // toktok irc messages will be displayed in a special way
-                        if (ret.text.length() > (VALUE_3 + 1))
+                        if (ret.text.length() > (IRC_TEXT_LEN_MIN + 1))
                         {
                             if (ret.text.startsWith("<"))
                             {
@@ -181,7 +181,7 @@ final class GroupToxircNames
             if (m.tox_group_peer_pubkey.equals(TOXIRC_NGC_PUBKEY))
             {
                 // toxirc messages will be displayed in a special way
-                if (m.text.length() > (VALUE_3 + 1))
+                if (m.text.length() > (IRC_TEXT_LEN_MIN + 1))
                 {
                     if (m.text.startsWith("<"))
                     {
