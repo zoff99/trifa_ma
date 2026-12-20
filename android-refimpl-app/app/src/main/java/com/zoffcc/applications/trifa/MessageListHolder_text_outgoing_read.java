@@ -35,15 +35,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import static com.zoffcc.applications.trifa.HelperFriend.get_friend_msgv3_capability;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__global_font_size;
 import static com.zoffcc.applications.trifa.MainActivity.selected_messages;
 import static com.zoffcc.applications.trifa.MessageListActivity.onClick_message_helper;
 import static com.zoffcc.applications.trifa.MessageListActivity.onLongClick_message_helper;
 import static com.zoffcc.applications.trifa.MessageListFragment.search_messages_text;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGES_TIMEDELTA_NO_TIMESTAMP_MS;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_EMOJI_ONLY_EMOJI_SIZE;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_EMOJI_SIZE;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_TEXT_SIZE;
 
 public class MessageListHolder_text_outgoing_read extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
@@ -162,7 +158,7 @@ public class MessageListHolder_text_outgoing_read extends RecyclerView.ViewHolde
         {
             message_ = m;
 
-            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.get(TextSizes.MESSAGE_TEXT_SP));
 
             // gray background while this message is selected
             is_selected = ChatUI.bind_selection_highlight(layout_message_container, selected_messages, m.id);
@@ -217,11 +213,11 @@ public class MessageListHolder_text_outgoing_read extends RecyclerView.ViewHolde
             if (MessagelistAdapter.is_only_emojis_for_row(getAdapterPosition(), m.text))
             {
                 // text consits only of emojis -> increase size
-                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
+                textView.setEmojiSize((int) dp2px(TextSizes.get(TextSizes.MESSAGE_EMOJI_ONLY_DP)));
             }
             else
             {
-                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_SIZE[PREF__global_font_size]));
+                textView.setEmojiSize((int) dp2px(TextSizes.get(TextSizes.MESSAGE_EMOJI_DP)));
             }
 
             if ((search_messages_text == null) || (search_messages_text.length() == 0))

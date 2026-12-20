@@ -6,8 +6,6 @@ import android.view.ViewGroup;
 
 import com.luseen.autolinklibrary.EmojiTextViewLinks;
 
-import static com.zoffcc.applications.trifa.MainActivity.PREF__global_font_size;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_TEXT_SIZE;
 
 /**
  * Fills the "load all messages" card at the top of a chat. Shared by the friend, group and conference message lists.
@@ -51,7 +49,7 @@ final class ChatPagingRow
                 }
             }
 
-            final int title_size_sp = MESSAGE_TEXT_SIZE[PREF__global_font_size];
+            final int title_size_sp = TextSizes.get(TextSizes.MESSAGE_TEXT_SP);
             title_view.setTextSize(TypedValue.COMPLEX_UNIT_SP, title_size_sp);
             // plain text on purpose: with link handling the text would swallow the tap
             title_view.setText(title);

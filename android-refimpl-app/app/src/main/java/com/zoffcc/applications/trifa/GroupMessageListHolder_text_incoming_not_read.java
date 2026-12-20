@@ -46,13 +46,9 @@ import static com.zoffcc.applications.trifa.ColorHelper.hash_to_bucket;
 import static com.zoffcc.applications.trifa.ColorHelper.lightenColor;
 import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_peer_get_name__wrapper;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__global_font_size;
 import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.CONFERENCE_CHAT_BG_CORNER_RADIUS_IN_PX;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGES_TIMEDELTA_NO_TIMESTAMP_MS;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_EMOJI_ONLY_EMOJI_SIZE;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_EMOJI_SIZE;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_TEXT_SIZE;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_SYSTEM_MESSAGE_PEER_CHATCOLOR;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY;
 
@@ -190,7 +186,7 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
     {
         try
         {
-            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, MESSAGE_TEXT_SIZE[PREF__global_font_size]);
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.get(TextSizes.MESSAGE_TEXT_SP));
 
             // Log.i(TAG, "have_avatar_for_pubkey:0000:==========================");
 
@@ -223,11 +219,11 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
             if (GroupMessagelistAdapter.is_only_emojis_for_row(getAdapterPosition(), message__text))
             {
                 // text consits only of emojis -> increase size
-                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_ONLY_EMOJI_SIZE[PREF__global_font_size]));
+                textView.setEmojiSize((int) dp2px(TextSizes.get(TextSizes.MESSAGE_EMOJI_ONLY_DP)));
             }
             else
             {
-                textView.setEmojiSize((int) dp2px(MESSAGE_EMOJI_SIZE[PREF__global_font_size]));
+                textView.setEmojiSize((int) dp2px(TextSizes.get(TextSizes.MESSAGE_EMOJI_DP)));
             }
         }
         catch (Exception e)
