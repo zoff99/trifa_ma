@@ -44,7 +44,6 @@ import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.documentfile.provider.DocumentFile;
 
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
  * Design B confirmation sheet shown before images are sent to an NGC group.
@@ -155,9 +154,7 @@ final class GroupImageSendConfirm
                 String group_name = groupid_local;
                 try
                 {
-                    final GroupDB g = (GroupDB) orma.selectFromGroupDB().
-                            group_identifierEq(groupid_local.toLowerCase()).
-                            toList().get(0);
+                    final GroupDB g = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(groupid_local.toLowerCase());
                     if ((g != null) && (g.name != null) && (g.name.length() > 0))
                     {
                         group_name = g.name;

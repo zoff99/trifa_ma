@@ -277,9 +277,7 @@ public class GroupInfoActivity extends AppCompatActivity
 
             try
             {
-                final int privacy_state = orma.selectFromGroupDB().
-                        group_identifierEq(group_id.toLowerCase()).
-                        toList().get(0).privacy_state;
+                final int privacy_state = DBHelperGroup.__db__get_group_by_group_id(group_id.toLowerCase()).privacy_state;
 
                 if (privacy_state == ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PUBLIC.value)
                 {
@@ -507,9 +505,7 @@ public class GroupInfoActivity extends AppCompatActivity
     {
         try
         {
-            String group_name = orma.selectFromGroupDB().
-                    group_identifierEq(group_id.toLowerCase()).
-                    toList().get(0).name;
+            String group_name = DBHelperGroup.__db__get_group_by_group_id(group_id.toLowerCase()).name;
             this_title.setText(group_name);
             ((TextView) findViewById(R.id.group_title_hero)).setText(group_name);
         }

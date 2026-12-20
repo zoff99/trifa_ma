@@ -256,8 +256,7 @@ public class HelperGroup
     private static void update_existing_group(final long group_num, final String group_identifier, final int privacy_state) throws Exception
     {
         // Log.i(TAG, "new_or_updated_group:" + "group_num=" + group_identifier);
-        final GroupDB conf2 = (GroupDB) orma.selectFromGroupDB().
-                group_identifierEq(group_identifier.toLowerCase()).toList().get(0);
+        final GroupDB conf2 = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(group_identifier.toLowerCase());
         // group already exists -> update and connect
         orma.updateGroupDB().
                 group_identifierEq(group_identifier.toLowerCase()).
@@ -267,8 +266,7 @@ public class HelperGroup
         try
         {
             Log.i(TAG, "new_or_updated_group:*update*");
-            final GroupDB conf3 = (GroupDB) orma.selectFromGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).toList().get(0);
+            final GroupDB conf3 = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(group_identifier.toLowerCase());
             // update or add to "friendlist"
             CombinedFriendsAndConferences cc = new CombinedFriendsAndConferences();
             cc.is_friend = COMBINED_IS_GROUP;
@@ -289,8 +287,7 @@ public class HelperGroup
         {
             final String group_identifier = tox_group_by_groupnum__wrapper(group_num);
             Log.i(TAG, "new_or_updated_group:*update*");
-            final GroupDB conf3 = (GroupDB) orma.selectFromGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).toList().get(0);
+            final GroupDB conf3 = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(group_identifier.toLowerCase());
             // update in "friendlist"
             CombinedFriendsAndConferences cc = new CombinedFriendsAndConferences();
             cc.is_friend = COMBINED_IS_GROUP;
@@ -545,9 +542,7 @@ public class HelperGroup
     {
         try
         {
-            return (orma.selectFromGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).
-                    toList().get(0).group_we_left);
+            return (DBHelperGroup.__db__get_group_by_group_id(group_identifier.toLowerCase()).group_we_left);
         }
         catch (Exception e)
         {
@@ -592,9 +587,7 @@ public class HelperGroup
     {
         try
         {
-            return (orma.selectFromGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).
-                    toList().get(0).group_active);
+            return (DBHelperGroup.__db__get_group_by_group_id(group_identifier.toLowerCase()).group_active);
         }
         catch (Exception e)
         {
@@ -763,8 +756,7 @@ public class HelperGroup
     {
         try
         {
-            final GroupDB conf3 = (GroupDB) orma.selectFromGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).toList().get(0);
+            final GroupDB conf3 = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(group_identifier.toLowerCase());
 
             CombinedFriendsAndConferences cc = new CombinedFriendsAndConferences();
             cc.is_friend = COMBINED_IS_GROUP;
@@ -898,7 +890,7 @@ public class HelperGroup
             try
             {
                 group_id = tox_group_by_groupnum__wrapper(group_number);
-                group_temp = (GroupDB) orma.selectFromGroupDB().group_identifierEq(group_id.toLowerCase()).toList().get(0);
+                group_temp = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(group_id.toLowerCase());
             }
             catch(Exception ignored)
             {
@@ -1077,9 +1069,7 @@ public class HelperGroup
         try
         {
             group_id = tox_group_by_groupnum__wrapper(group_number);
-            group_temp = (GroupDB) orma.selectFromGroupDB().
-                    group_identifierEq(group_id.toLowerCase()).
-                    toList().get(0);
+            group_temp = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(group_id.toLowerCase());
         }
         catch (Exception e)
         {
@@ -1916,8 +1906,7 @@ public class HelperGroup
                     set_group_active(group_identifier);
                     try
                     {
-                        final GroupDB conf3 = (GroupDB) orma.selectFromGroupDB().group_identifierEq(
-                                group_identifier.toLowerCase()).toList().get(0);
+                        final GroupDB conf3 = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(group_identifier.toLowerCase());
                         CombinedFriendsAndConferences cc = new CombinedFriendsAndConferences();
                         cc.is_friend = COMBINED_IS_CONFERENCE;
                         cc.group_item = (GroupDB) GroupDB.deep_copy(conf3);
@@ -1966,9 +1955,7 @@ public class HelperGroup
             try
             {
                 group_id = tox_group_by_groupnum__wrapper(group_number);
-                group_temp = (GroupDB) orma.selectFromGroupDB().
-                        group_identifierEq(group_id.toLowerCase()).
-                        toList().get(0);
+                group_temp = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(group_id.toLowerCase());
             }
             catch (Exception ignored)
             {
@@ -3002,9 +2989,7 @@ public class HelperGroup
         {
             try
             {
-                group_temp = (GroupDB) orma.selectFromGroupDB().
-                        group_identifierEq(group_id.toLowerCase()).
-                        toList().get(0);
+                group_temp = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(group_id.toLowerCase());
             }
             catch (Exception ignored)
             {

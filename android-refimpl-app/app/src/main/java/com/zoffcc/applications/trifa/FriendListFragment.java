@@ -614,9 +614,7 @@ public class FriendListFragment extends Fragment
                     {
                         // who_invited__tox_public_key_stringEq(cc.who_invited__tox_public_key_string).
                         // and().
-                        final GroupDB conf2 = (GroupDB) orma.selectFromGroupDB().
-                                group_identifierEq(cc.group_identifier.toLowerCase()).
-                                toList().get(0);
+                        final GroupDB conf2 = (GroupDB) DBHelperGroup.__db__get_group_by_group_id(cc.group_identifier.toLowerCase());
 
                         if (conf2 != null)
                         {

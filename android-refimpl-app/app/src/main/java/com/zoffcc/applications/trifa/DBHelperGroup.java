@@ -67,4 +67,17 @@ final class DBHelperGroup
                 group_identifierEq(group_identifier).
                 execute();
     }
+
+    /**
+     * select from GroupDB
+     * where group_identifier = ?
+     * returns: the first matching row. throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.GroupDB __db__get_group_by_group_id(final String group_identifier)
+    {
+        return orma.selectFromGroupDB().
+                group_identifierEq(group_identifier).
+                toList().
+                get(FIRST_ROW);
+    }
 }
