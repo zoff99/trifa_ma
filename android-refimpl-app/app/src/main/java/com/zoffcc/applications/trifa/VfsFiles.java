@@ -25,9 +25,9 @@ public class VfsFiles
 {
     private static final String TAG = "trifa.VfsFiles";
 
-    private static final int VALUE_16 = 16;
-    private static final int VALUE_32 = 32;
-    private static final double VALUE_10000D = 10000d;
+    private static final int HEX_BASE = 16;
+    private static final int MD5_HEX_LEN = 32;
+    private static final double RAND_RANGE = 10000d;
     private static final int BUFFER_SIZE_1024 = 1024;
     private static final int BUFFER_SIZE_8192 = 8192;
 
@@ -107,10 +107,10 @@ public class VfsFiles
             java.security.MessageDigest md5_ = java.security.MessageDigest.getInstance("MD5");
             byte[] md5_digest = md5_.digest((filesize + ":" + filename_with_path).getBytes());
             BigInteger bigInt = new BigInteger(1, md5_digest);
-            StringBuilder hashtext = new StringBuilder(bigInt.toString(VALUE_16));
+            StringBuilder hashtext = new StringBuilder(bigInt.toString(HEX_BASE));
 
             // Now we need to zero pad it if you actually want the full 32 chars.
-            while (hashtext.length() < VALUE_32)
+            while (hashtext.length() < MD5_HEX_LEN)
             {
                 hashtext.insert(0, "0");
             }
@@ -122,7 +122,7 @@ public class VfsFiles
         {
             e.printStackTrace();
             Log.i(TAG, "get_uniq_tmp_filename:EE:" + e.getMessage());
-            ret = "temp__" + System.currentTimeMillis() + (int) (Math.random() * VALUE_10000D);
+            ret = "temp__" + System.currentTimeMillis() + (int) (Math.random() * RAND_RANGE);
         }
 
         return ret;
