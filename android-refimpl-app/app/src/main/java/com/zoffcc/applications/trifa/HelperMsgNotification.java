@@ -52,10 +52,10 @@ public class HelperMsgNotification
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_100000 = 100000;
-    private static final int VALUE_500 = 500;
-    private static final int VALUE_100 = 100;
-    private static final int VALUE_300 = 300;
+    private static final int REQ_CODE_RANGE = 100000;
+    private static final int LED_MS = 500;
+    private static final int VIBRATE_WAIT_MS = 100;
+    private static final int VIBRATE_MS = 300;
 
     private static final String TAG = "trifa.Hlp.Noti";
 
@@ -251,7 +251,7 @@ public class HelperMsgNotification
                     notificationIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                     notificationIntent.putExtra("CLEAR_NEW_MESSAGE_NOTIFICATION", "1");
 
-                    int requestCode = (int) (System.currentTimeMillis() % VALUE_100000);
+                    int requestCode = (int) (System.currentTimeMillis() % REQ_CODE_RANGE);
                     PendingIntent pendingIntent = PendingIntent.getActivity(
                             context_s,
                             requestCode,
@@ -386,7 +386,7 @@ public class HelperMsgNotification
 
                             // FIX: Replaced the Math.random() action hack with a proper unique request code.
                             // This is the official Android way to force a PendingIntent to update without memory leaks.
-                            int requestCode = (int) (System.currentTimeMillis() % VALUE_100000);
+                            int requestCode = (int) (System.currentTimeMillis() % REQ_CODE_RANGE);
                             show_notification(notificationIntent, requestCode);
                         }
                     }
@@ -430,14 +430,14 @@ public class HelperMsgNotification
                 // Pre-O manual sound/vibrate/lights
                 if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O)
                 {
-                    b.setLights(Color.parseColor("#ffce00"), VALUE_500, VALUE_500);
+                    b.setLights(Color.parseColor("#ffce00"), LED_MS, LED_MS);
                     if (PREF__notification_sound)
                     {
                         b.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
                     }
                     if (PREF__notification_vibrate)
                     {
-                        b.setVibrate(new long[]{VALUE_100, VALUE_300});
+                        b.setVibrate(new long[]{VIBRATE_WAIT_MS, VIBRATE_MS});
                     }
                 }
 
