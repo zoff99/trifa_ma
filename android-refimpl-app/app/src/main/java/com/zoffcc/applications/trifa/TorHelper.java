@@ -85,11 +85,11 @@ public class TorHelper
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_90 = 90;
+    private static final int SOCKS_GRANTED = 90;
     private static final int BUFFER_SIZE_4 = 4;
-    private static final int VALUE_91 = 91;
-    private static final int VALUE_92 = 92;
-    private static final int VALUE_93 = 93;
+    private static final int SOCKS_REJECTED = 91;
+    private static final int SOCKS_NO_IDENTD = 92;
+    private static final int SOCKS_BAD_IDENTD = 93;
 
 
     /**
@@ -142,7 +142,7 @@ public class TorHelper
 
             is.readByte();  // kept for side effects (was assigned to unused variable "version")
             byte status = is.readByte();
-            if (status != (byte) VALUE_90)
+            if (status != (byte) SOCKS_GRANTED)
             {
                 //failed for some reason, return useful exception
                 throw (new IOException(ParseSOCKSStatus(status)));
@@ -178,16 +178,16 @@ public class TorHelper
         String retval;
         switch (status)
         {
-            case VALUE_90:
+            case SOCKS_GRANTED:
                 retval = status + " Request granted.";
                 break;
-            case VALUE_91:
+            case SOCKS_REJECTED:
                 retval = status + " Request rejected/failed - unknown reason.";
                 break;
-            case VALUE_92:
+            case SOCKS_NO_IDENTD:
                 retval = status + " Request rejected: SOCKS server cannot connect to identd on the client.";
                 break;
-            case VALUE_93:
+            case SOCKS_BAD_IDENTD:
                 retval = status + " Request rejected: the client program and identd report different user-ids.";
                 break;
             default:
@@ -246,7 +246,7 @@ public class TorHelper
         // only the status is useful on a TOR CONNECT
         is.readByte();  // kept for side effects (was assigned to unused variable "version")
         byte status = is.readByte();
-        if (status != (byte) VALUE_90)
+        if (status != (byte) SOCKS_GRANTED)
         {
             //failed for some reason, return useful exception
             throw (new IOException(ParseSOCKSStatus(status)));
