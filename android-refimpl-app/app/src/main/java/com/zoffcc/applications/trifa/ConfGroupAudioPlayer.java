@@ -39,7 +39,7 @@ public class ConfGroupAudioPlayer extends AppCompatActivity
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_80 = 80;
+    private static final int ICON_DP = 80;
 
     static final String TAG = "trifa.GAActy";
 
@@ -112,7 +112,7 @@ public class ConfGroupAudioPlayer extends AppCompatActivity
         }
 
         Drawable d4 = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_music_video).backgroundColor(
-            Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(VALUE_80);
+            Color.TRANSPARENT).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(ICON_DP);
         this.getWindow().setBackgroundDrawable(d4);
     }
 
