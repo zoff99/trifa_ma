@@ -9,7 +9,6 @@ public class ViewUtil
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_11 = 11;
 
 
     @SuppressWarnings("unchecked")
