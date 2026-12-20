@@ -1020,11 +1020,7 @@ public class MessageListFragment extends Fragment
         {
             if ((search_messages_text == null) || (search_messages_text.length() == 0))
             {
-                c = orma.selectFromMessage().
-                        tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
-                        orderBySent_timestampAsc().
-                        orderBySent_timestamp_msAsc().
-                        count();
+                c = DBHelperMessage.__db__count_messages_by_friend_pubkey_sorted(tox_friend_get_public_key__wrapper(current_friendnum));
             }
             else
             {
