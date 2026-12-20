@@ -436,12 +436,7 @@ public class ChatTabPanel
         final int[] counts = new int[TAB_COUNT_SLOTS];
         try
         {
-            final List<Message> files = orma.selectFromMessage().
-                    tox_friendpubkeyEq(friend_pubkey).
-                    TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
-                    stateEq(TOX_FILE_CONTROL_CANCEL.value).
-                    filedb_idNotEq(-1).
-                    toList();
+            final List<Message> files = DBHelperMessage.__db__list_messages_by_friend_type_state_filedb_not(friend_pubkey, TRIFA_MSG_FILE.value, TOX_FILE_CONTROL_CANCEL.value, -1);
             for (Message m : files)
             {
                 final String filename = quick_filename(m.filename_fullpath);

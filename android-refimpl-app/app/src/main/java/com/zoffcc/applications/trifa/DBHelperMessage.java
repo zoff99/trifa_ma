@@ -439,4 +439,23 @@ final class DBHelperMessage
                 limit(rowcount).
                 toList();
     }
+
+    /**
+     * select from Message
+     * where tox_friendpubkey = ? and TRIFA_MESSAGE_TYPE = ? and state = ? and filedb_id != ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.Message> __db__list_messages_by_friend_type_state_filedb_not(
+            final String tox_friendpubkey,
+            final int TRIFA_MESSAGE_TYPE,
+            final int state,
+            final long filedb_id_not)
+    {
+        return orma.selectFromMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                TRIFA_MESSAGE_TYPEEq(TRIFA_MESSAGE_TYPE).
+                stateEq(state).
+                filedb_idNotEq(filedb_id_not).
+                toList();
+    }
 }
