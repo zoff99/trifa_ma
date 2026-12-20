@@ -162,4 +162,23 @@ final class DBHelperFriend
                 tox_public_key_stringEq(tox_public_key_string).
                 toList();
     }
+
+    /**
+     * select from FriendList
+     * where is_relay != ? and added_timestamp > ?
+     * order by TOX_CONNECTION_on_off desc, notification_silent asc, last_online_timestamp desc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.FriendList> __db__list_friends_by_relay_not_added_gt_sorted(
+            final boolean is_relay_not,
+            final long added_timestamp_gt)
+    {
+        return orma.selectFromFriendList().
+                is_relayNotEq(is_relay_not).
+                added_timestampGt(added_timestamp_gt).
+                orderByTOX_CONNECTION_on_offDesc().
+                orderByNotification_silentAsc().
+                orderByLast_online_timestampDesc().
+                toList();
+    }
 }

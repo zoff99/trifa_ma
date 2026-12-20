@@ -1221,13 +1221,7 @@ public class FriendListFragment extends Fragment
         adapter.clear_items(); // clears friends AND conferences!!
 
         // ------------- add friends that were added recently first -------------
-        List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
-                is_relayNotEq(true).
-                added_timestampGt(System.currentTimeMillis() - ONE_HOUR_IN_MS).
-                orderByTOX_CONNECTION_on_offDesc().
-                orderByNotification_silentAsc().
-                orderByLast_online_timestampDesc().
-                toList();
+        List<com.zoffcc.applications.sorm.FriendList> fl = DBHelperFriend.__db__list_friends_by_relay_not_added_gt_sorted(true, System.currentTimeMillis() - ONE_HOUR_IN_MS);
 
         if (fl != null)
         {
