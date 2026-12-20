@@ -812,10 +812,7 @@ public class GroupMessageListFragment extends Fragment
             }
             else
             {
-                c = orma.selectFromGroupMessage().
-                        group_identifierEq(current_group_id.toLowerCase()).
-                        tox_group_peer_pubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                        count();
+                c = DBHelperGroupMessage.__db__count_group_messages_by_group_id_and_peer_pubkey_not(current_group_id.toLowerCase(), TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
             }
         }
         catch (Exception e)
@@ -968,10 +965,7 @@ public class GroupMessageListFragment extends Fragment
         }
         else
         {
-            count_messages = orma.selectFromGroupMessage().
-                    group_identifierEq(current_group_id.toLowerCase()).
-                    tox_group_peer_pubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                    count();
+            count_messages = DBHelperGroupMessage.__db__count_group_messages_by_group_id_and_peer_pubkey_not(current_group_id.toLowerCase(), TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
         }
 
         DebugLog.perf_log(TAG, "group/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");

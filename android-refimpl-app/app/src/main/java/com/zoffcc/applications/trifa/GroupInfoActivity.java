@@ -663,7 +663,7 @@ public class GroupInfoActivity extends AppCompatActivity
                     String num_str2 = "*ERROR*";
                     try
                     {
-                        num_str1 = "" + orma.selectFromGroupMessage().group_identifierEq(group_id).tox_group_peer_pubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).count();
+                        num_str1 = "" + DBHelperGroupMessage.__db__count_group_messages_by_group_id_and_peer_pubkey_not(group_id, TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
                     }
                     catch (Exception e)
                     {
