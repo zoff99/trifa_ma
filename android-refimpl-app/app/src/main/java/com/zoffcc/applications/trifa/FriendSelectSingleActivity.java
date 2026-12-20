@@ -105,13 +105,7 @@ public class FriendSelectSingleActivity extends AppCompatActivity
         {
             if (also_offline_friends == 1)
             {
-                fl = orma.selectFromFriendList().
-                        is_relayNotEq(true).
-                        orderByPinnedDesc().
-                        orderByTOX_CONNECTION_on_offDesc().
-                        orderByNotification_silentAsc().
-                        orderByLast_online_timestampDesc().
-                        toList();
+                fl = DBHelperFriend.__db__list_friends_by_relay_not_sorted_pin_online_silent(true);
             }
             else
             {
