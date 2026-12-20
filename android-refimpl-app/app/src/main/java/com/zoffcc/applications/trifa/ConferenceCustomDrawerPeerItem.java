@@ -47,9 +47,9 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_35 = 35;
-    private static final int VALUE_6 = 6;
-    private static final int VALUE_10 = 10;
+    private static final int ICON_DP = 35;
+    private static final int MARGIN_TOP_DP = 6;
+    private static final int MARGIN_RIGHT_DP = 10;
 
     ImageView icon = null;
     String peer_pubkey = null;
@@ -88,15 +88,15 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
                 icon.setPadding((int) dp2px(0), (int) dp2px(0), (int) dp2px(0), (int) dp2px(0));
                 icon.setImageDrawable(smiley_face);
 
-                LinearLayout.LayoutParams parameter = new LinearLayout.LayoutParams((int) dp2px(VALUE_35), (int) dp2px(VALUE_35));
-                parameter.setMargins(parameter.leftMargin, (int) dp2px(VALUE_6), (int) dp2px(VALUE_10),
+                LinearLayout.LayoutParams parameter = new LinearLayout.LayoutParams((int) dp2px(ICON_DP), (int) dp2px(ICON_DP));
+                parameter.setMargins(parameter.leftMargin, (int) dp2px(MARGIN_TOP_DP), (int) dp2px(MARGIN_RIGHT_DP),
                                      (int) dp2px(0)); // left, top, right, bottom
                 icon.setLayoutParams(parameter);
 
                 // we need to do the rounded corner background manually here, to change the color ---------------
                 GradientDrawable shape = new GradientDrawable();
                 shape.setShape(GradientDrawable.RECTANGLE);
-                shape.setSize((int) dp2px(VALUE_35), (int) dp2px(VALUE_35));
+                shape.setSize((int) dp2px(ICON_DP), (int) dp2px(ICON_DP));
                 shape.setCornerRadii(
                     new float[]{CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX, CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX});
                 shape.setColor(peer_color_bg);
@@ -145,9 +145,9 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
                             {
                                 icon.setVisibility(View.VISIBLE);
                                 icon.setPadding((int) dp2px(2), (int) dp2px(2), (int) dp2px(2), (int) dp2px(2));
-                                LinearLayout.LayoutParams parameter = new LinearLayout.LayoutParams((int) dp2px(VALUE_35),
-                                                                                                    (int) dp2px(VALUE_35));
-                                parameter.setMargins(parameter.leftMargin, (int) dp2px(VALUE_6), (int) dp2px(VALUE_10),
+                                LinearLayout.LayoutParams parameter = new LinearLayout.LayoutParams((int) dp2px(ICON_DP),
+                                                                                                    (int) dp2px(ICON_DP));
+                                parameter.setMargins(parameter.leftMargin, (int) dp2px(MARGIN_TOP_DP), (int) dp2px(MARGIN_RIGHT_DP),
                                                      (int) dp2px(0)); // left, top, right, bottom
                                 icon.setLayoutParams(parameter);
 
