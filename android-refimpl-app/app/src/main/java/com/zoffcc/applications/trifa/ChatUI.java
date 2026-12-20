@@ -55,29 +55,34 @@ final class ChatUI
 
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_3 = 3;
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_5 = 5;
-    private static final int VALUE_6 = 6;
-    private static final int VALUE_0X33000000 = 0x33000000;
-    private static final int VALUE_0X1F000000 = 0x1F000000;
-    private static final int VALUE_22 = 22;
-    private static final float VALUE_1_5F = 1.5f;
-    private static final int VALUE_10 = 10;
-    private static final float VALUE_11_5F = 11.5f;
-    private static final int VALUE_14 = 14;
-    private static final int VALUE_220 = 220;
-    private static final int VALUE_9 = 9;
-    private static final int VALUE_7 = 7;
-    private static final int VALUE_18 = 18;
-    private static final int VALUE_42001 = 42001;
-    private static final int VALUE_12 = 12;
-    private static final int VALUE_48 = 48;
-    private static final int VALUE_160 = 160;
-    private static final int VALUE_92 = 92;
-    private static final int VALUE_11 = 11;
+    private static final int HEADER_PAD_BOTTOM_DP = 3;
+    private static final int TO_RIGHT_DP = 4;
+    private static final int MENU_PARTICIPANTS = 5;
+    private static final int LOCK_RIGHT_DP = 5;
+    private static final int LABEL_PAD_V_DP = 5;
+    private static final int BUBBLE_PAD_BOTTOM_DP = 5;
+    private static final int MENU_ADD_FRIEND = 6;
+    private static final int EXT_LEN_MAX = 6;
+    private static final int BUBBLE_PAD_TOP_DP = 6;
+    private static final int TINT_ALPHA_NIGHT = 0x33000000;
+    private static final int TINT_ALPHA_DAY = 0x1F000000;
+    private static final int INPUT_RADIUS_DP = 22;
+    private static final float INPUT_STROKE_DP = 1.5f;
+    private static final int PUBKEY_LEN_MIN = 10;
+    private static final float TO_TEXT_SP = 11.5f;
+    private static final int NAME_TEXT_SP = 14;
+    private static final int NAME_MAX_W_DP = 220;
+    private static final int BUBBLE_PAD_H_DP = 9;
+    private static final int CHIP_RADIUS_DP = 9;
+    private static final int PEER_PAD_H_DP = 7;
+    private static final int REQ_RECORD_AUDIO = 42001;
+    private static final int LABEL_PAD_H_DP = 12;
+    private static final int BUBBLE_FAR_MARGIN_DP = 48;
+    private static final int BODY_MIN_W_DP = 160;
+    private static final int BODY_SIDE_SPACE_DP = 92;
+    private static final int DATE_TEXT_SP = 11;
     /** The short key and "private" on a private message line are drawn a bit smaller. */
-    private static final float VALUE_PRIVATE_META_SIZE = 0.85f;
+    private static final float PRIVATE_META_SCALE = 0.85f;
 
     // File bubbles: the card content is 280dp wide (layout id ft_card_inner).
     // On small screens it must get narrower, or the right side (with the time)
@@ -297,11 +302,11 @@ final class ChatUI
                 menu.getMenu().add(0, 1, 0, R.string.chat_search);
                 if (kind != FRIEND)
                 {
-                    menu.getMenu().add(0, VALUE_5, 1, R.string.chat_participants);
+                    menu.getMenu().add(0, MENU_PARTICIPANTS, 1, R.string.chat_participants);
                     if ((kind == GROUP) || (kind == CONFERENCE))
                     {
                         // groups and old PGC conferences can invite friends
-                        menu.getMenu().add(0, VALUE_6, 2, a.getString(R.string.add_friend_activity_name));
+                        menu.getMenu().add(0, MENU_ADD_FRIEND, 2, a.getString(R.string.add_friend_activity_name));
                     }
                 }
                 menu.setOnMenuItemClickListener(item ->
@@ -309,7 +314,7 @@ final class ChatUI
                     switch (item.getItemId())
                     {
                         case 1: openSearch.run(); return true;
-                        case VALUE_5:
+                        case MENU_PARTICIPANTS:
                             if (kind == GROUP)
                             {
                                 if (MainActivity.group_message_list_activity.group_peer_panel != null)
@@ -322,7 +327,7 @@ final class ChatUI
                                 MainActivity.conference_message_list_activity.conference_message_drawer.openDrawer();
                             }
                             return true;
-                        case VALUE_6: a.findViewById(R.id.add_friend_conference).performClick(); return true;
+                        case MENU_ADD_FRIEND: a.findViewById(R.id.add_friend_conference).performClick(); return true;
                     }
                     return false;
                 });
@@ -683,7 +688,7 @@ final class ChatUI
         // banner tinted with the recipient's peer color
         bar.setVisibility(View.VISIBLE);
         final GradientDrawable barBg = new GradientDrawable();
-        barBg.setColor((peerColor & 0x00FFFFFF) | (night(a) ? VALUE_0X33000000 : VALUE_0X1F000000));
+        barBg.setColor((peerColor & 0x00FFFFFF) | (night(a) ? TINT_ALPHA_NIGHT : TINT_ALPHA_DAY));
         bar.setBackground(barBg);
         ((ImageView) a.findViewById(R.id.group_private_bar_lock)).setColorFilter(peerColor);
         final TextView barText = a.findViewById(R.id.group_private_bar_text);
@@ -698,9 +703,9 @@ final class ChatUI
         // peer-colored input border + private hint
         input.setHint(R.string.chat_private_input_hint);
         final GradientDrawable inputBg = new GradientDrawable();
-        inputBg.setCornerRadius(dp(a, VALUE_22));
+        inputBg.setCornerRadius(dp(a, INPUT_RADIUS_DP));
         inputBg.setColor(color(a, R.color.chat_input));
-        inputBg.setStroke(Math.max(1, Math.round(a.getResources().getDisplayMetrics().density * VALUE_1_5F)), peerColor);
+        inputBg.setStroke(Math.max(1, Math.round(a.getResources().getDisplayMetrics().density * INPUT_STROKE_DP)), peerColor);
         inputRow.setBackground(inputBg);
 
         // the lock button carries the active recipient's color
@@ -800,7 +805,7 @@ final class ChatUI
     {
         try
         {
-            if (c == null || groupId == null || peerPubkey == null || peerPubkey.length() < VALUE_10)
+            if (c == null || groupId == null || peerPubkey == null || peerPubkey.length() < PUBKEY_LEN_MIN)
             {
                 return;
             }
@@ -890,7 +895,7 @@ final class ChatUI
             header.setTag("pm_header");
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(android.view.Gravity.CENTER_VERTICAL);
-            header.setPadding(0, 0, 0, dp(c, VALUE_3));
+            header.setPadding(0, 0, 0, dp(c, HEADER_PAD_BOTTOM_DP));
             // Lock + "To" + "name / shortid" share the same rounded
             // chip that regular group messages use for the peer name.
             final LinearLayout chip = new LinearLayout(c);
@@ -902,21 +907,21 @@ final class ChatUI
             lockView.setImageResource(R.drawable.chat_ic_private_lock);
             lockView.setContentDescription(c.getString(R.string.chat_private_message));
             final LinearLayout.LayoutParams lockLp = new LinearLayout.LayoutParams(dp(c, 12), dp(c, 12));
-            lockLp.rightMargin = dp(c, VALUE_5);
+            lockLp.rightMargin = dp(c, LOCK_RIGHT_DP);
             chip.addView(lockView, lockLp);
             final TextView toView = new TextView(c);
             toView.setTag("pm_to");
             toView.setText(R.string.chat_private_to);
-            toView.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11_5F);
+            toView.setTextSize(TypedValue.COMPLEX_UNIT_SP, TO_TEXT_SP);
             toView.setMaxLines(1);
             final LinearLayout.LayoutParams toLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
-            toLp.rightMargin = dp(c, VALUE_4);
+            toLp.rightMargin = dp(c, TO_RIGHT_DP);
             chip.addView(toView, toLp);
             // the name: the only part that may get shorter ("...") when there is no room
             final TextView nameView = new TextView(c);
             nameView.setTag("pm_name");
-            nameView.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
+            nameView.setTextSize(TypedValue.COMPLEX_UNIT_SP, NAME_TEXT_SP);
             Typeface peerTypeface = Typeface.create("sans-serif-medium", Typeface.NORMAL);
             if (peerTypeface == Typeface.DEFAULT)
             {
@@ -925,14 +930,14 @@ final class ChatUI
             nameView.setTypeface(peerTypeface);
             nameView.setMaxLines(1);
             nameView.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            nameView.setMaxWidth(dp(c, VALUE_220));
+            nameView.setMaxWidth(dp(c, NAME_MAX_W_DP));
             // weight 1: if the row is too wide, only the name shrinks
             chip.addView(nameView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                              ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             // " <middle dot> abc123" (+ " <middle dot> private"): never shortened, names can be the same
             final TextView keyView = new TextView(c);
             keyView.setTag("pm_key");
-            keyView.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
+            keyView.setTextSize(TypedValue.COMPLEX_UNIT_SP, NAME_TEXT_SP);
             keyView.setMaxLines(1);
             chip.addView(keyView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                              ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -979,7 +984,7 @@ final class ChatUI
             {
                 key_label.append(" \u00B7 ").append(c.getString(R.string.chat_private_label));
             }
-            key_label.setSpan(new android.text.style.RelativeSizeSpan(VALUE_PRIVATE_META_SIZE), 0, key_label.length(),
+            key_label.setSpan(new android.text.style.RelativeSizeSpan(PRIVATE_META_SCALE), 0, key_label.length(),
                               android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             keyView.setText(key_label);
             keyView.setTextColor(privMeta);
@@ -1062,7 +1067,7 @@ final class ChatUI
         try
         {
             final int dot = filename.lastIndexOf('.');
-            if (dot >= 0 && dot < filename.length() - 1 && filename.length() - dot <= VALUE_6)
+            if (dot >= 0 && dot < filename.length() - 1 && filename.length() - dot <= EXT_LEN_MAX)
             {
                 return filename.substring(dot + 1).toUpperCase(Locale.US);
             }
@@ -1410,7 +1415,7 @@ final class ChatUI
         }
         if (ContextCompat.checkSelfPermission(a, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
         {
-            ActivityCompat.requestPermissions(a, new String[]{Manifest.permission.RECORD_AUDIO}, VALUE_42001);
+            ActivityCompat.requestPermissions(a, new String[]{Manifest.permission.RECORD_AUDIO}, REQ_RECORD_AUDIO);
             audioToast(a, a.getString(R.string.chat_audio_permission_needed));
             return false;
         }
@@ -1696,7 +1701,7 @@ final class ChatUI
             {
                 label.setBackgroundResource(R.drawable.chat_date_bg);
                 label.setTextColor(metadataColor(c));
-                label.setPadding(dp(c, VALUE_12), dp(c, VALUE_5), dp(c, VALUE_12), dp(c, VALUE_5));
+                label.setPadding(dp(c, LABEL_PAD_H_DP), dp(c, LABEL_PAD_V_DP), dp(c, LABEL_PAD_H_DP), dp(c, LABEL_PAD_V_DP));
             }
         }
     }
@@ -1732,7 +1737,7 @@ final class ChatUI
                 {
                     bubble.setBackgroundResource(outgoing ? R.drawable.chat_bubble_outgoing : R.drawable.chat_bubble_incoming);
                 }
-                bubble.setPadding(dp(c, VALUE_9), dp(c, VALUE_6), dp(c, VALUE_9), dp(c, VALUE_5));
+                bubble.setPadding(dp(c, BUBBLE_PAD_H_DP), dp(c, BUBBLE_PAD_TOP_DP), dp(c, BUBBLE_PAD_H_DP), dp(c, BUBBLE_PAD_BOTTOM_DP));
                 bubble.setMinimumHeight(0);
                 if (bubble.getLayoutParams() instanceof LinearLayout.LayoutParams)
                 {
@@ -1743,7 +1748,7 @@ final class ChatUI
                     // rows do not, so keep file bubbles off the aligned screen edge.
                     // Keep this value in dp and convert it only once below.
                     final int edgeDp = !text ? 8 : 0;
-                    p.setMargins(dp(c, outgoing ? VALUE_48 : edgeDp), 0, dp(c, outgoing ? edgeDp : VALUE_48), 0);
+                    p.setMargins(dp(c, outgoing ? BUBBLE_FAR_MARGIN_DP : edgeDp), 0, dp(c, outgoing ? edgeDp : BUBBLE_FAR_MARGIN_DP), 0);
                     bubble.setLayoutParams(p);
                 }
             }
@@ -1793,14 +1798,14 @@ final class ChatUI
                     ((com.luseen.autolinklibrary.EmojiTextViewLinks) body).recolorLinks(
                             link, ColorUtils.setAlphaComponent(link, 0x40));
                 }
-                body.setMaxWidth(Math.max(dp(c, VALUE_160), c.getResources().getDisplayMetrics().widthPixels - dp(c, VALUE_92)));
+                body.setMaxWidth(Math.max(dp(c, BODY_MIN_W_DP), c.getResources().getDisplayMetrics().widthPixels - dp(c, BODY_SIDE_SPACE_DP)));
             }
             if (date != null)
             {
                 date.setVisibility(View.VISIBLE);
                 date.setText(time(c, timestamp));
                 date.setTextColor(metadataColor(c));
-                date.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11);
+                date.setTextSize(TypedValue.COMPLEX_UNIT_SP, DATE_TEXT_SP);
                 date.setMaxLines(1);
                 if (!text)
                 {
@@ -1818,7 +1823,7 @@ final class ChatUI
                     peerTypeface = Typeface.DEFAULT_BOLD;
                 }
                 peer.setTypeface(peerTypeface);
-                peer.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_14);
+                peer.setTextSize(TypedValue.COMPLEX_UNIT_SP, NAME_TEXT_SP);
                 if (multiUser)
                 {
                     // group chat: plain "Name <middle dot> abc123" line, no chip
@@ -1830,10 +1835,10 @@ final class ChatUI
                 {
                     GradientDrawable chip = new GradientDrawable();
                     chip.setShape(GradientDrawable.RECTANGLE);
-                    chip.setCornerRadius(dp(c, VALUE_9));
+                    chip.setCornerRadius(dp(c, CHIP_RADIUS_DP));
                     chip.setColor(color(c, R.color.chat_peer_chip));
                     peer.setBackground(chip);
-                    peer.setPadding(dp(c, VALUE_7), dp(c, 1), dp(c, VALUE_7), dp(c, 2));
+                    peer.setPadding(dp(c, PEER_PAD_H_DP), dp(c, 1), dp(c, PEER_PAD_H_DP), dp(c, 2));
                 }
                 else
                 {
