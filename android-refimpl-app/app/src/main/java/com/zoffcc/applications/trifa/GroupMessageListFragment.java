@@ -60,7 +60,7 @@ public class GroupMessageListFragment extends Fragment
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_12 = 12;
+    private static final int POOL_MAX = 12;
 
     private static final String TAG = "trifa.GrpMsgListFrgnt";
     List<com.zoffcc.applications.sorm.GroupMessage> data_values = null;
@@ -94,8 +94,8 @@ public class GroupMessageListFragment extends Fragment
         listingsView.setItemAnimator(new DefaultItemAnimator());
         listingsView.setHasFixedSize(false);
         // G: keep more recycled text rows around to avoid re-inflation when scrolling back
-        listingsView.getRecycledViewPool().setMaxRecycledViews(Message_model.TEXT_INCOMING_NOT_READ, VALUE_12);
-        listingsView.getRecycledViewPool().setMaxRecycledViews(Message_model.TEXT_OUTGOING_HAVE_READ, VALUE_12);
+        listingsView.getRecycledViewPool().setMaxRecycledViews(Message_model.TEXT_INCOMING_NOT_READ, POOL_MAX);
+        listingsView.getRecycledViewPool().setMaxRecycledViews(Message_model.TEXT_OUTGOING_HAVE_READ, POOL_MAX);
 
         bindGroupFastScrollListener();
 
