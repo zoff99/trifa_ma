@@ -197,4 +197,21 @@ final class DBHelperMessage
                 tox_friendpubkeyEq(tox_friendpubkey).
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from Message
+     * where filetransfer_id = ? and tox_friendpubkey = ?
+     * order by id desc
+     * returns: the first matching row (read with "limit 0,1"). throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.Message __db__get_message_by_filetransfer_id_and_friend_sorted_row(
+            final long filetransfer_id,
+            final String tox_friendpubkey)
+    {
+        return orma.selectFromMessage().
+                filetransfer_idEq(filetransfer_id).
+                tox_friendpubkeyEq(tox_friendpubkey).
+                orderByIdDesc().
+                get(FIRST_ROW);
+    }
 }

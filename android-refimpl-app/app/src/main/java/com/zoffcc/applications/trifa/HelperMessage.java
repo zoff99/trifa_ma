@@ -630,11 +630,7 @@ public class HelperMessage
                     file_numberEq(file_number).
                     orderByIdDesc().
                     get(0).id;
-            set_message_filedb_from_id(orma.selectFromMessage().
-                    filetransfer_idEq(ft_id).
-                    tox_friendpubkeyEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    orderByIdDesc().
-                    get(0).id, filedb_id);
+            set_message_filedb_from_id(DBHelperMessage.__db__get_message_by_filetransfer_id_and_friend_sorted_row(ft_id, HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).id, filedb_id);
         }
         catch (Exception e)
         {
