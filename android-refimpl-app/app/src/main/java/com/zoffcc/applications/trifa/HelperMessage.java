@@ -56,7 +56,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_FT_DIRECTION.TRIF
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_FILE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MESSAGE_TYPE.TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class HelperMessage
 {
@@ -181,8 +180,7 @@ public class HelperMessage
                         {
                             try
                             {
-                                ConferenceMessage m = orma.selectFromConferenceMessage().idEq(
-                                        message_id).orderByIdDesc().get(0);
+                                ConferenceMessage m = DBHelperConferenceMessage.__db__get_conference_message_by_id_sorted_row(message_id);
 
                                 if (m.id != -1)
                                 {

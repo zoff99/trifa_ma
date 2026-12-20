@@ -114,4 +114,18 @@ final class DBHelperConferenceMessage
                 idEq(id).
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from ConferenceMessage
+     * where id = ?
+     * order by id desc
+     * returns: the first matching row (read with "limit 0,1"). throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.ConferenceMessage __db__get_conference_message_by_id_sorted_row(final long id)
+    {
+        return orma.selectFromConferenceMessage().
+                idEq(id).
+                orderByIdDesc().
+                get(FIRST_ROW);
+    }
 }
