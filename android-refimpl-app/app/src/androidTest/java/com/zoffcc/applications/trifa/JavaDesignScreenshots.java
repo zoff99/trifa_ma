@@ -895,13 +895,20 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                // the same sheet a tap on a link in a message opens
+                // the same sheet a tap on a link in a message opens.
+                // the activity must be read here on the test thread:
+                // resumed_activity() can not run on the main thread.
+                final Activity chat = resumed_activity();
+                if (chat == null)
+                {
+                    throw new RuntimeException("no chat screen in front");
+                }
                 getInstrumentation().runOnMainSync(new Runnable()
                 {
                     @Override
                     public void run()
                     {
-                        LinkSheet.show_url(resumed_activity(), EXAMPLE_LINK);
+                        LinkSheet.show_url(chat, EXAMPLE_LINK);
                     }
                 });
                 wait_(WAIT_SHORT_SECONDS);
