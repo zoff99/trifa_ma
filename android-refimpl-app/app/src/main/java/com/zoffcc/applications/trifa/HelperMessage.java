@@ -522,10 +522,7 @@ public class HelperMessage
 
             // Log.i(TAG, "get_message_id_from_filetransfer_id_and_friendnum:messages:filetransfer_id=" + filetransfer_id +
             //            " friend_number=" + friend_number);
-            List<com.zoffcc.applications.sorm.Message> m = orma.selectFromMessage().
-                    filetransfer_idEq(filetransfer_id).
-                    tox_friendpubkeyEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    orderByIdDesc().toList();
+            List<com.zoffcc.applications.sorm.Message> m = DBHelperMessage.__db__list_messages_by_filetransfer_id_and_friend_sorted(filetransfer_id, HelperFriend.tox_friend_get_public_key__wrapper(friend_number));
 
             if (m.size() == 0)
             {

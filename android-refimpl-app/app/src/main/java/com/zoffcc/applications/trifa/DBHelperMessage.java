@@ -336,4 +336,21 @@ final class DBHelperMessage
     {
         return orma.insertIntoMessage(message_row);
     }
+
+    /**
+     * select from Message
+     * where filetransfer_id = ? and tox_friendpubkey = ?
+     * order by id desc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.Message> __db__list_messages_by_filetransfer_id_and_friend_sorted(
+            final long filetransfer_id,
+            final String tox_friendpubkey)
+    {
+        return orma.selectFromMessage().
+                filetransfer_idEq(filetransfer_id).
+                tox_friendpubkeyEq(tox_friendpubkey).
+                orderByIdDesc().
+                toList();
+    }
 }
