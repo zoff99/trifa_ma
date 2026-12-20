@@ -54,7 +54,7 @@ public class NetProfiler extends AppCompatActivity
     private static final int EXC_PREFIX_LEN = 4;
     private static final int EXC_LEN_MAX = 10;
     private static final int ALARM_PREFIX_LEN = 5;
-    private static final int TIME_BASE_60 = 60;
+    private static final int TIME_UNIT_STEP = 60;
     private static final int HOURS_PER_DAY = 24;
     private static final double HEAT_MAX_KBPS = 500.0;
     private static final double BYTES_PER_KB_D = 1024.0;
@@ -720,19 +720,19 @@ public class NetProfiler extends AppCompatActivity
             ms = 0;
         }
         long sec = ms / MS_PER_SEC;
-        if (sec < TIME_BASE_60)
+        if (sec < TIME_UNIT_STEP)
         {
             return sec + "s";
         }
-        long min = sec / TIME_BASE_60;
-        if (min < TIME_BASE_60)
+        long min = sec / TIME_UNIT_STEP;
+        if (min < TIME_UNIT_STEP)
         {
             return min + "m";
         }
-        long hr = min / TIME_BASE_60;
+        long hr = min / TIME_UNIT_STEP;
         if (hr < HOURS_PER_DAY)
         {
-            return hr + "h " + (min % TIME_BASE_60) + "m";
+            return hr + "h " + (min % TIME_UNIT_STEP) + "m";
         }
         long days = hr / HOURS_PER_DAY;
         return days + "d " + (hr % HOURS_PER_DAY) + "h";
@@ -745,16 +745,16 @@ public class NetProfiler extends AppCompatActivity
             ms = 0;
         }
         long sec = ms / MS_PER_SEC;
-        if (sec < TIME_BASE_60)
+        if (sec < TIME_UNIT_STEP)
         {
             return sec + "s";
         }
-        long min = sec / TIME_BASE_60;
-        if (min < TIME_BASE_60)
+        long min = sec / TIME_UNIT_STEP;
+        if (min < TIME_UNIT_STEP)
         {
             return min + "m";
         }
-        long hr = min / TIME_BASE_60;
+        long hr = min / TIME_UNIT_STEP;
         if (hr < HOURS_PER_DAY)
         {
             return hr + "h";
@@ -775,12 +775,12 @@ public class NetProfiler extends AppCompatActivity
             sleepMs = 0;
         }
         long seconds = sleepMs / MS_PER_SEC;
-        long minutes = seconds / TIME_BASE_60;
-        long hours = minutes / TIME_BASE_60;
+        long minutes = seconds / TIME_UNIT_STEP;
+        long hours = minutes / TIME_UNIT_STEP;
         long days = hours / HOURS_PER_DAY;
 
-        seconds = seconds % TIME_BASE_60;
-        minutes = minutes % TIME_BASE_60;
+        seconds = seconds % TIME_UNIT_STEP;
+        minutes = minutes % TIME_UNIT_STEP;
         hours = hours % HOURS_PER_DAY;
 
         String timeStr;
@@ -945,8 +945,8 @@ public class NetProfiler extends AppCompatActivity
         }
         long totalSeconds = millis / MS_PER_SEC;
         long hours = totalSeconds / SEC_PER_HOUR;
-        long minutes = (totalSeconds % SEC_PER_HOUR) / TIME_BASE_60;
-        long seconds = totalSeconds % TIME_BASE_60;
+        long minutes = (totalSeconds % SEC_PER_HOUR) / TIME_UNIT_STEP;
+        long seconds = totalSeconds % TIME_UNIT_STEP;
         return String.format(Locale.US, "%02d:%02d:%02d", hours, minutes, seconds);
     }
 
@@ -960,12 +960,12 @@ public class NetProfiler extends AppCompatActivity
             ms = 0;
         }
         long seconds = ms / MS_PER_SEC;
-        long minutes = seconds / TIME_BASE_60;
-        long hours = minutes / TIME_BASE_60;
+        long minutes = seconds / TIME_UNIT_STEP;
+        long hours = minutes / TIME_UNIT_STEP;
         long days = hours / HOURS_PER_DAY;
 
-        seconds = seconds % TIME_BASE_60;
-        minutes = minutes % TIME_BASE_60;
+        seconds = seconds % TIME_UNIT_STEP;
+        minutes = minutes % TIME_UNIT_STEP;
         hours = hours % HOURS_PER_DAY;
 
         if (days > 0)
