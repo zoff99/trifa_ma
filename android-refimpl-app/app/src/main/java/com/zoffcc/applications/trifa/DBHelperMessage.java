@@ -491,4 +491,18 @@ final class DBHelperMessage
                 filedb_id(new_filedb_id).
                 execute();
     }
+
+    /**
+     * update Message
+     * set filename_fullpath
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_filename_fullpath_by_id(final long id, final String new_filename_fullpath)
+    {
+        orma.updateMessage().
+                idEq(id).
+                filename_fullpath(new_filename_fullpath).
+                execute();
+    }
 }

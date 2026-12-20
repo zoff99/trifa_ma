@@ -117,7 +117,7 @@ public class HelperMessage
     {
         try
         {
-            orma.updateMessage().idEq(msg_id).filename_fullpath(filename_fullpath).execute();
+            DBHelperMessage.__db__set_message_filename_fullpath_by_id(msg_id, filename_fullpath);
         }
         catch (Exception e)
         {
