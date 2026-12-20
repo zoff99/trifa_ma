@@ -355,4 +355,22 @@ final class DBHelperFriend
                 TOX_CONNECTION(new_TOX_CONNECTION).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set TOX_CONNECTION, TOX_CONNECTION_on_off
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_connection_and_connection_on_off_by_pubkey(
+            final String tox_public_key_string,
+            final int new_TOX_CONNECTION,
+            final int new_TOX_CONNECTION_on_off)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                TOX_CONNECTION(new_TOX_CONNECTION).
+                TOX_CONNECTION_on_off(new_TOX_CONNECTION_on_off).
+                execute();
+    }
 }
