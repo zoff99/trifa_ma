@@ -704,22 +704,16 @@ public class FriendInfoActivity extends AppCompatActivity
             {
                 if (alias_name.length() > 0)
                 {
-                    orma.updateFriendList().
-                            tox_public_key_stringEq(friend_pubkey).
-                            alias_name(alias_name).execute();
+                    DBHelperFriend.__db__set_friend_alias_name_by_pubkey(friend_pubkey, alias_name);
                 }
                 else
                 {
-                    orma.updateFriendList().
-                            tox_public_key_stringEq(friend_pubkey).
-                            alias_name("").execute();
+                    DBHelperFriend.__db__set_friend_alias_name_by_pubkey(friend_pubkey, "");
                 }
             }
             else
             {
-                orma.updateFriendList().
-                        tox_public_key_stringEq(friend_pubkey).
-                        alias_name("").execute();
+                DBHelperFriend.__db__set_friend_alias_name_by_pubkey(friend_pubkey, "");
             }
         }
         catch (Exception e)
@@ -731,9 +725,7 @@ public class FriendInfoActivity extends AppCompatActivity
             catch (Exception e1)
             {
                 e1.printStackTrace();
-                orma.updateFriendList().
-                        tox_public_key_stringEq(friend_pubkey).
-                        alias_name("").execute();
+                DBHelperFriend.__db__set_friend_alias_name_by_pubkey(friend_pubkey, "");
             }
         }
     }

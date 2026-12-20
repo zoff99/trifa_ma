@@ -273,4 +273,18 @@ final class DBHelperFriend
                 orderByLast_online_timestampDesc().
                 toList();
     }
+
+    /**
+     * update FriendList
+     * set alias_name
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_alias_name_by_pubkey(final String tox_public_key_string, final String new_alias_name)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                alias_name(new_alias_name).
+                execute();
+    }
 }
