@@ -406,12 +406,7 @@ public class ChatTabPanel
         final List<Message> result = new ArrayList<>();
         try
         {
-            final List<Message> all = orma.selectFromMessage().
-                    tox_friendpubkeyEq(friend_pubkey).
-                    TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
-                    orderBySent_timestampAsc().
-                    orderBySent_timestamp_msAsc().
-                    toList();
+            final List<Message> all = DBHelperMessage.__db__list_messages_by_friend_pubkey_and_msg_type_sorted(friend_pubkey, TRIFA_MSG_FILE.value);
             for (Message m : all)
             {
                 if ((m.state == TOX_FILE_CONTROL_CANCEL.value) && (m.filedb_id != -1))

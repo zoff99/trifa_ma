@@ -255,12 +255,7 @@ public class ImageviewerActivity extends AppCompatActivity
                 else if (friend_pubkey != null && !friend_pubkey.isEmpty())
                 {
                     // It's a Friend Chat
-                    List<Message> allMessages = orma.selectFromMessage()
-                            .tox_friendpubkeyEq(friend_pubkey)
-                            .TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value)
-                            .orderBySent_timestampAsc()
-                            .orderBySent_timestamp_msAsc()
-                            .toList();
+                    List<Message> allMessages = DBHelperMessage.__db__list_messages_by_friend_pubkey_and_msg_type_sorted(friend_pubkey, TRIFA_MSG_FILE.value);
 
                     for (int i = 0; i < allMessages.size(); i++)
                     {

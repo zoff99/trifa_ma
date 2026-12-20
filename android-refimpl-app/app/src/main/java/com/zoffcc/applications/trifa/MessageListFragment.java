@@ -417,12 +417,7 @@ public class MessageListFragment extends Fragment
                     // -------------------------------------------------
                     if (show_only_files)
                     {
-                        data_values = orma.selectFromMessage().tox_friendpubkeyEq(
-                                tox_friend_get_public_key__wrapper(current_friendnum)).
-                                TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
-                                orderBySent_timestampAsc().
-                                orderBySent_timestamp_msAsc().
-                                toList();
+                        data_values = DBHelperMessage.__db__list_messages_by_friend_pubkey_and_msg_type_sorted(tox_friend_get_public_key__wrapper(current_friendnum), TRIFA_MSG_FILE.value);
                     }
                     else
                     {
@@ -942,12 +937,7 @@ public class MessageListFragment extends Fragment
 
         if (show_only_files)
         {
-            ml = orma.selectFromMessage().
-                    tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
-                    TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
-                    orderBySent_timestampAsc().
-                    orderBySent_timestamp_msAsc().
-                    toList();
+            ml = DBHelperMessage.__db__list_messages_by_friend_pubkey_and_msg_type_sorted(tox_friend_get_public_key__wrapper(current_friendnum), TRIFA_MSG_FILE.value);
         }
         else
         {
