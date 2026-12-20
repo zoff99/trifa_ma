@@ -305,4 +305,26 @@ final class DBHelperMessage
                 orderByIdDesc().
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from Message
+     * where msg_idv3_hash = ? and tox_friendpubkey = ? and direction = ? and read = ?
+     * order by id desc
+     * returns: the first matching row. throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.Message __db__get_message_by_v3_hash_friend_direction_read_sorted(
+            final String msg_idv3_hash,
+            final String tox_friendpubkey,
+            final int direction,
+            final boolean read)
+    {
+        return orma.selectFromMessage().
+                msg_idv3_hashEq(msg_idv3_hash).
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                readEq(read).
+                orderByIdDesc().
+                toList().
+                get(FIRST_ROW);
+    }
 }

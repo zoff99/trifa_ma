@@ -1358,13 +1358,7 @@ public class HelperMessage
         Message m = null;
         try
         {
-            m = (Message) orma.selectFromMessage().
-                    msg_idv3_hashEq(msgV3hash_hex_string).
-                    tox_friendpubkeyEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    directionEq(1).
-                    readEq(false).
-                    orderByIdDesc().
-                    toList().get(0);
+            m = (Message) DBHelperMessage.__db__get_message_by_v3_hash_friend_direction_read_sorted(msgV3hash_hex_string, HelperFriend.tox_friend_get_public_key__wrapper(friend_number), 1, false);
         }
         catch (Exception e)
         {
