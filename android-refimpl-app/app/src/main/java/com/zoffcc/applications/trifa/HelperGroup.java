@@ -2749,10 +2749,7 @@ public class HelperGroup
         {
             if ((message_id_tox != null) && (message_id_tox.length()>1))
             {
-                GroupMessage gmsg = (GroupMessage) orma.selectFromGroupMessage().group_identifierEq(group_identifier).
-                        tox_group_peer_pubkeyEq(original_sender_peerpubkey).
-                        message_id_toxEq(message_id_tox).
-                        textEq(message_str).toList().get(0);
+                GroupMessage gmsg = (GroupMessage) DBHelperGroupMessage.__db__get_group_message_by_sender_msg_id_and_text(group_identifier, original_sender_peerpubkey, message_id_tox, message_str);
                 save_new_synced_message(group_identifier, syncer_pubkey, original_sender_peerpubkey, timestamp, message_id_tox, message_str, gmsg);
             }
         }

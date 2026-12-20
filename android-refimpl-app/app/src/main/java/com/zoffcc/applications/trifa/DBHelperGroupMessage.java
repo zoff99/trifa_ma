@@ -153,4 +153,24 @@ final class DBHelperGroupMessage
                 orderByIdDesc().
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ? and tox_group_peer_pubkey = ? and message_id_tox = ? and text = ?
+     * returns: the first matching row. throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.GroupMessage __db__get_group_message_by_sender_msg_id_and_text(
+            final String group_identifier,
+            final String tox_group_peer_pubkey,
+            final String message_id_tox,
+            final String text)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                tox_group_peer_pubkeyEq(tox_group_peer_pubkey).
+                message_id_toxEq(message_id_tox).
+                textEq(text).
+                toList().
+                get(FIRST_ROW);
+    }
 }
