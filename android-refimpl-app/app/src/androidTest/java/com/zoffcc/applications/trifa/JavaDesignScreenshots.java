@@ -182,9 +182,17 @@ public class JavaDesignScreenshots
         }
 
         boolean tox_online = false;
+        int tox_online_loops = 0;
         while (!tox_online)
         {
             tox_online = MainActivity.tox_self_get_connection_status() != 0;
+            if (tox_online_loops > TOX_ONLINE_MAX_SECONDS)
+            {
+                // do not hang until the CI timeout: take the screenshots anyway
+                Log.i(TAG, "ERROR: tox did not get online, going on anyway");
+                break;
+            }
+            tox_online_loops++;
             // HINT: wait for tox to get online
             wait_(1, "for tox to get online");
         }
@@ -219,10 +227,16 @@ public class JavaDesignScreenshots
         Log.i(TAG, "FRIEND(S) FOUND: num friends=" + count_friends);
 
         wait_(WAIT_FRIEND_ONLINE_SECONDS, "for the friend to come online");
+
+        // the battery / exact alarm question comes from onResume() of the main screen,
+        // sometimes a few seconds after the login. answer "no" so it does not cover the list.
+        close_overlays();
         shot("main_list");
 
         tour_friend_chat();
+        go_to_main_list();
         tour_group_chat();
+        go_to_main_list();
         tour_dark_mode();
 
         Log.i(TAG, "design screenshot tour finished");
@@ -231,6 +245,13 @@ public class JavaDesignScreenshots
     // ------------------------------------------------------------------
     // constants
     // ------------------------------------------------------------------
+
+    /** Waiting for tox to get online, at most this many seconds. */
+    private static final int TOX_ONLINE_MAX_SECONDS = 300;
+    /** Closing sheets, menus and dialogs after a failed step: at most this many back presses. */
+    private static final int OVERLAY_CLOSE_MAX_TRIES = 4;
+    /** Going back to the main list: at most this many back presses. */
+    private static final int MAIN_LIST_BACK_MAX_TRIES = 6;
 
     /** Waiting times, in seconds. */
     private static final long WAIT_FRIEND_ONLINE_SECONDS = 12;
@@ -303,7 +324,192 @@ public class JavaDesignScreenshots
         {
             Log.i(TAG, "STEP FAILED: " + name + " E:" + e.getMessage());
             e.printStackTrace();
+            // a failed step may leave a sheet, menu or dialog open.
+            // close it, so the next step starts on a clean screen.
+            close_overlays();
         }
+    }
+
+    /** The activity that is in front right now, or null (for example while screens change). */
+    private static Activity resumed_activity()
+    {
+        final Activity[] result = new Activity[1];
+        try
+        {
+            getInstrumentation().runOnMainSync(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    final Collection<Activity> resumed = ActivityLifecycleMonitorRegistry.getInstance().
+                            getActivitiesInStage(RESUMED);
+                    if (resumed.iterator().hasNext())
+                    {
+                        result[0] = resumed.iterator().next();
+                    }
+                }
+            });
+        }
+        catch (Throwable e)
+        {
+            Log.i(TAG, "resumed_activity: E:" + e.getMessage());
+        }
+        return result[0];
+    }
+
+    /**
+     * True if nothing covers the activity. A bottom sheet, a popup menu or a dialog
+     * takes the window focus away from the activity, so this is how we see them.
+     */
+    private static boolean activity_has_focus()
+    {
+        final boolean[] result = new boolean[]{true};
+        try
+        {
+            getInstrumentation().runOnMainSync(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    final Collection<Activity> resumed = ActivityLifecycleMonitorRegistry.getInstance().
+                            getActivitiesInStage(RESUMED);
+                    if (resumed.iterator().hasNext())
+                    {
+                        result[0] = resumed.iterator().next().hasWindowFocus();
+                    }
+                }
+            });
+        }
+        catch (Throwable e)
+        {
+            Log.i(TAG, "activity_has_focus: E:" + e.getMessage());
+        }
+        return result[0];
+    }
+
+    /**
+     * Closes whatever covers the screen: bottom sheets, popup menus and dialogs.
+     * The startup questions (battery, exact alarms) can not be closed with back,
+     * so for those the "No" button is pressed.
+     */
+    private static void close_overlays()
+    {
+        for (int i = 0; i < OVERLAY_CLOSE_MAX_TRIES; i++)
+        {
+            try
+            {
+                Espresso.closeSoftKeyboard();
+            }
+            catch (Throwable ignored)
+            {
+            }
+            wait_(WAIT_SHORT_SECONDS);
+            if (activity_has_focus())
+            {
+                return;
+            }
+            // check twice: while a screen opens, the focus is gone for a moment too
+            wait_(WAIT_SHORT_SECONDS);
+            if (activity_has_focus())
+            {
+                return;
+            }
+            Log.i(TAG, "close_overlays: something covers the screen, try " + i);
+            try
+            {
+                Espresso.pressBackUnconditionally();
+            }
+            catch (Throwable e)
+            {
+                Log.i(TAG, "close_overlays: back E:" + e.getMessage());
+            }
+            wait_(WAIT_SHORT_SECONDS);
+            if (activity_has_focus())
+            {
+                return;
+            }
+            // still covered: a dialog that ignores back. press its "No" button.
+            try
+            {
+                onView(withId(android.R.id.button2)).inRoot(isDialog()).perform(click());
+                Log.i(TAG, "close_overlays: pressed No on a dialog");
+            }
+            catch (Throwable e)
+            {
+                Log.i(TAG, "close_overlays: no dialog button E:" + e.getMessage());
+            }
+        }
+    }
+
+    /** Goes back until the main list is in front (and nothing covers it). */
+    private static void go_to_main_list()
+    {
+        Log.i(TAG, "go_to_main_list");
+        for (int i = 0; i < MAIN_LIST_BACK_MAX_TRIES; i++)
+        {
+            close_overlays();
+            final Activity a = resumed_activity();
+            if (a instanceof MainActivity)
+            {
+                return;
+            }
+            if (a == null)
+            {
+                // screens are changing right now, wait and look again
+                wait_(WAIT_UI_SECONDS);
+                continue;
+            }
+            try
+            {
+                Espresso.pressBackUnconditionally();
+            }
+            catch (Throwable e)
+            {
+                Log.i(TAG, "go_to_main_list: back E:" + e.getMessage());
+            }
+            wait_(WAIT_UI_SECONDS);
+        }
+    }
+
+    /** The test friend: the first friend that is not a relay. Null if there is none. */
+    private static com.zoffcc.applications.sorm.FriendList test_friend()
+    {
+        try
+        {
+            final java.util.List<com.zoffcc.applications.sorm.FriendList> friends = orma.selectFromFriendList().
+                    is_relayNotEq(true).
+                    toList();
+            if ((friends != null) && (friends.size() > 0))
+            {
+                return friends.get(0);
+            }
+        }
+        catch (Throwable e)
+        {
+            Log.i(TAG, "test_friend: E:" + e.getMessage());
+        }
+        return null;
+    }
+
+    /** Opens the chat of the test friend directly, like a tap on it in the main list does. */
+    private static void open_test_friend_chat()
+    {
+        final com.zoffcc.applications.sorm.FriendList f = test_friend();
+        if (f == null)
+        {
+            // no friend in the database: fall back to the top row of the main list
+            onView(first(withId(R.id.f_name))).perform(click());
+        }
+        else
+        {
+            final Activity activity = resumed_activity();
+            final Intent intent = new Intent(activity, MessageListActivity.class);
+            intent.putExtra("friendnum", HelperFriend.tox_friend_by_public_key__wrapper(f.tox_public_key_string));
+            activity.startActivity(intent);
+        }
+        wait_(WAIT_UI_SECONDS);
+        Espresso.closeSoftKeyboard();
+        wait_(WAIT_SHORT_SECONDS);
     }
 
     /**
@@ -406,10 +612,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                // the top item in the main list is the test friend
-                onView(first(withId(R.id.f_name))).perform(click());
-                wait_(WAIT_SHORT_SECONDS);
-                Espresso.closeSoftKeyboard();
+                open_test_friend_chat();
             }
         });
 
@@ -693,6 +896,18 @@ public class JavaDesignScreenshots
         });
     }
 
+    /** Opens the chat of the test group directly, like a tap on it in the main list does. */
+    private static void open_test_group_chat()
+    {
+        final Activity activity = resumed_activity();
+        final Intent intent = new Intent(activity, GroupMessageListActivity.class);
+        intent.putExtra("group_id", test_group_id);
+        activity.startActivity(intent);
+        wait_(WAIT_UI_SECONDS);
+        Espresso.closeSoftKeyboard();
+        wait_(WAIT_SHORT_SECONDS);
+    }
+
     private void tour_group_chat()
     {
         step("group: create group and example messages", new Step()
@@ -717,13 +932,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                final Activity activity = getActivityInstance();
-                final Intent intent = new Intent(activity, GroupMessageListActivity.class);
-                intent.putExtra("group_id", test_group_id);
-                activity.startActivity(intent);
-                wait_(WAIT_UI_SECONDS);
-                Espresso.closeSoftKeyboard();
-                wait_(WAIT_SHORT_SECONDS);
+                open_test_group_chat();
                 shot("group_chat");
             }
         });
@@ -863,8 +1072,12 @@ public class JavaDesignScreenshots
             public void run()
             {
                 set_night_mode(AppCompatDelegate.MODE_NIGHT_YES);
-                Espresso.closeSoftKeyboard();
-                wait_(WAIT_SHORT_SECONDS);
+                if (test_group_id == null)
+                {
+                    Log.i(TAG, "no test group: no dark group chat");
+                    return;
+                }
+                open_test_group_chat();
                 shot("dark_group_chat");
             }
         });
@@ -900,14 +1113,10 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                // leave the group chat, then open the test friend from the main list
-                back();
-                wait_(WAIT_UI_SECONDS);
+                // leave the group chat, then open the test friend
+                go_to_main_list();
                 shot("dark_main_list");
-                onView(first(withId(R.id.f_name))).perform(click());
-                wait_(WAIT_UI_SECONDS);
-                Espresso.closeSoftKeyboard();
-                wait_(WAIT_SHORT_SECONDS);
+                open_test_friend_chat();
                 shot("dark_friend_chat");
             }
         });
