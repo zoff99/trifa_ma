@@ -1527,6 +1527,36 @@ public class JavaDesignScreenshots
             }
         });
 
+        go_to_main_list();
+
+        step("dark: main list row sheet", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(first(withId(R.id.f_notification_area))).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("dark_main_list_row_sheet");
+                back();
+            }
+        });
+
+        step("dark: share picker, friend picked", new Step()
+        {
+            @Override
+            public void run()
+            {
+                start_share("text/plain", "Look at this " + SEARCH_WORD + ": " + EXAMPLE_LINK, null);
+                onView(first(withId(R.id.textViewName))).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("dark_share_picker_picked");
+            }
+        });
+
+        go_to_main_list();
+        screen_shot_of("dark_settings", SettingsActivity.class, WAIT_UI_SECONDS);
+        screen_shot_of("dark_maintenance", MaintenanceActivity.class, WAIT_UI_SECONDS);
+
         step("dark: switch off again", new Step()
         {
             @Override
