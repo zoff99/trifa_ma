@@ -250,12 +250,7 @@ public class HelperFiletransfer
         try
         {
             // Log.i(TAG, "get_filetransfer_id_from_friendnum_and_filenum:friend_number=" + friend_number + " file_number=" + file_number);
-            long ft_id = orma.selectFromFiletransfer().
-                    tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    file_numberEq(file_number).
-                    orderByIdDesc().
-                    toList().
-                    get(0).id;
+            long ft_id = DBHelperFiletransfer.__db__get_filetransfer_by_pubkey_and_file_number_sorted(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), file_number).id;
             return ft_id;
         }
         catch (Exception e)
