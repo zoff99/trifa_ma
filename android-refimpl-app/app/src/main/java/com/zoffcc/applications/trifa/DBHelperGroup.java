@@ -290,4 +290,18 @@ final class DBHelperGroup
                 last_update_timestamp(new_last_update_timestamp).
                 execute();
     }
+
+    /**
+     * update GroupDB
+     * set pinned
+     * where group_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_pinned_by_group_id(final String group_identifier, final boolean new_pinned)
+    {
+        orma.updateGroupDB().
+                group_identifierEq(group_identifier).
+                pinned(new_pinned).
+                execute();
+    }
 }

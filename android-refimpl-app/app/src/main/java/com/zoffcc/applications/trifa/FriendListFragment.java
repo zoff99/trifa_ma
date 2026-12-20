@@ -226,9 +226,7 @@ public class FriendListFragment extends Fragment
                         else if (cfac.is_friend == COMBINED_IS_GROUP)
                         {
                             cfac.group_item.pinned = newPinnedState;
-                            orma.updateGroupDB()
-                                    .group_identifierEq(cfac.group_item.group_identifier)
-                                    .pinned(newPinnedState).execute();
+                            DBHelperGroup.__db__set_group_pinned_by_group_id(cfac.group_item.group_identifier, newPinnedState);
                         }
                         pin_write_ok = true;
                     }
@@ -1080,9 +1078,7 @@ public class FriendListFragment extends Fragment
             else if (item.is_friend == COMBINED_IS_GROUP)
             {
                 item.group_item.pinned = false;
-                orma.updateGroupDB()
-                        .group_identifierEq(item.group_item.group_identifier)
-                        .pinned(false).execute();
+                DBHelperGroup.__db__set_group_pinned_by_group_id(item.group_item.group_identifier, false);
             }
         }
         catch (Exception e)
