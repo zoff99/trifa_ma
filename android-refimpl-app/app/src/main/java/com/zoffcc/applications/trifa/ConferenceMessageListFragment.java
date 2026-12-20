@@ -671,12 +671,7 @@ public class ConferenceMessageListFragment extends Fragment
                  The LIKE operator is case sensitive by default for unicode characters that are beyond
                  the ASCII range. For example, the expression 'a' LIKE 'A' is TRUE but 'æ' LIKE 'Æ' is FALSE
                  */
-                ml = orma.selectFromConferenceMessage().
-                        conference_identifierEq(current_conf_id).
-                        tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                        orderBySent_timestampAsc().
-                        textLike(get_sqlite_search_string(conf_search_messages_text)).
-                        toList();
+                ml = DBHelperConferenceMessage.__db__list_conference_messages_by_id_peer_not_text_like(current_conf_id, TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY, get_sqlite_search_string(conf_search_messages_text));
             }
         }
 

@@ -180,4 +180,23 @@ final class DBHelperConferenceMessage
                 orderBySent_timestampAsc().
                 toList();
     }
+
+    /**
+     * select from ConferenceMessage
+     * where conference_identifier = ? and tox_peerpubkey != ? and text like ?
+     * order by sent_timestamp asc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.ConferenceMessage> __db__list_conference_messages_by_id_peer_not_text_like(
+            final String conference_identifier,
+            final String tox_peerpubkey_not,
+            final String text_like)
+    {
+        return orma.selectFromConferenceMessage().
+                conference_identifierEq(conference_identifier).
+                tox_peerpubkeyNotEq(tox_peerpubkey_not).
+                orderBySent_timestampAsc().
+                textLike(text_like).
+                toList();
+    }
 }
