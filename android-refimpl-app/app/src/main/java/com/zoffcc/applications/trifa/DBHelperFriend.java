@@ -92,4 +92,17 @@ final class DBHelperFriend
                 tox_public_key_stringEq(tox_public_key_string).
                 execute();
     }
+
+    /**
+     * select from FriendList
+     * where tox_public_key_string = ?
+     * returns: the first matching row. throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.FriendList __db__get_friend_by_pubkey(final String tox_public_key_string)
+    {
+        return orma.selectFromFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                toList().
+                get(FIRST_ROW);
+    }
 }

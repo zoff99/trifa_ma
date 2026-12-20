@@ -564,9 +564,7 @@ public class FriendListFragment extends Fragment
                 {
                     try
                     {
-                        final FriendList f2 = (FriendList) orma.selectFromFriendList().
-                                tox_public_key_stringEq(f.tox_public_key_string).
-                                toList().get(0);
+                        final FriendList f2 = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey(f.tox_public_key_string);
 
                         if (f2 != null)
                         {

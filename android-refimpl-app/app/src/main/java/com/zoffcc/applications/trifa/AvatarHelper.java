@@ -178,7 +178,7 @@ public class AvatarHelper
     {
         try
         {
-            FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(friend_pubkey).toList().get(0);
+            FriendList f = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey(friend_pubkey);
             return f.avatar_pathname + "/" + f.avatar_filename;
         }
         catch (Exception e)
@@ -191,8 +191,7 @@ public class AvatarHelper
     {
         try
         {
-            FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(
-                    HelperFriend.tox_friend_get_public_key__wrapper(friendnum)).toList().get(0);
+            FriendList f = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey(HelperFriend.tox_friend_get_public_key__wrapper(friendnum));
 
             if (f.avatar_pathname == null)
             {
@@ -374,8 +373,7 @@ public class AvatarHelper
     {
         try
         {
-            final FriendList friend = (FriendList) orma.selectFromFriendList().
-                    tox_public_key_stringEq(friend_pubkey).toList().get(0);
+            final FriendList friend = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey(friend_pubkey);
 
             if ((friend.avatar_filename == null) || (friend.avatar_pathname == null))
             {

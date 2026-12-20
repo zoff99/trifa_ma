@@ -13,7 +13,6 @@ import com.zoffcc.applications.sorm.FriendList;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static com.zoffcc.applications.trifa.ToxVars.TOX_PUBLIC_KEY_SIZE;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
  * Turns the folder names of the VFS into readable names.
@@ -50,7 +49,7 @@ final class VfsNames
         String result = dir_name;
         try
         {
-            final FriendList friend = orma.selectFromFriendList().tox_public_key_stringEq(dir_name).toList().get(0);
+            final FriendList friend = DBHelperFriend.__db__get_friend_by_pubkey(dir_name);
             result = friend.name;
             if ((friend.alias_name != null) && (friend.alias_name.length() > 0))
             {

@@ -153,9 +153,7 @@ public class HelperFriend
     {
         try
         {
-            return (orma.selectFromFriendList().
-                    tox_public_key_stringEq(tox_friend_get_public_key__wrapper(friendnum)).
-                    toList().get(0).TOX_CONNECTION);
+            return (DBHelperFriend.__db__get_friend_by_pubkey(tox_friend_get_public_key__wrapper(friendnum)).TOX_CONNECTION);
         }
         catch (Exception e)
         {
@@ -168,9 +166,7 @@ public class HelperFriend
     {
         try
         {
-            return (orma.selectFromFriendList().
-                    tox_public_key_stringEq(tox_friend_get_public_key__wrapper(friendnum)).
-                    toList().get(0).TOX_CONNECTION_real);
+            return (DBHelperFriend.__db__get_friend_by_pubkey(tox_friend_get_public_key__wrapper(friendnum)).TOX_CONNECTION_real);
         }
         catch (Exception e)
         {
@@ -1084,9 +1080,7 @@ public class HelperFriend
 
         try
         {
-            friend_alias_name = orma.selectFromFriendList().
-                    tox_public_key_stringEq(friend_pubkey).
-                    toList().get(0).alias_name;
+            friend_alias_name = DBHelperFriend.__db__get_friend_by_pubkey(friend_pubkey).alias_name;
         }
         catch (Exception e)
         {
@@ -1098,9 +1092,7 @@ public class HelperFriend
         {
             try
             {
-                friend_name = orma.selectFromFriendList().
-                        tox_public_key_stringEq(friend_pubkey).
-                        toList().get(0).name;
+                friend_name = DBHelperFriend.__db__get_friend_by_pubkey(friend_pubkey).name;
             }
             catch (Exception e)
             {
@@ -1127,9 +1119,7 @@ public class HelperFriend
 
         try
         {
-            friend_capabilities = orma.selectFromFriendList().
-                    tox_public_key_stringEq(friend_pubkey).
-                    toList().get(0).capabilities;
+            friend_capabilities = DBHelperFriend.__db__get_friend_by_pubkey(friend_pubkey).capabilities;
         }
         catch (Exception e)
         {
@@ -1150,9 +1140,7 @@ public class HelperFriend
             {
                 try
                 {
-                    String result_alias = orma.selectFromFriendList().
-                            tox_public_key_stringEq(tox_friend_get_public_key__wrapper(friendnum)).
-                            toList().get(0).alias_name;
+                    String result_alias = DBHelperFriend.__db__get_friend_by_pubkey(tox_friend_get_public_key__wrapper(friendnum)).alias_name;
 
                     if (result_alias != null)
                     {
@@ -1168,9 +1156,7 @@ public class HelperFriend
                     e.printStackTrace();
                 }
 
-                result = orma.selectFromFriendList().
-                        tox_public_key_stringEq(tox_friend_get_public_key__wrapper(friendnum)).
-                        toList().get(0).name;
+                result = DBHelperFriend.__db__get_friend_by_pubkey(tox_friend_get_public_key__wrapper(friendnum)).name;
             }
         }
         catch (Exception e)
@@ -1202,9 +1188,7 @@ public class HelperFriend
                 e1.printStackTrace();
             }
 
-            FriendList fl = (FriendList) orma.selectFromFriendList().
-                    tox_public_key_stringEq(pub_key).
-                    toList().get(0);
+            FriendList fl = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey(pub_key);
 
             if (fl.name != null)
             {

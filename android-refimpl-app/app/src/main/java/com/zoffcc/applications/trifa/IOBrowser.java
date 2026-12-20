@@ -45,7 +45,6 @@ import java.util.List;
 import info.guardianproject.iocipher.File;
 
 import static com.zoffcc.applications.trifa.ToxVars.TOX_PUBLIC_KEY_SIZE;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class IOBrowser extends ListActivity
 {
@@ -197,13 +196,9 @@ public class IOBrowser extends ListActivity
                     {
                         try
                         {
-                            display_name = orma.selectFromFriendList().
-                                    tox_public_key_stringEq(item_name).
-                                    toList().get(0).name;
+                            display_name = DBHelperFriend.__db__get_friend_by_pubkey(item_name).name;
 
-                            String alias_name = orma.selectFromFriendList().
-                                    tox_public_key_stringEq(item_name).
-                                    toList().get(0).alias_name;
+                            String alias_name = DBHelperFriend.__db__get_friend_by_pubkey(item_name).alias_name;
 
                             if ((alias_name != null) && (alias_name.length() > 0))
                             {

@@ -206,9 +206,7 @@ public class FriendInfoActivity extends AppCompatActivity
 
             try
             {
-                alias_text.setText(orma.selectFromFriendList().
-                        tox_public_key_stringEq(friend_pubkey).
-                        toList().get(0).alias_name);
+                alias_text.setText(DBHelperFriend.__db__get_friend_by_pubkey(friend_pubkey).alias_name);
             }
             catch (Exception e)
             {
@@ -219,8 +217,7 @@ public class FriendInfoActivity extends AppCompatActivity
 
             try
             {
-                final FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(
-                        friend_pubkey).toList().get(0);
+                final FriendList f = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey(friend_pubkey);
 
                 if (f.msgv3_capability == 1)
                 {
@@ -267,9 +264,7 @@ public class FriendInfoActivity extends AppCompatActivity
             {
                 // Log.i(TAG, "indenticon:001");
 
-                final FriendList f = (FriendList) orma.selectFromFriendList().
-                        tox_public_key_stringEq(friend_pubkey).
-                        toList().get(0);
+                final FriendList f = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey(friend_pubkey);
 
                 create_avatar_identicon_for_pubkey(f.tox_public_key_string);
                 set_friend_avatar_update(friend_pubkey, true);
@@ -300,8 +295,7 @@ public class FriendInfoActivity extends AppCompatActivity
                 {
                     try
                     {
-                        final FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(
-                                tox_friend_get_public_key__wrapper(friendnum_)).toList().get(0);
+                        final FriendList f = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey(tox_friend_get_public_key__wrapper(friendnum_));
 
                         Runnable myRunnable = new Runnable()
                         {

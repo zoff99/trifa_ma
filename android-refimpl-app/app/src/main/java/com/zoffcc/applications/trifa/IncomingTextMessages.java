@@ -173,7 +173,7 @@ public class IncomingTextMessages
             try
             {
                 // update "new" status on friendlist fragment
-                FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
+                FriendList f = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey(m.tox_friendpubkey);
                 // HelperFriend.update_single_friend_in_friendlist_view(f);
                 HelperFriend.add_all_friends_clear_wrapper(0);
 
@@ -339,7 +339,7 @@ public class IncomingTextMessages
             try
             {
                 // update "new" status on friendlist fragment
-                FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
+                FriendList f = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey(m.tox_friendpubkey);
                 // HelperFriend.update_single_friend_in_friendlist_view(f);
                 HelperFriend.add_all_friends_clear_wrapper(0);
 
@@ -540,7 +540,7 @@ public class IncomingTextMessages
             try
             {
                 // update "new" status on friendlist fragment
-                FriendList f = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).toList().get(0);
+                FriendList f = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey(m.tox_friendpubkey);
                 // HelperFriend.update_single_friend_in_friendlist_view(f);
                 HelperFriend.add_all_friends_clear_wrapper(0);
 
