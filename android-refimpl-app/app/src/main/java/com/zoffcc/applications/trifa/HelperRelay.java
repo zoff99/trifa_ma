@@ -657,7 +657,7 @@ public class HelperRelay
     {
         try
         {
-            orma.updateFriendList().tox_public_key_stringEq(friend_pubkey).push_url(null).execute();
+            DBHelperFriend.__db__set_friend_push_url_by_pubkey(friend_pubkey, null);
         }
         catch (Exception e1)
         {
