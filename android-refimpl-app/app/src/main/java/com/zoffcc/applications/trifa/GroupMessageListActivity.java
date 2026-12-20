@@ -224,7 +224,7 @@ public class GroupMessageListActivity extends AppCompatActivity
     private static final int PUBKEY_SHORT_LEN = 6;
     private static final int PERCENT_MAX = 100;
     private static final int TOAST_DELAY_MS = 100;
-    private static final int SLEEP_MS_2000 = 2000;
+    private static final int INFO_TEXT_MS = 2000;
     private static final int PUBKEY_LEN_MIN = 10;
     private static final int AUDIO_HEADER_LEN = 10;
     private static final int VFRAME_BYTES_MAX = 40000;
@@ -243,11 +243,11 @@ public class GroupMessageListActivity extends AppCompatActivity
     private static final int HDR_BYTE_5 = 0x34;
     private static final int HDR_BYTE_6 = 0x35;
     private static final int PKT_TYPE_VIDEO = 0x21;
-    private static final int SLEEP_MS_120 = 120;
+    private static final int AUDIO_ERR_SLEEP_MS = 120;
     private static final int PKT_TYPE_AUDIO = 0x31;
     private static final int AUDIO_KHZ = 48;
-    private static final int SLEEP_MS_60 = 60;
-    private static final int RATE_48K = 48000;
+    private static final int AUDIO_IDLE_MS = 60;
+    private static final int AUDIO_RATE_HZ = 48000;
     private static final float MS_PER_SEC_F = 1000.0f;
     private static final float SLEEP_FACTOR = 0.9f;
     private static final float VU_IN_MAX = 90.0f;
@@ -3000,7 +3000,7 @@ public class GroupMessageListActivity extends AppCompatActivity
 
                         try
                         {
-                            Thread.sleep(SLEEP_MS_2000);
+                            Thread.sleep(INFO_TEXT_MS);
                         }
                         catch (Exception e)
                         {
@@ -5164,7 +5164,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                     catch (Exception e)
                                     {
                                     }
-                                    Thread.sleep(SLEEP_MS_120);
+                                    Thread.sleep(AUDIO_ERR_SLEEP_MS);
                                 }
                                 else
                                 {
@@ -5199,7 +5199,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                                     }
                                     else
                                     {
-                                        Thread.sleep(SLEEP_MS_60);
+                                        Thread.sleep(AUDIO_IDLE_MS);
                                     }
                                 }
                             }
@@ -5799,7 +5799,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             Callstate.get().call_first_audio_frame_received = System.currentTimeMillis();
             // HINT: PCM_16 needs 2 bytes per sample per channel
-            AudioReceiver.buffer_size = ((int) ((RATE_48K * 2) * 2)) * audio_out_buffer_mult; // TODO: this is really bad
+            AudioReceiver.buffer_size = ((int) ((AUDIO_RATE_HZ * 2) * 2)) * audio_out_buffer_mult; // TODO: this is really bad
             AudioReceiver.sleep_millis = (int) (((float) sample_count / (float) sampling_rate) * MS_PER_SEC_F *
                                                 SLEEP_FACTOR); // TODO: this is bad also
             Log.i(TAG, "init_native_audio_stuff:read:init buffer_size=" + AudioReceiver.buffer_size);
