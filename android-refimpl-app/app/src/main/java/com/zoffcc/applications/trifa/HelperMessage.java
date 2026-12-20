@@ -566,7 +566,7 @@ public class HelperMessage
     {
         try
         {
-            orma.updateMessage().idEq(message_id).state(state).execute();
+            DBHelperMessage.__db__set_message_state_by_id(message_id, state);
             // Log.i(TAG, "set_message_state_from_id:message_id=" + message_id + " state=" + state);
         }
         catch (Exception e)
