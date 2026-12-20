@@ -62,4 +62,16 @@ final class DBHelperMessage
                 msg_idv3_hashEq(msg_idv3_hash).
                 count();
     }
+
+    /**
+     * select from Message
+     * where tox_friendpubkey = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_messages_by_friend_pubkey(final String tox_friendpubkey)
+    {
+        return orma.selectFromMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                count();
+    }
 }

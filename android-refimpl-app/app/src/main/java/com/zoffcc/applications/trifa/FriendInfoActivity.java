@@ -69,7 +69,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.LAST_ONLINE_TIMSTAMP_ON
 import static com.zoffcc.applications.trifa.TRIFAGlobals.LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CAPABILITY_DECODE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CAPABILITY_DECODE_TO_STRING;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class FriendInfoActivity extends AppCompatActivity
 {
@@ -656,8 +655,7 @@ public class FriendInfoActivity extends AppCompatActivity
                 String num_str1 = "*ERROR*";
                 try
                 {
-                    num_str1 = "" + orma.selectFromMessage().
-                    tox_friendpubkeyEq(friend_pubkey).count();
+                    num_str1 = "" + DBHelperMessage.__db__count_messages_by_friend_pubkey(friend_pubkey);
                 }
                 catch (Exception e)
                 {

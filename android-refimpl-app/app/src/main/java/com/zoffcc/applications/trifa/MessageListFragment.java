@@ -919,9 +919,7 @@ public class MessageListFragment extends Fragment
         if ((PREF__messageview_paging) && (!load_all_messages) && (!show_only_files) &&
             ((search_messages_text == null) || (search_messages_text.length() == 0)))
         {
-            int count_messages = orma.selectFromMessage().
-                    tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
-                    count();
+            int count_messages = DBHelperMessage.__db__count_messages_by_friend_pubkey(tox_friend_get_public_key__wrapper(current_friendnum));
 
             DebugLog.perf_log(TAG, "friend/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
