@@ -533,7 +533,7 @@ public class HelperGeneric
     {
         try
         {
-            orma.updateMessage().idEq(message_id).ft_accepted(true).execute();
+            DBHelperMessage.__db__set_message_ft_accepted_by_id(message_id, true);
         }
         catch (Exception e)
         {

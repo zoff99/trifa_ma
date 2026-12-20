@@ -535,4 +535,18 @@ final class DBHelperMessage
                 filetransfer_kind(new_filetransfer_kind).
                 execute();
     }
+
+    /**
+     * update Message
+     * set ft_accepted
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_ft_accepted_by_id(final long id, final boolean new_ft_accepted)
+    {
+        orma.updateMessage().
+                idEq(id).
+                ft_accepted(new_ft_accepted).
+                execute();
+    }
 }
