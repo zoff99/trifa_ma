@@ -28,8 +28,8 @@ public class VfsFiles
     private static final int HEX_BASE = 16;
     private static final int MD5_HEX_LEN = 32;
     private static final double RAND_RANGE = 10000d;
-    private static final int BUFFER_SIZE_1024 = 1024;
-    private static final int BUFFER_SIZE_8192 = 8192;
+    private static final int FILE_COPY_BUF_BYTES = 1024;
+    private static final int VFS_EXPORT_BUF_BYTES = 8192;
 
     public static void vfs_deleteFilesAndFilesSubDirectories_real(String directoryName)
     {
@@ -152,7 +152,7 @@ public class VfsFiles
                 {
                     is = new java.io.FileInputStream(f_real);
                     os = new info.guardianproject.iocipher.FileOutputStream(f2);
-                    byte[] buffer = new byte[BUFFER_SIZE_1024];
+                    byte[] buffer = new byte[FILE_COPY_BUF_BYTES];
                     int length;
 
                     while ((length = is.read(buffer)) > 0)
@@ -184,7 +184,7 @@ public class VfsFiles
                 {
                     is = new java.io.FileInputStream(f_real);
                     os = new java.io.FileOutputStream(f2);
-                    byte[] buffer = new byte[BUFFER_SIZE_1024];
+                    byte[] buffer = new byte[FILE_COPY_BUF_BYTES];
                     int length;
 
                     while ((length = is.read(buffer)) > 0)
@@ -240,7 +240,7 @@ public class VfsFiles
                 {
                     is = new info.guardianproject.iocipher.FileInputStream(f_real);
                     os = new java.io.FileOutputStream(f2);
-                    byte[] buffer = new byte[BUFFER_SIZE_8192];
+                    byte[] buffer = new byte[VFS_EXPORT_BUF_BYTES];
                     int length;
 
                     while ((length = is.read(buffer)) > 0)
@@ -365,7 +365,7 @@ public class VfsFiles
             try (java.io.OutputStream out = new java.io.FileOutputStream(dst))
             {
                 // Transfer bytes from in to out
-                byte[] buf = new byte[BUFFER_SIZE_1024];
+                byte[] buf = new byte[FILE_COPY_BUF_BYTES];
                 int len;
                 while ((len = in.read(buf)) > 0)
                 {
