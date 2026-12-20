@@ -397,7 +397,7 @@ public class HelperGroup
                         {
                             try
                             {
-                                GroupMessage m = (GroupMessage) orma.selectFromGroupMessage().idEq(message_id).orderByIdDesc().get(0);
+                                GroupMessage m = (GroupMessage) DBHelperGroupMessage.__db__get_group_message_by_id_sorted_row(message_id);
 
                                 if (m.id != -1)
                                 {

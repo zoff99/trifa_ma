@@ -139,4 +139,18 @@ final class DBHelperGroupMessage
                 idEq(id).
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from GroupMessage
+     * where id = ?
+     * order by id desc
+     * returns: the first matching row (read with "limit 0,1"). throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.GroupMessage __db__get_group_message_by_id_sorted_row(final long id)
+    {
+        return orma.selectFromGroupMessage().
+                idEq(id).
+                orderByIdDesc().
+                get(FIRST_ROW);
+    }
 }
