@@ -40,7 +40,7 @@ public class CallVolumeSeekBar extends SeekBar
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_100 = 100;
+    private static final int PERCENT_MAX = 100;
 
     private boolean tracking = false;
 
@@ -71,7 +71,7 @@ public class CallVolumeSeekBar extends SeekBar
     {
         try
         {
-            setMax(VALUE_100);
+            setMax(PERCENT_MAX);
             final int pad = dp(10);
             setPadding(pad, 0, pad, 0);
 
