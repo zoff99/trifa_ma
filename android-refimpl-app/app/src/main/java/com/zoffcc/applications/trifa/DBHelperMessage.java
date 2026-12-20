@@ -623,4 +623,24 @@ final class DBHelperMessage
                 msg_at_relay(new_msg_at_relay).
                 execute();
     }
+
+    /**
+     * update Message
+     * set read, raw_msgv2_bytes, rcvd_timestamp
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_read_and_rcvd_by_id(
+            final long id,
+            final boolean new_read,
+            final String new_raw_msgv2_bytes,
+            final long new_rcvd_timestamp)
+    {
+        orma.updateMessage().
+                idEq(id).
+                read(new_read).
+                raw_msgv2_bytes(new_raw_msgv2_bytes).
+                rcvd_timestamp(new_rcvd_timestamp).
+                execute();
+    }
 }

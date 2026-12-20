@@ -130,12 +130,7 @@ public class HelperMessage
     {
         try
         {
-            orma.updateMessage().
-                    idEq(m.id).
-                    read(m.read).
-                    raw_msgv2_bytes(m.raw_msgv2_bytes).
-                    rcvd_timestamp(m.rcvd_timestamp).
-                    execute();
+            DBHelperMessage.__db__set_message_read_and_rcvd_by_id(m.id, m.read, m.raw_msgv2_bytes, m.rcvd_timestamp);
         }
         catch (Exception e)
         {
