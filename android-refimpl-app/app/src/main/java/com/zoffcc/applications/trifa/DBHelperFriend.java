@@ -519,4 +519,20 @@ final class DBHelperFriend
                 last_online_timestamp_real(new_last_online_timestamp_real).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set msgv3_capability
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_msgv3_capability_by_pubkey(
+            final String tox_public_key_string,
+            final long new_msgv3_capability)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                msgv3_capability(new_msgv3_capability).
+                execute();
+    }
 }

@@ -415,10 +415,7 @@ public class HelperFriend
                         Log.i(TAG,
                               "update_friend_msgv3_capability f=" + get_friend_name_from_num(friend_number) + " new=" +
                               new_value + " old=" + f.msgv3_capability);
-                        orma.updateFriendList().
-                                tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                                msgv3_capability(new_value).
-                                execute();
+                        DBHelperFriend.__db__set_friend_msgv3_capability_by_pubkey(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), new_value);
                     }
                 }
             }
