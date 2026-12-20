@@ -287,8 +287,7 @@ public class BootstrapNodeEntryDB extends com.zoffcc.applications.sorm.Bootstrap
         long tcprelay_nodelist_count = 0;
         try
         {
-            tcprelay_nodelist_count = orma.selectFromBootstrapNodeEntryDB().
-                    udp_nodeEq(false).count();
+            tcprelay_nodelist_count = DBHelperRelay.__db__count_bootstrap_nodes_by_udp_node(false);
         }
         catch (Exception e)
         {
@@ -334,8 +333,7 @@ public class BootstrapNodeEntryDB extends com.zoffcc.applications.sorm.Bootstrap
         long udp_nodelist_count = 0;
         try
         {
-            udp_nodelist_count = orma.selectFromBootstrapNodeEntryDB().
-                    udp_nodeEq(true).count();
+            udp_nodelist_count = DBHelperRelay.__db__count_bootstrap_nodes_by_udp_node(true);
         }
         catch (Exception e)
         {

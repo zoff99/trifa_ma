@@ -45,4 +45,16 @@ final class DBHelperRelay
     private DBHelperRelay()
     {
     }
+
+    /**
+     * select from BootstrapNodeEntryDB
+     * where udp_node = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_bootstrap_nodes_by_udp_node(final boolean udp_node)
+    {
+        return orma.selectFromBootstrapNodeEntryDB().
+                udp_nodeEq(udp_node).
+                count();
+    }
 }
