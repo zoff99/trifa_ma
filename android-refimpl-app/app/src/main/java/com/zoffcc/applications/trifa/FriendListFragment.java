@@ -219,9 +219,7 @@ public class FriendListFragment extends Fragment
                         else if (cfac.is_friend == COMBINED_IS_CONFERENCE)
                         {
                             cfac.conference_item.pinned = newPinnedState;
-                            orma.updateConferenceDB()
-                                    .conference_identifierEq(cfac.conference_item.conference_identifier)
-                                    .pinned(newPinnedState).execute();
+                            DBHelperConference.__db__set_conference_pinned_by_conference_id(cfac.conference_item.conference_identifier, newPinnedState);
                         }
                         else if (cfac.is_friend == COMBINED_IS_GROUP)
                         {
@@ -1063,9 +1061,7 @@ public class FriendListFragment extends Fragment
             else if (item.is_friend == COMBINED_IS_CONFERENCE)
             {
                 item.conference_item.pinned = false;
-                orma.updateConferenceDB()
-                        .conference_identifierEq(item.conference_item.conference_identifier)
-                        .pinned(false).execute();
+                DBHelperConference.__db__set_conference_pinned_by_conference_id(item.conference_item.conference_identifier, false);
             }
             else if (item.is_friend == COMBINED_IS_GROUP)
             {

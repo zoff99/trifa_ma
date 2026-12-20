@@ -258,4 +258,20 @@ final class DBHelperConference
                 notification_silent(new_notification_silent).
                 execute();
     }
+
+    /**
+     * update ConferenceDB
+     * set pinned
+     * where conference_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_conference_pinned_by_conference_id(
+            final String conference_identifier,
+            final boolean new_pinned)
+    {
+        orma.updateConferenceDB().
+                conference_identifierEq(conference_identifier).
+                pinned(new_pinned).
+                execute();
+    }
 }
