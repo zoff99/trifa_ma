@@ -479,41 +479,14 @@ final class ChatUI
         }
     }
 
-    // The message input grows with the "font size" setting (like the text
-    // bubbles), but only within these limits: below 16sp it would be hard to
-    // read, above 30sp five lines would eat too much of the screen while typing.
-    static final int COMPOSER_TEXT_SIZE_MIN_SP = 16;
-    static final int COMPOSER_TEXT_SIZE_MAX_SP = 30;
-    // emoji in the message input are this much bigger than its text, so they
-    // stand out a bit like in the bubbles (the bubbles use about 1.6)
-    static final float COMPOSER_EMOJI_SCALE = 1.35f;
-
     /**
      * Text size for the message input box, following the app setting
      * "font size" (the same setting the message bubbles use).
+     * The sizes are in TextSizes.INPUT_TEXT_SP.
      */
-    static int composerTextSize()
+    static float composerTextSize()
     {
-        int index = MainActivity.PREF__global_font_size;
-        if (index < 0)
-        {
-            index = 0;
-        }
-        if (index >= TRIFAGlobals.MESSAGE_TEXT_SIZE.length)
-        {
-            index = TRIFAGlobals.MESSAGE_TEXT_SIZE.length - 1;
-        }
-
-        int size = TRIFAGlobals.MESSAGE_TEXT_SIZE[index];
-        if (size < COMPOSER_TEXT_SIZE_MIN_SP)
-        {
-            size = COMPOSER_TEXT_SIZE_MIN_SP;
-        }
-        if (size > COMPOSER_TEXT_SIZE_MAX_SP)
-        {
-            size = COMPOSER_TEXT_SIZE_MAX_SP;
-        }
-        return size;
+        return TextSizes.get(TextSizes.INPUT_TEXT_SP);
     }
 
     /**
@@ -532,8 +505,8 @@ final class ChatUI
     }
 
     /**
-     * The emoji in the message input follow its text size (COMPOSER_EMOJI_SCALE
-     * times the text). The emoji library only takes the size once, when the
+     * The emoji in the message input follow its text size
+     * (TextSizes.INPUT_EMOJI_SP). The emoji library only takes the size once, when the
      * field is made, so it is set here every time the text size is set.
      * Emoji that are already in the field are drawn again. Never throws.
      */
@@ -546,7 +519,7 @@ final class ChatUI
                 return;
             }
             final float emoji_px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,
-                                                             composerTextSize() * COMPOSER_EMOJI_SCALE,
+                                                             TextSizes.get(TextSizes.INPUT_EMOJI_SP),
                                                              input.getResources().getDisplayMetrics());
             ((EmojiEditText) input).setEmojiSize(Math.round(emoji_px), true);
         }
