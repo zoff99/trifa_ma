@@ -463,7 +463,7 @@ public class HelperRelay
 
         try
         {
-            ret = orma.selectFromRelayListDB().own_relayEq(true).get(0).tox_public_key_string;
+            ret = DBHelperRelay.__db__get_relay_by_own_relay_row(true).tox_public_key_string;
         }
         catch (Exception e)
         {
