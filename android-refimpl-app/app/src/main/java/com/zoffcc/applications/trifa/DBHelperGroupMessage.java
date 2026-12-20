@@ -416,6 +416,25 @@ final class DBHelperGroupMessage
 
     /**
      * update GroupMessage
+     * set tox_group_peer_role
+     * where group_identifier = ? and tox_group_peer_pubkey = ? and tox_group_peer_role = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_message_peer_role_by_group_peer_and_role(final String group_identifier,
+                                                                         final String tox_group_peer_pubkey,
+                                                                         final int tox_group_peer_role,
+                                                                         final int new_tox_group_peer_role)
+    {
+        orma.updateGroupMessage().
+                group_identifierEq(group_identifier).
+                tox_group_peer_pubkeyEq(tox_group_peer_pubkey).
+                tox_group_peer_roleEq(tox_group_peer_role).
+                tox_group_peer_role(new_tox_group_peer_role).
+                execute();
+    }
+
+    /**
+     * update GroupMessage
      * set sync_confirmations, tox_group_peer_pubkey_syncer_02, tox_group_peer_pubkey_syncer_02_sent_timestamp
      * where group_identifier = ? and tox_group_peer_pubkey = ? and message_id_tox = ? and text = ?
      * returns: nothing. sets the new values on all matching rows.

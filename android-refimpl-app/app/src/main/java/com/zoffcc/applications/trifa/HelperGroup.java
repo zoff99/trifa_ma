@@ -102,12 +102,13 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MAX_FILENAME_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MAX_NGC_FILESIZE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MAX_NGC_FILE_AND_HEADER_SIZE;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class HelperGroup
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
+    // tox_group_peer_role of a group message whose sender role was not known yet
+    private static final int GROUP_PEER_ROLE_UNKNOWN = -1;
     private static final int VALUE_6 = 6;
     private static final int VALUE_8 = 8;
     private static final int VALUE_1000 = 1000;
@@ -808,11 +809,10 @@ public class HelperGroup
         {
             if ((group_identifier != null) && (group_peer_pubkey != null))
             {
-                orma.updateGroupMessage()
-                        .group_identifierEq(group_identifier)
-                        .tox_group_peer_pubkeyEq(group_peer_pubkey)
-                        .tox_group_peer_roleEq(-1)
-                        .tox_group_peer_role(aTox_Group_Role);
+                // the role of messages that were saved before the role was known (-1).
+                // this update never ran before, the ".execute()" was missing.
+                DBHelperGroupMessage.__db__set_group_message_peer_role_by_group_peer_and_role(
+                        group_identifier, group_peer_pubkey, GROUP_PEER_ROLE_UNKNOWN, aTox_Group_Role);
             }
         }
         catch (Exception e)
