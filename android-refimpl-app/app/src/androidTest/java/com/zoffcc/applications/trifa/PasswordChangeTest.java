@@ -21,6 +21,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.UUID;
 
+import androidx.test.runner.screenshot.Screenshot;
 import androidx.test.espresso.Espresso;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -35,9 +36,7 @@ import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.screenshot.ViewInteractionCapture.captureToBitmap;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static androidx.test.runner.lifecycle.Stage.RESUMED;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__window_security;
@@ -537,7 +536,9 @@ public class PasswordChangeTest
     {
         try
         {
-            writeToTestStorage(captureToBitmap(onView(isRoot())), "test_" + name);
+            // the whole display, like the design screenshots. capturing only the view root
+            // goes wrong while a popup menu is open: it copies the wrong part of the screen.
+            writeToTestStorage(Screenshot.capture().getBitmap(), "test_" + name);
             Log.i(TAG, "capture screenshot: " + "test_" + name + ".png");
         }
         catch (Exception e)
