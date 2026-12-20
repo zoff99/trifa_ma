@@ -346,7 +346,7 @@ public class HelperGroup
     // FLOW msg-group | in | db | persist GroupMessage row
     static long insert_into_group_message_db(final GroupMessage m, final boolean update_group_view_flag)
     {
-        long row_id = orma.insertIntoGroupMessage(m);
+        long row_id = DBHelperGroupMessage.__db__insert_group_message(m);
         DebugLog.incmsgflow_log(TAG, "group/insert_db: row=" + row_id + " view_flag=" + update_group_view_flag +
                                       " type=" + m.TRIFA_MESSAGE_TYPE + " dir=" + m.direction);
 

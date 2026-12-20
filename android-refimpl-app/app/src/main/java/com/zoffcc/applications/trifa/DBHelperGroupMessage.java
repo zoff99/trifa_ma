@@ -198,4 +198,13 @@ final class DBHelperGroupMessage
                 toList().
                 get(FIRST_ROW);
     }
+
+    /**
+     * inserts the row into GroupMessage.
+     * returns: the row id of the new row.
+     */
+    static long __db__insert_group_message(final com.zoffcc.applications.sorm.GroupMessage groupmessage_row)
+    {
+        return orma.insertIntoGroupMessage(groupmessage_row);
+    }
 }
