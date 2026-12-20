@@ -200,4 +200,22 @@ final class DBHelperFriend
                 orderByLast_online_timestampDesc().
                 toList();
     }
+
+    /**
+     * select from FriendList
+     * where is_relay != ? and TOX_CONNECTION_real != ?
+     * order by pinned desc, last_online_timestamp desc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.FriendList> __db__list_friends_by_relay_not_conn_not_sorted_pin_lastseen(
+            final boolean is_relay_not,
+            final int TOX_CONNECTION_real_not)
+    {
+        return orma.selectFromFriendList().
+                is_relayNotEq(is_relay_not).
+                TOX_CONNECTION_realNotEq(TOX_CONNECTION_real_not).
+                orderByPinnedDesc().
+                orderByLast_online_timestampDesc().
+                toList();
+    }
 }

@@ -28,7 +28,6 @@ import com.zoffcc.applications.sorm.FriendList;
 import java.util.List;
 
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
  * The "Add to call" sheet. It slides up on the call screen and lets the
@@ -113,12 +112,7 @@ class AddCallDialog
         try
         {
             // online friends only, relays are not people
-            final List<FriendList> friends = orma.selectFromFriendList().
-                    is_relayNotEq(true).
-                    TOX_CONNECTION_realNotEq(0).
-                    orderByPinnedDesc().
-                    orderByLast_online_timestampDesc().
-                    toList();
+            final List<FriendList> friends = DBHelperFriend.__db__list_friends_by_relay_not_conn_not_sorted_pin_lastseen(true, 0);
 
             for (final FriendList friend : friends)
             {
