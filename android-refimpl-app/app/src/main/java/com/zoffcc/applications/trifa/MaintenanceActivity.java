@@ -136,8 +136,8 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     private static final int SIG_KILL = 9;
     private static final int SIG_SEGV = 11;
     private static final int EXIT_REASONS_MAX = 10;
-    private static final int BUFFER_SIZE_4096 = 4096;
-    private static final int BUFFER_SIZE_8192 = 8192;
+    private static final int TRACE_READ_BUF_BYTES = 4096;
+    private static final int FILE_COPY_BUF_BYTES = 8192;
 
     private static final String TAG = "trifa.MaintActy";
 
@@ -1571,7 +1571,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                         {
                             // 1. Drain the stream fully into memory once
                             ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                            byte[] buf = new byte[BUFFER_SIZE_4096];
+                            byte[] buf = new byte[TRACE_READ_BUF_BYTES];
                             int len;
                             while ((len = traceStream.read(buf)) != -1)
                             {
@@ -2431,7 +2431,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                             in = new FileInputStream(tempFile);
                             out = activity.getContentResolver().openOutputStream(destUri);
 
-                            byte[] buffer = new byte[BUFFER_SIZE_8192];
+                            byte[] buffer = new byte[FILE_COPY_BUF_BYTES];
                             int bytesRead;
                             while ((bytesRead = in.read(buffer)) != -1)
                             {
