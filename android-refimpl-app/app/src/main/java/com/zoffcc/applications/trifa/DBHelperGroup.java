@@ -336,4 +336,18 @@ final class DBHelperGroup
                 privacy_state(new_privacy_state).
                 execute();
     }
+
+    /**
+     * update GroupDB
+     * set topic
+     * where group_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_topic_by_group_id(final String group_identifier, final String new_topic)
+    {
+        orma.updateGroupDB().
+                group_identifierEq(group_identifier).
+                topic(new_topic).
+                execute();
+    }
 }

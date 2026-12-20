@@ -648,10 +648,7 @@ public class HelperGroup
     {
         try
         {
-            orma.updateGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).
-                    topic(topic).
-                    execute();
+            DBHelperGroup.__db__set_group_topic_by_group_id(group_identifier.toLowerCase(), topic);
         }
         catch (Exception ignored)
         {
