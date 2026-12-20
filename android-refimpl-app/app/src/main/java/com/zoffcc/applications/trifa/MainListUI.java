@@ -30,25 +30,12 @@ final class MainListUI
     private static final int VALUE_20 = 20;
     private static final int VALUE_8 = 8;
     private static final int VALUE_16 = 16;
-    private static final int VALUE_13 = 13;
     private static final int VALUE_11 = 11;
     private static final int VALUE_120 = 120;
     private static final int VALUE_4 = 4;
     private static final float VALUE_0_72F = 0.72f;
     private static final float VALUE_0_95F = 0.95f;
     private static final float VALUE_0_9F = 0.9f;
-
-    // ---- text size follows the setting "Font size" (the same one the chat uses) ----
-    // The name grows like the chat text, but stays between these limits (in sp),
-    // because a very large name would hide most of itself.
-    private static final float NAME_SIZE_MIN_SP = 13f;
-    private static final float NAME_SIZE_MAX_SP = 26f;
-    // Status message and time grow at half that rate, within these factors.
-    private static final float OTHER_SCALE_MIN = 0.85f;
-    private static final float OTHER_SCALE_MAX = 1.5f;
-    // The list uses the size of the step below the chosen one, because the
-    // chat text sizes are too big for a list row (1 = one step lower).
-    private static final int FONT_STEP_OFFSET = 1;
 
     private MainListUI()
     {
@@ -135,7 +122,7 @@ final class MainListUI
             if (name != null)
             {
                 name.setTextColor(color(c, R.color.main_list_text));
-                name.setTextSize(TypedValue.COMPLEX_UNIT_SP, nameTextSizeSp());
+                name.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.get(TextSizes.MAIN_LIST_NAME_SP));
                 name.setTypeface(Typeface.DEFAULT_BOLD);
                 name.setMaxLines(1);
                 name.setEllipsize(TextUtils.TruncateAt.END);
@@ -146,7 +133,7 @@ final class MainListUI
             if (status != null)
             {
                 status.setTextColor(color(c, R.color.main_list_metadata));
-                status.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_13 * otherTextScale());
+                status.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.main_list_small_sp(TextSizes.MAIN_LIST_STATUS_BASE_SP));
                 status.setTypeface(Typeface.DEFAULT);
                 status.setMaxLines(1);
                 status.setEllipsize(TextUtils.TruncateAt.END);
@@ -175,7 +162,7 @@ final class MainListUI
             if (last != null)
             {
                 last.setTextColor(color(c, R.color.main_list_metadata));
-                last.setTextSize(TypedValue.COMPLEX_UNIT_SP, VALUE_11 * otherTextScale());
+                last.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.main_list_small_sp(TextSizes.MAIN_LIST_LAST_LINE_BASE_SP));
                 last.setTypeface(Typeface.DEFAULT);
                 last.setMaxLines(1);
                 last.setEllipsize(TextUtils.TruncateAt.END);
@@ -237,54 +224,6 @@ final class MainListUI
         {
             e.printStackTrace();
         }
-    }
-
-    /**
-     * How much bigger (or smaller) the list text is, compared to the
-     * default step. 1.0 means the size of the default step. This is the
-     * same size table the chat messages use, shifted down by FONT_STEP_OFFSET.
-     */
-    private static float fontSizeRatio()
-    {
-        try
-        {
-            final int[] sizes = TRIFAGlobals.MESSAGE_TEXT_SIZE;
-            int index = MainActivity.PREF__global_font_size - FONT_STEP_OFFSET;
-            if (index < 0)
-            {
-                index = 0;
-            }
-            if (index >= sizes.length)
-            {
-                index = sizes.length - 1;
-            }
-            return (float) sizes[index] / (float) sizes[MainActivity.PREF_GLOBAL_FONT_SIZE_DEFAULT];
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            return 1.0f;
-        }
-    }
-
-    /**
-     * Size of the friend / group name in sp: 16 sp times the ratio above,
-     * but never below 13 or above 26 sp.
-     */
-    static float nameTextSizeSp()
-    {
-        final float size = VALUE_16 * fontSizeRatio();
-        return Math.max(NAME_SIZE_MIN_SP, Math.min(NAME_SIZE_MAX_SP, size));
-    }
-
-    /**
-     * Factor for the status message and the time. They follow the font
-     * setting at half the rate of the name, so the name stays the main text.
-     */
-    static float otherTextScale()
-    {
-        final float scale = 1.0f + (fontSizeRatio() - 1.0f) / 2.0f;
-        return Math.max(OTHER_SCALE_MIN, Math.min(OTHER_SCALE_MAX, scale));
     }
 
     private static void selectable(View v)
