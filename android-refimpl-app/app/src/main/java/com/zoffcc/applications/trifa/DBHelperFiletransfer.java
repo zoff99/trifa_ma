@@ -69,4 +69,16 @@ final class DBHelperFiletransfer
                 tox_public_key_stringEq(tox_public_key_string).
                 execute();
     }
+
+    /**
+     * delete from Filetransfer
+     * where id = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_filetransfers_by_id(final long id)
+    {
+        orma.deleteFromFiletransfer().
+                idEq(id).
+                execute();
+    }
 }

@@ -502,7 +502,7 @@ public class HelperFiletransfer
         try
         {
             // Log.i(TAG, "delete_ft:id=" + filetransfer_id);
-            orma.deleteFromFiletransfer().idEq(filetransfer_id).execute();
+            DBHelperFiletransfer.__db__delete_filetransfers_by_id(filetransfer_id);
         }
         catch (Exception e)
         {
