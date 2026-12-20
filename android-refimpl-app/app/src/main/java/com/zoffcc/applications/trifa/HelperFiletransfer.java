@@ -718,11 +718,7 @@ public class HelperFiletransfer
     // FLOW file-in | in | db | update transfer progress -> Filetransfer
     static void update_filetransfer_db_current_position(final Filetransfer f)
     {
-        orma.updateFiletransfer().
-                tox_public_key_stringEq(f.tox_public_key_string).
-                file_numberEq(f.file_number).
-                current_position(f.current_position).
-                execute();
+        DBHelperFiletransfer.__db__set_filetransfer_position_by_pubkey_and_file_number(f.tox_public_key_string, f.file_number, f.current_position);
     }
 
     static void update_filetransfer_db_full(final Filetransfer f)

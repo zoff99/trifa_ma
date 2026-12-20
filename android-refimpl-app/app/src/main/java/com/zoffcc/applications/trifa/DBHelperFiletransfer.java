@@ -321,4 +321,22 @@ final class DBHelperFiletransfer
                 ft_outgoing_started(new_ft_outgoing_started).
                 execute();
     }
+
+    /**
+     * update Filetransfer
+     * set current_position
+     * where tox_public_key_string = ? and file_number = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_filetransfer_position_by_pubkey_and_file_number(
+            final String tox_public_key_string,
+            final long file_number,
+            final long new_current_position)
+    {
+        orma.updateFiletransfer().
+                tox_public_key_stringEq(tox_public_key_string).
+                file_numberEq(file_number).
+                current_position(new_current_position).
+                execute();
+    }
 }
