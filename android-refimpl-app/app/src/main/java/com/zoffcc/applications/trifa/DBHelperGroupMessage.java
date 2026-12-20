@@ -103,6 +103,16 @@ final class DBHelperGroupMessage
 
     /**
      * delete from GroupMessage
+     * returns: nothing. deletes ALL rows of the table.
+     */
+    static void __db__delete_group_messages()
+    {
+        orma.deleteFromGroupMessage().
+                execute();
+    }
+
+    /**
+     * delete from GroupMessage
      * where group_identifier = ?
      * returns: nothing. deletes all matching rows.
      */

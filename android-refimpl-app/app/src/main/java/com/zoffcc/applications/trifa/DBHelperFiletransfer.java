@@ -60,6 +60,16 @@ final class DBHelperFiletransfer
 
     /**
      * delete from FileDB
+     * returns: nothing. deletes ALL rows of the table.
+     */
+    static void __db__delete_files()
+    {
+        orma.deleteFromFileDB().
+                execute();
+    }
+
+    /**
+     * delete from FileDB
      * where tox_public_key_string = ?
      * returns: nothing. deletes all matching rows.
      */
@@ -67,6 +77,16 @@ final class DBHelperFiletransfer
     {
         orma.deleteFromFileDB().
                 tox_public_key_stringEq(tox_public_key_string).
+                execute();
+    }
+
+    /**
+     * delete from Filetransfer
+     * returns: nothing. deletes ALL rows of the table.
+     */
+    static void __db__delete_filetransfers()
+    {
+        orma.deleteFromFiletransfer().
                 execute();
     }
 

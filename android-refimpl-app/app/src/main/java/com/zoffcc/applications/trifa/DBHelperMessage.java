@@ -156,6 +156,16 @@ final class DBHelperMessage
 
     /**
      * delete from Message
+     * returns: nothing. deletes ALL rows of the table.
+     */
+    static void __db__delete_messages()
+    {
+        orma.deleteFromMessage().
+                execute();
+    }
+
+    /**
+     * delete from Message
      * where tox_friendpubkey = ?
      * returns: nothing. deletes all matching rows.
      */

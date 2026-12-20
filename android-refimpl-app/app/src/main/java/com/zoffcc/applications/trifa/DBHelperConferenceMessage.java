@@ -93,6 +93,16 @@ final class DBHelperConferenceMessage
 
     /**
      * delete from ConferenceMessage
+     * returns: nothing. deletes ALL rows of the table.
+     */
+    static void __db__delete_conference_messages()
+    {
+        orma.deleteFromConferenceMessage().
+                execute();
+    }
+
+    /**
+     * delete from ConferenceMessage
      * where conference_identifier = ?
      * returns: nothing. deletes all matching rows.
      */

@@ -47,6 +47,16 @@ final class DBHelperConference
     }
 
     /**
+     * delete from ConferencePeerCacheDB
+     * returns: nothing. deletes ALL rows of the table.
+     */
+    static void __db__delete_conference_peer_caches()
+    {
+        orma.deleteFromConferencePeerCacheDB().
+                execute();
+    }
+
+    /**
      * delete from ConferenceDB
      * returns: nothing. deletes all matching rows.
      */

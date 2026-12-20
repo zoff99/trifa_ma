@@ -110,7 +110,6 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_PUBLIC_KEY_SIZE;
 import static com.zoffcc.applications.trifa.TrifaToxService.MINUTE_IN_MILLIS;
 import static com.zoffcc.applications.trifa.TrifaToxService.is_tox_started;
 import static com.zoffcc.applications.trifa.TrifaToxService.need_wakeup_now;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 import static com.zoffcc.applications.trifa.TrifaToxService.request_wakeup;
 import static com.zoffcc.applications.trifa.TrifaToxService.stop_tox_fg_done;
 import static com.zoffcc.applications.trifa.TrifaToxService.trifa_service_thread;
@@ -1743,14 +1742,16 @@ public class HelperGeneric
             DBHelperConference.__db__delete_conferences();
             DBHelperGroup.__db__delete_groups();
             //
-            orma.deleteFromMessage();
-            orma.deleteFromConferenceMessage();
-            orma.deleteFromGroupMessage();
+            // these deletes were never run before (the ".execute()" was missing),
+            // so the old messages, files and relays stayed in the database after an import
+            DBHelperMessage.__db__delete_messages();
+            DBHelperConferenceMessage.__db__delete_conference_messages();
+            DBHelperGroupMessage.__db__delete_group_messages();
             //
-            orma.deleteFromConferencePeerCacheDB();
-            orma.deleteFromFileDB();
-            orma.deleteFromFiletransfer();
-            orma.deleteFromRelayListDB();
+            DBHelperConference.__db__delete_conference_peer_caches();
+            DBHelperFiletransfer.__db__delete_files();
+            DBHelperFiletransfer.__db__delete_filetransfers();
+            DBHelperRelay.__db__delete_relays();
             //
 
             File f_dst = new File(MainActivity.app_files_directory + "/" + "savedata.tox");

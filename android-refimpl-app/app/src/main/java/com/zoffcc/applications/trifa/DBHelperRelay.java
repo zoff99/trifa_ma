@@ -72,6 +72,16 @@ final class DBHelperRelay
 
     /**
      * delete from RelayListDB
+     * returns: nothing. deletes ALL rows of the table.
+     */
+    static void __db__delete_relays()
+    {
+        orma.deleteFromRelayListDB().
+                execute();
+    }
+
+    /**
+     * delete from RelayListDB
      * where tox_public_key_string = ?
      * returns: nothing. deletes all matching rows.
      */
