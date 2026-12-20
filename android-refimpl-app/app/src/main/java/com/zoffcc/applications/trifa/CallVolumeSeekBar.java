@@ -25,7 +25,7 @@ import android.graphics.Paint;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.MotionEvent;
-import android.widget.SeekBar;
+import androidx.appcompat.widget.AppCompatSeekBar;
 
 /**
  * Vertical volume slider for the call-screen edge rail (Design C).
@@ -36,7 +36,7 @@ import android.widget.SeekBar;
  * bottom = 0, top = max. setProgress() still drives the normal SeekBar
  * listener, so the existing preference / native volume path is unchanged.
  */
-public class CallVolumeSeekBar extends SeekBar
+public class CallVolumeSeekBar extends AppCompatSeekBar
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
