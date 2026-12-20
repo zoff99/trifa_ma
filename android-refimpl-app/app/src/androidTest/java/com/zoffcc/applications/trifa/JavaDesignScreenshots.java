@@ -558,6 +558,13 @@ public class JavaDesignScreenshots
     /** Closes a bottom sheet, menu or dialog, or leaves the select mode. */
     private static void back()
     {
+        // back on the bare main list would close the app, and every later
+        // screenshot would fail. only press back there to close a sheet or menu.
+        if ((resumed_activity() instanceof MainActivity) && activity_has_focus())
+        {
+            Log.i(TAG, "back: skipped, the main list is in front and nothing covers it");
+            return;
+        }
         try
         {
             Espresso.pressBack();
