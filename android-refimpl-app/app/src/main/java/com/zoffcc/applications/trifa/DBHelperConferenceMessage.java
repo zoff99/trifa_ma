@@ -45,4 +45,19 @@ final class DBHelperConferenceMessage
     private DBHelperConferenceMessage()
     {
     }
+
+    /**
+     * select from ConferenceMessage
+     * where conference_identifier = ? and is_new = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_conference_messages_by_conference_id_and_is_new(
+            final String conference_identifier,
+            final boolean is_new)
+    {
+        return orma.selectFromConferenceMessage().
+                conference_identifierEq(conference_identifier).
+                is_newEq(is_new).
+                count();
+    }
 }

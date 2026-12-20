@@ -56,7 +56,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.SWIPE_ICON_ANIM_MS;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.SWIPE_ICON_ARMED_SCALE;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.SWIPE_PIN_THRESHOLD;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.SWIPE_UNPIN_THRESHOLD;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class FriendListFragment extends Fragment
 {
@@ -1255,9 +1254,7 @@ public class FriendListFragment extends Fragment
 
                     try
                     {
-                        int new_messages_count = orma.selectFromConferenceMessage().
-                                conference_identifierEq(n.conference_identifier).is_newEq(
-                                true).count();
+                        int new_messages_count = DBHelperConferenceMessage.__db__count_conference_messages_by_conference_id_and_is_new(n.conference_identifier, true);
 
                         if (new_messages_count > 0)
                         {
@@ -1374,9 +1371,7 @@ public class FriendListFragment extends Fragment
                     int new_messages_count = 0;
                     try
                     {
-                        new_messages_count = orma.selectFromConferenceMessage().
-                                conference_identifierEq(n.conference_identifier).is_newEq(
-                                true).count();
+                        new_messages_count = DBHelperConferenceMessage.__db__count_conference_messages_by_conference_id_and_is_new(n.conference_identifier, true);
                     }
                     catch (Exception e)
                     {

@@ -57,7 +57,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_AL
 import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_SIZE_DP_SELECTED;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONFERENCE_TYPE.TOX_CONFERENCE_TYPE_AV;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class ConferenceListHolder extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
@@ -118,8 +117,7 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
 
         try
         {
-            int new_messages_count = orma.selectFromConferenceMessage().
-                    conference_identifierEq(fl.conference_identifier).is_newEq(true).count();
+            int new_messages_count = DBHelperConferenceMessage.__db__count_conference_messages_by_conference_id_and_is_new(fl.conference_identifier, true);
 
             HelperMsgNotification.set_unread_count_for_key(fl.conference_identifier, new_messages_count);
 

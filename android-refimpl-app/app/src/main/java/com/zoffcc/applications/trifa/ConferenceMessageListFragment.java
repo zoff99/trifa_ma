@@ -336,8 +336,7 @@ public class ConferenceMessageListFragment extends Fragment
             // reset "new" flags for messages -------
             if (orma != null)
             {
-                int count_read = orma.selectFromConferenceMessage().
-                        conference_identifierEq(current_conf_id).is_newEq(true).count();
+                int count_read = DBHelperConferenceMessage.__db__count_conference_messages_by_conference_id_and_is_new(current_conf_id, true);
                 orma.updateConferenceMessage().
                         conference_identifierEq(current_conf_id).
                         is_newEq(true).
@@ -441,8 +440,7 @@ public class ConferenceMessageListFragment extends Fragment
                     // reset "new" flags for messages -------
                     if (orma != null)
                     {
-                        int count_read = orma.selectFromConferenceMessage().
-                                conference_identifierEq(current_conf_id).is_newEq(true).count();
+                        int count_read = DBHelperConferenceMessage.__db__count_conference_messages_by_conference_id_and_is_new(current_conf_id, true);
                         orma.updateConferenceMessage().
                                 conference_identifierEq(current_conf_id).
                                 is_newEq(true).
@@ -790,8 +788,7 @@ public class ConferenceMessageListFragment extends Fragment
                 // C: searching does not mark the whole chat as read
                 if ((orma != null) && ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0)))
                 {
-                    int count_read = orma.selectFromConferenceMessage().
-                            conference_identifierEq(current_conf_id).is_newEq(true).count();
+                    int count_read = DBHelperConferenceMessage.__db__count_conference_messages_by_conference_id_and_is_new(current_conf_id, true);
                     orma.updateConferenceMessage().
                             conference_identifierEq(current_conf_id).
                             is_newEq(true).
