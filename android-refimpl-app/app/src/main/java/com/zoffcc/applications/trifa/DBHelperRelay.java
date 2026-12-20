@@ -69,4 +69,16 @@ final class DBHelperRelay
                 own_relayEq(own_relay).
                 count();
     }
+
+    /**
+     * delete from RelayListDB
+     * where tox_public_key_string = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_relays_by_pubkey(final String tox_public_key_string)
+    {
+        orma.deleteFromRelayListDB().
+                tox_public_key_stringEq(tox_public_key_string).
+                execute();
+    }
 }

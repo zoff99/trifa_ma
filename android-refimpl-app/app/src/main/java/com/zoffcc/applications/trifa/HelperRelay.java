@@ -675,7 +675,7 @@ public class HelperRelay
 
             if (rl.size() == 1)
             {
-                orma.deleteFromRelayListDB().tox_public_key_stringEq(rl.get(0).tox_public_key_string).execute();
+                DBHelperRelay.__db__delete_relays_by_pubkey(rl.get(0).tox_public_key_string);
                 // friend exists -> update
                 DBHelperFriend.__db__set_friend_is_relay_by_pubkey(rl.get(0).tox_public_key_string, false);
                 // Log.i(TAG, "remove_own_relay_in_db:+UPDATE friend+");
