@@ -224,7 +224,7 @@ public class HelperGroup
                 conf_new.tox_group_number = group_num;
                 conf_new.name = group_topic;
                 //
-                orma.insertIntoGroupDB(conf_new);
+                DBHelperGroup.__db__insert_group(conf_new);
                 Log.i(TAG, "new_or_updated_group:+ADD+");
 
                 try

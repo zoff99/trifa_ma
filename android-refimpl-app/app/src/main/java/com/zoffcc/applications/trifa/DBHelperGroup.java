@@ -123,4 +123,13 @@ final class DBHelperGroup
                 tox_group_peer_pubkeyEq(tox_group_peer_pubkey).
                 get(FIRST_ROW);
     }
+
+    /**
+     * inserts the row into GroupDB.
+     * returns: the row id of the new row.
+     */
+    static long __db__insert_group(final com.zoffcc.applications.sorm.GroupDB group_row)
+    {
+        return orma.insertIntoGroupDB(group_row);
+    }
 }
