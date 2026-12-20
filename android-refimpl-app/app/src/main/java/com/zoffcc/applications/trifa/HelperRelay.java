@@ -349,7 +349,7 @@ public class HelperRelay
     static boolean have_own_relay()
     {
         boolean ret = false;
-        int num = orma.selectFromRelayListDB().own_relayEq(true).count();
+        int num = DBHelperRelay.__db__count_relays_by_own_relay(true);
 
         if (num == 1)
         {

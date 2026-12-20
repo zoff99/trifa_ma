@@ -57,4 +57,16 @@ final class DBHelperRelay
                 udp_nodeEq(udp_node).
                 count();
     }
+
+    /**
+     * select from RelayListDB
+     * where own_relay = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_relays_by_own_relay(final boolean own_relay)
+    {
+        return orma.selectFromRelayListDB().
+                own_relayEq(own_relay).
+                count();
+    }
 }
