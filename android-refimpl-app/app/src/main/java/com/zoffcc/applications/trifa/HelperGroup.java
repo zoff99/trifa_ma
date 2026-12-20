@@ -704,7 +704,7 @@ public class HelperGroup
                 try
                 {
                     Log.i(TAG, "group_conference_all_messages:del");
-                    orma.deleteFromGroupMessage().group_identifierEq(group_identifier.toLowerCase()).execute();
+                    DBHelperGroupMessage.__db__delete_group_messages_by_group_id(group_identifier.toLowerCase());
                 }
                 catch (Exception e)
                 {
