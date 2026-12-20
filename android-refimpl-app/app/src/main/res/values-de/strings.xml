@@ -959,6 +959,7 @@
     <string name="netprof_no_wakeups_recorded">Noch keine Aufwachvorgänge aufgezeichnet</string>
     <string name="history_title">App-Zustand 24h</string>
     <string name="friend_list_please_wait">Bitte warten ...</string>
+    <string name="open_chat_please_wait">Chat wird geöffnet ...</string>
     <string name="friend_list_pinned">Angeheftet</string>
     <string name="unpin_sheet_title">%1$s lösen?</string>
     <string name="unpin_sheet_meta">Der Eintrag kehrt an seinen normalen Platz in der Liste zurück.</string>

@@ -937,6 +937,7 @@
     <string name="netprof_no_wakeups_recorded">Все още няма записани събуждания</string>
     <string name="history_title">Състояние на приложението за 24h</string>
     <string name="friend_list_please_wait">Моля, изчакайте ...</string>
+    <string name="open_chat_please_wait">Отваряне на чата ...</string>
     <string name="friend_list_pinned">Закачено</string>
     <string name="unpin_sheet_title">Откачване на %1$s?</string>
     <string name="unpin_sheet_meta">Връща се на обичайното си място в списъка.</string>

@@ -970,6 +970,7 @@
     <string name="netprof_no_wakeups_recorded">Пробуждений пока не записано</string>
     <string name="history_title">Состояние приложения за 24h</string>
     <string name="friend_list_please_wait">Подождите ...</string>
+    <string name="open_chat_please_wait">Открытие чата ...</string>
     <string name="friend_list_pinned">Закреплено</string>
     <string name="unpin_sheet_title">Открепить %1$s?</string>
     <string name="unpin_sheet_meta">Элемент вернётся на своё обычное место в списке.</string>

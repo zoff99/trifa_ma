@@ -937,6 +937,7 @@
     <string name="netprof_no_wakeups_recorded">Ingen oppvåkninger registrert ennå</string>
     <string name="history_title">Apptilstand 24h</string>
     <string name="friend_list_please_wait">Vent ...</string>
+    <string name="open_chat_please_wait">Åpner chatten ...</string>
     <string name="friend_list_pinned">Festet</string>
     <string name="unpin_sheet_title">Løsne %1$s?</string>
     <string name="unpin_sheet_meta">Den går tilbake til sin vanlige plass i listen.</string>

@@ -1026,6 +1026,7 @@
     <string name="netprof_no_wakeups_recorded">Még nincs rögzített ébredés</string>
     <string name="history_title">Alkalmazásállapot 24h</string>
     <string name="friend_list_please_wait">Kérlek, várj ...</string>
+    <string name="open_chat_please_wait">Csevegés megnyitása ...</string>
     <string name="friend_list_pinned">Rögzítve</string>
     <string name="unpin_sheet_title">Feloldja %1$s rögzítését?</string>
     <string name="unpin_sheet_meta">Visszakerül a megszokott helyére a listában.</string>

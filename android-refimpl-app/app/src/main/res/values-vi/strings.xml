@@ -935,6 +935,7 @@
     <string name="netprof_no_wakeups_recorded">Chưa ghi nhận lần thức dậy nào</string>
     <string name="history_title">Trạng thái ứng dụng 24h</string>
     <string name="friend_list_please_wait">Vui lòng chờ ...</string>
+    <string name="open_chat_please_wait">Đang mở cuộc trò chuyện ...</string>
     <string name="friend_list_pinned">Đã ghim</string>
     <string name="unpin_sheet_title">Bỏ ghim %1$s?</string>
     <string name="unpin_sheet_meta">Mục này sẽ trở về vị trí bình thường trong danh sách.</string>

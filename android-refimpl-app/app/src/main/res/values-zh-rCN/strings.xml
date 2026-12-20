@@ -976,6 +976,7 @@
     <string name="netprof_no_wakeups_recorded">尚未记录任何唤醒</string>
     <string name="history_title">24h 应用状态</string>
     <string name="friend_list_please_wait">请稍候 ...</string>
+    <string name="open_chat_please_wait">正在打开聊天 ...</string>
     <string name="friend_list_pinned">已置顶</string>
     <string name="unpin_sheet_title">取消置顶 %1$s?</string>
     <string name="unpin_sheet_meta">它会回到列表中的正常位置。</string>

@@ -1095,6 +1095,7 @@
     <string name="netprof_no_wakeups_recorded">No wakeups recorded yet</string>
     <string name="history_title">24h App State</string>
     <string name="friend_list_please_wait">Please wait ...</string>
+    <string name="open_chat_please_wait">Opening chat ...</string>
     <string name="friend_list_pinned">Pinned</string>
     <string name="unpin_sheet_title">Unpin %1$s?</string>
     <string name="unpin_sheet_meta">It goes back to its normal place in the list.</string>

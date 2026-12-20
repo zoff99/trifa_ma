@@ -964,6 +964,7 @@
     <string name="netprof_no_wakeups_recorded">Henüz kaydedilmiş uyanma yok</string>
     <string name="history_title">24h uygulama durumu</string>
     <string name="friend_list_please_wait">Lütfen bekleyin ...</string>
+    <string name="open_chat_please_wait">Sohbet açılıyor ...</string>
     <string name="friend_list_pinned">Sabitlendi</string>
     <string name="unpin_sheet_title">%1$s sabitlemesi kaldırılsın mı?</string>
     <string name="unpin_sheet_meta">Listedeki normal yerine geri döner.</string>

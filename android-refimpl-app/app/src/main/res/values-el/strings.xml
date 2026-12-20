@@ -944,6 +944,7 @@
     <string name="netprof_no_wakeups_recorded">Δεν έχουν καταγραφεί ακόμη αφυπνίσεις</string>
     <string name="history_title">Κατάσταση εφαρμογής 24h</string>
     <string name="friend_list_please_wait">Περιμένετε ...</string>
+    <string name="open_chat_please_wait">Άνοιγμα συνομιλίας ...</string>
     <string name="friend_list_pinned">Καρφιτσωμένο</string>
     <string name="unpin_sheet_title">Ξεκαρφίτσωμα του %1$s;</string>
     <string name="unpin_sheet_meta">Επιστρέφει στη συνηθισμένη του θέση στη λίστα.</string>
