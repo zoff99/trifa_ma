@@ -8,7 +8,7 @@ public class TombstoneSignalDecoder
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int BUFFER_SIZE_4096 = 4096;
+    private static final int TOMBSTONE_READ_BUF_BYTES = 4096;
     private static final int HEADER_BYTES_MAX = 16384;
     private static final int LOG_TEXT_MAX = 200;
     private static final int SIG_NAME_LEN_MIN = 3;
@@ -22,7 +22,7 @@ public class TombstoneSignalDecoder
         try
         {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            byte[] buffer = new byte[BUFFER_SIZE_4096];
+            byte[] buffer = new byte[TOMBSTONE_READ_BUF_BYTES];
             int bytesRead;
             // Load the first blocks where header metrics live
             while ((bytesRead = is.read(buffer)) != -1)
