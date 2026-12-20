@@ -682,12 +682,7 @@ public class ConferenceMessageListFragment extends Fragment
     /** Part of update_all_messages(): loads only the newest messages of the conference. */
     private List<com.zoffcc.applications.sorm.ConferenceMessage> load_newest_messages(List<com.zoffcc.applications.sorm.ConferenceMessage> ml) throws Exception
     {
-        ml = orma.selectFromConferenceMessage().
-                conference_identifierEq(current_conf_id).
-                tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                orderBySent_timestampDesc().
-                limit(PREF__message_paging_num_msgs_per_page).
-                toList();
+        ml = DBHelperConferenceMessage.__db__list_conference_messages_newest_by_id_and_peer_not(current_conf_id, TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY, PREF__message_paging_num_msgs_per_page);
 
         if (ml != null)
         {
