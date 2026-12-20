@@ -797,7 +797,7 @@ public class HelperFriend
         try
         {
             Log.i(TAG, "delete_ft:ALL for friend=" + friend_pubkey);
-            orma.deleteFromFiletransfer().tox_public_key_stringEq(friend_pubkey).execute();
+            DBHelperFiletransfer.__db__delete_filetransfers_by_pubkey(friend_pubkey);
         }
         catch (Exception e)
         {
