@@ -620,11 +620,7 @@ public class HelperConference
             // Log.i(TAG, "new_or_updated_conference:" + "conference_number=" + conference_identifier);
             final ConferenceDB conf2 = (ConferenceDB) DBHelperConference.__db__get_conference_by_conference_id(conference_identifier);
             // conference already exists -> update and connect
-            orma.updateConferenceDB().
-                    conference_identifierEq(conference_identifier).
-                    conference_active(true).
-                    kind(conference_type).
-                    tox_conference_number(conference_number).execute();
+            DBHelperConference.__db__set_conference_active_kind_and_number_by_id(conference_identifier, true, conference_type, conference_number);
 
             try
             {
