@@ -411,8 +411,7 @@ public class HelperMessage
                     {
                         try
                         {
-                            Message m = (Message) orma.selectFromMessage().filetransfer_idEq(filetransfer_id).orderByIdDesc().get(
-                                    0);
+                            Message m = (Message) DBHelperMessage.__db__get_message_by_filetransfer_id_sorted_row(filetransfer_id);
 
                             if (m.id != -1)
                             {
