@@ -15,4 +15,8 @@
     <color name="main_list_bar_divider">#3A4F49</color>
     <color name="main_list_delete_bg">#EF9A9A</color>
     <color name="main_list_delete_text">#3B0A0A</color>
+    <!-- dims the list while a chat opens -->
+    <color name="main_list_wait_scrim">#80000000</color>
+    <!-- the card with the spinner while a chat opens -->
+    <color name="main_list_wait_card">#22322F</color>
 </resources>
