@@ -56,9 +56,10 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_20 = 20;
-    private static final int VALUE_9 = 9;
+    private static final int SYS_MIN_H_PX = 4;
+    private static final int SYS_PAD_DP = 4;
+    private static final int SYS_MARGIN_LEFT_DP = 20;
+    private static final int SYNC_CONFIRM_SHOWN_MAX = 9;
 
     private static final String TAG = "trifa.MessageListHolder";
 
@@ -366,7 +367,7 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
                         if (m.sync_confirmations > 0)
                         {
                             String confirmations_text = "" + m.sync_confirmations;
-                            if (m.sync_confirmations > VALUE_9)
+                            if (m.sync_confirmations > SYNC_CONFIRM_SHOWN_MAX)
                             {
                                 confirmations_text = "+";
                             }
@@ -384,7 +385,7 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
                         if (m.sync_confirmations > 0)
                         {
                             String confirmations_text = "" + m.sync_confirmations;
-                            if (m.sync_confirmations > VALUE_9)
+                            if (m.sync_confirmations > SYNC_CONFIRM_SHOWN_MAX)
                             {
                                 confirmations_text = "+";
                             }
@@ -417,11 +418,11 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
         {
             img_corner.setVisibility(View.GONE);
             imageView.setVisibility(View.GONE);
-            textView_container.setMinimumHeight(VALUE_4);
-            textView_container.setPadding((int) dp2px(VALUE_4), textView_container.getPaddingTop(), (int) dp2px(VALUE_4),
+            textView_container.setMinimumHeight(SYS_MIN_H_PX);
+            textView_container.setPadding((int) dp2px(SYS_PAD_DP), textView_container.getPaddingTop(), (int) dp2px(SYS_PAD_DP),
                                           textView_container.getPaddingBottom()); // left, top, right, bottom
             LinearLayout.LayoutParams parameter = (LinearLayout.LayoutParams) textView_container.getLayoutParams();
-            parameter.setMargins((int) dp2px(VALUE_20), parameter.topMargin, parameter.rightMargin,
+            parameter.setMargins((int) dp2px(SYS_MARGIN_LEFT_DP), parameter.topMargin, parameter.rightMargin,
                                  parameter.bottomMargin); // left, top, right, bottom
             textView_container.setLayoutParams(parameter);
             // peer_name_text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
