@@ -122,12 +122,7 @@ public class FriendSelectSingleActivity extends AppCompatActivity
         {
             try
             {
-                gr = orma.selectFromGroupDB().
-                        orderByPinnedDesc().
-                        orderByGroup_activeDesc().
-                        orderByNotification_silentAsc().
-                        orderByNameAsc().
-                        toList();
+                gr = DBHelperGroup.__db__list_groups_sorted_pin_active_silent_name();
             }
             catch (Exception e)
             {

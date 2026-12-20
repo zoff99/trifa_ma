@@ -177,4 +177,19 @@ final class DBHelperGroup
                 group_identifierEq(group_identifier).
                 toList();
     }
+
+    /**
+     * select from GroupDB
+     * order by pinned desc, group_active desc, notification_silent asc, name asc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.GroupDB> __db__list_groups_sorted_pin_active_silent_name()
+    {
+        return orma.selectFromGroupDB().
+                orderByPinnedDesc().
+                orderByGroup_activeDesc().
+                orderByNotification_silentAsc().
+                orderByNameAsc().
+                toList();
+    }
 }
