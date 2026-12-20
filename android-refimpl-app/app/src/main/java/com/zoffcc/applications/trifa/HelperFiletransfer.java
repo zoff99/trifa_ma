@@ -597,11 +597,7 @@ public class HelperFiletransfer
 
         try
         {
-            f = (Filetransfer) orma.selectFromFiletransfer().
-                    file_numberEq(file_number).
-                    tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    orderByIdDesc().
-                    toList().get(0);
+            f = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_file_number_and_pubkey_sorted(file_number, HelperFriend.tox_friend_get_public_key__wrapper(friend_number));
 
             if (f.direction == TRIFA_FT_DIRECTION_INCOMING.value)
             {
