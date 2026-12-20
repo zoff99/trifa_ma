@@ -20,9 +20,7 @@ import java.util.List;
 import de.hdodenhof.circleimageview.CircleImageView;
 import static com.zoffcc.applications.trifa.HelperFriend.main_get_friend;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__global_font_size;
 import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.MESSAGE_AVATAR_HEIGHT_COMPACT_LAYOUT;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_OWN_AVATAR_DIR;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_OWN_AVATAR_DIR_FILENAME_WITH_EXTENSION;
@@ -362,7 +360,7 @@ public class AvatarHelper
     public static void set_avatar_img_height_in_chat(CircleImageView v)
     {
         ViewGroup.LayoutParams p = v.getLayoutParams();
-        p.height = (int) HelperGeneric.dp2px(MESSAGE_AVATAR_HEIGHT_COMPACT_LAYOUT[PREF__global_font_size]);
+        p.height = (int) HelperGeneric.dp2px(ScaledSizes.get(ScaledSizes.MESSAGE_AVATAR_HEIGHT_COMPACT_DP));
         v.setLayoutParams(p);
     }
 
