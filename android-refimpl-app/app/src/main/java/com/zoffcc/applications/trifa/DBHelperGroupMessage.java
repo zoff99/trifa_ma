@@ -207,4 +207,21 @@ final class DBHelperGroupMessage
     {
         return orma.insertIntoGroupMessage(groupmessage_row);
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ? and TRIFA_MESSAGE_TYPE = ?
+     * order by sent_timestamp asc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.GroupMessage> __db__list_group_messages_by_group_id_and_msg_type_sorted(
+            final String group_identifier,
+            final int TRIFA_MESSAGE_TYPE)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                TRIFA_MESSAGE_TYPEEq(TRIFA_MESSAGE_TYPE).
+                orderBySent_timestampAsc().
+                toList();
+    }
 }

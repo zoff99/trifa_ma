@@ -218,11 +218,7 @@ public class ImageviewerActivity extends AppCompatActivity
                 if (group_identifier != null && !group_identifier.isEmpty())
                 {
                     // It's a Group Chat
-                    List<GroupMessage> allGroupMessages = orma.selectFromGroupMessage()
-                            .group_identifierEq(group_identifier)
-                            .TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value)
-                            .orderBySent_timestampAsc()
-                            .toList();
+                    List<GroupMessage> allGroupMessages = DBHelperGroupMessage.__db__list_group_messages_by_group_id_and_msg_type_sorted(group_identifier, TRIFA_MSG_FILE.value);
 
                     for (int i = 0; i < allGroupMessages.size(); i++)
                     {

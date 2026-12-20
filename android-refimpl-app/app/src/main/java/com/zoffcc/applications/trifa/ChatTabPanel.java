@@ -29,7 +29,6 @@ import static com.zoffcc.applications.trifa.HelperFriend.get_friend_name_from_pu
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_get_public_key__wrapper;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_CONTROL.TOX_FILE_CONTROL_CANCEL;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_FILE;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
  * The Media, Files and Voice tab views of a friend chat.
@@ -220,11 +219,7 @@ public class ChatTabPanel
         final List<com.zoffcc.applications.sorm.GroupMessage> result = new ArrayList<>();
         try
         {
-            final List<com.zoffcc.applications.sorm.GroupMessage> all = orma.selectFromGroupMessage().
-                    group_identifierEq(group_id).
-                    TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
-                    orderBySent_timestampAsc().
-                    toList();
+            final List<com.zoffcc.applications.sorm.GroupMessage> all = DBHelperGroupMessage.__db__list_group_messages_by_group_id_and_msg_type_sorted(group_id, TRIFA_MSG_FILE.value);
             for (com.zoffcc.applications.sorm.GroupMessage gm : all)
             {
                 if ((gm.filename_fullpath != null) && (gm.filename_fullpath.length() > 0))
