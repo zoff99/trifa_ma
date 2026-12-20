@@ -423,8 +423,7 @@ public class HelperRelay
 
         try
         {
-            String f_pubkey = orma.selectFromRelayListDB().own_relayEq(false).tox_public_key_stringEq(relay_pubkey).get(
-                    0).tox_public_key_string_of_owner;
+            String f_pubkey = DBHelperRelay.__db__get_relay_by_own_relay_and_pubkey_row(false, relay_pubkey).tox_public_key_string_of_owner;
             ret = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey_row(f_pubkey);
         }
         catch (Exception e)
