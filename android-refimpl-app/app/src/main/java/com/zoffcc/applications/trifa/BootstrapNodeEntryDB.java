@@ -40,10 +40,10 @@ public class BootstrapNodeEntryDB extends com.zoffcc.applications.sorm.Bootstrap
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int PORT_TOX = 33445;
     private static final int PORT_DNS = 53;
-    private static final int PORT_43334 = 43334;
+    private static final int PORT_ALT_A = 43334;
     private static final int PORT_RDP = 3389;
     private static final int PORT_HTTPS = 443;
-    private static final int PORT_38296 = 38296;
+    private static final int PORT_ALT_B = 38296;
 
     static final String TAG = "trifa.BtpNodeEDB";
 
@@ -125,7 +125,7 @@ public class BootstrapNodeEntryDB extends com.zoffcc.applications.sorm.Bootstrap
         n = BootstrapNodeEntryDB_(true, num_, "2001:b011:8:2f22:1957:7f9d:e31f:96dd",PORT_TOX,"5716530A10D362867C8E87EE1CD5362A233BAFBBA4CF47FA73B7CAD368BD5E6E");insert_node_into_db_real(n);num_++;
         n = BootstrapNodeEntryDB_(true, num_, "tox3.plastiras.org",PORT_TOX,"4B031C96673B6FF123269FF18F2847E1909A8A04642BBECD0189AC8AEEADAF64");insert_node_into_db_real(n);num_++;
         n = BootstrapNodeEntryDB_(true, num_, "2a02:587:4c0d:3e8c:2edc:1bfb:ccb6:7e38",PORT_TOX,"4B031C96673B6FF123269FF18F2847E1909A8A04642BBECD0189AC8AEEADAF64");insert_node_into_db_real(n);num_++;
-        n = BootstrapNodeEntryDB_(true, num_, "104.225.141.59",PORT_43334,"933BA20B2E258B4C0D475B6DECE90C7E827FE83EFA9655414E7841251B19A72C");insert_node_into_db_real(n);num_++;
+        n = BootstrapNodeEntryDB_(true, num_, "104.225.141.59",PORT_ALT_A,"933BA20B2E258B4C0D475B6DECE90C7E827FE83EFA9655414E7841251B19A72C");insert_node_into_db_real(n);num_++;
         n = BootstrapNodeEntryDB_(true, num_, "139.162.110.188",PORT_TOX,"F76A11284547163889DDC89A7738CF271797BF5E5E220643E97AD3C7E7903D55");insert_node_into_db_real(n);num_++;
         n = BootstrapNodeEntryDB_(true, num_, "2400:8902::f03c:93ff:fe69:bf77",PORT_TOX,"F76A11284547163889DDC89A7738CF271797BF5E5E220643E97AD3C7E7903D55");insert_node_into_db_real(n);num_++;
         n = BootstrapNodeEntryDB_(true, num_, "198.98.49.206",PORT_TOX,"28DB44A3CEEE69146469855DFFE5F54DA567F5D65E03EFB1D38BBAEFF2553255");insert_node_into_db_real(n);num_++;
@@ -221,7 +221,7 @@ public class BootstrapNodeEntryDB extends com.zoffcc.applications.sorm.Bootstrap
         n = BootstrapNodeEntryDB_(false, num_, "2600:3c03::f03c:93ff:fe7f:6096",PORT_RDP,"DA2BD927E01CD05EBCC2574EBE5BEBB10FF59AE0B2105A7D1E2B40E49BB20239");insert_node_into_db_real(n);num_++;
         n = BootstrapNodeEntryDB_(false, num_, "172.104.215.182",PORT_HTTPS,"DA2BD927E01CD05EBCC2574EBE5BEBB10FF59AE0B2105A7D1E2B40E49BB20239");insert_node_into_db_real(n);num_++;
         n = BootstrapNodeEntryDB_(false, num_, "2600:3c03::f03c:93ff:fe7f:6096",PORT_HTTPS,"DA2BD927E01CD05EBCC2574EBE5BEBB10FF59AE0B2105A7D1E2B40E49BB20239");insert_node_into_db_real(n);num_++;
-        n = BootstrapNodeEntryDB_(false, num_, "5.19.249.240",PORT_38296,"DA98A4C0CD7473A133E115FEA2EBDAEEA2EF4F79FD69325FC070DA4DE4BA3238");insert_node_into_db_real(n);num_++;
+        n = BootstrapNodeEntryDB_(false, num_, "5.19.249.240",PORT_ALT_B,"DA98A4C0CD7473A133E115FEA2EBDAEEA2EF4F79FD69325FC070DA4DE4BA3238");insert_node_into_db_real(n);num_++;
         n = BootstrapNodeEntryDB_(false, num_, "5.19.249.240",PORT_RDP,"DA98A4C0CD7473A133E115FEA2EBDAEEA2EF4F79FD69325FC070DA4DE4BA3238");insert_node_into_db_real(n);num_++;
         n = BootstrapNodeEntryDB_(false, num_, "2607:f130:0:f8::4c85:a645",PORT_RDP,"8AFE1FC6426E5B77AB80318ED64F5F76341695B9FB47AB8AC9537BF5EE9E9D29");insert_node_into_db_real(n);num_++;
         n = BootstrapNodeEntryDB_(false, num_, "2607:f130:0:f8::4c85:a645",PORT_TOX,"8AFE1FC6426E5B77AB80318ED64F5F76341695B9FB47AB8AC9537BF5EE9E9D29");insert_node_into_db_real(n);num_++;
