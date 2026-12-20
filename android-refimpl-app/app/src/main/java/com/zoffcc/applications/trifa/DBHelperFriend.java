@@ -427,4 +427,18 @@ final class DBHelperFriend
                 TOX_CONNECTION_on_off_real(new_TOX_CONNECTION_on_off_real).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set ip_addr_str
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_ip_addr_str_by_pubkey(final String tox_public_key_string, final String new_ip_addr_str)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                ip_addr_str(new_ip_addr_str).
+                execute();
+    }
 }

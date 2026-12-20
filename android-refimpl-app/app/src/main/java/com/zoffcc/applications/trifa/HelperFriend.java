@@ -315,10 +315,7 @@ public class HelperFriend
     {
         try
         {
-            orma.updateFriendList().
-                    tox_public_key_stringEq(f.tox_public_key_string).
-                    ip_addr_str(f.ip_addr_str).
-                    execute();
+            DBHelperFriend.__db__set_friend_ip_addr_str_by_pubkey(f.tox_public_key_string, f.ip_addr_str);
         }
         catch (Exception e)
         {
