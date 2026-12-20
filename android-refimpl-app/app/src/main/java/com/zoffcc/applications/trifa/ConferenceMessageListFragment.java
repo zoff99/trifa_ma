@@ -650,11 +650,7 @@ public class ConferenceMessageListFragment extends Fragment
             }
             else
             {
-                ml = orma.selectFromConferenceMessage().
-                        conference_identifierEq(current_conf_id).
-                        tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                        orderBySent_timestampAsc().
-                        toList();
+                ml = DBHelperConferenceMessage.__db__list_conference_messages_by_id_and_peer_not(current_conf_id, TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
             }
             // ---- message load limit ----
         }
@@ -662,11 +658,7 @@ public class ConferenceMessageListFragment extends Fragment
         {
             if ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0))
             {
-                ml = orma.selectFromConferenceMessage().
-                        conference_identifierEq(current_conf_id).
-                        tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                        orderBySent_timestampAsc().
-                        toList();
+                ml = DBHelperConferenceMessage.__db__list_conference_messages_by_id_and_peer_not(current_conf_id, TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
             }
             else
             {
