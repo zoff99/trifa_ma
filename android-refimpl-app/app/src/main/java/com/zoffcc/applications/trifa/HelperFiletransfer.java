@@ -89,12 +89,12 @@ public class HelperFiletransfer
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_1024 = 1024;
-    private static final int VALUE_1014 = 1014;
-    private static final int VALUE_31 = 31;
-    private static final int VALUE_5 = 5;
-    private static final double VALUE_1000000D = 1000000d;
-    private static final int VALUE_5000 = 5000;
+    private static final int KILO = 1024;
+    private static final int ANYKIND_KB_PER_MB = 1014;
+    private static final int INT_SIGN_BIT = 31;
+    private static final int NAME_PREFIX_END = 5;
+    private static final double RANDOM_NAME_RANGE = 1000000d;
+    private static final int UNIQUE_NAME_TRIES = 5000;
 
     private static final String TAG = "trifa.Hlp.Filetransfer";
 
@@ -112,8 +112,8 @@ public class HelperFiletransfer
                 if (PREF__auto_accept_image)
                 {
                     if (get_filetransfer_filesize_from_id(message.filetransfer_id) <=
-                        (long) AUTO_ACCEPT_FT_MAX_IMAGE_SIZE_IN_MB * VALUE_1024 *
-                        VALUE_1024) // if file size is smaller than 12 MByte accept FT
+                        (long) AUTO_ACCEPT_FT_MAX_IMAGE_SIZE_IN_MB * KILO *
+                        KILO) // if file size is smaller than 12 MByte accept FT
                     {
                         if (mimeType.startsWith("image/"))
                         {
@@ -130,8 +130,8 @@ public class HelperFiletransfer
                 if (PREF__auto_accept_video)
                 {
                     if (get_filetransfer_filesize_from_id(message.filetransfer_id) <=
-                        (long) AUTO_ACCEPT_FT_MAX_VIDEO_SIZE_IN_MB * VALUE_1024 *
-                        VALUE_1024) // if file size is smaller than 40 MByte accept FT
+                        (long) AUTO_ACCEPT_FT_MAX_VIDEO_SIZE_IN_MB * KILO *
+                        KILO) // if file size is smaller than 40 MByte accept FT
                     {
                         if (mimeType.startsWith("video/"))
                         {
@@ -149,8 +149,8 @@ public class HelperFiletransfer
             if (PREF__auto_accept_all_upto)
             {
                 if (get_filetransfer_filesize_from_id(message.filetransfer_id) <=
-                    (long) AUTO_ACCEPT_FT_MAX_ANYKIND_SIZE_IN_MB * VALUE_1014 *
-                    VALUE_1024) // if file size is smaller than 200 MByte accept FT
+                    (long) AUTO_ACCEPT_FT_MAX_ANYKIND_SIZE_IN_MB * ANYKIND_KB_PER_MB *
+                    KILO) // if file size is smaller than 200 MByte accept FT
                 {
                     if (get_filetransfer_state_from_id(message.filetransfer_id) == TOX_FILE_CONTROL_PAUSE.value)
                     {
@@ -210,7 +210,7 @@ public class HelperFiletransfer
         if (f1.exists())
         {
             Random random = new Random();
-            long new_random_log = (long) random.nextInt() + (1L << VALUE_31);
+            long new_random_log = (long) random.nextInt() + (1L << INT_SIGN_BIT);
 
             // Log.i(TAG, "check_auto_accept_incoming_filetransfer:new_random_log=" + new_random_log);
 
@@ -974,7 +974,7 @@ public class HelperFiletransfer
 
         String new_fake_filename_prefix = bytesToHex(TrifaSetPatternActivity.
                 sha256(TrifaSetPatternActivity.StringToBytes2(filepath))).
-                substring(1, VALUE_5).toLowerCase();
+                substring(1, NAME_PREFIX_END).toLowerCase();
 
         String filename_sd_card = remove_bad_chars_from_outgoing_sdcard_filename(
                 new_fake_filename_prefix + "_" + filename);
@@ -1024,7 +1024,7 @@ public class HelperFiletransfer
             //filename2 = remove_bad_chars_from_outgoing_sdcard_filename(
             //        filename_sd_card + "." + (long) ((Math.random() * 10000000d)) + extension);
 
-            filename2 = (long) ((Math.random() * VALUE_1000000D)) + "_" + filename_sd_card;
+            filename2 = (long) ((Math.random() * RANDOM_NAME_RANGE)) + "_" + filename_sd_card;
 
             if (filename2 == null)
             {
@@ -1037,7 +1037,7 @@ public class HelperFiletransfer
 
             // Log.i(TAG, "copy_outgoing_file_to_sdcard_dir:" + filename2 + " " + SD_CARD_FILES_OUTGOING_WRAPPER_DIR);
 
-            if (!(counter > VALUE_5000))
+            if (!(counter > UNIQUE_NAME_TRIES))
             {
                 continue;
             }
