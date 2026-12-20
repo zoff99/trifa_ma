@@ -90,4 +90,16 @@ final class DBHelperConferenceMessage
                 tox_peerpubkeyNotEq(tox_peerpubkey_not).
                 count();
     }
+
+    /**
+     * delete from ConferenceMessage
+     * where conference_identifier = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_conference_messages_by_conference_id(final String conference_identifier)
+    {
+        orma.deleteFromConferenceMessage().
+                conference_identifierEq(conference_identifier).
+                execute();
+    }
 }

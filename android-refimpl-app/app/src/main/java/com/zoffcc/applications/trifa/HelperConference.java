@@ -410,7 +410,7 @@ public class HelperConference
                 try
                 {
                     Log.i(TAG, "delete_conference_all_messages:del");
-                    orma.deleteFromConferenceMessage().conference_identifierEq(conference_id).execute();
+                    DBHelperConferenceMessage.__db__delete_conference_messages_by_conference_id(conference_id);
                 }
                 catch (Exception e)
                 {
