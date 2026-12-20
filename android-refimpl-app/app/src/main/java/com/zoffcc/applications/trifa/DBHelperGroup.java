@@ -350,4 +350,18 @@ final class DBHelperGroup
                 topic(new_topic).
                 execute();
     }
+
+    /**
+     * update GroupDB
+     * set group_we_left
+     * where group_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_we_left_by_group_id(final String group_identifier, final boolean new_group_we_left)
+    {
+        orma.updateGroupDB().
+                group_identifierEq(group_identifier).
+                group_we_left(new_group_we_left).
+                execute();
+    }
 }

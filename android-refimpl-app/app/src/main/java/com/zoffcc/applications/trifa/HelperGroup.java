@@ -551,10 +551,7 @@ public class HelperGroup
     {
         try
         {
-            orma.updateGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).
-                    group_we_left(true).
-                    execute();
+            DBHelperGroup.__db__set_group_we_left_by_group_id(group_identifier.toLowerCase(), true);
         }
         catch (Exception e)
         {
@@ -567,10 +564,7 @@ public class HelperGroup
     {
         try
         {
-            orma.updateGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).
-                    group_we_left(false).
-                    execute();
+            DBHelperGroup.__db__set_group_we_left_by_group_id(group_identifier.toLowerCase(), false);
         }
         catch (Exception e)
         {
