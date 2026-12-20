@@ -11,7 +11,7 @@ public class TombstoneDecoder
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int BUFFER_SIZE_4096 = 4096;
+    private static final int TOMBSTONE_READ_BUF_BYTES = 4096;
     private static final int TAG_TYPE_BITS = 3;
     private static final int FRAME_FIELD_PC = 3;
     private static final int WIRE_TYPE_MASK = 0x07;
@@ -37,7 +37,7 @@ public class TombstoneDecoder
         try
         {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            byte[] buffer = new byte[BUFFER_SIZE_4096];
+            byte[] buffer = new byte[TOMBSTONE_READ_BUF_BYTES];
             int bytesRead;
             while ((bytesRead = is.read(buffer)) != -1)
             {
