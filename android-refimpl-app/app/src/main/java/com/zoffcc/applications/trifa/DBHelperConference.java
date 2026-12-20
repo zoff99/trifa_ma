@@ -45,4 +45,14 @@ final class DBHelperConference
     private DBHelperConference()
     {
     }
+
+    /**
+     * delete from ConferenceDB
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_conferences()
+    {
+        orma.deleteFromConferenceDB().
+                execute();
+    }
 }

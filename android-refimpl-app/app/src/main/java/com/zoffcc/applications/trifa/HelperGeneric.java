@@ -1741,7 +1741,7 @@ public class HelperGeneric
 
             //
             DBHelperFriend.__db__delete_friends();
-            orma.deleteFromConferenceDB().execute();
+            DBHelperConference.__db__delete_conferences();
             DBHelperGroup.__db__delete_groups();
             //
             orma.deleteFromMessage();
