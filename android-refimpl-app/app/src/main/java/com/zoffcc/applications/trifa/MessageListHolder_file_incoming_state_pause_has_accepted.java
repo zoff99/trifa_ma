@@ -44,8 +44,8 @@ public class MessageListHolder_file_incoming_state_pause_has_accepted extends Re
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final float VALUE_100F = 100f;
-    private static final int VALUE_100 = 100;
+    private static final float PERCENT_F = 100f;
+    private static final int PERCENT_MAX = 100;
 
     private static final String TAG = "trifa.MessageListHolder";
 
@@ -102,7 +102,7 @@ public class MessageListHolder_file_incoming_state_pause_has_accepted extends Re
                 final Filetransfer ft = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_row(message.filetransfer_id);
                 if (ft != null && ft.filesize > 0)
                 {
-                    percent = (int) (VALUE_100F * (float) ft.current_position / (float) ft.filesize);
+                    percent = (int) (PERCENT_F * (float) ft.current_position / (float) ft.filesize);
                 }
             }
         }
@@ -110,8 +110,8 @@ public class MessageListHolder_file_incoming_state_pause_has_accepted extends Re
         {
             e.printStackTrace();
         }
-        ft_progressbar.setMax(VALUE_100);
-        ft_progressbar.setProgress(Math.max(0, Math.min(VALUE_100, percent)));
+        ft_progressbar.setMax(PERCENT_MAX);
+        ft_progressbar.setProgress(Math.max(0, Math.min(PERCENT_MAX, percent)));
 
         // centered date pill above the bubble (first message of its day)
         ChatFtOutgoingCard.bind_date_header(this, message_text_date, message_text_date_string);
