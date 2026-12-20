@@ -121,21 +121,21 @@ public class HelperGeneric
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int SLEEP_MS_400 = 400;
+    private static final int CLEANUP_START_MS = 400;
     private static final int HEX_BASE = 16;
-    private static final int BUFFER_SIZE_1024 = 1024;
-    private static final int BUFFER_SIZE_8192 = 8192;
+    private static final int DUMMY_FILE_BUF_BYTES = 1024;
+    private static final int FILE_COPY_BUF_BYTES = 8192;
     private static final int UNMOUNT_SLEEP_MS = 10;
     private static final int GIT_HASH_LEN = 4;
     private static final int NIBBLE_BITS = 4;
     private static final int MS_PER_SEC = 1000;
     private static final int LIB_HASH_LEN = 3;
-    private static final int ERR_9999 = 9999;
-    private static final int ERR_9991 = 9991;
+    private static final int MSG_SEND_ERR = 9999;
+    private static final int RES_NEEDS_PUSH = 9991;
     private static final int INT_SIGN_BIT = 31;
     private static final int NS_PER_MS = 1_000_000;
     private static final int SAVE_SLOW_MS = 2000;
-    private static final int SLEEP_MS_50 = 50;
+    private static final int TOX_STOP_POLL_MS = 50;
     private static final int PORT_MAX = 65535;
     private static final int ROW_ID_UNSET = 99;
 
@@ -256,7 +256,7 @@ public class HelperGeneric
 
                 try
                 {
-                    Thread.sleep(SLEEP_MS_400);
+                    Thread.sleep(CLEANUP_START_MS);
                 }
                 catch (Exception e)
                 {
@@ -585,7 +585,7 @@ public class HelperGeneric
             java.io.FileOutputStream os = new java.io.FileOutputStream(fout);
             java.io.InputStream ins = context.getResources().openRawResource(
                     context.getResources().getIdentifier("ic_plus_sign", "drawable", context.getPackageName()));
-            byte[] buffer = new byte[BUFFER_SIZE_1024];
+            byte[] buffer = new byte[DUMMY_FILE_BUF_BYTES];
             int length;
 
             while ((length = ins.read(buffer)) > 0)
@@ -628,7 +628,7 @@ public class HelperGeneric
                 {
                     is = new info.guardianproject.iocipher.FileInputStream(f_real);
                     os = new java.io.FileOutputStream(f2);
-                    byte[] buffer = new byte[BUFFER_SIZE_8192];
+                    byte[] buffer = new byte[FILE_COPY_BUF_BYTES];
                     int length;
 
                     while ((length = is.read(buffer)) > 0)
@@ -1453,7 +1453,7 @@ public class HelperGeneric
 
             result.error_num = res;
 
-            if (res == -ERR_9999)
+            if (res == -MSG_SEND_ERR)
             {
                 // msg V2 OK
                 result.msg_num = MESSAGE_V2_MSG_SENT_OK;
@@ -1505,7 +1505,7 @@ public class HelperGeneric
     {
         try
         {
-            if (res == -ERR_9991)
+            if (res == -RES_NEEDS_PUSH)
             {
                 result.msg_num = -1;
             }
@@ -1721,7 +1721,7 @@ public class HelperGeneric
                 {
                     // HINT: wait for tox thread to stop ...
                     //noinspection BusyWait
-                    Thread.sleep(SLEEP_MS_50);
+                    Thread.sleep(TOX_STOP_POLL_MS);
                     if (!((stop_tox_fg_done) && (!is_tox_started)))
                     {
                         continue;
