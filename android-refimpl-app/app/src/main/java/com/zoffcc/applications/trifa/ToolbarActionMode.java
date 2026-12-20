@@ -348,7 +348,7 @@ public class ToolbarActionMode implements ActionMode.Callback
             else if (MainActivity.conference_message_list_activity != null && !MainActivity.selected_conference_messages.isEmpty())
             {
                 long id = MainActivity.selected_conference_messages.iterator().next();
-                com.zoffcc.applications.sorm.ConferenceMessage m = TrifaToxService.orma.selectFromConferenceMessage().idEq(id).get(0);
+                com.zoffcc.applications.sorm.ConferenceMessage m = DBHelperConferenceMessage.__db__get_conference_message_by_id_row(id);
                 ConferenceMessageListActivity.add_quote_conf_message_text(m.text);
             }
             mode.finish();

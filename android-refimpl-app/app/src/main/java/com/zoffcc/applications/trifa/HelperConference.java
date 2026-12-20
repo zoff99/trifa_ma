@@ -78,12 +78,12 @@ public class HelperConference
                         {
                             first = false;
                             copy_text = new StringBuilder(
-                                    "" + orma.selectFromConferenceMessage().idEq((Long) i.next()).get(0).text);
+                                    "" + DBHelperConferenceMessage.__db__get_conference_message_by_id_row((Long) i.next()).text);
                         }
                         else
                         {
                             copy_text.append("\n").append(
-                                    orma.selectFromConferenceMessage().idEq((Long) i.next()).get(0).text);
+                                    DBHelperConferenceMessage.__db__get_conference_message_by_id_row((Long) i.next()).text);
                         }
                     }
                     catch (Exception e)

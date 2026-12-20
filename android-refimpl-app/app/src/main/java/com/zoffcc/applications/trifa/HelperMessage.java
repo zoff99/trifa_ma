@@ -773,7 +773,7 @@ public class HelperMessage
                 {
                     try
                     {
-                        final ConferenceMessage m = (ConferenceMessage) orma.selectFromConferenceMessage().idEq((Long) i.next()).get(0);
+                        final ConferenceMessage m = (ConferenceMessage) DBHelperConferenceMessage.__db__get_conference_message_by_id_row((Long) i.next());
 
                         // @formatter:off
                         // a bottom sheet with the text and "Copy all" (was a dialog with OK and Cancel)
@@ -963,7 +963,7 @@ public class HelperMessage
                 // conference view
                 if (MainActivity.selected_conference_messages.size() == 1)
                 {
-                    final ConferenceMessage m = (ConferenceMessage) orma.selectFromConferenceMessage().idEq(MainActivity.selected_conference_messages.get(0)).get(0);
+                    final ConferenceMessage m = (ConferenceMessage) DBHelperConferenceMessage.__db__get_conference_message_by_id_row(MainActivity.selected_conference_messages.get(0));
                     message_text = m.text;
                 }
             }
