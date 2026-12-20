@@ -53,7 +53,7 @@ public class CameraWrapper
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int SLEEP_MS_200 = 200;
+    private static final int CAM_RETRY_MS = 200;
     private static final int ROT_90 = 90;
     private static final int ROT_180 = 180;
     private static final int ROT_270 = 270;
@@ -194,7 +194,7 @@ public class CameraWrapper
 
                     try
                     {
-                        Thread.sleep(SLEEP_MS_200);
+                        Thread.sleep(CAM_RETRY_MS);
                     }
                     catch (InterruptedException e1)
                     {
