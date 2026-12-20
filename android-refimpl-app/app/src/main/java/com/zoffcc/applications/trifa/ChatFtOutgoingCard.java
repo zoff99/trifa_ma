@@ -56,7 +56,7 @@ final class ChatFtOutgoingCard
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final float VALUE_0_55F = 0.55f;
+    private static final float DIM_ALPHA = 0.55f;
 
     static final int STATE_ASK = 0;
     static final int STATE_QUEUED = 1;
@@ -526,12 +526,12 @@ final class ChatFtOutgoingCard
 
             // dim the file row and strike through the file name
             name.setPaintFlags(name.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-            name.setAlpha(VALUE_0_55F);
-            meta.setAlpha(VALUE_0_55F);
-            file_icon.setAlpha(VALUE_0_55F);
+            name.setAlpha(DIM_ALPHA);
+            meta.setAlpha(DIM_ALPHA);
+            file_icon.setAlpha(DIM_ALPHA);
             if (preview != null)
             {
-                preview.setAlpha(VALUE_0_55F);
+                preview.setAlpha(DIM_ALPHA);
             }
         }
         else if (state == STATE_SENT)
