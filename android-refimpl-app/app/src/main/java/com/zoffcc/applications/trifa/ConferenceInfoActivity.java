@@ -134,9 +134,7 @@ public class ConferenceInfoActivity extends AppCompatActivity
 
                 try
                 {
-                    num_str2 = "" + orma.selectFromConferenceMessage().
-                            conference_identifierEq(conf_id.toLowerCase()).
-                            tox_peerpubkeyEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).count();
+                    num_str2 = "" + DBHelperConferenceMessage.__db__count_conference_messages_by_id_and_peer(conf_id.toLowerCase(), TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
                 }
                 catch (Exception e)
                 {
