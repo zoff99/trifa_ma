@@ -25,9 +25,9 @@ public class ChatColors
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_16 = 16;
-    private static final float VALUE_255_0F = 255.0f;
-    private static final int VALUE_255 = 255;
+    private static final int HEX_BASE = 16;
+    private static final float COLOR_MAX_F = 255.0f;
+    private static final int COLOR_MAX = 255;
 
 
     static int[] PeerAvatarColors = {
@@ -79,8 +79,8 @@ public class ChatColors
         try
         {
             factor =
-                (Integer.parseInt(pubkey.substring(0, 1), VALUE_16) + (Integer.parseInt(pubkey.substring(1, 2), VALUE_16) * VALUE_16)) /
-                VALUE_255_0F;
+                (Integer.parseInt(pubkey.substring(0, 1), HEX_BASE) + (Integer.parseInt(pubkey.substring(1, 2), HEX_BASE) * HEX_BASE)) /
+                COLOR_MAX_F;
         }
         catch (Exception e)
         {
@@ -103,6 +103,6 @@ public class ChatColors
         int r = Math.round(Color.red(color) * factor);
         int g = Math.round(Color.green(color) * factor);
         int b = Math.round(Color.blue(color) * factor);
-        return Color.argb(a, Math.min(r, VALUE_255), Math.min(g, VALUE_255), Math.min(b, VALUE_255));
+        return Color.argb(a, Math.min(r, COLOR_MAX), Math.min(g, COLOR_MAX), Math.min(b, COLOR_MAX));
     }
 }
