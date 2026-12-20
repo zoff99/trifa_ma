@@ -69,11 +69,6 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
     private static final int VALUE_4 = 4;
     private static final int VALUE_16 = 16;
     private static final int VALUE_12 = 12;
-    private static final float SECTION_TEXT_SIZE_SP = 13f;
-    // sizes at the default font setting. they grow with the setting "Font size"
-    // exactly like the main list (MainListUI): name like the chat text, the rest at half rate.
-    private static final float SUB_TEXT_SIZE_SP = 13f;
-    private static final float TAG_TEXT_SIZE_SP = 11f;
     // "Online \u00B7 1A2B3C", the same separator as in the chats
     private static final String SHORT_ID_SEPARATOR = " \u00B7 ";
 
@@ -629,22 +624,24 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
     {
         try
         {
-            final float other_scale = MainListUI.otherTextScale();
             if (holder.textViewName != null)
             {
-                holder.textViewName.setTextSize(TypedValue.COMPLEX_UNIT_SP, MainListUI.nameTextSizeSp());
+                holder.textViewName.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.get(TextSizes.MAIN_LIST_NAME_SP));
             }
             if (holder.f_sub_text != null)
             {
-                holder.f_sub_text.setTextSize(TypedValue.COMPLEX_UNIT_SP, SUB_TEXT_SIZE_SP * other_scale);
+                holder.f_sub_text.setTextSize(TypedValue.COMPLEX_UNIT_SP,
+                                              TextSizes.main_list_small_sp(TextSizes.PICKER_SUB_TEXT_BASE_SP));
             }
             if (holder.f_group_subtext != null)
             {
-                holder.f_group_subtext.setTextSize(TypedValue.COMPLEX_UNIT_SP, SUB_TEXT_SIZE_SP * other_scale);
+                holder.f_group_subtext.setTextSize(TypedValue.COMPLEX_UNIT_SP,
+                                                   TextSizes.main_list_small_sp(TextSizes.PICKER_SUB_TEXT_BASE_SP));
             }
             if (holder.f_group_type_badge != null)
             {
-                holder.f_group_type_badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, TAG_TEXT_SIZE_SP * other_scale);
+                holder.f_group_type_badge.setTextSize(TypedValue.COMPLEX_UNIT_SP,
+                                                      TextSizes.main_list_small_sp(TextSizes.PICKER_TAG_BASE_SP));
             }
         }
         catch (Exception e)
@@ -716,16 +713,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
     {
         final TextView label = new TextView(context);
         label.setText(text);
-        float section_size = SECTION_TEXT_SIZE_SP;
-        try
-        {
-            section_size = SECTION_TEXT_SIZE_SP * MainListUI.otherTextScale();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, section_size);
+        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.main_list_small_sp(TextSizes.PICKER_SECTION_BASE_SP));
         label.setTypeface(label.getTypeface(), Typeface.BOLD);
         try
         {
