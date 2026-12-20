@@ -11,15 +11,15 @@ public class DebugLog
 {
     private static final String TAG = "trifa.DebugLog";
 
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_3 = 3;
+    private static final int CALLER_FRAME = 4;
+    private static final int FIRST_FRAME = 3;
 
     static void print_stack_trace()
     {
         try
         {
             StackTraceElement[] elements = Thread.currentThread().getStackTrace();
-            for (int i = VALUE_3; i < elements.length; i++)
+            for (int i = FIRST_FRAME; i < elements.length; i++)
             {
                 StackTraceElement s = elements[i];
                 Log.i("STACK_TRACE:",
@@ -41,8 +41,8 @@ public class DebugLog
     {
         try
         {
-            Log.i(TAG, "CALLED_BY:" + Thread.currentThread().getStackTrace()[VALUE_4].getMethodName() + " " +
-                       Thread.currentThread().getStackTrace()[VALUE_4].getFileName() + ":" + Thread.currentThread().getStackTrace()[VALUE_4].getLineNumber());
+            Log.i(TAG, "CALLED_BY:" + Thread.currentThread().getStackTrace()[CALLER_FRAME].getMethodName() + " " +
+                       Thread.currentThread().getStackTrace()[CALLER_FRAME].getFileName() + ":" + Thread.currentThread().getStackTrace()[CALLER_FRAME].getLineNumber());
         }
         catch(Exception ignored)
         {
