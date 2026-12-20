@@ -70,4 +70,14 @@ final class DBHelperFriend
                 is_relayEq(is_relay).
                 count();
     }
+
+    /**
+     * delete from FriendList
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_friends()
+    {
+        orma.deleteFromFriendList().
+                execute();
+    }
 }
