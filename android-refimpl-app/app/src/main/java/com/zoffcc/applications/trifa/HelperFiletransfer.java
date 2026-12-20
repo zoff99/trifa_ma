@@ -284,7 +284,7 @@ public class HelperFiletransfer
     {
         try
         {
-            Filetransfer ft = (Filetransfer) orma.selectFromFiletransfer().idEq(filetransfer_id).get(0);
+            Filetransfer ft = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_row(filetransfer_id);
 
             if (MainActivity.VFS_ENCRYPT)
             {
@@ -357,7 +357,7 @@ public class HelperFiletransfer
         {
             if (DBHelperFiletransfer.__db__count_filetransfers_by_id(filetransfer_id) == 1)
             {
-                return orma.selectFromFiletransfer().idEq(filetransfer_id).get(0).file_number;
+                return DBHelperFiletransfer.__db__get_filetransfer_by_id_row(filetransfer_id).file_number;
             }
             else
             {
@@ -377,7 +377,7 @@ public class HelperFiletransfer
         {
             if (DBHelperFiletransfer.__db__count_filetransfers_by_id(filetransfer_id) == 1)
             {
-                return orma.selectFromFiletransfer().idEq(filetransfer_id).get(0).filesize;
+                return DBHelperFiletransfer.__db__get_filetransfer_by_id_row(filetransfer_id).filesize;
             }
             else
             {
@@ -397,7 +397,7 @@ public class HelperFiletransfer
         {
             if (DBHelperFiletransfer.__db__count_filetransfers_by_id(filetransfer_id) == 1)
             {
-                return orma.selectFromFiletransfer().idEq(filetransfer_id).get(0).state;
+                return DBHelperFiletransfer.__db__get_filetransfer_by_id_row(filetransfer_id).state;
             }
             else
             {
@@ -417,7 +417,7 @@ public class HelperFiletransfer
         {
             if (DBHelperFiletransfer.__db__count_filetransfers_by_id(filetransfer_id) == 1)
             {
-                return orma.selectFromFiletransfer().idEq(filetransfer_id).get(0).file_name;
+                return DBHelperFiletransfer.__db__get_filetransfer_by_id_row(filetransfer_id).file_name;
             }
             else
             {
@@ -437,7 +437,7 @@ public class HelperFiletransfer
         {
             if (DBHelperFiletransfer.__db__count_filetransfers_by_id(filetransfer_id) == 1)
             {
-                return orma.selectFromFiletransfer().idEq(filetransfer_id).get(0).path_name;
+                return DBHelperFiletransfer.__db__get_filetransfer_by_id_row(filetransfer_id).path_name;
             }
             else
             {

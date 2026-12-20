@@ -32,7 +32,6 @@ import com.zoffcc.applications.sorm.Message;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
  * Incoming file transfer that was accepted but is currently paused.
@@ -100,7 +99,7 @@ public class MessageListHolder_file_incoming_state_pause_has_accepted extends Re
         {
             if (message.filetransfer_id != -1)
             {
-                final Filetransfer ft = (Filetransfer) orma.selectFromFiletransfer().idEq(message.filetransfer_id).get(0);
+                final Filetransfer ft = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_row(message.filetransfer_id);
                 if (ft != null && ft.filesize > 0)
                 {
                     percent = (int) (VALUE_100F * (float) ft.current_position / (float) ft.filesize);

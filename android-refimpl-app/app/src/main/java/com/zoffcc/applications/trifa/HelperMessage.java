@@ -1061,7 +1061,7 @@ public class HelperMessage
                 Filetransfer f = null;
                 try
                 {
-                    f = (Filetransfer) orma.selectFromFiletransfer().idEq(m.filetransfer_id).get(0);
+                    f = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_row(m.filetransfer_id);
                 }
                 catch (Exception e)
                 {
@@ -1258,7 +1258,7 @@ public class HelperMessage
         {
             if (m.filetransfer_id != -1)
             {
-                Filetransfer ft = (Filetransfer) orma.selectFromFiletransfer().idEq(m.filetransfer_id).get(0);
+                Filetransfer ft = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_row(m.filetransfer_id);
                 if (ft.file_name != null && !ft.file_name.isEmpty())
                 {
                     return ft.file_name;

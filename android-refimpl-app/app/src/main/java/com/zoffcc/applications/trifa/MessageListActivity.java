@@ -2309,7 +2309,7 @@ public class MessageListActivity extends AppCompatActivity
             Log.i(TAG, "add_outgoing_file:MM2MM:2:" + ft_id);
 
             // ---------- DEBUG ----------
-            Filetransfer ft_tmp = (Filetransfer) orma.selectFromFiletransfer().idEq(ft_id).get(0);
+            Filetransfer ft_tmp = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_row(ft_id);
             Log.i(TAG, "add_outgoing_file:MM2MM:4a:" + "fid=" + ft_tmp.id + " mid=" + ft_tmp.message_id);
             // ---------- DEBUG ----------
 
@@ -2333,7 +2333,7 @@ public class MessageListActivity extends AppCompatActivity
             update_filetransfer_db_full(f);
 
             // ---------- DEBUG ----------
-            Filetransfer ft_tmp2 = (Filetransfer) orma.selectFromFiletransfer().idEq(ft_id).get(0);
+            Filetransfer ft_tmp2 = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_row(ft_id);
             Log.i(TAG, "add_outgoing_file:MM2MM:4b:" + "fid=" + ft_tmp2.id + " mid=" + ft_tmp2.message_id);
         }
         catch (Exception e)
@@ -2398,7 +2398,7 @@ public class MessageListActivity extends AppCompatActivity
             Log.i(TAG, "add_outgoing_file:MM2MM:2:" + ft_id);
 
             // ---------- DEBUG ----------
-            Filetransfer ft_tmp = orma.selectFromFiletransfer().idEq(ft_id).get(0);
+            Filetransfer ft_tmp = DBHelperFiletransfer.__db__get_filetransfer_by_id_row(ft_id);
             Log.i(TAG, "add_outgoing_file:MM2MM:4a:" + "fid=" + ft_tmp.id + " mid=" + ft_tmp.message_id);
             // ---------- DEBUG ----------
 
@@ -2437,7 +2437,7 @@ public class MessageListActivity extends AppCompatActivity
             update_filetransfer_db_full(f);
 
             // ---------- DEBUG ----------
-            Filetransfer ft_tmp2 = orma.selectFromFiletransfer().idEq(ft_id).get(0);
+            Filetransfer ft_tmp2 = DBHelperFiletransfer.__db__get_filetransfer_by_id_row(ft_id);
             Log.i(TAG, "add_outgoing_file:MM2MM:4b:" + "fid=" + ft_tmp2.id + " mid=" + ft_tmp2.message_id);
         }
         catch (Exception e)

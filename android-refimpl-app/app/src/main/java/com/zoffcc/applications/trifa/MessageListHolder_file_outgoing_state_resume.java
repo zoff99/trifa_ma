@@ -42,7 +42,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import static com.zoffcc.applications.trifa.HelperFiletransfer.format_speed;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class MessageListHolder_file_outgoing_state_resume extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
@@ -198,7 +197,7 @@ public class MessageListHolder_file_outgoing_state_resume extends RecyclerView.V
             {
                 try
                 {
-                    final Filetransfer ft_ = (Filetransfer) orma.selectFromFiletransfer().idEq(ft_id).get(0);
+                    final Filetransfer ft_ = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_row(ft_id);
                     filesize = ft_.filesize;
                     if (filesize > 0)
                     {

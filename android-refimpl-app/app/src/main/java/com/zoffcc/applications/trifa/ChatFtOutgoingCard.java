@@ -33,7 +33,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages;
 import static com.zoffcc.applications.trifa.MainActivity.selected_messages;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
  * Shared binding helpers for the outgoing file-transfer card
@@ -113,7 +112,7 @@ final class ChatFtOutgoingCard
         {
             if (filetransfer_id != -1)
             {
-                final Filetransfer ft = (Filetransfer) orma.selectFromFiletransfer().idEq(filetransfer_id).get(0);
+                final Filetransfer ft = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_row(filetransfer_id);
                 if (ft != null && ft.file_name != null && ft.file_name.length() > 0)
                 {
                     return ft.file_name;
@@ -164,7 +163,7 @@ final class ChatFtOutgoingCard
         {
             try
             {
-                final Filetransfer ft = (Filetransfer) orma.selectFromFiletransfer().idEq(filetransfer_id).get(0);
+                final Filetransfer ft = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_row(filetransfer_id);
                 if (ft != null && ft.filesize > 0)
                 {
                     return ft.filesize;

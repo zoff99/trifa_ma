@@ -36,7 +36,6 @@ import com.zoffcc.applications.sorm.Message;
 import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /*
  * HINT: the friend accepted the file but the transfer is paused.
@@ -128,7 +127,7 @@ public class MessageListHolder_file_outgoing_state_pause_has_accepted extends Re
         {
             try
             {
-                final Filetransfer ft_ = (Filetransfer) orma.selectFromFiletransfer().idEq(ft_id).get(0);
+                final Filetransfer ft_ = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_row(ft_id);
                 if (ft_ != null && ft_.filesize > 0)
                 {
                     percent = (int) (VALUE_100F * (float) ft_.current_position / (float) ft_.filesize);

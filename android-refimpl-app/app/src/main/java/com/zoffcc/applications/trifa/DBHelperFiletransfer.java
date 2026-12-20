@@ -123,4 +123,16 @@ final class DBHelperFiletransfer
                 toList().
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from Filetransfer
+     * where id = ?
+     * returns: the first matching row (read with "limit 0,1"). throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.Filetransfer __db__get_filetransfer_by_id_row(final long id)
+    {
+        return orma.selectFromFiletransfer().
+                idEq(id).
+                get(FIRST_ROW);
+    }
 }
