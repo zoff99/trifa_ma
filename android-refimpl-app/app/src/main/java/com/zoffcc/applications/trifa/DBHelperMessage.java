@@ -404,4 +404,20 @@ final class DBHelperMessage
                 textLike(text_like).
                 toList();
     }
+
+    /**
+     * select from Message
+     * where tox_friendpubkey = ?
+     * order by sent_timestamp asc, sent_timestamp_ms asc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.Message> __db__list_messages_by_friend_pubkey_sorted(
+            final String tox_friendpubkey)
+    {
+        return orma.selectFromMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                orderBySent_timestampAsc().
+                orderBySent_timestamp_msAsc().
+                toList();
+    }
 }

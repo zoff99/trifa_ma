@@ -423,11 +423,7 @@ public class MessageListFragment extends Fragment
                     {
                         if ((search_messages_text == null) || (search_messages_text.length() == 0))
                         {
-                            data_values = orma.selectFromMessage().tox_friendpubkeyEq(
-                                    tox_friend_get_public_key__wrapper(current_friendnum)).
-                                    orderBySent_timestampAsc().
-                                    orderBySent_timestamp_msAsc().
-                                    toList();
+                            data_values = DBHelperMessage.__db__list_messages_by_friend_pubkey_sorted(tox_friend_get_public_key__wrapper(current_friendnum));
                         }
                         else
                         {
@@ -938,11 +934,7 @@ public class MessageListFragment extends Fragment
         {
             if ((search_messages_text == null) || (search_messages_text.length() == 0))
             {
-                ml = orma.selectFromMessage().
-                        tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
-                        orderBySent_timestampAsc().
-                        orderBySent_timestamp_msAsc().
-                        toList();
+                ml = DBHelperMessage.__db__list_messages_by_friend_pubkey_sorted(tox_friend_get_public_key__wrapper(current_friendnum));
             }
             else
             {
