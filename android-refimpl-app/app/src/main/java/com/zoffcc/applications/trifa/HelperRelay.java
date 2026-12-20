@@ -494,8 +494,7 @@ public class HelperRelay
 
         try
         {
-            ret = orma.selectFromRelayListDB().own_relayEq(false).tox_public_key_string_of_ownerEq(friend_pubkey).get(
-                    0).tox_public_key_string;
+            ret = DBHelperRelay.__db__get_relay_by_own_relay_and_owner_row(false, friend_pubkey).tox_public_key_string;
         }
         catch (Exception e)
         {
