@@ -118,7 +118,7 @@ public class HelperRelay
                     //
                     try
                     {
-                        orma.insertIntoRelayListDB(new_relay);
+                        DBHelperRelay.__db__insert_relay(new_relay);
                         // Log.i(TAG, "add_or_update_friend_relay:+ADD friend relay+ owner pubkey=" + friend_pubkey);
                     }
                     catch (Exception e2)
@@ -595,7 +595,7 @@ public class HelperRelay
                 new_relay.tox_public_key_string = friend_public_key;
                 new_relay.tox_public_key_string_of_owner = "-- OWN RELAY --";
                 //
-                orma.insertIntoRelayListDB(new_relay);
+                DBHelperRelay.__db__insert_relay(new_relay);
                 // Log.i(TAG, "friend_as_relay_own_in_db:+ADD own relay+");
                 // friend exists -> update
                 DBHelperFriend.__db__set_friend_is_relay_by_pubkey(friend_public_key, true);

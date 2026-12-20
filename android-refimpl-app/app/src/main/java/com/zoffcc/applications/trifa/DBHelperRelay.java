@@ -144,4 +144,13 @@ final class DBHelperRelay
     {
         return orma.insertIntoBootstrapNodeEntryDB(bootstrapnode_row);
     }
+
+    /**
+     * inserts the row into RelayListDB.
+     * returns: the row id of the new row.
+     */
+    static long __db__insert_relay(final com.zoffcc.applications.sorm.RelayListDB relay_row)
+    {
+        return orma.insertIntoRelayListDB(relay_row);
+    }
 }
