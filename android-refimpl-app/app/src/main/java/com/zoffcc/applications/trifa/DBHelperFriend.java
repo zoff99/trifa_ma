@@ -565,4 +565,18 @@ final class DBHelperFriend
                 notification_silent(new_notification_silent).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set pinned
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_pinned_by_pubkey(final String tox_public_key_string, final boolean new_pinned)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                pinned(new_pinned).
+                execute();
+    }
 }

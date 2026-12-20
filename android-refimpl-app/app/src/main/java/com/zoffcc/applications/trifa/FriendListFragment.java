@@ -214,9 +214,7 @@ public class FriendListFragment extends Fragment
                         if (cfac.is_friend == COMBINED_IS_FRIEND)
                         {
                             cfac.friend_item.pinned = newPinnedState;
-                            orma.updateFriendList()
-                                    .tox_public_key_stringEq(cfac.friend_item.tox_public_key_string)
-                                    .pinned(newPinnedState).execute();
+                            DBHelperFriend.__db__set_friend_pinned_by_pubkey(cfac.friend_item.tox_public_key_string, newPinnedState);
                         }
                         else if (cfac.is_friend == COMBINED_IS_CONFERENCE)
                         {
@@ -1076,9 +1074,7 @@ public class FriendListFragment extends Fragment
             if (item.is_friend == COMBINED_IS_FRIEND)
             {
                 item.friend_item.pinned = false;
-                orma.updateFriendList()
-                        .tox_public_key_stringEq(item.friend_item.tox_public_key_string)
-                        .pinned(false).execute();
+                DBHelperFriend.__db__set_friend_pinned_by_pubkey(item.friend_item.tox_public_key_string, false);
             }
             else if (item.is_friend == COMBINED_IS_CONFERENCE)
             {
