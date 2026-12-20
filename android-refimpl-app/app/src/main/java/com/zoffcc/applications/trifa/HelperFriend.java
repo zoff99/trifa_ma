@@ -303,10 +303,7 @@ public class HelperFriend
 
     synchronized static void update_friend_in_db_capabilities(FriendList f)
     {
-        orma.updateFriendList().
-                tox_public_key_stringEq(f.tox_public_key_string).
-                capabilities(f.capabilities).
-                execute();
+        DBHelperFriend.__db__set_friend_capabilities_by_pubkey(f.tox_public_key_string, f.capabilities);
     }
 
     // FLOW presence | in | db | persist friend connection -> FriendList
