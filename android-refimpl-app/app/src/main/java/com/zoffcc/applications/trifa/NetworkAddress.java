@@ -14,10 +14,10 @@ public class NetworkAddress
 {
     private static final String TAG = "trifa.NetworkAddress";
 
-    private static final int VALUE_16 = 16;
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_255 = 255;
-    private static final int VALUE_8 = 8;
+    private static final int HEX_BASE = 16;
+    private static final int IPV4_PARTS = 4;
+    private static final int OCTET_MAX = 255;
+    private static final int IPV6_PARTS = 8;
 
     static String get_network_connections()
     {
@@ -56,7 +56,7 @@ public class NetworkAddress
         int start = 0;
         while (start < temp.length() && (pos = temp.indexOf('.', start)) > start)
         {
-            if (octets == VALUE_4)
+            if (octets == IPV4_PARTS)
             {
                 return false;
             }
@@ -68,7 +68,7 @@ public class NetworkAddress
             {
                 return false;
             }
-            if (octet < 0 || octet > VALUE_255)
+            if (octet < 0 || octet > OCTET_MAX)
             {
                 return false;
             }
@@ -76,7 +76,7 @@ public class NetworkAddress
             octets++;
         }
 
-        return octets == VALUE_4;
+        return octets == IPV4_PARTS;
     }
 
     /**
@@ -101,7 +101,7 @@ public class NetworkAddress
         int start = 0;
         while (start < temp.length() && (pos = temp.indexOf(':', start)) >= start)
         {
-            if (octets == VALUE_8)
+            if (octets == IPV6_PARTS)
             {
                 return false;
             }
@@ -123,7 +123,7 @@ public class NetworkAddress
                 {
                     try
                     {
-                        octet = Integer.parseInt(temp.substring(start, pos), VALUE_16);
+                        octet = Integer.parseInt(temp.substring(start, pos), HEX_BASE);
                     }
                     catch (NumberFormatException ex)
                     {
@@ -147,6 +147,6 @@ public class NetworkAddress
             octets++;
         }
 
-        return octets == VALUE_8 || doubleColonFound;
+        return octets == IPV6_PARTS || doubleColonFound;
     }
 }
