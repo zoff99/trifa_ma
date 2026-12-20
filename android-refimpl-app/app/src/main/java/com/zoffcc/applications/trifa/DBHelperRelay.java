@@ -135,4 +135,13 @@ final class DBHelperRelay
                 own_relayEq(own_relay).
                 get(FIRST_ROW);
     }
+
+    /**
+     * inserts the row into BootstrapNodeEntryDB.
+     * returns: the row id of the new row.
+     */
+    static long __db__insert_bootstrap_node(final com.zoffcc.applications.sorm.BootstrapNodeEntryDB bootstrapnode_row)
+    {
+        return orma.insertIntoBootstrapNodeEntryDB(bootstrapnode_row);
+    }
 }

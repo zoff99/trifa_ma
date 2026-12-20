@@ -90,7 +90,7 @@ public class BootstrapNodeEntryDB extends com.zoffcc.applications.sorm.Bootstrap
     {
         try
         {
-            orma.insertIntoBootstrapNodeEntryDB(n);
+            DBHelperRelay.__db__insert_bootstrap_node(n);
         }
         catch (Exception e)
         {
