@@ -451,9 +451,7 @@ public class IncomingTextMessages
         {
             msgV3hash_hex_string = HelperGeneric.bytesToHex(msgV3hash_bin, 0, msgV3hash_bin.length);
 
-            int got_messages = orma.selectFromMessage().tox_friendpubkeyEq(
-                    HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).directionEq(0).msg_idv3_hashEq(
-                    msgV3hash_hex_string).count();
+            int got_messages = DBHelperMessage.__db__count_messages_by_friend_direction_and_v3_hash(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), 0, msgV3hash_hex_string);
 
             // Log.i(TAG, "friend_message:friend:" + friend_number + " msgV3hash_hex_string:" + msgV3hash_hex_string +
             //           " got_messages=" + got_messages);
@@ -592,9 +590,7 @@ public class IncomingTextMessages
         {
             if (msgV3hash_bin != null)
             {
-                int got_messages_mirrored = orma.selectFromMessage().tox_friendpubkeyEq(
-                        HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).directionEq(1).msg_idv3_hashEq(
-                        msgV3hash_hex_string).count();
+                int got_messages_mirrored = DBHelperMessage.__db__count_messages_by_friend_direction_and_v3_hash(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), 1, msgV3hash_hex_string);
 
                 //Log.i(TAG, "update_friend_msgv3_capability:got_messages_mirrored=" + got_messages_mirrored + " hash1=" +
                 //           msgV3hash_bin + " " + msgV3hash_hex_string);

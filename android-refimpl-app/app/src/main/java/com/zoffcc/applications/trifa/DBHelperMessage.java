@@ -45,4 +45,21 @@ final class DBHelperMessage
     private DBHelperMessage()
     {
     }
+
+    /**
+     * select from Message
+     * where tox_friendpubkey = ? and direction = ? and msg_idv3_hash = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_messages_by_friend_direction_and_v3_hash(
+            final String tox_friendpubkey,
+            final int direction,
+            final String msg_idv3_hash)
+    {
+        return orma.selectFromMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                msg_idv3_hashEq(msg_idv3_hash).
+                count();
+    }
 }
