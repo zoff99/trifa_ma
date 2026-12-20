@@ -57,4 +57,17 @@ final class DBHelperFriend
                 tox_public_key_stringEq(tox_public_key_string).
                 count();
     }
+
+    /**
+     * select from FriendList
+     * where tox_public_key_string = ? and is_relay = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_friends_by_pubkey_and_is_relay(final String tox_public_key_string, final boolean is_relay)
+    {
+        return orma.selectFromFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                is_relayEq(is_relay).
+                count();
+    }
 }

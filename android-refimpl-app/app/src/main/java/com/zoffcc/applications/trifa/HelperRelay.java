@@ -315,7 +315,7 @@ public class HelperRelay
     static boolean is_any_relay(String friend_pubkey)
     {
         boolean ret = false;
-        int num = orma.selectFromFriendList().tox_public_key_stringEq(friend_pubkey).is_relayEq(true).count();
+        int num = DBHelperFriend.__db__count_friends_by_pubkey_and_is_relay(friend_pubkey, true);
 
         if (num > 0)
         {
