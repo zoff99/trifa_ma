@@ -904,11 +904,7 @@ public class GroupMessageListFragment extends Fragment
             }
             else
             {
-                ml = orma.selectFromGroupMessage().
-                        group_identifierEq(current_group_id.toLowerCase()).
-                        tox_group_peer_pubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                        orderBySent_timestampAsc().
-                        toList();
+                ml = DBHelperGroupMessage.__db__list_group_messages_by_id_and_peer_not(current_group_id.toLowerCase(), TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
             }
         }
         else

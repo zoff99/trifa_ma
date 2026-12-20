@@ -274,4 +274,21 @@ final class DBHelperGroupMessage
                 limit(rowcount).
                 toList();
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ? and tox_group_peer_pubkey != ?
+     * order by sent_timestamp asc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.GroupMessage> __db__list_group_messages_by_id_and_peer_not(
+            final String group_identifier,
+            final String tox_group_peer_pubkey_not)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                tox_group_peer_pubkeyNotEq(tox_group_peer_pubkey_not).
+                orderBySent_timestampAsc().
+                toList();
+    }
 }
