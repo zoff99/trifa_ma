@@ -41,11 +41,11 @@ public class HelperOutgoingPathMigration
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_3 = 3;
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_5 = 5;
-    private static final int VALUE_6 = 6;
-    private static final int VALUE_7 = 7;
+    private static final int BIND_3 = 3;
+    private static final int BIND_4 = 4;
+    private static final int BIND_5 = 5;
+    private static final int BIND_6 = 6;
+    private static final int BIND_7 = 7;
 
     private static final String TAG = "trifa.OutPathMig";
 
@@ -111,8 +111,8 @@ public class HelperOutgoingPathMigration
         {
             statement.setString(1, OLD_OUTGOING_PATH_PART);
             statement.setString(2, NEW_OUTGOING_PATH_PART);
-            statement.setInt(VALUE_3, TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value);
-            statement.setString(VALUE_4, OLD_OUTGOING_PATH_PART);
+            statement.setInt(BIND_3, TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value);
+            statement.setString(BIND_4, OLD_OUTGOING_PATH_PART);
 
             long changed_rows = statement.executeUpdate();
             Log.i(TAG, "Filetransfer.path_name changed_rows=" + changed_rows);
@@ -133,8 +133,8 @@ public class HelperOutgoingPathMigration
         {
             statement.setString(1, OLD_OUTGOING_PATH_PART);
             statement.setString(2, NEW_OUTGOING_PATH_PART);
-            statement.setInt(VALUE_3, TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value);
-            statement.setString(VALUE_4, OLD_OUTGOING_PATH_PART);
+            statement.setInt(BIND_3, TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value);
+            statement.setString(BIND_4, OLD_OUTGOING_PATH_PART);
 
             long changed_rows = statement.executeUpdate();
             Log.i(TAG, "Message.filename_fullpath changed_rows=" + changed_rows);
@@ -159,11 +159,11 @@ public class HelperOutgoingPathMigration
         {
             statement.setString(1, OLD_OUTGOING_PATH_PART);
             statement.setString(2, NEW_OUTGOING_PATH_PART);
-            statement.setString(VALUE_3, OLD_OUTGOING_PATH_PART);
-            statement.setString(VALUE_4, NEW_OUTGOING_PATH_PART);
-            statement.setInt(VALUE_5, TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value);
-            statement.setString(VALUE_6, OLD_OUTGOING_PATH_PART);
-            statement.setString(VALUE_7, OLD_OUTGOING_PATH_PART);
+            statement.setString(BIND_3, OLD_OUTGOING_PATH_PART);
+            statement.setString(BIND_4, NEW_OUTGOING_PATH_PART);
+            statement.setInt(BIND_5, TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING.value);
+            statement.setString(BIND_6, OLD_OUTGOING_PATH_PART);
+            statement.setString(BIND_7, OLD_OUTGOING_PATH_PART);
 
             long changed_rows = statement.executeUpdate();
             Log.i(TAG, "GroupMessage path columns changed_rows=" + changed_rows);
