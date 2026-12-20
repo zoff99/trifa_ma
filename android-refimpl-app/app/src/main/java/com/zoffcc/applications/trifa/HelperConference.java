@@ -139,12 +139,12 @@ public class HelperConference
                         {
                             first = false;
                             copy_text = new StringBuilder(
-                                    "" + orma.selectFromGroupMessage().idEq((Long) i.next()).get(0).text);
+                                    "" + DBHelperGroupMessage.__db__get_group_message_by_id_row((Long) i.next()).text);
                         }
                         else
                         {
                             copy_text.append("\n").append(
-                                    orma.selectFromGroupMessage().idEq((Long) i.next()).get(0).text);
+                                    DBHelperGroupMessage.__db__get_group_message_by_id_row((Long) i.next()).text);
                         }
                     }
                     catch (Exception e)

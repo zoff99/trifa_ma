@@ -342,7 +342,7 @@ public class HelperShare
             {
                 try
                 {
-                    GroupMessage m = TrifaToxService.orma.selectFromGroupMessage().idEq(message_id).get(0);
+                    GroupMessage m = DBHelperGroupMessage.__db__get_group_message_by_id_row(message_id);
                     if (m.TRIFA_MESSAGE_TYPE == TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_FILE.value)
                     {
                         FileToShare f = new FileToShare();

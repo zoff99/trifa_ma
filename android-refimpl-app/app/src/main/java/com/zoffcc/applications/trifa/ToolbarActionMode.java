@@ -342,7 +342,7 @@ public class ToolbarActionMode implements ActionMode.Callback
             else if (MainActivity.group_message_list_activity != null && !MainActivity.selected_group_messages_text_only.isEmpty())
             {
                 long id = MainActivity.selected_group_messages_text_only.iterator().next();
-                com.zoffcc.applications.sorm.GroupMessage m = TrifaToxService.orma.selectFromGroupMessage().idEq(id).get(0);
+                com.zoffcc.applications.sorm.GroupMessage m = DBHelperGroupMessage.__db__get_group_message_by_id_row(id);
                 GroupMessageListActivity.add_quote_group_message_text(m.text);
             }
             else if (MainActivity.conference_message_list_activity != null && !MainActivity.selected_conference_messages.isEmpty())
@@ -477,7 +477,7 @@ public class ToolbarActionMode implements ActionMode.Callback
                     {
                         final long info_id = MainActivity.selected_group_messages.iterator().next();
                         final com.zoffcc.applications.sorm.GroupMessage info_message =
-                                TrifaToxService.orma.selectFromGroupMessage().idEq(info_id).get(0);
+                                DBHelperGroupMessage.__db__get_group_message_by_id_row(info_id);
                         ChatMessageSheet.show_group_info(context, info_message);
                     }
                     else

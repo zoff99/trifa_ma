@@ -3352,7 +3352,7 @@ public class HelperGroup
             {
                 try
                 {
-                    GroupMessage m = orma.selectFromGroupMessage().idEq(message_id).get(0);
+                    GroupMessage m = DBHelperGroupMessage.__db__get_group_message_by_id_row(message_id);
                     if (m.TRIFA_MESSAGE_TYPE != TRIFA_MSG_FILE.value)
                     {
                         // only file messages can be exported

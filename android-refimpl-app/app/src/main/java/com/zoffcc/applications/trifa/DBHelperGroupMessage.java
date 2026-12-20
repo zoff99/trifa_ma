@@ -127,4 +127,16 @@ final class DBHelperGroupMessage
                 tox_group_peer_pubkeyEq(tox_group_peer_pubkey).
                 execute();
     }
+
+    /**
+     * select from GroupMessage
+     * where id = ?
+     * returns: the first matching row (read with "limit 0,1"). throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.GroupMessage __db__get_group_message_by_id_row(final long id)
+    {
+        return orma.selectFromGroupMessage().
+                idEq(id).
+                get(FIRST_ROW);
+    }
 }

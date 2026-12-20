@@ -839,7 +839,7 @@ public class HelperMessage
                 {
                     try
                     {
-                        final GroupMessage m = (GroupMessage) orma.selectFromGroupMessage().idEq((Long) i.next()).get(0);
+                        final GroupMessage m = (GroupMessage) DBHelperGroupMessage.__db__get_group_message_by_id_row((Long) i.next());
 
                         String group_peer_pubkey_name_txt = tox_group_peer_get_name__wrapper(m.group_identifier, m.tox_group_peer_pubkey);
                         if ((group_peer_pubkey_name_txt == null) || (group_peer_pubkey_name_txt.equals("")) || (group_peer_pubkey_name_txt.equals("-1")))
@@ -953,7 +953,7 @@ public class HelperMessage
                     // group chat view
                     if (MainActivity.selected_group_messages.size() == 1)
                     {
-                        final GroupMessage m = (GroupMessage) orma.selectFromGroupMessage().idEq(MainActivity.selected_group_messages.get(0)).get(0);
+                        final GroupMessage m = (GroupMessage) DBHelperGroupMessage.__db__get_group_message_by_id_row(MainActivity.selected_group_messages.get(0));
                         message_text = m.text;
                     }
                 }
