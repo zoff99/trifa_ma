@@ -14,7 +14,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MS
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_CONTROL.TOX_FILE_CONTROL_RESUME;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MESSAGE_TYPE.TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
  * Handles incoming text messages (msgV1, msgV2 direct and relayed) and saves
@@ -136,9 +135,7 @@ public class IncomingTextMessages
                             String msg_id_as_hex_string = HelperGeneric.bytesToHex(msg_id_buffer.array(), msg_id_buffer.arrayOffset(),
                                                                      msg_id_buffer.limit());
                             Log.i(TAG, "receive_incoming_message:TOX_FILE_KIND_MESSAGEV2_SEND:MSGv2HASH:2=" + msg_id_as_hex_string);
-                            int already_have_message = orma.selectFromMessage().tox_friendpubkeyEq(
-                                    HelperFriend.tox_friend_get_public_key__wrapper(friend_number_real_sender)).msg_id_hashEq(
-                                    msg_id_as_hex_string).count();
+                            int already_have_message = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_msg_id_hash(HelperFriend.tox_friend_get_public_key__wrapper(friend_number_real_sender), msg_id_as_hex_string);
 
                             long pin_timestamp = System.currentTimeMillis();
 
@@ -307,9 +304,7 @@ public class IncomingTextMessages
                                                  msg_id_buffer.limit());
         // Log.i(TAG, "TOX_FILE_KIND_MESSAGEV2_SEND:MSGv2HASH:2=" + msg_id_as_hex_string + " len=" +
         //           msg_id_as_hex_string.length());
-        int already_have_message = orma.selectFromMessage().tox_friendpubkeyEq(
-                HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).msg_id_hashEq(
-                msg_id_as_hex_string).count();
+        int already_have_message = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_msg_id_hash(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), msg_id_as_hex_string);
 
         long pin_timestamp = System.currentTimeMillis();
 
