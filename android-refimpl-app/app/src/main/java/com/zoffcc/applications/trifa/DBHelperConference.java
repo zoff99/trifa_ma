@@ -228,4 +228,18 @@ final class DBHelperConference
                 tox_conference_number(new_tox_conference_number).
                 execute();
     }
+
+    /**
+     * update ConferenceDB
+     * set name
+     * where conference_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_conference_name_by_conference_id(final String conference_identifier, final String new_name)
+    {
+        orma.updateConferenceDB().
+                conference_identifierEq(conference_identifier).
+                name(new_name).
+                execute();
+    }
 }

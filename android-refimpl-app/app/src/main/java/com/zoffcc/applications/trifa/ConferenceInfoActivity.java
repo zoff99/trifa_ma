@@ -189,9 +189,7 @@ public class ConferenceInfoActivity extends AppCompatActivity
                     if (res == 1)
                     {
                         update_savedata_file_wrapper(); // after changing conference title
-                        orma.updateConferenceDB().
-                                conference_identifierEq(conf_id.toLowerCase()).
-                                name(new_conf_title).execute();
+                        DBHelperConference.__db__set_conference_name_by_conference_id(conf_id.toLowerCase(), new_conf_title);
                     }
                 }
             }

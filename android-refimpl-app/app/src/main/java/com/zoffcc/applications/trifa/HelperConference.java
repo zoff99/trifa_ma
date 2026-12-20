@@ -535,9 +535,7 @@ public class HelperConference
             try
             {
                 // remember it in the Database
-                orma.updateConferenceDB().
-                        conference_identifierEq(conference_id).
-                        name(name).execute();
+                DBHelperConference.__db__set_conference_name_by_conference_id(conference_id, name);
             }
             catch (Exception e2)
             {
