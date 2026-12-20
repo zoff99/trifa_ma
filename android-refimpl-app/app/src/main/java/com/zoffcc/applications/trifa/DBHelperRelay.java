@@ -168,4 +168,17 @@ final class DBHelperRelay
                 orderByNumAsc().
                 toList();
     }
+
+    /**
+     * select from RelayListDB
+     * where own_relay = ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.RelayListDB> __db__list_relays_by_own_relay(
+            final boolean own_relay)
+    {
+        return orma.selectFromRelayListDB().
+                own_relayEq(own_relay).
+                toList();
+    }
 }

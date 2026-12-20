@@ -53,7 +53,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.NOTIFICATION_TOKEN_DB_K
 import static com.zoffcc.applications.trifa.TRIFAGlobals.NOTIFICATION_UP_PUSH_URL_PREFIX;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_GROUP_CHAT_ID_SIZE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_PUBLIC_KEY_SIZE;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class HelperRelay
 {
@@ -669,7 +668,7 @@ public class HelperRelay
 
         try
         {
-            final List<com.zoffcc.applications.sorm.RelayListDB> rl = orma.selectFromRelayListDB().own_relayEq(true).toList();
+            final List<com.zoffcc.applications.sorm.RelayListDB> rl = DBHelperRelay.__db__list_relays_by_own_relay(true);
 
             if (rl.size() == 1)
             {
