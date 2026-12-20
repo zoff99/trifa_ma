@@ -256,4 +256,42 @@ final class DBHelperFiletransfer
                 transfer_start_ts(new_transfer_start_ts).
                 execute();
     }
+
+    /**
+     * update Filetransfer
+     * set tox_public_key_string, direction, file_number, kind, state, path_name, message_id, file_name, fos_open, filesize, current_position, tox_file_id_hex
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_filetransfer_all_fields_by_id(
+            final long id,
+            final String new_tox_public_key_string,
+            final int new_direction,
+            final long new_file_number,
+            final int new_kind,
+            final int new_state,
+            final String new_path_name,
+            final long new_message_id,
+            final String new_file_name,
+            final boolean new_fos_open,
+            final long new_filesize,
+            final long new_current_position,
+            final String new_tox_file_id_hex)
+    {
+        orma.updateFiletransfer().
+                idEq(id).
+                tox_public_key_string(new_tox_public_key_string).
+                direction(new_direction).
+                file_number(new_file_number).
+                kind(new_kind).
+                state(new_state).
+                path_name(new_path_name).
+                message_id(new_message_id).
+                file_name(new_file_name).
+                fos_open(new_fos_open).
+                filesize(new_filesize).
+                current_position(new_current_position).
+                tox_file_id_hex(new_tox_file_id_hex).
+                execute();
+    }
 }

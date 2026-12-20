@@ -730,21 +730,7 @@ public class HelperFiletransfer
 
     static void update_filetransfer_db_full(final Filetransfer f)
     {
-        orma.updateFiletransfer().
-                idEq(f.id).
-                tox_public_key_string(f.tox_public_key_string).
-                direction(f.direction).
-                file_number(f.file_number).
-                kind(f.kind).
-                state(f.state).
-                path_name(f.path_name).
-                message_id(f.message_id).
-                file_name(f.file_name).
-                fos_open(f.fos_open).
-                filesize(f.filesize).
-                current_position(f.current_position).
-                tox_file_id_hex(f.tox_file_id_hex).
-                execute();
+        DBHelperFiletransfer.__db__set_filetransfer_all_fields_by_id(f.id, f.tox_public_key_string, f.direction, f.file_number, f.kind, f.state, f.path_name, f.message_id, f.file_name, f.fos_open, f.filesize, f.current_position, f.tox_file_id_hex);
     }
 
     // FLOW file-out | out | db | persist outgoing Filetransfer row
