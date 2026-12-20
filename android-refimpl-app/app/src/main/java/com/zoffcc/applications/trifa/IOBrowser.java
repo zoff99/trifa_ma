@@ -50,7 +50,7 @@ public class IOBrowser extends ListActivity
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int SLEEP_MS_300 = 300;
+    private static final int RESUME_SLEEP_MS = 300;
 
     private static final String TAG = "trifa.IOBrowser";
 
@@ -115,7 +115,7 @@ public class IOBrowser extends ListActivity
         super.onResume();
         try
         {
-            Thread.sleep(SLEEP_MS_300);
+            Thread.sleep(RESUME_SLEEP_MS);
         }
         catch (InterruptedException e)
         {
