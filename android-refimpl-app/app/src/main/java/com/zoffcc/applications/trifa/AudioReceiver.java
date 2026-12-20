@@ -46,17 +46,20 @@ public class AudioReceiver extends Thread
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_50 = 50;
-    private static final int VALUE_48000 = 48000;
+    private static final int SLEEP_MS_DEF = 50;
+    private static final int SAMPLE_RATE = 48000;
     private static final int SLEEP_MS_300 = 300;
-    private static final int VALUE_20 = 20;
-    private static final int VALUE_10000 = 10000;
-    private static final int VALUE_10 = 10;
-    private static final float VALUE_1000_0F = 1000.0f;
-    private static final int VALUE_60 = 60;
-    private static final int VALUE_5 = 5;
-    private static final int VALUE_3840 = 3840;
-    private static final int VALUE_500000 = 500000;
+    private static final int BUF_SIZE_MIN = 20;
+    private static final int ITER_MS_LOW = 20;
+    private static final int FACTOR_SLOW = 20;
+    private static final int BUF_SIZE_MAX = 10000;
+    private static final int FACTOR_DEF = 10;
+    private static final int BUFS_PER_SEC = 10;
+    private static final float MS_PER_SEC_F = 1000.0f;
+    private static final int ITER_MS_HIGH = 60;
+    private static final int FACTOR_FAST = 5;
+    private static final int BUF_BYTES_MIN = 3840;
+    private static final int CUSTOM_BUF_MAX = 500000;
 
     static final String TAG = "trifa.AudioReceiver";
     static boolean stopped = true;
@@ -69,9 +72,9 @@ public class AudioReceiver extends Thread
 
     static boolean native_audio_engine_running = false;
 
-    static int sleep_millis = VALUE_50; // TODO: hardcoded is bad!!!!
+    static int sleep_millis = SLEEP_MS_DEF; // TODO: hardcoded is bad!!!!
     final static int buffer_multiplier = 4;
-    static int buffer_size = VALUE_48000 * 2 * 2 * buffer_multiplier; // TODO: hardcoded is bad!!!!
+    static int buffer_size = SAMPLE_RATE * 2 * 2 * buffer_multiplier; // TODO: hardcoded is bad!!!!
     AudioTrack track = null;
 
     public AudioReceiver()
@@ -218,21 +221,21 @@ public class AudioReceiver extends Thread
         }
         calc_play_buffer_sizes(sampleRate, channels, channel_config);
 
-        if (NativeAudio.n_buf_size_in_bytes< VALUE_3840)
+        if (NativeAudio.n_buf_size_in_bytes< BUF_BYTES_MIN)
         {
-            NativeAudio.n_buf_size_in_bytes = VALUE_3840;
+            NativeAudio.n_buf_size_in_bytes = BUF_BYTES_MIN;
         }
 
         if (PREF__X_audio_play_buffer_custom > 0)
         {
-            if (PREF__X_audio_play_buffer_custom < VALUE_500000)
+            if (PREF__X_audio_play_buffer_custom < CUSTOM_BUF_MAX)
             {
                 NativeAudio.n_buf_size_in_bytes = PREF__X_audio_play_buffer_custom;
             }
         }
 
         float interate_ms =
-                VALUE_1000_0F / ((float) sampleRate / (((float) NativeAudio.n_buf_size_in_bytes / 2.0f) / (float) channels));
+                MS_PER_SEC_F / ((float) sampleRate / (((float) NativeAudio.n_buf_size_in_bytes / 2.0f) / (float) channels));
         NativeAudio.n_buf_iterate_ms = (int) interate_ms;
         Log.i(TAG, "audio_play:read:init:interate_ms=" + interate_ms);
 
@@ -285,7 +288,7 @@ public class AudioReceiver extends Thread
                     Log.i(TAG, "audio_play:PROPERTY_OUTPUT_FRAMES_PER_BUFFER=" + framesPerBufferInt);
 
                     int buffer_size33_b = (channels * 2) * framesPerBufferInt;
-                    if ((buffer_size33_b > VALUE_20) && (buffer_size33_b < VALUE_10000))
+                    if ((buffer_size33_b > BUF_SIZE_MIN) && (buffer_size33_b < BUF_SIZE_MAX))
                     {
                         buffer_size33 = buffer_size33_b;
                         debug__audio_play_buf03 = buffer_size33;
@@ -300,18 +303,18 @@ public class AudioReceiver extends Thread
             // use best buffer size for low latency audio play
             if (buffer_size33 > 0)
             {
-                int factor = VALUE_10;
+                int factor = FACTOR_DEF;
 
                 float got_ms_iteration =
-                        VALUE_1000_0F / ((float) sampleRate / (((float) (buffer_size33 * VALUE_10) / 2.0f) / (float) channels));
+                        MS_PER_SEC_F / ((float) sampleRate / (((float) (buffer_size33 * BUFS_PER_SEC) / 2.0f) / (float) channels));
 
-                if (got_ms_iteration > VALUE_60)
+                if (got_ms_iteration > ITER_MS_HIGH)
                 {
-                    factor = VALUE_5;
+                    factor = FACTOR_FAST;
                 }
-                else if (got_ms_iteration < VALUE_20)
+                else if (got_ms_iteration < ITER_MS_LOW)
                 {
-                    factor = VALUE_20;
+                    factor = FACTOR_SLOW;
                 }
 
                 debug__audio_play_factor = factor;
@@ -324,7 +327,7 @@ public class AudioReceiver extends Thread
             else
             {
                 // NativeAudio.n_buf_size_in_bytes = buffer_size22;
-                NativeAudio.n_buf_size_in_bytes = (sampleRate * channels * 2) / VALUE_10; // = 100ms // (48000*1*2) = 96000;
+                NativeAudio.n_buf_size_in_bytes = (sampleRate * channels * 2) / BUFS_PER_SEC; // = 100ms // (48000*1*2) = 96000;
                 Log.i(TAG, "audio_play:read:init min buffer size(5)=" + NativeAudio.n_buf_size_in_bytes);
 
                 debug__audio_play_buf05 = NativeAudio.n_buf_size_in_bytes;
