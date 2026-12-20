@@ -34,7 +34,6 @@ import static com.zoffcc.applications.trifa.HelperGeneric.update_savedata_file_w
 import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
 import static com.zoffcc.applications.trifa.MainActivity.tox_conference_set_title;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class ConferenceInfoActivity extends AppCompatActivity
 {
@@ -123,9 +122,7 @@ public class ConferenceInfoActivity extends AppCompatActivity
                 String num_str2 = "*ERROR*";
                 try
                 {
-                    num_str1 = "" + orma.selectFromConferenceMessage().
-                            conference_identifierEq(conf_id.toLowerCase()).
-                            tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).count();
+                    num_str1 = "" + DBHelperConferenceMessage.__db__count_conference_messages_by_id_and_peer_not(conf_id.toLowerCase(), TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
                 }
                 catch (Exception e)
                 {

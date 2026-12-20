@@ -75,4 +75,19 @@ final class DBHelperConferenceMessage
                 tox_peerpubkeyEq(tox_peerpubkey).
                 count();
     }
+
+    /**
+     * select from ConferenceMessage
+     * where conference_identifier = ? and tox_peerpubkey != ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_conference_messages_by_id_and_peer_not(
+            final String conference_identifier,
+            final String tox_peerpubkey_not)
+    {
+        return orma.selectFromConferenceMessage().
+                conference_identifierEq(conference_identifier).
+                tox_peerpubkeyNotEq(tox_peerpubkey_not).
+                count();
+    }
 }

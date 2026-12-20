@@ -584,10 +584,7 @@ public class ConferenceMessageListFragment extends Fragment
         int c = 0;
         try
         {
-            c = orma.selectFromConferenceMessage().
-                    conference_identifierEq(current_conf_id).
-                    tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                    count();
+            c = DBHelperConferenceMessage.__db__count_conference_messages_by_id_and_peer_not(current_conf_id, TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
         }
         catch (Exception e)
         {
@@ -639,10 +636,7 @@ public class ConferenceMessageListFragment extends Fragment
             ((conf_search_messages_text == null) || (conf_search_messages_text.length() == 0)))
         {
             // ---- message load limit: only load the newest N messages ----
-            int count_messages = orma.selectFromConferenceMessage().
-                    conference_identifierEq(current_conf_id).
-                    tox_peerpubkeyNotEq(TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY).
-                    count();
+            int count_messages = DBHelperConferenceMessage.__db__count_conference_messages_by_id_and_peer_not(current_conf_id, TRIFA_SYSTEM_MESSAGE_PEER_PUBKEY);
 
             DebugLog.perf_log(TAG, "conference/query:count n=" + count_messages + " +" + (SystemClock.elapsedRealtime() - perf_t) + "ms");
         perf_t = SystemClock.elapsedRealtime();
