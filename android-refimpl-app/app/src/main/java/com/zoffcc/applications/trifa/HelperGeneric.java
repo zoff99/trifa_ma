@@ -748,7 +748,7 @@ public class HelperGeneric
     {
         try
         {
-            orma.deleteFromTRIFADatabaseGlobalsNew().keyEq(key).execute();
+            DBHelperGlobals.__db__delete_globals_by_key(key);
             Log.i(TAG, "del_g_opts:(DELETE):key=" + key);
         }
         catch (Exception e)

@@ -57,4 +57,16 @@ final class DBHelperGlobals
                 keyEq(key).
                 count();
     }
+
+    /**
+     * delete from TRIFADatabaseGlobalsNew
+     * where key = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_globals_by_key(final String key)
+    {
+        orma.deleteFromTRIFADatabaseGlobalsNew().
+                keyEq(key).
+                execute();
+    }
 }
