@@ -55,11 +55,12 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_16 = 16;
-    private static final int VALUE_12 = 12;
-    private static final float VALUE_11F = 11f;
-    private static final int VALUE_11 = 11;
-    private static final int VALUE_6 = 6;
+    private static final int ROW_PAD_H_DP = 16;
+    private static final int ROW_PAD_V_DP = 12;
+    private static final int LABEL_MARGIN_DP = 12;
+    private static final float LABEL_TEXT_SP = 11f;
+    private static final int PIN_ICON_DP = 11;
+    private static final int ICON_PAD_DP = 6;
 
     private static final String TAG = "trifa.FriendlistAdapter";
 
@@ -717,7 +718,7 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         LinearLayout row = new LinearLayout(ctx);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding((int) dp2px(VALUE_16), (int) dp2px(VALUE_12), (int) dp2px(VALUE_16), (int) dp2px(VALUE_12));
+        row.setPadding((int) dp2px(ROW_PAD_H_DP), (int) dp2px(ROW_PAD_V_DP), (int) dp2px(ROW_PAD_H_DP), (int) dp2px(ROW_PAD_V_DP));
 
         // left line
         View leftLine = new View(ctx);
@@ -727,7 +728,7 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         // centered "PINNED" label with a pin icon
         TextView label = new TextView(ctx);
         label.setText(R.string.friend_list_pinned);
-        label.setTextSize(VALUE_11F);
+        label.setTextSize(LABEL_TEXT_SP);
         label.setTextColor(accent);
         label.setTypeface(label.getTypeface(), Typeface.BOLD);
         label.setAllCaps(true);
@@ -736,9 +737,9 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
             Drawable pin = new IconicsDrawable(ctx)
                     .icon(FontAwesome.Icon.faw_thumbtack)
                     .color(accent)
-                    .sizeDp(VALUE_11);
+                    .sizeDp(PIN_ICON_DP);
             label.setCompoundDrawablesWithIntrinsicBounds(pin, null, null, null);
-            label.setCompoundDrawablePadding((int)dp2px(VALUE_6));
+            label.setCompoundDrawablePadding((int)dp2px(ICON_PAD_DP));
         }
         catch (Exception ignored)
         {
@@ -746,8 +747,8 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
 
         LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        labelLp.leftMargin = (int)dp2px(VALUE_12);
-        labelLp.rightMargin = (int)dp2px(VALUE_12);
+        labelLp.leftMargin = (int)dp2px(LABEL_MARGIN_DP);
+        labelLp.rightMargin = (int)dp2px(LABEL_MARGIN_DP);
         row.addView(label, labelLp);
 
         // right line
