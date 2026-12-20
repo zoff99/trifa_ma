@@ -29,10 +29,10 @@ public class HSL_RGB
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final float VALUE_0_5F = 0.5f;
-    private static final float VALUE_3F = 3f;
-    private static final int VALUE_255 = 255;
-    private static final float VALUE_6F = 6f;
+    private static final float HALF = 0.5f;
+    private static final float THREE_F = 3f;
+    private static final int COLOR_MAX = 255;
+    private static final float HUE_SECTORS = 6f;
 
     /**
      * Converts an HSL color value to RGB. Conversion formula
@@ -55,13 +55,13 @@ public class HSL_RGB
         }
         else
         {
-            float q = l < VALUE_0_5F ? l * (1 + s) : l + s - l * s;
+            float q = l < HALF ? l * (1 + s) : l + s - l * s;
             float p = 2 * l - q;
-            r = hueToRgb(p, q, h + 1f / VALUE_3F);
+            r = hueToRgb(p, q, h + 1f / THREE_F);
             g = hueToRgb(p, q, h);
-            b = hueToRgb(p, q, h - 1f / VALUE_3F);
+            b = hueToRgb(p, q, h - 1f / THREE_F);
         }
-        int[] rgb = {(int) (r * VALUE_255), (int) (g * VALUE_255), (int) (b * VALUE_255)};
+        int[] rgb = {(int) (r * COLOR_MAX), (int) (g * COLOR_MAX), (int) (b * COLOR_MAX)};
         return rgb;
     }
 
@@ -78,17 +78,17 @@ public class HSL_RGB
         {
             t -= 1f;
         }
-        if (t < 1f / VALUE_6F)
+        if (t < 1f / HUE_SECTORS)
         {
-            return p + (q - p) * VALUE_6F * t;
+            return p + (q - p) * HUE_SECTORS * t;
         }
         if (t < 1f / 2f)
         {
             return q;
         }
-        if (t < 2f / VALUE_3F)
+        if (t < 2f / THREE_F)
         {
-            return p + (q - p) * (2f / VALUE_3F - t) * VALUE_6F;
+            return p + (q - p) * (2f / THREE_F - t) * HUE_SECTORS;
         }
         return p;
 
