@@ -62,11 +62,11 @@ final class GroupPrivatePeerPicker
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_10 = 10;
-    private static final float VALUE_14F = 14f;
-    private static final int VALUE_18 = 18;
-    private static final int VALUE_12 = 12;
-    private static final int VALUE_16 = 16;
+    private static final int PUBKEY_LEN_MIN = 10;
+    private static final float EMPTY_TEXT_SP = 14f;
+    private static final int EMPTY_PAD_H_DP = 18;
+    private static final int EMPTY_PAD_TOP_DP = 12;
+    private static final int EMPTY_PAD_BOTTOM_DP = 16;
 
 
     interface Callback
@@ -154,7 +154,7 @@ final class GroupPrivatePeerPicker
                             continue;
                         }
                         String pk = tox_group_peer_get_public_key(group_num, peer_id);
-                        if ((pk == null) || (pk.length() < VALUE_10))
+                        if ((pk == null) || (pk.length() < PUBKEY_LEN_MIN))
                         {
                             continue;
                         }
@@ -241,8 +241,8 @@ final class GroupPrivatePeerPicker
             final TextView empty = new TextView(a);
             empty.setText(R.string.chat_private_no_peers);
             empty.setTextColor(ChatUI.metadataColor(a));
-            empty.setTextSize(VALUE_14F);
-            empty.setPadding(ChatUI.dp(a, VALUE_18), ChatUI.dp(a, VALUE_12), ChatUI.dp(a, VALUE_18), ChatUI.dp(a, VALUE_16));
+            empty.setTextSize(EMPTY_TEXT_SP);
+            empty.setPadding(ChatUI.dp(a, EMPTY_PAD_H_DP), ChatUI.dp(a, EMPTY_PAD_TOP_DP), ChatUI.dp(a, EMPTY_PAD_H_DP), ChatUI.dp(a, EMPTY_PAD_BOTTOM_DP));
             list.addView(empty);
         }
 
