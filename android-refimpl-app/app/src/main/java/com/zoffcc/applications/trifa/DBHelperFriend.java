@@ -503,4 +503,20 @@ final class DBHelperFriend
                 last_online_timestamp(new_last_online_timestamp).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set last_online_timestamp_real
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_last_online_timestamp_real_by_pubkey(
+            final String tox_public_key_string,
+            final long new_last_online_timestamp_real)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                last_online_timestamp_real(new_last_online_timestamp_real).
+                execute();
+    }
 }

@@ -346,10 +346,7 @@ public class HelperFriend
     {
         try
         {
-            orma.updateFriendList().
-                    tox_public_key_stringEq(f.tox_public_key_string).
-                    last_online_timestamp_real(f.last_online_timestamp_real).
-                    execute();
+            DBHelperFriend.__db__set_friend_last_online_timestamp_real_by_pubkey(f.tox_public_key_string, f.last_online_timestamp_real);
         }
         catch (Exception e)
         {
