@@ -62,9 +62,6 @@ public class ImageviewerActivity extends AppCompatActivity
     private static final int KIND_NONE = 0;
     private static final int KIND_IMAGE = 1;
     private static final int KIND_VIDEO = 2;
-    private static final int VALUE_10 = 10;
-    private static final int VALUE_8 = 8;
-    private static final int VALUE_13 = 13;
 
 
     /** All images and videos of the chat, oldest first. One page each. */
