@@ -591,7 +591,7 @@ public class HelperMessage
     {
         try
         {
-            orma.updateMessage().idEq(message_id).ft_outgoing_started(true).execute();
+            DBHelperMessage.__db__set_message_ft_outgoing_started_by_id(message_id, true);
         }
         catch (Exception e)
         {
