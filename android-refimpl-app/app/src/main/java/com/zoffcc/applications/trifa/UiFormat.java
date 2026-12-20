@@ -11,9 +11,9 @@ public class UiFormat
 {
     private static final String TAG = "trifa.UiFormat";
 
-    private static final int VALUE_3600 = 3600;
-    private static final int VALUE_60 = 60;
-    private static final int VALUE_1000 = 1000;
+    private static final int SEC_PER_HOUR = 3600;
+    private static final int SEC_PER_MIN = 60;
+    private static final int MS_PER_SEC = 1000;
     // Human readable byte sizes for the UI (see format_bytes_for_ui).
     // One step is 1024 bytes. A shown number never has 4 digits: from 1000
     // on, the next unit is used ("1.0 MB" instead of "1023 KB").
@@ -69,15 +69,15 @@ public class UiFormat
         String positive = "";
         final long absSeconds = Math.abs(seconds);
         // Log.i(TAG,"format_timeduration_from_seconds:seconds="+seconds+" absSeconds="+absSeconds);
-        int hours = (int) (absSeconds / VALUE_3600);
+        int hours = (int) (absSeconds / SEC_PER_HOUR);
 
         if (hours < 1)
         {
-            positive = String.format("%02d:%02d", (absSeconds % VALUE_3600) / VALUE_60, absSeconds % VALUE_60);
+            positive = String.format("%02d:%02d", (absSeconds % SEC_PER_HOUR) / SEC_PER_MIN, absSeconds % SEC_PER_MIN);
         }
         else
         {
-            positive = String.format("%d:%02d:%02d", hours, (absSeconds % VALUE_3600) / VALUE_60, absSeconds % VALUE_60);
+            positive = String.format("%d:%02d:%02d", hours, (absSeconds % SEC_PER_HOUR) / SEC_PER_MIN, absSeconds % SEC_PER_MIN);
         }
 
         return seconds < 0 ? "-" + positive : positive;
@@ -113,7 +113,7 @@ public class UiFormat
     {
         try
         {
-            return MainActivity.df_seconds_time.format(new Date(time_in_seconds * VALUE_1000));
+            return MainActivity.df_seconds_time.format(new Date(time_in_seconds * MS_PER_SEC));
         }
         catch (Exception e)
         {
