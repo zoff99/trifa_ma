@@ -45,4 +45,16 @@ final class DBHelperFriend
     private DBHelperFriend()
     {
     }
+
+    /**
+     * select from FriendList
+     * where tox_public_key_string = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_friends_by_pubkey(final String tox_public_key_string)
+    {
+        return orma.selectFromFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                count();
+    }
 }

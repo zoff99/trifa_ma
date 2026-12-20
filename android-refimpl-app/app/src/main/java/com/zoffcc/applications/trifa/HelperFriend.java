@@ -810,7 +810,7 @@ public class HelperFriend
     {
         try
         {
-            if (orma.selectFromFriendList().tox_public_key_stringEq(f.tox_public_key_string).count() == 0)
+            if (DBHelperFriend.__db__count_friends_by_pubkey(f.tox_public_key_string) == 0)
             {
                 f.added_timestamp = System.currentTimeMillis();
                 f.push_url = null;
