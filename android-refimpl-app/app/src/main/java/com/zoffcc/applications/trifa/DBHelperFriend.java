@@ -373,4 +373,16 @@ final class DBHelperFriend
                 TOX_CONNECTION_on_off(new_TOX_CONNECTION_on_off).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set TOX_CONNECTION_on_off
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_connection_on_off(final int new_TOX_CONNECTION_on_off)
+    {
+        orma.updateFriendList().
+                TOX_CONNECTION_on_off(new_TOX_CONNECTION_on_off).
+                execute();
+    }
 }

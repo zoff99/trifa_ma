@@ -230,9 +230,7 @@ public class HelperFriend
 
                     try
                     {
-                        orma.updateFriendList().
-                                TOX_CONNECTION_on_off(0).
-                                execute();
+                        DBHelperFriend.__db__set_friend_connection_on_off(0);
                     }
                     catch (Exception e)
                     {
