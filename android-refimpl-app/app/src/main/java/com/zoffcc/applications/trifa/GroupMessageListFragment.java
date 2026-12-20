@@ -904,10 +904,7 @@ public class GroupMessageListFragment extends Fragment
         {
             if (PREF__conference_show_system_messages)
             {
-                ml = orma.selectFromGroupMessage().
-                        group_identifierEq(current_group_id.toLowerCase()).
-                        orderBySent_timestampAsc().
-                        toList();
+                ml = DBHelperGroupMessage.__db__list_group_messages_by_group_id_sorted(current_group_id.toLowerCase());
             }
             else
             {
