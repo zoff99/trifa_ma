@@ -149,4 +149,17 @@ final class DBHelperFriend
                 is_relayNotEq(is_relay_not).
                 toList();
     }
+
+    /**
+     * select from FriendList
+     * where tox_public_key_string = ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.FriendList> __db__list_friends_by_pubkey(
+            final String tox_public_key_string)
+    {
+        return orma.selectFromFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                toList();
+    }
 }

@@ -98,9 +98,7 @@ public class HelperFriend
         {
             tox_friend_get_public_key__wrapper(friendnum);  // kept for side effects (was assigned to unused variable "pubkey_temp")
             // Log.i(TAG, "main_get_friend:pubkey=" + pubkey_temp + " fnum=" + friendnum);
-            List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
-                    tox_public_key_stringEq(tox_friend_get_public_key__wrapper(friendnum)).
-                    toList();
+            List<com.zoffcc.applications.sorm.FriendList> fl = DBHelperFriend.__db__list_friends_by_pubkey(tox_friend_get_public_key__wrapper(friendnum));
 
             // Log.i(TAG, "main_get_friend:fl=" + fl + " size=" + fl.size());
 
@@ -128,9 +126,7 @@ public class HelperFriend
 
         try
         {
-            List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().
-                    tox_public_key_stringEq(friend_pubkey).
-                    toList();
+            List<com.zoffcc.applications.sorm.FriendList> fl = DBHelperFriend.__db__list_friends_by_pubkey(friend_pubkey);
 
             if (fl.size() > 0)
             {

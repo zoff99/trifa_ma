@@ -587,7 +587,7 @@ public class HelperRelay
 
         try
         {
-            final List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().tox_public_key_stringEq(friend_public_key).toList();
+            final List<com.zoffcc.applications.sorm.FriendList> fl = DBHelperFriend.__db__list_friends_by_pubkey(friend_public_key);
 
             if (fl.size() == 1)
             {
