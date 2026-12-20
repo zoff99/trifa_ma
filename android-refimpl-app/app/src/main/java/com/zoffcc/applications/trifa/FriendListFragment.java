@@ -1147,10 +1147,7 @@ public class FriendListFragment extends Fragment
                         int new_messages_count = 0;
                         try
                         {
-                            new_messages_count = orma.selectFromGroupMessage().
-                                    group_identifierEq(
-                                    n.group_identifier.toLowerCase()).is_newEq(
-                                    true).count();
+                            new_messages_count = DBHelperGroupMessage.__db__count_group_messages_by_group_id_and_is_new(n.group_identifier.toLowerCase(), true);
                         }
                         catch (Exception e)
                         {
@@ -1311,10 +1308,7 @@ public class FriendListFragment extends Fragment
 
                     try
                     {
-                        int new_messages_count = orma.selectFromGroupMessage().
-                                group_identifierEq(
-                                n.group_identifier.toLowerCase()).is_newEq(
-                                true).count();
+                        int new_messages_count = DBHelperGroupMessage.__db__count_group_messages_by_group_id_and_is_new(n.group_identifier.toLowerCase(), true);
 
                         if (new_messages_count > 0)
                         {

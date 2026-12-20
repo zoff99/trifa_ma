@@ -57,4 +57,17 @@ final class DBHelperGroupMessage
                 group_identifierEq(group_identifier).
                 count();
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ? and is_new = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_group_messages_by_group_id_and_is_new(final String group_identifier, final boolean is_new)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                is_newEq(is_new).
+                count();
+    }
 }

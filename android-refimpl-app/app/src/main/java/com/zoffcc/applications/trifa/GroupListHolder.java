@@ -65,7 +65,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_AL
 import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_ALPHA_SELECTED;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_SIZE_DP_SELECTED;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
@@ -300,8 +299,7 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
 
             try
             {
-                int new_messages_count = orma.selectFromGroupMessage().
-                        group_identifierEq(fl.group_identifier.toLowerCase()).is_newEq(true).count();
+                int new_messages_count = DBHelperGroupMessage.__db__count_group_messages_by_group_id_and_is_new(fl.group_identifier.toLowerCase(), true);
 
                 HelperMsgNotification.set_unread_count_for_key(fl.group_identifier.toLowerCase(), new_messages_count);
 
