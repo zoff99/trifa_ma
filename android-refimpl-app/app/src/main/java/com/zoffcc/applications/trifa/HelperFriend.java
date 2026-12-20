@@ -71,10 +71,11 @@ public class HelperFriend
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int CACHE_MAX = 180;
-    private static final int SLEEP_MS_10 = 10;
-    private static final int SLEEP_MS_20 = 20;
+    private static final int TOXCORE_SLEEP_MS = 10;
+    private static final int LIST_REFRESH_MS = 10;
+    private static final int ADD_FRIEND_SLEEP_MS = 20;
     private static final int RW_TIMEOUT_S = 5;
-    private static final int SLEEP_MS_100 = 100;
+    private static final int AUTO_ADD_SLEEP_MS = 100;
     private static final int HTTP_OK_END = 300;
     private static final int TOAST_DELAY_MS = 300;
     private static final int TOXID_TAIL_LEN = 12;
@@ -580,7 +581,7 @@ public class HelperFriend
                 try
                 {
                     // toxcore needs this!!
-                    Thread.sleep(SLEEP_MS_10);
+                    Thread.sleep(TOXCORE_SLEEP_MS);
                 }
                 catch (Exception e)
                 {
@@ -603,7 +604,7 @@ public class HelperFriend
                         // add relay for friend to DB
                         // Log.d(TAG, "add_friend_to_system:add_or_update_friend_relay");
                         HelperRelay.add_or_update_friend_relay(friend_public_key, owner_public_key);
-                        add_all_friends_clear_wrapper(SLEEP_MS_10);
+                        add_all_friends_clear_wrapper(LIST_REFRESH_MS);
                     }
 
                     return;
@@ -611,7 +612,7 @@ public class HelperFriend
 
                 try
                 {
-                    Thread.sleep(SLEEP_MS_20);
+                    Thread.sleep(ADD_FRIEND_SLEEP_MS);
                 }
                 catch (Exception e)
                 {
@@ -658,7 +659,7 @@ public class HelperFriend
                         // Log.d(TAG, "add_friend_to_system:add_or_update_friend_relay");
                         HelperRelay.add_or_update_friend_relay(friend_public_key, owner_public_key);
                         // update friendlist on screen
-                        add_all_friends_clear_wrapper(SLEEP_MS_10);
+                        add_all_friends_clear_wrapper(LIST_REFRESH_MS);
                     }
                     else
                     {
@@ -671,7 +672,7 @@ public class HelperFriend
 
                     try
                     {
-                        Thread.sleep(SLEEP_MS_100);
+                        Thread.sleep(AUTO_ADD_SLEEP_MS);
                     }
                     catch (Exception e)
                     {
