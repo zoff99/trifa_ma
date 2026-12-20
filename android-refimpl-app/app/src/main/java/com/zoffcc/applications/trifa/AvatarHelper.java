@@ -29,7 +29,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_TMP_FILE_DIR;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_AVATAR;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /**
  * Avatars: show them, store them in the VFS and send them to friends.
@@ -133,7 +132,7 @@ public class AvatarHelper
     {
         try
         {
-            List<com.zoffcc.applications.sorm.FriendList> fl = orma.selectFromFriendList().toList();
+            List<com.zoffcc.applications.sorm.FriendList> fl = DBHelperFriend.__db__list_friends();
 
             if (fl != null)
             {
