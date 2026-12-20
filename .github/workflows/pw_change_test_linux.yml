@@ -118,3 +118,29 @@ jobs:
           name: pw_change_logcat_${{ matrix.api-level }}
           path: |
             /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app/logcat.txt
+
+      - name: Rename artifact for nightly upload
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          pwd
+          # test_pw_s2_001_set_form.png -> password_change_android_29_s2_001_set_form.png
+          for f in /home/runner/work/trifa_ma/trifa_ma/test_outputfiles/test_pw_*.png; do
+            if [ -f "$f" ]; then
+              n="$(basename "$f")"
+              cp -av "$f" "password_change_android_${{ matrix.api-level }}_${n#test_pw_}"
+            fi
+          done
+          ls -al password_change_android_*.png || echo "NOERR"
+
+      - name: Upload to nightly release
+        uses: ncipollo/release-action@v1
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        with:
+          allowUpdates: true
+          tag: nightly
+          omitBodyDuringUpdate: true
+          omitNameDuringUpdate: true
+          prerelease: true
+          replacesArtifacts: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+          artifacts: "password_change_android_${{ matrix.api-level }}_*.png"
