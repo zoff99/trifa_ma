@@ -232,8 +232,7 @@ public class HelperRelay
     {
         try
         {
-            List<com.zoffcc.applications.sorm.ConferenceDB> c = orma.selectFromConferenceDB().conference_activeEq(
-                    true).tox_conference_numberNotEq(-1).toList();
+            List<com.zoffcc.applications.sorm.ConferenceDB> c = DBHelperConference.__db__list_conferences_by_active_and_number_not(true, -1);
 
             if (c != null)
             {

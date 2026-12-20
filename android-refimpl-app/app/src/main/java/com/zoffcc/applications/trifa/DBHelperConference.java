@@ -134,4 +134,19 @@ final class DBHelperConference
     {
         return orma.insertIntoConferenceDB(conference_row);
     }
+
+    /**
+     * select from ConferenceDB
+     * where conference_active = ? and tox_conference_number != ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.ConferenceDB> __db__list_conferences_by_active_and_number_not(
+            final boolean conference_active,
+            final long tox_conference_number_not)
+    {
+        return orma.selectFromConferenceDB().
+                conference_activeEq(conference_active).
+                tox_conference_numberNotEq(tox_conference_number_not).
+                toList();
+    }
 }
