@@ -922,9 +922,7 @@ public class HelperFiletransfer
         // update message view
         update_single_message_from_messge_id(m.id, true);
 
-        Filetransfer ft = (Filetransfer) orma.selectFromFiletransfer().
-                idEq(m.filetransfer_id).
-                orderByIdDesc().get(0);
+        Filetransfer ft = (Filetransfer) DBHelperFiletransfer.__db__get_filetransfer_by_id_sorted_row(m.filetransfer_id);
 
         Log.i(TAG, "MM2MM:8:ft.filesize=" + ft.filesize + " ftid=" + ft.id + " ft.mid=" + ft.message_id + " mid=" +
                    m.id);
