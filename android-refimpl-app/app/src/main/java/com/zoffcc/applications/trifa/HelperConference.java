@@ -588,10 +588,7 @@ public class HelperConference
     {
         try
         {
-            orma.updateConferenceDB().
-                    conference_active(false).
-                    tox_conference_number(-1).
-                    execute();
+            DBHelperConference.__db__set_conference_active_and_tox_conference_number(false, -1);
             Log.i(TAG, "set_all_conferences_inactive");
         }
         catch (Exception e)

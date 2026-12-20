@@ -193,4 +193,19 @@ final class DBHelperConference
                 tox_conference_number(new_tox_conference_number).
                 execute();
     }
+
+    /**
+     * update ConferenceDB
+     * set conference_active, tox_conference_number
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_conference_active_and_tox_conference_number(
+            final boolean new_conference_active,
+            final long new_tox_conference_number)
+    {
+        orma.updateConferenceDB().
+                conference_active(new_conference_active).
+                tox_conference_number(new_tox_conference_number).
+                execute();
+    }
 }
