@@ -81,4 +81,13 @@ final class DBHelperGlobals
                 keyEq(key).
                 get(FIRST_ROW);
     }
+
+    /**
+     * inserts the row into TRIFADatabaseGlobalsNew.
+     * returns: the row id of the new row.
+     */
+    static long __db__insert_global(final com.zoffcc.applications.sorm.TRIFADatabaseGlobalsNew global_row)
+    {
+        return orma.insertIntoTRIFADatabaseGlobalsNew(global_row);
+    }
 }

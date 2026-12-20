@@ -719,7 +719,7 @@ public class HelperGeneric
 
             try
             {
-                orma.insertIntoTRIFADatabaseGlobalsNew(g_opts);
+                DBHelperGlobals.__db__insert_global(g_opts);
                 Log.i(TAG, "set_g_opts:(INSERT):key=" + key + " value=" + "xxxxxxxxxxxxx");
             }
             catch (Exception e)
