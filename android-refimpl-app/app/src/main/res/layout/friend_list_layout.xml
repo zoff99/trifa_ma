@@ -34,45 +34,50 @@
 
     <!--<include layout="@layout/floating_action_button"/>-->
 
-    <LinearLayout
+    <!-- shown after a tap on a friend, conference or group until its chat is open:
+         dims the list and shows a small card with a spinner.
+         it takes the taps, so a second row can not be opened by accident.
+         a tap on it closes it (see FriendListFragment), so it can never lock the list. -->
+    <FrameLayout
         android:id="@+id/fl_loading_progressbar"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@null"
+        android:background="@color/main_list_wait_scrim"
+        android:clickable="true"
         android:elevation="10dp"
-        android:orientation="horizontal"
-        android:padding="30dp"
+        android:focusable="true"
         android:visibility="visible">
 
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:background="@null"
-            app:cardCornerRadius="10dp">
+            android:layout_marginLeft="30dp"
+            android:layout_marginRight="30dp"
+            android:background="@drawable/main_list_wait_card_bg"
+            android:elevation="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="20dp"
+            android:paddingTop="16dp"
+            android:paddingRight="22dp"
+            android:paddingBottom="16dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <ProgressBar
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/main_list_accent" />
+
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@color/main_list_surface"
-                android:orientation="vertical"
-                android:padding="10dp">
-
-                <ProgressBar
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:indeterminateOnly="true" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:text="@string/friend_list_please_wait"
-                    android:textSize="20sp" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-    </LinearLayout>
+                android:layout_marginLeft="14dp"
+                android:text="@string/open_chat_please_wait"
+                android:textColor="@color/main_list_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
 
 </RelativeLayout>

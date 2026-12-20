@@ -87,6 +87,7 @@ public class FriendListFragment extends Fragment
 
         fl_loading_progressbar = view1.findViewById(R.id.fl_loading_progressbar);
         fl_loading_progressbar.setVisibility(View.GONE);
+        setup_loading_tap_to_close();
 
         listingsView = (com.l4digital.fastscroll.FastScrollRecyclerView) view1.findViewById(R.id.rv_list);
         listingsView.getRecycledViewPool().clear();
@@ -719,6 +720,34 @@ public class FriendListFragment extends Fragment
     {
         super.onStart();
         Log.i(TAG, "onStart");
+    }
+
+    /**
+     * The wait card dims the list and takes all taps while a chat opens.
+     * A tap on it closes it, so the list can never stay locked
+     * (for example if the chat screen could not be opened).
+     */
+    private static void setup_loading_tap_to_close()
+    {
+        try
+        {
+            if (fl_loading_progressbar == null)
+            {
+                return;
+            }
+            fl_loading_progressbar.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    hide_loading_progress();
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /** Hides the loading spinner of the friend list (friends, conferences and groups share it). */
