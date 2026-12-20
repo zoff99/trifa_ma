@@ -1409,12 +1409,7 @@ public class HelperMessage
             // Log.i(TAG, "friend_sync_message_v2_cb:message_id_hash_as_hex_string=" + message_id_hash_as_hex_string +
             //            " friendpubkey=" + real_sender_as_hex_string);
 
-            final List<com.zoffcc.applications.sorm.Message> mlist = orma.selectFromMessage().
-                    msg_id_hashEq(message_id_hash_as_hex_string).
-                    tox_friendpubkeyEq(real_sender_as_hex_string).
-                    directionEq(1).
-                    readEq(false).
-                    toList();
+            final List<com.zoffcc.applications.sorm.Message> mlist = DBHelperMessage.__db__list_messages_by_hash_friend_direction_and_read(message_id_hash_as_hex_string, real_sender_as_hex_string, 1, false);
 
             if (mlist.size() > 0)
             {

@@ -458,4 +458,23 @@ final class DBHelperMessage
                 filedb_idNotEq(filedb_id_not).
                 toList();
     }
+
+    /**
+     * select from Message
+     * where msg_id_hash = ? and tox_friendpubkey = ? and direction = ? and read = ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.Message> __db__list_messages_by_hash_friend_direction_and_read(
+            final String msg_id_hash,
+            final String tox_friendpubkey,
+            final int direction,
+            final boolean read)
+    {
+        return orma.selectFromMessage().
+                msg_id_hashEq(msg_id_hash).
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                readEq(read).
+                toList();
+    }
 }
