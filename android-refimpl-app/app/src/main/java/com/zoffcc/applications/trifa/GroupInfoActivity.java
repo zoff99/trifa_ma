@@ -72,8 +72,8 @@ public class GroupInfoActivity extends AppCompatActivity
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_3 = 3;
-    private static final int VALUE_6 = 6;
+    private static final int VOICESTATE_SEL_DEF = 3;
+    private static final int PUBKEY_SHORT_LEN = 6;
 
     static final String TAG = "trifa.GrpInfoActy";
     TextView this_group_id = null;
@@ -172,7 +172,7 @@ public class GroupInfoActivity extends AppCompatActivity
                 }
                 else if (current_voicestate == ToxVars.Tox_Group_Voice_State.TOX_GROUP_VOICE_STATE_ALL.value)
                 {
-                    group_voicestate_select.setSelection(VALUE_3);
+                    group_voicestate_select.setSelection(VOICESTATE_SEL_DEF);
                 }
                 else
                 {
@@ -440,7 +440,7 @@ public class GroupInfoActivity extends AppCompatActivity
 
                         // Log.i(TAG, "groupnum=" + conference_num + " peernum=" + offline_peers[(int) i] + " peer_name=" +
                         //           peer_name);
-                        String peer_name_temp =  peerrole + peer_name + " :" + i + ": " + peer_pubkey_temp.substring(0, VALUE_6);
+                        String peer_name_temp =  peerrole + peer_name + " :" + i + ": " + peer_pubkey_temp.substring(0, PUBKEY_SHORT_LEN);
 
                         GroupMessageListActivity.group_list_peer glp3 = new GroupMessageListActivity.group_list_peer();
                         glp3.peer_pubkey = peer_pubkey_temp;
