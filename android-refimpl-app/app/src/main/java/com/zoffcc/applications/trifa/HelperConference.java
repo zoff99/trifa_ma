@@ -494,9 +494,7 @@ public class HelperConference
         // HINT: use tox_conference_by_confid__wrapper for a cached method of this
         try
         {
-            return orma.selectFromConferenceDB().
-                    conference_activeEq(true).
-                    conference_identifierEq(conference_id.toLowerCase()).get(0).tox_conference_number;
+            return DBHelperConference.__db__get_conference_by_active_and_conference_id_row(true, conference_id.toLowerCase()).tox_conference_number;
         }
         catch (Exception e)
         {
@@ -529,9 +527,7 @@ public class HelperConference
 
         try
         {
-            String name = MainActivity.tox_conference_get_title(orma.selectFromConferenceDB().
-                    conference_activeEq(true).
-                    conference_identifierEq(conference_id).get(0).tox_conference_number);
+            String name = MainActivity.tox_conference_get_title(DBHelperConference.__db__get_conference_by_active_and_conference_id_row(true, conference_id).tox_conference_number);
 
             if ((name == null) || (name.equals("-1")))
             {
