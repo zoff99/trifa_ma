@@ -955,7 +955,6 @@
     <string name="netprof_wake_history_title">Historik för vilo-/vakencykler</string>
     <string name="netprof_no_wakeups_recorded">Inga uppvakningar registrerade ännu</string>
     <string name="history_title">Appens tillstånd 24h</string>
-    <string name="friend_list_please_wait">Vänta ...</string>
     <string name="open_chat_please_wait">Öppnar chatten ...</string>
     <string name="friend_list_pinned">Fäst</string>
     <string name="unpin_sheet_title">Lossa %1$s?</string>

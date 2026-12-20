@@ -934,7 +934,6 @@
     <string name="netprof_wake_history_title">スリープ / 復帰サイクルの履歴</string>
     <string name="netprof_no_wakeups_recorded">復帰はまだ記録されていません</string>
     <string name="history_title">24h アプリ状態</string>
-    <string name="friend_list_please_wait">お待ちください ...</string>
     <string name="open_chat_please_wait">チャットを開いています ...</string>
     <string name="friend_list_pinned">ピン留め</string>
     <string name="unpin_sheet_title">%1$s の固定を解除しますか?</string>

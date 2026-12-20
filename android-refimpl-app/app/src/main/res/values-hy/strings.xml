@@ -936,7 +936,6 @@
     <string name="netprof_wake_history_title">Քնի / արթնացման ցիկլերի պատմություն</string>
     <string name="netprof_no_wakeups_recorded">Արթնացումներ դեռ չեն գրանցվել</string>
     <string name="history_title">Հավելվածի վիճակը 24h</string>
-    <string name="friend_list_please_wait">Խնդրում ենք սպասել ...</string>
     <string name="open_chat_please_wait">Զրույցը բացվում է ...</string>
     <string name="friend_list_pinned">Ամրացված</string>
     <string name="unpin_sheet_title">Ապամրացնե՞լ %1$s-ը</string>

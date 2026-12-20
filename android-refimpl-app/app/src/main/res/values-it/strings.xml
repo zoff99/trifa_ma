@@ -963,7 +963,6 @@
     <string name="netprof_wake_history_title">Cronologia dei cicli sospensione / risveglio</string>
     <string name="netprof_no_wakeups_recorded">Nessun risveglio ancora registrato</string>
     <string name="history_title">Stato dell\'app nelle 24h</string>
-    <string name="friend_list_please_wait">Attendere ...</string>
     <string name="open_chat_please_wait">Apertura della chat ...</string>
     <string name="friend_list_pinned">Fissato</string>
     <string name="unpin_sheet_title">Rimuovere %1$s dai fissati?</string>

@@ -975,7 +975,6 @@
     <string name="netprof_wake_history_title">休眠 / 唤醒周期历史</string>
     <string name="netprof_no_wakeups_recorded">尚未记录任何唤醒</string>
     <string name="history_title">24h 应用状态</string>
-    <string name="friend_list_please_wait">请稍候 ...</string>
     <string name="open_chat_please_wait">正在打开聊天 ...</string>
     <string name="friend_list_pinned">已置顶</string>
     <string name="unpin_sheet_title">取消置顶 %1$s?</string>

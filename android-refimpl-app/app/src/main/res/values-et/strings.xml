@@ -936,7 +936,6 @@
     <string name="netprof_wake_history_title">Une / ärkveloleku tsüklite ajalugu</string>
     <string name="netprof_no_wakeups_recorded">Ärkamisi pole veel salvestatud</string>
     <string name="history_title">Rakenduse olek 24h</string>
-    <string name="friend_list_please_wait">Palun oota ...</string>
     <string name="open_chat_please_wait">Vestluse avamine ...</string>
     <string name="friend_list_pinned">Kinnitatud</string>
     <string name="unpin_sheet_title">Kas vabastada %1$s?</string>

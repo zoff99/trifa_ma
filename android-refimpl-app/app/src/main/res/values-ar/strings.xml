@@ -969,7 +969,6 @@
     <string name="netprof_wake_history_title">سجل دورات السكون / الاستيقاظ</string>
     <string name="netprof_no_wakeups_recorded">لم تُسجل أي مرات استيقاظ بعد</string>
     <string name="history_title">حالة التطبيق خلال 24h</string>
-    <string name="friend_list_please_wait">يرجى الانتظار ...</string>
     <string name="open_chat_please_wait">جارٍ فتح المحادثة ...</string>
     <string name="friend_list_pinned">مثبّت</string>
     <string name="unpin_sheet_title">إلغاء تثبيت %1$s؟</string>

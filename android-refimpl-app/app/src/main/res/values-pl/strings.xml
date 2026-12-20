@@ -948,7 +948,6 @@
     <string name="netprof_wake_history_title">Historia cykli uśpienia / wybudzenia</string>
     <string name="netprof_no_wakeups_recorded">Nie zarejestrowano jeszcze wybudzeń</string>
     <string name="history_title">Stan aplikacji 24h</string>
-    <string name="friend_list_please_wait">Proszę czekać ...</string>
     <string name="open_chat_please_wait">Otwieranie czatu ...</string>
     <string name="friend_list_pinned">Przypięte</string>
     <string name="unpin_sheet_title">Odpiąć %1$s?</string>

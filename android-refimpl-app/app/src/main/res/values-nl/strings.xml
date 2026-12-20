@@ -936,7 +936,6 @@
     <string name="netprof_wake_history_title">Geschiedenis van slaap-/waakcycli</string>
     <string name="netprof_no_wakeups_recorded">Nog geen ontwaakmomenten vastgelegd</string>
     <string name="history_title">App-toestand 24h</string>
-    <string name="friend_list_please_wait">Even geduld ...</string>
     <string name="open_chat_please_wait">Chat wordt geopend ...</string>
     <string name="friend_list_pinned">Vastgezet</string>
     <string name="unpin_sheet_title">%1$s losmaken?</string>

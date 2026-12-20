@@ -960,7 +960,6 @@
     <string name="netprof_wake_history_title">स्लीप / जागने के चक्र का इतिहास</string>
     <string name="netprof_no_wakeups_recorded">अभी तक कोई जागना दर्ज नहीं हुआ</string>
     <string name="history_title">24h ऐप स्थिति</string>
-    <string name="friend_list_please_wait">कृपया प्रतीक्षा करें ...</string>
     <string name="open_chat_please_wait">चैट खोली जा रही है ...</string>
     <string name="friend_list_pinned">पिन किया गया</string>
     <string name="unpin_sheet_title">%1$s को अनपिन करें?</string>

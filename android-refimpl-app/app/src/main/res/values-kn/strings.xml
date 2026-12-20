@@ -977,7 +977,6 @@
     <string name="netprof_wake_history_title">ನಿದ್ರೆ / ಎಚ್ಚರ ಚಕ್ರಗಳ ಇತಿಹಾಸ</string>
     <string name="netprof_no_wakeups_recorded">ಇನ್ನೂ ಯಾವುದೇ ಎಚ್ಚರಗೊಳ್ಳುವಿಕೆ ದಾಖಲಾಗಿಲ್ಲ</string>
     <string name="history_title">24h ಆ್ಯಪ್ ಸ್ಥಿತಿ</string>
-    <string name="friend_list_please_wait">ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ ...</string>
     <string name="open_chat_please_wait">ಚಾಟ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ ...</string>
     <string name="friend_list_pinned">ಪಿನ್ ಮಾಡಲಾಗಿದೆ</string>
     <string name="unpin_sheet_title">%1$s ಅನ್‌ಪಿನ್ ಮಾಡಬೇಕೆ?</string>

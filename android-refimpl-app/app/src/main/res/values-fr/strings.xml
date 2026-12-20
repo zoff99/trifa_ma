@@ -968,7 +968,6 @@
     <string name="netprof_wake_history_title">Historique des cycles veille / réveil</string>
     <string name="netprof_no_wakeups_recorded">Aucun réveil enregistré pour l\'instant</string>
     <string name="history_title">État de l\'application sur 24h</string>
-    <string name="friend_list_please_wait">Veuillez patienter ...</string>
     <string name="open_chat_please_wait">Ouverture de la discussion ...</string>
     <string name="friend_list_pinned">Épinglé</string>
     <string name="unpin_sheet_title">Désépingler %1$s ?</string>

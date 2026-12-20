@@ -963,7 +963,6 @@
     <string name="netprof_wake_history_title">Historial de ciclos de reposo / despertar</string>
     <string name="netprof_no_wakeups_recorded">Aún no se han registrado despertares</string>
     <string name="history_title">Estado de la app en 24h</string>
-    <string name="friend_list_please_wait">Espera ...</string>
     <string name="open_chat_please_wait">Abriendo el chat ...</string>
     <string name="friend_list_pinned">Fijado</string>
     <string name="unpin_sheet_title">¿Desfijar %1$s?</string>

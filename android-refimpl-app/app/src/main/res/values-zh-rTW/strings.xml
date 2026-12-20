@@ -934,7 +934,6 @@
     <string name="netprof_wake_history_title">休眠 / 喚醒週期歷史</string>
     <string name="netprof_no_wakeups_recorded">尚未記錄任何喚醒</string>
     <string name="history_title">24h 應用程式狀態</string>
-    <string name="friend_list_please_wait">請稍候 ...</string>
     <string name="open_chat_please_wait">正在開啟聊天 ...</string>
     <string name="friend_list_pinned">已釘選</string>
     <string name="unpin_sheet_title">取消釘選 %1$s?</string>

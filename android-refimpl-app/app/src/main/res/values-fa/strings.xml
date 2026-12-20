@@ -958,7 +958,6 @@
     <string name="netprof_wake_history_title">تاریخچه چرخه‌های خواب / بیداری</string>
     <string name="netprof_no_wakeups_recorded">هنوز هیچ بیدارشدنی ثبت نشده است</string>
     <string name="history_title">وضعیت برنامه در 24h</string>
-    <string name="friend_list_please_wait">لطفاً صبر کنید ...</string>
     <string name="open_chat_please_wait">در حال باز کردن گفتگو ...</string>
     <string name="friend_list_pinned">سنجاق‌شده</string>
     <string name="unpin_sheet_title">سنجاق %1$s برداشته شود؟</string>

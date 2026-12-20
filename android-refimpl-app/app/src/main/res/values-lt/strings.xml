@@ -947,7 +947,6 @@
     <string name="netprof_wake_history_title">Miego / pabudimo ciklų istorija</string>
     <string name="netprof_no_wakeups_recorded">Pabudimų dar neužfiksuota</string>
     <string name="history_title">Programos būsena 24h</string>
-    <string name="friend_list_please_wait">Palaukite ...</string>
     <string name="open_chat_please_wait">Atidaromas pokalbis ...</string>
     <string name="friend_list_pinned">Prisegta</string>
     <string name="unpin_sheet_title">Atsegti %1$s?</string>
