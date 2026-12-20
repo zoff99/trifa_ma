@@ -103,8 +103,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_80 = 80;
-    private static final int VALUE_5 = 5;
+    private static final int ICON_DP = 80;
 
     // C: debounce search input so we don't run a full query + rebuild on every keystroke
     private static final long SEARCH_DEBOUNCE_MS = 250;
@@ -161,7 +160,7 @@ public class ConferenceMessageListActivity extends AppCompatActivity
                 icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
                 color(getResources().
                         getColor(R.color.icon_colors)).
-                sizeDp(VALUE_80);  // kept for side effects (was assigned to unused variable "d1")
+                sizeDp(ICON_DP);  // kept for side effects (was assigned to unused variable "d1")
 
         ChatUI.updateEmojiButtonIcon(insert_emoji);
 
