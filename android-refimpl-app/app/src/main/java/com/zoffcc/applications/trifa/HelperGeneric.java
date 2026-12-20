@@ -1313,10 +1313,8 @@ public class HelperGeneric
                 }
                 else
                 {
-                    int friend_con_status = orma.selectFromFriendList().tox_public_key_stringEq(friend_pubkey).get(
-                            0).TOX_CONNECTION_real;
-                    int relay_con_status = orma.selectFromFriendList().tox_public_key_stringEq(relay_).get(
-                            0).TOX_CONNECTION_real;
+                    int friend_con_status = DBHelperFriend.__db__get_friend_by_pubkey_row(friend_pubkey).TOX_CONNECTION_real;
+                    int relay_con_status = DBHelperFriend.__db__get_friend_by_pubkey_row(relay_).TOX_CONNECTION_real;
 
                     if ((friend_con_status != TOX_CONNECTION_NONE.value) ||
                         (relay_con_status != TOX_CONNECTION_NONE.value))

@@ -324,7 +324,7 @@ public class AvatarHelper
         {
             if (VFS_ENCRYPT)
             {
-                FriendList fl = (FriendList) orma.selectFromFriendList().tox_public_key_stringEq(m.tox_friendpubkey).get(0);
+                FriendList fl = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey_row(m.tox_friendpubkey);
 
                 info.guardianproject.iocipher.File f1 = null;
                 try

@@ -406,9 +406,7 @@ public class HelperFriend
         long ret = 0;
         try
         {
-            FriendList f = (FriendList) orma.selectFromFriendList().
-                    tox_public_key_stringEq(friend_public_key_string).
-                    get(0);
+            FriendList f = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey_row(friend_public_key_string);
             if (f != null)
             {
                 ret = f.msgv3_capability;
@@ -427,9 +425,7 @@ public class HelperFriend
         long ret = 0;
         try
         {
-            FriendList f = (FriendList) orma.selectFromFriendList().
-                    tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    get(0);
+            FriendList f = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey_row(HelperFriend.tox_friend_get_public_key__wrapper(friend_number));
             if (f != null)
             {
                 ret = f.msgv3_capability;
@@ -449,9 +445,7 @@ public class HelperFriend
         {
             if ((new_value == 0) || (new_value == 1))
             {
-                FriendList f = (FriendList) orma.selectFromFriendList().
-                        tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                        get(0);
+                FriendList f = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey_row(HelperFriend.tox_friend_get_public_key__wrapper(friend_number));
                 if (f != null)
                 {
                     if (f.msgv3_capability != new_value)
@@ -636,8 +630,7 @@ public class HelperFriend
         String ret = null;
         try
         {
-            ret = orma.selectFromFriendList().tox_public_key_stringEq(friend_pubkey).
-                    get(0).avatar_ftid_hex.toUpperCase();
+            ret = DBHelperFriend.__db__get_friend_by_pubkey_row(friend_pubkey).avatar_ftid_hex.toUpperCase();
         }
         catch (Exception e)
         {

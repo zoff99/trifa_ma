@@ -42,7 +42,6 @@ import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
 import static com.zoffcc.applications.trifa.MainActivity.context_s;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.CONFERENCE_CHAT_DRAWER_ICON_CORNER_RADIUS_IN_PX;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<ConferenceCustomDrawerPeerItem>
 {
@@ -125,8 +124,7 @@ public class ConferenceCustomDrawerPeerItem extends AbstractBadgeableDrawerItem<
             {
                 if (have_avatar_for_pubkey)
                 {
-                    fl_temp = (FriendList) orma.selectFromFriendList().
-                        tox_public_key_stringEq(peer_pubkey).get(0);
+                    fl_temp = (FriendList) DBHelperFriend.__db__get_friend_by_pubkey_row(peer_pubkey);
 
                     if (VFS_ENCRYPT)
                     {
