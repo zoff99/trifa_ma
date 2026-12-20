@@ -36,7 +36,7 @@ final class PasswordChangeSpace
     private static final long MARGIN_PERCENT = 10;
     /** ... plus this much, for small databases and anything else that writes meanwhile. */
     private static final long MARGIN_BYTES = 50L * 1024L * 1024L;
-    private static final long PERCENT_100 = 100;
+    private static final long PERCENT_MAX = 100;
 
     /** Side files that SQLite writes next to a database. */
     private static final String[] SIDE_FILE_ENDINGS = {"-wal", "-shm", "-journal"};
@@ -49,7 +49,7 @@ final class PasswordChangeSpace
     static long needed_bytes(long db_bytes, long vfs_bytes)
     {
         final long biggest = Math.max(db_bytes, vfs_bytes);
-        return biggest + ((biggest * MARGIN_PERCENT) / PERCENT_100) + MARGIN_BYTES;
+        return biggest + ((biggest * MARGIN_PERCENT) / PERCENT_MAX) + MARGIN_BYTES;
     }
 
     /** Free space on the storage of this folder, in bytes. 0 if it can not be found out. */
