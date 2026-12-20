@@ -549,4 +549,20 @@ final class DBHelperFriend
                 name(new_name).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set notification_silent
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_notification_silent_by_pubkey(
+            final String tox_public_key_string,
+            final boolean new_notification_silent)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                notification_silent(new_notification_silent).
+                execute();
+    }
 }

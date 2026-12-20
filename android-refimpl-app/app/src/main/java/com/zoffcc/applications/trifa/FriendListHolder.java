@@ -772,8 +772,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         if (!this.friendlist.notification_silent)
         {
             this.friendlist.notification_silent = true;
-            orma.updateFriendList().tox_public_key_stringEq(this.friendlist.tox_public_key_string).
-                    notification_silent(this.friendlist.notification_silent).execute();
+            DBHelperFriend.__db__set_friend_notification_silent_by_pubkey(this.friendlist.tox_public_key_string, this.friendlist.notification_silent);
 
             final Drawable d_notification = new IconicsDrawable(context).
                     icon(GoogleMaterial.Icon.gmd_notifications_off).
@@ -809,8 +808,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         else
         {
             this.friendlist.notification_silent = false;
-            orma.updateFriendList().tox_public_key_stringEq(this.friendlist.tox_public_key_string).
-                    notification_silent(this.friendlist.notification_silent).execute();
+            DBHelperFriend.__db__set_friend_notification_silent_by_pubkey(this.friendlist.tox_public_key_string, this.friendlist.notification_silent);
 
             final Drawable d_notification = new IconicsDrawable(context).
                     icon(GoogleMaterial.Icon.gmd_notifications_active).
