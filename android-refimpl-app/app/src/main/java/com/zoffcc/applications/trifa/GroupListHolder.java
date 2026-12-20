@@ -346,8 +346,7 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         if (!this.group.notification_silent)
         {
             this.group.notification_silent = true;
-            orma.updateGroupDB().group_identifierEq(this.group.group_identifier.toLowerCase()).
-                    notification_silent(this.group.notification_silent).execute();
+            DBHelperGroup.__db__set_group_notification_silent_by_group_id(this.group.group_identifier.toLowerCase(), this.group.notification_silent);
 
             final Drawable d_notification = new IconicsDrawable(context).
                     icon(GoogleMaterial.Icon.gmd_notifications_off).
@@ -360,8 +359,7 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         else
         {
             this.group.notification_silent = false;
-            orma.updateGroupDB().group_identifierEq(this.group.group_identifier.toLowerCase()).
-                    notification_silent(this.group.notification_silent).execute();
+            DBHelperGroup.__db__set_group_notification_silent_by_group_id(this.group.group_identifier.toLowerCase(), this.group.notification_silent);
 
             final Drawable d_notification = new IconicsDrawable(context).
                     icon(GoogleMaterial.Icon.gmd_notifications_active).

@@ -232,4 +232,20 @@ final class DBHelperGroup
                 name(new_name).
                 execute();
     }
+
+    /**
+     * update GroupDB
+     * set notification_silent
+     * where group_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_notification_silent_by_group_id(
+            final String group_identifier,
+            final boolean new_notification_silent)
+    {
+        orma.updateGroupDB().
+                group_identifierEq(group_identifier).
+                notification_silent(new_notification_silent).
+                execute();
+    }
 }
