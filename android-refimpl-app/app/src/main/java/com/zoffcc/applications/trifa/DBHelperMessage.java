@@ -689,4 +689,30 @@ final class DBHelperMessage
                 state(new_state).
                 execute();
     }
+
+    /**
+     * update Message
+     * set text, sent_timestamp, msg_version, filename_fullpath, raw_msgv2_bytes, msg_id_hash
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_text_and_v2_fields_by_id(
+            final long id,
+            final String new_text,
+            final long new_sent_timestamp,
+            final int new_msg_version,
+            final String new_filename_fullpath,
+            final String new_raw_msgv2_bytes,
+            final String new_msg_id_hash)
+    {
+        orma.updateMessage().
+                idEq(id).
+                text(new_text).
+                sent_timestamp(new_sent_timestamp).
+                msg_version(new_msg_version).
+                filename_fullpath(new_filename_fullpath).
+                raw_msgv2_bytes(new_raw_msgv2_bytes).
+                msg_id_hash(new_msg_id_hash).
+                execute();
+    }
 }

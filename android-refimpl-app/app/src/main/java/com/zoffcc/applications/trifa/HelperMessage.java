@@ -78,15 +78,7 @@ public class HelperMessage
             {
                 try
                 {
-                    orma.updateMessage().
-                            idEq(m.id).
-                            text(m.text).
-                            sent_timestamp(m.sent_timestamp).
-                            msg_version(m.msg_version).
-                            filename_fullpath(m.filename_fullpath).
-                            raw_msgv2_bytes(m.raw_msgv2_bytes).
-                            msg_id_hash(m.msg_id_hash).
-                            execute();
+                    DBHelperMessage.__db__set_message_text_and_v2_fields_by_id(m.id, m.text, m.sent_timestamp, m.msg_version, m.filename_fullpath, m.raw_msgv2_bytes, m.msg_id_hash);
                 }
                 catch (Exception e)
                 {
