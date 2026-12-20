@@ -328,9 +328,7 @@ public class HelperFiletransfer
     {
         try
         {
-            orma.updateFiletransfer().idEq(filetransfer_id).ft_accepted(true).
-                    transfer_start_ts(System.currentTimeMillis()).
-                    execute();
+            DBHelperFiletransfer.__db__set_filetransfer_accepted_and_start_ts_by_id(filetransfer_id, true, System.currentTimeMillis());
         }
         catch (Exception e)
         {

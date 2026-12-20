@@ -238,4 +238,22 @@ final class DBHelperFiletransfer
                 file_numberNotEq(file_number_not).
                 toList();
     }
+
+    /**
+     * update Filetransfer
+     * set ft_accepted, transfer_start_ts
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_filetransfer_accepted_and_start_ts_by_id(
+            final long id,
+            final boolean new_ft_accepted,
+            final long new_transfer_start_ts)
+    {
+        orma.updateFiletransfer().
+                idEq(id).
+                ft_accepted(new_ft_accepted).
+                transfer_start_ts(new_transfer_start_ts).
+                execute();
+    }
 }
