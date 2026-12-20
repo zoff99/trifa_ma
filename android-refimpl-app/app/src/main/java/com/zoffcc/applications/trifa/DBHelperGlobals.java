@@ -69,4 +69,16 @@ final class DBHelperGlobals
                 keyEq(key).
                 execute();
     }
+
+    /**
+     * select from TRIFADatabaseGlobalsNew
+     * where key = ?
+     * returns: the first matching row (read with "limit 0,1"). throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.TRIFADatabaseGlobalsNew __db__get_global_by_key_row(final String key)
+    {
+        return orma.selectFromTRIFADatabaseGlobalsNew().
+                keyEq(key).
+                get(FIRST_ROW);
+    }
 }
