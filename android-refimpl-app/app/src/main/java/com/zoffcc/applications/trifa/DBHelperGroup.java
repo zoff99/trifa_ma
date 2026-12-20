@@ -192,4 +192,16 @@ final class DBHelperGroup
                 orderByNameAsc().
                 toList();
     }
+
+    /**
+     * select from GroupDB
+     * order by notification_silent asc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.GroupDB> __db__list_groups_sorted_silent()
+    {
+        return orma.selectFromGroupDB().
+                orderByNotification_silentAsc().
+                toList();
+    }
 }

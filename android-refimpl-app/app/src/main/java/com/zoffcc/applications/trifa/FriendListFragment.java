@@ -771,9 +771,7 @@ public class FriendListFragment extends Fragment
                     add_conference_rows(confs);
 
                     // reload groups
-                    List<com.zoffcc.applications.sorm.GroupDB> groups = orma.selectFromGroupDB().
-                            orderByNotification_silentAsc().
-                            toList();
+                    List<com.zoffcc.applications.sorm.GroupDB> groups = DBHelperGroup.__db__list_groups_sorted_silent();
 
                     add_group_rows(groups);
                 }
@@ -926,9 +924,7 @@ public class FriendListFragment extends Fragment
     private void reload_groups() throws Exception
     {
         // reload groups
-        List<com.zoffcc.applications.sorm.GroupDB> groups = orma.selectFromGroupDB().
-                orderByNotification_silentAsc().
-                toList();
+        List<com.zoffcc.applications.sorm.GroupDB> groups = DBHelperGroup.__db__list_groups_sorted_silent();
 
         if (groups != null)
         {
@@ -1306,9 +1302,7 @@ public class FriendListFragment extends Fragment
     private List<com.zoffcc.applications.sorm.FriendList> add_groups_with_new_and_load_friends() throws Exception
     {
         // ------------- add groups (with new messages) -------------
-        List<com.zoffcc.applications.sorm.GroupDB> groupsm = orma.selectFromGroupDB().
-                orderByNotification_silentAsc().
-                toList();
+        List<com.zoffcc.applications.sorm.GroupDB> groupsm = DBHelperGroup.__db__list_groups_sorted_silent();
 
         if (groupsm != null)
         {
@@ -1432,9 +1426,7 @@ public class FriendListFragment extends Fragment
         // ------------- add conferences -------------
 
         // ------------- add groups -------------
-        List<com.zoffcc.applications.sorm.GroupDB> groups = orma.selectFromGroupDB().
-                orderByNotification_silentAsc().
-                toList();
+        List<com.zoffcc.applications.sorm.GroupDB> groups = DBHelperGroup.__db__list_groups_sorted_silent();
         return groups;
     }
 
