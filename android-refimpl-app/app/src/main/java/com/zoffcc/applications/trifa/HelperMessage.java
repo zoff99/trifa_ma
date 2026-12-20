@@ -105,10 +105,7 @@ public class HelperMessage
                     tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
                     file_numberEq(file_number).orderByIdDesc().get(0).id;
 
-            update_message_in_db_filename_fullpath_from_id(orma.selectFromMessage().
-                    filetransfer_idEq(ft_id).
-                    tox_friendpubkeyEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    get(0).id, filename_fullpath);
+            update_message_in_db_filename_fullpath_from_id(DBHelperMessage.__db__get_message_by_filetransfer_id_and_friend_pubkey_row(ft_id, HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).id, filename_fullpath);
         }
         catch (Exception e)
         {
@@ -576,10 +573,7 @@ public class HelperMessage
             long ft_id = orma.selectFromFiletransfer().
                     tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
                     file_numberEq(file_number).orderByIdDesc().get(0).id;
-            set_message_state_from_id(orma.selectFromMessage().
-                    filetransfer_idEq(ft_id).
-                    tox_friendpubkeyEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    get(0).id, state);
+            set_message_state_from_id(DBHelperMessage.__db__get_message_by_filetransfer_id_and_friend_pubkey_row(ft_id, HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).id, state);
         }
         catch (Exception e)
         {
