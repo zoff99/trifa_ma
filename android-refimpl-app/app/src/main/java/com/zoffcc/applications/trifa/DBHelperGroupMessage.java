@@ -344,4 +344,25 @@ final class DBHelperGroupMessage
                 textLike(text_like).
                 toList();
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ? and private_message = ? and tox_group_peer_pubkey != ? and sent_timestamp > ?
+     * order by rcvd_timestamp asc
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.GroupMessage> __db__list_group_messages_by_id_private_peer_not_ts_gt(
+            final String group_identifier,
+            final int private_message,
+            final String tox_group_peer_pubkey_not,
+            final long sent_timestamp_gt)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                private_messageEq(private_message).
+                tox_group_peer_pubkeyNotEq(tox_group_peer_pubkey_not).
+                sent_timestampGt(sent_timestamp_gt).
+                orderByRcvd_timestampAsc().
+                toList();
+    }
 }

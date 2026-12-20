@@ -2168,14 +2168,7 @@ public class HelperGroup
 
                     // Log.i(TAG, "sync_group_message_history:sync_from_ts:" + sync_from_ts);
 
-                    Iterator<com.zoffcc.applications.sorm.GroupMessage> i1 =  orma.selectFromGroupMessage()
-                            .group_identifierEq(group_identifier)
-                            // .TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_TYPE_TEXT.value)
-                            .private_messageEq(0)
-                            .tox_group_peer_pubkeyNotEq("-1")
-                            .sent_timestampGt(sync_from_ts)
-                            .orderByRcvd_timestampAsc()
-                            .toList().iterator();
+                    Iterator<com.zoffcc.applications.sorm.GroupMessage> i1 =  DBHelperGroupMessage.__db__list_group_messages_by_id_private_peer_not_ts_gt(group_identifier, 0, "-1", sync_from_ts).iterator();
 
                     // Log.i(TAG, "sync_group_message_history:i1:" + i1);
 
