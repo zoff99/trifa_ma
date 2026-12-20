@@ -105,8 +105,8 @@ public class HelperFullExport
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_800 = 800;
-    private static final int VALUE_100 = 100;
+    private static final int TOAST_DELAY_MS = 800;
+    private static final int PERCENT_MAX = 100;
 
 
     /**
@@ -152,7 +152,7 @@ public class HelperFullExport
                 @Override
                 public void onError(String message)
                 {
-                    display_toast(activity.getString(R.string.full_export_folder_error, message), false, VALUE_800);
+                    display_toast(activity.getString(R.string.full_export_folder_error, message), false, TOAST_DELAY_MS);
                 }
             };
 
@@ -163,7 +163,7 @@ public class HelperFullExport
         catch (Exception e)
         {
             e.printStackTrace();
-            display_toast(activity.getString(R.string.full_export_error_generic, e.getMessage()), false, VALUE_800);
+            display_toast(activity.getString(R.string.full_export_error_generic, e.getMessage()), false, TOAST_DELAY_MS);
         }
     }
 
@@ -398,7 +398,7 @@ public class HelperFullExport
         // add the settings as the last entry, straight from memory
         update_ongoing_notification(app_context,
                                     app_context.getString(R.string.full_export_notification_settings_text),
-                                    VALUE_100);
+                                    PERCENT_MAX);
         zip_params.setFileNameInZip(FULL_EXPORT_SETTINGS_FILENAME);
         zip_out.putNextEntry(zip_params);
         zip_out.write(settings_json.getBytes(StandardCharsets.UTF_8));
@@ -408,7 +408,7 @@ public class HelperFullExport
         // finishes the zip file
         update_ongoing_notification(app_context,
                                     app_context.getString(R.string.full_export_notification_finishing_text),
-                                    VALUE_100);
+                                    PERCENT_MAX);
         zip_out.close();
     }
 
@@ -499,9 +499,9 @@ public class HelperFullExport
             {
                 progress_percent = 0;
             }
-            if (progress_percent > VALUE_100)
+            if (progress_percent > PERCENT_MAX)
             {
-                progress_percent = VALUE_100;
+                progress_percent = PERCENT_MAX;
             }
         }
 
@@ -829,7 +829,7 @@ public class HelperFullExport
 
             if (progress_percent >= 0)
             {
-                builder.setProgress(VALUE_100, progress_percent, false);
+                builder.setProgress(PERCENT_MAX, progress_percent, false);
             }
             else
             {
