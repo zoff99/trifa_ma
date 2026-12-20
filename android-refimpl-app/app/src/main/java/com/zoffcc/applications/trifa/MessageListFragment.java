@@ -1037,12 +1037,7 @@ public class MessageListFragment extends Fragment
                  The LIKE operator is case sensitive by default for unicode characters that are beyond
                  the ASCII range. For example, the expression 'a' LIKE 'A' is TRUE but 'æ' LIKE 'Æ' is FALSE
                  */
-                c = orma.selectFromMessage().
-                        tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
-                        orderBySent_timestampAsc().
-                        orderBySent_timestamp_msAsc().
-                        textLike(get_sqlite_search_string(search_messages_text)).
-                        count();
+                c = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_text_like_sorted(tox_friend_get_public_key__wrapper(current_friendnum), get_sqlite_search_string(search_messages_text));
             }
         }
         return c;
