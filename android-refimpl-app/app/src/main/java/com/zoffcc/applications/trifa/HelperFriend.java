@@ -220,9 +220,7 @@ public class HelperFriend
 
                     try
                     {
-                        orma.updateFriendList().
-                                TOX_CONNECTION_real(0).
-                                execute();
+                        DBHelperFriend.__db__set_friend_connection_real(0);
                     }
                     catch (Exception e)
                     {

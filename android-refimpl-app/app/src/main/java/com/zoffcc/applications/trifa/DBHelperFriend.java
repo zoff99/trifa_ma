@@ -397,4 +397,16 @@ final class DBHelperFriend
                 TOX_CONNECTION_on_off_real(new_TOX_CONNECTION_on_off_real).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set TOX_CONNECTION_real
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_connection_real(final int new_TOX_CONNECTION_real)
+    {
+        orma.updateFriendList().
+                TOX_CONNECTION_real(new_TOX_CONNECTION_real).
+                execute();
+    }
 }
