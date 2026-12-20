@@ -690,7 +690,7 @@ public class HelperGeneric
     {
         try
         {
-            if (orma.selectFromTRIFADatabaseGlobalsNew().keyEq(key).count() == 1)
+            if (DBHelperGlobals.__db__count_globals_by_key(key) == 1)
             {
                 TRIFADatabaseGlobalsNew g_opts = (TRIFADatabaseGlobalsNew) orma.selectFromTRIFADatabaseGlobalsNew().keyEq(key).get(0);
                 // Log.i(TAG, "get_g_opts:(SELECT):key=" + key);

@@ -45,4 +45,16 @@ final class DBHelperGlobals
     private DBHelperGlobals()
     {
     }
+
+    /**
+     * select from TRIFADatabaseGlobalsNew
+     * where key = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_globals_by_key(final String key)
+    {
+        return orma.selectFromTRIFADatabaseGlobalsNew().
+                keyEq(key).
+                count();
+    }
 }
