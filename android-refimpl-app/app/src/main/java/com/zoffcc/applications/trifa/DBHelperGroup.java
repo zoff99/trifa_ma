@@ -204,4 +204,18 @@ final class DBHelperGroup
                 orderByNotification_silentAsc().
                 toList();
     }
+
+    /**
+     * update GroupDB
+     * set group_active
+     * where group_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_active_by_group_id(final String group_identifier, final boolean new_group_active)
+    {
+        orma.updateGroupDB().
+                group_identifierEq(group_identifier).
+                group_active(new_group_active).
+                execute();
+    }
 }

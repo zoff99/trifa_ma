@@ -599,10 +599,7 @@ public class HelperGroup
     {
         try
         {
-            orma.updateGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).
-                    group_active(true).
-                    execute();
+            DBHelperGroup.__db__set_group_active_by_group_id(group_identifier.toLowerCase(), true);
         }
         catch (Exception e)
         {
