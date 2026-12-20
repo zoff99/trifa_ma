@@ -131,11 +131,11 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     // ---- named constants (extracted from inline magic numbers) ----
     // shown in the statistics text when a value could not be read
     private static final String STATS_ERROR_TEXT = "*ERROR*";
-    private static final int VALUE_20 = 20;
-    private static final int VALUE_800 = 800;
-    private static final int VALUE_9 = 9;
-    private static final int VALUE_11 = 11;
-    private static final int VALUE_10 = 10;
+    private static final int TIMEOUT_S = 20;
+    private static final int TOAST_DELAY_MS = 800;
+    private static final int SIG_KILL = 9;
+    private static final int SIG_SEGV = 11;
+    private static final int EXIT_REASONS_MAX = 10;
     private static final int BUFFER_SIZE_4096 = 4096;
     private static final int BUFFER_SIZE_8192 = 8192;
 
@@ -779,7 +779,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                                                               @Override
                                                                               public void onError(String message)
                                                                               {
-                                                                                  display_toast(UiFormat.text(R.string.maint_import_failed) + " " + message, false, VALUE_800);
+                                                                                  display_toast(UiFormat.text(R.string.maint_import_failed) + " " + message, false, TOAST_DELAY_MS);
                                                                               }
                                                                           });
                                                   }
@@ -1061,9 +1061,9 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                         return chain.proceed(new_request);
                                     }
                                 }).
-                                connectTimeout(VALUE_20, TimeUnit.SECONDS).
-                                writeTimeout(VALUE_20, TimeUnit.SECONDS).
-                                connectTimeout(VALUE_20, TimeUnit.SECONDS).
+                                connectTimeout(TIMEOUT_S, TimeUnit.SECONDS).
+                                writeTimeout(TIMEOUT_S, TimeUnit.SECONDS).
+                                connectTimeout(TIMEOUT_S, TimeUnit.SECONDS).
                                 build());
                         Log.i(TAG, "StrongOkHttpClientBuilder:003");
                     }
@@ -1418,11 +1418,11 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                     message.append("Status: Terminated by System Signal\n");
                     message.append("The process was forcefully terminated via a low-level OS command.\n");
                     // Decode specific common Linux signals
-                    if (status == VALUE_9)
+                    if (status == SIG_KILL)
                     {
                         message.append("Detail: Process was forced killed via SIGKILL (Signal 9).\n");
                     }
-                    else if (status == VALUE_11)
+                    else if (status == SIG_SEGV)
                     {
                         message.append("Detail: Native Segmentation Fault (SIGSEGV - Signal 11).\n");
                     }
@@ -1510,7 +1510,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             {
                 c.getPackageName();  // kept for side effects (was assigned to unused variable "packageName")
                 List<ApplicationExitInfo> exitReasons = activityManager.getHistoricalProcessExitReasons(
-                        null, 0, VALUE_10 // Pull up to 10 entries to scan for tombstones
+                        null, 0, EXIT_REASONS_MAX // Pull up to 10 entries to scan for tombstones
                 );
 
                 int count = 0;
@@ -1548,7 +1548,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             {
                 c.getPackageName();  // kept for side effects (was assigned to unused variable "packageName")
                 List<ApplicationExitInfo> exitReasons = activityManager.getHistoricalProcessExitReasons(
-                        null, 0, VALUE_10
+                        null, 0, EXIT_REASONS_MAX
                 );
 
                 int currentTombstoneIndex = 0;
@@ -2108,7 +2108,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                                                         FullImportLog.describe_activity(activity) +
                                                                         " message=" + message);
                                                      display_toast(activity.getString(R.string.full_import_error_generic,
-                                                                                      message), false, VALUE_800);
+                                                                                      message), false, TOAST_DELAY_MS);
                                                  }
                                              });
 
@@ -2497,12 +2497,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
     private static void showError(final Activity activity, final String message)
     {
-        display_toast(message, false, VALUE_800);
+        display_toast(message, false, TOAST_DELAY_MS);
     }
 
     private static void showSuccess(final Activity activity, final String message)
     {
-        display_toast(message, false, VALUE_800);
+        display_toast(message, false, TOAST_DELAY_MS);
     }
 
     public static String files_and_sizes_in_dir(File directory)
