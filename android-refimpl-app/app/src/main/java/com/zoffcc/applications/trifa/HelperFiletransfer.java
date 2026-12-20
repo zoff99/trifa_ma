@@ -83,7 +83,6 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_CONTROL.TOX_FILE_CO
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_ID_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_DATA;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_FTV2;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 /** @noinspection ExtractMethodRecommender*/
 public class HelperFiletransfer
@@ -302,7 +301,7 @@ public class HelperFiletransfer
     {
         try
         {
-            orma.updateFiletransfer().idEq(filetransfer_id).state(state).execute();
+            DBHelperFiletransfer.__db__set_filetransfer_state_by_id(filetransfer_id, state);
         }
         catch (Exception e)
         {

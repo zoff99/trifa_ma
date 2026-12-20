@@ -339,4 +339,18 @@ final class DBHelperFiletransfer
                 current_position(new_current_position).
                 execute();
     }
+
+    /**
+     * update Filetransfer
+     * set state
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_filetransfer_state_by_id(final long id, final int new_state)
+    {
+        orma.updateFiletransfer().
+                idEq(id).
+                state(new_state).
+                execute();
+    }
 }
