@@ -330,11 +330,7 @@ public class HelperFriend
     {
         try
         {
-            orma.updateFriendList().
-                    tox_public_key_stringEq(f.tox_public_key_string).
-                    TOX_CONNECTION_real(f.TOX_CONNECTION_real).
-                    TOX_CONNECTION_on_off_real(f.TOX_CONNECTION_on_off_real).
-                    execute();
+            DBHelperFriend.__db__set_friend_connection_real_by_pubkey(f.tox_public_key_string, f.TOX_CONNECTION_real, f.TOX_CONNECTION_on_off_real);
         }
         catch (Exception e)
         {
