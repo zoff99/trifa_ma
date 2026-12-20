@@ -109,4 +109,20 @@ final class DBHelperConference
                 conference_identifierEq(conference_identifier).
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from ConferenceDB
+     * where tox_conference_number = ? and conference_active = ?
+     * returns: the first matching row. throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.ConferenceDB __db__get_conference_by_tox_conference_number_and_active(
+            final long tox_conference_number,
+            final boolean conference_active)
+    {
+        return orma.selectFromConferenceDB().
+                tox_conference_numberEq(tox_conference_number).
+                conference_activeEq(conference_active).
+                toList().
+                get(FIRST_ROW);
+    }
 }

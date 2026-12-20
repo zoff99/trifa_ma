@@ -338,8 +338,7 @@ public class HelperGeneric
         try
         {
             // TODO: cache me!!
-            conf_temp = (ConferenceDB) orma.selectFromConferenceDB().tox_conference_numberEq(
-                    conference_number).conference_activeEq(true).toList().get(0);
+            conf_temp = (ConferenceDB) DBHelperConference.__db__get_conference_by_tox_conference_number_and_active(conference_number, true);
             conf_id = conf_temp.conference_identifier;
             // Log.i(TAG, "conference_message_add_from_sync:conf_id=" + conf_id);
             conference_name = conf_temp.name;
