@@ -75,18 +75,18 @@ public class CallAudioService extends Service
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_24 = 24;
+    private static final int ICON_DP = 24;
 
     // where the sound of the call is played (see get_audio_route())
     static final int AUDIO_ROUTE_EARPIECE = 0;
     static final int AUDIO_ROUTE_SPEAKER = 1;
     static final int AUDIO_ROUTE_HEADSET = 2;
     static final int AUDIO_ROUTE_BLUETOOTH = 3;
-    private static final float VALUE_0_05F = 0.05f;
-    private static final int VALUE_256 = 256;
-    private static final float VALUE_256F = 256f;
+    private static final float RING_WIDTH_FRAC = 0.05f;
+    private static final int AVATAR_MAX_PX = 256;
+    private static final float AVATAR_MAX_PX_F = 256f;
     private static final int BUFFER_SIZE_8192 = 8192;
-    private static final int VALUE_50 = 50;
+    private static final int MIC_ICON_DP = 50;
 
     static final String TAG = "trifa.AudioService";
     static int ONGOING_CALL_AUDIO_NOTIFICATION_ID = 886614;
@@ -540,11 +540,11 @@ public class CallAudioService extends Service
             final int audio_route = get_audio_route();
 
             Bitmap mute_bitmap = drawableToBitmap(
-                    new IconicsDrawable(context_gas_static).icon(mute_icon).color(icon_color).sizeDp(VALUE_24));
+                    new IconicsDrawable(context_gas_static).icon(mute_icon).color(icon_color).sizeDp(ICON_DP));
             Bitmap speaker_bitmap = make_speaker_bitmap(audio_route, icon_color);
             Bitmap hangup_bitmap = drawableToBitmap(
                     new IconicsDrawable(context_gas_static).icon(GoogleMaterial.Icon.gmd_call_end).color(
-                            Color.WHITE).sizeDp(VALUE_24));
+                            Color.WHITE).sizeDp(ICON_DP));
 
             views.setImageViewBitmap(R.id.call_btn_mute_collapsed, mute_bitmap);
             views.setImageViewBitmap(R.id.call_btn_speaker_collapsed, speaker_bitmap);
@@ -625,7 +625,7 @@ public class CallAudioService extends Service
             // thin green ring around the avatar
             Paint ring_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
             ring_paint.setStyle(Paint.Style.STROKE);
-            ring_paint.setStrokeWidth(size * VALUE_0_05F);
+            ring_paint.setStrokeWidth(size * RING_WIDTH_FRAC);
             ring_paint.setColor(context_gas_static.getResources().getColor(R.color.call_notification_green));
             float ring_radius = radius - (ring_paint.getStrokeWidth() / 2f);
             canvas.drawCircle(radius, radius, ring_radius, ring_paint);
@@ -677,9 +677,9 @@ public class CallAudioService extends Service
                             // keep the bitmap small: notifications have a strict
                             // memory limit, and the avatar is only shown tiny
                             int max_side = Math.max(decoded.getWidth(), decoded.getHeight());
-                            if (max_side > VALUE_256)
+                            if (max_side > AVATAR_MAX_PX)
                             {
-                                float scale = VALUE_256F / max_side;
+                                float scale = AVATAR_MAX_PX_F / max_side;
                                 Bitmap scaled = Bitmap.createScaledBitmap(decoded,
                                         Math.round(decoded.getWidth() * scale),
                                         Math.round(decoded.getHeight() * scale), true);
@@ -960,7 +960,7 @@ public class CallAudioService extends Service
                                 Drawable d2a = new IconicsDrawable(context_gas_static).icon(
                                         GoogleMaterial.Icon.gmd_mic_off).backgroundColor(Color.TRANSPARENT).color(
                                         context_gas_static.getResources().getColor(R.color.colorPrimaryDark)).sizeDp(
-                                        VALUE_50);
+                                        MIC_ICON_DP);
                                 mute_button.setImageDrawable(d2a);
                             }
                             catch (Exception ignored)
@@ -982,7 +982,7 @@ public class CallAudioService extends Service
                                 Drawable d2a = new IconicsDrawable(context_gas_static).icon(
                                         GoogleMaterial.Icon.gmd_mic).backgroundColor(Color.TRANSPARENT).color(
                                         context_gas_static.getResources().getColor(R.color.colorPrimaryDark)).sizeDp(
-                                        VALUE_50);
+                                        MIC_ICON_DP);
                                 mute_button.setImageDrawable(d2a);
                             }
                             catch (Exception ignored)
@@ -1102,13 +1102,13 @@ public class CallAudioService extends Service
             {
                 icon = GoogleMaterial.Icon.gmd_bluetooth_audio;
             }
-            return drawableToBitmap(new IconicsDrawable(context_gas_static).icon(icon).color(icon_color).sizeDp(VALUE_24));
+            return drawableToBitmap(new IconicsDrawable(context_gas_static).icon(icon).color(icon_color).sizeDp(ICON_DP));
         }
         catch (Throwable e)
         {
             e.printStackTrace();
             return drawableToBitmap(new IconicsDrawable(context_gas_static).icon(
-                    GoogleMaterial.Icon.gmd_volume_up).color(icon_color).sizeDp(VALUE_24));
+                    GoogleMaterial.Icon.gmd_volume_up).color(icon_color).sizeDp(ICON_DP));
         }
     }
 
