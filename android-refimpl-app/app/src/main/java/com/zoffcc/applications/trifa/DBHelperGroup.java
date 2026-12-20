@@ -218,4 +218,18 @@ final class DBHelperGroup
                 group_active(new_group_active).
                 execute();
     }
+
+    /**
+     * update GroupDB
+     * set name
+     * where group_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_name_by_group_id(final String group_identifier, final String new_name)
+    {
+        orma.updateGroupDB().
+                group_identifierEq(group_identifier).
+                name(new_name).
+                execute();
+    }
 }

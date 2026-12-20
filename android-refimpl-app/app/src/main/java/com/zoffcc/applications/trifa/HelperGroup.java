@@ -639,10 +639,7 @@ public class HelperGroup
     {
         try
         {
-            orma.updateGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).
-                    name(name).
-                    execute();
+            DBHelperGroup.__db__set_group_name_by_group_id(group_identifier.toLowerCase(), name);
         }
         catch (Exception ignored)
         {
