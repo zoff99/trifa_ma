@@ -97,7 +97,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
     private static final int POLL_SLEEP_MS = 50;
     private static final int ICON_SMALL_DP = 50;
     private static final int MS_PER_SEC = 1000;
-    private static final int SLEEP_MS_500 = 500;
+    private static final int DB_WAIT_MS = 500;
     private static final int SLEEP_DRIFT_MAX_MS = 5;
     private static final float VU_IN_MAX = 90.0f;
     private static final float VU_OUT_MAX = 140.0f;
@@ -577,7 +577,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
                 try
                 {
                     // wait for conference to be available in DB to lookup current conf num
-                    Thread.sleep(SLEEP_MS_500);
+                    Thread.sleep(DB_WAIT_MS);
                 }
                 catch (Exception e)
                 {
