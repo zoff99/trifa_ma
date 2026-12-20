@@ -229,4 +229,28 @@ final class DBHelperMessage
                 orderByIdDesc().
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from Message
+     * where tox_friendpubkey = ? and sent_timestamp between ? and ? and direction = ?
+     * order by sent_timestamp asc
+     * limit ?
+     * returns: the first matching row. throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.Message __db__get_message_by_friend_ts_between_direction_limited(
+            final String tox_friendpubkey,
+            final long sent_timestamp_from,
+            final long sent_timestamp_to,
+            final int direction,
+            final int rowcount)
+    {
+        return orma.selectFromMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                sent_timestampBetween(sent_timestamp_from, sent_timestamp_to).
+                directionEq(direction).
+                orderBySent_timestampAsc().
+                limit(rowcount).
+                toList().
+                get(FIRST_ROW);
+    }
 }

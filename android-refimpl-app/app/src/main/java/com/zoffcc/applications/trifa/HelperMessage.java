@@ -1304,13 +1304,7 @@ public class HelperMessage
         boolean ret = false;
         try
         {
-            Message m = (Message) orma.selectFromMessage().
-                    tox_friendpubkeyEq(friend_pubkey).
-                    sent_timestampBetween(sent_timestamp - PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_prev,
-                                          sent_timestamp + PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_after).
-                    directionEq(1).
-                    orderBySent_timestampAsc().
-                    limit(1).toList().get(0);
+            Message m = (Message) DBHelperMessage.__db__get_message_by_friend_ts_between_direction_limited(friend_pubkey, sent_timestamp - PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_prev, sent_timestamp + PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_after, 1, 1);
 
             return m.read;
         }
