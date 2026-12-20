@@ -577,4 +577,18 @@ final class DBHelperMessage
                 ft_outgoing_started(new_ft_outgoing_started).
                 execute();
     }
+
+    /**
+     * update Message
+     * set message_id
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_id_by_id(final long id, final long new_message_id)
+    {
+        orma.updateMessage().
+                idEq(id).
+                message_id(new_message_id).
+                execute();
+    }
 }

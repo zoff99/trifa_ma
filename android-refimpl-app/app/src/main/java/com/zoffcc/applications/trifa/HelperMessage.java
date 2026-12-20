@@ -147,10 +147,7 @@ public class HelperMessage
     {
         try
         {
-            orma.updateMessage().
-                    idEq(m.id).
-                    message_id(m.message_id).
-                    execute();
+            DBHelperMessage.__db__set_message_id_by_id(m.id, m.message_id);
         }
         catch (Exception e)
         {
