@@ -2755,12 +2755,7 @@ public class HelperGroup
                     if (!syncer_pubkey.equals(gmsg.tox_group_peer_pubkey_syncer_01))
                     {
                         // its a new syncer
-                        orma.updateGroupMessage().group_identifierEq(group_identifier).tox_group_peer_pubkeyEq(
-                                original_sender_peerpubkey).message_id_toxEq(message_id_tox).textEq(
-                                message_str).sync_confirmations(gmsg.sync_confirmations + 1).
-                                tox_group_peer_pubkey_syncer_02(syncer_pubkey).
-                                tox_group_peer_pubkey_syncer_02_sent_timestamp(timestamp*VALUE_1000).
-                                execute();
+                        DBHelperGroupMessage.__db__set_group_message_sync_02_by_sender_msg_id_and_text(group_identifier, original_sender_peerpubkey, message_id_tox, message_str, gmsg.sync_confirmations + 1, syncer_pubkey, timestamp*VALUE_1000);
                         // Log.i(TAG,"handle_incoming_sync_group_message:syn_conf=1, syncer=" + syncer_pubkey);
                         gmsg.sync_confirmations++;
                         gmsg.tox_group_peer_pubkey_syncer_02 = syncer_pubkey;

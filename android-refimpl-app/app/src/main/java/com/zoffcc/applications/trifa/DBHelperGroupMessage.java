@@ -403,4 +403,30 @@ final class DBHelperGroupMessage
                 is_new(new_is_new).
                 execute();
     }
+
+    /**
+     * update GroupMessage
+     * set sync_confirmations, tox_group_peer_pubkey_syncer_02, tox_group_peer_pubkey_syncer_02_sent_timestamp
+     * where group_identifier = ? and tox_group_peer_pubkey = ? and message_id_tox = ? and text = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_message_sync_02_by_sender_msg_id_and_text(
+            final String group_identifier,
+            final String tox_group_peer_pubkey,
+            final String message_id_tox,
+            final String text,
+            final int new_sync_confirmations,
+            final String new_tox_group_peer_pubkey_syncer_02,
+            final long new_tox_group_peer_pubkey_syncer_02_sent_timestamp)
+    {
+        orma.updateGroupMessage().
+                group_identifierEq(group_identifier).
+                tox_group_peer_pubkeyEq(tox_group_peer_pubkey).
+                message_id_toxEq(message_id_tox).
+                textEq(text).
+                sync_confirmations(new_sync_confirmations).
+                tox_group_peer_pubkey_syncer_02(new_tox_group_peer_pubkey_syncer_02).
+                tox_group_peer_pubkey_syncer_02_sent_timestamp(new_tox_group_peer_pubkey_syncer_02_sent_timestamp).
+                execute();
+    }
 }
