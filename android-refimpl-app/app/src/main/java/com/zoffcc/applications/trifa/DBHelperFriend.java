@@ -535,4 +535,18 @@ final class DBHelperFriend
                 msgv3_capability(new_msgv3_capability).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set name
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_name_by_pubkey(final String tox_public_key_string, final String new_name)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                name(new_name).
+                execute();
+    }
 }

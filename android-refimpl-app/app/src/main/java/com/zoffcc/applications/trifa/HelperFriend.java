@@ -357,10 +357,7 @@ public class HelperFriend
     // FLOW presence | in | db | persist friend name -> FriendList
     synchronized static void update_friend_in_db_name(FriendList f)
     {
-        orma.updateFriendList().
-                tox_public_key_stringEq(f.tox_public_key_string).
-                name(f.name).
-                execute();
+        DBHelperFriend.__db__set_friend_name_by_pubkey(f.tox_public_key_string, f.name);
     }
 
     static long get_friend_msgv3_capability(@NonNull String friend_public_key_string)
