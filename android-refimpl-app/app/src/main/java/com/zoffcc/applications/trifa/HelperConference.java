@@ -505,8 +505,7 @@ public class HelperConference
         try
         {
             // try in the database
-            String name = orma.selectFromConferenceDB().
-                    conference_identifierEq(conference_id).get(0).name;
+            String name = DBHelperConference.__db__get_conference_by_conference_id_row(conference_id).name;
 
             if ((name == null) || (name.equals("-1")))
             {
