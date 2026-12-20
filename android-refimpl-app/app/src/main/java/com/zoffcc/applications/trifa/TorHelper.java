@@ -86,7 +86,7 @@ public class TorHelper
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int SOCKS_GRANTED = 90;
-    private static final int BUFFER_SIZE_4 = 4;
+    private static final int IPV4_BYTES = 4;
     private static final int SOCKS_REJECTED = 91;
     private static final int SOCKS_NO_IDENTD = 92;
     private static final int SOCKS_BAD_IDENTD = 93;
@@ -148,7 +148,7 @@ public class TorHelper
                 throw (new IOException(ParseSOCKSStatus(status)));
             }
             is.readShort();  // kept for side effects (was assigned to unused variable "port")
-            byte[] ipAddrBytes = new byte[BUFFER_SIZE_4];
+            byte[] ipAddrBytes = new byte[IPV4_BYTES];
             is.read(ipAddrBytes);
             InetAddress ia = InetAddress.getByAddress(ipAddrBytes);
             //System.out.println("Resolved into:"+ia);
