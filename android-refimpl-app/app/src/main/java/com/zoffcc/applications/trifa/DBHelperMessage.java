@@ -591,4 +591,22 @@ final class DBHelperMessage
                 message_id(new_message_id).
                 execute();
     }
+
+    /**
+     * update Message
+     * set is_new
+     * where tox_friendpubkey = ? and is_new = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_is_new_by_friend_pubkey_and_is_new(
+            final String tox_friendpubkey,
+            final boolean is_new,
+            final boolean new_is_new)
+    {
+        orma.updateMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                is_newEq(is_new).
+                is_new(new_is_new).
+                execute();
+    }
 }
