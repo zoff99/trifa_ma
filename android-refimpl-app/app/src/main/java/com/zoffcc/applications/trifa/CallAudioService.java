@@ -85,7 +85,7 @@ public class CallAudioService extends Service
     private static final float RING_WIDTH_FRAC = 0.05f;
     private static final int AVATAR_MAX_PX = 256;
     private static final float AVATAR_MAX_PX_F = 256f;
-    private static final int BUFFER_SIZE_8192 = 8192;
+    private static final int FILE_READ_BUF_BYTES = 8192;
     private static final int MIC_ICON_DP = 50;
 
     static final String TAG = "trifa.AudioService";
@@ -745,7 +745,7 @@ public class CallAudioService extends Service
             }
 
             java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
-            byte[] chunk = new byte[BUFFER_SIZE_8192];
+            byte[] chunk = new byte[FILE_READ_BUF_BYTES];
             int length;
             while ((length = is.read(chunk)) > 0)
             {
