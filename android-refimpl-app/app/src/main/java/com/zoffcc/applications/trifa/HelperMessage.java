@@ -645,7 +645,7 @@ public class HelperMessage
     {
         try
         {
-            orma.updateMessage().idEq(message_id).msg_at_relay(msg_at_relay).execute();
+            DBHelperMessage.__db__set_message_msg_at_relay_by_id(message_id, msg_at_relay);
         }
         catch (Exception e)
         {
