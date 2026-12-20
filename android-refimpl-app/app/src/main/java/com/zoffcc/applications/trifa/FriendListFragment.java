@@ -1243,13 +1243,7 @@ public class FriendListFragment extends Fragment
         // ------------- add friends that were added recently first -------------
 
         // ------------- add rest of friends (with new messages) -------------
-        List<com.zoffcc.applications.sorm.FriendList> fl2m = orma.selectFromFriendList().
-                is_relayNotEq(true).
-                added_timestampLe(System.currentTimeMillis() - ONE_HOUR_IN_MS).
-                orderByTOX_CONNECTION_on_offDesc().
-                orderByNotification_silentAsc().
-                orderByLast_online_timestampDesc().
-                toList();
+        List<com.zoffcc.applications.sorm.FriendList> fl2m = DBHelperFriend.__db__list_friends_by_relay_not_added_le_sorted(true, System.currentTimeMillis() - ONE_HOUR_IN_MS);
         return fl2m;
     }
 
@@ -1367,13 +1361,7 @@ public class FriendListFragment extends Fragment
         // ------------- add groups (with new messages) -------------
 
         // ------------- add rest of friends  -------------
-        List<com.zoffcc.applications.sorm.FriendList> fl2 = orma.selectFromFriendList().
-                is_relayNotEq(true).
-                added_timestampLe(System.currentTimeMillis() - ONE_HOUR_IN_MS).
-                orderByTOX_CONNECTION_on_offDesc().
-                orderByNotification_silentAsc().
-                orderByLast_online_timestampDesc().
-                toList();
+        List<com.zoffcc.applications.sorm.FriendList> fl2 = DBHelperFriend.__db__list_friends_by_relay_not_added_le_sorted(true, System.currentTimeMillis() - ONE_HOUR_IN_MS);
         return fl2;
     }
 
