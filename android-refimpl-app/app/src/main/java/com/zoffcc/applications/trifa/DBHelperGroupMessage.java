@@ -308,4 +308,21 @@ final class DBHelperGroupMessage
                 TRIFA_MESSAGE_TYPEEq(TRIFA_MESSAGE_TYPE).
                 toList();
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ? and tox_group_peer_pubkey = ? and msg_id_hash = ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.GroupMessage> __db__list_group_messages_by_id_peer_and_msg_id_hash(
+            final String group_identifier,
+            final String tox_group_peer_pubkey,
+            final String msg_id_hash)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                tox_group_peer_pubkeyEq(tox_group_peer_pubkey).
+                msg_id_hashEq(msg_id_hash).
+                toList();
+    }
 }

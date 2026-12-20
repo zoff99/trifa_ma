@@ -2821,11 +2821,7 @@ public class HelperGroup
             {
                 return false;
             }
-            return !orma.selectFromGroupMessage().
-                    group_identifierEq(group_identifier).
-                    tox_group_peer_pubkeyEq(sender_pubkey).
-                    msg_id_hashEq(message_id_hash).
-                    toList().isEmpty();
+            return !DBHelperGroupMessage.__db__list_group_messages_by_id_peer_and_msg_id_hash(group_identifier, sender_pubkey, message_id_hash).isEmpty();
         }
         catch (Exception e)
         {
