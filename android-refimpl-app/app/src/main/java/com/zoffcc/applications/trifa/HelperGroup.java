@@ -792,10 +792,7 @@ public class HelperGroup
         {
             if (group_identifier != null)
             {
-                orma.updateGroupPeerDB().group_identifierEq(group_identifier).tox_group_peer_pubkeyEq(group_peer_pubkey).
-                        notification_silent(silent).
-                        last_update_timestamp(System.currentTimeMillis()).
-                        execute();
+                DBHelperGroup.__db__set_group_peer_silent_and_ts_by_group_and_peer(group_identifier, group_peer_pubkey, silent, System.currentTimeMillis());
                 MainActivity.group_peer_db_write_version.incrementAndGet();
                 // Log.i(TAG, "group_notification_silent_peer_set: " + silent);
             }
