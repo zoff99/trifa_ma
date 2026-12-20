@@ -62,7 +62,7 @@ public class HelperMessage
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int RECEIPT_WAIT_LOOPS = 40;
-    private static final int SLEEP_MS_200 = 200;
+    private static final int RECEIPT_POLL_MS = 200;
     private static final int MS_PER_SEC = 1000;
     private static final int MSG_TYPE_RECEIPT_UNKNOWN = 4;
 
@@ -268,7 +268,7 @@ public class HelperMessage
 
                                             try
                                             {
-                                                Thread.sleep(SLEEP_MS_200);
+                                                Thread.sleep(RECEIPT_POLL_MS);
                                             }
                                             catch (InterruptedException e)
                                             {
