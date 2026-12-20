@@ -48,6 +48,8 @@ import static androidx.test.espresso.Espresso.openContextualActionModeOverflowMe
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.longClick;
 import static androidx.test.espresso.action.ViewActions.replaceText;
+import static androidx.test.espresso.action.ViewActions.swipeLeft;
+import static androidx.test.espresso.action.ViewActions.swipeRight;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom;
@@ -233,6 +235,8 @@ public class JavaDesignScreenshots
         close_overlays();
         shot("main_list");
 
+        tour_main_list();
+        go_to_main_list();
         tour_friend_chat();
         go_to_main_list();
         tour_group_chat();
@@ -263,6 +267,9 @@ public class JavaDesignScreenshots
     /** Waiting for the files of the test friend: 120 tries, 2 seconds apart. */
     private static final long FILE_WAIT_MAX_LOOPS = 120;
     private static final long FILE_WAIT_LOOP_SECONDS = 2;
+
+    /** Text typed into the search box of the main list: a letter most names contain. */
+    private static final String MAIN_LIST_SEARCH_TEXT = "e";
 
     /** Text typed into the search box. All example messages below contain it. */
     private static final String SEARCH_WORD = "design";
@@ -597,6 +604,100 @@ public class JavaDesignScreenshots
             {
                 onView(withId(R.id.chat_tab_all)).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // main list
+    // ------------------------------------------------------------------
+
+    private void tour_main_list()
+    {
+        step("main list: search", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(withId(R.id.main_search_icon)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                onView(withId(R.id.main_search_edittext)).perform(replaceText(MAIN_LIST_SEARCH_TEXT));
+                Espresso.closeSoftKeyboard();
+                wait_(WAIT_UI_SECONDS);
+                shot("main_list_search");
+                // the same icon closes the search again
+                onView(withId(R.id.main_search_icon)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+            }
+        });
+
+        step("main list: row sheet (tap on the bell)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(first(withId(R.id.f_notification_area))).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("main_list_row_sheet");
+                back();
+            }
+        });
+
+        step("main list: select mode (long press on a row)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(first(withId(R.id.f_name))).perform(longClick());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("main_list_select_mode");
+            }
+        });
+
+        step("main list: select mode, more sheet", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(withId(R.id.main_select_more)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("main_list_select_more_sheet");
+                back();
+            }
+        });
+
+        step("main list: leave select mode", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(withId(R.id.main_select_close)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+            }
+        });
+
+        step("main list: pin (swipe right)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(first(withId(R.id.outside_friend_info_container))).perform(swipeRight());
+                wait_(WAIT_UI_SECONDS);
+                shot("main_list_pinned");
+            }
+        });
+
+        step("main list: unpin sheet (swipe left)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(first(withId(R.id.outside_friend_info_container))).perform(swipeLeft());
+                wait_(WAIT_UI_SECONDS);
+                shot("main_list_unpin_sheet");
+                // answer "Unpin", so the list is as before for the next screenshots
+                tap_text(R.string.unpin_sheet_unpin);
+                wait_(WAIT_UI_SECONDS);
             }
         });
     }
