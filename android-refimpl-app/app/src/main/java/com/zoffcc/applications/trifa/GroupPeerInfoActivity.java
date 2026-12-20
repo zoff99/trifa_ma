@@ -66,11 +66,11 @@ public class GroupPeerInfoActivity extends AppCompatActivity
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final float VALUE_0_70F = 0.70f;
-    private static final int VALUE_3 = 3;
-    private static final int VALUE_0X33000000 = 0x33000000;
-    private static final int VALUE_0X1F000000 = 0x1F000000;
-    private static final int VALUE_20 = 20;
+    private static final float AVATAR_W_FRAC = 0.70f;
+    private static final int ROLE_OBSERVER = 3;
+    private static final int TINT_ALPHA_NIGHT = 0x33000000;
+    private static final int TINT_ALPHA_DAY = 0x1F000000;
+    private static final int CHIP_RADIUS_DP = 20;
 
     static final String TAG = "trifa.GrpPeerInfoActy";
     ImageView profile_icon = null;
@@ -118,9 +118,9 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             {
                 group_peerrole_select.setSelection(2);
             }
-            else if (peerrole == VALUE_3)
+            else if (peerrole == ROLE_OBSERVER)
             {
-                group_peerrole_select.setSelection(VALUE_3);
+                group_peerrole_select.setSelection(ROLE_OBSERVER);
             }
             else
             {
@@ -229,7 +229,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             profile_icon = (ImageView) findViewById(R.id.pi_profile_icon);
 
             // size the avatar circle to about 70% of the view width
-            int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * VALUE_0_70F);
+            int avatar_size = (int) (getResources().getDisplayMetrics().widthPixels * AVATAR_W_FRAC);
             ViewGroup.LayoutParams avatar_lp = profile_icon.getLayoutParams();
             avatar_lp.width = avatar_size;
             avatar_lp.height = avatar_size;
@@ -635,10 +635,10 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         // A soft version of the same color as chip background: keep the RGB
         // part of the role color and give it a low alpha (light: 0x1F,
         // dark: 0x33) so the chip is visible but never loud.
-        int soft_color = (role_color & 0x00FFFFFF) | (ChatUI.night(this) ? VALUE_0X33000000 : VALUE_0X1F000000);
+        int soft_color = (role_color & 0x00FFFFFF) | (ChatUI.night(this) ? TINT_ALPHA_NIGHT : TINT_ALPHA_DAY);
         GradientDrawable chip_background = new GradientDrawable();
         chip_background.setShape(GradientDrawable.RECTANGLE);
-        chip_background.setCornerRadius(dp2px(VALUE_20));
+        chip_background.setCornerRadius(dp2px(CHIP_RADIUS_DP));
         chip_background.setColor(soft_color);
         group_peerrole_text.setBackground(chip_background);
     }
