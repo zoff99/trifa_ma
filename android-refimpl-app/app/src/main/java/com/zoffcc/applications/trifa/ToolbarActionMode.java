@@ -59,7 +59,7 @@ public class ToolbarActionMode implements ActionMode.Callback
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_11 = 11;
+    private static final int SDK_HONEYCOMB = 11;
 
     private static final String TAG = "trifa.ToolbarActionMode";
 
@@ -252,7 +252,7 @@ public class ToolbarActionMode implements ActionMode.Callback
 
         //Sometimes the menu will not be visible so for that we need to set their visibility manually in this method
         //So here show action menu according to SDK Levels
-        if (Build.VERSION.SDK_INT < VALUE_11)
+        if (Build.VERSION.SDK_INT < SDK_HONEYCOMB)
         {
             MenuItemCompat.setShowAsAction(menu.findItem(R.id.action_delete), MenuItemCompat.SHOW_AS_ACTION_NEVER);
             MenuItemCompat.setShowAsAction(menu.findItem(R.id.action_copy), MenuItemCompat.SHOW_AS_ACTION_NEVER);
