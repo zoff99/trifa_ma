@@ -760,7 +760,7 @@ public class HelperFiletransfer
         //    {
         try
         {
-            long row_id = orma.insertIntoFiletransfer(f);
+            long row_id = DBHelperFiletransfer.__db__insert_filetransfer(f);
             return row_id;
         }
         catch (Exception e)

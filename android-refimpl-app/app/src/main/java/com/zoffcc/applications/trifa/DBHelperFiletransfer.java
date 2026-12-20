@@ -199,4 +199,13 @@ final class DBHelperFiletransfer
                 orderByIdDesc().
                 get(FIRST_ROW);
     }
+
+    /**
+     * inserts the row into Filetransfer.
+     * returns: the row id of the new row.
+     */
+    static long __db__insert_filetransfer(final com.zoffcc.applications.sorm.Filetransfer filetransfer_row)
+    {
+        return orma.insertIntoFiletransfer(filetransfer_row);
+    }
 }
