@@ -277,10 +277,7 @@ public class HelperFriend
     synchronized static void update_friend_in_db_status(FriendList f)
     {
         // Log.i(TAG, "update_friend_in_db_status:f=" + f);
-        orma.updateFriendList().
-                tox_public_key_stringEq(f.tox_public_key_string).
-                TOX_USER_STATUS(f.TOX_USER_STATUS).
-                execute();
+        DBHelperFriend.__db__set_friend_user_status_by_pubkey(f.tox_public_key_string, f.TOX_USER_STATUS);
         // Log.i(TAG, "update_friend_in_db_status:numrows=" + numrows);
     }
 
