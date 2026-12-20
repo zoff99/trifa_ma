@@ -143,7 +143,7 @@ public class HelperFullImport
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_800 = 800;
+    private static final int TOAST_DELAY_MS = 800;
 
     // Used only to correlate log lines belonging to one import attempt.
     private static final AtomicLong IMPORT_COUNTER = new AtomicLong(0);
@@ -1755,7 +1755,7 @@ public class HelperFullImport
                 catch (Exception e)
                 {
                     FullImportLog.error("error dialog failed: import_id=" + import_id, e);
-                    display_toast(error_text, false, VALUE_800);
+                    display_toast(error_text, false, TOAST_DELAY_MS);
                     FullImportLog.info("error toast requested: import_id=" + import_id);
                 }
             }
