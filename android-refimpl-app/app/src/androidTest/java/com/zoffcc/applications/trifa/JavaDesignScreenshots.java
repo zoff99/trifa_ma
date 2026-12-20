@@ -48,6 +48,7 @@ import static androidx.test.espresso.Espresso.openContextualActionModeOverflowMe
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.longClick;
 import static androidx.test.espresso.action.ViewActions.replaceText;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayingAtLeast;
 import static androidx.test.espresso.action.ViewActions.swipeLeft;
 import static androidx.test.espresso.action.ViewActions.swipeRight;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
@@ -255,6 +256,9 @@ public class JavaDesignScreenshots
     // ------------------------------------------------------------------
     // constants
     // ------------------------------------------------------------------
+
+    /** Espresso taps only views that are at least this many percent visible. */
+    private static final int TAP_MIN_VISIBLE_PERCENT = 90;
 
     /** Waiting for tox to get online, at most this many seconds. */
     private static final int TOX_ONLINE_MAX_SECONDS = 300;
@@ -526,7 +530,7 @@ public class JavaDesignScreenshots
         if (f == null)
         {
             // no friend in the database: fall back to the top row of the main list
-            onView(first(withId(R.id.f_name))).perform(click());
+            onView(first_visible(withId(R.id.f_name))).perform(click());
         }
         else
         {
@@ -568,7 +572,7 @@ public class JavaDesignScreenshots
     /** Taps the entry with this text in an open popup menu or bottom sheet. */
     private static void tap_text(final int string_res_id)
     {
-        onView(first(withText(string_res_id))).perform(click());
+        onView(first_visible(withText(string_res_id))).perform(click());
         wait_(WAIT_SHORT_SECONDS);
     }
 
@@ -657,7 +661,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(first(withId(R.id.f_notification_area))).perform(click());
+                onView(first_visible(withId(R.id.f_notification_area))).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("main_list_row_sheet");
                 back();
@@ -669,7 +673,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(first(withId(R.id.f_name))).perform(longClick());
+                onView(first_visible(withId(R.id.f_name))).perform(longClick());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("main_list_select_mode");
             }
@@ -702,7 +706,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(first(withId(R.id.outside_friend_info_container))).perform(swipeRight());
+                onView(first_visible(withId(R.id.outside_friend_info_container))).perform(swipeRight());
                 wait_(WAIT_UI_SECONDS);
                 shot("main_list_pinned");
             }
@@ -713,7 +717,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(first(withId(R.id.outside_friend_info_container))).perform(swipeLeft());
+                onView(first_visible(withId(R.id.outside_friend_info_container))).perform(swipeLeft());
                 wait_(WAIT_UI_SECONDS);
                 shot("main_list_unpin_sheet");
                 // answer "Unpin", so the list is as before for the next screenshots
@@ -785,7 +789,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(first(withId(R.id.m_text))).perform(click());
+                onView(first_visible(withId(R.id.m_text))).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("friend_message_sheet");
             }
@@ -807,7 +811,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(first(withId(R.id.m_text))).perform(longClick());
+                onView(first_visible(withId(R.id.m_text))).perform(longClick());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("friend_select_mode");
                 back();
@@ -848,7 +852,7 @@ public class JavaDesignScreenshots
                 onView(withId(R.id.chat_tab_voice)).perform(click());
                 wait_(WAIT_TAB_DETAILS_SECONDS);
                 // the test friend sends mp3 files, so the Voice tab has rows
-                onView(first(withText(org.hamcrest.CoreMatchers.containsString("mp3")))).perform(longClick());
+                onView(first_visible(withText(org.hamcrest.CoreMatchers.containsString("mp3")))).perform(longClick());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("friend_tab_select_mode");
                 back();
@@ -1192,7 +1196,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(first(withId(R.id.m_text))).perform(click());
+                onView(first_visible(withId(R.id.m_text))).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("group_message_sheet");
             }
@@ -1214,7 +1218,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(first(withId(R.id.m_text))).perform(longClick());
+                onView(first_visible(withId(R.id.m_text))).perform(longClick());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("group_select_mode");
                 back();
@@ -1297,7 +1301,7 @@ public class JavaDesignScreenshots
             public void run()
             {
                 // only picks the row: the invite is sent only with the button, which is not pressed
-                onView(first(withId(R.id.textViewName))).perform(click());
+                onView(first_visible(withId(R.id.textViewName))).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("group_invite_picker_picked");
                 back();
@@ -1347,7 +1351,7 @@ public class JavaDesignScreenshots
             public void run()
             {
                 // only picks the row: it is sent only with the button, which is not pressed
-                onView(first(withId(R.id.textViewName))).perform(click());
+                onView(first_visible(withId(R.id.textViewName))).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("share_text_picker_picked");
             }
@@ -1484,7 +1488,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(first(withId(R.id.m_text))).perform(click());
+                onView(first_visible(withId(R.id.m_text))).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("dark_group_message_sheet");
                 back();
@@ -1509,7 +1513,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(first(withId(R.id.m_text))).perform(click());
+                onView(first_visible(withId(R.id.m_text))).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("dark_friend_message_sheet");
                 back();
@@ -1534,7 +1538,7 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(first(withId(R.id.f_notification_area))).perform(click());
+                onView(first_visible(withId(R.id.f_notification_area))).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("dark_main_list_row_sheet");
                 back();
@@ -1547,7 +1551,7 @@ public class JavaDesignScreenshots
             public void run()
             {
                 start_share("text/plain", "Look at this " + SEARCH_WORD + ": " + EXAMPLE_LINK, null);
-                onView(first(withId(R.id.textViewName))).perform(click());
+                onView(first_visible(withId(R.id.textViewName))).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("dark_share_picker_picked");
             }
@@ -1568,6 +1572,16 @@ public class JavaDesignScreenshots
     }
 
     // 1. Add this helper method to your test class
+    /**
+     * The first matching view that is (almost) fully on the screen.
+     * Espresso only taps or swipes a view that is at least 90 percent visible.
+     * In a scrolled list the first match is often cut at the top, so skip those.
+     */
+    public static Matcher<View> first_visible(final Matcher<View> matcher)
+    {
+        return first(allOf(matcher, isDisplayingAtLeast(TAP_MIN_VISIBLE_PERCENT)));
+    }
+
     public static <T> Matcher<T> first(final Matcher<T> matcher) {
         return new BaseMatcher<T>() {
             boolean isFirst = true;
