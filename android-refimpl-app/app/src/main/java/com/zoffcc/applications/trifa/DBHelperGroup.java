@@ -92,4 +92,20 @@ final class DBHelperGroup
                 group_identifierEq(group_identifier).
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from GroupPeerDB
+     * where group_identifier = ? and tox_group_peer_pubkey = ?
+     * returns: the first matching row. throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.GroupPeerDB __db__get_group_peer_by_group_id_and_peer_pubkey(
+            final String group_identifier,
+            final String tox_group_peer_pubkey)
+    {
+        return orma.selectFromGroupPeerDB().
+                group_identifierEq(group_identifier).
+                tox_group_peer_pubkeyEq(tox_group_peer_pubkey).
+                toList().
+                get(FIRST_ROW);
+    }
 }

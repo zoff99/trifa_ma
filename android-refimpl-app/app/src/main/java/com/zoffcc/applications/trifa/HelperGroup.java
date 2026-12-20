@@ -457,8 +457,7 @@ public class HelperGroup
             GroupPeerDB peer_from_db = null;
             try
             {
-                peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(group_identifier).
-                        tox_group_peer_pubkeyEq(group_peer_pubkey).toList().get(0);
+                peer_from_db = (GroupPeerDB) DBHelperGroup.__db__get_group_peer_by_group_id_and_peer_pubkey(group_identifier, group_peer_pubkey);
 
                 if ((peer_from_db.peer_name!= null) && (peer_from_db.peer_name.length() > 0))
                 {
@@ -918,8 +917,7 @@ public class HelperGroup
     {
         try
         {
-            final int peer_role = orma.selectFromGroupPeerDB().group_identifierEq(group_identifier.toLowerCase()).
-                    tox_group_peer_pubkeyEq(group_peer_pubkey).toList().get(0).Tox_Group_Role;
+            final int peer_role = DBHelperGroup.__db__get_group_peer_by_group_id_and_peer_pubkey(group_identifier.toLowerCase(), group_peer_pubkey).Tox_Group_Role;
             if (peer_role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value)
             {
                 return true;

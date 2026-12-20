@@ -61,7 +61,6 @@ import static com.zoffcc.applications.trifa.MainActivity.tox_group_mod_kick_peer
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_get_connection_status;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mod_set_role;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_get_role;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 
 public class GroupPeerInfoActivity extends AppCompatActivity
 {
@@ -209,8 +208,7 @@ public class GroupPeerInfoActivity extends AppCompatActivity
             peer_first_join_text.setText(R.string.group_peer_unknown);
             try
             {
-               GroupPeerDB peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(group_id).
-                        tox_group_peer_pubkeyEq(peer_pubkey).toList().get(0);
+               GroupPeerDB peer_from_db = (GroupPeerDB) DBHelperGroup.__db__get_group_peer_by_group_id_and_peer_pubkey(group_id, peer_pubkey);
                 peer_first_join_text.setText(long_date_time_format(peer_from_db.first_join_timestamp));
             }
             catch (Exception e)

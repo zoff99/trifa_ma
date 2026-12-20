@@ -2148,7 +2148,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                     GroupPeerDB peer_from_db = null;
                     try
                     {
-                        peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
+                        peer_from_db = (GroupPeerDB) DBHelperGroup.__db__get_group_peer_by_group_id_and_peer_pubkey(group_id, peer_pubkey_temp);
                     }
                     catch (Exception e)
                     {
@@ -2233,7 +2233,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                         GroupPeerDB peer_from_db = null;
                         try
                         {
-                            peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
+                            peer_from_db = (GroupPeerDB) DBHelperGroup.__db__get_group_peer_by_group_id_and_peer_pubkey(group_id, peer_pubkey_temp);
                         }
                         catch (Exception e)
                         {
@@ -2440,8 +2440,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         {
             try
             {
-                peer_from_db = (GroupPeerDB) orma.selectFromGroupPeerDB().group_identifierEq(
-                        group_id).tox_group_peer_pubkeyEq(peer_pubkey_temp).toList().get(0);
+                peer_from_db = (GroupPeerDB) DBHelperGroup.__db__get_group_peer_by_group_id_and_peer_pubkey(group_id, peer_pubkey_temp);
             }
             catch (Exception e)
             {
