@@ -242,4 +242,20 @@ final class DBHelperConference
                 name(new_name).
                 execute();
     }
+
+    /**
+     * update ConferenceDB
+     * set notification_silent
+     * where conference_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_conference_notification_silent_by_conference_id(
+            final String conference_identifier,
+            final boolean new_notification_silent)
+    {
+        orma.updateConferenceDB().
+                conference_identifierEq(conference_identifier).
+                notification_silent(new_notification_silent).
+                execute();
+    }
 }

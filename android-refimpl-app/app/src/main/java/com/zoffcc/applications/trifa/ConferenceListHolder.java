@@ -302,8 +302,7 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
         if (!this.conference.notification_silent)
         {
             this.conference.notification_silent = true;
-            orma.updateConferenceDB().conference_identifierEq(this.conference.conference_identifier).
-                    notification_silent(this.conference.notification_silent).execute();
+            DBHelperConference.__db__set_conference_notification_silent_by_conference_id(this.conference.conference_identifier, this.conference.notification_silent);
 
             final Drawable d_notification = new IconicsDrawable(context).
                     icon(GoogleMaterial.Icon.gmd_notifications_off).
@@ -316,8 +315,7 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
         else
         {
             this.conference.notification_silent = false;
-            orma.updateConferenceDB().conference_identifierEq(this.conference.conference_identifier).
-                    notification_silent(this.conference.notification_silent).execute();
+            DBHelperConference.__db__set_conference_notification_silent_by_conference_id(this.conference.conference_identifier, this.conference.notification_silent);
 
             final Drawable d_notification = new IconicsDrawable(context).
                     icon(GoogleMaterial.Icon.gmd_notifications_active).
