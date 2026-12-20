@@ -663,10 +663,7 @@ public class HelperGroup
     {
         try
         {
-            orma.updateGroupDB().
-                    group_identifierEq(group_identifier.toLowerCase()).
-                    privacy_state(a_TOX_GROUP_PRIVACY_STATE).
-                    execute();
+            DBHelperGroup.__db__set_group_privacy_state_by_group_id(group_identifier.toLowerCase(), a_TOX_GROUP_PRIVACY_STATE);
         }
         catch (Exception ignored)
         {

@@ -322,4 +322,18 @@ final class DBHelperGroup
                 tox_group_number(new_tox_group_number).
                 execute();
     }
+
+    /**
+     * update GroupDB
+     * set privacy_state
+     * where group_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_privacy_state_by_group_id(final String group_identifier, final int new_privacy_state)
+    {
+        orma.updateGroupDB().
+                group_identifierEq(group_identifier).
+                privacy_state(new_privacy_state).
+                execute();
+    }
 }
