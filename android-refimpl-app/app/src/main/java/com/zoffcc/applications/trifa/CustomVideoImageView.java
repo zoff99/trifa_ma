@@ -17,9 +17,9 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_90 = 90;
-    private static final int VALUE_270 = 270;
-    private static final int VALUE_180 = 180;
+    private static final int ROT_90 = 90;
+    private static final int ROT_270 = 270;
+    private static final int ROT_180 = 180;
 
     private static final String TAG = "trifa.CustomVImgVw";
     private static Matrix matrix = new Matrix();
@@ -113,20 +113,20 @@ public class CustomVideoImageView extends androidx.appcompat.widget.AppCompatIma
                 {
                     int rot_needed = 0;
 
-                    if (device_orientation == VALUE_90)
+                    if (device_orientation == ROT_90)
                     {
                         Log.i(TAG, "rot_dev:270");
-                        rot_needed = VALUE_270;
+                        rot_needed = ROT_270;
                     }
-                    else if (device_orientation == VALUE_270)
+                    else if (device_orientation == ROT_270)
                     {
                         Log.i(TAG, "rot_dev:90");
-                        rot_needed = VALUE_90;
+                        rot_needed = ROT_90;
                     }
-                    else if (device_orientation == VALUE_180)
+                    else if (device_orientation == ROT_180)
                     {
                         Log.i(TAG, "rot_dev:180");
-                        rot_needed = VALUE_180;
+                        rot_needed = ROT_180;
                     }
                     else
                     {
