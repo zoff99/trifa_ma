@@ -505,4 +505,20 @@ final class DBHelperMessage
                 filename_fullpath(new_filename_fullpath).
                 execute();
     }
+
+    /**
+     * update Message
+     * set filetransfer_id
+     * where filetransfer_id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_filetransfer_id_by_filetransfer_id(
+            final long filetransfer_id,
+            final long new_filetransfer_id)
+    {
+        orma.updateMessage().
+                filetransfer_idEq(filetransfer_id).
+                filetransfer_id(new_filetransfer_id).
+                execute();
+    }
 }

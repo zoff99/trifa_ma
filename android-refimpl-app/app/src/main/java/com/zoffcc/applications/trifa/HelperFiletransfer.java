@@ -471,7 +471,7 @@ public class HelperFiletransfer
     {
         try
         {
-            orma.updateMessage().filetransfer_idEq(filetransfer_id).filetransfer_id(ft_id).execute();
+            DBHelperMessage.__db__set_message_filetransfer_id_by_filetransfer_id(filetransfer_id, ft_id);
         }
         catch (Exception e)
         {
