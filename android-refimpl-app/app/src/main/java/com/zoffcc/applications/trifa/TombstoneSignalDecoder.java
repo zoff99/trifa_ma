@@ -9,10 +9,10 @@ public class TombstoneSignalDecoder
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int BUFFER_SIZE_4096 = 4096;
-    private static final int VALUE_16384 = 16384;
-    private static final int VALUE_200 = 200;
-    private static final int VALUE_3 = 3;
-    private static final int VALUE_10 = 10;
+    private static final int HEADER_BYTES_MAX = 16384;
+    private static final int LOG_TEXT_MAX = 200;
+    private static final int SIG_NAME_LEN_MIN = 3;
+    private static final int SIG_NAME_LEN_MAX = 10;
 
     private static final String TAG = "SignalDecoder";
 
@@ -28,7 +28,7 @@ public class TombstoneSignalDecoder
             while ((bytesRead = is.read(buffer)) != -1)
             {
                 baos.write(buffer, 0, bytesRead);
-                if (!(baos.size() > VALUE_16384))
+                if (!(baos.size() > HEADER_BYTES_MAX))
                 {
                     continue;
                 }
@@ -67,7 +67,7 @@ public class TombstoneSignalDecoder
         }
 
         String flatText = textBuilder.toString().trim();
-        Log.d(TAG, "Dumped Header Strings: \"" + (flatText.length() > VALUE_200 ? flatText.substring(0, VALUE_200) + "..." : flatText) + "\"");
+        Log.d(TAG, "Dumped Header Strings: \"" + (flatText.length() > LOG_TEXT_MAX ? flatText.substring(0, LOG_TEXT_MAX) + "..." : flatText) + "\"");
 
         String signalName = "UNKNOWN";
         String codeName = "";
@@ -94,7 +94,7 @@ public class TombstoneSignalDecoder
         {
             for (String token : tokens)
             {
-                if (!(token.startsWith("SIG") && token.length() > VALUE_3 && token.length() < VALUE_10))
+                if (!(token.startsWith("SIG") && token.length() > SIG_NAME_LEN_MIN && token.length() < SIG_NAME_LEN_MAX))
                 {
                     continue;
                 }
