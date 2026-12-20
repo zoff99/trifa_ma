@@ -11,7 +11,7 @@ public class ConversationDateHeader extends HeaderViewHolder
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int ANIM_MS = 100;
-    private static final int DELAY_MS_400 = 400;
+    private static final int HIDE_DELAY_MS = 400;
 
 
     private final Animation animateIn;
@@ -57,6 +57,6 @@ public class ConversationDateHeader extends HeaderViewHolder
                     ViewUtil.animateOut(tv, animateOut, View.GONE);
                 }
             }
-        }, DELAY_MS_400);
+        }, HIDE_DELAY_MS);
     }
 }
