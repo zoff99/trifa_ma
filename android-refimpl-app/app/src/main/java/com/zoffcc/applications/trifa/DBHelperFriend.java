@@ -441,4 +441,18 @@ final class DBHelperFriend
                 ip_addr_str(new_ip_addr_str).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set is_relay
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_is_relay_by_pubkey(final String tox_public_key_string, final boolean new_is_relay)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                is_relay(new_is_relay).
+                execute();
+    }
 }

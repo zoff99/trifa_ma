@@ -129,8 +129,7 @@ public class HelperRelay
                     // friend exists -> update
                     try
                     {
-                        orma.updateFriendList().tox_public_key_stringEq(relay_public_key_string).is_relay(
-                                true).execute();
+                        DBHelperFriend.__db__set_friend_is_relay_by_pubkey(relay_public_key_string, true);
                     }
                     catch (Exception e2)
                     {
@@ -156,8 +155,7 @@ public class HelperRelay
             {
                 try
                 {
-                    orma.updateFriendList().tox_public_key_stringEq(friend_current_relay_pubkey).is_relay(
-                            false).execute();
+                    DBHelperFriend.__db__set_friend_is_relay_by_pubkey(friend_current_relay_pubkey, false);
                 }
                 catch (Exception e1)
                 {
@@ -603,7 +601,7 @@ public class HelperRelay
                 orma.insertIntoRelayListDB(new_relay);
                 // Log.i(TAG, "friend_as_relay_own_in_db:+ADD own relay+");
                 // friend exists -> update
-                orma.updateFriendList().tox_public_key_stringEq(friend_public_key).is_relay(true).execute();
+                DBHelperFriend.__db__set_friend_is_relay_by_pubkey(friend_public_key, true);
                 // Log.i(TAG, "friend_as_relay_own_in_db:+UPDATE friend+");
                 ret = true;
             }
@@ -629,7 +627,7 @@ public class HelperRelay
             {
                 try
                 {
-                    orma.updateFriendList().tox_public_key_stringEq(friend_relay_pubkey).is_relay(false).execute();
+                    DBHelperFriend.__db__set_friend_is_relay_by_pubkey(friend_relay_pubkey, false);
                 }
                 catch (Exception e3)
                 {
@@ -680,8 +678,7 @@ public class HelperRelay
             {
                 orma.deleteFromRelayListDB().tox_public_key_stringEq(rl.get(0).tox_public_key_string).execute();
                 // friend exists -> update
-                orma.updateFriendList().tox_public_key_stringEq(rl.get(0).tox_public_key_string).is_relay(
-                        false).execute();
+                DBHelperFriend.__db__set_friend_is_relay_by_pubkey(rl.get(0).tox_public_key_string, false);
                 // Log.i(TAG, "remove_own_relay_in_db:+UPDATE friend+");
                 ret = true;
             }
