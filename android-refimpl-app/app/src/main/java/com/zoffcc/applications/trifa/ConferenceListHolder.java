@@ -62,7 +62,7 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_99 = 99;
+    private static final int BADGE_MAX = 99;
 
     private static final String TAG = "trifa.ConferenceLstHldr";
 
@@ -123,7 +123,7 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
 
             if (new_messages_count > 0)
             {
-                if (new_messages_count > VALUE_99)
+                if (new_messages_count > BADGE_MAX)
                 {
                     unread_count.setText("+"); //("∞");
                 }
