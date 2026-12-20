@@ -48,7 +48,7 @@ public class AudioReceiver extends Thread
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int SLEEP_MS_DEF = 50;
     private static final int SAMPLE_RATE = 48000;
-    private static final int SLEEP_MS_300 = 300;
+    private static final int IDLE_SLEEP_MS = 300;
     private static final int BUF_SIZE_MIN = 20;
     private static final int ITER_MS_LOW = 20;
     private static final int FACTOR_SLOW = 20;
@@ -109,7 +109,7 @@ public class AudioReceiver extends Thread
             {
                 try
                 {
-                    Thread.sleep(SLEEP_MS_300);
+                    Thread.sleep(IDLE_SLEEP_MS);
                 }
                 catch (Exception e)
                 {
