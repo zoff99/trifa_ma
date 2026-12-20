@@ -315,7 +315,7 @@ public class HelperFiletransfer
     {
         try
         {
-            orma.updateFiletransfer().idEq(filetransfer_id).ft_outgoing_started(true).execute();
+            DBHelperFiletransfer.__db__set_filetransfer_ft_outgoing_started_by_id(filetransfer_id, true);
         }
         catch (Exception e)
         {

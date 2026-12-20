@@ -307,4 +307,18 @@ final class DBHelperFiletransfer
                 state(new_state).
                 execute();
     }
+
+    /**
+     * update Filetransfer
+     * set ft_outgoing_started
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_filetransfer_ft_outgoing_started_by_id(final long id, final boolean new_ft_outgoing_started)
+    {
+        orma.updateFiletransfer().
+                idEq(id).
+                ft_outgoing_started(new_ft_outgoing_started).
+                execute();
+    }
 }
