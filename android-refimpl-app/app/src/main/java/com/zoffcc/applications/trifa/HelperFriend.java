@@ -765,8 +765,7 @@ public class HelperFriend
                 try
                 {
                     long file_id = i1.next().id;
-                    long msg_id = orma.selectFromMessage().filedb_idEq(file_id).directionEq(0).
-                            tox_friendpubkeyEq(friend_pubkey).get(0).id;
+                    long msg_id = DBHelperMessage.__db__get_message_by_filedb_id_direction_and_friend_row(file_id, 0, friend_pubkey).id;
                     MainActivity.selected_messages.add(msg_id);
                     MainActivity.selected_messages_incoming_file.add(msg_id);
                 }

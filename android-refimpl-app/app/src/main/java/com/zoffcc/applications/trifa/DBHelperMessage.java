@@ -165,4 +165,21 @@ final class DBHelperMessage
                 tox_friendpubkeyEq(tox_friendpubkey).
                 execute();
     }
+
+    /**
+     * select from Message
+     * where filedb_id = ? and direction = ? and tox_friendpubkey = ?
+     * returns: the first matching row (read with "limit 0,1"). throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.Message __db__get_message_by_filedb_id_direction_and_friend_row(
+            final long filedb_id,
+            final int direction,
+            final String tox_friendpubkey)
+    {
+        return orma.selectFromMessage().
+                filedb_idEq(filedb_id).
+                directionEq(direction).
+                tox_friendpubkeyEq(tox_friendpubkey).
+                get(FIRST_ROW);
+    }
 }
