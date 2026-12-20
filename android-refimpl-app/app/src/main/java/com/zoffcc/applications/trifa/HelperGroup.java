@@ -124,7 +124,7 @@ public class HelperGroup
     private static final int HDR_BYTE_6 = 0x35;
     private static final int KEY_OR_HASH_BYTES = 32;
     private static final int FILENAME_BYTES_MAX = 255;
-    private static final int BUFFER_SIZE_1024 = 1024;
+    private static final int IMAGE_READ_BUF_BYTES = 1024;
     private static final int SHRINK_W_START = 800;
     private static final int SHRINK_W_STEP = 20;
     private static final int SHRINK_W_MIN = 30;
@@ -1479,7 +1479,7 @@ public class HelperGroup
             try
             {
                 is = new java.io.FileInputStream(img_file);
-                byte[] buffer = new byte[BUFFER_SIZE_1024];
+                byte[] buffer = new byte[IMAGE_READ_BUF_BYTES];
                 int length;
 
                 while ((length = is.read(buffer)) > 0)
