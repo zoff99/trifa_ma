@@ -34,9 +34,9 @@ public class HelperCall
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_100 = 100;
-    private static final int VALUE_20 = 20;
-    private static final int VALUE_250 = 250;
+    private static final int PERCENT_MAX = 100;
+    private static final int LOG_FIRST_N = 20;
+    private static final int LOG_EVERY_N = 250;
 
     private static final String TAG = "trifa.HelperCall";
 
@@ -108,9 +108,9 @@ public class HelperCall
                 percent = 0;
             }
 
-            if (percent > VALUE_100)
+            if (percent > PERCENT_MAX)
             {
-                percent = VALUE_100;
+                percent = PERCENT_MAX;
             }
 
             call.play_gain_percent = percent;
@@ -308,7 +308,7 @@ public class HelperCall
         {
             audio_log_counter++;
 
-            if ((audio_log_counter > VALUE_20) && ((audio_log_counter % VALUE_250) != 0))
+            if ((audio_log_counter > LOG_FIRST_N) && ((audio_log_counter % LOG_EVERY_N) != 0))
             {
                 return;
             }
@@ -868,7 +868,7 @@ public class HelperCall
             call.call_init_timestamp = System.currentTimeMillis();
 
             native_set_call_slot(friend_number, slot);
-            set_call_play_gain(call, VALUE_100);
+            set_call_play_gain(call, PERCENT_MAX);
             update_av_active_flag();
 
             Log.i(TAG, "second incoming call: ringing in slot " + slot + " name=" + call.friend_alias_name);
@@ -1016,7 +1016,7 @@ public class HelperCall
             call.call_init_timestamp = System.currentTimeMillis();
 
             native_set_call_slot(friend_number, slot);
-            set_call_play_gain(call, VALUE_100);
+            set_call_play_gain(call, PERCENT_MAX);
             update_av_active_flag();
 
             if (!place_call(call))
