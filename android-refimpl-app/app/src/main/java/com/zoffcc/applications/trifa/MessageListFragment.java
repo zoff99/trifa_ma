@@ -1014,12 +1014,7 @@ public class MessageListFragment extends Fragment
         int c = 0;
         if (show_only_files)
         {
-            c = orma.selectFromMessage().
-                    tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
-                    TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
-                    orderBySent_timestampAsc().
-                    orderBySent_timestamp_msAsc().
-                    count();
+            c = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_msg_type_sorted(tox_friend_get_public_key__wrapper(current_friendnum), TRIFA_MSG_FILE.value);
         }
         else
         {

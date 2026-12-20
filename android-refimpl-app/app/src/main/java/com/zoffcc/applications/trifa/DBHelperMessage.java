@@ -102,4 +102,22 @@ final class DBHelperMessage
                 msg_id_hashEq(msg_id_hash).
                 count();
     }
+
+    /**
+     * select from Message
+     * where tox_friendpubkey = ? and TRIFA_MESSAGE_TYPE = ?
+     * order by sent_timestamp asc, sent_timestamp_ms asc
+     * returns: the number of matching rows.
+     */
+    static int __db__count_messages_by_friend_pubkey_and_msg_type_sorted(
+            final String tox_friendpubkey,
+            final int TRIFA_MESSAGE_TYPE)
+    {
+        return orma.selectFromMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                TRIFA_MESSAGE_TYPEEq(TRIFA_MESSAGE_TYPE).
+                orderBySent_timestampAsc().
+                orderBySent_timestamp_msAsc().
+                count();
+    }
 }
