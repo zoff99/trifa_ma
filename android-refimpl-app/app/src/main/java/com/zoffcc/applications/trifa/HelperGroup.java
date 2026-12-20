@@ -866,7 +866,7 @@ public class HelperGroup
                 p.last_update_timestamp = System.currentTimeMillis();
                 p.first_join_timestamp = System.currentTimeMillis();
                 p.Tox_Group_Role = aTox_Group_Role;
-                orma.insertIntoGroupPeerDB(p);
+                DBHelperGroup.__db__insert_group_peer(p);
                 MainActivity.group_peer_db_write_version.incrementAndGet();
             }
             // Log.i(TAG, "add_group_peer_to_db:" + orma.selectFromGroupPeerDB().count());

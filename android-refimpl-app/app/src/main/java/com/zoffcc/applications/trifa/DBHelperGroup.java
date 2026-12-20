@@ -132,4 +132,13 @@ final class DBHelperGroup
     {
         return orma.insertIntoGroupDB(group_row);
     }
+
+    /**
+     * inserts the row into GroupPeerDB.
+     * returns: the row id of the new row.
+     */
+    static long __db__insert_group_peer(final com.zoffcc.applications.sorm.GroupPeerDB grouppeer_row)
+    {
+        return orma.insertIntoGroupPeerDB(grouppeer_row);
+    }
 }
