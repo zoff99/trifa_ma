@@ -32,16 +32,17 @@ public class HistoryChartActivity extends AppCompatActivity
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_0XFF121212 = 0xFF121212;
-    private static final int VALUE_20 = 20;
-    private static final int VALUE_0XDD121212 = 0xDD121212;
-    private static final int VALUE_6 = 6;
-    private static final int VALUE_10 = 10;
-    private static final float VALUE_9F = 9f;
-    private static final int VALUE_0XFF1976D2 = 0xFF1976D2;
-    private static final int VALUE_16 = 16;
-    private static final int VALUE_100 = 100;
-    private static final float VALUE_0_5F = 0.5f;
+    private static final int BG_COLOR = 0xFF121212;
+    private static final int SCROLL_EDGE_PX = 20;
+    private static final int LEGEND_BG_COLOR = 0xDD121212;
+    private static final int LEGEND_PAD_DP = 6;
+    private static final int LEGEND_BOX_DP = 10;
+    private static final int LEGEND_MARGIN_DP = 10;
+    private static final float LEGEND_TEXT_SP = 9f;
+    private static final int FAB_COLOR = 0xFF1976D2;
+    private static final int FAB_MARGIN_DP = 16;
+    private static final int PNG_QUALITY = 100;
+    private static final float ROUND_HALF = 0.5f;
     private static final int DELAY_MS_5000 = 5000;
 
     private static final int REQ_PICK_TREE = 0x51;
@@ -132,14 +133,14 @@ public class HistoryChartActivity extends AppCompatActivity
             fabExport.setTooltipText(getString(R.string.stats_export_tooltip));
         }
         fabExport.setContentDescription(getString(R.string.stats_export_tooltip));
-        fabExport.setBackgroundTintList(android.content.res.ColorStateList.valueOf(VALUE_0XFF1976D2));
+        fabExport.setBackgroundTintList(android.content.res.ColorStateList.valueOf(FAB_COLOR));
         fabExport.setImageTintList(android.content.res.ColorStateList.valueOf(Color.WHITE));
 
         FrameLayout.LayoutParams fabParams = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
                                                                           FrameLayout.LayoutParams.WRAP_CONTENT);
         fabParams.gravity = Gravity.BOTTOM | Gravity.END;
-        fabParams.rightMargin = dp(VALUE_16);
-        fabParams.bottomMargin = dp(VALUE_16);
+        fabParams.rightMargin = dp(FAB_MARGIN_DP);
+        fabParams.bottomMargin = dp(FAB_MARGIN_DP);
         fabExport.setLayoutParams(fabParams);
 
         fabExport.setOnClickListener(v -> onExportClicked());
@@ -160,10 +161,10 @@ public class HistoryChartActivity extends AppCompatActivity
     {
         try
         {
-            rootLayout.setBackgroundColor(VALUE_0XFF121212);
+            rootLayout.setBackgroundColor(BG_COLOR);
 
             scrollView = new LockableHorizontalScrollView(this);
-            scrollView.setBackgroundColor(VALUE_0XFF121212);
+            scrollView.setBackgroundColor(BG_COLOR);
 
             chartView = new HistoryChartView(this);
 
@@ -193,7 +194,7 @@ public class HistoryChartActivity extends AppCompatActivity
                         {
                             int maxScroll = Math.max(0, chartView.getWidth() - scrollView.getWidth());
                             int currentScroll = scrollView.getScrollX();
-                            if (currentScroll < maxScroll - VALUE_20)
+                            if (currentScroll < maxScroll - SCROLL_EDGE_PX)
                             {
                                 userScrolledAway = true;
                                 targetTimestamp = chartView.getTimestampAtX(currentScroll);
@@ -234,7 +235,7 @@ public class HistoryChartActivity extends AppCompatActivity
                 int maxScroll = Math.max(0, chartView.getWidth() - scrollView.getWidth());
                 int currentScroll = scrollView.getScrollX();
 
-                if (currentScroll < maxScroll - VALUE_20)
+                if (currentScroll < maxScroll - SCROLL_EDGE_PX)
                 {
                     userScrolledAway = true;
                     // pin to the exact timestamp currently at the left edge of the viewport
@@ -277,8 +278,8 @@ public class HistoryChartActivity extends AppCompatActivity
             };
 
             legendContainer.setOrientation(LinearLayout.VERTICAL);
-            legendContainer.setBackgroundColor(VALUE_0XDD121212);
-            legendContainer.setPadding(dp(VALUE_6), dp(VALUE_6), dp(VALUE_6), dp(VALUE_6)); // Tighter container padding
+            legendContainer.setBackgroundColor(LEGEND_BG_COLOR);
+            legendContainer.setPadding(dp(LEGEND_PAD_DP), dp(LEGEND_PAD_DP), dp(LEGEND_PAD_DP), dp(LEGEND_PAD_DP)); // Tighter container padding
 
             TRIFAGlobals.APP_STATE[] allStates = TRIFAGlobals.APP_STATE.values();
             java.util.Arrays.sort(allStates, (a, b) -> Integer.compare(b.value, a.value));
@@ -289,7 +290,7 @@ public class HistoryChartActivity extends AppCompatActivity
                 statesToShow[i] = allStates[i].value;
             }
 
-            int boxSize = dp(VALUE_10); // Smaller color boxes to match the text
+            int boxSize = dp(LEGEND_BOX_DP); // Smaller color boxes to match the text
             for (int state : statesToShow)
             {
                 LinearLayout row = new LinearLayout(this);
@@ -299,7 +300,7 @@ public class HistoryChartActivity extends AppCompatActivity
 
                 View box = new View(this);
                 LinearLayout.LayoutParams boxParams = new LinearLayout.LayoutParams(boxSize, boxSize);
-                boxParams.rightMargin = dp(VALUE_6);
+                boxParams.rightMargin = dp(LEGEND_PAD_DP);
                 box.setLayoutParams(boxParams);
                 box.setBackgroundColor(TRIFAGlobals.APP_STATE.getColorForState(state));
 
@@ -307,7 +308,7 @@ public class HistoryChartActivity extends AppCompatActivity
                 String name = TRIFAGlobals.APP_STATE.value_str(state).replace("STATE_", "").replace("_", " ");
                 label.setText(name);
                 label.setTextColor(Color.parseColor("#DDDDDD"));
-                label.setTextSize(VALUE_9F); // Smaller font
+                label.setTextSize(LEGEND_TEXT_SP); // Smaller font
                 label.setIncludeFontPadding(false); // Removes extra hidden vertical font padding
 
                 row.addView(box);
@@ -318,8 +319,8 @@ public class HistoryChartActivity extends AppCompatActivity
             FrameLayout.LayoutParams legendParams = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
                                                                                  FrameLayout.LayoutParams.WRAP_CONTENT);
             legendParams.gravity = Gravity.BOTTOM | Gravity.START;
-            legendParams.bottomMargin = dp(VALUE_10);
-            legendParams.leftMargin = dp(VALUE_10);
+            legendParams.bottomMargin = dp(LEGEND_MARGIN_DP);
+            legendParams.leftMargin = dp(LEGEND_MARGIN_DP);
 
             rootLayout.addView(legendContainer, legendParams);
         }
@@ -364,7 +365,7 @@ public class HistoryChartActivity extends AppCompatActivity
         exportView.layout(0, 0, w, contentH);
 
         final Bitmap bmp = Bitmap.createBitmap(w, contentH, Bitmap.Config.ARGB_8888);
-        bmp.eraseColor(VALUE_0XFF121212);
+        bmp.eraseColor(BG_COLOR);
         Canvas c = new Canvas(bmp);
         exportView.draw(c);
 
@@ -425,7 +426,7 @@ public class HistoryChartActivity extends AppCompatActivity
                             postUi(() -> toast(getString(R.string.export_failed_no_stream)));
                             return;
                         }
-                        bmp.compress(Bitmap.CompressFormat.PNG, VALUE_100, os);
+                        bmp.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, os);
                         os.flush();
                     }
 
@@ -484,7 +485,7 @@ public class HistoryChartActivity extends AppCompatActivity
 
     private int dp(int v)
     {
-        return (int) (v * getResources().getDisplayMetrics().density + VALUE_0_5F);
+        return (int) (v * getResources().getDisplayMetrics().density + ROUND_HALF);
     }
 
     private void postUi(Runnable r)
