@@ -23,12 +23,12 @@ public class BitmapHelper
 {
     private static final String TAG = "trifa.BitmapHelper";
 
-    private static final int VALUE_90 = 90;
-    private static final int VALUE_180 = 180;
-    private static final int VALUE_270 = 270;
-    private static final float VALUE_12F = 12f;
-    private static final float VALUE_16F = 16f;
-    private static final int VALUE_7 = 7;
+    private static final int ROT_90 = 90;
+    private static final int ROT_180 = 180;
+    private static final int ROT_270 = 270;
+    private static final float GLOW_RADIUS = 12f;
+    private static final float GLOW_RADIUS_BIG = 16f;
+    private static final int DOT_OUTLINE_PX = 7;
 
     public static boolean need_rotate_image_to_exif(Bitmap bitmap, String filename_with_path)
     {
@@ -71,13 +71,13 @@ public class BitmapHelper
             switch (orientation)
             {
                 case ExifInterface.ORIENTATION_ROTATE_90:
-                    matrix.postRotate(VALUE_90);
+                    matrix.postRotate(ROT_90);
                     break;
                 case ExifInterface.ORIENTATION_ROTATE_180:
-                    matrix.postRotate(VALUE_180);
+                    matrix.postRotate(ROT_180);
                     break;
                 case ExifInterface.ORIENTATION_ROTATE_270:
-                    matrix.postRotate(VALUE_270);
+                    matrix.postRotate(ROT_270);
                     break;
                 default:
                     return bitmap;
@@ -213,11 +213,11 @@ public class BitmapHelper
         // --- 1. soft glow around the icon -------------------------------
         Bitmap alpha = Bitmap.createScaledBitmap(source.extractAlpha(), icon_size, icon_size, true);
         Paint glow_paint = new Paint();
-        float glow_radius = VALUE_12F;
+        float glow_radius = GLOW_RADIUS;
         if (HelperGeneric.is_nightmode_active(c))
         {
             // on a dark background the glow has to be a bit wider
-            glow_radius = VALUE_16F;
+            glow_radius = GLOW_RADIUS_BIG;
         }
         glow_paint.setMaskFilter(new BlurMaskFilter(glow_radius, BlurMaskFilter.Blur.OUTER));
         glow_paint.setColor(blur_color);
@@ -236,7 +236,7 @@ public class BitmapHelper
         Paint dot_outline = new Paint(Paint.ANTI_ALIAS_FLAG);
         dot_outline.setStyle(Paint.Style.FILL);
         dot_outline.setColor(ContextCompat.getColor(c, R.color.main_list_header));
-        canvas.drawCircle(dot_center_x, dot_center_y, dot_radius + VALUE_7, dot_outline);
+        canvas.drawCircle(dot_center_x, dot_center_y, dot_radius + DOT_OUTLINE_PX, dot_outline);
 
         Paint dot_paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         dot_paint.setStyle(Paint.Style.FILL);
