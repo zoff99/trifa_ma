@@ -196,7 +196,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     private static final int RAIL_SLIDE_DP = 24;
     private static final int RAIL_CLOSE_MS = 140;
     private static final float HANDLE_ALPHA = 0.9f;
-    private static final int DELAY_MS_50 = 50;
+    private static final int BUBBLE_RETRY_MS = 50;
 
     static final int FRONT_CAMERA_USED = 1;
     static final int BACK_CAMERA_USED = 2;
@@ -5018,7 +5018,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                         {
                             position_volume_percent_bubble();
                         }
-                    }, DELAY_MS_50);
+                    }, BUBBLE_RETRY_MS);
                 }
                 return;
             }
