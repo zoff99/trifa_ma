@@ -164,4 +164,17 @@ final class DBHelperGroup
         return orma.selectFromGroupDB().
                 toList();
     }
+
+    /**
+     * select from GroupDB
+     * where group_identifier = ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.GroupDB> __db__list_groups_by_group_id(
+            final String group_identifier)
+    {
+        return orma.selectFromGroupDB().
+                group_identifierEq(group_identifier).
+                toList();
+    }
 }

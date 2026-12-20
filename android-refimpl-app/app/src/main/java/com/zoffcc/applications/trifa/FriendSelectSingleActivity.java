@@ -334,9 +334,7 @@ public class FriendSelectSingleActivity extends AppCompatActivity
             }
             else if (group_id != null)
             {
-                final List<GroupDB> groups = orma.selectFromGroupDB().
-                        group_identifierEq(group_id.toLowerCase(Locale.ENGLISH)).
-                        toList();
+                final List<GroupDB> groups = DBHelperGroup.__db__list_groups_by_group_id(group_id.toLowerCase(Locale.ENGLISH));
                 if ((groups != null) && (groups.size() > 0))
                 {
                     name = groups.get(0).name;
