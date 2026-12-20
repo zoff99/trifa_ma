@@ -104,8 +104,8 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_99 = 99;
+    private static final int BORDER_DP = 4;
+    private static final int BADGE_MAX = 99;
 
     private static final String TAG = "trifa.FriendListHolder";
 
@@ -276,7 +276,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
             if (new_messages_count > 0)
             {
-                if (new_messages_count > VALUE_99)
+                if (new_messages_count > BADGE_MAX)
                 {
                     unread_count.setText("+"); //("∞");
                 }
@@ -307,11 +307,11 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         {
             if (is_nightmode_active(context))
             {
-                avatar.setBorderWidth((int) dp2px(VALUE_4));
+                avatar.setBorderWidth((int) dp2px(BORDER_DP));
             }
             else
             {
-                avatar.setBorderWidth((int) dp2px(VALUE_4));
+                avatar.setBorderWidth((int) dp2px(BORDER_DP));
             }
         }
         catch (Exception e)
