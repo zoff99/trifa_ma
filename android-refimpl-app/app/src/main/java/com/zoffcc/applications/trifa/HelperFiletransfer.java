@@ -699,7 +699,7 @@ public class HelperFiletransfer
     {
         try
         {
-            List<com.zoffcc.applications.sorm.Filetransfer> fts_active = orma.selectFromFiletransfer().file_numberNotEq(-1).toList();
+            List<com.zoffcc.applications.sorm.Filetransfer> fts_active = DBHelperFiletransfer.__db__list_filetransfers_by_file_number_not(-1);
             for (com.zoffcc.applications.sorm.Filetransfer f : fts_active)
             {
                 // Log.i(TAG, "set_all_filetransfers_inactive:cancel:id=" + f.tox_file_id_hex + " filename=" + f.file_name);

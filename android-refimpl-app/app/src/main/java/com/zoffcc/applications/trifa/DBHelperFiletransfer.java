@@ -225,4 +225,17 @@ final class DBHelperFiletransfer
                 is_in_VFSEq(is_in_VFS).
                 toList();
     }
+
+    /**
+     * select from Filetransfer
+     * where file_number != ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.Filetransfer> __db__list_filetransfers_by_file_number_not(
+            final long file_number_not)
+    {
+        return orma.selectFromFiletransfer().
+                file_numberNotEq(file_number_not).
+                toList();
+    }
 }
