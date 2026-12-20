@@ -287,4 +287,28 @@ final class DBHelperFriend
                 alias_name(new_alias_name).
                 execute();
     }
+
+    /**
+     * update FriendList
+     * set avatar_pathname, avatar_filename, avatar_ftid_hex, avatar_update, avatar_update_timestamp
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_avatar_all_by_pubkey(
+            final String tox_public_key_string,
+            final String new_avatar_pathname,
+            final String new_avatar_filename,
+            final String new_avatar_ftid_hex,
+            final boolean new_avatar_update,
+            final long new_avatar_update_timestamp)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                avatar_pathname(new_avatar_pathname).
+                avatar_filename(new_avatar_filename).
+                avatar_ftid_hex(new_avatar_ftid_hex).
+                avatar_update(new_avatar_update).
+                avatar_update_timestamp(new_avatar_update_timestamp).
+                execute();
+    }
 }

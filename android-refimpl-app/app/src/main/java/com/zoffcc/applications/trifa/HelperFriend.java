@@ -527,13 +527,7 @@ public class HelperFriend
                 e.printStackTrace();
             }
 
-            orma.updateFriendList().tox_public_key_stringEq(friend_pubkey).
-                    avatar_pathname(null).
-                    avatar_filename(null).
-                    avatar_ftid_hex(null).
-                    avatar_update(false).
-                    avatar_update_timestamp(System.currentTimeMillis()).
-                    execute();
+            DBHelperFriend.__db__set_friend_avatar_all_by_pubkey(friend_pubkey, null, null, null, false, System.currentTimeMillis());
 
             AvatarHelper.update_display_friend_avatar(friend_pubkey, avatar_path_name, avatar_file_name);
         }
@@ -577,23 +571,11 @@ public class HelperFriend
 
             if (avatar_filesize_non_zero)
             {
-                orma.updateFriendList().tox_public_key_stringEq(friend_pubkey).
-                        avatar_pathname(avatar_path_name).
-                        avatar_filename(avatar_file_name).
-                        avatar_ftid_hex(avatar_ftid_hex_wrap).
-                        avatar_update(false).
-                        avatar_update_timestamp(System.currentTimeMillis()).
-                        execute();
+                DBHelperFriend.__db__set_friend_avatar_all_by_pubkey(friend_pubkey, avatar_path_name, avatar_file_name, avatar_ftid_hex_wrap, false, System.currentTimeMillis());
             }
             else
             {
-                orma.updateFriendList().tox_public_key_stringEq(friend_pubkey).
-                        avatar_pathname(null).
-                        avatar_filename(null).
-                        avatar_ftid_hex(null).
-                        avatar_update(false).
-                        avatar_update_timestamp(System.currentTimeMillis()).
-                        execute();
+                DBHelperFriend.__db__set_friend_avatar_all_by_pubkey(friend_pubkey, null, null, null, false, System.currentTimeMillis());
             }
 
             AvatarHelper.update_display_friend_avatar(friend_pubkey, avatar_path_name, avatar_file_name);
