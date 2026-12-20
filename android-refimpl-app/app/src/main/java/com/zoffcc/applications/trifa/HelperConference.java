@@ -43,11 +43,10 @@ public class HelperConference
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_100 = 100;
-    private static final int VALUE_1000 = 1000;
-    private static final int VALUE_8 = 8;
-    private static final int VALUE_60 = 60;
-    private static final int VALUE_6 = 6;
+    private static final int PEER_CACHE_MAX = 100;
+    private static final int MSG_TS_WINDOW_MS = 1000;
+    private static final int MSG_ID_LEN_MIN = 8;
+    private static final int CONF_CACHE_MAX = 60;
 
     private static final String TAG = "trifa.Hlp.Conf";
 
@@ -297,7 +296,7 @@ public class HelperConference
         }
         else
         {
-            if (MainActivity.cache_peername_pubkey2.size() >= VALUE_100)
+            if (MainActivity.cache_peername_pubkey2.size() >= PEER_CACHE_MAX)
             {
                 // TODO: bad!
                 MainActivity.cache_peername_pubkey2.clear();
@@ -331,14 +330,14 @@ public class HelperConference
     {
         try
         {
-            if ((message_id_tox == null) || (message_id_tox.length() < VALUE_8))
+            if ((message_id_tox == null) || (message_id_tox.length() < MSG_ID_LEN_MIN))
             {
                 return null;
             }
 
             final int SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL = 60 * 60 * 2; // 2 hours
 
-            ConferenceMessage cm = (ConferenceMessage) DBHelperConferenceMessage.__db__get_conference_message_by_sender_msg_id_ts_window(conference_identifier.toLowerCase(), sender_pubkey.toUpperCase(), message_id_tox.toLowerCase(), sent_timestamp - (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * VALUE_1000), sent_timestamp + (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * VALUE_1000), 1);
+            ConferenceMessage cm = (ConferenceMessage) DBHelperConferenceMessage.__db__get_conference_message_by_sender_msg_id_ts_window(conference_identifier.toLowerCase(), sender_pubkey.toUpperCase(), message_id_tox.toLowerCase(), sent_timestamp - (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * MSG_TS_WINDOW_MS), sent_timestamp + (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * MSG_TS_WINDOW_MS), 1);
 
 
             return cm;
@@ -463,7 +462,7 @@ public class HelperConference
         }
         else
         {
-            if (MainActivity.cache_confid_confnum.size() >= VALUE_60)
+            if (MainActivity.cache_confid_confnum.size() >= CONF_CACHE_MAX)
             {
                 // TODO: bad!
                 MainActivity.cache_confid_confnum.clear();
