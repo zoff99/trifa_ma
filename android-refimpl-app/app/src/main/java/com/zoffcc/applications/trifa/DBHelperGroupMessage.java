@@ -291,4 +291,21 @@ final class DBHelperGroupMessage
                 orderBySent_timestampAsc().
                 toList();
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ? and direction = ? and TRIFA_MESSAGE_TYPE = ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.GroupMessage> __db__list_group_messages_by_id_direction_and_type(
+            final String group_identifier,
+            final int direction,
+            final int TRIFA_MESSAGE_TYPE)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                directionEq(direction).
+                TRIFA_MESSAGE_TYPEEq(TRIFA_MESSAGE_TYPE).
+                toList();
+    }
 }

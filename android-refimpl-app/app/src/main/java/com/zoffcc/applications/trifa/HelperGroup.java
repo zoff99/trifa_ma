@@ -665,10 +665,7 @@ public class HelperGroup
     {
         try
         {
-            Iterator<com.zoffcc.applications.sorm.GroupMessage> i1 = orma.selectFromGroupMessage().group_identifierEq(group_identifier.toLowerCase()).
-                    directionEq(TRIFA_FT_DIRECTION_INCOMING.value).
-                    TRIFA_MESSAGE_TYPEEq(TRIFA_MSG_FILE.value).
-                    toList().iterator();
+            Iterator<com.zoffcc.applications.sorm.GroupMessage> i1 = DBHelperGroupMessage.__db__list_group_messages_by_id_direction_and_type(group_identifier.toLowerCase(), TRIFA_FT_DIRECTION_INCOMING.value, TRIFA_MSG_FILE.value).iterator();
             selected_group_messages.clear();
             selected_group_messages_text_only.clear();
             selected_group_messages_incoming_file.clear();
