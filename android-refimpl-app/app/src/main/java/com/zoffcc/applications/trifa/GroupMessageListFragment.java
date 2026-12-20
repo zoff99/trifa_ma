@@ -848,11 +848,7 @@ public class GroupMessageListFragment extends Fragment
 
                     if (PREF__conference_show_system_messages)
                     {
-                        ml = orma.selectFromGroupMessage().
-                                group_identifierEq(current_group_id.toLowerCase()).
-                                orderBySent_timestampDesc().
-                                limit(PREF__message_paging_num_msgs_per_page).
-                                toList();
+                        ml = DBHelperGroupMessage.__db__list_group_messages_by_group_id_sorted_limited(current_group_id.toLowerCase(), PREF__message_paging_num_msgs_per_page);
                     }
                     else
                     {

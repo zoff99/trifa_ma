@@ -256,4 +256,22 @@ final class DBHelperGroupMessage
                 orderBySent_timestampAsc().
                 toList();
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ?
+     * order by sent_timestamp desc
+     * limit ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.GroupMessage> __db__list_group_messages_by_group_id_sorted_limited(
+            final String group_identifier,
+            final int rowcount)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                orderBySent_timestampDesc().
+                limit(rowcount).
+                toList();
+    }
 }
