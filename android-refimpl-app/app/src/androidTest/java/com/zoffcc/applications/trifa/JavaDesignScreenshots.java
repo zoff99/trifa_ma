@@ -1250,7 +1250,51 @@ public class JavaDesignScreenshots
 
         // the test group has no files, so these show the empty tab lists
         tour_tabs("group");
+
+        step("group: info screen", new Step()
+        {
+            @Override
+            public void run()
+            {
+                final Activity activity = resumed_activity();
+                final Intent intent = new Intent(activity, GroupInfoActivity.class);
+                intent.putExtra("group_id", test_group_id);
+                activity.startActivity(intent);
+                wait_(WAIT_UI_SECONDS);
+                shot("group_info_screen");
+                back();
+            }
+        });
+
+        step("group: invite a friend (picker)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                // the same screen the "add friend" button of the group opens
+                final Activity activity = resumed_activity();
+                final Intent intent = new Intent(activity, FriendSelectSingleActivity.class);
+                intent.putExtra("group_id", test_group_id);
+                activity.startActivity(intent);
+                wait_(WAIT_UI_SECONDS);
+                shot("group_invite_picker");
+            }
+        });
+
+        step("group: invite picker, friend picked", new Step()
+        {
+            @Override
+            public void run()
+            {
+                // only picks the row: the invite is sent only with the button, which is not pressed
+                onView(first(withId(R.id.textViewName))).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("group_invite_picker_picked");
+                back();
+            }
+        });
     }
+
 
     // ------------------------------------------------------------------
     // dark mode (last, because it restarts the screens)
