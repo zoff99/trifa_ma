@@ -934,7 +934,7 @@ public class JavaDesignScreenshots
                 set_font_size(FONT_SIZE_LARGE);
                 try
                 {
-                    back();
+                    go_to_main_list();
                     open_test_friend_chat();
                     onView(withId(R.id.ml_new_message)).perform(replaceText("Large text \uD83D\uDE00 " + SEARCH_WORD));
                     Espresso.closeSoftKeyboard();
@@ -947,7 +947,7 @@ public class JavaDesignScreenshots
                     // always put the setting back, also when a part above failed
                     set_font_size(font_size_at_start);
                 }
-                back();
+                go_to_main_list();
                 open_test_friend_chat();
             }
         });
