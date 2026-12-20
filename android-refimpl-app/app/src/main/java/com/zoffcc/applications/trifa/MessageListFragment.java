@@ -913,12 +913,7 @@ public class MessageListFragment extends Fragment
             {
                 int older_messages_count = count_messages - PREF__message_paging_num_msgs_per_page;
 
-                ml = orma.selectFromMessage().
-                        tox_friendpubkeyEq(tox_friend_get_public_key__wrapper(current_friendnum)).
-                        orderBySent_timestampDesc().
-                        orderBySent_timestamp_msDesc().
-                        limit(PREF__message_paging_num_msgs_per_page).
-                        toList();
+                ml = DBHelperMessage.__db__list_messages_by_friend_pubkey_sorted_limited(tox_friend_get_public_key__wrapper(current_friendnum), PREF__message_paging_num_msgs_per_page);
 
                 add_load_all_entry(perf_t0, perf_t, ml, older_messages_count);
                 return ml;

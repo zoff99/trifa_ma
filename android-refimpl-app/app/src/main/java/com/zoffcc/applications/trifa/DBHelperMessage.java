@@ -420,4 +420,23 @@ final class DBHelperMessage
                 orderBySent_timestamp_msAsc().
                 toList();
     }
+
+    /**
+     * select from Message
+     * where tox_friendpubkey = ?
+     * order by sent_timestamp desc, sent_timestamp_ms desc
+     * limit ?
+     * returns: all matching rows as a list (empty list if there are none).
+     */
+    static java.util.List<com.zoffcc.applications.sorm.Message> __db__list_messages_by_friend_pubkey_sorted_limited(
+            final String tox_friendpubkey,
+            final int rowcount)
+    {
+        return orma.selectFromMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                orderBySent_timestampDesc().
+                orderBySent_timestamp_msDesc().
+                limit(rowcount).
+                toList();
+    }
 }
