@@ -751,11 +751,11 @@ public class HelperMessage
                         {
                             first = false;
                             copy_text = new StringBuilder(
-                                    "" + orma.selectFromMessage().idEq((Long) i.next()).get(0).text);
+                                    "" + DBHelperMessage.__db__get_message_by_id_row((Long) i.next()).text);
                         }
                         else
                         {
-                            copy_text.append("\n").append(orma.selectFromMessage().idEq((Long) i.next()).get(0).text);
+                            copy_text.append("\n").append(DBHelperMessage.__db__get_message_by_id_row((Long) i.next()).text);
                         }
                     }
                     catch (Exception e)
@@ -979,7 +979,7 @@ public class HelperMessage
                     // normal chat view
                     if (MainActivity.selected_messages.size() == 1)
                     {
-                        final Message m = (Message) orma.selectFromMessage().idEq(MainActivity.selected_messages.get(0)).get(0);
+                        final Message m = (Message) DBHelperMessage.__db__get_message_by_id_row(MainActivity.selected_messages.get(0));
                         message_text = m.text;
                     }
                 }
@@ -1084,7 +1084,7 @@ public class HelperMessage
         {
             try
             {
-                final Message m = (Message) orma.selectFromMessage().idEq(i.next()).get(0);
+                final Message m = (Message) DBHelperMessage.__db__get_message_by_id_row(i.next());
                 Filetransfer f = null;
                 try
                 {
@@ -1172,7 +1172,7 @@ public class HelperMessage
         {
             try
             {
-                final Message m = (Message) orma.selectFromMessage().idEq(i.next()).get(0);
+                final Message m = (Message) DBHelperMessage.__db__get_message_by_id_row(i.next());
 
                 // @formatter:off
                 // a bottom sheet with the text and "Copy all" (was a dialog with OK and Cancel)
@@ -1229,7 +1229,7 @@ public class HelperMessage
             {
                 try
                 {
-                    Message m = orma.selectFromMessage().idEq(message_id).get(0);
+                    Message m = DBHelperMessage.__db__get_message_by_id_row(message_id);
                     if (m.TRIFA_MESSAGE_TYPE != TRIFA_MSG_FILE.value)
                     {
                         // only file messages can be exported

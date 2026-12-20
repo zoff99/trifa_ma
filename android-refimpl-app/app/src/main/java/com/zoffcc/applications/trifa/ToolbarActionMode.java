@@ -336,7 +336,7 @@ public class ToolbarActionMode implements ActionMode.Callback
             if (MainActivity.message_list_activity != null && !MainActivity.selected_messages_text_only.isEmpty())
             {
                 long id = MainActivity.selected_messages_text_only.iterator().next();
-                Message m = TrifaToxService.orma.selectFromMessage().idEq(id).get(0);
+                Message m = DBHelperMessage.__db__get_message_by_id_row(id);
                 MessageListActivity.add_quote_message_text(m.text);
             }
             else if (MainActivity.group_message_list_activity != null && !MainActivity.selected_group_messages_text_only.isEmpty())
@@ -462,8 +462,7 @@ public class ToolbarActionMode implements ActionMode.Callback
                     if (MainActivity.selected_messages.size() == 1)
                     {
                         final long info_id = MainActivity.selected_messages.iterator().next();
-                        final Message info_message = TrifaToxService.orma.selectFromMessage().
-                                idEq(info_id).get(0);
+                        final Message info_message = DBHelperMessage.__db__get_message_by_id_row(info_id);
                         ChatMessageSheet.show_info(context, info_message);
                     }
                     else

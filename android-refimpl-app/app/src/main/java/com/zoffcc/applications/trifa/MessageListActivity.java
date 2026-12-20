@@ -2324,7 +2324,7 @@ public class MessageListActivity extends AppCompatActivity
 
             // ---------- DEBUG ----------
             Log.i(TAG, "add_outgoing_file:MM2MM:3:" + new_msg_id);
-            Message m_tmp = (Message) orma.selectFromMessage().idEq(new_msg_id).get(0);
+            Message m_tmp = (Message) DBHelperMessage.__db__get_message_by_id_row(new_msg_id);
             // Log.i(TAG, "add_outgoing_file:MM2MM:4:" + m.filetransfer_id + "::" + m_tmp);
             // ---------- DEBUG ----------
 
@@ -2428,7 +2428,7 @@ public class MessageListActivity extends AppCompatActivity
 
             // ---------- DEBUG ----------
             Log.i(TAG, "add_outgoing_file:MM2MM:3:" + new_msg_id);
-            orma.selectFromMessage().idEq(new_msg_id).get(0);  // kept for side effects (was assigned to unused variable "m_tmp")
+            DBHelperMessage.__db__get_message_by_id_row(new_msg_id);  // kept for side effects (was assigned to unused variable "m_tmp")
             // Log.i(TAG, "add_outgoing_file:MM2MM:4:" + m.filetransfer_id + "::" + m_tmp);
             // ---------- DEBUG ----------
 

@@ -279,4 +279,16 @@ final class DBHelperMessage
                 toList().
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from Message
+     * where id = ?
+     * returns: the first matching row (read with "limit 0,1"). throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.Message __db__get_message_by_id_row(final long id)
+    {
+        return orma.selectFromMessage().
+                idEq(id).
+                get(FIRST_ROW);
+    }
 }
