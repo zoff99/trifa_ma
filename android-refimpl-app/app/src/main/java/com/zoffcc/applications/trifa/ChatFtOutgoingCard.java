@@ -31,7 +31,6 @@ import androidx.documentfile.provider.DocumentFile;
 import androidx.recyclerview.widget.RecyclerView;
 
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__global_font_size;
 import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages;
 import static com.zoffcc.applications.trifa.MainActivity.selected_messages;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
@@ -359,36 +358,16 @@ final class ChatFtOutgoingCard
     // text size of the file name and the "TYPE - size" line, the same in every card
     // ------------------------------------------------------------------
 
-    /**
-     * File name size in sp, one value per step of the text size setting
-     * (PREF__global_font_size 0..6, text messages use 9, 11, 15, 20, 25, 30, 45).
-     * Follows the setting, but grows slower, so a file name still fits.
-     */
-    private static final int[] FILE_NAME_TEXT_SIZE_SP = {12, 13, 15, 17, 19, 21, 23};
-    /** The "TYPE - size" line is this much smaller than the file name, in sp. */
-    private static final int FILE_META_SMALLER_SP = 3;
-    /** The "TYPE - size" line is never smaller than this, in sp. */
-    private static final int FILE_META_MIN_SP = 10;
-
-    /** File name size in sp for the current text size setting. */
+    /** File name size in sp for the current text size setting (TextSizes.FILE_NAME_SP). */
     static int file_name_text_size_sp()
     {
-        int step = PREF__global_font_size;
-        if (step < 0)
-        {
-            step = 0;
-        }
-        if (step >= FILE_NAME_TEXT_SIZE_SP.length)
-        {
-            step = FILE_NAME_TEXT_SIZE_SP.length - 1;
-        }
-        return FILE_NAME_TEXT_SIZE_SP[step];
+        return TextSizes.get(TextSizes.FILE_NAME_SP);
     }
 
     /** Size in sp of the "TYPE - size" line (and other small text next to a file name). */
     static int file_meta_text_size_sp()
     {
-        return Math.max(FILE_META_MIN_SP, file_name_text_size_sp() - FILE_META_SMALLER_SP);
+        return TextSizes.get(TextSizes.FILE_META_SP);
     }
 
     /** Sets the text size of the file name and the "TYPE - size" line from the text size setting. */
