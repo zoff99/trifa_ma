@@ -128,4 +128,29 @@ final class DBHelperConferenceMessage
                 orderByIdDesc().
                 get(FIRST_ROW);
     }
+
+    /**
+     * select from ConferenceMessage
+     * where conference_identifier = ? and tox_peerpubkey = ? and message_id_tox = ? and sent_timestamp > ? and sent_timestamp < ?
+     * limit ?
+     * returns: the first matching row. throws an exception if there is none (like before).
+     */
+    static com.zoffcc.applications.sorm.ConferenceMessage __db__get_conference_message_by_sender_msg_id_ts_window(
+            final String conference_identifier,
+            final String tox_peerpubkey,
+            final String message_id_tox,
+            final long sent_timestamp_gt,
+            final long sent_timestamp_lt,
+            final int rowcount)
+    {
+        return orma.selectFromConferenceMessage().
+                conference_identifierEq(conference_identifier).
+                tox_peerpubkeyEq(tox_peerpubkey).
+                message_id_toxEq(message_id_tox).
+                sent_timestampGt(sent_timestamp_gt).
+                sent_timestampLt(sent_timestamp_lt).
+                limit(rowcount).
+                toList().
+                get(FIRST_ROW);
+    }
 }

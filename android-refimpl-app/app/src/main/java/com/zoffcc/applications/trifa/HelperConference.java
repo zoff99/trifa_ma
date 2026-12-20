@@ -339,15 +339,7 @@ public class HelperConference
 
             final int SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL = 60 * 60 * 2; // 2 hours
 
-            ConferenceMessage cm = (ConferenceMessage) orma.selectFromConferenceMessage().
-                    conference_identifierEq(conference_identifier.toLowerCase()).
-                    tox_peerpubkeyEq(sender_pubkey.toUpperCase()).
-                    message_id_toxEq(message_id_tox.toLowerCase()).
-                    sent_timestampGt(sent_timestamp - (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * VALUE_1000)).
-                    sent_timestampLt(sent_timestamp + (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * VALUE_1000)).
-                    limit(1).
-                    toList().
-                    get(0);
+            ConferenceMessage cm = (ConferenceMessage) DBHelperConferenceMessage.__db__get_conference_message_by_sender_msg_id_ts_window(conference_identifier.toLowerCase(), sender_pubkey.toUpperCase(), message_id_tox.toLowerCase(), sent_timestamp - (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * VALUE_1000), sent_timestamp + (SECONDS_FOR_DOUBLE_MESSAGES_INTERVAL * VALUE_1000), 1);
 
 
             return cm;
