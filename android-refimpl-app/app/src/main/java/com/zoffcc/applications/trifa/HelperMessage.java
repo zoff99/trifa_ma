@@ -93,9 +93,7 @@ public class HelperMessage
     {
         try
         {
-            long ft_id = orma.selectFromFiletransfer().
-                    tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    file_numberEq(file_number).orderByIdDesc().get(0).id;
+            long ft_id = DBHelperFiletransfer.__db__get_filetransfer_by_pubkey_and_file_number_sorted_row(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), file_number).id;
 
             update_message_in_db_filename_fullpath_from_id(DBHelperMessage.__db__get_message_by_filetransfer_id_and_friend_pubkey_row(ft_id, HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).id, filename_fullpath);
         }
@@ -542,9 +540,7 @@ public class HelperMessage
     {
         try
         {
-            long ft_id = orma.selectFromFiletransfer().
-                    tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    file_numberEq(file_number).orderByIdDesc().get(0).id;
+            long ft_id = DBHelperFiletransfer.__db__get_filetransfer_by_pubkey_and_file_number_sorted_row(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), file_number).id;
             set_message_state_from_id(DBHelperMessage.__db__get_message_by_filetransfer_id_and_friend_pubkey_row(ft_id, HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).id, state);
         }
         catch (Exception e)
@@ -597,11 +593,7 @@ public class HelperMessage
     {
         try
         {
-            long ft_id = orma.selectFromFiletransfer().
-                    tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    file_numberEq(file_number).
-                    orderByIdDesc().
-                    get(0).id;
+            long ft_id = DBHelperFiletransfer.__db__get_filetransfer_by_pubkey_and_file_number_sorted_row(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), file_number).id;
             set_message_filedb_from_id(DBHelperMessage.__db__get_message_by_filetransfer_id_and_friend_sorted_row(ft_id, HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).id, filedb_id);
         }
         catch (Exception e)

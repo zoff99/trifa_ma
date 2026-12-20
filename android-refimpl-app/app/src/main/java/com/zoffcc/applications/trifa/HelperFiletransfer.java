@@ -448,11 +448,7 @@ public class HelperFiletransfer
     {
         try
         {
-            set_filetransfer_for_message_from_filetransfer_id(orma.selectFromFiletransfer().
-                    tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    file_numberEq(file_number).
-                    orderByIdDesc().
-                    get(0).id, ft_id);
+            set_filetransfer_for_message_from_filetransfer_id(DBHelperFiletransfer.__db__get_filetransfer_by_pubkey_and_file_number_sorted_row(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), file_number).id, ft_id);
         }
         catch (Exception e)
         {
@@ -476,11 +472,7 @@ public class HelperFiletransfer
     {
         try
         {
-            long del_ft_id = orma.selectFromFiletransfer().
-                    tox_public_key_stringEq(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)).
-                    file_numberEq(file_number).
-                    orderByIdDesc().
-                    get(0).id;
+            long del_ft_id = DBHelperFiletransfer.__db__get_filetransfer_by_pubkey_and_file_number_sorted_row(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), file_number).id;
             // Log.i(TAG, "delete_ft:id=" + del_ft_id);
             delete_filetransfers_from_id(del_ft_id);
         }
