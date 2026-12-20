@@ -82,12 +82,21 @@ jobs:
             adb shell settings put secure immersive_mode_confirmations confirmed
             # every step is its own test run (a fresh app process), the app stays installed in between
             cd /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app && ./gradlew app:connectedAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true -Pandroid.testInstrumentationRunnerArguments.class=com.zoffcc.applications.trifa.PasswordChangeTest#step1_first_start_skip || echo "NOERR"
+            # each test run clears the screenshot folder on the device, so collect them after every step
+            rm -rf /tmp/shots_step && mkdir -p /home/runner/work/trifa_ma/trifa_ma/test_outputfiles && adb pull /sdcard/googletest/test_outputfiles /tmp/shots_step && cp -av /tmp/shots_step/*.png /home/runner/work/trifa_ma/trifa_ma/test_outputfiles/ || echo "NOERR"
             cd /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app && ./gradlew app:connectedAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true -Pandroid.testInstrumentationRunnerArguments.class=com.zoffcc.applications.trifa.PasswordChangeTest#step2_set_password || echo "NOERR"
+            # each test run clears the screenshot folder on the device, so collect them after every step
+            rm -rf /tmp/shots_step && mkdir -p /home/runner/work/trifa_ma/trifa_ma/test_outputfiles && adb pull /sdcard/googletest/test_outputfiles /tmp/shots_step && cp -av /tmp/shots_step/*.png /home/runner/work/trifa_ma/trifa_ma/test_outputfiles/ || echo "NOERR"
             cd /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app && ./gradlew app:connectedAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true -Pandroid.testInstrumentationRunnerArguments.class=com.zoffcc.applications.trifa.PasswordChangeTest#step3_remove_password || echo "NOERR"
+            # each test run clears the screenshot folder on the device, so collect them after every step
+            rm -rf /tmp/shots_step && mkdir -p /home/runner/work/trifa_ma/trifa_ma/test_outputfiles && adb pull /sdcard/googletest/test_outputfiles /tmp/shots_step && cp -av /tmp/shots_step/*.png /home/runner/work/trifa_ma/trifa_ma/test_outputfiles/ || echo "NOERR"
             cd /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app && ./gradlew app:connectedAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true -Pandroid.testInstrumentationRunnerArguments.class=com.zoffcc.applications.trifa.PasswordChangeTest#step4_set_password_again || echo "NOERR"
+            # each test run clears the screenshot folder on the device, so collect them after every step
+            rm -rf /tmp/shots_step && mkdir -p /home/runner/work/trifa_ma/trifa_ma/test_outputfiles && adb pull /sdcard/googletest/test_outputfiles /tmp/shots_step && cp -av /tmp/shots_step/*.png /home/runner/work/trifa_ma/trifa_ma/test_outputfiles/ || echo "NOERR"
             cd /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app && ./gradlew app:connectedAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true -Pandroid.testInstrumentationRunnerArguments.class=com.zoffcc.applications.trifa.PasswordChangeTest#step5_restart_with_password || echo "NOERR"
+            # each test run clears the screenshot folder on the device, so collect them after every step
+            rm -rf /tmp/shots_step && mkdir -p /home/runner/work/trifa_ma/trifa_ma/test_outputfiles && adb pull /sdcard/googletest/test_outputfiles /tmp/shots_step && cp -av /tmp/shots_step/*.png /home/runner/work/trifa_ma/trifa_ma/test_outputfiles/ || echo "NOERR"
             cat /home/runner/work/trifa_ma/trifa_ma/android-refimpl-app/logcat.txt | grep -E "TEST020|trifa.PwChange" || echo "NOERR"
-            cd /home/runner/work/trifa_ma/trifa_ma && adb pull /sdcard/googletest/test_outputfiles .
             ls -al /home/runner/work/trifa_ma/trifa_ma/test_outputfiles/*.png || echo "NOERR"
 
       - name: put datetime on screenshots
