@@ -20,7 +20,7 @@ public class DocumentImporter
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int BUFFER_SIZE_8192 = 8192;
+    private static final int FILE_COPY_BUF_BYTES = 8192;
 
     /**
      * Own log tag: this picker is used for several imports (not only the full
@@ -241,7 +241,7 @@ public class DocumentImporter
 
                     out = new FileOutputStream(destFile);
 
-                    byte[] buffer = new byte[BUFFER_SIZE_8192];
+                    byte[] buffer = new byte[FILE_COPY_BUF_BYTES];
                     int bytesRead;
                     while ((bytesRead = in.read(buffer)) != -1)
                     {
