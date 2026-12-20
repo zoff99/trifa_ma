@@ -267,7 +267,7 @@ public class HelperRelay
     {
         try
         {
-            List<com.zoffcc.applications.sorm.GroupDB> c = orma.selectFromGroupDB().toList();
+            List<com.zoffcc.applications.sorm.GroupDB> c = DBHelperGroup.__db__list_groups();
 
             if (c != null)
             {
