@@ -43,7 +43,7 @@ public class HistoryChartActivity extends AppCompatActivity
     private static final int FAB_MARGIN_DP = 16;
     private static final int PNG_QUALITY = 100;
     private static final float ROUND_HALF = 0.5f;
-    private static final int DELAY_MS_5000 = 5000;
+    private static final int REFRESH_MS = 5000;
 
     private static final int REQ_PICK_TREE = 0x51;
     private static final String PREF_TREE_URI_KEY = "stats_export_tree_uri";
@@ -504,7 +504,7 @@ public class HistoryChartActivity extends AppCompatActivity
         super.onResume();
         // Snap back to live "now" when the user returns to this screen
         userScrolledAway = false;
-        refreshHandler.postDelayed(refreshRunnable, DELAY_MS_5000);
+        refreshHandler.postDelayed(refreshRunnable, REFRESH_MS);
     }
 
     @Override
