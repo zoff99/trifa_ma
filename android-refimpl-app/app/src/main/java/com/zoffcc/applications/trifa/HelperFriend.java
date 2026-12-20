@@ -70,20 +70,22 @@ public class HelperFriend
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_180 = 180;
+    private static final int CACHE_MAX = 180;
     private static final int SLEEP_MS_10 = 10;
     private static final int SLEEP_MS_20 = 20;
-    private static final int VALUE_5 = 5;
+    private static final int RW_TIMEOUT_S = 5;
     private static final int SLEEP_MS_100 = 100;
-    private static final int VALUE_300 = 300;
-    private static final int VALUE_12 = 12;
-    private static final int VALUE_3 = 3;
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_6 = 6;
-    private static final int VALUE_8 = 8;
-    private static final int VALUE_429 = 429;
-    private static final int VALUE_20000 = 20000;
-    private static final int VALUE_199 = 199;
+    private static final int HTTP_OK_END = 300;
+    private static final int TOAST_DELAY_MS = 300;
+    private static final int TOXID_TAIL_LEN = 12;
+    private static final int CONNECT_TIMEOUT_LONG_S = 12;
+    private static final int MSG_TYPE_RECEIPT_V2 = 3;
+    private static final int MSG_TYPE_RECEIPT_UNKNOWN = 4;
+    private static final int CALL_TIMEOUT_S = 6;
+    private static final int CONNECT_TIMEOUT_S = 8;
+    private static final int HTTP_TOO_MANY = 429;
+    private static final int PUSH_CACHE_MAX = 20000;
+    private static final int HTTP_OK_BEFORE = 199;
 
     private static final String TAG = "trifa.Hlp.Friend";
 
@@ -425,7 +427,7 @@ public class HelperFriend
         }
         else
         {
-            if (MainActivity.cache_pubkey_fnum.size() >= VALUE_180)
+            if (MainActivity.cache_pubkey_fnum.size() >= CACHE_MAX)
             {
                 // TODO: bad!
                 MainActivity.cache_pubkey_fnum.clear();
@@ -446,7 +448,7 @@ public class HelperFriend
         }
         else
         {
-            if (MainActivity.cache_fnum_pubkey.size() >= VALUE_180)
+            if (MainActivity.cache_fnum_pubkey.size() >= CACHE_MAX)
             {
                 // TODO: bad!
                 MainActivity.cache_fnum_pubkey.clear();
@@ -856,7 +858,7 @@ public class HelperFriend
 
         if (friendnum == UINT32_MAX_JAVA)
         {
-            display_toast(context_s.getString(R.string.add_friend_failed), false, VALUE_300);
+            display_toast(context_s.getString(R.string.add_friend_failed), false, TOAST_DELAY_MS);
         }
         else if (friendnum > -1)
         {
@@ -882,7 +884,7 @@ public class HelperFriend
             f.avatar_filename = null;
             f.avatar_pathname = null;
 
-            display_toast(context_s.getString(R.string.add_friend_success), false, VALUE_300);
+            display_toast(context_s.getString(R.string.add_friend_success), false, TOAST_DELAY_MS);
 
             try
             {
@@ -897,7 +899,7 @@ public class HelperFriend
         }
         else
         {
-            display_toast(context_s.getString(R.string.add_friend_failed), false, VALUE_300);
+            display_toast(context_s.getString(R.string.add_friend_failed), false, TOAST_DELAY_MS);
         }
 
         if (friendnum == -1)
@@ -937,7 +939,7 @@ public class HelperFriend
         if (friendnum > -1)
         {
             // nospam=8 chars, checksum=4 chars
-            String friend_public_key = friend_tox_id.substring(0, friend_tox_id.length() - VALUE_12);
+            String friend_public_key = friend_tox_id.substring(0, friend_tox_id.length() - TOXID_TAIL_LEN);
             // Log.i(TAG, "add_friend_real:add friend PK:" + friend_public_key);
             FriendList f = new FriendList();
             f.tox_public_key_string = friend_public_key;
@@ -959,7 +961,7 @@ public class HelperFriend
             f.avatar_filename = null;
             f.avatar_pathname = null;
 
-            display_toast(context_s.getString(R.string.add_friend_success), false, VALUE_300);
+            display_toast(context_s.getString(R.string.add_friend_success), false, TOAST_DELAY_MS);
 
             try
             {
@@ -974,7 +976,7 @@ public class HelperFriend
         }
         else
         {
-            display_toast(context_s.getString(R.string.add_friend_failed), false, VALUE_300);
+            display_toast(context_s.getString(R.string.add_friend_failed), false, TOAST_DELAY_MS);
         }
 
         if (friendnum == -1)
@@ -1234,7 +1236,7 @@ public class HelperFriend
             };
             t.start();
         }
-        else if (msg_type == VALUE_3)
+        else if (msg_type == MSG_TYPE_RECEIPT_V2)
         {
             // send message receipt v2
             /*
@@ -1247,7 +1249,7 @@ public class HelperFriend
              */
             MainActivity.tox_util_friend_send_msg_receipt_v2(friend_number, t_sec_receipt, msg_id_buffer);
         }
-        else if (msg_type == VALUE_4)
+        else if (msg_type == MSG_TYPE_RECEIPT_UNKNOWN)
         {
             // send message receipt v2 for unknown message
             MainActivity.tox_util_friend_send_msg_receipt_v2(friend_number, t_sec_receipt, msg_id_buffer);
@@ -1355,19 +1357,19 @@ public class HelperFriend
 
             client = new OkHttpClient.Builder().
                     proxy(proxy).
-                    readTimeout(VALUE_5, TimeUnit.SECONDS).
-                    callTimeout(VALUE_6, TimeUnit.SECONDS).
-                    connectTimeout(VALUE_12, TimeUnit.SECONDS).
-                    writeTimeout(VALUE_5, TimeUnit.SECONDS).
+                    readTimeout(RW_TIMEOUT_S, TimeUnit.SECONDS).
+                    callTimeout(CALL_TIMEOUT_S, TimeUnit.SECONDS).
+                    connectTimeout(CONNECT_TIMEOUT_LONG_S, TimeUnit.SECONDS).
+                    writeTimeout(RW_TIMEOUT_S, TimeUnit.SECONDS).
                     build();
         }
         else
         {
             client = new OkHttpClient.Builder().
-                    readTimeout(VALUE_5, TimeUnit.SECONDS).
-                    callTimeout(VALUE_6, TimeUnit.SECONDS).
-                    connectTimeout(VALUE_8, TimeUnit.SECONDS).
-                    writeTimeout(VALUE_5, TimeUnit.SECONDS).
+                    readTimeout(RW_TIMEOUT_S, TimeUnit.SECONDS).
+                    callTimeout(CALL_TIMEOUT_S, TimeUnit.SECONDS).
+                    connectTimeout(CONNECT_TIMEOUT_S, TimeUnit.SECONDS).
+                    writeTimeout(RW_TIMEOUT_S, TimeUnit.SECONDS).
                     build();
         }
 
@@ -1398,18 +1400,18 @@ public class HelperFriend
             try (Response response = client.newCall(request).execute())
             {
                 Log.i(TAG, "friend_call_push_url"); // :url=" + pushurl_for_friend + " RES=" + response.code());
-                if (response.code() == VALUE_429)
+                if (response.code() == HTTP_TOO_MANY)
                 {
                     // HINT: set timestamp of last 429 HTTP code (Error Too Many Requests)
                     ping_push_blocker_cache.put(pushurl_for_friend, System.currentTimeMillis());
-                    if (ping_push_blocker_cache.size() >= VALUE_20000)
+                    if (ping_push_blocker_cache.size() >= PUSH_CACHE_MAX)
                     {
                         // HINT: too many entries. just clear the hasmap.
                         // but probably nobody will have 20k friends in this app in sum?
                         ping_push_blocker_cache.clear();
                     }
                 }
-                else if ((response.code() < VALUE_300) && (response.code() > VALUE_199))
+                else if ((response.code() < HTTP_OK_END) && (response.code() > HTTP_OK_BEFORE))
                 {
                         if (update_message_flag)
                         {
