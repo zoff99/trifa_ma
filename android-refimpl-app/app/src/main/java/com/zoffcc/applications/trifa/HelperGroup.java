@@ -823,7 +823,7 @@ public class HelperGroup
         {
             if (group_identifier != null)
             {
-                ret = orma.selectFromGroupPeerDB().group_identifierEq(group_identifier).tox_group_peer_pubkeyEq(group_peer_pubkey).get(0).notification_silent;
+                ret = DBHelperGroup.__db__get_group_peer_by_group_id_and_peer_pubkey_row(group_identifier, group_peer_pubkey).notification_silent;
             }
         }
         catch (Exception ignored)
