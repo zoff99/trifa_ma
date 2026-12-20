@@ -45,4 +45,16 @@ final class DBHelperGroupMessage
     private DBHelperGroupMessage()
     {
     }
+
+    /**
+     * select from GroupMessage
+     * where group_identifier = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_group_messages_by_group_id(final String group_identifier)
+    {
+        return orma.selectFromGroupMessage().
+                group_identifierEq(group_identifier).
+                count();
+    }
 }

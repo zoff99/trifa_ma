@@ -808,9 +808,7 @@ public class GroupMessageListFragment extends Fragment
         {
             if (PREF__conference_show_system_messages)
             {
-                c = orma.selectFromGroupMessage().
-                        group_identifierEq(current_group_id.toLowerCase()).
-                        count();
+                c = DBHelperGroupMessage.__db__count_group_messages_by_group_id(current_group_id.toLowerCase());
             }
             else
             {
@@ -966,9 +964,7 @@ public class GroupMessageListFragment extends Fragment
         int count_messages;
         if (PREF__conference_show_system_messages)
         {
-            count_messages = orma.selectFromGroupMessage().
-                    group_identifierEq(current_group_id.toLowerCase()).
-                    count();
+            count_messages = DBHelperGroupMessage.__db__count_group_messages_by_group_id(current_group_id.toLowerCase());
         }
         else
         {
