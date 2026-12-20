@@ -606,11 +606,7 @@ public class HelperConference
     {
         try
         {
-            orma.updateConferenceDB().
-                    conference_identifierEq(conference_identifier).
-                    conference_active(false).
-                    tox_conference_number(-1).
-                    execute();
+            DBHelperConference.__db__set_conference_active_and_number_by_id(conference_identifier, false, -1);
         }
         catch (Exception e)
         {

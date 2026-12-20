@@ -175,4 +175,22 @@ final class DBHelperConference
                 orderByNotification_silentAsc().
                 toList();
     }
+
+    /**
+     * update ConferenceDB
+     * set conference_active, tox_conference_number
+     * where conference_identifier = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_conference_active_and_number_by_id(
+            final String conference_identifier,
+            final boolean new_conference_active,
+            final long new_tox_conference_number)
+    {
+        orma.updateConferenceDB().
+                conference_identifierEq(conference_identifier).
+                conference_active(new_conference_active).
+                tox_conference_number(new_tox_conference_number).
+                execute();
+    }
 }
