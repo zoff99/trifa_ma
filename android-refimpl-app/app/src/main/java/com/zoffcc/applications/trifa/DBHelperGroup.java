@@ -55,4 +55,16 @@ final class DBHelperGroup
         orma.deleteFromGroupDB().
                 execute();
     }
+
+    /**
+     * delete from GroupDB
+     * where group_identifier = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_groups_by_group_id(final String group_identifier)
+    {
+        orma.deleteFromGroupDB().
+                group_identifierEq(group_identifier).
+                execute();
+    }
 }

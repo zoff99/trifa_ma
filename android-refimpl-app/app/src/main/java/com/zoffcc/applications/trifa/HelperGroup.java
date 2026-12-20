@@ -750,7 +750,7 @@ public class HelperGroup
         try
         {
             Log.i(TAG, "delete_group:del");
-            orma.deleteFromGroupDB().group_identifierEq(group_identifier.toLowerCase()).execute();
+            DBHelperGroup.__db__delete_groups_by_group_id(group_identifier.toLowerCase());
         }
         catch (Exception e)
         {
