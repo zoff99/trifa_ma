@@ -643,4 +643,18 @@ final class DBHelperMessage
                 rcvd_timestamp(new_rcvd_timestamp).
                 execute();
     }
+
+    /**
+     * update Message
+     * set resend_count
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_resend_count_by_id(final long id, final int new_resend_count)
+    {
+        orma.updateMessage().
+                idEq(id).
+                resend_count(new_resend_count).
+                execute();
+    }
 }

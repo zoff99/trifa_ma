@@ -166,10 +166,7 @@ public class HelperMessage
     {
         try
         {
-            orma.updateMessage().
-                    idEq(m.id).
-                    resend_count(m.resend_count).
-                    execute();
+            DBHelperMessage.__db__set_message_resend_count_by_id(m.id, m.resend_count);
         }
         catch (Exception e)
         {
