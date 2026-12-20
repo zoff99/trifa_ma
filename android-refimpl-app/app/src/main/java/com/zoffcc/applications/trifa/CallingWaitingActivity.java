@@ -44,7 +44,7 @@ public class CallingWaitingActivity extends AppCompatActivity
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_80 = 80;
+    private static final int NAME_LEN_MAX = 80;
     private static final int SLEEP_MS_60 = 60;
 
     private static final String TAG = "trifa.CallWtActivity";
@@ -131,7 +131,7 @@ public class CallingWaitingActivity extends AppCompatActivity
                 if (calling_friend_pk != null)
                 {
                     final String resolve_name = HelperFriend.resolve_name_for_pubkey(calling_friend_pk, "");
-                    if ((resolve_name.length() > 0) && (resolve_name.length() < VALUE_80))
+                    if ((resolve_name.length() > 0) && (resolve_name.length() < NAME_LEN_MAX))
                     {
                         call_waiting_friend_name.setText(resolve_name);
                     }
