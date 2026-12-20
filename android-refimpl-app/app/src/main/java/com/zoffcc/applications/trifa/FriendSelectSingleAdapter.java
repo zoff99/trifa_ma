@@ -66,9 +66,9 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_16 = 16;
-    private static final int VALUE_12 = 12;
+    private static final int SECTION_PAD_BOTTOM_DP = 4;
+    private static final int SECTION_PAD_H_DP = 16;
+    private static final int SECTION_PAD_TOP_DP = 12;
     // "Online \u00B7 1A2B3C", the same separator as in the chats
     private static final String SHORT_ID_SEPARATOR = " \u00B7 ";
 
@@ -723,7 +723,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
         {
             e.printStackTrace();
         }
-        label.setPadding((int) dp2px(VALUE_16), (int) dp2px(VALUE_12), (int) dp2px(VALUE_16), (int) dp2px(VALUE_4));
+        label.setPadding((int) dp2px(SECTION_PAD_H_DP), (int) dp2px(SECTION_PAD_TOP_DP), (int) dp2px(SECTION_PAD_H_DP), (int) dp2px(SECTION_PAD_BOTTOM_DP));
         return label;
     }
 }
