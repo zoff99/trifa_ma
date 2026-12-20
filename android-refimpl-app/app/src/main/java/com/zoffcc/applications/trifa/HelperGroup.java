@@ -1260,8 +1260,7 @@ public class HelperGroup
         try
         {
             // TODO: cache me!!
-            group_temp = (GroupDB) orma.selectFromGroupDB().
-                    group_identifierEq(group_identifier).get(0);
+            group_temp = (GroupDB) DBHelperGroup.__db__get_group_by_group_id_row(group_identifier);
         }
         catch (Exception e)
         {
