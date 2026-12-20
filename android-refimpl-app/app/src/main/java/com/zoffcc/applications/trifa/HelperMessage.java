@@ -604,7 +604,7 @@ public class HelperMessage
     {
         try
         {
-            orma.updateMessage().idEq(message_mid).ft_outgoing_queued(ft_outgoing_queued).execute();
+            DBHelperMessage.__db__set_message_ft_outgoing_queued_by_id(message_mid, ft_outgoing_queued);
         }
         catch (Exception e)
         {

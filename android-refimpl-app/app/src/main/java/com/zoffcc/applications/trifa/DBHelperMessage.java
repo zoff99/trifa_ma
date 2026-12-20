@@ -549,4 +549,18 @@ final class DBHelperMessage
                 ft_accepted(new_ft_accepted).
                 execute();
     }
+
+    /**
+     * update Message
+     * set ft_outgoing_queued
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_ft_outgoing_queued_by_id(final long id, final boolean new_ft_outgoing_queued)
+    {
+        orma.updateMessage().
+                idEq(id).
+                ft_outgoing_queued(new_ft_outgoing_queued).
+                execute();
+    }
 }
