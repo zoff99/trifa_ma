@@ -64,10 +64,10 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_6 = 6;
-    private static final int VALUE_4 = 4;
-    private static final int VALUE_20 = 20;
-    private static final int VALUE_3 = 3;
+    private static final int SYS_MIN_H_PX = 4;
+    private static final int SYS_PAD_DP = 4;
+    private static final int SYS_MARGIN_LEFT_DP = 20;
+    private static final int IRC_TEXT_LEN_MIN = 3;
 
     private static final String TAG = "trifa.MessageListHolder";
 
@@ -356,11 +356,11 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             img_avatar.setVisibility(View.GONE);
             img_corner.setVisibility(View.GONE);
             imageView.setVisibility(View.GONE);
-            textView_container.setMinimumHeight(VALUE_4);
-            textView_container.setPadding((int) dp2px(VALUE_4), textView_container.getPaddingTop(), (int) dp2px(VALUE_4),
+            textView_container.setMinimumHeight(SYS_MIN_H_PX);
+            textView_container.setPadding((int) dp2px(SYS_PAD_DP), textView_container.getPaddingTop(), (int) dp2px(SYS_PAD_DP),
                                           textView_container.getPaddingBottom()); // left, top, right, bottom
             LinearLayout.LayoutParams parameter = (LinearLayout.LayoutParams) textView_container.getLayoutParams();
-            parameter.setMargins((int) dp2px(VALUE_20), parameter.topMargin, parameter.rightMargin,
+            parameter.setMargins((int) dp2px(SYS_MARGIN_LEFT_DP), parameter.topMargin, parameter.rightMargin,
                                  parameter.bottomMargin); // left, top, right, bottom
             textView_container.setLayoutParams(parameter);
             // peer_name_text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
@@ -647,7 +647,7 @@ public class ConferenceMessageListHolder_text_incoming_not_read extends Recycler
             if (m.tox_peerpubkey.equals(TOXIRC_PUBKEY))
             {
                 // toxirc messages will be displayed in a special way
-                if (m.text.length() > (VALUE_3 + 1))
+                if (m.text.length() > (IRC_TEXT_LEN_MIN + 1))
                 {
                     if (m.text.startsWith("<"))
                     {
