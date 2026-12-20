@@ -55,4 +55,16 @@ final class DBHelperConference
         orma.deleteFromConferenceDB().
                 execute();
     }
+
+    /**
+     * delete from ConferenceDB
+     * where conference_identifier = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_conferences_by_conference_id(final String conference_identifier)
+    {
+        orma.deleteFromConferenceDB().
+                conference_identifierEq(conference_identifier).
+                execute();
+    }
 }

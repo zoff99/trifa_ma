@@ -393,7 +393,7 @@ public class HelperConference
         try
         {
             Log.i(TAG, "delete_conference:del");
-            orma.deleteFromConferenceDB().conference_identifierEq(conference_id).execute();
+            DBHelperConference.__db__delete_conferences_by_conference_id(conference_id);
         }
         catch (Exception e)
         {
