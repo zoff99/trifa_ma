@@ -115,14 +115,7 @@ public class FriendSelectSingleActivity extends AppCompatActivity
             }
             else
             {
-                fl = orma.selectFromFriendList().
-                        is_relayNotEq(true).
-                        TOX_CONNECTION_realNotEq(0).
-                        orderByPinnedDesc().
-                        orderByTOX_CONNECTION_on_offDesc().
-                        orderByNotification_silentAsc().
-                        orderByLast_online_timestampDesc().
-                        toList();
+                fl = DBHelperFriend.__db__list_friends_by_relay_not_conn_not_sorted_pin_online(true, 0);
             }
         }
         catch (Exception e)
