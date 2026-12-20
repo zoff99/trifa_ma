@@ -204,7 +204,6 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MAX_NGC_FILESIZE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MAX_NGC_VIDEO_AND_HEADER_SIZE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_PUBLIC_KEY_SIZE;
-import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 import static com.zoffcc.applications.trifa.TrifaToxService.wakeup_tox_thread;
 
 public class GroupMessageListActivity extends AppCompatActivity
@@ -2372,8 +2371,7 @@ public class GroupMessageListActivity extends AppCompatActivity
         java.util.Map<String, GroupPeerDB> peers_from_db = null;
         try
         {
-            final List<GroupPeerDB> all_peers_from_db = orma.selectFromGroupPeerDB().group_identifierEq(
-                    group_id).toList();
+            final List<GroupPeerDB> all_peers_from_db = DBHelperGroup.__db__list_group_peers_by_group_id(group_id);
             peers_from_db = new java.util.HashMap<String, GroupPeerDB>();
             for (GroupPeerDB p : all_peers_from_db)
             {
