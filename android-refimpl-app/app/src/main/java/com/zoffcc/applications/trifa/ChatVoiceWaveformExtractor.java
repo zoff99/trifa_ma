@@ -58,8 +58,9 @@ final class ChatVoiceWaveformExtractor
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int VALUE_1000 = 1000;
-    private static final int VALUE_4 = 4;
+    private static final int US_PER_MS = 1000;
+    private static final int PCM_FLOAT = 4;
+    private static final int FLOAT_BYTES = 4;
 
     static final class WaveformData
     {
@@ -334,7 +335,7 @@ final class ChatVoiceWaveformExtractor
             }
 
             normalize(peaks);
-            return new WaveformData(peaks, duration_us / VALUE_1000);
+            return new WaveformData(peaks, duration_us / US_PER_MS);
         }
         catch (Exception e)
         {
@@ -506,9 +507,9 @@ final class ChatVoiceWaveformExtractor
         buffer.position(info.offset);
         final int end = info.offset + info.size;
         float peak = 0f;
-        if (pcm_encoding == VALUE_4) // float PCM
+        if (pcm_encoding == PCM_FLOAT) // float PCM
         {
-            while (buffer.position() + VALUE_4 <= end)
+            while (buffer.position() + FLOAT_BYTES <= end)
             {
                 final float v = Math.abs(buffer.getFloat());
                 if (!(v > peak))
