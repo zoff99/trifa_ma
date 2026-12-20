@@ -62,7 +62,6 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int VALUE_4 = 4;
     private static final int VALUE_20 = 20;
-    private static final int VALUE_5 = 5;
     private static final int VALUE_9 = 9;
 
     private static final String TAG = "trifa.MessageListHolder";
@@ -433,12 +432,7 @@ public class GroupMessageListHolder_text_incoming_not_read extends RecyclerView.
 
             // -------------------------------
             // make text smaller for system messages
-            int system_font_size_used = MESSAGE_TEXT_SIZE[PREF__global_font_size] - VALUE_5;
-            if (system_font_size_used < VALUE_9)
-            {
-                system_font_size_used = VALUE_9;
-            }
-            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, system_font_size_used);
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.get(TextSizes.SYSTEM_MESSAGE_TEXT_SP));
         }
         catch (Exception e)
         {
