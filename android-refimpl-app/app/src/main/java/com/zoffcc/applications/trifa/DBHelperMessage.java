@@ -477,4 +477,18 @@ final class DBHelperMessage
                 readEq(read).
                 toList();
     }
+
+    /**
+     * update Message
+     * set filedb_id
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_filedb_id_by_id(final long id, final long new_filedb_id)
+    {
+        orma.updateMessage().
+                idEq(id).
+                filedb_id(new_filedb_id).
+                execute();
+    }
 }

@@ -637,7 +637,7 @@ public class HelperMessage
     {
         try
         {
-            orma.updateMessage().idEq(message_id).filedb_id(filedb_id).execute();
+            DBHelperMessage.__db__set_message_filedb_id_by_id(message_id, filedb_id);
             // Log.i(TAG, "set_message_filedb_from_id:message_id=" + message_id + " filedb_id=" + filedb_id);
         }
         catch (Exception e)
