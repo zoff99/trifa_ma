@@ -1188,15 +1188,7 @@ public class HelperGroup
                 return null;
             }
 
-            GroupMessage gm = (GroupMessage) orma.selectFromGroupMessage().
-                    group_identifierEq(group_identifier.toLowerCase()).
-                    tox_group_peer_pubkeyEq(sender_pubkey.toUpperCase()).
-                    message_id_toxEq(message_id_tox.toLowerCase()).
-                    sent_timestampGt(sent_timestamp - (time_delta_ms * VALUE_1000)).
-                    textEq(message_text).
-                    limit(1).
-                    toList().
-                    get(0);
+            GroupMessage gm = (GroupMessage) DBHelperGroupMessage.__db__get_group_message_by_sender_msg_id_ts_gt_text(group_identifier.toLowerCase(), sender_pubkey.toUpperCase(), message_id_tox.toLowerCase(), sent_timestamp - (time_delta_ms * VALUE_1000), message_text, 1);
 
             return gm;
         }
