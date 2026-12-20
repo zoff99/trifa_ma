@@ -371,10 +371,7 @@ public class GroupMessageListFragment extends Fragment
             // reset "new" flags for messages -------
             if (orma != null)
             {
-                orma.updateGroupMessage().
-                        group_identifierEq(current_group_id.toLowerCase()).
-                        is_newEq(true).
-                        is_new(false).execute();
+                DBHelperGroupMessage.__db__set_group_message_is_new_by_group_id_and_is_new(current_group_id.toLowerCase(), true, false);
             }
             // reset "new" flags for messages -------
             HelperMsgNotification.update_msg_notification_unread_count();
@@ -466,10 +463,7 @@ public class GroupMessageListFragment extends Fragment
                     // reset "new" flags for messages -------
                     if (orma != null)
                     {
-                        orma.updateGroupMessage().
-                                group_identifierEq(current_group_id.toLowerCase()).
-                                is_newEq(true).
-                                is_new(false).execute();
+                        DBHelperGroupMessage.__db__set_group_message_is_new_by_group_id_and_is_new(current_group_id.toLowerCase(), true, false);
                         // Log.i(TAG, "loading data:002");
                     }
                     // reset "new" flags for messages -------
@@ -780,10 +774,7 @@ public class GroupMessageListFragment extends Fragment
                 // C: searching does not mark the whole chat as read
                 if ((orma != null) && ((group_search_messages_text == null) || (group_search_messages_text.length() == 0)))
                 {
-                    orma.updateGroupMessage().
-                            group_identifierEq(current_group_id.toLowerCase()).
-                            is_newEq(true).
-                            is_new(false).execute();
+                    DBHelperGroupMessage.__db__set_group_message_is_new_by_group_id_and_is_new(current_group_id.toLowerCase(), true, false);
                 }
                 // reset "new" flags for messages -------
                 HelperMsgNotification.update_msg_notification_unread_count();

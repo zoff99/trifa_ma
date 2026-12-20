@@ -385,4 +385,22 @@ final class DBHelperGroupMessage
                 limit(rowcount).
                 toList();
     }
+
+    /**
+     * update GroupMessage
+     * set is_new
+     * where group_identifier = ? and is_new = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_group_message_is_new_by_group_id_and_is_new(
+            final String group_identifier,
+            final boolean is_new,
+            final boolean new_is_new)
+    {
+        orma.updateGroupMessage().
+                group_identifierEq(group_identifier).
+                is_newEq(is_new).
+                is_new(new_is_new).
+                execute();
+    }
 }
