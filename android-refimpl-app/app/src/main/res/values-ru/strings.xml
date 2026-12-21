@@ -672,6 +672,7 @@
     <string name="chat_sheet_share">Поделиться</string>
     <string name="chat_sheet_select">Выбрать</string>
     <string name="chat_sheet_info">Информация</string>
+    <string name="chat_sheet_peer_info">Об участнике</string>
     <string name="chat_sheet_delete">Удалить</string>
     <string name="chat_sheet_copied">Скопировано</string>
     <string name="chat_info_sent">Отправлено</string>

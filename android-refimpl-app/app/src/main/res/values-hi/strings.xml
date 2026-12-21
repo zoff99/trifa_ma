@@ -663,6 +663,7 @@
     <string name="chat_sheet_share">शेयर</string>
     <string name="chat_sheet_select">चुनें</string>
     <string name="chat_sheet_info">जानकारी</string>
+    <string name="chat_sheet_peer_info">पीयर जानकारी</string>
     <string name="chat_sheet_delete">हटाएं</string>
     <string name="chat_sheet_copied">कॉपी हुआ</string>
     <string name="chat_info_sent">भेजा</string>

@@ -639,6 +639,7 @@
     <string name="chat_sheet_share">Jaga</string>
     <string name="chat_sheet_select">Vali</string>
     <string name="chat_sheet_info">Info</string>
+    <string name="chat_sheet_peer_info">Liikme info</string>
     <string name="chat_sheet_delete">Kustuta</string>
     <string name="chat_sheet_copied">Kopeeritud</string>
     <string name="chat_info_sent">Saadetud</string>

@@ -637,6 +637,7 @@
     <string name="chat_sheet_share">Chia sẻ</string>
     <string name="chat_sheet_select">Chọn</string>
     <string name="chat_sheet_info">Thông tin</string>
+    <string name="chat_sheet_peer_info">Thông tin peer</string>
     <string name="chat_sheet_delete">Xóa</string>
     <string name="chat_sheet_copied">Đã chép</string>
     <string name="chat_info_sent">Đã gửi</string>

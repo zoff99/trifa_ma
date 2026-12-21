@@ -728,6 +728,7 @@
     <string name="chat_sheet_share">Megosztás</string>
     <string name="chat_sheet_select">Kijelöl</string>
     <string name="chat_sheet_info">Info</string>
+    <string name="chat_sheet_peer_info">Tag info</string>
     <string name="chat_sheet_delete">Töröl</string>
     <string name="chat_sheet_copied">Másolva</string>
     <string name="chat_info_sent">Elküldve</string>

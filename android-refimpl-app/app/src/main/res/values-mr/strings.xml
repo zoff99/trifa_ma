@@ -639,6 +639,7 @@
     <string name="chat_sheet_share">शेअर</string>
     <string name="chat_sheet_select">निवडा</string>
     <string name="chat_sheet_info">माहिती</string>
+    <string name="chat_sheet_peer_info">सदस्य माहिती</string>
     <string name="chat_sheet_delete">हटवा</string>
     <string name="chat_sheet_copied">कॉपी झाले</string>
     <string name="chat_info_sent">पाठवले</string>

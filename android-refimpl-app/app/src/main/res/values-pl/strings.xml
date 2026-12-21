@@ -651,6 +651,7 @@
     <string name="chat_sheet_share">Udostępnij</string>
     <string name="chat_sheet_select">Zaznacz</string>
     <string name="chat_sheet_info">Informacje</string>
+    <string name="chat_sheet_peer_info">Info o uczestn.</string>
     <string name="chat_sheet_delete">Usuń</string>
     <string name="chat_sheet_copied">Skopiowano</string>
     <string name="chat_info_sent">Wysłano</string>

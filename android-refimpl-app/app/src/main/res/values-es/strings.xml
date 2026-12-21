@@ -666,6 +666,7 @@
     <string name="chat_sheet_share">Compartir</string>
     <string name="chat_sheet_select">Elegir</string>
     <string name="chat_sheet_info">Informacion</string>
+    <string name="chat_sheet_peer_info">Info del par</string>
     <string name="chat_sheet_delete">Eliminar</string>
     <string name="chat_sheet_copied">Copiado</string>
     <string name="chat_info_sent">Enviado</string>

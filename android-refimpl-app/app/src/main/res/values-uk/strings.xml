@@ -647,6 +647,7 @@
     <string name="chat_sheet_share">Поділитися</string>
     <string name="chat_sheet_select">Вибрати</string>
     <string name="chat_sheet_info">Інфо</string>
+    <string name="chat_sheet_peer_info">Про учасника</string>
     <string name="chat_sheet_delete">Видалити</string>
     <string name="chat_sheet_copied">Скопійовано</string>
     <string name="chat_info_sent">Надіслано</string>

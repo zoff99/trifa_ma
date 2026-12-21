@@ -680,6 +680,7 @@
     <string name="chat_sheet_share">ಹಂಚಿ</string>
     <string name="chat_sheet_select">ಆಯ್ಕೆ</string>
     <string name="chat_sheet_info">Info</string>
+    <string name="chat_sheet_peer_info">ಪೀರ್ ಮಾಹಿತಿ</string>
     <string name="chat_sheet_delete">Delete</string>
     <string name="chat_sheet_copied">ನಕಲಾಯಿತು</string>
     <string name="chat_info_sent">ಕಳುಹಿಸಿದೆ</string>

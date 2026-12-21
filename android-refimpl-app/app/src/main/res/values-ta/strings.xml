@@ -639,6 +639,7 @@
     <string name="chat_sheet_share">பகிர்</string>
     <string name="chat_sheet_select">தேர்</string>
     <string name="chat_sheet_info">தகவல்</string>
+    <string name="chat_sheet_peer_info">பியர் தகவல்</string>
     <string name="chat_sheet_delete">நீக்கு</string>
     <string name="chat_sheet_copied">நகலானது</string>
     <string name="chat_info_sent">அனுப்பியது</string>

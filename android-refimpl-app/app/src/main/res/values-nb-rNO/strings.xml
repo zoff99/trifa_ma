@@ -639,6 +639,7 @@
     <string name="chat_sheet_share">Del</string>
     <string name="chat_sheet_select">Velg</string>
     <string name="chat_sheet_info">Info</string>
+    <string name="chat_sheet_peer_info">Deltakerinfo</string>
     <string name="chat_sheet_delete">Slett</string>
     <string name="chat_sheet_copied">Kopiert</string>
     <string name="chat_info_sent">Sendt</string>

@@ -785,6 +785,7 @@
     <string name="chat_sheet_share">Share</string>
     <string name="chat_sheet_select">Select</string>
     <string name="chat_sheet_info">Info</string>
+    <string name="chat_sheet_peer_info">Peer info</string>
     <string name="chat_sheet_delete">Delete</string>
     <string name="chat_sheet_copied">Copied</string>
     <string name="chat_info_sent">Sent</string>

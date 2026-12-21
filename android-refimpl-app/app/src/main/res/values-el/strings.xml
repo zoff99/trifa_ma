@@ -646,6 +646,7 @@
     <string name="chat_sheet_share">Κοινοποίηση</string>
     <string name="chat_sheet_select">Επιλογή</string>
     <string name="chat_sheet_info">Πληροφορίες</string>
+    <string name="chat_sheet_peer_info">Στοιχεία μέλους</string>
     <string name="chat_sheet_delete">Διαγραφή</string>
     <string name="chat_sheet_copied">Αντιγράφηκε</string>
     <string name="chat_info_sent">Εστάλη</string>

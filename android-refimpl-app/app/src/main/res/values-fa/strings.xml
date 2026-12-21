@@ -661,6 +661,7 @@
     <string name="chat_sheet_share">اشتراک</string>
     <string name="chat_sheet_select">انتخاب</string>
     <string name="chat_sheet_info">اطلاعات</string>
+    <string name="chat_sheet_peer_info">اطلاعات عضو</string>
     <string name="chat_sheet_delete">حذف</string>
     <string name="chat_sheet_copied">کپی شد</string>
     <string name="chat_info_sent">ارسال شد</string>

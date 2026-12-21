@@ -637,6 +637,7 @@
     <string name="chat_sheet_share">共有</string>
     <string name="chat_sheet_select">選択</string>
     <string name="chat_sheet_info">情報</string>
+    <string name="chat_sheet_peer_info">メンバー情報</string>
     <string name="chat_sheet_delete">削除</string>
     <string name="chat_sheet_copied">コピーしました</string>
     <string name="chat_info_sent">送信済</string>

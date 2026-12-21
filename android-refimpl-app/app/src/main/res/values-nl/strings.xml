@@ -639,6 +639,7 @@
     <string name="chat_sheet_share">Delen</string>
     <string name="chat_sheet_select">Selecteren</string>
     <string name="chat_sheet_info">Info</string>
+    <string name="chat_sheet_peer_info">Lidinfo</string>
     <string name="chat_sheet_delete">Verwijderen</string>
     <string name="chat_sheet_copied">Gekopieerd</string>
     <string name="chat_info_sent">Verzonden</string>

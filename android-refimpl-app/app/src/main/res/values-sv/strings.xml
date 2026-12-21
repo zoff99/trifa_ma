@@ -658,6 +658,7 @@
     <string name="chat_sheet_share">Dela</string>
     <string name="chat_sheet_select">Markera</string>
     <string name="chat_sheet_info">Info</string>
+    <string name="chat_sheet_peer_info">Deltagarinfo</string>
     <string name="chat_sheet_delete">Radera</string>
     <string name="chat_sheet_copied">Kopierat</string>
     <string name="chat_info_sent">Skickat</string>

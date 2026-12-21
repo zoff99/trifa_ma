@@ -637,6 +637,7 @@
     <string name="chat_sheet_share">分享</string>
     <string name="chat_sheet_select">選取</string>
     <string name="chat_sheet_info">資訊</string>
+    <string name="chat_sheet_peer_info">成員資訊</string>
     <string name="chat_sheet_delete">刪除</string>
     <string name="chat_sheet_copied">已複製</string>
     <string name="chat_info_sent">已傳送</string>

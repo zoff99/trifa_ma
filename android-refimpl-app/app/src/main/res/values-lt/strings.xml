@@ -650,6 +650,7 @@
     <string name="chat_sheet_share">Bendrinti</string>
     <string name="chat_sheet_select">Žymėti</string>
     <string name="chat_sheet_info">Informacija</string>
+    <string name="chat_sheet_peer_info">Apie narį</string>
     <string name="chat_sheet_delete">Ištrinti</string>
     <string name="chat_sheet_copied">Nukopijuota</string>
     <string name="chat_info_sent">Išsiųsta</string>

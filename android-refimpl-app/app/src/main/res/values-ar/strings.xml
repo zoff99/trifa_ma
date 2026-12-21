@@ -672,6 +672,7 @@
     <string name="chat_sheet_share">مشاركة</string>
     <string name="chat_sheet_select">تحديد</string>
     <string name="chat_sheet_info">معلومات</string>
+    <string name="chat_sheet_peer_info">معلومات العضو</string>
     <string name="chat_sheet_delete">حذف</string>
     <string name="chat_sheet_copied">تم النسخ</string>
     <string name="chat_info_sent">أُرسلت</string>

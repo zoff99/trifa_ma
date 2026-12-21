@@ -639,6 +639,7 @@
     <string name="chat_sheet_share">Сподели</string>
     <string name="chat_sheet_select">Избери</string>
     <string name="chat_sheet_info">Сведения</string>
+    <string name="chat_sheet_peer_info">Инфо участник</string>
     <string name="chat_sheet_delete">Премахване</string>
     <string name="chat_sheet_copied">Копирано</string>
     <string name="chat_info_sent">Изпратено</string>

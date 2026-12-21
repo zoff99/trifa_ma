@@ -666,6 +666,7 @@
     <string name="chat_sheet_share">Paylaş</string>
     <string name="chat_sheet_select">Seç</string>
     <string name="chat_sheet_info">Bilgi</string>
+    <string name="chat_sheet_peer_info">Eş bilgisi</string>
     <string name="chat_sheet_delete">Sil</string>
     <string name="chat_sheet_copied">Kopyalandı</string>
     <string name="chat_info_sent">Gönderildi</string>

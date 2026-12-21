@@ -639,6 +639,7 @@
     <string name="chat_sheet_share">Կիսվել</string>
     <string name="chat_sheet_select">Ընտրել</string>
     <string name="chat_sheet_info">Տեղեկ.</string>
+    <string name="chat_sheet_peer_info">Մասնակից</string>
     <string name="chat_sheet_delete">Ջնջել</string>
     <string name="chat_sheet_copied">Պատճենված</string>
     <string name="chat_info_sent">Ուղարկված</string>
