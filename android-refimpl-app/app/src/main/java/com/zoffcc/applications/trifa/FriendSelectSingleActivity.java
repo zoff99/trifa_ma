@@ -430,6 +430,8 @@ public class FriendSelectSingleActivity extends AppCompatActivity
             all_entries.addAll(friends_list);
 
             final EditText field = (EditText) findViewById(R.id.picker_search_field);
+            // the same text size as the message input box
+            TextSizes.apply_search_text_size(field);
             field.addTextChangedListener(new TextWatcher()
             {
                 @Override

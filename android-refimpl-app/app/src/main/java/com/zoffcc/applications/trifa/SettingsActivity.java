@@ -114,6 +114,8 @@ public class SettingsActivity extends AppCompatActivity
         });
 
         searchInput = findViewById(R.id.settings_search_input);
+        // the same text size as the message input box
+        TextSizes.apply_search_text_size(searchInput);
         searchClear = findViewById(R.id.settings_search_clear);
         noResults = findViewById(R.id.settings_no_results);
 

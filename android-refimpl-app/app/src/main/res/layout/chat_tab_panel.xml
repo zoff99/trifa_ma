@@ -17,7 +17,8 @@
         <LinearLayout
             android:id="@+id/chat_tab_search_bar"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:background="@drawable/chat_tab_bar_bg"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -35,7 +36,7 @@
             <EditText
                 android:id="@+id/chat_tab_search_input"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
                 android:background="@null"

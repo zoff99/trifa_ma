@@ -312,6 +312,8 @@ public class ChatTabPanel
         progress = activity.findViewById(R.id.chat_tab_progress);
         search_bar = activity.findViewById(R.id.chat_tab_search_bar);
         search_input = activity.findViewById(R.id.chat_tab_search_input);
+        // the same text size as the message input box
+        TextSizes.apply_search_text_size(search_input);
         search_count = activity.findViewById(R.id.chat_tab_search_count);
         search_clear = activity.findViewById(R.id.chat_tab_search_clear);
         bind_search();

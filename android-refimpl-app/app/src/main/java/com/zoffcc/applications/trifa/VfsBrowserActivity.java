@@ -182,6 +182,8 @@ public class VfsBrowserActivity extends AppCompatActivity
         select_count_text = findViewById(R.id.vfs_select_count);
         search_row = findViewById(R.id.vfs_search_row);
         search_edit = findViewById(R.id.vfs_search_edit);
+        // the same text size as the message input box
+        TextSizes.apply_search_text_size(search_edit);
         search_all_link = findViewById(R.id.vfs_search_all);
 
         adapter = new VfsBrowserAdapter(this, selected_entries.keySet(), new VfsBrowserAdapter.Listener()

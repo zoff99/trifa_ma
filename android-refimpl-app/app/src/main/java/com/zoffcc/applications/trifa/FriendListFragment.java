@@ -773,6 +773,19 @@ public class FriendListFragment extends Fragment
 
         try
         {
+            // the search field above the list: the same text size as the message input box
+            if (getActivity() != null)
+            {
+                TextSizes.apply_search_text_size((android.widget.TextView) getActivity().findViewById(R.id.main_search_edittext));
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        try
+        {
             boolean SORT_CORRECTLY = true;
             if (SORT_CORRECTLY != true)
             {
