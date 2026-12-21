@@ -96,6 +96,8 @@ final class VfsDeleter
                 if (file.isFile() && file.delete())
                 {
                     deleted.add(path);
+                    // an uri given out for this file must not work any more
+                    IOCipherContentProvider.forget_vfs_path(path);
                 }
                 else
                 {
