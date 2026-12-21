@@ -8236,6 +8236,22 @@ public class MainActivity extends AppCompatActivity
     {
         // HINT: ~~IOCipher can only handle files up to 2GBytes in size~~
         //         ^^^ this is no longer true!!
+        // a size below 0 is always canceled: toxcore sends "unknown size"
+        // (UINT64_MAX), it arrives here as -1, and such a file could never end
+        if (file_size < 0)
+        {
+            Log.i(TAG, "file_recv:unknown size, canceled");
+            try
+            {
+                tox_file_control(friend_number, file_number, TOX_FILE_CONTROL_CANCEL.value);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            return;
+        }
+
         if (file_size >= MAX_ALLOWED_INCOMING_FILESIZE_BYTES)
         {
             try
