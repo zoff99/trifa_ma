@@ -176,11 +176,13 @@
                             android:id="@+id/main_maintopimage"
                             android:layout_width="38dp"
                             android:layout_height="29dp"
+                            android:background="@drawable/main_pill_bg"
                             android:layout_marginRight="8dp"
                             android:paddingLeft="10dp"
                             android:paddingTop="5.5dp"
                             android:paddingRight="10dp"
                             android:paddingBottom="5.5dp"
+                            android:tint="@color/main_pill_none_fg"
                             android:scaleType="fitCenter"
                             android:src="@drawable/main_ic_pill_proxy"
                             android:visibility="gone" />
@@ -190,6 +192,7 @@
                             android:id="@+id/internet_conn_container"
                             android:layout_width="38dp"
                             android:layout_height="29dp"
+                            android:background="@drawable/main_pill_bg"
                             android:layout_marginRight="8dp"
                             android:gravity="center"
                             android:orientation="vertical">
@@ -199,6 +202,7 @@
                                 android:layout_width="18dp"
                                 android:layout_height="18dp"
                                 android:importantForAccessibility="no"
+                                android:tint="@color/main_pill_none_fg"
                                 android:scaleType="fitCenter"
                                 android:src="@drawable/main_ic_pill_internet" />
 
@@ -214,6 +218,7 @@
                             android:id="@+id/tox_health_container"
                             android:layout_width="38dp"
                             android:layout_height="29dp"
+                            android:background="@drawable/main_pill_bg"
                             android:layout_marginRight="8dp"
                             android:gravity="center"
                             android:orientation="vertical">
@@ -223,6 +228,7 @@
                                 android:layout_width="18dp"
                                 android:layout_height="18dp"
                                 android:importantForAccessibility="no"
+                                android:tint="@color/main_pill_none_fg"
                                 android:scaleType="fitCenter"
                                 android:src="@drawable/main_ic_pill_tox" />
 
@@ -238,6 +244,7 @@
                             android:id="@+id/tox_gc_health_container"
                             android:layout_width="38dp"
                             android:layout_height="29dp"
+                            android:background="@drawable/main_pill_bg"
                             android:layout_marginRight="8dp"
                             android:gravity="center"
                             android:orientation="vertical">
@@ -247,6 +254,7 @@
                                 android:layout_width="18dp"
                                 android:layout_height="18dp"
                                 android:importantForAccessibility="no"
+                                android:tint="@color/main_pill_none_fg"
                                 android:scaleType="fitCenter"
                                 android:src="@drawable/main_ic_pill_groups" />
 
@@ -262,11 +270,13 @@
                             android:id="@+id/main_maintopimage2"
                             android:layout_width="38dp"
                             android:layout_height="29dp"
+                            android:background="@drawable/main_pill_bg"
                             android:layout_marginRight="8dp"
                             android:paddingLeft="10dp"
                             android:paddingTop="5.5dp"
                             android:paddingRight="10dp"
                             android:paddingBottom="5.5dp"
+                            android:tint="@color/main_pill_none_fg"
                             android:scaleType="fitCenter"
                             android:src="@drawable/main_ic_pill_nospam"
                             android:visibility="gone" />

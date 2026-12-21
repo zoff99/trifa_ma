@@ -395,8 +395,12 @@ final class MainStatusPills
                                                                  c.getResources().getDisplayMetrics()));
             background.setColor(ContextCompat.getColor(c, background_color(level)));
             pill.setBackground(background);
+            final int fg = ContextCompat.getColor(c, icon_color(level));
             icon.setImageResource(icon_res);
-            ImageViewCompat.setImageTintList(icon, ColorStateList.valueOf(ContextCompat.getColor(c, icon_color(level))));
+            // the icon color twice (tint and color filter): it must stay right
+            // even when other code sets another picture into the same view
+            ImageViewCompat.setImageTintList(icon, ColorStateList.valueOf(fg));
+            icon.setColorFilter(fg, android.graphics.PorterDuff.Mode.SRC_IN);
         }
         catch (Exception e)
         {
