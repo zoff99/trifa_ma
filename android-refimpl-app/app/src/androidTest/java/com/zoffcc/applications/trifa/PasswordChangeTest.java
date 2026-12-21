@@ -73,6 +73,9 @@ import static com.zoffcc.applications.trifa.TrifaToxService.vfs;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class PasswordChangeTest
 {
+    // wait before a screenshot, so the screen shows the latest change
+    private static final long SCREENSHOT_SETTLE_MS = 800;
+
     private static final String TAG = "TEST020";
 
     // ASCII only, longer than the minimum password length (7)
@@ -538,6 +541,10 @@ public class PasswordChangeTest
         {
             // the whole display, like the design screenshots. capturing only the view root
             // goes wrong while a popup menu is open: it copies the wrong part of the screen.
+            // the whole display shows only what is already drawn. after typing or a click
+            // the new frame may not be on the screen yet, so give it a moment first.
+            getInstrumentation().waitForIdleSync();
+            Thread.sleep(SCREENSHOT_SETTLE_MS);
             writeToTestStorage(Screenshot.capture().getBitmap(), "test_" + name);
             Log.i(TAG, "capture screenshot: " + "test_" + name + ".png");
         }
