@@ -505,6 +505,9 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
             CombinedFriendsAndConferences copy = new CombinedFriendsAndConferences();
             copy.id = item.id;
             copy.is_friend = item.is_friend;
+            // the kind of a section header: without it the diff takes the
+            // "Pinned" header for a new row on every update, and it blinks
+            copy.separator_kind = item.separator_kind;
             copy.friend_item = item.friend_item;
             copy.conference_item = item.conference_item;
             copy.group_item = item.group_item;
