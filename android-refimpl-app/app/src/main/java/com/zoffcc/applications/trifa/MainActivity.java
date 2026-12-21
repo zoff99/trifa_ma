@@ -10706,6 +10706,7 @@ public class MainActivity extends AppCompatActivity
                                     {
                                         f_vfs.delete();
                                     }
+                                    IOCipherContentProvider.forget_vfs_path(file_.path_name + "/" + file_.file_name);
                                 }
                                 catch (Exception e6)
                                 {
@@ -11206,6 +11207,7 @@ public class MainActivity extends AppCompatActivity
                                 {
                                     f_vfs.delete();
                                 }
+                                IOCipherContentProvider.forget_vfs_path(m_to_delete.path_name + "/" + m_to_delete.file_name);
                             }
                             catch (Exception e6)
                             {
