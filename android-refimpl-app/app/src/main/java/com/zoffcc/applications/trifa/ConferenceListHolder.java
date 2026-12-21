@@ -233,8 +233,8 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
             }
             else
             {
-                // not active: red dot, grey ring
-                MainListRow.dot(imageView, R.color.main_list_dot_busy);
+                // not active: grey dot and ring
+                MainListRow.dot(imageView, R.color.main_list_dot_offline);
                 MainListRow.ring(avatar, R.color.main_list_ring_none);
             }
 

@@ -253,8 +253,8 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
                     }
                     else
                     {
-                        // not active: red dot, grey ring and avatar
-                        MainListRow.dot(imageView, R.color.main_list_dot_busy);
+                        // not active: grey dot, ring and avatar
+                        MainListRow.dot(imageView, R.color.main_list_dot_offline);
                         MainListRow.ring(avatar, R.color.main_list_ring_none);
                         MainListRow.group_avatar(avatar, group_icon(fl), false);
                     }
