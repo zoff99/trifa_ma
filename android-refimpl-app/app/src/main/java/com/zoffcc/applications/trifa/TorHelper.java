@@ -140,14 +140,14 @@ public class TorHelper
             Socket s = TorSocketPre(targetHostname, targetPort, TOR_RESOLVE);
             DataInputStream is = new DataInputStream(s.getInputStream());
 
-            is.readByte();  // kept for side effects (was assigned to unused variable "version")
+            is.readByte();  // read and skip: version
             byte status = is.readByte();
             if (status != (byte) SOCKS_GRANTED)
             {
                 //failed for some reason, return useful exception
                 throw (new IOException(ParseSOCKSStatus(status)));
             }
-            is.readShort();  // kept for side effects (was assigned to unused variable "port")
+            is.readShort();  // read and skip: port
             byte[] ipAddrBytes = new byte[IPV4_BYTES];
             is.read(ipAddrBytes);
             InetAddress ia = InetAddress.getByAddress(ipAddrBytes);
@@ -244,7 +244,7 @@ public class TorHelper
         DataInputStream is = new DataInputStream(s.getInputStream());
 
         // only the status is useful on a TOR CONNECT
-        is.readByte();  // kept for side effects (was assigned to unused variable "version")
+        is.readByte();  // read and skip: version
         byte status = is.readByte();
         if (status != (byte) SOCKS_GRANTED)
         {
@@ -252,8 +252,8 @@ public class TorHelper
             throw (new IOException(ParseSOCKSStatus(status)));
         }
         //		System.out.println("status: "+ParseSOCKSStatus(status));
-        is.readShort();  // kept for side effects (was assigned to unused variable "port")
-        is.readInt();  // kept for side effects (was assigned to unused variable "ipAddr")
+        is.readShort();  // read and skip: port
+        is.readInt();  // read and skip: ip address
         return (s);
     }
 
