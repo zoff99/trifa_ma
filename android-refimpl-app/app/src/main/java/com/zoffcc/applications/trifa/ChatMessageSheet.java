@@ -333,6 +333,20 @@ public class ChatMessageSheet
                                GroupMessageListActivity.onLongClick_message_helper(context, row_view, false, message);
                            }
                        });
+            // only for messages from other peers: open the info screen of the sender
+            if (message.direction == 0)
+            {
+                add_action(context, dialog, rows, R.drawable.chat_ic_person, R.string.chat_sheet_peer_info, false,
+                           new Runnable()
+                           {
+                               @Override
+                               public void run()
+                               {
+                                   ChatUI.openGroupPeerInfo(context, message.group_identifier,
+                                                            message.tox_group_peer_pubkey);
+                               }
+                           });
+            }
             add_action(context, dialog, rows, R.drawable.chat_ic_info, R.string.chat_sheet_info, false,
                        new Runnable()
                        {
