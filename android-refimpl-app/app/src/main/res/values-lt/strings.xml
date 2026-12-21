@@ -356,7 +356,6 @@
     <string name="main_level_proxy_tcp">Prisijungęs per TCP</string>
     <string name="main_level_proxy_none">Nenustatyta</string>
     <string name="main_level_nospam_on">Visada tas pats</string>
-    <string name="main_search_open_desc">Ieškoti draugų</string>
     <string name="main_search_close_desc">Uždaryti paiešką</string>
     <string name="title_activity_export">Eksportuoti</string>
     <string name="settings_section_appearance">Išvaizda</string>

@@ -144,7 +144,6 @@
     <string name="main_level_proxy_tcp">Online via TCP</string>
     <string name="main_level_proxy_none">Niet ingesteld</string>
     <string name="main_level_nospam_on">Altijd hetzelfde</string>
-    <string name="main_search_open_desc">Vrienden zoeken</string>
     <string name="main_search_close_desc">Zoeken sluiten</string>
     <string name="add_group_activity_name">Privégroep maken</string>
     <string name="add_public_group_activity_name">Openbare groep maken</string>

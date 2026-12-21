@@ -85,7 +85,6 @@
     <string name="main_level_proxy_tcp">Online via TCP</string>
     <string name="main_level_proxy_none">Not set up</string>
     <string name="main_level_nospam_on">Always the same</string>
-    <string name="main_search_open_desc">Search friends</string>
     <string name="main_search_close_desc">Close search</string>
     <string name="add_friend_activity_name">Add Friend</string>
     <string name="add_group_activity_name">Create Private Group</string>

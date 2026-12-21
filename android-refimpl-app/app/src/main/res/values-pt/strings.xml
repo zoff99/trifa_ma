@@ -360,7 +360,6 @@
     <string name="main_level_proxy_tcp">Online via TCP</string>
     <string name="main_level_proxy_none">Não configurado</string>
     <string name="main_level_nospam_on">Sempre igual</string>
-    <string name="main_search_open_desc">Pesquisar amigos</string>
     <string name="main_search_close_desc">Fechar pesquisa</string>
     <string name="title_activity_export">Exportar</string>
     <string name="settings_section_appearance">Aparência</string>

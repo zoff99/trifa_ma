@@ -365,7 +365,6 @@
     <string name="main_level_proxy_tcp">TCP வழியாக ஆன்லைன்</string>
     <string name="main_level_proxy_none">அமைக்கப்படவில்லை</string>
     <string name="main_level_nospam_on">எப்போதும் ஒன்றே</string>
-    <string name="main_search_open_desc">நண்பர்களைத் தேடு</string>
     <string name="main_search_close_desc">தேடலை மூடு</string>
     <string name="settings_section_appearance">தோற்றம்</string>
     <string name="settings_section_appearance_summary">தீம், எழுத்து அளவு, நண்பர் பட்டியல் அடர்த்தி</string>

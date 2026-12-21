@@ -328,7 +328,6 @@
     <string name="main_level_proxy_tcp">آنلاین از طریق TCP</string>
     <string name="main_level_proxy_none">تنظیم نشده</string>
     <string name="main_level_nospam_on">همیشه یکسان</string>
-    <string name="main_search_open_desc">جستجوی دوستان</string>
     <string name="main_search_close_desc">بستن جستجو</string>
     <string name="settings_section_appearance">ظاهر</string>
     <string name="settings_section_appearance_summary">پوسته، اندازه متن و تراکم فهرست دوستان</string>

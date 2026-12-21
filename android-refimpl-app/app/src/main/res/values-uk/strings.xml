@@ -214,7 +214,6 @@
     <string name="main_level_proxy_tcp">У мережі через TCP</string>
     <string name="main_level_proxy_none">Не налаштовано</string>
     <string name="main_level_nospam_on">Завжди той самий</string>
-    <string name="main_search_open_desc">Шукати друзів</string>
     <string name="main_search_close_desc">Закрити пошук</string>
     <string name="add_group_activity_name">Створити приватну групу</string>
     <string name="add_public_group_activity_name">Створити публічну групу</string>

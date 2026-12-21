@@ -84,7 +84,6 @@
     <string name="main_level_proxy_tcp">Trực tuyến qua TCP</string>
     <string name="main_level_proxy_none">Chưa thiết lập</string>
     <string name="main_level_nospam_on">Luôn như nhau</string>
-    <string name="main_search_open_desc">Tìm bạn bè</string>
     <string name="main_search_close_desc">Đóng tìm kiếm</string>
     <string name="add_friend_activity_name">Thêm bạn</string>
     <string name="add_group_activity_name">Tạo nhóm riêng tư</string>

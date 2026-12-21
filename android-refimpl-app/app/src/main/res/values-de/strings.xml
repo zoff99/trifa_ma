@@ -396,7 +396,6 @@
     <string name="main_level_proxy_tcp">Online über TCP</string>
     <string name="main_level_proxy_none">Nicht eingerichtet</string>
     <string name="main_level_nospam_on">Immer gleich</string>
-    <string name="main_search_open_desc">Freunde suchen</string>
     <string name="main_search_close_desc">Suche schließen</string>
     <string name="settings_section_appearance">Darstellung</string>
     <string name="settings_section_appearance_summary">Design, Textgröße und Dichte der Freundesliste</string>

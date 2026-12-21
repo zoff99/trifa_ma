@@ -395,7 +395,6 @@
     <string name="main_level_proxy_tcp">TCP ಮೂಲಕ ಆನ್‌ಲೈನ್</string>
     <string name="main_level_proxy_none">ಹೊಂದಿಸಿಲ್ಲ</string>
     <string name="main_level_nospam_on">ಯಾವಾಗಲೂ ಒಂದೇ</string>
-    <string name="main_search_open_desc">ಸ್ನೇಹಿತರನ್ನು ಹುಡುಕಿ</string>
     <string name="main_search_close_desc">ಹುಡುಕಾಟ ಮುಚ್ಚಿ</string>
     <string name="title_activity_export">ರಫ್ತು</string>
     <string name="settings_section_appearance">ನೋಟ</string>

@@ -183,7 +183,6 @@
     <string name="main_level_proxy_tcp">Առցանց TCP-ով</string>
     <string name="main_level_proxy_none">Կարգավորված չէ</string>
     <string name="main_level_nospam_on">Միշտ նույնը</string>
-    <string name="main_search_open_desc">Որոնել ընկերներ</string>
     <string name="main_search_close_desc">Փակել որոնումը</string>
     <string name="add_group_activity_name">Ստեղծել մասնավոր խումբ</string>
     <string name="add_public_group_activity_name">Ստեղծել հանրային խումբ</string>

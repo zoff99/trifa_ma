@@ -400,7 +400,6 @@
     <string name="main_level_proxy_tcp">TCP üzerinden çevrimiçi</string>
     <string name="main_level_proxy_none">Kurulmadı</string>
     <string name="main_level_nospam_on">Hep aynı</string>
-    <string name="main_search_open_desc">Arkadaş ara</string>
     <string name="main_search_close_desc">Aramayı kapat</string>
     <string name="title_activity_export">Dışa aktar</string>
     <string name="settings_section_appearance">Görünüm</string>

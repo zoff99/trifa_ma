@@ -409,7 +409,6 @@
     <string name="main_level_proxy_tcp">В сети через TCP</string>
     <string name="main_level_proxy_none">Не настроен</string>
     <string name="main_level_nospam_on">Всегда один и тот же</string>
-    <string name="main_search_open_desc">Найти друзей</string>
     <string name="main_search_close_desc">Закрыть поиск</string>
     <string name="settings_section_appearance">Оформление</string>
     <string name="settings_section_appearance_summary">Тема, размер текста и плотность списка друзей</string>

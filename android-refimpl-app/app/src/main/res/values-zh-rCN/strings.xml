@@ -429,7 +429,6 @@
     <string name="main_level_proxy_tcp">通过 TCP 在线</string>
     <string name="main_level_proxy_none">未设置</string>
     <string name="main_level_nospam_on">始终不变</string>
-    <string name="main_search_open_desc">搜索好友</string>
     <string name="main_search_close_desc">关闭搜索</string>
     <string name="settings_section_appearance">外观</string>
     <string name="settings_section_appearance_summary">主题、文字大小和好友列表密度</string>

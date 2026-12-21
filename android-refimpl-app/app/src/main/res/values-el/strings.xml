@@ -340,7 +340,6 @@
     <string name="main_level_proxy_tcp">Συνδεδεμένο μέσω TCP</string>
     <string name="main_level_proxy_none">Δεν έχει ρυθμιστεί</string>
     <string name="main_level_nospam_on">Πάντα το ίδιο</string>
-    <string name="main_search_open_desc">Αναζήτηση φίλων</string>
     <string name="main_search_close_desc">Κλείσιμο αναζ.</string>
     <string name="title_activity_export">Εξαγωγή</string>
     <string name="settings_section_appearance">Εμφάνιση</string>

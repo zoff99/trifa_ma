@@ -413,7 +413,6 @@
     <string name="main_level_proxy_tcp">En línea por TCP</string>
     <string name="main_level_proxy_none">No configurado</string>
     <string name="main_level_nospam_on">Siempre el mismo</string>
-    <string name="main_search_open_desc">Buscar amigos</string>
     <string name="main_search_close_desc">Cerrar búsqueda</string>
     <string name="settings_section_appearance">Apariencia</string>
     <string name="settings_section_appearance_summary">Tema, tamaño de texto y densidad de la lista de amigos</string>

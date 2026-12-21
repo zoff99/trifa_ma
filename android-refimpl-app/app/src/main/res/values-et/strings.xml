@@ -89,7 +89,6 @@
     <string name="main_level_proxy_tcp">Võrgus TCP kaudu</string>
     <string name="main_level_proxy_none">Pole seadistatud</string>
     <string name="main_level_nospam_on">Alati sama</string>
-    <string name="main_search_open_desc">Otsi sõpru</string>
     <string name="main_search_close_desc">Sulge otsing</string>
     <string name="add_group_activity_name">Loo privaatgrupp</string>
     <string name="add_public_group_activity_name">Loo avalik grupp</string>

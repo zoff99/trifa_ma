@@ -161,7 +161,6 @@
     <string name="main_level_proxy_tcp">TCP मार्गे ऑनलाइन</string>
     <string name="main_level_proxy_none">सेट केलेले नाही</string>
     <string name="main_level_nospam_on">नेहमी तेच</string>
-    <string name="main_search_open_desc">मित्र शोधा</string>
     <string name="main_search_close_desc">शोध बंद करा</string>
     <string name="title_activity_export">निर्यात</string>
     <string name="settings_section_appearance">स्वरूप</string>
