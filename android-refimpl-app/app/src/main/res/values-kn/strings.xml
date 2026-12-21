@@ -821,10 +821,6 @@
     <string name="info_remove_own_relay_confirm_text">ನೀವು ಆಫ್‌ಲೈನ್ ಇರುವಾಗ ನಿಮ್ಮ ಸ್ನೇಹಿತರು ಇನ್ನು ಈ ರಿಲೇ ಮೂಲಕ ನಿಮ್ಮನ್ನು ತಲುಪುವುದಿಲ್ಲ.</string>
     <string name="info_remove_own_pushurl_confirm_title">ಪುಶ್ URL ತೆಗೆಯಬೇಕೇ?</string>
     <string name="info_remove_own_pushurl_confirm_text">ನಿಮ್ಮ ಸಾಧನವನ್ನು ಇನ್ನು ಪುಶ್ ಅಧಿಸೂಚನೆಯಿಂದ ಎಬ್ಬಿಸಲಾಗದು.</string>
-    <string name="info_role_founder">ಸಂಸ್ಥಾಪಕ</string>
-    <string name="info_role_moderator">ಮಾಡರೇಟರ್</string>
-    <string name="info_role_user">ಬಳಕೆದಾರ</string>
-    <string name="info_role_observer">ವೀಕ್ಷಕ</string>
     <string name="info_role_unknown">ತಿಳಿಯದ ಪಾತ್ರ</string>
     <string name="info_role_changed">ಪಾತ್ರ ಬದಲಾಯಿತು: %1$s</string>
     <string name="info_role_change_failed">ಪಾತ್ರ ಬದಲಿಸಲಾಗಲಿಲ್ಲ</string>

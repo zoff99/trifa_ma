@@ -812,10 +812,6 @@
     <string name="info_remove_own_relay_confirm_text">Vos amis n\'utiliseront plus ce relais pour vous joindre quand vous êtes hors ligne.</string>
     <string name="info_remove_own_pushurl_confirm_title">Retirer l\'URL push ?</string>
     <string name="info_remove_own_pushurl_confirm_text">Votre appareil ne pourra plus être réveillé par notifications push.</string>
-    <string name="info_role_founder">Fondateur</string>
-    <string name="info_role_moderator">Modérateur</string>
-    <string name="info_role_user">Membre</string>
-    <string name="info_role_observer">Observateur</string>
     <string name="info_role_unknown">Rôle inconnu</string>
     <string name="info_role_changed">Nouveau rôle : %1$s</string>
     <string name="info_role_change_failed">Impossible de changer le rôle</string>

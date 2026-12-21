@@ -802,10 +802,6 @@
     <string name="info_remove_own_relay_confirm_text">دوستان شما دیگر از این رله برای رسیدن به شما هنگام آفلاین بودن استفاده نمی‌کنند.</string>
     <string name="info_remove_own_pushurl_confirm_title">حذف URL push؟</string>
     <string name="info_remove_own_pushurl_confirm_text">دستگاه شما دیگر با اعلان push بیدار نمی‌شود.</string>
-    <string name="info_role_founder">بنیان‌گذار</string>
-    <string name="info_role_moderator">ناظر</string>
-    <string name="info_role_user">کاربر</string>
-    <string name="info_role_observer">تماشاگر</string>
     <string name="info_role_unknown">نقش نامعلوم</string>
     <string name="info_role_changed">نقش تغییر کرد: %1$s</string>
     <string name="info_role_change_failed">تغییر نقش ممکن نشد</string>

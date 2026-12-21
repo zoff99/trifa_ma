@@ -813,10 +813,6 @@
     <string name="info_remove_own_relay_confirm_text">لن يستخدم أصدقاؤك هذا المرحّل للوصول إليك وأنت غير متصل بعد الآن.</string>
     <string name="info_remove_own_pushurl_confirm_title">إزالة رابط push؟</string>
     <string name="info_remove_own_pushurl_confirm_text">لا يمكن إيقاظ جهازك بإشعارات push بعد الآن.</string>
-    <string name="info_role_founder">المؤسس</string>
-    <string name="info_role_moderator">مشرف</string>
-    <string name="info_role_user">مستخدم</string>
-    <string name="info_role_observer">مراقب</string>
     <string name="info_role_unknown">دور غير معروف</string>
     <string name="info_role_changed">تغيّر الدور إلى %1$s</string>
     <string name="info_role_change_failed">تعذر تغيير الدور</string>

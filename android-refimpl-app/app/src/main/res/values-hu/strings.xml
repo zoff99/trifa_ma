@@ -869,10 +869,6 @@
     <string name="info_remove_own_relay_confirm_text">A barátaid többé nem használják ezt a relét, hogy elérjenek, amíg offline vagy.</string>
     <string name="info_remove_own_pushurl_confirm_title">Push URL törlése?</string>
     <string name="info_remove_own_pushurl_confirm_text">Az eszközöd többé nem ébreszthető push értesítéssel.</string>
-    <string name="info_role_founder">Alapító</string>
-    <string name="info_role_moderator">Moderátor</string>
-    <string name="info_role_user">Felhasználó</string>
-    <string name="info_role_observer">Megfigyelő</string>
     <string name="info_role_unknown">Ismeretlen szerep</string>
     <string name="info_role_changed">Új szerep: %1$s</string>
     <string name="info_role_change_failed">A szerep nem változtatható</string>

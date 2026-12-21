@@ -778,10 +778,6 @@
     <string name="info_remove_own_relay_confirm_text">你離線時，你的好友將不再透過此中繼聯絡你。</string>
     <string name="info_remove_own_pushurl_confirm_title">移除推播 URL？</string>
     <string name="info_remove_own_pushurl_confirm_text">你的裝置將無法再用推播通知喚醒。</string>
-    <string name="info_role_founder">創建者</string>
-    <string name="info_role_moderator">管理員</string>
-    <string name="info_role_user">使用者</string>
-    <string name="info_role_observer">觀察者</string>
     <string name="info_role_unknown">未知角色</string>
     <string name="info_role_changed">角色已變更為 %1$s</string>
     <string name="info_role_change_failed">無法變更角色</string>

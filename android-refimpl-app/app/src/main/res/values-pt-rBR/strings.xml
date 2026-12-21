@@ -790,10 +790,6 @@
     <string name="info_remove_own_relay_confirm_text">Seus amigos não vão mais usar este relay para alcançar você quando estiver offline.</string>
     <string name="info_remove_own_pushurl_confirm_title">Remover URL push?</string>
     <string name="info_remove_own_pushurl_confirm_text">Seu aparelho não poderá mais ser acordado com notificações push.</string>
-    <string name="info_role_founder">Fundador</string>
-    <string name="info_role_moderator">Moderador</string>
-    <string name="info_role_user">Usuário</string>
-    <string name="info_role_observer">Observador</string>
     <string name="info_role_unknown">Papel desconhecido</string>
     <string name="info_role_changed">Papel mudou para %1$s</string>
     <string name="info_role_change_failed">Não foi possível mudar o papel</string>

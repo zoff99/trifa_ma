@@ -780,10 +780,6 @@
     <string name="info_remove_own_relay_confirm_text">तुम्ही ऑफलाइन असताना तुमचे मित्र आता या रिलेने तुमच्यापर्यंत पोहोचणार नाहीत.</string>
     <string name="info_remove_own_pushurl_confirm_title">पुश URL काढायची?</string>
     <string name="info_remove_own_pushurl_confirm_text">तुमचे उपकरण आता पुश सूचनांनी जागे होऊ शकणार नाही.</string>
-    <string name="info_role_founder">संस्थापक</string>
-    <string name="info_role_moderator">नियंत्रक</string>
-    <string name="info_role_user">वापरकर्ता</string>
-    <string name="info_role_observer">निरीक्षक</string>
     <string name="info_role_unknown">अज्ञात भूमिका</string>
     <string name="info_role_changed">भूमिका बदलली: %1$s</string>
     <string name="info_role_change_failed">भूमिका बदलता आली नाही</string>

@@ -780,10 +780,6 @@
     <string name="info_remove_own_relay_confirm_text">Ձեր ընկերներն այլևս չեն օգտագործի այս ռելեն ձեզ հասնելու համար, երբ անցանց եք։</string>
     <string name="info_remove_own_pushurl_confirm_title">Հեռացնե՞լ push URL</string>
     <string name="info_remove_own_pushurl_confirm_text">Ձեր սարքն այլևս հնարավոր չէ արթնացնել push ծանուցումներով։</string>
-    <string name="info_role_founder">Հիմնադիր</string>
-    <string name="info_role_moderator">Մոդերատոր</string>
-    <string name="info_role_user">Օգտատեր</string>
-    <string name="info_role_observer">Դիտորդ</string>
     <string name="info_role_unknown">Անհայտ դեր</string>
     <string name="info_role_changed">Նոր դեր: %1$s</string>
     <string name="info_role_change_failed">Չհաջողվեց փոխել դերը</string>

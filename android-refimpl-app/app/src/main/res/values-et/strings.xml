@@ -780,10 +780,6 @@
     <string name="info_remove_own_relay_confirm_text">Sinu sõbrad ei kasuta enam seda releed, et sinuni jõuda, kui oled võrgust väljas.</string>
     <string name="info_remove_own_pushurl_confirm_title">Eemaldada push-URL?</string>
     <string name="info_remove_own_pushurl_confirm_text">Sinu seadet ei saa enam push-teavitustega äratada.</string>
-    <string name="info_role_founder">Asutaja</string>
-    <string name="info_role_moderator">Moderaator</string>
-    <string name="info_role_user">Kasutaja</string>
-    <string name="info_role_observer">Vaatleja</string>
     <string name="info_role_unknown">Tundmatu roll</string>
     <string name="info_role_changed">Roll muudetud: %1$s</string>
     <string name="info_role_change_failed">Rolli ei saanud muuta</string>

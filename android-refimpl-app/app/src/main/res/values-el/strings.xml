@@ -787,10 +787,6 @@
     <string name="info_remove_own_relay_confirm_text">Οι φίλοι σας δεν θα χρησιμοποιούν πια αυτό το relay για να σας βρίσκουν όταν είστε εκτός σύνδεσης.</string>
     <string name="info_remove_own_pushurl_confirm_title">Αφαίρεση push URL;</string>
     <string name="info_remove_own_pushurl_confirm_text">Η συσκευή σας δεν μπορεί πια να ξυπνά με ειδοποιήσεις push.</string>
-    <string name="info_role_founder">Ιδρυτής</string>
-    <string name="info_role_moderator">Συντονιστής</string>
-    <string name="info_role_user">Χρήστης</string>
-    <string name="info_role_observer">Παρατηρητής</string>
     <string name="info_role_unknown">Άγνωστος ρόλος</string>
     <string name="info_role_changed">Νέος ρόλος: %1$s</string>
     <string name="info_role_change_failed">Ο ρόλος δεν άλλαξε</string>

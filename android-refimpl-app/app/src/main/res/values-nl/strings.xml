@@ -780,10 +780,6 @@
     <string name="info_remove_own_relay_confirm_text">Je vrienden gebruiken deze relay niet meer om je te bereiken wanneer je offline bent.</string>
     <string name="info_remove_own_pushurl_confirm_title">Push-URL verwijderen?</string>
     <string name="info_remove_own_pushurl_confirm_text">Je toestel kan niet meer worden gewekt met push-meldingen.</string>
-    <string name="info_role_founder">Oprichter</string>
-    <string name="info_role_moderator">Moderator</string>
-    <string name="info_role_user">Gebruiker</string>
-    <string name="info_role_observer">Waarnemer</string>
     <string name="info_role_unknown">Onbekende rol</string>
     <string name="info_role_changed">Rol gewijzigd: %1$s</string>
     <string name="info_role_change_failed">Kon de rol niet wijzigen</string>

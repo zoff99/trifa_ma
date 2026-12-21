@@ -819,10 +819,6 @@
     <string name="info_remove_own_relay_confirm_text">当你离线时，你的好友将不再通过此中继联系你。</string>
     <string name="info_remove_own_pushurl_confirm_title">移除推送 URL？</string>
     <string name="info_remove_own_pushurl_confirm_text">你的设备将无法再通过推送通知唤醒。</string>
-    <string name="info_role_founder">创建者</string>
-    <string name="info_role_moderator">管理员</string>
-    <string name="info_role_user">用户</string>
-    <string name="info_role_observer">观察者</string>
     <string name="info_role_unknown">未知角色</string>
     <string name="info_role_changed">角色已改为 %1$s</string>
     <string name="info_role_change_failed">无法更改角色</string>

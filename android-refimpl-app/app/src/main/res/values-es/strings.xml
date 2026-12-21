@@ -807,10 +807,6 @@
     <string name="info_remove_own_relay_confirm_text">Tus amigos ya no usarán este relé para contactarte mientras estés desconectado.</string>
     <string name="info_remove_own_pushurl_confirm_title">¿Quitar URL push?</string>
     <string name="info_remove_own_pushurl_confirm_text">Tu dispositivo ya no podrá despertarse con notificaciones push.</string>
-    <string name="info_role_founder">Fundador</string>
-    <string name="info_role_moderator">Moderador</string>
-    <string name="info_role_user">Usuario</string>
-    <string name="info_role_observer">Observador</string>
     <string name="info_role_unknown">Rol desconocido</string>
     <string name="info_role_changed">Rol cambiado a %1$s</string>
     <string name="info_role_change_failed">No se pudo cambiar el rol</string>

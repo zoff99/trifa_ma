@@ -792,10 +792,6 @@
     <string name="info_remove_own_relay_confirm_text">Twoi znajomi nie będą już używać tego przekaźnika, aby dotrzeć do ciebie, gdy jesteś offline.</string>
     <string name="info_remove_own_pushurl_confirm_title">Usunąć push URL?</string>
     <string name="info_remove_own_pushurl_confirm_text">Twojego urządzenia nie da się już budzić powiadomieniami push.</string>
-    <string name="info_role_founder">Założyciel</string>
-    <string name="info_role_moderator">Moderator</string>
-    <string name="info_role_user">Użytkownik</string>
-    <string name="info_role_observer">Obserwator</string>
     <string name="info_role_unknown">Nieznana rola</string>
     <string name="info_role_changed">Nowa rola: %1$s</string>
     <string name="info_role_change_failed">Nie można zmienić roli</string>

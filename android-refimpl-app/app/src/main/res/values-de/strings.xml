@@ -802,10 +802,6 @@
     <string name="info_remove_own_relay_confirm_text">Deine Freunde nutzen dieses Relay nicht mehr, um dich zu erreichen, während du offline bist.</string>
     <string name="info_remove_own_pushurl_confirm_title">Push-URL entfernen?</string>
     <string name="info_remove_own_pushurl_confirm_text">Dein Gerät kann nicht mehr mit Push-Nachrichten geweckt werden.</string>
-    <string name="info_role_founder">Gründer</string>
-    <string name="info_role_moderator">Moderator</string>
-    <string name="info_role_user">Nutzer</string>
-    <string name="info_role_observer">Beobachter</string>
     <string name="info_role_unknown">Unbekannte Rolle</string>
     <string name="info_role_changed">Rolle geändert: %1$s</string>
     <string name="info_role_change_failed">Rolle nicht geändert</string>

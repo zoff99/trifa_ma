@@ -778,10 +778,6 @@
     <string name="info_remove_own_relay_confirm_text">あなたがオフラインの間、友達はこのリレーであなたに届けなくなります。</string>
     <string name="info_remove_own_pushurl_confirm_title">プッシュ URL を削除？</string>
     <string name="info_remove_own_pushurl_confirm_text">あなたの端末はプッシュ通知で起こせなくなります。</string>
-    <string name="info_role_founder">創設者</string>
-    <string name="info_role_moderator">モデレーター</string>
-    <string name="info_role_user">ユーザー</string>
-    <string name="info_role_observer">オブザーバー</string>
     <string name="info_role_unknown">不明な役割</string>
     <string name="info_role_changed">役割を %1$s に変更</string>
     <string name="info_role_change_failed">役割を変更できません</string>

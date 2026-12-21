@@ -791,10 +791,6 @@
     <string name="info_remove_own_relay_confirm_text">Jūsų draugai nebenaudos šios relės, kad pasiektų jus, kai esate neprisijungę.</string>
     <string name="info_remove_own_pushurl_confirm_title">Šalinti push URL?</string>
     <string name="info_remove_own_pushurl_confirm_text">Jūsų įrenginio nebegalima žadinti push pranešimais.</string>
-    <string name="info_role_founder">Įkūrėjas</string>
-    <string name="info_role_moderator">Moderatorius</string>
-    <string name="info_role_user">Narys</string>
-    <string name="info_role_observer">Stebėtojas</string>
     <string name="info_role_unknown">Nežinoma rolė</string>
     <string name="info_role_changed">Nauja rolė: %1$s</string>
     <string name="info_role_change_failed">Nepavyko pakeisti rolės</string>

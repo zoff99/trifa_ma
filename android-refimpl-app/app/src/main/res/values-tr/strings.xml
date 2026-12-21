@@ -807,10 +807,6 @@
     <string name="info_remove_own_relay_confirm_text">Arkadaşlarınız, siz çevrimdışıyken size ulaşmak için bu röleyi artık kullanmayacak.</string>
     <string name="info_remove_own_pushurl_confirm_title">Push URL kaldırılsın?</string>
     <string name="info_remove_own_pushurl_confirm_text">Cihazınız artık push bildirimleriyle uyandırılamaz.</string>
-    <string name="info_role_founder">Kurucu</string>
-    <string name="info_role_moderator">Moderatör</string>
-    <string name="info_role_user">Kullanıcı</string>
-    <string name="info_role_observer">Gözlemci</string>
     <string name="info_role_unknown">Bilinmeyen rol</string>
     <string name="info_role_changed">Rol değişti: %1$s</string>
     <string name="info_role_change_failed">Rol değiştirilemedi</string>

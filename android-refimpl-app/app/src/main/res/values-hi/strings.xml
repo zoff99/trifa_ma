@@ -804,10 +804,6 @@
     <string name="info_remove_own_relay_confirm_text">आप ऑफ़लाइन हों तो आपके दोस्त अब इस रिले से आप तक नहीं पहुंचेंगे।</string>
     <string name="info_remove_own_pushurl_confirm_title">पुश URL हटाएं?</string>
     <string name="info_remove_own_pushurl_confirm_text">आपका डिवाइस अब पुश सूचनाओं से नहीं जगाया जा सकेगा।</string>
-    <string name="info_role_founder">संस्थापक</string>
-    <string name="info_role_moderator">मॉडरेटर</string>
-    <string name="info_role_user">सदस्य</string>
-    <string name="info_role_observer">दर्शक</string>
     <string name="info_role_unknown">अनजान भूमिका</string>
     <string name="info_role_changed">भूमिका बदली: %1$s</string>
     <string name="info_role_change_failed">भूमिका नहीं बदल सकी</string>

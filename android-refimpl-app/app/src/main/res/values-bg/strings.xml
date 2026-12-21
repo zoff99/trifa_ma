@@ -780,10 +780,6 @@
     <string name="info_remove_own_relay_confirm_text">Приятелите ви вече няма да ползват това реле, за да ви достигнат, докато сте извън линия.</string>
     <string name="info_remove_own_pushurl_confirm_title">Премахни push URL?</string>
     <string name="info_remove_own_pushurl_confirm_text">Устройството ви вече не може да се събужда с push известия.</string>
-    <string name="info_role_founder">Основател</string>
-    <string name="info_role_moderator">Модератор</string>
-    <string name="info_role_user">Потребител</string>
-    <string name="info_role_observer">Наблюдател</string>
     <string name="info_role_unknown">Непозната роля</string>
     <string name="info_role_changed">Нова роля: %1$s</string>
     <string name="info_role_change_failed">Ролята не се промени</string>

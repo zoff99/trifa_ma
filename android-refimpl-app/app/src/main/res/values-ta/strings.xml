@@ -780,10 +780,6 @@
     <string name="info_remove_own_relay_confirm_text">நீங்கள் ஆஃப்லைனில் இருக்கும்போது உங்கள் நண்பர்கள் இனி இந்த ரிலே மூலம் உங்களை அடைய மாட்டார்கள்.</string>
     <string name="info_remove_own_pushurl_confirm_title">Push URL நீக்கவா?</string>
     <string name="info_remove_own_pushurl_confirm_text">உங்கள் சாதனத்தை இனி push அறிவிப்புகளால் எழுப்ப முடியாது.</string>
-    <string name="info_role_founder">நிறுவனர்</string>
-    <string name="info_role_moderator">மட்டுறுத்துநர்</string>
-    <string name="info_role_user">பயனர்</string>
-    <string name="info_role_observer">பார்வையாளர்</string>
     <string name="info_role_unknown">தெரியாத பங்கு</string>
     <string name="info_role_changed">புதிய பங்கு: %1$s</string>
     <string name="info_role_change_failed">பங்கை மாற்ற முடியவில்லை</string>

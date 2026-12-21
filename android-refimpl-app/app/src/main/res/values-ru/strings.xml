@@ -813,10 +813,6 @@
     <string name="info_remove_own_relay_confirm_text">Ваши друзья больше не будут использовать этот релей, чтобы связаться с вами, пока вы не в сети.</string>
     <string name="info_remove_own_pushurl_confirm_title">Удалить push URL?</string>
     <string name="info_remove_own_pushurl_confirm_text">Ваше устройство больше нельзя будить push-уведомлениями.</string>
-    <string name="info_role_founder">Основатель</string>
-    <string name="info_role_moderator">Модератор</string>
-    <string name="info_role_user">Участник</string>
-    <string name="info_role_observer">Наблюдатель</string>
     <string name="info_role_unknown">Неизвестная роль</string>
     <string name="info_role_changed">Роль изменена: %1$s</string>
     <string name="info_role_change_failed">Роль не изменена</string>

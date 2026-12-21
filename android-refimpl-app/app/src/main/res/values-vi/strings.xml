@@ -778,10 +778,6 @@
     <string name="info_remove_own_relay_confirm_text">Bạn bè của bạn sẽ không dùng relay này để liên lạc với bạn khi bạn ngoại tuyến nữa.</string>
     <string name="info_remove_own_pushurl_confirm_title">Xóa URL push?</string>
     <string name="info_remove_own_pushurl_confirm_text">Thiết bị của bạn không thể được đánh thức bằng thông báo push nữa.</string>
-    <string name="info_role_founder">Người lập</string>
-    <string name="info_role_moderator">Điều hành</string>
-    <string name="info_role_user">Người dùng</string>
-    <string name="info_role_observer">Người xem</string>
     <string name="info_role_unknown">Vai trò lạ</string>
     <string name="info_role_changed">Đổi vai trò: %1$s</string>
     <string name="info_role_change_failed">Không đổi được vai trò</string>

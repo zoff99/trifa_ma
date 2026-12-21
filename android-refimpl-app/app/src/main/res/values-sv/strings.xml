@@ -799,10 +799,6 @@
     <string name="info_remove_own_relay_confirm_text">Dina vänner använder inte längre det här reläet för att nå dig när du är offline.</string>
     <string name="info_remove_own_pushurl_confirm_title">Ta bort push-URL?</string>
     <string name="info_remove_own_pushurl_confirm_text">Din enhet kan inte längre väckas med push-aviseringar.</string>
-    <string name="info_role_founder">Grundare</string>
-    <string name="info_role_moderator">Moderator</string>
-    <string name="info_role_user">Användare</string>
-    <string name="info_role_observer">Observatör</string>
     <string name="info_role_unknown">Okänd roll</string>
     <string name="info_role_changed">Rollen ändrad till %1$s</string>
     <string name="info_role_change_failed">Kunde inte ändra rollen</string>

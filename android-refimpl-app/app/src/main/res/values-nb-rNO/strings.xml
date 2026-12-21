@@ -780,10 +780,6 @@
     <string name="info_remove_own_relay_confirm_text">Vennene dine bruker ikke lenger dette reléet for å nå deg mens du er frakoblet.</string>
     <string name="info_remove_own_pushurl_confirm_title">Fjerne push-URL?</string>
     <string name="info_remove_own_pushurl_confirm_text">Enheten din kan ikke lenger vekkes med push-varsler.</string>
-    <string name="info_role_founder">Grunnlegger</string>
-    <string name="info_role_moderator">Moderator</string>
-    <string name="info_role_user">Bruker</string>
-    <string name="info_role_observer">Observatør</string>
     <string name="info_role_unknown">Ukjent rolle</string>
     <string name="info_role_changed">Rolle endret: %1$s</string>
     <string name="info_role_change_failed">Kunne ikke endre rollen</string>
