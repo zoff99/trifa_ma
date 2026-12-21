@@ -9970,6 +9970,7 @@ public class MainActivity extends AppCompatActivity
     // -------- called by native NGCMID --------
     // -------- called by native NGCMID --------
 
+    // FLOW group-mgmt | in | jni | native group peer roster changed -> rebuild peer list in background + refresh UI
     /**
      * Called from JNI whenever the persistent peer roster changes for a group.
      * Refresh your UI list here.
