@@ -41,6 +41,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.security.SecureRandom;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -109,6 +110,47 @@ public class IOCipherContentProvider extends AbstractFileProvider
         {
             Log.i(TAG, "uri_for_vfs_path:EE:" + e.getMessage());
             return null;
+        }
+    }
+
+    /**
+     * Call this when a file (or a whole directory) is deleted from the encrypted container.
+     * Removes every token that points to that file, or to a file inside that directory,
+     * so an old uri can never open a new file that later gets the same path.
+     */
+    public static void forget_vfs_path(final String vfs_path)
+    {
+        try
+        {
+            if ((vfs_path == null) || (vfs_path.isEmpty()))
+            {
+                return;
+            }
+
+            // same cleaning as in uri_for_vfs_path(), also remove a "/" at the end
+            String clean_path = ("/" + vfs_path).replaceAll("/+", "/");
+            if ((clean_path.length() > 1) && (clean_path.endsWith("/")))
+            {
+                clean_path = clean_path.substring(0, clean_path.length() - 1);
+            }
+            final String dir_prefix = clean_path + "/";
+
+            synchronized (TOKEN_TO_PATH)
+            {
+                Iterator<Map.Entry<String, String>> it = TOKEN_TO_PATH.entrySet().iterator();
+                while (it.hasNext())
+                {
+                    String path = it.next().getValue();
+                    if ((clean_path.equals(path)) || (path.startsWith(dir_prefix)))
+                    {
+                        it.remove();
+                    }
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "forget_vfs_path:EE:" + e.getMessage());
         }
     }
 
