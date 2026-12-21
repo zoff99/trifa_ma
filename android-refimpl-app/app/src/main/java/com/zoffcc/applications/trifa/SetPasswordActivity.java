@@ -50,6 +50,8 @@ public class SetPasswordActivity extends AppCompatActivity
 
     // UI references.
     private TextView githash_text;
+    // API level and ABI in one smaller line below the build line
+    private TextView api_abi_text;
     private EditText mPasswordView1;
     private EditText mPasswordView2;
     private View mProgressView;
@@ -69,6 +71,7 @@ public class SetPasswordActivity extends AppCompatActivity
         settings = PreferenceManager.getDefaultSharedPreferences(this);
 
         githash_text = findViewById(R.id.githash_text);
+        api_abi_text = findViewById(R.id.api_abi_text);
 
         mPasswordView1 = (EditText) findViewById(R.id.password_1);
         mPasswordView1.setOnEditorActionListener(new TextView.OnEditorActionListener()
@@ -145,9 +148,16 @@ public class SetPasswordActivity extends AppCompatActivity
 
         try
         {
-            githash_text.setText("build: " + BuildConfig.GitHash +
-                                 "\n" + "API: " + Build.VERSION.SDK_INT + "            " +
-                                 "\n" + "ABI: " + abis + "            ");
+            githash_text.setText("build: " + BuildConfig.GitHash);
+        }
+        catch(Exception ignored)
+        {
+        }
+
+        try
+        {
+            // one line, it only wraps when the screen is too narrow
+            api_abi_text.setText("API: " + Build.VERSION.SDK_INT + "    " + "ABI: " + abis);
         }
         catch(Exception ignored)
         {
