@@ -185,10 +185,27 @@ public class IOCipherContentProvider extends AbstractFileProvider
             {
                 return null;
             }
+            final String token = segments.get(1);
+            String path;
             synchronized (TOKEN_TO_PATH)
             {
-                return TOKEN_TO_PATH.get(segments.get(1));
+                path = TOKEN_TO_PATH.get(token);
             }
+            if (path == null)
+            {
+                return null;
+            }
+
+            // safety net: the file was deleted somewhere without forget_vfs_path(), drop the token
+            if (!new File(path).exists())
+            {
+                synchronized (TOKEN_TO_PATH)
+                {
+                    TOKEN_TO_PATH.remove(token);
+                }
+                return null;
+            }
+            return path;
         }
         catch (Exception e)
         {
