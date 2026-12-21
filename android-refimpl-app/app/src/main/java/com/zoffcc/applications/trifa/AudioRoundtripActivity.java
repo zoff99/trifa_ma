@@ -484,7 +484,7 @@ public class AudioRoundtripActivity extends AppCompatActivity
                         }
 
                         audio_buffer_2.position(0);
-                        NativeAudio.PlayPCM16(NativeAudio.n_cur_buf);  // kept for side effects (was assigned to unused variable "res")
+                        NativeAudio.PlayPCM16(NativeAudio.n_cur_buf);
                         if (NativeAudio.n_cur_buf + 1 >= n_audio_in_buffer_max_count)
                         {
                             NativeAudio.n_cur_buf = 0;
