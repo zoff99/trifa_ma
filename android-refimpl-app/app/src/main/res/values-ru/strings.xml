@@ -199,18 +199,12 @@
     <string name="layout___export_tox_savedata_unsecure">экспортировать сохраненные данные Tox *небезопасно*</string>
     <string name="layout___im_port_tox_savadata_unsecure">импорт сохранённых данных Tox *небезопасно*</string>
     <string name="layout___remove_own_relay">удалить собственный релей</string>
-    <string name="layout___set_password_or_skip">Установите пароль или пропустите.
-\n
-\nПри пропуске, пароль будет
-\nсгенерирован автоматически
-\nНет опции восстановления!</string>
     <string name="set_password_title">Задайте пароль или пропустите.</string>
     <string name="set_password_skip">Пропустить</string>
     <string name="set_password_skip_note">Если пропустить, пароль будет создан автоматически. Восстановить его НЕВОЗМОЖНО!</string>
     <string name="layout___password">Пароль</string>
     <string name="layout___password_again">Подтверждение пароля</string>
     <string name="layout___set_password">Установить пароль</string>
-    <string name="layout___skip">пропустить</string>
     <string name="layout___leave">Покинуть</string>
     <string name="layout___delete">Удалить</string>
     <string name="layout___info">Информация</string>

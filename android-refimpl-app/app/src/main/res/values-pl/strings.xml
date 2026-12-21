@@ -153,7 +153,6 @@
     <string name="layout___conf_title">Tytuł:</string>
     <string name="layout___info">Informacje</string>
     <string name="layout___reset_bootstrapnodes_to_default">zresetuj węzły rozruchowe do ustawień początkowych</string>
-    <string name="layout___skip">pomiń</string>
     <string name="layout___set_password">Ustaw Hasło</string>
     <string name="pref_title_message_paging_num_msgs_per_page">Wiadomości wczytywane na czat</string>
     <string name="pref_title_allow_push_server_ntfy">Zezwól na serwer push ntfy.sh</string>
@@ -276,11 +275,6 @@
     <string name="add_group_activity_help">Utwórz nową Grupę Prywatną(tylko zaproszeni) z daną nazwą Grupy.</string>
     <string name="layout___run_analyze_on_sql_database">przeanalizuj bazę SQL</string>
     <string name="layout___test_ringtone_sound">testuj dźwięk Dzwonka</string>
-    <string name="layout___set_password_or_skip">Ustaw Hasło lub pomiń.
-\n
-\nWybierając \"pomiń\" hasło zostanie
-\nwygenerowane automatycznie
-\nNIE MA możliwości odzyskania hasła!</string>
     <string name="set_password_title">Ustaw hasło lub pomiń.</string>
     <string name="set_password_skip">Pomiń</string>
     <string name="set_password_skip_note">Jeśli pominiesz, hasło zostanie wygenerowane automatycznie. NIE ma możliwości odzyskania!</string>

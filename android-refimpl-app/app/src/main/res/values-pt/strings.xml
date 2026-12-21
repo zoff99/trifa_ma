@@ -9,15 +9,9 @@
     <string name="layout___info">Informações</string>
     <string name="layout___delete">Apagar</string>
     <string name="layout___leave">Sair</string>
-    <string name="layout___skip">ignorar</string>
     <string name="layout___set_password">Definir Palavra-passe</string>
     <string name="layout___password_again">Palavra-passe de novo</string>
     <string name="layout___password">Palavra-passe</string>
-    <string name="layout___set_password_or_skip">Definir palavra-passe ou ignorar.
-\n
-\nQuando opta por ignorar, uma
-\npalavra-passe será auto-gerada.
-\nNÃO há opção de recuperação!</string>
     <string name="set_password_title">Defina uma palavra-passe ou ignore.</string>
     <string name="set_password_skip">Ignorar</string>
     <string name="set_password_skip_note">Se ignorar, será gerada automaticamente uma palavra-passe. NÃO existe forma de recuperação!</string>

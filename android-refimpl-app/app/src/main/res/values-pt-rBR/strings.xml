@@ -50,7 +50,6 @@
     <string name="layout___info">Informações</string>
     <string name="layout___delete">Apagar</string>
     <string name="layout___leave">Sair</string>
-    <string name="layout___skip">ignorar</string>
     <string name="layout___toxid">ToxID</string>
     <string name="GroupActivityOffline">Desconectados:</string>
     <string name="GroupActivityActive">Ativos:</string>
@@ -117,11 +116,6 @@
     <string name="layout___export_tox_savedata_unsecure">exportar dados salvos do tox *inseguro*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA *INSEGURO*</string>
     <string name="layout___remove_own_relay">Remover seu Relé</string>
-    <string name="layout___set_password_or_skip">Definir senha ou ignorar.
-\n
-\nQuando você opta por ignorar, uma
-\nsenha será auto-gerada.
-\nNÃO há opção de recuperação!</string>
     <string name="set_password_title">Defina uma senha ou pule.</string>
     <string name="set_password_skip">Pular</string>
     <string name="set_password_skip_note">Se você pular, uma senha será gerada automaticamente. NÃO há opção de recuperação!</string>

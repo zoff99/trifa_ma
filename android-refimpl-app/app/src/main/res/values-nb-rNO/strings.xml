@@ -101,7 +101,6 @@
     <string name="title_activity_share">åpne med TRIfAma</string>
     <string name="layout___info">Info</string>
     <string name="title_activity_calling">Anrop</string>
-    <string name="layout___skip">hopp over</string>
     <string name="layout___full_export">Full eksport (alt som zip)</string>
     <string name="layout___full_import">Full import (gjenopprett alt fra zip)</string>
     <string name="full_import_confirm_title">Full import</string>
@@ -441,7 +440,6 @@
     <string name="layout___remove_own_relay">fjern eget relé</string>
     <string name="layout___load_network_connections">last nettverkstilkoblinger</string>
     <string name="layout___remove_own_pushurl">fjern push-URL</string>
-    <string name="layout___set_password_or_skip">Angi passord eller hopp over.\n\nHvis du hopper over, blir\net passord laget automatisk\nDet finnes INGEN gjenoppretting!</string>
     <string name="set_password_title">Angi passord eller hopp over.</string>
     <string name="set_password_skip">Hopp over</string>
     <string name="set_password_skip_note">Hvis du hopper over, lages et passord automatisk. Det finnes INGEN mulighet for gjenoppretting!</string>

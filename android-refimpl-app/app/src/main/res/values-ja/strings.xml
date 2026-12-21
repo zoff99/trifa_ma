@@ -429,14 +429,12 @@
     <string name="layout___remove_own_relay">自分のリレーを削除</string>
     <string name="layout___load_network_connections">ネットワーク接続を読込</string>
     <string name="layout___remove_own_pushurl">プッシュ URL 削除</string>
-    <string name="layout___set_password_or_skip">パスワードを設定するかスキップしてください。\n\nスキップを選ぶと\nパスワードが自動生成されます\n復元方法はありません！</string>
     <string name="set_password_title">パスワードを設定するか、スキップしてください。</string>
     <string name="set_password_skip">スキップ</string>
     <string name="set_password_skip_note">スキップするとパスワードが自動生成されます。復元する方法はありません！</string>
     <string name="layout___password">パスワード</string>
     <string name="layout___password_again">パスワード再入力</string>
     <string name="layout___set_password">パスワード設定</string>
-    <string name="layout___skip">スキップ</string>
     <string name="layout___leave">退出</string>
     <string name="layout___delete">削除</string>
     <string name="layout___delete_messages_files_only">メッセージとファイルのみ削除</string>

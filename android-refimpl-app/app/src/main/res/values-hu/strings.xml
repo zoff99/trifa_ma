@@ -263,14 +263,12 @@
     <string name="layout___export_tox_savedata_unsecure">export tox savedata * nem biztonságos *</string>
     <string name="layout___im_port_tox_savadata_unsecure">tox mentett adatok importálása *NEM BIZTONSÁGOS*</string>
     <string name="layout___remove_own_relay">távolítsa el a saját relét</string>
-    <string name="layout___set_password_or_skip">Állítsa be a Jelszó beállítást vagy a kihagyást. \n \nHa úgy dönt, hogy kihagy egy \njelszót, automatikusan generálódik \nNEM NEM helyreállítási lehetőség!</string>
     <string name="set_password_title">Állíts be jelszót, vagy hagyd ki.</string>
     <string name="set_password_skip">Kihagyás</string>
     <string name="set_password_skip_note">Ha kihagyod, a jelszó automatikusan jön létre. NINCS lehetőség a visszaállításra!</string>
     <string name="layout___password">Jelszó</string>
     <string name="layout___password_again">Jelszó ismét</string>
     <string name="layout___set_password">Állítson be jelszót</string>
-    <string name="layout___skip">Átugrani</string>
     <string name="layout___leave">Elhagy</string>
     <string name="layout___delete">Töröl</string>
     <string name="layout___info">Info</string>

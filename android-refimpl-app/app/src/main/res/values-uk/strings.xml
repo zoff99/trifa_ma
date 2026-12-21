@@ -107,11 +107,6 @@
     <string name="pref_description_auto_accept_all_upto">Автоматично завантажувати вхідні файли будь-якого типу до 200 МБ.</string>
     <string name="pref_description_auto_accept_image">Автоматично завантажувати вхідні зображення і фото до 12 МБ.</string>
     <string name="MainActivity_add_to_batt_opt">Будь ласка, додайте TRIfA до списку винятків для оптимізації батареї!</string>
-    <string name="layout___set_password_or_skip">Встановіть пароль або пропустіть.
-\n
-\nЯкщо ви вирішите пропустити, то
-\nпароль буде автоматично сформовано.
-\nНемає можливості відновлення!</string>
     <string name="set_password_title">Встановіть пароль або пропустіть.</string>
     <string name="set_password_skip">Пропустити</string>
     <string name="set_password_skip_note">Якщо пропустити, пароль буде створено автоматично. Відновити його НЕМОЖЛИВО!</string>
@@ -439,7 +434,6 @@
     <string name="layout___password">Пароль</string>
     <string name="layout___password_again">Пароль ще раз</string>
     <string name="layout___set_password">Встановити пароль</string>
-    <string name="layout___skip">пропустити</string>
     <string name="layout___leave">Вийти</string>
     <string name="layout___delete">Видалити</string>
     <string name="layout___delete_messages_files_only">Видалити лише повідомлення і файли</string>

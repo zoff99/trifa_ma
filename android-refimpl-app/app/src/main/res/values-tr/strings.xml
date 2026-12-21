@@ -196,18 +196,12 @@
     <string name="layout___export_tox_savedata_unsecure">tox kayıt verilerini dışa aktar *güvenli değil*</string>
     <string name="layout___im_port_tox_savadata_unsecure">tox kayıt verilerini içe aktar *güvenli değil*</string>
     <string name="layout___remove_own_relay">kendi Relay\'ini kaldır</string>
-    <string name="layout___set_password_or_skip">Parola Ayarla veya atla.
-\n
-\nAtlamayı seçtiğinizde otomatik
-\nolarak bir parola oluşturulacak
-\nKurtarma seçeneği YOK!</string>
     <string name="set_password_title">Parola belirleyin veya atlayın.</string>
     <string name="set_password_skip">Atla</string>
     <string name="set_password_skip_note">Atlarsanız otomatik bir parola oluşturulur. Kurtarma seçeneği YOKTUR!</string>
     <string name="layout___password">Parola</string>
     <string name="layout___password_again">Parolayı tekrarla</string>
     <string name="layout___set_password">Parola Ayarla</string>
-    <string name="layout___skip">atla</string>
     <string name="layout___leave">Ayrıl</string>
     <string name="layout___delete">Sil</string>
     <string name="layout___info">Bilgi</string>

@@ -198,14 +198,12 @@
     <string name="layout___export_tox_savedata_unsecure">صادرات توکس ذخیره شده * ناامن *</string>
     <string name="layout___im_port_tox_savadata_unsecure">وارد کردن داده ذخیره شده tox *ناامن*</string>
     <string name="layout___remove_own_relay">رله خود را حذف کنید</string>
-    <string name="layout___set_password_or_skip">گذرواژه یا جست و خیز را تنظیم کنید. \n\nوقتی انتخاب می کنید برای پرش از \nکلمه کلیدی به صورت خودکار ایجاد می شود \nگزینه بازیابی وجود ندارد!</string>
     <string name="set_password_title">گذرواژه تعیین کنید یا رد شوید.</string>
     <string name="set_password_skip">رد شدن</string>
     <string name="set_password_skip_note">اگر رد شدن را انتخاب کنید، گذرواژه به‌طور خودکار ساخته می‌شود. هیچ راهی برای بازیابی وجود ندارد!</string>
     <string name="layout___password">کلمه عبور</string>
     <string name="layout___password_again">رمز عبور دوباره</string>
     <string name="layout___set_password">گذاشتن رمز عبور</string>
-    <string name="layout___skip">رد شدن</string>
     <string name="layout___leave">ترک کردن</string>
     <string name="layout___delete">حذف</string>
     <string name="layout___info">اطلاعات</string>

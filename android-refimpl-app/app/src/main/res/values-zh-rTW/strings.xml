@@ -428,14 +428,12 @@
     <string name="layout___remove_own_relay">移除自己的中繼</string>
     <string name="layout___load_network_connections">載入網路連線</string>
     <string name="layout___remove_own_pushurl">移除推播 URL</string>
-    <string name="layout___set_password_or_skip">設定密碼或略過。\n\n如果選擇略過，\n會自動產生密碼\n無法復原！</string>
     <string name="set_password_title">設定密碼或略過。</string>
     <string name="set_password_skip">略過</string>
     <string name="set_password_skip_note">如果略過，將自動產生密碼。無法復原！</string>
     <string name="layout___password">密碼</string>
     <string name="layout___password_again">再次輸入密碼</string>
     <string name="layout___set_password">設置密碼</string>
-    <string name="layout___skip">略過</string>
     <string name="layout___leave">離開</string>
     <string name="layout___delete">刪除</string>
     <string name="layout___delete_messages_files_only">只刪除訊息和檔案</string>

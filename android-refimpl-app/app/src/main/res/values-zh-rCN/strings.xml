@@ -220,14 +220,12 @@
     <string name="layout___export_tox_savedata_unsecure">导出 tox 保存数据 *不安全*</string>
     <string name="layout___im_port_tox_savadata_unsecure">导入 tox 保存数据 *不安全*</string>
     <string name="layout___remove_own_relay">移除自己的中继</string>
-    <string name="layout___set_password_or_skip">设置密码或跳过。\n\n当你选择跳过\n会自动生成一个密码\n没有恢复选项！</string>
     <string name="set_password_title">设置密码或跳过。</string>
     <string name="set_password_skip">跳过</string>
     <string name="set_password_skip_note">如果跳过，将自动生成密码。无法找回！</string>
     <string name="layout___password">密码</string>
     <string name="layout___password_again">确认密码</string>
     <string name="layout___set_password">设置密码</string>
-    <string name="layout___skip">跳过</string>
     <string name="layout___leave">离开</string>
     <string name="layout___delete">删除</string>
     <string name="layout___info">信息</string>

@@ -199,18 +199,12 @@
     <string name="layout___export_tox_savedata_unsecure">exporter des données sauvegardées * non sécurisées *</string>
     <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * NON SÉCURISÉ *</string>
     <string name="layout___remove_own_relay">supprimer son propre relais</string>
-    <string name="layout___set_password_or_skip">Définissez le mot de passe ou ignorez.
-\n
-\nLorsque vous choisissez de sauter un
-\nmot de passe sera généré automatiquement
-\nIl n\'y a AUCUNE option de récupération !</string>
     <string name="set_password_title">Définissez un mot de passe ou passez.</string>
     <string name="set_password_skip">Passer</string>
     <string name="set_password_skip_note">Si vous passez, un mot de passe sera généré automatiquement. Il n\'y a AUCUNE option de récupération !</string>
     <string name="layout___password">Mot de passe</string>
     <string name="layout___password_again">Mot de passe à nouveau</string>
     <string name="layout___set_password">Définir le mot de passe</string>
-    <string name="layout___skip">Passer</string>
     <string name="layout___leave">Quitter</string>
     <string name="layout___delete">Supprimer</string>
     <string name="layout___info">Info</string>

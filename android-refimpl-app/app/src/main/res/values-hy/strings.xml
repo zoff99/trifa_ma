@@ -428,14 +428,12 @@
     <string name="layout___remove_own_relay">հեռացնել իմ ռելեն</string>
     <string name="layout___load_network_connections">բեռնել ցանցային կապերը</string>
     <string name="layout___remove_own_pushurl">հեռացնել push URL</string>
-    <string name="layout___set_password_or_skip">Սահմանեք գաղտնաբառ կամ բաց թողեք։\n\nԵթե ընտրեք բաց թողնել,\nգաղտնաբառը կստեղծվի ավտոմատ\nՎերականգնման տարբերակ ՉԿԱ։</string>
     <string name="set_password_title">Սահմանեք գաղտնաբառ կամ բաց թողեք։</string>
     <string name="set_password_skip">Բաց թողնել</string>
     <string name="set_password_skip_note">Եթե բաց թողնեք, գաղտնաբառը կստեղծվի ավտոմատ։ Վերականգնման ՈՉ ՄԻ հնարավորություն չկա։</string>
     <string name="layout___password">Գաղտնաբառ</string>
     <string name="layout___password_again">Կրկին գաղտնաբառը</string>
     <string name="layout___set_password">Տեղադրել գաղտնաբառ</string>
-    <string name="layout___skip">բաց թողնել</string>
     <string name="layout___leave">Լքել</string>
     <string name="layout___delete">Ջնջել</string>
     <string name="layout___delete_messages_files_only">Ջնջել միայն հաղորդ. և ֆայլերը</string>

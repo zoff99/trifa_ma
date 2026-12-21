@@ -208,15 +208,9 @@
     <string name="layout___info">Πληροφορίες</string>
     <string name="layout___delete">Διαγραφή</string>
     <string name="layout___leave">Αποχώρηση</string>
-    <string name="layout___skip">παράλειψη</string>
     <string name="layout___set_password">Ορίστε κωδικό</string>
     <string name="layout___password_again">Επανάληψη του κωδικού πρόσβασης</string>
     <string name="layout___password">Κωδικός πρόσβασης</string>
-    <string name="layout___set_password_or_skip">Ορισμός κωδικού πρόσβασης ή παράλειψη.
-\n
-\nΌταν επιλέγετε να παραλείψετε ένα
-\nκωδικός πρόσβασης θα δημιουργηθεί αυτόματα
-\nΔεν υπάρχει επιλογή ανάκτησης!</string>
     <string name="set_password_title">Ορίστε κωδικό πρόσβασης ή παραλείψτε.</string>
     <string name="set_password_skip">Παράλειψη</string>
     <string name="set_password_skip_note">Αν επιλέξετε παράλειψη, θα δημιουργηθεί αυτόματα κωδικός. ΔΕΝ υπάρχει δυνατότητα ανάκτησης!</string>

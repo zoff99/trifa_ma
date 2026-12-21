@@ -198,14 +198,12 @@
     <string name="layout___export_tox_savedata_unsecure">esporta tox savedata * non sicuro *</string>
     <string name="layout___im_port_tox_savadata_unsecure">importa i dati salvati di tox *non sicuro*</string>
     <string name="layout___remove_own_relay">rimuovere il proprio relè</string>
-    <string name="layout___set_password_or_skip">Imposta password o salta. \n \nQuando scegli di saltare una \npassword verrà generata automaticamente \nNon esiste alcuna opzione di recupero!</string>
     <string name="set_password_title">Imposta una password o salta.</string>
     <string name="set_password_skip">Salta</string>
     <string name="set_password_skip_note">Se scegli di saltare, verrà generata automaticamente una password. NON c\'è alcuna possibilità di recupero!</string>
     <string name="layout___password">Parola d\'ordine</string>
     <string name="layout___password_again">Password di nuovo</string>
     <string name="layout___set_password">Impostare la password</string>
-    <string name="layout___skip">Salta</string>
     <string name="layout___leave">Esci</string>
     <string name="layout___delete">Elimina</string>
     <string name="layout___info">Informazioni</string>

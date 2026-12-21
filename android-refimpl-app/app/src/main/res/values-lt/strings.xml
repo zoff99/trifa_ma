@@ -25,15 +25,9 @@
     <string name="layout___info">Informacija</string>
     <string name="layout___delete">Ištrinti</string>
     <string name="layout___leave">Palikti</string>
-    <string name="layout___skip">Praleisti</string>
     <string name="layout___set_password">Nustatyti slaptažodį</string>
     <string name="layout___password_again">Pakartokite slaptažodį</string>
     <string name="layout___password">Slaptažodis</string>
-    <string name="layout___set_password_or_skip">Nustatykite slaptažodį arba praleiskite.
-\n
-\nJei praleidžiate
-\nslaptažodis bus automatiškai sugeneruotas
-\nNĖRA slaptažodžio grąžinimo galimybės!</string>
     <string name="set_password_title">Nustatykite slaptažodį arba praleiskite.</string>
     <string name="set_password_skip">Praleisti</string>
     <string name="set_password_skip_note">Jei praleisite, slaptažodis bus sukurtas automatiškai. Atkūrimo galimybės NĖRA!</string>
