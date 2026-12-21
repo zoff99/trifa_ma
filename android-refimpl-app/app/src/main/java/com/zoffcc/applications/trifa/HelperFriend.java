@@ -588,6 +588,16 @@ public class HelperFriend
                     e.printStackTrace();
                 }
 
+                // a relay key that a friend announced is checked first: it must not be
+                // an ordinary friend, and a friend can only have one relay
+                if (as_friends_relay)
+                {
+                    if (!HelperRelay.friend_relay_key_is_allowed(friend_public_key, owner_public_key))
+                    {
+                        return;
+                    }
+                }
+
                 // ---- auto add all friends ----
                 // ---- auto add all friends ----
                 // ---- auto add all friends ----

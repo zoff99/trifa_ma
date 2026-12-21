@@ -143,6 +143,76 @@ public class HelperRelay
         }
     }
 
+    /**
+     * Checks a relay key that a friend announced ("this is my relay"), before
+     * the key is added as a friend. A friend can send any key, so it is refused when:
+     * <ul>
+     * <li>the key belongs to one of your ordinary friends: it would hide that
+     * friend in your list as a "relay"</li>
+     * <li>the key is your own Toxproxy, or the relay of another friend</li>
+     * <li>the friend already has a different relay: only one relay per friend
+     * (else every new key would become one more friend)</li>
+     * <li>the friend is a relay itself, or announces its own key</li>
+     * </ul>
+     * The same relay announced again is allowed. No keys are logged.
+     */
+    static boolean friend_relay_key_is_allowed(final String relay_public_key_string, final String friend_pubkey)
+    {
+        try
+        {
+            if ((relay_public_key_string == null) || (friend_pubkey == null))
+            {
+                return false;
+            }
+            if (relay_public_key_string.equalsIgnoreCase(friend_pubkey))
+            {
+                Log.i(TAG, "relay key refused: it is the key of the friend itself");
+                return false;
+            }
+            if (is_any_relay(friend_pubkey))
+            {
+                Log.i(TAG, "relay key refused: the sender is a relay itself");
+                return false;
+            }
+
+            final String old_relay = get_relay_for_friend(friend_pubkey);
+            if (old_relay != null)
+            {
+                if (old_relay.equalsIgnoreCase(relay_public_key_string))
+                {
+                    // the same relay again: fine
+                    return true;
+                }
+                Log.i(TAG, "relay key refused: the friend already has a relay (one relay per friend)");
+                return false;
+            }
+
+            if (DBHelperFriend.__db__count_friends_by_pubkey_and_is_relay(relay_public_key_string, false) > 0)
+            {
+                Log.i(TAG, "relay key refused: it is an ordinary friend");
+                return false;
+            }
+            if (is_own_relay(relay_public_key_string))
+            {
+                Log.i(TAG, "relay key refused: it is your own Toxproxy");
+                return false;
+            }
+            final FriendList other_owner = get_friend_for_relay(relay_public_key_string);
+            if ((other_owner != null) && (!friend_pubkey.equalsIgnoreCase(other_owner.tox_public_key_string)))
+            {
+                Log.i(TAG, "relay key refused: it is the relay of another friend");
+                return false;
+            }
+            return true;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            // when in doubt: refuse
+            return false;
+        }
+    }
+
     // FLOW toxproxy | in | db | remove friend's toxproxy association -> RelayListDB/FriendList
     static void delete_friend_current_relay(String friend_pubkey)
     {
