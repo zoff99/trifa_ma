@@ -81,7 +81,9 @@ public class PasswordChangeTest
     // ASCII only, longer than the minimum password length (7)
     private static final String PASSWORD_FIRST = "First-Test-Pw-77";
     private static final String PASSWORD_SECOND = "Second-Test-Pw-88";
-    private static final String PASSWORD_WRONG = "Wrong-Test-Pw-99";
+    // shorter than PASSWORD_FIRST on purpose: the screenshot after typing the right password
+    // then shows a different number of dots, the error text stays until the button is pressed
+    private static final String PASSWORD_WRONG = "Wrong-Pw-9";
     private static final String PASSWORD_MISMATCH = "Not-The-Same-Pw-11";
 
     // how long to wait (in seconds)
