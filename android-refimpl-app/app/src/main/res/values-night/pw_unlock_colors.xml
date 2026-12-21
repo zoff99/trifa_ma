@@ -14,4 +14,7 @@
     <color name="pw_note_fill">#0FFFFFFF</color>
     <color name="pw_note_text">#B1C7BE</color>
     <color name="pw_field_frame">#6E8A80</color>
+    <!-- touch ripple: the filled pill is light teal at night, so a dark ripple -->
+    <color name="pw_ripple_on_accent">#33000000</color>
+    <color name="pw_ripple_on_outline">#403FBFA8</color>
 </resources>

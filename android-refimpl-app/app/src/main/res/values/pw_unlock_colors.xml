@@ -15,4 +15,7 @@
     <color name="pw_note_text">#168574</color>
     <!-- frame of the field when it is not focused -->
     <color name="pw_field_frame">#8A9B94</color>
+    <!-- touch ripple on the filled pill button, and on the outlined pill button -->
+    <color name="pw_ripple_on_accent">#40FFFFFF</color>
+    <color name="pw_ripple_on_outline">#33168574</color>
 </resources>

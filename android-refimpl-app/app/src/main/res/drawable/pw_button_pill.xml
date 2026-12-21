@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The round "pill" button of the unlock screen, with a touch ripple. -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="#33FFFFFF">
+    android:color="@color/pw_ripple_on_accent">
     <item>
         <shape android:shape="rectangle">
             <solid android:color="@color/pw_accent" />
