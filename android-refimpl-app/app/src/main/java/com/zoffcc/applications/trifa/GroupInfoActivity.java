@@ -94,6 +94,11 @@ public class GroupInfoActivity extends AppCompatActivity
     private String[] tox_ngc_group_voicestate_items;
     String group_id = "-1";
 
+    // own name and peer limit as shown when the screen opened.
+    // onPause() only sets them again (and saves) when they were changed.
+    private String start_myname = null;
+    private String start_peer_limit = null;
+
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
@@ -245,7 +250,9 @@ public class GroupInfoActivity extends AppCompatActivity
         {
             try
             {
-                peer_limit_text.setText("" + tox_group_get_peer_limit(group_num));
+                final int peer_limit = tox_group_get_peer_limit(group_num);
+                start_peer_limit = "" + peer_limit;
+                peer_limit_text.setText(start_peer_limit);
             }
             catch (Exception e)
             {
@@ -254,7 +261,9 @@ public class GroupInfoActivity extends AppCompatActivity
 
             try
             {
-                group_myname_text.setText(tox_group_peer_get_name(group_num, tox_group_self_get_peer_id(group_num)));
+                final String my_name = tox_group_peer_get_name(group_num, tox_group_self_get_peer_id(group_num));
+                start_myname = my_name;
+                group_myname_text.setText(my_name);
             }
             catch (Exception e)
             {
@@ -727,8 +736,9 @@ public class GroupInfoActivity extends AppCompatActivity
             String my_new_name = group_myname_text.getText().toString();
             if (my_new_name != null)
             {
-                if (my_new_name.length() > 0)
+                if ((my_new_name.length() > 0) && (!my_new_name.equals(start_myname)))
                 {
+                    start_myname = my_new_name;
                     tox_group_self_set_name(tox_group_by_groupid__wrapper(group_id),
                                                       my_new_name);  // kept for side effects (was assigned to unused variable "res")
                     update_savedata_file_wrapper();
@@ -744,8 +754,9 @@ public class GroupInfoActivity extends AppCompatActivity
             String new_peer_limit = peer_limit_text.getText().toString();
             if (new_peer_limit != null)
             {
-                if (new_peer_limit.length() > 0)
+                if ((new_peer_limit.length() > 0) && (!new_peer_limit.equals(start_peer_limit)))
                 {
+                    start_peer_limit = new_peer_limit;
 
                     tox_group_founder_set_peer_limit(tox_group_by_groupid__wrapper(group_id),
                                                       Integer.parseInt(new_peer_limit));  // kept for side effects (was assigned to unused variable "res")
