@@ -103,6 +103,14 @@ public class HelperFiletransfer
     {
         try
         {
+            // an unknown size (toxcore UINT64_MAX arrives here as -1) is never
+            // accepted by itself: such a file could never end and fill the storage
+            if (get_filetransfer_filesize_from_id(message.filetransfer_id) < 0)
+            {
+                Log.i(TAG, "check_auto_accept_incoming_filetransfer:unknown size, not auto accepted");
+                return false;
+            }
+
             String mimeType = URLConnection.guessContentTypeFromName(
                     get_filetransfer_filename_from_id(message.filetransfer_id).toLowerCase());
             // Log.i(TAG, "check_auto_accept_incoming_filetransfer:mime-type=" + mimeType);
