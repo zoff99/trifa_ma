@@ -214,9 +214,14 @@ public class ChatMessageSheet
                          context.getString(R.string.chat_info_type_text, length));
         }
 
-        dialog.setContentView(content);
+        // all internal fields of the message, closed until "Details" is tapped
+        MessageInfoDetails.add(context, dialog, rows, MessageInfoDetails.for_message(context, message));
+
+        // with the details open the sheet can be taller than the screen, so it scrolls
+        final View sheet_view = MessageInfoDetails.scrollable(context, content);
+        dialog.setContentView(sheet_view);
         dialog.show();
-        make_sheet_background_transparent(content);
+        make_sheet_background_transparent(sheet_view);
     }
 
     // ------------------------------------------------------------------
