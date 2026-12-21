@@ -198,6 +198,42 @@ final class MainStatusPills
         return R.string.main_pill_nospam_title;
     }
 
+    /**
+     * Lets a tap on every pill open its info sheet right from the start, also
+     * while a pill is still grey because its first state did not arrive yet.
+     */
+    static void setup_taps(final android.app.Activity a)
+    {
+        final int[] ids = {R.id.main_maintopimage, R.id.internet_conn_container, R.id.tox_health_container,
+                           R.id.tox_gc_health_container, R.id.main_maintopimage2};
+        final int[] kinds = {KIND_PROXY, KIND_INTERNET, KIND_TOX, KIND_GROUPS, KIND_NOSPAM};
+        for (int i = 0; i < ids.length; i++)
+        {
+            try
+            {
+                final View pill = a.findViewById(ids[i]);
+                if (pill == null)
+                {
+                    continue;
+                }
+                final int kind = kinds[i];
+                pill.setContentDescription(a.getString(title_res(kind)));
+                pill.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        MainStatusPillSheet.show(v.getContext(), kind);
+                    }
+                });
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+    }
+
     // ------------------------------------------------------------------
     // called by the code that knows the states
     // ------------------------------------------------------------------

@@ -777,6 +777,8 @@ public class FriendListFragment extends Fragment
             if (getActivity() != null)
             {
                 TextSizes.apply_search_text_size((android.widget.TextView) getActivity().findViewById(R.id.main_search_edittext));
+                // the status pills react to a tap from the start, also while still grey
+                MainStatusPills.setup_taps(getActivity());
             }
         }
         catch (Exception e)
