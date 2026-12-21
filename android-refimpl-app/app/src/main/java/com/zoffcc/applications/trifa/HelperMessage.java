@@ -764,7 +764,6 @@ public class HelperMessage
                         return o1.compareTo(o2);
                     }
                 });
-                new StringBuilder();  // kept for side effects (was assigned to unused variable "copy_text")
                 Iterator i = MainActivity.selected_conference_messages.iterator();
 
                 if (i.hasNext())
@@ -830,7 +829,6 @@ public class HelperMessage
                         return o1.compareTo(o2);
                     }
                 });
-                new StringBuilder();  // kept for side effects (was assigned to unused variable "copy_text")
                 Iterator i = MainActivity.selected_group_messages.iterator();
 
                 if (i.hasNext())
@@ -1115,7 +1113,7 @@ public class HelperMessage
 
         long t_sec = (System.currentTimeMillis() / MS_PER_SEC);
         MainActivity.tox_messagev3_friend_send_message(friend_number, TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK.value,
-                                                                  "_", hash_bytes, t_sec);  // kept for side effects (was assigned to unused variable "res")
+                                                                  "_", hash_bytes, t_sec);
     }
 
     static void process_msgv3_high_level_ack(final long friend_number, String msgV3hash_hex_string, long message_timestamp)
