@@ -51,6 +51,7 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.NOTIFICATION_NTFY_PUSH_
 import static com.zoffcc.applications.trifa.TRIFAGlobals.NOTIFICATION_SUNUP_PUSH_URL_PREFIX;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.NOTIFICATION_TOKEN_DB_KEY;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.NOTIFICATION_UP_PUSH_URL_PREFIX;
+import static com.zoffcc.applications.trifa.TRIFAGlobals.UINT32_MAX_JAVA;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_GROUP_CHAT_ID_SIZE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_PUBLIC_KEY_SIZE;
 
@@ -150,11 +151,12 @@ public class HelperRelay
      * <li>the key belongs to one of your ordinary friends: it would hide that
      * friend in your list as a "relay"</li>
      * <li>the key is your own Toxproxy, or the relay of another friend</li>
-     * <li>the friend already has a different relay: only one relay per friend
-     * (else every new key would become one more friend)</li>
      * <li>the friend is a relay itself, or announces its own key</li>
      * </ul>
-     * The same relay announced again is allowed. No keys are logged.
+     * The same relay announced again is allowed. A friend who moved to a new
+     * Toxproxy is allowed too: call replace_old_friend_relay() after this check,
+     * it removes the old relay, so a friend always has at most one relay.
+     * No keys are logged.
      */
     static boolean friend_relay_key_is_allowed(final String relay_public_key_string, final String friend_pubkey)
     {
@@ -176,15 +178,10 @@ public class HelperRelay
             }
 
             final String old_relay = get_relay_for_friend(friend_pubkey);
-            if (old_relay != null)
+            if ((old_relay != null) && (old_relay.equalsIgnoreCase(relay_public_key_string)))
             {
-                if (old_relay.equalsIgnoreCase(relay_public_key_string))
-                {
-                    // the same relay again: fine
-                    return true;
-                }
-                Log.i(TAG, "relay key refused: the friend already has a relay (one relay per friend)");
-                return false;
+                // the same relay again: fine
+                return true;
             }
 
             if (DBHelperFriend.__db__count_friends_by_pubkey_and_is_relay(relay_public_key_string, false) > 0)
@@ -210,6 +207,63 @@ public class HelperRelay
             e.printStackTrace();
             // when in doubt: refuse
             return false;
+        }
+    }
+
+    /**
+     * A friend moved to a new Toxproxy: removes the old relay of the friend,
+     * before the new relay is added. So a friend always has at most one relay.
+     * Call it only after friend_relay_key_is_allowed() said yes for the new key.
+     * <p>
+     * The old relay is removed from toxcore (and the tox save file is written),
+     * then from the database: its files, file transfers, messages and friend row.
+     * The old key is only removed as a friend when it really is a relay of this
+     * friend (never an ordinary friend, never your own Toxproxy), otherwise
+     * only the link "friend -> relay" is removed.
+     */
+    static void replace_old_friend_relay(final String new_relay_public_key_string, final String friend_pubkey)
+    {
+        try
+        {
+            final String old_relay = get_relay_for_friend(friend_pubkey);
+            if ((old_relay == null) || (old_relay.equalsIgnoreCase(new_relay_public_key_string)))
+            {
+                // no relay yet, or the same one again: nothing to remove
+                return;
+            }
+
+            final boolean old_is_a_relay_friend = (DBHelperFriend.__db__count_friends_by_pubkey_and_is_relay(old_relay, true) > 0);
+            final boolean old_is_own_relay = is_own_relay(old_relay);
+
+            // the link "friend -> relay" in the database
+            delete_friend_current_relay(friend_pubkey);
+
+            if ((!old_is_a_relay_friend) || (old_is_own_relay))
+            {
+                Log.i(TAG, "replace_old_friend_relay: old relay unlinked only");
+                return;
+            }
+
+            // 1) remove the old relay from toxcore, then write the tox save file
+            final long old_friend_num = tox_friend_by_public_key__wrapper(old_relay);
+            if ((old_friend_num > -1) && (old_friend_num != UINT32_MAX_JAVA))
+            {
+                final int res = MainActivity.tox_friend_delete(old_friend_num);
+                MainActivity.cache_pubkey_fnum.clear();
+                MainActivity.cache_fnum_pubkey.clear();
+                update_savedata_file_wrapper(); // save toxcore datafile (old relay removed)
+                Log.i(TAG, "replace_old_friend_relay: old relay deleted in tox, res=" + res);
+            }
+
+            // 2) remove the old relay from the database
+            HelperFriend.delete_friend_all_files(old_relay);
+            HelperFriend.delete_friend_all_filetransfers(old_relay);
+            HelperFriend.delete_friend_all_messages(old_relay);
+            HelperFriend.delete_friend(old_relay);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
         }
     }
 
