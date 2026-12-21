@@ -1601,11 +1601,9 @@ public class HelperGeneric
                 long t1 = System.nanoTime() / NS_PER_MS;
 
                 MainActivity.semaphore_tox_savedata.acquire();
-                System.currentTimeMillis();  // kept for side effects (was assigned to unused variable "start_timestamp")
                 // FLOW savedata | out | nat | update_savedata_file
                 MainActivity.update_savedata_file(TrifaSetPatternActivity.bytesToString(
                         TrifaSetPatternActivity.sha256(TrifaSetPatternActivity.StringToBytes2(PREF__DB_secrect_key))));
-                System.currentTimeMillis();  // kept for side effects (was assigned to unused variable "end_timestamp")
                 MainActivity.semaphore_tox_savedata.release();
                 // Log.i(TAG,
                 //      "update_savedata_file() took:" + (((float) (end_timestamp - start_timestamp)) / 1000f) + "s");
@@ -2039,24 +2037,7 @@ public class HelperGeneric
     {
         try
         {
-
-            new Runnable()
-            {
-                @Override
-                public void run()
-                {
-                    Log.i(TAG, "VFS:detachThread:" + Thread.currentThread().getId() + ":" +
-                               Thread.currentThread().getName());
-                    vfs.detachThread();
-                    Log.i(TAG, "VFS:detachThread:OK");
-                }
-            };  // kept for side effects (was assigned to unused variable "myRunnable")
-            if (main_handler_s != null)
-            {
-                //main_handler_s.post(myRunnable);
-            }
-            //Thread.sleep(400);
-
+            // the detach Runnable was never started, so it was removed
             Log.i(TAG, "VFS:detachThread:END");
         }
         catch (Exception e5)
