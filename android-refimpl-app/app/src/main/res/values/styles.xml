@@ -37,6 +37,23 @@
         <item name="color">@android:color/white</item>
     </style>
 
+    <!-- main list: small grey pill on a row (push, relay, IP address) -->
+    <style name="MainListChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/main_list_chip_bg</item>
+        <item name="android:drawablePadding">3dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:paddingLeft">6dp</item>
+        <item name="android:paddingTop">1dp</item>
+        <item name="android:paddingRight">7dp</item>
+        <item name="android:paddingBottom">1dp</item>
+        <item name="android:textColor">@color/main_list_chip_text</item>
+        <item name="android:textSize">10.5sp</item>
+    </style>
+
     <!-- Design A info-screen shared styles -->
     <style name="InfoSection">
         <item name="android:layout_width">match_parent</item>
