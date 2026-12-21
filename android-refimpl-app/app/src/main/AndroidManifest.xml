@@ -421,8 +421,10 @@
         <receiver android:name=".CallAudioService$ButtonReceiver" android:enabled="true">
         </receiver>
 
+        <!-- only our own alarm (an explicit intent from TrifaToxService) wakes it up,
+             no other app needs to reach it -->
         <receiver android:name=".WakeupAlarmReceiver" android:enabled="true"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="com.zoffcc.applications.trifama.TOXSERVICE_ALARM">
                 </action>
