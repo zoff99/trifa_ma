@@ -526,6 +526,9 @@ public class ConnectionManager extends BroadcastReceiver
             iconView.setImageResource(iconRes);
             textView.setText(displayText);
             textView.setTextColor(textColor);
+
+            // the main list shows the state as a colored status pill
+            MainStatusPills.show_internet(iconView, state);
         }
         catch (Exception e)
         {

@@ -2132,6 +2132,11 @@ public class HelperGeneric
         }
     }
 
+    /**
+     * Shows the state of the own Toxproxy on its status pill in the main list.
+     * blur_color is the old icon color: green = online (UDP), yellow = online
+     * (TCP), red = offline, grey = no Toxproxy (see MainStatusPills.show_proxy).
+     */
     static void draw_main_top_icon(ImageView view, Context c, int blur_color, boolean is_fg)
     {
         try
@@ -2142,7 +2147,7 @@ public class HelperGeneric
                 {
                     try
                     {
-                        BitmapHelper.draw_main_top_icon__real(view, c, blur_color, is_fg);
+                        MainStatusPills.show_proxy(view, blur_color);
                     }
                     catch (Exception e)
                     {
@@ -2163,7 +2168,7 @@ public class HelperGeneric
             }
             else
             {
-                BitmapHelper.draw_main_top_icon__real(view, c, blur_color, is_fg);
+                MainStatusPills.show_proxy(view, blur_color);
             }
         }
         catch (Exception e)

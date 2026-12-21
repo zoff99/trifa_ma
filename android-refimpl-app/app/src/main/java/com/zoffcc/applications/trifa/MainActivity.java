@@ -1784,19 +1784,8 @@ public class MainActivity extends AppCompatActivity
         top_imageview3 = (ImageView) this.findViewById(R.id.main_maintopimage3);
         top_imageview3.setVisibility(View.GONE);
 
-        if (PREF__U_keep_nospam == true)
-        {
-            top_imageview2.setBackgroundColor(Color.TRANSPARENT);
-            // top_imageview.setBackgroundColor(Color.parseColor("#C62828"));
-            final Drawable d1 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_exclamation_circle).paddingDp(
-                    15).color(getResources().getColor(R.color.md_red_600)).sizeDp(100);
-            top_imageview2.setImageDrawable(d1);
-            fadeInAndShowImage(top_imageview2, 5000);
-        }
-        else
-        {
-            top_imageview2.setVisibility(View.GONE);
-        }
+        // the red NoSpam status pill, only while "Keep NoSpam" is on
+        MainStatusPills.show_nospam(top_imageview2, PREF__U_keep_nospam);
 
         own_push_token_load();
         if ((PREF__hide_setup_push_tip == false) && (TRIFAGlobals.global_notification_token == null))
@@ -4175,19 +4164,8 @@ public class MainActivity extends AppCompatActivity
             e.printStackTrace();
         }
 
-        if (PREF__U_keep_nospam == true)
-        {
-            top_imageview2.setBackgroundColor(Color.TRANSPARENT);
-            // top_imageview.setBackgroundColor(Color.parseColor("#C62828"));
-            final Drawable d1 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_exclamation_circle).paddingDp(
-                    15).color(getResources().getColor(R.color.md_red_600)).sizeDp(100);
-            top_imageview2.setImageDrawable(d1);
-            top_imageview2.setVisibility(View.VISIBLE);
-        }
-        else
-        {
-            top_imageview2.setVisibility(View.GONE);
-        }
+        // the red NoSpam status pill, only while "Keep NoSpam" is on
+        MainStatusPills.show_nospam(top_imageview2, PREF__U_keep_nospam);
 
         own_push_token_load();
         if ((PREF__hide_setup_push_tip == false) && (TRIFAGlobals.global_notification_token == null))

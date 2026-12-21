@@ -459,6 +459,9 @@ public class TrifaToxService extends Service
         iconView.setImageResource(iconRes);
         textView.setText(displayText);
         textView.setTextColor(textColor);
+
+        // the main list shows the state as a colored status pill
+        MainStatusPills.show_groups(iconView, gc_health);
     }
 
     // [ADDED] Applies the health state to the views. Runs on main thread.
@@ -516,6 +519,9 @@ public class TrifaToxService extends Service
         iconView.setImageResource(iconRes);
         textView.setText(displayText);
         textView.setTextColor(textColor);
+
+        // the main list shows the state as a colored status pill
+        MainStatusPills.show_tox(iconView, health);
     }
 
     // FLOW push | in | proc | record push + flood/threshold detection
