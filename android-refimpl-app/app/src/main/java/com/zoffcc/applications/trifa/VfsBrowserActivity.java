@@ -253,12 +253,14 @@ public class VfsBrowserActivity extends AppCompatActivity
 
     private void setup_click_listeners()
     {
+        // The back arrow at the top left always leaves the screen.
+        // Only the back key goes up one folder (see handle_back()).
         findViewById(R.id.vfs_back).setOnClickListener(new View.OnClickListener()
         {
             @Override
             public void onClick(View v)
             {
-                handle_back();
+                finish();
             }
         });
 
