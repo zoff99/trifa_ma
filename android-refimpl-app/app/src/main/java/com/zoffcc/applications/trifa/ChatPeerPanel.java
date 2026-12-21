@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -23,7 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -45,10 +43,10 @@ import androidx.recyclerview.widget.RecyclerView;
 public class ChatPeerPanel
 {
     /** Role characters, the same as ToxVars.Tox_Group_Role.value_char(). */
-    static final String ROLE_FOUNDER = "F";
-    static final String ROLE_MODERATOR = "M";
-    static final String ROLE_USER = "u";
-    static final String ROLE_OBSERVER = "_";
+    static final String ROLE_FOUNDER = RoleBadge.ROLE_FOUNDER;
+    static final String ROLE_MODERATOR = RoleBadge.ROLE_MODERATOR;
+    static final String ROLE_USER = RoleBadge.ROLE_USER;
+    static final String ROLE_OBSERVER = RoleBadge.ROLE_OBSERVER;
 
     /** Name color of our own row and of peers with muted notifications. */
     private static final int COLOR_SELF_NAME = 0xFFFF5733;
@@ -66,16 +64,6 @@ public class ChatPeerPanel
      */
     private static final long SHOW_NEW_LIST_DELAY_MS = 150;
 
-    /** Role badge sizes, in dp. */
-    private static final int BADGE_RADIUS_DP = 20;
-    private static final int BADGE_PAD_START_DP = 6;
-    private static final int BADGE_PAD_END_DP = 8;
-    private static final int BADGE_PAD_VERTICAL_DP = 2;
-    private static final int BADGE_ICON_DP = 13;
-    private static final int BADGE_ICON_GAP_DP = 3;
-    private static final int BADGE_DASH_DP = 3;
-    private static final int BADGE_DASH_GAP_DP = 2;
-    private static final int BADGE_STROKE_DP = 1;
     /** Line width of the hollow orange ring that marks a TCP peer. */
     private static final int DOT_TCP_RING_DP = 2;
 
@@ -337,50 +325,10 @@ public class ChatPeerPanel
         return trimmed.substring(0, 1).toUpperCase(Locale.ROOT);
     }
 
-    /**
-     * The role line below the name. Founder and Moderator are filled badges,
-     * Observer has a dashed outline, User is plain grey text. An unknown role
-     * hides the line. The badge is a normal TextView with a background and an
-     * icon on the left (no text spans), so it is always measured correctly.
-     */
+    /** The role line below the name, see RoleBadge (an unknown role hides the line). */
     private void bind_role(TextView role_view, Peer peer)
     {
-        final Context c = role_view.getContext();
-        final int grey = ChatUI.color(c, R.color.chat_metadata);
-
-        if (ROLE_FOUNDER.equals(peer.role_char))
-        {
-            show_badge(role_view, R.string.chat_role_founder, R.drawable.chat_ic_role_founder,
-                       ChatUI.color(c, R.color.chat_role_founder_bg), ChatUI.color(c, R.color.chat_role_founder_fg),
-                       false);
-        }
-        else if (ROLE_MODERATOR.equals(peer.role_char))
-        {
-            show_badge(role_view, R.string.chat_role_moderator, R.drawable.chat_ic_role_moderator,
-                       ChatUI.color(c, R.color.chat_role_moderator_bg),
-                       ChatUI.color(c, R.color.chat_role_moderator_fg), false);
-        }
-        else if (ROLE_OBSERVER.equals(peer.role_char))
-        {
-            show_badge(role_view, R.string.chat_role_observer, R.drawable.chat_ic_role_observer,
-                       Color.TRANSPARENT, grey, true);
-        }
-        else if (ROLE_USER.equals(peer.role_char))
-        {
-            // plain text, no badge
-            role_view.setVisibility(View.VISIBLE);
-            role_view.setText(R.string.chat_role_user);
-            role_view.setTextColor(grey);
-            role_view.setTypeface(Typeface.DEFAULT);
-            role_view.setBackground(null);
-            role_view.setPadding(0, 0, 0, 0);
-            role_view.setCompoundDrawablesRelative(null, null, null, null);
-        }
-        else
-        {
-            // role not known: show nothing instead of guessing
-            role_view.setVisibility(View.GONE);
-        }
+        RoleBadge.show_role_char(role_view, peer.role_char, RoleBadge.Size.SMALL);
     }
 
     /** The "New" badge next to the role, only for peers that joined a short time ago. */
@@ -392,53 +340,9 @@ public class ChatPeerPanel
             return;
         }
         final Context c = new_view.getContext();
-        show_badge(new_view, R.string.chat_peer_new, R.drawable.chat_ic_new_peer,
-                   ChatUI.color(c, R.color.chat_peer_new_bg), ChatUI.color(c, R.color.chat_accent_text), false);
-    }
-
-    private void show_badge(TextView role_view, int text_res, int icon_res, int fill_color, int text_color,
-                            boolean dashed_outline)
-    {
-        final Context c = role_view.getContext();
-
-        final GradientDrawable background = new GradientDrawable();
-        background.setCornerRadius(dp(c, BADGE_RADIUS_DP));
-        background.setColor(fill_color);
-        if (dashed_outline)
-        {
-            background.setStroke(dp(c, BADGE_STROKE_DP), text_color, dp(c, BADGE_DASH_DP),
-                                 dp(c, BADGE_DASH_GAP_DP));
-        }
-
-        Drawable icon = null;
-        try
-        {
-            icon = ContextCompat.getDrawable(c, icon_res).mutate();
-            icon.setTint(text_color);
-            icon.setBounds(0, 0, dp(c, BADGE_ICON_DP), dp(c, BADGE_ICON_DP));
-        }
-        catch (Exception e)
-        {
-            // no icon is not a problem, the badge still shows the role text
-            e.printStackTrace();
-        }
-
-        role_view.setVisibility(View.VISIBLE);
-        role_view.setText(text_res);
-        role_view.setTextColor(text_color);
-        if (dashed_outline)
-        {
-            role_view.setTypeface(Typeface.DEFAULT);
-        }
-        else
-        {
-            role_view.setTypeface(Typeface.DEFAULT_BOLD);
-        }
-        role_view.setBackground(background);
-        role_view.setPadding(dp(c, BADGE_PAD_START_DP), dp(c, BADGE_PAD_VERTICAL_DP), dp(c, BADGE_PAD_END_DP),
-                             dp(c, BADGE_PAD_VERTICAL_DP));
-        role_view.setCompoundDrawablePadding(dp(c, BADGE_ICON_GAP_DP));
-        role_view.setCompoundDrawablesRelative(icon, null, null, null);
+        RoleBadge.show_badge(new_view, R.string.chat_peer_new, R.drawable.chat_ic_new_peer,
+                             ChatUI.color(c, R.color.chat_peer_new_bg), ChatUI.color(c, R.color.chat_accent_text),
+                             false, RoleBadge.Size.SMALL);
     }
 
     /**
