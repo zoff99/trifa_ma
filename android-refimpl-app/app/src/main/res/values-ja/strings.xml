@@ -164,7 +164,6 @@
     <string name="settings_section_voice_calls_summary">音質、マイク、エコー処理</string>
     <string name="settings_section_video_calls">ビデオ通話</string>
     <string name="settings_section_video_calls_summary">カメラ、エンコード、フレームレート</string>
-    <string name="settings_search_hint">設定を検索</string>
     <string name="settings_search_clear">検索をクリア</string>
     <string name="settings_search_no_results">一致する設定はありません</string>
     <string-array name="pref_dark_mode_titles">
@@ -375,7 +374,6 @@
     <string name="ConferenceAudioActivity_18">話し中 ...</string>
     <string name="GroupActivityActive">有効:</string>
     <string name="GroupActivityOffline">オフライン:</string>
-    <string name="messages_search_default_text">検索 ...</string>
     <string name="layout___toxid">ToxID</string>
     <string name="layout___group_name">グループ名</string>
     <string name="layout___group_id">グループ ID</string>
@@ -519,7 +517,6 @@
     <string name="vfs_select_close_desc">選択を解除</string>
     <string name="vfs_select_all_desc">全て選択</string>
     <string name="vfs_select_delete_desc">削除</string>
-    <string name="vfs_search_hint">名前で検索</string>
     <string name="vfs_search_close_desc">検索を閉じる</string>
     <string name="vfs_legend_video">動画</string>
     <string name="vfs_legend_image">画像</string>
@@ -641,7 +638,6 @@
     <string name="conflist_delete_title">会議を削除しますか?</string>
     <string name="conflist_delete_text">この会議をすべてのメッセージごと削除しますか?</string>
     <string name="chat_show_in_chat">チャットで表示</string>
-    <string name="chat_tab_search_hint">ファイル名を検索</string>
     <string name="chat_tab_sort_newest">新しい順</string>
     <string name="chat_tab_sort_largest">大きい順</string>
     <string name="chat_tab_sort_smallest">小さい順</string>
@@ -987,7 +983,6 @@
     <string name="picker_title_send">送信先</string>
     <string name="picker_back">戻る</string>
     <string name="picker_search">検索</string>
-    <string name="picker_search_hint">名前を検索</string>
     <string name="picker_search_close">検索を閉じる</string>
     <string name="picker_bar_invite_to">%1$s を %2$s に招待</string>
     <string name="picker_bar_invite">%1$s を招待</string>

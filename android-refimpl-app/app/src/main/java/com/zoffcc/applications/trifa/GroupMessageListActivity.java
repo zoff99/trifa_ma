@@ -699,7 +699,7 @@ public class GroupMessageListActivity extends AppCompatActivity
 
             messageSearchView = (SearchView) findViewById(R.id.group_search_view_messages);
             // a small placeholder, also at a large font size
-            messageSearchView.setQueryHint(TextSizes.search_hint(getString(R.string.messages_search_default_text)));
+            messageSearchView.setQueryHint(TextSizes.search_hint(getString(R.string.main_search_hint)));
             messageSearchView.setIconifiedByDefault(true);
 
             try

@@ -199,7 +199,6 @@
     <string name="pref_description_video_uv_reversed">Troca os planos de cor U/V do vídeo da câmera. Use só se o vídeo enviado tiver cores erradas ou trocadas no seu celular.</string>
     <string name="layout___migdb_do_not_close">NÃO FECHE esta tela</string>
     <string name="layout___migdb_text">Migrando arquivos do banco de dados</string>
-    <string name="messages_search_default_text">procurar ...</string>
     <string name="wrong_credentials_error">Credenciais Erradas</string>
     <string name="title_activity_wrong_credentials">Credenciais Erradas</string>
     <string name="layout___iobrowser_start">navegar no armazenamento criptografado</string>
@@ -393,7 +392,6 @@
     <string name="settings_section_voice_calls_summary">Qualidade de áudio, microfone e eco</string>
     <string name="settings_section_video_calls">Videochamadas</string>
     <string name="settings_section_video_calls_summary">Câmera, codificação e taxa de quadros</string>
-    <string name="settings_search_hint">Buscar config.</string>
     <string name="settings_search_clear">Limpar busca</string>
     <string name="settings_search_no_results">Nenhuma configuração encontrada</string>
     <string-array name="pref_dark_mode_titles">
@@ -531,7 +529,6 @@
     <string name="vfs_select_close_desc">Cancelar seleção</string>
     <string name="vfs_select_all_desc">Marcar tudo</string>
     <string name="vfs_select_delete_desc">Apagar</string>
-    <string name="vfs_search_hint">Buscar por nome</string>
     <string name="vfs_search_close_desc">Fechar busca</string>
     <string name="vfs_legend_video">Vídeo</string>
     <string name="vfs_legend_image">Imagens</string>
@@ -653,7 +650,6 @@
     <string name="conflist_delete_title">Apagar conferência?</string>
     <string name="conflist_delete_text">Quer apagar esta conferência com todas as mensagens?</string>
     <string name="chat_show_in_chat">Mostrar no chat</string>
-    <string name="chat_tab_search_hint">Pesquisar nomes de arquivos</string>
     <string name="chat_tab_sort_newest">Mais novos</string>
     <string name="chat_tab_sort_largest">Maiores primeiro</string>
     <string name="chat_tab_sort_smallest">Menores primeiro</string>
@@ -999,7 +995,6 @@
     <string name="picker_title_send">Enviar para</string>
     <string name="picker_back">Voltar</string>
     <string name="picker_search">Buscar</string>
-    <string name="picker_search_hint">Buscar nome</string>
     <string name="picker_search_close">Fechar busca</string>
     <string name="picker_bar_invite_to">Convidar %1$s para %2$s</string>
     <string name="picker_bar_invite">Convidar %1$s</string>

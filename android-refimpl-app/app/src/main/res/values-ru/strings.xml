@@ -236,7 +236,6 @@
     <string name="conference_audio_activity_player_name">Проигрыватель аудиоконференций</string>
     <string name="layout___migdb_do_not_close">НЕ закрывайте этот экран</string>
     <string name="layout___migdb_text">Перенос файлов базы данных</string>
-    <string name="messages_search_default_text">поиск …</string>
     <string name="MainActivity_new_noti_token_dialog_text">Получен новый токен уведомления. Использовать этот токен\?</string>
     <string name="MainActivity_new_noti_token_dialog_title">Токен</string>
     <string name="MainActivity_yes_button">да</string>
@@ -421,7 +420,6 @@
     <string name="settings_section_voice_calls_summary">Качество звука, микрофон и эхо</string>
     <string name="settings_section_video_calls">Видеозвонки</string>
     <string name="settings_section_video_calls_summary">Камера, кодирование и частота кадров</string>
-    <string name="settings_search_hint">Поиск настроек</string>
     <string name="settings_search_clear">Очистить поиск</string>
     <string name="settings_search_no_results">Нет подходящих настроек</string>
     <string-array name="pref_dark_mode_titles">
@@ -554,7 +552,6 @@
     <string name="vfs_select_close_desc">Отменить выбор</string>
     <string name="vfs_select_all_desc">Выбрать все</string>
     <string name="vfs_select_delete_desc">Удалить</string>
-    <string name="vfs_search_hint">Поиск по имени</string>
     <string name="vfs_search_close_desc">Закрыть поиск</string>
     <string name="vfs_legend_video">Видео</string>
     <string name="vfs_legend_image">Картинки</string>
@@ -676,7 +673,6 @@
     <string name="conflist_delete_title">Удалить конференцию?</string>
     <string name="conflist_delete_text">Удалить эту конференцию вместе со всеми сообщениями?</string>
     <string name="chat_show_in_chat">Показать в чате</string>
-    <string name="chat_tab_search_hint">Поиск по имени файла</string>
     <string name="chat_tab_sort_newest">Сначала новые</string>
     <string name="chat_tab_sort_largest">Сначала большие</string>
     <string name="chat_tab_sort_smallest">Сначала маленькие</string>
@@ -1022,7 +1018,6 @@
     <string name="picker_title_send">Кому отправить</string>
     <string name="picker_back">Назад</string>
     <string name="picker_search">Поиск</string>
-    <string name="picker_search_hint">Поиск по имени</string>
     <string name="picker_search_close">Закрыть поиск</string>
     <string name="picker_bar_invite_to">Пригласить в %2$s: %1$s</string>
     <string name="picker_bar_invite">Пригласить: %1$s</string>

@@ -163,7 +163,6 @@
     <string name="settings_section_voice_calls_summary">Chất lượng âm thanh, micro và tiếng vọng</string>
     <string name="settings_section_video_calls">Cuộc gọi video</string>
     <string name="settings_section_video_calls_summary">Camera, mã hóa và tốc độ khung</string>
-    <string name="settings_search_hint">Tìm cài đặt</string>
     <string name="settings_search_clear">Xóa tìm kiếm</string>
     <string name="settings_search_no_results">Không có cài đặt phù hợp</string>
     <string-array name="pref_dark_mode_titles">
@@ -374,7 +373,6 @@
     <string name="ConferenceAudioActivity_18">đang nói ...</string>
     <string name="GroupActivityActive">Hoạt động:</string>
     <string name="GroupActivityOffline">Ngoại tuyến:</string>
-    <string name="messages_search_default_text">tìm ...</string>
     <string name="layout___toxid">ToxID</string>
     <string name="layout___group_name">Tên nhóm</string>
     <string name="layout___group_id">ID nhóm</string>
@@ -519,7 +517,6 @@
     <string name="vfs_select_close_desc">Hủy chọn</string>
     <string name="vfs_select_all_desc">Chọn tất cả</string>
     <string name="vfs_select_delete_desc">Xóa</string>
-    <string name="vfs_search_hint">Tìm theo tên</string>
     <string name="vfs_search_close_desc">Đóng tìm kiếm</string>
     <string name="vfs_legend_video">Video</string>
     <string name="vfs_legend_image">Hình ảnh</string>
@@ -641,7 +638,6 @@
     <string name="conflist_delete_title">Xóa hội nghị?</string>
     <string name="conflist_delete_text">Bạn có muốn xóa hội nghị này cùng mọi tin nhắn?</string>
     <string name="chat_show_in_chat">Hiện trong trò chuyện</string>
-    <string name="chat_tab_search_hint">Tìm tên tệp</string>
     <string name="chat_tab_sort_newest">Mới nhất trước</string>
     <string name="chat_tab_sort_largest">Lớn nhất trước</string>
     <string name="chat_tab_sort_smallest">Nhỏ nhất trước</string>
@@ -987,7 +983,6 @@
     <string name="picker_title_send">Gửi đến</string>
     <string name="picker_back">Quay lại</string>
     <string name="picker_search">Tìm kiếm</string>
-    <string name="picker_search_hint">Tìm tên</string>
     <string name="picker_search_close">Đóng tìm kiếm</string>
     <string name="picker_bar_invite_to">Mời %1$s vào %2$s</string>
     <string name="picker_bar_invite">Mời %1$s</string>

@@ -243,7 +243,6 @@
     <string name="add_public_group_activity_name">ಸಾರ್ವಜನಿಕ ಗುಂಪನ್ನು ರಚಿಸಿ</string>
     <string name="join_public_activity_name">ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರಿಕೊಳ್ಳಿ</string>
     <string name="pref_title_start_on_boot">ಆನ್ ಆದಾಗ ಪ್ರಾರಂಭಿಸಿ</string>
-    <string name="messages_search_default_text">ಹುಡುಕಿ ...</string>
     <string name="layout___group_id">ಗುಂಪು ID</string>
     <string name="pref_description_window_security">ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು, ಸ್ಕ್ರೀನ್ ರೆಕಾರ್ಡಿಂಗ್ ಮತ್ತು ಇತ್ತೀಚಿನ ಆ್ಯಪ್‌ಗಳ ಮುನ್ನೋಟದಲ್ಲಿ TRIfA ವಿಷಯವನ್ನು ಮರೆಮಾಡಿ (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ತಡೆಯಿರಿ</string>
@@ -408,7 +407,6 @@
     <string name="settings_section_voice_calls_summary">ಆಡಿಯೋ ಗುಣಮಟ್ಟ, ಮೈಕ್ ಮತ್ತು ಪ್ರತಿಧ್ವನಿ</string>
     <string name="settings_section_video_calls">ವೀಡಿಯೊ ಕರೆ</string>
     <string name="settings_section_video_calls_summary">ಕ್ಯಾಮೆರಾ, ಎನ್‌ಕೋಡಿಂಗ್ ಮತ್ತು ಫ್ರೇಮ್ ದರ</string>
-    <string name="settings_search_hint">ಸೆಟ್ಟಿಂಗ್ ಹುಡುಕಿ</string>
     <string name="settings_search_clear">ಹುಡುಕಾಟ ಅಳಿಸಿ</string>
     <string name="settings_search_no_results">ಹೊಂದುವ ಸೆಟ್ಟಿಂಗ್ ಇಲ್ಲ</string>
     <string-array name="pref_dark_mode_titles">
@@ -562,7 +560,6 @@
     <string name="vfs_select_close_desc">ಆಯ್ಕೆ ರದ್ದು</string>
     <string name="vfs_select_all_desc">ಎಲ್ಲಾ ಆಯ್ಕೆ</string>
     <string name="vfs_select_delete_desc">Delete</string>
-    <string name="vfs_search_hint">ಹೆಸರಿನಿಂದ ಹುಡುಕಿ</string>
     <string name="vfs_search_close_desc">ಹುಡುಕಾಟ ಮುಚ್ಚಿ</string>
     <string name="vfs_legend_video">ವೀಡಿಯೊ</string>
     <string name="vfs_legend_image">ಚಿತ್ರಗಳು</string>
@@ -684,7 +681,6 @@
     <string name="conflist_delete_title">ಸಮ್ಮೇಳನವನ್ನು ಅಳಿಸಬೇಕೆ?</string>
     <string name="conflist_delete_text">ಈ ಸಮ್ಮೇಳನವನ್ನು ಎಲ್ಲ ಸಂದೇಶಗಳ ಸಹಿತ ಅಳಿಸಬೇಕೆ?</string>
     <string name="chat_show_in_chat">ಚಾಟ್‌ನಲ್ಲಿ ತೋರಿಸಿ</string>
-    <string name="chat_tab_search_hint">ಫೈಲ್ ಹೆಸರುಗಳನ್ನು ಹುಡುಕಿ</string>
     <string name="chat_tab_sort_newest">ಹೊಸದು ಮೊದಲು</string>
     <string name="chat_tab_sort_largest">ದೊಡ್ಡದು ಮೊದಲು</string>
     <string name="chat_tab_sort_smallest">ಚಿಕ್ಕದು ಮೊದಲು</string>
@@ -1030,7 +1026,6 @@
     <string name="picker_title_send">ಯಾರಿಗೆ ಕಳುಹಿಸಬೇಕು</string>
     <string name="picker_back">ಹಿಂದೆ</string>
     <string name="picker_search">ಹುಡುಕಿ</string>
-    <string name="picker_search_hint">ಹೆಸರು ಹುಡುಕಿ</string>
     <string name="picker_search_close">ಹುಡುಕಾಟ ಮುಚ್ಚಿ</string>
     <string name="picker_bar_invite_to">%1$s ಅವರನ್ನು %2$s ಗೆ ಆಹ್ವಾನಿಸಿ</string>
     <string name="picker_bar_invite">%1$s ಅವರನ್ನು ಆಹ್ವಾನಿಸಿ</string>

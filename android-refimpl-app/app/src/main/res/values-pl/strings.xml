@@ -151,7 +151,6 @@
     <string name="layout___set_app_language">ustaw język Aplikacji</string>
     <string name="layout___online">Online</string>
     <string name="layout___conf_title">Tytuł:</string>
-    <string name="messages_search_default_text">wyszukaj ...</string>
     <string name="layout___info">Informacje</string>
     <string name="layout___reset_bootstrapnodes_to_default">zresetuj węzły rozruchowe do ustawień początkowych</string>
     <string name="layout___skip">pomiń</string>
@@ -373,7 +372,6 @@
     <string name="settings_section_voice_calls_summary">Jakość dźwięku, mikrofon i echo</string>
     <string name="settings_section_video_calls">Rozmowy wideo</string>
     <string name="settings_section_video_calls_summary">Kamera, kodowanie i liczba klatek</string>
-    <string name="settings_search_hint">Szukaj ustawień</string>
     <string name="settings_search_clear">Wyczyść szukanie</string>
     <string name="settings_search_no_results">Brak pasujących ustawień</string>
     <string-array name="pref_dark_mode_titles">
@@ -533,7 +531,6 @@
     <string name="vfs_select_close_desc">Anuluj zaznaczenie</string>
     <string name="vfs_select_all_desc">Zaznacz wszystko</string>
     <string name="vfs_select_delete_desc">Usuń</string>
-    <string name="vfs_search_hint">Szukaj po nazwie</string>
     <string name="vfs_search_close_desc">Zamknij szukanie</string>
     <string name="vfs_legend_video">Wideo</string>
     <string name="vfs_legend_image">Obrazy</string>
@@ -655,7 +652,6 @@
     <string name="conflist_delete_title">Usunąć konferencję?</string>
     <string name="conflist_delete_text">Czy chcesz usunąć tę konferencję razem z wiadomościami?</string>
     <string name="chat_show_in_chat">Pokaż na czacie</string>
-    <string name="chat_tab_search_hint">Szukaj nazw plików</string>
     <string name="chat_tab_sort_newest">Najnowsze</string>
     <string name="chat_tab_sort_largest">Największe</string>
     <string name="chat_tab_sort_smallest">Najmniejsze</string>
@@ -1001,7 +997,6 @@
     <string name="picker_title_send">Wyślij do</string>
     <string name="picker_back">Wstecz</string>
     <string name="picker_search">Szukaj</string>
-    <string name="picker_search_hint">Szukaj nazwy</string>
     <string name="picker_search_close">Zamknij wyszukiwanie</string>
     <string name="picker_bar_invite_to">Zaproś do %2$s: %1$s</string>
     <string name="picker_bar_invite">Zaproś: %1$s</string>

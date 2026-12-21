@@ -234,7 +234,6 @@
     <string name="wrong_credentials_error">أوراق اعتماد خاطئة</string>
     <string name="title_activity_wrong_credentials">أوراق اعتماد خاطئة</string>
     <string name="layout___iobrowser_start">استعراض التخزين المشفر</string>
-    <string name="messages_search_default_text">بحث...</string>
     <string name="MainActivity_new_noti_token_dialog_text">تم استلام رمز إعلام جديد. استخدم هذا الرمز؟</string>
     <string name="MainActivity_new_noti_token_dialog_title">رمز</string>
     <string name="MainActivity_yes_button">نعم</string>
@@ -406,7 +405,6 @@
     <string name="settings_section_voice_calls_summary">جودة الصوت والميكروفون والصدى</string>
     <string name="settings_section_video_calls">مكالمات الفيديو</string>
     <string name="settings_section_video_calls_summary">الكاميرا والترميز ومعدل الإطارات</string>
-    <string name="settings_search_hint">البحث في الإعدادات</string>
     <string name="settings_search_clear">مسح البحث</string>
     <string name="settings_search_no_results">لا توجد إعدادات مطابقة</string>
     <string-array name="pref_dark_mode_titles">
@@ -554,7 +552,6 @@
     <string name="vfs_select_close_desc">إلغاء التحديد</string>
     <string name="vfs_select_all_desc">تحديد الكل</string>
     <string name="vfs_select_delete_desc">حذف</string>
-    <string name="vfs_search_hint">البحث بالاسم</string>
     <string name="vfs_search_close_desc">إغلاق البحث</string>
     <string name="vfs_legend_video">فيديو</string>
     <string name="vfs_legend_image">صور</string>
@@ -676,7 +673,6 @@
     <string name="conflist_delete_title">حذف المؤتمر؟</string>
     <string name="conflist_delete_text">هل تريد حذف هذا المؤتمر مع كل الرسائل؟</string>
     <string name="chat_show_in_chat">عرض في المحادثة</string>
-    <string name="chat_tab_search_hint">البحث في أسماء الملفات</string>
     <string name="chat_tab_sort_newest">الأحدث أولا</string>
     <string name="chat_tab_sort_largest">الأكبر أولا</string>
     <string name="chat_tab_sort_smallest">الأصغر أولا</string>
@@ -1022,7 +1018,6 @@
     <string name="picker_title_send">إرسال إلى</string>
     <string name="picker_back">رجوع</string>
     <string name="picker_search">بحث</string>
-    <string name="picker_search_hint">البحث عن اسم</string>
     <string name="picker_search_close">إغلاق البحث</string>
     <string name="picker_bar_invite_to">دعوة %1$s إلى %2$s</string>
     <string name="picker_bar_invite">دعوة %1$s</string>

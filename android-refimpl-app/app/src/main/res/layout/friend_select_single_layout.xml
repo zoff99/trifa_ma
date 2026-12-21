@@ -49,7 +49,7 @@
             android:layout_marginLeft="8dp"
             android:layout_weight="1"
             android:background="@null"
-            android:hint="@string/picker_search_hint"
+            android:hint="@string/main_search_hint"
             android:imeOptions="actionSearch"
             android:inputType="text"
             android:maxLines="1"

@@ -289,7 +289,6 @@
     <string name="MainActivity_new_noti_token_dialog_title">टोकन/Token</string>
     <string name="MainActivity_new_noti_token_dialog_text">नया अधिसूचना टोकन/Token प्राप्त हुआ। इस टोकन/Token का प्रयोग करें\?</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">क्या आप अपना पार्श्वचित्र चित्र हटाना चाहते हैं\?</string>
-    <string name="messages_search_default_text">खोजें ...</string>
     <string name="layout___conf_title">शीर्षक:</string>
     <string name="title_activity_wrong_credentials">गलत प्रामाणिकताएं</string>
     <string name="layout___create_new_private_group">नया निजी समूह बनाएं</string>
@@ -391,7 +390,6 @@
     <string name="settings_section_voice_calls_summary">ऑडियो गुणवत्ता, माइक और गूंज</string>
     <string name="settings_section_video_calls">वीडियो कॉल</string>
     <string name="settings_section_video_calls_summary">कैमरा, एन्कोडिंग और फ़्रेम दर</string>
-    <string name="settings_search_hint">सेटिंग्स खोजें</string>
     <string name="settings_search_clear">खोज साफ़ करें</string>
     <string name="settings_search_no_results">कोई सेटिंग मेल नहीं खाती</string>
     <string-array name="pref_dark_mode_titles">
@@ -545,7 +543,6 @@
     <string name="vfs_select_close_desc">चुनाव रद्द करें</string>
     <string name="vfs_select_all_desc">सब चुनें</string>
     <string name="vfs_select_delete_desc">हटाएं</string>
-    <string name="vfs_search_hint">नाम से खोजें</string>
     <string name="vfs_search_close_desc">खोज बंद करें</string>
     <string name="vfs_legend_video">वीडियो</string>
     <string name="vfs_legend_image">इमेज</string>
@@ -667,7 +664,6 @@
     <string name="conflist_delete_title">कॉन्फ़्रेंस हटाएँ?</string>
     <string name="conflist_delete_text">क्या आप इस कॉन्फ़्रेंस को सभी संदेशों सहित हटाना चाहते हैं?</string>
     <string name="chat_show_in_chat">चैट में दिखाएँ</string>
-    <string name="chat_tab_search_hint">फ़ाइल नाम खोजें</string>
     <string name="chat_tab_sort_newest">नए पहले</string>
     <string name="chat_tab_sort_largest">बड़े पहले</string>
     <string name="chat_tab_sort_smallest">छोटे पहले</string>
@@ -1013,7 +1009,6 @@
     <string name="picker_title_send">किसे भेजें</string>
     <string name="picker_back">वापस</string>
     <string name="picker_search">खोजें</string>
-    <string name="picker_search_hint">नाम खोजें</string>
     <string name="picker_search_close">खोज बंद करें</string>
     <string name="picker_bar_invite_to">%1$s को %2$s में आमंत्रित करें</string>
     <string name="picker_bar_invite">%1$s को आमंत्रित करें</string>

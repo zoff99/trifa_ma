@@ -316,7 +316,6 @@
     <string name="settings_section_voice_calls_summary">Ljudkvalitet, mikrofon och eko</string>
     <string name="settings_section_video_calls">Videosamtal</string>
     <string name="settings_section_video_calls_summary">Kamera, kodning och bildfrekvens</string>
-    <string name="settings_search_hint">Sök inställningar</string>
     <string name="settings_search_clear">Rensa sökning</string>
     <string name="settings_search_no_results">Inga inställningar matchar</string>
     <string-array name="pref_dark_mode_titles">
@@ -433,7 +432,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">tryck länge för att spela in röstmeddelande</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Ta bort profilbild</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Vill du ta bort din profilbild?</string>
-    <string name="messages_search_default_text">sök ...</string>
     <string name="layout___group_name">Gruppnamn</string>
     <string name="layout___group_id">Grupp-ID</string>
     <string name="layout___conf_title">Titel:</string>
@@ -540,7 +538,6 @@
     <string name="vfs_select_close_desc">Avbryt markering</string>
     <string name="vfs_select_all_desc">Markera alla</string>
     <string name="vfs_select_delete_desc">Radera</string>
-    <string name="vfs_search_hint">Sök på namn</string>
     <string name="vfs_search_close_desc">Stäng sökning</string>
     <string name="vfs_legend_video">Video</string>
     <string name="vfs_legend_image">Bilder</string>
@@ -662,7 +659,6 @@
     <string name="conflist_delete_title">Radera konferensen?</string>
     <string name="conflist_delete_text">Vill du radera den här konferensen med alla meddelanden?</string>
     <string name="chat_show_in_chat">Visa i chatten</string>
-    <string name="chat_tab_search_hint">Sök filnamn</string>
     <string name="chat_tab_sort_newest">Nyaste först</string>
     <string name="chat_tab_sort_largest">Största först</string>
     <string name="chat_tab_sort_smallest">Minsta först</string>
@@ -1008,7 +1004,6 @@
     <string name="picker_title_send">Skicka till</string>
     <string name="picker_back">Tillbaka</string>
     <string name="picker_search">Sök</string>
-    <string name="picker_search_hint">Sök namn</string>
     <string name="picker_search_close">Stäng sökning</string>
     <string name="picker_bar_invite_to">Bjud in %1$s till %2$s</string>
     <string name="picker_bar_invite">Bjud in %1$s</string>

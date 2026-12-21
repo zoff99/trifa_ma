@@ -199,7 +199,6 @@
     <string name="settings_section_voice_calls_summary">Lydkvalitet, mikrofon og ekko</string>
     <string name="settings_section_video_calls">Videoanrop</string>
     <string name="settings_section_video_calls_summary">Kamera, koding og bildefrekvens</string>
-    <string name="settings_search_hint">Søk i innstillinger</string>
     <string name="settings_search_clear">Tøm søk</string>
     <string name="settings_search_no_results">Ingen innstillinger passer</string>
     <string-array name="pref_dark_mode_titles">
@@ -388,7 +387,6 @@
     <string name="ConferenceAudioActivity_18">snakker ...</string>
     <string name="GroupActivityActive">Aktive:</string>
     <string name="GroupActivityOffline">Frakoblet:</string>
-    <string name="messages_search_default_text">søk ...</string>
     <string name="layout___toxid">ToxID</string>
     <string name="layout___group_name">Gruppenavn</string>
     <string name="layout___group_id">Gruppe-ID</string>
@@ -521,7 +519,6 @@
     <string name="vfs_select_close_desc">Avbryt valg</string>
     <string name="vfs_select_all_desc">Velg alle</string>
     <string name="vfs_select_delete_desc">Slett</string>
-    <string name="vfs_search_hint">Søk etter navn</string>
     <string name="vfs_search_close_desc">Lukk søk</string>
     <string name="vfs_legend_video">Video</string>
     <string name="vfs_legend_image">Bilder</string>
@@ -643,7 +640,6 @@
     <string name="conflist_delete_title">Slette konferansen?</string>
     <string name="conflist_delete_text">Vil du slette denne konferansen med alle meldinger?</string>
     <string name="chat_show_in_chat">Vis i chatten</string>
-    <string name="chat_tab_search_hint">Søk i filnavn</string>
     <string name="chat_tab_sort_newest">Nyeste først</string>
     <string name="chat_tab_sort_largest">Største først</string>
     <string name="chat_tab_sort_smallest">Minste først</string>
@@ -989,7 +985,6 @@
     <string name="picker_title_send">Send til</string>
     <string name="picker_back">Tilbake</string>
     <string name="picker_search">Søk</string>
-    <string name="picker_search_hint">Søk etter navn</string>
     <string name="picker_search_close">Lukk søk</string>
     <string name="picker_bar_invite_to">Inviter %1$s til %2$s</string>
     <string name="picker_bar_invite">Inviter %1$s</string>

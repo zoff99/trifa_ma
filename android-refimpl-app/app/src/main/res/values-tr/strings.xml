@@ -233,7 +233,6 @@
     <string name="conference_audio_activity_player_name">Sesli Konferans Oynatıcısı</string>
     <string name="layout___migdb_do_not_close">Bu ekranı KAPATMAYIN</string>
     <string name="layout___migdb_text">Veri tabanı dosyalarını taşıma</string>
-    <string name="messages_search_default_text">ara ...</string>
     <string name="MainActivity_new_noti_token_dialog_text">Yeni bildirim belirteci alındı. Bu belirteç kullanılsın mı\?</string>
     <string name="MainActivity_new_noti_token_dialog_title">Belirteç</string>
     <string name="MainActivity_yes_button">evet</string>
@@ -413,7 +412,6 @@
     <string name="settings_section_voice_calls_summary">Ses kalitesi, mikrofon ve yankı</string>
     <string name="settings_section_video_calls">Video aramalar</string>
     <string name="settings_section_video_calls_summary">Kamera, kodlama ve kare hızı</string>
-    <string name="settings_search_hint">Ayarlarda ara</string>
     <string name="settings_search_clear">Aramayı temizle</string>
     <string name="settings_search_no_results">Aramanıza uyan ayar yok</string>
     <string-array name="pref_dark_mode_titles">
@@ -548,7 +546,6 @@
     <string name="vfs_select_close_desc">Seçimi iptal et</string>
     <string name="vfs_select_all_desc">Tümünü seç</string>
     <string name="vfs_select_delete_desc">Sil</string>
-    <string name="vfs_search_hint">Ada göre ara</string>
     <string name="vfs_search_close_desc">Aramayı kapat</string>
     <string name="vfs_legend_video">Video</string>
     <string name="vfs_legend_image">Resimler</string>
@@ -670,7 +667,6 @@
     <string name="conflist_delete_title">Konferans silinsin mi?</string>
     <string name="conflist_delete_text">Bu konferansı tüm mesajlarıyla birlikte silmek istiyor musunuz?</string>
     <string name="chat_show_in_chat">Sohbette göster</string>
-    <string name="chat_tab_search_hint">Dosya adlarında ara</string>
     <string name="chat_tab_sort_newest">Önce en yeni</string>
     <string name="chat_tab_sort_largest">Önce en büyük</string>
     <string name="chat_tab_sort_smallest">Önce en küçük</string>
@@ -1016,7 +1012,6 @@
     <string name="picker_title_send">Kime gönderilsin</string>
     <string name="picker_back">Geri</string>
     <string name="picker_search">Ara</string>
-    <string name="picker_search_hint">Ad ara</string>
     <string name="picker_search_close">Aramayı kapat</string>
     <string name="picker_bar_invite_to">%1$s kişisini davet et: %2$s</string>
     <string name="picker_bar_invite">%1$s kişisini davet et</string>

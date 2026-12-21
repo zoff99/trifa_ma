@@ -108,7 +108,6 @@
     <string name="ConferenceAudioActivity_18">பேசுகிறார் ...</string>
     <string name="GroupActivityActive">செயலில்:</string>
     <string name="GroupActivityOffline">ஆஃப்லைன்:</string>
-    <string name="messages_search_default_text">தேடுங்கள் ...</string>
     <string name="layout___scan_qr_code">QR குறியீட்டை ச்கேன் செய்யுங்கள்</string>
     <string name="layout___unlock">திறக்க</string>
     <string name="pw_unlock_title">TRIfA ஐத் திறக்கவும்</string>
@@ -377,7 +376,6 @@
     <string name="settings_section_voice_calls_summary">ஒலி தரம், மைக், எதிரொலி</string>
     <string name="settings_section_video_calls">வீடியோ அழைப்பு</string>
     <string name="settings_section_video_calls_summary">கேமரா, குறியாக்கம், பிரேம் வீதம்</string>
-    <string name="settings_search_hint">அமைப்பைத் தேடு</string>
     <string name="settings_search_clear">தேடலை அழி</string>
     <string name="settings_search_no_results">பொருந்தும் அமைப்பு இல்லை</string>
     <string-array name="pref_dark_mode_titles">
@@ -521,7 +519,6 @@
     <string name="vfs_select_close_desc">தேர்வை ரத்துசெய்</string>
     <string name="vfs_select_all_desc">அனைத்தும்</string>
     <string name="vfs_select_delete_desc">நீக்கு</string>
-    <string name="vfs_search_hint">பெயரால் தேடு</string>
     <string name="vfs_search_close_desc">தேடலை மூடு</string>
     <string name="vfs_legend_video">வீடியோ</string>
     <string name="vfs_legend_image">படங்கள்</string>
@@ -643,7 +640,6 @@
     <string name="conflist_delete_title">மாநாட்டை நீக்கவா?</string>
     <string name="conflist_delete_text">இந்த மாநாட்டை எல்லா செய்திகளுடன் நீக்க வேண்டுமா?</string>
     <string name="chat_show_in_chat">அரட்டையில் காட்டு</string>
-    <string name="chat_tab_search_hint">கோப்புப் பெயர்களைத் தேடு</string>
     <string name="chat_tab_sort_newest">புதியவை முதலில்</string>
     <string name="chat_tab_sort_largest">பெரியவை முதலில்</string>
     <string name="chat_tab_sort_smallest">சிறியவை முதலில்</string>
@@ -989,7 +985,6 @@
     <string name="picker_title_send">யாருக்கு அனுப்ப</string>
     <string name="picker_back">பின்</string>
     <string name="picker_search">தேடு</string>
-    <string name="picker_search_hint">பெயரைத் தேடு</string>
     <string name="picker_search_close">தேடலை மூடு</string>
     <string name="picker_bar_invite_to">%1$s ஐ %2$s இல் அழை</string>
     <string name="picker_bar_invite">%1$s ஐ அழை</string>

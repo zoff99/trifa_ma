@@ -150,7 +150,6 @@
     <string name="ConferenceAudioActivity_17">Докоснете, за да говорите</string>
     <string name="ConferenceAudioActivity_18">Говорене…</string>
     <string name="GroupActivityOffline">Без мрежа:</string>
-    <string name="messages_search_default_text">Търсене…</string>
     <string name="layout___scan_qr_code">Сканиране на QR</string>
     <string name="layout___enter_pass_longtext">Въведете паролата\nНЯМА възможност за възстановяване!</string>
     <string name="layout___unlock">Отключване</string>
@@ -382,7 +381,6 @@
     <string name="settings_section_voice_calls_summary">Качество на звука, микрофон и ехо</string>
     <string name="settings_section_video_calls">Видеоразговори</string>
     <string name="settings_section_video_calls_summary">Камера, кодиране и кадри</string>
-    <string name="settings_search_hint">Търси настройки</string>
     <string name="settings_search_clear">Изчисти търсене</string>
     <string name="settings_search_no_results">Няма подходящи настройки</string>
     <string-array name="pref_dark_mode_titles">
@@ -521,7 +519,6 @@
     <string name="vfs_select_close_desc">Отказ от избора</string>
     <string name="vfs_select_all_desc">Избери всички</string>
     <string name="vfs_select_delete_desc">Премахване</string>
-    <string name="vfs_search_hint">Търси по име</string>
     <string name="vfs_search_close_desc">Затвори търсене</string>
     <string name="vfs_legend_video">Видео</string>
     <string name="vfs_legend_image">Картинки</string>
@@ -643,7 +640,6 @@
     <string name="conflist_delete_title">Изтриване на конференцията?</string>
     <string name="conflist_delete_text">Искате ли да изтриете тази конференция с всички съобщения?</string>
     <string name="chat_show_in_chat">Покажи в чата</string>
-    <string name="chat_tab_search_hint">Търсене по име на файл</string>
     <string name="chat_tab_sort_newest">Първо новите</string>
     <string name="chat_tab_sort_largest">Първо големите</string>
     <string name="chat_tab_sort_smallest">Първо малките</string>
@@ -989,7 +985,6 @@
     <string name="picker_title_send">Изпрати на</string>
     <string name="picker_back">Назад</string>
     <string name="picker_search">Търсене</string>
-    <string name="picker_search_hint">Търсене на име</string>
     <string name="picker_search_close">Затвори търсенето</string>
     <string name="picker_bar_invite_to">Покани %1$s в %2$s</string>
     <string name="picker_bar_invite">Покани %1$s</string>

@@ -233,7 +233,6 @@
     <string name="settings_section_voice_calls_summary">Якість звуку, мікрофон і відлуння</string>
     <string name="settings_section_video_calls">Відеодзвінки</string>
     <string name="settings_section_video_calls_summary">Камера, кодування і частота кадрів</string>
-    <string name="settings_search_hint">Пошук налаштувань</string>
     <string name="settings_search_clear">Очистити пошук</string>
     <string name="settings_search_no_results">Немає відповідних налаштувань</string>
     <string-array name="pref_dark_mode_titles">
@@ -379,7 +378,6 @@
     <string name="ConferenceAudioActivity_18">говорить ...</string>
     <string name="GroupActivityActive">Активні:</string>
     <string name="GroupActivityOffline">Не в мережі:</string>
-    <string name="messages_search_default_text">пошук ...</string>
     <string name="layout___toxid">ToxID</string>
     <string name="layout___group_name">Назва групи</string>
     <string name="layout___group_id">ID групи</string>
@@ -529,7 +527,6 @@
     <string name="vfs_select_close_desc">Скасувати вибір</string>
     <string name="vfs_select_all_desc">Вибрати все</string>
     <string name="vfs_select_delete_desc">Видалити</string>
-    <string name="vfs_search_hint">Пошук за ім\'ям</string>
     <string name="vfs_search_close_desc">Закрити пошук</string>
     <string name="vfs_legend_video">Відео</string>
     <string name="vfs_legend_image">Зображення</string>
@@ -651,7 +648,6 @@
     <string name="conflist_delete_title">Видалити конференцію?</string>
     <string name="conflist_delete_text">Видалити цю конференцію разом з усіма повідомленнями?</string>
     <string name="chat_show_in_chat">Показати в чаті</string>
-    <string name="chat_tab_search_hint">Пошук за назвою файлу</string>
     <string name="chat_tab_sort_newest">Спершу нові</string>
     <string name="chat_tab_sort_largest">Спершу великі</string>
     <string name="chat_tab_sort_smallest">Спершу малі</string>
@@ -997,7 +993,6 @@
     <string name="picker_title_send">Кому надіслати</string>
     <string name="picker_back">Назад</string>
     <string name="picker_search">Пошук</string>
-    <string name="picker_search_hint">Пошук за ім\'ям</string>
     <string name="picker_search_close">Закрити пошук</string>
     <string name="picker_bar_invite_to">Запросити до %2$s: %1$s</string>
     <string name="picker_bar_invite">Запросити: %1$s</string>

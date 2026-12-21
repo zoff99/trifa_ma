@@ -163,7 +163,6 @@
     <string name="settings_section_voice_calls_summary">音質、麥克風和回音處理</string>
     <string name="settings_section_video_calls">視訊通話</string>
     <string name="settings_section_video_calls_summary">相機、編碼和影格率</string>
-    <string name="settings_search_hint">搜尋設定</string>
     <string name="settings_search_clear">清除搜尋</string>
     <string name="settings_search_no_results">沒有符合的設定</string>
     <string-array name="pref_dark_mode_titles">
@@ -374,7 +373,6 @@
     <string name="ConferenceAudioActivity_18">說話中 ...</string>
     <string name="GroupActivityActive">活躍：</string>
     <string name="GroupActivityOffline">離線：</string>
-    <string name="messages_search_default_text">搜尋 ...</string>
     <string name="layout___toxid">ToxID</string>
     <string name="layout___group_name">群組名稱</string>
     <string name="layout___group_id">群組 ID</string>
@@ -519,7 +517,6 @@
     <string name="vfs_select_close_desc">取消選取</string>
     <string name="vfs_select_all_desc">全選</string>
     <string name="vfs_select_delete_desc">刪除</string>
-    <string name="vfs_search_hint">依名稱搜尋</string>
     <string name="vfs_search_close_desc">關閉搜尋</string>
     <string name="vfs_legend_video">影片</string>
     <string name="vfs_legend_image">圖片</string>
@@ -641,7 +638,6 @@
     <string name="conflist_delete_title">刪除會議?</string>
     <string name="conflist_delete_text">要刪除此會議及其所有訊息嗎?</string>
     <string name="chat_show_in_chat">在聊天中顯示</string>
-    <string name="chat_tab_search_hint">搜尋檔案名稱</string>
     <string name="chat_tab_sort_newest">最新優先</string>
     <string name="chat_tab_sort_largest">最大優先</string>
     <string name="chat_tab_sort_smallest">最小優先</string>
@@ -987,7 +983,6 @@
     <string name="picker_title_send">傳送給</string>
     <string name="picker_back">返回</string>
     <string name="picker_search">搜尋</string>
-    <string name="picker_search_hint">搜尋名稱</string>
     <string name="picker_search_close">關閉搜尋</string>
     <string name="picker_bar_invite_to">邀請 %1$s 加入 %2$s</string>
     <string name="picker_bar_invite">邀請 %1$s</string>

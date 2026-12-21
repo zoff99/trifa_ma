@@ -275,7 +275,7 @@ final class ChatUI
             a.getWindow().setStatusBarColor(color(a.findViewById(R.id.toolbar), night(a) ? R.color.chat_header_dark : R.color.chat_header));
             final View bar = a.findViewById(R.id.chat_search_bar);
             search.setIconifiedByDefault(false);
-            search.setQueryHint(a.getString(R.string.chat_search));
+            search.setQueryHint(a.getString(R.string.main_search_hint));
             // the text field inside the SearchView. Its id comes from the appcompat library and is
             // reached through the app R class, like every other library resource in this project.
             final TextView searchText = search.findViewById(R.id.search_src_text);

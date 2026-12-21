@@ -174,7 +174,6 @@
     <string name="settings_section_video_calls_summary">Camera, encoding and framerate</string>
 
     <!-- settings search -->
-    <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_clear">Clear search</string>
     <string name="settings_search_no_results">No settings match your search</string>
 
@@ -496,7 +495,6 @@
     <string name="GroupActivityActive">Active:</string>
     <string name="GroupActivityOffline">Offline:</string>
 
-    <string name="messages_search_default_text">search ...</string>
     <!-- Java Source texts -->
     <!-- Java Source texts -->
     <!-- Java Source texts -->
@@ -659,7 +657,6 @@
     <string name="vfs_select_close_desc">Cancel selection</string>
     <string name="vfs_select_all_desc">Select all</string>
     <string name="vfs_select_delete_desc">Delete</string>
-    <string name="vfs_search_hint">Search by name</string>
     <string name="vfs_search_close_desc">Close search</string>
     <string name="vfs_total_unknown">...</string>
     <string name="vfs_legend_video">Video</string>
@@ -790,7 +787,6 @@
     <string name="conflist_delete_text">Do you want to delete this conference including all messages?</string>
     <!-- chat tabs: show in chat, file search -->
     <string name="chat_show_in_chat">Show in chat</string>
-    <string name="chat_tab_search_hint">Search file names</string>
     <string name="chat_tab_sort_newest">Newest first</string>
     <string name="chat_tab_sort_largest">Largest first</string>
     <string name="chat_tab_sort_smallest">Smallest first</string>
@@ -1148,7 +1144,6 @@
     <string name="picker_title_send">Send to</string>
     <string name="picker_back">Back</string>
     <string name="picker_search">Search</string>
-    <string name="picker_search_hint">Search name</string>
     <string name="picker_search_close">Close search</string>
     <string name="picker_bar_invite_to">Invite %1$s to %2$s</string>
     <string name="picker_bar_invite">Invite %1$s</string>

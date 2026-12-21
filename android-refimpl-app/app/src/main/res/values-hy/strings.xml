@@ -201,7 +201,6 @@
     <string name="settings_section_voice_calls_summary">Ձայնի որակ, խոսափող և արձագանք</string>
     <string name="settings_section_video_calls">Տեսազանգեր</string>
     <string name="settings_section_video_calls_summary">Տեսախցիկ, կոդավորում և կադրեր</string>
-    <string name="settings_search_hint">Որոնել կարգավորում</string>
     <string name="settings_search_clear">Մաքրել որոնումը</string>
     <string name="settings_search_no_results">Համապատասխան կարգավորում չկա</string>
     <string-array name="pref_dark_mode_titles">
@@ -374,7 +373,6 @@
     <string name="ConferenceAudioActivity_18">խոսում է ...</string>
     <string name="GroupActivityActive">Ակտիվ:</string>
     <string name="GroupActivityOffline">Անցանց:</string>
-    <string name="messages_search_default_text">որոնում ...</string>
     <string name="layout___toxid">ToxID</string>
     <string name="layout___group_name">Խմբի անուն</string>
     <string name="layout___group_id">Խմբի ID</string>
@@ -521,7 +519,6 @@
     <string name="vfs_select_close_desc">Չեղարկել ընտրությունը</string>
     <string name="vfs_select_all_desc">Ընտրել բոլորը</string>
     <string name="vfs_select_delete_desc">Ջնջել</string>
-    <string name="vfs_search_hint">Որոնել ըստ անվան</string>
     <string name="vfs_search_close_desc">Փակել որոնումը</string>
     <string name="vfs_legend_video">Տեսանյութ</string>
     <string name="vfs_legend_image">Նկարներ</string>
@@ -643,7 +640,6 @@
     <string name="conflist_delete_title">Ջնջե՞լ համաժողովը</string>
     <string name="conflist_delete_text">Ցանկանու՞մ եք ջնջել այս համաժողովը բոլոր հաղորդագրություններով</string>
     <string name="chat_show_in_chat">Ցույց տալ զրույցում</string>
-    <string name="chat_tab_search_hint">Որոնել ֆայլերի անունները</string>
     <string name="chat_tab_sort_newest">Նորերը սկզբում</string>
     <string name="chat_tab_sort_largest">Մեծերը սկզբում</string>
     <string name="chat_tab_sort_smallest">Փոքրերը սկզբում</string>
@@ -989,7 +985,6 @@
     <string name="picker_title_send">Ում ուղարկել</string>
     <string name="picker_back">Հետ</string>
     <string name="picker_search">Որոնել</string>
-    <string name="picker_search_hint">Որոնել անունը</string>
     <string name="picker_search_close">Փակել որոնումը</string>
     <string name="picker_bar_invite_to">Հրավիրել %1$s-ին՝ %2$s</string>
     <string name="picker_bar_invite">Հրավիրել %1$s-ին</string>

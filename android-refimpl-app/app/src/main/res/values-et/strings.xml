@@ -163,7 +163,6 @@
     <string name="settings_section_voice_calls_summary">Helikvaliteet, mikrofon ja kaja</string>
     <string name="settings_section_video_calls">Videokõned</string>
     <string name="settings_section_video_calls_summary">Kaamera, kodeerimine ja kaadrisagedus</string>
-    <string name="settings_search_hint">Otsi seadeid</string>
     <string name="settings_search_clear">Tühjenda otsing</string>
     <string name="settings_search_no_results">Ükski seade ei sobi</string>
     <string-array name="pref_dark_mode_titles">
@@ -374,7 +373,6 @@
     <string name="ConferenceAudioActivity_18">räägib ...</string>
     <string name="GroupActivityActive">Aktiivne:</string>
     <string name="GroupActivityOffline">Võrgust väljas:</string>
-    <string name="messages_search_default_text">otsi ...</string>
     <string name="layout___toxid">ToxID</string>
     <string name="layout___group_name">Grupi nimi</string>
     <string name="layout___group_id">Grupi ID</string>
@@ -521,7 +519,6 @@
     <string name="vfs_select_close_desc">Tühista valik</string>
     <string name="vfs_select_all_desc">Vali kõik</string>
     <string name="vfs_select_delete_desc">Kustuta</string>
-    <string name="vfs_search_hint">Otsi nime järgi</string>
     <string name="vfs_search_close_desc">Sulge otsing</string>
     <string name="vfs_legend_video">Video</string>
     <string name="vfs_legend_image">Pildid</string>
@@ -643,7 +640,6 @@
     <string name="conflist_delete_title">Kustutada konverents?</string>
     <string name="conflist_delete_text">Kas soovid kustutada selle konverentsi koos kõigi sõnumitega?</string>
     <string name="chat_show_in_chat">Näita vestluses</string>
-    <string name="chat_tab_search_hint">Otsi failinimesid</string>
     <string name="chat_tab_sort_newest">Uuemad enne</string>
     <string name="chat_tab_sort_largest">Suuremad enne</string>
     <string name="chat_tab_sort_smallest">Väiksemad enne</string>
@@ -989,7 +985,6 @@
     <string name="picker_title_send">Kellele saata</string>
     <string name="picker_back">Tagasi</string>
     <string name="picker_search">Otsi</string>
-    <string name="picker_search_hint">Otsi nime</string>
     <string name="picker_search_close">Sulge otsing</string>
     <string name="picker_bar_invite_to">Kutsu %1$s: %2$s</string>
     <string name="picker_bar_invite">Kutsu %1$s</string>

@@ -163,7 +163,6 @@
     <string name="settings_section_voice_calls_summary">Geluidskwaliteit, microfoon en echo</string>
     <string name="settings_section_video_calls">Video-oproepen</string>
     <string name="settings_section_video_calls_summary">Camera, codering en framerate</string>
-    <string name="settings_search_hint">Instellingen zoeken</string>
     <string name="settings_search_clear">Zoeken wissen</string>
     <string name="settings_search_no_results">Geen instellingen gevonden</string>
     <string-array name="pref_dark_mode_titles">
@@ -374,7 +373,6 @@
     <string name="ConferenceAudioActivity_18">praten ...</string>
     <string name="GroupActivityActive">Actief:</string>
     <string name="GroupActivityOffline">Offline:</string>
-    <string name="messages_search_default_text">zoeken ...</string>
     <string name="layout___toxid">ToxID</string>
     <string name="layout___group_name">Groepsnaam</string>
     <string name="layout___group_id">Groeps-ID</string>
@@ -521,7 +519,6 @@
     <string name="vfs_select_close_desc">Selectie annuleren</string>
     <string name="vfs_select_all_desc">Alles kiezen</string>
     <string name="vfs_select_delete_desc">Verwijderen</string>
-    <string name="vfs_search_hint">Zoeken op naam</string>
     <string name="vfs_search_close_desc">Zoeken sluiten</string>
     <string name="vfs_legend_video">Video</string>
     <string name="vfs_legend_image">Afbeeldingen</string>
@@ -643,7 +640,6 @@
     <string name="conflist_delete_title">Conferentie verwijderen?</string>
     <string name="conflist_delete_text">Wil je deze conferentie met alle berichten verwijderen?</string>
     <string name="chat_show_in_chat">In chat tonen</string>
-    <string name="chat_tab_search_hint">Bestandsnamen zoeken</string>
     <string name="chat_tab_sort_newest">Nieuwste eerst</string>
     <string name="chat_tab_sort_largest">Grootste eerst</string>
     <string name="chat_tab_sort_smallest">Kleinste eerst</string>
@@ -989,7 +985,6 @@
     <string name="picker_title_send">Versturen naar</string>
     <string name="picker_back">Terug</string>
     <string name="picker_search">Zoeken</string>
-    <string name="picker_search_hint">Naam zoeken</string>
     <string name="picker_search_close">Zoeken sluiten</string>
     <string name="picker_bar_invite_to">%1$s uitnodigen voor %2$s</string>
     <string name="picker_bar_invite">%1$s uitnodigen</string>

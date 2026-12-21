@@ -135,7 +135,6 @@
 \nΔΕΝ υπάρχει επιλογή ανάκτησης!</string>
     <string name="layout___scan_qr_code">Σάρωση Κωδικού QR</string>
     <string name="layout___toxid">κωδικός Tox</string>
-    <string name="messages_search_default_text">αναζήτηση ...</string>
     <string name="GroupActivityOffline">Εκτός σύνδεσης:</string>
     <string name="GroupActivityActive">Ενεργός:</string>
     <string name="ConferenceAudioActivity_18">μιλώντας ...</string>
@@ -353,7 +352,6 @@
     <string name="settings_section_voice_calls_summary">Ποιότητα ήχου, μικρόφωνο και ηχώ</string>
     <string name="settings_section_video_calls">Βιντεοκλήσεις</string>
     <string name="settings_section_video_calls_summary">Κάμερα, κωδικοποίηση και καρέ</string>
-    <string name="settings_search_hint">Αναζ. ρυθμίσεων</string>
     <string name="settings_search_clear">Καθαρισμός</string>
     <string name="settings_search_no_results">Καμία ρύθμιση δεν ταιριάζει</string>
     <string-array name="pref_dark_mode_titles">
@@ -528,7 +526,6 @@
     <string name="vfs_select_close_desc">Ακύρωση επιλογής</string>
     <string name="vfs_select_all_desc">Επιλογή όλων</string>
     <string name="vfs_select_delete_desc">Διαγραφή</string>
-    <string name="vfs_search_hint">Αναζήτηση ονόματος</string>
     <string name="vfs_search_close_desc">Κλείσιμο αναζ.</string>
     <string name="vfs_legend_video">Βίντεο</string>
     <string name="vfs_legend_image">Εικόνες</string>
@@ -650,7 +647,6 @@
     <string name="conflist_delete_title">Διαγραφή διάσκεψης;</string>
     <string name="conflist_delete_text">Θέλετε να διαγράψετε αυτή τη διάσκεψη μαζί με όλα τα μηνύματα;</string>
     <string name="chat_show_in_chat">Εμφάνιση στη συνομιλία</string>
-    <string name="chat_tab_search_hint">Αναζήτηση ονομάτων αρχείων</string>
     <string name="chat_tab_sort_newest">Νεότερα πρώτα</string>
     <string name="chat_tab_sort_largest">Μεγαλύτερα πρώτα</string>
     <string name="chat_tab_sort_smallest">Μικρότερα πρώτα</string>
@@ -996,7 +992,6 @@
     <string name="picker_title_send">Αποστολή σε</string>
     <string name="picker_back">Πίσω</string>
     <string name="picker_search">Αναζήτηση</string>
-    <string name="picker_search_hint">Αναζήτηση ονόματος</string>
     <string name="picker_search_close">Κλείσιμο αναζήτησης</string>
     <string name="picker_bar_invite_to">Πρόσκληση χρήστη %1$s στο %2$s</string>
     <string name="picker_bar_invite">Πρόσκληση χρήστη %1$s</string>

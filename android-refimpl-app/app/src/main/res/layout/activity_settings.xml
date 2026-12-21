@@ -34,7 +34,7 @@
             android:layout_weight="1"
             android:layout_marginStart="8dp"
             android:background="@null"
-            android:hint="@string/settings_search_hint"
+            android:hint="@string/main_search_hint"
             android:inputType="text"
             android:maxLines="1"
             android:imeOptions="actionSearch"

@@ -383,7 +383,6 @@
     <string name="settings_section_voice_calls_summary">Hangminőség, mikrofon és visszhang</string>
     <string name="settings_section_video_calls">Videóhívások</string>
     <string name="settings_section_video_calls_summary">Kamera, kódolás és képkocka</string>
-    <string name="settings_search_hint">Beállítás keresése</string>
     <string name="settings_search_clear">Keresés törlése</string>
     <string name="settings_search_no_results">Nincs egyező beállítás</string>
     <string-array name="pref_dark_mode_titles">
@@ -503,7 +502,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">nyomd hosszan hangüzenet felvételéhez</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Profilkép eltávolítása</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Eltávolítod a profilképed?</string>
-    <string name="messages_search_default_text">keresés ...</string>
     <string name="layout___group_name">Csoport neve</string>
     <string name="layout___group_id">Csoport ID</string>
     <string name="layout___conf_title">Cím:</string>
@@ -610,7 +608,6 @@
     <string name="vfs_select_close_desc">Kijelölés törlése</string>
     <string name="vfs_select_all_desc">Mind kijelöl</string>
     <string name="vfs_select_delete_desc">Töröl</string>
-    <string name="vfs_search_hint">Keresés név szerint</string>
     <string name="vfs_search_close_desc">Keresés bezárása</string>
     <string name="vfs_legend_video">Videó</string>
     <string name="vfs_legend_image">Képek</string>
@@ -732,7 +729,6 @@
     <string name="conflist_delete_title">Törlöd a konferenciát?</string>
     <string name="conflist_delete_text">Törlöd ezt a konferenciát az összes üzenetével együtt?</string>
     <string name="chat_show_in_chat">Megjelenítés a csevegésben</string>
-    <string name="chat_tab_search_hint">Fájlnevek keresése</string>
     <string name="chat_tab_sort_newest">Legújabb elöl</string>
     <string name="chat_tab_sort_largest">Legnagyobb elöl</string>
     <string name="chat_tab_sort_smallest">Legkisebb elöl</string>
@@ -1078,7 +1074,6 @@
     <string name="picker_title_send">Küldés neki</string>
     <string name="picker_back">Vissza</string>
     <string name="picker_search">Keresés</string>
-    <string name="picker_search_hint">Név keresése</string>
     <string name="picker_search_close">Keresés bezárása</string>
     <string name="picker_bar_invite_to">%1$s meghívása ide: %2$s</string>
     <string name="picker_bar_invite">%1$s meghívása</string>

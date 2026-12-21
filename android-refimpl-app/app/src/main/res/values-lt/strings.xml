@@ -208,7 +208,6 @@
     <string name="pref_description_start_on_boot">Automatiškai paleisti TRIfA įjungus telefoną.\n\nAndroid 10 ir naujesnėse versijose taip pat reikia leisti TRIfA \"Rodyti virš kitų programų\"; įjungiant tai paaiškins langas.</string>
     <string name="pref_title_start_on_boot">Paleisti įjungus</string>
     <string name="layout___migdb_do_not_close">NEUŽDARYKITE šio ekrano</string>
-    <string name="messages_search_default_text">ieškoti ...</string>
     <string name="MainActivity_yes_button">taip</string>
     <string name="pref_description_auto_accept_all_upto">Automatiškai atsisiųsti gaunamus bet kokio tipo failus iki 200 MB.</string>
     <string name="pref_title_auto_accept_all_upto">Automatiškai priimti visus failus</string>
@@ -369,7 +368,6 @@
     <string name="settings_section_voice_calls_summary">Garso kokybė, mikrofonas ir aidas</string>
     <string name="settings_section_video_calls">Vaizdo skambučiai</string>
     <string name="settings_section_video_calls_summary">Kamera, kodavimas ir kadrų dažnis</string>
-    <string name="settings_search_hint">Ieškoti nustatymų</string>
     <string name="settings_search_clear">Išvalyti paiešką</string>
     <string name="settings_search_no_results">Nėra atitinkančių nustatymų</string>
     <string-array name="pref_dark_mode_titles">
@@ -532,7 +530,6 @@
     <string name="vfs_select_close_desc">Atšaukti žymėjimą</string>
     <string name="vfs_select_all_desc">Žymėti visus</string>
     <string name="vfs_select_delete_desc">Ištrinti</string>
-    <string name="vfs_search_hint">Ieškoti pagal vardą</string>
     <string name="vfs_search_close_desc">Uždaryti paiešką</string>
     <string name="vfs_legend_video">Vaizdas</string>
     <string name="vfs_legend_image">Paveikslėliai</string>
@@ -654,7 +651,6 @@
     <string name="conflist_delete_title">Ištrinti konferenciją?</string>
     <string name="conflist_delete_text">Ar norite ištrinti šią konferenciją su visomis žinutėmis?</string>
     <string name="chat_show_in_chat">Rodyti pokalbyje</string>
-    <string name="chat_tab_search_hint">Ieškoti failų pavadinimų</string>
     <string name="chat_tab_sort_newest">Naujausi pirma</string>
     <string name="chat_tab_sort_largest">Didžiausi pirma</string>
     <string name="chat_tab_sort_smallest">Mažiausi pirma</string>
@@ -1000,7 +996,6 @@
     <string name="picker_title_send">Kam siųsti</string>
     <string name="picker_back">Atgal</string>
     <string name="picker_search">Ieškoti</string>
-    <string name="picker_search_hint">Ieškoti vardo</string>
     <string name="picker_search_close">Uždaryti paiešką</string>
     <string name="picker_bar_invite_to">Pakviesti (%2$s): %1$s</string>
     <string name="picker_bar_invite">Pakviesti: %1$s</string>

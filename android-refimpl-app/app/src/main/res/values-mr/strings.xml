@@ -174,7 +174,6 @@
     <string name="settings_section_voice_calls_summary">ऑडिओ गुणवत्ता, माइक आणि प्रतिध्वनी</string>
     <string name="settings_section_video_calls">व्हिडिओ कॉल</string>
     <string name="settings_section_video_calls_summary">कॅमेरा, एन्कोडिंग आणि फ्रेम दर</string>
-    <string name="settings_search_hint">सेटिंग्ज शोधा</string>
     <string name="settings_search_clear">शोध साफ करा</string>
     <string name="settings_search_no_results">जुळणारी सेटिंग नाही</string>
     <string-array name="pref_dark_mode_titles">
@@ -374,7 +373,6 @@
     <string name="ConferenceAudioActivity_18">बोलत आहे ...</string>
     <string name="GroupActivityActive">सक्रिय:</string>
     <string name="GroupActivityOffline">ऑफलाइन:</string>
-    <string name="messages_search_default_text">शोधा ...</string>
     <string name="layout___toxid">ToxID</string>
     <string name="layout___group_name">गट नाव</string>
     <string name="layout___group_id">गट ID</string>
@@ -521,7 +519,6 @@
     <string name="vfs_select_close_desc">निवड रद्द करा</string>
     <string name="vfs_select_all_desc">सर्व निवडा</string>
     <string name="vfs_select_delete_desc">हटवा</string>
-    <string name="vfs_search_hint">नावाने शोधा</string>
     <string name="vfs_search_close_desc">शोध बंद करा</string>
     <string name="vfs_legend_video">व्हिडिओ</string>
     <string name="vfs_legend_image">प्रतिमा</string>
@@ -643,7 +640,6 @@
     <string name="conflist_delete_title">परिषद हटवायची?</string>
     <string name="conflist_delete_text">ही परिषद सर्व संदेशांसह हटवायची आहे का?</string>
     <string name="chat_show_in_chat">चॅटमध्ये दाखवा</string>
-    <string name="chat_tab_search_hint">फाइल नावे शोधा</string>
     <string name="chat_tab_sort_newest">नवीन आधी</string>
     <string name="chat_tab_sort_largest">मोठ्या आधी</string>
     <string name="chat_tab_sort_smallest">लहान आधी</string>
@@ -989,7 +985,6 @@
     <string name="picker_title_send">कोणाला पाठवायचे</string>
     <string name="picker_back">मागे</string>
     <string name="picker_search">शोधा</string>
-    <string name="picker_search_hint">नाव शोधा</string>
     <string name="picker_search_close">शोध बंद करा</string>
     <string name="picker_bar_invite_to">%1$s ला %2$s मध्ये आमंत्रित करा</string>
     <string name="picker_bar_invite">%1$s ला आमंत्रित करा</string>

@@ -234,7 +234,6 @@
     <string name="wrong_credentials_error">Credenciales incorrectas</string>
     <string name="title_activity_wrong_credentials">Credenciales incorrectas</string>
     <string name="layout___iobrowser_start">navegar por el almacenamiento encriptado</string>
-    <string name="messages_search_default_text">buscar...</string>
     <string name="MainActivity_new_noti_token_dialog_text">Nuevo token de notificación recibido. ¿Usar este token\?</string>
     <string name="MainActivity_new_noti_token_dialog_title">Token</string>
     <string name="MainActivity_yes_button">sí</string>
@@ -425,7 +424,6 @@
     <string name="settings_section_voice_calls_summary">Calidad de audio, micrófono y eco</string>
     <string name="settings_section_video_calls">Videollamadas</string>
     <string name="settings_section_video_calls_summary">Cámara, codificación y fotogramas</string>
-    <string name="settings_search_hint">Buscar ajustes</string>
     <string name="settings_search_clear">Borrar búsqueda</string>
     <string name="settings_search_no_results">Ningún ajuste coincide con la búsqueda</string>
     <string-array name="pref_dark_mode_titles">
@@ -548,7 +546,6 @@
     <string name="vfs_select_close_desc">Cancelar selección</string>
     <string name="vfs_select_all_desc">Elegir todo</string>
     <string name="vfs_select_delete_desc">Eliminar</string>
-    <string name="vfs_search_hint">Buscar por nombre</string>
     <string name="vfs_search_close_desc">Cerrar búsqueda</string>
     <string name="vfs_legend_video">Vídeo</string>
     <string name="vfs_legend_image">Imágenes</string>
@@ -670,7 +667,6 @@
     <string name="conflist_delete_title">¿Borrar conferencia?</string>
     <string name="conflist_delete_text">¿Quieres borrar esta conferencia con todos sus mensajes?</string>
     <string name="chat_show_in_chat">Mostrar en el chat</string>
-    <string name="chat_tab_search_hint">Buscar nombres de archivo</string>
     <string name="chat_tab_sort_newest">Recientes primero</string>
     <string name="chat_tab_sort_largest">Mayores primero</string>
     <string name="chat_tab_sort_smallest">Menores primero</string>
@@ -1016,7 +1012,6 @@
     <string name="picker_title_send">Enviar a</string>
     <string name="picker_back">Atrás</string>
     <string name="picker_search">Buscar</string>
-    <string name="picker_search_hint">Buscar nombre</string>
     <string name="picker_search_close">Cerrar búsqueda</string>
     <string name="picker_bar_invite_to">Invitar a %1$s a %2$s</string>
     <string name="picker_bar_invite">Invitar a %1$s</string>
