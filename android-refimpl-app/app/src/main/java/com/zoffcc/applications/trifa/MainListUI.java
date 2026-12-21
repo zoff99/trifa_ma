@@ -27,16 +27,11 @@ final class MainListUI
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int LINE_PAD_H_DP = 20;
-    private static final int BADGE_SIZE_DP = 20;
-    private static final int LINE_PAD_V_DP = 8;
-    private static final int ICON_DP = 16;
-    private static final int BADGE_TEXT_SP = 11;
     private static final int LAST_MAX_W_DP = 120;
-    private static final int BADGE_PAD_H_DP = 4;
-    private static final float NOTIFY_ALPHA = 0.72f;
-    private static final float PRESENCE_ALPHA = 0.95f;
-    private static final float STATUS_ALPHA = 0.9f;
+    // the name is a bit smaller than MAIN_LIST_NAME_SP (15sp instead of 16sp at the normal size)
+    private static final float NAME_SIZE_FACTOR = 15f / 16f;
+    // status line base size in sp (times MAIN_LIST_SMALL_TEXT_FACTOR)
+    private static final float STATUS_BASE_SP = 12.5f;
 
     private MainListUI()
     {
@@ -53,12 +48,6 @@ final class MainListUI
         style_row_background(row, selected, c);
 
         style_row_texts(row, c);
-
-        final ImageView userStatus = row.findViewById(R.id.f_user_status_icon);
-        if (userStatus != null)
-        {
-            userStatus.setAlpha(STATUS_ALPHA);
-        }
 
         final ImageView avatar = row.findViewById(R.id.f_avatar_icon);
         if (avatar instanceof de.hdodenhof.circleimageview.CircleImageView)
@@ -90,14 +79,18 @@ final class MainListUI
             }
             if (line != null)
             {
-                line.setBackgroundColor(Color.TRANSPARENT);
                 line.setElevation(0f);
-                line.setPadding(dp(c, LINE_PAD_H_DP), dp(c, LINE_PAD_V_DP), dp(c, LINE_PAD_H_DP), dp(c, LINE_PAD_V_DP));
+                final View new_tag = row.findViewById(R.id.f_new_tag);
                 if (selected)
                 {
                     // selectable() would replace this color with the ripple
                     // background, so the tint is only set on selected rows
                     line.setBackgroundColor(color(c, R.color.main_list_selected_tint));
+                }
+                else if ((new_tag != null) && (new_tag.getVisibility() == View.VISIBLE))
+                {
+                    // a friend added in the last hour: light yellow row, still with the ripple
+                    selectable_with_color(line, color(c, R.color.main_list_new_row));
                 }
                 else
                 {
@@ -123,7 +116,7 @@ final class MainListUI
             if (name != null)
             {
                 name.setTextColor(color(c, R.color.main_list_text));
-                name.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.get(TextSizes.MAIN_LIST_NAME_SP));
+                name.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.get(TextSizes.MAIN_LIST_NAME_SP) * NAME_SIZE_FACTOR);
                 name.setTypeface(Typeface.DEFAULT_BOLD);
                 name.setMaxLines(1);
                 name.setEllipsize(TextUtils.TruncateAt.END);
@@ -134,7 +127,7 @@ final class MainListUI
             if (status != null)
             {
                 status.setTextColor(color(c, R.color.main_list_metadata));
-                status.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.main_list_small_sp(TextSizes.MAIN_LIST_STATUS_BASE_SP));
+                status.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.main_list_small_sp(STATUS_BASE_SP));
                 status.setTypeface(Typeface.DEFAULT);
                 status.setMaxLines(1);
                 status.setEllipsize(TextUtils.TruncateAt.END);
@@ -153,12 +146,8 @@ final class MainListUI
     {
         try
         {
-            final TextView ip = row.findViewById(R.id.f_ip_addr_text);
-            if (ip != null)
-            {
-                ip.setVisibility(View.GONE);
-            }
-
+            // the IP address pill, the badge and the bell are drawn by the
+            // row holders (MainListRow), only the time is styled here
             final TextView last = row.findViewById(R.id.f_last_online_timestamp);
             if (last != null)
             {
@@ -170,60 +159,40 @@ final class MainListUI
                 last.setMaxWidth(dp(c, LAST_MAX_W_DP));
                 last.setBackground(null);
                 last.setPadding(0, 0, 0, 0);
-            }
-
-            final TextView unread = row.findViewById(R.id.f_unread_count);
-            if (unread != null)
-            {
-                if (unread.getVisibility() != View.VISIBLE || TextUtils.isEmpty(unread.getText()) || "0".contentEquals(unread.getText()))
+                // no empty line for "online now": the badge then sits in the middle
+                if (last.getText().length() == 0)
                 {
-                    unread.setVisibility(View.GONE);
+                    last.setVisibility(View.GONE);
                 }
-                unread.setBackgroundResource(R.drawable.main_list_unread_badge);
-                unread.setTextColor(color(c, R.color.main_list_badge_text));
-                unread.setTextSize(TypedValue.COMPLEX_UNIT_SP, BADGE_TEXT_SP);
-                unread.setTypeface(Typeface.DEFAULT_BOLD);
-                unread.setGravity(android.view.Gravity.CENTER);
-                unread.setMinWidth(dp(c, BADGE_SIZE_DP));
-                unread.setMinHeight(dp(c, BADGE_SIZE_DP));
-                unread.setPadding(dp(c, BADGE_PAD_H_DP), 0, dp(c, BADGE_PAD_H_DP), 0);
-                ViewGroup.LayoutParams lp = unread.getLayoutParams();
-                if (lp != null)
-                {
-                    lp.width = ViewGroup.LayoutParams.WRAP_CONTENT;
-                    lp.height = dp(c, BADGE_SIZE_DP);
-                    unread.setLayoutParams(lp);
-                }
-            }
-
-            final ImageView notification = row.findViewById(R.id.f_notification);
-            if (notification != null)
-            {
-                notification.setAlpha(NOTIFY_ALPHA);
-                ViewGroup.LayoutParams lp = notification.getLayoutParams();
-                if (lp != null)
-                {
-                    lp.width = dp(c, ICON_DP);
-                    lp.height = dp(c, ICON_DP);
-                    notification.setLayoutParams(lp);
-                }
-            }
-
-            final ImageView presence = row.findViewById(R.id.f_status_icon);
-            if (presence != null)
-            {
-                presence.setAlpha(PRESENCE_ALPHA);
-            }
-
-            final ImageView relay = row.findViewById(R.id.f_relay_icon);
-            if (relay != null)
-            {
-                relay.setAlpha(STATUS_ALPHA);
             }
         }
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** The normal ripple background, on top of a color. */
+    private static void selectable_with_color(View v, int color)
+    {
+        try
+        {
+            TypedValue tv = new TypedValue();
+            if (v.getContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground, tv, true))
+            {
+                final android.graphics.drawable.Drawable ripple = androidx.core.content.ContextCompat.getDrawable(
+                        v.getContext(), tv.resourceId);
+                v.setBackground(new android.graphics.drawable.LayerDrawable(
+                        new android.graphics.drawable.Drawable[]{new android.graphics.drawable.ColorDrawable(color),
+                                                                 ripple}));
+            }
+            else
+            {
+                v.setBackgroundColor(color);
+            }
+        }
+        catch (Exception ignored)
+        {
         }
     }
 

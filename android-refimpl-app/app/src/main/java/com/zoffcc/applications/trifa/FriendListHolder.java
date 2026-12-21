@@ -82,10 +82,6 @@ import static com.zoffcc.applications.trifa.MainActivity.tox_conference_invite;
 import static com.zoffcc.applications.trifa.MainActivity.tox_conference_new;
 import static com.zoffcc.applications.trifa.MainActivity.tox_friend_delete;
 import static com.zoffcc.applications.trifa.MainActivity.toxav_add_av_groupchat;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_ALPHA_SELECTED;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_SIZE_DP_SELECTED;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.FRIEND_AVATAR_FILENAME;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.LAST_ONLINE_TIMSTAMP_ONLINE_NOW;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE;
@@ -105,7 +101,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int BORDER_DP = 4;
-    private static final int BADGE_MAX = 99;
 
     private static final String TAG = "trifa.FriendListHolder";
 
@@ -125,6 +120,10 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     private ImageView f_relay_icon;
     private TextView f_last_online_timestamp;
     private ViewGroup friend_line_container;
+    // the grey "push" and "relay" pills, and the "New" tag after the name
+    private TextView f_push_chip;
+    private TextView f_relay_chip;
+    private TextView f_new_tag;
 
     public FriendListHolder(View itemView, Context c)
     {
@@ -148,6 +147,9 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         f_last_online_timestamp = (TextView) itemView.findViewById(R.id.f_last_online_timestamp);
 
         friend_line_container = (ViewGroup) itemView.findViewById(R.id.friend_line_container);
+        f_push_chip = (TextView) itemView.findViewById(R.id.f_push_chip);
+        f_relay_chip = (TextView) itemView.findViewById(R.id.f_relay_chip);
+        f_new_tag = (TextView) itemView.findViewById(R.id.f_new_tag);
     }
 
     public void bindFriendList(FriendList fl)
@@ -205,8 +207,9 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         bindAvatarWithLock(fl, d_lock);
 
-        f_status_icon.setVisibility(View.VISIBLE);
-        f_relay_icon.setVisibility(View.INVISIBLE);
+        // connection and relay are shown by the ring and the pills now (MainListRow)
+        f_status_icon.setVisibility(View.GONE);
+        f_relay_icon.setVisibility(View.GONE);
 
         String relay_ = get_relay_for_friend(fl.tox_public_key_string);
 
@@ -268,37 +271,19 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
     private void bindUnreadMessageCount(FriendList fl)
     {
+        int new_messages_count = 0;
         try
         {
-            int new_messages_count = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_is_new(fl.tox_public_key_string, true);
-
+            new_messages_count = DBHelperMessage.__db__count_messages_by_friend_pubkey_and_is_new(fl.tox_public_key_string, true);
             HelperMsgNotification.set_unread_count_for_key(fl.tox_public_key_string, new_messages_count);
-
-            if (new_messages_count > 0)
-            {
-                if (new_messages_count > BADGE_MAX)
-                {
-                    unread_count.setText("+"); //("∞");
-                }
-                else
-                {
-                    unread_count.setText("" + new_messages_count);
-                }
-                unread_count.setVisibility(View.VISIBLE);
-            }
-            else
-            {
-                unread_count.setText("");
-                unread_count.setVisibility(View.INVISIBLE);
-            }
         }
         catch (Exception e)
         {
             e.printStackTrace();
-
-            unread_count.setText("");
-            unread_count.setVisibility(View.INVISIBLE);
+            new_messages_count = 0;
         }
+        // the badge on the right, grey when the friend is muted
+        MainListRow.badge(unread_count, new_messages_count, fl.notification_silent);
     }
 
     private void bindNightModeColors()
@@ -320,34 +305,66 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
+    /** The ring around the avatar: green UDP, orange TCP, grey offline. */
     private void bindConnectionStatus(FriendList fl)
     {
+        if (fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value)
+        {
+            MainListRow.ring(avatar, R.color.main_list_ring_none);
+        }
+        else if (fl.TOX_CONNECTION_real == TOX_CONNECTION_TCP.value)
+        {
+            MainListRow.ring(avatar, R.color.main_list_ring_tcp);
+        }
+        else // UDP
+        {
+            MainListRow.ring(avatar, R.color.main_list_ring_udp);
+        }
+    }
+
+    /** The dot on the avatar: available, away, busy, and grey while offline. */
+    private void bindUserStatusIcon(FriendList fl)
+    {
+        if (fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value)
+        {
+            MainListRow.dot(f_user_status_icon, R.color.main_list_dot_offline);
+        }
+        else if (fl.TOX_USER_STATUS == 0)
+        {
+            MainListRow.dot(f_user_status_icon, R.color.main_list_dot_online);
+        }
+        else if (fl.TOX_USER_STATUS == 1)
+        {
+            MainListRow.dot(f_user_status_icon, R.color.main_list_dot_away);
+        }
+        else
+        {
+            MainListRow.dot(f_user_status_icon, R.color.main_list_dot_busy);
+        }
+    }
+
+    /** The "relay" pill (friend has a relay) or the "push" pill (friend has push). */
+    private void bindRelayInfo(FriendList fl, String relay_)
+    {
+        boolean has_relay = false;
+        boolean has_push = false;
         try
         {
-            if (fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value)
+            if (relay_ != null) // friend HAS a relay
             {
-                avatar.setBorderColor(Color.parseColor("#40000000"));
-            }
-            else if (fl.TOX_CONNECTION_real == TOX_CONNECTION_TCP.value)
-            {
-                if (is_nightmode_active(context))
+                FriendList relay_fl = main_get_friend(tox_friend_by_public_key__wrapper(relay_));
+                if (relay_fl != null)
                 {
-                    avatar.setBorderColor(Color.parseColor("#A8FFCE00"));
-                }
-                else
-                {
-                    avatar.setBorderColor(Color.parseColor("#FFCE00"));
+                    has_relay = true;
                 }
             }
-            else // UDP
+            else // friend has no relay
             {
-                if (is_nightmode_active(context))
+                String get_pushurl_for_friend = get_pushurl_for_friend(fl.tox_public_key_string);
+                if ((get_pushurl_for_friend != null) && (get_pushurl_for_friend.length() > "https:".length()))
                 {
-                    avatar.setBorderColor(Color.parseColor("#A804B431"));
-                }
-                else
-                {
-                    avatar.setBorderColor(Color.parseColor("#04B431"));
+                    // friend has push support
+                    has_push = true;
                 }
             }
         }
@@ -355,76 +372,8 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         {
             e.printStackTrace();
         }
-    }
-
-    private void bindUserStatusIcon(FriendList fl)
-    {
-        if (fl.TOX_USER_STATUS == 0)
-        {
-            f_user_status_icon.setImageResource(R.drawable.circle_green);
-        }
-        else if (fl.TOX_USER_STATUS == 1)
-        {
-            f_user_status_icon.setImageResource(R.drawable.circle_orange);
-        }
-        else
-        {
-            f_user_status_icon.setImageResource(R.drawable.circle_red);
-        }
-    }
-
-    private void bindRelayInfo(FriendList fl, String relay_)
-    {
-        if (relay_ != null) // friend HAS a relay
-        {
-            FriendList relay_fl = main_get_friend(tox_friend_by_public_key__wrapper(relay_));
-
-            if (relay_fl != null)
-            {
-                if (fl.TOX_CONNECTION_real == 0)
-                {
-                    f_status_icon.setImageResource(R.drawable.circle_red);
-                }
-                else
-                {
-                    f_status_icon.setImageResource(R.drawable.circle_green);
-                }
-
-                if (relay_fl.TOX_CONNECTION_real == 0)
-                {
-                    f_relay_icon.setImageResource(R.drawable.circle_red);
-                }
-                else
-                {
-                    f_relay_icon.setImageResource(R.drawable.circle_green);
-                }
-
-                f_status_icon.setVisibility(View.VISIBLE);
-                f_relay_icon.setVisibility(View.VISIBLE);
-            }
-        }
-        else // friend has no relay
-        {
-            // Log.d(TAG, "004");
-
-            String get_pushurl_for_friend = get_pushurl_for_friend(fl.tox_public_key_string);
-
-            if ((get_pushurl_for_friend != null) && (get_pushurl_for_friend.length() > "https:".length()))
-            {
-                // friend has push support
-                f_relay_icon.setImageResource(R.drawable.circle_orange);
-                f_relay_icon.setVisibility(View.VISIBLE);
-            }
-
-            if (fl.TOX_CONNECTION == 0)
-            {
-                f_status_icon.setImageResource(R.drawable.circle_red);
-            }
-            else
-            {
-                f_status_icon.setImageResource(R.drawable.circle_green);
-            }
-        }
+        MainListRow.show(f_relay_chip, has_relay);
+        MainListRow.show(f_push_chip, has_push);
     }
 
     private void bindAvatarWithLock(FriendList fl, Drawable d_lock)
@@ -605,26 +554,9 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
     private void bindNotificationSilentIcon(FriendList fl)
     {
-        if (fl.notification_silent)
-        {
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_off).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
-            f_notification.setImageDrawable(d_notification);
-            f_notification.setOnClickListener(this);
-        }
-        else
-        {
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_active).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
-            f_notification.setImageDrawable(d_notification);
-            f_notification.setOnClickListener(this);
-        }
+        // the crossed out bell, only on muted rows
+        MainListRow.bell(f_notification, fl.notification_silent);
+        f_notification.setOnClickListener(this);
     }
 
     private void bindLastOnlineNowText(FriendList fl)
@@ -694,25 +626,11 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
+    /** The yellow "New" tag (and row color, see MainListUI) for friends added in the last hour. */
     private void bindOnlineOfflineBackground(FriendList fl)
     {
-        if (fl.last_online_timestamp == LAST_ONLINE_TIMSTAMP_ONLINE_OFFLINE)
-        {
-            // friend_line_container.setBackgroundResource(R.drawable.friend_list_neveronline_round_bg);
-            friend_line_container.setBackgroundColor(context.getResources().getColor(R.color.md_amber_300));
-        }
-        else
-        {
-            if (fl.added_timestamp > (System.currentTimeMillis() - ONE_HOUR_IN_MS))
-            {
-                friend_line_container.setBackgroundColor(context.getResources().getColor(R.color.md_amber_700));
-            }
-            else
-            {
-                // friend_line_container.setBackgroundResource(R.drawable.friend_list_round_bg);
-                friend_line_container.setBackgroundColor(Color.TRANSPARENT);
-            }
-        }
+        final boolean is_new = (fl.added_timestamp > (System.currentTimeMillis() - ONE_HOUR_IN_MS));
+        MainListRow.show(f_new_tag, is_new);
     }
 
     private void bindFirstIpAddress(FriendList fl)
@@ -772,12 +690,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
             this.friendlist.notification_silent = true;
             DBHelperFriend.__db__set_friend_notification_silent_by_pubkey(this.friendlist.tox_public_key_string, this.friendlist.notification_silent);
 
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_off).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
-            f_notification.setImageDrawable(d_notification);
+            MainListRow.bell(f_notification, true);
 
             try
             {
@@ -808,12 +721,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
             this.friendlist.notification_silent = false;
             DBHelperFriend.__db__set_friend_notification_silent_by_pubkey(this.friendlist.tox_public_key_string, this.friendlist.notification_silent);
 
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_active).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
-            f_notification.setImageDrawable(d_notification);
+            MainListRow.bell(f_notification, false);
 
             try
             {
