@@ -61,16 +61,11 @@ import static com.zoffcc.applications.trifa.MainActivity.tox_group_mid_on_group_
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mid_online_count;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_offline_peer_count;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_peer_count;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_ALPHA_SELECTED;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_SIZE_DP_SELECTED;
 
 public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int BADGE_MAX = 99;
 
     private static final String TAG = "trifa.GroupLstHldr";
 
@@ -158,41 +153,12 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
                 e.printStackTrace();
             }
 
-            if (fl.notification_silent)
-            {
-                final Drawable d_notification = new IconicsDrawable(context).
-                        icon(GoogleMaterial.Icon.gmd_notifications_off).
-                        color(context.getResources().
-                                getColor(R.color.icon_colors)).
-                        alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
-                f_notification.setImageDrawable(d_notification);
-                f_notification.setOnClickListener(this);
-            }
-            else
-            {
-                final Drawable d_notification = new IconicsDrawable(context).
-                        icon(GoogleMaterial.Icon.gmd_notifications_active).
-                        color(context.getResources().
-                                getColor(R.color.icon_colors)).
-                        alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
-                f_notification.setImageDrawable(d_notification);
-                f_notification.setOnClickListener(this);
-            }
+            // the crossed out bell, only on muted rows
+            MainListRow.bell(f_notification, fl.notification_silent);
+            f_notification.setOnClickListener(this);
 
-            if (fl.privacy_state == ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PUBLIC.value)
-            {
-                f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_round_bg);
-                final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_public).
-                        color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
-                avatar.setImageDrawable(d_lock);
-            }
-            else
-            {
-                f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_round_bg);
-                final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_security).
-                        color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
-                avatar.setImageDrawable(d_lock);
-            }
+            // the round avatar: globe for public groups, shield for private groups
+            MainListRow.group_avatar(avatar, group_icon(fl), true);
         }
         catch (Exception e)
         {
@@ -263,7 +229,10 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
             {
                 if (is_group_we_left(fl.group_identifier))
                 {
-                    imageView.setImageResource(R.drawable.circle_pink);
+                    // we left the group: pink dot, grey ring and avatar
+                    MainListRow.dot(imageView, R.color.main_list_dot_left);
+                    MainListRow.ring(avatar, R.color.main_list_ring_none);
+                    MainListRow.group_avatar(avatar, group_icon(fl), false);
                 }
                 else
                 {
@@ -271,16 +240,23 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
                     {
                         if (tox_group_is_connected(tox_group_by_groupid__wrapper(fl.group_identifier)) == TRIFAGlobals.TOX_GROUP_CONNECTION_STATUS.TOX_GROUP_CONNECTION_STATUS_CONNECTED.value)
                         {
-                            imageView.setImageResource(R.drawable.circle_green);
+                            // connected: green
+                            MainListRow.dot(imageView, R.color.main_list_dot_online);
+                            MainListRow.ring(avatar, R.color.main_list_ring_udp);
                         }
                         else
                         {
-                            imageView.setImageResource(R.drawable.circle_orange);
+                            // still connecting: orange
+                            MainListRow.dot(imageView, R.color.main_list_ring_tcp);
+                            MainListRow.ring(avatar, R.color.main_list_ring_tcp);
                         }
                     }
                     else
                     {
-                        imageView.setImageResource(R.drawable.circle_red);
+                        // not active: red dot, grey ring and avatar
+                        MainListRow.dot(imageView, R.color.main_list_dot_busy);
+                        MainListRow.ring(avatar, R.color.main_list_ring_none);
+                        MainListRow.group_avatar(avatar, group_icon(fl), false);
                     }
                 }
             }
@@ -303,30 +279,13 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
 
                 HelperMsgNotification.set_unread_count_for_key(fl.group_identifier.toLowerCase(), new_messages_count);
 
-                if (new_messages_count > 0)
-                {
-                    if (new_messages_count > BADGE_MAX)
-                    {
-                        unread_count.setText("+"); //("∞");
-                    }
-                    else
-                    {
-                        unread_count.setText("" + new_messages_count);
-                    }
-                    unread_count.setVisibility(View.VISIBLE);
-                }
-                else
-                {
-                    unread_count.setText("");
-                    unread_count.setVisibility(View.INVISIBLE);
-                }
+                // the badge on the right, grey when the group is muted
+                MainListRow.badge(unread_count, new_messages_count, fl.notification_silent);
             }
             catch (Exception e)
             {
                 e.printStackTrace();
-
-                unread_count.setText("");
-                unread_count.setVisibility(View.INVISIBLE);
+                MainListRow.badge(unread_count, 0, false);
             }
         }
         catch (Exception e)
@@ -346,26 +305,29 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
             this.group.notification_silent = true;
             DBHelperGroup.__db__set_group_notification_silent_by_group_id(this.group.group_identifier.toLowerCase(), this.group.notification_silent);
 
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_off).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(
-                    FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
-            f_notification.setImageDrawable(d_notification);
+            // show the bell and the badge color right away
+            MainListRow.bell(f_notification, true);
+            bind_group_state(this.group, tox_group_by_groupid__wrapper(this.group.group_identifier));
         }
         else
         {
             this.group.notification_silent = false;
             DBHelperGroup.__db__set_group_notification_silent_by_group_id(this.group.group_identifier.toLowerCase(), this.group.notification_silent);
 
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_active).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
-            f_notification.setImageDrawable(d_notification);
+            // show the bell and the badge color right away
+            MainListRow.bell(f_notification, false);
+            bind_group_state(this.group, tox_group_by_groupid__wrapper(this.group.group_identifier));
         }
+    }
+
+    /** The icon of the round avatar: globe for public groups, shield for private groups. */
+    private static com.mikepenz.iconics.typeface.IIcon group_icon(final GroupDB fl)
+    {
+        if (fl.privacy_state == ToxVars.TOX_GROUP_PRIVACY_STATE.TOX_GROUP_PRIVACY_STATE_PUBLIC.value)
+        {
+            return GoogleMaterial.Icon.gmd_public;
+        }
+        return GoogleMaterial.Icon.gmd_security;
     }
 
     /** Opens the group info page (tap on the round icon). */

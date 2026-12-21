@@ -52,17 +52,12 @@ import static com.zoffcc.applications.trifa.MainActivity.cache_confid_confnum;
 import static com.zoffcc.applications.trifa.MainActivity.tox_conference_delete;
 import static com.zoffcc.applications.trifa.MainActivity.tox_conference_offline_peer_count;
 import static com.zoffcc.applications.trifa.MainActivity.tox_conference_peer_count;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_ALPHA_SELECTED;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FL_NOTIFICATION_ICON_SIZE_DP_SELECTED;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONFERENCE_TYPE.TOX_CONFERENCE_TYPE_AV;
 
 public class ConferenceListHolder extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int BADGE_MAX = 99;
 
     private static final String TAG = "trifa.ConferenceLstHldr";
 
@@ -115,36 +110,24 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
 
         bind_conference_texts(fl);
 
+        bind_conference_badge(fl);
+    }
+
+    /** Part of bindFriendList(): the unread badge, grey when the conference is muted. */
+    private void bind_conference_badge(final ConferenceDB fl)
+    {
         try
         {
             int new_messages_count = DBHelperConferenceMessage.__db__count_conference_messages_by_conference_id_and_is_new(fl.conference_identifier, true);
 
             HelperMsgNotification.set_unread_count_for_key(fl.conference_identifier, new_messages_count);
 
-            if (new_messages_count > 0)
-            {
-                if (new_messages_count > BADGE_MAX)
-                {
-                    unread_count.setText("+"); //("∞");
-                }
-                else
-                {
-                    unread_count.setText("" + new_messages_count);
-                }
-                unread_count.setVisibility(View.VISIBLE);
-            }
-            else
-            {
-                unread_count.setText("");
-                unread_count.setVisibility(View.INVISIBLE);
-            }
+            MainListRow.badge(unread_count, new_messages_count, fl.notification_silent);
         }
         catch (Exception e)
         {
             e.printStackTrace();
-
-            unread_count.setText("");
-            unread_count.setVisibility(View.INVISIBLE);
+            MainListRow.badge(unread_count, 0, false);
         }
     }
 
@@ -178,41 +161,12 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
                 e.printStackTrace();
             }
 
-            if (fl.notification_silent)
-            {
-                final Drawable d_notification = new IconicsDrawable(context).
-                        icon(GoogleMaterial.Icon.gmd_notifications_off).
-                        color(context.getResources().
-                                getColor(R.color.icon_colors)).
-                        alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
-                f_notification.setImageDrawable(d_notification);
-                f_notification.setOnClickListener(this);
-            }
-            else
-            {
-                final Drawable d_notification = new IconicsDrawable(context).
-                        icon(GoogleMaterial.Icon.gmd_notifications_active).
-                        color(context.getResources().
-                                getColor(R.color.icon_colors)).
-                        alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
-                f_notification.setImageDrawable(d_notification);
-                f_notification.setOnClickListener(this);
-            }
+            // the crossed out bell, only on muted rows
+            MainListRow.bell(f_notification, fl.notification_silent);
+            f_notification.setOnClickListener(this);
 
-            if (fl.kind == TOX_CONFERENCE_TYPE_AV.value)
-            {
-                f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_av_round_bg);
-                final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_music_note).
-                        color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
-                avatar.setImageDrawable(d_lock);
-            }
-            else
-            {
-                f_conf_container_parent.setBackgroundResource(R.drawable.friend_list_conf_round_bg);
-                final Drawable d_lock = new IconicsDrawable(context).icon(GoogleMaterial.Icon.gmd_group).
-                        color(context.getResources().getColor(R.color.icon_colors)).sizeDp(80);
-                avatar.setImageDrawable(d_lock);
-            }
+            // the round avatar: a note for audio conferences, people for text conferences
+            MainListRow.group_avatar(avatar, conference_icon(fl), fl.conference_active);
         }
         catch (Exception e)
         {
@@ -273,11 +227,15 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
 
             if (fl.conference_active)
             {
-                imageView.setImageResource(R.drawable.circle_green);
+                // active: green dot and ring
+                MainListRow.dot(imageView, R.color.main_list_dot_online);
+                MainListRow.ring(avatar, R.color.main_list_ring_udp);
             }
             else
             {
-                imageView.setImageResource(R.drawable.circle_red);
+                // not active: red dot, grey ring
+                MainListRow.dot(imageView, R.color.main_list_dot_busy);
+                MainListRow.ring(avatar, R.color.main_list_ring_none);
             }
 
             // use this field as "conference title"
@@ -302,26 +260,29 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
             this.conference.notification_silent = true;
             DBHelperConference.__db__set_conference_notification_silent_by_conference_id(this.conference.conference_identifier, this.conference.notification_silent);
 
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_off).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_NOT_SELECTED).sizeDp(
-                    FL_NOTIFICATION_ICON_SIZE_DP_NOT_SELECTED);
-            f_notification.setImageDrawable(d_notification);
+            // show the bell and the badge color right away
+            MainListRow.bell(f_notification, true);
+            bind_conference_badge(this.conference);
         }
         else
         {
             this.conference.notification_silent = false;
             DBHelperConference.__db__set_conference_notification_silent_by_conference_id(this.conference.conference_identifier, this.conference.notification_silent);
 
-            final Drawable d_notification = new IconicsDrawable(context).
-                    icon(GoogleMaterial.Icon.gmd_notifications_active).
-                    color(context.getResources().
-                            getColor(R.color.icon_colors)).
-                    alpha(FL_NOTIFICATION_ICON_ALPHA_SELECTED).sizeDp(FL_NOTIFICATION_ICON_SIZE_DP_SELECTED);
-            f_notification.setImageDrawable(d_notification);
+            // show the bell and the badge color right away
+            MainListRow.bell(f_notification, false);
+            bind_conference_badge(this.conference);
         }
+    }
+
+    /** The icon of the round avatar: a note for audio conferences, people for text conferences. */
+    private static com.mikepenz.iconics.typeface.IIcon conference_icon(final ConferenceDB fl)
+    {
+        if (fl.kind == TOX_CONFERENCE_TYPE_AV.value)
+        {
+            return GoogleMaterial.Icon.gmd_music_note;
+        }
+        return GoogleMaterial.Icon.gmd_group;
     }
 
     /** Opens the conference info page (tap on the round icon). */
