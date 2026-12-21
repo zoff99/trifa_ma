@@ -149,8 +149,8 @@ final class MainListRow
             }
             else
             {
-                background.setColor(ContextCompat.getColor(c, R.color.main_list_badge));
-                badge.setTextColor(ContextCompat.getColor(c, R.color.main_list_badge_text));
+                background.setColor(ContextCompat.getColor(c, R.color.main_list_unread_count));
+                badge.setTextColor(ContextCompat.getColor(c, R.color.main_list_unread_count_text));
             }
             badge.setBackground(background);
             badge.setVisibility(View.VISIBLE);
