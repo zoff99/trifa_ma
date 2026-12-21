@@ -28,8 +28,6 @@ final class MainListUI
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final int LAST_MAX_W_DP = 120;
-    // the name is a bit smaller than MAIN_LIST_NAME_SP (15sp instead of 16sp at the normal size)
-    private static final float NAME_SIZE_FACTOR = 15f / 16f;
     // status line base size in sp (times MAIN_LIST_SMALL_TEXT_FACTOR)
     private static final float STATUS_BASE_SP = 12.5f;
 
@@ -116,7 +114,7 @@ final class MainListUI
             if (name != null)
             {
                 name.setTextColor(color(c, R.color.main_list_text));
-                name.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.get(TextSizes.MAIN_LIST_NAME_SP) * NAME_SIZE_FACTOR);
+                name.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSizes.get(TextSizes.MAIN_SCREEN_NAME_SP));
                 name.setTypeface(Typeface.DEFAULT_BOLD);
                 name.setMaxLines(1);
                 name.setEllipsize(TextUtils.TruncateAt.END);

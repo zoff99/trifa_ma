@@ -73,6 +73,13 @@ final class TextSizes
     static final float[] MAIN_LIST_NAME_SP = {13f, 13f, 13f, 16f, 21.333334f, 26f, 26f};
 
     /**
+     * name of a friend, conference or group in the main list ("main screen"), in sp.
+     * A bit larger than MAIN_LIST_NAME_SP: the main list is the screen the user
+     * sees all the time, it must be very easy to read.
+     */
+    static final float[] MAIN_SCREEN_NAME_SP = {14f, 14.5f, 15f, 17.5f, 22.5f, 27f, 28f};
+
+    /**
      * All other text of the main list and the picker follows the setting at half
      * the rate of the name: its base size (below) times this factor.
      */
@@ -126,6 +133,25 @@ final class TextSizes
     static float get(final float[] table)
     {
         return table[step(table.length)];
+    }
+
+    /**
+     * All search fields of the app use the size of the message input box
+     * (INPUT_TEXT_SP), so typing looks the same everywhere.
+     */
+    static void apply_search_text_size(final android.widget.TextView field)
+    {
+        try
+        {
+            if (field != null)
+            {
+                field.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, get(INPUT_TEXT_SP));
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /** main list and picker: a small text size, base size times MAIN_LIST_SMALL_TEXT_FACTOR, in sp */
