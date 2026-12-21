@@ -21,8 +21,10 @@ package com.zoffcc.applications.trifa;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -30,6 +32,7 @@ import android.widget.TextView;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import androidx.appcompat.widget.SwitchCompat;
+import androidx.core.view.ViewCompat;
 
 /**
  * A small builder for the bottom sheets of the app. Every sheet made with it
@@ -75,7 +78,7 @@ final class TrifaSheet
      * A new sheet. title: the first line of the preview card (null: no preview
      * card). meta: the small second line (null: no second line).
      */
-    static TrifaSheet create(Context context, String title, String meta)
+    static TrifaSheet create(Context context, String title, CharSequence meta)
     {
         final TrifaSheet sheet = new TrifaSheet(context);
         try
@@ -116,6 +119,59 @@ final class TrifaSheet
             title_view.setMaxLines(Integer.MAX_VALUE);
             title_view.setEllipsize(null);
             title_view.setTextIsSelectable(true);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return this;
+    }
+
+    /**
+     * Makes the title larger and puts it into a box that scrolls when the
+     * title is longer than max_lines lines. So a very long title (a link)
+     * can never push the second line and the action rows off the screen.
+     * Call full_title() first, so the whole title is in the box.
+     */
+    TrifaSheet scrolling_title(float text_sp, int max_lines)
+    {
+        try
+        {
+            final TextView title_view = content.findViewById(R.id.chat_sheet_preview_title);
+            // the text size first: the box height comes from the line height
+            title_view.setTextSize(TypedValue.COMPLEX_UNIT_SP, text_sp);
+
+            final ViewGroup parent = (ViewGroup) title_view.getParent();
+            final int index = parent.indexOfChild(title_view);
+            final MaxHeightScrollView box = (MaxHeightScrollView) LayoutInflater.from(context).inflate(
+                    R.layout.chat_sheet_title_box, parent, false);
+            box.setMaxHeight(title_view.getLineHeight() * max_lines);
+            // lets the box scroll inside the bottom sheet instead of dragging the sheet
+            ViewCompat.setNestedScrollingEnabled(box, true);
+
+            parent.removeViewAt(index);
+            box.addView(title_view, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                                                               ViewGroup.LayoutParams.WRAP_CONTENT));
+            parent.addView(box, index);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return this;
+    }
+
+    /** Text size of the second line of the preview card, and the space above it. */
+    TrifaSheet meta_style(float text_sp, float space_above_dp)
+    {
+        try
+        {
+            final TextView meta_view = content.findViewById(R.id.chat_sheet_preview_meta);
+            meta_view.setTextSize(TypedValue.COMPLEX_UNIT_SP, text_sp);
+            final ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) meta_view.getLayoutParams();
+            params.topMargin = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, space_above_dp,
+                                                                    context.getResources().getDisplayMetrics()));
+            meta_view.setLayoutParams(params);
         }
         catch (Exception e)
         {
