@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a section title in the details of the message info sheet -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="22dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="22dp"
+    android:paddingBottom="3dp"
+    android:textAllCaps="true"
+    android:textColor="@color/chat_accent"
+    android:textSize="11sp"
+    android:textStyle="bold" />
