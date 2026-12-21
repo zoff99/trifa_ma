@@ -970,7 +970,7 @@ public class HelperGroup
         }
         else
         {
-            HelperGroup.insert_into_group_message_db(m, false);  // kept for side effects (was assigned to unused variable "new_msg_id")
+            HelperGroup.insert_into_group_message_db(m, false);
         }
     }
 
@@ -1345,7 +1345,7 @@ public class HelperGroup
             }
             else
             {
-                insert_into_group_message_db(m, false);  // kept for side effects (was assigned to unused variable "new_msg_id")
+                insert_into_group_message_db(m, false);
                 // Log.i(TAG, "conference_message_add_from_sync:new_msg_id=" + new_msg_id);
             }
 
@@ -2122,7 +2122,7 @@ public class HelperGroup
                             get_group_peernum_from_peer_pubkey(group_identifier, peer_pubkey),
                             1,
                             data,
-                            data_length);  // kept for side effects (was assigned to unused variable "result")
+                            data_length);
                     // Log.i(TAG,"send_ngch_request: sending request:result=" + result);
                 }
                 catch(Exception e)
@@ -2279,7 +2279,7 @@ public class HelperGroup
             tox_group_send_custom_private_packet(tox_group_by_groupid__wrapper(group_identifier),
                                                               get_group_peernum_from_peer_pubkey(group_identifier,
                                                                                                  peer_pubkey), 1, data,
-                                                              data_length);  // kept for side effects (was assigned to unused variable "result")
+                                                              data_length);
             // Log.i(TAG, "send_ngch_syncmsg: sending request:result=" + result);
         }
         catch(Exception e)
@@ -2548,7 +2548,7 @@ public class HelperGroup
         tox_group_send_custom_private_packet(tox_group_by_groupid__wrapper(group_identifier),
                                                           get_group_peernum_from_peer_pubkey(group_identifier,
                                                                                              peer_pubkey), 1, data,
-                                                          data_length);  // kept for side effects (was assigned to unused variable "result")
+                                                          data_length);
     }
 
     /** What the start of a history sync packet says: the group, who synced it, who wrote it and when. */
