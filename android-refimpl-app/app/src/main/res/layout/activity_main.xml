@@ -84,227 +84,198 @@
                 android:visibility="visible"
                 tools:context="com.zoffcc.applications.trifa.MainActivity">
 
-                <RelativeLayout
+                <!-- ===== search field, always visible ===== -->
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="55dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
+                    android:layout_height="42dp"
+                    android:layout_marginLeft="13dp"
+                    android:layout_marginTop="9dp"
+                    android:layout_marginRight="13dp"
+                    android:layout_marginBottom="3dp"
+                    android:background="@drawable/main_list_search_field_bg"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="13dp">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/main_ic_search"
+                        android:tint="@color/main_list_metadata" />
+
+                    <EditText
+                        android:id="@+id/main_search_edittext"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="9dp"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:hint="@string/main_search_friends_groups"
+                        android:imeOptions="actionDone"
+                        android:inputType="text"
+                        android:padding="0dp"
+                        android:singleLine="true"
+                        android:textColor="@color/main_list_text"
+                        android:textColorHint="@color/main_list_metadata"
+                        android:textSize="14sp" />
+
+                    <!-- clears the search, only visible while there is text -->
+                    <ImageView
+                        android:id="@+id/main_search_icon"
+                        android:layout_width="42dp"
+                        android:layout_height="match_parent"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/main_search_close_desc"
+                        android:focusable="true"
+                        android:padding="12dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/main_search_close"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- ===== status pills: one colored icon each, long press explains =====
+                     The colors are set by MainStatusPills. -->
+                <LinearLayout
+                    android:id="@+id/icon_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="13dp"
+                    android:paddingTop="6dp"
+                    android:paddingRight="13dp"
+                    android:paddingBottom="6dp">
 
                     <LinearLayout
-                        android:id="@+id/icon_container"
+                        android:id="@+id/main_status_items"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
+                        android:layout_height="29dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                        <!-- All non-search row items live in this container so the
-                             search field can take over the whole row when open. -->
-                        <LinearLayout
-                            android:id="@+id/main_status_items"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical">
-
+                        <!-- short text while the app starts, fades out by itself -->
                         <TextView
                             android:id="@+id/main_maintext"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:paddingLeft="5dp"
-                            android:paddingRight="5dp"
+                            android:layout_marginRight="8dp"
+                            android:maxLines="1"
                             android:text="..."
                             android:textColor="@color/main_list_metadata"
-                            android:textSize="12sp"
+                            android:textSize="11sp"
                             android:visibility="visible" />
 
-                        <!-- The toxproxy status icon. A fixed square size
-                             plus fitCenter keeps it fully visible: the old
-                             70dp x match_parent with fitStart let the icon
-                             overflow the 55dp high top bar. -->
+                        <!-- your Toxproxy -->
                         <ImageView
                             android:id="@+id/main_maintopimage"
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:layout_gravity="center_vertical"
-                            android:layout_margin="0dp"
-                            android:layout_marginLeft="3dp"
-                            android:padding="0dp"
+                            android:layout_width="38dp"
+                            android:layout_height="29dp"
+                            android:layout_marginRight="8dp"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="5.5dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="5.5dp"
                             android:scaleType="fitCenter"
-                            android:src="@null"
+                            android:src="@drawable/main_ic_pill_proxy"
                             android:visibility="gone" />
 
-                        <ImageView
-                            android:id="@+id/main_maintopimage2"
-                            android:layout_width="70dp"
-                            android:layout_height="match_parent"
-                            android:layout_margin="0dp"
-                            android:paddingLeft="5dp"
-                            android:paddingTop="0dp"
-                            android:paddingRight="5dp"
-                            android:paddingBottom="0dp"
-                            android:scaleType="fitStart"
-                            android:src="@null"
-                            android:visibility="gone" />
-
-                        <ImageView
-                            android:id="@+id/main_maintopimage3"
-                            android:layout_width="70dp"
-                            android:layout_height="match_parent"
-                            android:layout_margin="0dp"
-                            android:paddingLeft="5dp"
-                            android:paddingTop="0dp"
-                            android:paddingRight="5dp"
-                            android:paddingBottom="0dp"
-                            android:scaleType="fitStart"
-                            android:src="@drawable/about_icon_github"
-                            android:visibility="visible" />
-
-                        <!-- [ADDED] Internet Connectivity Status Container -->
+                        <!-- internet. The text is only kept for ConnectionManager. -->
                         <LinearLayout
                             android:id="@+id/internet_conn_container"
-                            android:layout_width="60dp"
-                            android:layout_height="match_parent"
-                            android:orientation="vertical"
+                            android:layout_width="38dp"
+                            android:layout_height="29dp"
+                            android:layout_marginRight="8dp"
                             android:gravity="center"
-                            android:tooltipText="Android network validation: shows if the OS confirmed internet access"
-                            android:paddingLeft="8dp"
-                            android:paddingRight="4dp">
+                            android:orientation="vertical">
 
                             <ImageView
                                 android:id="@+id/internet_conn_icon"
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:importantForAccessibility="no"
                                 android:scaleType="fitCenter"
-                                android:src="@drawable/ic_network_offline"
-                                android:contentDescription="@string/main_network_status" />
+                                android:src="@drawable/main_ic_pill_internet" />
 
                             <TextView
                                 android:id="@+id/internet_conn_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                tools:text="off"
-                                android:textColor="@color/main_list_metadata"
-                                android:textSize="10sp"
-                                android:textStyle="bold"
-                                android:gravity="center" />
+                                android:visibility="gone" />
                         </LinearLayout>
 
-                        <!-- [ADDED] Tox Network Health Status Container -->
+                        <!-- Tox network. The text is only kept for TrifaToxService. -->
                         <LinearLayout
                             android:id="@+id/tox_health_container"
-                            android:layout_width="40dp"
-                            android:layout_height="match_parent"
-                            android:orientation="vertical"
+                            android:layout_width="38dp"
+                            android:layout_height="29dp"
+                            android:layout_marginRight="8dp"
                             android:gravity="center"
-                            android:tooltipText="Toxcore friend link quality: RTT, packet loss, and connection type"
-                            android:paddingLeft="4dp"
-                            android:paddingRight="4dp">
+                            android:orientation="vertical">
 
                             <ImageView
                                 android:id="@+id/tox_health_icon"
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:importantForAccessibility="no"
                                 android:scaleType="fitCenter"
-                                android:src="@drawable/ic_health_unknown"
-                                android:contentDescription="@string/main_tox_network_health" />
+                                android:src="@drawable/main_ic_pill_tox" />
 
                             <TextView
                                 android:id="@+id/tox_health_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="?"
-                                android:textColor="@color/main_list_metadata"
-                                android:textSize="10sp"
-                                android:textStyle="bold"
-                                android:gravity="center"
-                                android:maxLines="1" />
+                                android:visibility="gone" />
                         </LinearLayout>
 
+                        <!-- group chats. The text is only kept for TrifaToxService. -->
                         <LinearLayout
                             android:id="@+id/tox_gc_health_container"
-                            android:layout_width="40dp"
-                            android:layout_height="match_parent"
-                            android:orientation="vertical"
+                            android:layout_width="38dp"
+                            android:layout_height="29dp"
+                            android:layout_marginRight="8dp"
                             android:gravity="center"
-                            android:tooltipText="Toxcore group chat link quality: queue depth, receive staleness, and connection type"
-                            android:paddingLeft="4dp"
-                            android:paddingRight="4dp">
+                            android:orientation="vertical">
 
                             <ImageView
                                 android:id="@+id/tox_gc_health_icon"
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:importantForAccessibility="no"
                                 android:scaleType="fitCenter"
-                                android:src="@drawable/ic_health_unknown"
-                                android:contentDescription="@string/main_tox_group_health" />
+                                android:src="@drawable/main_ic_pill_groups" />
 
                             <TextView
                                 android:id="@+id/tox_gc_health_text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="?"
-                                android:textColor="@color/main_list_metadata"
-                                android:textSize="10sp"
-                                android:textStyle="bold"
-                                android:gravity="center"
-                                android:maxLines="1" />
+                                android:visibility="gone" />
                         </LinearLayout>
 
-
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="0dp"
-                            android:layout_weight="1" />
-
-                        </LinearLayout>
-
-                        <EditText
-                            android:id="@+id/main_search_edittext"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginTop="8dp"
-                            android:layout_marginRight="4dp"
-                            android:layout_marginBottom="8dp"
-                            android:hint="@string/main_search_hint"
-                            android:visibility="gone"
-                            android:singleLine="true"
-                            android:imeOptions="actionDone"
-                            android:inputType="text"
-                            android:background="@drawable/main_list_search_bg"
-                            android:paddingLeft="14dp"
-                            android:paddingRight="14dp"
-                            android:textSize="15sp"
-                            android:textColor="@color/main_list_text"
-                            android:textColorHint="@color/main_list_metadata" />
+                        <!-- NoSpam warning, only while "Keep NoSpam" is on -->
+                        <ImageView
+                            android:id="@+id/main_maintopimage2"
+                            android:layout_width="38dp"
+                            android:layout_height="29dp"
+                            android:layout_marginRight="8dp"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="5.5dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="5.5dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/main_ic_pill_nospam"
+                            android:visibility="gone" />
 
                         <ImageView
-                            android:id="@+id/main_search_icon"
-                            android:layout_width="60dp"
-                            android:layout_height="match_parent"
-                            android:layout_margin="0dp"
-                            android:paddingLeft="4dp"
-                            android:paddingTop="0dp"
-                            android:paddingRight="8dp"
-                            android:paddingBottom="0dp"
+                            android:id="@+id/main_maintopimage3"
+                            android:layout_width="38dp"
+                            android:layout_height="29dp"
                             android:scaleType="fitCenter"
-                            android:src="@drawable/main_search_open"
-                            android:contentDescription="@string/main_search_open_desc"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:background="?android:attr/selectableItemBackgroundBorderless"
-                            android:tooltipText="@string/main_search_open_desc" />
-
-                        <View
-                            android:layout_width="6dp"
-                            android:layout_height="0dp" />
+                            android:src="@null"
+                            android:visibility="gone" />
                     </LinearLayout>
-
-                </RelativeLayout>
+                </LinearLayout>
 
                 <fragment
                     android:id="@+id/fl_fragment"

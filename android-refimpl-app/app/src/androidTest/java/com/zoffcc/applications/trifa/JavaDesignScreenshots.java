@@ -651,13 +651,14 @@ public class JavaDesignScreenshots
             @Override
             public void run()
             {
-                onView(withId(R.id.main_search_icon)).perform(click());
+                // the search field is always visible
+                onView(withId(R.id.main_search_edittext)).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
                 onView(withId(R.id.main_search_edittext)).perform(replaceText(MAIN_LIST_SEARCH_TEXT));
                 Espresso.closeSoftKeyboard();
                 wait_(WAIT_UI_SECONDS);
                 shot("main_list_search");
-                // the same icon closes the search again
+                // the icon at the end of the field clears the search
                 onView(withId(R.id.main_search_icon)).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
             }

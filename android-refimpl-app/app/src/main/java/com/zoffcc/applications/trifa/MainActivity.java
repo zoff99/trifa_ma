@@ -820,28 +820,16 @@ public class MainActivity extends AppCompatActivity
     }
 
 
-    // Toggle the friend-list header between the normal status row and a
-    // full-width search input.  When the search field is open every other
-    // item in that row is hidden so the field gets the whole width.
+    // The search field of the main list is always visible. "open" means a
+    // search is going on: then the icon at the end of the field is shown,
+    // it clears the search.
     void set_main_search_open(boolean open, boolean manage_keyboard)
     {
         try
         {
-            if (main_status_items != null)
-            {
-                main_status_items.setVisibility(open ? View.GONE : View.VISIBLE);
-            }
-
-            if (main_search_edittext != null)
-            {
-                main_search_edittext.setVisibility(open ? View.VISIBLE : View.GONE);
-            }
-
             if (main_search_icon != null)
             {
-                main_search_icon.setImageResource(open ? R.drawable.main_search_close : R.drawable.main_search_open);
-                main_search_icon.setContentDescription(getString(open ? R.string.main_search_close_desc :
-                                                                      R.string.main_search_open_desc));
+                main_search_icon.setVisibility(open ? View.VISIBLE : View.GONE);
             }
 
             InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -952,8 +940,8 @@ public class MainActivity extends AppCompatActivity
                 set_main_search_open(false, false);
             }
 
-            // Handle Search Icon Click: toggle between the status row and a
-            // full-width search field.
+            // Handle Search Icon Click: the field is always visible, so the
+            // icon clears the search and closes the keyboard.
             main_search_icon.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -989,6 +977,11 @@ public class MainActivity extends AppCompatActivity
                 public void onTextChanged(CharSequence s, int start, int before, int count) {
                     String filterStr = s.toString();
                     prefs.edit().putString("MAIN_SEARCH_FILTER", filterStr).apply();
+                    // the icon that clears the search, only while there is text
+                    if (main_search_icon != null)
+                    {
+                        main_search_icon.setVisibility(filterStr.length() > 0 ? View.VISIBLE : View.GONE);
+                    }
                     if (MainActivity.friend_list_fragment != null && MainActivity.friend_list_fragment.adapter != null) {
                         MainActivity.friend_list_fragment.adapter.setFilter(filterStr);
                     }
