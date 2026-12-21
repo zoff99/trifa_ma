@@ -53,7 +53,7 @@ final class MainListRow
 
     // the group icon: drawn in a box of this size, with this much space around it (dp)
     private static final int GROUP_ICON_BOX_DP = 44;
-    private static final int GROUP_ICON_PAD_DP = 11;
+    private static final int GROUP_ICON_PAD_DP = 5;
 
     private MainListRow()
     {
