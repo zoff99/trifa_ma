@@ -196,6 +196,9 @@
     <string name="layout___im_port_tox_savadata_unsecure">importera tox-sparad data *OSÄKERT*</string>
     <string name="layout___remove_own_relay">ta bort eget relä</string>
     <string name="layout___set_password_or_skip">Ställ in lösenord eller hoppa över. \n \nNär du väljer att hoppa över ett \npassord kommer att autogenereras \nDet finns inget återställningsalternativ!</string>
+    <string name="set_password_title">Ange ett lösenord eller hoppa över.</string>
+    <string name="set_password_skip">Hoppa över</string>
+    <string name="set_password_skip_note">Om du hoppar över skapas ett lösenord automatiskt. Det finns INGET sätt att återställa det!</string>
     <string name="layout___password">Lösenord</string>
     <string name="layout___password_again">Lösenord igen</string>
     <string name="layout___set_password">Välj lösenord</string>

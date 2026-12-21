@@ -204,6 +204,9 @@
 \nLorsque vous choisissez de sauter un
 \nmot de passe sera généré automatiquement
 \nIl n\'y a AUCUNE option de récupération !</string>
+    <string name="set_password_title">Définissez un mot de passe ou passez.</string>
+    <string name="set_password_skip">Passer</string>
+    <string name="set_password_skip_note">Si vous passez, un mot de passe sera généré automatiquement. Il n\'y a AUCUNE option de récupération !</string>
     <string name="layout___password">Mot de passe</string>
     <string name="layout___password_again">Mot de passe à nouveau</string>
     <string name="layout___set_password">Définir le mot de passe</string>

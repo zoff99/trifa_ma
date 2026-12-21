@@ -112,6 +112,9 @@
 \nЯкщо ви вирішите пропустити, то
 \nпароль буде автоматично сформовано.
 \nНемає можливості відновлення!</string>
+    <string name="set_password_title">Встановіть пароль або пропустіть.</string>
+    <string name="set_password_skip">Пропустити</string>
+    <string name="set_password_skip_note">Якщо пропустити, пароль буде створено автоматично. Відновити його НЕМОЖЛИВО!</string>
     <string name="add_friend_activity_help">Вставте Tox ID друга у текстове поле вище або торкніться кнопки QR-код, щоб відсканувати код друга камерою.</string>
     <string name="pref_title_sound">Звук</string>
     <string name="pref_title_vibrate">Вібрувати</string>

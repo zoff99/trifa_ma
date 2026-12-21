@@ -122,6 +122,9 @@
 \nQuando você opta por ignorar, uma
 \nsenha será auto-gerada.
 \nNÃO há opção de recuperação!</string>
+    <string name="set_password_title">Defina uma senha ou pule.</string>
+    <string name="set_password_skip">Pular</string>
+    <string name="set_password_skip_note">Se você pular, uma senha será gerada automaticamente. NÃO há opção de recuperação!</string>
     <string name="layout___password">Senha</string>
     <string name="title_activity_friendinfo">Informações do amigo</string>
     <string name="title_activity_crash">Erro</string>

@@ -18,6 +18,9 @@
 \nQuando opta por ignorar, uma
 \npalavra-passe será auto-gerada.
 \nNÃO há opção de recuperação!</string>
+    <string name="set_password_title">Defina uma palavra-passe ou ignore.</string>
+    <string name="set_password_skip">Ignorar</string>
+    <string name="set_password_skip_note">Se ignorar, será gerada automaticamente uma palavra-passe. NÃO existe forma de recuperação!</string>
     <string name="layout___remove_own_relay">Remover o seu Relé</string>
     <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA *INSEGURO*</string>
     <string name="layout___export_tox_savedata_unsecure">exportar dados salvos do tox *inseguro*</string>

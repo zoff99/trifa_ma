@@ -218,6 +218,9 @@
     <string name="layout___run_vacuum_on_sql_database">Изпълняване на VACUUM на SQLite</string>
     <string name="layout___run_analyze_on_sql_database">Изпълняване на ANALYZE на SQLite</string>
     <string name="layout___set_password_or_skip">Задайте парола или пропуснете.\n\nАко пропуснете, паролата\nще бъде създадена автоматично.\nНяма възможност за възстановяване!</string>
+    <string name="set_password_title">Задайте парола или пропуснете.</string>
+    <string name="set_password_skip">Пропусни</string>
+    <string name="set_password_skip_note">Ако пропуснете, паролата ще бъде създадена автоматично. НЯМА възможност за възстановяване!</string>
     <string name="layout___test_notification_sound">Проверяване на звука при известие</string>
     <string name="layout___im_port_tox_savadata_unsecure">Внасяне на „tox savedata“ – *несигурно*</string>
     <string name="layout___migdb_do_not_close">НЕ затваряйте този екран</string>

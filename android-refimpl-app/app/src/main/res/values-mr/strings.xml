@@ -429,6 +429,9 @@
     <string name="layout___load_network_connections">नेटवर्क जोडण्या लोड करा</string>
     <string name="layout___remove_own_pushurl">पुश URL काढा</string>
     <string name="layout___set_password_or_skip">पासवर्ड सेट करा किंवा वगळा.\n\nवगळणे निवडल्यास\nपासवर्ड आपोआप तयार होईल\nपुनर्प्राप्तीचा पर्याय नाही!</string>
+    <string name="set_password_title">पासवर्ड सेट करा किंवा वगळा.</string>
+    <string name="set_password_skip">वगळा</string>
+    <string name="set_password_skip_note">वगळल्यास पासवर्ड आपोआप तयार केला जाईल. तो परत मिळवण्याचा कोणताही मार्ग नाही!</string>
     <string name="layout___password">पासवर्ड</string>
     <string name="layout___password_again">पुन्हा पासवर्ड</string>
     <string name="layout___set_password">खुणेचा शब्द सेट करा</string>

@@ -199,6 +199,9 @@
     <string name="layout___im_port_tox_savadata_unsecure">IM- पोर्ट TOX SAVADATA * UNSECURE *</string>
     <string name="layout___remove_own_relay">अपना रिले हटाएं</string>
     <string name="layout___set_password_or_skip">पासवर्ड सेट करें या छोड़ दें। \n\nजब आप एक \nपासवर्ड को छोड़ना चुनते हैं तो स्वतः पूर्ण हो जाएगा \nकोई रिकवरी विकल्प नहीं है!</string>
+    <string name="set_password_title">पासवर्ड सेट करें या छोड़ें।</string>
+    <string name="set_password_skip">छोड़ें</string>
+    <string name="set_password_skip_note">छोड़ने पर पासवर्ड अपने आप बनाया जाएगा। इसे वापस पाने का कोई तरीका नहीं है!</string>
     <string name="layout___password">कुंजिका</string>
     <string name="layout___password_again">कूटशब्द दुबारा भरें</string>
     <string name="layout___set_password">पासवर्ड सेट करें</string>

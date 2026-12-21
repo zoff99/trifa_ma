@@ -196,6 +196,9 @@
     <string name="layout___im_port_tox_savadata_unsecure">IM-Port TOX SAVADATA * unsicher *</string>
     <string name="layout___remove_own_relay">eigenes Relais entfernen</string>
     <string name="layout___set_password_or_skip">Passwort festlegen oder überspringen. \n \nWenn Sie ein \nKennwort überspringen, wird es automatisch generiert \nEs gibt KEINE Wiederherstellungsoption!</string>
+    <string name="set_password_title">Passwort festlegen oder überspringen.</string>
+    <string name="set_password_skip">Überspringen</string>
+    <string name="set_password_skip_note">Wenn du überspringst, wird automatisch ein Passwort erzeugt. Es gibt KEINE Möglichkeit zur Wiederherstellung!</string>
     <string name="layout___password">Passwort</string>
     <string name="layout___password_again">Passwort erneut</string>
     <string name="layout___set_password">Passwort festlegen</string>

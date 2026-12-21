@@ -429,6 +429,9 @@
     <string name="layout___load_network_connections">laadi võrguühendused</string>
     <string name="layout___remove_own_pushurl">eemalda push-URL</string>
     <string name="layout___set_password_or_skip">Määra parool või jäta vahele.\n\nKui valid vahelejätmise,\nluuakse parool automaatselt\nTaastamise võimalust POLE!</string>
+    <string name="set_password_title">Määra parool või jäta vahele.</string>
+    <string name="set_password_skip">Jäta vahele</string>
+    <string name="set_password_skip_note">Kui jätad vahele, luuakse parool automaatselt. Taastamise võimalust EI OLE!</string>
     <string name="layout___password">Parool</string>
     <string name="layout___password_again">Parool uuesti</string>
     <string name="layout___set_password">Määra parool</string>

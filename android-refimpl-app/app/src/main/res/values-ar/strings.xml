@@ -199,6 +199,9 @@
     <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * غير آمن *</string>
     <string name="layout___remove_own_relay">إزالة التتابع الخاصة</string>
     <string name="layout___set_password_or_skip">تعيين كلمة المرور أو التخطي. \n\nعند تحديد تخطي \nسيتم إنشاء كلمة المرور تلقائيًا \nلا يوجد خيار استرداد!</string>
+    <string name="set_password_title">عيّن كلمة مرور أو تخطَّ.</string>
+    <string name="set_password_skip">تخطٍّ</string>
+    <string name="set_password_skip_note">عند اختيار التخطي سيتم إنشاء كلمة مرور تلقائيًا. لا يوجد أي خيار للاسترداد!</string>
     <string name="layout___password">كلمه السر</string>
     <string name="layout___password_again">أدخل كلمة السر مرة أخرى</string>
     <string name="layout___set_password">ضبط كلمة السر</string>

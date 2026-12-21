@@ -429,6 +429,9 @@
     <string name="layout___load_network_connections">netwerkverbindingen laden</string>
     <string name="layout___remove_own_pushurl">push-URL verwijderen</string>
     <string name="layout___set_password_or_skip">Stel een wachtwoord in of sla over.\n\nAls je overslaan kiest, wordt een\nwachtwoord automatisch gemaakt\nEr is GEEN herstelmogelijkheid!</string>
+    <string name="set_password_title">Stel een wachtwoord in of sla over.</string>
+    <string name="set_password_skip">Overslaan</string>
+    <string name="set_password_skip_note">Als je overslaat, wordt er automatisch een wachtwoord gemaakt. Er is GEEN mogelijkheid tot herstel!</string>
     <string name="layout___password">Wachtwoord</string>
     <string name="layout___password_again">Wachtwoord opnieuw</string>
     <string name="layout___set_password">Zet wachtwoord</string>

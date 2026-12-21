@@ -201,6 +201,9 @@
 \nAtlamayı seçtiğinizde otomatik
 \nolarak bir parola oluşturulacak
 \nKurtarma seçeneği YOK!</string>
+    <string name="set_password_title">Parola belirleyin veya atlayın.</string>
+    <string name="set_password_skip">Atla</string>
+    <string name="set_password_skip_note">Atlarsanız otomatik bir parola oluşturulur. Kurtarma seçeneği YOKTUR!</string>
     <string name="layout___password">Parola</string>
     <string name="layout___password_again">Parolayı tekrarla</string>
     <string name="layout___set_password">Parola Ayarla</string>

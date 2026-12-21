@@ -34,6 +34,9 @@
 \nJei praleidžiate
 \nslaptažodis bus automatiškai sugeneruotas
 \nNĖRA slaptažodžio grąžinimo galimybės!</string>
+    <string name="set_password_title">Nustatykite slaptažodį arba praleiskite.</string>
+    <string name="set_password_skip">Praleisti</string>
+    <string name="set_password_skip_note">Jei praleisite, slaptažodis bus sukurtas automatiškai. Atkūrimo galimybės NĖRA!</string>
     <string name="layout___im_port_tox_savadata_unsecure">Importuoti Tox duomenis *NESAUGU*</string>
     <string name="layout___export_tox_savedata_unsecure">Eksportuoti tox duomenis *nesaugu*</string>
     <string name="layout___test_ringtone_sound">Išbandyti skambučio garsą</string>

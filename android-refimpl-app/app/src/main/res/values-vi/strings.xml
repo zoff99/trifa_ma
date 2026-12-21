@@ -429,6 +429,9 @@
     <string name="layout___load_network_connections">tải kết nối mạng</string>
     <string name="layout___remove_own_pushurl">xóa URL push</string>
     <string name="layout___set_password_or_skip">Đặt mật khẩu hoặc bỏ qua.\n\nKhi bạn chọn bỏ qua,\nmật khẩu sẽ được tự tạo\nKHÔNG có cách khôi phục!</string>
+    <string name="set_password_title">Đặt mật khẩu hoặc bỏ qua.</string>
+    <string name="set_password_skip">Bỏ qua</string>
+    <string name="set_password_skip_note">Nếu bạn bỏ qua, mật khẩu sẽ được tạo tự động. KHÔNG có cách nào khôi phục!</string>
     <string name="layout___password">Mật khẩu</string>
     <string name="layout___password_again">Nhập lại mật khẩu</string>
     <string name="layout___set_password">Đặt mật khẩu</string>

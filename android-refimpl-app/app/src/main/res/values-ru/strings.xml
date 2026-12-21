@@ -204,6 +204,9 @@
 \nПри пропуске, пароль будет
 \nсгенерирован автоматически
 \nНет опции восстановления!</string>
+    <string name="set_password_title">Задайте пароль или пропустите.</string>
+    <string name="set_password_skip">Пропустить</string>
+    <string name="set_password_skip_note">Если пропустить, пароль будет создан автоматически. Восстановить его НЕВОЗМОЖНО!</string>
     <string name="layout___password">Пароль</string>
     <string name="layout___password_again">Подтверждение пароля</string>
     <string name="layout___set_password">Установить пароль</string>

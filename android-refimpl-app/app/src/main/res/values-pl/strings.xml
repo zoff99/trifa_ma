@@ -281,6 +281,9 @@
 \nWybierając \"pomiń\" hasło zostanie
 \nwygenerowane automatycznie
 \nNIE MA możliwości odzyskania hasła!</string>
+    <string name="set_password_title">Ustaw hasło lub pomiń.</string>
+    <string name="set_password_skip">Pomiń</string>
+    <string name="set_password_skip_note">Jeśli pominiesz, hasło zostanie wygenerowane automatycznie. NIE ma możliwości odzyskania!</string>
     <string name="layout___delete_group_system_msgs">Usuń wiadomości systemowe</string>
     <string name="layout___full_export">Pełny eksport (wszystko do zip)</string>
     <string name="layout___full_import">Pełny import (przywróć wszystko z zip)</string>

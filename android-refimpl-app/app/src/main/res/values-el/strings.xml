@@ -217,6 +217,9 @@
 \nΌταν επιλέγετε να παραλείψετε ένα
 \nκωδικός πρόσβασης θα δημιουργηθεί αυτόματα
 \nΔεν υπάρχει επιλογή ανάκτησης!</string>
+    <string name="set_password_title">Ορίστε κωδικό πρόσβασης ή παραλείψτε.</string>
+    <string name="set_password_skip">Παράλειψη</string>
+    <string name="set_password_skip_note">Αν επιλέξετε παράλειψη, θα δημιουργηθεί αυτόματα κωδικός. ΔΕΝ υπάρχει δυνατότητα ανάκτησης!</string>
     <string name="group_message_list_activity_name">Ομάδα</string>
     <string name="pref_title_custom_bootstrap_nodes">Προσαρμοσμένος κόμβος εκκίνησης</string>
     <string name="MainActivity_setup_push_tip_text">Δεν έχετε εγκαταστήσει και ρυθμίσει την εφαρμογή ειδοποιήσεων Push. Το TΡΙfΑ θα λειτουργήσει πλήρως χωρίς ειδοποίηση ώθησης, αλλά πρέπει να είναι συνεχώς σε απευθείας σύνδεση για να λαμβάνετε μηνύματα. Με την προώθηση ειδοποίησης μπορείτε να βελτιώσετε την χρηση μπαταρίας και το internet bandwidth.

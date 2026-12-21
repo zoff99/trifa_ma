@@ -442,6 +442,9 @@
     <string name="layout___load_network_connections">last nettverkstilkoblinger</string>
     <string name="layout___remove_own_pushurl">fjern push-URL</string>
     <string name="layout___set_password_or_skip">Angi passord eller hopp over.\n\nHvis du hopper over, blir\net passord laget automatisk\nDet finnes INGEN gjenoppretting!</string>
+    <string name="set_password_title">Angi passord eller hopp over.</string>
+    <string name="set_password_skip">Hopp over</string>
+    <string name="set_password_skip_note">Hvis du hopper over, lages et passord automatisk. Det finnes INGEN mulighet for gjenoppretting!</string>
     <string name="layout___password">Passord</string>
     <string name="layout___password_again">Passord igjen</string>
     <string name="layout___set_password">Sett passord</string>

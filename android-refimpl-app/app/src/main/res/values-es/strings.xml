@@ -199,6 +199,9 @@
     <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * INSEGURO *</string>
     <string name="layout___remove_own_relay">eliminar el propio relé</string>
     <string name="layout___set_password_or_skip">Establecer contraseña u omitir. \n \nCuando seleccione omitir una \ncontraseña se generará automáticamente \n¡No hay opción de recuperación!</string>
+    <string name="set_password_title">Establece una contraseña u omite este paso.</string>
+    <string name="set_password_skip">Omitir</string>
+    <string name="set_password_skip_note">Si eliges omitir, se generará una contraseña automáticamente. ¡NO hay ninguna opción de recuperación!</string>
     <string name="layout___password">Contraseña</string>
     <string name="layout___password_again">Contraseña de nuevo</string>
     <string name="layout___set_password">Configurar la clave</string>
