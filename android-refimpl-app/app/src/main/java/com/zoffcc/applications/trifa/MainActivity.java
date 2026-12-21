@@ -387,7 +387,8 @@ public class MainActivity extends AppCompatActivity
     static TextView mt = null;
     static ImageView top_imageview = null;
     static ImageView top_imageview2 = null;
-    static ImageView top_imageview3 = null;
+    // the text of the yellow push tip in the main list (a tap opens the setup dialog)
+    static View top_imageview3 = null;
     static boolean native_lib_loaded = false;
     static boolean native_audio_lib_loaded = false;
     static String app_files_directory = "";
@@ -1774,26 +1775,14 @@ public class MainActivity extends AppCompatActivity
         top_imageview2 = (ImageView) this.findViewById(R.id.main_maintopimage2);
         top_imageview2.setVisibility(View.GONE);
 
-        top_imageview3 = (ImageView) this.findViewById(R.id.main_maintopimage3);
-        top_imageview3.setVisibility(View.GONE);
+        top_imageview3 = this.findViewById(R.id.main_push_tip_text);
 
         // the red NoSpam status pill, only while "Keep NoSpam" is on
         MainStatusPills.show_nospam(top_imageview2, PREF__U_keep_nospam);
 
         own_push_token_load();
-        if ((PREF__hide_setup_push_tip == false) && (TRIFAGlobals.global_notification_token == null))
-        {
-            // show icon for PUSH tip
-            top_imageview3.setBackgroundColor(Color.TRANSPARENT);
-            final Drawable d1 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_info_circle).paddingDp(15).color(
-                    getResources().getColor(R.color.md_yellow_600)).sizeDp(100);
-            top_imageview3.setImageDrawable(d1);
-            fadeInAndShowImage(top_imageview3, 5000);
-        }
-        else
-        {
-            top_imageview3.setVisibility(View.GONE);
-        }
+        // the yellow push tip, while push is not set up and it was not closed
+        MainPushTip.update(this);
 
         fadeInAndShowImage(top_imageview, 5000);
         fadeOutAndHideImage(mt, 4000);
@@ -4161,19 +4150,8 @@ public class MainActivity extends AppCompatActivity
         MainStatusPills.show_nospam(top_imageview2, PREF__U_keep_nospam);
 
         own_push_token_load();
-        if ((PREF__hide_setup_push_tip == false) && (TRIFAGlobals.global_notification_token == null))
-        {
-            // show icon for PUSH tip
-            top_imageview3.setBackgroundColor(Color.TRANSPARENT);
-            final Drawable d1 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_info_circle).paddingDp(15).color(
-                    getResources().getColor(R.color.md_yellow_600)).sizeDp(100);
-            top_imageview3.setImageDrawable(d1);
-            top_imageview3.setVisibility(View.VISIBLE);
-        }
-        else
-        {
-            top_imageview3.setVisibility(View.GONE);
-        }
+        // the yellow push tip, while push is not set up and it was not closed
+        MainPushTip.update(this);
 
         top_imageview3.setOnClickListener(new View.OnClickListener()
         {

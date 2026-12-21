@@ -266,15 +266,55 @@
                             android:scaleType="fitCenter"
                             android:src="@drawable/main_ic_pill_nospam"
                             android:visibility="gone" />
-
-                        <ImageView
-                            android:id="@+id/main_maintopimage3"
-                            android:layout_width="38dp"
-                            android:layout_height="29dp"
-                            android:scaleType="fitCenter"
-                            android:src="@null"
-                            android:visibility="gone" />
                     </LinearLayout>
+                </LinearLayout>
+
+                <!-- ===== push tip: shown while push is not set up (MainPushTip) =====
+                     A tap on the text opens the setup dialog, the X hides it for good. -->
+                <LinearLayout
+                    android:id="@+id/main_push_tip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="13dp"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginRight="13dp"
+                    android:layout_marginBottom="2dp"
+                    android:background="@drawable/main_push_tip_bg"
+                    android:gravity="center_vertical"
+                    android:minHeight="44dp"
+                    android:orientation="horizontal"
+                    android:paddingLeft="11dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/main_ic_push_tip"
+                        android:tint="@color/main_push_tip_text" />
+
+                    <TextView
+                        android:id="@+id/main_push_tip_text"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="7dp"
+                        android:layout_weight="1"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="@string/main_push_tip_text"
+                        android:textColor="@color/main_push_tip_text"
+                        android:textSize="12.5sp" />
+
+                    <ImageView
+                        android:id="@+id/main_push_tip_close"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/main_push_tip_hide"
+                        android:padding="11dp"
+                        android:src="@drawable/chat_ic_close"
+                        android:tint="@color/main_push_tip_text" />
                 </LinearLayout>
 
                 <fragment
