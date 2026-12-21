@@ -99,7 +99,6 @@ public class HelperFriend
 
         try
         {
-            tox_friend_get_public_key__wrapper(friendnum);  // kept for side effects (was assigned to unused variable "pubkey_temp")
             // Log.i(TAG, "main_get_friend:pubkey=" + pubkey_temp + " fnum=" + friendnum);
             List<com.zoffcc.applications.sorm.FriendList> fl = DBHelperFriend.__db__list_friends_by_pubkey(tox_friend_get_public_key__wrapper(friendnum));
 
@@ -1195,9 +1194,6 @@ public class HelperFriend
                         {
                             try
                             {
-                                HelperGeneric.bytesToHex(msg_id_buffer.array(),
-                                                                                       msg_id_buffer.arrayOffset(),
-                                                                                       msg_id_buffer.limit());  // kept for side effects (was assigned to unused variable "msg_id_as_hex_string")
                                 // Log.i(TAG, "send_friend_msg_receipt_v2_wrapper:send delayed -> now msgid=" +
                                 //           msg_id_as_hex_string);
 
@@ -1205,7 +1201,7 @@ public class HelperFriend
                                 {
                                     MainActivity.tox_util_friend_send_msg_receipt_v2(friend_number,
                                                                                                t_sec_receipt,
-                                                                                               msg_id_buffer);  // kept for side effects (was assigned to unused variable "res")
+                                                                                               msg_id_buffer);
 
                                     // Log.i(TAG, "send_friend_msg_receipt_v2_wrapper:ACK:1:res=" + res + " f=" +
                                     //           get_friend_name_from_num(friend_number));
@@ -1220,7 +1216,7 @@ public class HelperFriend
                                             // if friend has a relay, send the "msg receipt" also to the relay. just to be sure.
                                             MainActivity.tox_util_friend_send_msg_receipt_v2(
                                                     tox_friend_by_public_key__wrapper(relay_for_friend), t_sec_receipt,
-                                                    msg_id_buffer);  // kept for side effects (was assigned to unused variable "res_relay")
+                                                    msg_id_buffer);
 
                                         }
                                     }
@@ -1506,7 +1502,7 @@ public class HelperFriend
                 int data_bin_len = data_bin.length;
                 data_bin[0] = (byte) CONTROL_PROXY_MESSAGE_TYPE_PUSH_URL_FOR_FRIEND.value; // replace "A" with pkgID
                 tox_friend_send_lossless_packet(tox_friend_by_public_key__wrapper(friend_pubkey),
-                                                                data_bin, data_bin_len);  // kept for side effects (was assigned to unused variable "res")
+                                                                data_bin, data_bin_len);
                 // Log.i(TAG, "send_pushurl_to_friend:" +
                 //           get_friend_name_from_pubkey(friend_pubkey) + ":send push url:RES=" + res);
             }
