@@ -811,7 +811,7 @@ public class HelperRelay
         return ret;
     }
 
-    // FLOW toxproxy | out | db | remove own push URL -> FriendList
+    // FLOW toxproxy | out | db | remove own push token -> global option NOTIFICATION_TOKEN_DB_KEY
     static void remove_own_pushurl_in_db()
     {
         del_g_opts(NOTIFICATION_TOKEN_DB_KEY);
