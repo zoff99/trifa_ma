@@ -402,7 +402,7 @@
     <string name="main_pill_tox_title">Tox 网络</string>
     <string name="main_pill_groups_title">群聊</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">你的 Toxproxy 会在手机离线时保管你的消息，稍后再转交。点按图标查看详情。</string>
+    <string name="main_pill_proxy_text">你的 Toxproxy 会在手机离线时保管你的消息，稍后再转交。</string>
     <string name="main_pill_internet_text">Android 是否认为这部手机有可用的互联网。</string>
     <string name="main_pill_tox_text">你的手机连接 Tox 网络的好坏。好友只能通过它联系到你。</string>
     <string name="main_pill_groups_text">你与群聊中的人的连接质量。</string>

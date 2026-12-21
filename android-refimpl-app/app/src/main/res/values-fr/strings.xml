@@ -391,7 +391,7 @@
     <string name="main_pill_tox_title">Réseau Tox</string>
     <string name="main_pill_groups_title">Discussions de groupe</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Votre Toxproxy garde vos messages pendant que votre téléphone est hors ligne et les transmet plus tard. Touchez l\'icône pour les détails.</string>
+    <string name="main_pill_proxy_text">Votre Toxproxy garde vos messages pendant que votre téléphone est hors ligne et les transmet plus tard.</string>
     <string name="main_pill_internet_text">Si Android indique que ce téléphone a un accès Internet qui fonctionne.</string>
     <string name="main_pill_tox_text">La qualité de connexion de votre téléphone au réseau Tox. Vos amis ne peuvent vous joindre que par lui.</string>
     <string name="main_pill_groups_text">La qualité de vos connexions avec les personnes de vos discussions de groupe.</string>

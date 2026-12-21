@@ -369,7 +369,7 @@
     <string name="main_pill_tox_title">Tox-Netzwerk</string>
     <string name="main_pill_groups_title">Gruppenchats</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Dein Toxproxy hebt deine Nachrichten auf, solange dein Handy offline ist, und gibt sie später weiter. Tippe auf das Symbol für Details.</string>
+    <string name="main_pill_proxy_text">Dein Toxproxy hebt deine Nachrichten auf, solange dein Handy offline ist, und gibt sie später weiter.</string>
     <string name="main_pill_internet_text">Ob Android meldet, dass dieses Handy funktionierendes Internet hat.</string>
     <string name="main_pill_tox_text">Wie gut dein Handy das Tox-Netzwerk erreicht. Deine Freunde können dich nur darüber erreichen.</string>
     <string name="main_pill_groups_text">Wie gut deine Verbindungen zu den Leuten in deinen Gruppenchats sind.</string>

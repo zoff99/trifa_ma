@@ -313,7 +313,7 @@
     <string name="main_pill_tox_title">Δίκτυο Tox</string>
     <string name="main_pill_groups_title">Ομαδικές συνομιλίες</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Το Toxproxy σας κρατά τα μηνύματά σας όσο το τηλέφωνο είναι εκτός σύνδεσης και τα παραδίδει αργότερα. Πατήστε το εικονίδιο για λεπτομέρειες.</string>
+    <string name="main_pill_proxy_text">Το Toxproxy σας κρατά τα μηνύματά σας όσο το τηλέφωνο είναι εκτός σύνδεσης και τα παραδίδει αργότερα.</string>
     <string name="main_pill_internet_text">Αν το Android λέει ότι αυτό το τηλέφωνο έχει διαδίκτυο που λειτουργεί.</string>
     <string name="main_pill_tox_text">Πόσο καλά φτάνει το τηλέφωνό σας στο δίκτυο Tox. Οι φίλοι σας μπορούν να σας βρουν μόνο μέσω αυτού.</string>
     <string name="main_pill_groups_text">Πόσο καλά λειτουργούν οι συνδέσεις σας με τα άτομα στις ομαδικές συνομιλίες.</string>

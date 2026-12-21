@@ -54,6 +54,29 @@ final class MainStatusPillSheet
             final BottomSheetDialog dialog = new BottomSheetDialog(c);
             final View content = LayoutInflater.from(c).inflate(R.layout.main_pill_sheet, null);
             fill(c, content, kind);
+            if (kind == MainStatusPills.KIND_PROXY)
+            {
+                // a tap on the proxy pill used to open the details of your
+                // Toxproxy, now they are one tap further, behind "Details"
+                final View details = content.findViewById(R.id.main_pill_sheet_action);
+                details.setVisibility(View.VISIBLE);
+                details.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        try
+                        {
+                            dialog.dismiss();
+                            OwnRelayInfoDialog.show(c);
+                        }
+                        catch (Exception e)
+                        {
+                            e.printStackTrace();
+                        }
+                    }
+                });
+            }
             dialog.setContentView(content);
             dialog.show();
             ChatMessageSheet.make_sheet_background_transparent(content);

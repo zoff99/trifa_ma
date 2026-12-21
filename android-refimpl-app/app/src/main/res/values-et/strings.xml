@@ -62,7 +62,7 @@
     <string name="main_pill_tox_title">Tox-võrk</string>
     <string name="main_pill_groups_title">Grupivestlused</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Sinu Toxproxy hoiab sinu sõnumeid, kui telefon on võrguühenduseta, ja annab need hiljem edasi. Puuduta ikooni üksikasjade nägemiseks.</string>
+    <string name="main_pill_proxy_text">Sinu Toxproxy hoiab sinu sõnumeid, kui telefon on võrguühenduseta, ja annab need hiljem edasi.</string>
     <string name="main_pill_internet_text">Kas Android ütleb, et selles telefonis on töötav internet.</string>
     <string name="main_pill_tox_text">Kui hästi su telefon jõuab Tox-võrku. Sinu sõbrad saavad sinuni jõuda ainult selle kaudu.</string>
     <string name="main_pill_groups_text">Kui hästi töötavad su ühendused grupivestluste inimestega.</string>

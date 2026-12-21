@@ -386,7 +386,7 @@
     <string name="main_pill_tox_title">Rete Tox</string>
     <string name="main_pill_groups_title">Chat di gruppo</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Il tuo Toxproxy conserva i tuoi messaggi mentre il telefono è offline e li inoltra più tardi. Tocca l\'icona per i dettagli.</string>
+    <string name="main_pill_proxy_text">Il tuo Toxproxy conserva i tuoi messaggi mentre il telefono è offline e li inoltra più tardi.</string>
     <string name="main_pill_internet_text">Se Android dice che questo telefono ha una connessione Internet funzionante.</string>
     <string name="main_pill_tox_text">Quanto bene il tuo telefono raggiunge la rete Tox. I tuoi amici possono raggiungerti solo tramite essa.</string>
     <string name="main_pill_groups_text">Quanto funzionano bene le tue connessioni con le persone delle tue chat di gruppo.</string>

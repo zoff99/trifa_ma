@@ -351,7 +351,7 @@
     <string name="main_pill_tox_title">Tox नेटवर्क</string>
     <string name="main_pill_groups_title">समूह चैट</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">आपका Toxproxy फ़ोन ऑफ़लाइन होने पर आपके संदेश रखता है और बाद में आगे भेजता है। विवरण के लिए आइकन पर टैप करें।</string>
+    <string name="main_pill_proxy_text">आपका Toxproxy फ़ोन ऑफ़लाइन होने पर आपके संदेश रखता है और बाद में आगे भेजता है।</string>
     <string name="main_pill_internet_text">क्या Android कहता है कि इस फ़ोन में चालू इंटरनेट है।</string>
     <string name="main_pill_tox_text">आपका फ़ोन Tox नेटवर्क तक कितनी अच्छी तरह पहुँचता है। आपके दोस्त आप तक केवल इसी से पहुँच सकते हैं।</string>
     <string name="main_pill_groups_text">आपके समूह चैट के लोगों से आपके कनेक्शन कितने अच्छे चलते हैं।</string>

@@ -58,7 +58,7 @@
     <string name="main_pill_tox_title">Tox network</string>
     <string name="main_pill_groups_title">Group chats</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Your Toxproxy keeps your messages while your phone is offline and passes them on later. Tap the icon for details.</string>
+    <string name="main_pill_proxy_text">Your Toxproxy keeps your messages while your phone is offline and passes them on later.</string>
     <string name="main_pill_internet_text">Whether Android says this phone has working internet.</string>
     <string name="main_pill_tox_text">How well your phone reaches the Tox network. Your friends can only reach you through it.</string>
     <string name="main_pill_groups_text">How well your connections to the people in your group chats work.</string>

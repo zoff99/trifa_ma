@@ -336,7 +336,7 @@
     <string name="main_pill_tox_title">Tox-hálózat</string>
     <string name="main_pill_groups_title">Csoportos csevegések</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">A Toxproxyd megőrzi az üzeneteidet, amíg a telefonod offline, és később továbbítja őket. Koppints az ikonra a részletekért.</string>
+    <string name="main_pill_proxy_text">A Toxproxyd megőrzi az üzeneteidet, amíg a telefonod offline, és később továbbítja őket.</string>
     <string name="main_pill_internet_text">Hogy az Android szerint van-e működő internet ezen a telefonon.</string>
     <string name="main_pill_tox_text">Milyen jól éri el a telefonod a Tox-hálózatot. A barátaid csak ezen keresztül érnek el.</string>
     <string name="main_pill_groups_text">Milyen jól működnek a kapcsolataid a csoportos csevegések tagjaival.</string>

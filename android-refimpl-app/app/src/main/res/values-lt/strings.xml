@@ -329,7 +329,7 @@
     <string name="main_pill_tox_title">Tox tinklas</string>
     <string name="main_pill_groups_title">Grupių pokalbiai</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Jūsų Toxproxy saugo jūsų žinutes, kol telefonas neprisijungęs, ir vėliau jas perduoda. Bakstelėkite piktogramą, kad pamatytumėte daugiau.</string>
+    <string name="main_pill_proxy_text">Jūsų Toxproxy saugo jūsų žinutes, kol telefonas neprisijungęs, ir vėliau jas perduoda.</string>
     <string name="main_pill_internet_text">Ar Android sako, kad šis telefonas turi veikiantį internetą.</string>
     <string name="main_pill_tox_text">Kaip gerai jūsų telefonas pasiekia Tox tinklą. Draugai gali jus pasiekti tik per jį.</string>
     <string name="main_pill_groups_text">Kaip gerai veikia jūsų ryšiai su žmonėmis grupių pokalbiuose.</string>

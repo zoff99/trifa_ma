@@ -382,7 +382,7 @@
     <string name="main_pill_tox_title">Сеть Tox</string>
     <string name="main_pill_groups_title">Групповые чаты</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Ваш Toxproxy хранит ваши сообщения, пока телефон не в сети, и передаёт их позже. Нажмите на значок, чтобы узнать подробности.</string>
+    <string name="main_pill_proxy_text">Ваш Toxproxy хранит ваши сообщения, пока телефон не в сети, и передаёт их позже.</string>
     <string name="main_pill_internet_text">Сообщает ли Android, что у этого телефона есть рабочий интернет.</string>
     <string name="main_pill_tox_text">Насколько хорошо ваш телефон связан с сетью Tox. Друзья могут связаться с вами только через неё.</string>
     <string name="main_pill_groups_text">Насколько хорошо работают ваши соединения с людьми в групповых чатах.</string>

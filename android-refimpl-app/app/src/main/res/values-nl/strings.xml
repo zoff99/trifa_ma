@@ -117,7 +117,7 @@
     <string name="main_pill_tox_title">Tox-netwerk</string>
     <string name="main_pill_groups_title">Groepschats</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Je Toxproxy bewaart je berichten terwijl je telefoon offline is en geeft ze later door. Tik op het pictogram voor details.</string>
+    <string name="main_pill_proxy_text">Je Toxproxy bewaart je berichten terwijl je telefoon offline is en geeft ze later door.</string>
     <string name="main_pill_internet_text">Of Android zegt dat deze telefoon werkend internet heeft.</string>
     <string name="main_pill_tox_text">Hoe goed je telefoon het Tox-netwerk bereikt. Je vrienden kunnen je alleen via dat netwerk bereiken.</string>
     <string name="main_pill_groups_text">Hoe goed je verbindingen met de mensen in je groepschats werken.</string>

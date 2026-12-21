@@ -156,7 +156,7 @@
     <string name="main_pill_tox_title">Tox ցանց</string>
     <string name="main_pill_groups_title">Խմբային զրույցներ</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Ձեր Toxproxy-ն պահում է ձեր հաղորդագրությունները, երբ հեռախոսը ցանցից դուրս է, և հետո փոխանցում: Մանրամասների համար հպեք պատկերակին:</string>
+    <string name="main_pill_proxy_text">Ձեր Toxproxy-ն պահում է ձեր հաղորդագրությունները, երբ հեռախոսը ցանցից դուրս է, և հետո փոխանցում:</string>
     <string name="main_pill_internet_text">Արդյոք Android-ը ասում է, որ այս հեռախոսն ունի աշխատող համացանց:</string>
     <string name="main_pill_tox_text">Որքան լավ է ձեր հեռախոսը հասնում Tox ցանցին: Ձեր ընկերները կարող են ձեզ հասնել միայն դրա միջոցով:</string>
     <string name="main_pill_groups_text">Որքան լավ են աշխատում ձեր կապերը խմբային զրույցների մարդկանց հետ:</string>

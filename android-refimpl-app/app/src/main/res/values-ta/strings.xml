@@ -338,7 +338,7 @@
     <string name="main_pill_tox_title">Tox நெட்வொர்க்</string>
     <string name="main_pill_groups_title">குழு அரட்டைகள்</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">உங்கள் போன் ஆஃப்லைனில் இருக்கும்போது உங்கள் Toxproxy உங்கள் செய்திகளை வைத்திருந்து பின்னர் அனுப்பும். விவரங்களுக்கு ஐகானைத் தட்டவும்.</string>
+    <string name="main_pill_proxy_text">உங்கள் போன் ஆஃப்லைனில் இருக்கும்போது உங்கள் Toxproxy உங்கள் செய்திகளை வைத்திருந்து பின்னர் அனுப்பும்.</string>
     <string name="main_pill_internet_text">இந்தப் போனில் வேலை செய்யும் இணையம் உள்ளது என்று Android சொல்கிறதா.</string>
     <string name="main_pill_tox_text">உங்கள் போன் Tox நெட்வொர்க்கை எவ்வளவு நன்றாக அடைகிறது. உங்கள் நண்பர்கள் அதன் வழியாக மட்டுமே உங்களை அடைய முடியும்.</string>
     <string name="main_pill_groups_text">உங்கள் குழு அரட்டைகளில் உள்ளவர்களுடனான இணைப்புகள் எவ்வளவு நன்றாக வேலை செய்கின்றன.</string>

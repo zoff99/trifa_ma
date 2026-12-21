@@ -366,7 +366,7 @@
     <string name="main_pill_tox_title">شبكة Tox</string>
     <string name="main_pill_groups_title">الدردشات الجماعية</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">يحتفظ Toxproxy الخاص بك برسائلك عندما يكون هاتفك غير متصل ويسلمها لاحقًا. المس الأيقونة للتفاصيل.</string>
+    <string name="main_pill_proxy_text">يحتفظ Toxproxy الخاص بك برسائلك عندما يكون هاتفك غير متصل ويسلمها لاحقًا.</string>
     <string name="main_pill_internet_text">هل يقول Android إن لدى هذا الهاتف إنترنت يعمل.</string>
     <string name="main_pill_tox_text">مدى جودة وصول هاتفك إلى شبكة Tox. لا يستطيع أصدقاؤك الوصول إليك إلا من خلالها.</string>
     <string name="main_pill_groups_text">مدى جودة اتصالاتك بالأشخاص في دردشاتك الجماعية.</string>

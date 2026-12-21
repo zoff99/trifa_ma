@@ -373,7 +373,7 @@
     <string name="main_pill_tox_title">Tox ağı</string>
     <string name="main_pill_groups_title">Grup sohbetleri</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Toxproxy\'niz telefonunuz çevrimdışıyken mesajlarınızı saklar ve sonra iletir. Ayrıntılar için simgeye dokunun.</string>
+    <string name="main_pill_proxy_text">Toxproxy\'niz telefonunuz çevrimdışıyken mesajlarınızı saklar ve sonra iletir.</string>
     <string name="main_pill_internet_text">Android\'in bu telefonda çalışan internet olduğunu söyleyip söylemediği.</string>
     <string name="main_pill_tox_text">Telefonunuzun Tox ağına ne kadar iyi ulaştığı. Arkadaşlarınız size yalnızca bu ağ üzerinden ulaşabilir.</string>
     <string name="main_pill_groups_text">Grup sohbetlerinizdeki kişilerle bağlantılarınızın ne kadar iyi çalıştığı.</string>

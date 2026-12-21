@@ -122,7 +122,7 @@
     <string name="main_pill_tox_title">Tox 網路</string>
     <string name="main_pill_groups_title">群組聊天</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">你的 Toxproxy 會在手機離線時保管你的訊息，稍後再轉交。點一下圖示查看詳情。</string>
+    <string name="main_pill_proxy_text">你的 Toxproxy 會在手機離線時保管你的訊息，稍後再轉交。</string>
     <string name="main_pill_internet_text">Android 是否認為這支手機有可用的網際網路。</string>
     <string name="main_pill_tox_text">你的手機連到 Tox 網路的好壞。好友只能透過它聯絡到你。</string>
     <string name="main_pill_groups_text">你和群組聊天中的人的連線品質。</string>

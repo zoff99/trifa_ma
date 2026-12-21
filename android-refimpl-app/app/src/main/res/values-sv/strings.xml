@@ -269,7 +269,7 @@
     <string name="main_pill_tox_title">Tox-nätverket</string>
     <string name="main_pill_groups_title">Gruppchattar</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Din Toxproxy sparar dina meddelanden medan telefonen är offline och skickar dem vidare senare. Tryck på ikonen för detaljer.</string>
+    <string name="main_pill_proxy_text">Din Toxproxy sparar dina meddelanden medan telefonen är offline och skickar dem vidare senare.</string>
     <string name="main_pill_internet_text">Om Android säger att den här telefonen har fungerande internet.</string>
     <string name="main_pill_tox_text">Hur bra din telefon når Tox-nätverket. Dina vänner kan bara nå dig genom det.</string>
     <string name="main_pill_groups_text">Hur bra dina anslutningar till personerna i dina gruppchattar fungerar.</string>

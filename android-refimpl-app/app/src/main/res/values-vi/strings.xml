@@ -57,7 +57,7 @@
     <string name="main_pill_tox_title">Mạng Tox</string>
     <string name="main_pill_groups_title">Trò chuyện nhóm</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Toxproxy của bạn giữ tin nhắn khi điện thoại ngoại tuyến và chuyển tiếp sau. Chạm vào biểu tượng để xem chi tiết.</string>
+    <string name="main_pill_proxy_text">Toxproxy của bạn giữ tin nhắn khi điện thoại ngoại tuyến và chuyển tiếp sau.</string>
     <string name="main_pill_internet_text">Android có cho biết điện thoại này có internet hoạt động hay không.</string>
     <string name="main_pill_tox_text">Điện thoại của bạn kết nối với mạng Tox tốt đến đâu. Bạn bè chỉ có thể liên lạc với bạn qua mạng này.</string>
     <string name="main_pill_groups_text">Kết nối của bạn với mọi người trong các nhóm trò chuyện hoạt động tốt đến đâu.</string>

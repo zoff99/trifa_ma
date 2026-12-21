@@ -333,7 +333,7 @@
     <string name="main_pill_tox_title">Sieć Tox</string>
     <string name="main_pill_groups_title">Czaty grupowe</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Twój Toxproxy przechowuje Twoje wiadomości, gdy telefon jest offline, i przekazuje je później. Dotknij ikony, aby zobaczyć szczegóły.</string>
+    <string name="main_pill_proxy_text">Twój Toxproxy przechowuje Twoje wiadomości, gdy telefon jest offline, i przekazuje je później.</string>
     <string name="main_pill_internet_text">Czy Android zgłasza, że ten telefon ma działający internet.</string>
     <string name="main_pill_tox_text">Jak dobrze Twój telefon łączy się z siecią Tox. Znajomi mogą się z Tobą skontaktować tylko przez nią.</string>
     <string name="main_pill_groups_text">Jak dobrze działają Twoje połączenia z osobami w czatach grupowych.</string>

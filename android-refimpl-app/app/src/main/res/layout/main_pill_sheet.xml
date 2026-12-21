@@ -90,4 +90,22 @@
         android:textColor="@color/main_list_metadata"
         android:textSize="12.5sp"
         android:visibility="gone" />
+
+    <!-- only on the Toxproxy sheet: opens the details of your Toxproxy -->
+    <TextView
+        android:id="@+id/main_pill_sheet_action"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="10dp"
+        android:background="?attr/selectableItemBackground"
+        android:minHeight="44dp"
+        android:gravity="center"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:text="@string/chat_info_details"
+        android:textColor="@color/main_list_accent"
+        android:textSize="14.5sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
 </LinearLayout>

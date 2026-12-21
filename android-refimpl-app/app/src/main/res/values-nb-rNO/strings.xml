@@ -159,7 +159,7 @@
     <string name="main_pill_tox_title">Tox-nettverket</string>
     <string name="main_pill_groups_title">Gruppechatter</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Din Toxproxy tar vare på meldingene dine mens telefonen er frakoblet og sender dem videre senere. Trykk på ikonet for detaljer.</string>
+    <string name="main_pill_proxy_text">Din Toxproxy tar vare på meldingene dine mens telefonen er frakoblet og sender dem videre senere.</string>
     <string name="main_pill_internet_text">Om Android sier at denne telefonen har internett som virker.</string>
     <string name="main_pill_tox_text">Hvor godt telefonen din når Tox-nettverket. Vennene dine kan bare nå deg gjennom det.</string>
     <string name="main_pill_groups_text">Hvor godt forbindelsene dine til folkene i gruppechattene dine virker.</string>

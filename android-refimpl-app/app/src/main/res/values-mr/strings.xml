@@ -134,7 +134,7 @@
     <string name="main_pill_tox_title">Tox नेटवर्क</string>
     <string name="main_pill_groups_title">गट चॅट</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">तुमचा Toxproxy फोन ऑफलाइन असताना तुमचे संदेश ठेवतो आणि नंतर पुढे पाठवतो. तपशीलासाठी चिन्हावर टॅप करा.</string>
+    <string name="main_pill_proxy_text">तुमचा Toxproxy फोन ऑफलाइन असताना तुमचे संदेश ठेवतो आणि नंतर पुढे पाठवतो.</string>
     <string name="main_pill_internet_text">या फोनवर चालू इंटरनेट आहे असे Android म्हणतो का.</string>
     <string name="main_pill_tox_text">तुमचा फोन Tox नेटवर्कपर्यंत किती चांगला पोहोचतो. तुमचे मित्र तुमच्यापर्यंत फक्त त्यातूनच पोहोचू शकतात.</string>
     <string name="main_pill_groups_text">तुमच्या गट चॅटमधील लोकांशी तुमची जोडणी किती चांगली चालते.</string>

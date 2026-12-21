@@ -343,7 +343,7 @@
     <string name="main_pill_tox_title">Мрежа Tox</string>
     <string name="main_pill_groups_title">Групови чатове</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Вашият Toxproxy пази съобщенията ви, докато телефонът е офлайн, и ги предава по-късно. Докоснете иконата за подробности.</string>
+    <string name="main_pill_proxy_text">Вашият Toxproxy пази съобщенията ви, докато телефонът е офлайн, и ги предава по-късно.</string>
     <string name="main_pill_internet_text">Дали Android казва, че този телефон има работещ интернет.</string>
     <string name="main_pill_tox_text">Колко добре телефонът ви достига мрежата Tox. Приятелите ви могат да се свържат с вас само през нея.</string>
     <string name="main_pill_groups_text">Колко добре работят връзките ви с хората в груповите чатове.</string>

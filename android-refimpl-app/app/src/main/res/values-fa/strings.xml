@@ -301,7 +301,7 @@
     <string name="main_pill_tox_title">شبکه Tox</string>
     <string name="main_pill_groups_title">گفتگوهای گروهی</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Toxproxy شما پیام‌هایتان را وقتی تلفن آفلاین است نگه می‌دارد و بعدا می‌رساند. برای جزئیات روی نماد بزنید.</string>
+    <string name="main_pill_proxy_text">Toxproxy شما پیام‌هایتان را وقتی تلفن آفلاین است نگه می‌دارد و بعدا می‌رساند.</string>
     <string name="main_pill_internet_text">اینکه Android می‌گوید این تلفن اینترنتِ کارا دارد یا نه.</string>
     <string name="main_pill_tox_text">تلفن شما چقدر خوب به شبکه Tox می‌رسد. دوستانتان فقط از طریق آن به شما می‌رسند.</string>
     <string name="main_pill_groups_text">اتصال‌های شما به افراد گفتگوهای گروهی چقدر خوب کار می‌کنند.</string>

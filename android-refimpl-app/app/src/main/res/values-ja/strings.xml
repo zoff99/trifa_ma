@@ -59,7 +59,7 @@
     <string name="main_pill_tox_title">Tox ネットワーク</string>
     <string name="main_pill_groups_title">グループチャット</string>
     <string name="main_pill_nospam_title">NoSpam</string>
-    <string name="main_pill_proxy_text">Toxproxy は電話がオフラインの間メッセージを預かり、あとで届けます。詳しくはアイコンをタップしてください。</string>
+    <string name="main_pill_proxy_text">Toxproxy は電話がオフラインの間メッセージを預かり、あとで届けます。</string>
     <string name="main_pill_internet_text">この電話で使えるインターネットがあると Android が判断しているかどうか。</string>
     <string name="main_pill_tox_text">この電話が Tox ネットワークにどれだけ良くつながっているか。友達はこのネットワークを通してしかあなたに届きません。</string>
     <string name="main_pill_groups_text">グループチャットの相手との接続がどれだけ良く動いているか。</string>
