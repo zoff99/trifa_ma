@@ -310,15 +310,8 @@ public class ConferenceAudioActivity extends AppCompatActivity
             ml_icon.setImageResource(R.drawable.circle_red);
             set_conference_connection_status_icon();
 
-            new IconicsDrawable(getBaseContext()).
-                    icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
-                    color(getResources().
-                            getColor(R.color.colorPrimaryDark)).
-                    sizeDp(ICON_DP);  // kept for side effects (was assigned to unused variable "d1")
 
             // final Drawable add_attachement_icon = new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_attachment).color(getResources().getColor(R.color.colorPrimaryDark)).sizeDp(80);
-            new IconicsDrawable(this).icon(GoogleMaterial.Icon.gmd_send).color(
-                    getResources().getColor(R.color.colorPrimaryDark)).sizeDp(ICON_DP);  // kept for side effects (was assigned to unused variable "send_message_icon")
         }
         catch (Exception e)
         {
@@ -1351,7 +1344,7 @@ public class ConferenceAudioActivity extends AppCompatActivity
             {
                 try
                 {
-                    Integer.parseInt( data.getData().toString().substring(0, 1));  // kept for side effects (was assigned to unused variable "item_type")
+                    Integer.parseInt( data.getData().toString().substring(0, 1));  // throws if the first character is not a digit, so bad data is refused
                     String result_friend_pubkey = data.getData().toString().substring(2);
                     if (result_friend_pubkey != null)
                     {
