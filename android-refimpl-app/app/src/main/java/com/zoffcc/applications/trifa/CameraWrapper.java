@@ -637,7 +637,6 @@ public class CameraWrapper
             int previewFormat = mCameraParamters2.getPreviewFormat();
             int bitsperpixel = ImageFormat.getBitsPerPixel(previewFormat);
             float byteperpixel = (float) bitsperpixel / BITS_PER_BYTE_F;
-            mCameraParamters2.getPreviewSize();  // kept for side effects (was assigned to unused variable "camerasize")
             int frame_bytesize = (int) (((float) mCameraParamters.getPreviewSize().width *
                                          (float) mCameraParamters.getPreviewSize().height) * byteperpixel);
             Log.i(TAG,
@@ -649,7 +648,6 @@ public class CameraWrapper
             Log.i(TAG, "initCamera:previewFormats:ImageFormat.YV12=" + ImageFormat.YV12);
             Log.i(TAG, "initCamera:previewFormats:ImageFormat.NV21=" + ImageFormat.NV21);
             Log.i(TAG, "initCamera:previewFormats:ImageFormat.YUY2=" + ImageFormat.YUY2);
-            mCameraParamters.getPreviewSize();  // kept for side effects (was assigned to unused variable "s")
             mCamera.setPreviewCallbackWithBuffer(
                     mCameraPreviewCallback);    // assign the callback called when a frame is shown by the camera preview (for frame processing)
             // **broken ** // setupCallback((3 * s.width * s.height / 2));
