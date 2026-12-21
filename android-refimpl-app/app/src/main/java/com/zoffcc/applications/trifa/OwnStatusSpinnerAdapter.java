@@ -57,13 +57,13 @@ public class OwnStatusSpinnerAdapter extends ArrayAdapter<String>
     public View getCustomHeaderView(int position, View convertView, ViewGroup parent)
     {
         LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-        // the closed spinner: a pill with the status dot and the status name
+        // the closed spinner: a small pill with only the status dot (the name
+        // takes too much space in the header, it is only told to screen readers)
         View row = inflater.inflate(R.layout.spinner_own_status_pill, parent, false);
         ImageView icon = (ImageView) row.findViewById(R.id.spinner_item_icon_02);
         try
         {
-            TextView label = (TextView) row.findViewById(R.id.spinner_item_text_02);
-            label.setText(objects.get(position));
+            row.setContentDescription(objects.get(position));
         }
         catch (Exception e)
         {
