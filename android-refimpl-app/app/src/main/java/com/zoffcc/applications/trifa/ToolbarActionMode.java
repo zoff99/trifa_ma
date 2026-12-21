@@ -42,7 +42,6 @@ import static com.zoffcc.applications.trifa.HelperMessage.delete_selected_messag
 import static com.zoffcc.applications.trifa.HelperMessage.save_selected_messages;
 import static com.zoffcc.applications.trifa.HelperMessage.show_select_conference_message_info;
 import static com.zoffcc.applications.trifa.HelperMessage.show_select_group_message_info;
-import static com.zoffcc.applications.trifa.HelperMessage.show_select_message_info;
 import static com.zoffcc.applications.trifa.HelperMessage.show_selected_message_fullscreen;
 import static com.zoffcc.applications.trifa.MainActivity.selected_conference_messages;
 import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages;
@@ -459,15 +458,12 @@ public class ToolbarActionMode implements ActionMode.Callback
                 if ((selected_group_messages.isEmpty()) && (MainActivity.group_message_list_activity == null))
                 {
                     // normal chat view: one message gets the Info sheet
+                    // (the Info button only shows when exactly one message is selected)
                     if (MainActivity.selected_messages.size() == 1)
                     {
                         final long info_id = MainActivity.selected_messages.iterator().next();
                         final Message info_message = DBHelperMessage.__db__get_message_by_id_row(info_id);
                         ChatMessageSheet.show_info(context, info_message);
-                    }
-                    else
-                    {
-                        show_select_message_info(context);
                     }
                 }
                 else
