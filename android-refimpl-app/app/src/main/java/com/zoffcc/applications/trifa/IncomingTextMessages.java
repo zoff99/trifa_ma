@@ -131,7 +131,6 @@ public class IncomingTextMessages
                             MainActivity.tox_messagev2_get_message_id(raw_message_buf, msg_id_buffer);
                             long ts_sec = MainActivity.tox_messagev2_get_ts_sec(raw_message_buf);
                             long ts_ms = MainActivity.tox_messagev2_get_ts_ms(raw_message_buf);
-                            Log.i(TAG, "receive_incoming_message:TOX_FILE_KIND_MESSAGEV2_SEND:raw_msg=" + HelperGeneric.bytes_to_hex(raw_message));
                             String msg_id_as_hex_string = HelperGeneric.bytesToHex(msg_id_buffer.array(), msg_id_buffer.arrayOffset(),
                                                                      msg_id_buffer.limit());
                             Log.i(TAG, "receive_incoming_message:TOX_FILE_KIND_MESSAGEV2_SEND:MSGv2HASH:2=" + msg_id_as_hex_string);
