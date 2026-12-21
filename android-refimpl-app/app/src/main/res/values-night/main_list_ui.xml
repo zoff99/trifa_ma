@@ -64,4 +64,6 @@
     <color name="main_list_group_avatar_off_fg">#D1D1D1</color>
     <!-- the own status pill in the header -->
     <color name="main_list_header_pill">#29FFFFFF</color>
+    <!-- the box with all states in the status pill info sheet -->
+    <color name="main_pill_sheet_box">#223733</color>
 </resources>
