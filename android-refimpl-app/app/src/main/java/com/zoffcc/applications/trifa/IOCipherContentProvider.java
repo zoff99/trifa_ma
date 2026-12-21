@@ -128,8 +128,9 @@ public class IOCipherContentProvider extends AbstractFileProvider
     /**
      * Finds the real path for a token uri.
      * Returns null if the uri is not a token uri or the token is unknown.
+     * Uris with a real path in them are always refused.
      */
-    private static String vfs_path_for_token_uri(final Uri uri)
+    private static String vfs_path_for_uri(final Uri uri)
     {
         try
         {
@@ -151,20 +152,6 @@ public class IOCipherContentProvider extends AbstractFileProvider
         {
             return null;
         }
-    }
-
-    /**
-     * The real path inside the encrypted container for this uri.
-     * Token uris are looked up, old style uris still use their path for now.
-     */
-    private static String vfs_path_for_uri(final Uri uri)
-    {
-        String path = vfs_path_for_token_uri(uri);
-        if (path != null)
-        {
-            return path;
-        }
-        return uri.getPath();
     }
 
     @Override
