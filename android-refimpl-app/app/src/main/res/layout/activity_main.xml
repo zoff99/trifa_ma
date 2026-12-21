@@ -159,18 +159,6 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <!-- short text while the app starts, fades out by itself -->
-                        <TextView
-                            android:id="@+id/main_maintext"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginRight="8dp"
-                            android:maxLines="1"
-                            android:text="..."
-                            android:textColor="@color/main_list_metadata"
-                            android:textSize="11sp"
-                            android:visibility="visible" />
-
                         <!-- your Toxproxy -->
                         <ImageView
                             android:id="@+id/main_maintopimage"
@@ -185,7 +173,7 @@
                             android:tint="@color/main_pill_none_fg"
                             android:scaleType="fitCenter"
                             android:src="@drawable/main_ic_pill_proxy"
-                            android:visibility="gone" />
+                            android:visibility="visible" />
 
                         <!-- internet. The text is only kept for ConnectionManager. -->
                         <LinearLayout

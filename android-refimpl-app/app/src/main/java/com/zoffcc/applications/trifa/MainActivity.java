@@ -384,7 +384,6 @@ public class MainActivity extends AppCompatActivity
     // --------- global config ---------
     // --------- global config ---------
 
-    static TextView mt = null;
     static ImageView top_imageview = null;
     static ImageView top_imageview2 = null;
     // the text of the yellow push tip in the main list (a tap opens the setup dialog)
@@ -1048,18 +1047,13 @@ public class MainActivity extends AppCompatActivity
         }
 
 
-        mt = (TextView) this.findViewById(R.id.main_maintext);
-        mt.setText("...");
-        mt.setVisibility(View.VISIBLE);
         if (native_lib_loaded)
         {
             Log.i(TAG, "M:STARTUP:native_lib_loaded OK");
-            mt.setText("successfully loaded native library");
         }
         else
         {
             Log.i(TAG, "M:STARTUP:native_lib_loaded failed");
-            mt.setText("loadLibrary jni-c-toxcore failed!");
             show_wrong_credentials();
             finish();
             return;
@@ -1758,7 +1752,6 @@ public class MainActivity extends AppCompatActivity
 
         // TODO: remake this into something nicer ----------
         top_imageview = (ImageView) this.findViewById(R.id.main_maintopimage);
-        top_imageview.setVisibility(View.GONE);
         // tapping the app icon explains the toxproxy state that the icon shows
         top_imageview.setClickable(true);
         top_imageview.setFocusable(true);
@@ -1784,8 +1777,6 @@ public class MainActivity extends AppCompatActivity
         // the yellow push tip, while push is not set up and it was not closed
         MainPushTip.update(this);
 
-        fadeInAndShowImage(top_imageview, 5000);
-        fadeOutAndHideImage(mt, 4000);
         // TODO: remake this into something nicer ----------
         // --------- status spinner ---------
         spinner_own_status = (Spinner) findViewById(R.id.spinner_own_status);
@@ -2094,10 +2085,7 @@ public class MainActivity extends AppCompatActivity
         Callstate.get().my_video_enabled = 1;
 
         String native_api = getNativeLibAPI();
-        mt.setText(mt.getText() + "\n" + native_api);
-        mt.setText(mt.getText() + "\n" + "c-toxcore:v" + tox_version_major() + "." + tox_version_minor() + "." +
-                   tox_version_patch());
-        mt.setText(mt.getText() + ", " + "jni-c-toxcore:v" + jnictoxcore_version());
+        Log.i(TAG, "loaded:" + native_api);
         Log.i(TAG, "loaded:c-toxcore:v" + tox_version_major() + "." + tox_version_minor() + "." + tox_version_patch());
         Log.i(TAG, "loaded:jni-c-toxcore:v" + jnictoxcore_version());
         Log.i(TAG, "loaded:libavutil:v" + libavutil_version());
