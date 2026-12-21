@@ -54,12 +54,6 @@ public final class MyGlideModule extends AppGlideModule
         registry.prepend(info.guardianproject.iocipher.File.class, java.io.InputStream.class,
                          new GlideVFSLoader.Factory());
 
-        // LEGACY: Keep old FileInputStream loader temporarily
-        // Remove this once all callers have been migrated to load(info.guardianproject.iocipher.File)
-        // instead of load(new java.io.FileInputStream(...)).
-        // NOTE: The old FileLoader2 still has the broken FD-based cache key.
-        registry.prepend(info.guardianproject.iocipher.FileInputStream.class, java.io.InputStream.class,
-                         new com.zoffcc.applications.trifa.FileLoader2.StreamFactory());
     }
 
     // Disable manifest parsing to avoid adding similar modules twice.
