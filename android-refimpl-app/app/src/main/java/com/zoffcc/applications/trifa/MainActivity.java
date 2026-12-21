@@ -5648,19 +5648,19 @@ public class MainActivity extends AppCompatActivity
      *                      rates are 8000, 12000, 16000, 24000, or 48000.
      */
     public static native int toxav_audio_send_frame(long friend_number, long sample_count, int channels, long sampling_rate);
+    // --------------- AV -------------
+    // --------------- AV -------------
+    // --------------- AV -------------
+
+    // -------- native methods --------
+    // -------- native methods --------
+    // -------- native methods --------
+
+    // -------- called by AV native methods --------
+    // -------- called by AV native methods --------
+    // -------- called by AV native methods --------
+
     // FLOW call | in | jni | native toxav call signaling -> HelperCall/Callstate + CallingActivity UI
-    // --------------- AV -------------
-    // --------------- AV -------------
-    // --------------- AV -------------
-
-    // -------- native methods --------
-    // -------- native methods --------
-    // -------- native methods --------
-
-    // -------- called by AV native methods --------
-    // -------- called by AV native methods --------
-    // -------- called by AV native methods --------
-
     static void android_toxav_callback_call_cb_method(long friend_number, int audio_enabled, int video_enabled)
     {
         // we are on the tox thread here, handle the call on the main thread
