@@ -7716,11 +7716,11 @@ public class MainActivity extends AppCompatActivity
         HelperGeneric.receive_incoming_message(0, message_type, friend_number, friend_message, null, 0, null,
                                                msgV3hash_bin, message_timestamp);
     }
-    // FLOW file-out | out | jni | peer accept/cancel of our outgoing file -> set_filetransfer_accepted / cancel_filetransfer
     // --- incoming message ---
     // --- incoming message ---
     // --- incoming message ---
 
+    // FLOW file-out | out | jni | peer accept/cancel of our outgoing file -> set_filetransfer_accepted_from_id / cancel_filetransfer
     static void android_tox_callback_file_recv_control_cb_method(long friend_number, long file_number, int a_TOX_FILE_CONTROL)
     {
         if (PREF__X_battery_saving_mode)
