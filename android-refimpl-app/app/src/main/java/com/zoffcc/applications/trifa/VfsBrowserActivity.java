@@ -717,16 +717,22 @@ public class VfsBrowserActivity extends AppCompatActivity
 
     private static Uri content_uri_for(VfsEntry entry)
     {
-        // the content provider of the app reads the file out of the VFS
-        return Uri.parse(IOCipherContentProvider.FILES_URI + entry.path);
+        // the content provider of the app reads the file out of the VFS.
+        // random token uri, the other app does not see the real path. can be null.
+        return IOCipherContentProvider.uri_for_vfs_path(entry.path);
     }
 
     private void view_file(VfsEntry entry)
     {
         try
         {
+            final Uri uri = content_uri_for(entry);
+            if (uri == null)
+            {
+                return;
+            }
             final Intent intent = new Intent(Intent.ACTION_VIEW);
-            intent.setDataAndType(content_uri_for(entry), VfsFormat.mime_type_for_name(entry.name));
+            intent.setDataAndType(uri, VfsFormat.mime_type_for_name(entry.name));
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(intent);
         }
@@ -744,9 +750,14 @@ public class VfsBrowserActivity extends AppCompatActivity
     {
         try
         {
+            final Uri uri = content_uri_for(entry);
+            if (uri == null)
+            {
+                return;
+            }
             final Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType(VfsFormat.mime_type_for_name(entry.name));
-            intent.putExtra(Intent.EXTRA_STREAM, content_uri_for(entry));
+            intent.putExtra(Intent.EXTRA_STREAM, uri);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(Intent.createChooser(intent, getString(R.string.vfs_share_chooser)));
         }
