@@ -21,7 +21,14 @@ package com.zoffcc.applications.trifa;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.net.Uri;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.AbsoluteSizeSpan;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.util.TypedValue;
 
 import java.net.IDN;
 import java.util.Locale;
@@ -49,6 +56,13 @@ final class LinkSheet
     private static final String TOX_PREFIX = "tox:";
     private static final String TEXT_PLAIN = "text/plain";
 
+    // website sheet: sizes in sp, the link scrolls after LINK_MAX_LINES lines
+    private static final float LINK_TEXT_SP = 17f;
+    private static final int LINK_MAX_LINES = 8;
+    private static final float WEBSITE_TEXT_SP = 16f;
+    private static final float WARNING_TEXT_SP = 15f;
+    private static final float WEBSITE_SPACE_ABOVE_DP = 8f;
+
     private LinkSheet()
     {
     }
@@ -72,6 +86,8 @@ final class LinkSheet
 
             final TrifaSheet sheet = TrifaSheet.create(c, url_to_open, website_info(c, url_to_open));
             sheet.full_title();
+            sheet.scrolling_title(LINK_TEXT_SP, LINK_MAX_LINES);
+            sheet.meta_style(WEBSITE_TEXT_SP, WEBSITE_SPACE_ABOVE_DP);
             sheet.action(R.drawable.sheet_ic_open, R.string.link_sheet_open, new Runnable()
             {
                 @Override
@@ -106,9 +122,11 @@ final class LinkSheet
 
     /**
      * "Website: example.org" and, for a name with letters from other
-     * alphabets, the real name and a warning. Null if there is no host.
+     * alphabets, the real name and a warning. The website name is bold and
+     * in the normal text color, so it is the easiest part to read.
+     * Null if there is no host.
      */
-    private static String website_info(Context c, String url)
+    private static CharSequence website_info(Context c, String url)
     {
         String host = null;
         try
@@ -132,12 +150,27 @@ final class LinkSheet
         {
             // not a valid name: show it as it is
         }
-        String info = c.getString(R.string.link_dialog_site) + " " + real_host;
+
+        final SpannableStringBuilder info = new SpannableStringBuilder();
+        info.append(c.getString(R.string.link_dialog_site));
+        info.append(" ");
+        final int host_start = info.length();
+        info.append(real_host);
+        info.setSpan(new StyleSpan(Typeface.BOLD), host_start, info.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        info.setSpan(new ForegroundColorSpan(ChatUI.color(c, R.color.chat_text)), host_start, info.length(),
+                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
         final boolean other_alphabets = (!real_host.equalsIgnoreCase(host)) ||
                                         real_host.toLowerCase(Locale.ROOT).contains(PUNYCODE_MARK);
         if (other_alphabets)
         {
-            info = info + PARAGRAPH + c.getString(R.string.link_dialog_idn_warning);
+            final int warning_start = info.length();
+            info.append(PARAGRAPH);
+            info.append(c.getString(R.string.link_dialog_idn_warning));
+            final int warning_px = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, WARNING_TEXT_SP,
+                                                                        c.getResources().getDisplayMetrics()));
+            info.setSpan(new AbsoluteSizeSpan(warning_px), warning_start, info.length(),
+                         Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return info;
     }
