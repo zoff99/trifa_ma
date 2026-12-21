@@ -634,10 +634,21 @@ public class ChatTabPanel
         }
     }
 
+    /**
+     * Closes the keyboard, but only when it is open for the search field of
+     * this panel. hide() runs every time the message list was filled, also
+     * while the user types into the message search at the top: that keyboard
+     * must stay open.
+     */
     private void hide_keyboard()
     {
         try
         {
+            if (!search_input.hasFocus())
+            {
+                // the keyboard (if any) belongs to another field: leave it alone
+                return;
+            }
             final android.view.inputmethod.InputMethodManager imm =
                     (android.view.inputmethod.InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
             if (imm != null)
