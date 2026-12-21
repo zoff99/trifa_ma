@@ -23,7 +23,6 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
@@ -46,7 +45,6 @@ import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.AppCompatSpinner;
 import androidx.appcompat.widget.Toolbar;
 
-import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
 import static com.zoffcc.applications.trifa.HelperGeneric.long_date_time_format;
 import static com.zoffcc.applications.trifa.HelperGeneric.update_savedata_file_wrapper;
 import static com.zoffcc.applications.trifa.HelperGroup.get_group_peernum_from_peer_pubkey;
@@ -68,9 +66,6 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     // ---- named constants (extracted from inline magic numbers) ----
     private static final float AVATAR_W_FRAC = 0.70f;
     private static final int ROLE_OBSERVER = 3;
-    private static final int TINT_ALPHA_NIGHT = 0x33000000;
-    private static final int TINT_ALPHA_DAY = 0x1F000000;
-    private static final int CHIP_RADIUS_DP = 20;
 
     static final String TAG = "trifa.GrpPeerInfoActy";
     ImageView profile_icon = null;
@@ -588,59 +583,10 @@ public class GroupPeerInfoActivity extends AppCompatActivity
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
-    /**
-     * Show the role of the peer as a short, readable chip.
-     *
-     * tox gives us numbers (0..3). ToxVars.Tox_Group_Role.value_str() turns
-     * them into long technical names like "TOX_GROUP_ROLE_MODERATOR", which
-     * is far too long for the small chip under the peer name. Here we use
-     * plain words instead, and every role gets its own color so it can be
-     * recognised at a glance.
-     */
+    /** Show the role of the peer with the same badge as the group peer list. */
     private void show_role(int role)
     {
-        int text_resource;
-        int color_resource;
-
-        if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_FOUNDER.value)
-        {
-            text_resource = R.string.info_role_founder;
-            color_resource = R.color.info_role_founder;
-        }
-        else if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_MODERATOR.value)
-        {
-            text_resource = R.string.info_role_moderator;
-            color_resource = R.color.info_role_moderator;
-        }
-        else if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_USER.value)
-        {
-            text_resource = R.string.info_role_user;
-            color_resource = R.color.info_accent;
-        }
-        else if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value)
-        {
-            text_resource = R.string.info_role_observer;
-            color_resource = R.color.info_meta;
-        }
-        else
-        {
-            text_resource = R.string.info_role_unknown;
-            color_resource = R.color.info_meta;
-        }
-
-        int role_color = getResources().getColor(color_resource);
-        group_peerrole_text.setText(text_resource);
-        group_peerrole_text.setTextColor(role_color);
-
-        // A soft version of the same color as chip background: keep the RGB
-        // part of the role color and give it a low alpha (light: 0x1F,
-        // dark: 0x33) so the chip is visible but never loud.
-        int soft_color = (role_color & 0x00FFFFFF) | (ChatUI.night(this) ? TINT_ALPHA_NIGHT : TINT_ALPHA_DAY);
-        GradientDrawable chip_background = new GradientDrawable();
-        chip_background.setShape(GradientDrawable.RECTANGLE);
-        chip_background.setCornerRadius(dp2px(CHIP_RADIUS_DP));
-        chip_background.setColor(soft_color);
-        group_peerrole_text.setBackground(chip_background);
+        RoleBadge.show_role(group_peerrole_text, role, RoleBadge.Size.LARGE);
     }
 
     /**
