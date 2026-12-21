@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Info sheet of a status pill (long press on a pill in the main list):
+<!-- Info sheet of a status pill (tap on a pill in the main list):
      what the pill means, all its states, and the state right now. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

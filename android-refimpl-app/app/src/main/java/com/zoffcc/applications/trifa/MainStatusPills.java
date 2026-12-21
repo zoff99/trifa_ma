@@ -35,7 +35,7 @@ import androidx.core.widget.ImageViewCompat;
  * <p>
  * Every pill is only one icon on a round background. The color of the pill
  * shows the state (green good, yellow fair or TCP, orange poor, red bad or
- * off, grey unknown or not set up). A long press on a pill opens
+ * off, grey unknown or not set up). A tap on a pill opens
  * MainStatusPillSheet, which explains the pill and all its states in words.
  * <p>
  * The code that knows the states (TrifaToxService, ConnectionManager,
@@ -350,7 +350,7 @@ final class MainStatusPills
         return icon;
     }
 
-    /** Remembers the state, draws the pill and lets a long press open the info sheet. */
+    /** Remembers the state, draws the pill and lets a tap open the info sheet. */
     private static void show(final int kind, final int state, final View pill, final ImageView icon)
     {
         try
@@ -369,13 +369,12 @@ final class MainStatusPills
             final Context c = pill.getContext();
             draw(pill, icon, entry.icon_res, entry.level);
             pill.setContentDescription(c.getString(title_res(kind)) + ": " + c.getString(entry.name_res));
-            pill.setOnLongClickListener(new View.OnLongClickListener()
+            pill.setOnClickListener(new View.OnClickListener()
             {
                 @Override
-                public boolean onLongClick(View v)
+                public void onClick(View v)
                 {
                     MainStatusPillSheet.show(v.getContext(), kind);
-                    return true;
                 }
             });
         }

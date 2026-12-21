@@ -138,7 +138,7 @@
                         android:visibility="gone" />
                 </LinearLayout>
 
-                <!-- ===== status pills: one colored icon each, long press explains =====
+                <!-- ===== status pills: one colored icon each, a tap explains =====
                      The colors are set by MainStatusPills. -->
                 <LinearLayout
                     android:id="@+id/icon_container"

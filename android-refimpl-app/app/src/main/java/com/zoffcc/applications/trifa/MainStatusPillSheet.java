@@ -33,7 +33,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import androidx.core.content.ContextCompat;
 
 /**
- * The info sheet of a status pill (long press on a pill in the main list).
+ * The info sheet of a status pill (tap on a pill in the main list).
  * It says in words what the pill means, lists all states of the pill and
  * marks the state it shows right now.
  */

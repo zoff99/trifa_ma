@@ -741,12 +741,12 @@ public class JavaDesignScreenshots
     /** Main list screenshots that were added later (at the end of the tour). */
     private void tour_main_list_more()
     {
-        step("main list: status pill info sheet (long press on a pill)", new Step()
+        step("main list: status pill info sheet (tap on a pill)", new Step()
         {
             @Override
             public void run()
             {
-                onView(withId(R.id.tox_health_container)).perform(longClick());
+                onView(withId(R.id.tox_health_container)).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
                 shot("main_list_pill_sheet");
                 back();
