@@ -174,7 +174,6 @@ public class AddFriendActivity extends AppCompatActivity
             if (resultCode == RESULT_OK)
             {
                 String contents = data.getStringExtra("SCAN_RESULT");
-                data.getStringExtra("SCAN_RESULT_FORMAT");  // kept for side effects (was assigned to unused variable "format")
                 toxid_text.setText(contents);
             }
         }
