@@ -19,4 +19,49 @@
     <color name="main_list_wait_scrim">#80000000</color>
     <!-- the card with the spinner while a chat opens -->
     <color name="main_list_wait_card">#22322F</color>
+    <!-- ===== redesigned main list ===== -->
+    <!-- search field background -->
+    <color name="main_list_search_field">#223733</color>
+    <!-- small grey pills on the rows (push, relay, IP address) -->
+    <color name="main_list_chip_bg">#223733</color>
+    <color name="main_list_chip_text">#C6D8D1</color>
+    <!-- status pills: one background and one icon color per state -->
+    <color name="main_pill_good_bg">#1D3B2B</color>
+    <color name="main_pill_good_fg">#7EE2A0</color>
+    <color name="main_pill_fair_bg">#3D3214</color>
+    <color name="main_pill_fair_fg">#F5D27A</color>
+    <color name="main_pill_poor_bg">#45260F</color>
+    <color name="main_pill_poor_fg">#F5B07A</color>
+    <color name="main_pill_bad_bg">#4A1F1F</color>
+    <color name="main_pill_bad_fg">#F5A3A3</color>
+    <color name="main_pill_none_bg">#223733</color>
+    <color name="main_pill_none_fg">#8FA59D</color>
+    <!-- push tip banner -->
+    <color name="main_push_tip_bg">#3D3214</color>
+    <color name="main_push_tip_text">#F5D27A</color>
+    <!-- row of a friend added in the last hour, and its "New" tag -->
+    <color name="main_list_new_row">#2A2A1A</color>
+    <color name="main_list_new_tag_bg">#4A3D12</color>
+    <color name="main_list_new_tag_text">#F5D27A</color>
+    <!-- ring around the avatar: connection (UDP, TCP, none) -->
+    <color name="main_list_ring_udp">#1FA34A</color>
+    <color name="main_list_ring_tcp">#F08C00</color>
+    <color name="main_list_ring_none">#3A4E4A</color>
+    <!-- dot on the avatar: own status of the friend, state of a group -->
+    <color name="main_list_dot_online">#1FA34A</color>
+    <color name="main_list_dot_away">#EF9F27</color>
+    <color name="main_list_dot_busy">#E24B4A</color>
+    <color name="main_list_dot_offline">#5E726C</color>
+    <color name="main_list_dot_left">#D4537E</color>
+    <!-- unread badge of a muted row, and the crossed out bell -->
+    <color name="main_list_badge_muted">#4A5E58</color>
+    <color name="main_list_badge_muted_text">#EDF5F2</color>
+    <color name="main_list_bell_muted">#7F948D</color>
+    <!-- avatar of groups and conferences: active and not active -->
+    <color name="main_list_group_avatar_bg">#085041</color>
+    <color name="main_list_group_avatar_fg">#9FE1CB</color>
+    <color name="main_list_group_avatar_off_bg">#444444</color>
+    <color name="main_list_group_avatar_off_fg">#D1D1D1</color>
+    <!-- the own status pill in the header -->
+    <color name="main_list_header_pill">#29FFFFFF</color>
 </resources>
