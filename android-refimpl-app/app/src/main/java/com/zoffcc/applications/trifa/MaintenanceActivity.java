@@ -1546,7 +1546,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
             if (activityManager != null)
             {
-                c.getPackageName();  // kept for side effects (was assigned to unused variable "packageName")
                 List<ApplicationExitInfo> exitReasons = activityManager.getHistoricalProcessExitReasons(
                         null, 0, EXIT_REASONS_MAX // Pull up to 10 entries to scan for tombstones
                 );
@@ -1584,7 +1583,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
             if (activityManager != null)
             {
-                c.getPackageName();  // kept for side effects (was assigned to unused variable "packageName")
                 List<ApplicationExitInfo> exitReasons = activityManager.getHistoricalProcessExitReasons(
                         null, 0, EXIT_REASONS_MAX
                 );
