@@ -121,7 +121,8 @@ public class GroupInfoActivity extends AppCompatActivity
         try
         {
             final int myrole = tox_group_self_get_role(group_num);
-            group_myrole_text.setText(short_role_name(myrole));
+            // same badge, icon and colors as in the group peer list
+            RoleBadge.show_role(group_myrole_text, myrole, RoleBadge.Size.LARGE);
         }
         catch (Exception e)
         {
@@ -586,44 +587,6 @@ public class GroupInfoActivity extends AppCompatActivity
         }
         finish();
         return true;
-
-    }
-
-    /**
-     * Short, readable role name instead of the raw tox constant
-     * "TOX_GROUP_ROLE_...".
-     */
-    private String short_role_name(int role)
-    {
-        if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_FOUNDER.value)
-        {
-            return getString(R.string.info_role_founder);
-        }
-
-        if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_MODERATOR.value)
-        {
-            return getString(R.string.info_role_moderator);
-        }
-
-        if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_USER.value)
-        {
-            return getString(R.string.info_role_user);
-        }
-
-        if (role == ToxVars.Tox_Group_Role.TOX_GROUP_ROLE_OBSERVER.value)
-        {
-            return getString(R.string.info_role_observer);
-        }
-        return getString(R.string.info_role_unknown);
-
-
-
-
-
-
-
-
-
 
     }
 

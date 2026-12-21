@@ -129,12 +129,10 @@
                 <TextView style="@style/InfoLabel" android:text="@string/info_my_role" />
                 <TextView
                     android:id="@+id/group_myrole_text"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/info_text"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:layout_marginTop="4dp"
+                    android:textSize="14sp" />
 
                 <TextView style="@style/InfoLabel" android:layout_marginTop="12dp" android:text="@string/info_connection_state" />
                 <TextView
