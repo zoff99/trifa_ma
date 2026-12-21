@@ -581,14 +581,11 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         {
             // short text like "2 hr. ago", so it does not cut off the name
             final long now = System.currentTimeMillis();
-            if (now - fl.last_online_timestamp_real < DateUtils.MINUTE_IN_MILLIS)
+            if (now - fl.last_online_timestamp_real < DateUtils.HOUR_IN_MILLIS)
             {
-                f_last_online_timestamp.setText(R.string.chat_just_now);
-            }
-            else if (now - fl.last_online_timestamp_real < DateUtils.HOUR_IN_MILLIS)
-            {
-                // "5m"
-                final int minutes = (int) ((now - fl.last_online_timestamp_real) / DateUtils.MINUTE_IN_MILLIS);
+                // "5m". Never "now": that looked like the friend is online
+                // right now, so the first minute also shows "1m".
+                final int minutes = Math.max(1, (int) ((now - fl.last_online_timestamp_real) / DateUtils.MINUTE_IN_MILLIS));
                 f_last_online_timestamp.setText(context.getString(R.string.chat_time_minutes, minutes));
             }
             else if (now - fl.last_online_timestamp_real < DateUtils.DAY_IN_MILLIS)
