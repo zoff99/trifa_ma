@@ -249,6 +249,9 @@ public class JavaDesignScreenshots
         tour_screens();
         go_to_main_list();
         tour_dark_mode();
+        go_to_main_list();
+        // new shots go at the end, so the numbers of the older shots stay the same
+        tour_main_list_more();
 
         Log.i(TAG, "design screenshot tour finished");
     }
@@ -731,6 +734,22 @@ public class JavaDesignScreenshots
                 // answer "Unpin", so the list is as before for the next screenshots
                 tap_text(R.string.unpin_sheet_unpin);
                 wait_(WAIT_UI_SECONDS);
+            }
+        });
+    }
+
+    /** Main list screenshots that were added later (at the end of the tour). */
+    private void tour_main_list_more()
+    {
+        step("main list: status pill info sheet (long press on a pill)", new Step()
+        {
+            @Override
+            public void run()
+            {
+                onView(withId(R.id.tox_health_container)).perform(longClick());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("main_list_pill_sheet");
+                back();
             }
         });
     }
