@@ -37,6 +37,11 @@ public class CombinedFriendsAndConferences
     final static int COMBINED_IS_GROUP = 2;
     final static int COMBINED_IS_SEPARATOR = 3;
 
+    // which section header a separator row is (only used when is_friend == COMBINED_IS_SEPARATOR)
+    final static int SEPARATOR_OTHERS = 0;
+    final static int SEPARATOR_PINNED = 1;
+    int separator_kind = SEPARATOR_OTHERS;
+
     @Override
     public String toString()
     {

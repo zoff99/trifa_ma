@@ -55,12 +55,12 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
 {
 
     // ---- named constants (extracted from inline magic numbers) ----
-    private static final int ROW_PAD_H_DP = 16;
-    private static final int ROW_PAD_V_DP = 12;
-    private static final int LABEL_MARGIN_DP = 12;
+    // the section headers ("Pinned", "Friends and groups")
+    private static final int ROW_PAD_H_DP = 15;
+    private static final int LABEL_PAD_TOP_DP = 12;
+    private static final int LABEL_PAD_BOTTOM_DP = 4;
     private static final float LABEL_TEXT_SP = 11f;
-    private static final int PIN_ICON_DP = 11;
-    private static final int ICON_PAD_DP = 6;
+    private static final float LABEL_LETTER_SPACING = 0.03f;
 
     private static final String TAG = "trifa.FriendlistAdapter";
 
@@ -78,11 +78,31 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     // the item view is never detached, so touches/clicks in progress survive the update)
     private static final Object CHANGE_PAYLOAD = new Object();
 
+    /** A section header row: "Pinned" or "Friends and groups". The view is the label itself. */
     public static class SeparatorViewHolder extends RecyclerView.ViewHolder
     {
         public SeparatorViewHolder(View itemView)
         {
             super(itemView);
+        }
+
+        void bind(CombinedFriendsAndConferences item)
+        {
+            try
+            {
+                if (item.separator_kind == CombinedFriendsAndConferences.SEPARATOR_PINNED)
+                {
+                    ((TextView) itemView).setText(R.string.friend_list_pinned);
+                }
+                else
+                {
+                    ((TextView) itemView).setText(R.string.main_list_section_others);
+                }
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -156,6 +176,14 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
 
         if (holder instanceof SeparatorViewHolder)
         {
+            try
+            {
+                ((SeparatorViewHolder) holder).bind(this.friendlistitems.get(position));
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
             return;
         }
 
@@ -397,7 +425,7 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     }
 
     // stable identity of a row across list rebuilds: type + public key / conference id / group id.
-    // the separator row has its own fixed key (there is at most one).
+    // the section header rows have their own fixed keys (there are at most two).
     static String item_key(CombinedFriendsAndConferences item)
     {
         if (item == null)
@@ -406,7 +434,8 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         }
         if (item.is_friend == COMBINED_IS_SEPARATOR)
         {
-            return "separator";
+            // there can be two section headers, each has its own key
+            return "separator:" + item.separator_kind;
         }
         if (item.is_friend == COMBINED_IS_FRIEND)
         {
@@ -685,78 +714,52 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
 
         }
 
-        // find the boundary: first NON-pinned item that comes after at least one pinned item
-        int pinnedSeen = 0;
+        // the pinned rows are always at the top. With pinned rows there is
+        // a "Pinned" header above them and a "Friends and groups" header
+        // above the other rows. Without pinned rows there are no headers.
+        int pinned_count = 0;
         for (int i = 0; i < visible_items.size(); i++)
         {
-            CombinedFriendsAndConferences it = visible_items.get(i);
-            if (isPinned(it))
+            if (isPinned(visible_items.get(i)))
             {
-                pinnedSeen++;
+                pinned_count++;
             }
             else
             {
-                if (pinnedSeen > 0)
-                {
-                    CombinedFriendsAndConferences sep = new CombinedFriendsAndConferences();
-                    sep.is_friend = COMBINED_IS_SEPARATOR;
-                    visible_items.add(i, sep);   // insert right below the pinned block
-                    return;
-                }
+                break;
             }
         }
-        // no separator if there are no pinned items, or if ALL items are pinned
+        if (pinned_count == 0)
+        {
+            return;
+        }
+        if (pinned_count < visible_items.size())
+        {
+            CombinedFriendsAndConferences others = new CombinedFriendsAndConferences();
+            others.is_friend = COMBINED_IS_SEPARATOR;
+            others.separator_kind = CombinedFriendsAndConferences.SEPARATOR_OTHERS;
+            visible_items.add(pinned_count, others);   // right below the pinned block
+        }
+        CombinedFriendsAndConferences pinned = new CombinedFriendsAndConferences();
+        pinned.is_friend = COMBINED_IS_SEPARATOR;
+        pinned.separator_kind = CombinedFriendsAndConferences.SEPARATOR_PINNED;
+        visible_items.add(0, pinned);   // above the pinned block
     }
 
+    /** A section header row: small bold text in the accent color. The text is set in bind(). */
     private View buildPinnedSeparatorView(Context ctx)
     {
-        is_nightmode_active(ctx);  // kept for side effects (was assigned to unused variable "dark")
-
-        int lineColor = ctx.getResources().getColor(R.color.main_list_divider);
-        int accent    = ctx.getResources().getColor(R.color.main_list_metadata);
-
-        LinearLayout row = new LinearLayout(ctx);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding((int) dp2px(ROW_PAD_H_DP), (int) dp2px(ROW_PAD_V_DP), (int) dp2px(ROW_PAD_H_DP), (int) dp2px(ROW_PAD_V_DP));
-
-        // left line
-        View leftLine = new View(ctx);
-        leftLine.setBackgroundColor(lineColor);
-        row.addView(leftLine, new LinearLayout.LayoutParams(0, (int) dp2px(1), 1f));
-
-        // centered "PINNED" label with a pin icon
         TextView label = new TextView(ctx);
-        label.setText(R.string.friend_list_pinned);
+        label.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                                                            ViewGroup.LayoutParams.WRAP_CONTENT));
         label.setTextSize(LABEL_TEXT_SP);
-        label.setTextColor(accent);
+        label.setTextColor(ctx.getResources().getColor(R.color.main_list_accent));
         label.setTypeface(label.getTypeface(), Typeface.BOLD);
         label.setAllCaps(true);
-        try
-        {
-            Drawable pin = new IconicsDrawable(ctx)
-                    .icon(FontAwesome.Icon.faw_thumbtack)
-                    .color(accent)
-                    .sizeDp(PIN_ICON_DP);
-            label.setCompoundDrawablesWithIntrinsicBounds(pin, null, null, null);
-            label.setCompoundDrawablePadding((int)dp2px(ICON_PAD_DP));
-        }
-        catch (Exception ignored)
-        {
-        }
-
-        LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        labelLp.leftMargin = (int)dp2px(LABEL_MARGIN_DP);
-        labelLp.rightMargin = (int)dp2px(LABEL_MARGIN_DP);
-        row.addView(label, labelLp);
-
-        // right line
-        View rightLine = new View(ctx);
-        rightLine.setBackgroundColor(lineColor);
-        row.addView(rightLine, new LinearLayout.LayoutParams(0, (int)dp2px(1), 1f));
-
-        return row;
+        label.setLetterSpacing(LABEL_LETTER_SPACING);
+        label.setPadding((int) dp2px(ROW_PAD_H_DP), (int) dp2px(LABEL_PAD_TOP_DP), (int) dp2px(ROW_PAD_H_DP),
+                         (int) dp2px(LABEL_PAD_BOTTOM_DP));
+        return label;
     }
 
     // true if both entries refer to the same friend/conference/group (or both are the separator).
