@@ -23,6 +23,7 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -146,8 +147,34 @@ final class TrifaSheet
             final MaxHeightScrollView box = (MaxHeightScrollView) LayoutInflater.from(context).inflate(
                     R.layout.chat_sheet_title_box, parent, false);
             box.setMaxHeight(title_view.getLineHeight() * max_lines);
-            // lets the box scroll inside the bottom sheet instead of dragging the sheet
-            ViewCompat.setNestedScrollingEnabled(box, true);
+            // Same fix as in GroupPrivatePeerPicker: a scroll gesture inside the
+            // box must scroll the link and never move the whole bottom sheet.
+            // 1) no nested scrolling, else the box hands its scroll to the sheet
+            ViewCompat.setNestedScrollingEnabled(box, false);
+            // 2) a touch on the box: the views above it must keep their hands off
+            box.setOnTouchListener(new View.OnTouchListener()
+            {
+                @Override
+                public boolean onTouch(View v, MotionEvent event)
+                {
+                    v.getParent().requestDisallowInterceptTouchEvent(true);
+                    // false: the box still scrolls normally
+                    return false;
+                }
+            });
+            // 3) the selectable link text takes the touch first, so the box
+            //    never sees it: block only ABOVE the box, so the box itself
+            //    can still take the move and scroll
+            title_view.setOnTouchListener(new View.OnTouchListener()
+            {
+                @Override
+                public boolean onTouch(View v, MotionEvent event)
+                {
+                    box.getParent().requestDisallowInterceptTouchEvent(true);
+                    // false: selecting the text still works
+                    return false;
+                }
+            });
 
             parent.removeViewAt(index);
             box.addView(title_view, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
