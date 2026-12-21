@@ -343,11 +343,12 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
-    /** The "relay" pill (friend has a relay) or the "push" pill (friend has push). */
+    /** The "relay" pill (friend has a relay, colored by its connection) or the "push" pill (friend has push). */
     private void bindRelayInfo(FriendList fl, String relay_)
     {
         boolean has_relay = false;
         boolean has_push = false;
+        int relay_connection = TOX_CONNECTION_NONE.value;
         try
         {
             if (relay_ != null) // friend HAS a relay
@@ -356,6 +357,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                 if (relay_fl != null)
                 {
                     has_relay = true;
+                    relay_connection = relay_fl.TOX_CONNECTION_real;
                 }
             }
             else // friend has no relay
@@ -373,6 +375,11 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
             e.printStackTrace();
         }
         MainListRow.show(f_relay_chip, has_relay);
+        if (has_relay)
+        {
+            // green = relay online via UDP, yellow = via TCP, grey = offline
+            MainListRow.relay_chip(f_relay_chip, relay_connection);
+        }
         MainListRow.show(f_push_chip, has_push);
     }
 

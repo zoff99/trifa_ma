@@ -45,6 +45,8 @@ final class MainListRow
     // ring around the avatar and the line around the dot, in dp
     private static final float RING_STROKE_DP = 2.5f;
     private static final float DOT_STROKE_DP = 2.5f;
+    // round corners of the grey row pills (push, relay, IP address), in dp
+    private static final float CHIP_RADIUS_DP = 9f;
     // round corners of the unread badge, in dp (the badge is 20dp high)
     private static final float BADGE_RADIUS_DP = 10f;
     // more unread messages than this are shown as "99+"
@@ -152,6 +154,49 @@ final class MainListRow
             }
             badge.setBackground(background);
             badge.setVisibility(View.VISIBLE);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * The "relay" pill of a friend in the colors of the relay connection:
+     * green = online via UDP, yellow = online via TCP, grey = offline.
+     */
+    static void relay_chip(final TextView chip, final int connection)
+    {
+        try
+        {
+            final Context c = chip.getContext();
+            int bg_res = R.color.main_list_chip_bg;
+            int fg_res = R.color.main_list_chip_text;
+            if (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_UDP.value)
+            {
+                bg_res = R.color.main_pill_good_bg;
+                fg_res = R.color.main_pill_good_fg;
+            }
+            else if (connection == ToxVars.TOX_CONNECTION.TOX_CONNECTION_TCP.value)
+            {
+                bg_res = R.color.main_pill_fair_bg;
+                fg_res = R.color.main_pill_fair_fg;
+            }
+            final int fg = ContextCompat.getColor(c, fg_res);
+            final GradientDrawable background = new GradientDrawable();
+            background.setCornerRadius(dp(c, CHIP_RADIUS_DP));
+            background.setColor(ContextCompat.getColor(c, bg_res));
+            chip.setBackground(background);
+            chip.setTextColor(fg);
+            // the relay icon in the same color as the text
+            final android.graphics.drawable.Drawable[] icons = chip.getCompoundDrawables();
+            if (icons[0] != null)
+            {
+                final android.graphics.drawable.Drawable icon = androidx.core.graphics.drawable.DrawableCompat.wrap(
+                        icons[0].mutate());
+                androidx.core.graphics.drawable.DrawableCompat.setTint(icon, fg);
+                chip.setCompoundDrawablesWithIntrinsicBounds(icon, icons[1], icons[2], icons[3]);
+            }
         }
         catch (Exception e)
         {
