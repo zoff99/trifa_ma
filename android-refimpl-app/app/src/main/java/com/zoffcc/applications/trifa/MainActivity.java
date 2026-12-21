@@ -8266,7 +8266,9 @@ public class MainActivity extends AppCompatActivity
         {
             // Log.i(TAG, "file_recv:TOX_FILE_KIND_AVATAR");
 
-            if (file_size > AVATAR_INCOMING_MAX_BYTE_SIZE)
+            // an unknown size (toxcore UINT64_MAX arrives as -1) is refused like a too large one:
+            // the avatar would be accepted without asking and could never end
+            if ((file_size < 0) || (file_size > AVATAR_INCOMING_MAX_BYTE_SIZE))
             {
                 Log.i(TAG, "file_recv:avatar_too_large");
                 try
