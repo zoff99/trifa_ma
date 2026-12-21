@@ -105,7 +105,7 @@ jobs:
 
       - name: Upload to nightly release
         uses: ncipollo/release-action@v1
-        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/experimental_own_risk'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/master'
         with:
           allowUpdates: true
           tag: nightly
