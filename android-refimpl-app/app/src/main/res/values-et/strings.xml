@@ -412,6 +412,13 @@
     <string name="layout___iobrowser_start">sirvi krüpteeritud salvesti</string>
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___audio_roundtrip_test_start">Heli latentsuse test</string>
+    <string name="maint_test_exact_alarm">Testi täpset äratusalarmi</string>
+    <string name="maint_test_inexact_alarm">Testi ebatäpset äratusalarmi</string>
+    <string name="maint_alarm_set_exact">Täpne alarm on seatud, see peaks saabuma 10 sekundi pärast</string>
+    <string name="maint_alarm_set_inexact">Ebatäpne alarm on seatud, see võib võtta mõne minuti</string>
+    <string name="maint_alarm_exact_not_allowed">Täpsed alarmid pole lubatud. Lülita sellele rakendusele sisse \"Alarmid ja meeldetuletused\".</string>
+    <string name="maint_alarm_received_exact">Täpne äratusalarm saabus, %1$s s pärast plaanitud aega</string>
+    <string name="maint_alarm_received_inexact">Ebatäpne äratusalarm saabus, %1$s s pärast plaanitud aega</string>
     <string name="layout___report_issue">teata veast või probleemist</string>
     <string name="layout___export_tox_savedata_unsecure">ekspordi tox savedata *ohtlik*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IMPORDI TOX SAVEDATA *OHTLIK*</string>

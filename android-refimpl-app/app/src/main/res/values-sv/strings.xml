@@ -448,6 +448,13 @@
     <string name="layout___iobrowser_start">bläddra i krypterad lagring</string>
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___audio_roundtrip_test_start">Ljudlatenstest</string>
+    <string name="maint_test_exact_alarm">Testa exakt väckningslarm</string>
+    <string name="maint_test_inexact_alarm">Testa inexakt väckningslarm</string>
+    <string name="maint_alarm_set_exact">Exakt larm inställt, det bör komma om 10 sekunder</string>
+    <string name="maint_alarm_set_inexact">Inexakt larm inställt, det kan ta några minuter</string>
+    <string name="maint_alarm_exact_not_allowed">Exakta larm är inte tillåtna. Aktivera \"Alarm och påminnelser\" för den här appen.</string>
+    <string name="maint_alarm_received_exact">Exakt väckningslarm mottaget, %1$s s efter planerad tid</string>
+    <string name="maint_alarm_received_inexact">Inexakt väckningslarm mottaget, %1$s s efter planerad tid</string>
     <string name="layout___report_issue">rapportera fel eller problem</string>
     <string name="layout___share_crash_report">dela kraschrapport (!kan innehålla privata data!)</string>
     <string name="layout___reveal_passwords">visa lösenord</string>

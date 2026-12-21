@@ -518,6 +518,13 @@
     <string name="layout___iobrowser_start">titkosított tárhely böngészése</string>
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___audio_roundtrip_test_start">Hangkésleltetés teszt</string>
+    <string name="maint_test_exact_alarm">Pontos ébresztő riasztás tesztelése</string>
+    <string name="maint_test_inexact_alarm">Pontatlan ébresztő riasztás tesztelése</string>
+    <string name="maint_alarm_set_exact">Pontos riasztás beállítva, 10 másodpercen belül meg kell érkeznie</string>
+    <string name="maint_alarm_set_inexact">Pontatlan riasztás beállítva, néhány percig is tarthat</string>
+    <string name="maint_alarm_exact_not_allowed">A pontos riasztások nem engedélyezettek. Kapcsold be az \"Ébresztések és emlékeztetők\" opciót ennél az alkalmazásnál.</string>
+    <string name="maint_alarm_received_exact">Pontos ébresztő riasztás megérkezett, %1$s mp-cel a tervezett idő után</string>
+    <string name="maint_alarm_received_inexact">Pontatlan ébresztő riasztás megérkezett, %1$s mp-cel a tervezett idő után</string>
     <string name="layout___report_issue">hiba vagy probléma jelentése</string>
     <string name="layout___share_crash_report">összeomlási jelentés megosztása (!privát adatot tartalmazhat!)</string>
     <string name="layout___reveal_passwords">jelszavak mutatása</string>

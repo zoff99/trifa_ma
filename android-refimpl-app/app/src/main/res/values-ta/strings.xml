@@ -263,6 +263,13 @@
     <string name="layout___clear_glide_cache">தெளிவான சறுக்கு தற்காலிக சேமிப்பு</string>
     <string name="layout___delete_all_avatar_icons">அனைத்து அவதார் சின்னங்களையும் நீக்கு</string>
     <string name="layout___audio_roundtrip_test_start">ஆடியோ நேரந்தவறுகை சோதனை</string>
+    <string name="maint_test_exact_alarm">துல்லியமான எழுப்பும் அலாரத்தை சோதி</string>
+    <string name="maint_test_inexact_alarm">துல்லியமற்ற எழுப்பும் அலாரத்தை சோதி</string>
+    <string name="maint_alarm_set_exact">துல்லியமான அலாரம் அமைக்கப்பட்டது, இது 10 விநாடிகளில் வர வேண்டும்</string>
+    <string name="maint_alarm_set_inexact">துல்லியமற்ற அலாரம் அமைக்கப்பட்டது, இதற்கு சில நிமிடங்கள் ஆகலாம்</string>
+    <string name="maint_alarm_exact_not_allowed">துல்லியமான அலாரங்கள் அனுமதிக்கப்படவில்லை. இந்த ஆப்பிற்கு \"அலாரங்களும் நினைவூட்டல்களும்\" இயக்கவும்.</string>
+    <string name="maint_alarm_received_exact">துல்லியமான எழுப்பும் அலாரம் வந்தது, திட்டமிட்ட நேரத்திற்கு %1$s வி பிறகு</string>
+    <string name="maint_alarm_received_inexact">துல்லியமற்ற எழுப்பும் அலாரம் வந்தது, திட்டமிட்ட நேரத்திற்கு %1$s வி பிறகு</string>
     <string name="layout___report_issue">பிழை அல்லது சிக்கலைப் புகாரளிக்கவும்</string>
     <string name="layout___export_tox_savedata_unsecure">ஏற்றுமதி டக்ச் சேமிப்பு *பாதுகாப்பற்ற *</string>
     <string name="layout___set_password_or_skip">கடவுச்சொல்லை அமைக்கவும் அல்லது தவிர்க்கவும்.\n\n நீங்கள் தவிர்க்கும்போது a\n கடவுச்சொல் தன்னியக்கமாக்கப்படும்\n மீட்பு விருப்பம் இல்லை!</string>

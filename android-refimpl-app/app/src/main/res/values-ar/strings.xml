@@ -273,6 +273,13 @@
     <string name="pref_title_window_security">منع لقطات الشاشة</string>
     <string name="layout___create_new_private_group">إنشاء مجموعة خاصة جديدة</string>
     <string name="layout___audio_roundtrip_test_start">اختبار الكمون الصوتي</string>
+    <string name="maint_test_exact_alarm">اختبار منبه الإيقاظ الدقيق</string>
+    <string name="maint_test_inexact_alarm">اختبار منبه الإيقاظ غير الدقيق</string>
+    <string name="maint_alarm_set_exact">تم ضبط المنبه الدقيق، يجب أن يصل خلال 10 ثوانٍ</string>
+    <string name="maint_alarm_set_inexact">تم ضبط المنبه غير الدقيق، قد يستغرق بضع دقائق</string>
+    <string name="maint_alarm_exact_not_allowed">المنبهات الدقيقة غير مسموح بها. فعّل \"المنبهات والتذكيرات\" لهذا التطبيق.</string>
+    <string name="maint_alarm_received_exact">تم استلام منبه الإيقاظ الدقيق بعد %1$s ث من الوقت المخطط</string>
+    <string name="maint_alarm_received_inexact">تم استلام منبه الإيقاظ غير الدقيق بعد %1$s ث من الوقت المخطط</string>
     <string name="layout___load_network_connections">تحميل اتصالات الشبكة</string>
     <string name="layout___remove_own_pushurl">إزالة Push URL</string>
     <string name="layout___group_id">معرف مجموعة</string>

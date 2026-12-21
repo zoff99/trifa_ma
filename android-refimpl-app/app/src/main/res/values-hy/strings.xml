@@ -412,6 +412,13 @@
     <string name="layout___iobrowser_start">դիտել գաղտնագրված պահոցը</string>
     <string name="layout___toxprofiler_start">Tox պրոֆայլեր</string>
     <string name="layout___audio_roundtrip_test_start">Ձայնի ուշացման թեստ</string>
+    <string name="maint_test_exact_alarm">Փորձարկել ճշգրիտ արթնացման զարթուցիչը</string>
+    <string name="maint_test_inexact_alarm">Փորձարկել ոչ ճշգրիտ արթնացման զարթուցիչը</string>
+    <string name="maint_alarm_set_exact">Ճշգրիտ զարթուցիչը դրված է, այն պետք է գա 10 վայրկյանից</string>
+    <string name="maint_alarm_set_inexact">Ոչ ճշգրիտ զարթուցիչը դրված է, կարող է տևել մի քանի րոպե</string>
+    <string name="maint_alarm_exact_not_allowed">Ճշգրիտ զարթուցիչները թույլատրված չեն։ Միացրեք \"Զարթուցիչներ և հիշեցումներ\" այս հավելվածի համար։</string>
+    <string name="maint_alarm_received_exact">Ճշգրիտ արթնացման զարթուցիչը ստացվեց, պլանավորված ժամից %1$s վ ուշ</string>
+    <string name="maint_alarm_received_inexact">Ոչ ճշգրիտ արթնացման զարթուցիչը ստացվեց, պլանավորված ժամից %1$s վ ուշ</string>
     <string name="layout___report_issue">հայտնել սխալի մասին</string>
     <string name="layout___export_tox_savedata_unsecure">արտահանել tox savedata *անապահով*</string>
     <string name="layout___im_port_tox_savadata_unsecure">ՆԵՐՄՈՒԾԵԼ TOX SAVEDATA *ԱՆԱՊԱՀՈՎ*</string>

@@ -451,6 +451,13 @@
     <string name="layout___iobrowser_start">مرور حافظه رمزشده</string>
     <string name="layout___toxprofiler_start">پروفایلر Tox</string>
     <string name="layout___audio_roundtrip_test_start">آزمون تأخیر صدا</string>
+    <string name="maint_test_exact_alarm">آزمایش هشدار بیدارباش دقیق</string>
+    <string name="maint_test_inexact_alarm">آزمایش هشدار بیدارباش غیردقیق</string>
+    <string name="maint_alarm_set_exact">هشدار دقیق تنظیم شد، باید ظرف 10 ثانیه برسد</string>
+    <string name="maint_alarm_set_inexact">هشدار غیردقیق تنظیم شد، ممکن است چند دقیقه طول بکشد</string>
+    <string name="maint_alarm_exact_not_allowed">هشدارهای دقیق مجاز نیستند. \"هشدارها و یادآورها\" را برای این برنامه روشن کنید.</string>
+    <string name="maint_alarm_received_exact">هشدار بیدارباش دقیق دریافت شد، %1$s ثانیه پس از زمان برنامه‌ریزی‌شده</string>
+    <string name="maint_alarm_received_inexact">هشدار بیدارباش غیردقیق دریافت شد، %1$s ثانیه پس از زمان برنامه‌ریزی‌شده</string>
     <string name="layout___report_issue">گزارش خطا یا مشکل</string>
     <string name="layout___share_crash_report">اشتراک گزارش خرابی (!ممکن است داده خصوصی داشته باشد!)</string>
     <string name="layout___reveal_passwords">نمایش رمزها</string>

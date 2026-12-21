@@ -462,6 +462,13 @@
     <string name="outgoing_path_migration_error_message">भेजी फ़ाइलों के पाथ नहीं बदल सके: %1$s</string>
     <string name="layout___toxprofiler_start">Tox प्रोफ़ाइलर</string>
     <string name="layout___audio_roundtrip_test_start">ऑडियो लेटेंसी टेस्ट</string>
+    <string name="maint_test_exact_alarm">सटीक वेकअप अलार्म जाँचें</string>
+    <string name="maint_test_inexact_alarm">असटीक वेकअप अलार्म जाँचें</string>
+    <string name="maint_alarm_set_exact">सटीक अलार्म सेट हुआ, यह 10 सेकंड में आना चाहिए</string>
+    <string name="maint_alarm_set_inexact">असटीक अलार्म सेट हुआ, इसमें कुछ मिनट लग सकते हैं</string>
+    <string name="maint_alarm_exact_not_allowed">सटीक अलार्म की अनुमति नहीं है। इस ऐप के लिए \"अलार्म और रिमाइंडर\" चालू करें।</string>
+    <string name="maint_alarm_received_exact">सटीक वेकअप अलार्म मिला, तय समय के %1$s से. बाद</string>
+    <string name="maint_alarm_received_inexact">असटीक वेकअप अलार्म मिला, तय समय के %1$s से. बाद</string>
     <string name="layout___report_issue">बग या समस्या बताएं</string>
     <string name="layout___share_crash_report">क्रैश रिपोर्ट शेयर करें (!इसमें निजी डेटा हो सकता है!)</string>
     <string name="layout___reveal_passwords">पासवर्ड दिखाएं</string>

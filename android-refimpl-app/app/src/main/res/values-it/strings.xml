@@ -299,6 +299,13 @@
     <string name="add_public_group_failed">La creazione di un gruppo pubblico è fallita</string>
     <string name="layout___group_name">Nome del gruppo</string>
     <string name="layout___audio_roundtrip_test_start">Test di latenza audio</string>
+    <string name="maint_test_exact_alarm">Prova sveglia di risveglio esatta</string>
+    <string name="maint_test_inexact_alarm">Prova sveglia di risveglio inesatta</string>
+    <string name="maint_alarm_set_exact">Sveglia esatta impostata, dovrebbe arrivare tra 10 secondi</string>
+    <string name="maint_alarm_set_inexact">Sveglia inesatta impostata, può richiedere qualche minuto</string>
+    <string name="maint_alarm_exact_not_allowed">Le sveglie esatte non sono consentite. Attiva \"Sveglie e promemoria\" per questa app.</string>
+    <string name="maint_alarm_received_exact">Sveglia di risveglio esatta ricevuta, %1$s s dopo l\'ora prevista</string>
+    <string name="maint_alarm_received_inexact">Sveglia di risveglio inesatta ricevuta, %1$s s dopo l\'ora prevista</string>
     <string name="join_public_group_activity_warning">Avvertimento:
 \nl\'adesione a un gruppo pubblico tramite ID gruppo non funziona ancora in modo affidabile!!</string>
     <string name="add_private_group_success">Hai creato un gruppo privato</string>

@@ -412,6 +412,13 @@
     <string name="layout___iobrowser_start">versleutelde opslag bekijken</string>
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___audio_roundtrip_test_start">Audiolatentietest</string>
+    <string name="maint_test_exact_alarm">Exact wekalarm testen</string>
+    <string name="maint_test_inexact_alarm">Onnauwkeurig wekalarm testen</string>
+    <string name="maint_alarm_set_exact">Exact alarm ingesteld, het zou binnen 10 seconden moeten komen</string>
+    <string name="maint_alarm_set_inexact">Onnauwkeurig alarm ingesteld, dit kan enkele minuten duren</string>
+    <string name="maint_alarm_exact_not_allowed">Exacte alarmen zijn niet toegestaan. Zet \"Wekkers en herinneringen\" aan voor deze app.</string>
+    <string name="maint_alarm_received_exact">Exact wekalarm ontvangen, %1$s s na de geplande tijd</string>
+    <string name="maint_alarm_received_inexact">Onnauwkeurig wekalarm ontvangen, %1$s s na de geplande tijd</string>
     <string name="layout___report_issue">fout of probleem melden</string>
     <string name="layout___export_tox_savedata_unsecure">tox savedata exporteren *onveilig*</string>
     <string name="layout___im_port_tox_savadata_unsecure">TOX SAVEDATA IMPORTEREN *ONVEILIG*</string>

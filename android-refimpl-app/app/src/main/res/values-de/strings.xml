@@ -302,6 +302,13 @@
     <string name="pref_title_mic_gain_factor_toggle">Mikrofonlautstärke senken</string>
     <string name="layout___group_id">Gruppen-ID</string>
     <string name="layout___audio_roundtrip_test_start">Audio-Latenztest</string>
+    <string name="maint_test_exact_alarm">Genauen Weckalarm testen</string>
+    <string name="maint_test_inexact_alarm">Ungenauen Weckalarm testen</string>
+    <string name="maint_alarm_set_exact">Genauer Alarm gesetzt, er sollte in 10 Sekunden kommen</string>
+    <string name="maint_alarm_set_inexact">Ungenauer Alarm gesetzt, das kann einige Minuten dauern</string>
+    <string name="maint_alarm_exact_not_allowed">Genaue Alarme sind nicht erlaubt. Schalte \"Wecker und Erinnerungen\" für diese App ein.</string>
+    <string name="maint_alarm_received_exact">Genauer Weckalarm empfangen, %1$s s nach der geplanten Zeit</string>
+    <string name="maint_alarm_received_inexact">Ungenauer Weckalarm empfangen, %1$s s nach der geplanten Zeit</string>
     <string name="pref_description_allow_open_encrypted_file_via_intent">Anderen Apps erlauben, Dateien direkt aus dem verschlüsselten Speicher von TRIfA zu öffnen.\n\nWarnung: Eine bösartige App könnte so andere Dateien in deinem verschlüsselten Speicher lesen. Nur bei Bedarf aktivieren.</string>
     <string name="MainActivity_join_trifa_groupchat">Info-Gruppe beitreten</string>
     <string name="layout___delete_group_system_msgs">Systemnachrichten löschen</string>

@@ -412,6 +412,13 @@
     <string name="layout___iobrowser_start">एन्क्रिप्टेड स्टोरेज पाहा</string>
     <string name="layout___toxprofiler_start">Tox प्रोफायलर</string>
     <string name="layout___audio_roundtrip_test_start">ऑडिओ विलंब चाचणी</string>
+    <string name="maint_test_exact_alarm">अचूक वेकअप अलार्म तपासा</string>
+    <string name="maint_test_inexact_alarm">अनचूक वेकअप अलार्म तपासा</string>
+    <string name="maint_alarm_set_exact">अचूक अलार्म सेट केला, तो 10 सेकंदांत यायला हवा</string>
+    <string name="maint_alarm_set_inexact">अनचूक अलार्म सेट केला, याला काही मिनिटे लागू शकतात</string>
+    <string name="maint_alarm_exact_not_allowed">अचूक अलार्मना परवानगी नाही. या अॅपसाठी \"अलार्म आणि रिमाइंडर\" चालू करा.</string>
+    <string name="maint_alarm_received_exact">अचूक वेकअप अलार्म मिळाला, नियोजित वेळेनंतर %1$s से.</string>
+    <string name="maint_alarm_received_inexact">अनचूक वेकअप अलार्म मिळाला, नियोजित वेळेनंतर %1$s से.</string>
     <string name="layout___report_issue">बग किंवा अडचण कळवा</string>
     <string name="layout___export_tox_savedata_unsecure">tox savedata निर्यात *असुरक्षित*</string>
     <string name="layout___im_port_tox_savadata_unsecure">TOX SAVEDATA आयात *असुरक्षित*</string>

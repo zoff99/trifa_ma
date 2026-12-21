@@ -183,6 +183,13 @@
     <string name="layout___export_tox_savedata_unsecure">wyeksportuj zachowane dane tox *niebezpieczne*</string>
     <string name="layout___iobrowser_start">przeglądaj Magazyn zaszyfrowany</string>
     <string name="layout___audio_roundtrip_test_start">Testuj opóźnienia Audio</string>
+    <string name="maint_test_exact_alarm">Testuj dokładny alarm wybudzenia</string>
+    <string name="maint_test_inexact_alarm">Testuj niedokładny alarm wybudzenia</string>
+    <string name="maint_alarm_set_exact">Dokładny alarm ustawiony, powinien nadejść za 10 sekund</string>
+    <string name="maint_alarm_set_inexact">Niedokładny alarm ustawiony, może to potrwać kilka minut</string>
+    <string name="maint_alarm_exact_not_allowed">Dokładne alarmy są niedozwolone. Włącz \"Alarmy i przypomnienia\" dla tej aplikacji.</string>
+    <string name="maint_alarm_received_exact">Odebrano dokładny alarm wybudzenia, %1$s s po zaplanowanym czasie</string>
+    <string name="maint_alarm_received_inexact">Odebrano niedokładny alarm wybudzenia, %1$s s po zaplanowanym czasie</string>
     <string name="layout___im_port_tox_savadata_unsecure">zaimportuj zapisane dane tox *niebezpieczne*</string>
     <string name="layout___remove_own_relay">usuń własny Węzeł</string>
     <string name="layout___load_network_connections">załaduj połączenia sieciowe</string>

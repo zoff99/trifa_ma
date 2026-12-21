@@ -272,6 +272,13 @@
 \nA participação em um Grupo Público via ID de Grupo não está funcionando ainda de forma confiável!!</string>
     <string name="layout___load_network_connections">carregar conexões de rede</string>
     <string name="layout___audio_roundtrip_test_start">Teste de Latência de Áudio</string>
+    <string name="maint_test_exact_alarm">Testar alarme de despertar exato</string>
+    <string name="maint_test_inexact_alarm">Testar alarme de despertar inexato</string>
+    <string name="maint_alarm_set_exact">Alarme exato definido, deve chegar em 10 segundos</string>
+    <string name="maint_alarm_set_inexact">Alarme inexato definido, pode levar alguns minutos</string>
+    <string name="maint_alarm_exact_not_allowed">Alarmes exatos não são permitidos. Ative \"Alarmes e lembretes\" para este app.</string>
+    <string name="maint_alarm_received_exact">Alarme de despertar exato recebido, %1$s s após o horário previsto</string>
+    <string name="maint_alarm_received_inexact">Alarme de despertar inexato recebido, %1$s s após o horário previsto</string>
     <string name="pref_title_mic_gain_factor_toggle">Reduzir volume do microfone</string>
     <string name="pref_description_mic_gain_factor_toggle">Se o seu microfone for alto ou sensível demais, ative isto para que o controle de ganho acima diminua o volume em vez de aumentar.</string>
     <string name="MainActivity_join_trifa_groupchat">Participe do Grupo de Informações</string>

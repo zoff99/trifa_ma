@@ -304,6 +304,13 @@
 \n¡¡El ingreso a un Grupo Público a través del ID de Grupo no está funcionando todavía de manera fiable!!</string>
     <string name="layout___load_network_connections">cargar las conexiones de red</string>
     <string name="layout___audio_roundtrip_test_start">Prueba de la latencia del audio</string>
+    <string name="maint_test_exact_alarm">Probar alarma de activación exacta</string>
+    <string name="maint_test_inexact_alarm">Probar alarma de activación inexacta</string>
+    <string name="maint_alarm_set_exact">Alarma exacta programada, debería llegar en 10 segundos</string>
+    <string name="maint_alarm_set_inexact">Alarma inexacta programada, puede tardar unos minutos</string>
+    <string name="maint_alarm_exact_not_allowed">Las alarmas exactas no están permitidas. Activa \"Alarmas y recordatorios\" para esta app.</string>
+    <string name="maint_alarm_received_exact">Alarma de activación exacta recibida, %1$s s después de la hora prevista</string>
+    <string name="maint_alarm_received_inexact">Alarma de activación inexacta recibida, %1$s s después de la hora prevista</string>
     <string name="pref_title_mic_gain_factor_toggle">Bajar volumen del micrófono</string>
     <string name="pref_description_mic_gain_factor_toggle">Si tu micrófono es demasiado fuerte o sensible, activa esto para que el control de ganancia de arriba baje el volumen en vez de subirlo.</string>
     <string name="MainActivity_join_trifa_groupchat">Únete al Grupo de Información</string>

@@ -425,6 +425,13 @@
     <string name="layout___iobrowser_start">bla i kryptert lagring</string>
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___audio_roundtrip_test_start">Lydforsinkelsestest</string>
+    <string name="maint_test_exact_alarm">Test nøyaktig vekkealarm</string>
+    <string name="maint_test_inexact_alarm">Test unøyaktig vekkealarm</string>
+    <string name="maint_alarm_set_exact">Nøyaktig alarm satt, den bør komme om 10 sekunder</string>
+    <string name="maint_alarm_set_inexact">Unøyaktig alarm satt, det kan ta noen minutter</string>
+    <string name="maint_alarm_exact_not_allowed">Nøyaktige alarmer er ikke tillatt. Slå på \"Alarmer og påminnelser\" for denne appen.</string>
+    <string name="maint_alarm_received_exact">Nøyaktig vekkealarm mottatt, %1$s s etter planlagt tid</string>
+    <string name="maint_alarm_received_inexact">Unøyaktig vekkealarm mottatt, %1$s s etter planlagt tid</string>
     <string name="layout___report_issue">rapporter feil eller problem</string>
     <string name="layout___export_tox_savedata_unsecure">eksporter tox savedata *usikkert*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IMPORTER TOX SAVEDATA *USIKKERT*</string>

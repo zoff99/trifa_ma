@@ -276,6 +276,13 @@
     <string name="layout___group_id">Group ID</string>
     <string name="layout___report_issue">Съобщаване за дефект или проблем</string>
     <string name="layout___audio_roundtrip_test_start">Проверка на забавянето на звука</string>
+    <string name="maint_test_exact_alarm">Тест на точна аларма за събуждане</string>
+    <string name="maint_test_inexact_alarm">Тест на неточна аларма за събуждане</string>
+    <string name="maint_alarm_set_exact">Точната аларма е зададена, трябва да дойде след 10 секунди</string>
+    <string name="maint_alarm_set_inexact">Неточната аларма е зададена, може да отнеме няколко минути</string>
+    <string name="maint_alarm_exact_not_allowed">Точните аларми не са разрешени. Включете \"Аларми и напомняния\" за това приложение.</string>
+    <string name="maint_alarm_received_exact">Точната аларма за събуждане е получена, %1$s с след планираното време</string>
+    <string name="maint_alarm_received_inexact">Неточната аларма за събуждане е получена, %1$s с след планираното време</string>
     <string name="layout___create_new_public_group">Създаване на отворена група</string>
     <string name="layout___load_network_connections">Зареждане на мрежовите връзки</string>
     <string name="layout___create_new_private_group">Създаване на затворена група</string>

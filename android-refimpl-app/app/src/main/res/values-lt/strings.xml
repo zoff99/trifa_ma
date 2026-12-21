@@ -271,6 +271,13 @@
     <string name="layout___load_network_connections">įkelti tinklo ryšius</string>
     <string name="join_public_group_activity_warning">Įspėjimas:\nprisijungimas prie viešos grupės pagal grupės ID dar veikia nepatikimai!!</string>
     <string name="layout___audio_roundtrip_test_start">Garso delsos testas</string>
+    <string name="maint_test_exact_alarm">Tikrinti tikslų žadinimo signalą</string>
+    <string name="maint_test_inexact_alarm">Tikrinti netikslų žadinimo signalą</string>
+    <string name="maint_alarm_set_exact">Tikslus signalas nustatytas, jis turėtų ateiti po 10 sekundžių</string>
+    <string name="maint_alarm_set_inexact">Netikslus signalas nustatytas, tai gali užtrukti kelias minutes</string>
+    <string name="maint_alarm_exact_not_allowed">Tikslūs signalai neleidžiami. Įjunkite \"Signalai ir priminimai\" šiai programai.</string>
+    <string name="maint_alarm_received_exact">Tikslus žadinimo signalas gautas, %1$s s po numatyto laiko</string>
+    <string name="maint_alarm_received_inexact">Netikslus žadinimo signalas gautas, %1$s s po numatyto laiko</string>
     <string name="layout___full_export">Pilnas eksportas (viskas į zip)</string>
     <string name="layout___full_import">Pilnas importas (atkurti viską iš zip)</string>
     <string name="full_import_confirm_title">Pilnas importas</string>

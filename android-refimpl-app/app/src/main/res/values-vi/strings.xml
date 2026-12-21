@@ -412,6 +412,13 @@
     <string name="layout___iobrowser_start">duyệt bộ nhớ mã hóa</string>
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___audio_roundtrip_test_start">Thử độ trễ âm thanh</string>
+    <string name="maint_test_exact_alarm">Thử báo thức đánh thức chính xác</string>
+    <string name="maint_test_inexact_alarm">Thử báo thức đánh thức không chính xác</string>
+    <string name="maint_alarm_set_exact">Đã đặt báo thức chính xác, nó sẽ đến sau 10 giây</string>
+    <string name="maint_alarm_set_inexact">Đã đặt báo thức không chính xác, có thể mất vài phút</string>
+    <string name="maint_alarm_exact_not_allowed">Không được phép dùng báo thức chính xác. Hãy bật \"Báo thức và lời nhắc\" cho ứng dụng này.</string>
+    <string name="maint_alarm_received_exact">Đã nhận báo thức đánh thức chính xác, %1$s giây sau thời gian dự kiến</string>
+    <string name="maint_alarm_received_inexact">Đã nhận báo thức đánh thức không chính xác, %1$s giây sau thời gian dự kiến</string>
     <string name="layout___report_issue">báo lỗi hoặc vấn đề</string>
     <string name="layout___export_tox_savedata_unsecure">xuất tox savedata *không an toàn*</string>
     <string name="layout___im_port_tox_savadata_unsecure">NHẬP TOX SAVEDATA *KHÔNG AN TOÀN*</string>

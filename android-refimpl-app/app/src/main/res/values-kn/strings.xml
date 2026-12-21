@@ -479,6 +479,13 @@
     <string name="outgoing_path_migration_error_message">ಕಳುಹಿಸುವ ಫೈಲ್ ಪಥ ಬದಲಿಸಲಾಗಲಿಲ್ಲ: %1$s</string>
     <string name="layout___toxprofiler_start">Tox ಪ್ರೊಫೈಲರ್</string>
     <string name="layout___audio_roundtrip_test_start">ಆಡಿಯೋ ವಿಳಂಬ ಪರೀಕ್ಷೆ</string>
+    <string name="maint_test_exact_alarm">ನಿಖರ ಎಚ್ಚರಿಕೆ ಅಲಾರಂ ಪರೀಕ್ಷಿಸಿ</string>
+    <string name="maint_test_inexact_alarm">ಅನಿಖರ ಎಚ್ಚರಿಕೆ ಅಲಾರಂ ಪರೀಕ್ಷಿಸಿ</string>
+    <string name="maint_alarm_set_exact">ನಿಖರ ಅಲಾರಂ ಹೊಂದಿಸಲಾಗಿದೆ, ಇದು 10 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಬರಬೇಕು</string>
+    <string name="maint_alarm_set_inexact">ಅನಿಖರ ಅಲಾರಂ ಹೊಂದಿಸಲಾಗಿದೆ, ಇದಕ್ಕೆ ಕೆಲವು ನಿಮಿಷಗಳು ಬೇಕಾಗಬಹುದು</string>
+    <string name="maint_alarm_exact_not_allowed">ನಿಖರ ಅಲಾರಂಗಳಿಗೆ ಅನುಮತಿ ಇಲ್ಲ. ಈ ಆ್ಯಪ್‌ಗೆ \"ಅಲಾರಂಗಳು ಮತ್ತು ಜ್ಞಾಪನೆಗಳು\" ಆನ್ ಮಾಡಿ.</string>
+    <string name="maint_alarm_received_exact">ನಿಖರ ಎಚ್ಚರಿಕೆ ಅಲಾರಂ ಬಂದಿದೆ, ಯೋಜಿತ ಸಮಯಕ್ಕಿಂತ %1$s ಸೆ ನಂತರ</string>
+    <string name="maint_alarm_received_inexact">ಅನಿಖರ ಎಚ್ಚರಿಕೆ ಅಲಾರಂ ಬಂದಿದೆ, ಯೋಜಿತ ಸಮಯಕ್ಕಿಂತ %1$s ಸೆ ನಂತರ</string>
     <string name="layout___report_issue">ದೋಷ ಅಥವಾ ಸಮಸ್ಯೆ ವರದಿ</string>
     <string name="layout___share_crash_report">ಕ್ರ್ಯಾಶ್ ವರದಿ ಹಂಚಿ (!ಖಾಸಗಿ ಡೇಟಾ ಇರಬಹುದು!)</string>
     <string name="layout___reveal_passwords">ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ</string>

@@ -320,6 +320,13 @@
     <string name="MainActivity_join_trifa_groupchat">Присоединиться к Инфо-Группе</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">долгое нажатие для записи аудиосообщения</string>
     <string name="layout___audio_roundtrip_test_start">Тест задержки звука</string>
+    <string name="maint_test_exact_alarm">Проверить точный будильник пробуждения</string>
+    <string name="maint_test_inexact_alarm">Проверить неточный будильник пробуждения</string>
+    <string name="maint_alarm_set_exact">Точный будильник установлен, он должен сработать через 10 секунд</string>
+    <string name="maint_alarm_set_inexact">Неточный будильник установлен, это может занять несколько минут</string>
+    <string name="maint_alarm_exact_not_allowed">Точные будильники не разрешены. Включите \"Будильники и напоминания\" для этого приложения.</string>
+    <string name="maint_alarm_received_exact">Точный будильник пробуждения получен, через %1$s с после запланированного времени</string>
+    <string name="maint_alarm_received_inexact">Неточный будильник пробуждения получен, через %1$s с после запланированного времени</string>
     <string name="layout___report_issue">Сообщить о баге или проблеме</string>
     <string name="layout___reveal_passwords">Показать пароли</string>
     <string name="layout___delete_group_system_msgs">Удалить системные сообщения</string>

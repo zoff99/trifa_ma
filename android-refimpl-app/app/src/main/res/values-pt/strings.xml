@@ -245,6 +245,13 @@
     <string name="join_group_activity_join">Entrar no Grupo</string>
     <string name="layout___add_friend">Adicionar Amigo</string>
     <string name="layout___audio_roundtrip_test_start">Teste de Latência de Áudio</string>
+    <string name="maint_test_exact_alarm">Testar alarme de despertar exato</string>
+    <string name="maint_test_inexact_alarm">Testar alarme de despertar inexato</string>
+    <string name="maint_alarm_set_exact">Alarme exato definido, deve chegar dentro de 10 segundos</string>
+    <string name="maint_alarm_set_inexact">Alarme inexato definido, pode demorar alguns minutos</string>
+    <string name="maint_alarm_exact_not_allowed">Os alarmes exatos não são permitidos. Ative \"Alarmes e lembretes\" para esta app.</string>
+    <string name="maint_alarm_received_exact">Alarme de despertar exato recebido, %1$s s após a hora prevista</string>
+    <string name="maint_alarm_received_inexact">Alarme de despertar inexato recebido, %1$s s após a hora prevista</string>
     <string name="layout___load_network_connections">carregar conexões de rede</string>
     <string name="pref_title_mic_gain_factor_toggle">Reduzir volume do microfone</string>
     <string name="pref_description_mic_gain_factor_toggle">Se o microfone for demasiado alto ou sensível, ative isto para que o controlo de ganho acima baixe o volume em vez de o subir.</string>

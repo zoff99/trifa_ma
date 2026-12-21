@@ -417,6 +417,13 @@
     <string name="layout___iobrowser_start">переглянути шифроване сховище</string>
     <string name="layout___toxprofiler_start">Профайлер Tox</string>
     <string name="layout___audio_roundtrip_test_start">Тест затримки звуку</string>
+    <string name="maint_test_exact_alarm">Перевірити точний будильник пробудження</string>
+    <string name="maint_test_inexact_alarm">Перевірити неточний будильник пробудження</string>
+    <string name="maint_alarm_set_exact">Точний будильник встановлено, він має спрацювати через 10 секунд</string>
+    <string name="maint_alarm_set_inexact">Неточний будильник встановлено, це може зайняти кілька хвилин</string>
+    <string name="maint_alarm_exact_not_allowed">Точні будильники не дозволені. Увімкніть \"Будильники й нагадування\" для цього застосунку.</string>
+    <string name="maint_alarm_received_exact">Точний будильник пробудження отримано, через %1$s с після запланованого часу</string>
+    <string name="maint_alarm_received_inexact">Неточний будильник пробудження отримано, через %1$s с після запланованого часу</string>
     <string name="layout___report_issue">повідомити про помилку</string>
     <string name="layout___export_tox_savedata_unsecure">експорт tox savedata *небезпечно*</string>
     <string name="layout___im_port_tox_savadata_unsecure">ІМПОРТ TOX SAVEDATA *НЕБЕЗПЕЧНО*</string>

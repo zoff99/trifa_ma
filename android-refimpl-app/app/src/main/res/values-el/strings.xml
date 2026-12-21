@@ -445,6 +445,13 @@
     <string name="outgoing_path_migration_error_message">Αδύνατη η μετατροπή των διαδρομών: %1$s</string>
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___audio_roundtrip_test_start">Τεστ καθυστέρησης ήχου</string>
+    <string name="maint_test_exact_alarm">Δοκιμή ακριβούς ξυπνητηριού αφύπνισης</string>
+    <string name="maint_test_inexact_alarm">Δοκιμή μη ακριβούς ξυπνητηριού αφύπνισης</string>
+    <string name="maint_alarm_set_exact">Ορίστηκε ακριβές ξυπνητήρι, θα πρέπει να έρθει σε 10 δευτερόλεπτα</string>
+    <string name="maint_alarm_set_inexact">Ορίστηκε μη ακριβές ξυπνητήρι, μπορεί να πάρει μερικά λεπτά</string>
+    <string name="maint_alarm_exact_not_allowed">Τα ακριβή ξυπνητήρια δεν επιτρέπονται. Ενεργοποιήστε \"Ξυπνητήρια και υπενθυμίσεις\" για αυτή την εφαρμογή.</string>
+    <string name="maint_alarm_received_exact">Λήφθηκε ακριβές ξυπνητήρι αφύπνισης, %1$s δ μετά τον προγραμματισμένο χρόνο</string>
+    <string name="maint_alarm_received_inexact">Λήφθηκε μη ακριβές ξυπνητήρι αφύπνισης, %1$s δ μετά τον προγραμματισμένο χρόνο</string>
     <string name="layout___report_issue">αναφορά σφάλματος</string>
     <string name="layout___share_crash_report">κοινοποίηση αναφοράς σφάλματος (!ίσως περιέχει ιδιωτικά δεδομένα!)</string>
     <string name="layout___reveal_passwords">εμφάνιση κωδικών</string>

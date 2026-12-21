@@ -413,6 +413,13 @@
     <string name="layout___iobrowser_start">暗号化ストレージを見る</string>
     <string name="layout___toxprofiler_start">Tox プロファイラ</string>
     <string name="layout___audio_roundtrip_test_start">音声遅延テスト</string>
+    <string name="maint_test_exact_alarm">正確なウェイクアップアラームをテスト</string>
+    <string name="maint_test_inexact_alarm">不正確なウェイクアップアラームをテスト</string>
+    <string name="maint_alarm_set_exact">正確なアラームを設定しました。10秒後に届くはずです</string>
+    <string name="maint_alarm_set_inexact">不正確なアラームを設定しました。数分かかることがあります</string>
+    <string name="maint_alarm_exact_not_allowed">正確なアラームは許可されていません。このアプリの「アラームとリマインダー」をオンにしてください。</string>
+    <string name="maint_alarm_received_exact">正確なウェイクアップアラームを受信しました（予定時刻から %1$s 秒後）</string>
+    <string name="maint_alarm_received_inexact">不正確なウェイクアップアラームを受信しました（予定時刻から %1$s 秒後）</string>
     <string name="layout___report_issue">不具合を報告</string>
     <string name="layout___export_tox_savedata_unsecure">tox savedata をエクスポート *危険*</string>
     <string name="layout___im_port_tox_savadata_unsecure">TOX SAVEDATA をインポート *危険*</string>

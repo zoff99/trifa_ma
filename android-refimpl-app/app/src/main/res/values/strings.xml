@@ -543,6 +543,14 @@
     <string name="layout___iobrowser_start">browse encrypted Storage</string>
     <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___audio_roundtrip_test_start">Audio Latency Test</string>
+    <!-- maintenance: wakeup alarm test -->
+    <string name="maint_test_exact_alarm">Test exact wakeup alarm</string>
+    <string name="maint_test_inexact_alarm">Test inexact wakeup alarm</string>
+    <string name="maint_alarm_set_exact">Exact alarm set, it should arrive in 10 seconds</string>
+    <string name="maint_alarm_set_inexact">Inexact alarm set, it can take a few minutes</string>
+    <string name="maint_alarm_exact_not_allowed">Exact alarms are not allowed. Turn on \"Alarms and reminders\" for this app.</string>
+    <string name="maint_alarm_received_exact">Exact wakeup alarm received, %1$s s after the planned time</string>
+    <string name="maint_alarm_received_inexact">Inexact wakeup alarm received, %1$s s after the planned time</string>
     <string name="layout___report_issue">report a bug or issue</string>
     <string name="layout___export_tox_savedata_unsecure">export tox savedata *unsecure*</string>
     <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA *UNSECURE*</string>

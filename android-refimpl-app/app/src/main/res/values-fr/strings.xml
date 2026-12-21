@@ -309,6 +309,13 @@
 \nrejoindre un groupe public via l\'ID du groupe ne fonctionne pas encore de manière fiable ! !</string>
     <string name="layout___load_network_connections">charger les connexions réseau</string>
     <string name="layout___audio_roundtrip_test_start">Test de latence audio</string>
+    <string name="maint_test_exact_alarm">Tester l\'alarme de réveil exacte</string>
+    <string name="maint_test_inexact_alarm">Tester l\'alarme de réveil inexacte</string>
+    <string name="maint_alarm_set_exact">Alarme exacte programmée, elle devrait arriver dans 10 secondes</string>
+    <string name="maint_alarm_set_inexact">Alarme inexacte programmée, cela peut prendre quelques minutes</string>
+    <string name="maint_alarm_exact_not_allowed">Les alarmes exactes ne sont pas autorisées. Activez \"Alarmes et rappels\" pour cette application.</string>
+    <string name="maint_alarm_received_exact">Alarme de réveil exacte reçue, %1$s s après l\'heure prévue</string>
+    <string name="maint_alarm_received_inexact">Alarme de réveil inexacte reçue, %1$s s après l\'heure prévue</string>
     <string name="pref_title_mic_gain_factor_toggle">Baisser le volume du micro</string>
     <string name="pref_description_mic_gain_factor_toggle">Si votre micro est trop fort ou trop sensible, activez ceci : le curseur de gain ci-dessus baisse alors le volume au lieu de l\'augmenter.</string>
     <string name="MainActivity_join_trifa_groupchat">Rejoindre le groupe d\'informations</string>

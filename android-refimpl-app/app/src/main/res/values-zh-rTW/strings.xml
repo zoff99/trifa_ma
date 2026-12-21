@@ -412,6 +412,13 @@
     <string name="layout___iobrowser_start">瀏覽加密儲存空間</string>
     <string name="layout___toxprofiler_start">Tox 分析器</string>
     <string name="layout___audio_roundtrip_test_start">音訊延遲測試</string>
+    <string name="maint_test_exact_alarm">測試精確喚醒鬧鐘</string>
+    <string name="maint_test_inexact_alarm">測試非精確喚醒鬧鐘</string>
+    <string name="maint_alarm_set_exact">已設定精確鬧鐘，應在 10 秒後到達</string>
+    <string name="maint_alarm_set_inexact">已設定非精確鬧鐘，可能需要幾分鐘</string>
+    <string name="maint_alarm_exact_not_allowed">不允許使用精確鬧鐘。請為此應用程式開啟「鬧鐘和提醒」。</string>
+    <string name="maint_alarm_received_exact">已收到精確喚醒鬧鐘，比預定時間晚 %1$s 秒</string>
+    <string name="maint_alarm_received_inexact">已收到非精確喚醒鬧鐘，比預定時間晚 %1$s 秒</string>
     <string name="layout___report_issue">回報錯誤或問題</string>
     <string name="layout___export_tox_savedata_unsecure">匯出 tox savedata *不安全*</string>
     <string name="layout___im_port_tox_savadata_unsecure">匯入 TOX SAVEDATA *不安全*</string>

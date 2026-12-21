@@ -306,6 +306,13 @@
     <string name="join_public_group_activity_warning">Uyarı:
 \nGrup kimliği aracılığıyla bir Genel Gruba katılmak henüz güvenilir bir şekilde çalışmıyor!!</string>
     <string name="layout___audio_roundtrip_test_start">Ses Gecikme Testi</string>
+    <string name="maint_test_exact_alarm">Tam zamanlı uyandırma alarmını test et</string>
+    <string name="maint_test_inexact_alarm">Tam zamanlı olmayan uyandırma alarmını test et</string>
+    <string name="maint_alarm_set_exact">Tam zamanlı alarm kuruldu, 10 saniye içinde gelmesi gerekir</string>
+    <string name="maint_alarm_set_inexact">Tam zamanlı olmayan alarm kuruldu, birkaç dakika sürebilir</string>
+    <string name="maint_alarm_exact_not_allowed">Tam zamanlı alarmlara izin verilmiyor. Bu uygulama için \"Alarmlar ve hatırlatıcılar\" seçeneğini açın.</string>
+    <string name="maint_alarm_received_exact">Tam zamanlı uyandırma alarmı alındı, planlanan zamandan %1$s sn sonra</string>
+    <string name="maint_alarm_received_inexact">Tam zamanlı olmayan uyandırma alarmı alındı, planlanan zamandan %1$s sn sonra</string>
     <string name="pref_title_mic_gain_factor_toggle">Mikrofon sesini azalt</string>
     <string name="pref_description_mic_gain_factor_toggle">Mikrofonunuz çok yüksek veya hassassa bunu açın; yukarıdaki kazanç kaydırıcısı sesi artırmak yerine azaltır.</string>
     <string name="MainActivity_join_trifa_groupchat">Bilgi Grubuna Katıl</string>
