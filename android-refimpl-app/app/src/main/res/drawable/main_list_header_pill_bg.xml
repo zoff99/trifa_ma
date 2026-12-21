@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Your own status (available, away, busy) as a pill in the main list header. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/main_list_header_pill" />
+    <corners android:radius="14dp" />
+</shape>
