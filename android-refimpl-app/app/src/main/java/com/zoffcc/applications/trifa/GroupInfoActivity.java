@@ -703,7 +703,7 @@ public class GroupInfoActivity extends AppCompatActivity
                 {
                     start_myname = my_new_name;
                     tox_group_self_set_name(tox_group_by_groupid__wrapper(group_id),
-                                                      my_new_name);  // kept for side effects (was assigned to unused variable "res")
+                                                      my_new_name);
                     update_savedata_file_wrapper();
                 }
             }
@@ -722,7 +722,7 @@ public class GroupInfoActivity extends AppCompatActivity
                     start_peer_limit = new_peer_limit;
 
                     tox_group_founder_set_peer_limit(tox_group_by_groupid__wrapper(group_id),
-                                                      Integer.parseInt(new_peer_limit));  // kept for side effects (was assigned to unused variable "res")
+                                                      Integer.parseInt(new_peer_limit));
                     update_savedata_file_wrapper();
                 }
             }
