@@ -737,7 +737,6 @@
     <string name="chat_last_seen">Был(а) %1$s</string>
     <string name="chat_last_seen_just_now">Был(а) только что</string>
     <string name="chat_never_seen">Не появлялся</string>
-    <string name="chat_just_now">сейчас</string>
     <string name="chat_call_audio_title">Звонить %1$s?</string>
     <string name="chat_call_audio_message">Начать аудиозвонок с этим другом.</string>
     <string name="chat_call_video_title">Видеозвонок %1$s?</string>

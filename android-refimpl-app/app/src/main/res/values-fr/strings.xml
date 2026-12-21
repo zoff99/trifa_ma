@@ -736,7 +736,6 @@
     <string name="chat_last_seen">Vu %1$s</string>
     <string name="chat_last_seen_just_now">Vu à l\'instant</string>
     <string name="chat_never_seen">Jamais vu</string>
-    <string name="chat_just_now">maint.</string>
     <string name="chat_call_audio_title">Appeler %1$s ?</string>
     <string name="chat_call_audio_message">Lancer un appel audio avec cet ami.</string>
     <string name="chat_call_video_title">Visio %1$s ?</string>

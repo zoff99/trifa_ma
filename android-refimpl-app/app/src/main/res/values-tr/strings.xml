@@ -731,7 +731,6 @@
     <string name="chat_last_seen">Görüldü %1$s</string>
     <string name="chat_last_seen_just_now">Az önce görüldü</string>
     <string name="chat_never_seen">Hiç görülmedi</string>
-    <string name="chat_just_now">şimdi</string>
     <string name="chat_call_audio_title">%1$s aransın mı?</string>
     <string name="chat_call_audio_message">Bu arkadaşla sesli arama başlat.</string>
     <string name="chat_call_video_title">%1$s görüntülü?</string>

@@ -704,7 +704,6 @@
     <string name="chat_last_seen">பார்த்தது %1$s</string>
     <string name="chat_last_seen_just_now">இப்போது பார்த்தது</string>
     <string name="chat_never_seen">பார்க்கவில்லை</string>
-    <string name="chat_just_now">இப்போது</string>
     <string name="chat_call_audio_title">%1$s அழைக்கவா?</string>
     <string name="chat_call_audio_message">இந்த நண்பருடன் குரல் அழைப்பு தொடங்கு.</string>
     <string name="chat_call_video_title">%1$s வீடியோ?</string>

@@ -726,7 +726,6 @@
     <string name="chat_last_seen">دیده شد %1$s</string>
     <string name="chat_last_seen_just_now">همین الان دیده شد</string>
     <string name="chat_never_seen">هرگز دیده نشده</string>
-    <string name="chat_just_now">الان</string>
     <string name="chat_call_audio_title">تماس با %1$s؟</string>
     <string name="chat_call_audio_message">شروع تماس صوتی با این دوست.</string>
     <string name="chat_call_video_title">تماس تصویری %1$s؟</string>

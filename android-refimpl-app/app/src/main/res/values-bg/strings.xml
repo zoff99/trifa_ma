@@ -704,7 +704,6 @@
     <string name="chat_last_seen">Видян %1$s</string>
     <string name="chat_last_seen_just_now">Видян току-що</string>
     <string name="chat_never_seen">Не е виждан</string>
-    <string name="chat_just_now">сега</string>
     <string name="chat_call_audio_title">Обаждане на %1$s?</string>
     <string name="chat_call_audio_message">Започни аудио разговор с този приятел.</string>
     <string name="chat_call_video_title">Видео с %1$s?</string>

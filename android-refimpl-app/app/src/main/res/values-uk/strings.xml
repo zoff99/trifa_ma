@@ -712,7 +712,6 @@
     <string name="chat_last_seen">Був(ла) %1$s</string>
     <string name="chat_last_seen_just_now">Був(ла) щойно</string>
     <string name="chat_never_seen">Не з\'являвся</string>
-    <string name="chat_just_now">зараз</string>
     <string name="chat_call_audio_title">Дзвонити %1$s?</string>
     <string name="chat_call_audio_message">Почати аудіодзвінок з цим другом.</string>
     <string name="chat_call_video_title">Відео з %1$s?</string>

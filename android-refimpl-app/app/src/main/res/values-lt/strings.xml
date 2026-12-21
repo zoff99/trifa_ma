@@ -715,7 +715,6 @@
     <string name="chat_last_seen">Matytas %1$s</string>
     <string name="chat_last_seen_just_now">Ką tik matytas</string>
     <string name="chat_never_seen">Niekada nematytas</string>
-    <string name="chat_just_now">dabar</string>
     <string name="chat_call_audio_title">Skambinti %1$s?</string>
     <string name="chat_call_audio_message">Pradėti garso skambutį su šiuo draugu.</string>
     <string name="chat_call_video_title">Vaizdas su %1$s?</string>

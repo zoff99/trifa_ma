@@ -723,7 +723,6 @@
     <string name="chat_last_seen">Sedd %1$s</string>
     <string name="chat_last_seen_just_now">Sedd nyss</string>
     <string name="chat_never_seen">Aldrig sedd</string>
-    <string name="chat_just_now">nu</string>
     <string name="chat_call_audio_title">Ringa %1$s?</string>
     <string name="chat_call_audio_message">Starta ett ljudsamtal med den här vännen.</string>
     <string name="chat_call_video_title">Video med %1$s?</string>

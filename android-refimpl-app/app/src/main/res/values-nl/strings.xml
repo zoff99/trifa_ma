@@ -704,7 +704,6 @@
     <string name="chat_last_seen">Gezien %1$s</string>
     <string name="chat_last_seen_just_now">Net gezien</string>
     <string name="chat_never_seen">Nooit gezien</string>
-    <string name="chat_just_now">nu</string>
     <string name="chat_call_audio_title">%1$s bellen?</string>
     <string name="chat_call_audio_message">Een audiogesprek met deze vriend starten.</string>
     <string name="chat_call_video_title">Video met %1$s?</string>

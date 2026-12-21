@@ -737,7 +737,6 @@
     <string name="chat_last_seen">شوهد %1$s</string>
     <string name="chat_last_seen_just_now">شوهد الآن</string>
     <string name="chat_never_seen">لم يُشاهد أبدا</string>
-    <string name="chat_just_now">الآن</string>
     <string name="chat_call_audio_title">الاتصال بـ %1$s؟</string>
     <string name="chat_call_audio_message">بدء مكالمة صوتية مع هذا الصديق.</string>
     <string name="chat_call_video_title">فيديو مع %1$s؟</string>

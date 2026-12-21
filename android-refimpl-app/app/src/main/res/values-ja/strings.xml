@@ -702,7 +702,6 @@
     <string name="chat_last_seen">%1$s に確認</string>
     <string name="chat_last_seen_just_now">たった今</string>
     <string name="chat_never_seen">未確認</string>
-    <string name="chat_just_now">今</string>
     <string name="chat_call_audio_title">%1$s に発信？</string>
     <string name="chat_call_audio_message">この友達と音声通話を始めます。</string>
     <string name="chat_call_video_title">%1$s とビデオ？</string>

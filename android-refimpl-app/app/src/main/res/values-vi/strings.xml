@@ -702,7 +702,6 @@
     <string name="chat_last_seen">Thấy lúc %1$s</string>
     <string name="chat_last_seen_just_now">Vừa thấy</string>
     <string name="chat_never_seen">Chưa thấy</string>
-    <string name="chat_just_now">bây giờ</string>
     <string name="chat_call_audio_title">Gọi %1$s?</string>
     <string name="chat_call_audio_message">Bắt đầu cuộc gọi thoại với người bạn này.</string>
     <string name="chat_call_video_title">Gọi video %1$s?</string>

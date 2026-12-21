@@ -851,7 +851,6 @@
     <string name="chat_last_seen">Seen %1$s</string>
     <string name="chat_last_seen_just_now">Seen just now</string>
     <string name="chat_never_seen">Never seen</string>
-    <string name="chat_just_now">now</string>
     <string name="chat_time_minutes">%1$dm</string>
     <string name="chat_time_hours">%1$dh</string>
     <string name="chat_call_audio_title">Call %1$s?</string>

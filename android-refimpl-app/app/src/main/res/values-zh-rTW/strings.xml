@@ -702,7 +702,6 @@
     <string name="chat_last_seen">%1$s 上線過</string>
     <string name="chat_last_seen_just_now">剛剛上線</string>
     <string name="chat_never_seen">從未上線</string>
-    <string name="chat_just_now">現在</string>
     <string name="chat_call_audio_title">撥打給 %1$s？</string>
     <string name="chat_call_audio_message">與此好友開始語音通話。</string>
     <string name="chat_call_video_title">視訊通話 %1$s？</string>

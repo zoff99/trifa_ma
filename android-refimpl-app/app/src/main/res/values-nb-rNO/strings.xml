@@ -704,7 +704,6 @@
     <string name="chat_last_seen">Sett %1$s</string>
     <string name="chat_last_seen_just_now">Sett nettopp</string>
     <string name="chat_never_seen">Aldri sett</string>
-    <string name="chat_just_now">nå</string>
     <string name="chat_call_audio_title">Ringe %1$s?</string>
     <string name="chat_call_audio_message">Start et lydanrop med denne vennen.</string>
     <string name="chat_call_video_title">Video med %1$s?</string>

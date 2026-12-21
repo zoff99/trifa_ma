@@ -731,7 +731,6 @@
     <string name="chat_last_seen">Visto %1$s</string>
     <string name="chat_last_seen_just_now">Visto ora</string>
     <string name="chat_never_seen">Mai visto</string>
-    <string name="chat_just_now">ora</string>
     <string name="chat_call_audio_title">Chiamare %1$s?</string>
     <string name="chat_call_audio_message">Avvia una chiamata audio con questo amico.</string>
     <string name="chat_call_video_title">Videochiamare %1$s?</string>

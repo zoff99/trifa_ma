@@ -711,7 +711,6 @@
     <string name="chat_last_seen">Είδε %1$s</string>
     <string name="chat_last_seen_just_now">Μόλις τώρα</string>
     <string name="chat_never_seen">Ποτέ</string>
-    <string name="chat_just_now">τώρα</string>
     <string name="chat_call_audio_title">Κλήση %1$s;</string>
     <string name="chat_call_audio_message">Έναρξη κλήσης ήχου με αυτόν τον φίλο.</string>
     <string name="chat_call_video_title">Βιντεοκλήση %1$s;</string>

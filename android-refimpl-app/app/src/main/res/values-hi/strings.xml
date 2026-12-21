@@ -728,7 +728,6 @@
     <string name="chat_last_seen">देखा %1$s</string>
     <string name="chat_last_seen_just_now">अभी देखा</string>
     <string name="chat_never_seen">कभी नहीं देखा</string>
-    <string name="chat_just_now">अभी</string>
     <string name="chat_call_audio_title">%1$s को कॉल?</string>
     <string name="chat_call_audio_message">इस दोस्त से ऑडियो कॉल शुरू करें।</string>
     <string name="chat_call_video_title">%1$s वीडियो कॉल?</string>

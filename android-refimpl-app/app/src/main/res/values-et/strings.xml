@@ -704,7 +704,6 @@
     <string name="chat_last_seen">Nähtud %1$s</string>
     <string name="chat_last_seen_just_now">Just nähtud</string>
     <string name="chat_never_seen">Pole nähtud</string>
-    <string name="chat_just_now">nüüd</string>
     <string name="chat_call_audio_title">Helistada %1$s?</string>
     <string name="chat_call_audio_message">Alusta selle sõbraga helikõnet.</string>
     <string name="chat_call_video_title">Video %1$s?</string>

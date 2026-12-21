@@ -743,7 +743,6 @@
     <string name="chat_last_seen">%1$s 在线过</string>
     <string name="chat_last_seen_just_now">刚刚在线</string>
     <string name="chat_never_seen">从未在线</string>
-    <string name="chat_just_now">现在</string>
     <string name="chat_call_audio_title">呼叫 %1$s？</string>
     <string name="chat_call_audio_message">与此好友开始语音通话。</string>
     <string name="chat_call_video_title">视频呼叫 %1$s？</string>
