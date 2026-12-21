@@ -93,6 +93,8 @@ public class OwnStatusSpinnerAdapter extends ArrayAdapter<String>
         TextView label = (TextView) row.findViewById(R.id.spinner_item_text_01);
         ImageView icon = (ImageView) row.findViewById(R.id.spinner_item_icon_01);
         label.setText(objects.get(position));
+        // the list to pick your status follows the setting "font size", like the names in the main list
+        label.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, TextSizes.get(TextSizes.MAIN_SCREEN_NAME_SP));
 
         if (position == 0)
         {
