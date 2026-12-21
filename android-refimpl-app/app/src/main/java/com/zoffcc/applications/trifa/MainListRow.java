@@ -47,8 +47,8 @@ final class MainListRow
     private static final float DOT_STROKE_DP = 2.5f;
     // round corners of the grey row pills (push, relay, IP address), in dp
     private static final float CHIP_RADIUS_DP = 9f;
-    // round corners of the unread badge, in dp (the badge is 20dp high)
-    private static final float BADGE_RADIUS_DP = 10f;
+    // round corners of the unread badge, in dp (the badge is 22dp high)
+    private static final float BADGE_RADIUS_DP = 11f;
     // more unread messages than this are shown as "99+"
     static final int BADGE_MAX = 99;
     private static final String BADGE_MORE = "+";
