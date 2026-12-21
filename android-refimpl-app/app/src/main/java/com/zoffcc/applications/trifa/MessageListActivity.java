@@ -334,11 +334,6 @@ public class MessageListActivity extends AppCompatActivity
 
             setUpEmojiPopup();
 
-            new IconicsDrawable(getBaseContext()).
-                    icon(GoogleMaterial.Icon.gmd_sentiment_satisfied).
-                    color(getResources().
-                            getColor(R.color.icon_colors)).
-                    sizeDp(ICON_DP);  // kept for side effects (was assigned to unused variable "d1")
 
             ChatUI.updateEmojiButtonIcon(insert_emoji);
             // insert_emoji.setImageResource(R.drawable.emoji_ios_category_people);
@@ -2022,7 +2017,6 @@ public class MessageListActivity extends AppCompatActivity
                     {
                         if (metaCursor.moveToFirst())
                         {
-                            metaCursor.getString(0);  // kept for side effects (was assigned to unused variable "file_path")
                             int j;
                             for (j = 0; j < metaCursor.getColumnNames().length; j++)
                             {
@@ -2235,7 +2229,6 @@ public class MessageListActivity extends AppCompatActivity
             else
             {
                 DocumentFile documentFile = DocumentFile.fromSingleUri(c, uri);
-                documentFile.getName();  // kept for side effects (was assigned to unused variable "fileName")
                 // Log.i(TAG, "add_outgoing_file:documentFile:fileName=" + fileName);
                 // Log.i(TAG, "add_outgoing_file:documentFile:fileLength=" + documentFile.length());
                 file_size = documentFile.length();
@@ -2429,7 +2422,6 @@ public class MessageListActivity extends AppCompatActivity
 
             // ---------- DEBUG ----------
             Log.i(TAG, "add_outgoing_file:MM2MM:3:" + new_msg_id);
-            DBHelperMessage.__db__get_message_by_id_row(new_msg_id);  // kept for side effects (was assigned to unused variable "m_tmp")
             // Log.i(TAG, "add_outgoing_file:MM2MM:4:" + m.filetransfer_id + "::" + m_tmp);
             // ---------- DEBUG ----------
 
