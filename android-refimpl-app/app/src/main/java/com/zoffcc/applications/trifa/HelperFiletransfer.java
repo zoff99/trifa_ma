@@ -1253,16 +1253,11 @@ public class HelperFiletransfer
                 return;
             }
 
-            // 4. Build the VFS URI strictly for INCOMING files
-            final android.net.Uri uri;
-            try
+            // 4. Build the VFS URI strictly for INCOMING files (random token, no real path in it)
+            final android.net.Uri uri = IOCipherContentProvider.uri_for_vfs_path(filename_fullpath);
+            if (uri == null)
             {
-                String finalUriStr = clean_vfs_file_uri(filename_fullpath);
-                uri = android.net.Uri.parse(finalUriStr);
-            }
-            catch (Exception e)
-            {
-                Log.e(TAG, "OpenFile: Failed to build clean VFS URI", e);
+                Log.e(TAG, "OpenFile: Failed to build VFS URI");
                 Toast.makeText(context, R.string.ft_invalid_uri, Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -1284,28 +1279,6 @@ public class HelperFiletransfer
             {
             }
         }
-    }
-
-    /** Part of open_incoming_encrypted_file(): removes double slashes from the file path. */
-    private static String clean_vfs_file_uri(final String filename_fullpath) throws Exception
-    {
-        String baseUriStr = IOCipherContentProvider.FILES_URI.toString();
-        if (!baseUriStr.endsWith("/"))
-        {
-            baseUriStr += "/";
-        }
-
-        String pathStr = filename_fullpath;
-        if (pathStr.startsWith("/"))
-        {
-            pathStr = pathStr.substring(1);
-        }
-
-        // CRITICAL FIX: Remove ANY double slashes inside the path itself
-        pathStr = pathStr.replaceAll("/+", "/");
-
-        String finalUriStr = baseUriStr + pathStr;
-        return finalUriStr;
     }
 
     /** Part of open_incoming_encrypted_file(): asks the user, then opens the file in another app. */
