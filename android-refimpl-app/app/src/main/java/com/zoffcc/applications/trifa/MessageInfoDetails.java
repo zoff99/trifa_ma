@@ -50,8 +50,8 @@ final class MessageInfoDetails
     private static final int VALUE_SHOWN_MAX = 26;
     // characters kept at the start and at the end of a shortened value
     private static final int VALUE_SHOWN_KEEP = 11;
-    // times with milliseconds, the same in every language
-    private static final String TIME_WITH_MS_FORMAT = "yyyy-MM-dd HH:mm:ss.SSS";
+    // readable date and time, the same in every language
+    private static final String TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
 
     /** One line of the details: a section title (value is null) or a field and its value. */
     static final class Entry
@@ -224,7 +224,7 @@ final class MessageInfoDetails
     {
         try
         {
-            return new SimpleDateFormat(TIME_WITH_MS_FORMAT, Locale.US).format(new Date(ms));
+            return new SimpleDateFormat(TIME_FORMAT, Locale.US).format(new Date(ms));
         }
         catch (Exception e)
         {
