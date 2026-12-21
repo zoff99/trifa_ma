@@ -35,6 +35,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -45,6 +46,8 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.PREF__DB_secrect_key__u
 public class SetPasswordActivity extends AppCompatActivity
 {
     private static final String TAG = "trifa.SetPasswordActy";
+    // space kept below the buttons (and above the first field) when the form scrolls
+    private static final int KEYBOARD_SCROLL_MARGIN_DP = 12;
 
     private check_user_password_criteria mAuthTask = null;
 
@@ -92,6 +95,8 @@ public class SetPasswordActivity extends AppCompatActivity
                 return true;
             }
         });
+
+        setup_scroll_above_keyboard();
 
         Button SignInButton = (Button) findViewById(R.id.set_button);
         SignInButton.setOnClickListener(new OnClickListener()
@@ -171,6 +176,103 @@ public class SetPasswordActivity extends AppCompatActivity
         // files (not the preferences) must not be able to guess it
         String key = PasswordKeys.new_auto_key();
         settings.edit().putString("DB_secrect_key", key).commit();
+    }
+
+    /**
+     * When the keyboard opens (the screen gets smaller, adjustResize) or a password
+     * field gets the focus, scroll the form so both fields and both buttons are visible.
+     */
+    private void setup_scroll_above_keyboard()
+    {
+        try
+        {
+            final ScrollView scroll_view = (ScrollView) findViewById(R.id.login_form);
+
+            // the keyboard opened or closed: the scroll view got a new height
+            scroll_view.addOnLayoutChangeListener(new View.OnLayoutChangeListener()
+            {
+                @Override
+                public void onLayoutChange(View v, int left, int top, int right, int bottom,
+                                           int old_left, int old_top, int old_right, int old_bottom)
+                {
+                    if ((bottom - top) < (old_bottom - old_top))
+                    {
+                        scroll_view.post(new Runnable()
+                        {
+                            @Override
+                            public void run()
+                            {
+                                scroll_fields_and_buttons_into_view(scroll_view);
+                            }
+                        });
+                    }
+                }
+            });
+
+            // the user tapped into a field while the keyboard was already open
+            final View.OnFocusChangeListener focus_listener = new View.OnFocusChangeListener()
+            {
+                @Override
+                public void onFocusChange(View v, boolean has_focus)
+                {
+                    if (has_focus)
+                    {
+                        scroll_view.post(new Runnable()
+                        {
+                            @Override
+                            public void run()
+                            {
+                                scroll_fields_and_buttons_into_view(scroll_view);
+                            }
+                        });
+                    }
+                }
+            };
+            mPasswordView1.setOnFocusChangeListener(focus_listener);
+            mPasswordView2.setOnFocusChangeListener(focus_listener);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "setup_scroll_above_keyboard:EE:" + e.getMessage());
+        }
+    }
+
+    /**
+     * Scrolls so the bottom of the buttons sits just above the keyboard.
+     * If the screen is too small for fields and buttons together,
+     * the first password field stays at the top instead.
+     */
+    private void scroll_fields_and_buttons_into_view(final ScrollView scroll_view)
+    {
+        try
+        {
+            final View focused = getCurrentFocus();
+            if ((focused != mPasswordView1) && (focused != mPasswordView2))
+            {
+                return;
+            }
+
+            final View buttons = findViewById(R.id.set_password_buttons);
+            final View first_field = findViewById(R.id.password_1_box);
+            final int margin_px = (int) (KEYBOARD_SCROLL_MARGIN_DP * getResources().getDisplayMetrics().density);
+
+            // both views are direct children of the form inside the scroll view
+            int target_y = buttons.getBottom() + margin_px - scroll_view.getHeight();
+            final int first_field_y = first_field.getTop() - margin_px;
+            if (target_y > first_field_y)
+            {
+                target_y = first_field_y;
+            }
+            if (target_y < 0)
+            {
+                target_y = 0;
+            }
+            scroll_view.smoothScrollTo(0, target_y);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "scroll_fields_and_buttons_into_view:EE:" + e.getMessage());
+        }
     }
 
     private void check_password_validity()
