@@ -71,7 +71,7 @@ public class IncomingTextMessages
             }
             else
             {
-                HelperConference.insert_into_conference_message_db(m, false);  // kept for side effects (was assigned to unused variable "new_msg_id")
+                HelperConference.insert_into_conference_message_db(m, false);
                 // Log.i(TAG, "conference_message_add_from_sync:new_msg_id=" + new_msg_id);
             }
 
