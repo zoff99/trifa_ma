@@ -683,6 +683,13 @@
     <string name="chat_info_type_text">متن، %1$d نویسه</string>
     <string name="chat_info_type_file">فایل، %1$s</string>
     <string name="chat_info_your_message">پیام شما</string>
+    <string name="chat_info_details">جزئیات</string>
+    <string name="chat_info_sec_message">پیام</string>
+    <string name="chat_info_sec_times">زمان‌ها</string>
+    <string name="chat_info_sec_delivery">تحویل</string>
+    <string name="chat_info_sec_file">انتقال فایل</string>
+    <string name="chat_info_sec_sender">فرستنده</string>
+    <string name="chat_info_sec_sync">همگام‌سازی</string>
     <string name="chat_input_hint">پیام</string>
     <string name="chat_search">جستجوی پیام‌ها</string>
     <string name="chat_participants">اعضا</string>

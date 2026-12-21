@@ -688,6 +688,13 @@
     <string name="chat_info_type_text">Testo, %1$d caratteri</string>
     <string name="chat_info_type_file">File, %1$s</string>
     <string name="chat_info_your_message">Il tuo messaggio</string>
+    <string name="chat_info_details">Dettagli</string>
+    <string name="chat_info_sec_message">Messaggio</string>
+    <string name="chat_info_sec_times">Orari</string>
+    <string name="chat_info_sec_delivery">Consegna</string>
+    <string name="chat_info_sec_file">Trasferimento file</string>
+    <string name="chat_info_sec_sender">Mittente</string>
+    <string name="chat_info_sec_sync">Sincronizzazione</string>
     <string name="chat_input_hint">Messaggio</string>
     <string name="chat_search">Cerca messaggi</string>
     <string name="chat_participants">Partecipanti</string>

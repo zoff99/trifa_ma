@@ -672,6 +672,13 @@
     <string name="chat_info_type_text">Tekstas, simbolių: %1$d</string>
     <string name="chat_info_type_file">Failas, %1$s</string>
     <string name="chat_info_your_message">Jūsų žinutė</string>
+    <string name="chat_info_details">Išsami informacija</string>
+    <string name="chat_info_sec_message">Žinutė</string>
+    <string name="chat_info_sec_times">Laikai</string>
+    <string name="chat_info_sec_delivery">Pristatymas</string>
+    <string name="chat_info_sec_file">Failo perdavimas</string>
+    <string name="chat_info_sec_sender">Siuntėjas</string>
+    <string name="chat_info_sec_sync">Sinchronizavimas</string>
     <string name="chat_input_hint">Žinutė</string>
     <string name="chat_search">Ieškoti žinučių</string>
     <string name="chat_participants">Dalyviai</string>

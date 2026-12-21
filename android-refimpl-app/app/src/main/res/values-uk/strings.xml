@@ -669,6 +669,13 @@
     <string name="chat_info_type_text">Текст, символів: %1$d</string>
     <string name="chat_info_type_file">Файл, %1$s</string>
     <string name="chat_info_your_message">Ваше повідомлення</string>
+    <string name="chat_info_details">Подробиці</string>
+    <string name="chat_info_sec_message">Повідомлення</string>
+    <string name="chat_info_sec_times">Час</string>
+    <string name="chat_info_sec_delivery">Доставка</string>
+    <string name="chat_info_sec_file">Передавання файлу</string>
+    <string name="chat_info_sec_sender">Відправник</string>
+    <string name="chat_info_sec_sync">Синхронізація</string>
     <string name="chat_input_hint">Повідомлення</string>
     <string name="chat_search">Пошук повідомлень</string>
     <string name="chat_participants">Учасники</string>

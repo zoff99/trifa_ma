@@ -661,6 +661,13 @@
     <string name="chat_info_type_text">Տեքստ, %1$d նիշ</string>
     <string name="chat_info_type_file">Ֆայլ, %1$s</string>
     <string name="chat_info_your_message">Ձեր հաղորդագր.</string>
+    <string name="chat_info_details">Մանրամասներ</string>
+    <string name="chat_info_sec_message">Հաղորդագրություն</string>
+    <string name="chat_info_sec_times">Ժամանակներ</string>
+    <string name="chat_info_sec_delivery">Առաքում</string>
+    <string name="chat_info_sec_file">Ֆայլի փոխանցում</string>
+    <string name="chat_info_sec_sender">Ուղարկող</string>
+    <string name="chat_info_sec_sync">Համաժամեցում</string>
     <string name="chat_input_hint">Հաղորդագր.</string>
     <string name="chat_search">Որոնել հաղորդագր.</string>
     <string name="chat_participants">Մասնակիցներ</string>

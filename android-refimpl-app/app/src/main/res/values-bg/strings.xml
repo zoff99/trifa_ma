@@ -661,6 +661,13 @@
     <string name="chat_info_type_text">Текст, %1$d знака</string>
     <string name="chat_info_type_file">Файл, %1$s</string>
     <string name="chat_info_your_message">Вашето съобщение</string>
+    <string name="chat_info_details">Подробности</string>
+    <string name="chat_info_sec_message">Съобщение</string>
+    <string name="chat_info_sec_times">Време</string>
+    <string name="chat_info_sec_delivery">Доставка</string>
+    <string name="chat_info_sec_file">Прехвърляне на файл</string>
+    <string name="chat_info_sec_sender">Подател</string>
+    <string name="chat_info_sec_sync">Синхронизация</string>
     <string name="chat_input_hint">Съобщение</string>
     <string name="chat_search">Търси съобщения</string>
     <string name="chat_participants">Участници</string>

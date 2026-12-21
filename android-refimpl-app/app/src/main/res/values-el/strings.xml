@@ -668,6 +668,13 @@
     <string name="chat_info_type_text">Κείμενο, %1$d χαρακτ.</string>
     <string name="chat_info_type_file">Αρχείο, %1$s</string>
     <string name="chat_info_your_message">Το μήνυμά σας</string>
+    <string name="chat_info_details">Λεπτομέρειες</string>
+    <string name="chat_info_sec_message">Μήνυμα</string>
+    <string name="chat_info_sec_times">Χρόνοι</string>
+    <string name="chat_info_sec_delivery">Παράδοση</string>
+    <string name="chat_info_sec_file">Μεταφορά αρχείου</string>
+    <string name="chat_info_sec_sender">Αποστολέας</string>
+    <string name="chat_info_sec_sync">Συγχρονισμός</string>
     <string name="chat_input_hint">Μήνυμα</string>
     <string name="chat_search">Αναζ. μηνυμάτων</string>
     <string name="chat_participants">Συμμετέχοντες</string>

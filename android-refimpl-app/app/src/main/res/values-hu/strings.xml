@@ -750,6 +750,13 @@
     <string name="chat_info_type_text">Szöveg, %1$d karakter</string>
     <string name="chat_info_type_file">Fájl, %1$s</string>
     <string name="chat_info_your_message">Üzeneted</string>
+    <string name="chat_info_details">Részletek</string>
+    <string name="chat_info_sec_message">Üzenet</string>
+    <string name="chat_info_sec_times">Időpontok</string>
+    <string name="chat_info_sec_delivery">Kézbesítés</string>
+    <string name="chat_info_sec_file">Fájlátvitel</string>
+    <string name="chat_info_sec_sender">Feladó</string>
+    <string name="chat_info_sec_sync">Szinkronizálás</string>
     <string name="chat_input_hint">Üzenet</string>
     <string name="chat_search">Üzenetek keresése</string>
     <string name="chat_participants">Résztvevők</string>

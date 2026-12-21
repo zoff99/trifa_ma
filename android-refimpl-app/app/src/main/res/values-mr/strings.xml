@@ -661,6 +661,13 @@
     <string name="chat_info_type_text">मजकूर, %1$d अक्षरे</string>
     <string name="chat_info_type_file">फाइल, %1$s</string>
     <string name="chat_info_your_message">तुमचा संदेश</string>
+    <string name="chat_info_details">तपशील</string>
+    <string name="chat_info_sec_message">संदेश</string>
+    <string name="chat_info_sec_times">वेळा</string>
+    <string name="chat_info_sec_delivery">वितरण</string>
+    <string name="chat_info_sec_file">फाइल हस्तांतरण</string>
+    <string name="chat_info_sec_sender">पाठवणारा</string>
+    <string name="chat_info_sec_sync">सिंक</string>
     <string name="chat_input_hint">संदेश</string>
     <string name="chat_search">संदेश शोधा</string>
     <string name="chat_participants">सहभागी</string>

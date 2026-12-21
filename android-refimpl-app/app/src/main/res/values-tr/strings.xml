@@ -688,6 +688,13 @@
     <string name="chat_info_type_text">Metin, %1$d karakter</string>
     <string name="chat_info_type_file">Dosya, %1$s</string>
     <string name="chat_info_your_message">Mesajınız</string>
+    <string name="chat_info_details">Ayrıntılar</string>
+    <string name="chat_info_sec_message">Mesaj</string>
+    <string name="chat_info_sec_times">Zamanlar</string>
+    <string name="chat_info_sec_delivery">Teslim</string>
+    <string name="chat_info_sec_file">Dosya aktarımı</string>
+    <string name="chat_info_sec_sender">Gönderen</string>
+    <string name="chat_info_sec_sync">Eşitleme</string>
     <string name="chat_input_hint">Mesaj</string>
     <string name="chat_search">Mesajlarda ara</string>
     <string name="chat_participants">Katılımcılar</string>

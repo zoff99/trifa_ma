@@ -661,6 +661,13 @@
     <string name="chat_info_type_text">உரை, %1$d எழுத்துகள்</string>
     <string name="chat_info_type_file">கோப்பு, %1$s</string>
     <string name="chat_info_your_message">உங்கள் செய்தி</string>
+    <string name="chat_info_details">விவரங்கள்</string>
+    <string name="chat_info_sec_message">செய்தி</string>
+    <string name="chat_info_sec_times">நேரங்கள்</string>
+    <string name="chat_info_sec_delivery">விநியோகம்</string>
+    <string name="chat_info_sec_file">கோப்பு பரிமாற்றம்</string>
+    <string name="chat_info_sec_sender">அனுப்புநர்</string>
+    <string name="chat_info_sec_sync">ஒத்திசைவு</string>
     <string name="chat_input_hint">செய்தி</string>
     <string name="chat_search">செய்திகளைத் தேடு</string>
     <string name="chat_participants">பங்கேற்பாளர்கள்</string>

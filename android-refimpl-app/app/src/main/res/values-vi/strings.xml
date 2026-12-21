@@ -659,6 +659,13 @@
     <string name="chat_info_type_text">Văn bản, %1$d ký tự</string>
     <string name="chat_info_type_file">Tệp, %1$s</string>
     <string name="chat_info_your_message">Tin nhắn của bạn</string>
+    <string name="chat_info_details">Chi tiết</string>
+    <string name="chat_info_sec_message">Tin nhắn</string>
+    <string name="chat_info_sec_times">Thời gian</string>
+    <string name="chat_info_sec_delivery">Gửi nhận</string>
+    <string name="chat_info_sec_file">Truyền tệp</string>
+    <string name="chat_info_sec_sender">Người gửi</string>
+    <string name="chat_info_sec_sync">Đồng bộ</string>
     <string name="chat_input_hint">Tin nhắn</string>
     <string name="chat_search">Tìm tin nhắn</string>
     <string name="chat_participants">Thành viên</string>

@@ -694,6 +694,13 @@
     <string name="chat_info_type_text">نص، %1$d حرف</string>
     <string name="chat_info_type_file">ملف، %1$s</string>
     <string name="chat_info_your_message">رسالتك</string>
+    <string name="chat_info_details">التفاصيل</string>
+    <string name="chat_info_sec_message">الرسالة</string>
+    <string name="chat_info_sec_times">الأوقات</string>
+    <string name="chat_info_sec_delivery">التسليم</string>
+    <string name="chat_info_sec_file">نقل الملف</string>
+    <string name="chat_info_sec_sender">المرسل</string>
+    <string name="chat_info_sec_sync">المزامنة</string>
     <string name="chat_input_hint">رسالة</string>
     <string name="chat_search">البحث في الرسائل</string>
     <string name="chat_participants">المشاركون</string>

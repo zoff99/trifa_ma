@@ -693,6 +693,13 @@
     <string name="chat_info_type_text">Texte, %1$d caractères</string>
     <string name="chat_info_type_file">Fichier, %1$s</string>
     <string name="chat_info_your_message">Votre message</string>
+    <string name="chat_info_details">Détails</string>
+    <string name="chat_info_sec_message">Message</string>
+    <string name="chat_info_sec_times">Horaires</string>
+    <string name="chat_info_sec_delivery">Remise</string>
+    <string name="chat_info_sec_file">Transfert de fichier</string>
+    <string name="chat_info_sec_sender">Expéditeur</string>
+    <string name="chat_info_sec_sync">Synchronisation</string>
     <string name="chat_input_hint">Message</string>
     <string name="chat_search">Chercher messages</string>
     <string name="chat_participants">Participants</string>

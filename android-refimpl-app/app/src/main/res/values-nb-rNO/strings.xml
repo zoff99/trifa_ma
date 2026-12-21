@@ -661,6 +661,13 @@
     <string name="chat_info_type_text">Tekst, %1$d tegn</string>
     <string name="chat_info_type_file">Fil, %1$s</string>
     <string name="chat_info_your_message">Meldingen din</string>
+    <string name="chat_info_details">Detaljer</string>
+    <string name="chat_info_sec_message">Melding</string>
+    <string name="chat_info_sec_times">Tidspunkter</string>
+    <string name="chat_info_sec_delivery">Levering</string>
+    <string name="chat_info_sec_file">Filoverføring</string>
+    <string name="chat_info_sec_sender">Avsender</string>
+    <string name="chat_info_sec_sync">Synkronisering</string>
     <string name="chat_input_hint">Melding</string>
     <string name="chat_search">Søk i meldinger</string>
     <string name="chat_participants">Deltakere</string>

@@ -661,6 +661,13 @@
     <string name="chat_info_type_text">Tekst, %1$d tekens</string>
     <string name="chat_info_type_file">Bestand, %1$s</string>
     <string name="chat_info_your_message">Je bericht</string>
+    <string name="chat_info_details">Details</string>
+    <string name="chat_info_sec_message">Bericht</string>
+    <string name="chat_info_sec_times">Tijden</string>
+    <string name="chat_info_sec_delivery">Bezorging</string>
+    <string name="chat_info_sec_file">Bestandsoverdracht</string>
+    <string name="chat_info_sec_sender">Afzender</string>
+    <string name="chat_info_sec_sync">Synchronisatie</string>
     <string name="chat_input_hint">Bericht</string>
     <string name="chat_search">Berichten zoeken</string>
     <string name="chat_participants">Deelnemers</string>

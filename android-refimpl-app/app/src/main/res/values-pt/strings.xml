@@ -671,6 +671,13 @@
     <string name="chat_info_type_text">Texto, %1$d caracteres</string>
     <string name="chat_info_type_file">Ficheiro, %1$s</string>
     <string name="chat_info_your_message">A sua mensagem</string>
+    <string name="chat_info_details">Detalhes</string>
+    <string name="chat_info_sec_message">Mensagem</string>
+    <string name="chat_info_sec_times">Horas</string>
+    <string name="chat_info_sec_delivery">Entrega</string>
+    <string name="chat_info_sec_file">Transferência de ficheiro</string>
+    <string name="chat_info_sec_sender">Remetente</string>
+    <string name="chat_info_sec_sync">Sincronização</string>
     <string name="chat_input_hint">Mensagem</string>
     <string name="chat_search">Pesquisar mensagens</string>
     <string name="chat_participants">Participantes</string>

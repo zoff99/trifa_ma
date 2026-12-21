@@ -659,6 +659,13 @@
     <string name="chat_info_type_text">テキスト、%1$d 文字</string>
     <string name="chat_info_type_file">ファイル、%1$s</string>
     <string name="chat_info_your_message">あなたのメッセージ</string>
+    <string name="chat_info_details">詳細</string>
+    <string name="chat_info_sec_message">メッセージ</string>
+    <string name="chat_info_sec_times">時刻</string>
+    <string name="chat_info_sec_delivery">配信</string>
+    <string name="chat_info_sec_file">ファイル転送</string>
+    <string name="chat_info_sec_sender">送信者</string>
+    <string name="chat_info_sec_sync">同期</string>
     <string name="chat_input_hint">メッセージ</string>
     <string name="chat_search">メッセージを検索</string>
     <string name="chat_participants">参加者</string>

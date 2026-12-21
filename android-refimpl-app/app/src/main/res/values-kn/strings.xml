@@ -702,6 +702,13 @@
     <string name="chat_info_type_text">ಪಠ್ಯ, %1$d ಅಕ್ಷರ</string>
     <string name="chat_info_type_file">ಫೈಲ್, %1$s</string>
     <string name="chat_info_your_message">ನಿಮ್ಮ ಸಂದೇಶ</string>
+    <string name="chat_info_details">ವಿವರಗಳು</string>
+    <string name="chat_info_sec_message">ಸಂದೇಶ</string>
+    <string name="chat_info_sec_times">ಸಮಯಗಳು</string>
+    <string name="chat_info_sec_delivery">ವಿತರಣೆ</string>
+    <string name="chat_info_sec_file">ಫೈಲ್ ವರ್ಗಾವಣೆ</string>
+    <string name="chat_info_sec_sender">ಕಳುಹಿಸುವವರು</string>
+    <string name="chat_info_sec_sync">ಸಿಂಕ್</string>
     <string name="chat_input_hint">ಸಂದೇಶ</string>
     <string name="chat_search">ಸಂದೇಶ ಹುಡುಕಿ</string>
     <string name="chat_participants">ಭಾಗವಹಿಸುವವರು</string>

@@ -680,6 +680,13 @@
     <string name="chat_info_type_text">Text, %1$d tecken</string>
     <string name="chat_info_type_file">Fil, %1$s</string>
     <string name="chat_info_your_message">Ditt meddelande</string>
+    <string name="chat_info_details">Detaljer</string>
+    <string name="chat_info_sec_message">Meddelande</string>
+    <string name="chat_info_sec_times">Tider</string>
+    <string name="chat_info_sec_delivery">Leverans</string>
+    <string name="chat_info_sec_file">Filöverföring</string>
+    <string name="chat_info_sec_sender">Avsändare</string>
+    <string name="chat_info_sec_sync">Synkronisering</string>
     <string name="chat_input_hint">Meddelande</string>
     <string name="chat_search">Sök meddelanden</string>
     <string name="chat_participants">Deltagare</string>

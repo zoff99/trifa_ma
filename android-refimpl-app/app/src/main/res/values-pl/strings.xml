@@ -673,6 +673,13 @@
     <string name="chat_info_type_text">Tekst, znaki: %1$d</string>
     <string name="chat_info_type_file">Plik, %1$s</string>
     <string name="chat_info_your_message">Twoja wiadomość</string>
+    <string name="chat_info_details">Szczegóły</string>
+    <string name="chat_info_sec_message">Wiadomość</string>
+    <string name="chat_info_sec_times">Czasy</string>
+    <string name="chat_info_sec_delivery">Dostarczenie</string>
+    <string name="chat_info_sec_file">Przesyłanie pliku</string>
+    <string name="chat_info_sec_sender">Nadawca</string>
+    <string name="chat_info_sec_sync">Synchronizacja</string>
     <string name="chat_input_hint">Wiadomość</string>
     <string name="chat_search">Szukaj wiadomości</string>
     <string name="chat_participants">Uczestnicy</string>

@@ -685,6 +685,13 @@
     <string name="chat_info_type_text">टेक्स्ट, %1$d अक्षर</string>
     <string name="chat_info_type_file">फ़ाइल, %1$s</string>
     <string name="chat_info_your_message">आपका संदेश</string>
+    <string name="chat_info_details">विवरण</string>
+    <string name="chat_info_sec_message">संदेश</string>
+    <string name="chat_info_sec_times">समय</string>
+    <string name="chat_info_sec_delivery">डिलीवरी</string>
+    <string name="chat_info_sec_file">फ़ाइल स्थानांतरण</string>
+    <string name="chat_info_sec_sender">प्रेषक</string>
+    <string name="chat_info_sec_sync">सिंक</string>
     <string name="chat_input_hint">संदेश</string>
     <string name="chat_search">संदेश खोजें</string>
     <string name="chat_participants">सदस्य</string>

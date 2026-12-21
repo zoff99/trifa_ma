@@ -661,6 +661,13 @@
     <string name="chat_info_type_text">Tekst, %1$d märki</string>
     <string name="chat_info_type_file">Fail, %1$s</string>
     <string name="chat_info_your_message">Sinu sõnum</string>
+    <string name="chat_info_details">Üksikasjad</string>
+    <string name="chat_info_sec_message">Sõnum</string>
+    <string name="chat_info_sec_times">Ajad</string>
+    <string name="chat_info_sec_delivery">Kohaletoimetamine</string>
+    <string name="chat_info_sec_file">Failiedastus</string>
+    <string name="chat_info_sec_sender">Saatja</string>
+    <string name="chat_info_sec_sync">Sünkroonimine</string>
     <string name="chat_input_hint">Sõnum</string>
     <string name="chat_search">Otsi sõnumeid</string>
     <string name="chat_participants">Osalejad</string>
