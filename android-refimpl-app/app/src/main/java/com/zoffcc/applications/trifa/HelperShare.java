@@ -171,7 +171,8 @@ public class HelperShare
                 // Incoming file (VFS)
                 if (path != null && !path_is_uri)
                 {
-                    share.uri = Uri.parse(IOCipherContentProvider.FILES_URI + path);
+                    // random token uri, the other app does not see the real path
+                    share.uri = IOCipherContentProvider.uri_for_vfs_path(path);
                     share.mime_type = mime_type_from_filename(path, fallback_mime);
                 }
                 else if (path_is_uri)
