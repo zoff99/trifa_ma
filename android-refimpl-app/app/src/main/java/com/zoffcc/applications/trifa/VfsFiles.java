@@ -209,61 +209,6 @@ public class VfsFiles
         }
     }
 
-    static String copy_vfs_file_to_real_file(String src_path_name, String src_file_name, String dst_path_name, String appl)
-    {
-        String uniq_temp_filename = null;
-
-        try
-        {
-            if (MainActivity.VFS_ENCRYPT)
-            {
-                info.guardianproject.iocipher.File f_real = new info.guardianproject.iocipher.File(
-                        src_path_name + "/" + src_file_name);
-                uniq_temp_filename = get_uniq_tmp_filename(f_real.getAbsolutePath(), f_real.length()) + appl;
-                //Log.i(TAG,
-                //      "copy_vfs_file_to_real_file:" + src_path_name + "/" + src_file_name + " -> " + dst_path_name +
-                //      "/" + uniq_temp_filename);
-                File f2 = new File(dst_path_name + "/" + uniq_temp_filename);
-                File dst_dir = new File(dst_path_name + "/");
-                dst_dir.mkdirs();
-                info.guardianproject.iocipher.FileInputStream is = null;
-                java.io.FileOutputStream os = null;
-
-                if (!f_real.exists())
-                {
-                    // Log.i(TAG,
-                    //      "copy_vfs_file_to_real_file:" + src_path_name + "/" + src_file_name + " : does not exist");
-                    return null;
-                }
-
-                try
-                {
-                    is = new info.guardianproject.iocipher.FileInputStream(f_real);
-                    os = new java.io.FileOutputStream(f2);
-                    byte[] buffer = new byte[VFS_EXPORT_BUF_BYTES];
-                    int length;
-
-                    while ((length = is.read(buffer)) > 0)
-                    {
-                        os.write(buffer, 0, length);
-                    }
-                }
-                finally
-                {
-                    is.close();
-                    os.close();
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            Log.i(TAG, "copy_vfs_file_to_real_file:EE:"); // + e.getMessage());
-            // e.printStackTrace();
-        }
-
-        return uniq_temp_filename;
-    }
-
     static void write_chunk_to_VFS_file__no_extra_write_cache(String file_name_with_path, long position, long file_chunk_length, final byte[] data)
     {
         try
