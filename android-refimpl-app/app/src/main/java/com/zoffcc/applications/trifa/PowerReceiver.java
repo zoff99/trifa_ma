@@ -30,9 +30,7 @@ public class PowerReceiver extends BroadcastReceiver
     @Override
     public void onReceive(Context context, Intent intent)
     {
-        intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1);  // kept for side effects (was assigned to unused variable "status")
 
-        intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1);  // kept for side effects (was assigned to unused variable "chargePlug")
 
         if (intent.getAction() == Intent.ACTION_POWER_CONNECTED)
         {
