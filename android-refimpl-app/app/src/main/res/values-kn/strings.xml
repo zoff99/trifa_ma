@@ -358,7 +358,6 @@
     <string name="full_export_notification_error_title">ರಫ್ತು ವಿಫಲ</string>
     <string name="full_export_notification_error_text">ರಫ್ತು ರದ್ದಾಯಿತು ಮತ್ತು ಅರ್ಧ ಫೈಲ್‌ಗಳನ್ನು ತೆಗೆಯಲಾಯಿತು. %1$s</string>
     <string name="main_search_hint">ಹುಡುಕಿ</string>
-    <string name="main_search_friends_groups">ಸ್ನೇಹಿತರು ಮತ್ತು ಗುಂಪುಗಳನ್ನು ಹುಡುಕಿ</string>
     <string name="main_list_section_others">ಸ್ನೇಹಿತರು ಮತ್ತು ಗುಂಪುಗಳು</string>
     <string name="main_row_push">ಪುಶ್</string>
     <string name="main_row_relay">ರಿಲೇ</string>

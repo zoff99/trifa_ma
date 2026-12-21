@@ -303,7 +303,6 @@
     <string name="full_export_notification_error_title">Εξαγωγή ΑΠΕΤΥΧΕ</string>
     <string name="full_export_notification_error_text">Η εξαγωγή ακυρώθηκε και τα μερικά αρχεία διαγράφηκαν. %1$s</string>
     <string name="main_search_hint">Αναζήτηση</string>
-    <string name="main_search_friends_groups">Αναζήτηση φίλων και ομάδων</string>
     <string name="main_list_section_others">Φίλοι και ομάδες</string>
     <string name="main_row_push">push</string>
     <string name="main_row_relay">relay</string>

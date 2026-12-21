@@ -47,7 +47,6 @@
     <string name="full_export_notification_error_title">Xuất THẤT BẠI</string>
     <string name="full_export_notification_error_text">Đã hủy xuất và xóa các tệp dở dang. %1$s</string>
     <string name="main_search_hint">Tìm</string>
-    <string name="main_search_friends_groups">Tìm bạn bè và nhóm</string>
     <string name="main_list_section_others">Bạn bè và nhóm</string>
     <string name="main_row_push">push</string>
     <string name="main_row_relay">relay</string>

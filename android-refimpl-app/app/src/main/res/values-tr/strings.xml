@@ -363,7 +363,6 @@
     <string name="full_export_notification_error_title">Dışa aktarım BAŞARISIZ</string>
     <string name="full_export_notification_error_text">Dışa aktarım iptal edildi ve kısmi dosyalar silindi. %1$s</string>
     <string name="main_search_hint">Ara</string>
-    <string name="main_search_friends_groups">Arkadaş ve grup ara</string>
     <string name="main_list_section_others">Arkadaşlar ve gruplar</string>
     <string name="main_row_push">push</string>
     <string name="main_row_relay">röle</string>

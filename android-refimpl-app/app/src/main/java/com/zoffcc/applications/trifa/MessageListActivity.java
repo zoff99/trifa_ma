@@ -461,7 +461,8 @@ public class MessageListActivity extends AppCompatActivity
             ml_new_message = (com.vanniktech.emoji.EmojiEditText) findViewById(R.id.ml_new_message);
 
             messageSearchView = (SearchView) findViewById(R.id.search_view_messages);
-            messageSearchView.setQueryHint(getString(R.string.messages_search_default_text));
+            // a small placeholder, also at a large font size
+            messageSearchView.setQueryHint(TextSizes.search_hint(getString(R.string.messages_search_default_text)));
             messageSearchView.setIconifiedByDefault(true);
 
 

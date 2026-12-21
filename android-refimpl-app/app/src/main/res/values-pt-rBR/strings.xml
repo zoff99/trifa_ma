@@ -344,7 +344,6 @@
     <string name="full_export_notification_error_title">Export. completa FALHOU</string>
     <string name="full_export_notification_error_text">A exportação foi cancelada e os arquivos parciais foram removidos. %1$s</string>
     <string name="main_search_hint">Buscar</string>
-    <string name="main_search_friends_groups">Buscar amigos e grupos</string>
     <string name="main_list_section_others">Amigos e grupos</string>
     <string name="main_row_push">push</string>
     <string name="main_row_relay">relay</string>

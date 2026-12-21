@@ -282,7 +282,8 @@ public class ConferenceMessageListActivity extends AppCompatActivity
             ml_new_conf_message = (com.vanniktech.emoji.EmojiEditText) findViewById(R.id.ml_new_message);
 
             messageSearchView = (SearchView) findViewById(R.id.conf_search_view_messages);
-            messageSearchView.setQueryHint(getString(R.string.messages_search_default_text));
+            // a small placeholder, also at a large font size
+            messageSearchView.setQueryHint(TextSizes.search_hint(getString(R.string.messages_search_default_text)));
             messageSearchView.setIconifiedByDefault(true);
 
             try

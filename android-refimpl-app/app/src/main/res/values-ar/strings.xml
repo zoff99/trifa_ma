@@ -356,7 +356,6 @@
     <string name="full_export_notification_error_title">فشل التصدير</string>
     <string name="full_export_notification_error_text">أُلغي التصدير وحُذفت الملفات الناقصة. %1$s</string>
     <string name="main_search_hint">بحث</string>
-    <string name="main_search_friends_groups">ابحث عن أصدقاء ومجموعات</string>
     <string name="main_list_section_others">الأصدقاء والمجموعات</string>
     <string name="main_row_push">إشعار</string>
     <string name="main_row_relay">تتابع</string>

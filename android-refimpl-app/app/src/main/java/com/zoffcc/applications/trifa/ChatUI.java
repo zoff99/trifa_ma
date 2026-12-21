@@ -281,8 +281,9 @@ final class ChatUI
             final TextView searchText = search.findViewById(R.id.search_src_text);
             if (searchText != null)
             {
-                // the same text size as the message input box
+                // the same text size as the message input box, a small placeholder
                 TextSizes.apply_search_text_size(searchText);
+                search.setQueryHint(TextSizes.search_hint(search.getQueryHint()));
                 searchText.setTextColor(textColor(a));
                 searchText.setHintTextColor(metadataColor(a));
             }

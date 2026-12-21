@@ -372,7 +372,6 @@
     <string name="full_export_notification_error_title">Экспорт НЕ УДАЛСЯ</string>
     <string name="full_export_notification_error_text">Экспорт отменён, частичные файлы удалены. %1$s</string>
     <string name="main_search_hint">Поиск</string>
-    <string name="main_search_friends_groups">Поиск друзей и групп</string>
     <string name="main_list_section_others">Друзья и группы</string>
     <string name="main_row_push">push</string>
     <string name="main_row_relay">релей</string>

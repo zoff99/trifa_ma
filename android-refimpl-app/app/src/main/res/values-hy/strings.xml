@@ -146,7 +146,6 @@
     <string name="full_export_notification_error_title">Արտահանումը ՁԱԽՈՂՎԵՑ</string>
     <string name="full_export_notification_error_text">Արտահանումը չեղարկվեց, և մասնակի ֆայլերը ջնջվեցին։ %1$s</string>
     <string name="main_search_hint">Որոնել</string>
-    <string name="main_search_friends_groups">Փնտրել ընկերներ և խմբեր</string>
     <string name="main_list_section_others">Ընկերներ և խմբեր</string>
     <string name="main_row_push">push</string>
     <string name="main_row_relay">ռելե</string>

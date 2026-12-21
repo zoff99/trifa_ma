@@ -328,7 +328,6 @@
     <string name="full_export_notification_error_title">ஏற்றுமதி தோல்வி</string>
     <string name="full_export_notification_error_text">ஏற்றுமதி ரத்தானது, பகுதி கோப்புகள் நீக்கப்பட்டன. %1$s</string>
     <string name="main_search_hint">தேடு</string>
-    <string name="main_search_friends_groups">நண்பர்கள், குழுக்களைத் தேடு</string>
     <string name="main_list_section_others">நண்பர்கள் மற்றும் குழுக்கள்</string>
     <string name="main_row_push">புஷ்</string>
     <string name="main_row_relay">ரிலே</string>

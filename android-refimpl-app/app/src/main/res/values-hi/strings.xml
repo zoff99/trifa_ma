@@ -341,7 +341,6 @@
     <string name="full_export_notification_error_title">एक्सपोर्ट विफल</string>
     <string name="full_export_notification_error_text">एक्सपोर्ट रद्द हुआ और अधूरी फ़ाइलें हटा दी गईं। %1$s</string>
     <string name="main_search_hint">खोजें</string>
-    <string name="main_search_friends_groups">दोस्त और समूह खोजें</string>
     <string name="main_list_section_others">दोस्त और समूह</string>
     <string name="main_row_push">पुश</string>
     <string name="main_row_relay">रिले</string>

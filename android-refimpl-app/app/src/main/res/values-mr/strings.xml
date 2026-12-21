@@ -124,7 +124,6 @@
     <string name="full_export_notification_error_title">निर्यात अयशस्वी</string>
     <string name="full_export_notification_error_text">निर्यात रद्द झाली आणि अर्धवट फाइली काढल्या. %1$s</string>
     <string name="main_search_hint">शोधा</string>
-    <string name="main_search_friends_groups">मित्र आणि गट शोधा</string>
     <string name="main_list_section_others">मित्र आणि गट</string>
     <string name="main_row_push">पुश</string>
     <string name="main_row_relay">रिले</string>

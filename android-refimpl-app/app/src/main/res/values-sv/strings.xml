@@ -259,7 +259,6 @@
     <string name="full_export_notification_error_title">Full export MISSLYCKAD</string>
     <string name="full_export_notification_error_text">Exporten avbröts och ofullständiga filer togs bort. %1$s</string>
     <string name="main_search_hint">Sök</string>
-    <string name="main_search_friends_groups">Sök vänner och grupper</string>
     <string name="main_list_section_others">Vänner och grupper</string>
     <string name="main_row_push">push</string>
     <string name="main_row_relay">relä</string>

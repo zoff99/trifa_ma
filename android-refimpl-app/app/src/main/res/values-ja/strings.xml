@@ -49,7 +49,6 @@
     <string name="full_export_notification_error_title">エクスポート失敗</string>
     <string name="full_export_notification_error_text">エクスポートは中止され、途中のファイルは削除されました。%1$s</string>
     <string name="main_search_hint">検索</string>
-    <string name="main_search_friends_groups">友達とグループを検索</string>
     <string name="main_list_section_others">友達とグループ</string>
     <string name="main_row_push">プッシュ</string>
     <string name="main_row_relay">リレー</string>

@@ -359,7 +359,6 @@
     <string name="full_export_notification_error_title">Voll-Export FEHLER</string>
     <string name="full_export_notification_error_text">Der Export wurde abgebrochen und Teildateien wurden entfernt. %1$s</string>
     <string name="main_search_hint">Suchen</string>
-    <string name="main_search_friends_groups">Freunde und Gruppen suchen</string>
     <string name="main_list_section_others">Freunde und Gruppen</string>
     <string name="main_row_push">Push</string>
     <string name="main_row_relay">Relay</string>

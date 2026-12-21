@@ -323,7 +323,6 @@
     <string name="full_export_notification_error_title">Pełny eksport NIEUDANY</string>
     <string name="full_export_notification_error_text">Eksport anulowano, a częściowe pliki usunięto. %1$s</string>
     <string name="main_search_hint">Szukaj</string>
-    <string name="main_search_friends_groups">Szukaj znajomych i grup</string>
     <string name="main_list_section_others">Znajomi i grupy</string>
     <string name="main_row_push">push</string>
     <string name="main_row_relay">przekaźnik</string>

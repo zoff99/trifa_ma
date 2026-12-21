@@ -61,6 +61,8 @@ final class TextSizes
 
     /** text in the message input, in sp (never below 16 to stay readable, never above 30) */
     static final int[] INPUT_TEXT_SP = {16, 16, 16, 20, 25, 30, 30};
+    /** the placeholder text of search fields is never larger than this, in sp */
+    static final float SEARCH_HINT_MAX_SP = 16f;
 
     /** emoji in the message input (1.35 times its text), in sp */
     static final float[] INPUT_EMOJI_SP = {21.6f, 21.6f, 21.6f, 27f, 33.75f, 40.5f, 40.5f};
@@ -146,11 +148,41 @@ final class TextSizes
             if (field != null)
             {
                 field.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, get(INPUT_TEXT_SP));
+                field.setHint(search_hint(field.getHint()));
             }
         }
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /**
+     * The placeholder text of a search field: never larger than SEARCH_HINT_MAX_SP,
+     * so it still fits into the field at a large font size. What the user types
+     * keeps the size of the message input box.
+     */
+    static CharSequence search_hint(final CharSequence hint)
+    {
+        try
+        {
+            if ((hint == null) || (hint.length() == 0))
+            {
+                return hint;
+            }
+            final float size_sp = Math.min(get(INPUT_TEXT_SP), SEARCH_HINT_MAX_SP);
+            final android.text.SpannableString small = new android.text.SpannableString(hint.toString());
+            final int size_px = Math.round(android.util.TypedValue.applyDimension(
+                    android.util.TypedValue.COMPLEX_UNIT_SP, size_sp,
+                    android.content.res.Resources.getSystem().getDisplayMetrics()));
+            small.setSpan(new android.text.style.AbsoluteSizeSpan(size_px, false), 0, small.length(),
+                          android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            return small;
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            return hint;
         }
     }
 

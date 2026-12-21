@@ -381,7 +381,6 @@
     <string name="full_export_notification_error_title">ÉCHEC export complet</string>
     <string name="full_export_notification_error_text">L\'export a été annulé et les fichiers partiels ont été supprimés. %1$s</string>
     <string name="main_search_hint">Rechercher</string>
-    <string name="main_search_friends_groups">Chercher des amis et des groupes</string>
     <string name="main_list_section_others">Amis et groupes</string>
     <string name="main_row_push">push</string>
     <string name="main_row_relay">relais</string>

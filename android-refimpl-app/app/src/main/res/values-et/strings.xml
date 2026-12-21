@@ -52,7 +52,6 @@
     <string name="full_export_notification_error_title">Eksport NURJUS</string>
     <string name="full_export_notification_error_text">Eksport katkestati ja osalised failid kustutati. %1$s</string>
     <string name="main_search_hint">Otsi</string>
-    <string name="main_search_friends_groups">Otsi sõpru ja gruppe</string>
     <string name="main_list_section_others">Sõbrad ja grupid</string>
     <string name="main_row_push">push</string>
     <string name="main_row_relay">relee</string>
