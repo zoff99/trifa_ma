@@ -333,6 +333,8 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
             setupShareCrashReportClickListener();
 
+            setupWakeupAlarmTestClickListeners();
+
             setupRevealPasswordsClickListener(this_context);
 
             setupResetNodelistClickListener();
@@ -704,6 +706,42 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 }
             }
         });
+    }
+
+    /**
+     * Two debug buttons: set a test wakeup alarm, once exact and once inexact
+     * (the inexact one is the fallback when exact alarms are not allowed).
+     * A popup shows when the alarm arrives and how late it was.
+     */
+    private void setupWakeupAlarmTestClickListeners()
+    {
+        try
+        {
+            final Button button_exact = (Button) findViewById(R.id.button_test_exact_alarm);
+            final Button button_inexact = (Button) findViewById(R.id.button_test_inexact_alarm);
+
+            button_exact.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    WakeupAlarmReceiver.start_test_alarm(v.getContext(), true);
+                }
+            });
+
+            button_inexact.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    WakeupAlarmReceiver.start_test_alarm(v.getContext(), false);
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     private void setupShareCrashReportClickListener()
