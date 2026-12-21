@@ -9507,9 +9507,8 @@ public class MainActivity extends AppCompatActivity
     // FLOW group-mgmt | in | jni | native group lifecycle -> HelperGroup -> DB GroupDB/GroupPeerDB + UI
     static void android_tox_callback_group_invite_cb_method(long friend_number, final byte[] invite_data, final long invite_data_length, String group_name)
     {
-        Log.i(TAG,
-              "group_invite_cb:fn=" + friend_number + " invite_data_length=" + invite_data_length + " invite_data=" +
-              bytes_to_hex(invite_data) + " groupname=" + group_name);
+        // no invite data and no group name in the log: they are private
+        Log.i(TAG, "group_invite_cb:fn=" + friend_number + " invite_data_length=" + invite_data_length);
 
         final ByteBuffer invite_data_buf_wrapped = ByteBuffer.allocateDirect((int) invite_data_length);
         invite_data_buf_wrapped.put(invite_data, 0, (int) invite_data_length);
