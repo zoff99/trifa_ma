@@ -40,6 +40,10 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.security.SecureRandom;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 import info.guardianproject.iocipher.File;
 import info.guardianproject.iocipher.FileInputStream;
@@ -51,7 +55,117 @@ public class IOCipherContentProvider extends AbstractFileProvider
     public static final String TAG = "IOCipherContentProvider";
     public static final Uri FILES_URI = Uri.parse("content://" + TRIFAGlobals.EXT1_FILEPROVIDER_AUTHORITY + "/");
     private static final int PIPE_BLOCKSIZE = 8192; // do not change this. its the blocksize of IOCipher.
+    // first part of a token uri: content://<authority>/t/<token>/<file name>
+    private static final String TOKEN_URI_PREFIX = "t";
+    private static final int TOKEN_URI_SEGMENT_COUNT = 3;
+    private static final int TOKEN_RANDOM_BYTES = 16;
+    // the oldest tokens are forgotten when there are more than this
+    private static final int MAX_TOKENS = 200;
+    private static final SecureRandom TOKEN_RANDOM = new SecureRandom();
+    // token -> real path inside the encrypted container. only in memory, gone after an app restart.
+    private static final Map<String, String> TOKEN_TO_PATH = new LinkedHashMap<String, String>()
+    {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, String> eldest)
+        {
+            return size() > MAX_TOKENS;
+        }
+    };
     private MimeTypeMap mimeTypeMap;
+
+    /**
+     * Gives out a uri for a file inside the encrypted container.
+     * The uri has a random token instead of the real path, so the other app
+     * does not see the path and can not guess the uri of any other file.
+     * Example: content://<authority>/t/b71d0a9e44c2f8a3d6e15b07c9a2f381/photo.jpg
+     * Returns null on any error.
+     */
+    public static Uri uri_for_vfs_path(final String vfs_path)
+    {
+        try
+        {
+            if ((vfs_path == null) || (vfs_path.isEmpty()))
+            {
+                return null;
+            }
+
+            // remove double slashes and make sure the path starts with "/"
+            String clean_path = ("/" + vfs_path).replaceAll("/+", "/");
+            String file_name = clean_path.substring(clean_path.lastIndexOf('/') + 1);
+            if (file_name.isEmpty())
+            {
+                return null;
+            }
+
+            String token = new_random_token();
+            synchronized (TOKEN_TO_PATH)
+            {
+                TOKEN_TO_PATH.put(token, clean_path);
+            }
+
+            return FILES_URI.buildUpon().appendPath(TOKEN_URI_PREFIX).appendPath(token).appendPath(file_name).build();
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "uri_for_vfs_path:EE:" + e.getMessage());
+            return null;
+        }
+    }
+
+    /** Makes a random hex string, for example "b71d0a9e44c2f8a3d6e15b07c9a2f381". */
+    private static String new_random_token()
+    {
+        byte[] random_bytes = new byte[TOKEN_RANDOM_BYTES];
+        TOKEN_RANDOM.nextBytes(random_bytes);
+        StringBuilder sb = new StringBuilder();
+        for (byte b : random_bytes)
+        {
+            sb.append(String.format("%02x", b & 0xff));
+        }
+        return sb.toString();
+    }
+
+    /**
+     * Finds the real path for a token uri.
+     * Returns null if the uri is not a token uri or the token is unknown.
+     */
+    private static String vfs_path_for_token_uri(final Uri uri)
+    {
+        try
+        {
+            List<String> segments = uri.getPathSegments();
+            if ((segments == null) || (segments.size() != TOKEN_URI_SEGMENT_COUNT))
+            {
+                return null;
+            }
+            if (!TOKEN_URI_PREFIX.equals(segments.get(0)))
+            {
+                return null;
+            }
+            synchronized (TOKEN_TO_PATH)
+            {
+                return TOKEN_TO_PATH.get(segments.get(1));
+            }
+        }
+        catch (Exception e)
+        {
+            return null;
+        }
+    }
+
+    /**
+     * The real path inside the encrypted container for this uri.
+     * Token uris are looked up, old style uris still use their path for now.
+     */
+    private static String vfs_path_for_uri(final Uri uri)
+    {
+        String path = vfs_path_for_token_uri(uri);
+        if (path != null)
+        {
+            return path;
+        }
+        return uri.getPath();
+    }
 
     @Override
     public boolean onCreate()
@@ -69,7 +183,11 @@ public class IOCipherContentProvider extends AbstractFileProvider
             return 0;
         }
 
-        String path = uri.getPath();
+        String path = vfs_path_for_uri(uri);
+        if (path == null)
+        {
+            return 0;
+        }
         long filesize = new File(path).length();
         if ((filesize < 1) || (filesize > (Long.MAX_VALUE - 2)))
         {
@@ -89,7 +207,11 @@ public class IOCipherContentProvider extends AbstractFileProvider
             throw new FileNotFoundException("No Access");
         }
 
-        final String path = uri.getPath();
+        final String path = vfs_path_for_uri(uri);
+        if (path == null)
+        {
+            throw new FileNotFoundException("No Access");
+        }
 
         // --- ANDROID 8.0+ (API 26) PROXY FILE DESCRIPTOR ---
         // This allows native apps (PDF/Video viewers) to use kernel-level lseek() on our virtual file system
