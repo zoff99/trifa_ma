@@ -358,12 +358,6 @@
     <string name="main_level_poor">Слабо</string>
     <string name="main_level_bad">Лошо</string>
     <string name="main_level_unknown">Неизвестно</string>
-    <string name="main_level_excellent_text">директно и бързо</string>
-    <string name="main_level_good_text">работи добре</string>
-    <string name="main_level_fair_text">работи, малко по-бавно</string>
-    <string name="main_level_poor_text">бавно, харчи повече батерия</string>
-    <string name="main_level_bad_text">много бавно, харчи много батерия</string>
-    <string name="main_level_unknown_text">все още няма достатъчно данни</string>
     <string name="main_level_no_internet">Няма интернет</string>
     <string name="main_level_not_checked">Не се проверява</string>
     <string name="main_level_proxy_direct">Онлайн, директно</string>

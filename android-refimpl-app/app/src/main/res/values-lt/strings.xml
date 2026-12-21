@@ -344,12 +344,6 @@
     <string name="main_level_poor">Silpnas</string>
     <string name="main_level_bad">Blogas</string>
     <string name="main_level_unknown">Nežinomas</string>
-    <string name="main_level_excellent_text">tiesiogiai ir greitai</string>
-    <string name="main_level_good_text">veikia gerai</string>
-    <string name="main_level_fair_text">veikia, šiek tiek lėčiau</string>
-    <string name="main_level_poor_text">lėtai, naudoja daugiau baterijos</string>
-    <string name="main_level_bad_text">labai lėtai, naudoja daug baterijos</string>
-    <string name="main_level_unknown_text">dar per mažai duomenų</string>
     <string name="main_level_no_internet">Nėra interneto</string>
     <string name="main_level_not_checked">Netikrinta</string>
     <string name="main_level_proxy_direct">Prisijungęs, tiesiogiai</string>

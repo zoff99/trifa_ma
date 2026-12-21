@@ -328,12 +328,6 @@
     <string name="main_level_poor">Αδύναμη</string>
     <string name="main_level_bad">Κακή</string>
     <string name="main_level_unknown">Άγνωστη</string>
-    <string name="main_level_excellent_text">απευθείας και γρήγορα</string>
-    <string name="main_level_good_text">λειτουργεί καλά</string>
-    <string name="main_level_fair_text">λειτουργεί, λίγο πιο αργά</string>
-    <string name="main_level_poor_text">αργά, ξοδεύει περισσότερη μπαταρία</string>
-    <string name="main_level_bad_text">πολύ αργά, ξοδεύει πολλή μπαταρία</string>
-    <string name="main_level_unknown_text">ακόμη λίγα δεδομένα</string>
     <string name="main_level_no_internet">Χωρίς διαδίκτυο</string>
     <string name="main_level_not_checked">Δεν ελέγχεται</string>
     <string name="main_level_proxy_direct">Συνδεδεμένο, απευθείας</string>

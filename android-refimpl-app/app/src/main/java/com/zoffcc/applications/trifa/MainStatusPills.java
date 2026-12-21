@@ -134,13 +134,14 @@ final class MainStatusPills
 
     private static Entry[] health_states(int icon_res)
     {
+        // only the names of the levels, toxcore does not say more about them
         return new Entry[]{
-                new Entry(LEVEL_GOOD, icon_res, R.string.main_level_excellent, R.string.main_level_excellent_text),
-                new Entry(LEVEL_GOOD, icon_res, R.string.main_level_good, R.string.main_level_good_text),
-                new Entry(LEVEL_FAIR, icon_res, R.string.main_level_fair, R.string.main_level_fair_text),
-                new Entry(LEVEL_POOR, icon_res, R.string.main_level_poor, R.string.main_level_poor_text),
-                new Entry(LEVEL_BAD, icon_res, R.string.main_level_bad, R.string.main_level_bad_text),
-                new Entry(LEVEL_NONE, icon_res, R.string.main_level_unknown, R.string.main_level_unknown_text)};
+                new Entry(LEVEL_GOOD, icon_res, R.string.main_level_excellent, 0),
+                new Entry(LEVEL_GOOD, icon_res, R.string.main_level_good, 0),
+                new Entry(LEVEL_FAIR, icon_res, R.string.main_level_fair, 0),
+                new Entry(LEVEL_POOR, icon_res, R.string.main_level_poor, 0),
+                new Entry(LEVEL_BAD, icon_res, R.string.main_level_bad, 0),
+                new Entry(LEVEL_NONE, icon_res, R.string.main_level_unknown, 0)};
     }
 
     /** All states of a pill. */

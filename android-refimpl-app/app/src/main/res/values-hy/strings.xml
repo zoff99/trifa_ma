@@ -171,12 +171,6 @@
     <string name="main_level_poor">Թույլ</string>
     <string name="main_level_bad">Վատ</string>
     <string name="main_level_unknown">Անհայտ</string>
-    <string name="main_level_excellent_text">ուղիղ և արագ</string>
-    <string name="main_level_good_text">լավ է աշխատում</string>
-    <string name="main_level_fair_text">աշխատում է, մի քիչ դանդաղ</string>
-    <string name="main_level_poor_text">դանդաղ, ավելի շատ մարտկոց է ծախսում</string>
-    <string name="main_level_bad_text">շատ դանդաղ, շատ մարտկոց է ծախսում</string>
-    <string name="main_level_unknown_text">տվյալները դեռ քիչ են</string>
     <string name="main_level_no_internet">Համացանց չկա</string>
     <string name="main_level_not_checked">Չի ստուգվում</string>
     <string name="main_level_proxy_direct">Առցանց, ուղիղ</string>

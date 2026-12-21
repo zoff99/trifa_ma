@@ -77,12 +77,6 @@
     <string name="main_level_poor">Nõrk</string>
     <string name="main_level_bad">Halb</string>
     <string name="main_level_unknown">Teadmata</string>
-    <string name="main_level_excellent_text">otse ja kiire</string>
-    <string name="main_level_good_text">töötab hästi</string>
-    <string name="main_level_fair_text">töötab, veidi aeglasem</string>
-    <string name="main_level_poor_text">aeglane, kulutab rohkem akut</string>
-    <string name="main_level_bad_text">väga aeglane, kulutab palju akut</string>
-    <string name="main_level_unknown_text">andmeid on veel liiga vähe</string>
     <string name="main_level_no_internet">Internetti pole</string>
     <string name="main_level_not_checked">Kontrollimata</string>
     <string name="main_level_proxy_direct">Võrgus, otse</string>

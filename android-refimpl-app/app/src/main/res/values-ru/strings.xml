@@ -397,12 +397,6 @@
     <string name="main_level_poor">Слабо</string>
     <string name="main_level_bad">Плохо</string>
     <string name="main_level_unknown">Неизвестно</string>
-    <string name="main_level_excellent_text">напрямую и быстро</string>
-    <string name="main_level_good_text">работает хорошо</string>
-    <string name="main_level_fair_text">работает, немного медленнее</string>
-    <string name="main_level_poor_text">медленно, больше расход батареи</string>
-    <string name="main_level_bad_text">очень медленно, большой расход батареи</string>
-    <string name="main_level_unknown_text">пока мало данных</string>
     <string name="main_level_no_internet">Нет интернета</string>
     <string name="main_level_not_checked">Не проверяется</string>
     <string name="main_level_proxy_direct">В сети, напрямую</string>

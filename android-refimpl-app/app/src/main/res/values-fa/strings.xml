@@ -316,12 +316,6 @@
     <string name="main_level_poor">ضعیف</string>
     <string name="main_level_bad">بد</string>
     <string name="main_level_unknown">نامشخص</string>
-    <string name="main_level_excellent_text">مستقیم و سریع</string>
-    <string name="main_level_good_text">خوب کار می‌کند</string>
-    <string name="main_level_fair_text">کار می‌کند، کمی کندتر</string>
-    <string name="main_level_poor_text">کند، باتری بیشتری مصرف می‌کند</string>
-    <string name="main_level_bad_text">خیلی کند، باتری زیادی مصرف می‌کند</string>
-    <string name="main_level_unknown_text">هنوز داده کافی نیست</string>
     <string name="main_level_no_internet">اینترنت نیست</string>
     <string name="main_level_not_checked">بررسی نمی‌شود</string>
     <string name="main_level_proxy_direct">آنلاین، مستقیم</string>

@@ -174,12 +174,6 @@
     <string name="main_level_poor">Svak</string>
     <string name="main_level_bad">Dårlig</string>
     <string name="main_level_unknown">Ukjent</string>
-    <string name="main_level_excellent_text">direkte og rask</string>
-    <string name="main_level_good_text">virker bra</string>
-    <string name="main_level_fair_text">virker, litt tregere</string>
-    <string name="main_level_poor_text">treg, bruker mer batteri</string>
-    <string name="main_level_bad_text">veldig treg, bruker mye batteri</string>
-    <string name="main_level_unknown_text">ikke nok data ennå</string>
     <string name="main_level_no_internet">Ikke internett</string>
     <string name="main_level_not_checked">Ikke sjekket</string>
     <string name="main_level_proxy_direct">Tilkoblet, direkte</string>

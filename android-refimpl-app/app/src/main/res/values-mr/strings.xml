@@ -149,12 +149,6 @@
     <string name="main_level_poor">कमकुवत</string>
     <string name="main_level_bad">वाईट</string>
     <string name="main_level_unknown">अज्ञात</string>
-    <string name="main_level_excellent_text">थेट आणि वेगवान</string>
-    <string name="main_level_good_text">चांगले चालते</string>
-    <string name="main_level_fair_text">चालते, थोडे हळू</string>
-    <string name="main_level_poor_text">हळू, जास्त बॅटरी वापरते</string>
-    <string name="main_level_bad_text">खूप हळू, खूप बॅटरी वापरते</string>
-    <string name="main_level_unknown_text">अजून पुरेसा डेटा नाही</string>
     <string name="main_level_no_internet">इंटरनेट नाही</string>
     <string name="main_level_not_checked">तपासले जात नाही</string>
     <string name="main_level_proxy_direct">ऑनलाइन, थेट</string>

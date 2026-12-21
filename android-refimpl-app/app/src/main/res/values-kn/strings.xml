@@ -383,12 +383,6 @@
     <string name="main_level_poor">ದುರ್ಬಲ</string>
     <string name="main_level_bad">ಕೆಟ್ಟದು</string>
     <string name="main_level_unknown">ಅಜ್ಞಾತ</string>
-    <string name="main_level_excellent_text">ನೇರ ಮತ್ತು ವೇಗ</string>
-    <string name="main_level_good_text">ಚೆನ್ನಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ</string>
-    <string name="main_level_fair_text">ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಸ್ವಲ್ಪ ನಿಧಾನ</string>
-    <string name="main_level_poor_text">ನಿಧಾನ, ಹೆಚ್ಚು ಬ್ಯಾಟರಿ ಬಳಸುತ್ತದೆ</string>
-    <string name="main_level_bad_text">ತುಂಬಾ ನಿಧಾನ, ತುಂಬಾ ಬ್ಯಾಟರಿ ಬಳಸುತ್ತದೆ</string>
-    <string name="main_level_unknown_text">ಇನ್ನೂ ಸಾಕಷ್ಟು ಡೇಟಾ ಇಲ್ಲ</string>
     <string name="main_level_no_internet">ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ</string>
     <string name="main_level_not_checked">ಪರಿಶೀಲಿಸುತ್ತಿಲ್ಲ</string>
     <string name="main_level_proxy_direct">ಆನ್‌ಲೈನ್, ನೇರ</string>

@@ -132,12 +132,6 @@
     <string name="main_level_poor">Zwak</string>
     <string name="main_level_bad">Slecht</string>
     <string name="main_level_unknown">Onbekend</string>
-    <string name="main_level_excellent_text">direct en snel</string>
-    <string name="main_level_good_text">werkt goed</string>
-    <string name="main_level_fair_text">werkt, iets trager</string>
-    <string name="main_level_poor_text">traag, gebruikt meer batterij</string>
-    <string name="main_level_bad_text">erg traag, gebruikt veel batterij</string>
-    <string name="main_level_unknown_text">nog te weinig gegevens</string>
     <string name="main_level_no_internet">Geen internet</string>
     <string name="main_level_not_checked">Niet gecontroleerd</string>
     <string name="main_level_proxy_direct">Online, direct</string>

@@ -351,12 +351,6 @@
     <string name="main_level_poor">Gyenge</string>
     <string name="main_level_bad">Rossz</string>
     <string name="main_level_unknown">Ismeretlen</string>
-    <string name="main_level_excellent_text">közvetlen és gyors</string>
-    <string name="main_level_good_text">jól működik</string>
-    <string name="main_level_fair_text">működik, kicsit lassabb</string>
-    <string name="main_level_poor_text">lassú, több akkut használ</string>
-    <string name="main_level_bad_text">nagyon lassú, sok akkut használ</string>
-    <string name="main_level_unknown_text">még kevés az adat</string>
     <string name="main_level_no_internet">Nincs internet</string>
     <string name="main_level_not_checked">Nincs ellenőrizve</string>
     <string name="main_level_proxy_direct">Online, közvetlenül</string>

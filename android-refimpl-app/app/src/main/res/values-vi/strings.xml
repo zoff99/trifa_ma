@@ -72,12 +72,6 @@
     <string name="main_level_poor">Yếu</string>
     <string name="main_level_bad">Kém</string>
     <string name="main_level_unknown">Không rõ</string>
-    <string name="main_level_excellent_text">trực tiếp và nhanh</string>
-    <string name="main_level_good_text">hoạt động tốt</string>
-    <string name="main_level_fair_text">hoạt động, hơi chậm</string>
-    <string name="main_level_poor_text">chậm, tốn pin hơn</string>
-    <string name="main_level_bad_text">rất chậm, tốn nhiều pin</string>
-    <string name="main_level_unknown_text">chưa đủ dữ liệu</string>
     <string name="main_level_no_internet">Không có internet</string>
     <string name="main_level_not_checked">Không kiểm tra</string>
     <string name="main_level_proxy_direct">Trực tuyến, trực tiếp</string>

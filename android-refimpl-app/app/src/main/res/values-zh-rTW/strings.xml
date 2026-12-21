@@ -137,12 +137,6 @@
     <string name="main_level_poor">較弱</string>
     <string name="main_level_bad">很差</string>
     <string name="main_level_unknown">未知</string>
-    <string name="main_level_excellent_text">直連且快速</string>
-    <string name="main_level_good_text">運作良好</string>
-    <string name="main_level_fair_text">可用，稍慢</string>
-    <string name="main_level_poor_text">較慢，更耗電</string>
-    <string name="main_level_bad_text">非常慢，非常耗電</string>
-    <string name="main_level_unknown_text">資料還不夠</string>
     <string name="main_level_no_internet">沒有網際網路</string>
     <string name="main_level_not_checked">未檢查</string>
     <string name="main_level_proxy_direct">上線，直連</string>

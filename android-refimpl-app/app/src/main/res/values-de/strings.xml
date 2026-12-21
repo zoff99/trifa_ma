@@ -384,12 +384,6 @@
     <string name="main_level_poor">Schwach</string>
     <string name="main_level_bad">Schlecht</string>
     <string name="main_level_unknown">Unbekannt</string>
-    <string name="main_level_excellent_text">direkt und schnell</string>
-    <string name="main_level_good_text">funktioniert gut</string>
-    <string name="main_level_fair_text">funktioniert, etwas langsamer</string>
-    <string name="main_level_poor_text">langsam, braucht mehr Akku</string>
-    <string name="main_level_bad_text">sehr langsam, braucht viel Akku</string>
-    <string name="main_level_unknown_text">noch zu wenig Daten</string>
     <string name="main_level_no_internet">Kein Internet</string>
     <string name="main_level_not_checked">Nicht geprüft</string>
     <string name="main_level_proxy_direct">Online, direkt</string>

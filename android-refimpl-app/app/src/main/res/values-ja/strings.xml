@@ -74,12 +74,6 @@
     <string name="main_level_poor">弱い</string>
     <string name="main_level_bad">悪い</string>
     <string name="main_level_unknown">不明</string>
-    <string name="main_level_excellent_text">直接で高速</string>
-    <string name="main_level_good_text">順調</string>
-    <string name="main_level_fair_text">動作中、やや遅い</string>
-    <string name="main_level_poor_text">遅い、電池を多く使う</string>
-    <string name="main_level_bad_text">とても遅い、電池をかなり使う</string>
-    <string name="main_level_unknown_text">まだデータが足りない</string>
     <string name="main_level_no_internet">インターネットなし</string>
     <string name="main_level_not_checked">確認していない</string>
     <string name="main_level_proxy_direct">オンライン、直接</string>

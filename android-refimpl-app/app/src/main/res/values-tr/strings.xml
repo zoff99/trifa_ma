@@ -388,12 +388,6 @@
     <string name="main_level_poor">Zayıf</string>
     <string name="main_level_bad">Kötü</string>
     <string name="main_level_unknown">Bilinmiyor</string>
-    <string name="main_level_excellent_text">doğrudan ve hızlı</string>
-    <string name="main_level_good_text">iyi çalışıyor</string>
-    <string name="main_level_fair_text">çalışıyor, biraz daha yavaş</string>
-    <string name="main_level_poor_text">yavaş, daha çok pil harcar</string>
-    <string name="main_level_bad_text">çok yavaş, çok pil harcar</string>
-    <string name="main_level_unknown_text">henüz yeterli veri yok</string>
     <string name="main_level_no_internet">İnternet yok</string>
     <string name="main_level_not_checked">Denetlenmiyor</string>
     <string name="main_level_proxy_direct">Çevrimiçi, doğrudan</string>

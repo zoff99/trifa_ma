@@ -348,12 +348,6 @@
     <string name="main_level_poor">Fraca</string>
     <string name="main_level_bad">Má</string>
     <string name="main_level_unknown">Desconhecida</string>
-    <string name="main_level_excellent_text">direta e rápida</string>
-    <string name="main_level_good_text">funciona bem</string>
-    <string name="main_level_fair_text">funciona, um pouco mais lenta</string>
-    <string name="main_level_poor_text">lenta, gasta mais bateria</string>
-    <string name="main_level_bad_text">muito lenta, gasta muita bateria</string>
-    <string name="main_level_unknown_text">ainda não há dados suficientes</string>
     <string name="main_level_no_internet">Sem Internet</string>
     <string name="main_level_not_checked">Não verificado</string>
     <string name="main_level_proxy_direct">Online, direto</string>

@@ -353,12 +353,6 @@
     <string name="main_level_poor">பலவீனம்</string>
     <string name="main_level_bad">மோசம்</string>
     <string name="main_level_unknown">தெரியவில்லை</string>
-    <string name="main_level_excellent_text">நேரடி, வேகம்</string>
-    <string name="main_level_good_text">நன்றாக வேலை செய்கிறது</string>
-    <string name="main_level_fair_text">வேலை செய்கிறது, சற்று மெதுவாக</string>
-    <string name="main_level_poor_text">மெதுவாக, அதிக பேட்டரி செலவு</string>
-    <string name="main_level_bad_text">மிக மெதுவாக, நிறைய பேட்டரி செலவு</string>
-    <string name="main_level_unknown_text">இன்னும் போதுமான தரவு இல்லை</string>
     <string name="main_level_no_internet">இணையம் இல்லை</string>
     <string name="main_level_not_checked">சரிபார்க்கப்படவில்லை</string>
     <string name="main_level_proxy_direct">ஆன்லைன், நேரடி</string>
