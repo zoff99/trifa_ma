@@ -248,17 +248,12 @@
     <string name="pref_description_use_push_service">Tox\'u sürekli bağlı tutmak yerine uyandırma bildirimleri (Google FCM veya UnifiedPush) alarak pil ve veri tasarrufu yapın.\n\nDezavantaj: TRIfA, Tox dışında HTTPS ile anında bildirim sunucularıyla konuşur; bu, ne zaman mesaj aldığınızı açığa çıkarabilir. Yalnızca bunu kabul ediyorsanız etkinleştirin.</string>
     <string name="layout___remove_own_pushurl">Push URL\'sini kaldır</string>
     <string name="layout___remove_friends_pushurl">Arkadaşlar Push URL\'sini kaldır</string>
-    <string name="pref_title_download_push_msg_app">Tox Push Message uygulamasını al</string>
     <string name="layout___conf_title">Başlık:</string>
     <string name="title_activity_conferenceinfo">Konferans bilgisi</string>
     <string name="pref_title_speakerphone_tweak">Hoparlör düzeltmesi</string>
     <string name="pref_description_speakerphone_tweak">Arama sırasında hoparlöre geçmeyen telefonlar için geçici çözüm. Yalnızca bu sorununuz varsa etkinleştirin.</string>
     <string name="pref_title_use_incognito_keyboard2">Gizli klavye</string>
     <string name="pref_description_use_incognito_keyboard2">Klavyeden yazdığınız kelimeleri öğrenmemesini ve saklamamasını iste. Her klavye buna uymaz.</string>
-    <string name="MainActivity_setup_push_tip_title">Anında Bildirim Kurulumu</string>
-    <string name="MainActivity_setup_push_tip_text">Anında Bildirim Uygulamasını kurmadınız ve Anında Bildirimi ayarlamadınız. TRIfA, Anında Bildirim olmadan tamamen çalışacaktır, ancak mesajları alabilmek için sürekli çevrim içi olması gerekir. Anında Bildirim ile pil ve internet bant genişliğinden tasarruf edebilirsiniz.
-\n
-\nAnında Bildirimi şimdi nasıl kurabileceğinizi görmek ister misiniz\?</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Profil resminizi kaldırmak istiyor musunuz\?</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Profil Resmini Kaldır</string>
     <string name="add_group_activity_name">Özel Grup Oluştur</string>

@@ -394,7 +394,6 @@
     <string name="pref_description_allow_push_server_ntfy">Använd ntfy.sh för push-leverans.\n\nVarning: ntfy.sh har inga konton eller autentisering. Den som känner till din push-token kan prenumerera och se när du får pushar (tidsmetadata). Slå bara på om du accepterar detta.</string>
     <string name="pref_title_allow_push_server_sunup">Tillåt push-servern Mozilla sunup</string>
     <string name="pref_description_allow_push_server_sunup">Använd Mozilla sunup-servern för push-leverans.\n\nVarning: sunup har inga konton eller autentisering. Den som känner till din push-token kan prenumerera och se när du får pushar (tidsmetadata). Slå bara på om du accepterar detta.</string>
-    <string name="pref_title_download_push_msg_app">Hämta appen Tox Push Message</string>
     <string name="pref_title_custom_bootstrap_nodes">Egen bootstrap-nod</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Ta emot delade filer</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Låt andra appar dela filer till TRIfA via Androids delningsmeny.</string>
@@ -453,8 +452,6 @@
     <string name="call_action_speaker">Högtalare</string>
     <string name="call_action_hangup">Lägg på</string>
     <string name="call_notification_ongoing">Pågående samtal</string>
-    <string name="MainActivity_setup_push_tip_title">Ställ in push-avisering</string>
-    <string name="MainActivity_setup_push_tip_text">Du har inte installerat appen Push Notification och ställt in push-aviseringar. TRIfA fungerar fullt ut utan dem, men måste vara ständigt online för att ta emot meddelanden. Med push-aviseringar kan du spara batteri och bandbredd.\n\nVill du se hur du ställer in push-aviseringar nu?</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">tryck länge för att spela in röstmeddelande</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Ta bort profilbild</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Vill du ta bort din profilbild?</string>

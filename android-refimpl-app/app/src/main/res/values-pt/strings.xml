@@ -217,7 +217,6 @@
     <string name="title_activity_conferenceinfo">Informações sobre a conferência</string>
     <string name="pref_title_use_incognito_keyboard2">Teclado incógnito</string>
     <string name="layout___conf_title">Título:</string>
-    <string name="pref_title_download_push_msg_app">Obter a app Tox Push Message</string>
     <string name="pref_description_use_incognito_keyboard2">Pede ao teclado que não aprenda nem guarde as palavras escritas. Nem todos os teclados respeitam isto.</string>
     <string name="pref_title_speakerphone_tweak">Correção do altifalante</string>
     <string name="pref_description_speakerphone_tweak">Solução para telemóveis que não mudam para o altifalante durante uma chamada. Ative apenas se tiver esse problema.</string>
@@ -257,10 +256,6 @@
     <string name="MessageListHolder_file_incoming_cancel_ft_title">cancelar transferência de ficheiros</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">cancelar a transferência de ficheiros</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Deseja cancelar esta transferência de ficheiros\?</string>
-    <string name="MainActivity_setup_push_tip_title">Configurações de notificação por push</string>
-    <string name="MainActivity_setup_push_tip_text">Não instalou o App de Notificação por Push nem configurou a Notificação por Push. O TRIfA funcionará plenamente sem a Notificação por Push, mas precisa estar conectado constantemente para receber mensagens. Com a Notificação por Push pode economizar bateria e largura de banda de internet.
-\n
-\nDeseja ver como pode configurar a Notificação por Push agora\?</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Remover foto do perfil</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Deseja remover o sua foto de perfil\?</string>
     <string name="layout___group_name">Nome do Grupo</string>

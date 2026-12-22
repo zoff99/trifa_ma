@@ -266,7 +266,6 @@
     <string name="pref_description_allow_push_server_ntfy">Dùng ntfy.sh để gửi push.\n\nCảnh báo: ntfy.sh không có tài khoản hay xác thực. Ai biết token push của bạn đều có thể đăng ký và thấy khi nào bạn nhận push (siêu dữ liệu thời gian). Chỉ bật nếu bạn chấp nhận điều này.</string>
     <string name="pref_title_allow_push_server_sunup">Cho phép máy chủ push Mozilla sunup</string>
     <string name="pref_description_allow_push_server_sunup">Dùng máy chủ Mozilla sunup để gửi push.\n\nCảnh báo: sunup không có tài khoản hay xác thực. Ai biết token push của bạn đều có thể đăng ký và thấy khi nào bạn nhận push (siêu dữ liệu thời gian). Chỉ bật nếu bạn chấp nhận điều này.</string>
-    <string name="pref_title_download_push_msg_app">Tải ứng dụng Tox Push Message</string>
     <string name="pref_title_custom_bootstrap_nodes">Nút bootstrap tùy chỉnh</string>
     <string name="pref_title_set_fps">Giới hạn 15 fps</string>
     <string name="pref_description_set_fps">Thử giới hạn video ở 15 fps. Có thể gây lỗi trên vài điện thoại; chỉ bật khi cần.</string>
@@ -381,8 +380,6 @@
     <string name="MainActivity_no_email_app_found">Không có ứng dụng Email</string>
     <string name="MainActivity_toast_msg_deleted">Đã xóa tin nhắn</string>
     <string name="MainActivity_toast_msgs_deleted">Đã xóa tin nhắn</string>
-    <string name="MainActivity_setup_push_tip_title">Thiết lập thông báo Push</string>
-    <string name="MainActivity_setup_push_tip_text">Bạn chưa cài ứng dụng Push Notification và chưa thiết lập thông báo Push. TRIfA vẫn hoạt động đầy đủ mà không cần nó, nhưng phải luôn trực tuyến để nhận tin nhắn. Với thông báo Push bạn có thể tiết kiệm pin và băng thông.\n\nBạn có muốn xem cách thiết lập thông báo Push ngay không?</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">nhấn giữ để ghi tin nhắn thoại</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Xóa ảnh hồ sơ</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Bạn muốn xóa ảnh hồ sơ?</string>

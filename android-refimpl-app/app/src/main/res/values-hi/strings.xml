@@ -226,7 +226,6 @@
     <string name="pref_description_start_on_boot">फ़ोन चालू होने के बाद TRIfA अपने आप शुरू करें।\n\nAndroid 10 और नए पर आपको TRIfA के लिए \"दूसरे ऐप के ऊपर दिखाएँ\" की अनुमति भी देनी होगी; चालू करने पर एक डायलॉग यह समझाता है।</string>
     <string name="pref_description_video_cam_resolution">भेजे गए वीडियो का रेज़ोल्यूशन। ज़्यादा बेहतर दिखता है, पर ज़्यादा डेटा और CPU लेता है।</string>
     <string name="pref_description_global_font_size">अक्षर का आकार चुनें</string>
-    <string name="pref_title_download_push_msg_app">Tox Push Message ऐप पाएँ</string>
     <string name="pref_title_use_incognito_keyboard2">गुप्त कीबोर्ड</string>
     <string name="join_public_group_joined">आप सार्वजनिक समूह में शामिल हो गए हैं</string>
     <string name="add_public_group_failed">सार्वजनिक समूह बनाना विफल रहा</string>
@@ -259,12 +258,8 @@
     <string name="join_public_activity_name">सार्वजनिक समूह में शामिल हों</string>
     <string name="add_public_group_activity_name">सार्वजनिक समूह बनाएं</string>
     <string name="pref_title_force_udp_only">केवल UDP अनिवार्य करें</string>
-    <string name="MainActivity_setup_push_tip_text">आपने पुश नोटिफिकेशन ऐप इंस्टॉल नहीं किया है और पुश नोटिफिकेशन सेटअप नहीं किया है। TRIfA पुश अधिसूचना के बिना पूरी तरह से काम करेगा, लेकिन संदेश प्राप्त करने के लिए इसे लगातार ऑनलाइन रहने की आवश्यकता है। पुश अधिसूचना के साथ आप बैटरी और इंटरनेट बैंडविड्थ बचा सकते हैं।
-\n
-\nक्या आप देखना चाहते हैं कि अब आप पुश अधिसूचना कैसे सेटअप कर सकते हैं\?</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">फ़ाइल स्थानांतरण रद्द करें</string>
     <string name="pref_title_speakerphone_tweak">स्पीकरफ़ोन सुधार</string>
-    <string name="MainActivity_setup_push_tip_title">Push Notification स्थापित करे</string>
     <string name="add_group_activity_name">निजी समूह बनाएं</string>
     <string name="group_message_list_activity_name">समूह</string>
     <string name="conference_audio_activity_player_name">ध्वनि सम्मेलन वादक</string>

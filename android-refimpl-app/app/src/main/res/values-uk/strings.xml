@@ -304,7 +304,6 @@
     <string name="pref_description_allow_push_server_ntfy">Використовувати ntfy.sh для push-доставки.\n\nУвага: ntfy.sh не має облікових записів чи автентифікації. Будь-хто, хто знає ваш push-токен, може підписатися і бачити, коли ви отримуєте push (метадані часу). Вмикайте, лише якщо з цим згодні.</string>
     <string name="pref_title_allow_push_server_sunup">Дозволити сервер Mozilla sunup</string>
     <string name="pref_description_allow_push_server_sunup">Використовувати сервер Mozilla sunup для push-доставки.\n\nУвага: sunup не має облікових записів чи автентифікації. Будь-хто, хто знає ваш push-токен, може підписатися і бачити, коли ви отримуєте push (метадані часу). Вмикайте, лише якщо з цим згодні.</string>
-    <string name="pref_title_download_push_msg_app">Програма Tox Push Message</string>
     <string name="pref_title_custom_bootstrap_nodes">Власний вузол bootstrap</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Приймати спільні файли</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Дозволити іншим програмам надсилати файли в TRIfA через меню Поділитися Android.</string>
@@ -384,8 +383,6 @@
     <string name="MainActivity_no_email_app_found">Немає поштової програми</string>
     <string name="MainActivity_toast_msg_deleted">Повідомлення видалено</string>
     <string name="MainActivity_toast_msgs_deleted">Повідомлення видалено</string>
-    <string name="MainActivity_setup_push_tip_title">Налаштувати push-сповіщення</string>
-    <string name="MainActivity_setup_push_tip_text">Ви не встановили програму Push Notification і не налаштували push-сповіщення. TRIfA повністю працює і без них, але має бути постійно в мережі, щоб отримувати повідомлення. З push-сповіщеннями можна заощадити батарею і трафік.\n\nПоказати, як налаштувати push-сповіщення?</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">утримуйте, щоб записати голосове</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Видалити фото профілю</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Видалити ваше фото профілю?</string>

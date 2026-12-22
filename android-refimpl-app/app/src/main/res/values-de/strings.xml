@@ -246,7 +246,6 @@
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Geteilte Dateien empfangen</string>
     <string name="pref_title_window_security">Screenshots blockieren</string>
     <string name="layout___conf_title">Titel:</string>
-    <string name="pref_title_download_push_msg_app">Tox Push Message App holen</string>
     <string name="pref_description_use_push_service">Akku und Daten sparen durch Weck-Pushes (Google FCM oder UnifiedPush), statt Tox ständig verbunden zu halten.\n\nNachteil: TRIfA spricht per HTTPS mit Push-Servern außerhalb von Tox, was verraten kann, wann du Nachrichten bekommst. Nur aktivieren, wenn du das akzeptierst.</string>
     <string name="pref_description_window_security">TRIfA-Inhalte in Screenshots, Bildschirmaufnahmen und der Vorschau der letzten Apps verbergen (Android FLAG_SECURE).</string>
     <string name="title_activity_conferenceinfo">Konferenzinformationen</string>
@@ -256,10 +255,6 @@
     <string name="pref_title_speakerphone_tweak">Lautsprecher-Korrektur</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Profilbild entfernen</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Möchtest du dein Profilbild entfernen\?</string>
-    <string name="MainActivity_setup_push_tip_title">Push-Benachrichtigung einrichten</string>
-    <string name="MainActivity_setup_push_tip_text">Du hast die Push-Benachrichtigungs-App nicht installiert und die Push-Benachrichtigung nicht eingerichtet. TRIfA funktioniert auch ohne Push-Benachrichtigung, aber es muss ständig online sein, um Nachrichten zu empfangen. Mit Push-Benachrichtigung kannst du Akku und Internetbandbreite sparen.
-\n
-\nMöchtest du sehen, wie du die Push-Benachrichtigung jetzt einrichten kannst\?</string>
     <string name="pref_description_message_paging_num_msgs_per_page">Chats schneller öffnen, indem nur die neuesten N Nachrichten geladen werden. 0 lädt alles. Gibt es ältere Nachrichten, erscheint eine Taste zum Laden aller Nachrichten.</string>
     <string name="join_group_activity_join">Gruppe beitreten</string>
     <string name="pref_title_message_paging_num_msgs_per_page">Geladene Nachrichten pro Chat</string>

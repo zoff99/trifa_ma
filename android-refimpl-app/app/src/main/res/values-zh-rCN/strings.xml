@@ -266,17 +266,12 @@
     <string name="layout___remove_friends_pushurl">移除好友推送 URL</string>
     <string name="pref_description_use_push_service">通过接收唤醒推送（Google FCM 或 UnifiedPush）来节省电量和流量，而不是让 Tox 一直保持连接。\n\n代价：TRIfA 会在 Tox 之外通过 HTTPS 连接推送服务器，这可能暴露你何时收到消息。仅在你接受时启用。</string>
     <string name="pref_title_use_push_service">使用推送服务</string>
-    <string name="pref_title_download_push_msg_app">获取 Tox Push Message 应用</string>
     <string name="layout___conf_title">标题：</string>
     <string name="title_activity_conferenceinfo">群聊信息</string>
     <string name="pref_title_speakerphone_tweak">扬声器修复</string>
     <string name="pref_description_speakerphone_tweak">针对通话时不切换到扬声器的手机的变通方法。仅在你遇到此问题时启用。</string>
     <string name="pref_title_use_incognito_keyboard2">隐身键盘</string>
     <string name="pref_description_use_incognito_keyboard2">请求键盘不要学习或保存你输入的词语。并非所有键盘都遵守。</string>
-    <string name="MainActivity_setup_push_tip_title">设置推送通知</string>
-    <string name="MainActivity_setup_push_tip_text">你还没有安装推送通知应用程序和设置推送通知。没有推送通知，TRIfA 也可正常工作，但它需要始终在线接收消息。推送通知可以节省电池和互联网带宽。
-\n
-\n你想马上看看如何设置推送通知吗？</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">你想删除个人资料图片吗？</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">删除个人资料图片</string>
     <string name="group_message_list_activity_name">群组</string>

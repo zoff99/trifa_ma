@@ -247,7 +247,6 @@
     <string name="layout___group_id">ಗುಂಪು ID</string>
     <string name="pref_description_window_security">ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು, ಸ್ಕ್ರೀನ್ ರೆಕಾರ್ಡಿಂಗ್ ಮತ್ತು ಇತ್ತೀಚಿನ ಆ್ಯಪ್‌ಗಳ ಮುನ್ನೋಟದಲ್ಲಿ TRIfA ವಿಷಯವನ್ನು ಮರೆಮಾಡಿ (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ತಡೆಯಿರಿ</string>
-    <string name="pref_title_download_push_msg_app">Tox Push Message ಆ್ಯಪ್ ಪಡೆಯಿರಿ</string>
     <string name="pref_title_use_incognito_keyboard2">ಅಜ್ಞಾತ ಕೀಬೋರ್ಡ್</string>
     <string name="add_public_group_activity_help">ನೀಡಿರುವ ಗುಂಪಿನ ಹೆಸರಿನೊಂದಿಗೆ ಹೊಸ ಸಾರ್ವಜನಿಕ ಗುಂಪನ್ನು ರಚಿಸಿ.</string>
     <string name="join_public_group_activity_help">ನೀಡಿರುವ ಗುಂಪು ID ಯೊಂದಿಗೆ ಸಾರ್ವಜನಿಕ ಗುಂಪಿಗೆ ಸೇರಿಕೊಳ್ಳಿ.</string>
@@ -295,10 +294,6 @@
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Android ಹಂಚಿಕೆ ಮೆನು ಮೂಲಕ TRIfA ಗೆ ಫೈಲ್‌ಗಳನ್ನು ಹಂಚಲು ಇತರ ಆ್ಯಪ್‌ಗಳಿಗೆ ಅನುಮತಿಸಿ.</string>
     <string name="add_group_activity_help">ನೀಡಿರುವ ಗುಂಪಿನ ಹೆಸರಿನೊಂದಿಗೆ ಹೊಸ ಖಾಸಗಿ (ಆಹ್ವಾನ ಮಾತ್ರ) ಗುಂಪನ್ನು ರಚಿಸಿ.</string>
     <string name="add_group_activity_add">ಗುಂಪು ರಚಿಸಿ</string>
-    <string name="MainActivity_setup_push_tip_title">ಪುಶ್ ಅಧಿಸೂಚನೆಯನ್ನು ಸೆಟಪ್ ಮಾಡಿ</string>
-    <string name="MainActivity_setup_push_tip_text">ನೀವು ಪುಶ್ ನೋಟಿಫಿಕೇಶನ್ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಇನ್ ಸ್ಟಾಲ್ ಮಾಡಿಲ್ಲ ಮತ್ತು ಪುಶ್ ನೋಟಿಫಿಕೇಶನ್ ಅನ್ನು ಸೆಟಪ್ ಮಾಡಿಲ್ಲ. TRIfA ಸಂಪೂರ್ಣವಾಗಿ ಪುಶ್ ನೋಟಿಫಿಕೇಶನ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಆದರೆ ಸಂದೇಶಗಳನ್ನು ಸ್ವೀಕರಿಸಲು ಅದು ನಿರಂತರವಾಗಿ ಆನ್ ಲೈನ್ ನಲ್ಲಿರಬೇಕು.ಪುಶ್ ಅಧಿಸೂಚನೆಯೊಂದಿಗೆ ನೀವು ಬ್ಯಾಟರಿ ಮತ್ತು ಇಂಟರ್ನೆಟ್ ಬ್ಯಾಂಡ್ ವಿಡ್ತ್ ಅನ್ನು ಉಳಿಸಬಹುದು.
-\n
-\nಪುಶ್ ಅಧಿಸೂಚನೆಯನ್ನು ನೀವು ಈಗ ಹೇಗೆ ಹೊಂದಿಸಬಹುದು ಎಂದು ನೋಡಲು ಬಯಸುವಿರಾ\?</string>
     <string name="layout___group_name">ಸಮೂಹ ಹೆಸರು</string>
     <string name="layout___migdb_text">ಡೇಟಾಬೇಸ್ ಫೈಲ್‌ಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸಲಾಗುತ್ತಿದೆ</string>
     <string name="layout___migdb_do_not_close">ಈ ಪರದೆಯನ್ನು ಮುಚ್ಚಬೇಡ</string>

@@ -89,7 +89,6 @@
     <string name="pref_description_h264_encoder_use_intra_refresh">Օգտագործել intra-refresh ամբողջական բանալի կադրերի փոխարեն H264 տեսանյութի համար։ Կարող է նվազեցնել կանգերը թույլ կապի դեպքում. թողեք միացված, եթե տեսանյութի խնդիր չունեք։</string>
     <string name="pref_title_start_on_boot">Գործարկել միացնելիս</string>
     <string name="pref_title_use_push_service">Օգտագործել push ծառայությունը</string>
-    <string name="pref_title_download_push_msg_app">Ստանալ Tox Push Message հավելվածը</string>
     <string name="pref_title_conference_show_system_messages">Համաժողովի համակարգային հաղորդագրություններ</string>
     <string name="pref_title_local_discovery_enabled">Լոկալ ցանցի հայտնաբերում</string>
     <string name="pref_description_local_discovery_enabled">Գտնել և օգտագործել Tox հանգույցներ տեղային ցանցում՝ սկզբնական միացման համար։ Օգտակար է միայն LAN կամ անցանց միջավայրերում։</string>
@@ -381,8 +380,6 @@
     <string name="MainActivity_no_email_app_found">Էլ. փոստի հավելված չկա</string>
     <string name="MainActivity_toast_msg_deleted">Հաղորդ. ջնջված են</string>
     <string name="MainActivity_toast_msgs_deleted">Հաղորդ. ջնջված են</string>
-    <string name="MainActivity_setup_push_tip_title">Կարգավորել push ծանուցումները</string>
-    <string name="MainActivity_setup_push_tip_text">Դուք չեք տեղադրել Push Notification հավելվածը և չեք կարգավորել push ծանուցումները։ TRIfA-ն առանց դրանց էլ լիովին աշխատում է, բայց պետք է անընդհատ առցանց լինի հաղորդագրություններ ստանալու համար։ Push ծանուցումներով կարող եք խնայել մարտկոցը և թողունակությունը։\n\nՑանկանո՞ւմ եք հիմա տեսնել, թե ինչպես կարգավորել push ծանուցումները։</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">երկար սեղմեք՝ ձայնային հաղորդագրություն ձայնագրելու համար</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Հեռացնել պրոֆիլի նկարը</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Հեռացնե՞լ ձեր պրոֆիլի նկարը։</string>

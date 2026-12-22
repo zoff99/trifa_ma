@@ -296,7 +296,6 @@
     <string name="pref_description_allow_push_server_ntfy">Bruk ntfy.sh for push-levering.\n\nAdvarsel: ntfy.sh har ingen kontoer eller autentisering. Den som kjenner push-tokenet ditt, kan abonnere og se når du får pusher (tidsmetadata). Slå bare på hvis du godtar dette.</string>
     <string name="pref_title_allow_push_server_sunup">Tillat push-serveren Mozilla sunup</string>
     <string name="pref_description_allow_push_server_sunup">Bruk Mozilla sunup-serveren for push-levering.\n\nAdvarsel: sunup har ingen kontoer eller autentisering. Den som kjenner push-tokenet ditt, kan abonnere og se når du får pusher (tidsmetadata). Slå bare på hvis du godtar dette.</string>
-    <string name="pref_title_download_push_msg_app">Hent appen Tox Push Message</string>
     <string name="pref_title_custom_bootstrap_nodes">Egen bootstrap-node</string>
     <string name="pref_title_set_fps">Begrens til 15 fps</string>
     <string name="pref_description_set_fps">Prøv å begrense video til 15 fps. Kan krasje på noen telefoner; slå bare på ved behov.</string>
@@ -394,8 +393,6 @@
     <string name="MainActivity_no_email_app_found">Ingen e-postapp funnet</string>
     <string name="MainActivity_toast_msg_deleted">Meldinger slettet</string>
     <string name="MainActivity_toast_msgs_deleted">Meldinger slettet</string>
-    <string name="MainActivity_setup_push_tip_title">Sett opp push-varsling</string>
-    <string name="MainActivity_setup_push_tip_text">Du har ikke installert appen Push Notification og satt opp push-varsling. TRIfA virker fullt uten, men må være pålogget hele tiden for å motta meldinger. Med push-varsling kan du spare batteri og båndbredde.\n\nVil du se hvordan du setter opp push-varsling nå?</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">trykk lenge for å spille inn talemelding</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Fjern profilbilde</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Vil du fjerne profilbildet ditt?</string>

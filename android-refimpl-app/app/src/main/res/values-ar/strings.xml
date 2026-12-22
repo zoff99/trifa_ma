@@ -250,7 +250,6 @@
     <string name="pref_title_mic_gain_factor_toggle">خفض صوت الميكروفون</string>
     <string name="pref_description_mic_gain_factor_toggle">إذا كان الميكروفون عاليا أو حساسا جدا، فعّل هذا ليخفض شريط التضخيم أعلاه الصوت بدلا من رفعه.</string>
     <string name="pref_description_use_push_service">وفّر البطارية والبيانات باستقبال إشعارات إيقاظ (Google FCM أو UnifiedPush) بدلا من إبقاء Tox متصلا دائما.\n\nالعيب: يتصل TRIfA بخوادم الإشعارات عبر HTTPS خارج Tox، مما قد يكشف متى تصلك الرسائل. فعّله فقط إذا كنت تقبل ذلك.</string>
-    <string name="pref_title_download_push_msg_app">الحصول على تطبيق Tox Push Message</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">السماح للتطبيقات الأخرى بمشاركة الملفات مع TRIfA من قائمة المشاركة في Android.</string>
     <string name="add_private_group_success">لقد قمت بإنشاء مجموعة خاصة</string>
     <string name="add_public_group_success">لقد قمت بإنشاء مجموعة عامة</string>
@@ -289,9 +288,6 @@
     <string name="title_activity_grouppeerinfo">مجموعة الأقران</string>
     <string name="pref_description_window_security">إخفاء محتوى TRIfA من لقطات الشاشة وتسجيل الشاشة ومعاينة التطبيقات الأخيرة (Android FLAG_SECURE).</string>
     <string name="join_public_activity_name">انضم إلى المجموعة العامة</string>
-    <string name="MainActivity_setup_push_tip_text">لم تقم بتثبيت تطبيق Push Notification وإعداد إعلام Push Notification. ستعمل TRIfA بشكل كامل بدون إشعار الدفع ، ولكن يجب أن تكون متصلاً بالإنترنت باستمرار لتلقي الرسائل. مع التنبيه الفوري يمكنك حفظ البطارية وعرض النطاق الترددي للإنترنت.
-\n
-\nهل تريد أن ترى كيف يمكنك إعداد إشعارات الدفع الآن؟</string>
     <string name="pref_title_use_incognito_keyboard2">لوحة مفاتيح خفية</string>
     <string name="layout___add_friend">أضف صديق</string>
     <string name="pref_description_use_incognito_keyboard2">يطلب من لوحة المفاتيح ألا تتعلم الكلمات التي تكتبها أو تحفظها. لا تلتزم كل لوحات المفاتيح بذلك.</string>
@@ -312,7 +308,6 @@
     <string name="title_activity_conferenceinfo">معلومات الاجتماع</string>
     <string name="add_group_activity_name">إنشاء مجموعة خاصة</string>
     <string name="group_message_list_activity_name">مجموعة</string>
-    <string name="MainActivity_setup_push_tip_title">إعداد إعلام دفع</string>
     <string name="layout___remove_friends_pushurl">إزالة الأصدقاء دفع URL</string>
     <string name="MainActivity_join_trifa_groupchat">الانضمام إلى مجموعة المعلومات</string>
     <string name="pref_title_notification_show_content">إظهار محتوى الإشعارات</string>

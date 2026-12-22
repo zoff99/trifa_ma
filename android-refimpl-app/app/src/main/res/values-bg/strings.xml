@@ -87,7 +87,6 @@
     <string name="pref_title_window_security">Блокиране на екранни снимки</string>
     <string name="pref_description_window_security">Скрива съдържанието на TRIfA от екранни снимки, записи на екрана и прегледа на скорошните приложения (Android FLAG_SECURE).</string>
     <string name="pref_title_use_push_service">Използване на push услуга</string>
-    <string name="pref_title_download_push_msg_app">Изтегляне на Tox Push Message</string>
     <string name="pref_title_set_fps">Ограничение до 15 кадъра/с</string>
     <string name="pref_description_set_fps">Опит за ограничаване на видеото до 15 кадъра/с. На някои телефони може да се срине; включвайте само при нужда.</string>
     <string name="pref_title_conference_show_system_messages">Системни съобщения в конференции</string>
@@ -137,7 +136,6 @@
     <string name="MainActivity_no_email_app_found">Не е намерен пощенски клиент</string>
     <string name="MainActivity_toast_msg_deleted">Съобщенията са премахнати</string>
     <string name="MainActivity_toast_msgs_deleted">Съобщенията са премахнати</string>
-    <string name="MainActivity_setup_push_tip_title">Настройка на известия Push</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Премахване на профилна снимка</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Желаете ли да премахнете снимката на профила?</string>
     <string name="Aboutpage_0">Дневник на сривове на TRIfA</string>
@@ -212,7 +210,6 @@
     <string name="pref_title_new_message_notifications">Известия за нови съобщения</string>
     <string name="GroupActivityActive">Участващ:</string>
     <string name="layout___waiting_for_orbot">Изпакване на Orbot…</string>
-    <string name="MainActivity_setup_push_tip_text">Не сте инсталирали приложението Tox Push Message App и няма настроени известия Push. Приложението TRIfA работи пълноценно и без тях, но трябва да е постоянно свързано, за да получава съобщенията. С известията Push можете да спестите батерия и мрежов трафик.\n\nЖелаете ли да видите как да настроите известия Push сега?</string>
     <string name="layout___remove_friends_pushurl">Премахване адрес за Push на контакт-ретранслатор</string>
     <string name="layout___run_vacuum_on_sql_database">Изпълняване на VACUUM на SQLite</string>
     <string name="layout___run_analyze_on_sql_database">Изпълняване на ANALYZE на SQLite</string>

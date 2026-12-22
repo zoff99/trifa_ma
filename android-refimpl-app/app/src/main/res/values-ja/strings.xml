@@ -267,7 +267,6 @@
     <string name="pref_description_allow_push_server_ntfy">プッシュ配信に ntfy.sh を使います。\n\n警告: ntfy.sh にはアカウントも認証もありません。プッシュトークンを知る人は誰でも購読して、いつプッシュを受けたか見られます（時刻のメタデータ）。これを受け入れる場合のみ有効にしてください。</string>
     <string name="pref_title_allow_push_server_sunup">Mozilla sunup サーバーを許可</string>
     <string name="pref_description_allow_push_server_sunup">プッシュ配信に Mozilla sunup サーバーを使います。\n\n警告: sunup にはアカウントも認証もありません。プッシュトークンを知る人は誰でも購読して、いつプッシュを受けたか見られます（時刻のメタデータ）。これを受け入れる場合のみ有効にしてください。</string>
-    <string name="pref_title_download_push_msg_app">Tox Push Message を入手</string>
     <string name="pref_title_custom_bootstrap_nodes">独自 bootstrap ノード</string>
     <string name="pref_title_set_fps">15 fps に制限</string>
     <string name="pref_description_set_fps">ビデオを 15 fps に抑えます。一部端末で落ちることがあります。必要な場合のみ有効に。</string>
@@ -382,8 +381,6 @@
     <string name="MainActivity_no_email_app_found">メールアプリがありません</string>
     <string name="MainActivity_toast_msg_deleted">メッセージを削除しました</string>
     <string name="MainActivity_toast_msgs_deleted">メッセージを削除しました</string>
-    <string name="MainActivity_setup_push_tip_title">プッシュ通知の設定</string>
-    <string name="MainActivity_setup_push_tip_text">Push Notification アプリがインストールされておらず、プッシュ通知も設定されていません。TRIfA はなくても全て動きますが、メッセージを受け取るには常にオンラインである必要があります。プッシュ通知を使うと電池と通信量を節約できます。\n\n今すぐプッシュ通知の設定方法を見ますか？</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">長押しで音声メッセージを録音</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">プロフィール画像を削除</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">プロフィール画像を削除しますか？</string>

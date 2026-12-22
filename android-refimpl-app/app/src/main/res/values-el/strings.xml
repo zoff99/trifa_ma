@@ -216,16 +216,12 @@
     <string name="set_password_skip_note">Αν επιλέξετε παράλειψη, θα δημιουργηθεί αυτόματα κωδικός. ΔΕΝ υπάρχει δυνατότητα ανάκτησης!</string>
     <string name="group_message_list_activity_name">Ομάδα</string>
     <string name="pref_title_custom_bootstrap_nodes">Προσαρμοσμένος κόμβος εκκίνησης</string>
-    <string name="MainActivity_setup_push_tip_text">Δεν έχετε εγκαταστήσει και ρυθμίσει την εφαρμογή ειδοποιήσεων Push. Το TΡΙfΑ θα λειτουργήσει πλήρως χωρίς ειδοποίηση ώθησης, αλλά πρέπει να είναι συνεχώς σε απευθείας σύνδεση για να λαμβάνετε μηνύματα. Με την προώθηση ειδοποίησης μπορείτε να βελτιώσετε την χρηση μπαταρίας και το internet bandwidth.
-\n
-\nΘέλετε να δείτε πώς μπορείτε να ρυθμίσετε την ειδοποίηση ώθησης τώρα;</string>
     <string name="title_activity_conferenceinfo">Πληροφορίες διάσκεψης</string>
     <string name="add_group_activity_name">Δημιουργία ιδιωτικής ομάδας</string>
     <string name="add_public_group_activity_name">Δημιουργία δημόσιας ομάδας</string>
     <string name="join_public_activity_name">Συμμετοχή σε δημόσια ομάδα</string>
     <string name="layout___conf_title">Τίτλος:</string>
     <string name="pref_description_use_incognito_keyboard2">Ζητά από το πληκτρολόγιο να μη μαθαίνει και να μην αποθηκεύει τις λέξεις που πληκτρολογείτε. Δεν το τηρούν όλα τα πληκτρολόγια.</string>
-    <string name="pref_title_download_push_msg_app">Λήψη εφαρμογής Tox Push Message</string>
     <string name="add_group_activity_help">Δημιουργήστε μια νέα ιδιωτική (μόνο με πρόσκληση) ομάδα με ένα δεδομένο όνομα ομάδας.</string>
     <string name="add_private_group_failed">Η δημιουργία ιδιωτικής ομάδας απέτυχε</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Αφαίρεση εικόνας προφίλ</string>
@@ -251,7 +247,6 @@
     <string name="layout___join_public_group">Εγγραφείτε σε μια δημόσια ομάδα</string>
     <string name="pref_title_speakerphone_tweak">Διόρθωση ανοιχτής ακρόασης</string>
     <string name="pref_description_speakerphone_tweak">Λύση για τηλέφωνα που δεν γυρίζουν στο ηχείο κατά την κλήση. Ενεργοποιήστε το μόνο αν έχετε αυτό το πρόβλημα.</string>
-    <string name="MainActivity_setup_push_tip_title">Ρύθμιση Ειδοποιήσεων Push</string>
     <string name="layout___full_export">Πλήρης εξαγωγή (όλα σε zip)</string>
     <string name="layout___full_import">Πλήρης εισαγωγή (επαναφορά όλων από zip)</string>
     <string name="full_import_confirm_title">Πλήρης εισαγωγή</string>

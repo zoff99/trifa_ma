@@ -266,7 +266,6 @@
     <string name="pref_description_allow_push_server_ntfy">Kasuta push-edastuseks ntfy.sh-d.\n\nHoiatus: ntfy.sh-l pole kontosid ega autentimist. Igaüks, kes teab sinu push-tokenit, saab tellida ja näha, millal push\'e saad (aja metaandmed). Lülita sisse ainult siis, kui sellega nõustud.</string>
     <string name="pref_title_allow_push_server_sunup">Luba push-server Mozilla sunup</string>
     <string name="pref_description_allow_push_server_sunup">Kasuta push-edastuseks Mozilla sunupi serverit.\n\nHoiatus: sunupil pole kontosid ega autentimist. Igaüks, kes teab sinu push-tokenit, saab tellida ja näha, millal push\'e saad (aja metaandmed). Lülita sisse ainult siis, kui sellega nõustud.</string>
-    <string name="pref_title_download_push_msg_app">Hangi rakendus Tox Push Message</string>
     <string name="pref_title_custom_bootstrap_nodes">Oma bootstrap-sõlm</string>
     <string name="pref_title_set_fps">Piira 15 fps-ga</string>
     <string name="pref_description_set_fps">Proovi piirata videot 15 fps-ga. Mõnes telefonis võib kokku joosta; luba ainult vajadusel.</string>
@@ -381,8 +380,6 @@
     <string name="MainActivity_no_email_app_found">E-posti rakendust pole</string>
     <string name="MainActivity_toast_msg_deleted">Sõnumid kustutatud</string>
     <string name="MainActivity_toast_msgs_deleted">Sõnumid kustutatud</string>
-    <string name="MainActivity_setup_push_tip_title">Seadista push-teavitused</string>
-    <string name="MainActivity_setup_push_tip_text">Sa pole paigaldanud rakendust Push Notification ega seadistanud push-teavitusi. TRIfA töötab ka ilma täielikult, kuid peab sõnumite saamiseks pidevalt võrgus olema. Push-teavitustega saad säästa akut ja ribalaiust.\n\nKas tahad nüüd näha, kuidas push-teavitusi seadistada?</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">vajuta pikalt häälsõnumi salvestamiseks</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Eemalda profiilipilt</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Kas eemaldada sinu profiilipilt?</string>

@@ -250,17 +250,12 @@
     <string name="pref_description_window_security">Nascondi i contenuti di TRIfA da screenshot, registrazioni dello schermo e anteprima delle app recenti (Android FLAG_SECURE).</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Rimuovere l\'immagine del profilo</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Vuoi rimuovere la tua immagine del profilo\?</string>
-    <string name="pref_title_download_push_msg_app">Scarica l\'app Tox Push Message</string>
     <string name="layout___conf_title">Titolo:</string>
     <string name="layout___remove_friends_pushurl">rimuovi l\'URL push di amici</string>
     <string name="pref_description_use_push_service">Risparmia batteria e dati ricevendo push di risveglio (Google FCM o UnifiedPush) invece di tenere Tox sempre connesso.\n\nSvantaggio: TRIfA comunica con server push via HTTPS, fuori da Tox, e questo può rivelare quando ricevi messaggi. Attivalo solo se lo accetti.</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Ricevi file condivisi</string>
     <string name="layout___remove_own_pushurl">Rimuovi URL Push</string>
     <string name="pref_title_speakerphone_tweak">Correzione vivavoce</string>
-    <string name="MainActivity_setup_push_tip_title">Impostare la notifica push</string>
-    <string name="MainActivity_setup_push_tip_text">Non hai installato l\'app di notifica push e non hai impostato la notifica push. TRIfA funzionerà completamente senza Push Notification, ma deve essere costantemente online per ricevere messaggi. Con Push Notification puoi risparmiare batteria e larghezza di banda Internet.
-\n
-\nVuoi vedere come puoi impostare la notifica push ora\?</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Consenti ad altre app di condividere file con TRIfA dal menu di condivisione di Android.</string>
     <string name="pref_description_speakerphone_tweak">Soluzione per i telefoni che non passano al vivavoce durante una chiamata. Attivalo solo se hai questo problema.</string>
     <string name="pref_title_message_paging_num_msgs_per_page">Messaggi caricati per chat</string>

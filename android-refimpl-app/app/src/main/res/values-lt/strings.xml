@@ -214,7 +214,6 @@
     <string name="layout___remove_friends_pushurl">pašalinti draugo Push URL</string>
     <string name="pref_description_use_push_service">Taupyti bateriją ir duomenis gaunant pažadinimo pranešimus (Google FCM arba UnifiedPush), o ne laikant Tox nuolat prisijungusį.\n\nTrūkumas: TRIfA jungiasi prie push serverių per HTTPS ne per Tox, todėl gali paaiškėti, kada gaunate žinutes. Įjunkite tik jei su tuo sutinkate.</string>
     <string name="pref_title_use_push_service">Naudoti push paslaugą</string>
-    <string name="pref_title_download_push_msg_app">Gauti programą Tox Push Message</string>
     <string name="layout___conf_title">Pavadinimas:</string>
     <string name="title_activity_conferenceinfo">Konferencijos informacija</string>
     <string name="pref_title_speakerphone_tweak">Garsiakalbio pataisa</string>
@@ -237,9 +236,6 @@
     <string name="add_group_activity_add">Sukurti grupę</string>
     <string name="join_group_activity_join">Prisijungti prie grupės</string>
     <string name="join_public_group_failed">Nepavyko prisijungti prie viešos grupės</string>
-    <string name="MainActivity_setup_push_tip_text">Neįdiegėte tiesioginių pranešimų programėlės ir nesukonfigūravote tiesioginių pranešimų. TRIfA veiks visiškai be tiesioginių pranešimo, tačiau turės būti nuolat prisijungusi, kad gautų pranešimus. Naudodami tiesioginį pranešimą galite taupyti akumuliatoriaus naudojimą ir interneto pralaidumą.
-\n
-\nAr norite sužinoti, kaip galite nustatyti tiesioginius pranešimus\?</string>
     <string name="layout___create_new_private_group">Sukurti naują privačią grupę</string>
     <string name="layout___create_new_public_group">Sukurti naują viešą grupę</string>
     <string name="layout___join_public_group">Prisijungti prie viešos grupės</string>
@@ -255,7 +251,6 @@
     <string name="title_activity_grouppeerinfo">Grupės bendro informacija</string>
     <string name="pref_description_allow_open_encrypted_file_via_intent">Leisti kitoms programoms atverti failus tiesiai iš TRIfA šifruotos saugyklos.\n\nĮspėjimas: kenkėjiška programa galėtų taip perskaityti kitus jūsų šifruotos saugyklos failus. Įjunkite tik jei reikia.</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_title">atšaukti failų perdavimą</string>
-    <string name="MainActivity_setup_push_tip_title">Nustatyti tiesioginį pranešimą</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Pašalinti profilio nuotrauką</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Ar norite pašalinti savo profilio nuotrauką\?</string>
     <string name="add_group_activity_help">Sukurti naują privačią (tik su pakvietimu) grupę su nurodytu grupės pavadinimu.</string>

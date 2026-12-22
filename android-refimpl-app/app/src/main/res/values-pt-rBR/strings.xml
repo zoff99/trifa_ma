@@ -215,7 +215,6 @@
     <string name="pref_description_use_push_service">Economize bateria e dados recebendo pushes de despertar (Google FCM ou UnifiedPush) em vez de manter o Tox sempre conectado.\n\nDesvantagem: o TRIfA fala com servidores push via HTTPS, fora do Tox, o que pode revelar quando você recebe mensagens. Ative só se aceitar isso.</string>
     <string name="pref_title_use_push_service">Usar serviço push</string>
     <string name="layout___conf_title">Título:</string>
-    <string name="pref_title_download_push_msg_app">Obter o app Tox Push Message</string>
     <string name="title_activity_conferenceinfo">Informações sobre a conferência</string>
     <string name="pref_title_speakerphone_tweak">Correção do viva-voz</string>
     <string name="pref_description_speakerphone_tweak">Solução para celulares que não mudam para o alto-falante durante uma chamada. Ative só se tiver esse problema.</string>
@@ -223,10 +222,6 @@
     <string name="pref_description_use_incognito_keyboard2">Pede ao teclado que não aprenda nem guarde as palavras digitadas. Nem todos os teclados respeitam isso.</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Deseja remover sua foto de perfil\?</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Remover foto do perfil</string>
-    <string name="MainActivity_setup_push_tip_title">Configurações de notificação por push</string>
-    <string name="MainActivity_setup_push_tip_text">Você não instalou o Aplicativo de Notificação por Push nem configurou a Notificação por Push. O TRIfA funcionará plenamente sem a Notificação por Push, mas precisa estar conectado constantemente para receber mensagens. Com a Notificação por Push você pode economizar bateria e largura de banda de internet.
-\n
-\nDeseja ver como você pode configurar a Notificação por Push agora\?</string>
     <string name="add_public_group_activity_name">Criar Grupo Público</string>
     <string name="join_public_activity_name">Entrar no grupo público</string>
     <string name="add_group_activity_help">Criar um novo Grupo Privado (apenas por convite) com um nome de Grupo determinado.</string>

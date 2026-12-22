@@ -266,7 +266,6 @@
     <string name="pref_description_allow_push_server_ntfy">使用 ntfy.sh 傳送推播。\n\n警告：ntfy.sh 沒有帳號或驗證。任何知道你推播權杖的人都能訂閱，並看到你何時收到推播（時間中繼資料）。只在你接受時才啟用。</string>
     <string name="pref_title_allow_push_server_sunup">允許 Mozilla sunup 推播伺服器</string>
     <string name="pref_description_allow_push_server_sunup">使用 Mozilla sunup 伺服器傳送推播。\n\n警告：sunup 沒有帳號或驗證。任何知道你推播權杖的人都能訂閱，並看到你何時收到推播（時間中繼資料）。只在你接受時才啟用。</string>
-    <string name="pref_title_download_push_msg_app">取得 Tox Push Message 應用程式</string>
     <string name="pref_title_custom_bootstrap_nodes">自訂引導節點</string>
     <string name="pref_title_set_fps">限制為 15 fps</string>
     <string name="pref_description_set_fps">嘗試將視訊限制在 15 fps。部分手機可能會當機；只在需要時啟用。</string>
@@ -381,8 +380,6 @@
     <string name="MainActivity_no_email_app_found">找不到電子郵件程式</string>
     <string name="MainActivity_toast_msg_deleted">訊息已刪除</string>
     <string name="MainActivity_toast_msgs_deleted">訊息已刪除</string>
-    <string name="MainActivity_setup_push_tip_title">設定推播通知</string>
-    <string name="MainActivity_setup_push_tip_text">你尚未安裝 Push Notification 應用程式並設定推播通知。沒有推播通知 TRIfA 也能完全運作，但必須一直上線才能收到訊息。使用推播通知可以節省電量和網路頻寬。\n\n要現在看看如何設定推播通知嗎？</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">長按以錄製語音訊息</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">移除大頭貼</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">要移除你的大頭貼嗎？</string>

@@ -252,7 +252,6 @@
     <string name="pref_description_use_push_service">Économiser batterie et données grâce à des pushs de réveil (Google FCM ou UnifiedPush) au lieu de garder Tox toujours connecté.\n\nInconvénient : TRIfA contacte des serveurs push en HTTPS, hors de Tox, ce qui peut révéler quand vous recevez des messages. N\'activez que si vous l\'acceptez.</string>
     <string name="pref_title_use_push_service">Utiliser le service push</string>
     <string name="layout___conf_title">Titre :</string>
-    <string name="pref_title_download_push_msg_app">Obtenir l\'appli Tox Push Message</string>
     <string name="title_activity_conferenceinfo">Infos sur la conférence</string>
     <string name="pref_description_speakerphone_tweak">Contournement pour les téléphones qui ne passent pas au haut-parleur pendant un appel. N\'activez que si vous avez ce problème.</string>
     <string name="pref_title_speakerphone_tweak">Correctif haut-parleur</string>
@@ -260,10 +259,6 @@
     <string name="pref_description_use_incognito_keyboard2">Demander au clavier de ne pas apprendre ni enregistrer les mots tapés. Tous les claviers ne le respectent pas.</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Supprimer l\'image du profil</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Voulez-vous supprimer votre photo de profil \?</string>
-    <string name="MainActivity_setup_push_tip_text">Vous n\'avez pas installé l\'application de Notification Push et n\'avez pas configuré la Notification Push. TRIfA fonctionnera pleinement sans la notification Push, mais il doit être en ligne en permanence pour recevoir des messages. Avec la notification Push, vous pouvez économiser la batterie et la bande passante Internet.
-\n
-\nVoulez-vous voir comment vous pouvez configurer la Notification Push maintenant \?</string>
-    <string name="MainActivity_setup_push_tip_title">Configurer la notification push</string>
     <string name="add_group_activity_name">Créer un groupe privé</string>
     <string name="add_public_group_activity_name">Créer un groupe public</string>
     <string name="join_public_activity_name">Rejoindre un groupe public</string>

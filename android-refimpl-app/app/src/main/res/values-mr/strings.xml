@@ -266,7 +266,6 @@
     <string name="pref_description_allow_push_server_ntfy">पुश वितरणासाठी ntfy.sh वापरा.\n\nइशारा: ntfy.sh ला खाती किंवा प्रमाणीकरण नाही. तुमचा पुश टोकन माहीत असलेला कोणीही सदस्य होऊन तुम्हाला पुश कधी येतात ते पाहू शकतो (वेळ मेटाडेटा). हे मान्य असल्यासच चालू करा.</string>
     <string name="pref_title_allow_push_server_sunup">Mozilla sunup पुश सर्व्हरला परवानगी</string>
     <string name="pref_description_allow_push_server_sunup">पुश वितरणासाठी Mozilla sunup सर्व्हर वापरा.\n\nइशारा: sunup ला खाती किंवा प्रमाणीकरण नाही. तुमचा पुश टोकन माहीत असलेला कोणीही सदस्य होऊन तुम्हाला पुश कधी येतात ते पाहू शकतो (वेळ मेटाडेटा). हे मान्य असल्यासच चालू करा.</string>
-    <string name="pref_title_download_push_msg_app">Tox Push Message ॲप मिळवा</string>
     <string name="pref_title_custom_bootstrap_nodes">स्वतःचा bootstrap नोड</string>
     <string name="pref_title_set_fps">15 fps मर्यादा</string>
     <string name="pref_description_set_fps">व्हिडिओ 15 fps वर मर्यादित करण्याचा प्रयत्न. काही फोनवर क्रॅश होऊ शकते; गरज असल्यासच चालू करा.</string>
@@ -381,8 +380,6 @@
     <string name="MainActivity_no_email_app_found">ईमेल ॲप सापडले नाही</string>
     <string name="MainActivity_toast_msg_deleted">संदेश हटवले</string>
     <string name="MainActivity_toast_msgs_deleted">संदेश हटवले</string>
-    <string name="MainActivity_setup_push_tip_title">पुश सूचना सेट करा</string>
-    <string name="MainActivity_setup_push_tip_text">तुम्ही Push Notification ॲप इन्स्टॉल केले नाही आणि पुश सूचना सेट केली नाही. TRIfA त्याशिवाय पूर्ण चालते, पण संदेश मिळवण्यासाठी सतत ऑनलाइन राहावे लागते. पुश सूचनेने तुम्ही बॅटरी आणि बँडविड्थ वाचवू शकता.\n\nपुश सूचना कशी सेट करायची ते आता पाहायचे?</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">ऑडिओ संदेश रेकॉर्ड करण्यासाठी दाबून ठेवा</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">प्रोफाइल चित्र काढा</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">तुमचे प्रोफाइल चित्र काढायचे?</string>

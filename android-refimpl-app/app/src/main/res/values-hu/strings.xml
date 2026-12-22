@@ -464,7 +464,6 @@
     <string name="pref_description_allow_push_server_ntfy">ntfy.sh használata push kézbesítéshez.\n\nFigyelem: az ntfy.sh-nak nincsenek fiókjai és hitelesítése. Aki ismeri a push tokenedet, feliratkozhat és láthatja, mikor kapsz pusht (időzítési metaadat). Csak akkor kapcsold be, ha ezt elfogadod.</string>
     <string name="pref_title_allow_push_server_sunup">Mozilla sunup push szerver engedélyezése</string>
     <string name="pref_description_allow_push_server_sunup">A Mozilla sunup szerver használata push kézbesítéshez.\n\nFigyelem: a sunupnak nincsenek fiókjai és hitelesítése. Aki ismeri a push tokenedet, feliratkozhat és láthatja, mikor kapsz pusht (időzítési metaadat). Csak akkor kapcsold be, ha ezt elfogadod.</string>
-    <string name="pref_title_download_push_msg_app">Tox Push Message alkalmazás</string>
     <string name="pref_title_custom_bootstrap_nodes">Egyéni bootstrap csomópont</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Megosztott fájlok fogadása</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Más alkalmazások fájlokat oszthatnak meg a TRIfA-val az Android megosztás menüjén keresztül.</string>
@@ -523,8 +522,6 @@
     <string name="call_action_speaker">Hangszóró</string>
     <string name="call_action_hangup">Letesz</string>
     <string name="call_notification_ongoing">Hívás folyamatban</string>
-    <string name="MainActivity_setup_push_tip_title">Push értesítés beállítása</string>
-    <string name="MainActivity_setup_push_tip_text">Nem telepítetted a Push Notification alkalmazást, és nem állítottad be a push értesítést. A TRIfA nélküle is teljesen működik, de folyamatosan online kell lennie az üzenetekhez. Push értesítéssel akkut és sávszélességet spórolhatsz.\n\nMegnézed most, hogyan állíthatod be a push értesítést?</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">nyomd hosszan hangüzenet felvételéhez</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Profilkép eltávolítása</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Eltávolítod a profilképed?</string>

@@ -251,7 +251,6 @@
     <string name="pref_description_use_push_service">Ahorra batería y datos recibiendo avisos push de activación (Google FCM o UnifiedPush) en vez de mantener Tox siempre conectado.\n\nInconveniente: TRIfA habla con servidores push por HTTPS, fuera de Tox, lo que puede revelar cuándo recibes mensajes. Actívalo solo si lo aceptas.</string>
     <string name="pref_title_use_push_service">Usar servicio push</string>
     <string name="layout___conf_title">Título:</string>
-    <string name="pref_title_download_push_msg_app">Obtener la app Tox Push Message</string>
     <string name="title_activity_conferenceinfo">Informaciones sobre la conferencia</string>
     <string name="pref_title_speakerphone_tweak">Arreglo del altavoz</string>
     <string name="pref_description_speakerphone_tweak">Solución para teléfonos que no cambian al altavoz durante una llamada. Actívalo solo si tienes ese problema.</string>
@@ -259,10 +258,6 @@
     <string name="pref_description_use_incognito_keyboard2">Pedir al teclado que no aprenda ni guarde las palabras que escribes. No todos los teclados lo respetan.</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Eliminar la imagen del perfil</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">¿Quieres eliminar tu foto de perfil\?</string>
-    <string name="MainActivity_setup_push_tip_title">Configurar las notificaciones push</string>
-    <string name="MainActivity_setup_push_tip_text">No has instalado la App de Notificación Push y no has configurado la Notificación Push. TRIfA funcionará completamente sin la Notificación Push, pero necesita estar en línea constantemente para recibir Mensajes.Con la Notificación Push puedes ahorrar batería y ancho de banda de Internet.
-\n
-\n¿Quieres ver cómo puedes configurar la Notificación Push ahora\?</string>
     <string name="add_public_group_activity_name">Crear grupo público</string>
     <string name="join_public_activity_name">Unirse al grupo público</string>
     <string name="add_group_activity_help">Cree un nuevo grupo privado (solo por invitación) con un nombre de grupo determinado.</string>

@@ -397,7 +397,6 @@
     <string name="pref_title_allow_push_server_ntfy">اجازه سرور push ntfy.sh</string>
     <string name="pref_description_allow_push_server_ntfy">استفاده از ntfy.sh برای تحویل push.\n\nهشدار: ntfy.sh حساب یا احراز هویت ندارد. هر کس توکن push شما را بداند می‌تواند مشترک شود و ببیند کی push می‌گیرید (فراداده زمان). فقط اگر این را می‌پذیرید فعال کنید.</string>
     <string name="pref_title_allow_push_server_sunup">اجازه سرور push موزیلا sunup</string>
-    <string name="pref_title_download_push_msg_app">دریافت برنامه Tox Push Message</string>
     <string name="pref_title_custom_bootstrap_nodes">گره bootstrap دلخواه</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">دریافت فایل‌های اشتراکی</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">به برنامه‌های دیگر اجازه می‌دهد با منوی اشتراک Android فایل‌ها را به TRIfA بفرستند.</string>
@@ -456,8 +455,6 @@
     <string name="call_action_speaker">بلندگو</string>
     <string name="call_action_hangup">قطع</string>
     <string name="call_notification_ongoing">تماس در جریان</string>
-    <string name="MainActivity_setup_push_tip_title">تنظیم اعلان Push</string>
-    <string name="MainActivity_setup_push_tip_text">برنامه Push Notification را نصب نکرده‌اید و اعلان Push را تنظیم نکرده‌اید. TRIfA بدون آن کامل کار می‌کند، اما برای دریافت پیام باید همیشه آنلاین باشد. با اعلان Push می‌توانید باتری و پهنای باند را حفظ کنید.\n\nمی‌خواهید ببینید چطور اعلان Push را تنظیم کنید؟</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">برای ضبط پیام صوتی نگه دارید</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">حذف تصویر نمایه</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">می‌خواهید تصویر نمایه خود را حذف کنید؟</string>

@@ -266,7 +266,6 @@
     <string name="pref_description_allow_push_server_ntfy">ntfy.sh gebruiken voor push-bezorging.\n\nWaarschuwing: ntfy.sh heeft geen accounts of authenticatie. Wie je push-token kent, kan zich abonneren en zien wanneer je pushes krijgt (tijdsmetadata). Alleen aanzetten als je dit accepteert.</string>
     <string name="pref_title_allow_push_server_sunup">Push-server Mozilla sunup toestaan</string>
     <string name="pref_description_allow_push_server_sunup">De Mozilla sunup-server gebruiken voor push-bezorging.\n\nWaarschuwing: sunup heeft geen accounts of authenticatie. Wie je push-token kent, kan zich abonneren en zien wanneer je pushes krijgt (tijdsmetadata). Alleen aanzetten als je dit accepteert.</string>
-    <string name="pref_title_download_push_msg_app">Download de app Tox Push Message</string>
     <string name="pref_title_custom_bootstrap_nodes">Eigen bootstrap-node</string>
     <string name="pref_title_set_fps">Max. 15 fps</string>
     <string name="pref_description_set_fps">Probeer video op 15 fps te begrenzen. Kan op sommige telefoons crashen; alleen aanzetten als nodig.</string>
@@ -381,8 +380,6 @@
     <string name="MainActivity_no_email_app_found">Geen e-mailapp gevonden</string>
     <string name="MainActivity_toast_msg_deleted">Berichten verwijderd</string>
     <string name="MainActivity_toast_msgs_deleted">Berichten verwijderd</string>
-    <string name="MainActivity_setup_push_tip_title">Push-meldingen instellen</string>
-    <string name="MainActivity_setup_push_tip_text">Je hebt de Push Notification-app niet geïnstalleerd en push-meldingen niet ingesteld. TRIfA werkt volledig zonder, maar moet dan constant online zijn om berichten te ontvangen. Met push-meldingen kun je batterij en bandbreedte sparen.\n\nWil je nu zien hoe je push-meldingen instelt?</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">lang drukken om een spraakbericht op te nemen</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Profielfoto verwijderen</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Wil je je profielfoto verwijderen?</string>
