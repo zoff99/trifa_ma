@@ -21,6 +21,7 @@ package com.zoffcc.applications.trifa;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -4581,75 +4582,101 @@ public class MainActivity extends AppCompatActivity
             e.printStackTrace();
         }
 
-        // ACK new Notification token --------------------------
+        // a new push address is waiting: ask the user (does nothing if there is none)
+        ask_to_use_new_push_token(this);
+    }
+
+    // the dialog of ask_to_use_new_push_token(), to not show it twice
+    private static java.lang.ref.WeakReference<AlertDialog> new_push_token_dialog = null;
+
+    /**
+     * If a new push token (push address) is waiting, ask the user if TRIfA should use it.
+     * Called when the main screen comes to the front, and from PushSetupSheet.
+     */
+    static void ask_to_use_new_push_token(final Activity activity)
+    {
         try
         {
             // FLOW push | in | ui | pending new token found -> dialog asks user to use it (yes/no)
-            if (get_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK) != null)
+            if (get_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK) == null)
             {
-                // ok we have a new token, show the user a dialog to ask if we should use it
-                AlertDialog ad = new AlertDialog.Builder(this).setNegativeButton(R.string.MainActivity_no_button,
-                                                                                 new DialogInterface.OnClickListener()
-                                                                                 {
-                                                                                     public void onClick(DialogInterface dialog, int id)
-                                                                                     {
-                                                                                         try
-                                                                                         {
-                                                                                             // FLOW push | in | db | user declined new token -> drop pending ACK token
-                                                                                             del_g_opts(
-                                                                                                     NOTIFICATION_TOKEN_DB_KEY_NEED_ACK);
-                                                                                         }
-                                                                                         catch (Exception e)
-                                                                                         {
-                                                                                             e.printStackTrace();
-                                                                                             Log.i(TAG,
-                                                                                                   "del_NOTIFICATION_TOKEN_DB_KEY_NEED_ACK:EE01:" +
-                                                                                                   e.getMessage());
-                                                                                         }
-                                                                                     }
-                                                                                 }).setPositiveButton(
-                        R.string.MainActivity_yes_button, new DialogInterface.OnClickListener()
-                        {
-                            public void onClick(DialogInterface dialog, int id)
-                            {
-                                try
-                                {
-                                    // FLOW push | in | db | user accepted new token -> activate it, clear pending ACK
-                                    String new_token = get_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK);
-                                    set_g_opts(NOTIFICATION_TOKEN_DB_KEY, new_token);
-                                    del_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK);
-                                    // forget the old token in memory, so the new one is loaded and sent
-                                    TRIFAGlobals.global_notification_token = null;
-                                    if (PREF__use_push_service)
-                                    {
-                                        // now send token to all friends
-                                        // FLOW push | out | proc | accepted new token -> send own push URL to all friends
-                                        send_pushurl_to_all_friends();
-                                    }
-                                    // now send token to my relay
-                                    // FLOW toxproxy | out | proc | accepted new token -> send push token to own relay
-                                    send_pushtoken_to_relay();
-                                }
-                                catch (Exception e)
-                                {
-                                    e.printStackTrace();
-                                    Log.i(TAG, "update_NOTIFICATION_TOKEN_DB_KEY_NEED_ACK:EE01:" + e.getMessage());
-                                }
-                            }
-                        }).create();
-                ad.setTitle(getString(R.string.MainActivity_new_noti_token_dialog_title));
-                ad.setMessage(getString(R.string.MainActivity_new_noti_token_dialog_text) + "\n\n" +
-                              get_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK));
-                ad.setCancelable(false);
-                ad.setCanceledOnTouchOutside(false);
-                ad.show();
+                return;
             }
+
+            if (new_push_token_dialog != null)
+            {
+                final AlertDialog old_dialog = new_push_token_dialog.get();
+                if ((old_dialog != null) && (old_dialog.isShowing()) && (old_dialog.getOwnerActivity() == activity))
+                {
+                    // the question is already on the screen
+                    return;
+                }
+            }
+
+            final AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+            builder.setNegativeButton(R.string.MainActivity_no_button, new DialogInterface.OnClickListener()
+            {
+                @Override
+                public void onClick(DialogInterface dialog, int id)
+                {
+                    try
+                    {
+                        // FLOW push | in | db | user declined new token -> drop pending ACK token
+                        del_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK);
+                        // and tell the push app, else it sends the same token again after the next unlock
+                        PushDistributor.unregister(activity);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                        Log.i(TAG, "del_NOTIFICATION_TOKEN_DB_KEY_NEED_ACK:EE01:" + e.getMessage());
+                    }
+                }
+            });
+            builder.setPositiveButton(R.string.MainActivity_yes_button, new DialogInterface.OnClickListener()
+            {
+                @Override
+                public void onClick(DialogInterface dialog, int id)
+                {
+                    try
+                    {
+                        // FLOW push | in | db | user accepted new token -> activate it, clear pending ACK
+                        String new_token = get_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK);
+                        set_g_opts(NOTIFICATION_TOKEN_DB_KEY, new_token);
+                        del_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK);
+                        // forget the old token in memory, so the new one is loaded and sent
+                        TRIFAGlobals.global_notification_token = null;
+                        if (PREF__use_push_service)
+                        {
+                            // now send token to all friends
+                            // FLOW push | out | proc | accepted new token -> send own push URL to all friends
+                            send_pushurl_to_all_friends();
+                        }
+                        // now send token to my relay
+                        // FLOW toxproxy | out | proc | accepted new token -> send push token to own relay
+                        send_pushtoken_to_relay();
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                        Log.i(TAG, "update_NOTIFICATION_TOKEN_DB_KEY_NEED_ACK:EE01:" + e.getMessage());
+                    }
+                }
+            });
+            final AlertDialog ad = builder.create();
+            ad.setTitle(activity.getString(R.string.MainActivity_new_noti_token_dialog_title));
+            ad.setMessage(activity.getString(R.string.MainActivity_new_noti_token_dialog_text) + "\n\n" +
+                          get_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK));
+            ad.setCancelable(false);
+            ad.setCanceledOnTouchOutside(false);
+            ad.setOwnerActivity(activity);
+            new_push_token_dialog = new java.lang.ref.WeakReference<>(ad);
+            ad.show();
         }
         catch (Exception ee2)
         {
             Log.i(TAG, "NOTIFICATION_TOKEN_DB_KEY_NEED_ACK:EE03:" + ee2.getMessage());
         }
-        // ACK new Notification token --------------------------
     }
 
     @Override
