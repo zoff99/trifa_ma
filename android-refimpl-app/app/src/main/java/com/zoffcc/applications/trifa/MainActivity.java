@@ -1774,6 +1774,8 @@ public class MainActivity extends AppCompatActivity
         MainStatusPills.show_nospam(top_imageview2, PREF__U_keep_nospam);
 
         own_push_token_load();
+        // TRIfA is unlocked now: get a push address that came while it was locked
+        PushDistributor.ask_again(this);
         // the yellow push tip, while push is not set up and it was not closed
         MainPushTip.update(this);
 
