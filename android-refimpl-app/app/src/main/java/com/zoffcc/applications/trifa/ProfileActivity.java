@@ -82,7 +82,6 @@ import static com.zoffcc.applications.trifa.HelperRelay.have_own_pushurl;
 import static com.zoffcc.applications.trifa.HelperRelay.have_own_relay;
 import static com.zoffcc.applications.trifa.HelperRelay.own_push_token_load;
 import static com.zoffcc.applications.trifa.HelperRelay.push_token_to_push_url;
-import static com.zoffcc.applications.trifa.HelperRelay.remove_own_pushurl_in_db;
 import static com.zoffcc.applications.trifa.HelperRelay.remove_own_relay_in_db;
 import static com.zoffcc.applications.trifa.Identicon.IDENTICON_ROWS;
 import static com.zoffcc.applications.trifa.MainActivity.clipboard;
@@ -713,7 +712,8 @@ public class ProfileActivity extends AppCompatActivity
     {
         try
         {
-            remove_own_pushurl_in_db();
+            // also tells the push app (for example ntfy) to stop
+            PushDistributor.turn_off(this);
 
             my_pushurl_textview.setVisibility(View.GONE);
             remove_own_pushurl_button.setVisibility(View.GONE);
