@@ -4618,6 +4618,8 @@ public class MainActivity extends AppCompatActivity
                                     String new_token = get_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK);
                                     set_g_opts(NOTIFICATION_TOKEN_DB_KEY, new_token);
                                     del_g_opts(NOTIFICATION_TOKEN_DB_KEY_NEED_ACK);
+                                    // forget the old token in memory, so the new one is loaded and sent
+                                    TRIFAGlobals.global_notification_token = null;
                                     if (PREF__use_push_service)
                                     {
                                         // now send token to all friends

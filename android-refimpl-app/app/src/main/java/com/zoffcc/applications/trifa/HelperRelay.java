@@ -815,6 +815,8 @@ public class HelperRelay
     static void remove_own_pushurl_in_db()
     {
         del_g_opts(NOTIFICATION_TOKEN_DB_KEY);
+        // also forget it in memory, else friends still get it until TRIfA restarts
+        TRIFAGlobals.global_notification_token = null;
     }
 
     // FLOW toxproxy | out | wrap | send own push token to own toxproxy
