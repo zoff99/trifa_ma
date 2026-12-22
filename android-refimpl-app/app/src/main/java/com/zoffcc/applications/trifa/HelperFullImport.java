@@ -686,6 +686,7 @@ public class HelperFullImport
         update_ongoing_notification(app_context,
                                     app_context.getString(R.string.full_import_notification_applying_settings_text));
         apply_settings(activity, checked_settings);
+        PushDistributor.after_import(activity);
 
         // ---------- 6. restart ----------
         FullImportLog.info("run success: import_id=" + import_id +

@@ -294,6 +294,24 @@ final class PushDistributor
         return settings(c).getBoolean(KEY_USED_BEFORE, false);
     }
 
+    /**
+     * Call this after a full import. The imported push address can be from another
+     * phone, it does not have to be from the old "Tox ma Notify" app. So the push
+     * setup sheet must not show the text about that app.
+     */
+    static void after_import(final Context c)
+    {
+        try
+        {
+            // commit(): TRIfA restarts right after the import
+            settings(c).edit().putBoolean(KEY_USED_BEFORE, true).commit();
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "after_import:EE:" + e.getMessage());
+        }
+    }
+
     // ------------------------------------------------------------------
     // the broadcasts to the push app
     // ------------------------------------------------------------------
