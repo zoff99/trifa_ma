@@ -265,7 +265,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.ORBOT_PROXY_HOST;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.ORBOT_PROXY_PORT;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.PREF__DB_secrect_key__user_hash;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.SELF_RECONNECT_COOLDOWN_MS;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.TOX_PUSH_SETUP_HOWTO_URL;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TOX_TRIFA_PUBLIC_GROUPID;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_INCOMING;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING;
@@ -4147,39 +4146,7 @@ public class MainActivity extends AppCompatActivity
             @Override
             public void onClick(View view)
             {
-                try
-                {
-                    AlertDialog ad = new AlertDialog.Builder(view.getContext()).setNegativeButton(
-                            R.string.MainActivity_no_button, new DialogInterface.OnClickListener()
-                            {
-                                public void onClick(DialogInterface dialog, int id)
-                                {
-                                }
-                            }).setPositiveButton(R.string.MainActivity_ok_take_me_there_button,
-                                                 new DialogInterface.OnClickListener()
-                                                 {
-                                                     public void onClick(DialogInterface dialog, int id)
-                                                     {
-                                                         try
-                                                         {
-                                                             Intent i = new Intent(Intent.ACTION_VIEW);
-                                                             i.setData(Uri.parse(TOX_PUSH_SETUP_HOWTO_URL));
-                                                             startActivity(i);
-                                                         }
-                                                         catch (Exception e)
-                                                         {
-                                                         }
-                                                     }
-                                                 }).create();
-                    ad.setTitle(getString(R.string.MainActivity_setup_push_tip_title));
-                    ad.setMessage(getString(R.string.MainActivity_setup_push_tip_text));
-                    ad.setCancelable(false);
-                    ad.setCanceledOnTouchOutside(false);
-                    ad.show();
-                }
-                catch (Exception ee2)
-                {
-                }
+                PushSetupSheet.show(MainActivity.this);
             }
         });
 
@@ -4655,6 +4622,8 @@ public class MainActivity extends AppCompatActivity
                         // now send token to my relay
                         // FLOW toxproxy | out | proc | accepted new token -> send push token to own relay
                         send_pushtoken_to_relay();
+                        // push works now, so the push tip on the main list can go away
+                        MainPushTip.update(activity);
                     }
                     catch (Exception e)
                     {
