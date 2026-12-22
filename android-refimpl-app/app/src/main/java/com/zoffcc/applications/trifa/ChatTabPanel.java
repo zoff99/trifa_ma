@@ -97,11 +97,11 @@ public class ChatTabPanel
     /** Legend of the summary card: color square size, its corner radius, gaps and text sizes. */
     private static final int LEGEND_SQUARE_DP = 12;
     private static final int LEGEND_SQUARE_RADIUS_DP = 3;
-    private static final int LEGEND_ROW_GAP_DP = 6;
-    private static final int LEGEND_COLUMN_GAP_DP = 8;
-    private static final int LEGEND_COUNT_MIN_WIDTH_DP = 40;
-    private static final int LEGEND_SIZE_MIN_WIDTH_DP = 64;
-    private static final float LEGEND_TEXT_SP = 13f;
+    private static final int LEGEND_ROW_GAP_DP = 8;
+    private static final int LEGEND_NAME_GAP_DP = 10;
+    private static final int LEGEND_BYTES_GAP_DP = 12;
+    private static final float LEGEND_TEXT_SP = 14f;
+    private static final float LEGEND_COUNT_TEXT_SP = 12f;
     /** The arrow of the summary card points up while the legend is open. */
     private static final float LEGEND_ARROW_OPEN_ROTATION = 180f;
 
@@ -1926,7 +1926,12 @@ public class ChatTabPanel
             }
         }
 
-        /** One legend line: color square, name, number of files, bytes. */
+        /**
+         * One legend line: color square, then the name with the number of files
+         * below it ("12 files"), and the bytes on the right.
+         * The two numbers are never next to each other, so they can not look
+         * like one number, no matter how large the font size of the phone is.
+         */
         private View legend_line(LegendEntry entry)
         {
             final LinearLayout line = new LinearLayout(activity);
@@ -1942,30 +1947,33 @@ public class ChatTabPanel
             final int square_size = ChatUI.dp(activity, LEGEND_SQUARE_DP);
             line.addView(square, new LinearLayout.LayoutParams(square_size, square_size));
 
-            final TextView name = legend_text(activity.getString(entry.label), R.color.chat_text);
+            // name and number of files, takes all the space the bytes do not need
+            final LinearLayout name_column = new LinearLayout(activity);
+            name_column.setOrientation(LinearLayout.VERTICAL);
+            name_column.addView(legend_text(activity.getString(entry.label), R.color.chat_text, LEGEND_TEXT_SP));
+            final String files_text = activity.getResources().getQuantityString(
+                    R.plurals.picker_n_files, entry.files, entry.files);
+            name_column.addView(legend_text(files_text, R.color.chat_metadata, LEGEND_COUNT_TEXT_SP));
             final LinearLayout.LayoutParams name_params = new LinearLayout.LayoutParams(
                     0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            name_params.setMarginStart(ChatUI.dp(activity, LEGEND_COLUMN_GAP_DP));
-            line.addView(name, name_params);
+            name_params.setMarginStart(ChatUI.dp(activity, LEGEND_NAME_GAP_DP));
+            line.addView(name_column, name_params);
 
-            final TextView files = legend_text(String.valueOf(entry.files), R.color.chat_metadata);
-            files.setGravity(android.view.Gravity.END);
-            files.setMinWidth(ChatUI.dp(activity, LEGEND_COUNT_MIN_WIDTH_DP));
-            line.addView(files);
-
-            final TextView bytes = legend_text(ChatUI.ftSize(entry.bytes), R.color.chat_metadata);
-            bytes.setGravity(android.view.Gravity.END);
-            bytes.setMinWidth(ChatUI.dp(activity, LEGEND_SIZE_MIN_WIDTH_DP));
-            line.addView(bytes);
+            final TextView bytes = legend_text(ChatUI.ftSize(entry.bytes), R.color.chat_text, LEGEND_TEXT_SP);
+            bytes.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            bytes.setMaxLines(1);
+            final LinearLayout.LayoutParams bytes_params = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            bytes_params.setMarginStart(ChatUI.dp(activity, LEGEND_BYTES_GAP_DP));
+            line.addView(bytes, bytes_params);
             return line;
         }
 
-        private TextView legend_text(String text, int color_res)
+        private TextView legend_text(String text, int color_res, float size_sp)
         {
             final TextView view = new TextView(activity);
             view.setText(text);
-            view.setMaxLines(1);
-            view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, LEGEND_TEXT_SP);
+            view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, size_sp);
             view.setTextColor(ChatUI.color(activity, color_res));
             return view;
         }

@@ -62,7 +62,7 @@
             app:tint="@color/chat_metadata" />
     </LinearLayout>
 
-    <!-- legend: one line per color (name, files, bytes), hidden until a tap -->
+    <!-- legend: one line per color (name, files below it, bytes), hidden until a tap -->
     <LinearLayout
         android:id="@+id/chat_tab_summary_legend"
         android:layout_width="match_parent"
