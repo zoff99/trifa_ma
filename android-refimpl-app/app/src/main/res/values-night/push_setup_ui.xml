@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors of the push setup sheet: something is wrong. A clear red on the dark sheet. -->
+<resources>
+    <color name="push_bad_fg">#FF7B72</color>
+    <color name="push_bad_bg">#6B2420</color>
+</resources>

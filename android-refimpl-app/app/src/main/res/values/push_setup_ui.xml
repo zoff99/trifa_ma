@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors of the push setup sheet: something is wrong. -->
+<resources>
+    <color name="push_bad_fg">#A32D2D</color>
+    <color name="push_bad_bg">#FCEBEB</color>
+</resources>
