@@ -24,6 +24,7 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Bundle;
 import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
@@ -45,6 +46,11 @@ public class HelperToxNotification
 
     private static final String TAG = "trifa.Hlp.ToxNoti";
     static int ONGOING_NOTIFICATION_ID = 1030;
+
+    // Android 17 and newer show the app icon in the notification, and not the small icon.
+    // This asks Android to show the small icon, because our circles show the connection state.
+    // It is Notification.EXTRA_PREFER_SMALL_ICON (API 37). Older Android versions ignore it.
+    private static final String EXTRA_PREFER_SMALL_ICON = "android.app.preferSmallIcon";
 
     // ------ de-duplication of notification updates ------
     // "last_posted_signature" remembers what the notification looked like
@@ -217,8 +223,12 @@ public class HelperToxNotification
         // Use the standard system notification template instead of a custom
         // RemoteViews layout. The OS supplies the correct background and text
         // colors for light/dark mode and for vendor notification styles.
+        final Bundle extras = new Bundle();
+        extras.putBoolean(EXTRA_PREFER_SMALL_ICON, true);
+
         return new NotificationCompat.Builder(c, MainActivity.channelId_toxservice)
                 .setSmallIcon(getSmallIconForState(a_TOXCONNECTION))
+                .addExtras(extras)
                 .setContentTitle(title)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
