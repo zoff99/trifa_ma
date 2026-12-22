@@ -22,19 +22,23 @@ package com.zoffcc.applications.trifa;
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.view.View;
+import android.widget.TextView;
 
 import android.preference.PreferenceManager;
 
 /**
  * The yellow push tip at the top of the main list: "Set up push to get
  * messages while the app sleeps". It shows while push is not set up.
- * A tap on the text opens the setup dialog (in MainActivity). The X hides the
+ * It also shows when push has stopped working and must be set up again.
+ * A tap on the text opens the push setup sheet. The X hides the
  * tip for good, saved in the settings, also when push was never set up.
  */
 final class MainPushTip
 {
     // the setting that remembers that the tip was closed with its X
     static final String PREF_KEY_HIDE_PUSH_TIP = "hide_setup_push_tip";
+    // the same for the other tip: push was set up, but it does not work any more
+    private static final String PREF_KEY_HIDE_PUSH_AGAIN_TIP = "hide_setup_push_again_tip";
 
     private MainPushTip()
     {
@@ -56,8 +60,40 @@ final class MainPushTip
                 MainActivity.PREF__hide_setup_push_tip = true;
             }
 
-            final boolean show = (!MainActivity.PREF__hide_setup_push_tip) &&
-                                 (TRIFAGlobals.global_notification_token == null);
+            final boolean has_push_address = (TRIFAGlobals.global_notification_token != null);
+            // there is a push address but no push app: it was set up with the old "Tox ma Notify"
+            // app, or the push app was uninstalled. nothing can wake up TRIfA any more
+            final boolean stopped_working = (has_push_address) && (PushDistributor.app_in_use(a) == null);
+
+            if ((has_push_address) && (!stopped_working))
+            {
+                // push works: show the tip again if push stops working some time later
+                settings.edit().remove(PREF_KEY_HIDE_PUSH_AGAIN_TIP).apply();
+            }
+
+            final boolean show;
+            if (stopped_working)
+            {
+                show = !settings.getBoolean(PREF_KEY_HIDE_PUSH_AGAIN_TIP, false);
+            }
+            else
+            {
+                show = (!MainActivity.PREF__hide_setup_push_tip) && (!has_push_address);
+            }
+
+            final TextView text = a.findViewById(R.id.main_push_tip_text);
+            if (text != null)
+            {
+                if (stopped_working)
+                {
+                    text.setText(R.string.main_push_tip_again);
+                }
+                else
+                {
+                    text.setText(R.string.main_push_tip_text);
+                }
+            }
+
             if (show)
             {
                 tip.setVisibility(View.VISIBLE);
@@ -75,7 +111,7 @@ final class MainPushTip
                     @Override
                     public void onClick(View v)
                     {
-                        hide_for_good(a, tip);
+                        hide_for_good(a, tip, stopped_working);
                     }
                 });
             }
@@ -86,12 +122,20 @@ final class MainPushTip
         }
     }
 
-    private static void hide_for_good(final Activity a, final View tip)
+    private static void hide_for_good(final Activity a, final View tip, final boolean stopped_working)
     {
         try
         {
-            MainActivity.PREF__hide_setup_push_tip = true;
-            PreferenceManager.getDefaultSharedPreferences(a).edit().putBoolean(PREF_KEY_HIDE_PUSH_TIP, true).apply();
+            final SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(a);
+            if (stopped_working)
+            {
+                settings.edit().putBoolean(PREF_KEY_HIDE_PUSH_AGAIN_TIP, true).apply();
+            }
+            else
+            {
+                MainActivity.PREF__hide_setup_push_tip = true;
+                settings.edit().putBoolean(PREF_KEY_HIDE_PUSH_TIP, true).apply();
+            }
             tip.setVisibility(View.GONE);
         }
         catch (Exception e)
