@@ -262,7 +262,7 @@
     <string name="pref_title_notification_show_content">通知に内容を表示</string>
     <string name="pref_description_notification_show_content">通知に送信者とメッセージ本文を表示します。ロック画面で内容を隠すにはオフにします。</string>
     <string name="pref_title_use_push_service">プッシュを使う</string>
-    <string name="pref_description_use_push_service">Tox を常時接続する代わりに起動用プッシュ（Google FCM または UnifiedPush）を受けて、電池とデータを節約します。\n\n代償: TRIfA は Tox の外で HTTPS によりプッシュサーバーと通信するため、メッセージを受け取る時刻が分かってしまうことがあります。Tox Push Message アプリが必要です。これを受け入れる場合のみ有効にしてください。</string>
+    <string name="pref_description_use_push_service">Tox を常時接続する代わりに起動用プッシュ（Google FCM または UnifiedPush）を受けて、電池とデータを節約します。\n\n代償: TRIfA は Tox の外で HTTPS によりプッシュサーバーと通信するため、メッセージを受け取る時刻が分かってしまうことがあります。これを受け入れる場合のみ有効にしてください。</string>
     <string name="pref_title_allow_push_server_ntfy">ntfy.sh サーバーを許可</string>
     <string name="pref_description_allow_push_server_ntfy">プッシュ配信に ntfy.sh を使います。\n\n警告: ntfy.sh にはアカウントも認証もありません。プッシュトークンを知る人は誰でも購読して、いつプッシュを受けたか見られます（時刻のメタデータ）。これを受け入れる場合のみ有効にしてください。</string>
     <string name="pref_title_allow_push_server_sunup">Mozilla sunup サーバーを許可</string>

@@ -291,7 +291,7 @@
     <string name="pref_title_notification_show_content">Vis varselinnhold</string>
     <string name="pref_description_notification_show_content">Vis avsender og meldingstekst i varsler. Slå av for å skjule innholdet på låseskjermen.</string>
     <string name="pref_title_use_push_service">Bruk push-tjeneste</string>
-    <string name="pref_description_use_push_service">Spar batteri og data ved å motta vekke-pusher (Google FCM eller UnifiedPush) i stedet for å holde Tox alltid tilkoblet.\n\nAvveining: TRIfA snakker med push-servere via HTTPS, utenfor Tox, noe som kan avsløre når du får meldinger. Krever at appen Tox Push Message er installert. Slå bare på hvis du godtar dette.</string>
+    <string name="pref_description_use_push_service">Spar batteri og data ved å motta vekke-pusher (Google FCM eller UnifiedPush) i stedet for å holde Tox alltid tilkoblet.\n\nAvveining: TRIfA snakker med push-servere via HTTPS, utenfor Tox, noe som kan avsløre når du får meldinger. Slå bare på hvis du godtar dette.</string>
     <string name="pref_title_allow_push_server_ntfy">Tillat push-server ntfy.sh</string>
     <string name="pref_description_allow_push_server_ntfy">Bruk ntfy.sh for push-levering.\n\nAdvarsel: ntfy.sh har ingen kontoer eller autentisering. Den som kjenner push-tokenet ditt, kan abonnere og se når du får pusher (tidsmetadata). Slå bare på hvis du godtar dette.</string>
     <string name="pref_title_allow_push_server_sunup">Tillat push-serveren Mozilla sunup</string>

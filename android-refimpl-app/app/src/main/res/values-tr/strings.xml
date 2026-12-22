@@ -245,7 +245,7 @@
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Diğer uygulamaların Android paylaşım menüsüyle TRIfA\'ya dosya paylaşmasına izin ver.</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Paylaşılan dosyaları al</string>
     <string name="pref_title_use_push_service">Anında bildirim hizmetini kullan</string>
-    <string name="pref_description_use_push_service">Tox\'u sürekli bağlı tutmak yerine uyandırma bildirimleri (Google FCM veya UnifiedPush) alarak pil ve veri tasarrufu yapın.\n\nDezavantaj: TRIfA, Tox dışında HTTPS ile anında bildirim sunucularıyla konuşur; bu, ne zaman mesaj aldığınızı açığa çıkarabilir. Tox Push Message uygulamasının yüklü olması gerekir. Yalnızca bunu kabul ediyorsanız etkinleştirin.</string>
+    <string name="pref_description_use_push_service">Tox\'u sürekli bağlı tutmak yerine uyandırma bildirimleri (Google FCM veya UnifiedPush) alarak pil ve veri tasarrufu yapın.\n\nDezavantaj: TRIfA, Tox dışında HTTPS ile anında bildirim sunucularıyla konuşur; bu, ne zaman mesaj aldığınızı açığa çıkarabilir. Yalnızca bunu kabul ediyorsanız etkinleştirin.</string>
     <string name="layout___remove_own_pushurl">Push URL\'sini kaldır</string>
     <string name="layout___remove_friends_pushurl">Arkadaşlar Push URL\'sini kaldır</string>
     <string name="pref_title_download_push_msg_app">Tox Push Message uygulamasını al</string>

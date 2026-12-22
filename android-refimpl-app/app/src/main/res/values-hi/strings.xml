@@ -246,7 +246,7 @@
     <string name="title_activity_grouppeerinfo">समूह सहकर्मी की जानकारी</string>
     <string name="pref_title_allow_open_encrypted_file_via_intent">एन्क्रिप्टेड फ़ाइलें दूसरे ऐप में खोलें</string>
     <string name="pref_description_allow_open_encrypted_file_via_intent">दूसरे ऐप को TRIfA के एन्क्रिप्टेड स्टोरेज से सीधे फ़ाइलें खोलने दें।\n\nचेतावनी: कोई हानिकारक ऐप इससे आपके एन्क्रिप्टेड स्टोरेज की दूसरी फ़ाइलें पढ़ सकता है। केवल ज़रूरत हो तो चालू करें।</string>
-    <string name="pref_description_use_push_service">Tox को हमेशा जुड़ा रखने के बजाय वेक-अप पुश (Google FCM या UnifiedPush) पाकर बैटरी और डेटा बचाएँ।\n\nनुकसान: TRIfA, Tox के बाहर HTTPS से पुश सर्वर से बात करता है, जिससे पता चल सकता है कि आपको संदेश कब मिलते हैं। Tox Push Message ऐप इंस्टॉल होना चाहिए। केवल तभी चालू करें जब आप इसे स्वीकार करें।</string>
+    <string name="pref_description_use_push_service">Tox को हमेशा जुड़ा रखने के बजाय वेक-अप पुश (Google FCM या UnifiedPush) पाकर बैटरी और डेटा बचाएँ।\n\nनुकसान: TRIfA, Tox के बाहर HTTPS से पुश सर्वर से बात करता है, जिससे पता चल सकता है कि आपको संदेश कब मिलते हैं। केवल तभी चालू करें जब आप इसे स्वीकार करें।</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">दूसरे ऐप को Android शेयर मेनू से TRIfA में फ़ाइलें शेयर करने दें।</string>
     <string name="add_public_group_activity_help">दिए गए समूह नाम के साथ एक नया सार्वजनिक समूह बनाएं।</string>
     <string name="join_public_group_failed">सार्वजनिक समूह में शामिल होना विफल रहा</string>

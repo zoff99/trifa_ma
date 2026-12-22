@@ -210,7 +210,7 @@
     <string name="layout___remove_friends_pushurl">remover URL de envio de amigos</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">Permitir que outras apps partilhem ficheiros com o TRIfA pelo menu de partilha do Android.</string>
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Receber ficheiros partilhados</string>
-    <string name="pref_description_use_push_service">Poupe bateria e dados recebendo pushes de despertar (Google FCM ou UnifiedPush) em vez de manter o Tox sempre ligado.\n\nDesvantagem: o TRIfA fala com servidores push por HTTPS, fora do Tox, o que pode revelar quando recebe mensagens. Precisa da app Tox Push Message instalada. Ative apenas se aceitar isto.</string>
+    <string name="pref_description_use_push_service">Poupe bateria e dados recebendo pushes de despertar (Google FCM ou UnifiedPush) em vez de manter o Tox sempre ligado.\n\nDesvantagem: o TRIfA fala com servidores push por HTTPS, fora do Tox, o que pode revelar quando recebe mensagens. Ative apenas se aceitar isto.</string>
     <string name="pref_title_use_push_service">Usar serviço push</string>
     <string name="pref_description_window_security">Esconder o conteúdo do TRIfA em capturas de ecrã, gravações de ecrã e na pré-visualização de apps recentes (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">Bloquear capturas de ecrã</string>

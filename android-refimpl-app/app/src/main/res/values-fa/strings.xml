@@ -393,7 +393,7 @@
     <string name="pref_title_notification_show_content">نمایش محتوای اعلان</string>
     <string name="pref_description_notification_show_content">فرستنده و متن پیام را در اعلان‌ها نشان می‌دهد. برای پنهان کردن محتوا روی صفحه قفل خاموش کنید.</string>
     <string name="pref_title_use_push_service">استفاده از سرویس push</string>
-    <string name="pref_description_use_push_service">با گرفتن push بیدارباش (Google FCM یا UnifiedPush) به جای وصل ماندن دائمی Tox، باتری و داده را حفظ کنید.\n\nمعامله: TRIfA بیرون از Tox با HTTPS با سرورهای push حرف می‌زند که می‌تواند نشان دهد کی پیام می‌گیرید. برنامه Tox Push Message باید نصب باشد. فقط اگر این را می‌پذیرید فعال کنید.</string>
+    <string name="pref_description_use_push_service">با گرفتن push بیدارباش (Google FCM یا UnifiedPush) به جای وصل ماندن دائمی Tox، باتری و داده را حفظ کنید.\n\nمعامله: TRIfA بیرون از Tox با HTTPS با سرورهای push حرف می‌زند که می‌تواند نشان دهد کی پیام می‌گیرید. فقط اگر این را می‌پذیرید فعال کنید.</string>
     <string name="pref_title_allow_push_server_ntfy">اجازه سرور push ntfy.sh</string>
     <string name="pref_description_allow_push_server_ntfy">استفاده از ntfy.sh برای تحویل push.\n\nهشدار: ntfy.sh حساب یا احراز هویت ندارد. هر کس توکن push شما را بداند می‌تواند مشترک شود و ببیند کی push می‌گیرید (فراداده زمان). فقط اگر این را می‌پذیرید فعال کنید.</string>
     <string name="pref_title_allow_push_server_sunup">اجازه سرور push موزیلا sunup</string>

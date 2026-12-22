@@ -93,7 +93,7 @@
     <string name="pref_description_set_fps">Próbuje ograniczyć wideo do 15 kl./s. Na niektórych telefonach może się zawiesić; włączaj tylko w razie potrzeby.</string>
     <string name="pref_title_set_fps">Ogranicz do 15 kl./s</string>
     <string name="pref_title_download_push_msg_app">Pobierz aplikację Tox Push Message</string>
-    <string name="pref_description_use_push_service">Oszczędzaj baterię i dane dzięki powiadomieniom budzącym (Google FCM lub UnifiedPush) zamiast stałego połączenia Tox.\n\nWada: TRIfA łączy się z serwerami push przez HTTPS, poza Tox, co może zdradzić, kiedy dostajesz wiadomości. Wymaga zainstalowanej aplikacji Tox Push Message. Włączaj tylko, jeśli to akceptujesz.</string>
+    <string name="pref_description_use_push_service">Oszczędzaj baterię i dane dzięki powiadomieniom budzącym (Google FCM lub UnifiedPush) zamiast stałego połączenia Tox.\n\nWada: TRIfA łączy się z serwerami push przez HTTPS, poza Tox, co może zdradzić, kiedy dostajesz wiadomości. Włączaj tylko, jeśli to akceptujesz.</string>
     <string name="pref_title_use_push_service">Używaj usługi push</string>
     <string name="pref_description_window_security">Ukrywaj treść TRIfA na zrzutach ekranu, nagraniach ekranu i w podglądzie ostatnich aplikacji (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">Blokuj zrzuty ekranu</string>

@@ -261,7 +261,7 @@
     <string name="pref_title_notification_show_content">顯示通知內容</string>
     <string name="pref_description_notification_show_content">在通知中顯示寄件者和訊息內容。關閉可在鎖定畫面隱藏內容。</string>
     <string name="pref_title_use_push_service">使用推播服務</string>
-    <string name="pref_description_use_push_service">透過接收喚醒推播（Google FCM 或 UnifiedPush）取代讓 Tox 一直連線，以節省電量和資料。\n\n代價：TRIfA 會在 Tox 以外透過 HTTPS 與推播伺服器溝通，可能洩漏你收到訊息的時間。需要安裝 Tox Push Message 應用程式。只在你接受時才啟用。</string>
+    <string name="pref_description_use_push_service">透過接收喚醒推播（Google FCM 或 UnifiedPush）取代讓 Tox 一直連線，以節省電量和資料。\n\n代價：TRIfA 會在 Tox 以外透過 HTTPS 與推播伺服器溝通，可能洩漏你收到訊息的時間。只在你接受時才啟用。</string>
     <string name="pref_title_allow_push_server_ntfy">允許 ntfy.sh 推播伺服器</string>
     <string name="pref_description_allow_push_server_ntfy">使用 ntfy.sh 傳送推播。\n\n警告：ntfy.sh 沒有帳號或驗證。任何知道你推播權杖的人都能訂閱，並看到你何時收到推播（時間中繼資料）。只在你接受時才啟用。</string>
     <string name="pref_title_allow_push_server_sunup">允許 Mozilla sunup 推播伺服器</string>

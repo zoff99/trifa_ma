@@ -212,7 +212,7 @@
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Gauti bendrinamus failus</string>
     <string name="layout___remove_own_pushurl">pašalinti Push URL</string>
     <string name="layout___remove_friends_pushurl">pašalinti draugo Push URL</string>
-    <string name="pref_description_use_push_service">Taupyti bateriją ir duomenis gaunant pažadinimo pranešimus (Google FCM arba UnifiedPush), o ne laikant Tox nuolat prisijungusį.\n\nTrūkumas: TRIfA jungiasi prie push serverių per HTTPS ne per Tox, todėl gali paaiškėti, kada gaunate žinutes. Reikia įdiegtos programos Tox Push Message. Įjunkite tik jei su tuo sutinkate.</string>
+    <string name="pref_description_use_push_service">Taupyti bateriją ir duomenis gaunant pažadinimo pranešimus (Google FCM arba UnifiedPush), o ne laikant Tox nuolat prisijungusį.\n\nTrūkumas: TRIfA jungiasi prie push serverių per HTTPS ne per Tox, todėl gali paaiškėti, kada gaunate žinutes. Įjunkite tik jei su tuo sutinkate.</string>
     <string name="pref_title_use_push_service">Naudoti push paslaugą</string>
     <string name="pref_title_download_push_msg_app">Gauti programą Tox Push Message</string>
     <string name="layout___conf_title">Pavadinimas:</string>

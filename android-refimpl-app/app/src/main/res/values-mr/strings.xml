@@ -261,7 +261,7 @@
     <string name="pref_title_notification_show_content">सूचनेतील मजकूर दाखवा</string>
     <string name="pref_description_notification_show_content">सूचनांमध्ये पाठवणारा आणि संदेश दाखवा. लॉक स्क्रीनवर मजकूर लपवण्यासाठी बंद करा.</string>
     <string name="pref_title_use_push_service">पुश सेवा वापरा</string>
-    <string name="pref_description_use_push_service">Tox नेहमी जोडलेले ठेवण्याऐवजी जागे करणारे पुश (Google FCM किंवा UnifiedPush) घेऊन बॅटरी आणि डेटा वाचवा.\n\nतडजोड: TRIfA, Tox बाहेर HTTPS ने पुश सर्व्हरशी बोलते, यामुळे तुम्हाला संदेश कधी येतात हे उघड होऊ शकते. Tox Push Message ॲप इन्स्टॉल असावे लागते. हे मान्य असल्यासच चालू करा.</string>
+    <string name="pref_description_use_push_service">Tox नेहमी जोडलेले ठेवण्याऐवजी जागे करणारे पुश (Google FCM किंवा UnifiedPush) घेऊन बॅटरी आणि डेटा वाचवा.\n\nतडजोड: TRIfA, Tox बाहेर HTTPS ने पुश सर्व्हरशी बोलते, यामुळे तुम्हाला संदेश कधी येतात हे उघड होऊ शकते. हे मान्य असल्यासच चालू करा.</string>
     <string name="pref_title_allow_push_server_ntfy">ntfy.sh पुश सर्व्हरला परवानगी</string>
     <string name="pref_description_allow_push_server_ntfy">पुश वितरणासाठी ntfy.sh वापरा.\n\nइशारा: ntfy.sh ला खाती किंवा प्रमाणीकरण नाही. तुमचा पुश टोकन माहीत असलेला कोणीही सदस्य होऊन तुम्हाला पुश कधी येतात ते पाहू शकतो (वेळ मेटाडेटा). हे मान्य असल्यासच चालू करा.</string>
     <string name="pref_title_allow_push_server_sunup">Mozilla sunup पुश सर्व्हरला परवानगी</string>

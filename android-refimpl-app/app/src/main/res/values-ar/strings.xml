@@ -249,7 +249,7 @@
     <string name="pref_description_allow_open_encrypted_file_via_intent">السماح للتطبيقات الأخرى بفتح الملفات مباشرة من التخزين المشفر لـ TRIfA.\n\nتحذير: قد يستخدم تطبيق ضار هذا لقراءة ملفات أخرى في تخزينك المشفر. فعّله فقط عند الحاجة.</string>
     <string name="pref_title_mic_gain_factor_toggle">خفض صوت الميكروفون</string>
     <string name="pref_description_mic_gain_factor_toggle">إذا كان الميكروفون عاليا أو حساسا جدا، فعّل هذا ليخفض شريط التضخيم أعلاه الصوت بدلا من رفعه.</string>
-    <string name="pref_description_use_push_service">وفّر البطارية والبيانات باستقبال إشعارات إيقاظ (Google FCM أو UnifiedPush) بدلا من إبقاء Tox متصلا دائما.\n\nالعيب: يتصل TRIfA بخوادم الإشعارات عبر HTTPS خارج Tox، مما قد يكشف متى تصلك الرسائل. يحتاج إلى تثبيت تطبيق Tox Push Message. فعّله فقط إذا كنت تقبل ذلك.</string>
+    <string name="pref_description_use_push_service">وفّر البطارية والبيانات باستقبال إشعارات إيقاظ (Google FCM أو UnifiedPush) بدلا من إبقاء Tox متصلا دائما.\n\nالعيب: يتصل TRIfA بخوادم الإشعارات عبر HTTPS خارج Tox، مما قد يكشف متى تصلك الرسائل. فعّله فقط إذا كنت تقبل ذلك.</string>
     <string name="pref_title_download_push_msg_app">الحصول على تطبيق Tox Push Message</string>
     <string name="pref_description_allow_file_sharing_to_trifa_via_intent">السماح للتطبيقات الأخرى بمشاركة الملفات مع TRIfA من قائمة المشاركة في Android.</string>
     <string name="add_private_group_success">لقد قمت بإنشاء مجموعة خاصة</string>

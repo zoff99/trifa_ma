@@ -459,7 +459,7 @@
     <string name="pref_title_notification_show_content">Értesítés tartalma</string>
     <string name="pref_description_notification_show_content">A feladó és az üzenet szövegének megjelenítése az értesítésekben. Kapcsold ki, hogy a zárolási képernyőn ne látsszon.</string>
     <string name="pref_title_use_push_service">Push szolgáltatás</string>
-    <string name="pref_description_use_push_service">Akku és adat kímélése ébresztő pushokkal (Google FCM vagy UnifiedPush) ahelyett, hogy a Tox mindig kapcsolódna.\n\nCserébe: a TRIfA HTTPS-en, a Toxon kívül beszél a push szerverekkel, ami elárulhatja, mikor kapsz üzenetet. A Tox Push Message alkalmazás szükséges. Csak akkor kapcsold be, ha ezt elfogadod.</string>
+    <string name="pref_description_use_push_service">Akku és adat kímélése ébresztő pushokkal (Google FCM vagy UnifiedPush) ahelyett, hogy a Tox mindig kapcsolódna.\n\nCserébe: a TRIfA HTTPS-en, a Toxon kívül beszél a push szerverekkel, ami elárulhatja, mikor kapsz üzenetet. Csak akkor kapcsold be, ha ezt elfogadod.</string>
     <string name="pref_title_allow_push_server_ntfy">ntfy.sh push szerver</string>
     <string name="pref_description_allow_push_server_ntfy">ntfy.sh használata push kézbesítéshez.\n\nFigyelem: az ntfy.sh-nak nincsenek fiókjai és hitelesítése. Aki ismeri a push tokenedet, feliratkozhat és láthatja, mikor kapsz pusht (időzítési metaadat). Csak akkor kapcsold be, ha ezt elfogadod.</string>
     <string name="pref_title_allow_push_server_sunup">Mozilla sunup push szerver engedélyezése</string>

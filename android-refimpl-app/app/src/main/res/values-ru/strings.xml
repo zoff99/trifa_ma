@@ -278,7 +278,7 @@
     <string name="layout___create_new_private_group">Создать новую частную группу</string>
     <string name="pref_title_download_push_msg_app">Установить Tox Push Message</string>
     <string name="pref_title_use_push_service">Использовать push-сервис</string>
-    <string name="pref_description_use_push_service">Экономить батарею и трафик с помощью push-пробуждений (Google FCM или UnifiedPush) вместо постоянного подключения Tox.\n\nМинус: TRIfA обращается к push-серверам по HTTPS вне Tox, что может выдать, когда вы получаете сообщения. Нужно установить приложение Tox Push Message. Включайте, только если вас это устраивает.</string>
+    <string name="pref_description_use_push_service">Экономить батарею и трафик с помощью push-пробуждений (Google FCM или UnifiedPush) вместо постоянного подключения Tox.\n\nМинус: TRIfA обращается к push-серверам по HTTPS вне Tox, что может выдать, когда вы получаете сообщения. Включайте, только если вас это устраивает.</string>
     <string name="title_activity_grouppeerinfo">Информация о пирах группы</string>
     <string name="layout___remove_friends_pushurl">удалить дружественную PUSH ссылку</string>
     <string name="MainActivity_setup_push_tip_title">Настроить PUSH уведомления</string>

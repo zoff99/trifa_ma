@@ -198,7 +198,7 @@
     <string name="pref_title_h264_encoder_use_intra_refresh">H264 intra-refresh</string>
     <string name="pref_description_h264_encoder_use_intra_refresh">Използване на intra-refresh вместо пълни ключови кадри за видео H264. Може да намали накъсването при слаба връзка; оставете включено, освен ако нямате проблеми с видеото.</string>
     <string name="pref_title_use_incognito_keyboard2">Клавиатура инкогнито</string>
-    <string name="pref_description_use_push_service">Пестене на батерия и данни чрез събуждащи известия (Google FCM или UnifiedPush), вместо Tox да е постоянно свързан.\n\nНедостатък: TRIfA се свързва с push сървъри по HTTPS извън Tox, което може да издаде кога получавате съобщения. Нужно е приложението Tox Push Message. Включвайте само ако приемате това.</string>
+    <string name="pref_description_use_push_service">Пестене на батерия и данни чрез събуждащи известия (Google FCM или UnifiedPush), вместо Tox да е постоянно свързан.\n\nНедостатък: TRIfA се свързва с push сървъри по HTTPS извън Tox, което може да издаде кога получавате съобщения. Включвайте само ако приемате това.</string>
     <string name="pref_title_U_keep_nospam">Запазване на NoSpam (опасно)</string>
     <string name="pref_title_X_audio_recording_frame_size">Размер на кадъра при запис (експеримент.)</string>
     <string name="pref_description_X_audio_recording_frame_size">Размер на всеки записан аудио кадър. По подразбиране: 40 ms.</string>

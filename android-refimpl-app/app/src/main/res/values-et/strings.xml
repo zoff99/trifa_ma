@@ -261,7 +261,7 @@
     <string name="pref_title_notification_show_content">Näita teavituse sisu</string>
     <string name="pref_description_notification_show_content">Näita teavitustes saatjat ja sõnumi teksti. Lülita välja, et peita sisu lukustuskuval.</string>
     <string name="pref_title_use_push_service">Kasuta push-teenust</string>
-    <string name="pref_description_use_push_service">Säästa akut ja andmeid, võttes vastu äratus-push\'e (Google FCM või UnifiedPush), selle asemel et hoida Toxi alati ühendatuna.\n\nKompromiss: TRIfA suhtleb push-serveritega HTTPS-i kaudu väljaspool Toxi, mis võib reeta, millal sõnumeid saad. Vaja on rakendust Tox Push Message. Lülita sisse ainult siis, kui sellega nõustud.</string>
+    <string name="pref_description_use_push_service">Säästa akut ja andmeid, võttes vastu äratus-push\'e (Google FCM või UnifiedPush), selle asemel et hoida Toxi alati ühendatuna.\n\nKompromiss: TRIfA suhtleb push-serveritega HTTPS-i kaudu väljaspool Toxi, mis võib reeta, millal sõnumeid saad. Lülita sisse ainult siis, kui sellega nõustud.</string>
     <string name="pref_title_allow_push_server_ntfy">Luba push-server ntfy.sh</string>
     <string name="pref_description_allow_push_server_ntfy">Kasuta push-edastuseks ntfy.sh-d.\n\nHoiatus: ntfy.sh-l pole kontosid ega autentimist. Igaüks, kes teab sinu push-tokenit, saab tellida ja näha, millal push\'e saad (aja metaandmed). Lülita sisse ainult siis, kui sellega nõustud.</string>
     <string name="pref_title_allow_push_server_sunup">Luba push-server Mozilla sunup</string>

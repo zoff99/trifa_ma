@@ -212,7 +212,7 @@
     <string name="pref_description_use_incognito_keyboard2">நீங்கள் தட்டச்சு செய்யும் சொற்களைக் கற்கவோ சேமிக்கவோ வேண்டாம் என விசைப்பலகையிடம் கேட்கிறது. எல்லா விசைப்பலகைகளும் இதைப் பின்பற்றுவதில்லை.</string>
     <string name="pref_title_window_security">திரைப்பிடிப்புகளைத் தடு</string>
     <string name="pref_description_window_security">திரைப்பிடிப்புகள், திரைப் பதிவுகள் மற்றும் சமீபத்திய பயன்பாடுகள் முன்னோட்டத்தில் TRIfA உள்ளடக்கத்தை மறை (Android FLAG_SECURE).</string>
-    <string name="pref_description_use_push_service">Tox ஐ எப்போதும் இணைப்பில் வைத்திருப்பதற்குப் பதில் விழிப்பு புஷ்களை (Google FCM அல்லது UnifiedPush) பெற்று பேட்டரியையும் தரவையும் சேமிக்கவும்.\n\nகுறை: TRIfA, Tox க்கு வெளியே HTTPS மூலம் புஷ் சேவையகங்களுடன் பேசுகிறது; இது நீங்கள் எப்போது செய்திகள் பெறுகிறீர்கள் என்பதை வெளிப்படுத்தலாம். Tox Push Message பயன்பாடு நிறுவப்பட்டிருக்க வேண்டும். இதை ஏற்றால் மட்டும் இயக்கவும்.</string>
+    <string name="pref_description_use_push_service">Tox ஐ எப்போதும் இணைப்பில் வைத்திருப்பதற்குப் பதில் விழிப்பு புஷ்களை (Google FCM அல்லது UnifiedPush) பெற்று பேட்டரியையும் தரவையும் சேமிக்கவும்.\n\nகுறை: TRIfA, Tox க்கு வெளியே HTTPS மூலம் புஷ் சேவையகங்களுடன் பேசுகிறது; இது நீங்கள் எப்போது செய்திகள் பெறுகிறீர்கள் என்பதை வெளிப்படுத்தலாம். இதை ஏற்றால் மட்டும் இயக்கவும்.</string>
     <string name="pref_title_allow_push_server_ntfy">ntfy.sh புஷ் சேவையகத்தை அனுமதி</string>
     <string name="pref_title_U_keep_nospam">NoSpam ஐ வைத்திரு (பாதுகாப்பற்றது)</string>
     <string name="pref_description_U_keep_nospam">அதே NoSpam மதிப்பை நிலையாக வைத்திருக்கவும்.\n\nபாதுகாப்பற்றது: இது ஸ்பேம் பாதுகாப்பைக் குறைக்கும். விளைவுகள் புரிந்தால் மட்டும் இயக்கவும்.</string>

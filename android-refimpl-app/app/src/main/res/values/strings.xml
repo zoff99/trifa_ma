@@ -312,7 +312,7 @@
     <string name="pref_description_notification_show_content">Show the sender and message text in notifications. Turn off to hide message content on your lock screen.</string>
 
     <string name="pref_title_use_push_service">Use push service</string>
-    <string name="pref_description_use_push_service">Save battery and data by receiving wake-up pushes (Google FCM or UnifiedPush) instead of keeping Tox always connected.\n\nTrade-off: TRIfA talks to push servers over HTTPS, outside Tox, which can reveal when you get messages. Needs the Tox Push Message app installed. Enable only if you accept this.</string>
+    <string name="pref_description_use_push_service">Save battery and data by receiving wake-up pushes (Google FCM or UnifiedPush) instead of keeping Tox always connected.\n\nTrade-off: TRIfA talks to push servers over HTTPS, outside Tox, which can reveal when you get messages. Enable only if you accept this.</string>
 
     <string name="pref_title_allow_push_server_ntfy">Allow ntfy.sh push server</string>
     <string name="pref_description_allow_push_server_ntfy">Use ntfy.sh for push delivery.\n\nWarning: ntfy.sh has no accounts or authentication. Anyone who learns your push token can subscribe and see when you receive pushes (timing metadata). Enable only if you accept this.</string>

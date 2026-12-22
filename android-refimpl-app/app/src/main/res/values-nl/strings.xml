@@ -261,7 +261,7 @@
     <string name="pref_title_notification_show_content">Meldingsinhoud tonen</string>
     <string name="pref_description_notification_show_content">Toon de afzender en berichttekst in meldingen. Zet uit om de inhoud op je vergrendelscherm te verbergen.</string>
     <string name="pref_title_use_push_service">Push-dienst gebruiken</string>
-    <string name="pref_description_use_push_service">Bespaar batterij en data door wekpushes te ontvangen (Google FCM of UnifiedPush) in plaats van Tox altijd verbonden te houden.\n\nAfweging: TRIfA praat via HTTPS met push-servers, buiten Tox, wat kan verraden wanneer je berichten krijgt. De app Tox Push Message moet geïnstalleerd zijn. Alleen aanzetten als je dit accepteert.</string>
+    <string name="pref_description_use_push_service">Bespaar batterij en data door wekpushes te ontvangen (Google FCM of UnifiedPush) in plaats van Tox altijd verbonden te houden.\n\nAfweging: TRIfA praat via HTTPS met push-servers, buiten Tox, wat kan verraden wanneer je berichten krijgt. Alleen aanzetten als je dit accepteert.</string>
     <string name="pref_title_allow_push_server_ntfy">Push-server ntfy.sh toestaan</string>
     <string name="pref_description_allow_push_server_ntfy">ntfy.sh gebruiken voor push-bezorging.\n\nWaarschuwing: ntfy.sh heeft geen accounts of authenticatie. Wie je push-token kent, kan zich abonneren en zien wanneer je pushes krijgt (tijdsmetadata). Alleen aanzetten als je dit accepteert.</string>
     <string name="pref_title_allow_push_server_sunup">Push-server Mozilla sunup toestaan</string>

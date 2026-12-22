@@ -249,7 +249,7 @@
     <string name="pref_title_allow_file_sharing_to_trifa_via_intent">Recevoir des fichiers partagés</string>
     <string name="layout___remove_own_pushurl">supprimer l’URL du Push</string>
     <string name="layout___remove_friends_pushurl">supprimer l\'URL Push des amis</string>
-    <string name="pref_description_use_push_service">Économiser batterie et données grâce à des pushs de réveil (Google FCM ou UnifiedPush) au lieu de garder Tox toujours connecté.\n\nInconvénient : TRIfA contacte des serveurs push en HTTPS, hors de Tox, ce qui peut révéler quand vous recevez des messages. L\'appli Tox Push Message doit être installée. N\'activez que si vous l\'acceptez.</string>
+    <string name="pref_description_use_push_service">Économiser batterie et données grâce à des pushs de réveil (Google FCM ou UnifiedPush) au lieu de garder Tox toujours connecté.\n\nInconvénient : TRIfA contacte des serveurs push en HTTPS, hors de Tox, ce qui peut révéler quand vous recevez des messages. N\'activez que si vous l\'acceptez.</string>
     <string name="pref_title_use_push_service">Utiliser le service push</string>
     <string name="layout___conf_title">Titre :</string>
     <string name="pref_title_download_push_msg_app">Obtenir l\'appli Tox Push Message</string>

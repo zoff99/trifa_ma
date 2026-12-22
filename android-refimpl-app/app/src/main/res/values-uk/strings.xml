@@ -299,7 +299,7 @@
     <string name="pref_title_notification_show_content">Показувати вміст сповіщень</string>
     <string name="pref_description_notification_show_content">Показувати відправника і текст у сповіщеннях. Вимкніть, щоб приховати вміст на екрані блокування.</string>
     <string name="pref_title_use_push_service">Push-сервіс</string>
-    <string name="pref_description_use_push_service">Економте батарею і дані, отримуючи push для пробудження (Google FCM або UnifiedPush) замість постійного з\'єднання Tox.\n\nКомпроміс: TRIfA спілкується з push-серверами через HTTPS поза Tox, що може видати, коли ви отримуєте повідомлення. Потрібна програма Tox Push Message. Вмикайте, лише якщо з цим згодні.</string>
+    <string name="pref_description_use_push_service">Економте батарею і дані, отримуючи push для пробудження (Google FCM або UnifiedPush) замість постійного з\'єднання Tox.\n\nКомпроміс: TRIfA спілкується з push-серверами через HTTPS поза Tox, що може видати, коли ви отримуєте повідомлення. Вмикайте, лише якщо з цим згодні.</string>
     <string name="pref_title_allow_push_server_ntfy">Дозволити сервер ntfy.sh</string>
     <string name="pref_description_allow_push_server_ntfy">Використовувати ntfy.sh для push-доставки.\n\nУвага: ntfy.sh не має облікових записів чи автентифікації. Будь-хто, хто знає ваш push-токен, може підписатися і бачити, коли ви отримуєте push (метадані часу). Вмикайте, лише якщо з цим згодні.</string>
     <string name="pref_title_allow_push_server_sunup">Дозволити сервер Mozilla sunup</string>

@@ -12,7 +12,7 @@
     <string name="pref_title_conference_show_system_messages">Μηνύματα συστήματος διασκέψεων</string>
     <string name="pref_description_set_fps">Προσπαθεί να περιορίσει το βίντεο στα 15 fps. Μπορεί να κολλήσει σε κάποια τηλέφωνα, ενεργοποιήστε το μόνο αν χρειάζεται.</string>
     <string name="pref_title_set_fps">Όριο στα 15 fps</string>
-    <string name="pref_description_use_push_service">Εξοικονόμηση μπαταρίας και δεδομένων με push αφύπνισης (Google FCM ή UnifiedPush) αντί το Tox να είναι πάντα συνδεδεμένο.\n\nΜειονέκτημα: το TRIfA επικοινωνεί με διακομιστές push μέσω HTTPS, εκτός Tox, κάτι που μπορεί να δείξει πότε λαμβάνετε μηνύματα. Χρειάζεται η εφαρμογή Tox Push Message. Ενεργοποιήστε το μόνο αν το αποδέχεστε.</string>
+    <string name="pref_description_use_push_service">Εξοικονόμηση μπαταρίας και δεδομένων με push αφύπνισης (Google FCM ή UnifiedPush) αντί το Tox να είναι πάντα συνδεδεμένο.\n\nΜειονέκτημα: το TRIfA επικοινωνεί με διακομιστές push μέσω HTTPS, εκτός Tox, κάτι που μπορεί να δείξει πότε λαμβάνετε μηνύματα. Ενεργοποιήστε το μόνο αν το αποδέχεστε.</string>
     <string name="pref_title_use_push_service">Χρήση υπηρεσίας push</string>
     <string name="pref_description_window_security">Απόκρυψη του περιεχομένου του TRIfA από στιγμιότυπα, εγγραφές οθόνης και την προεπισκόπηση πρόσφατων εφαρμογών (Android FLAG_SECURE).</string>
     <string name="pref_title_window_security">Αποκλεισμός στιγμιότυπων οθόνης</string>

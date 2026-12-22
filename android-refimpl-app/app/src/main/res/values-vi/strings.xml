@@ -261,7 +261,7 @@
     <string name="pref_title_notification_show_content">Hiện nội dung thông báo</string>
     <string name="pref_description_notification_show_content">Hiện người gửi và nội dung tin nhắn trong thông báo. Tắt để ẩn nội dung trên màn hình khóa.</string>
     <string name="pref_title_use_push_service">Dùng dịch vụ push</string>
-    <string name="pref_description_use_push_service">Tiết kiệm pin và dữ liệu bằng cách nhận push đánh thức (Google FCM hoặc UnifiedPush) thay vì giữ Tox luôn kết nối.\n\nĐánh đổi: TRIfA nói chuyện với máy chủ push qua HTTPS, bên ngoài Tox, có thể lộ thời điểm bạn nhận tin. Cần cài ứng dụng Tox Push Message. Chỉ bật nếu bạn chấp nhận điều này.</string>
+    <string name="pref_description_use_push_service">Tiết kiệm pin và dữ liệu bằng cách nhận push đánh thức (Google FCM hoặc UnifiedPush) thay vì giữ Tox luôn kết nối.\n\nĐánh đổi: TRIfA nói chuyện với máy chủ push qua HTTPS, bên ngoài Tox, có thể lộ thời điểm bạn nhận tin. Chỉ bật nếu bạn chấp nhận điều này.</string>
     <string name="pref_title_allow_push_server_ntfy">Cho phép máy chủ push ntfy.sh</string>
     <string name="pref_description_allow_push_server_ntfy">Dùng ntfy.sh để gửi push.\n\nCảnh báo: ntfy.sh không có tài khoản hay xác thực. Ai biết token push của bạn đều có thể đăng ký và thấy khi nào bạn nhận push (siêu dữ liệu thời gian). Chỉ bật nếu bạn chấp nhận điều này.</string>
     <string name="pref_title_allow_push_server_sunup">Cho phép máy chủ push Mozilla sunup</string>
