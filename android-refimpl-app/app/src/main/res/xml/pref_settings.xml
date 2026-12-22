@@ -73,9 +73,9 @@
             android:summary="@string/pref_description_use_push_service"
             android:title="@string/pref_title_use_push_service" />
         <Preference
-            android:key="download_push_msg_app"
-            android:summary="__"
-            android:title="@string/pref_title_download_push_msg_app" />
+            android:key="setup_push"
+            android:summary="@string/pref_description_setup_push"
+            android:title="@string/pref_title_setup_push" />
         <SwitchPreference
             android:defaultValue="true"
             android:key="allow_push_server_ntfy"

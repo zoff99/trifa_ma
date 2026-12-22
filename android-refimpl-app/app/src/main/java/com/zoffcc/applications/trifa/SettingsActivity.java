@@ -74,12 +74,10 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.PREF_KEY_CUSTOM_BOOTSTR
 import static com.zoffcc.applications.trifa.TRIFAGlobals.PREF_KEY_CUSTOM_BOOTSTRAP_UDP_IP;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.PREF_KEY_CUSTOM_BOOTSTRAP_UDP_KEYHEX;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.PREF_KEY_CUSTOM_BOOTSTRAP_UDP_PORT;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.TOX_PUSH_MSG_APP_WEBDOWNLOAD;
 
 public class SettingsActivity extends AppCompatActivity
 {
     // the name of the place where the push message app can be downloaded (a name: not translated)
-    private static final String DOWNLOAD_PLACE_GITHUB = "GitHub";
 
     // ---- named constants (extracted from inline magic numbers) ----
     private static final float SCROLL_H_FRAC = 0.70f;
@@ -416,11 +414,8 @@ public class SettingsActivity extends AppCompatActivity
 
             bindStartOnBootListener(pref_startonboot);
 
-            // ---- download push message app (chooser) ----
-            Preference pref_download_push_msg_app = findPreference("download_push_msg_app");
-            pref_download_push_msg_app.setSummary("Download the Tox Push Message App for TRIfAma");
-
-            bindDownloadPushMsgListener(pref_download_push_msg_app);
+            // ---- set up push (choose the push app) ----
+            bindSetupPushListener(findPreference("setup_push"));
 
             // ---- custom bootstrap nodes (editor dialog + summary) ----
             Preference pref_custom_bootstrap_nodes = findPreference("custom_bootstrap_nodes");
@@ -678,36 +673,14 @@ public class SettingsActivity extends AppCompatActivity
             });
         }
 
-        private void bindDownloadPushMsgListener(Preference pref_download_push_msg_app)
+        private void bindSetupPushListener(Preference pref_setup_push)
         {
-            pref_download_push_msg_app.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
+            pref_setup_push.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
             {
                 @Override
                 public boolean onPreferenceClick(Preference preference)
                 {
-                    // a bottom sheet: the title of this setting, the address, and one row per download place
-                    final TrifaSheet sheet = TrifaSheet.create(preference.getContext(),
-                                                               String.valueOf(preference.getTitle()),
-                                                               TOX_PUSH_MSG_APP_WEBDOWNLOAD);
-                    sheet.action(R.drawable.sheet_ic_open, DOWNLOAD_PLACE_GITHUB, new Runnable()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            try
-                            {
-                                Intent i = new Intent(Intent.ACTION_VIEW);
-                                i.setData(Uri.parse(TOX_PUSH_MSG_APP_WEBDOWNLOAD));
-                                startActivity(i);
-                            }
-                            catch (Exception e)
-                            {
-                                e.printStackTrace();
-                            }
-                        }
-                    });
-                    sheet.show();
-
+                    PushSetupSheet.show(getActivity());
                     return true;
                 }
             });
