@@ -133,10 +133,11 @@ public class MyExternReceiver extends BroadcastReceiver
                         NotificationManager nm3 = (NotificationManager) context.getSystemService(
                                 Context.NOTIFICATION_SERVICE);
 
-                        Intent fullScreenIntent = new Intent(context, StartMainActivityWrapper.class);
-                        PendingIntent fullScreenPendingIntent = PendingIntent.getActivity(context, 0,
-                                                                                          fullScreenIntent,
-                                                                                          PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+                        // the user has stopped TRIfA, so a push must not open it by itself:
+                        // only a tap on the notification opens it (no full screen intent here)
+                        Intent openIntent = new Intent(context, StartMainActivityWrapper.class);
+                        PendingIntent openPendingIntent = PendingIntent.getActivity(context, 0, openIntent,
+                                                                                    PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
 
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                         {
@@ -154,7 +155,7 @@ public class MyExternReceiver extends BroadcastReceiver
                                 setPriority(NotificationCompat.PRIORITY_HIGH).
                                 setCategory(NotificationCompat.CATEGORY_CALL).
                                 setAutoCancel(true).
-                                setFullScreenIntent(fullScreenPendingIntent, true);
+                                setContentIntent(openPendingIntent);
 
                         Notification incomingMsgNotification = notificationBuilder.build();
                         // FLOW push | in | ui | show incoming push notification
