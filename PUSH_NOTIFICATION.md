@@ -22,6 +22,8 @@ itself is still fetched over Tox after wake-up.
 
 ## How it works
 
+![Overview](images/push_ntfy/push_ntfy_overview.png)
+
 1. A friend or Tox relay sends a wake-up push to your ntfy topic.
 2. ntfy.sh delivers it to the ntfy Android app.
 3. The ntfy app acts as a UnifiedPush distributor and tells TRIfAma.
@@ -55,6 +57,8 @@ delivery and does not depend on proprietary push components.
 
 ## Step 2: Choose ntfy in TRIfAma
 
+![Choose ntfy](images/push_ntfy/push_trifa_setup.png)
+
 1. Open TRIfAma and unlock it.
 2. Go to `Settings -> Push delivery (battery saving) -> Set up push`,
    or tap the yellow push tip on the main list.
@@ -70,16 +74,15 @@ it and shares it with your Tox friends and relay, so they can send
 wake-up pushes. If you tap **no**, the token is discarded and push stays
 off.
 
-Also check in the same settings section that **Use push service** and
-**Allow ntfy.sh push server** are enabled. They are enabled by default.
+Also check in the same settings section that these are enabled. They are
+enabled by default:
+
+- **Use push service:** sends your token to your friends, and lets you
+  wake friends.
+- **Allow ntfy.sh push server:** lets you wake friends who use ntfy.sh.
 
 > Keep the token private. Anyone who knows the ntfy topic URL can see
 > push timing metadata.
-
-## Updating from Tox ma Notify
-
-Push through "Tox ma Notify" stops working with this version. Do Step 2
-once, then you can uninstall "Tox ma Notify".
 
 ## Step 3: Battery saving and test
 
@@ -97,6 +100,16 @@ Longer intervals save more battery, but Tox traffic may be slower while
 the app is asleep. Push wake-ups still alert TRIfAma when a friend sends
 a message.
 
+## If you stop TRIfAma with Exit
+
+A push then only shows a notification. TRIfAma does not open by itself.
+Tap the notification to open TRIfAma and get your messages.
+
+## Updating from Tox ma Notify
+
+Push through "Tox ma Notify" stops working with this version. Do Step 2
+once, then you can uninstall "Tox ma Notify".
+
 ## Troubleshooting
 
 - **ntfy is not listed:** Open ntfy once, grant permissions, update
@@ -104,7 +117,7 @@ a message.
 - **"Not connected":** ntfy did not answer. Check the network access,
   open ntfy once, then tap it again in **Set up push**.
 - **"Will not work with this server":** Your ntfy app uses another
-  server than ntfy.sh. TRIfAma of your friends only accepts ntfy.sh.
+  server than ntfy.sh. Your friends' TRIfAma does not accept it.
   Set the default server in ntfy back to ntfy.sh, then tap ntfy again in
   **Set up push**.
 - **Pushes are delayed:** Enable instant delivery / foreground service
