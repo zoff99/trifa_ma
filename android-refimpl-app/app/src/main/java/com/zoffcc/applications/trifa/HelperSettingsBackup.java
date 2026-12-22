@@ -40,6 +40,11 @@ import java.util.Map;
  *
  * If a new setting is added to the app, add it here too.
  *
+ * Push: these belong only to this phone, so they are NOT in this list:
+ * - the settings file of PushDistributor (push app and secret), it is never
+ *   exported. On another phone push must be set up again.
+ * - "hide_setup_push_again_tip": on another phone the tip must show.
+ *
  * Note for TRIfAma: four defaults are "true" here, while the reference
  * implementation (ToxAndroidRefImpl) has them as "false":
  * X_persistent_peerlist, allow_open_encrypted_file_via_intent,
@@ -76,6 +81,7 @@ public class HelperSettingsBackup
         m.put("force_udp_only", false);
         m.put("fps_half", false);
         m.put("gainprocessing_active", true);
+        m.put("hide_setup_push_tip", false);
         m.put("h264_encoder_use_intra_refresh", true);
         m.put("local_discovery_enabled", false);
         m.put("mic_gain_factor_toggle", false);
