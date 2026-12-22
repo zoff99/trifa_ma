@@ -448,17 +448,10 @@
             </intent-filter>
         </receiver>
 
-        <receiver android:name=".MyExternReceiver" android:enabled="true" android:exported="true">
-            <intent-filter>
-                <action android:name="com.zoffcc.applications.trifama.EXTERN_RECV" />
-            </intent-filter>
-        </receiver>
+        <!-- only PushReceiver uses these two, no other app can reach them -->
+        <receiver android:name=".MyExternReceiver" android:enabled="true" android:exported="false" />
 
-        <receiver android:name=".MyTokenReceiver" android:enabled="true" android:exported="true">
-            <intent-filter>
-                <action android:name="com.zoffcc.applications.trifama.TOKEN_CHANGED" />
-            </intent-filter>
-        </receiver>
+        <receiver android:name=".MyTokenReceiver" android:enabled="true" android:exported="false" />
 
         <provider
             android:name=".StdContentProvider"
