@@ -32,8 +32,7 @@ Startup Test Automated Screenshots
 
 Push Notifications
 =
-TRIfAma supports push wake-ups via ntfy.sh and the Tox ma Notify
-companion app. This lets the app sleep in battery saving mode and wake
+TRIfAma supports push wake-ups via UnifiedPush apps like ntfy. This lets the app sleep in battery saving mode and wake
 when a message arrives, while the Tox message content is still fetched
 over Tox. See [PUSH_NOTIFICATION.md](PUSH_NOTIFICATION.md) for setup
 and privacy notes.

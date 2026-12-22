@@ -3,8 +3,7 @@
 This guide sets up offline message buffering for TRIfAma using
 [ToxProxy](https://github.com/zoff99/ToxProxy), an always-on Tox relay
 that you run on your own computer, combined with push wake-ups via
-[ntfy.sh](https://ntfy.sh/) and
-[Tox ma Notify](https://github.com/zoff99/tox_push_msg_app_2).
+[ntfy.sh](https://ntfy.sh/).
 
 While your phone is offline or asleep, ToxProxy buffers incoming Tox
 messages. When a message arrives, it can send a push wake-up so TRIfAma
@@ -24,7 +23,7 @@ itself is still fetched over Tox after wake-up.
 - A computer that can stay online 24/7 (Linux or Windows; other
   platforms can build ToxProxy from source).
 - ToxProxy from the official release page.
-- Push wake-ups set up with ntfy and Tox ma Notify, see
+- Push wake-ups set up with ntfy, see
   [PUSH_NOTIFICATION.md](PUSH_NOTIFICATION.md).
 
 ## How it works
@@ -34,8 +33,7 @@ itself is still fetched over Tox after wake-up.
 1. A friend sends a Tox message while your phone is offline or asleep.
 2. ToxProxy, your always-on relay, buffers the message.
 3. ToxProxy sends a wake-up push to your secret ntfy topic.
-4. ntfy.sh delivers it to the ntfy app, which forwards it to
-   Tox ma Notify, which wakes TRIfAma.
+4. ntfy.sh delivers it to the ntfy app, which wakes TRIfAma.
 5. TRIfAma connects over Tox and fetches the buffered messages from
    the relay.
 
@@ -110,9 +108,8 @@ ToxProxy can only wake your phone if it knows your push token. Set up
 push first, following [PUSH_NOTIFICATION.md](PUSH_NOTIFICATION.md):
 
 1. Install the ntfy Android app (F-Droid build recommended).
-2. Install Tox ma Notify (`play.pushmsg2.apk`, package
-   `com.zoffcc.applications.pushmsg2`) and select ntfy as the
-   distributor.
+2. In TRIfAma, open `Settings -> Push delivery (battery saving) ->
+   Set up push` and tap ntfy.
 3. In TRIfAma, confirm the **Token** dialog with **yes**.
 
 After you confirm the token, TRIfAma sends it to your own relay
@@ -168,8 +165,8 @@ sections below and in [PUSH_NOTIFICATION.md](PUSH_NOTIFICATION.md).
   dialog, **yes**) and check that **Push URL:** is set in your Profile.
   TRIfAma retries sending the token to the relay after a short delay.
 - **Pushes do not wake the phone:** See the troubleshooting section in
-  [PUSH_NOTIFICATION.md](PUSH_NOTIFICATION.md). Exempt ntfy and
-  Tox ma Notify from battery optimization.
+  [PUSH_NOTIFICATION.md](PUSH_NOTIFICATION.md). Exempt ntfy from
+  battery optimization.
 - **Messages arrive late after wake-up:** Tox needs time to reconnect
   and fetch buffered messages. The relay must stay online the whole
   time.

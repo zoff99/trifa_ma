@@ -1,9 +1,9 @@
 # Push notifications for TRIfAma with ntfy.sh
 
 This guide sets up push wake-ups for TRIfAma using the public
-[ntfy.sh](https://ntfy.sh/) server, the ntfy Android app, and
-[Tox ma Notify](https://github.com/zoff99/tox_push_msg_app_2)
-(`tox_push_msg_app_2`).
+[ntfy.sh](https://ntfy.sh/) server and the ntfy Android app. No other
+app is needed: the old "Tox ma Notify" (`tox_push_msg_app_2`) is not
+used any more.
 
 Push is used to wake TRIfAma when it is asleep. The Tox message content
 itself is still fetched over Tox after wake-up.
@@ -18,19 +18,18 @@ itself is still fetched over Tox after wake-up.
 
 - TRIfAma installed and unlocked on the device.
 - The ntfy Android app (F-Droid build recommended).
-- Tox ma Notify (`play.pushmsg2.apk`) from the official release page.
 - Internet access for the push server.
 
 ## How it works
 
-![Overview](images/push_ntfy/push_ntfy_overview.png)
-
 1. A friend or Tox relay sends a wake-up push to your ntfy topic.
 2. ntfy.sh delivers it to the ntfy Android app.
-3. The ntfy app acts as a UnifiedPush distributor and forwards it to
-   Tox ma Notify.
-4. Tox ma Notify wakes TRIfAma.
-5. TRIfAma connects over Tox and fetches the actual messages.
+3. The ntfy app acts as a UnifiedPush distributor and tells TRIfAma.
+4. TRIfAma connects over Tox and fetches the actual messages.
+
+TRIfAma gives a random secret to the push app you choose. A push or a
+new push token without this secret is dropped, so no other app on the
+phone can wake TRIfAma or change your push token.
 
 ## Step 1: Install and prepare ntfy
 
@@ -54,73 +53,35 @@ yourself; install the ntfy Android app and keep the default server.
 The F-Droid build is preferred for this setup because it uses instant
 delivery and does not depend on proprietary push components.
 
-## Step 2: Install Tox ma Notify
+## Step 2: Choose ntfy in TRIfAma
 
-![Install Tox ma Notify](images/push_ntfy/push_pushmsg2_install.png)
+1. Open TRIfAma and unlock it.
+2. Go to `Settings -> Push delivery (battery saving) -> Set up push`,
+   or tap the yellow push tip on the main list.
+3. Tap **ntfy**.
+4. After a moment a dialog asks:
+   `New Notification Token received. Use this Token?`
+   Tap **yes**.
+5. Open **Set up push** again. It must say **On, with ntfy** and
+   **Server: ntfy.sh**.
 
-Tox ma Notify is the companion app that receives UnifiedPush messages
-and forwards wake-ups to TRIfAma.
+The token is a URL like `https://ntfy.sh/up...`. Tapping **yes** stores
+it and shares it with your Tox friends and relay, so they can send
+wake-up pushes. If you tap **no**, the token is discarded and push stays
+off.
 
-Download the latest APK:
-<https://github.com/zoff99/tox_push_msg_app_2/releases/latest/download/play.pushmsg2.apk>
-
-Or open the download from TRIfAma:
-`Settings → Push delivery (battery saving) → Get the Tox Push Message app`.
-
-1. Download `play.pushmsg2.apk`.
-2. Open the downloaded APK.
-3. If Android asks, allow installation from this source.
-4. Install and open Tox ma Notify.
-
-Package name: `com.zoffcc.applications.pushmsg2`.
-
-## Step 3: Select ntfy and receive the push token
-
-![Select ntfy](images/push_ntfy/push_pushmsg2_token.png)
-
-1. Open Tox ma Notify.
-2. If the **Select a Distributor** dialog appears, choose **ntfy**.
-3. If ntfy is already active, you can keep it. To force a new token, use
-   the change-distributor button and select ntfy again.
-4. Wait until the screen shows an active distributor and a URL starting
-   with `https://ntfy.sh/`.
-
-The displayed URL is your push token, for example:
-
-```text
-https://ntfy.sh/up…
-```
-
-Tox ma Notify sends this endpoint to TRIfAma automatically when
-registration succeeds. If TRIfAma is not running, Android may show a
-"new Token" notification. Open TRIfAma and continue to Step 4.
+Also check in the same settings section that **Use push service** and
+**Allow ntfy.sh push server** are enabled. They are enabled by default.
 
 > Keep the token private. Anyone who knows the ntfy topic URL can see
 > push timing metadata.
 
-## Step 4: Enable push in TRIfAma and confirm the token
+## Updating from Tox ma Notify
 
-![Confirm token](images/push_ntfy/push_trifa_confirm.png)
+Push through "Tox ma Notify" stops working with this version. Do Step 2
+once, then you can uninstall "Tox ma Notify".
 
-1. Open TRIfAma and unlock it.
-2. Go to `Settings → Push delivery (battery saving)`.
-3. Verify:
-   - **Use push service** is enabled.
-   - **Allow ntfy.sh push server** is enabled.
-4. If the **Token** dialog appears, it says:
-   `New Notification Token received. Use this Token?`
-   Tap **yes**.
-5. Open your Profile and verify that **Push URL:** shows a URL starting
-   with `https://ntfy.sh/`.
-
-Tapping **yes** stores the token and shares it with your Tox friends and
-relay so they can send wake-up pushes. If you tap **no**, the pending
-token is discarded.
-
-These push settings are enabled by default in current builds, but verify
-them after setup. Disable other push servers if you only want ntfy.sh.
-
-## Step 5: Battery saving and test
+## Step 3: Battery saving and test
 
 ![Battery and test](images/push_ntfy/push_battery_test.png)
 
@@ -138,24 +99,24 @@ a message.
 
 ## Troubleshooting
 
-- **No distributor listed:** Open ntfy once, grant permissions, update
-  ntfy, then reopen Tox ma Notify.
-- **No URL / registration failed:** Check network access and the ntfy
-  server. Reselect ntfy as the distributor.
-- **TRIfAma does not ask to confirm:** Open TRIfAma unlocked. Check for
-  a "new Token" notification. Reselect ntfy to force a new endpoint.
+- **ntfy is not listed:** Open ntfy once, grant permissions, update
+  ntfy, then open **Set up push** again.
+- **"Not connected":** ntfy did not answer. Check the network access,
+  open ntfy once, then tap it again in **Set up push**.
+- **"Will not work with this server":** Your ntfy app uses another
+  server than ntfy.sh. TRIfAma of your friends only accepts ntfy.sh.
+  Set the default server in ntfy back to ntfy.sh, then tap ntfy again in
+  **Set up push**.
 - **Pushes are delayed:** Enable instant delivery / foreground service
-  in ntfy, allow notifications, and exempt ntfy and Tox ma Notify from
-  battery optimization.
-- **Wrong or old token:** In Profile, tap **remove Push URL**, then
-  reselect ntfy in Tox ma Notify and confirm the new token.
+  in ntfy, allow notifications, and exempt ntfy from battery
+  optimization.
 - **Messages still slow:** Battery saving mode trades latency for
   battery. Push wakes the app, but Tox connection and fetch may take
   time.
 
 ## Removing or changing the token
 
-- To remove the current token: `Profile → remove Push URL`.
-- To change it: remove the old token, use the change-distributor button
-  in Tox ma Notify, select ntfy again, and confirm the new token in
-  TRIfAma.
+- To turn push off: `Set up push -> Turn off push`, or
+  `Profile -> remove Push URL`.
+- To get a new token: turn push off, then choose ntfy again and confirm
+  the new token.
