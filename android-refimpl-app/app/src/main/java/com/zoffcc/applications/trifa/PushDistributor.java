@@ -74,7 +74,8 @@ final class PushDistributor
     private static final String EXTRA_DESCRIPTION = "message";
     private static final String FEATURE_BYTES = "org.unifiedpush.android.distributor.feature.BYTES_MESSAGE";
     private static final String DUMMY_ACTION = "org.unifiedpush.dummy_app";
-    private static final String OWN_DESCRIPTION = "TRIfA";
+    // only a text for the user, so it is not mixed up with the original TRIfA app
+    private static final String OWN_DESCRIPTION = "TRIfAma";
 
     // the private settings file
     private static final String SETTINGS_FILE = "push_distributor";
