@@ -115,7 +115,12 @@ public class HelperSettingsBackup
         m.put("X_battery_saving_timeout", "15");
         m.put("X_eac_delay_ms_2", "80");
         m.put("camera_get_preview_format", "YV12");
-        m.put("custom_bootstrap_nodes", "");
+        m.put("custom_bootstrap_tcp_ip", "");
+        m.put("custom_bootstrap_tcp_keyhex", "");
+        m.put("custom_bootstrap_tcp_port", "");
+        m.put("custom_bootstrap_udp_ip", "");
+        m.put("custom_bootstrap_udp_keyhex", "");
+        m.put("custom_bootstrap_udp_port", "");
         m.put("dark_mode_pref", "0");
         m.put("global_font_size", "2");
         m.put("higher_audio_quality", "1");

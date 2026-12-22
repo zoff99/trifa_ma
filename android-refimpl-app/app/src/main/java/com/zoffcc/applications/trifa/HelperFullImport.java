@@ -1231,7 +1231,7 @@ public class HelperFullImport
             }
         }
         else if (("toxirc_muted_peers_01".equals(key)) || ("toxirc_muted_peers_02".equals(key)) ||
-                 ("toxirc_muted_peers_03".equals(key)) || ("custom_bootstrap_nodes".equals(key)))
+                 ("toxirc_muted_peers_03".equals(key)))
         {
             max_length = FULL_IMPORT_MAX_MUTED_PEERS_LENGTH;
         }
