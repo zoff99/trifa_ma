@@ -57,7 +57,7 @@ import static com.zoffcc.applications.trifa.HelperMessage.set_message_start_send
 import static com.zoffcc.applications.trifa.HelperMessage.set_message_state_from_id;
 import static com.zoffcc.applications.trifa.HelperMessage.update_message_in_db_filetransfer_kind;
 import static com.zoffcc.applications.trifa.HelperMessage.update_single_message_from_messge_id;
-import static com.zoffcc.applications.trifa.Identicon.bytesToHex;
+import static com.zoffcc.applications.trifa.HelperGeneric.bytesToHex;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__allow_open_encrypted_file_via_intent;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__auto_accept_all_upto;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__auto_accept_image;

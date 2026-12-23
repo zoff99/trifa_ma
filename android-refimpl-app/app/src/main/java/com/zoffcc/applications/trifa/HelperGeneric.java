@@ -989,6 +989,12 @@ public class HelperGeneric
         return null;
     }
 
+    /** All bytes as a hex string (upper case). */
+    public static String bytesToHex(byte[] bytes)
+    {
+        return bytesToHex(bytes, 0, bytes.length);
+    }
+
     public static String bytesToHex(byte[] bytes, int start, int len)
     {
         char[] hexChars = new char[(len) * 2];

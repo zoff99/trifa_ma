@@ -27,6 +27,7 @@ import android.graphics.Paint;
 import android.util.Log;
 
 import static com.zoffcc.applications.trifa.HelperFriend.set_friend_avatar;
+import static com.zoffcc.applications.trifa.HelperGeneric.bytesToHex;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.FRIEND_AVATAR_FILENAME;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_FILE_DIR;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_PREFIX;
@@ -39,7 +40,6 @@ public class Identicon
     private static final float LIGHT_MIN = 0.3f;
     private static final float SATURATION = 0.5f;
     private static final int HASH_HEX_LEN = 40;
-    private static final int NIBBLE_BITS = 4;
     private static final int PNG_QUALITY = 100;
     private static final int IMAGE_PX = 275;
     private static final int ICON_PX = 200;
@@ -134,20 +134,6 @@ public class Identicon
         }
 
         return ret;
-    }
-
-    private final static char[] hexArray = "0123456789ABCDEF".toCharArray();
-
-    public static String bytesToHex(byte[] bytes)
-    {
-        char[] hexChars = new char[bytes.length * 2];
-        for (int j = 0; j < bytes.length; j++)
-        {
-            int v = bytes[j] & 0xFF;
-            hexChars[j * 2] = hexArray[v >>> NIBBLE_BITS];
-            hexChars[j * 2 + 1] = hexArray[v & 0x0F];
-        }
-        return new String(hexChars);
     }
 
     /**

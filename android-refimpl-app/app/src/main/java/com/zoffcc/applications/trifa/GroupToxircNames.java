@@ -4,7 +4,7 @@ import android.view.View;
 import com.zoffcc.applications.sorm.GroupMessage;
 import androidx.recyclerview.widget.RecyclerView;
 import static com.zoffcc.applications.trifa.HelperGeneric.string_is_in_list;
-import static com.zoffcc.applications.trifa.Identicon.bytesToHex;
+import static com.zoffcc.applications.trifa.HelperGeneric.bytesToHex;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__toxirc_muted_peers;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TOXIRC_NGC_PUBKEY;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TOXIRC_TOKTOK_GROUPID;
