@@ -37,8 +37,9 @@ itself is still fetched over Tox after wake-up.
 5. TRIfAma connects over Tox and fetches the buffered messages from
    the relay.
 
-ToxProxy only accepts control commands from your phone's Tox public
-key (the "master"), so nobody else can control your relay.
+The first Tox user who adds ToxProxy as a friend becomes its "master".
+ToxProxy only accepts control commands from the master, so nobody else
+can control your relay.
 
 ## Step 1: Install and run ToxProxy
 
@@ -75,7 +76,8 @@ ToxID: <76 hex characters>
 #############################################################
 ```
 
-1. Copy the ToxID; you need it in Step 2.
+1. Copy the ToxID; you need it in Step 2. Do not give it to anyone
+   else: the first one who adds it becomes the master.
 2. Leave ToxProxy running 24/7 on the machine.
 3. Keep the data directory: it holds the relay's Tox identity and the
    buffered messages. Back it up before upgrading.
@@ -85,20 +87,22 @@ ToxID: <76 hex characters>
 ![Add relay](images/offline_messages/offline_add_relay.png)
 
 1. Open TRIfAma and add the ToxProxy ToxID as a friend.
-2. Wait until the friend request is accepted and the relay is online.
-3. Long-press the ToxProxy friend entry and choose **add as ToxProxy**.
-4. Confirm the **add as Relay?** dialog
-   (`Do you want to add this Friend as your Relay?`) with **Yes**.
-5. TRIfAma now shares your friend/relay information with the relay and
-   invites it to your conferences/groups.
-6. ToxProxy logs that your phone is set as master:
+2. Wait until the relay is online. ToxProxy accepts the first friend
+   request by itself and makes your phone its master. It writes this to
+   the file `toxblinkenwall.log` in its directory:
 
 ```text
-added master: <your TRIfAma ToxID>
+add first friend as master for this proxy
 ```
 
-7. Open your Profile in TRIfAma and verify that **Relay Pubkey:** shows
-   the ToxProxy public key.
+3. Long-press the ToxProxy entry to select it, tap the **More** icon at
+   the top and choose **add as ToxProxy**.
+4. Confirm the **Add as relay?** dialog
+   (`Do you want to add this friend as your relay?`) with **Yes**.
+5. TRIfAma now shares your friend/relay information with the relay and
+   invites it to your conferences/groups.
+6. Open your Profile in TRIfAma and verify that **Relay pubkey** shows
+   the ToxProxy public key (the first 64 characters of its ToxID).
 
 ## Step 3: Set up push wake-ups for the relay
 
@@ -113,12 +117,11 @@ push first, following [PUSH_NOTIFICATION.md](PUSH_NOTIFICATION.md):
 3. In TRIfAma, confirm the **Token** dialog with **yes**.
 
 After you confirm the token, TRIfAma sends it to your own relay
-automatically. If the relay is not ready to receive packets yet,
-TRIfAma retries after a short delay. ToxProxy then logs:
+automatically, and again each time the relay comes online. ToxProxy
+then prints:
 
 ```text
-received token: https://ntfy.sh/up...
-saved token: https://ntfy.sh/up...
+received token:https://ntfy.sh/up...
 ```
 
 > Keep the token private. Do not share screenshots or logs that show
@@ -158,15 +161,20 @@ sections below and in [PUSH_NOTIFICATION.md](PUSH_NOTIFICATION.md).
 - **ToxProxy is not online:** Check the machine's network and firewall
   and keep ToxProxy running. It connects over Tox like any other
   client.
-- **No `added master:` log:** Make sure the friend request was accepted
-  and both sides are online, then repeat **add as ToxProxy** and
-  confirm with **Yes**.
-- **No `received token:` log:** Confirm the token in TRIfAma (Token
-  dialog, **yes**) and check that **Push URL:** is set in your Profile.
-  TRIfAma retries sending the token to the relay after a short delay.
+- **ToxProxy does not accept your friend request:** It already has a
+  master, for example your old Tox ID. Start ToxProxy in a new, empty
+  directory and add its new ToxID as described in Step 2.
+- **"add as ToxProxy" is missing in the menu:** You already have a
+  relay. Remove it first, see below.
+- **ToxProxy does not print `received token:`:** Confirm the token in
+  TRIfAma (Token dialog, **yes**) and check that **Push URL** is set in
+  your Profile. TRIfAma sends the token again when the relay comes
+  online.
 - **Pushes do not wake the phone:** See the troubleshooting section in
   [PUSH_NOTIFICATION.md](PUSH_NOTIFICATION.md). Exempt ntfy from
   battery optimization.
+- **A push only shows a notification:** You stopped TRIfAma with Exit.
+  Tap the notification to open TRIfAma and get your messages.
 - **Messages arrive late after wake-up:** Tox needs time to reconnect
   and fetch buffered messages. The relay must stay online the whole
   time.
