@@ -178,9 +178,8 @@ public class AvatarHelper
         {
             if (pubkey.length() >= ToxVars.TOX_PUBLIC_KEY_SIZE * 2)
             {
-                final Identicon.Identicon_data id_data = Identicon.create_identicon(
+                final Bitmap bitmap = Identicon.create_bitmap(
                         pubkey.substring(0, (ToxVars.TOX_PUBLIC_KEY_SIZE * 2)));
-                final Bitmap bitmap = Identicon.draw_identicon(id_data);
                 final String path_name = VFS_PREFIX + VFS_FILE_DIR + "/" + pubkey + "/";
                 save_avatar_bitmap(bitmap, path_name, FRIEND_AVATAR_FILENAME, pubkey);
             }

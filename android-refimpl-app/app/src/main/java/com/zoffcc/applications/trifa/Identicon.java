@@ -19,202 +19,185 @@
 
 package com.zoffcc.applications.trifa;
 
-
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 
-import static com.zoffcc.applications.trifa.HelperGeneric.bytesToHex;
-
+/**
+ * Creates the default avatar (the "identicon") of a Tox public key.
+ * <p>
+ * This is the whole algorithm. The same public key always gives the same picture,
+ * and other Tox clients show the same picture too.
+ * IDENTICON.md explains every step, with an example to check your own code against.
+ * <pre>
+ * 1. hash       = SHA-256 of the 32 bytes of the public key (this gives 32 new bytes)
+ * 2. dark color = from hash bytes 26 to 31
+ * 3. light color = from hash bytes 20 to 25
+ * 4. dots       = from hash bytes 0 to 14: even byte -> dark dot, odd byte -> light dot
+ * 5. draw 5 x 5 square dots, the left side is the mirror image of the right side
+ * </pre>
+ */
 public class Identicon
 {
+    // the picture has 5 x 5 dots
+    private static final int GRID_SIZE = 5;
+    private static final int CENTER_COLUMN = 2;
+    // only 3 columns come from the hash, the other 2 columns are mirrored
+    private static final int COLUMNS_FROM_HASH = 3;
 
-    // ---- named constants (extracted from inline magic numbers) ----
-    private static final int COLOR_HEX_LEN = 12;
-    private static final float LIGHT_MIN = 0.3f;
+    // where in the hash the 2 colors are
+    private static final int DARK_COLOR_FIRST_BYTE = 26;
+    private static final int LIGHT_COLOR_FIRST_BYTE = 20;
+    private static final int BYTES_PER_COLOR = 6;
+    // the biggest number that fits into 6 bytes
+    private static final long COLOR_NUMBER_MAX = 0xFFFFFFFFFFFFL;
+
+    // both colors have the same saturation, only the lightness is different
     private static final float SATURATION = 0.5f;
-    private static final int HASH_HEX_LEN = 40;
+    private static final float DARK_LIGHTNESS = 0.3f;
+    private static final float LIGHT_LIGHTNESS = 0.8f;
+
+    // size of the picture in pixels
     private static final int IMAGE_PX = 275;
-    private static final int ICON_PX = 200;
+    private static final int DOT_PX = 40;
+    private static final int BORDER_PX = (IMAGE_PX - (GRID_SIZE * DOT_PX)) / 2;
 
-    static int COLORS = 2;
-    static int IDENTICON_ROWS = 5;
-    static int ACTIVE_COLS = (IDENTICON_ROWS + 1) / 2;
-    static int IDENTICON_COLOR_BYTES = 6;
+    private static final int HEX_BASE = 16;
+    private static final int HEX_CHARS_PER_BYTE = 2;
+    private static final int BITS_PER_BYTE = 8;
+    private static final int BYTE_MASK = 0xFF;
+    private static final int RGB_MAX = 255;
 
-    static class Identicon_data
+    /**
+     * Creates the picture.
+     *
+     * @param pubkey_hex the public key as 64 hex characters (NOT the longer Tox ID)
+     */
+    static Bitmap create_bitmap(final String pubkey_hex)
     {
-        int color_a;
-        int color_b;
-        boolean[][] dot_color;
-    }
+        final byte[] hash = TrifaSetPatternActivity.sha256(hex_to_bytes(pubkey_hex));
 
-    static Identicon_data create_identicon(String input)
-    {
-        Identicon_data ret = new Identicon_data();
+        final int dark_color = color_from_hash(hash, DARK_COLOR_FIRST_BYTE, DARK_LIGHTNESS);
+        final int light_color = color_from_hash(hash, LIGHT_COLOR_FIRST_BYTE, LIGHT_LIGHTNESS);
 
-        // Log.i(TAG, "create_identicon:in=" + input);
+        final Bitmap bitmap = Bitmap.createBitmap(IMAGE_PX, IMAGE_PX, Bitmap.Config.ARGB_8888);
+        final Canvas canvas = new Canvas(bitmap);
+        final Paint light_paint = new Paint();
+        light_paint.setColor(light_color);
+        light_paint.setStyle(Paint.Style.FILL);
 
-        byte[] pubkey_as_unsigned_bytes = new byte[input.length() / 2];
+        // fill everything with the dark color, then only the light dots must be drawn
+        canvas.drawColor(dark_color);
 
-        int jj;
-        for (jj = 0; jj < (input.length() / 2); jj++)
+        for (int row = 0; row < GRID_SIZE; row++)
         {
-            String hex_ = "0x" + input.substring(jj * 2, (jj * 2) + 2).toLowerCase();
-            int cur_byte = Integer.decode(hex_);
-            // Log.i(TAG, "create_identicon:loop:byte=" + cur_byte + " hex=" + hex_);
-            pubkey_as_unsigned_bytes[jj] = (byte) cur_byte;
-        }
-
-        byte[] hash = TrifaSetPatternActivity.sha256(pubkey_as_unsigned_bytes);
-        // Log.i(TAG, "create_identicon:hash=" + bytesToHex(hash).toLowerCase() + " len=" + hash.length);
-
-        int c[] = new int[COLORS];
-
-        for (int colorIndex = 0; colorIndex < COLORS; colorIndex++)
-        {
-            // 79d2cb856b57
-            String hashpart_as_hex_string = bytesToHex(hash).toLowerCase().
-                    substring(bytesToHex(hash).length() - (COLOR_HEX_LEN * (colorIndex + 1)), bytesToHex(hash).length() - (COLOR_HEX_LEN * colorIndex));
-
-            float hue = bytesToColor(hashpart_as_hex_string);
-            // Log.i(TAG, "create_identicon:hue=" + hue);
-
-            float lig = (float) colorIndex / (float) COLORS + LIGHT_MIN; // 0.5 and 0.8
-            float sat = SATURATION;
-
-            // Log.i(TAG, "create_identicon:sat=" + sat);
-            // Log.i(TAG, "create_identicon:lig=" + lig);
-
-            int[] c2 = HSL_RGB.hslToRgb(hue, sat, lig);
-            c[colorIndex] = Color.rgb(c2[0], c2[1], c2[2]);
-
-            // Log.i(TAG, "create_identicon:color[" + colorIndex + "]=" + Color.red(c[colorIndex]) + " " + Color.green(c[colorIndex]) + " " + Color.blue(c[colorIndex]));
-        }
-
-        // save calculated color values
-        ret.color_a = c[0];
-        ret.color_b = c[1];
-
-        ret.dot_color = new boolean[IDENTICON_ROWS][ACTIVE_COLS];
-
-        String first_20_hex_bytes = bytesToHex(hash).toLowerCase().substring(0, HASH_HEX_LEN);
-        // Log.i(TAG, "create_identicon:20bytes=" + first_20_hex_bytes);
-
-        // compute the block colors from the hash
-        for (int row = 0; row < IDENTICON_ROWS; ++row)
-        {
-            for (int col = 0; col < ACTIVE_COLS; ++col)
+            for (int column = 0; column < GRID_SIZE; column++)
             {
-                // Log.i(TAG, "create_identicon:col=" + col + " row=" + row);
-                int hashIdx = row * ACTIVE_COLS + col;
-
-                // Log.i(TAG, "create_identicon:hashIdx=" + hashIdx);
-                String cur_hex_byte = first_20_hex_bytes.substring(hashIdx * 2, (hashIdx * 2) + 2);
-                // Log.i(TAG, "create_identicon:cur_hex_byte=" + cur_hex_byte);
-
-                int right_most_bit = Integer.decode("0x" + cur_hex_byte);
-                // Log.i(TAG, "create_identicon:bin=" + right_most_bit);
-
-                int colorIndex = right_most_bit % COLORS;
-
-                // Log.i(TAG, "create_identicon:colorIndex=" + colorIndex);
-
-                ret.dot_color[row][col] = colorIndex != 0;
+                if (is_light_dot(hash, row, column))
+                {
+                    final int left = BORDER_PX + (column * DOT_PX);
+                    final int top = BORDER_PX + (row * DOT_PX);
+                    canvas.drawRect(left, top, left + DOT_PX, top + DOT_PX, light_paint);
+                }
             }
         }
 
-        return ret;
+        return bitmap;
+    }
+
+    /** One hash byte decides about one dot: even number -> dark, odd number -> light. */
+    static boolean is_light_dot(final byte[] hash, final int row, final int column)
+    {
+        // columns 0 1 2 3 4 have the distance 2 1 0 1 2, so left and right are the same
+        final int distance_from_center = Math.abs(column - CENTER_COLUMN);
+        final int hash_position = (row * COLUMNS_FROM_HASH) + distance_from_center;
+        return (hash[hash_position] & 1) == 1;
+    }
+
+    /** 6 bytes of the hash choose the hue (which color it is: red, green, blue ...). */
+    static int color_from_hash(final byte[] hash, final int first_byte, final float lightness)
+    {
+        // read the 6 bytes as 1 big number, the first byte is the most significant one
+        long number = 0;
+        for (int i = 0; i < BYTES_PER_COLOR; i++)
+        {
+            // Java bytes are signed (-128 to 127), the mask makes it 0 to 255
+            number = (number << BITS_PER_BYTE) | (hash[first_byte + i] & BYTE_MASK);
+        }
+
+        // scale it to 0.0 ... 1.0
+        final float hue = (float) ((double) number / (double) COLOR_NUMBER_MAX);
+        return hsl_to_rgb(hue, SATURATION, lightness);
     }
 
     /**
-     * @return Value in the range of 0.0..1.0
-     * @brief Converts a series of IDENTICON_COLOR_BYTES bytes to a value in the range 0.0..1.0
+     * Converts hue, saturation and lightness (each 0.0 to 1.0) to a normal RGB color.
+     * see: https://stackoverflow.com/questions/2353211/hsl-to-rgb-color-conversion
      */
-    static float bytesToColor(String as_hex_string)
+    private static int hsl_to_rgb(final float hue, final float saturation, final float lightness)
     {
-        // 79d2cb856b57
-        // 3edc675d3543
-        // Log.i(TAG, "bytesToColor:as_hex_string=" + as_hex_string);
+        // the strongest and the weakest value that red, green and blue can have
+        final float high;
+        if (lightness < 0.5f)
+        {
+            high = lightness * (1 + saturation);
+        }
+        else
+        {
+            high = lightness + saturation - lightness * saturation;
+        }
+        final float low = 2 * lightness - high;
 
-        long maximum = Long.decode("0x" + "ffffffffffff"); // 281474976710655L;
-        long hue = Long.decode("0x" + as_hex_string);
+        // red, green and blue are each 1/3 of the color wheel apart
+        final float red = rgb_part(low, high, hue + 1f / 3f);
+        final float green = rgb_part(low, high, hue);
+        final float blue = rgb_part(low, high, hue - 1f / 3f);
 
-        // Log.i(TAG, "bytesToColor:3:" + hue);
-        // Log.i(TAG, "bytesToColor:3 max:" + maximum);
-
-        // normalize to 0.0 ... 1.0
-        // return (static_cast<float>(hue)) / (((static_cast<uint64_t>(1)) << (8 * IDENTICON_COLOR_BYTES)) - 1);
-        float ret = (float) ((double) hue / (double) maximum);
-        // Log.i(TAG, "bytesToColor:4:" + ret + " ," + maximum);
-
-        return ret;
+        // cut off the digits after the point, do NOT round
+        return Color.rgb((int) (red * RGB_MAX), (int) (green * RGB_MAX), (int) (blue * RGB_MAX));
     }
 
-    /** Draws the identicon into a bitmap. */
-    static Bitmap draw_identicon(final Identicon.Identicon_data id_data)
+    /** How strong red, green or blue is at this position of the color wheel. */
+    private static float rgb_part(final float low, final float high, final float wheel_position)
     {
-        int w = IMAGE_PX;
-        int h = IMAGE_PX;
-        int w_icon = ICON_PX;
-        int h_icon = ICON_PX;
-        int w_offset = (w - w_icon) / 2;
-        int h_offset = (h - h_icon) / 2;
-
-        // Log.i(TAG, "create_avatar_identicon_for_pubkey:w=" + w);
-        // Log.i(TAG, "create_avatar_identicon_for_pubkey:h=" + w);
-
-        Bitmap.Config conf = Bitmap.Config.ARGB_8888; // see other conf types
-        Bitmap bmp = Bitmap.createBitmap(w, h, conf); // this creates a MUTABLE bitmap
-        Canvas canvas = new Canvas(bmp);
-
-        Paint p0 = new Paint();
-        p0.setColor(id_data.color_a);
-        p0.setStyle(Paint.Style.FILL);
-
-        Paint p1 = new Paint();
-        p1.setColor(id_data.color_b);
-        p1.setStyle(Paint.Style.FILL);
-
-        canvas.drawColor(id_data.color_a);
-
-        int x1 = 0;
-        int y1 = 0;
-        int x2 = 0;
-        int y2 = 0;
-        int dot_width = w_icon / IDENTICON_ROWS;
-        int dot_height = h_icon / IDENTICON_ROWS;
-        int columnIdx;
-
-        // Log.i(TAG, "create_avatar_identicon_for_pubkey:dot_width=" + dot_width + " ACTIVE_COLS=" + IDENTICON_ROWS);
-        // Log.i(TAG, "create_avatar_identicon_for_pubkey:dot_height=" + dot_height + " IDENTICON_ROWS=" + IDENTICON_ROWS);
-
-        for (int row = 0; row < IDENTICON_ROWS; ++row)
+        // the color wheel is a circle: after 1.0 it starts again at 0.0
+        float position = wheel_position;
+        if (position < 0f)
         {
-            for (int col = 0; col < IDENTICON_ROWS; ++col)
-            {
-                columnIdx = Math.abs((col * 2 - (IDENTICON_ROWS - 1)) / 2);
-                // Log.i(TAG, "create_avatar_identicon_for_pubkey:col=" + col + " columnIdx=" + columnIdx + " row=" + row);
-
-                x1 = col * dot_width;
-                x2 = (col + 1) * dot_width;
-                y1 = row * dot_height;
-                y2 = (row + 1) * dot_height;
-
-                // Log.i(TAG, "create_avatar_identicon_for_pubkey:x1=" + x1 + " y1=" + y1 + " x2=" + x2 + " y2=" + y2);
-
-                if (id_data.dot_color[row][columnIdx] == true)
-                {
-                    canvas.drawRect(x1 + w_offset, y1 + h_offset, x2 + w_offset, y2 + h_offset, p1);
-                }
-                else
-                {
-                    canvas.drawRect(x1 + w_offset, y1 + h_offset, x2 + w_offset, y2 + h_offset, p0);
-                }
-            }
+            position += 1f;
+        }
+        if (position > 1f)
+        {
+            position -= 1f;
         }
 
-        return bmp;
+        if (position < 1f / 6f)
+        {
+            // going up
+            return low + (high - low) * 6f * position;
+        }
+        if (position < 1f / 2f)
+        {
+            return high;
+        }
+        if (position < 2f / 3f)
+        {
+            // going down
+            return low + (high - low) * (2f / 3f - position) * 6f;
+        }
+        return low;
+    }
+
+    /** "0A1B..." to bytes, 2 hex characters are 1 byte. */
+    private static byte[] hex_to_bytes(final String hex)
+    {
+        final byte[] bytes = new byte[hex.length() / HEX_CHARS_PER_BYTE];
+        for (int i = 0; i < bytes.length; i++)
+        {
+            final int start = i * HEX_CHARS_PER_BYTE;
+            bytes[i] = (byte) Integer.parseInt(hex.substring(start, start + HEX_CHARS_PER_BYTE), HEX_BASE);
+        }
+        return bytes;
     }
 }
