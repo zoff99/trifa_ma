@@ -1,6 +1,7 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
 import android.util.Log;
 import android.view.ViewGroup;
@@ -19,9 +20,12 @@ import java.nio.ByteBuffer;
 import java.util.List;
 import de.hdodenhof.circleimageview.CircleImageView;
 import static com.zoffcc.applications.trifa.HelperFriend.main_get_friend;
+import static com.zoffcc.applications.trifa.HelperFriend.set_friend_avatar;
 import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_key__wrapper;
 import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING;
+import static com.zoffcc.applications.trifa.TRIFAGlobals.FRIEND_AVATAR_FILENAME;
+import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_FILE_DIR;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_OWN_AVATAR_DIR;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_OWN_AVATAR_DIR_FILENAME_WITH_EXTENSION;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_PREFIX;
@@ -38,6 +42,8 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
 public class AvatarHelper
 {
     private static final String TAG = "trifa.AvatarHelper";
+
+    private static final int PNG_QUALITY = 100;
 
     // FLOW file-out | out | proc | avatar -> native tox_file_send + tox_file_send_chunk
     public static void send_avatar_to_friend(final long friend_number_)
@@ -163,6 +169,49 @@ public class AvatarHelper
     public static void del_own_avatar()
     {
         VfsFiles.delete_vfs_file(VFS_PREFIX + VFS_OWN_AVATAR_DIR + "/", VFS_OWN_AVATAR_DIR_FILENAME_WITH_EXTENSION);
+    }
+
+    /** Creates the identicon for this friend and saves it as the avatar of the friend. */
+    static void create_avatar_identicon_for_pubkey(final String pubkey)
+    {
+        try
+        {
+            if (pubkey.length() >= ToxVars.TOX_PUBLIC_KEY_SIZE * 2)
+            {
+                final Identicon.Identicon_data id_data = Identicon.create_identicon(
+                        pubkey.substring(0, (ToxVars.TOX_PUBLIC_KEY_SIZE * 2)));
+                final Bitmap bitmap = Identicon.draw_identicon(id_data);
+                final String path_name = VFS_PREFIX + VFS_FILE_DIR + "/" + pubkey + "/";
+                save_avatar_bitmap(bitmap, path_name, FRIEND_AVATAR_FILENAME, pubkey);
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            Log.i(TAG, "create_avatar_identicon_for_pubkey:EE:" + e.getMessage());
+        }
+    }
+
+    /** Saves the bitmap as PNG file in the VFS and sets it as the avatar of the friend. */
+    private static void save_avatar_bitmap(Bitmap bitmap, String vfs_path, String vfs_filename, String pubkey)
+    {
+        info.guardianproject.iocipher.File path = new info.guardianproject.iocipher.File(vfs_path);
+        path.mkdirs();
+        info.guardianproject.iocipher.File imageFile = new info.guardianproject.iocipher.File(path, vfs_filename);
+        info.guardianproject.iocipher.FileOutputStream out = null;
+        try
+        {
+            out = new info.guardianproject.iocipher.FileOutputStream(imageFile);
+            bitmap.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, out);
+            out.flush();
+            out.close();
+
+            set_friend_avatar(pubkey, vfs_path, vfs_filename, null);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     static void update_display_friend_avatar(String friend_pubkey, String avatar_path_name, String avatar_file_name)

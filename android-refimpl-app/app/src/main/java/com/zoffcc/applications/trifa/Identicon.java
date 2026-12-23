@@ -24,13 +24,8 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.util.Log;
 
-import static com.zoffcc.applications.trifa.HelperFriend.set_friend_avatar;
 import static com.zoffcc.applications.trifa.HelperGeneric.bytesToHex;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.FRIEND_AVATAR_FILENAME;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_FILE_DIR;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_PREFIX;
 
 public class Identicon
 {
@@ -40,11 +35,8 @@ public class Identicon
     private static final float LIGHT_MIN = 0.3f;
     private static final float SATURATION = 0.5f;
     private static final int HASH_HEX_LEN = 40;
-    private static final int PNG_QUALITY = 100;
     private static final int IMAGE_PX = 275;
     private static final int ICON_PX = 200;
-
-    private static final String TAG = "trifa.Identicon";
 
     static int COLORS = 2;
     static int IDENTICON_ROWS = 5;
@@ -160,51 +152,8 @@ public class Identicon
         return ret;
     }
 
-
-    public static void save_bitmap_to_vfs_file(Bitmap bitmap, String vfs_path, String vfs_filename, String pubkey)
-    {
-        info.guardianproject.iocipher.File path = new info.guardianproject.iocipher.File(vfs_path);
-        path.mkdirs();
-        info.guardianproject.iocipher.File imageFile = new info.guardianproject.iocipher.File(path, vfs_filename);
-        info.guardianproject.iocipher.FileOutputStream out = null;
-        try
-        {
-            out = new info.guardianproject.iocipher.FileOutputStream(imageFile);
-            bitmap.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, out);
-            out.flush();
-            out.close();
-
-            set_friend_avatar(pubkey, vfs_path, vfs_filename, null);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-
-    public static void create_avatar_identicon_for_pubkey(String pubkey)
-    {
-        try
-        {
-            if (pubkey.length() >= ToxVars.TOX_PUBLIC_KEY_SIZE * 2)
-            {
-
-                Identicon.Identicon_data id_data = Identicon.create_identicon(pubkey.substring(0, (ToxVars.TOX_PUBLIC_KEY_SIZE * 2)));
-                draw_identicon(pubkey, id_data);
-
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "create_avatar_identicon_for_pubkey:EE:" + e.getMessage());
-        }
-
-    }
-
-    /** Part of create_avatar_identicon_for_pubkey(): draws the identicon into a bitmap. */
-    private static void draw_identicon(final String pubkey, final Identicon.Identicon_data id_data) throws Exception
+    /** Draws the identicon into a bitmap. */
+    static Bitmap draw_identicon(final Identicon.Identicon_data id_data)
     {
         int w = IMAGE_PX;
         int h = IMAGE_PX;
@@ -266,15 +215,6 @@ public class Identicon
             }
         }
 
-        try
-        {
-            String path_name = VFS_PREFIX + VFS_FILE_DIR + "/" + pubkey + "/";
-            String file_name = FRIEND_AVATAR_FILENAME;
-            save_bitmap_to_vfs_file(bmp, path_name, file_name, pubkey);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        return bmp;
     }
 }
