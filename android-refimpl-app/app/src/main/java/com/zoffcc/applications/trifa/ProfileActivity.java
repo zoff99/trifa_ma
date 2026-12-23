@@ -27,8 +27,6 @@ import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
@@ -83,7 +81,6 @@ import static com.zoffcc.applications.trifa.HelperRelay.have_own_relay;
 import static com.zoffcc.applications.trifa.HelperRelay.own_push_token_load;
 import static com.zoffcc.applications.trifa.HelperRelay.push_token_to_push_url;
 import static com.zoffcc.applications.trifa.HelperRelay.remove_own_relay_in_db;
-import static com.zoffcc.applications.trifa.Identicon.IDENTICON_ROWS;
 import static com.zoffcc.applications.trifa.MainActivity.clipboard;
 import static com.zoffcc.applications.trifa.MainActivity.friend_list_fragment;
 import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
@@ -116,7 +113,6 @@ public class ProfileActivity extends AppCompatActivity
     private static final int JPEG_QUALITY = 80;
     private static final int PUBKEY_HEX_LEN = 64;
     private static final int NOSPAM_END = 72;
-    private static final int QR_VIEW_PX = 400;
     private static final int QR_PX = 200;
     private static final int HANDLER_MSG_3 = 3;
 
@@ -141,12 +137,10 @@ public class ProfileActivity extends AppCompatActivity
     TextView my_relay_toxid_text = null;
     TextView my_pushurl_textview = null;
     TextView my_pushurl_text = null;
-    ImageView my_identicon_imageview = null;
     TextView mytox_network_connections = null;
     static final int MEDIAPICK_ID_002 = 8003;
 
     static Handler profile_handler_s = null;
-    Identicon.Identicon_data id_data = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
@@ -266,7 +260,6 @@ public class ProfileActivity extends AppCompatActivity
             mynospam_textview = findViewById(R.id.mynospam_textview);
             mynick_edittext = findViewById(R.id.mynick_edittext);
             mystatus_message_edittext = findViewById(R.id.mystatus_message_edittext);
-            my_identicon_imageview = findViewById(R.id.my_identicon_imageview);
             my_toxcapabilities_textview = findViewById(R.id.my_toxcapabilities_textview);
 
             new_nospam_button = findViewById(R.id.new_nospam_button);
@@ -971,87 +964,8 @@ public class ProfileActivity extends AppCompatActivity
         }
     }
 
+    /** Shows the tox id, its parts and the qr code. */
     void update_toxid_display()
-    {
-        show_toxid_parts();
-
-        try
-        {
-            id_data = Identicon.create_identicon(
-                    MainActivity.get_my_toxid().substring(0, (ToxVars.TOX_PUBLIC_KEY_SIZE * 2))); // Pubkey
-
-            int w = my_identicon_imageview.getWidth();
-            int h = my_identicon_imageview.getHeight();
-
-            if ((w == 0) || (h == 0))
-            {
-                w = QR_VIEW_PX;
-                h = QR_VIEW_PX;
-            }
-
-            // Log.i(TAG, "update_toxid_display:w=" + w);
-            // Log.i(TAG, "update_toxid_display:h=" + w);
-
-            Bitmap.Config conf = Bitmap.Config.ARGB_8888; // see other conf types
-            Bitmap bmp = Bitmap.createBitmap(w, h, conf); // this creates a MUTABLE bitmap
-            Canvas canvas = new Canvas(bmp);
-
-            Paint p0 = new Paint();
-            p0.setColor(id_data.color_a);
-            p0.setStyle(Paint.Style.FILL);
-
-            Paint p1 = new Paint();
-            p1.setColor(id_data.color_b);
-            p1.setStyle(Paint.Style.FILL);
-
-            int x1 = 0;
-            int y1 = 0;
-            int x2 = 0;
-            int y2 = 0;
-            int dot_width = w / IDENTICON_ROWS;
-            int dot_height = h / IDENTICON_ROWS;
-            int columnIdx;
-
-            // Log.i(TAG, "update_toxid_display:dot_width=" + dot_width + " ACTIVE_COLS=" + IDENTICON_ROWS);
-            // Log.i(TAG, "update_toxid_display:dot_height=" + dot_height + " IDENTICON_ROWS=" + IDENTICON_ROWS);
-
-            for (int row = 0; row < IDENTICON_ROWS; ++row)
-            {
-                for (int col = 0; col < IDENTICON_ROWS; ++col)
-                {
-                    columnIdx = Math.abs((col * 2 - (IDENTICON_ROWS - 1)) / 2);
-                    // Log.i(TAG, "update_toxid_display:col=" + col + " columnIdx=" + columnIdx + " row=" + row);
-
-                    x1 = col * dot_width;
-                    x2 = (col + 1) * dot_width;
-                    y1 = row * dot_height;
-                    y2 = (row + 1) * dot_height;
-
-                    // Log.i(TAG, "update_toxid_display:x1=" + x1 + " y1=" + y1 + " x2=" + x2 + " y2=" + y2);
-
-                    if (id_data.dot_color[row][columnIdx] == true)
-                    {
-                        canvas.drawRect(x1, y1, x2, y2, p1);
-                    }
-                    else
-                    {
-                        canvas.drawRect(x1, y1, x2, y2, p0);
-                    }
-                }
-            }
-
-            my_identicon_imageview.setImageBitmap(bmp);
-            my_identicon_imageview.invalidate();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "update_toxid_display:EE:" + e.getMessage());
-        }
-    }
-
-    /** Part of update_toxid_display(): shows the tox id, its parts and the qr code. */
-    private void show_toxid_parts()
     {
         try
         {

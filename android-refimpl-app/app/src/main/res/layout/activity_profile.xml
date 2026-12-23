@@ -207,13 +207,6 @@
                     android:id="@+id/my_toxcapabilities_textview"
                     style="@style/InfoMono"
                     android:textSize="13sp" />
-
-                <!-- legacy identicon view kept (hidden) for ID compatibility -->
-                <ImageView
-                    android:id="@+id/my_identicon_imageview"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:visibility="gone" />
             </LinearLayout>
 
             <!-- ===== Relay & push card ===== -->
