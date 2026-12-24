@@ -5,7 +5,12 @@
     android:height="108dp"
     android:viewportWidth="1536"
     android:viewportHeight="1536">
+    <!-- scale 1.1: the largest lock that no phone cuts off (safe zone: circle, 66 dp wide) -->
     <group
+        android:pivotX="512"
+        android:pivotY="512"
+        android:scaleX="1.1"
+        android:scaleY="1.1"
         android:translateX="256"
         android:translateY="256">
         <!-- the lock -->
