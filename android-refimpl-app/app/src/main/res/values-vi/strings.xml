@@ -1118,4 +1118,19 @@
     <string name="maint_export_savedata_failed">Không tạo được tệp dữ liệu.</string>
     <string name="maint_export_dest_failed">Không tạo được tệp đích trong thư mục đã chọn.</string>
     <string name="maint_export_savedata_ok">Đã xuất dữ liệu thành công.</string>
+    <string name="chat_background_title">Hình nền trò chuyện</string>
+    <string name="chat_background_default">Mặc định</string>
+    <string name="chat_background_own_photo">Ảnh của bạn</string>
+    <string name="chat_background_info">Chọn một ảnh từ điện thoại của bạn. Ảnh được dùng trong mọi cuộc trò chuyện và nhóm, và được lưu ở dạng mã hóa.</string>
+    <string name="chat_background_choose">Chọn ảnh</string>
+    <string name="chat_background_other">Ảnh khác</string>
+    <string name="chat_background_save">Lưu</string>
+    <string name="chat_background_remove">Dùng hình nền mặc định</string>
+    <string name="chat_background_fill">Lấp đầy</string>
+    <string name="chat_background_stretch">Kéo giãn</string>
+    <string name="chat_background_darken">Làm tối</string>
+    <string name="chat_background_sample_in">Chào! Bạn thấy hình nền này thế nào?</string>
+    <string name="chat_background_sample_out">Trông tuyệt lắm!</string>
+    <string name="chat_background_open_failed">Không thể dùng ảnh này</string>
+    <string name="chat_background_save_failed">Không thể lưu ảnh</string>
 </resources>

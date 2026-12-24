@@ -1137,4 +1137,19 @@
     <string name="maint_export_savedata_failed">Nepavyko sukurti duomenų failo.</string>
     <string name="maint_export_dest_failed">Nepavyko sukurti paskirties failo pasirinktame aplanke.</string>
     <string name="maint_export_savedata_ok">Duomenys sėkmingai eksportuoti.</string>
+    <string name="chat_background_title">Pokalbio fonas</string>
+    <string name="chat_background_default">Numatytasis</string>
+    <string name="chat_background_own_photo">Jūsų nuotrauka</string>
+    <string name="chat_background_info">Pasirinkite nuotrauką iš savo telefono. Ji naudojama visuose pokalbiuose ir grupėse ir išsaugoma užšifruota.</string>
+    <string name="chat_background_choose">Pasirinkti nuotrauką</string>
+    <string name="chat_background_other">Kita nuotrauka</string>
+    <string name="chat_background_save">Išsaugoti</string>
+    <string name="chat_background_remove">Naudoti numatytąjį foną</string>
+    <string name="chat_background_fill">Užpildyti</string>
+    <string name="chat_background_stretch">Ištempti</string>
+    <string name="chat_background_darken">Patamsinti</string>
+    <string name="chat_background_sample_in">Labas! Kaip tau patinka šis fonas?</string>
+    <string name="chat_background_sample_out">Atrodo puikiai!</string>
+    <string name="chat_background_open_failed">Šios nuotraukos naudoti negalima</string>
+    <string name="chat_background_save_failed">Nepavyko išsaugoti nuotraukos</string>
 </resources>

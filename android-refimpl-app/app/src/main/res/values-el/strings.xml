@@ -1125,4 +1125,19 @@
     <string name="maint_export_savedata_failed">Αποτυχία δημιουργίας του αρχείου δεδομένων.</string>
     <string name="maint_export_dest_failed">Αποτυχία δημιουργίας του αρχείου προορισμού στον επιλεγμένο φάκελο.</string>
     <string name="maint_export_savedata_ok">Τα δεδομένα εξήχθησαν με επιτυχία.</string>
+    <string name="chat_background_title">Φόντο συνομιλίας</string>
+    <string name="chat_background_default">Προεπιλογή</string>
+    <string name="chat_background_own_photo">Η φωτογραφία σας</string>
+    <string name="chat_background_info">Επιλέξτε μια φωτογραφία από το τηλέφωνό σας. Χρησιμοποιείται σε όλες τις συνομιλίες και ομάδες και αποθηκεύεται κρυπτογραφημένη.</string>
+    <string name="chat_background_choose">Επιλογή φωτογραφίας</string>
+    <string name="chat_background_other">Άλλη φωτογραφία</string>
+    <string name="chat_background_save">Αποθήκευση</string>
+    <string name="chat_background_remove">Χρήση του προεπιλεγμένου φόντου</string>
+    <string name="chat_background_fill">Γέμισμα</string>
+    <string name="chat_background_stretch">Παραμόρφωση</string>
+    <string name="chat_background_darken">Σκοτείνιασμα</string>
+    <string name="chat_background_sample_in">Γεια! Πώς σου φαίνεται αυτό το φόντο;</string>
+    <string name="chat_background_sample_out">Φαίνεται υπέροχο!</string>
+    <string name="chat_background_open_failed">Αυτή η φωτογραφία δεν μπορεί να χρησιμοποιηθεί</string>
+    <string name="chat_background_save_failed">Δεν ήταν δυνατή η αποθήκευση της φωτογραφίας</string>
 </resources>

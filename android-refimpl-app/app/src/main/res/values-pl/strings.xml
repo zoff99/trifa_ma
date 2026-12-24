@@ -1138,4 +1138,19 @@
     <string name="maint_export_savedata_failed">Nie udało się wygenerować pliku danych.</string>
     <string name="maint_export_dest_failed">Nie udało się utworzyć pliku docelowego w wybranym folderze.</string>
     <string name="maint_export_savedata_ok">Dane wyeksportowano pomyślnie.</string>
+    <string name="chat_background_title">Tło czatu</string>
+    <string name="chat_background_default">Domyślne</string>
+    <string name="chat_background_own_photo">Twoje zdjęcie</string>
+    <string name="chat_background_info">Wybierz zdjęcie z telefonu. Jest używane we wszystkich czatach i grupach i zapisywane w postaci zaszyfrowanej.</string>
+    <string name="chat_background_choose">Wybierz zdjęcie</string>
+    <string name="chat_background_other">Inne zdjęcie</string>
+    <string name="chat_background_save">Zapisz</string>
+    <string name="chat_background_remove">Użyj domyślnego tła</string>
+    <string name="chat_background_fill">Wypełnij</string>
+    <string name="chat_background_stretch">Rozciągnij</string>
+    <string name="chat_background_darken">Przyciemnij</string>
+    <string name="chat_background_sample_in">Cześć! Jak ci się podoba to tło?</string>
+    <string name="chat_background_sample_out">Wygląda świetnie!</string>
+    <string name="chat_background_open_failed">Nie można użyć tego zdjęcia</string>
+    <string name="chat_background_save_failed">Nie udało się zapisać zdjęcia</string>
 </resources>

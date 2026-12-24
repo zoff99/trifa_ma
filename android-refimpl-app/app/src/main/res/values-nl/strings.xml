@@ -1124,4 +1124,19 @@
     <string name="maint_export_savedata_failed">Kon het savedatabestand niet genereren.</string>
     <string name="maint_export_dest_failed">Kon het doelbestand in de gekozen map niet aanmaken.</string>
     <string name="maint_export_savedata_ok">Savedata is geëxporteerd.</string>
+    <string name="chat_background_title">Chatachtergrond</string>
+    <string name="chat_background_default">Standaard</string>
+    <string name="chat_background_own_photo">Jouw foto</string>
+    <string name="chat_background_info">Kies een foto van je telefoon. Deze wordt in alle chats en groepen gebruikt en versleuteld opgeslagen.</string>
+    <string name="chat_background_choose">Foto kiezen</string>
+    <string name="chat_background_other">Andere foto</string>
+    <string name="chat_background_save">Opslaan</string>
+    <string name="chat_background_remove">Standaardachtergrond gebruiken</string>
+    <string name="chat_background_fill">Vullen</string>
+    <string name="chat_background_stretch">Uitrekken</string>
+    <string name="chat_background_darken">Donkerder</string>
+    <string name="chat_background_sample_in">Hoi! Wat vind je van deze achtergrond?</string>
+    <string name="chat_background_sample_out">Ziet er geweldig uit!</string>
+    <string name="chat_background_open_failed">Deze foto kan niet worden gebruikt</string>
+    <string name="chat_background_save_failed">De foto kon niet worden opgeslagen</string>
 </resources>

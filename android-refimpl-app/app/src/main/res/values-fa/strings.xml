@@ -1146,4 +1146,19 @@
     <string name="maint_export_savedata_failed">ایجاد پرونده داده ذخیره‌شده ناموفق بود.</string>
     <string name="maint_export_dest_failed">ایجاد پرونده مقصد در پوشه انتخاب‌شده ناموفق بود.</string>
     <string name="maint_export_savedata_ok">داده ذخیره‌شده با موفقیت برون‌بری شد.</string>
+    <string name="chat_background_title">پس‌زمینه گفتگو</string>
+    <string name="chat_background_default">پیش‌فرض</string>
+    <string name="chat_background_own_photo">عکس شما</string>
+    <string name="chat_background_info">عکسی از تلفن خود انتخاب کنید. این عکس در همه گفتگوها و گروه‌ها استفاده و به‌صورت رمزگذاری‌شده ذخیره می‌شود.</string>
+    <string name="chat_background_choose">انتخاب عکس</string>
+    <string name="chat_background_other">عکس دیگر</string>
+    <string name="chat_background_save">ذخیره</string>
+    <string name="chat_background_remove">استفاده از پس‌زمینه پیش‌فرض</string>
+    <string name="chat_background_fill">پر کردن</string>
+    <string name="chat_background_stretch">کشیدن</string>
+    <string name="chat_background_darken">تیره کردن</string>
+    <string name="chat_background_sample_in">سلام! این پس‌زمینه چطور است؟</string>
+    <string name="chat_background_sample_out">عالی به نظر می‌رسد!</string>
+    <string name="chat_background_open_failed">از این عکس نمی‌توان استفاده کرد</string>
+    <string name="chat_background_save_failed">عکس ذخیره نشد</string>
 </resources>

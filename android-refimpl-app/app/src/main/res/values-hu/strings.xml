@@ -1213,4 +1213,19 @@
     <string name="maint_export_savedata_failed">Az adatfájl létrehozása sikertelen.</string>
     <string name="maint_export_dest_failed">A célfájl létrehozása a kiválasztott mappában sikertelen.</string>
     <string name="maint_export_savedata_ok">Az adatok exportálása sikerült.</string>
+    <string name="chat_background_title">Csevegés háttere</string>
+    <string name="chat_background_default">Alapértelmezett</string>
+    <string name="chat_background_own_photo">Saját fénykép</string>
+    <string name="chat_background_info">Válassz egy fényképet a telefonodról. Minden csevegésben és csoportban ez jelenik meg, és titkosítva lesz elmentve.</string>
+    <string name="chat_background_choose">Fénykép választása</string>
+    <string name="chat_background_other">Másik fénykép</string>
+    <string name="chat_background_save">Mentés</string>
+    <string name="chat_background_remove">Alapértelmezett háttér használata</string>
+    <string name="chat_background_fill">Kitöltés</string>
+    <string name="chat_background_stretch">Nyújtás</string>
+    <string name="chat_background_darken">Sötétítés</string>
+    <string name="chat_background_sample_in">Szia! Hogy tetszik ez a háttér?</string>
+    <string name="chat_background_sample_out">Remekül néz ki!</string>
+    <string name="chat_background_open_failed">Ez a fénykép nem használható</string>
+    <string name="chat_background_save_failed">A fényképet nem sikerült menteni</string>
 </resources>

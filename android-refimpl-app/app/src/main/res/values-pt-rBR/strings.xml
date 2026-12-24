@@ -1132,4 +1132,19 @@
     <string name="maint_export_savedata_failed">Falha ao gerar o arquivo de dados.</string>
     <string name="maint_export_dest_failed">Falha ao criar o arquivo de destino na pasta selecionada.</string>
     <string name="maint_export_savedata_ok">Dados exportados com sucesso.</string>
+    <string name="chat_background_title">Plano de fundo da conversa</string>
+    <string name="chat_background_default">Padrão</string>
+    <string name="chat_background_own_photo">Sua foto</string>
+    <string name="chat_background_info">Escolha uma foto do seu celular. Ela é usada em todas as conversas e grupos e é salva criptografada.</string>
+    <string name="chat_background_choose">Escolher foto</string>
+    <string name="chat_background_other">Outra foto</string>
+    <string name="chat_background_save">Salvar</string>
+    <string name="chat_background_remove">Usar o plano de fundo padrão</string>
+    <string name="chat_background_fill">Preencher</string>
+    <string name="chat_background_stretch">Esticar</string>
+    <string name="chat_background_darken">Escurecer</string>
+    <string name="chat_background_sample_in">Oi! O que você acha deste plano de fundo?</string>
+    <string name="chat_background_sample_out">Ficou ótimo!</string>
+    <string name="chat_background_open_failed">Esta foto não pode ser usada</string>
+    <string name="chat_background_save_failed">Não foi possível salvar a foto</string>
 </resources>

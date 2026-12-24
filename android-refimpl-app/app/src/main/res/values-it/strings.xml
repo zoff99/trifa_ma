@@ -1153,4 +1153,19 @@
     <string name="maint_export_savedata_failed">Impossibile generare il file dei dati.</string>
     <string name="maint_export_dest_failed">Impossibile creare il file di destinazione nella cartella selezionata.</string>
     <string name="maint_export_savedata_ok">Dati esportati correttamente.</string>
+    <string name="chat_background_title">Sfondo della chat</string>
+    <string name="chat_background_default">Predefinito</string>
+    <string name="chat_background_own_photo">La tua foto</string>
+    <string name="chat_background_info">Scegli una foto dal tuo telefono. Viene usata in tutte le chat e i gruppi e viene salvata cifrata.</string>
+    <string name="chat_background_choose">Scegli foto</string>
+    <string name="chat_background_other">Altra foto</string>
+    <string name="chat_background_save">Salva</string>
+    <string name="chat_background_remove">Usa lo sfondo predefinito</string>
+    <string name="chat_background_fill">Riempi</string>
+    <string name="chat_background_stretch">Allunga</string>
+    <string name="chat_background_darken">Scurisci</string>
+    <string name="chat_background_sample_in">Ciao! Ti piace questo sfondo?</string>
+    <string name="chat_background_sample_out">È bellissimo!</string>
+    <string name="chat_background_open_failed">Questa foto non può essere usata</string>
+    <string name="chat_background_save_failed">Impossibile salvare la foto</string>
 </resources>

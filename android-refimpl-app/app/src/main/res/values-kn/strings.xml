@@ -1163,4 +1163,19 @@
     <string name="maint_export_savedata_failed">ಸೇವ್ ಡೇಟಾ ಫೈಲ್ ರಚಿಸುವುದು ವಿಫಲವಾಗಿದೆ.</string>
     <string name="maint_export_dest_failed">ಆಯ್ಕೆಮಾಡಿದ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಗುರಿ ಫೈಲ್ ರಚಿಸುವುದು ವಿಫಲವಾಗಿದೆ.</string>
     <string name="maint_export_savedata_ok">ಸೇವ್ ಡೇಟಾ ಯಶಸ್ವಿಯಾಗಿ ರಫ್ತು ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="chat_background_title">ಚಾಟ್ ಹಿನ್ನೆಲೆ</string>
+    <string name="chat_background_default">ಡೀಫಾಲ್ಟ್</string>
+    <string name="chat_background_own_photo">ನಿಮ್ಮ ಫೋಟೋ</string>
+    <string name="chat_background_info">ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ. ಇದನ್ನು ಎಲ್ಲಾ ಚಾಟ್‌ಗಳು ಮತ್ತು ಗುಂಪುಗಳಲ್ಲಿ ಬಳಸಲಾಗುತ್ತದೆ ಮತ್ತು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="chat_background_choose">ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="chat_background_other">ಬೇರೆ ಫೋಟೋ</string>
+    <string name="chat_background_save">ಉಳಿಸಿ</string>
+    <string name="chat_background_remove">ಡೀಫಾಲ್ಟ್ ಹಿನ್ನೆಲೆ ಬಳಸಿ</string>
+    <string name="chat_background_fill">ತುಂಬಿಸಿ</string>
+    <string name="chat_background_stretch">ಹಿಗ್ಗಿಸಿ</string>
+    <string name="chat_background_darken">ಗಾಢಗೊಳಿಸಿ</string>
+    <string name="chat_background_sample_in">ನಮಸ್ಕಾರ! ಈ ಹಿನ್ನೆಲೆ ಹೇಗಿದೆ?</string>
+    <string name="chat_background_sample_out">ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!</string>
+    <string name="chat_background_open_failed">ಈ ಫೋಟೋವನ್ನು ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
+    <string name="chat_background_save_failed">ಫೋಟೋವನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
 </resources>

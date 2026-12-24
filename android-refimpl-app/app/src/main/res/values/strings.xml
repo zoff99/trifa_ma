@@ -1286,4 +1286,20 @@
     <string name="maint_export_savedata_failed">Failed to generate savedata file.</string>
     <string name="maint_export_dest_failed">Failed to create destination file in selected folder.</string>
     <string name="maint_export_savedata_ok">Savedata exported successfully.</string>
+    <!-- chat background screen -->
+    <string name="chat_background_title">Chat background</string>
+    <string name="chat_background_default">Default</string>
+    <string name="chat_background_own_photo">Your photo</string>
+    <string name="chat_background_info">Choose a photo from your phone. It is used in all chats and groups, and it is saved encrypted.</string>
+    <string name="chat_background_choose">Choose photo</string>
+    <string name="chat_background_other">Other photo</string>
+    <string name="chat_background_save">Save</string>
+    <string name="chat_background_remove">Use the default background</string>
+    <string name="chat_background_fill">Fill</string>
+    <string name="chat_background_stretch">Stretch</string>
+    <string name="chat_background_darken">Darken</string>
+    <string name="chat_background_sample_in">Hi! How do you like this background?</string>
+    <string name="chat_background_sample_out">It looks great!</string>
+    <string name="chat_background_open_failed">This photo can not be used</string>
+    <string name="chat_background_save_failed">The photo could not be saved</string>
 </resources>

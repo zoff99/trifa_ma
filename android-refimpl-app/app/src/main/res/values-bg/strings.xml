@@ -1124,4 +1124,19 @@
     <string name="maint_export_savedata_failed">Неуспешно създаване на файла с данни.</string>
     <string name="maint_export_dest_failed">Неуспешно създаване на целевия файл в избраната папка.</string>
     <string name="maint_export_savedata_ok">Данните са експортирани успешно.</string>
+    <string name="chat_background_title">Фон на чата</string>
+    <string name="chat_background_default">По подразбиране</string>
+    <string name="chat_background_own_photo">Ваша снимка</string>
+    <string name="chat_background_info">Изберете снимка от телефона си. Тя се използва във всички чатове и групи и се запазва криптирана.</string>
+    <string name="chat_background_choose">Избор на снимка</string>
+    <string name="chat_background_other">Друга снимка</string>
+    <string name="chat_background_save">Запазване</string>
+    <string name="chat_background_remove">Използване на фона по подразбиране</string>
+    <string name="chat_background_fill">Запълване</string>
+    <string name="chat_background_stretch">Разтягане</string>
+    <string name="chat_background_darken">Затъмняване</string>
+    <string name="chat_background_sample_in">Здравей! Харесва ли ти този фон?</string>
+    <string name="chat_background_sample_out">Изглежда страхотно!</string>
+    <string name="chat_background_open_failed">Тази снимка не може да се използва</string>
+    <string name="chat_background_save_failed">Снимката не можа да бъде запазена</string>
 </resources>

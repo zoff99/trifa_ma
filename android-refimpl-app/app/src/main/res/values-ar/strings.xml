@@ -1171,4 +1171,19 @@
     <string name="maint_export_savedata_failed">فشل إنشاء ملف البيانات المحفوظة.</string>
     <string name="maint_export_dest_failed">فشل إنشاء الملف الوجهة في المجلد المحدد.</string>
     <string name="maint_export_savedata_ok">تم تصدير البيانات المحفوظة بنجاح.</string>
+    <string name="chat_background_title">خلفية الدردشة</string>
+    <string name="chat_background_default">افتراضي</string>
+    <string name="chat_background_own_photo">صورتك</string>
+    <string name="chat_background_info">اختر صورة من هاتفك. تُستخدم في جميع الدردشات والمجموعات، وتُحفظ مشفّرة.</string>
+    <string name="chat_background_choose">اختيار صورة</string>
+    <string name="chat_background_other">صورة أخرى</string>
+    <string name="chat_background_save">حفظ</string>
+    <string name="chat_background_remove">استخدام الخلفية الافتراضية</string>
+    <string name="chat_background_fill">ملء</string>
+    <string name="chat_background_stretch">تمديد</string>
+    <string name="chat_background_darken">تعتيم</string>
+    <string name="chat_background_sample_in">مرحبًا! ما رأيك في هذه الخلفية؟</string>
+    <string name="chat_background_sample_out">تبدو رائعة!</string>
+    <string name="chat_background_open_failed">لا يمكن استخدام هذه الصورة</string>
+    <string name="chat_background_save_failed">تعذّر حفظ الصورة</string>
 </resources>

@@ -1124,4 +1124,19 @@
     <string name="maint_export_savedata_failed">Kunne ikke lage lagringsfilen.</string>
     <string name="maint_export_dest_failed">Kunne ikke opprette målfilen i den valgte mappen.</string>
     <string name="maint_export_savedata_ok">Lagringsfilen ble eksportert.</string>
+    <string name="chat_background_title">Chatbakgrunn</string>
+    <string name="chat_background_default">Standard</string>
+    <string name="chat_background_own_photo">Ditt bilde</string>
+    <string name="chat_background_info">Velg et bilde fra telefonen. Det brukes i alle chatter og grupper, og det lagres kryptert.</string>
+    <string name="chat_background_choose">Velg bilde</string>
+    <string name="chat_background_other">Annet bilde</string>
+    <string name="chat_background_save">Lagre</string>
+    <string name="chat_background_remove">Bruk standardbakgrunnen</string>
+    <string name="chat_background_fill">Fyll</string>
+    <string name="chat_background_stretch">Strekk</string>
+    <string name="chat_background_darken">Mørkere</string>
+    <string name="chat_background_sample_in">Hei! Hva synes du om denne bakgrunnen?</string>
+    <string name="chat_background_sample_out">Den ser flott ut!</string>
+    <string name="chat_background_open_failed">Dette bildet kan ikke brukes</string>
+    <string name="chat_background_save_failed">Bildet kunne ikke lagres</string>
 </resources>

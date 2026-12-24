@@ -1146,4 +1146,19 @@
     <string name="maint_export_savedata_failed">सेव डेटा फ़ाइल बनाना विफल रहा।</string>
     <string name="maint_export_dest_failed">चुने गए फ़ोल्डर में गंतव्य फ़ाइल बनाना विफल रहा।</string>
     <string name="maint_export_savedata_ok">सेव डेटा सफलतापूर्वक निर्यात हुआ।</string>
+    <string name="chat_background_title">चैट की पृष्ठभूमि</string>
+    <string name="chat_background_default">डिफ़ॉल्ट</string>
+    <string name="chat_background_own_photo">आपकी फ़ोटो</string>
+    <string name="chat_background_info">अपने फ़ोन से एक फ़ोटो चुनें। इसका उपयोग सभी चैट और समूहों में होता है, और यह एन्क्रिप्ट करके सहेजी जाती है।</string>
+    <string name="chat_background_choose">फ़ोटो चुनें</string>
+    <string name="chat_background_other">दूसरी फ़ोटो</string>
+    <string name="chat_background_save">सहेजें</string>
+    <string name="chat_background_remove">डिफ़ॉल्ट पृष्ठभूमि का उपयोग करें</string>
+    <string name="chat_background_fill">भरें</string>
+    <string name="chat_background_stretch">खींचें</string>
+    <string name="chat_background_darken">गहरा करें</string>
+    <string name="chat_background_sample_in">नमस्ते! यह पृष्ठभूमि कैसी लगी?</string>
+    <string name="chat_background_sample_out">बहुत बढ़िया लग रही है!</string>
+    <string name="chat_background_open_failed">इस फ़ोटो का उपयोग नहीं किया जा सकता</string>
+    <string name="chat_background_save_failed">फ़ोटो सहेजी नहीं जा सकी</string>
 </resources>

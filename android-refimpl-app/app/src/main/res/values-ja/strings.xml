@@ -1118,4 +1118,19 @@
     <string name="maint_export_savedata_failed">セーブデータファイルを生成できませんでした。</string>
     <string name="maint_export_dest_failed">選択したフォルダに保存先ファイルを作成できませんでした。</string>
     <string name="maint_export_savedata_ok">セーブデータをエクスポートしました。</string>
+    <string name="chat_background_title">チャットの背景</string>
+    <string name="chat_background_default">デフォルト</string>
+    <string name="chat_background_own_photo">あなたの写真</string>
+    <string name="chat_background_info">スマートフォンから写真を選んでください。すべてのチャットとグループで使用され、暗号化して保存されます。</string>
+    <string name="chat_background_choose">写真を選ぶ</string>
+    <string name="chat_background_other">別の写真</string>
+    <string name="chat_background_save">保存</string>
+    <string name="chat_background_remove">デフォルトの背景を使う</string>
+    <string name="chat_background_fill">全体を覆う</string>
+    <string name="chat_background_stretch">引き伸ばす</string>
+    <string name="chat_background_darken">暗くする</string>
+    <string name="chat_background_sample_in">こんにちは！この背景はどうですか？</string>
+    <string name="chat_background_sample_out">とてもいいですね！</string>
+    <string name="chat_background_open_failed">この写真は使用できません</string>
+    <string name="chat_background_save_failed">写真を保存できませんでした</string>
 </resources>

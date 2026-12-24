@@ -1118,4 +1118,19 @@
     <string name="maint_export_savedata_failed">產生存檔資料檔案失敗。</string>
     <string name="maint_export_dest_failed">在所選資料夾中建立目標檔案失敗。</string>
     <string name="maint_export_savedata_ok">存檔資料匯出成功。</string>
+    <string name="chat_background_title">聊天背景</string>
+    <string name="chat_background_default">預設</string>
+    <string name="chat_background_own_photo">您的相片</string>
+    <string name="chat_background_info">從手機中選擇一張相片。它會用於所有聊天和群組，並以加密方式儲存。</string>
+    <string name="chat_background_choose">選擇相片</string>
+    <string name="chat_background_other">其他相片</string>
+    <string name="chat_background_save">儲存</string>
+    <string name="chat_background_remove">使用預設背景</string>
+    <string name="chat_background_fill">填滿</string>
+    <string name="chat_background_stretch">延展</string>
+    <string name="chat_background_darken">調暗</string>
+    <string name="chat_background_sample_in">你好！你覺得這個背景如何？</string>
+    <string name="chat_background_sample_out">看起來很棒！</string>
+    <string name="chat_background_open_failed">無法使用這張相片</string>
+    <string name="chat_background_save_failed">無法儲存相片</string>
 </resources>

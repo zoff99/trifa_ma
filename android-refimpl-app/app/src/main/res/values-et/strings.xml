@@ -1124,4 +1124,19 @@
     <string name="maint_export_savedata_failed">Andmefaili loomine ebaõnnestus.</string>
     <string name="maint_export_dest_failed">Sihtfaili loomine valitud kausta ebaõnnestus.</string>
     <string name="maint_export_savedata_ok">Andmed eksporditi edukalt.</string>
+    <string name="chat_background_title">Vestluse taust</string>
+    <string name="chat_background_default">Vaikimisi</string>
+    <string name="chat_background_own_photo">Sinu foto</string>
+    <string name="chat_background_info">Vali foto oma telefonist. Seda kasutatakse kõigis vestlustes ja gruppides ning see salvestatakse krüpteeritult.</string>
+    <string name="chat_background_choose">Vali foto</string>
+    <string name="chat_background_other">Teine foto</string>
+    <string name="chat_background_save">Salvesta</string>
+    <string name="chat_background_remove">Kasuta vaikimisi tausta</string>
+    <string name="chat_background_fill">Täida</string>
+    <string name="chat_background_stretch">Venita</string>
+    <string name="chat_background_darken">Tumenda</string>
+    <string name="chat_background_sample_in">Tere! Kuidas sulle see taust meeldib?</string>
+    <string name="chat_background_sample_out">Näeb suurepärane välja!</string>
+    <string name="chat_background_open_failed">Seda fotot ei saa kasutada</string>
+    <string name="chat_background_save_failed">Foto salvestamine ebaõnnestus</string>
 </resources>

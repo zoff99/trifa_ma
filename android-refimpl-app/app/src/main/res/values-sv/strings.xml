@@ -1143,4 +1143,19 @@
     <string name="maint_export_savedata_failed">Det gick inte att skapa sparfilen.</string>
     <string name="maint_export_dest_failed">Det gick inte att skapa målfilen i den valda mappen.</string>
     <string name="maint_export_savedata_ok">Sparfilen exporterades.</string>
+    <string name="chat_background_title">Chattbakgrund</string>
+    <string name="chat_background_default">Standard</string>
+    <string name="chat_background_own_photo">Ditt foto</string>
+    <string name="chat_background_info">Välj ett foto från telefonen. Det används i alla chattar och grupper och sparas krypterat.</string>
+    <string name="chat_background_choose">Välj foto</string>
+    <string name="chat_background_other">Annat foto</string>
+    <string name="chat_background_save">Spara</string>
+    <string name="chat_background_remove">Använd standardbakgrunden</string>
+    <string name="chat_background_fill">Fyll</string>
+    <string name="chat_background_stretch">Sträck ut</string>
+    <string name="chat_background_darken">Mörkare</string>
+    <string name="chat_background_sample_in">Hej! Vad tycker du om den här bakgrunden?</string>
+    <string name="chat_background_sample_out">Den ser jättebra ut!</string>
+    <string name="chat_background_open_failed">Det här fotot kan inte användas</string>
+    <string name="chat_background_save_failed">Fotot kunde inte sparas</string>
 </resources>

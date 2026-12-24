@@ -1145,4 +1145,19 @@
     <string name="maint_export_savedata_failed">Veri dosyası oluşturulamadı.</string>
     <string name="maint_export_dest_failed">Seçilen klasörde hedef dosya oluşturulamadı.</string>
     <string name="maint_export_savedata_ok">Veriler başarıyla dışa aktarıldı.</string>
+    <string name="chat_background_title">Sohbet arka planı</string>
+    <string name="chat_background_default">Varsayılan</string>
+    <string name="chat_background_own_photo">Fotoğrafınız</string>
+    <string name="chat_background_info">Telefonunuzdan bir fotoğraf seçin. Tüm sohbetlerde ve gruplarda kullanılır ve şifrelenmiş olarak kaydedilir.</string>
+    <string name="chat_background_choose">Fotoğraf seç</string>
+    <string name="chat_background_other">Başka fotoğraf</string>
+    <string name="chat_background_save">Kaydet</string>
+    <string name="chat_background_remove">Varsayılan arka planı kullan</string>
+    <string name="chat_background_fill">Doldur</string>
+    <string name="chat_background_stretch">Uzat</string>
+    <string name="chat_background_darken">Karart</string>
+    <string name="chat_background_sample_in">Merhaba! Bu arka planı nasıl buldun?</string>
+    <string name="chat_background_sample_out">Harika görünüyor!</string>
+    <string name="chat_background_open_failed">Bu fotoğraf kullanılamıyor</string>
+    <string name="chat_background_save_failed">Fotoğraf kaydedilemedi</string>
 </resources>
