@@ -1,3 +1,4 @@
+<img src="fastlane/metadata/android/en-US/images/featureGraphic.png" alt="TRIfAma chat on a phone">
 
 # TRIfAma - More Appeal, same Tox
 
