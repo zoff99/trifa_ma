@@ -4,6 +4,8 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.SystemClock;
@@ -252,6 +254,8 @@ public class JavaDesignScreenshots
         go_to_main_list();
         // new shots go at the end, so the numbers of the older shots stay the same
         tour_main_list_more();
+        go_to_main_list();
+        tour_chat_background();
 
         Log.i(TAG, "design screenshot tour finished");
     }
@@ -262,6 +266,8 @@ public class JavaDesignScreenshots
 
     /** Espresso taps only views that are at least this many percent visible. */
     private static final int TAP_MIN_VISIBLE_PERCENT = 90;
+    private static final int BACKGROUND_PHOTO_W = 400;
+    private static final int BACKGROUND_PHOTO_H = 300;
 
     /** Waiting for tox to get online, at most this many seconds. */
     private static final int TOX_ONLINE_MAX_SECONDS = 300;
@@ -1607,6 +1613,34 @@ public class JavaDesignScreenshots
             public void run()
             {
                 set_night_mode(AppCompatDelegate.MODE_NIGHT_NO);
+            }
+        });
+    }
+
+    /** The chat background screen: without a photo, and with one. */
+    private void tour_chat_background()
+    {
+        screen_shot_of("chat_background_default", ChatBackgroundActivity.class, WAIT_UI_SECONDS);
+
+        step("chat background: use a photo", new Step()
+        {
+            @Override
+            public void run()
+            {
+                final Bitmap photo = Bitmap.createBitmap(BACKGROUND_PHOTO_W, BACKGROUND_PHOTO_H,
+                                                         Bitmap.Config.ARGB_8888);
+                photo.eraseColor(Color.CYAN);
+                ChatBackground.save_photo(getTargetContext(), photo);
+            }
+        });
+        screen_shot_of("chat_background_photo", ChatBackgroundActivity.class, WAIT_UI_SECONDS);
+
+        step("chat background: back to the default", new Step()
+        {
+            @Override
+            public void run()
+            {
+                ChatBackground.remove_photo(getTargetContext());
             }
         });
     }
