@@ -43,17 +43,17 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_PREFIX;
  * The background of the message lists: the default pattern, or a photo of the user.
  * There is one background for all chats and groups.
  * <p>
- * The photo is a file in the encrypted storage (VFS). Its name is in the setting
- * PREF_FILE, and an empty name means "use the default pattern". A new photo always
- * gets a new file name: the old photo stays in use until the new one is complete.
+ * The photo is always the file /datadir/chatbackground/bg in the encrypted storage
+ * (VFS). A new photo is first written to "bg_new" and then renamed to "bg": the old
+ * photo stays in use until the new one is complete.
  */
 final class ChatBackground
 {
     private static final String TAG = "trifa.ChatBackground";
 
-    // the file name belongs only to this phone, it is NOT in HelperSettingsBackup
-    private static final String PREF_FILE = "chat_background_file";
-    // these 2 are also in HelperSettingsBackup
+    // these 3 are also in HelperSettingsBackup.
+    // true: use the photo, false: use the default pattern
+    private static final String PREF_HAS_PHOTO = "chat_background_has_photo";
     private static final String PREF_STRETCH = "chat_background_stretch";
     private static final String PREF_DARKEN = "chat_background_darken";
 
@@ -62,13 +62,13 @@ final class ChatBackground
     private static final int DARK_THEME_EXTRA_PERCENT = 30;
 
     private static final String VFS_BACKGROUND_DIR = "/datadir/chatbackground/";
-    private static final String FILE_EXTENSION = ".jpg";
+    private static final String PHOTO_FILE = "bg";
+    private static final String NEW_PHOTO_FILE = "bg_new";
     private static final int JPEG_QUALITY = 90;
 
     // the photo that was used last, so that a chat opens without waiting.
     // Android throws it away when the memory gets low, then it is read again
     private static SoftReference<Bitmap> last_photo = new SoftReference<>(null);
-    private static String last_photo_file = "";
     // its own lock: the UI thread must never wait until a file is read or written
     private static final Object MEMORY_LOCK = new Object();
 
@@ -85,21 +85,16 @@ final class ChatBackground
         return PreferenceManager.getDefaultSharedPreferences(c);
     }
 
-    private static String photo_file(final Context c)
+    static boolean has_photo(final Context c)
     {
         try
         {
-            return settings(c).getString(PREF_FILE, "");
+            return settings(c).getBoolean(PREF_HAS_PHOTO, false);
         }
         catch (Exception e)
         {
-            return "";
+            return false;
         }
-    }
-
-    static boolean has_photo(final Context c)
-    {
-        return !photo_file(c).isEmpty();
     }
 
     static boolean is_stretch(final Context c)
@@ -136,15 +131,14 @@ final class ChatBackground
     // the photo file. Do not call these on the UI thread
     // ------------------------------------------------------------------
 
-    /** @return the saved photo, or null if there is none or if it can not be read */
+    /** @return the saved photo, or null if there is none, or if the file is missing or broken */
     static synchronized Bitmap load_photo(final Context c)
     {
-        final String file_name = photo_file(c);
-        if (file_name.isEmpty())
+        if (!has_photo(c))
         {
             return null;
         }
-        final Bitmap photo_in_memory = photo_in_memory(file_name);
+        final Bitmap photo_in_memory = photo_in_memory();
         if (photo_in_memory != null)
         {
             return photo_in_memory;
@@ -157,10 +151,10 @@ final class ChatBackground
                 return null;
             }
             try (BufferedInputStream in = new BufferedInputStream(
-                    new FileInputStream(new File(directory(), file_name))))
+                    new FileInputStream(new File(directory(), PHOTO_FILE))))
             {
                 final Bitmap photo = BitmapFactory.decodeStream(in);
-                keep_in_memory(file_name, photo);
+                keep_in_memory(photo);
                 return photo;
             }
         }
@@ -172,10 +166,9 @@ final class ChatBackground
         }
     }
 
-    /** @return true if the photo is saved and in use now, false if nothing has changed */
+    /** @return true if the photo is saved and in use now, false if it could not be saved */
     static synchronized boolean save_photo(final Context c, final Bitmap photo)
     {
-        final String file_name = System.currentTimeMillis() + FILE_EXTENSION;
         try
         {
             if (!VirtualFileSystem.get().isMounted())
@@ -183,16 +176,15 @@ final class ChatBackground
                 return false;
             }
             directory().mkdirs();
-            final File file = new File(directory(), file_name);
-            final boolean written = write_photo(file, photo);
-            // only now switch to the new photo
-            if ((written) && (settings(c).edit().putString(PREF_FILE, file_name).commit()))
+            final File new_file = new File(directory(), NEW_PHOTO_FILE);
+            // renameTo() replaces the old photo in one step
+            if ((write_photo(new_file, photo)) && (new_file.renameTo(new File(directory(), PHOTO_FILE))))
             {
-                keep_in_memory(file_name, photo);
-                delete_all_files_except(file_name);
-                return true;
+                keep_in_memory(photo);
+                delete_all_files_except(PHOTO_FILE);
+                return settings(c).edit().putBoolean(PREF_HAS_PHOTO, true).commit();
             }
-            file.delete();
+            new_file.delete();
         }
         catch (Throwable t)
         {
@@ -221,13 +213,33 @@ final class ChatBackground
     {
         try
         {
-            settings(c).edit().remove(PREF_FILE).commit();
-            keep_in_memory("", null);
+            settings(c).edit().remove(PREF_HAS_PHOTO).commit();
+            keep_in_memory(null);
+            new File(directory(), PHOTO_FILE).delete();
+            // also what an interrupted save may have left behind
             delete_all_files_except("");
+            if (is_photo_file_there())
+            {
+                Log.i(TAG, "remove_photo:the photo could not be deleted");
+            }
         }
         catch (Throwable t)
         {
             Log.i(TAG, "remove_photo:EE:" + t.getMessage());
+        }
+    }
+
+    /** The setting can be on without the file, for example after a settings import on another phone. */
+    static boolean is_photo_file_there()
+    {
+        try
+        {
+            return (VirtualFileSystem.get().isMounted()) && (new File(directory(), PHOTO_FILE).length() > 0);
+        }
+        catch (Throwable t)
+        {
+            Log.i(TAG, "is_photo_file_there:EE:" + t.getMessage());
+            return false;
         }
     }
 
@@ -267,24 +279,19 @@ final class ChatBackground
     // the photo in memory
     // ------------------------------------------------------------------
 
-    private static void keep_in_memory(final String file_name, final Bitmap photo)
+    private static void keep_in_memory(final Bitmap photo)
     {
         synchronized (MEMORY_LOCK)
         {
             last_photo = new SoftReference<>(photo);
-            last_photo_file = file_name;
         }
     }
 
-    private static Bitmap photo_in_memory(final String file_name)
+    private static Bitmap photo_in_memory()
     {
         synchronized (MEMORY_LOCK)
         {
-            if (last_photo_file.equals(file_name))
-            {
-                return last_photo.get();
-            }
-            return null;
+            return last_photo.get();
         }
     }
 
@@ -304,7 +311,7 @@ final class ChatBackground
                 return;
             }
 
-            final Bitmap photo = photo_in_memory(photo_file(c));
+            final Bitmap photo = photo_in_memory();
             if (photo != null)
             {
                 show_photo(view, photo, is_stretch(c), darken_percent(c));

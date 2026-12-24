@@ -51,8 +51,8 @@ public class ChatBackgroundPreference extends Preference
     {
         try
         {
-            setSummary(ChatBackground.has_photo(getContext()) ? R.string.chat_background_own_photo :
-                               R.string.chat_background_default);
+            final boolean own_photo = (ChatBackground.has_photo(getContext())) && (ChatBackground.is_photo_file_there());
+            setSummary(own_photo ? R.string.chat_background_own_photo : R.string.chat_background_default);
             // draw the row again, also if the text is the same: it can be another photo
             notifyChanged();
         }
