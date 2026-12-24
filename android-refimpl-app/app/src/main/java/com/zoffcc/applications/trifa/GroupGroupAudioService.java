@@ -428,7 +428,7 @@ public class GroupGroupAudioService extends Service
         b.setShowWhen(false);
         b.setStyle(new androidx.media.app.NotificationCompat.MediaStyle());
         b.setColor(getResources().getColor(R.color.colorPrimary));
-        b.setSmallIcon(R.mipmap.ic_launcher);
+        b.setSmallIcon(R.drawable.ic_notification_trifa);
         b.setLargeIcon((Bitmap) null);
         b.setContentText("Tox:" + getString(R.string.gas_playing));
         b.setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
