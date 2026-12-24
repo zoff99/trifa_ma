@@ -263,6 +263,12 @@
             android:windowSoftInputMode="adjustResize">
         </activity>
         <activity
+            android:name=".ChatBackgroundActivity"
+            android:configChanges="screenSize|locale|touchscreen|navigation|orientation|fontScale|keyboard|keyboardHidden"
+            android:exported="false"
+            android:label="@string/chat_background_title">
+        </activity>
+        <activity
             android:name=".Aboutpage"
             android:label="@string/title_activity_aboutpage">
         </activity>

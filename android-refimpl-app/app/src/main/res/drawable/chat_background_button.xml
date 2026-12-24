@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chat background screen: the main button. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/pw_ripple_on_accent">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/chat_accent" />
+            <corners android:radius="23dp" />
+        </shape>
+    </item>
+</ripple>
