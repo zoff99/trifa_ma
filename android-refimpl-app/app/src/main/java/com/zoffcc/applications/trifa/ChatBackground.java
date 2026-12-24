@@ -229,7 +229,7 @@ final class ChatBackground
         }
     }
 
-    /** The setting can be on without the file, for example after a settings import on another phone. */
+    /** The setting can be on without the file, for example if the file was deleted in the storage browser. */
     static boolean is_photo_file_there()
     {
         try

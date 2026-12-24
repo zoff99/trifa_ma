@@ -45,8 +45,8 @@ import java.util.Map;
  *   exported. On another phone push must be set up again.
  * - "hide_setup_push_again_tip": on another phone the tip must show.
  *
- * Chat background: the photo itself is not exported. If it is missing after an
- * import, the chats show the default background.
+ * Chat background: the photo is a file in the encrypted storage (files.db), so
+ * the full export and import already contain it. Only its settings are here.
  *
  * Note for TRIfAma: four defaults are "true" here, while the reference
  * implementation (ToxAndroidRefImpl) has them as "false":
