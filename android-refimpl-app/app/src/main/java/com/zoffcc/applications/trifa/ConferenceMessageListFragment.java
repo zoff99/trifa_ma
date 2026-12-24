@@ -85,6 +85,7 @@ public class ConferenceMessageListFragment extends Fragment
     {
         // Log.i(TAG, "onCreateView");
         View view = inflater.inflate(R.layout.conference_message_list_layout, container, false);
+        ChatBackground.show_on(view);
         final long perf_t0 = SystemClock.elapsedRealtime();
 
         reset_paging();
