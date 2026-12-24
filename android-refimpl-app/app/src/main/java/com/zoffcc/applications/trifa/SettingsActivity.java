@@ -417,6 +417,9 @@ public class SettingsActivity extends AppCompatActivity
             // ---- set up push (choose the push app) ----
             bindSetupPushListener(findPreference("setup_push"));
 
+            // ---- chat background (opens its own screen) ----
+            bindChatBackgroundListener(findPreference("chat_background"));
+
             // ---- custom bootstrap nodes (editor dialog + summary) ----
             Preference pref_custom_bootstrap_nodes = findPreference("custom_bootstrap_nodes");
 
@@ -684,6 +687,31 @@ public class SettingsActivity extends AppCompatActivity
                     return true;
                 }
             });
+        }
+
+        private void bindChatBackgroundListener(Preference pref_chat_background)
+        {
+            pref_chat_background.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
+            {
+                @Override
+                public boolean onPreferenceClick(Preference preference)
+                {
+                    startActivity(new Intent(getActivity(), ChatBackgroundActivity.class));
+                    return true;
+                }
+            });
+        }
+
+        @Override
+        public void onResume()
+        {
+            super.onResume();
+            // the user may come back from the chat background screen
+            final ChatBackgroundPreference pref_chat_background = findPreference("chat_background");
+            if (pref_chat_background != null)
+            {
+                pref_chat_background.update();
+            }
         }
 
         private void bindStartOnBootListener(SwitchPreference pref_startonboot)

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The small picture of the background in the settings row "Chat background". -->
+<View xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/chat_background_picture"
+    android:layout_width="34dp"
+    android:layout_height="44dp" />

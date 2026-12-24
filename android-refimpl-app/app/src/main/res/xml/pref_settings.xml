@@ -23,6 +23,9 @@
             android:summary="@string/pref_description_global_font_size"
             android:title="@string/pref_title_global_font_size"
             app:useSimpleSummaryProvider="true" />
+        <com.zoffcc.applications.trifa.ChatBackgroundPreference
+            android:key="chat_background"
+            android:title="@string/chat_background_title" />
     </com.zoffcc.applications.trifa.CollapsiblePreferenceCategory>
 
     <com.zoffcc.applications.trifa.CollapsiblePreferenceCategory
