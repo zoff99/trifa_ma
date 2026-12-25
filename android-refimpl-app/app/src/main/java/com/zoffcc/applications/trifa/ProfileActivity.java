@@ -173,6 +173,12 @@ public class ProfileActivity extends AppCompatActivity
         mynick_edittext.setText(global_my_name);
         mystatus_message_edittext.setText(global_my_status_message);
 
+        // a tap on your avatar shows it in full screen (nothing happens if you have not set one)
+        profile_icon.setOnClickListener(v ->
+        {
+            AvatarViewerActivity.show(ProfileActivity.this, get_vfs_image_filename_own_avatar(), global_my_name);
+        });
+
         profile_icon_edit.setOnClickListener(v ->
         {
             pick_own_avatar_image();
