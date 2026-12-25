@@ -689,7 +689,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             // HINT: also when starting a call ourselves!!
             caller_avatar_view.setVisibility(Callstate.get().audio_call ? View.VISIBLE : View.GONE);
             set_call_action_visible(accept_button, false);
-            set_call_action_visible(camera_toggle_button, can_switch_camera());
+            set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
             set_call_action_visible(mute_button, true);
             update_quality_button_visibility();
             update_quality_button();
@@ -1851,7 +1851,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
                 caller_avatar_view.setVisibility(Callstate.get().audio_call ? View.VISIBLE : View.GONE);
                 set_call_action_visible(accept_button, false);
-                set_call_action_visible(camera_toggle_button, can_switch_camera());
+                set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
                 set_call_action_visible(mute_button, true);
                 update_quality_button_visibility();
                 update_quality_button();
@@ -2236,11 +2236,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         return null;
     }
 
-    private static boolean can_switch_camera()
-    {
-        return (!Callstate.get().audio_call) && (CameraWrapper.has_front_and_back_camera());
-    }
-
     static void update_camera_button()
     {
         if (camera_toggle_button == null)
@@ -2248,8 +2243,21 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             return;
         }
         boolean front = active_camera_type == FRONT_CAMERA_USED;
-        camera_toggle_button.setImageResource(front ? R.drawable.call_ic_camera_front : R.drawable.call_ic_camera_rear);
-        camera_toggle_button.setBackgroundResource(R.drawable.call_btn_neutral);
+        final boolean can_switch = CameraWrapper.has_front_and_back_camera();
+        if (can_switch)
+        {
+            camera_toggle_button.setImageResource(front ? R.drawable.call_ic_camera_front : R.drawable.call_ic_camera_rear);
+            camera_toggle_button.setBackgroundResource(R.drawable.call_btn_neutral);
+        }
+        else
+        {
+            // crossed out, but do not hide it: that would move the other buttons.
+            // the background already has the icon in it
+            camera_toggle_button.setImageDrawable(null);
+            camera_toggle_button.setBackgroundResource(
+                    front ? R.drawable.call_btn_camera_front_off : R.drawable.call_btn_camera_rear_off);
+        }
+        camera_toggle_button.setEnabled(can_switch);
         camera_toggle_button.clearColorFilter();
         if (ca != null)
         {
@@ -3257,7 +3265,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     caller_avatar_view.setVisibility(
                         Callstate.get().audio_call ? View.VISIBLE : View.GONE);
                     set_call_action_visible(accept_button, false);
-                    set_call_action_visible(camera_toggle_button, can_switch_camera());
+                    set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
                     set_call_action_visible(mute_button, true);
                     update_quality_button_visibility();
                     update_quality_button();
@@ -5178,7 +5186,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     CallingActivity.caller_avatar_view.setVisibility(
                             Callstate.get().audio_call ? View.VISIBLE : View.GONE);
                     set_call_action_visible(accept_button, false);
-                    set_call_action_visible(camera_toggle_button, can_switch_camera());
+                    set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
                     set_call_action_visible(mute_button, true);
                     update_quality_button();
                     update_mute_button();

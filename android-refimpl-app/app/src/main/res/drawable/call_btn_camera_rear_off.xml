@@ -1,0 +1,17 @@
+<!-- The whole camera switch button, crossed out: there is no other camera. The active camera
+     is the rear camera. SPDX-License-Identifier: GPL-2.0-or-later -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="52dp" android:height="52dp" android:viewportWidth="52" android:viewportHeight="52">
+    <!-- the round button -->
+    <path android:fillColor="@color/call_btn_off_bg" android:pathData="M26,0a26,26 0,1 1,0 52a26,26 0,1 1,0 -52z" />
+    <!-- the same icon as call_ic_camera_rear, in the middle -->
+    <group android:translateX="13" android:translateY="13" android:scaleX="1.0833" android:scaleY="1.0833">
+        <path android:strokeColor="@color/call_btn_off_line" android:strokeWidth="2" android:fillColor="#00000000" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M4,8h3l1.6,-2.4h6.8L17,8h3a1.5,1.5 0 0 1 1.5,1.5v9A1.5,1.5 0 0 1 20,20H4a1.5,1.5 0 0 1 -1.5,-1.5v-9A1.5,1.5 0 0 1 4,8z" />
+        <path android:strokeColor="@color/call_btn_off_line" android:strokeWidth="2" android:fillColor="#00000000" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M12,10a3.6,3.6 0 1 0 0.01,0z" />
+        <path android:strokeColor="@color/call_btn_off_line" android:strokeWidth="1.6" android:fillColor="#00000000" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M17.6,10.4h0.01" />
+    </group>
+    <!-- a gap around the line, so that the line is easy to see -->
+    <path android:strokeColor="@color/call_btn_off_bg" android:strokeWidth="5" android:pathData="M8.32,8.32L43.68,43.68" />
+    <!-- the ring and the line -->
+    <path android:strokeColor="@color/call_btn_off_line" android:strokeWidth="2" android:pathData="M26,1a25,25 0,1 1,0 50a25,25 0,1 1,0 -50z" />
+    <path android:strokeColor="@color/call_btn_off_line" android:strokeWidth="2" android:pathData="M8.32,8.32L43.68,43.68" />
+</vector>
