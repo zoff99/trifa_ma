@@ -4164,13 +4164,10 @@ public class MainActivity extends AppCompatActivity
             {
                 int relay_connection_status_real = get_own_relay_connection_status_real();
 
-                if (relay_connection_status_real == 2)
+                // green: online, UDP or TCP
+                if ((relay_connection_status_real == 2) || (relay_connection_status_real == 1))
                 {
                     draw_main_top_icon(top_imageview, context_s, Color.parseColor("#04b431"), true);
-                }
-                else if (relay_connection_status_real == 1)
-                {
-                    draw_main_top_icon(top_imageview, context_s, Color.parseColor("#ffce00"), true);
                 }
                 else
                 {
@@ -7082,13 +7079,10 @@ public class MainActivity extends AppCompatActivity
                 }
                 else // is own relay
                 {
-                    if (a_TOX_CONNECTION == 2)
+                    // green: online, UDP or TCP
+                    if ((a_TOX_CONNECTION == 2) || (a_TOX_CONNECTION == 1))
                     {
                         draw_main_top_icon(top_imageview, context_s, Color.parseColor("#04b431"), false);
-                    }
-                    else if (a_TOX_CONNECTION == 1)
-                    {
-                        draw_main_top_icon(top_imageview, context_s, Color.parseColor("#ffce00"), false);
                     }
                     else
                     {

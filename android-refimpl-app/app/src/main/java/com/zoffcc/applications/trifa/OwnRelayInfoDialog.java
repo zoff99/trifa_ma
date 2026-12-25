@@ -99,7 +99,7 @@ final class OwnRelayInfoDialog
     /**
      * Turn the tox connection value of our own relay into a colored dot and
      * a short word. The values are the same ones the app icon uses:
-     * 2 = UDP, 1 = TCP only, 0 = offline.
+     * 2 = UDP, 1 = TCP only (both green), 0 = offline (red).
      */
     private static void show_connection_status(Context context, View dot, TextView text)
     {
@@ -115,7 +115,7 @@ final class OwnRelayInfoDialog
         else if (status == 1)
         {
             label = R.string.info_proxy_tcp;
-            color = context.getResources().getColor(R.color.info_role_founder);
+            color = context.getResources().getColor(R.color.info_online);
         }
         else
         {
