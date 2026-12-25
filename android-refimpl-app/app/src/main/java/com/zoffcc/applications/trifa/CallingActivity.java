@@ -2640,7 +2640,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             Log.i(TAG, "active_camera_type(2)=" + active_camera_type);
             CameraWrapper.camera_preview_size2 = null;
             Log.i(TAG, "active_camera_type(3)=" + active_camera_type);
-            CameraWrapper.getInstance().doOpenCamera(c, true);
+            CameraWrapper.getInstance().doOpenCamera(c, active_camera_type == FRONT_CAMERA_USED);
             Log.i(TAG, "active_camera_type(4)=" + active_camera_type);
         }
         catch (Exception e)
@@ -3560,13 +3560,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             @Override
             public void run()
             {
-                active_camera_type = FRONT_CAMERA_USED;
+                // keep the camera the user has chosen, only onCreate() resets it for a new call
                 Log.i(TAG, "active_camera_type(01)=" + active_camera_type);
                 CameraWrapper.camera_preview_size2 = null;
 
                 try
                 {
-                    CameraWrapper.getInstance().doOpenCamera(CallingActivity.this, true);
+                    CameraWrapper.getInstance().doOpenCamera(CallingActivity.this, active_camera_type == FRONT_CAMERA_USED);
 
                     // wait for 1 seconds to actually get a camera preview. if not, restart camera
                     int WAIT_SECONDS = 2;
