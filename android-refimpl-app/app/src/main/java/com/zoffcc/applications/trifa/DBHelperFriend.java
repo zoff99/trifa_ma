@@ -314,6 +314,22 @@ final class DBHelperFriend
 
     /**
      * update FriendList
+     * set avatar_pathname
+     * where tox_public_key_string = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_friend_avatar_pathname_by_pubkey(
+            final String tox_public_key_string,
+            final String new_avatar_pathname)
+    {
+        orma.updateFriendList().
+                tox_public_key_stringEq(tox_public_key_string).
+                avatar_pathname(new_avatar_pathname).
+                execute();
+    }
+
+    /**
+     * update FriendList
      * set avatar_update, avatar_update_timestamp
      * where tox_public_key_string = ?
      * returns: nothing. sets the new values on all matching rows.
