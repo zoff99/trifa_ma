@@ -81,6 +81,8 @@ public class ChatBackgroundActivity extends AppCompatActivity
     {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chat_background);
+        // same color as the header of this screen
+        HelperStatusBar.set_status_bar_color(this, R.color.info_header);
 
         content = findViewById(R.id.chat_background_content);
         preview = findViewById(R.id.chat_background_preview);
