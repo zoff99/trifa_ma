@@ -48,6 +48,8 @@ public class ExportActivity extends AppCompatActivity
     {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_export);
+        // this screen has no header, so use the green of the other screens
+        HelperStatusBar.set_status_bar_color(this, R.color.info_header);
 
         // prevent screenshots and also dont show the window content in recent activity screen
         initializeScreenshotSecurity(this);
