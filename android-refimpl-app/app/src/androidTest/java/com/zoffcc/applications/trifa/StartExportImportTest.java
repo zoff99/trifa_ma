@@ -49,6 +49,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom;
 import static androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
+import static androidx.test.espresso.matcher.ViewMatchers.withContentDescription;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static androidx.test.espresso.screenshot.ViewInteractionCapture.captureToBitmap;
@@ -274,7 +275,7 @@ public class StartExportImportTest
         screenshot("004");
 
         Espresso.closeSoftKeyboard();
-        MainActivity.main_drawer.openDrawer();
+        onView(withContentDescription(R.string.main_sidebar_menu)).perform(click());
         wait_(1);
         onView(withText(R.string.MainActivity_maint)).perform(click());
         wait_(1, "for Maintenance to show");

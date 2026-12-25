@@ -78,18 +78,6 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.mikepenz.fontawesome_typeface_library.FontAwesome;
-import com.mikepenz.google_material_typeface_library.GoogleMaterial;
-import com.mikepenz.iconics.IconicsDrawable;
-import com.mikepenz.materialdrawer.AccountHeader;
-import com.mikepenz.materialdrawer.AccountHeaderBuilder;
-import com.mikepenz.materialdrawer.Drawer;
-import com.mikepenz.materialdrawer.DrawerBuilder;
-import com.mikepenz.materialdrawer.model.DividerDrawerItem;
-import com.mikepenz.materialdrawer.model.PrimaryDrawerItem;
-import com.mikepenz.materialdrawer.model.ProfileDrawerItem;
-import com.mikepenz.materialdrawer.model.interfaces.IDrawerItem;
-import com.mikepenz.materialdrawer.model.interfaces.IProfile;
 import com.vanniktech.emoji.EmojiManager;
 import com.yariksoffice.lingver.Lingver;
 import com.zoffcc.applications.nativeaudio.NativeAudio;
@@ -136,6 +124,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import info.guardianproject.iocipher.FileInputStream;
 import info.guardianproject.iocipher.FileOutputStream;
@@ -719,11 +708,9 @@ public class MainActivity extends AppCompatActivity
     static Map<String, Long> lookup_peer_listnum_pubkey = new HashMap<String, Long>();
     // ---- lookup cache for conference drawer ----
 
-    // main drawer ----------
-    static Drawer main_drawer = null;
-    AccountHeader main_drawer_header = null;
-    ProfileDrawerItem profile_d_item = null;
-    // main drawer ----------
+    // the sidebar ----------
+    MainSidebar main_sidebar = null;
+    // the sidebar ----------
 
     Spinner spinner_own_status = null;
 
@@ -1819,6 +1806,12 @@ public class MainActivity extends AppCompatActivity
                                 tox_self_set_status(TOX_USER_STATUS_BUSY.value);
                                 global_tox_self_status = TOX_USER_STATUS_BUSY.value;
                             }
+
+                            if (main_sidebar != null)
+                            {
+                                // the sidebar can be open now, and it shows the status, too
+                                main_sidebar.refresh();
+                            }
                         }
                         catch (Exception e2)
                         {
@@ -1844,60 +1837,15 @@ public class MainActivity extends AppCompatActivity
         // -------- drawer ------------
         // -------- drawer ------------
         Log.i(TAG, "M:STARTUP:drawer");
-        PrimaryDrawerItem item1 = new PrimaryDrawerItem().withIdentifier(1).withName(
-                R.string.MainActivity_profile).withIcon(GoogleMaterial.Icon.gmd_face);
-        PrimaryDrawerItem item2 = new PrimaryDrawerItem().withIdentifier(2).withName(
-                R.string.MainActivity_settings).withIcon(GoogleMaterial.Icon.gmd_settings);
-        PrimaryDrawerItem item3;
-        if (manually_logged_out)
-        {
-            item3 = new PrimaryDrawerItem().withIdentifier(3).withName(R.string.MainActivity_manually_logged_out_true).withIcon(GoogleMaterial.Icon.gmd_refresh);
-        }
-        else
-        {
-            item3 = new PrimaryDrawerItem().withIdentifier(3).withName(R.string.MainActivity_manually_logged_out_false).withIcon(GoogleMaterial.Icon.gmd_refresh);
-        }
-        PrimaryDrawerItem item4 = new PrimaryDrawerItem().withIdentifier(4).withName(
-                R.string.MainActivity_maint).withIcon(GoogleMaterial.Icon.gmd_build);
-        PrimaryDrawerItem item5 = new PrimaryDrawerItem().withIdentifier(5).withName(
-                R.string.MainActivity_about).withIcon(GoogleMaterial.Icon.gmd_info);
-        PrimaryDrawerItem item6 = new PrimaryDrawerItem().withIdentifier(6).withName(
-                R.string.MainActivity_join_trifa_groupchat).withIcon(GoogleMaterial.Icon.gmd_info);
-        PrimaryDrawerItem item7 = new PrimaryDrawerItem().withIdentifier(7).withName(
-                R.string.MainActivity_exit).withIcon(GoogleMaterial.Icon.gmd_exit_to_app);
-        final Drawable d1 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_lock).color(
-                getResources().getColor(R.color.colorPrimaryDark)).sizeDp(100);
-        profile_d_item = new ProfileDrawerItem().withName("me").withIcon(d1);
-        // Create the AccountHeader
-        main_drawer_header = new AccountHeaderBuilder().withSelectionListEnabledForSingleProfile(false).withActivity(
-                this).withCompactStyle(true).addProfiles(profile_d_item).withOnAccountHeaderListener(
-                new AccountHeader.OnAccountHeaderListener()
+        main_sidebar = new MainSidebar(this, (DrawerLayout) findViewById(R.id.main_sidebar_drawer), toolbar,
+                new MainSidebar.Listener()
                 {
                     @Override
-                    public boolean onProfileChanged(View view, IProfile profile, boolean currentProfile)
+                    public void on_entry(View view, int entry)
                     {
-                        return false;
-                    }
-                }).build();
-        // create the drawer and remember the `Drawer` result object
-        main_drawer = new DrawerBuilder().withActivity(this).withInnerShadow(false).withRootView(
-                R.id.drawer_container).withShowDrawerOnFirstLaunch(false).withActionBarDrawerToggleAnimated(
-                true).withActionBarDrawerToggle(true).withToolbar(toolbar).addDrawerItems(item1,
-                                                                                          new DividerDrawerItem(),
-                                                                                          item2, item3, item4, item5,
-                                                                                          new DividerDrawerItem(),
-                                                                                          item6,
-                                                                                          new DividerDrawerItem(),
-                                                                                          item7).withTranslucentStatusBar(
-                false).withAccountHeader(main_drawer_header).withOnDrawerItemClickListener(
-                new Drawer.OnDrawerItemClickListener()
-                {
-                    @Override
-                    public boolean onItemClick(View view, int position, IDrawerItem drawerItem)
-                    {
-                        Log.i(TAG, "drawer:item=" + position);
+                        Log.i(TAG, "sidebar:entry=" + entry);
 
-                        if (position == 1)
+                        if (entry == MainSidebar.ENTRY_PROFILE)
                         {
                             // profile
                             try
@@ -1914,7 +1862,7 @@ public class MainActivity extends AppCompatActivity
                                 e.printStackTrace();
                             }
                         }
-                        else if (position == 3)
+                        else if (entry == MainSidebar.ENTRY_SETTINGS)
                         {
                             // settings
                             try
@@ -1931,7 +1879,7 @@ public class MainActivity extends AppCompatActivity
                                 e.printStackTrace();
                             }
                         }
-                        else if (position == 4)
+                        else if (entry == MainSidebar.ENTRY_LOGIN_LOGOUT)
                         {
                             // logout/login
                             try
@@ -1952,7 +1900,7 @@ public class MainActivity extends AppCompatActivity
 
                             clear_group_peers();
                         }
-                        else if (position == 6)
+                        else if (entry == MainSidebar.ENTRY_ABOUT)
                         {
                             // About
                             try
@@ -1966,7 +1914,7 @@ public class MainActivity extends AppCompatActivity
                                 e.printStackTrace();
                             }
                         }
-                        else if (position == 5)
+                        else if (entry == MainSidebar.ENTRY_MAINTENANCE)
                         {
                             // Maintenance
                             try
@@ -1986,7 +1934,7 @@ public class MainActivity extends AppCompatActivity
                             // -- clear Glide cache --
                             // -- clear Glide cache --
                         }
-                        else if (position == 8)
+                        else if (entry == MainSidebar.ENTRY_JOIN_GROUP)
                         {
                             // Join TRIfA public NGC group chat
                             try
@@ -2005,7 +1953,7 @@ public class MainActivity extends AppCompatActivity
                                 e.printStackTrace();
                             }
                         }
-                        else if (position == 10)
+                        else if (entry == MainSidebar.ENTRY_EXIT)
                         {
                             // Exit
                             try
@@ -2044,10 +1992,8 @@ public class MainActivity extends AppCompatActivity
                                 e.printStackTrace();
                             }
                         }
-
-                        return true;
                     }
-                }).build();
+                });
 
         //        DrawerLayout drawer_layout = (DrawerLayout) findViewById(R.id.material_drawer_layout);
         //        ActionBarDrawerToggle drawerToggle = new ActionBarDrawerToggle(this, drawer_layout, toolbar, R.string.faw_envelope_open, R.string.faw_envelope_open);
@@ -2057,12 +2003,6 @@ public class MainActivity extends AppCompatActivity
         //        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         //        getSupportActionBar().setHomeButtonEnabled(true);
         //        drawerToggle.syncState();
-        // show hambuger icon -------
-        // getSupportActionBar().setDisplayHomeAsUpEnabled(false);
-        // main_drawer.getActionBarDrawerToggle().setDrawerIndicatorEnabled(true);
-        // show back icon -------
-        // main_drawer.getActionBarDrawerToggle().setDrawerIndicatorEnabled(false);
-        // getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         // -------- drawer ------------
         // -------- drawer ------------
         // -------- drawer ------------
@@ -3442,17 +3382,6 @@ public class MainActivity extends AppCompatActivity
         catch(Exception e)
         {
         }
-
-        try
-        {
-            PrimaryDrawerItem manual_logout_item = new PrimaryDrawerItem().withIdentifier(3).
-                    withName(R.string.MainActivity_manually_logged_out_false).
-                    withIcon(GoogleMaterial.Icon.gmd_refresh);
-            main_drawer.updateItemAtPosition(manual_logout_item, 4);
-        }
-        catch(Exception e)
-        {
-        }
     }
 
     static void manually_log_out()
@@ -3478,16 +3407,6 @@ public class MainActivity extends AppCompatActivity
                 }
             };
             t.start();
-        }
-        catch(Exception e)
-        {
-        }
-
-        try
-        {
-            PrimaryDrawerItem manual_logout_item = new PrimaryDrawerItem().withIdentifier(3).withName(R.string.MainActivity_manually_logged_out_true).withIcon(
-                    GoogleMaterial.Icon.gmd_refresh);
-            main_drawer.updateItemAtPosition(manual_logout_item, 4);
         }
         catch(Exception e)
         {
@@ -4513,29 +4432,9 @@ public class MainActivity extends AppCompatActivity
 
         // prefs ----------
 
-        try
+        if (main_sidebar != null)
         {
-            profile_d_item.withIcon(
-                    HelperGeneric.get_drawable_from_vfs_image(HelperGeneric.get_vfs_image_filename_own_avatar()));
-            main_drawer_header.updateProfile(profile_d_item);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-            Log.i(TAG, "onResume:EE1:" + e.getMessage());
-
-            try
-            {
-                final Drawable d1 = new IconicsDrawable(this).icon(FontAwesome.Icon.faw_lock).color(
-                        getResources().getColor(R.color.colorPrimaryDark)).sizeDp(50);
-                profile_d_item.withIcon(d1);
-                main_drawer_header.updateProfile(profile_d_item);
-            }
-            catch (Exception e2)
-            {
-                Log.i(TAG, "onResume:EE2:" + e2.getMessage());
-                e2.printStackTrace();
-            }
+            main_sidebar.refresh();
         }
 
         spinner_own_status.setSelection(global_tox_self_status);
@@ -4671,9 +4570,9 @@ public class MainActivity extends AppCompatActivity
             // Back leaves the selection mode first
             MainListSelection.clear();
         }
-        else if (main_drawer.isDrawerOpen())
+        else if ((main_sidebar != null) && (main_sidebar.is_open()))
         {
-            main_drawer.closeDrawer();
+            main_sidebar.close();
         }
         else
         {

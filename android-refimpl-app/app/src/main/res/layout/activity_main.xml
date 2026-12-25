@@ -51,6 +51,12 @@
         android:layout_height="match_parent"
         android:layout_below="@id/toolbar">
 
+        <!-- first child = the main list, second child = the sidebar (slides in from the left) -->
+        <androidx.drawerlayout.widget.DrawerLayout
+            android:id="@+id/main_sidebar_drawer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
         <FrameLayout
             android:id="@+id/waiting_container"
             android:layout_width="match_parent"
@@ -329,6 +335,9 @@
             </LinearLayout>
 
         </FrameLayout>
+
+        <include layout="@layout/main_sidebar" />
+        </androidx.drawerlayout.widget.DrawerLayout>
     </FrameLayout>
 
     <!-- Selection bar: covers the toolbar while rows of the list are selected. -->
