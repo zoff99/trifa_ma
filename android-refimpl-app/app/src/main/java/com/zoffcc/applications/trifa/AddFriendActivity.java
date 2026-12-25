@@ -47,6 +47,8 @@ public class AddFriendActivity extends AppCompatActivity
     {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_addfriend);
+        // same color as the header of this screen
+        HelperStatusBar.set_status_bar_color(this, R.color.info_header);
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
