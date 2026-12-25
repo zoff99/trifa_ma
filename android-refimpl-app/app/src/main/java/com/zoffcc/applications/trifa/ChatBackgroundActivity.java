@@ -80,6 +80,18 @@ public class ChatBackgroundActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+        if (!PasswordChangeRestart.is_vfs_mounted())
+        {
+            // Android can open this screen again in a new process, without MainActivity.
+            // Then the emoji library is not installed (the preview would crash) and the
+            // photo can not be read or saved: just close this screen.
+            Log.i(TAG, "onCreate:files are not mounted, closing this screen");
+            if (!PasswordChangeRestart.continue_restart_now(this))
+            {
+                finish();
+            }
+            return;
+        }
         setContentView(R.layout.activity_chat_background);
         // same color as the header of this screen
         HelperStatusBar.set_status_bar_color(this, R.color.info_header);

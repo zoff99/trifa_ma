@@ -171,7 +171,7 @@ final class PasswordChangeRestart
     }
 
     /** True only if the encrypted files are open in this process. Never throws. */
-    private static boolean is_vfs_mounted()
+    static boolean is_vfs_mounted()
     {
         try
         {
