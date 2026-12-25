@@ -253,8 +253,8 @@ android {
         minSdkVersion 21
         //noinspection OldTargetApi
         targetSdkVersion 33
-        versionCode 10021
-        versionName "1.2.1"
+        versionCode 10022
+        versionName "1.2.2"
 
         // Enabling multidex support
         multiDexEnabled true
