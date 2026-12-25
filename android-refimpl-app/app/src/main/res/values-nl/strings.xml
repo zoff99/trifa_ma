@@ -346,8 +346,6 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Wil je deze bestandsoverdracht annuleren?</string>
     <string name="MainActivity_profile">Profiel</string>
     <string name="MainActivity_settings">Instellingen</string>
-    <string name="MainActivity_manually_logged_out_true">activeren</string>
-    <string name="MainActivity_manually_logged_out_false">uitloggen</string>
     <string name="MainActivity_join_trifa_groupchat">Join Info-groep</string>
     <string name="MainActivity_maint">Onderhoud</string>
     <string name="MainActivity_about">Over</string>

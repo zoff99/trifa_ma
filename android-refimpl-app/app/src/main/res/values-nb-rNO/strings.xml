@@ -372,8 +372,6 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Vil du avbryte denne filoverføringen?</string>
     <string name="MainActivity_profile">Profil</string>
     <string name="MainActivity_settings">Innstillinger</string>
-    <string name="MainActivity_manually_logged_out_true">aktiver</string>
-    <string name="MainActivity_manually_logged_out_false">logg ut</string>
     <string name="MainActivity_join_trifa_groupchat">Til Info-gruppen</string>
     <string name="MainActivity_maint">Vedlikehold</string>
     <string name="MainActivity_about">Om</string>

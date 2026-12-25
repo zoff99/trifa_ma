@@ -442,8 +442,6 @@
     <string name="MessageListHolder_file_incoming_cancel_ft_message">می‌خواهید این انتقال فایل را لغو کنید؟</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">لغو انتقال فایل</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">می‌خواهید این انتقال فایل را لغو کنید؟</string>
-    <string name="MainActivity_manually_logged_out_true">فعال‌سازی</string>
-    <string name="MainActivity_manually_logged_out_false">خروج</string>
     <string name="MainActivity_join_trifa_groupchat">پیوستن به گروه Info</string>
     <string name="main_list_toggle_notification_title">اعلان‌ها</string>
     <string name="MainActivity_yes_button">بله</string>

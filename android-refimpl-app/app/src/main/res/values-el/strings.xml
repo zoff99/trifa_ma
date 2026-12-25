@@ -440,8 +440,6 @@
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Θέλετε να ακυρώσετε αυτή τη μεταφορά αρχείου;</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">Ακύρωση μεταφοράς</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Θέλετε να ακυρώσετε αυτή τη μεταφορά αρχείου;</string>
-    <string name="MainActivity_manually_logged_out_true">ενεργοποίηση</string>
-    <string name="MainActivity_manually_logged_out_false">αποσύνδεση</string>
     <string name="MainActivity_join_trifa_groupchat">Ομάδα Info</string>
     <string name="main_list_toggle_notification_title">Ειδοποιήσεις</string>
     <string name="MainActivity_battery_optimization_title">Βελτιστ. μπαταρίας</string>

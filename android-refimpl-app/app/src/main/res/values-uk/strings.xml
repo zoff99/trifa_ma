@@ -350,8 +350,6 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Скасувати цю передачу файлу?</string>
     <string name="MainActivity_profile">Профиль</string>
     <string name="MainActivity_settings">Налаштування</string>
-    <string name="MainActivity_manually_logged_out_true">активувати</string>
-    <string name="MainActivity_manually_logged_out_false">вийти</string>
     <string name="MainActivity_join_trifa_groupchat">До групи Info</string>
     <string name="MainActivity_maint">Обслуговування</string>
     <string name="MainActivity_about">Про</string>

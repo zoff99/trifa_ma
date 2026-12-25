@@ -346,8 +346,6 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">हे फाइल हस्तांतरण रद्द करायचे?</string>
     <string name="MainActivity_profile">प्रोफाइल</string>
     <string name="MainActivity_settings">सेटिंग्ज</string>
-    <string name="MainActivity_manually_logged_out_true">सक्रिय करा</string>
-    <string name="MainActivity_manually_logged_out_false">लॉग आउट</string>
     <string name="MainActivity_join_trifa_groupchat">Info गटात सामील</string>
     <string name="MainActivity_maint">देखभाल</string>
     <string name="MainActivity_about">बद्दल</string>

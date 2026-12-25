@@ -509,8 +509,6 @@
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Megszakítod ezt a fájlátvitelt?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">Fájlátvitel megszakítása</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Megszakítod ezt a fájlátvitelt?</string>
-    <string name="MainActivity_manually_logged_out_true">aktiválás</string>
-    <string name="MainActivity_manually_logged_out_false">kijelentkezés</string>
     <string name="MainActivity_join_trifa_groupchat">Info csoportba lép</string>
     <string name="main_list_toggle_notification_title">Értesítések</string>
     <string name="MainActivity_yes_button">igen</string>

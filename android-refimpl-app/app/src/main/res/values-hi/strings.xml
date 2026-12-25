@@ -461,8 +461,6 @@
     <string name="invite_friend_success">आपको दोस्ती का अनुरोध मिला</string>
     <string name="invite_join_group_success">आपको एक ग्रुप में बुलाया गया</string>
     <string name="invite_join_conference_success">आपको एक कॉन्फ़्रेंस ग्रुप में बुलाया गया</string>
-    <string name="MainActivity_manually_logged_out_true">चालू करें</string>
-    <string name="MainActivity_manually_logged_out_false">लॉग आउट</string>
     <string name="MainActivity_join_trifa_groupchat">Info ग्रुप जॉइन करें</string>
     <string name="main_list_toggle_notification_title">सूचनाएं</string>
     <string name="MainActivity_battery_optimization_title">बैटरी ऑप्टिमाइज़ेशन</string>

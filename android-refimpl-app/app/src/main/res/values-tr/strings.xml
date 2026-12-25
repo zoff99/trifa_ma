@@ -316,8 +316,6 @@
     <string name="layout___delete_group_system_msgs">Sistem Mesajlarını Sil</string>
     <string name="pref_description_notification_show_content">Bildirimlerde göndereni ve mesaj metnini göster. Kilit ekranında içeriği gizlemek için kapatın.</string>
     <string name="pref_title_notification_show_content">Bildirim içeriğini göster</string>
-    <string name="MainActivity_manually_logged_out_true">etkinleştir</string>
-    <string name="MainActivity_manually_logged_out_false">oturumu kapat</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">Sesli mesaj kaydetmek için uzun basın</string>
     <string name="layout___full_export">Tam dışa aktarım (tümü zip)</string>
     <string name="layout___full_import">Tam içe aktarım (tümünü zip\'ten geri yükle)</string>

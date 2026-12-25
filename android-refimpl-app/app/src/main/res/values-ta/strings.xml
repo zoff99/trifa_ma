@@ -74,8 +74,6 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">FileTransfer ஐ ரத்துசெய்</string>
     <string name="MainActivity_profile">சுயவிவரம்</string>
     <string name="MainActivity_settings">அமைப்புகள்</string>
-    <string name="MainActivity_manually_logged_out_true">செயல்படுத்து</string>
-    <string name="MainActivity_manually_logged_out_false">விடுபதிகை</string>
     <string name="MainActivity_join_trifa_groupchat">செய்தி குழுவில் சேரவும்</string>
     <string name="MainActivity_about">பற்றி</string>
     <string name="MainActivity_exit">வெளியேறு</string>

@@ -346,8 +346,6 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Bạn muốn hủy lần truyền tệp này?</string>
     <string name="MainActivity_profile">Hồ sơ</string>
     <string name="MainActivity_settings">Cài đặt</string>
-    <string name="MainActivity_manually_logged_out_true">kích hoạt</string>
-    <string name="MainActivity_manually_logged_out_false">đăng xuất</string>
     <string name="MainActivity_join_trifa_groupchat">Vào nhóm Info</string>
     <string name="MainActivity_maint">Bảo trì</string>
     <string name="MainActivity_about">Giới thiệu</string>

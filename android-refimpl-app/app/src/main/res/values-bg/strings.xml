@@ -263,8 +263,6 @@
     <string name="add_group_activity_help">Създаване на затворена група (достъпна само с покана) с указаното име.</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Желаете ли да прекъснете пренасянето на файла?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Желаете ли да прекъснете пренасянето на файла?</string>
-    <string name="MainActivity_manually_logged_out_false">Изход</string>
-    <string name="MainActivity_manually_logged_out_true">Включване</string>
     <string name="join_public_group_activity_help">Присъединяване към отворената група с указания идентификатор.</string>
     <string name="add_group_activity_add">Създаване на група</string>
     <string name="join_group_activity_join">Присъединяване към група</string>

@@ -318,8 +318,6 @@
     <string name="layout___delete_group_system_msgs">Eliminare i messaggi di sistema</string>
     <string name="pref_title_notification_show_content">Mostra contenuto notifiche</string>
     <string name="pref_description_notification_show_content">Mostra mittente e testo del messaggio nelle notifiche. Disattiva per nascondere i contenuti sulla schermata di blocco.</string>
-    <string name="MainActivity_manually_logged_out_true">attivare</string>
-    <string name="MainActivity_manually_logged_out_false">Disconnettersi</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">Tenere premuto per registrare un messaggio audio</string>
     <string name="title_activity_export">Esportare</string>
     <string name="pref_title_gainprocessing_active">Controllo automatico guadagno</string>

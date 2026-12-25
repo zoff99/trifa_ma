@@ -472,8 +472,6 @@
     <string name="pref_description_incoming_video_aspect_mode">ملء الشاشة الحالي يحافظ على السلوك القديم الذي قد يمط الصورة أو يقصها. النسبة الصحيحة تعرض الفيديو كاملا وتضيف أشرطة سوداء عند الحاجة.</string>
     <string name="pref_title_use_surface_incoming_video">عرض أصلي للفيديو الوارد (تجريبي)</string>
     <string name="pref_description_use_surface_incoming_video">عرض الفيديو المستلم مباشرة على سطح بدل استخدام صور bitmap. يُطبق من المكالمة التالية. التكبير بإصبعين يستخدم العارض العادي. أوقفه إذا لم يظهر الفيديو الوارد بشكل صحيح.</string>
-    <string name="MainActivity_manually_logged_out_true">تفعيل</string>
-    <string name="MainActivity_manually_logged_out_false">تسجيل الخروج</string>
     <string name="main_list_toggle_notification_title">الإشعارات</string>
     <string name="MainActivity_battery_optimization_title">تحسين البطارية</string>
     <string name="MainActivity_exact_alarm_title">المنبهات والتذكيرات</string>

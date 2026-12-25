@@ -451,8 +451,6 @@
         <item>16000 Hz</item>
         <item>48000 Hz</item>
     </string-array>
-    <string name="MainActivity_manually_logged_out_true">ativar</string>
-    <string name="MainActivity_manually_logged_out_false">sair</string>
     <string name="main_list_toggle_notification_title">Notificações</string>
     <string name="MainActivity_battery_optimization_title">Otimização da bateria</string>
     <string name="MainActivity_exact_alarm_title">Alarmes e lembretes</string>

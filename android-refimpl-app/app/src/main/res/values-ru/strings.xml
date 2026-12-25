@@ -312,8 +312,6 @@
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Вы хотите отменить передачу этого файла?</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_title">Отменить передачу</string>
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Вы хотите отменить передачу этого файла?</string>
-    <string name="MainActivity_manually_logged_out_true">активировать</string>
-    <string name="MainActivity_manually_logged_out_false">Выйти</string>
     <string name="MainActivity_join_trifa_groupchat">Присоединиться к Инфо-Группе</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">долгое нажатие для записи аудиосообщения</string>
     <string name="layout___audio_roundtrip_test_start">Тест задержки звука</string>

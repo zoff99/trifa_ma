@@ -449,8 +449,6 @@
         <item>16000 Hz</item>
         <item>48000 Hz</item>
     </string-array>
-    <string name="MainActivity_manually_logged_out_true">aktyvuoti</string>
-    <string name="MainActivity_manually_logged_out_false">atsijungti</string>
     <string name="MainActivity_join_trifa_groupchat">Į Info grupę</string>
     <string name="main_list_toggle_notification_title">Pranešimai</string>
     <string name="MainActivity_battery_optimization_title">Baterijos optimizavimas</string>

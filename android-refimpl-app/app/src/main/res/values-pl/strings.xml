@@ -451,8 +451,6 @@
         <item>16000 Hz</item>
         <item>48000 Hz</item>
     </string-array>
-    <string name="MainActivity_manually_logged_out_true">włącz</string>
-    <string name="MainActivity_manually_logged_out_false">wyloguj</string>
     <string name="MainActivity_join_trifa_groupchat">Dołącz do grupy Info</string>
     <string name="main_list_toggle_notification_title">Powiadomienia</string>
     <string name="MainActivity_battery_optimization_title">Optymalizacja baterii</string>

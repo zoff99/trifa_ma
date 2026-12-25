@@ -346,8 +346,6 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Kas tühistada see failiedastus?</string>
     <string name="MainActivity_profile">Profiil</string>
     <string name="MainActivity_settings">Seaded</string>
-    <string name="MainActivity_manually_logged_out_true">aktiveeri</string>
-    <string name="MainActivity_manually_logged_out_false">logi välja</string>
     <string name="MainActivity_join_trifa_groupchat">Liitu Info grupiga</string>
     <string name="MainActivity_maint">Hooldus</string>
     <string name="MainActivity_about">Teave</string>

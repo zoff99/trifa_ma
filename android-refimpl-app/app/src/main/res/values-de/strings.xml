@@ -316,8 +316,6 @@
     <string name="pref_title_notification_show_content">Inhalt in Benachrichtigungen zeigen</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">langes Drücken, um eine Audio-Nachricht aufzunehmen</string>
     <string name="pref_description_notification_show_content">Absender und Nachrichtentext in Benachrichtigungen zeigen. Ausschalten, um Inhalte auf dem Sperrbildschirm zu verbergen.</string>
-    <string name="MainActivity_manually_logged_out_true">aktivieren</string>
-    <string name="MainActivity_manually_logged_out_false">Ausloggen</string>
     <string name="title_activity_export">Export</string>
     <string name="layout___full_export">Voll-Export (alle Daten als Zip)</string>
     <string name="layout___full_import">Voll-Import (alle Daten aus Zip wiederherstellen)</string>

@@ -346,8 +346,6 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">要取消此檔案傳輸嗎？</string>
     <string name="MainActivity_profile">個人文件</string>
     <string name="MainActivity_settings">設定</string>
-    <string name="MainActivity_manually_logged_out_true">啟用</string>
-    <string name="MainActivity_manually_logged_out_false">登出</string>
     <string name="MainActivity_join_trifa_groupchat">加入 Info 群組</string>
     <string name="MainActivity_maint">管理</string>
     <string name="MainActivity_about">關於</string>

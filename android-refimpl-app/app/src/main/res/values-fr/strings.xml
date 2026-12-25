@@ -319,8 +319,6 @@
     <string name="layout___delete_group_system_msgs">Supprimer les messages système</string>
     <string name="pref_description_notification_show_content">Afficher l\'expéditeur et le texte du message dans les notifications. Désactivez pour masquer le contenu sur l\'écran de verrouillage.</string>
     <string name="pref_title_notification_show_content">Contenu des notifications</string>
-    <string name="MainActivity_manually_logged_out_true">activer</string>
-    <string name="MainActivity_manually_logged_out_false">déconnexion</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">Maintenir la touche appuyée pour enregistrer un message audio</string>
     <string name="pref_title_gainprocessing_active">Contrôle auto du gain</string>
     <string name="layout___report_issue">signaler un bogue ou un problème</string>

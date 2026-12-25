@@ -346,8 +346,6 @@
     <string name="MessageListHolder_file_outgoing_cancel_ft_message">Չեղարկե՞լ այս ֆայլի փոխանցումը։</string>
     <string name="MainActivity_profile">Պրոֆիլ</string>
     <string name="MainActivity_settings">Կարգավորումներ</string>
-    <string name="MainActivity_manually_logged_out_true">ակտիվացնել</string>
-    <string name="MainActivity_manually_logged_out_false">դուրս գալ</string>
     <string name="MainActivity_join_trifa_groupchat">Միանալ Info խմբին</string>
     <string name="MainActivity_maint">Տեխնիկական սպասարկում</string>
     <string name="MainActivity_about">Ծրագրի մասին</string>

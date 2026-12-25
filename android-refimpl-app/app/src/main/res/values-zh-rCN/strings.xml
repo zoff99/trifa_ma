@@ -334,8 +334,6 @@
     <string name="layout___delete_group_system_msgs">删除系统消息</string>
     <string name="pref_title_notification_show_content">显示通知内容</string>
     <string name="pref_description_notification_show_content">在通知中显示发送者和消息内容。关闭可在锁屏上隐藏消息内容。</string>
-    <string name="MainActivity_manually_logged_out_true">激活</string>
-    <string name="MainActivity_manually_logged_out_false">退出登录</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">长按录制音频消息</string>
     <string name="pref_description_gainprocessing_active">自动调整麦克风音量，让你的声音保持平稳。如果通话有音频问题，请关闭此项。</string>
     <string name="pref_title_gainprocessing_active">自动增益控制</string>

@@ -478,8 +478,6 @@
     <string name="invite_friend_success">ನಿಮಗೆ ಸ್ನೇಹ ವಿನಂತಿ ಬಂದಿದೆ</string>
     <string name="invite_join_group_success">ನಿಮ್ಮನ್ನು ಗುಂಪಿಗೆ ಆಹ್ವಾನಿಸಲಾಗಿದೆ</string>
     <string name="invite_join_conference_success">ನಿಮ್ಮನ್ನು ಸಮ್ಮೇಳನ ಗುಂಪಿಗೆ ಆಹ್ವಾನಿಸಲಾಗಿದೆ</string>
-    <string name="MainActivity_manually_logged_out_true">ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
-    <string name="MainActivity_manually_logged_out_false">ಲಾಗ್ ಔಟ್</string>
     <string name="MainActivity_join_trifa_groupchat">Info ಗುಂಪಿಗೆ ಸೇರಿ</string>
     <string name="main_list_toggle_notification_title">ಅಧಿಸೂಚನೆಗಳು</string>
     <string name="MainActivity_battery_optimization_title">ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್</string>

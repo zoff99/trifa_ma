@@ -282,8 +282,6 @@
     <string name="layout___delete_group_system_msgs">Excluir mensagens do sistema</string>
     <string name="pref_title_notification_show_content">Mostrar conteúdo das notificações</string>
     <string name="pref_description_notification_show_content">Mostrar remetente e texto da mensagem nas notificações. Desative para esconder o conteúdo na tela de bloqueio.</string>
-    <string name="MainActivity_manually_logged_out_true">ativar</string>
-    <string name="MainActivity_manually_logged_out_false">Desconectar</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">Mantenha pressionado para gravar uma mensagem de áudio</string>
     <string name="pref_description_gainprocessing_active">Ajusta automaticamente o volume do microfone para você soar de forma constante. Se as chamadas tiverem problemas de áudio, desative.</string>
     <string name="title_activity_export">Exportar</string>
