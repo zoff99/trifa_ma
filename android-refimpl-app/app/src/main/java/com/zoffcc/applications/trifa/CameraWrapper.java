@@ -147,6 +147,35 @@ public class CameraWrapper
         callback.cameraHasOpened();
     }
 
+    /** false: there is nothing to switch to. Some devices have only 1 camera, or none. */
+    static boolean has_front_and_back_camera()
+    {
+        boolean has_front = false;
+        boolean has_back = false;
+        try
+        {
+            final int num_cameras = Camera.getNumberOfCameras();
+            for (int i = 0; i < num_cameras; i++)
+            {
+                final Camera.CameraInfo info = new Camera.CameraInfo();
+                Camera.getCameraInfo(i, info);
+                if (info.facing == Camera.CameraInfo.CAMERA_FACING_FRONT)
+                {
+                    has_front = true;
+                }
+                else
+                {
+                    has_back = true;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "has_front_and_back_camera:EE:" + e.getMessage());
+        }
+        return (has_front) && (has_back);
+    }
+
     /** Part of doOpenCamera_wrapper(): opens the front or back camera. */
     private void open_camera_by_facing(final boolean front_camera)
     {

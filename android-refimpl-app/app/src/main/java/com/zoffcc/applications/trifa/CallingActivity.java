@@ -689,7 +689,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             // HINT: also when starting a call ourselves!!
             caller_avatar_view.setVisibility(Callstate.get().audio_call ? View.VISIBLE : View.GONE);
             set_call_action_visible(accept_button, false);
-            set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
+            set_call_action_visible(camera_toggle_button, can_switch_camera());
             set_call_action_visible(mute_button, true);
             update_quality_button_visibility();
             update_quality_button();
@@ -1851,7 +1851,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
                 caller_avatar_view.setVisibility(Callstate.get().audio_call ? View.VISIBLE : View.GONE);
                 set_call_action_visible(accept_button, false);
-                set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
+                set_call_action_visible(camera_toggle_button, can_switch_camera());
                 set_call_action_visible(mute_button, true);
                 update_quality_button_visibility();
                 update_quality_button();
@@ -2234,6 +2234,11 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             e.printStackTrace();
         }
         return null;
+    }
+
+    private static boolean can_switch_camera()
+    {
+        return (!Callstate.get().audio_call) && (CameraWrapper.has_front_and_back_camera());
     }
 
     static void update_camera_button()
@@ -3252,7 +3257,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     caller_avatar_view.setVisibility(
                         Callstate.get().audio_call ? View.VISIBLE : View.GONE);
                     set_call_action_visible(accept_button, false);
-                    set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
+                    set_call_action_visible(camera_toggle_button, can_switch_camera());
                     set_call_action_visible(mute_button, true);
                     update_quality_button_visibility();
                     update_quality_button();
@@ -5173,7 +5178,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                     CallingActivity.caller_avatar_view.setVisibility(
                             Callstate.get().audio_call ? View.VISIBLE : View.GONE);
                     set_call_action_visible(accept_button, false);
-                    set_call_action_visible(camera_toggle_button, !Callstate.get().audio_call);
+                    set_call_action_visible(camera_toggle_button, can_switch_camera());
                     set_call_action_visible(mute_button, true);
                     update_quality_button();
                     update_mute_button();
