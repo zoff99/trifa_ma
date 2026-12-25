@@ -145,25 +145,15 @@
         android:paddingEnd="12dp"
         android:paddingBottom="14dp">
 
-        <!-- "Log out", or "Activate" while you are logged out -->
-        <LinearLayout
+        <!-- log out, or activate while you are logged out. Only an icon: the text
+             is too long for the button in some languages and with large fonts.
+             MainSidebar sets the icon and the tooltip -->
+        <ImageView
             android:id="@+id/main_sidebar_login"
             style="@style/MainSidebarButton"
-            android:background="@drawable/main_sidebar_btn_login_bg">
-
-            <ImageView
-                android:id="@+id/main_sidebar_login_icon"
-                android:layout_width="19dp"
-                android:layout_height="19dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/main_ic_side_log_out" />
-
-            <TextView
-                android:id="@+id/main_sidebar_login_text"
-                style="@style/MainSidebarButtonText"
-                android:text="@string/MainActivity_manually_logged_out_false"
-                android:textColor="@color/main_list_accent" />
-        </LinearLayout>
+            android:background="@drawable/main_sidebar_btn_login_bg"
+            android:scaleType="center"
+            android:src="@drawable/main_ic_side_log_out" />
 
         <LinearLayout
             android:id="@+id/main_sidebar_exit"

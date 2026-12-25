@@ -25,6 +25,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.signature.StringSignatureZ;
@@ -32,6 +33,7 @@ import com.bumptech.glide.signature.StringSignatureZ;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.widget.Toolbar;
+import androidx.appcompat.widget.TooltipCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -130,6 +132,10 @@ final class MainSidebar
             {
                 close();
                 listener.on_entry(v, entry);
+                if (entry == ENTRY_LOGIN_LOGOUT)
+                {
+                    show_login_toast();
+                }
             }
         });
     }
@@ -167,7 +173,7 @@ final class MainSidebar
     // content
     // ------------------------------------------------------------------
 
-    /** Shows your current name, avatar and status, and "Log out" or "Activate". */
+    /** Shows your current name, avatar and status, and the icon to log out or in. */
     void refresh()
     {
         try
@@ -226,18 +232,29 @@ final class MainSidebar
 
     private void show_login_button()
     {
-        final ImageView icon = drawer.findViewById(R.id.main_sidebar_login_icon);
-        final TextView text = drawer.findViewById(R.id.main_sidebar_login_text);
+        final ImageView button = drawer.findViewById(R.id.main_sidebar_login);
+        int icon_res = R.drawable.main_ic_side_log_out;
+        int tip_res = R.string.main_sidebar_log_out_tip;
         if (manually_logged_out)
         {
-            icon.setImageResource(R.drawable.main_ic_side_log_in);
-            text.setText(R.string.MainActivity_manually_logged_out_true);
+            icon_res = R.drawable.main_ic_side_log_in;
+            tip_res = R.string.main_sidebar_log_in_tip;
         }
-        else
+        button.setImageResource(icon_res);
+        // a long press shows the tooltip, a screen reader reads the description
+        TooltipCompat.setTooltipText(button, activity.getString(tip_res));
+        button.setContentDescription(activity.getString(tip_res));
+    }
+
+    /** The button is only an icon: say what it has just done. */
+    private void show_login_toast()
+    {
+        int text_res = R.string.main_sidebar_log_in_done;
+        if (manually_logged_out)
         {
-            icon.setImageResource(R.drawable.main_ic_side_log_out);
-            text.setText(R.string.MainActivity_manually_logged_out_false);
+            text_res = R.string.main_sidebar_log_out_done;
         }
+        Toast.makeText(activity, text_res, Toast.LENGTH_SHORT).show();
     }
 
     // ------------------------------------------------------------------
