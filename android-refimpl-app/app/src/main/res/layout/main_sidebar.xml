@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Main list: the sidebar (MainSidebar). Slides in from the left, below the toolbar.
+     The profile and the entries scroll, the two buttons always stay at the bottom. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_sidebar"
+    android:layout_width="@dimen/chat_peer_panel_width"
+    android:layout_height="match_parent"
+    android:layout_gravity="start"
+    android:background="@color/main_list_surface"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ===== your profile ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/main_sidebar_header"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="16dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <FrameLayout
+                        android:layout_width="61dp"
+                        android:layout_height="61dp">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/main_sidebar_avatar"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:importantForAccessibility="no" />
+
+                        <!-- your own status, the color is set by MainSidebar -->
+                        <View
+                            android:id="@+id/main_sidebar_status_dot"
+                            android:layout_width="15dp"
+                            android:layout_height="15dp"
+                            android:layout_gravity="bottom|end" />
+                    </FrameLayout>
+
+                    <ImageView
+                        android:id="@+id/main_sidebar_edit"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="end"
+                        android:background="@drawable/main_sidebar_edit_bg"
+                        android:contentDescription="@string/MainActivity_profile"
+                        android:scaleType="center"
+                        android:src="@drawable/main_ic_side_edit" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/main_sidebar_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="11dp"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/main_list_on_header"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="Tester" />
+
+                <!-- the start of your public key and your status message -->
+                <TextView
+                    android:id="@+id/main_sidebar_info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/main_sidebar_header_info"
+                    android:textSize="12.5sp"
+                    tools:text="AA94C0" />
+            </LinearLayout>
+
+            <!-- ===== the entries ===== -->
+            <TextView
+                android:id="@+id/main_sidebar_profile"
+                style="@style/MainSidebarEntry"
+                android:layout_marginTop="8dp"
+                android:drawableStart="@drawable/main_ic_side_profile"
+                android:text="@string/MainActivity_profile" />
+
+            <TextView
+                android:id="@+id/main_sidebar_settings"
+                style="@style/MainSidebarEntry"
+                android:drawableStart="@drawable/main_ic_side_settings"
+                android:text="@string/MainActivity_settings" />
+
+            <TextView
+                android:id="@+id/main_sidebar_maintenance"
+                style="@style/MainSidebarEntry"
+                android:drawableStart="@drawable/main_ic_side_maintenance"
+                android:text="@string/MainActivity_maint" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="7dp"
+                android:layout_marginBottom="7dp"
+                android:background="@color/main_list_divider" />
+
+            <TextView
+                android:id="@+id/main_sidebar_join_group"
+                style="@style/MainSidebarEntry"
+                android:drawableStart="@drawable/main_ic_side_join_group"
+                android:text="@string/MainActivity_join_trifa_groupchat" />
+
+            <TextView
+                android:id="@+id/main_sidebar_about"
+                style="@style/MainSidebarEntry"
+                android:drawableStart="@drawable/main_ic_side_about"
+                android:text="@string/MainActivity_about" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ===== the two buttons ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="14dp">
+
+        <!-- "Log out", or "Activate" while you are logged out -->
+        <LinearLayout
+            android:id="@+id/main_sidebar_login"
+            style="@style/MainSidebarButton"
+            android:background="@drawable/main_sidebar_btn_login_bg">
+
+            <ImageView
+                android:id="@+id/main_sidebar_login_icon"
+                android:layout_width="19dp"
+                android:layout_height="19dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/main_ic_side_log_out" />
+
+            <TextView
+                android:id="@+id/main_sidebar_login_text"
+                style="@style/MainSidebarButtonText"
+                android:text="@string/MainActivity_manually_logged_out_false"
+                android:textColor="@color/main_list_accent" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/main_sidebar_exit"
+            style="@style/MainSidebarButton"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/main_sidebar_btn_exit_bg">
+
+            <ImageView
+                android:layout_width="19dp"
+                android:layout_height="19dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/main_ic_side_exit" />
+
+            <TextView
+                style="@style/MainSidebarButtonText"
+                android:text="@string/MainActivity_exit"
+                android:textColor="@color/main_sidebar_exit_text" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
