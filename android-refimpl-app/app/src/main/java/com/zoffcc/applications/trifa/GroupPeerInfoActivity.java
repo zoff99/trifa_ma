@@ -92,6 +92,8 @@ public class GroupPeerInfoActivity extends AppCompatActivity
     {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_group_peer_info);
+        // same color as the header of this screen
+        HelperStatusBar.set_status_bar_color(this, R.color.info_header);
 
         Intent intent = getIntent();
         peer_pubkey = intent.getStringExtra("peer_pubkey");
