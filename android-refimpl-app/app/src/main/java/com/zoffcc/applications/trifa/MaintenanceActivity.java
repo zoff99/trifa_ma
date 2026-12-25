@@ -253,6 +253,8 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         {
             super.onCreate(savedInstanceState);
             setContentView(R.layout.activity_maintenance);
+            // same color as the header of this screen
+            HelperStatusBar.set_status_bar_color(this, R.color.info_header);
 
             log_full_import_state("MaintenanceActivity.onCreate", this,
                                   " saved_instance_state_present=" + (savedInstanceState != null));
