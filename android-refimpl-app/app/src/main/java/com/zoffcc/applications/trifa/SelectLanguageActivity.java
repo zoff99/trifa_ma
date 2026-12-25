@@ -38,6 +38,8 @@ public class SelectLanguageActivity extends ListActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+        // this screen has no header, so use the green of the other screens
+        HelperStatusBar.set_status_bar_color(this, R.color.info_header);
 
         Log.i(TAG, "onCreate:001");
 
