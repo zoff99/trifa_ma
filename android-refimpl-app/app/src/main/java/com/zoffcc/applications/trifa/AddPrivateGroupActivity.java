@@ -48,6 +48,8 @@ public class AddPrivateGroupActivity extends AppCompatActivity
     {
         super.onCreate(savedInstanceState);
         setContentView(layout_id());
+        // same color as the header of this screen
+        HelperStatusBar.set_status_bar_color(this, R.color.info_header);
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
