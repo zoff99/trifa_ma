@@ -8303,8 +8303,8 @@ public class MainActivity extends AppCompatActivity
 
                 // friend wants to unset avatar
                 HelperFriend.del_friend_avatar(HelperFriend.tox_friend_get_public_key__wrapper(friend_number),
-                                               VFS_PREFIX + VFS_FILE_DIR + "/" +
-                                               HelperFriend.tox_friend_get_public_key__wrapper(friend_number) + "/",
+                                               AvatarHelper.friend_avatar_dir(
+                                                       HelperFriend.tox_friend_get_public_key__wrapper(friend_number)),
                                                FRIEND_AVATAR_FILENAME);
 
                 try
@@ -8761,8 +8761,7 @@ public class MainActivity extends AppCompatActivity
                 // Log.i(TAG, "file_recv_chunk:file fully received");
                 flush_and_close_vfs_ft_from_cache(f);
                 HelperGeneric.move_tmp_file_to_real_file(f.path_name, f.file_name,
-                                                         VFS_PREFIX + VFS_FILE_DIR + "/" + f.tox_public_key_string +
-                                                         "/", f.file_name);
+                                                         HelperFiletransfer.received_file_dir(f), f.file_name);
                 long filedb_id = -1;
 
                 if (f.kind != TOX_FILE_KIND_AVATAR.value)
@@ -8794,10 +8793,10 @@ public class MainActivity extends AppCompatActivity
 
                     // we have received an avatar image for a friend. and the filetransfer is complete here
                     HelperFriend.set_friend_avatar(HelperFriend.tox_friend_get_public_key__wrapper(friend_number),
-                                                   VFS_PREFIX + VFS_FILE_DIR + "/" + f.tox_public_key_string + "/",
+                                                   HelperFiletransfer.received_file_dir(f),
                                                    f.file_name, file_id_buffer_hex);
-                    // Log.i(TAG, "file_recv_chunk:kind=avatar:set_friend_avatar:" + VFS_PREFIX + VFS_FILE_DIR + "/" +
-                    //           f.tox_public_key_string + "/" + f.file_name);
+                    // Log.i(TAG, "file_recv_chunk:kind=avatar:set_friend_avatar:" +
+                    //           HelperFiletransfer.received_file_dir(f) + f.file_name);
                 }
                 else
                 {

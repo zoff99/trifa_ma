@@ -204,6 +204,16 @@ public class HelperFiletransfer
         update_single_message_from_messge_id(message.id, true);
     }
 
+    /** @return the VFS directory for a file that was fully received: avatars have their own directory */
+    static String received_file_dir(final Filetransfer ft)
+    {
+        if (ft.kind == ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_AVATAR.value)
+        {
+            return AvatarHelper.friend_avatar_dir(ft.tox_public_key_string);
+        }
+        return VFS_PREFIX + VFS_FILE_DIR + "/" + ft.tox_public_key_string + "/";
+    }
+
     public static String get_incoming_filetransfer_local_filename(String incoming_filename, String friend_pubkey_str)
     {
         String result = TrifaSetPatternActivity.filter_out_specials_from_filepath(incoming_filename);
