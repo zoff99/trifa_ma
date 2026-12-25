@@ -4285,7 +4285,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                         continue;
                     }
                     cameraId = cameraId_iter;
-
+                    // the first one is the main camera, the others are for example wide-angle
+                    break;
                 }
             }
             else
@@ -4299,7 +4300,8 @@ public class GroupMessageListActivity extends AppCompatActivity
                         continue;
                     }
                     cameraId = cameraId_iter;
-
+                    // the first one is the main camera, the others are for example wide-angle
+                    break;
                 }
             }
         }
