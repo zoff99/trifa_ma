@@ -70,4 +70,10 @@
     <!-- unread badge of the main list rows (dark: a bit brighter, with dark text) -->
     <color name="main_list_unread_count">#168574</color>
     <color name="main_list_unread_count_text">#FFFFFF</color>
+    <!-- the sidebar of the main list (MainSidebar) -->
+    <color name="main_sidebar_header">#1A6F67</color>
+    <color name="main_sidebar_header_info">#CCFFFFFF</color>
+    <color name="main_sidebar_btn_line">#E9EDEF</color>
+    <color name="main_sidebar_exit_bg">#FBE9E9</color>
+    <color name="main_sidebar_exit_text">#C62828</color>
 </resources>
