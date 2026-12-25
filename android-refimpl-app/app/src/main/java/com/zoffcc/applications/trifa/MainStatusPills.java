@@ -34,7 +34,7 @@ import androidx.core.widget.ImageViewCompat;
  * Tox network, group chats and the NoSpam warning.
  * <p>
  * Every pill is only one icon on a round background. The color of the pill
- * shows the state (green good, yellow fair or TCP, orange poor, red bad or
+ * shows the state (green good, yellow fair, orange poor, red bad or
  * off, grey unknown or not set up). A tap on a pill opens
  * MainStatusPillSheet, which explains the pill and all its states in words.
  * <p>
@@ -92,7 +92,7 @@ final class MainStatusPills
     static final int PROXY_NONE = 3;
     static final Entry[] PROXY_STATES = {
             new Entry(LEVEL_GOOD, R.drawable.main_ic_pill_proxy, R.string.main_level_proxy_direct, 0),
-            new Entry(LEVEL_FAIR, R.drawable.main_ic_pill_proxy, R.string.main_level_proxy_tcp, 0),
+            new Entry(LEVEL_GOOD, R.drawable.main_ic_pill_proxy, R.string.main_level_proxy_tcp, 0),
             new Entry(LEVEL_BAD, R.drawable.main_ic_pill_proxy, R.string.chat_offline, 0),
             new Entry(LEVEL_NONE, R.drawable.main_ic_pill_proxy, R.string.main_level_proxy_none, 0)};
 
@@ -241,7 +241,8 @@ final class MainStatusPills
     /**
      * Toxproxy pill. The old code passes the color it used for the icon:
      * green = online (UDP), yellow = online (TCP), red = offline, grey = no
-     * Toxproxy set up.
+     * Toxproxy set up. These old colors only tell the state. How the pill looks
+     * is in PROXY_STATES: there UDP and TCP are both green.
      */
     static void show_proxy(final ImageView pill, final int old_color)
     {
