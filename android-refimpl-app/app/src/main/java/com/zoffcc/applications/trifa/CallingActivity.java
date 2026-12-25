@@ -152,7 +152,6 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     private static final int SDK_O_MR1 = 27;
     private static final int QUALITY_COUNT = 3;
     private static final int DRAG_THRESH_NUM = 3;
-    private static final int YUV420_NUM = 3;
     private static final int TOP_LINE_3 = 3;
     private static final int SDK_P = 28;
     private static final int SDK_R = 30;
@@ -360,6 +359,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
     final static int IFRAME_INTERVAL_START = 1;          // n seconds between I-frames
     private static MediaCodec.BufferInfo mBufferInfo;
     private static MediaCodec mEncoder;
+    // where the encoder wants the Y and the UV plane
+    private static VideoEncoderLayout video_encoder_layout = null;
     private static MediaPlayer mMediaPlayer = null;
     private static MediaFormat video_encoder_format = null;
     private static int video_encoder_width = ENC_W_INIT; // start a dummy start value, DO NOT CHANGE
@@ -5232,15 +5233,13 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
                         BUFFER_DEQUEUE_FEEDER_TIMEOUT_US); // This method will return immediately if timeoutUs == 0
                 if (inputBufferIndex >= 0)
                 {
-                    int validLength = frame_width_px * frame_height_px * YUV420_NUM / 2;
+                    /* Get input buffer and fill it with our input */
+                    ByteBuffer inputBuffer = mEncoder.getInputBuffer(inputBufferIndex);
+                    final int validLength = video_encoder_layout.put_frame(inputBuffer, buf, frame_width_px, frame_height_px);
                     if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
                     {
                         Log.i(DEBUG_VIDEO_CAPTURE_TAG, "feed_h264_encoder:inputBufferIndex=" + inputBufferIndex + " queuing validLength=" + validLength + " buf.length=" + buf.length + " ptsUsec=" + computePresentationTime(pts));
                     }
-                    /* Get input buffer and fill it with our input */
-                    ByteBuffer inputBuffer = mEncoder.getInputBuffer(inputBufferIndex);
-                    inputBuffer.clear();
-                    inputBuffer.put(buf, 0, validLength);
                     /* Enqueue buffer */
                     // Log.d(TAG, "feed_h264_encoder:Enqueued input index: " + inputBufferIndex);
 
@@ -5729,6 +5728,7 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
 
             mEncoder.configure(video_encoder_format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
             mEncoder.start();
+            video_encoder_layout = VideoEncoderLayout.read_from(mEncoder, video_encoder_width, video_encoder_height);
             if (MainActivity.DEBUG_VIDEO_CAPTURE_SEND)
             {
                 Log.i(DEBUG_VIDEO_CAPTURE_TAG, "prepareEncoder:mEncoder.configure and start done selectedColorFormat=" + selectedColorFormat);
