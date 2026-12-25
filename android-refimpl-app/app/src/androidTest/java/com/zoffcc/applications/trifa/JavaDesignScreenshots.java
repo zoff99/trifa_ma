@@ -59,6 +59,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom;
 import static androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
+import static androidx.test.espresso.matcher.ViewMatchers.withContentDescription;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withParent;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
@@ -256,6 +257,8 @@ public class JavaDesignScreenshots
         tour_main_list_more();
         go_to_main_list();
         tour_chat_background();
+        go_to_main_list();
+        tour_main_sidebar();
 
         Log.i(TAG, "design screenshot tour finished");
     }
@@ -1641,6 +1644,49 @@ public class JavaDesignScreenshots
             public void run()
             {
                 ChatBackground.remove_photo(getTargetContext());
+            }
+        });
+    }
+
+    /** The sidebar of the main list, in light and dark mode. */
+    private void tour_main_sidebar()
+    {
+        shot_main_sidebar("main_sidebar");
+
+        step("dark: switch on, main sidebar", new Step()
+        {
+            @Override
+            public void run()
+            {
+                set_night_mode(AppCompatDelegate.MODE_NIGHT_YES);
+            }
+        });
+        go_to_main_list();
+        shot_main_sidebar("dark_main_sidebar");
+
+        step("dark: switch off again", new Step()
+        {
+            @Override
+            public void run()
+            {
+                set_night_mode(AppCompatDelegate.MODE_NIGHT_NO);
+            }
+        });
+    }
+
+    private void shot_main_sidebar(final String what)
+    {
+        step(what, new Step()
+        {
+            @Override
+            public void run()
+            {
+                // the button with three lines opens the sidebar, and closes it again
+                onView(withContentDescription(R.string.main_sidebar_menu)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
+                shot(what);
+                onView(withContentDescription(R.string.main_sidebar_menu)).perform(click());
+                wait_(WAIT_SHORT_SECONDS);
             }
         });
     }
