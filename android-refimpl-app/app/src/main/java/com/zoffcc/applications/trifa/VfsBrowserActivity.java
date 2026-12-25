@@ -38,6 +38,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.l4digital.fastscroll.FastScrollRecyclerView;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -118,6 +119,11 @@ public class VfsBrowserActivity extends AppCompatActivity
     private final LinkedHashMap<String, VfsEntry> selected_entries = new LinkedHashMap<>();
     private int current_tab = TAB_FOLDERS;
     private String current_dir = ROOT_PATH;
+    // where a folder row was in the list when it was opened: folder path -> pixels from the
+    // top of the list. "back" scrolls this row to the same place again
+    private final HashMap<String, Integer> opened_dir_row_tops = new HashMap<>();
+    // the row to scroll to when the folder is loaded, or null to start at the top
+    private String scroll_to_path = null;
     private List<VfsEntry> folder_entries = new ArrayList<>();
     private VfsScanner.Snapshot scan_snapshot = null;
 
@@ -410,7 +416,7 @@ public class VfsBrowserActivity extends AppCompatActivity
         }
         else if ((current_tab == TAB_FOLDERS) && (!current_dir.equals(ROOT_PATH)))
         {
-            load_dir(parent_of(current_dir));
+            go_up_one_dir();
         }
         else
         {
@@ -428,6 +434,65 @@ public class VfsBrowserActivity extends AppCompatActivity
         return path.substring(0, slash);
     }
 
+    /** Back to the folder above. The list is scrolled to the folder that we just left. */
+    private void go_up_one_dir()
+    {
+        final String left_dir = current_dir;
+        load_dir(parent_of(left_dir));
+        scroll_to_path = left_dir;
+    }
+
+    private void remember_row_top(final VfsEntry entry)
+    {
+        try
+        {
+            final View row = list_view.getLayoutManager().findViewByPosition(adapter.get_items().indexOf(entry));
+            if (row != null)
+            {
+                opened_dir_row_tops.put(entry.path, row.getTop());
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "remember_row_top:EE:" + e.getMessage());
+        }
+    }
+
+    /** Finds the row by its path: this also works if the list was sorted or filtered differently before. */
+    private void scroll_to_left_dir()
+    {
+        try
+        {
+            final String path = scroll_to_path;
+            scroll_to_path = null;
+            if ((path == null) || (current_tab != TAB_FOLDERS))
+            {
+                return;
+            }
+
+            final Integer saved_top = opened_dir_row_tops.remove(path);
+            int row_top = 0;
+            if (saved_top != null)
+            {
+                row_top = saved_top;
+            }
+
+            final List<VfsEntry> rows = adapter.get_items();
+            for (int i = 0; i < rows.size(); i++)
+            {
+                if (rows.get(i).path.equals(path))
+                {
+                    ((LinearLayoutManager) list_view.getLayoutManager()).scrollToPositionWithOffset(i, row_top);
+                    return;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "scroll_to_left_dir:EE:" + e.getMessage());
+        }
+    }
+
     private void handle_entry_click(VfsEntry entry)
     {
         if (!selected_entries.isEmpty())
@@ -442,6 +507,7 @@ public class VfsBrowserActivity extends AppCompatActivity
 
         if (entry.is_dir)
         {
+            remember_row_top(entry);
             load_dir(entry.path);
         }
         else
@@ -1079,6 +1145,7 @@ public class VfsBrowserActivity extends AppCompatActivity
         }
 
         current_dir = path;
+        scroll_to_path = null;
         folder_entries = new ArrayList<>();
         dir_loading = true;
         dir_loading_text = getString(R.string.vfs_loading_dir_start);
@@ -1102,6 +1169,7 @@ public class VfsBrowserActivity extends AppCompatActivity
                 dir_loading = false;
                 folder_entries = entries;
                 apply_current_list();
+                scroll_to_left_dir();
                 update_status_row();
             }
 
@@ -1331,7 +1399,7 @@ public class VfsBrowserActivity extends AppCompatActivity
         else if (!current_dir.equals(ROOT_PATH))
         {
             // stop reading this folder and go back to the one above
-            load_dir(parent_of(current_dir));
+            go_up_one_dir();
         }
     }
 
