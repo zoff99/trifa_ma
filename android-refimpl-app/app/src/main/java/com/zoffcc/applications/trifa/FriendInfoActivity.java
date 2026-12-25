@@ -115,6 +115,12 @@ public class FriendInfoActivity extends AppCompatActivity
 
         bindFriendAvatarImage(d1);
 
+        // a tap on the avatar shows it in full screen
+        profile_icon.setOnClickListener(v ->
+        {
+            AvatarViewerActivity.show(FriendInfoActivity.this, get_vfs_image_filename_friend_avatar(friendnum),
+                                      mynick.getText().toString());
+        });
     }
 
     /** Part of onCreate(): finds the views and sizes the avatar. */

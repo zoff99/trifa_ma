@@ -43,6 +43,7 @@
                      already shown by the dot and the text below the name. -->
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/fi_profile_icon"
+                    android:contentDescription="@string/chat_avatar"
                     android:layout_width="@dimen/info_avatar"
                     android:layout_height="@dimen/info_avatar"
                     android:src="@mipmap/ic_launcher_round"
