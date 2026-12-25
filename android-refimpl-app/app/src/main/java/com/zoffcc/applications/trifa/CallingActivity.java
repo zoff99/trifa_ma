@@ -3646,6 +3646,14 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
         Log.i(TAG, "cameraHasOpened:**************** CAMERA OPEN ****************");
         Log.i(TAG, "cameraHasOpened:**************** CAMERA OPEN ****************");
         Callstate.get().camera_opened = true;
+        runOnUiThread(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                update_camera_button();
+            }
+        });
         try
         {
             SurfaceHolder holder = cameraSurfacePreview.getSurfaceHolder();

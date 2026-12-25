@@ -129,22 +129,19 @@ public class CameraWrapper
 
         if (mCamera == null)
         {
-            try
-            {
-                Log.d(TAG, "doOpenCamera_wrapper:this_camera (" + front_camera + ") type found; opening default");
-                mCamera = Camera.open();    // opens first back-facing camera
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-                mCamera = null;
-            }
+            // some devices only have a front camera, or only a back camera
+            Log.i(TAG, "doOpenCamera_wrapper:front_camera=" + front_camera + " not possible, trying the other side");
+            open_camera_by_facing(!front_camera);
         }
 
         if (mCamera == null)
         {
             throw new RuntimeException("doOpenCamera_wrapper:Unable to open camera");
         }
+
+        // remember the camera that is really open, not the one that was wanted
+        final boolean front_is_open = (cameraInfo.facing == Camera.CameraInfo.CAMERA_FACING_FRONT);
+        CallingActivity.active_camera_type = front_is_open ? CallingActivity.FRONT_CAMERA_USED : CallingActivity.BACK_CAMERA_USED;
 
         Log.i(TAG, "doOpenCamera_wrapper:Camera open finished");
         callback.cameraHasOpened();
