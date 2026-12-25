@@ -38,20 +38,20 @@
                     android:layout_height="wrap_content">
 
                     <FrameLayout
-                        android:layout_width="61dp"
-                        android:layout_height="61dp">
+                        android:layout_width="77dp"
+                        android:layout_height="77dp">
 
                         <de.hdodenhof.circleimageview.CircleImageView
                             android:id="@+id/main_sidebar_avatar"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:importantForAccessibility="no" />
+                            android:layout_width="76dp"
+                            android:layout_height="76dp"
+                            android:contentDescription="@string/MainActivity_profile" />
 
                         <!-- your own status, the color is set by MainSidebar -->
                         <View
                             android:id="@+id/main_sidebar_status_dot"
-                            android:layout_width="15dp"
-                            android:layout_height="15dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:layout_gravity="bottom|end" />
                     </FrameLayout>
 

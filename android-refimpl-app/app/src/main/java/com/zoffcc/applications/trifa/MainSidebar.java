@@ -74,7 +74,7 @@ final class MainSidebar
     // the line around the status dot, in the color of the header
     private static final float DOT_LINE_DP = 2f;
 
-    /** Called when the user taps an entry, a button or the pencil. */
+    /** Called when the user taps an entry, a button, the avatar or the pencil. */
     interface Listener
     {
         void on_entry(View view, int entry);
@@ -112,6 +112,7 @@ final class MainSidebar
             }
         });
 
+        setup_tap(R.id.main_sidebar_avatar, ENTRY_PROFILE);
         setup_tap(R.id.main_sidebar_edit, ENTRY_PROFILE);
         setup_tap(R.id.main_sidebar_profile, ENTRY_PROFILE);
         setup_tap(R.id.main_sidebar_settings, ENTRY_SETTINGS);
