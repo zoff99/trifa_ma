@@ -172,6 +172,8 @@ public class VfsBrowserActivity extends AppCompatActivity
             return;
         }
         setContentView(R.layout.activity_vfs_browser);
+        // same color as the header of this screen
+        HelperStatusBar.set_status_bar_color(this, R.color.main_list_header);
 
         total_text = findViewById(R.id.vfs_total_text);
         total_files_text = findViewById(R.id.vfs_total_files);
