@@ -4079,8 +4079,8 @@ public class CallingActivity extends AppCompatActivity implements CameraWrapper.
             // Log.i(TAG, "onSensorChanged:value=" + event.values[0] + " max=" + proximity_sensor.getMaximumRange());
             if (event.values[0] < proximity_sensor.getMaximumRange())
             {
-                // close to ear
-                if (Callstate.get().audio_speaker == true)
+                // close to ear. in a video call the screen, the speaker and our video stay on
+                if ((Callstate.get().audio_call) && (Callstate.get().audio_speaker == true))
                 {
                     Log.i(TAG, "AUDIOROUTE:onSensorChanged:--> EAR");
 
