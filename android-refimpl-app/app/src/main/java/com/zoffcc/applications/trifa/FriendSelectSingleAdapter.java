@@ -57,8 +57,6 @@ import static com.zoffcc.applications.trifa.HelperRelay.get_relay_for_friend;
 import static com.zoffcc.applications.trifa.AvatarHelper.create_avatar_identicon_for_pubkey;
 import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.FRIEND_AVATAR_FILENAME;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_FILE_DIR;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_PREFIX;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE;
 
 public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
@@ -341,7 +339,7 @@ public class FriendSelectSingleAdapter extends RecyclerView.Adapter<RecyclerView
                     create_avatar_identicon_for_pubkey(fl.tox_public_key_string);
 
                     // -- ok, now try to show the avtar icon again --
-                    String new_avatar_pathname = VFS_PREFIX + VFS_FILE_DIR + "/" + fl.tox_public_key_string + "/";
+                    String new_avatar_pathname = AvatarHelper.friend_avatar_dir(fl.tox_public_key_string);
                     String new_avatar_filename = FRIEND_AVATAR_FILENAME;
                     f1 = null;
                     try

@@ -25,7 +25,7 @@ import static com.zoffcc.applications.trifa.HelperFriend.tox_friend_by_public_ke
 import static com.zoffcc.applications.trifa.MainActivity.VFS_ENCRYPT;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_FT_DIRECTION.TRIFA_FT_DIRECTION_OUTGOING;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.FRIEND_AVATAR_FILENAME;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_FILE_DIR;
+import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_FRIEND_AVATAR_DIR;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_OWN_AVATAR_DIR;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_OWN_AVATAR_DIR_FILENAME_WITH_EXTENSION;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_PREFIX;
@@ -171,6 +171,12 @@ public class AvatarHelper
         VfsFiles.delete_vfs_file(VFS_PREFIX + VFS_OWN_AVATAR_DIR + "/", VFS_OWN_AVATAR_DIR_FILENAME_WITH_EXTENSION);
     }
 
+    /** @return the VFS directory where the avatar of this friend is saved, with a "/" at the end */
+    static String friend_avatar_dir(final String pubkey)
+    {
+        return VFS_PREFIX + VFS_FRIEND_AVATAR_DIR + pubkey + "/";
+    }
+
     /** Creates the identicon for this friend and saves it as the avatar of the friend. */
     static void create_avatar_identicon_for_pubkey(final String pubkey)
     {
@@ -180,7 +186,7 @@ public class AvatarHelper
             {
                 final Bitmap bitmap = Identicon.create_bitmap(
                         pubkey.substring(0, (ToxVars.TOX_PUBLIC_KEY_SIZE * 2)));
-                final String path_name = VFS_PREFIX + VFS_FILE_DIR + "/" + pubkey + "/";
+                final String path_name = friend_avatar_dir(pubkey);
                 save_avatar_bitmap(bitmap, path_name, FRIEND_AVATAR_FILENAME, pubkey);
             }
         }

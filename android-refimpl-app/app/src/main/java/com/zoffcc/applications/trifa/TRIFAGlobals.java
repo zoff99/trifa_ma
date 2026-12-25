@@ -151,6 +151,7 @@ public class TRIFAGlobals
     final static String VFS_TMP_FILE_DIR = "/tempdir/files/";
     // final static String VFS_TMP_AVATAR_DIR = "/avatar_tempdir/files/"; // TODO: avatar should get their own directory!
     final static String VFS_FILE_DIR = "/datadir/files/";
+    final static String VFS_FRIEND_AVATAR_DIR = "/datadir/avatars/";
     final static String VFS_OWN_AVATAR_DIR = "/datadir/myavatar/";
     final static String VFS_OWN_AVATAR_DIR_FILE_EXTENSION = ".png";
     final static String VFS_OWN_AVATAR_DIR_FILENAME_NO_EXTENSION = "avatar";

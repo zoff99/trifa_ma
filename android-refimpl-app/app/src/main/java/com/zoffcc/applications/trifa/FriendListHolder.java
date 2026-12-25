@@ -89,8 +89,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.LOGFRIEND_ON_STARTUP_DO
 import static com.zoffcc.applications.trifa.TRIFAGlobals.LOGFRIEND_TOXID_DB_KEY;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.LOG_FRIEND_TOXID;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.ONE_HOUR_IN_MS;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_FILE_DIR;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.VFS_PREFIX;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONFERENCE_TYPE.TOX_CONFERENCE_TYPE_AV;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONFERENCE_TYPE.TOX_CONFERENCE_TYPE_TEXT;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CONNECTION.TOX_CONNECTION_NONE;
@@ -413,7 +411,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
                     // -- ok, now try to show the avtar icon again --
 
-                    String new_avatar_pathname = VFS_PREFIX + VFS_FILE_DIR + "/" + fl.tox_public_key_string + "/";
+                    String new_avatar_pathname = AvatarHelper.friend_avatar_dir(fl.tox_public_key_string);
                     String new_avatar_filename = FRIEND_AVATAR_FILENAME;
                     f1 = null;
                     try
