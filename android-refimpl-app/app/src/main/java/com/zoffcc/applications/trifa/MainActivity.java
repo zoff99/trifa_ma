@@ -2188,6 +2188,12 @@ public class MainActivity extends AppCompatActivity
             }
         }
 
+        // the friend avatars have their own VFS directory now. do this before Tox uses them
+        if (!TOX_SERVICE_STARTED)
+        {
+            FriendAvatarMigration.move_avatars_once();
+        }
+
         // cleanup temp dirs --------
         if (!TOX_SERVICE_STARTED)
         {
