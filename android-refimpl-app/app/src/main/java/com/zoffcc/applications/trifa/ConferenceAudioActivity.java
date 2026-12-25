@@ -234,6 +234,8 @@ public class ConferenceAudioActivity extends AppCompatActivity
             dha = new DetectHeadset(this);
 
             setContentView(R.layout.activity_conference_audio);
+            // same color as the header of this screen
+            HelperStatusBar.set_status_bar_color(this, R.color.info_header);
 
             conference_audio_activity = this;
 
