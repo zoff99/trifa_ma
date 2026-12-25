@@ -147,6 +147,7 @@
     <string name="MainActivity_maint">Техническое обслуживание</string>
     <string name="MainActivity_about">О программе</string>
     <string name="MainActivity_exit">Выход</string>
+    <string name="main_sidebar_menu">Меню</string>
     <string name="MainActivity_available">Доступен</string>
     <string name="MainActivity_away">Отошёл</string>
     <string name="MainActivity_busy">Занят</string>

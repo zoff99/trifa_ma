@@ -79,6 +79,7 @@
     <string name="MainActivity_join_trifa_groupchat">செய்தி குழுவில் சேரவும்</string>
     <string name="MainActivity_about">பற்றி</string>
     <string name="MainActivity_exit">வெளியேறு</string>
+    <string name="main_sidebar_menu">பட்டி</string>
     <string name="MainActivity_available">கிடைக்கிறது</string>
     <string name="MainActivity_away">வெளியே</string>
     <string name="MainActivity_busy">பிசியாக</string>

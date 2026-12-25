@@ -164,6 +164,7 @@
     <string name="MainActivity_maint">ನಿರ್ವಹಣೆ</string>
     <string name="MainActivity_about">ನಮ್ಮ ಬಗ್ಗೆ</string>
     <string name="MainActivity_exit">ನಿರ್ಗಮನ</string>
+    <string name="main_sidebar_menu">ಮೆನು</string>
     <string name="MainActivity_available">ಇರುವೆ</string>
     <string name="MainActivity_away">ದೂರವಿರುವೆ</string>
     <string name="MainActivity_busy">ನಿರತನಾಗಿರುವೆ</string>

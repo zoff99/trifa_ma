@@ -145,6 +145,7 @@
     <string name="pref_title_new_message_notifications">Powiadomienia o nowej wiadomości</string>
     <string name="MainActivity_maint">Konserwacja</string>
     <string name="MainActivity_exit">Wyjście</string>
+    <string name="main_sidebar_menu">Menu</string>
     <string name="MainActivity_new_noti_token_dialog_text">Otrzymano nowy token powiadomień. Używać tego tokena\?</string>
     <string name="invite_join_conference_success">Zostałeś zaproszony do Grupy Konferencyjnej</string>
     <string name="layout___set_app_language">ustaw język Aplikacji</string>

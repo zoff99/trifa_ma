@@ -144,6 +144,7 @@
     <string name="MainActivity_maint">Wartung</string>
     <string name="MainActivity_about">Über</string>
     <string name="MainActivity_exit">Beenden</string>
+    <string name="main_sidebar_menu">Menü</string>
     <string name="MainActivity_available">Verfügbar</string>
     <string name="MainActivity_away">Weg</string>
     <string name="MainActivity_busy">Beschäftigt</string>

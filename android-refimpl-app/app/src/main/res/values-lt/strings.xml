@@ -82,6 +82,7 @@
     <string name="MainActivity_busy">Užsimėmęs /-usi</string>
     <string name="MainActivity_away">Pasišalinęs /-usi</string>
     <string name="MainActivity_exit">Išeiti</string>
+    <string name="main_sidebar_menu">Meniu</string>
     <string name="MainActivity_about">Apie</string>
     <string name="MainActivity_maint">Palaikymas</string>
     <string name="MainActivity_settings">Nustatymai</string>

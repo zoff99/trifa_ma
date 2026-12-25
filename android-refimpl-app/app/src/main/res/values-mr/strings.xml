@@ -352,6 +352,7 @@
     <string name="MainActivity_maint">देखभाल</string>
     <string name="MainActivity_about">बद्दल</string>
     <string name="MainActivity_exit">बाहेर</string>
+    <string name="main_sidebar_menu">मेनू</string>
     <string name="MainActivity_available">उपलब्ध</string>
     <string name="MainActivity_away">दूर</string>
     <string name="MainActivity_busy">व्यस्त</string>

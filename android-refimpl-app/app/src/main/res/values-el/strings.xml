@@ -164,6 +164,7 @@
     <string name="MainActivity_away">Εκτός</string>
     <string name="MainActivity_available">Διαθέσιμο</string>
     <string name="MainActivity_exit">Έξοδος</string>
+    <string name="main_sidebar_menu">Μενού</string>
     <string name="MainActivity_about">Σχετικά</string>
     <string name="MainActivity_maint">Συντήρηση</string>
     <string name="MainActivity_settings">Ρυθμίσεις</string>

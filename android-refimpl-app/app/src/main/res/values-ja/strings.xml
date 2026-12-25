@@ -353,6 +353,7 @@
     <string name="MainActivity_maint">メンテナンス</string>
     <string name="MainActivity_about">情報</string>
     <string name="MainActivity_exit">終了</string>
+    <string name="main_sidebar_menu">メニュー</string>
     <string name="MainActivity_available">オンライン</string>
     <string name="MainActivity_away">離席中</string>
     <string name="MainActivity_busy">取込み中</string>

@@ -147,6 +147,7 @@
     <string name="MainActivity_maint">Entretien</string>
     <string name="MainActivity_about">À propos de</string>
     <string name="MainActivity_exit">Quitter</string>
+    <string name="main_sidebar_menu">Menu</string>
     <string name="MainActivity_available">Disponible</string>
     <string name="MainActivity_away">Absent</string>
     <string name="MainActivity_busy">Occupé</string>

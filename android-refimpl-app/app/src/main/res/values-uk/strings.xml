@@ -356,6 +356,7 @@
     <string name="MainActivity_maint">Обслуговування</string>
     <string name="MainActivity_about">Про</string>
     <string name="MainActivity_exit">Вихід</string>
+    <string name="main_sidebar_menu">Меню</string>
     <string name="MainActivity_available">Доступний</string>
     <string name="MainActivity_away">Відійшов</string>
     <string name="MainActivity_busy">Зайнятий</string>

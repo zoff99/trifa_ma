@@ -29,6 +29,7 @@
     <string name="MainActivity_yes_button">ja</string>
     <string name="title_activity_conferencepeerinfo">Info om likemann</string>
     <string name="MainActivity_exit">Avslutt</string>
+    <string name="main_sidebar_menu">Meny</string>
     <string name="pref_description_global_font_size">Velg skriftstørrelse</string>
     <string name="title_activity_maintenance">Vedlikehold</string>
     <string name="pref_title_ringtone">Ringetone</string>

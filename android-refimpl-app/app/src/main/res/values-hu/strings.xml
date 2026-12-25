@@ -200,6 +200,7 @@
     <string name="MainActivity_maint">Karbantartás</string>
     <string name="MainActivity_about">Névjegy</string>
     <string name="MainActivity_exit">Kilépés</string>
+    <string name="main_sidebar_menu">Menü</string>
     <string name="MainActivity_available">Elérhető</string>
     <string name="MainActivity_away">Távol</string>
     <string name="MainActivity_busy">Elfoglalt</string>

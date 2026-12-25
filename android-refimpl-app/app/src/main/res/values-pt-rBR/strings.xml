@@ -61,6 +61,7 @@
     <string name="MainActivity_away">Ausente</string>
     <string name="MainActivity_available">Disponível</string>
     <string name="MainActivity_exit">Sair</string>
+    <string name="main_sidebar_menu">Menu</string>
     <string name="MainActivity_about">Sobre</string>
     <string name="MainActivity_maint">Manutenção</string>
     <string name="MainActivity_settings">Configurações</string>

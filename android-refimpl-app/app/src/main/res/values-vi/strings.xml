@@ -352,6 +352,7 @@
     <string name="MainActivity_maint">Bảo trì</string>
     <string name="MainActivity_about">Giới thiệu</string>
     <string name="MainActivity_exit">Thoát</string>
+    <string name="main_sidebar_menu">Trình đơn</string>
     <string name="MainActivity_available">Sẵn sàng</string>
     <string name="MainActivity_away">Vắng mặt</string>
     <string name="MainActivity_busy">Bận</string>

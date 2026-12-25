@@ -120,6 +120,7 @@
     <string name="MainActivity_maint">Техническо обслужване</string>
     <string name="MainActivity_about">Относно</string>
     <string name="MainActivity_exit">Изход</string>
+    <string name="main_sidebar_menu">Меню</string>
     <string name="MainActivity_available">Наличен</string>
     <string name="MainActivity_away">Отсъства</string>
     <string name="MainActivity_busy">Зает</string>

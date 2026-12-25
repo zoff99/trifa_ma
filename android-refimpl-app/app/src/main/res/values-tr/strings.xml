@@ -144,6 +144,7 @@
     <string name="MainActivity_maint">Bakım</string>
     <string name="MainActivity_about">Hakkında</string>
     <string name="MainActivity_exit">Çıkış</string>
+    <string name="main_sidebar_menu">Menü</string>
     <string name="MainActivity_available">Müsait</string>
     <string name="MainActivity_away">Uzakta</string>
     <string name="MainActivity_busy">Meşgul</string>

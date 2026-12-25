@@ -352,6 +352,7 @@
     <string name="MainActivity_maint">Hooldus</string>
     <string name="MainActivity_about">Teave</string>
     <string name="MainActivity_exit">Välju</string>
+    <string name="main_sidebar_menu">Menüü</string>
     <string name="MainActivity_available">Saadaval</string>
     <string name="MainActivity_away">Eemal</string>
     <string name="MainActivity_busy">Hõivatud</string>

@@ -144,6 +144,7 @@
     <string name="MainActivity_maint">Underhåll</string>
     <string name="MainActivity_about">Om</string>
     <string name="MainActivity_exit">Avsluta</string>
+    <string name="main_sidebar_menu">Meny</string>
     <string name="MainActivity_available">Tillgängliga</string>
     <string name="MainActivity_away">Borta</string>
     <string name="MainActivity_busy">Upptagen</string>

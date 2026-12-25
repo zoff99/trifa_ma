@@ -147,6 +147,7 @@
     <string name="MainActivity_maint">نگهداری</string>
     <string name="MainActivity_about">در باره</string>
     <string name="MainActivity_exit">خروج</string>
+    <string name="main_sidebar_menu">منو</string>
     <string name="MainActivity_available">در دسترس</string>
     <string name="MainActivity_away">غایب</string>
     <string name="MainActivity_busy">مشغول</string>

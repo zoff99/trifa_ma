@@ -352,6 +352,7 @@
     <string name="MainActivity_maint">Onderhoud</string>
     <string name="MainActivity_about">Over</string>
     <string name="MainActivity_exit">Afsluiten</string>
+    <string name="main_sidebar_menu">Menu</string>
     <string name="MainActivity_available">Beschikbaar</string>
     <string name="MainActivity_away">Afwezig</string>
     <string name="MainActivity_busy">Bezet</string>
