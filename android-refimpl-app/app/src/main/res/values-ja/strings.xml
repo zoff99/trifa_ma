@@ -354,6 +354,10 @@
     <string name="MainActivity_about">情報</string>
     <string name="MainActivity_exit">終了</string>
     <string name="main_sidebar_menu">メニュー</string>
+    <string name="main_sidebar_log_out_tip">ログアウト(オフラインにする)</string>
+    <string name="main_sidebar_log_in_tip">有効化(再びオンラインにする)</string>
+    <string name="main_sidebar_log_out_done">ログアウトしました</string>
+    <string name="main_sidebar_log_in_done">有効になりました</string>
     <string name="MainActivity_available">オンライン</string>
     <string name="MainActivity_away">離席中</string>
     <string name="MainActivity_busy">取込み中</string>

@@ -353,6 +353,10 @@
     <string name="MainActivity_about">Ծրագրի մասին</string>
     <string name="MainActivity_exit">Ելք</string>
     <string name="main_sidebar_menu">Ցանկ</string>
+    <string name="main_sidebar_log_out_tip">Դուրս գալ (անցնել անցանց)</string>
+    <string name="main_sidebar_log_in_tip">Ակտիվացնել (կրկին առցանց)</string>
+    <string name="main_sidebar_log_out_done">Դուրս եկաք</string>
+    <string name="main_sidebar_log_in_done">Ակտիվացված է</string>
     <string name="MainActivity_available">Հասանելի</string>
     <string name="MainActivity_away">Բացակա</string>
     <string name="MainActivity_busy">Զբաղված</string>

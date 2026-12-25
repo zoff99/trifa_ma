@@ -165,6 +165,10 @@
     <string name="MainActivity_available">Διαθέσιμο</string>
     <string name="MainActivity_exit">Έξοδος</string>
     <string name="main_sidebar_menu">Μενού</string>
+    <string name="main_sidebar_log_out_tip">Αποσύνδεση (εκτός σύνδεσης)</string>
+    <string name="main_sidebar_log_in_tip">Ενεργοποίηση (ξανά σε σύνδεση)</string>
+    <string name="main_sidebar_log_out_done">Αποσυνδεθήκατε</string>
+    <string name="main_sidebar_log_in_done">Ενεργοποιήθηκε</string>
     <string name="MainActivity_about">Σχετικά</string>
     <string name="MainActivity_maint">Συντήρηση</string>
     <string name="MainActivity_settings">Ρυθμίσεις</string>

@@ -148,6 +148,10 @@
     <string name="MainActivity_about">در باره</string>
     <string name="MainActivity_exit">خروج</string>
     <string name="main_sidebar_menu">منو</string>
+    <string name="main_sidebar_log_out_tip">خروج (آفلاین شدن)</string>
+    <string name="main_sidebar_log_in_tip">فعال‌سازی (آنلاین شدن دوباره)</string>
+    <string name="main_sidebar_log_out_done">خارج شدید</string>
+    <string name="main_sidebar_log_in_done">فعال شد</string>
     <string name="MainActivity_available">در دسترس</string>
     <string name="MainActivity_away">غایب</string>
     <string name="MainActivity_busy">مشغول</string>

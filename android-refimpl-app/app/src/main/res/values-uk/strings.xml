@@ -357,6 +357,10 @@
     <string name="MainActivity_about">Про</string>
     <string name="MainActivity_exit">Вихід</string>
     <string name="main_sidebar_menu">Меню</string>
+    <string name="main_sidebar_log_out_tip">Вийти (відключитися від мережі)</string>
+    <string name="main_sidebar_log_in_tip">Активувати (знову в мережі)</string>
+    <string name="main_sidebar_log_out_done">Ви вийшли</string>
+    <string name="main_sidebar_log_in_done">Активовано</string>
     <string name="MainActivity_available">Доступний</string>
     <string name="MainActivity_away">Відійшов</string>
     <string name="MainActivity_busy">Зайнятий</string>

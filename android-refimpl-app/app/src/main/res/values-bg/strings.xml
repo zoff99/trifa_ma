@@ -121,6 +121,10 @@
     <string name="MainActivity_about">Относно</string>
     <string name="MainActivity_exit">Изход</string>
     <string name="main_sidebar_menu">Меню</string>
+    <string name="main_sidebar_log_out_tip">Изход (преминаване офлайн)</string>
+    <string name="main_sidebar_log_in_tip">Включване (отново онлайн)</string>
+    <string name="main_sidebar_log_out_done">Излязохте</string>
+    <string name="main_sidebar_log_in_done">Включено</string>
     <string name="MainActivity_available">Наличен</string>
     <string name="MainActivity_away">Отсъства</string>
     <string name="MainActivity_busy">Зает</string>

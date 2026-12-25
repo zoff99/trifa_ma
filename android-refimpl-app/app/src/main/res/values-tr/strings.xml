@@ -145,6 +145,10 @@
     <string name="MainActivity_about">Hakkında</string>
     <string name="MainActivity_exit">Çıkış</string>
     <string name="main_sidebar_menu">Menü</string>
+    <string name="main_sidebar_log_out_tip">Oturumu kapat (çevrimdışı ol)</string>
+    <string name="main_sidebar_log_in_tip">Etkinleştir (yeniden çevrimiçi ol)</string>
+    <string name="main_sidebar_log_out_done">Oturum kapatıldı</string>
+    <string name="main_sidebar_log_in_done">Etkinleştirildi</string>
     <string name="MainActivity_available">Müsait</string>
     <string name="MainActivity_away">Uzakta</string>
     <string name="MainActivity_busy">Meşgul</string>

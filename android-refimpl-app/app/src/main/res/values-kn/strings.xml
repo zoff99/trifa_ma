@@ -165,6 +165,10 @@
     <string name="MainActivity_about">ನಮ್ಮ ಬಗ್ಗೆ</string>
     <string name="MainActivity_exit">ನಿರ್ಗಮನ</string>
     <string name="main_sidebar_menu">ಮೆನು</string>
+    <string name="main_sidebar_log_out_tip">ಲಾಗ್ ಔಟ್ (ಆಫ್‌ಲೈನ್ ಆಗಿ)</string>
+    <string name="main_sidebar_log_in_tip">ಸಕ್ರಿಯಗೊಳಿಸಿ (ಮತ್ತೆ ಆನ್‌ಲೈನ್ ಆಗಿ)</string>
+    <string name="main_sidebar_log_out_done">ಲಾಗ್ ಔಟ್ ಆಗಿದೆ</string>
+    <string name="main_sidebar_log_in_done">ಸಕ್ರಿಯಗೊಂಡಿದೆ</string>
     <string name="MainActivity_available">ಇರುವೆ</string>
     <string name="MainActivity_away">ದೂರವಿರುವೆ</string>
     <string name="MainActivity_busy">ನಿರತನಾಗಿರುವೆ</string>

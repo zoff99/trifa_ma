@@ -470,6 +470,11 @@
     <string name="MainActivity_exit">Exit</string>
     <!-- the button with three lines that opens the sidebar (for screen readers) -->
     <string name="main_sidebar_menu">Menu</string>
+    <!-- the button to log out or in: what it does (long press), and what was done (toast) -->
+    <string name="main_sidebar_log_out_tip">Log out (go offline)</string>
+    <string name="main_sidebar_log_in_tip">Activate (go online again)</string>
+    <string name="main_sidebar_log_out_done">Logged out</string>
+    <string name="main_sidebar_log_in_done">Activated</string>
     <string name="MainActivity_available">Available</string>
     <string name="MainActivity_away">Away</string>
     <string name="MainActivity_busy">Busy</string>

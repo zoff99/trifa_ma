@@ -69,6 +69,10 @@
     <string name="MainActivity_available">Disponível</string>
     <string name="MainActivity_exit">Sair</string>
     <string name="main_sidebar_menu">Menu</string>
+    <string name="main_sidebar_log_out_tip">Sair (ficar offline)</string>
+    <string name="main_sidebar_log_in_tip">Ativar (voltar a ficar online)</string>
+    <string name="main_sidebar_log_out_done">Sessão terminada</string>
+    <string name="main_sidebar_log_in_done">Ativado</string>
     <string name="MainActivity_about">Sobre</string>
     <string name="MainActivity_maint">Manutenção</string>
     <string name="MainActivity_settings">Configurações</string>

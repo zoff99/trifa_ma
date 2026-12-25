@@ -80,6 +80,10 @@
     <string name="MainActivity_about">பற்றி</string>
     <string name="MainActivity_exit">வெளியேறு</string>
     <string name="main_sidebar_menu">பட்டி</string>
+    <string name="main_sidebar_log_out_tip">விடுபதிகை (ஆஃப்லைனுக்குச் செல்)</string>
+    <string name="main_sidebar_log_in_tip">செயல்படுத்து (மீண்டும் ஆன்லைனுக்கு வா)</string>
+    <string name="main_sidebar_log_out_done">விடுபதிகை ஆனது</string>
+    <string name="main_sidebar_log_in_done">செயல்படுத்தப்பட்டது</string>
     <string name="MainActivity_available">கிடைக்கிறது</string>
     <string name="MainActivity_away">வெளியே</string>
     <string name="MainActivity_busy">பிசியாக</string>

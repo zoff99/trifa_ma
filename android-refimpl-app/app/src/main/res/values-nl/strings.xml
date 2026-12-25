@@ -353,6 +353,10 @@
     <string name="MainActivity_about">Over</string>
     <string name="MainActivity_exit">Afsluiten</string>
     <string name="main_sidebar_menu">Menu</string>
+    <string name="main_sidebar_log_out_tip">Uitloggen (offline gaan)</string>
+    <string name="main_sidebar_log_in_tip">Activeren (weer online gaan)</string>
+    <string name="main_sidebar_log_out_done">Uitgelogd</string>
+    <string name="main_sidebar_log_in_done">Geactiveerd</string>
     <string name="MainActivity_available">Beschikbaar</string>
     <string name="MainActivity_away">Afwezig</string>
     <string name="MainActivity_busy">Bezet</string>

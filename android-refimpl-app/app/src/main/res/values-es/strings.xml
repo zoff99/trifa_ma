@@ -148,6 +148,10 @@
     <string name="MainActivity_about">Acerca de</string>
     <string name="MainActivity_exit">Salir</string>
     <string name="main_sidebar_menu">Menú</string>
+    <string name="main_sidebar_log_out_tip">Cerrar sesión (desconectarse)</string>
+    <string name="main_sidebar_log_in_tip">Activar (volver a conectarse)</string>
+    <string name="main_sidebar_log_out_done">Sesión cerrada</string>
+    <string name="main_sidebar_log_in_done">Activado</string>
     <string name="MainActivity_available">Disponible</string>
     <string name="MainActivity_away">Ausente</string>
     <string name="MainActivity_busy">Ocupado</string>

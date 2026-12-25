@@ -145,6 +145,10 @@
     <string name="MainActivity_about">Über</string>
     <string name="MainActivity_exit">Beenden</string>
     <string name="main_sidebar_menu">Menü</string>
+    <string name="main_sidebar_log_out_tip">Ausloggen (offline gehen)</string>
+    <string name="main_sidebar_log_in_tip">Aktivieren (wieder online gehen)</string>
+    <string name="main_sidebar_log_out_done">Ausgeloggt</string>
+    <string name="main_sidebar_log_in_done">Aktiviert</string>
     <string name="MainActivity_available">Verfügbar</string>
     <string name="MainActivity_away">Weg</string>
     <string name="MainActivity_busy">Beschäftigt</string>

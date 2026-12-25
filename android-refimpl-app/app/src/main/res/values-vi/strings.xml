@@ -353,6 +353,10 @@
     <string name="MainActivity_about">Giới thiệu</string>
     <string name="MainActivity_exit">Thoát</string>
     <string name="main_sidebar_menu">Trình đơn</string>
+    <string name="main_sidebar_log_out_tip">Đăng xuất (chuyển sang ngoại tuyến)</string>
+    <string name="main_sidebar_log_in_tip">Kích hoạt (trực tuyến trở lại)</string>
+    <string name="main_sidebar_log_out_done">Đã đăng xuất</string>
+    <string name="main_sidebar_log_in_done">Đã kích hoạt</string>
     <string name="MainActivity_available">Sẵn sàng</string>
     <string name="MainActivity_away">Vắng mặt</string>
     <string name="MainActivity_busy">Bận</string>

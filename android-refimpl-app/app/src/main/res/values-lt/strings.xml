@@ -83,6 +83,10 @@
     <string name="MainActivity_away">Pasišalinęs /-usi</string>
     <string name="MainActivity_exit">Išeiti</string>
     <string name="main_sidebar_menu">Meniu</string>
+    <string name="main_sidebar_log_out_tip">Atsijungti (tapti neprisijungus)</string>
+    <string name="main_sidebar_log_in_tip">Aktyvuoti (vėl prisijungti)</string>
+    <string name="main_sidebar_log_out_done">Atsijungta</string>
+    <string name="main_sidebar_log_in_done">Aktyvuota</string>
     <string name="MainActivity_about">Apie</string>
     <string name="MainActivity_maint">Palaikymas</string>
     <string name="MainActivity_settings">Nustatymai</string>

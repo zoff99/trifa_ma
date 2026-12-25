@@ -201,6 +201,10 @@
     <string name="MainActivity_about">Névjegy</string>
     <string name="MainActivity_exit">Kilépés</string>
     <string name="main_sidebar_menu">Menü</string>
+    <string name="main_sidebar_log_out_tip">Kijelentkezés (offline mód)</string>
+    <string name="main_sidebar_log_in_tip">Aktiválás (újra online)</string>
+    <string name="main_sidebar_log_out_done">Kijelentkezve</string>
+    <string name="main_sidebar_log_in_done">Aktiválva</string>
     <string name="MainActivity_available">Elérhető</string>
     <string name="MainActivity_away">Távol</string>
     <string name="MainActivity_busy">Elfoglalt</string>

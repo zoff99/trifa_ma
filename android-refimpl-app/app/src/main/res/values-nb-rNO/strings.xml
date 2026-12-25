@@ -30,6 +30,10 @@
     <string name="title_activity_conferencepeerinfo">Info om likemann</string>
     <string name="MainActivity_exit">Avslutt</string>
     <string name="main_sidebar_menu">Meny</string>
+    <string name="main_sidebar_log_out_tip">Logg ut (gå frakoblet)</string>
+    <string name="main_sidebar_log_in_tip">Aktiver (gå på nett igjen)</string>
+    <string name="main_sidebar_log_out_done">Logget ut</string>
+    <string name="main_sidebar_log_in_done">Aktivert</string>
     <string name="pref_description_global_font_size">Velg skriftstørrelse</string>
     <string name="title_activity_maintenance">Vedlikehold</string>
     <string name="pref_title_ringtone">Ringetone</string>

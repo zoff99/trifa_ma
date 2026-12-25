@@ -148,6 +148,10 @@
     <string name="MainActivity_about">के बारे में</string>
     <string name="MainActivity_exit">बाहर जाएं</string>
     <string name="main_sidebar_menu">मेनू</string>
+    <string name="main_sidebar_log_out_tip">लॉग आउट (ऑफ़लाइन हो जाएं)</string>
+    <string name="main_sidebar_log_in_tip">चालू करें (फिर से ऑनलाइन हों)</string>
+    <string name="main_sidebar_log_out_done">लॉग आउट हो गया</string>
+    <string name="main_sidebar_log_in_done">चालू हो गया</string>
     <string name="MainActivity_available">उपलब्ध</string>
     <string name="MainActivity_away">दूर</string>
     <string name="MainActivity_busy">व्यस्त</string>

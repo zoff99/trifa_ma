@@ -148,6 +148,10 @@
     <string name="MainActivity_about">О программе</string>
     <string name="MainActivity_exit">Выход</string>
     <string name="main_sidebar_menu">Меню</string>
+    <string name="main_sidebar_log_out_tip">Выйти (отключиться от сети)</string>
+    <string name="main_sidebar_log_in_tip">Активировать (снова в сети)</string>
+    <string name="main_sidebar_log_out_done">Вы вышли</string>
+    <string name="main_sidebar_log_in_done">Активировано</string>
     <string name="MainActivity_available">Доступен</string>
     <string name="MainActivity_away">Отошёл</string>
     <string name="MainActivity_busy">Занят</string>

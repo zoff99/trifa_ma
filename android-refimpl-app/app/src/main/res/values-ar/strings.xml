@@ -148,6 +148,10 @@
     <string name="MainActivity_about">حول</string>
     <string name="MainActivity_exit">خروج</string>
     <string name="main_sidebar_menu">القائمة</string>
+    <string name="main_sidebar_log_out_tip">تسجيل الخروج (قطع الاتصال)</string>
+    <string name="main_sidebar_log_in_tip">تفعيل (الاتصال من جديد)</string>
+    <string name="main_sidebar_log_out_done">تم تسجيل الخروج</string>
+    <string name="main_sidebar_log_in_done">تم التفعيل</string>
     <string name="MainActivity_available">متاح</string>
     <string name="MainActivity_away">غائب</string>
     <string name="MainActivity_busy">مشغول</string>

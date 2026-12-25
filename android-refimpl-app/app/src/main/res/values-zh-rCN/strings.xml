@@ -164,6 +164,10 @@
     <string name="MainActivity_about">关于</string>
     <string name="MainActivity_exit">退出</string>
     <string name="main_sidebar_menu">菜单</string>
+    <string name="main_sidebar_log_out_tip">退出登录(离线)</string>
+    <string name="main_sidebar_log_in_tip">激活(重新上线)</string>
+    <string name="main_sidebar_log_out_done">已退出登录</string>
+    <string name="main_sidebar_log_in_done">已激活</string>
     <string name="MainActivity_available">在线</string>
     <string name="MainActivity_away">离开</string>
     <string name="MainActivity_busy">忙碌</string>

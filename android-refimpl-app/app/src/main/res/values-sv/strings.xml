@@ -145,6 +145,10 @@
     <string name="MainActivity_about">Om</string>
     <string name="MainActivity_exit">Avsluta</string>
     <string name="main_sidebar_menu">Meny</string>
+    <string name="main_sidebar_log_out_tip">Logga ut (gå offline)</string>
+    <string name="main_sidebar_log_in_tip">Aktivera (gå online igen)</string>
+    <string name="main_sidebar_log_out_done">Utloggad</string>
+    <string name="main_sidebar_log_in_done">Aktiverad</string>
     <string name="MainActivity_available">Tillgängliga</string>
     <string name="MainActivity_away">Borta</string>
     <string name="MainActivity_busy">Upptagen</string>
