@@ -25,9 +25,6 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.pm.PackageInfo;
 import android.content.res.Configuration;
-import android.graphics.BitmapFactory;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -653,34 +650,6 @@ public class HelperGeneric
     static String get_vfs_image_filename_own_avatar()
     {
         return get_g_opts("VFS_OWN_AVATAR_FNAME");
-    }
-
-    static Drawable get_drawable_from_vfs_image(String vfs_image_filename)
-    {
-        try
-        {
-            if (MainActivity.VFS_ENCRYPT)
-            {
-                info.guardianproject.iocipher.File f1 = new info.guardianproject.iocipher.File(vfs_image_filename);
-                info.guardianproject.iocipher.FileInputStream fis = new info.guardianproject.iocipher.FileInputStream(
-                        f1);
-                byte[] byteArray = new byte[(int) f1.length()];
-                fis.read(byteArray, 0, (int) f1.length());
-                return new BitmapDrawable(BitmapFactory.decodeByteArray(byteArray, 0, (int) f1.length()));
-            }
-            else
-            {
-                File f1 = new File(vfs_image_filename);
-                java.io.FileInputStream fis = new java.io.FileInputStream(f1);
-                byte[] byteArray = new byte[(int) f1.length()];
-                fis.read(byteArray, 0, (int) f1.length());
-                return new BitmapDrawable(BitmapFactory.decodeByteArray(byteArray, 0, (int) f1.length()));
-            }
-        }
-        catch (Exception e)
-        {
-            return null;
-        }
     }
 
     static String get_g_opts(String key)
