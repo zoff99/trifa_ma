@@ -59,6 +59,8 @@ public class TRIFAGlobals
     final static String TOX_PUSH_SETUP_HOWTO_URL = "https://github.com/zoff99/trifa_ma/blob/master/PUSH_NOTIFICATION.md";
 
     final static String TRIFA_GITHUB_REPO_URL = "https://github.com/zoff99/trifa_ma";
+    // the native code (JNI) is in this repository, not in the one of the app
+    final static String TRIFA_JNI_GITHUB_REPO_URL = "https://github.com/zoff99/ToxAndroidRefImpl";
     final static String TRIFA_GITHUB_NEW_ISSUE_URL = TRIFA_GITHUB_REPO_URL + "/issues/new";
 
     final static int FAST_ITERATION_THRESHOLD_MS = 15;

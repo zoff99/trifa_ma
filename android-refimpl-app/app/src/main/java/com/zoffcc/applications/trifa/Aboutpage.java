@@ -240,7 +240,7 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
         Element jni_commit = new Element();
         jni_commit.setTitle(getString(R.string.about_commit_jni));
         Intent jni_commit_page = new Intent(Intent.ACTION_VIEW, Uri.parse(
-                "https://github.com/zoff99/trifa_ma/commit/" + MainActivity.getNativeLibGITHASH()));
+                TRIFAGlobals.TRIFA_JNI_GITHUB_REPO_URL + "/commit/" + MainActivity.getNativeLibGITHASH()));
         jni_commit.setIntent(jni_commit_page);
         aboutPage.addItem(jni_commit);
 
