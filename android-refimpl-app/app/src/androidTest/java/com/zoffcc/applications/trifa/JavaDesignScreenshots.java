@@ -12,6 +12,7 @@ import android.os.SystemClock;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
 import org.hamcrest.BaseMatcher;
@@ -259,6 +260,8 @@ public class JavaDesignScreenshots
         tour_chat_background();
         go_to_main_list();
         tour_main_sidebar();
+        go_to_main_list();
+        tour_technical_info();
 
         Log.i(TAG, "design screenshot tour finished");
     }
@@ -295,6 +298,10 @@ public class JavaDesignScreenshots
 
     /** Screens that load a list or a chart first. */
     private static final long WAIT_SLOW_SCREEN_SECONDS = 5;
+
+    /** The cards of the maintenance page that are shown on the technical information shot. */
+    private static final int[] TECHNICAL_INFO_CARDS = {R.id.maint_card_iocipher, R.id.maint_card_sorma,
+                                                       R.id.maint_card_toxav, R.id.maint_card_tox};
 
     /** A link for the link sheet. */
     private static final String EXAMPLE_LINK = "https://github.com/zoff99/trifa_ma";
@@ -1687,6 +1694,46 @@ public class JavaDesignScreenshots
                 shot(what);
                 onView(withContentDescription(R.string.main_sidebar_menu)).perform(click());
                 wait_(WAIT_SHORT_SECONDS);
+            }
+        });
+    }
+
+    /** The maintenance page with only the cards that show the library versions. */
+    private void tour_technical_info()
+    {
+        step("screen: technical info", new Step()
+        {
+            @Override
+            public void run()
+            {
+                final Activity activity = resumed_activity();
+                activity.startActivity(new Intent(activity, MaintenanceActivity.class));
+                wait_(WAIT_UI_SECONDS);
+                show_only_technical_info(resumed_activity());
+                wait_(WAIT_SHORT_SECONDS);
+                shot("screen_technical_info");
+            }
+        });
+        go_to_main_list();
+    }
+
+    /** Hides everything else on the page, so all technical cards fit on one screen. */
+    private static void show_only_technical_info(final Activity activity)
+    {
+        getInstrumentation().runOnMainSync(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                final ViewGroup page = activity.findViewById(R.id.buttons_large_view);
+                for (int i = 0; i < page.getChildCount(); i++)
+                {
+                    page.getChildAt(i).setVisibility(View.GONE);
+                }
+                for (final int card_id : TECHNICAL_INFO_CARDS)
+                {
+                    activity.findViewById(card_id).setVisibility(View.VISIBLE);
+                }
             }
         });
     }
