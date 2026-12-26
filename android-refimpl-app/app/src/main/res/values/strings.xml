@@ -511,6 +511,26 @@
     <string name="Aboutpage_5a">TRIfA a Tox Client for Android</string>
     <string name="Aboutpage_5b">Version:</string>
     <string name="Aboutpage_6">What is Tox?</string>
+    <!-- the about page -->
+    <string name="about_tagline">Tox client for Android</string>
+    <string name="about_version_fmt">Version %1$s</string>
+    <string name="about_tox_text">The network this app uses to chat</string>
+    <string name="about_source_title">Source code</string>
+    <string name="about_source_text">Everything is public, on GitHub</string>
+    <string name="about_report_title">Report a problem</string>
+    <string name="about_report_text">Tell us what went wrong</string>
+    <string name="about_details_title">Technical details</string>
+    <string name="about_details_text">Build, commits, phone</string>
+    <string name="about_libs_title">Used libraries</string>
+    <string name="about_libs_text">The work of others in this app</string>
+    <string name="about_libs_thanks">Thank you to everybody who made these. Tap one to open its page.</string>
+    <string name="about_label_version">Version</string>
+    <string name="about_label_build_type">Build type</string>
+    <string name="about_label_commit_app">App commit</string>
+    <string name="about_label_commit_jni">JNI commit</string>
+    <string name="about_label_commit_toxcore">c-toxcore commit</string>
+    <string name="about_label_processor">Processor</string>
+    <string name="about_copy_all">Copy all</string>
     <string name="Aboutpage_8">used libraries:</string>
 
     <string name="AddFriendActivity_3">incorrect ToxID</string>

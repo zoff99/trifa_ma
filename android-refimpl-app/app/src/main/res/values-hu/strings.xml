@@ -223,6 +223,25 @@
     <string name="Aboutpage_5a">TRIfA egy Tox kliens Androidra</string>
     <string name="Aboutpage_5b">Változat:</string>
     <string name="Aboutpage_6">Mi a Tox?</string>
+    <string name="about_tagline">Tox kliens Androidra</string>
+    <string name="about_version_fmt">%1$s verzió</string>
+    <string name="about_tox_text">A hálózat, amelyen ez az alkalmazás cseveg</string>
+    <string name="about_source_title">Forráskód</string>
+    <string name="about_source_text">Minden nyilvános, a GitHubon</string>
+    <string name="about_report_title">Hiba jelentése</string>
+    <string name="about_report_text">Írd meg, mi nem működött</string>
+    <string name="about_details_title">Műszaki adatok</string>
+    <string name="about_details_text">Build, commitok, telefon</string>
+    <string name="about_libs_title">Használt könyvtárak</string>
+    <string name="about_libs_text">Mások munkája ebben az alkalmazásban</string>
+    <string name="about_libs_thanks">Köszönet mindenkinek, aki ezeket készítette. Koppints egyre az oldala megnyitásához.</string>
+    <string name="about_label_version">Verzió</string>
+    <string name="about_label_build_type">Build típusa</string>
+    <string name="about_label_commit_app">Alkalmazás commit</string>
+    <string name="about_label_commit_jni">JNI commit</string>
+    <string name="about_label_commit_toxcore">c-toxcore commit</string>
+    <string name="about_label_processor">Processzor</string>
+    <string name="about_copy_all">Összes másolása</string>
     <string name="Aboutpage_8">használt könyvtárak:</string>
 
     <string name="AddFriendActivity_3">helytelen ToxID</string>

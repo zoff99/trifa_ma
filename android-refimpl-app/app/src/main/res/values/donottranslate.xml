@@ -73,4 +73,7 @@
     <string name="vfs_badge" translatable="false">VFS</string>
     <!-- heading above the technical audio values on the audio roundtrip test screen -->
     <string name="roundtrip_device_audio_info" translatable="false">device audio info</string>
+    <!-- the about page, technical details -->
+    <string name="about_label_android" translatable="false">Android</string>
+    <string name="about_android_api_fmt" translatable="false">API %1$d</string>
 </resources>
