@@ -414,19 +414,19 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
             show_iocipher_versions();
 
-            add_value(R.id.maint_card_sorma, "sorma_version", OrmaDatabase.getVersion());
-            add_value(R.id.maint_card_sorma, "cipher_version", debug__cipher_version);
-            add_value(R.id.maint_card_sorma, "sqlite_version", debug__sqlite_version);
-            add_value(R.id.maint_card_sorma, "cipher_provider", debug__cipher_provider);
-            add_value(R.id.maint_card_sorma, "cipher_provider_version", debug__cipher_provider_version);
+            add_version(R.id.maint_card_sorma, "sorma_version", OrmaDatabase.getVersion());
+            add_version(R.id.maint_card_sorma, "cipher_version", debug__cipher_version);
+            add_version(R.id.maint_card_sorma, "sqlite_version", debug__sqlite_version);
+            add_version(R.id.maint_card_sorma, "cipher_provider", debug__cipher_provider);
+            add_version(R.id.maint_card_sorma, "cipher_provider_version", debug__cipher_provider_version);
 
-            add_value(R.id.maint_card_toxav, "libavutil_version", libavutil_version());
-            add_value(R.id.maint_card_toxav, "libopus_version", libopus_version());
-            add_value(R.id.maint_card_toxav, "libvpx_version", libvpx_version());
+            add_version(R.id.maint_card_toxav, "libavutil_version", libavutil_version());
+            add_version(R.id.maint_card_toxav, "libopus_version", libopus_version());
+            add_version(R.id.maint_card_toxav, "libvpx_version", libvpx_version());
 
-            add_value(R.id.maint_card_tox, "libsodium_version", libsodium_version());
-            add_value(R.id.maint_card_tox, "JNI_commit", MainActivity.getNativeLibGITHASH());
-            add_value(R.id.maint_card_tox, "c-toxcore_commit", MainActivity.getNativeLibTOXGITHASH());
+            add_version(R.id.maint_card_tox, "libsodium_version", libsodium_version());
+            add_version(R.id.maint_card_tox, "JNI_commit", MainActivity.getNativeLibGITHASH());
+            add_version(R.id.maint_card_tox, "c-toxcore_commit", MainActivity.getNativeLibTOXGITHASH());
         }
         catch (Exception e)
         {
@@ -439,14 +439,19 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     {
         try
         {
-            add_value(R.id.maint_card_iocipher, "iocipherjni_version", vfs.iocipherJNIVersion());
-            add_value(R.id.maint_card_iocipher, "iocipher_version", vfs.iocipherVersion());
-            add_value(R.id.maint_card_iocipher, "sqlfs_version", vfs.sqlfsVersion());
+            add_version(R.id.maint_card_iocipher, "iocipherjni_version", vfs.iocipherJNIVersion());
+            add_version(R.id.maint_card_iocipher, "iocipher_version", vfs.iocipherVersion());
+            add_version(R.id.maint_card_iocipher, "sqlfs_version", vfs.sqlfsVersion());
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    private void add_version(final int card_id, final String name, final String value)
+    {
+        MaintenanceInfo.add_version(this, card_id, name, value);
     }
 
     private void add_value(final int card_id, final String name, final String value)

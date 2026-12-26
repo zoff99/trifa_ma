@@ -204,37 +204,37 @@
 
             <LinearLayout
                 android:id="@+id/maint_card_iocipher"
-                style="@style/MaintInfoCard">
+                style="@style/MaintVersionCard">
 
                 <TextView
-                    style="@style/MaintInfoTitle"
+                    style="@style/MaintVersionTitle"
                     android:text="@string/maint_card_iocipher" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/maint_card_sorma"
-                style="@style/MaintInfoCard">
+                style="@style/MaintVersionCard">
 
                 <TextView
-                    style="@style/MaintInfoTitle"
+                    style="@style/MaintVersionTitle"
                     android:text="@string/maint_card_sorma" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/maint_card_toxav"
-                style="@style/MaintInfoCard">
+                style="@style/MaintVersionCard">
 
                 <TextView
-                    style="@style/MaintInfoTitle"
+                    style="@style/MaintVersionTitle"
                     android:text="@string/maint_card_toxav" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/maint_card_tox"
-                style="@style/MaintInfoCard">
+                style="@style/MaintVersionCard">
 
                 <TextView
-                    style="@style/MaintInfoTitle"
+                    style="@style/MaintVersionTitle"
                     android:text="@string/maint_card_tox" />
             </LinearLayout>
 

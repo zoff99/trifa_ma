@@ -32,7 +32,7 @@ import java.util.Comparator;
 
 /**
  * Fills the information cards on the maintenance page.
- * Every line has a name on the left and a value on the right.
+ * Every entry has a name on the left and a value on the right.
  */
 final class MaintenanceInfo
 {
@@ -56,6 +56,12 @@ final class MaintenanceInfo
     static void add_value(final Activity activity, final int card_id, final String name, final String value)
     {
         add_line(activity, card_id, R.layout.maint_value, name, value);
+    }
+
+    /** Adds the version of a library: the name, and the value on the next line. */
+    static void add_version(final Activity activity, final int card_id, final String name, final String value)
+    {
+        add_line(activity, card_id, R.layout.maint_version, name, value);
     }
 
     /** Shows all files of a folder with their sizes, and the size of all files together. */

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A technical name on the left, and its value on the next line on the right.
+     So a long value has the whole width of the card. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="2dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="2dp">
+
+    <TextView
+        android:id="@+id/maint_info_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:textAlignment="viewStart"
+        android:textColor="@color/info_meta"
+        android:textDirection="ltr"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/maint_info_value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/info_text"
+        android:textDirection="ltr"
+        android:textSize="12.5sp" />
+</LinearLayout>
