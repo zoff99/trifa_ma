@@ -499,6 +499,10 @@
     <string name="layout___delete_messages_files_only">Nur Nachrichten und Dateien löschen</string>
     <string name="layout___fullscreen">Vollbild</string>
     <string name="message_fullscreen_activity_name">Nachricht</string>
+    <string name="message_fullscreen_stay_on">Anlassen</string>
+    <string name="message_fullscreen_stay_on_tip">Bildschirm eingeschaltet lassen</string>
+    <string name="message_fullscreen_stay_on_enabled">Bildschirm bleibt an</string>
+    <string name="message_fullscreen_stay_on_disabled">Bildschirm kann wieder ausgehen</string>
     <string name="layout___share">Teilen</string>
     <string name="delete_messages_confirm_title">Nachrichten löschen?</string>
     <string name="delete_messages_confirm_text">Auswahl löschen? Das kann nicht rückgängig gemacht werden.</string>

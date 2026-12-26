@@ -502,6 +502,10 @@
     <string name="layout___delete_messages_files_only">Удалить только сообщения и файлы</string>
     <string name="layout___fullscreen">Весь экран</string>
     <string name="message_fullscreen_activity_name">Сообщение</string>
+    <string name="message_fullscreen_stay_on">Не гасить</string>
+    <string name="message_fullscreen_stay_on_tip">Не выключать экран</string>
+    <string name="message_fullscreen_stay_on_enabled">Экран останется включённым</string>
+    <string name="message_fullscreen_stay_on_disabled">Экран снова может выключаться</string>
     <string name="layout___share">Поделиться</string>
     <string name="delete_messages_confirm_title">Удалить сообщения?</string>
     <string name="delete_messages_confirm_text">Удалить выбранное? Это нельзя отменить.</string>

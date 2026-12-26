@@ -465,6 +465,10 @@
     <string name="layout___info">Տեղեկ.</string>
     <string name="layout___fullscreen">Լրիվ էկրան</string>
     <string name="message_fullscreen_activity_name">Հաղորդագր.</string>
+    <string name="message_fullscreen_stay_on">Չանջատել</string>
+    <string name="message_fullscreen_stay_on_tip">Էկրանը միացված պահել</string>
+    <string name="message_fullscreen_stay_on_enabled">Էկրանը կմնա միացված</string>
+    <string name="message_fullscreen_stay_on_disabled">Էկրանը կրկին կարող է անջատվել</string>
     <string name="layout___create_text_group">Ստեղծել տեքստային խումբ</string>
     <string name="layout___create_audio_group">Ստեղծել ձայնային խումբ</string>
     <string name="layout___add_as_toxproxy">ավելացնել ToxProxy</string>

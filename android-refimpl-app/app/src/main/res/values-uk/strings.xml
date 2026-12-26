@@ -465,6 +465,10 @@
     <string name="layout___info">Інфо</string>
     <string name="layout___fullscreen">Весь екран</string>
     <string name="message_fullscreen_activity_name">Повідомлення</string>
+    <string name="message_fullscreen_stay_on">Не гасити</string>
+    <string name="message_fullscreen_stay_on_tip">Не вимикати екран</string>
+    <string name="message_fullscreen_stay_on_enabled">Екран залишиться увімкненим</string>
+    <string name="message_fullscreen_stay_on_disabled">Екран знову може вимикатися</string>
     <string name="layout___create_text_group">Створити текстову групу</string>
     <string name="layout___create_audio_group">Створити аудіогрупу</string>
     <string name="layout___add_as_toxproxy">додати як ToxProxy</string>

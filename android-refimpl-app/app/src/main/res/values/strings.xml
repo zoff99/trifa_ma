@@ -601,6 +601,11 @@
     <string name="layout___info">Info</string>
     <string name="layout___fullscreen">Fullscreen</string>
     <string name="message_fullscreen_activity_name">Message</string>
+    <!-- the button in the full screen message reader that keeps the screen on -->
+    <string name="message_fullscreen_stay_on">Stay on</string>
+    <string name="message_fullscreen_stay_on_tip">Keep the screen on</string>
+    <string name="message_fullscreen_stay_on_enabled">Screen stays on</string>
+    <string name="message_fullscreen_stay_on_disabled">Screen can turn off again</string>
     <string name="layout___create_text_group">Create Text Group</string>
     <string name="layout___create_audio_group">Create Audio Group</string>
     <string name="layout___add_as_toxproxy">add as ToxProxy</string>

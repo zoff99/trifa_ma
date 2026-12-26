@@ -503,6 +503,10 @@
     <string name="outgoing_path_migration_error_message">Impossible de convertir les chemins sortants : %1$s</string>
     <string name="layout___fullscreen">Plein écran</string>
     <string name="message_fullscreen_activity_name">Message</string>
+    <string name="message_fullscreen_stay_on">Garder allumé</string>
+    <string name="message_fullscreen_stay_on_tip">Garder l\'écran allumé</string>
+    <string name="message_fullscreen_stay_on_enabled">L\'écran reste allumé</string>
+    <string name="message_fullscreen_stay_on_disabled">L\'écran peut à nouveau s\'éteindre</string>
     <string name="layout___share">Partager</string>
     <string name="delete_messages_confirm_title">Supprimer messages ?</string>
     <string name="delete_messages_confirm_text">Supprimer la sélection ? Impossible d\'annuler.</string>

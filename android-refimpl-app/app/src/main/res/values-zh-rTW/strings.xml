@@ -465,6 +465,10 @@
     <string name="layout___info">資訊</string>
     <string name="layout___fullscreen">全螢幕</string>
     <string name="message_fullscreen_activity_name">訊息</string>
+    <string name="message_fullscreen_stay_on">保持開啟</string>
+    <string name="message_fullscreen_stay_on_tip">讓螢幕保持開啟</string>
+    <string name="message_fullscreen_stay_on_enabled">螢幕會保持開啟</string>
+    <string name="message_fullscreen_stay_on_disabled">螢幕可以再次自動關閉</string>
     <string name="layout___create_text_group">建立文字群組</string>
     <string name="layout___create_audio_group">建立語音群組</string>
     <string name="layout___add_as_toxproxy">新增為 ToxProxy</string>

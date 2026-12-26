@@ -479,6 +479,10 @@
     <string name="layout___delete_messages_files_only">Изтрий само съобщения и файлове</string>
     <string name="layout___fullscreen">Цял екран</string>
     <string name="message_fullscreen_activity_name">Съобщение</string>
+    <string name="message_fullscreen_stay_on">Без изкл.</string>
+    <string name="message_fullscreen_stay_on_tip">Екранът да остане включен</string>
+    <string name="message_fullscreen_stay_on_enabled">Екранът остава включен</string>
+    <string name="message_fullscreen_stay_on_disabled">Екранът може отново да се изключва</string>
     <string name="layout___share">Сподели</string>
     <string name="delete_messages_confirm_title">Изтриване?</string>
     <string name="delete_messages_confirm_text">Да се изтрие избраното? Не може да се отмени.</string>

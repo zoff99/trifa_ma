@@ -502,6 +502,10 @@
     <string name="layout___delete_messages_files_only">حذف الرسائل والملفات فقط</string>
     <string name="layout___fullscreen">ملء الشاشة</string>
     <string name="message_fullscreen_activity_name">رسالة</string>
+    <string name="message_fullscreen_stay_on">إبقاء مضاءة</string>
+    <string name="message_fullscreen_stay_on_tip">إبقاء الشاشة مضاءة</string>
+    <string name="message_fullscreen_stay_on_enabled">ستبقى الشاشة مضاءة</string>
+    <string name="message_fullscreen_stay_on_disabled">يمكن أن تنطفئ الشاشة مجددًا</string>
     <string name="layout___share">مشاركة</string>
     <string name="delete_messages_confirm_title">حذف الرسائل؟</string>
     <string name="delete_messages_confirm_text">حذف المحدد؟ لا يمكن التراجع.</string>

@@ -465,6 +465,10 @@
     <string name="layout___info">Thông tin</string>
     <string name="layout___fullscreen">Toàn màn hình</string>
     <string name="message_fullscreen_activity_name">Tin nhắn</string>
+    <string name="message_fullscreen_stay_on">Luôn sáng</string>
+    <string name="message_fullscreen_stay_on_tip">Giữ màn hình luôn sáng</string>
+    <string name="message_fullscreen_stay_on_enabled">Màn hình sẽ luôn sáng</string>
+    <string name="message_fullscreen_stay_on_disabled">Màn hình có thể tắt trở lại</string>
     <string name="layout___create_text_group">Tạo nhóm văn bản</string>
     <string name="layout___create_audio_group">Tạo nhóm âm thanh</string>
     <string name="layout___add_as_toxproxy">thêm làm ToxProxy</string>

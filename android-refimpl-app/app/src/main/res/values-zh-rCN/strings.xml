@@ -518,6 +518,10 @@
     <string name="outgoing_path_migration_error_message">无法转换发送文件路径：%1$s</string>
     <string name="layout___fullscreen">全屏</string>
     <string name="message_fullscreen_activity_name">消息</string>
+    <string name="message_fullscreen_stay_on">保持常亮</string>
+    <string name="message_fullscreen_stay_on_tip">保持屏幕常亮</string>
+    <string name="message_fullscreen_stay_on_enabled">屏幕将保持常亮</string>
+    <string name="message_fullscreen_stay_on_disabled">屏幕可以再次自动关闭</string>
     <string name="layout___share">分享</string>
     <string name="delete_messages_confirm_title">删除消息？</string>
     <string name="delete_messages_confirm_text">删除所选内容？此操作无法撤销。</string>

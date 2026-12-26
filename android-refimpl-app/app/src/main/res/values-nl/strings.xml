@@ -465,6 +465,10 @@
     <string name="layout___info">Info</string>
     <string name="layout___fullscreen">Volledig scherm</string>
     <string name="message_fullscreen_activity_name">Bericht</string>
+    <string name="message_fullscreen_stay_on">Aan houden</string>
+    <string name="message_fullscreen_stay_on_tip">Scherm aan houden</string>
+    <string name="message_fullscreen_stay_on_enabled">Scherm blijft aan</string>
+    <string name="message_fullscreen_stay_on_disabled">Scherm kan weer uitgaan</string>
     <string name="layout___create_text_group">Tekstgroep maken</string>
     <string name="layout___create_audio_group">Audiogroep maken</string>
     <string name="layout___add_as_toxproxy">als ToxProxy toev.</string>

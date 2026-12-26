@@ -500,6 +500,10 @@
     <string name="layout___delete_messages_files_only">Yalnızca mesajları ve dosyaları sil</string>
     <string name="layout___fullscreen">Tam ekran</string>
     <string name="message_fullscreen_activity_name">Mesaj</string>
+    <string name="message_fullscreen_stay_on">Açık kalsın</string>
+    <string name="message_fullscreen_stay_on_tip">Ekranı açık tut</string>
+    <string name="message_fullscreen_stay_on_enabled">Ekran açık kalacak</string>
+    <string name="message_fullscreen_stay_on_disabled">Ekran yeniden kapanabilir</string>
     <string name="layout___share">Paylaş</string>
     <string name="delete_messages_confirm_title">Mesajlar silinsin mi?</string>
     <string name="delete_messages_confirm_text">Seçim silinsin mi? Bu geri alınamaz.</string>

@@ -481,6 +481,10 @@
     <string name="layout___delete_messages_files_only">Apagar só mensagens e ficheiros</string>
     <string name="layout___fullscreen">Ecrã inteiro</string>
     <string name="message_fullscreen_activity_name">Mensagem</string>
+    <string name="message_fullscreen_stay_on">Manter ligado</string>
+    <string name="message_fullscreen_stay_on_tip">Manter o ecrã ligado</string>
+    <string name="message_fullscreen_stay_on_enabled">O ecrã fica ligado</string>
+    <string name="message_fullscreen_stay_on_disabled">O ecrã pode voltar a desligar-se</string>
     <string name="layout___share">Partilhar</string>
     <string name="delete_messages_confirm_title">Apagar mensagens?</string>
     <string name="delete_messages_confirm_text">Apagar a seleção? Não pode ser anulado.</string>

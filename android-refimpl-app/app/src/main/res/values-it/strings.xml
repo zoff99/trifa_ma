@@ -502,6 +502,10 @@
     <string name="outgoing_path_migration_error_message">Impossibile convertire i percorsi in uscita: %1$s</string>
     <string name="layout___fullscreen">Schermo intero</string>
     <string name="message_fullscreen_activity_name">Messaggio</string>
+    <string name="message_fullscreen_stay_on">Tieni acceso</string>
+    <string name="message_fullscreen_stay_on_tip">Tieni acceso lo schermo</string>
+    <string name="message_fullscreen_stay_on_enabled">Lo schermo resta acceso</string>
+    <string name="message_fullscreen_stay_on_disabled">Lo schermo può spegnersi di nuovo</string>
     <string name="layout___share">Condividi</string>
     <string name="delete_messages_confirm_title">Eliminare messaggi?</string>
     <string name="delete_messages_confirm_text">Eliminare la selezione? Non si può annullare.</string>

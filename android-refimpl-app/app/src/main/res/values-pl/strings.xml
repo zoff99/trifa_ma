@@ -481,6 +481,10 @@
     <string name="layout___delete_messages_files_only">Usuń tylko wiadomości i pliki</string>
     <string name="layout___fullscreen">Pełny ekran</string>
     <string name="message_fullscreen_activity_name">Wiadomość</string>
+    <string name="message_fullscreen_stay_on">Nie wygaszaj</string>
+    <string name="message_fullscreen_stay_on_tip">Nie wygaszaj ekranu</string>
+    <string name="message_fullscreen_stay_on_enabled">Ekran pozostanie włączony</string>
+    <string name="message_fullscreen_stay_on_disabled">Ekran może się znowu wygasić</string>
     <string name="layout___share">Udostępnij</string>
     <string name="delete_messages_confirm_title">Usunąć wiadomości?</string>
     <string name="delete_messages_confirm_text">Usunąć zaznaczenie? Tego nie można cofnąć.</string>

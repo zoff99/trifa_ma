@@ -493,6 +493,10 @@
     <string name="layout___delete_messages_files_only">فقط حذف پیام‌ها و فایل‌ها</string>
     <string name="layout___fullscreen">تمام‌صفحه</string>
     <string name="message_fullscreen_activity_name">پیام</string>
+    <string name="message_fullscreen_stay_on">روشن بماند</string>
+    <string name="message_fullscreen_stay_on_tip">روشن نگه داشتن صفحه</string>
+    <string name="message_fullscreen_stay_on_enabled">صفحه روشن می‌ماند</string>
+    <string name="message_fullscreen_stay_on_disabled">صفحه دوباره می‌تواند خاموش شود</string>
     <string name="layout___share">اشتراک</string>
     <string name="layout___migdb_text">انتقال فایل‌های پایگاه داده</string>
     <string name="layout___migdb_do_not_close">این صفحه را نبندید</string>

@@ -560,6 +560,10 @@
     <string name="layout___delete_messages_files_only">Csak üzenetek és fájlok törlése</string>
     <string name="layout___fullscreen">Teljes képernyő</string>
     <string name="message_fullscreen_activity_name">Üzenet</string>
+    <string name="message_fullscreen_stay_on">Ne aludjon el</string>
+    <string name="message_fullscreen_stay_on_tip">Képernyő bekapcsolva tartása</string>
+    <string name="message_fullscreen_stay_on_enabled">A képernyő bekapcsolva marad</string>
+    <string name="message_fullscreen_stay_on_disabled">A képernyő újra kikapcsolhat</string>
     <string name="layout___share">Megosztás</string>
     <string name="layout___migdb_text">Adatbázis fájlok átvitele</string>
     <string name="layout___migdb_do_not_close">NE zárd be ezt a képernyőt</string>

@@ -518,6 +518,10 @@
     <string name="layout___delete_messages_files_only">ಸಂದೇಶ ಮತ್ತು ಫೈಲ್ ಮಾತ್ರ ಅಳಿಸಿ</string>
     <string name="layout___fullscreen">ಪೂರ್ಣ ಪರದೆ</string>
     <string name="message_fullscreen_activity_name">ಸಂದೇಶ</string>
+    <string name="message_fullscreen_stay_on">ಆನ್ ಇರಲಿ</string>
+    <string name="message_fullscreen_stay_on_tip">ಪರದೆಯನ್ನು ಆನ್ ಆಗಿ ಇರಿಸಿ</string>
+    <string name="message_fullscreen_stay_on_enabled">ಪರದೆ ಆನ್ ಆಗಿರುತ್ತದೆ</string>
+    <string name="message_fullscreen_stay_on_disabled">ಪರದೆ ಮತ್ತೆ ಆಫ್ ಆಗಬಹುದು</string>
     <string name="layout___share">ಹಂಚಿ</string>
     <string name="delete_messages_confirm_title">ಸಂದೇಶ ಅಳಿಸಬೇಕೇ?</string>
     <string name="delete_messages_confirm_text">ಆಯ್ದದ್ದನ್ನು ಅಳಿಸಬೇಕೇ? ಹಿಂತಿರುಗಿಸಲು ಆಗದು.</string>

@@ -481,6 +481,10 @@
     <string name="outgoing_path_migration_error_message">Não foi possível converter os caminhos de saída: %1$s</string>
     <string name="layout___fullscreen">Tela cheia</string>
     <string name="message_fullscreen_activity_name">Mensagem</string>
+    <string name="message_fullscreen_stay_on">Manter ligada</string>
+    <string name="message_fullscreen_stay_on_tip">Manter a tela ligada</string>
+    <string name="message_fullscreen_stay_on_enabled">A tela fica ligada</string>
+    <string name="message_fullscreen_stay_on_disabled">A tela pode desligar de novo</string>
     <string name="layout___share">Compartilhar</string>
     <string name="delete_messages_confirm_title">Apagar mensagens?</string>
     <string name="delete_messages_confirm_text">Apagar a seleção? Não pode ser desfeito.</string>

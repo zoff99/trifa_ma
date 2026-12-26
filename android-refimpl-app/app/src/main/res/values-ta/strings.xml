@@ -479,6 +479,10 @@
     <string name="layout___delete_messages_files_only">செய்திகள், கோப்புகள் மட்டும் நீக்கு</string>
     <string name="layout___fullscreen">முழுத்திரை</string>
     <string name="message_fullscreen_activity_name">செய்தி</string>
+    <string name="message_fullscreen_stay_on">அணையாமல்</string>
+    <string name="message_fullscreen_stay_on_tip">திரையை அணையாமல் வைத்திரு</string>
+    <string name="message_fullscreen_stay_on_enabled">திரை அணையாமல் இருக்கும்</string>
+    <string name="message_fullscreen_stay_on_disabled">திரை மீண்டும் அணையலாம்</string>
     <string name="layout___share">பகிர்</string>
     <string name="delete_messages_confirm_title">செய்திகளை நீக்கவா?</string>
     <string name="delete_messages_confirm_text">தேர்ந்தவற்றை நீக்கவா? திரும்பப் பெற முடியாது.</string>

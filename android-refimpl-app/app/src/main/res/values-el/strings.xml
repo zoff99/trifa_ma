@@ -480,6 +480,10 @@
     <string name="layout___delete_messages_files_only">Διαγραφή μόνο μηνυμάτων και αρχείων</string>
     <string name="layout___fullscreen">Πλήρης οθόνη</string>
     <string name="message_fullscreen_activity_name">Μήνυμα</string>
+    <string name="message_fullscreen_stay_on">Αναμμένη</string>
+    <string name="message_fullscreen_stay_on_tip">Διατήρηση της οθόνης αναμμένης</string>
+    <string name="message_fullscreen_stay_on_enabled">Η οθόνη μένει αναμμένη</string>
+    <string name="message_fullscreen_stay_on_disabled">Η οθόνη μπορεί να σβήσει ξανά</string>
     <string name="layout___share">Κοινοποίηση</string>
     <string name="delete_messages_confirm_title">Διαγραφή μηνυμάτων;</string>
     <string name="delete_messages_confirm_text">Διαγραφή της επιλογής; Δεν αναιρείται.</string>

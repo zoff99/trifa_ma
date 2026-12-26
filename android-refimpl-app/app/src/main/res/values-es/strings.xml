@@ -502,6 +502,10 @@
     <string name="outgoing_path_migration_error_message">No se pudieron convertir las rutas de salida: %1$s</string>
     <string name="layout___fullscreen">Pantalla compl.</string>
     <string name="message_fullscreen_activity_name">Mensaje</string>
+    <string name="message_fullscreen_stay_on">No apagar</string>
+    <string name="message_fullscreen_stay_on_tip">Mantener la pantalla encendida</string>
+    <string name="message_fullscreen_stay_on_enabled">La pantalla se queda encendida</string>
+    <string name="message_fullscreen_stay_on_disabled">La pantalla puede apagarse de nuevo</string>
     <string name="layout___share">Compartir</string>
     <string name="delete_messages_confirm_title">¿Borrar mensajes?</string>
     <string name="delete_messages_confirm_text">¿Borrar la selección? No se puede deshacer.</string>

@@ -466,6 +466,10 @@
     <string name="layout___info">情報</string>
     <string name="layout___fullscreen">全画面</string>
     <string name="message_fullscreen_activity_name">メッセージ</string>
+    <string name="message_fullscreen_stay_on">点灯を維持</string>
+    <string name="message_fullscreen_stay_on_tip">画面をオンのままにする</string>
+    <string name="message_fullscreen_stay_on_enabled">画面はオンのままになります</string>
+    <string name="message_fullscreen_stay_on_disabled">画面は再び自動でオフになります</string>
     <string name="layout___create_text_group">テキストグループ作成</string>
     <string name="layout___create_audio_group">音声グループ作成</string>
     <string name="layout___add_as_toxproxy">ToxProxy として追加</string>

@@ -474,6 +474,10 @@
     <string name="layout___delete_messages_files_only">Slett bare meldinger og filer</string>
     <string name="layout___fullscreen">Fullskjerm</string>
     <string name="message_fullscreen_activity_name">Melding</string>
+    <string name="message_fullscreen_stay_on">Hold på</string>
+    <string name="message_fullscreen_stay_on_tip">Hold skjermen på</string>
+    <string name="message_fullscreen_stay_on_enabled">Skjermen forblir på</string>
+    <string name="message_fullscreen_stay_on_disabled">Skjermen kan slås av igjen</string>
     <string name="layout___add_as_toxproxy">legg til som ToxProxy</string>
     <string name="layout___share">Del</string>
     <string name="layout___migdb_text">Migrerer databasefiler</string>

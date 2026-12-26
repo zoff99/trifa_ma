@@ -480,6 +480,10 @@
     <string name="layout___delete_messages_files_only">Trinti tik žinutes ir failus</string>
     <string name="layout___fullscreen">Visas ekranas</string>
     <string name="message_fullscreen_activity_name">Žinutė</string>
+    <string name="message_fullscreen_stay_on">Neišjungti</string>
+    <string name="message_fullscreen_stay_on_tip">Palikti ekraną įjungtą</string>
+    <string name="message_fullscreen_stay_on_enabled">Ekranas lieka įjungtas</string>
+    <string name="message_fullscreen_stay_on_disabled">Ekranas vėl gali išsijungti</string>
     <string name="layout___share">Bendrinti</string>
     <string name="delete_messages_confirm_title">Trinti žinutes?</string>
     <string name="delete_messages_confirm_text">Trinti pažymėtus? To negalima atšaukti.</string>

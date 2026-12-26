@@ -490,6 +490,10 @@
     <string name="layout___delete_messages_files_only">Ta bara bort meddelanden och filer</string>
     <string name="layout___fullscreen">Helskärm</string>
     <string name="message_fullscreen_activity_name">Meddelande</string>
+    <string name="message_fullscreen_stay_on">Håll tänd</string>
+    <string name="message_fullscreen_stay_on_tip">Håll skärmen tänd</string>
+    <string name="message_fullscreen_stay_on_enabled">Skärmen förblir tänd</string>
+    <string name="message_fullscreen_stay_on_disabled">Skärmen kan släckas igen</string>
     <string name="layout___share">Dela</string>
     <string name="layout___migdb_text">Migrerar databasfiler</string>
     <string name="layout___migdb_do_not_close">Stäng INTE den här skärmen</string>

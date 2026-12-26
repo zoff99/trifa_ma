@@ -465,6 +465,10 @@
     <string name="layout___info">माहिती</string>
     <string name="layout___fullscreen">पूर्ण स्क्रीन</string>
     <string name="message_fullscreen_activity_name">संदेश</string>
+    <string name="message_fullscreen_stay_on">चालू ठेवा</string>
+    <string name="message_fullscreen_stay_on_tip">स्क्रीन चालू ठेवा</string>
+    <string name="message_fullscreen_stay_on_enabled">स्क्रीन चालू राहील</string>
+    <string name="message_fullscreen_stay_on_disabled">स्क्रीन पुन्हा बंद होऊ शकते</string>
     <string name="layout___create_text_group">मजकूर गट तयार करा</string>
     <string name="layout___create_audio_group">ऑडिओ गट तयार करा</string>
     <string name="layout___add_as_toxproxy">ToxProxy म्हणून जोडा</string>

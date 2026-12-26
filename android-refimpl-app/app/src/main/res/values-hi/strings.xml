@@ -501,6 +501,10 @@
     <string name="layout___delete_messages_files_only">सिर्फ़ संदेश और फ़ाइलें हटाएं</string>
     <string name="layout___fullscreen">फ़ुल स्क्रीन</string>
     <string name="message_fullscreen_activity_name">संदेश</string>
+    <string name="message_fullscreen_stay_on">चालू रखें</string>
+    <string name="message_fullscreen_stay_on_tip">स्क्रीन चालू रखें</string>
+    <string name="message_fullscreen_stay_on_enabled">स्क्रीन चालू रहेगी</string>
+    <string name="message_fullscreen_stay_on_disabled">स्क्रीन फिर से बंद हो सकती है</string>
     <string name="layout___share">शेयर</string>
     <string name="delete_messages_confirm_title">संदेश हटाएं?</string>
     <string name="delete_messages_confirm_text">चुना हुआ हटाएं? यह वापस नहीं होगा।</string>
