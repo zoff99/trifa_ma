@@ -38,6 +38,8 @@ final class AboutRow
 
     // use this as icon, when the row has no icon on the left
     static final int NO_ICON = 0;
+    // use this as text, when the row has only a title
+    static final String NO_TEXT = null;
 
     private AboutRow()
     {
@@ -59,7 +61,15 @@ final class AboutRow
             icon_view.setImageResource(icon);
         }
         ((TextView) row.findViewById(R.id.about_row_title)).setText(title);
-        ((TextView) row.findViewById(R.id.about_row_text)).setText(text);
+        final TextView text_view = row.findViewById(R.id.about_row_text);
+        if (text == NO_TEXT)
+        {
+            text_view.setVisibility(View.GONE);
+        }
+        else
+        {
+            text_view.setText(text);
+        }
         ((ImageView) row.findViewById(R.id.about_row_end_icon)).setImageResource(end_icon);
 
         row.setOnClickListener(new View.OnClickListener()

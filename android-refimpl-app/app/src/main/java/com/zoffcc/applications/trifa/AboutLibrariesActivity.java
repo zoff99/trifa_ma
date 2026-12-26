@@ -34,7 +34,6 @@ public class AboutLibrariesActivity extends AppCompatActivity
     private static final String TAG = "trifa.AboutLibsActy";
 
     private static final String GITHUB_URL = "https://github.com/";
-    private static final String OWNER_SEPARATOR = "/";
     private static final int NAME = 0;
     private static final int REPOSITORY = 1;
 
@@ -45,21 +44,21 @@ public class AboutLibrariesActivity extends AppCompatActivity
             {"android-filepicker", "Angads25/android-filepicker"},
             {"AndroidJDBC", "zoff99/pkgs_zoffccAndroidJDBC"},
             {"AndroidSwipeLayout", "daimajia/AndroidSwipeLayout"},
-            {"AutoLinkTextView (armcha)", "zoff99/pkgs_armchaAutoLinkTextView"},
+            {"AutoLinkTextView", "zoff99/pkgs_armchaAutoLinkTextView"},
             {"CircleImageView", "hdodenhof/CircleImageView"},
             {"DiscreteSlider", "lawloretienne/DiscreteSlider"},
             {"Emoji", "vanniktech/Emoji"},
             {"FastScroll", "L4Digital/FastScroll"},
             {"Glide", "bumptech/glide"},
             {"Gson", "google/gson"},
-            {"IOCipher (guardianproject)", "zoff99/pkgs_guardianprojectIOCipher"},
+            {"IOCipher", "zoff99/pkgs_guardianprojectIOCipher"},
             {"lingver", "YarikSOffice/lingver"},
             {"MaterialDrawer", "mikepenz/MaterialDrawer"},
             {"NetCipher", "guardianproject/NetCipher"},
             {"NumberProgressBar", "daimajia/NumberProgressBar"},
             {"OkHttp", "square/okhttp"},
             {"PatternLock", "zhanghai/PatternLock"},
-            {"PermissionsDispatcher (hotchemi)", "zoff99/pkgs_hotchemiPermissionsdispatcher"},
+            {"PermissionsDispatcher", "zoff99/pkgs_hotchemiPermissionsdispatcher"},
             {"RxAndroidAudio", "Piasy/RxAndroidAudio"},
             {"ToxAndroidRefImpl", "zoff99/pkgs_ToxAndroidRefImpl"},
             {"zip4j", "srikanth-lingala/zip4j"},
@@ -81,8 +80,8 @@ public class AboutLibrariesActivity extends AppCompatActivity
             final LinearLayout card = findViewById(R.id.about_libraries_card);
             for (String[] library : LIBRARIES)
             {
-                final String owner = library[REPOSITORY].split(OWNER_SEPARATOR)[0];
-                AboutRow.add_link(card, AboutRow.NO_ICON, library[NAME], owner, GITHUB_URL + library[REPOSITORY]);
+                AboutRow.add_link(card, AboutRow.NO_ICON, library[NAME], AboutRow.NO_TEXT,
+                                  GITHUB_URL + library[REPOSITORY]);
             }
         }
         catch (Exception e)
