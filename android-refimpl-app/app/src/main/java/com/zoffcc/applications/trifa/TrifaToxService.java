@@ -2294,6 +2294,9 @@ public class TrifaToxService extends Service
                  */
             }
 
+            // workaround for groups that hang in "connecting"
+            HelperGroupReconnect.check_groups();
+
             if (global_self_connection_status != TOX_CONNECTION_NONE.value)
             {
                 long t_msg = System.nanoTime() / 1_000_000;
