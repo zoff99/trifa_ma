@@ -68,6 +68,12 @@
     <!-- the connection state pill in the header, the same in light and dark mode -->
     <color name="main_connection_pill">#FFFFFF</color>
     <color name="main_connection_pill_text">#14201E</color>
+    <!-- the same pill for "online" and "connecting": only in dark mode it is darker -->
+    <color name="main_connection_pill_calm">#FFFFFF</color>
+    <color name="main_connection_pill_calm_text">#14201E</color>
+    <!-- the same pill for "online (Tor)": only in dark mode it is darker -->
+    <color name="main_connection_pill_tor">#FFFFFF</color>
+    <color name="main_connection_pill_tor_text">#14201E</color>
     <!-- the box with all states in the status pill info sheet -->
     <color name="main_pill_sheet_box">#F4F7F6</color>
     <!-- unread badge of the main list rows (dark: a bit brighter, with dark text) -->

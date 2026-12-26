@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original TRIfAma artwork. SPDX-License-Identifier: GPL-2.0-or-later -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/main_connection_pill_tor" />
+    <corners android:radius="17dp" />
+</shape>

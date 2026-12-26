@@ -25,14 +25,16 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
 
 import com.zoffcc.applications.trifa.HelperToxNotification.ConnectionState;
 
 /**
- * The white pill in the header of the main screen. It shows the same connection
+ * The pill in the header of the main screen. It shows the same connection
  * state as the persistent notification: an icon and one word. Only while we sleep
  * to save battery the icon is another one: a moon.
+ * The pill is white. Only in dark mode it is darker while we are online or connecting.
  */
 final class MainConnectionPill
 {
@@ -80,6 +82,8 @@ final class MainConnectionPill
             final ConnectionState state = HelperToxNotification.current_state;
             icon.setImageResource(icon_for(state));
             text.setText(text_for(state));
+            text.setTextColor(ContextCompat.getColor(activity, text_color_for(state)));
+            pill.setBackgroundResource(background_for(state));
 
             final String wanted = PreferenceManager.getDefaultSharedPreferences(activity).getString(PREF_KEY, PREF_DEFAULT);
             pill.setVisibility(PREF_HIDDEN.equals(wanted) ? View.GONE : View.VISIBLE);
@@ -109,6 +113,36 @@ final class MainConnectionPill
             return R.drawable.main_ic_connection_sleeping;
         }
         return state.notification_icon;
+    }
+
+    /** In light mode all backgrounds are white, see values/main_list_ui.xml and values-night. */
+    private static int background_for(final ConnectionState state)
+    {
+        switch (state)
+        {
+            case ONLINE:
+            case CONNECTING:
+                return R.drawable.main_connection_pill_calm_bg;
+            case ONLINE_TOR:
+                return R.drawable.main_connection_pill_tor_bg;
+            default:
+                return R.drawable.main_connection_pill_bg;
+        }
+    }
+
+    /** The text color that fits to background_for(). */
+    private static int text_color_for(final ConnectionState state)
+    {
+        switch (state)
+        {
+            case ONLINE:
+            case CONNECTING:
+                return R.color.main_connection_pill_calm_text;
+            case ONLINE_TOR:
+                return R.color.main_connection_pill_tor_text;
+            default:
+                return R.color.main_connection_pill_text;
+        }
     }
 
     private static int text_for(final ConnectionState state)
