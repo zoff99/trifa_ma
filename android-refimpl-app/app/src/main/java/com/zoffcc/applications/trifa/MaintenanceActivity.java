@@ -2754,6 +2754,9 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                 Lingver.getInstance().setLocale(this, Locale.forLanguageTag(result_lang));
                             }
                         }
+
+                        // show this page in the new language
+                        recreate();
                     }
                 }
             }
