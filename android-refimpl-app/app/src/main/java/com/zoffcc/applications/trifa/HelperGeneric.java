@@ -157,6 +157,11 @@ public class HelperGeneric
     static int battery_sleep_log_ring_index = 0;
     static int battery_sleep_log_ring_count = 0;
     static String last_prevented_sleep_reason = null;
+    // these reasons get more details in the log, see sleep_prevented_details()
+    private static final String SLEEP_PREVENTED_WAKEUP_PENDING = "WAKEUP_PENDING";
+    private static final String SLEEP_PREVENTED_CALL_ACTIVE = "CALL_ACTIVE";
+    private static final String SLEEP_PREVENTED_RECENTLY_ONLINE = "RECENTLY_ONLINE";
+    private static final String SLEEP_PREVENTED_RECENT_ACTIVITY = "RECENT_ACTIVITY";
     // ---- battery saving sleep prevention ring buffer ----
 
     public static void clearCache_s()
@@ -1887,14 +1892,12 @@ public class HelperGeneric
 
         long now = System.currentTimeMillis();
 
+        // HINT: this runs in every round of the tox main loop, so do not build any texts here
         String cat = null;
-        String fields = null;
 
         if (need_wakeup_now)
         {
-            cat = "WAKEUP_PENDING";
-            fields = "trig=" + ((wakeup_trigger_reason == null || wakeup_trigger_reason.isEmpty())
-                    ? "?" : wakeup_trigger_reason);
+            cat = SLEEP_PREVENTED_WAKEUP_PENDING;
         }
         else if (global_showing_messageview)
         {
@@ -1906,8 +1909,7 @@ public class HelperGeneric
         }
         else if (Callstate.get().state != 0)
         {
-            cat = "CALL_ACTIVE";
-            fields = "state=" + Callstate.get().state;
+            cat = SLEEP_PREVENTED_CALL_ACTIVE;
         }
         else if (Callstate.get().audio_group_active)
         {
@@ -1923,24 +1925,16 @@ public class HelperGeneric
         }
         else if ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * MS_PER_SEC) >= now)
         {
-            cat = "RECENTLY_ONLINE";
-            fields = "elapsed=" + (now - global_self_last_went_online_timestamp) + "ms" +
-                     "|remaining=" + ((global_self_last_went_online_timestamp + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * MS_PER_SEC) - now) + "ms";
+            cat = SLEEP_PREVENTED_RECENTLY_ONLINE;
         }
         else if ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * MS_PER_SEC) >= now)
         {
-            cat = "RECENT_ACTIVITY";
-            fields = "elapsed=" + (now - global_last_activity_for_battery_savings_ts) + "ms" +
-                     "|remaining=" + ((global_last_activity_for_battery_savings_ts + SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * MS_PER_SEC) - now) + "ms";
-            if (global_last_activity_for_battery_savings_reason != null && !global_last_activity_for_battery_savings_reason.isEmpty())
-            {
-                fields = fields + "|sub=" + global_last_activity_for_battery_savings_reason;
-            }
+            cat = SLEEP_PREVENTED_RECENT_ACTIVITY;
         }
 
         if (cat != null)
         {
-            log_sleep_prevented(now, cat, fields);
+            log_sleep_prevented(now, cat);
             return false;
         }
         else
@@ -1957,8 +1951,44 @@ public class HelperGeneric
         }
     }
 
+    /** Details for the log, for some of the reasons. Null when there are no details. */
+    private static String sleep_prevented_details(final long now, final String cat)
+    {
+        final long stay_online_ms = SECONDS_TO_STAY_ONLINE_IN_BATTERY_SAVINGS_MODE * MS_PER_SEC;
+
+        if (cat.equals(SLEEP_PREVENTED_WAKEUP_PENDING))
+        {
+            return "trig=" + ((wakeup_trigger_reason == null || wakeup_trigger_reason.isEmpty())
+                    ? "?" : wakeup_trigger_reason);
+        }
+
+        if (cat.equals(SLEEP_PREVENTED_CALL_ACTIVE))
+        {
+            return "state=" + Callstate.get().state;
+        }
+
+        if (cat.equals(SLEEP_PREVENTED_RECENTLY_ONLINE))
+        {
+            return "elapsed=" + (now - global_self_last_went_online_timestamp) + "ms" +
+                   "|remaining=" + ((global_self_last_went_online_timestamp + stay_online_ms) - now) + "ms";
+        }
+
+        if (cat.equals(SLEEP_PREVENTED_RECENT_ACTIVITY))
+        {
+            String fields = "elapsed=" + (now - global_last_activity_for_battery_savings_ts) + "ms" +
+                            "|remaining=" + ((global_last_activity_for_battery_savings_ts + stay_online_ms) - now) + "ms";
+            if (global_last_activity_for_battery_savings_reason != null && !global_last_activity_for_battery_savings_reason.isEmpty())
+            {
+                fields = fields + "|sub=" + global_last_activity_for_battery_savings_reason;
+            }
+            return fields;
+        }
+
+        return null;
+    }
+
     /** Part of battery_saving_can_sleep(): logs why battery saving sleep is prevented. */
-    private static void log_sleep_prevented(final long now, final String cat, final String fields)
+    private static void log_sleep_prevented(final long now, final String cat)
     {
         try
         {
@@ -1970,6 +2000,7 @@ public class HelperGeneric
 
             if (reason_changed)
             {
+                final String fields = sleep_prevented_details(now, cat);
                 // pipe-separated SHORT fields; dump() turns each into its own line
                 String ring_entry = "BLOCKED: " + cat +
                                     (fields != null ? "|" + fields : "") +
@@ -1989,6 +2020,7 @@ public class HelperGeneric
             }
             else if (time_to_log_heartbeat)
             {
+                final String fields = sleep_prevented_details(now, cat);
                 String ring_entry = "STILL_BLKD: " + cat + (fields != null ? "|" + fields : "");
                 Log.d(TAG, "battery_saving_can_sleep:" + ring_entry.replace("|", ":"));
                 battery_sleep_log_add(ring_entry);
