@@ -389,9 +389,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">утримуйте, щоб записати голосове</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Видалити фото профілю</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Видалити ваше фото профілю?</string>
-    <string name="Aboutpage_0">Журнал збоїв TRIfA</string>
-    <string name="Aboutpage_5a">TRIfA, клієнт Tox для Android</string>
-    <string name="Aboutpage_5b">Версія:</string>
     <string name="Aboutpage_6">Що таке Tox?</string>
     <string name="about_tagline">Клієнт Tox для Android</string>
     <string name="about_version_fmt">Версія %1$s</string>
@@ -412,7 +409,6 @@
     <string name="about_label_commit_toxcore">Коміт c-toxcore</string>
     <string name="about_label_processor">Процесор</string>
     <string name="about_copy_all">Копіювати все</string>
-    <string name="Aboutpage_8">бібліотеки:</string>
     <string name="AddFriendActivity_3">неправильний ToxID</string>
     <string name="AddFriendActivity_4">Немає ToxID</string>
     <string name="ConferenceAudioActivity_10">Користувачі</string>
@@ -1120,9 +1116,6 @@
     <string name="iobrowser_folder_unreadable">теку не вдається прочитати</string>
     <string name="msg_info_title">Відомості про повідомлення</string>
     <string name="ft_info_title">Відомості про передавання файлу</string>
-    <string name="about_commit_trifa">Посилання на хеш коміту TRIfA</string>
-    <string name="about_commit_jni">Посилання на хеш коміту JNI</string>
-    <string name="about_commit_toxcore">Посилання на хеш коміту c-toxcore</string>
     <string name="tox_service_prefix">Служба Tox:</string>
     <string name="tox_service_offline">НЕ В МЕРЕЖІ</string>
     <string name="tox_service_online">У МЕРЕЖІ</string>

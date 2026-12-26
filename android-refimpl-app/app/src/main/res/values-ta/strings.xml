@@ -98,8 +98,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">ஆடியோ செய்தியைப் பதிவு செய்ய நீண்ட அழுத்தவும்</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">சுயவிவரப் படத்தை அகற்று</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">உங்கள் சுயவிவரப் படத்தை அகற்ற விரும்புகிறீர்களா?</string>
-    <string name="Aboutpage_5a">TRIfA - Android-க்கான Tox கிளையன்ட்</string>
-    <string name="Aboutpage_5b">பதிப்பு:</string>
     <string name="Aboutpage_6">என்ன டக்ச்?</string>
     <string name="about_tagline">Android-க்கான Tox கிளையண்ட்</string>
     <string name="about_version_fmt">பதிப்பு %1$s</string>
@@ -120,7 +118,6 @@
     <string name="about_label_commit_toxcore">c-toxcore கமிட்</string>
     <string name="about_label_processor">செயலி (CPU)</string>
     <string name="about_copy_all">அனைத்தையும் நகலெடு</string>
-    <string name="Aboutpage_8">பயன்படுத்தப்பட்ட நூலகங்கள்:</string>
     <string name="AddFriendActivity_3">தவறான ToxID</string>
     <string name="AddFriendActivity_4">ToxID இல்லை</string>
     <string name="ConferenceAudioActivity_10">பயனர் பட்டியல்</string>
@@ -267,7 +264,6 @@
     <string name="MainActivity_add_to_batt_opt">பேட்டரிஆபிச்டிமேசனுக்கான விதிவிலக்கு பட்டியலில் ட்ரிஃபாவைச் சேர்க்கவும்!</string>
     <string name="MainActivity_friend_is_typing">நண்பர் தட்டச்சு செய்கிறார் ...</string>
     <string name="MainActivity_notification_new_message2">புதிய செய்தி</string>
-    <string name="Aboutpage_0">ட்ரிஃபா க்ராச்லாக்</string>
     <string name="layout___toxid">ToxID</string>
     <string name="layout___group_name">குழு பெயர்</string>
     <string name="layout___group_id">குழு ஐடி</string>
@@ -1108,9 +1104,6 @@
     <string name="iobrowser_folder_unreadable">கோப்புறையைப் படிக்க முடியவில்லை</string>
     <string name="msg_info_title">செய்தித் தகவல்</string>
     <string name="ft_info_title">கோப்புப் பரிமாற்றத் தகவல்</string>
-    <string name="about_commit_trifa">TRIfA commit hash இணைப்பு</string>
-    <string name="about_commit_jni">JNI commit hash இணைப்பு</string>
-    <string name="about_commit_toxcore">c-toxcore commit hash இணைப்பு</string>
     <string name="tox_service_prefix">Tox சேவை:</string>
     <string name="tox_service_offline">ஆஃப்லைன்</string>
     <string name="tox_service_online">ஆன்லைன்</string>

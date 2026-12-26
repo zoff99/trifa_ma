@@ -49,7 +49,6 @@
     <string name="ConferenceAudioActivity_10">Lista de utilizadores</string>
     <string name="AddFriendActivity_4">Sem ToxID</string>
     <string name="AddFriendActivity_3">ToxID incorreto</string>
-    <string name="Aboutpage_8">bibliotecas usadas:</string>
     <string name="Aboutpage_6">O que é o Tox\?</string>
     <string name="about_tagline">Cliente Tox para Android</string>
     <string name="about_version_fmt">Versão %1$s</string>
@@ -70,9 +69,6 @@
     <string name="about_label_commit_toxcore">Commit do c-toxcore</string>
     <string name="about_label_processor">Processador</string>
     <string name="about_copy_all">Copiar tudo</string>
-    <string name="Aboutpage_5b">Versão:</string>
-    <string name="Aboutpage_5a">TRIfA, um Cliente Tox para Android</string>
-    <string name="Aboutpage_0">Registo de travamentos do TRIfA</string>
     <string name="MainActivity_toast_msgs_deleted">Mensagens apagadas</string>
     <string name="MainActivity_toast_msg_deleted">Mensagens apagadas</string>
     <string name="MainActivity_no_email_app_found">Nenhuma app de e-mail encontrada</string>
@@ -1116,9 +1112,6 @@
     <string name="iobrowser_folder_unreadable">a pasta não pode ser lida</string>
     <string name="msg_info_title">Informação da mensagem</string>
     <string name="ft_info_title">Informação da transferência</string>
-    <string name="about_commit_trifa">Ligação para o hash do commit do TRIfA</string>
-    <string name="about_commit_jni">Ligação para o hash do commit do JNI</string>
-    <string name="about_commit_toxcore">Ligação para o hash do commit do c-toxcore</string>
     <string name="tox_service_prefix">Serviço Tox:</string>
     <string name="tox_service_offline">OFFLINE</string>
     <string name="tox_service_online">ONLINE</string>

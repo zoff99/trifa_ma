@@ -165,9 +165,6 @@
     <string name="MainActivity_no_email_app_found">هیچ برنامه ایمیل یافت نشد</string>
     <string name="MainActivity_toast_msg_deleted">پیام ها حذف شدند</string>
     <string name="MainActivity_toast_msgs_deleted">پیام ها حذف شدند</string>
-    <string name="Aboutpage_0">TRIfA Crashlog</string>
-    <string name="Aboutpage_5a">TRIfA a Tox Client برای Android</string>
-    <string name="Aboutpage_5b">نسخه:</string>
     <string name="Aboutpage_6">Tox چیست؟</string>
     <string name="about_tagline">کلاینت Tox برای اندروید</string>
     <string name="about_version_fmt">نسخه %1$s</string>
@@ -188,7 +185,6 @@
     <string name="about_label_commit_toxcore">کامیت c-toxcore</string>
     <string name="about_label_processor">پردازنده</string>
     <string name="about_copy_all">کپی همه</string>
-    <string name="Aboutpage_8">کتابخانه های استفاده شده:</string>
     <string name="AddFriendActivity_3">ToxID نادرست</string>
     <string name="AddFriendActivity_4">بدون ToxID</string>
     <string name="ConferenceAudioActivity_10">لیست کاربران</string>
@@ -1130,9 +1126,6 @@
     <string name="iobrowser_folder_unreadable">پوشه قابل خواندن نیست</string>
     <string name="msg_info_title">اطلاعات پیام</string>
     <string name="ft_info_title">اطلاعات انتقال پرونده</string>
-    <string name="about_commit_trifa">پیوند hash کامیت TRIfA</string>
-    <string name="about_commit_jni">پیوند hash کامیت JNI</string>
-    <string name="about_commit_toxcore">پیوند hash کامیت c-toxcore</string>
     <string name="tox_service_prefix">سرویس Tox:</string>
     <string name="tox_service_offline">برون‌خط</string>
     <string name="tox_service_online">برخط</string>

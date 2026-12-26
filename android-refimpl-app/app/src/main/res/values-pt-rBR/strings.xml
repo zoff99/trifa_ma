@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="Aboutpage_5a">TRIfA, um Cliente Tox para Android</string>
     <string name="pref_description_X_battery_saving_timeout">Quanto tempo o Tox dorme entre as verificações no modo de economia de bateria. Padrão: 15 minutos.</string>
     <string name="pref_title_X_battery_saving_timeout">Intervalo de economia de bateria (experimental)</string>
     <string name="pref_description_X_audio_recording_frame_size">Tamanho de cada quadro de áudio gravado. Padrão: 40 ms.</string>
@@ -49,8 +48,6 @@
     <string name="ConferenceAudioActivity_18">falando...</string>
     <string name="AddFriendActivity_4">Sem ToxID</string>
     <string name="AddFriendActivity_3">ToxID incorreto</string>
-    <string name="Aboutpage_8">bibliotecas usadas:</string>
-    <string name="Aboutpage_0">Registro de travamentos do TRIfA</string>
     <string name="MainActivity_toast_msgs_deleted">Mensagens apagadas</string>
     <string name="MainActivity_toast_msg_deleted">Mensagens apagadas</string>
     <string name="MainActivity_notification_new_message2">Nova Mensagem</string>
@@ -73,7 +70,6 @@
     <string name="GroupActivityOffline">Desconectados:</string>
     <string name="GroupActivityActive">Ativos:</string>
     <string name="ConferenceAudioActivity_10">Lista de usuários</string>
-    <string name="Aboutpage_5b">Versão:</string>
     <string name="MainActivity_button_ok">OK</string>
     <string name="MainActivity_no_button">não</string>
     <string name="MainActivity_busy">Ocupado</string>
@@ -1116,9 +1112,6 @@
     <string name="iobrowser_folder_unreadable">a pasta não pode ser lida</string>
     <string name="msg_info_title">Informações da mensagem</string>
     <string name="ft_info_title">Informações da transferência</string>
-    <string name="about_commit_trifa">Link para o hash do commit do TRIfA</string>
-    <string name="about_commit_jni">Link para o hash do commit do JNI</string>
-    <string name="about_commit_toxcore">Link para o hash do commit do c-toxcore</string>
     <string name="tox_service_prefix">Serviço Tox:</string>
     <string name="tox_service_offline">OFFLINE</string>
     <string name="tox_service_online">ONLINE</string>

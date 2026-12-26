@@ -386,9 +386,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">երկար սեղմեք՝ ձայնային հաղորդագրություն ձայնագրելու համար</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Հեռացնել պրոֆիլի նկարը</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Հեռացնե՞լ ձեր պրոֆիլի նկարը։</string>
-    <string name="Aboutpage_0">TRIfA վթարներ</string>
-    <string name="Aboutpage_5a">TRIfA, Tox հաճախորդ Android-ի համար</string>
-    <string name="Aboutpage_5b">Տարբերակ:</string>
     <string name="Aboutpage_6">Ի՞նչ է Tox-ը</string>
     <string name="about_tagline">Tox հաճախորդ Android-ի համար</string>
     <string name="about_version_fmt">Տարբերակ %1$s</string>
@@ -409,7 +406,6 @@
     <string name="about_label_commit_toxcore">c-toxcore քոմիթ</string>
     <string name="about_label_processor">Պրոցեսոր</string>
     <string name="about_copy_all">Պատճենել բոլորը</string>
-    <string name="Aboutpage_8">գրադարաններ:</string>
     <string name="AddFriendActivity_3">սխալ ToxID</string>
     <string name="AddFriendActivity_4">ToxID չկա</string>
     <string name="ConferenceAudioActivity_10">Օգտատերեր</string>
@@ -1108,9 +1104,6 @@
     <string name="iobrowser_folder_unreadable">պանակը հնարավոր չէ կարդալ</string>
     <string name="msg_info_title">Հաղորդագրության տեղեկություն</string>
     <string name="ft_info_title">Ֆայլի փոխանցման տեղեկություն</string>
-    <string name="about_commit_trifa">TRIfA commit hash-ի հղում</string>
-    <string name="about_commit_jni">JNI commit hash-ի հղում</string>
-    <string name="about_commit_toxcore">c-toxcore commit hash-ի հղում</string>
     <string name="tox_service_prefix">Tox ծառայություն:</string>
     <string name="tox_service_offline">ԱՆՑԱՆՑ</string>
     <string name="tox_service_online">ԱՌՑԱՆՑ</string>

@@ -182,9 +182,6 @@
     <string name="MainActivity_no_email_app_found">ಇಮೇಲ್ ಅಪ್ಲಿಕೇಶನ್ ಸಿಗಲಿಲ್ಲ </string>
     <string name="MainActivity_toast_msg_deleted">ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ</string>
     <string name="MainActivity_toast_msgs_deleted">ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ</string>
-    <string name="Aboutpage_0">TRIfA Crashlog</string>
-    <string name="Aboutpage_5a">TRIfA a Tox Client for Android</string>
-    <string name="Aboutpage_5b">Version:</string>
     <string name="Aboutpage_6">What is Tox?</string>
     <string name="about_tagline">Android ಗಾಗಿ Tox ಕ್ಲೈಂಟ್</string>
     <string name="about_version_fmt">ಆವೃತ್ತಿ %1$s</string>
@@ -205,7 +202,6 @@
     <string name="about_label_commit_toxcore">c-toxcore ಕಮಿಟ್</string>
     <string name="about_label_processor">ಪ್ರೊಸೆಸರ್</string>
     <string name="about_copy_all">ಎಲ್ಲವನ್ನೂ ನಕಲಿಸಿ</string>
-    <string name="Aboutpage_8">used libraries:</string>
     <string name="AddFriendActivity_3">incorrect ToxID</string>
     <string name="AddFriendActivity_4">No ToxID</string>
     <string name="ConferenceAudioActivity_10">Userlist</string>
@@ -1147,9 +1143,6 @@
     <string name="iobrowser_folder_unreadable">ಫೋಲ್ಡರ್ ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
     <string name="msg_info_title">ಸಂದೇಶ ಮಾಹಿತಿ</string>
     <string name="ft_info_title">ಫೈಲ್ ವರ್ಗಾವಣೆ ಮಾಹಿತಿ</string>
-    <string name="about_commit_trifa">TRIfA commit hash ಲಿಂಕ್</string>
-    <string name="about_commit_jni">JNI commit hash ಲಿಂಕ್</string>
-    <string name="about_commit_toxcore">c-toxcore commit hash ಲಿಂಕ್</string>
     <string name="tox_service_prefix">Tox ಸೇವೆ:</string>
     <string name="tox_service_offline">ಆಫ್‌ಲೈನ್</string>
     <string name="tox_service_online">ಆನ್‌ಲೈನ್</string>

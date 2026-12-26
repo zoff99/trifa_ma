@@ -386,9 +386,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">nhấn giữ để ghi tin nhắn thoại</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Xóa ảnh hồ sơ</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Bạn muốn xóa ảnh hồ sơ?</string>
-    <string name="Aboutpage_0">Nhật ký lỗi TRIfA</string>
-    <string name="Aboutpage_5a">TRIfA, ứng dụng Tox cho Android</string>
-    <string name="Aboutpage_5b">Phiên bản:</string>
     <string name="Aboutpage_6">Tox là gì?</string>
     <string name="about_tagline">Ứng dụng Tox cho Android</string>
     <string name="about_version_fmt">Phiên bản %1$s</string>
@@ -409,7 +406,6 @@
     <string name="about_label_commit_toxcore">Commit c-toxcore</string>
     <string name="about_label_processor">Bộ xử lý</string>
     <string name="about_copy_all">Sao chép tất cả</string>
-    <string name="Aboutpage_8">thư viện dùng:</string>
     <string name="AddFriendActivity_3">ToxID sai</string>
     <string name="AddFriendActivity_4">Không có ToxID</string>
     <string name="ConferenceAudioActivity_10">Danh sách</string>
@@ -1102,9 +1098,6 @@
     <string name="iobrowser_folder_unreadable">không thể đọc thư mục</string>
     <string name="msg_info_title">Thông tin tin nhắn</string>
     <string name="ft_info_title">Thông tin truyền tệp</string>
-    <string name="about_commit_trifa">Liên kết hash commit của TRIfA</string>
-    <string name="about_commit_jni">Liên kết hash commit của JNI</string>
-    <string name="about_commit_toxcore">Liên kết hash commit của c-toxcore</string>
     <string name="tox_service_prefix">Dịch vụ Tox:</string>
     <string name="tox_service_offline">NGOẠI TUYẾN</string>
     <string name="tox_service_online">TRỰC TUYẾN</string>

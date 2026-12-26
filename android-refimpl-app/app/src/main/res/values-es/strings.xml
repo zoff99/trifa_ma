@@ -165,9 +165,6 @@
     <string name="MainActivity_no_email_app_found">No se encontró ninguna aplicación de correo electrónico</string>
     <string name="MainActivity_toast_msg_deleted">Mensajes eliminados</string>
     <string name="MainActivity_toast_msgs_deleted">Mensajes eliminados</string>
-    <string name="Aboutpage_0">Registro de errores de TRIfA</string>
-    <string name="Aboutpage_5a">TRIfA un cliente Tox para Android</string>
-    <string name="Aboutpage_5b">Versión:</string>
     <string name="Aboutpage_6">¿Qué es Tox?</string>
     <string name="about_tagline">Cliente de Tox para Android</string>
     <string name="about_version_fmt">Versión %1$s</string>
@@ -188,7 +185,6 @@
     <string name="about_label_commit_toxcore">Commit de c-toxcore</string>
     <string name="about_label_processor">Procesador</string>
     <string name="about_copy_all">Copiar todo</string>
-    <string name="Aboutpage_8">bibliotecas usadas:</string>
     <string name="AddFriendActivity_3">ToxID incorrecto</string>
     <string name="AddFriendActivity_4">Sin ToxID</string>
     <string name="ConferenceAudioActivity_10">Lista de usuarios</string>
@@ -1137,9 +1133,6 @@
     <string name="iobrowser_folder_unreadable">no se puede leer la carpeta</string>
     <string name="msg_info_title">Información del mensaje</string>
     <string name="ft_info_title">Información de la transferencia</string>
-    <string name="about_commit_trifa">Enlace al hash de commit de TRIfA</string>
-    <string name="about_commit_jni">Enlace al hash de commit de JNI</string>
-    <string name="about_commit_toxcore">Enlace al hash de commit de c-toxcore</string>
     <string name="tox_service_prefix">Servicio Tox:</string>
     <string name="tox_service_offline">DESCONECTADO</string>
     <string name="tox_service_online">CONECTADO</string>

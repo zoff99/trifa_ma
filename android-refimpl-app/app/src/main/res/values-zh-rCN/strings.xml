@@ -181,9 +181,6 @@
     <string name="MainActivity_no_email_app_found">未找到电子邮件应用</string>
     <string name="MainActivity_toast_msg_deleted">消息已删除</string>
     <string name="MainActivity_toast_msgs_deleted">消息已删除</string>
-    <string name="Aboutpage_0">TRIfA 崩溃日志</string>
-    <string name="Aboutpage_5a">TRIfA 一个 Tox Android 客户端</string>
-    <string name="Aboutpage_5b">版本：</string>
     <string name="Aboutpage_6">Tox 是什么？</string>
     <string name="about_tagline">Android 版 Tox 客户端</string>
     <string name="about_version_fmt">版本 %1$s</string>
@@ -204,7 +201,6 @@
     <string name="about_label_commit_toxcore">c-toxcore 提交</string>
     <string name="about_label_processor">处理器</string>
     <string name="about_copy_all">全部复制</string>
-    <string name="Aboutpage_8">使用的库：</string>
     <string name="AddFriendActivity_3">错误的 ToxID</string>
     <string name="AddFriendActivity_4">无 ToxID</string>
     <string name="ConferenceAudioActivity_10">用户列表</string>
@@ -1141,9 +1137,6 @@
     <string name="iobrowser_folder_unreadable">无法读取文件夹</string>
     <string name="msg_info_title">消息信息</string>
     <string name="ft_info_title">文件传输信息</string>
-    <string name="about_commit_trifa">TRIfA 提交哈希链接</string>
-    <string name="about_commit_jni">JNI 提交哈希链接</string>
-    <string name="about_commit_toxcore">c-toxcore 提交哈希链接</string>
     <string name="tox_service_prefix">Tox 服务:</string>
     <string name="tox_service_offline">离线</string>
     <string name="tox_service_online">在线</string>

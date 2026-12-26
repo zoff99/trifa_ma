@@ -63,7 +63,6 @@
     <string name="ConferenceAudioActivity_10">Vartotojų sąrašas</string>
     <string name="AddFriendActivity_4">Neįvestas ToxID</string>
     <string name="AddFriendActivity_3">Neteisingas ToxID</string>
-    <string name="Aboutpage_8">Naudotos bibliotekos:</string>
     <string name="Aboutpage_6">Kas yra Tox\?</string>
     <string name="about_tagline">Tox programa, skirta Android</string>
     <string name="about_version_fmt">Versija %1$s</string>
@@ -84,9 +83,6 @@
     <string name="about_label_commit_toxcore">c-toxcore pakeitimas</string>
     <string name="about_label_processor">Procesorius</string>
     <string name="about_copy_all">Kopijuoti viską</string>
-    <string name="Aboutpage_5b">Versija:</string>
-    <string name="Aboutpage_5a">TRIfA, Tox klientas skirtas Android</string>
-    <string name="Aboutpage_0">TRIfA trikties ataskaita</string>
     <string name="MainActivity_toast_msgs_deleted">Žinutės ištrintos</string>
     <string name="MainActivity_toast_msg_deleted">Žinutės ištrintos</string>
     <string name="MainActivity_no_email_app_found">Nerasta El. Pašto programėlė</string>
@@ -1121,9 +1117,6 @@
     <string name="iobrowser_folder_unreadable">aplanko nepavyksta perskaityti</string>
     <string name="msg_info_title">Žinutės informacija</string>
     <string name="ft_info_title">Failo perdavimo informacija</string>
-    <string name="about_commit_trifa">TRIfA commit maišos nuoroda</string>
-    <string name="about_commit_jni">JNI commit maišos nuoroda</string>
-    <string name="about_commit_toxcore">c-toxcore commit maišos nuoroda</string>
     <string name="tox_service_prefix">Tox paslauga:</string>
     <string name="tox_service_offline">NEPRISIJUNGTA</string>
     <string name="tox_service_online">PRISIJUNGTA</string>

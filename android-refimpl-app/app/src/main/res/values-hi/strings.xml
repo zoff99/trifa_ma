@@ -165,9 +165,6 @@
     <string name="MainActivity_no_email_app_found">कोई ईमेल ऐप नहीं मिला</string>
     <string name="MainActivity_toast_msg_deleted">संदेश हटाए गए</string>
     <string name="MainActivity_toast_msgs_deleted">संदेश हटाए गए</string>
-    <string name="Aboutpage_0">TRIfA क्रैशलॉग</string>
-    <string name="Aboutpage_5a">TRIfA - Android के लिए Tox क्लाइंट</string>
-    <string name="Aboutpage_5b">संस्करण:</string>
     <string name="Aboutpage_6">टॉक्स क्या है?</string>
     <string name="about_tagline">Android के लिए Tox क्लाइंट</string>
     <string name="about_version_fmt">संस्करण %1$s</string>
@@ -188,7 +185,6 @@
     <string name="about_label_commit_toxcore">c-toxcore कमिट</string>
     <string name="about_label_processor">प्रोसेसर</string>
     <string name="about_copy_all">सब कॉपी करें</string>
-    <string name="Aboutpage_8">प्रयुक्त पुस्तकालय:</string>
     <string name="AddFriendActivity_3">गलत ToxID</string>
     <string name="AddFriendActivity_4">कोई टॉक्सिड नहीं</string>
     <string name="ConferenceAudioActivity_10">उपयोगकर्ता सूची</string>
@@ -1130,9 +1126,6 @@
     <string name="iobrowser_folder_unreadable">फ़ोल्डर पढ़ा नहीं जा सकता</string>
     <string name="msg_info_title">संदेश जानकारी</string>
     <string name="ft_info_title">फ़ाइल स्थानांतरण जानकारी</string>
-    <string name="about_commit_trifa">TRIfA commit hash लिंक</string>
-    <string name="about_commit_jni">JNI commit hash लिंक</string>
-    <string name="about_commit_toxcore">c-toxcore commit hash लिंक</string>
     <string name="tox_service_prefix">Tox सेवा:</string>
     <string name="tox_service_offline">ऑफ़लाइन</string>
     <string name="tox_service_online">ऑनलाइन</string>

@@ -162,9 +162,6 @@
     <string name="MainActivity_no_email_app_found">Ingen e-postapp hittades</string>
     <string name="MainActivity_toast_msg_deleted">Meddelanden raderade</string>
     <string name="MainActivity_toast_msgs_deleted">Meddelanden raderade</string>
-    <string name="Aboutpage_0">TRIfA Crashlog</string>
-    <string name="Aboutpage_5a">TRIfA en Tox-klient för Android</string>
-    <string name="Aboutpage_5b">Version:</string>
     <string name="Aboutpage_6">Vad är Tox?</string>
     <string name="about_tagline">Tox-klient för Android</string>
     <string name="about_version_fmt">Version %1$s</string>
@@ -185,7 +182,6 @@
     <string name="about_label_commit_toxcore">c-toxcore-commit</string>
     <string name="about_label_processor">Processor</string>
     <string name="about_copy_all">Kopiera allt</string>
-    <string name="Aboutpage_8">använda bibliotek:</string>
     <string name="AddFriendActivity_3">felaktig ToxID</string>
     <string name="AddFriendActivity_4">Ingen ToxID</string>
     <string name="ConferenceAudioActivity_10">Användarlista</string>
@@ -1127,9 +1123,6 @@
     <string name="iobrowser_folder_unreadable">mappen kan inte läsas</string>
     <string name="msg_info_title">Meddelandeinfo</string>
     <string name="ft_info_title">Info om filöverföring</string>
-    <string name="about_commit_trifa">Länk till TRIfA commit-hash</string>
-    <string name="about_commit_jni">Länk till JNI commit-hash</string>
-    <string name="about_commit_toxcore">Länk till c-toxcore commit-hash</string>
     <string name="tox_service_prefix">Tox-tjänst:</string>
     <string name="tox_service_offline">OFFLINE</string>
     <string name="tox_service_online">ONLINE</string>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="Aboutpage_8">Използвани библиотеки:</string>
     <string name="pref_title_fps_half">Половин честота на кадрите</string>
     <string name="pref_title_start_on_boot">Стартиране при включване</string>
     <string name="add_friend_activity_name">Добавяне на контакт</string>
@@ -143,9 +142,6 @@
     <string name="MainActivity_toast_msgs_deleted">Съобщенията са премахнати</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Премахване на профилна снимка</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Желаете ли да премахнете снимката на профила?</string>
-    <string name="Aboutpage_0">Дневник на сривове на TRIfA</string>
-    <string name="Aboutpage_5a">TRIfA клиент за Tox за Андроид</string>
-    <string name="Aboutpage_5b">Издание:</string>
     <string name="Aboutpage_6">Какво е Tox\?</string>
     <string name="about_tagline">Tox клиент за Android</string>
     <string name="about_version_fmt">Версия %1$s</string>
@@ -1108,9 +1104,6 @@
     <string name="iobrowser_folder_unreadable">папката не може да бъде прочетена</string>
     <string name="msg_info_title">Информация за съобщението</string>
     <string name="ft_info_title">Информация за прехвърлянето на файла</string>
-    <string name="about_commit_trifa">Връзка към хеша на къмита на TRIfA</string>
-    <string name="about_commit_jni">Връзка към хеша на къмита на JNI</string>
-    <string name="about_commit_toxcore">Връзка към хеша на къмита на c-toxcore</string>
     <string name="tox_service_prefix">Услуга Tox:</string>
     <string name="tox_service_offline">ОФЛАЙН</string>
     <string name="tox_service_online">ОНЛАЙН</string>

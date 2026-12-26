@@ -165,9 +165,6 @@
     <string name="MainActivity_no_email_app_found">لم يتم العثور على تطبيق بريد إلكتروني</string>
     <string name="MainActivity_toast_msg_deleted">تم حذف الرسائل</string>
     <string name="MainActivity_toast_msgs_deleted">تم حذف الرسائل</string>
-    <string name="Aboutpage_0">TRIfA سجل الأعطال</string>
-    <string name="Aboutpage_5a">TRIfA عميل Tox لنظام Android</string>
-    <string name="Aboutpage_5b">الإصدار:</string>
     <string name="Aboutpage_6">ما هو التوكس؟</string>
     <string name="about_tagline">عميل Tox لنظام Android</string>
     <string name="about_version_fmt">الإصدار %1$s</string>
@@ -188,7 +185,6 @@
     <string name="about_label_commit_toxcore">تعديل c-toxcore</string>
     <string name="about_label_processor">المعالج</string>
     <string name="about_copy_all">نسخ الكل</string>
-    <string name="Aboutpage_8">المكتبات المستخدمة:</string>
     <string name="AddFriendActivity_3">ToxID غير صحيح</string>
     <string name="AddFriendActivity_4">لا يوجد ToxID</string>
     <string name="ConferenceAudioActivity_10">قائمة المستخدم</string>
@@ -1155,9 +1151,6 @@
     <string name="iobrowser_folder_unreadable">تعذرت قراءة المجلد</string>
     <string name="msg_info_title">معلومات الرسالة</string>
     <string name="ft_info_title">معلومات نقل الملف</string>
-    <string name="about_commit_trifa">رابط hash لـ commit الخاص بـ TRIfA</string>
-    <string name="about_commit_jni">رابط hash لـ commit الخاص بـ JNI</string>
-    <string name="about_commit_toxcore">رابط hash لـ commit الخاص بـ c-toxcore</string>
     <string name="tox_service_prefix">خدمة Tox:</string>
     <string name="tox_service_offline">غير متصل</string>
     <string name="tox_service_online">متصل</string>

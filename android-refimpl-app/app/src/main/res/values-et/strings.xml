@@ -386,9 +386,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">vajuta pikalt häälsõnumi salvestamiseks</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Eemalda profiilipilt</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Kas eemaldada sinu profiilipilt?</string>
-    <string name="Aboutpage_0">TRIfA krahhilogi</string>
-    <string name="Aboutpage_5a">TRIfA, Toxi klient Androidile</string>
-    <string name="Aboutpage_5b">Versioon:</string>
     <string name="Aboutpage_6">Mis on Tox?</string>
     <string name="about_tagline">Toxi klient Androidile</string>
     <string name="about_version_fmt">Versioon %1$s</string>
@@ -409,7 +406,6 @@
     <string name="about_label_commit_toxcore">c-toxcore commit</string>
     <string name="about_label_processor">Protsessor</string>
     <string name="about_copy_all">Kopeeri kõik</string>
-    <string name="Aboutpage_8">kasutatud teegid:</string>
     <string name="AddFriendActivity_3">vale ToxID</string>
     <string name="AddFriendActivity_4">ToxID puudub</string>
     <string name="ConferenceAudioActivity_10">Kasutajad</string>
@@ -1108,9 +1104,6 @@
     <string name="iobrowser_folder_unreadable">kausta ei saa lugeda</string>
     <string name="msg_info_title">Sõnumi teave</string>
     <string name="ft_info_title">Failiedastuse teave</string>
-    <string name="about_commit_trifa">TRIfA commit-räsi link</string>
-    <string name="about_commit_jni">JNI commit-räsi link</string>
-    <string name="about_commit_toxcore">c-toxcore commit-räsi link</string>
     <string name="tox_service_prefix">Toxi teenus:</string>
     <string name="tox_service_offline">VÕRGUST VÄLJAS</string>
     <string name="tox_service_online">VÕRGUS</string>

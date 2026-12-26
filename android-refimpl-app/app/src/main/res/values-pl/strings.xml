@@ -228,7 +228,6 @@
     <string name="MainActivity_notification_new_message2">nowa Wiadomość</string>
     <string name="MainActivity_error_starting_email_app">Błąd, nie można uruchomić aplikacji Email</string>
     <string name="MainActivity_toast_msgs_deleted">Wiadomości usunięte</string>
-    <string name="Aboutpage_5a">TRIfA klient Tox dla Android</string>
     <string name="layout___delete_all_avatar_icons">usuń wszystkie ikony Awatarów</string>
     <string name="layout___update_bootstrapnodes_from_internet">zaktualizuj węzły rozruchowe z Internetu</string>
     <string name="layout___reset_favorite_emoji_list">skasuj listę ulubionych Emoji</string>
@@ -245,7 +244,6 @@
     <string name="pref_title_allow_open_encrypted_file_via_intent">Otwieraj zaszyfrowane pliki w innych aplikacjach</string>
     <string name="add_public_group_activity_name">Stwórz Grupę Publiczną</string>
     <string name="pref_description_allow_open_encrypted_file_via_intent">Pozwól innym aplikacjom otwierać pliki bezpośrednio z zaszyfrowanego magazynu TRIfA.\n\nUwaga: złośliwa aplikacja mogłaby w ten sposób odczytać inne pliki z twojego zaszyfrowanego magazynu. Włączaj tylko w razie potrzeby.</string>
-    <string name="Aboutpage_8">wykorzystane biblioteki:</string>
     <string name="layout___alias">Pseudonim</string>
     <string name="MainActivity_toast_msg_deleted">Wiadomość usunięta</string>
     <string name="pref_title_speakerphone_tweak">Poprawka głośnika</string>
@@ -256,7 +254,6 @@
     <string name="pref_title_X_misc_button_enabled">Przycisk szybkiej wiadomości (eksperym.)</string>
     <string name="add_public_group_activity_help">Utwórz nową Grupę Publiczną z daną Nazwą Grupy.</string>
     <string name="add_friend_success">Nowy Kontakt został dodany</string>
-    <string name="Aboutpage_5b">Wersja:</string>
     <string name="AddFriendActivity_4">Brak ToxID</string>
     <string name="GroupActivityOffline">Nieaktywni:</string>
     <string name="layout___group_name">Nazwa Grupy</string>
@@ -270,7 +267,6 @@
     <string name="add_friend_failed">Nie udało się dodać Kontaktu</string>
     <string name="MessageListHolder_file_incoming_cancel_ft_message">Czy chcesz przerwać transfer tego pliku\?</string>
     <string name="MainActivity_no_email_app_found">Nie znaleziono aplikacji do obsługi poczty Email</string>
-    <string name="Aboutpage_0">Log awarii TRIfA</string>
     <string name="layout___waiting_for_orbot">oczekiwanie na Orbot ...</string>
     <string name="layout___clear_glide_cache">wyczyść Glide Cache</string>
     <string name="layout___run_vacuum_on_sql_database">uruchom oczyszczanie bazy SQL</string>
@@ -1122,9 +1118,6 @@
     <string name="iobrowser_folder_unreadable">nie można odczytać folderu</string>
     <string name="msg_info_title">Informacje o wiadomości</string>
     <string name="ft_info_title">Informacje o transferze pliku</string>
-    <string name="about_commit_trifa">Link do hasha commita TRIfA</string>
-    <string name="about_commit_jni">Link do hasha commita JNI</string>
-    <string name="about_commit_toxcore">Link do hasha commita c-toxcore</string>
     <string name="tox_service_prefix">Usługa Tox:</string>
     <string name="tox_service_offline">OFFLINE</string>
     <string name="tox_service_online">ONLINE</string>

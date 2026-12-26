@@ -386,9 +386,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">長按以錄製語音訊息</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">移除大頭貼</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">要移除你的大頭貼嗎？</string>
-    <string name="Aboutpage_0">TRIfA 當機記錄</string>
-    <string name="Aboutpage_5a">TRIfA，Android 版 Tox 用戶端</string>
-    <string name="Aboutpage_5b">版本：</string>
     <string name="Aboutpage_6">什麼是 Tox？</string>
     <string name="about_tagline">Android 版 Tox 用戶端</string>
     <string name="about_version_fmt">版本 %1$s</string>
@@ -409,7 +406,6 @@
     <string name="about_label_commit_toxcore">c-toxcore 提交</string>
     <string name="about_label_processor">處理器</string>
     <string name="about_copy_all">全部複製</string>
-    <string name="Aboutpage_8">使用的程式庫：</string>
     <string name="AddFriendActivity_3">ToxID 錯誤</string>
     <string name="AddFriendActivity_4">沒有 ToxID</string>
     <string name="ConferenceAudioActivity_10">使用者清單</string>
@@ -1102,9 +1098,6 @@
     <string name="iobrowser_folder_unreadable">無法讀取資料夾</string>
     <string name="msg_info_title">訊息資訊</string>
     <string name="ft_info_title">檔案傳輸資訊</string>
-    <string name="about_commit_trifa">TRIfA 提交雜湊連結</string>
-    <string name="about_commit_jni">JNI 提交雜湊連結</string>
-    <string name="about_commit_toxcore">c-toxcore 提交雜湊連結</string>
     <string name="tox_service_prefix">Tox 服務:</string>
     <string name="tox_service_offline">離線</string>
     <string name="tox_service_online">線上</string>

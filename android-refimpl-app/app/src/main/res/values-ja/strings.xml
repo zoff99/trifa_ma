@@ -387,9 +387,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">長押しで音声メッセージを録音</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">プロフィール画像を削除</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">プロフィール画像を削除しますか？</string>
-    <string name="Aboutpage_0">TRIfA クラッシュログ</string>
-    <string name="Aboutpage_5a">TRIfA、Android 用 Tox クライアント</string>
-    <string name="Aboutpage_5b">バージョン:</string>
     <string name="Aboutpage_6">Tox とは？</string>
     <string name="about_tagline">Android用Toxクライアント</string>
     <string name="about_version_fmt">バージョン %1$s</string>
@@ -410,7 +407,6 @@
     <string name="about_label_commit_toxcore">c-toxcoreのコミット</string>
     <string name="about_label_processor">プロセッサ</string>
     <string name="about_copy_all">すべてコピー</string>
-    <string name="Aboutpage_8">使用ライブラリ:</string>
     <string name="AddFriendActivity_3">ToxID が不正</string>
     <string name="AddFriendActivity_4">ToxID なし</string>
     <string name="ConferenceAudioActivity_10">ユーザー一覧</string>
@@ -1102,9 +1098,6 @@
     <string name="iobrowser_folder_unreadable">フォルダを読み取れません</string>
     <string name="msg_info_title">メッセージ情報</string>
     <string name="ft_info_title">ファイル転送情報</string>
-    <string name="about_commit_trifa">TRIfA コミットハッシュのリンク</string>
-    <string name="about_commit_jni">JNI コミットハッシュのリンク</string>
-    <string name="about_commit_toxcore">c-toxcore コミットハッシュのリンク</string>
     <string name="tox_service_prefix">Tox サービス:</string>
     <string name="tox_service_offline">オフライン</string>
     <string name="tox_service_online">オンライン</string>

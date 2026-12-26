@@ -162,9 +162,6 @@
     <string name="MainActivity_no_email_app_found">E-posta Uygulaması bulunamadı</string>
     <string name="MainActivity_toast_msg_deleted">Mesajlar silindi</string>
     <string name="MainActivity_toast_msgs_deleted">Mesajlar silindi</string>
-    <string name="Aboutpage_0">TRIfA Çökme Günlüğü</string>
-    <string name="Aboutpage_5a">TRIfA Android için bir Tox İstemcisi</string>
-    <string name="Aboutpage_5b">Sürüm:</string>
     <string name="Aboutpage_6">Tox nedir?</string>
     <string name="about_tagline">Android için Tox istemcisi</string>
     <string name="about_version_fmt">Sürüm %1$s</string>
@@ -185,7 +182,6 @@
     <string name="about_label_commit_toxcore">c-toxcore commit\'i</string>
     <string name="about_label_processor">İşlemci</string>
     <string name="about_copy_all">Tümünü kopyala</string>
-    <string name="Aboutpage_8">kullanılan kütüphaneler:</string>
     <string name="AddFriendActivity_3">yanlış ToxID</string>
     <string name="AddFriendActivity_4">ToxID yok</string>
     <string name="ConferenceAudioActivity_10">Kullanıcı listesi</string>
@@ -1129,9 +1125,6 @@
     <string name="iobrowser_folder_unreadable">klasör okunamıyor</string>
     <string name="msg_info_title">Mesaj bilgisi</string>
     <string name="ft_info_title">Dosya aktarımı bilgisi</string>
-    <string name="about_commit_trifa">TRIfA commit hash bağlantısı</string>
-    <string name="about_commit_jni">JNI commit hash bağlantısı</string>
-    <string name="about_commit_toxcore">c-toxcore commit hash bağlantısı</string>
     <string name="tox_service_prefix">Tox hizmeti:</string>
     <string name="tox_service_offline">ÇEVRİMDIŞI</string>
     <string name="tox_service_online">ÇEVRİMİÇİ</string>

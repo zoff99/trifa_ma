@@ -165,9 +165,6 @@
     <string name="MainActivity_no_email_app_found">Приложение электронной почты не найдено</string>
     <string name="MainActivity_toast_msg_deleted">Сообщения удалены</string>
     <string name="MainActivity_toast_msgs_deleted">Сообщения удалены</string>
-    <string name="Aboutpage_0">Журнал сбоев TRIfA</string>
-    <string name="Aboutpage_5a">TRIfA — Tox-клиент для Android</string>
-    <string name="Aboutpage_5b">Версия:</string>
     <string name="Aboutpage_6">Что такое Tox\?</string>
     <string name="about_tagline">Клиент Tox для Android</string>
     <string name="about_version_fmt">Версия %1$s</string>
@@ -188,7 +185,6 @@
     <string name="about_label_commit_toxcore">Коммит c-toxcore</string>
     <string name="about_label_processor">Процессор</string>
     <string name="about_copy_all">Копировать всё</string>
-    <string name="Aboutpage_8">используемые библиотеки:</string>
     <string name="AddFriendActivity_3">неверный ToxID</string>
     <string name="AddFriendActivity_4">Нет ToxID</string>
     <string name="ConferenceAudioActivity_10">Список пользователей</string>
@@ -1143,9 +1139,6 @@
     <string name="iobrowser_folder_unreadable">папку не удаётся прочитать</string>
     <string name="msg_info_title">Сведения о сообщении</string>
     <string name="ft_info_title">Сведения о передаче файла</string>
-    <string name="about_commit_trifa">Ссылка на хеш коммита TRIfA</string>
-    <string name="about_commit_jni">Ссылка на хеш коммита JNI</string>
-    <string name="about_commit_toxcore">Ссылка на хеш коммита c-toxcore</string>
     <string name="tox_service_prefix">Служба Tox:</string>
     <string name="tox_service_offline">НЕ В СЕТИ</string>
     <string name="tox_service_online">В СЕТИ</string>

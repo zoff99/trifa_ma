@@ -386,9 +386,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">ऑडिओ संदेश रेकॉर्ड करण्यासाठी दाबून ठेवा</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">प्रोफाइल चित्र काढा</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">तुमचे प्रोफाइल चित्र काढायचे?</string>
-    <string name="Aboutpage_0">TRIfA क्रॅश लॉग</string>
-    <string name="Aboutpage_5a">TRIfA, Android साठी Tox क्लायंट</string>
-    <string name="Aboutpage_5b">आवृत्ती:</string>
     <string name="Aboutpage_6">Tox म्हणजे काय?</string>
     <string name="about_tagline">Android साठी Tox क्लायंट</string>
     <string name="about_version_fmt">आवृत्ती %1$s</string>
@@ -409,7 +406,6 @@
     <string name="about_label_commit_toxcore">c-toxcore कमिट</string>
     <string name="about_label_processor">प्रोसेसर</string>
     <string name="about_copy_all">सर्व कॉपी करा</string>
-    <string name="Aboutpage_8">वापरलेली लायब्ररी:</string>
     <string name="AddFriendActivity_3">चुकीचा ToxID</string>
     <string name="AddFriendActivity_4">ToxID नाही</string>
     <string name="ConferenceAudioActivity_10">वापरकर्ता यादी</string>
@@ -1108,9 +1104,6 @@
     <string name="iobrowser_folder_unreadable">फोल्डर वाचता येत नाही</string>
     <string name="msg_info_title">संदेश माहिती</string>
     <string name="ft_info_title">फाइल हस्तांतरण माहिती</string>
-    <string name="about_commit_trifa">TRIfA commit hash दुवा</string>
-    <string name="about_commit_jni">JNI commit hash दुवा</string>
-    <string name="about_commit_toxcore">c-toxcore commit hash दुवा</string>
     <string name="tox_service_prefix">Tox सेवा:</string>
     <string name="tox_service_offline">ऑफलाइन</string>
     <string name="tox_service_online">ऑनलाइन</string>

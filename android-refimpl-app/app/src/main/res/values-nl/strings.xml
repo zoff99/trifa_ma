@@ -386,9 +386,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">lang drukken om een spraakbericht op te nemen</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Profielfoto verwijderen</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Wil je je profielfoto verwijderen?</string>
-    <string name="Aboutpage_0">TRIfA crashlog</string>
-    <string name="Aboutpage_5a">TRIfA, een Tox-client voor Android</string>
-    <string name="Aboutpage_5b">Versie:</string>
     <string name="Aboutpage_6">Wat is Tox?</string>
     <string name="about_tagline">Tox-client voor Android</string>
     <string name="about_version_fmt">Versie %1$s</string>
@@ -409,7 +406,6 @@
     <string name="about_label_commit_toxcore">c-toxcore-commit</string>
     <string name="about_label_processor">Processor</string>
     <string name="about_copy_all">Alles kopiëren</string>
-    <string name="Aboutpage_8">bibliotheken:</string>
     <string name="AddFriendActivity_3">onjuiste ToxID</string>
     <string name="AddFriendActivity_4">Geen ToxID</string>
     <string name="ConferenceAudioActivity_10">Gebruikerslijst</string>
@@ -1108,9 +1104,6 @@
     <string name="iobrowser_folder_unreadable">map kan niet worden gelezen</string>
     <string name="msg_info_title">Berichtinfo</string>
     <string name="ft_info_title">Info bestandsoverdracht</string>
-    <string name="about_commit_trifa">Link naar TRIfA-commit-hash</string>
-    <string name="about_commit_jni">Link naar JNI-commit-hash</string>
-    <string name="about_commit_toxcore">Link naar c-toxcore-commit-hash</string>
     <string name="tox_service_prefix">Tox-dienst:</string>
     <string name="tox_service_offline">OFFLINE</string>
     <string name="tox_service_online">ONLINE</string>

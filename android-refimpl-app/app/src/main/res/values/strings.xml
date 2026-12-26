@@ -507,9 +507,6 @@
     <string name="ProfileActivity_delete_avatar_dialog_title">Remove Profile Picture</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Do you want to remove your Profile Picture?</string>
 
-    <string name="Aboutpage_0">TRIfA Crashlog</string>
-    <string name="Aboutpage_5a">TRIfA a Tox Client for Android</string>
-    <string name="Aboutpage_5b">Version:</string>
     <string name="Aboutpage_6">What is Tox?</string>
     <!-- the about page -->
     <string name="about_tagline">Tox client for Android</string>
@@ -531,7 +528,6 @@
     <string name="about_label_commit_toxcore">c-toxcore commit</string>
     <string name="about_label_processor">Processor</string>
     <string name="about_copy_all">Copy all</string>
-    <string name="Aboutpage_8">used libraries:</string>
 
     <string name="AddFriendActivity_3">incorrect ToxID</string>
     <string name="AddFriendActivity_4">No ToxID</string>
@@ -1274,9 +1270,6 @@
     <string name="iobrowser_folder_unreadable">folder can\'t be read</string>
     <string name="msg_info_title">Message Info</string>
     <string name="ft_info_title">Filetransfer Info</string>
-    <string name="about_commit_trifa">TRIfA commit hash link</string>
-    <string name="about_commit_jni">JNI commit hash link</string>
-    <string name="about_commit_toxcore">c-toxcore commit hash link</string>
     <string name="tox_service_prefix">Tox Service:</string>
     <string name="tox_service_offline">OFFLINE</string>
     <string name="tox_service_online">ONLINE</string>

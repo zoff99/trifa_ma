@@ -399,9 +399,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">trykk lenge for å spille inn talemelding</string>
     <string name="ProfileActivity_delete_avatar_dialog_title">Fjern profilbilde</string>
     <string name="ProfileActivity_delete_avatar_dialog_text">Vil du fjerne profilbildet ditt?</string>
-    <string name="Aboutpage_0">TRIfA-krasjlogg</string>
-    <string name="Aboutpage_5a">TRIfA, en Tox-klient for Android</string>
-    <string name="Aboutpage_5b">Versjon:</string>
     <string name="Aboutpage_6">Hva er Tox?</string>
     <string name="about_tagline">Tox-klient for Android</string>
     <string name="about_version_fmt">Versjon %1$s</string>
@@ -422,7 +419,6 @@
     <string name="about_label_commit_toxcore">c-toxcore-commit</string>
     <string name="about_label_processor">Prosessor</string>
     <string name="about_copy_all">Kopier alt</string>
-    <string name="Aboutpage_8">brukte biblioteker:</string>
     <string name="AddFriendActivity_3">feil ToxID</string>
     <string name="AddFriendActivity_4">Ingen ToxID</string>
     <string name="ConferenceAudioActivity_10">Brukerliste</string>
@@ -1108,9 +1104,6 @@
     <string name="iobrowser_folder_unreadable">mappen kan ikke leses</string>
     <string name="msg_info_title">Meldingsinfo</string>
     <string name="ft_info_title">Info om filoverføring</string>
-    <string name="about_commit_trifa">Lenke til TRIfA commit-hash</string>
-    <string name="about_commit_jni">Lenke til JNI commit-hash</string>
-    <string name="about_commit_toxcore">Lenke til c-toxcore commit-hash</string>
     <string name="tox_service_prefix">Tox-tjeneste:</string>
     <string name="tox_service_offline">FRAKOBLET</string>
     <string name="tox_service_online">TILKOBLET</string>
