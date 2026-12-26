@@ -54,7 +54,7 @@ final class HelperGroupReconnect
     // a group must be "connecting" for this long, before we call reconnect
     private static final long RECONNECT_AFTER_MS = 20 * 1000;
     // call reconnect only this many times for each group, until we were offline again
-    private static final int MAX_TRIES = 3;
+    private static final int MAX_TRIES = 5;
     // the tox main loop calls check_groups() only this often
     static final long CHECK_INTERVAL_MS = 5 * 1000;
     // no call for this long: we were sleeping, or the tox thread was stopped.
