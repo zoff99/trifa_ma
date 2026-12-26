@@ -14,6 +14,9 @@
     <color name="info_mono_bg">#20302C</color>
     <color name="info_danger">#FF8A80</color>
     <color name="info_danger_soft">#3A2624</color>
+    <!-- maintenance page: functions that delete or replace something, and private data -->
+    <color name="maint_danger">#F2B8B5</color>
+    <color name="maint_private">#F2C97D</color>
     <color name="info_header">#172725</color>
     <color name="info_on_header">#EDF5F2</color>
     <!-- touch ripple drawn on top of the info buttons -->
