@@ -55,10 +55,11 @@ final class HelperGroupReconnect
     private static final long RECONNECT_AFTER_MS = 20 * 1000;
     // call reconnect only this many times for each group, until we were offline again
     private static final int MAX_TRIES = 3;
-    // look at the groups only this often
-    private static final long CHECK_INTERVAL_MS = 5 * 1000;
-    // the tox thread was not running for this long: we were sleeping, or it was stopped
-    private static final long TOX_THREAD_PAUSE_MS = 10 * 1000;
+    // the tox main loop calls check_groups() only this often
+    static final long CHECK_INTERVAL_MS = 5 * 1000;
+    // no call for this long: we were sleeping, or the tox thread was stopped.
+    // must be clearly longer than CHECK_INTERVAL_MS
+    private static final long TOX_THREAD_PAUSE_MS = 15 * 1000;
     // the group is not "connecting" now
     private static final long NOT_CONNECTING = -1;
 
@@ -71,15 +72,14 @@ final class HelperGroupReconnect
 
     // key: group id
     private static final Map<String, GroupState> group_states = new HashMap<>();
-    // these times also count while the phone sleeps, and do not jump when the clock is changed
+    // this time also counts while the phone sleeps, and does not jump when the clock is changed
     private static long last_call_ms = 0;
-    private static long last_check_ms = 0;
 
     private HelperGroupReconnect()
     {
     }
 
-    /** Call this in every round of the tox main loop, also when we are offline. */
+    /** Call this from the tox main loop every CHECK_INTERVAL_MS, also when we are offline. */
     static void check_groups()
     {
         try
@@ -92,15 +92,8 @@ final class HelperGroupReconnect
             if ((is_offline) || (was_paused))
             {
                 group_states.clear();
-                last_check_ms = 0;
                 return;
             }
-
-            if ((now_ms - last_check_ms) < CHECK_INTERVAL_MS)
-            {
-                return;
-            }
-            last_check_ms = now_ms;
 
             final List<GroupDB> groups = DBHelperGroup.__db__list_groups_sorted_silent();
             for (GroupDB group : groups)

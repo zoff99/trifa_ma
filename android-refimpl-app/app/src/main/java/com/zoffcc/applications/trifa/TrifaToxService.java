@@ -33,6 +33,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.widget.ImageView;
@@ -1736,6 +1737,8 @@ public class TrifaToxService extends Service
 
         // [ADDED] Track when we last checked network health
         long last_health_check_ms = 0;
+        // when did we last look for groups that hang in "connecting"
+        long last_group_check_ms = 0;
         int last_network_health = current_health_init;
         int last_gc_health = current_gc_health_init;
 
@@ -2294,8 +2297,14 @@ public class TrifaToxService extends Service
                  */
             }
 
-            // workaround for groups that hang in "connecting"
-            HelperGroupReconnect.check_groups();
+            // workaround for groups that hang in "connecting".
+            // only every few seconds, because this loop can run every ms
+            final long group_check_now_ms = SystemClock.elapsedRealtime();
+            if ((group_check_now_ms - last_group_check_ms) >= HelperGroupReconnect.CHECK_INTERVAL_MS)
+            {
+                last_group_check_ms = group_check_now_ms;
+                HelperGroupReconnect.check_groups();
+            }
 
             if (global_self_connection_status != TOX_CONNECTION_NONE.value)
             {
