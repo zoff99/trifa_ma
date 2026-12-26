@@ -240,18 +240,7 @@
     <string name="layout___alias">备注名</string>
     <string name="layout___remove_friends_relay">移除好友中继</string>
     <string name="layout___waiting_for_orbot">正在等待 Orbot ...</string>
-    <string name="layout___clear_glide_cache">清除 Glide 缓存</string>
-    <string name="layout___set_app_language">设置应用语言</string>
-    <string name="layout___run_vacuum_on_sql_database">在 Sql 数据库上运行 VACUUM</string>
-    <string name="layout___run_analyze_on_sql_database">在 Sql 数据库上运行 ANALYZE</string>
-    <string name="layout___reset_favorite_emoji_list">重置最爱表情列表</string>
-    <string name="layout___delete_all_avatar_icons">删除全部头像图标</string>
-    <string name="layout___update_bootstrapnodes_from_internet">从互联网更新引导节点</string>
-    <string name="layout___reset_bootstrapnodes_to_default">重置引导节点为默认</string>
-    <string name="layout___test_notification_sound">测试通知声音</string>
-    <string name="layout___test_ringtone_sound">测试铃声</string>
     <string name="layout___export_tox_savedata_unsecure">导出 tox 保存数据 *不安全*</string>
-    <string name="layout___im_port_tox_savadata_unsecure">导入 tox 保存数据 *不安全*</string>
     <string name="layout___remove_own_relay">移除自己的中继</string>
     <string name="set_password_title">设置密码或跳过。</string>
     <string name="set_password_skip">跳过</string>
@@ -288,7 +277,6 @@
     <string name="MainActivity_yes_button">是</string>
     <string name="pref_description_auto_accept_all_upto">自动下载收到的任意类型、不超过 200 MB 的文件。</string>
     <string name="pref_title_auto_accept_all_upto">自动接收所有文件</string>
-    <string name="layout___iobrowser_start">浏览加密的存储</string>
     <string name="pref_description_start_on_boot">手机开机后自动启动 TRIfA。\n\n在 Android 10 及更高版本上，还需为 TRIfA 允许\"显示在其他应用上层\"；启用时会有对话框说明。</string>
     <string name="pref_title_start_on_boot">开机启动</string>
     <string name="pref_description_window_security">在截屏、录屏和最近应用预览中隐藏 TRIfA 内容（Android FLAG_SECURE）。</string>
@@ -348,9 +336,6 @@
     <string name="layout___load_network_connections">加载网络连接</string>
     <string name="join_public_group_activity_warning">警告：
 \n尚无法稳定地通过群 ID 加入公共群！！</string>
-    <string name="layout___audio_roundtrip_test_start">音频延迟测试</string>
-    <string name="maint_test_exact_alarm">测试精确唤醒闹钟</string>
-    <string name="maint_test_inexact_alarm">测试非精确唤醒闹钟</string>
     <string name="maint_alarm_set_exact">已设置精确闹钟，应在 10 秒后到达</string>
     <string name="maint_alarm_set_inexact">已设置非精确闹钟，可能需要几分钟</string>
     <string name="maint_alarm_exact_not_allowed">不允许使用精确闹钟。请为此应用开启“闹钟和提醒”。</string>
@@ -368,18 +353,12 @@
     <string name="pref_title_rnnoise_active">降噪（RNNoise）</string>
     <string name="pref_description_rnnoise_active">使用 RNNoise 减少背景噪音（键盘、风扇、街道），让你的声音更清晰。</string>
     <string name="title_activity_export">导出</string>
-    <string name="layout___reveal_passwords">显示密码</string>
-    <string name="layout___report_issue">报告故障或问题</string>
     <string name="pref_title_use_H264_hw_encoding">H264 硬件编码</string>
     <string name="pref_description_use_H264_hw_encoding">对 H 264 视频编码使用硬件加速</string>
     <string name="pref_title_allow_push_server_sunup">允许 Mozilla sunup 推送服务器</string>
     <string name="pref_description_allow_push_server_sunup">使用 Mozilla sunup 服务器发送推送。\n\n警告：sunup 没有账户和认证。任何知道你推送令牌的人都能订阅并看到你何时收到推送（时间元数据）。仅在你接受时启用。</string>
-    <string name="layout___share_crash_report">分享崩溃报告 （可能包含私密数据）</string>
     <string name="stats_export_tooltip">将图表导出为高分辨率图像</string>
-    <string name="layout___toxprofiler_start">Tox Profiler</string>
     <string name="layout___delete_messages_files_only">只删除消息和文件</string>
-    <string name="layout___full_export">完整导出（全部数据为zip）</string>
-    <string name="layout___full_import">完整导入（从zip恢复全部数据）</string>
     <string name="full_import_confirm_title">完整导入</string>
     <string name="full_import_confirm_message">确定要导入全部数据吗？\n\nTRIfA 中现有的所有内容都将丢失，并被 zip 文件中的数据替换！\n\n请确保已备份当前数据。</string>
     <string name="full_import_confirm2_title">完整导入 - 最后警告</string>
@@ -535,7 +514,6 @@
     <string name="call_action_speaker">扬声器</string>
     <string name="call_action_hangup">挂断</string>
     <string name="call_notification_ongoing">通话中</string>
-    <string name="layout___convert_outgoing_paths">将发送文件路径转换为 TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">转换发送文件路径</string>
     <string name="outgoing_path_migration_confirm_message">这会把好友和群组已保存的发送文件传输路径从\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\n改为\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\n不会移动或重命名文件。会议不会更改。</string>
     <string name="outgoing_path_migration_running">正在转换发送文件路径...</string>
@@ -1011,7 +989,6 @@
     <string name="conn_state_legacy_on">Legacy 开</string>
     <string name="conn_state_legacy_off">Legacy 关</string>
     <string name="conn_state_assumed">推定</string>
-    <string name="maint_debug_header">---- 调试信息 ----</string>
     <string name="maint_db_title">数据库</string>
     <string name="info_messages_count">消息:</string>
     <string name="maint_db_conf_messages">会议消息</string>
@@ -1019,7 +996,6 @@
     <string name="maint_db_friends">好友</string>
     <string name="maint_db_conferences">会议</string>
     <string name="maint_db_groups">群组</string>
-    <string name="maint_ringtone_stop">-- 停止铃声 --</string>
     <string name="maint_show_pw_title">显示密码</string>
     <string name="maint_show_pw_message">这将显示数据库密码和 Tox 密码</string>
     <string name="maint_show_pw_yes">是的,我确实想以明文查看密码</string>

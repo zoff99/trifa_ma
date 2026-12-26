@@ -218,18 +218,7 @@
     <string name="layout___alias">الاسم المستعار</string>
     <string name="layout___remove_friends_relay">إزالة تتابع الأصدقاء</string>
     <string name="layout___waiting_for_orbot">في انتظار Orbot ...</string>
-    <string name="layout___clear_glide_cache">مسح ذاكرة التخزين المؤقت الإنزلاق</string>
-    <string name="layout___set_app_language">تعيين لغة التطبيق</string>
-    <string name="layout___run_vacuum_on_sql_database">تشغيل VACUUM على قاعدة بيانات SQL</string>
-    <string name="layout___run_analyze_on_sql_database">تشغيل ANALYZE على قاعدة بيانات SQL</string>
-    <string name="layout___reset_favorite_emoji_list">إعادة تعيين قائمة الرموز التعبيرية المفضلة</string>
-    <string name="layout___delete_all_avatar_icons">حذف جميع رموز الرمزية</string>
-    <string name="layout___update_bootstrapnodes_from_internet">تحديث Bootstrapnodes من الإنترنت</string>
-    <string name="layout___reset_bootstrapnodes_to_default">إعادة تعيين Bootstrapnodes إلى الافتراضي</string>
-    <string name="layout___test_notification_sound">اختبار صوت الإخطار</string>
-    <string name="layout___test_ringtone_sound">اختبار صوت نغمة الرنين</string>
     <string name="layout___export_tox_savedata_unsecure">تصدير بيانات tox المحفوظة *غير آمن*</string>
-    <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * غير آمن *</string>
     <string name="layout___remove_own_relay">إزالة التتابع الخاصة</string>
     <string name="set_password_title">عيّن كلمة مرور أو تخطَّ.</string>
     <string name="set_password_skip">تخطٍّ</string>
@@ -267,7 +256,6 @@
     <string name="pref_title_mic_gain_factor">تضخيم الميكروفون</string>
     <string name="wrong_credentials_error">أوراق اعتماد خاطئة</string>
     <string name="title_activity_wrong_credentials">أوراق اعتماد خاطئة</string>
-    <string name="layout___iobrowser_start">استعراض التخزين المشفر</string>
     <string name="MainActivity_new_noti_token_dialog_text">تم استلام رمز إعلام جديد. استخدم هذا الرمز؟</string>
     <string name="MainActivity_new_noti_token_dialog_title">رمز</string>
     <string name="MainActivity_yes_button">نعم</string>
@@ -305,9 +293,6 @@
     <string name="layout___group_name">اسم المجموعة</string>
     <string name="pref_title_window_security">منع لقطات الشاشة</string>
     <string name="layout___create_new_private_group">إنشاء مجموعة خاصة جديدة</string>
-    <string name="layout___audio_roundtrip_test_start">اختبار الكمون الصوتي</string>
-    <string name="maint_test_exact_alarm">اختبار منبه الإيقاظ الدقيق</string>
-    <string name="maint_test_inexact_alarm">اختبار منبه الإيقاظ غير الدقيق</string>
     <string name="maint_alarm_set_exact">تم ضبط المنبه الدقيق، يجب أن يصل خلال 10 ثوانٍ</string>
     <string name="maint_alarm_set_inexact">تم ضبط المنبه غير الدقيق، قد يستغرق بضع دقائق</string>
     <string name="maint_alarm_exact_not_allowed">المنبهات الدقيقة غير مسموح بها. فعّل \"المنبهات والتذكيرات\" لهذا التطبيق.</string>
@@ -344,8 +329,6 @@
     <string name="layout___remove_friends_pushurl">إزالة الأصدقاء دفع URL</string>
     <string name="MainActivity_join_trifa_groupchat">الانضمام إلى مجموعة المعلومات</string>
     <string name="pref_title_notification_show_content">إظهار محتوى الإشعارات</string>
-    <string name="layout___full_export">تصدير كامل (الكل في zip)</string>
-    <string name="layout___full_import">استيراد كامل (استعادة الكل من zip)</string>
     <string name="full_import_confirm_title">استيراد كامل</string>
     <string name="full_import_confirm_message">هل تريد فعلا استيراد كل البيانات؟\n\nكل ما هو موجود الآن في TRIfA سيضيع ويُستبدل ببيانات ملف zip!\n\nتأكد من أن لديك نسخة احتياطية من بياناتك الحالية.</string>
     <string name="full_import_confirm2_title">استيراد - تحذير أخير</string>
@@ -513,7 +496,6 @@
     <string name="call_action_hangup">إنهاء</string>
     <string name="call_notification_ongoing">مكالمة جارية</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">اضغط مطولا لتسجيل رسالة صوتية</string>
-    <string name="layout___convert_outgoing_paths">تحويل مسارات الملفات الصادرة إلى TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">تحويل مسارات الملفات الصادرة</string>
     <string name="outgoing_path_migration_confirm_message">يغيّر هذا مسارات نقل الملفات الصادرة المحفوظة للأصدقاء والمجموعات من\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nإلى\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nلا يتم نقل الملفات أو إعادة تسميتها. لا تتغير المؤتمرات.</string>
     <string name="outgoing_path_migration_running">تحويل المسارات...</string>
@@ -522,10 +504,6 @@
     <string name="outgoing_path_migration_nothing">لم يحتج أي مسار إلى تحويل.</string>
     <string name="outgoing_path_migration_error_title">فشل التحويل</string>
     <string name="outgoing_path_migration_error_message">تعذر تحويل مسارات الملفات الصادرة: %1$s</string>
-    <string name="layout___toxprofiler_start">محلل Tox</string>
-    <string name="layout___report_issue">الإبلاغ عن خطأ أو مشكلة</string>
-    <string name="layout___share_crash_report">مشاركة تقرير الانهيار (!قد يحتوي بيانات خاصة!)</string>
-    <string name="layout___reveal_passwords">إظهار كلمات المرور</string>
     <string name="layout___delete_group_system_msgs">حذف رسائل النظام</string>
     <string name="layout___delete_messages_files_only">حذف الرسائل والملفات فقط</string>
     <string name="layout___fullscreen">ملء الشاشة</string>
@@ -1005,7 +983,6 @@
     <string name="conn_state_legacy_on">Legacy يعمل</string>
     <string name="conn_state_legacy_off">Legacy متوقف</string>
     <string name="conn_state_assumed">مفترض</string>
-    <string name="maint_debug_header">---- معلومات التصحيح ----</string>
     <string name="maint_db_title">قاعدة البيانات</string>
     <string name="info_messages_count">الرسائل:</string>
     <string name="maint_db_conf_messages">رسائل المؤتمرات</string>
@@ -1013,7 +990,6 @@
     <string name="maint_db_friends">الأصدقاء</string>
     <string name="maint_db_conferences">المؤتمرات</string>
     <string name="maint_db_groups">المجموعات</string>
-    <string name="maint_ringtone_stop">-- إيقاف نغمة الرنين --</string>
     <string name="maint_show_pw_title">إظهار كلمات المرور</string>
     <string name="maint_show_pw_message">سيعرض هذا كلمتي مرور قاعدة البيانات و Tox</string>
     <string name="maint_show_pw_yes">نعم، أريد فعلاً رؤية كلمات المرور كنص واضح</string>

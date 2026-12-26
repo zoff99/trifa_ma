@@ -283,18 +283,7 @@
     <string name="layout___alias">Álnév</string>
     <string name="layout___remove_friends_relay">távolítsa el a Friends Relay alkalmazást</string>
     <string name="layout___waiting_for_orbot">várja az Orbotot ...</string>
-    <string name="layout___clear_glide_cache">törölje a Glide gyorsítótárat</string>
-    <string name="layout___set_app_language">állítsa be az alkalmazás nyelvét</string>
-    <string name="layout___run_vacuum_on_sql_database">futtassa a VACUUM-ot az SQL adatbázisban</string>
-    <string name="layout___run_analyze_on_sql_database">futtassa az ANALYZE fájlt az SQL adatbázisban</string>
-    <string name="layout___reset_favorite_emoji_list">visszaállítja a kedvenc hangulatjelek listáját</string>
-    <string name="layout___delete_all_avatar_icons">törölje az összes Avatár ikont</string>
-    <string name="layout___update_bootstrapnodes_from_internet">frissítse a Bootstrapnodes az internetről</string>
-    <string name="layout___reset_bootstrapnodes_to_default">állítsa vissza a Bootstrapnodes alapértelmezett értékére</string>
-    <string name="layout___test_notification_sound">teszt Értesítési hang</string>
-    <string name="layout___test_ringtone_sound">teszt csengőhang hang</string>
     <string name="layout___export_tox_savedata_unsecure">export tox savedata * nem biztonságos *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">tox mentett adatok importálása *NEM BIZTONSÁGOS*</string>
     <string name="layout___remove_own_relay">távolítsa el a saját relét</string>
     <string name="set_password_title">Állíts be jelszót, vagy hagyd ki.</string>
     <string name="set_password_skip">Kihagyás</string>
@@ -313,8 +302,6 @@
     <string name="layout___export">Export</string>
     
     
-    <string name="layout___full_export">Teljes export (minden zip-be)</string>
-    <string name="layout___full_import">Teljes import (minden visszaállítása zip-ből)</string>
     <string name="full_import_confirm_title">Teljes import</string>
     <string name="full_import_confirm_message">Biztosan importálod az összes adatot?\n\nMINDEN, ami most a TRIfA-ban van, ELVÉSZ, és a zip fájl adatai lépnek a helyére!\n\nGyőződj meg róla, hogy van mentésed a jelenlegi adatokról.</string>
     <string name="full_import_confirm2_title">Import - UTOLSÓ FIGYELMEZT.</string>
@@ -560,7 +547,6 @@
     <string name="layout___group_id">Csoport ID</string>
     <string name="layout___conf_title">Cím:</string>
     <string name="layout___remove_friends_pushurl">barát push URL törlése</string>
-    <string name="layout___convert_outgoing_paths">Kimenő fájlútvonalak átírása TRIfAma-ra</string>
     <string name="outgoing_path_migration_confirm_title">Kimenő fájlútvonalak átírása</string>
     <string name="outgoing_path_migration_confirm_message">Ez a barátok és csoportok mentett kimenő fájlátviteli útvonalait módosítja innen:\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nide:\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nA fájlok nem mozdulnak és nem nevezik át őket. A konferenciák nem változnak.</string>
     <string name="outgoing_path_migration_running">Útvonalak átírása...</string>
@@ -569,19 +555,11 @@
     <string name="outgoing_path_migration_nothing">Nem kellett útvonalat átírni.</string>
     <string name="outgoing_path_migration_error_title">Átírás sikertelen</string>
     <string name="outgoing_path_migration_error_message">A kimenő útvonalak nem írhatók át: %1$s</string>
-    <string name="layout___iobrowser_start">titkosított tárhely böngészése</string>
-    <string name="layout___toxprofiler_start">Tox Profiler</string>
-    <string name="layout___audio_roundtrip_test_start">Hangkésleltetés teszt</string>
-    <string name="maint_test_exact_alarm">Pontos ébresztő riasztás tesztelése</string>
-    <string name="maint_test_inexact_alarm">Pontatlan ébresztő riasztás tesztelése</string>
     <string name="maint_alarm_set_exact">Pontos riasztás beállítva, 10 másodpercen belül meg kell érkeznie</string>
     <string name="maint_alarm_set_inexact">Pontatlan riasztás beállítva, néhány percig is tarthat</string>
     <string name="maint_alarm_exact_not_allowed">A pontos riasztások nem engedélyezettek. Kapcsold be az \"Ébresztések és emlékeztetők\" opciót ennél az alkalmazásnál.</string>
     <string name="maint_alarm_received_exact">Pontos ébresztő riasztás megérkezett, %1$s mp-cel a tervezett idő után</string>
     <string name="maint_alarm_received_inexact">Pontatlan ébresztő riasztás megérkezett, %1$s mp-cel a tervezett idő után</string>
-    <string name="layout___report_issue">hiba vagy probléma jelentése</string>
-    <string name="layout___share_crash_report">összeomlási jelentés megosztása (!privát adatot tartalmazhat!)</string>
-    <string name="layout___reveal_passwords">jelszavak mutatása</string>
     <string name="layout___delete_group_system_msgs">Rendszerüzenetek törlése</string>
     <string name="layout___load_network_connections">hálózati kapcsolatok betöltése</string>
     <string name="layout___remove_own_pushurl">push URL törlése</string>
@@ -1063,7 +1041,6 @@
     <string name="conn_state_legacy_on">Legacy be</string>
     <string name="conn_state_legacy_off">Legacy ki</string>
     <string name="conn_state_assumed">Feltételezett</string>
-    <string name="maint_debug_header">---- HIBAKERESÉSI INFORMÁCIÓK ----</string>
     <string name="maint_db_title">Adatbázis</string>
     <string name="info_messages_count">Üzenetek:</string>
     <string name="maint_db_conf_messages">Konferenciaüzenetek</string>
@@ -1071,7 +1048,6 @@
     <string name="maint_db_friends">Barátok</string>
     <string name="maint_db_conferences">Konferenciák</string>
     <string name="maint_db_groups">Csoportok</string>
-    <string name="maint_ringtone_stop">-- csengőhang leállítása --</string>
     <string name="maint_show_pw_title">Jelszavak megjelenítése</string>
     <string name="maint_show_pw_message">Ez megjeleníti az adatbázis és a Tox jelszavát</string>
     <string name="maint_show_pw_yes">Igen, tényleg látni akarom a jelszavakat olvasható szövegként</string>

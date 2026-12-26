@@ -218,18 +218,7 @@
     <string name="layout___alias">Alias</string>
     <string name="layout___remove_friends_relay">eliminar Friends Relay</string>
     <string name="layout___waiting_for_orbot">esperando a Orbot ...</string>
-    <string name="layout___clear_glide_cache">borrar caché de Glide</string>
-    <string name="layout___set_app_language">establecer el idioma de la aplicación</string>
-    <string name="layout___run_vacuum_on_sql_database">ejecutar VACUUM en la base de datos SQL</string>
-    <string name="layout___run_analyze_on_sql_database">ejecutar ANALYZE en la base de datos SQL</string>
-    <string name="layout___reset_favorite_emoji_list">restablecer la lista de emojis favorita</string>
-    <string name="layout___delete_all_avatar_icons">eliminar todos los iconos de avatar</string>
-    <string name="layout___update_bootstrapnodes_from_internet">actualizar Bootstrapnodes desde Internet</string>
-    <string name="layout___reset_bootstrapnodes_to_default">restablecer Bootstrapnodes a sus valores predeterminados</string>
-    <string name="layout___test_notification_sound">prueba de sonido de notificación</string>
-    <string name="layout___test_ringtone_sound">prueba de sonido de tono de llamada</string>
     <string name="layout___export_tox_savedata_unsecure">exportar datos guardados de tox * * inseguro *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * INSEGURO *</string>
     <string name="layout___remove_own_relay">eliminar el propio relé</string>
     <string name="set_password_title">Establece una contraseña u omite este paso.</string>
     <string name="set_password_skip">Omitir</string>
@@ -267,7 +256,6 @@
     <string name="layout___migdb_text">Migrando los archivos de la base de datos</string>
     <string name="wrong_credentials_error">Credenciales incorrectas</string>
     <string name="title_activity_wrong_credentials">Credenciales incorrectas</string>
-    <string name="layout___iobrowser_start">navegar por el almacenamiento encriptado</string>
     <string name="MainActivity_new_noti_token_dialog_text">Nuevo token de notificación recibido. ¿Usar este token\?</string>
     <string name="MainActivity_new_noti_token_dialog_title">Token</string>
     <string name="MainActivity_yes_button">sí</string>
@@ -332,9 +320,6 @@
     <string name="join_public_group_activity_warning">Advertencia:
 \n¡¡El ingreso a un Grupo Público a través del ID de Grupo no está funcionando todavía de manera fiable!!</string>
     <string name="layout___load_network_connections">cargar las conexiones de red</string>
-    <string name="layout___audio_roundtrip_test_start">Prueba de la latencia del audio</string>
-    <string name="maint_test_exact_alarm">Probar alarma de activación exacta</string>
-    <string name="maint_test_inexact_alarm">Probar alarma de activación inexacta</string>
     <string name="maint_alarm_set_exact">Alarma exacta programada, debería llegar en 10 segundos</string>
     <string name="maint_alarm_set_inexact">Alarma inexacta programada, puede tardar unos minutos</string>
     <string name="maint_alarm_exact_not_allowed">Las alarmas exactas no están permitidas. Activa \"Alarmas y recordatorios\" para esta app.</string>
@@ -352,18 +337,12 @@
     <string name="pref_title_gainprocessing_active">Control automático de ganancia</string>
     <string name="pref_description_gainprocessing_active">Ajusta automáticamente el volumen del micrófono para que suenes uniforme. Si las llamadas tienen problemas de audio, desactívalo.</string>
     <string name="pref_description_rnnoise_active">Reduce el ruido de fondo (teclado, ventiladores, calle) con RNNoise para que tu voz se oiga más clara.</string>
-    <string name="layout___report_issue">reportar un error o problema</string>
-    <string name="layout___reveal_passwords">revelar contraseñas</string>
     <string name="pref_title_use_H264_hw_encoding">Codificación de hardware H264</string>
     <string name="pref_description_use_H264_hw_encoding">Usa la aceleración del hardware para la codificación de vídeo H264</string>
     <string name="pref_title_allow_push_server_sunup">Permitir servidor push Mozilla sunup</string>
     <string name="pref_description_allow_push_server_sunup">Usar el servidor Mozilla sunup para las notificaciones push.\n\nAviso: sunup no tiene cuentas ni autenticación. Quien conozca tu token push puede suscribirse y ver cuándo recibes pushes (metadatos de tiempo). Actívalo solo si lo aceptas.</string>
-    <string name="layout___share_crash_report">compartir informe de fallo (!puede contener datos privados!)</string>
     <string name="stats_export_tooltip">Exportar gráfico como imagen de alta resolución</string>
-    <string name="layout___toxprofiler_start">Perfilador de Tox</string>
     <string name="layout___delete_messages_files_only">Borrar solamente mensajes y archivos</string>
-    <string name="layout___full_export">Exportación completa (zip)</string>
-    <string name="layout___full_import">Importación completa (restaurar todo desde zip)</string>
     <string name="full_import_confirm_title">Import. completa</string>
     <string name="full_import_confirm_message">¿De verdad quieres importar todos los datos?\n\n¡TODO lo que hay ahora en TRIfA se PERDERÁ y se reemplazará con los datos del archivo zip!\n\nAsegúrate de tener una copia de seguridad de tus datos actuales.</string>
     <string name="full_import_confirm2_title">Import. completa - ÚLTIMO AVISO</string>
@@ -519,7 +498,6 @@
     <string name="call_action_speaker">Altavoz</string>
     <string name="call_action_hangup">Colgar</string>
     <string name="call_notification_ongoing">Llamada en curso</string>
-    <string name="layout___convert_outgoing_paths">Convertir rutas de salida a TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">Convertir rutas de salida</string>
     <string name="outgoing_path_migration_confirm_message">Esto cambia las rutas guardadas de transferencias salientes de amigos y grupos de\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\na\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nNo mueve ni renombra archivos. Las conferencias no cambian.</string>
     <string name="outgoing_path_migration_running">Convirtiendo rutas de salida...</string>
@@ -999,7 +977,6 @@
     <string name="conn_state_legacy_on">Legacy on</string>
     <string name="conn_state_legacy_off">Legacy off</string>
     <string name="conn_state_assumed">Supuesto</string>
-    <string name="maint_debug_header">---- INFORMACIÓN DE DEPURACIÓN ----</string>
     <string name="maint_db_title">Base de datos</string>
     <string name="info_messages_count">Mensajes:</string>
     <string name="maint_db_conf_messages">Mensajes de conferencia</string>
@@ -1007,7 +984,6 @@
     <string name="maint_db_friends">Amigos</string>
     <string name="maint_db_conferences">Conferencias</string>
     <string name="maint_db_groups">Grupos</string>
-    <string name="maint_ringtone_stop">-- detener tono de llamada --</string>
     <string name="maint_show_pw_title">Mostrar contraseñas</string>
     <string name="maint_show_pw_message">Esto mostrará las contraseñas de la base de datos y de Tox</string>
     <string name="maint_show_pw_yes">Sí, de verdad quiero ver las contraseñas en texto claro</string>

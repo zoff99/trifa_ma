@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="layout___full_export">Xuất toàn bộ (tất cả vào zip)</string>
-    <string name="layout___full_import">Nhập toàn bộ (khôi phục tất cả từ zip)</string>
     <string name="full_import_confirm_title">Nhập toàn bộ</string>
     <string name="full_import_confirm_message">Bạn thật sự muốn nhập toàn bộ dữ liệu?\n\nMỌI THỨ hiện có trong TRIfA sẽ bị MẤT và được thay bằng dữ liệu từ tệp zip!\n\nHãy chắc chắn bạn đã sao lưu dữ liệu hiện tại.</string>
     <string name="full_import_confirm2_title">Nhập - CẢNH BÁO CUỐI</string>
@@ -443,11 +441,6 @@
     <string name="layout___remove_friends_relay">xóa relay của bạn</string>
     <string name="layout___remove_friends_pushurl">xóa URL push của bạn</string>
     <string name="layout___waiting_for_orbot">đang chờ Orbot ...</string>
-    <string name="layout___clear_glide_cache">xóa bộ nhớ Glide</string>
-    <string name="layout___set_app_language">đặt ngôn ngữ ứng dụng</string>
-    <string name="layout___run_vacuum_on_sql_database">chạy VACUUM trên CSDL SQL</string>
-    <string name="layout___run_analyze_on_sql_database">chạy ANALYZE trên CSDL SQL</string>
-    <string name="layout___convert_outgoing_paths">Chuyển đường dẫn tệp gửi sang TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">Chuyển đường dẫn tệp gửi</string>
     <string name="outgoing_path_migration_confirm_message">Thao tác này đổi đường dẫn đã lưu của tệp gửi đi cho bạn bè và nhóm từ\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nthành\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nKhông di chuyển hay đổi tên tệp. Hội thoại không thay đổi.</string>
     <string name="outgoing_path_migration_running">Đang chuyển đường dẫn tệp gửi...</string>
@@ -456,27 +449,12 @@
     <string name="outgoing_path_migration_nothing">Không có đường dẫn nào cần chuyển.</string>
     <string name="outgoing_path_migration_error_title">Chuyển đổi lỗi</string>
     <string name="outgoing_path_migration_error_message">Không thể chuyển đường dẫn tệp gửi: %1$s</string>
-    <string name="layout___reset_favorite_emoji_list">đặt lại danh sách Emoji</string>
-    <string name="layout___delete_all_avatar_icons">xóa mọi biểu tượng Avatar</string>
-    <string name="layout___update_bootstrapnodes_from_internet">cập nhật nút bootstrap từ Internet</string>
-    <string name="layout___reset_bootstrapnodes_to_default">đặt lại nút bootstrap mặc định</string>
-    <string name="layout___test_notification_sound">thử âm thông báo</string>
-    <string name="layout___test_ringtone_sound">thử nhạc chuông</string>
-    <string name="layout___iobrowser_start">duyệt bộ nhớ mã hóa</string>
-    <string name="layout___toxprofiler_start">Tox Profiler</string>
-    <string name="layout___audio_roundtrip_test_start">Thử độ trễ âm thanh</string>
-    <string name="maint_test_exact_alarm">Thử báo thức đánh thức chính xác</string>
-    <string name="maint_test_inexact_alarm">Thử báo thức đánh thức không chính xác</string>
     <string name="maint_alarm_set_exact">Đã đặt báo thức chính xác, nó sẽ đến sau 10 giây</string>
     <string name="maint_alarm_set_inexact">Đã đặt báo thức không chính xác, có thể mất vài phút</string>
     <string name="maint_alarm_exact_not_allowed">Không được phép dùng báo thức chính xác. Hãy bật \"Báo thức và lời nhắc\" cho ứng dụng này.</string>
     <string name="maint_alarm_received_exact">Đã nhận báo thức đánh thức chính xác, %1$s giây sau thời gian dự kiến</string>
     <string name="maint_alarm_received_inexact">Đã nhận báo thức đánh thức không chính xác, %1$s giây sau thời gian dự kiến</string>
-    <string name="layout___report_issue">báo lỗi hoặc vấn đề</string>
     <string name="layout___export_tox_savedata_unsecure">xuất tox savedata *không an toàn*</string>
-    <string name="layout___im_port_tox_savadata_unsecure">NHẬP TOX SAVEDATA *KHÔNG AN TOÀN*</string>
-    <string name="layout___share_crash_report">chia sẻ báo cáo lỗi (!có thể chứa dữ liệu riêng tư!)</string>
-    <string name="layout___reveal_passwords">hiện mật khẩu</string>
     <string name="layout___delete_group_system_msgs">Xóa tin nhắn hệ thống</string>
     <string name="layout___remove_own_relay">xóa relay riêng</string>
     <string name="layout___load_network_connections">tải kết nối mạng</string>
@@ -972,7 +950,6 @@
     <string name="conn_state_legacy_on">Legacy bật</string>
     <string name="conn_state_legacy_off">Legacy tắt</string>
     <string name="conn_state_assumed">Giả định</string>
-    <string name="maint_debug_header">---- THÔNG TIN GỠ LỖI ----</string>
     <string name="maint_db_title">Cơ sở dữ liệu</string>
     <string name="info_messages_count">Tin nhắn:</string>
     <string name="maint_db_conf_messages">Tin nhắn hội nghị</string>
@@ -980,7 +957,6 @@
     <string name="maint_db_friends">Bạn bè</string>
     <string name="maint_db_conferences">Hội nghị</string>
     <string name="maint_db_groups">Nhóm</string>
-    <string name="maint_ringtone_stop">-- dừng nhạc chuông --</string>
     <string name="maint_show_pw_title">Hiện mật khẩu</string>
     <string name="maint_show_pw_message">Thao tác này sẽ hiện mật khẩu cơ sở dữ liệu và mật khẩu Tox</string>
     <string name="maint_show_pw_yes">Có, tôi thật sự muốn xem mật khẩu ở dạng văn bản rõ</string>

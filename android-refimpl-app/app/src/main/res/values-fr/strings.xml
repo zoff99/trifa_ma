@@ -219,18 +219,7 @@
     <string name="layout___alias">Alias</string>
     <string name="layout___remove_friends_relay">supprimer Friends Relay</string>
     <string name="layout___waiting_for_orbot">en attendant Orbot ...</string>
-    <string name="layout___clear_glide_cache">effacer le Glide Cache</string>
-    <string name="layout___set_app_language">définir la langue de l\'application</string>
-    <string name="layout___run_vacuum_on_sql_database">exécuter VACUUM sur la base de données SQL</string>
-    <string name="layout___run_analyze_on_sql_database">exécuter ANALYZE sur la base de données SQL</string>
-    <string name="layout___reset_favorite_emoji_list">réinitialiser la liste Emoji préférée</string>
-    <string name="layout___delete_all_avatar_icons">supprimer toutes les icônes d\'avatar</string>
-    <string name="layout___update_bootstrapnodes_from_internet">mettre à jour les Bootstrapnodes depuis Internet</string>
-    <string name="layout___reset_bootstrapnodes_to_default">réinitialiser Bootstrapnodes par défaut</string>
-    <string name="layout___test_notification_sound">test de notification sonore</string>
-    <string name="layout___test_ringtone_sound">tester le son de la sonnerie</string>
     <string name="layout___export_tox_savedata_unsecure">exporter des données sauvegardées * non sécurisées *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA * NON SÉCURISÉ *</string>
     <string name="layout___remove_own_relay">supprimer son propre relais</string>
     <string name="set_password_title">Définissez un mot de passe ou passez.</string>
     <string name="set_password_skip">Passer</string>
@@ -268,7 +257,6 @@
     <string name="layout___migdb_text">Migration des fichiers de la base de données</string>
     <string name="wrong_credentials_error">Informations d’identification erronées</string>
     <string name="title_activity_wrong_credentials">Informations d’identification erronées</string>
-    <string name="layout___iobrowser_start">parcourir le stockage chiffré</string>
     <string name="MainActivity_new_noti_token_dialog_text">Nouveau token de notification reçu. Utiliser ce token \?</string>
     <string name="MainActivity_new_noti_token_dialog_title">Token</string>
     <string name="MainActivity_yes_button">oui</string>
@@ -333,9 +321,6 @@
     <string name="join_public_group_activity_warning">Attention :
 \nrejoindre un groupe public via l\'ID du groupe ne fonctionne pas encore de manière fiable ! !</string>
     <string name="layout___load_network_connections">charger les connexions réseau</string>
-    <string name="layout___audio_roundtrip_test_start">Test de latence audio</string>
-    <string name="maint_test_exact_alarm">Tester l\'alarme de réveil exacte</string>
-    <string name="maint_test_inexact_alarm">Tester l\'alarme de réveil inexacte</string>
     <string name="maint_alarm_set_exact">Alarme exacte programmée, elle devrait arriver dans 10 secondes</string>
     <string name="maint_alarm_set_inexact">Alarme inexacte programmée, cela peut prendre quelques minutes</string>
     <string name="maint_alarm_exact_not_allowed">Les alarmes exactes ne sont pas autorisées. Activez \"Alarmes et rappels\" pour cette application.</string>
@@ -349,22 +334,16 @@
     <string name="pref_title_notification_show_content">Contenu des notifications</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">Maintenir la touche appuyée pour enregistrer un message audio</string>
     <string name="pref_title_gainprocessing_active">Contrôle auto du gain</string>
-    <string name="layout___report_issue">signaler un bogue ou un problème</string>
     <string name="title_activity_export">Exporter</string>
     <string name="pref_description_gainprocessing_active">Ajuster automatiquement le volume du micro pour un son régulier. En cas de problème audio en appel, désactivez ceci.</string>
     <string name="pref_title_rnnoise_active">Réduction du bruit (RNNoise)</string>
     <string name="pref_description_rnnoise_active">Réduire le bruit de fond (clavier, ventilateurs, rue) avec RNNoise pour une voix plus claire.</string>
-    <string name="layout___reveal_passwords">révéler les mots de passe</string>
     <string name="pref_description_allow_push_server_sunup">Utiliser le serveur Mozilla sunup pour les notifications push.\n\nAttention : sunup n\'a ni comptes ni authentification. Quiconque connaît votre jeton push peut s\'abonner et voir quand vous recevez des pushs (métadonnées temporelles). N\'activez que si vous l\'acceptez.</string>
-    <string name="layout___share_crash_report">Partager un rapport d\'incident ( !peut contenir des données personnelles !)</string>
     <string name="pref_title_use_H264_hw_encoding">Encodage matériel H.264</string>
     <string name="pref_description_use_H264_hw_encoding">Utiliser l\'accélération matérielle pour l\'encodage vidéo H.264</string>
     <string name="pref_title_allow_push_server_sunup">Autoriser le serveur push Mozilla sunup</string>
     <string name="stats_export_tooltip">Exporter tableau comme image de haute résolution</string>
-    <string name="layout___toxprofiler_start">Profileur de Tox</string>
     <string name="layout___delete_messages_files_only">Supprimer uniquement les messages et les fichiers</string>
-    <string name="layout___full_export">Export complet (tout en zip)</string>
-    <string name="layout___full_import">Import complet (restaurer tout depuis un zip)</string>
     <string name="full_import_confirm_title">Import complet</string>
     <string name="full_import_confirm_message">Voulez-vous vraiment importer toutes les données ?\n\nTOUT ce qui est actuellement dans TRIfA sera PERDU et remplacé par les données du fichier zip !\n\nAssurez-vous d\'avoir une sauvegarde de vos données actuelles.</string>
     <string name="full_import_confirm2_title">Import complet - DERNIÈRE ALERTE</string>
@@ -520,7 +499,6 @@
     <string name="call_action_speaker">Haut-parl.</string>
     <string name="call_action_hangup">Raccrocher</string>
     <string name="call_notification_ongoing">Appel en cours</string>
-    <string name="layout___convert_outgoing_paths">Convertir les chemins sortants vers TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">Convertir les chemins sortants</string>
     <string name="outgoing_path_migration_confirm_message">Cela change les chemins enregistrés des transferts sortants des amis et groupes de\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nvers\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nLes fichiers ne sont ni déplacés ni renommés. Les conférences ne sont pas modifiées.</string>
     <string name="outgoing_path_migration_running">Conversion des chemins sortants...</string>
@@ -1000,7 +978,6 @@
     <string name="conn_state_legacy_on">Legacy on</string>
     <string name="conn_state_legacy_off">Legacy off</string>
     <string name="conn_state_assumed">Supposé</string>
-    <string name="maint_debug_header">---- INFORMATIONS DE DÉBOGAGE ----</string>
     <string name="maint_db_title">Base de données</string>
     <string name="info_messages_count">Messages :</string>
     <string name="maint_db_conf_messages">Messages de conférence</string>
@@ -1008,7 +985,6 @@
     <string name="maint_db_friends">Amis</string>
     <string name="maint_db_conferences">Conférences</string>
     <string name="maint_db_groups">Groupes</string>
-    <string name="maint_ringtone_stop">-- arrêter la sonnerie --</string>
     <string name="maint_show_pw_title">Afficher les mots de passe</string>
     <string name="maint_show_pw_message">Ceci affichera les mots de passe de la base de données et de Tox</string>
     <string name="maint_show_pw_yes">Oui, je veux vraiment voir les mots de passe en clair</string>

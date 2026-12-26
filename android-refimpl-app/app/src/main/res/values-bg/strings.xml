@@ -193,14 +193,6 @@
     <string name="layout___pubkey">Публичен ключ:</string>
     <string name="layout___alias">Псевдоним</string>
     <string name="layout___remove_friends_relay">Премахване на контакт-ретранслатор</string>
-    <string name="layout___clear_glide_cache">Изчистване временната памет на Glide</string>
-    <string name="layout___set_app_language">Задаване на език на приложението</string>
-    <string name="layout___reset_favorite_emoji_list">Нулиране на списъка с избрани емоции</string>
-    <string name="layout___delete_all_avatar_icons">Премахване на всички аватари</string>
-    <string name="layout___update_bootstrapnodes_from_internet">Обновяване на началните възли от интернет</string>
-    <string name="layout___reset_bootstrapnodes_to_default">Нулиране на началните възли</string>
-    <string name="layout___test_ringtone_sound">Проверяване на звука при звънене</string>
-    <string name="layout___iobrowser_start">Преглед на шифрованото хранилище</string>
     <string name="layout___export_tox_savedata_unsecure">Изнасяне на „tox savedata“ – *несигурно*</string>
     <string name="layout___remove_own_relay">Премахване на собствен ретранслатор</string>
     <string name="layout___remove_own_pushurl">Премахване на адрес за Push</string>
@@ -244,13 +236,9 @@
     <string name="GroupActivityActive">Участващ:</string>
     <string name="layout___waiting_for_orbot">Изпакване на Orbot…</string>
     <string name="layout___remove_friends_pushurl">Премахване адрес за Push на контакт-ретранслатор</string>
-    <string name="layout___run_vacuum_on_sql_database">Изпълняване на VACUUM на SQLite</string>
-    <string name="layout___run_analyze_on_sql_database">Изпълняване на ANALYZE на SQLite</string>
     <string name="set_password_title">Задайте парола или пропуснете.</string>
     <string name="set_password_skip">Пропусни</string>
     <string name="set_password_skip_note">Ако пропуснете, паролата ще бъде създадена автоматично. НЯМА възможност за възстановяване!</string>
-    <string name="layout___test_notification_sound">Проверяване на звука при известие</string>
-    <string name="layout___im_port_tox_savadata_unsecure">Внасяне на „tox savedata“ – *несигурно*</string>
     <string name="layout___migdb_do_not_close">НЕ затваряйте този екран</string>
     <string name="wrong_credentials_error">Грешни данни за удостоверяване</string>
     <string name="add_group_activity_name">Създаване на затворена група</string>
@@ -260,7 +248,6 @@
     <string name="title_activity_settings">Настройки</string>
     <string name="layout___delete_group_system_msgs">Премахване на системните съобщения</string>
     <string name="title_activity_export">Изнасяне</string>
-    <string name="layout___reveal_passwords">Показване на паролите</string>
     <string name="title_activity_grouppeerinfo">Сведения за участниците в групата</string>
     <string name="pref_title_rnnoise_active">Потискане на шума (RNNoise)</string>
     <string name="pref_description_rnnoise_active">Намалява фоновия шум (клавиатура, вентилатори, улица) с RNNoise, за да е по-ясен гласът ви.</string>
@@ -303,10 +290,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">Задръжте, за да запишете гласово съобщение</string>
     <string name="layout___group_name">Име на групов разговор</string>
     <string name="layout___group_id">Group ID</string>
-    <string name="layout___report_issue">Съобщаване за дефект или проблем</string>
-    <string name="layout___audio_roundtrip_test_start">Проверка на забавянето на звука</string>
-    <string name="maint_test_exact_alarm">Тест на точна аларма за събуждане</string>
-    <string name="maint_test_inexact_alarm">Тест на неточна аларма за събуждане</string>
     <string name="maint_alarm_set_exact">Точната аларма е зададена, трябва да дойде след 10 секунди</string>
     <string name="maint_alarm_set_inexact">Неточната аларма е зададена, може да отнеме няколко минути</string>
     <string name="maint_alarm_exact_not_allowed">Точните аларми не са разрешени. Включете \"Аларми и напомняния\" за това приложение.</string>
@@ -320,9 +303,6 @@
     <string name="pref_description_use_H264_hw_encoding">Използване на хардуерно ускорение за кодиране на видео с H264</string>
     <string name="pref_title_allow_push_server_sunup">Разрешаване на push сървъра Mozilla sunup</string>
     <string name="pref_description_allow_push_server_sunup">Използване на сървъра Mozilla sunup за push известия.\n\nВнимание: sunup няма профили и удостоверяване. Всеки, който научи push кода ви, може да се абонира и да вижда кога получавате известия (времеви метаданни). Включвайте само ако приемате това.</string>
-    <string name="layout___share_crash_report">Споделяне на подробности за срив (може да съдържа лична информация!)</string>
-    <string name="layout___full_export">Пълен експорт (всичко в zip)</string>
-    <string name="layout___full_import">Пълен импорт (възстанови всичко от zip)</string>
     <string name="full_import_confirm_title">Пълен импорт</string>
     <string name="full_import_confirm_message">Наистина ли да се импортират всички данни?\n\nВСИЧКО, което е сега в TRIfA, ще бъде ЗАГУБЕНО и заменено с данните от zip файла!\n\nУверете се, че имате резервно копие на текущите данни.</string>
     <string name="full_import_confirm2_title">Импорт - ПОСЛЕДНО ПРЕДУПР.</string>
@@ -494,7 +474,6 @@
     <string name="call_action_speaker">Говорител</string>
     <string name="call_action_hangup">Затвори</string>
     <string name="call_notification_ongoing">Текущ разговор</string>
-    <string name="layout___convert_outgoing_paths">Смени пътищата на изходящите файлове към TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">Смени пътищата на файловете</string>
     <string name="outgoing_path_migration_confirm_message">Това променя запазените пътища на изходящи файлове за приятели и групи от\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nна\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nФайловете не се местят и не се преименуват. Конференциите не се променят.</string>
     <string name="outgoing_path_migration_running">Смяна на пътищата...</string>
@@ -503,7 +482,6 @@
     <string name="outgoing_path_migration_nothing">Няма пътища за смяна.</string>
     <string name="outgoing_path_migration_error_title">Смяната не успя</string>
     <string name="outgoing_path_migration_error_message">Пътищата не могат да се сменят: %1$s</string>
-    <string name="layout___toxprofiler_start">Tox профайлър</string>
     <string name="layout___delete_messages_files_only">Изтрий само съобщения и файлове</string>
     <string name="layout___fullscreen">Цял екран</string>
     <string name="message_fullscreen_activity_name">Съобщение</string>
@@ -974,7 +952,6 @@
     <string name="conn_state_legacy_on">Legacy вкл</string>
     <string name="conn_state_legacy_off">Legacy изкл</string>
     <string name="conn_state_assumed">Предполага се</string>
-    <string name="maint_debug_header">---- ИНФОРМАЦИЯ ЗА ОТСТРАНЯВАНЕ НА ГРЕШКИ ----</string>
     <string name="maint_db_title">База данни</string>
     <string name="info_messages_count">Съобщения:</string>
     <string name="maint_db_conf_messages">Съобщения в конференции</string>
@@ -982,7 +959,6 @@
     <string name="maint_db_friends">Приятели</string>
     <string name="maint_db_conferences">Конференции</string>
     <string name="maint_db_groups">Групи</string>
-    <string name="maint_ringtone_stop">-- спиране на мелодията --</string>
     <string name="maint_show_pw_title">Показване на паролите</string>
     <string name="maint_show_pw_message">Това ще покаже паролите за базата данни и за Tox</string>
     <string name="maint_show_pw_yes">Да, наистина искам да видя паролите в явен текст</string>

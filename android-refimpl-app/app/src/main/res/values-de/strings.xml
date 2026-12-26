@@ -215,18 +215,7 @@
     <string name="layout___alias">Alias</string>
     <string name="layout___remove_friends_relay">Friends Relay entfernen</string>
     <string name="layout___waiting_for_orbot">Warten auf Orbot ...</string>
-    <string name="layout___clear_glide_cache">Glide-Cache leeren</string>
-    <string name="layout___set_app_language">App-Sprache einstellen</string>
-    <string name="layout___run_vacuum_on_sql_database">Führen Sie VACUUM in der SQL-Datenbank aus</string>
-    <string name="layout___run_analyze_on_sql_database">Führen Sie ANALYZE in der SQL-Datenbank aus</string>
-    <string name="layout___reset_favorite_emoji_list">Lieblings-Emoji-Liste zurücksetzen</string>
-    <string name="layout___delete_all_avatar_icons">Lösche alle Avatar-Symbole</string>
-    <string name="layout___update_bootstrapnodes_from_internet">Bootstrapnodes aus dem Internet aktualisieren</string>
-    <string name="layout___reset_bootstrapnodes_to_default">Bootstrapnodes auf Standard zurücksetzen</string>
-    <string name="layout___test_notification_sound">Benachrichtigungston testen</string>
-    <string name="layout___test_ringtone_sound">Klingelton testen</string>
     <string name="layout___export_tox_savedata_unsecure">export tox savedata * unsicher *</string>
-    <string name="layout___im_port_tox_savadata_unsecure">IM-Port TOX SAVADATA * unsicher *</string>
     <string name="layout___remove_own_relay">eigenes Relais entfernen</string>
     <string name="set_password_title">Passwort festlegen oder überspringen.</string>
     <string name="set_password_skip">Überspringen</string>
@@ -264,7 +253,6 @@
     <string name="layout___migdb_text">Migrieren von Datenbankdateien</string>
     <string name="wrong_credentials_error">Falsche Anmeldeinformationen</string>
     <string name="title_activity_wrong_credentials">Falsche Anmeldeinformationen</string>
-    <string name="layout___iobrowser_start">verschlüsselten Speicher durchsuchen</string>
     <string name="MainActivity_new_noti_token_dialog_text">Neues Benachrichtigungstoken empfangen. Verwenden Sie dieses Token\?</string>
     <string name="MainActivity_new_noti_token_dialog_title">Token</string>
     <string name="MainActivity_yes_button">ja</string>
@@ -330,9 +318,6 @@
     <string name="layout___join_public_group">Öffentliche Gruppe beitreten</string>
     <string name="pref_title_mic_gain_factor_toggle">Mikrofonlautstärke senken</string>
     <string name="layout___group_id">Gruppen-ID</string>
-    <string name="layout___audio_roundtrip_test_start">Audio-Latenztest</string>
-    <string name="maint_test_exact_alarm">Genauen Weckalarm testen</string>
-    <string name="maint_test_inexact_alarm">Ungenauen Weckalarm testen</string>
     <string name="maint_alarm_set_exact">Genauer Alarm gesetzt, er sollte in 10 Sekunden kommen</string>
     <string name="maint_alarm_set_inexact">Ungenauer Alarm gesetzt, das kann einige Minuten dauern</string>
     <string name="maint_alarm_exact_not_allowed">Genaue Alarme sind nicht erlaubt. Schalte \"Wecker und Erinnerungen\" für diese App ein.</string>
@@ -345,8 +330,6 @@
     <string name="MessageListActivity_longpress_to_record_audiomsg">langes Drücken, um eine Audio-Nachricht aufzunehmen</string>
     <string name="pref_description_notification_show_content">Absender und Nachrichtentext in Benachrichtigungen zeigen. Ausschalten, um Inhalte auf dem Sperrbildschirm zu verbergen.</string>
     <string name="title_activity_export">Export</string>
-    <string name="layout___full_export">Voll-Export (alle Daten als Zip)</string>
-    <string name="layout___full_import">Voll-Import (alle Daten aus Zip wiederherstellen)</string>
     <string name="full_import_confirm_title">Voll-Import</string>
     <string name="full_import_confirm_message">Wirklich alle Daten vollständig importieren?\n\nALLES, was jetzt in TRIfA ist, geht VERLOREN und wird durch die Daten aus der Zip-Datei ersetzt!\n\nStelle sicher, dass du eine Sicherung deiner aktuellen Daten hast.</string>
     <string name="full_import_confirm2_title">Voll-Import - LETZTE WARNUNG</string>
@@ -511,7 +494,6 @@
     <string name="call_action_speaker">Lautspr.</string>
     <string name="call_action_hangup">Auflegen</string>
     <string name="call_notification_ongoing">Laufender Anruf</string>
-    <string name="layout___convert_outgoing_paths">Ausgehende Dateipfade zu TRIfAma umwandeln</string>
     <string name="outgoing_path_migration_confirm_title">Ausgehende Dateipfade umwandeln</string>
     <string name="outgoing_path_migration_confirm_message">Das ändert gespeicherte Pfade ausgehender Dateiübertragungen für Freunde und Gruppen von\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nzu\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nDateien werden nicht verschoben oder umbenannt. Konferenzen werden nicht geändert.</string>
     <string name="outgoing_path_migration_running">Ausgehende Dateipfade werden umgewandelt...</string>
@@ -520,10 +502,6 @@
     <string name="outgoing_path_migration_nothing">Keine ausgehenden Dateipfade mussten umgewandelt werden.</string>
     <string name="outgoing_path_migration_error_title">Umwandlung fehlgeschl.</string>
     <string name="outgoing_path_migration_error_message">Ausgehende Dateipfade konnten nicht umgewandelt werden: %1$s</string>
-    <string name="layout___toxprofiler_start">Tox-Profiler</string>
-    <string name="layout___report_issue">Fehler oder Problem melden</string>
-    <string name="layout___share_crash_report">Absturzbericht teilen (!kann private Daten enthalten!)</string>
-    <string name="layout___reveal_passwords">Passwörter zeigen</string>
     <string name="layout___delete_messages_files_only">Nur Nachrichten und Dateien löschen</string>
     <string name="layout___fullscreen">Vollbild</string>
     <string name="message_fullscreen_activity_name">Nachricht</string>
@@ -994,7 +972,6 @@
     <string name="conn_state_legacy_on">Legacy an</string>
     <string name="conn_state_legacy_off">Legacy aus</string>
     <string name="conn_state_assumed">Vermutet</string>
-    <string name="maint_debug_header">---- DEBUG-INFORMATIONEN ----</string>
     <string name="maint_db_title">Datenbank</string>
     <string name="info_messages_count">Nachrichten:</string>
     <string name="maint_db_conf_messages">Konferenznachrichten</string>
@@ -1002,7 +979,6 @@
     <string name="maint_db_friends">Freunde</string>
     <string name="maint_db_conferences">Konferenzen</string>
     <string name="maint_db_groups">Gruppen</string>
-    <string name="maint_ringtone_stop">-- Klingelton stoppen --</string>
     <string name="maint_show_pw_title">Passwörter anzeigen</string>
     <string name="maint_show_pw_message">Dies zeigt das Datenbank- und das Tox-Passwort an</string>
     <string name="maint_show_pw_yes">Ja, ich will die Passwörter wirklich im Klartext sehen</string>

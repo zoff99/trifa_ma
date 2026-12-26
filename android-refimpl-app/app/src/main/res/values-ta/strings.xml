@@ -145,17 +145,6 @@
     <string name="layout___conf_title">தலைப்பு:</string>
     <string name="layout___pubkey">பியூக்ச்:</string>
     <string name="layout___remove_friends_relay">நண்பர்கள் ரிலேவை அகற்று</string>
-    <string name="layout___set_app_language">பயன்பாட்டு மொழியை அமைக்கவும்</string>
-    <string name="layout___run_vacuum_on_sql_database">கவிமொ தரவுத்தளத்தில் வெற்றிடத்தை இயக்கவும்</string>
-    <string name="layout___run_analyze_on_sql_database">கவிமொ தரவுத்தளத்தில் பகுப்பாய்வு இயக்கவும்</string>
-    <string name="layout___reset_favorite_emoji_list">பிடித்த ஈமோசி பட்டியலை மீட்டமைக்கவும்</string>
-    <string name="layout___reset_bootstrapnodes_to_default">தொடக்கவார் முனையை இயல்புநிலைக்கு மீட்டமைக்கவும்</string>
-    <string name="layout___test_notification_sound">அறிவிப்பு ஒலி சோதனை</string>
-    <string name="layout___update_bootstrapnodes_from_internet">இணையத்திலிருந்து பூட்ச்ட்ராப்னோட்களைப் புதுப்பிக்கவும்</string>
-    <string name="layout___test_ringtone_sound">ரிங்டோன் ஒலி சோதனை</string>
-    <string name="layout___iobrowser_start">மறைகுறியாக்கப்பட்ட சேமிப்பகத்தை உலாவுக</string>
-    <string name="layout___im_port_tox_savadata_unsecure">tox சேமிப்புத் தரவை இறக்குமதி *பாதுகாப்பற்றது*</string>
-    <string name="layout___reveal_passwords">கடவுச்சொற்களை வெளிப்படுத்து</string>
     <string name="layout___delete_group_system_msgs">கணினி செய்திகளை நீக்கு</string>
     <string name="layout___remove_own_relay">சொந்த ரிலேவை அகற்று</string>
     <string name="layout___load_network_connections">பிணைய இணைப்புகளை ஏற்றவும்</string>
@@ -287,17 +276,11 @@
     <string name="layout___alias">மாற்றுப்பெயர்</string>
     <string name="layout___remove_friends_pushurl">நண்பர்களை அகற்றவும் முகவரி ஐ அழுத்தவும்</string>
     <string name="layout___waiting_for_orbot">சுற்றுப்பாதைக்காக காத்திருக்கிறது ...</string>
-    <string name="layout___clear_glide_cache">தெளிவான சறுக்கு தற்காலிக சேமிப்பு</string>
-    <string name="layout___delete_all_avatar_icons">அனைத்து அவதார் சின்னங்களையும் நீக்கு</string>
-    <string name="layout___audio_roundtrip_test_start">ஆடியோ நேரந்தவறுகை சோதனை</string>
-    <string name="maint_test_exact_alarm">துல்லியமான எழுப்பும் அலாரத்தை சோதி</string>
-    <string name="maint_test_inexact_alarm">துல்லியமற்ற எழுப்பும் அலாரத்தை சோதி</string>
     <string name="maint_alarm_set_exact">துல்லியமான அலாரம் அமைக்கப்பட்டது, இது 10 விநாடிகளில் வர வேண்டும்</string>
     <string name="maint_alarm_set_inexact">துல்லியமற்ற அலாரம் அமைக்கப்பட்டது, இதற்கு சில நிமிடங்கள் ஆகலாம்</string>
     <string name="maint_alarm_exact_not_allowed">துல்லியமான அலாரங்கள் அனுமதிக்கப்படவில்லை. இந்த ஆப்பிற்கு \"அலாரங்களும் நினைவூட்டல்களும்\" இயக்கவும்.</string>
     <string name="maint_alarm_received_exact">துல்லியமான எழுப்பும் அலாரம் வந்தது, திட்டமிட்ட நேரத்திற்கு %1$s வி பிறகு</string>
     <string name="maint_alarm_received_inexact">துல்லியமற்ற எழுப்பும் அலாரம் வந்தது, திட்டமிட்ட நேரத்திற்கு %1$s வி பிறகு</string>
-    <string name="layout___report_issue">பிழை அல்லது சிக்கலைப் புகாரளிக்கவும்</string>
     <string name="layout___export_tox_savedata_unsecure">ஏற்றுமதி டக்ச் சேமிப்பு *பாதுகாப்பற்ற *</string>
     <string name="set_password_title">கடவுச்சொல்லை அமைக்கவும் அல்லது தவிர்க்கவும்.</string>
     <string name="set_password_skip">தவிர்</string>
@@ -316,8 +299,6 @@
     <string name="layout___add_friend">நண்பரைச் சேர்க்கவும்</string>
     <string name="layout___create_new_private_group">புதிய தனியார் குழுவை உருவாக்கவும்</string>
     <string name="layout___create_new_public_group">புதிய பொதுக் குழுவை உருவாக்கவும்</string>
-    <string name="layout___full_export">முழு ஏற்றுமதி (zip ஆக)</string>
-    <string name="layout___full_import">முழு இறக்குமதி (zip-இலிருந்து மீட்டமை)</string>
     <string name="full_import_confirm_title">முழு இறக்குமதி</string>
     <string name="full_import_confirm_message">எல்லா தரவையும் உண்மையில் இறக்குமதி செய்யவா?\n\nTRIfA-வில் இப்போது உள்ள அனைத்தும் அழிந்து zip கோப்பின் தரவால் மாற்றப்படும்!\n\nஉங்கள் தற்போதைய தரவின் காப்புப்பிரதி இருப்பதை உறுதிசெய்யுங்கள்.</string>
     <string name="full_import_confirm2_title">இறக்குமதி - கடைசி எச்சரிக்கை</string>
@@ -493,7 +474,6 @@
     <string name="call_action_speaker">ஸ்பீக்கர்</string>
     <string name="call_action_hangup">துண்டி</string>
     <string name="call_notification_ongoing">நடக்கும் அழைப்பு</string>
-    <string name="layout___convert_outgoing_paths">வெளிச்செல்லும் கோப்பு பாதைகளை TRIfAma-க்கு மாற்று</string>
     <string name="outgoing_path_migration_confirm_title">கோப்பு பாதைகளை மாற்று</string>
     <string name="outgoing_path_migration_confirm_message">இது நண்பர்கள், குழுக்களுக்கான சேமித்த வெளிச்செல்லும் கோப்பு பாதைகளை\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nஇலிருந்து\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nஆக மாற்றும். கோப்புகள் நகர்த்தப்படவோ பெயர்மாற்றப்படவோ மாட்டா. மாநாடுகள் மாறாது.</string>
     <string name="outgoing_path_migration_running">கோப்பு பாதைகள் மாற்றப்படுகின்றன...</string>
@@ -502,8 +482,6 @@
     <string name="outgoing_path_migration_nothing">மாற்ற வேண்டிய பாதை எதுவும் இல்லை.</string>
     <string name="outgoing_path_migration_error_title">மாற்றம் தோல்வி</string>
     <string name="outgoing_path_migration_error_message">கோப்பு பாதைகளை மாற்ற முடியவில்லை: %1$s</string>
-    <string name="layout___toxprofiler_start">Tox Profiler</string>
-    <string name="layout___share_crash_report">கிராஷ் அறிக்கையைப் பகிர் (!தனிப்பட்ட தரவு இருக்கலாம்!)</string>
     <string name="layout___delete_messages_files_only">செய்திகள், கோப்புகள் மட்டும் நீக்கு</string>
     <string name="layout___fullscreen">முழுத்திரை</string>
     <string name="message_fullscreen_activity_name">செய்தி</string>
@@ -974,7 +952,6 @@
     <string name="conn_state_legacy_on">Legacy ஆன்</string>
     <string name="conn_state_legacy_off">Legacy ஆஃப்</string>
     <string name="conn_state_assumed">ஊகிக்கப்பட்டது</string>
-    <string name="maint_debug_header">---- பிழைத்திருத்தத் தகவல் ----</string>
     <string name="maint_db_title">தரவுத்தளம்</string>
     <string name="info_messages_count">செய்திகள்:</string>
     <string name="maint_db_conf_messages">மாநாட்டுச் செய்திகள்</string>
@@ -982,7 +959,6 @@
     <string name="maint_db_friends">நண்பர்கள்</string>
     <string name="maint_db_conferences">மாநாடுகள்</string>
     <string name="maint_db_groups">குழுக்கள்</string>
-    <string name="maint_ringtone_stop">-- ரிங்டோனை நிறுத்து --</string>
     <string name="maint_show_pw_title">கடவுச்சொற்களைக் காட்டு</string>
     <string name="maint_show_pw_message">இது தரவுத்தளம் மற்றும் Tox கடவுச்சொற்களைக் காட்டும்</string>
     <string name="maint_show_pw_yes">ஆம், கடவுச்சொற்களை எளிய உரையாகப் பார்க்க உண்மையில் விரும்புகிறேன்</string>

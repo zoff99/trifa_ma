@@ -1,7 +1,5 @@
 <resources>
     <string name="app_name" translatable="false">TRIfAma</string>
-    <string name="layout___full_export">Full Export (all data as zip)</string>
-    <string name="layout___full_import">Full Import (restore all data from zip)</string>
     <string name="full_import_confirm_title">Full import</string>
     <string name="full_import_confirm_message">Really want to fully import all data?\n\nEVERYTHING currently in TRIfA will be LOST and replaced with the data from the zip file!\n\nMake sure you have a backup of your current data.</string>
     <string name="full_import_confirm2_title">Full Import - LAST WARNING</string>
@@ -579,11 +577,6 @@
     <string name="layout___remove_friends_relay">remove Friends Relay</string>
     <string name="layout___remove_friends_pushurl">remove Friends Push URL</string>
     <string name="layout___waiting_for_orbot">waiting for Orbot ...</string>
-    <string name="layout___clear_glide_cache">clear Glide Cache</string>
-    <string name="layout___set_app_language">set App Language</string>
-    <string name="layout___run_vacuum_on_sql_database">run VACUUM on Sql Database</string>
-    <string name="layout___run_analyze_on_sql_database">run ANALYZE on Sql Database</string>
-    <string name="layout___convert_outgoing_paths">Convert outgoing file paths to TRIfAma</string>
     <string name="outgoing_path_migration_confirm_title">Convert outgoing file paths</string>
     <string name="outgoing_path_migration_confirm_message">This changes stored outgoing file-transfer paths for friends and groups from\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nto\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nIt does not move or rename files. Conferences are not changed.</string>
     <string name="outgoing_path_migration_running">Converting outgoing file paths...</string>
@@ -592,28 +585,13 @@
     <string name="outgoing_path_migration_nothing">No outgoing file paths needed conversion.</string>
     <string name="outgoing_path_migration_error_title">Conversion failed</string>
     <string name="outgoing_path_migration_error_message">Could not convert outgoing file paths: %1$s</string>
-    <string name="layout___reset_favorite_emoji_list">reset favorite Emoji List</string>
-    <string name="layout___delete_all_avatar_icons">delete all Avatar Icons</string>
-    <string name="layout___update_bootstrapnodes_from_internet">update Bootstrapnodes from Internet</string>
-    <string name="layout___reset_bootstrapnodes_to_default">reset Bootstrapnodes to default</string>
-    <string name="layout___test_notification_sound">test Notification sound</string>
-    <string name="layout___test_ringtone_sound">test Ringtone sound</string>
-    <string name="layout___iobrowser_start">browse encrypted Storage</string>
-    <string name="layout___toxprofiler_start">Tox Profiler</string>
-    <string name="layout___audio_roundtrip_test_start">Audio Latency Test</string>
     <!-- maintenance: wakeup alarm test -->
-    <string name="maint_test_exact_alarm">Test exact wakeup alarm</string>
-    <string name="maint_test_inexact_alarm">Test inexact wakeup alarm</string>
     <string name="maint_alarm_set_exact">Exact alarm set, it should arrive in 10 seconds</string>
     <string name="maint_alarm_set_inexact">Inexact alarm set, it can take a few minutes</string>
     <string name="maint_alarm_exact_not_allowed">Exact alarms are not allowed. Turn on \"Alarms and reminders\" for this app.</string>
     <string name="maint_alarm_received_exact">Exact wakeup alarm received, %1$s s after the planned time</string>
     <string name="maint_alarm_received_inexact">Inexact wakeup alarm received, %1$s s after the planned time</string>
-    <string name="layout___report_issue">report a bug or issue</string>
     <string name="layout___export_tox_savedata_unsecure">export tox savedata *unsecure*</string>
-    <string name="layout___im_port_tox_savadata_unsecure">IM-port TOX SAVADATA *UNSECURE*</string>
-    <string name="layout___share_crash_report">share crash report (!may contain private data!)</string>
-    <string name="layout___reveal_passwords">reveal passwords</string>
     <string name="layout___delete_group_system_msgs">Delete System Messages</string>
     <string name="layout___remove_own_relay">remove own Relay</string>
     <string name="layout___load_network_connections">load network connections</string>
@@ -1141,7 +1119,6 @@
     <string name="conn_state_legacy_on">Legacy on</string>
     <string name="conn_state_legacy_off">Legacy off</string>
     <string name="conn_state_assumed">Assumed</string>
-    <string name="maint_debug_header">---- DEBUG INFORMATION ----</string>
     <string name="maint_db_title">Database</string>
     <string name="info_messages_count">Messages:</string>
     <string name="maint_db_conf_messages">Conference messages</string>
@@ -1149,7 +1126,6 @@
     <string name="maint_db_friends">Friends</string>
     <string name="maint_db_conferences">Conferences</string>
     <string name="maint_db_groups">Groups</string>
-    <string name="maint_ringtone_stop">-- stop Ringtone --</string>
     <string name="maint_show_pw_title">Show passwords</string>
     <string name="maint_show_pw_message">This will show the Database and Tox passwords</string>
     <string name="maint_show_pw_yes">Yes, I really want to see the passwords in clear text</string>

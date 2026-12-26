@@ -216,18 +216,7 @@
     <string name="layout___alias">Takma ad</string>
     <string name="layout___remove_friends_relay">Friends Relay\'i kaldır</string>
     <string name="layout___waiting_for_orbot">Orbot bekleniyor ...</string>
-    <string name="layout___clear_glide_cache">Glide önbelleğini temizle</string>
-    <string name="layout___set_app_language">Uygulama dilini ayarla</string>
-    <string name="layout___run_vacuum_on_sql_database">SQL veri tabanında VACUUM çalıştır</string>
-    <string name="layout___run_analyze_on_sql_database">SQL veri tabanında ANALYZE çalıştır</string>
-    <string name="layout___reset_favorite_emoji_list">favori Emoji Listesini sıfırla</string>
-    <string name="layout___delete_all_avatar_icons">tüm Avatar Simgelerini sil</string>
-    <string name="layout___update_bootstrapnodes_from_internet">önyükleme düğümlerini internetten güncelle</string>
-    <string name="layout___reset_bootstrapnodes_to_default">önyükleme düğümlerini öntanımlı değere sıfırla</string>
-    <string name="layout___test_notification_sound">Bildirim sesini test et</string>
-    <string name="layout___test_ringtone_sound">Zil sesini test et</string>
     <string name="layout___export_tox_savedata_unsecure">tox kayıt verilerini dışa aktar *güvenli değil*</string>
-    <string name="layout___im_port_tox_savadata_unsecure">tox kayıt verilerini içe aktar *güvenli değil*</string>
     <string name="layout___remove_own_relay">kendi Relay\'ini kaldır</string>
     <string name="set_password_title">Parola belirleyin veya atlayın.</string>
     <string name="set_password_skip">Atla</string>
@@ -270,7 +259,6 @@
     <string name="pref_title_auto_accept_all_upto">Tüm dosyaları otomatik kabul et</string>
     <string name="wrong_credentials_error">Yanlış Kimlik Bilgileri</string>
     <string name="title_activity_wrong_credentials">Yanlış Kimlik Bilgileri</string>
-    <string name="layout___iobrowser_start">şifrelenmiş depolamaya göz at</string>
     <string name="pref_description_start_on_boot">Telefon açıldıktan sonra TRIfA\'yı otomatik başlat.\n\nAndroid 10 ve sonrasında TRIfA için \"Diğer uygulamaların üzerinde göster\" izni de vermelisiniz; etkinleştirdiğinizde bir pencere bunu açıklar.</string>
     <string name="pref_title_start_on_boot">Açılışta başlat</string>
     <string name="pref_description_window_security">TRIfA içeriğini ekran görüntülerinde, ekran kayıtlarında ve son uygulamalar önizlemesinde gizle (Android FLAG_SECURE).</string>
@@ -330,9 +318,6 @@
     <string name="layout___load_network_connections">ağ bağlantılarını yükle</string>
     <string name="join_public_group_activity_warning">Uyarı:
 \nGrup kimliği aracılığıyla bir Genel Gruba katılmak henüz güvenilir bir şekilde çalışmıyor!!</string>
-    <string name="layout___audio_roundtrip_test_start">Ses Gecikme Testi</string>
-    <string name="maint_test_exact_alarm">Tam zamanlı uyandırma alarmını test et</string>
-    <string name="maint_test_inexact_alarm">Tam zamanlı olmayan uyandırma alarmını test et</string>
     <string name="maint_alarm_set_exact">Tam zamanlı alarm kuruldu, 10 saniye içinde gelmesi gerekir</string>
     <string name="maint_alarm_set_inexact">Tam zamanlı olmayan alarm kuruldu, birkaç dakika sürebilir</string>
     <string name="maint_alarm_exact_not_allowed">Tam zamanlı alarmlara izin verilmiyor. Bu uygulama için \"Alarmlar ve hatırlatıcılar\" seçeneğini açın.</string>
@@ -345,8 +330,6 @@
     <string name="pref_description_notification_show_content">Bildirimlerde göndereni ve mesaj metnini göster. Kilit ekranında içeriği gizlemek için kapatın.</string>
     <string name="pref_title_notification_show_content">Bildirim içeriğini göster</string>
     <string name="MessageListActivity_longpress_to_record_audiomsg">Sesli mesaj kaydetmek için uzun basın</string>
-    <string name="layout___full_export">Tam dışa aktarım (tümü zip)</string>
-    <string name="layout___full_import">Tam içe aktarım (tümünü zip\'ten geri yükle)</string>
     <string name="full_import_confirm_title">Tam içe aktarım</string>
     <string name="full_import_confirm_message">Tüm veriler gerçekten içe aktarılsın mı?\n\nŞu an TRIfA\'da olan HER ŞEY KAYBOLACAK ve zip dosyasındaki verilerle değiştirilecek!\n\nMevcut verilerinizin yedeği olduğundan emin olun.</string>
     <string name="full_import_confirm2_title">İçe aktarım - SON UYARI</string>
@@ -512,7 +495,6 @@
     <string name="call_action_speaker">Hoparlör</string>
     <string name="call_action_hangup">Kapat</string>
     <string name="call_notification_ongoing">Süren arama</string>
-    <string name="layout___convert_outgoing_paths">Giden dosya yollarını TRIfAma\'ya çevir</string>
     <string name="outgoing_path_migration_confirm_title">Giden dosya yollarını çevir</string>
     <string name="outgoing_path_migration_confirm_message">Bu, arkadaşlar ve gruplar için kayıtlı giden dosya aktarım yollarını\n\n/com.zoffcc.applications.trifa/files/outgoing/\n\nyolundan\n\n/com.zoffcc.applications.trifama/files/outgoing/\n\nyoluna değiştirir. Dosyalar taşınmaz veya yeniden adlandırılmaz. Konferanslar değişmez.</string>
     <string name="outgoing_path_migration_running">Giden dosya yolları çevriliyor...</string>
@@ -521,10 +503,6 @@
     <string name="outgoing_path_migration_nothing">Çevrilmesi gereken giden dosya yolu yok.</string>
     <string name="outgoing_path_migration_error_title">Çevirme başarısız</string>
     <string name="outgoing_path_migration_error_message">Giden dosya yolları çevrilemedi: %1$s</string>
-    <string name="layout___toxprofiler_start">Tox Profiler</string>
-    <string name="layout___report_issue">Hata veya sorun bildir</string>
-    <string name="layout___share_crash_report">Çökme raporunu paylaş (!özel veri içerebilir!)</string>
-    <string name="layout___reveal_passwords">Şifreleri göster</string>
     <string name="layout___delete_messages_files_only">Yalnızca mesajları ve dosyaları sil</string>
     <string name="layout___fullscreen">Tam ekran</string>
     <string name="message_fullscreen_activity_name">Mesaj</string>
@@ -995,7 +973,6 @@
     <string name="conn_state_legacy_on">Legacy açık</string>
     <string name="conn_state_legacy_off">Legacy kapalı</string>
     <string name="conn_state_assumed">Varsayıldı</string>
-    <string name="maint_debug_header">---- HATA AYIKLAMA BİLGİLERİ ----</string>
     <string name="maint_db_title">Veritabanı</string>
     <string name="info_messages_count">Mesajlar:</string>
     <string name="maint_db_conf_messages">Konferans mesajları</string>
@@ -1003,7 +980,6 @@
     <string name="maint_db_friends">Arkadaşlar</string>
     <string name="maint_db_conferences">Konferanslar</string>
     <string name="maint_db_groups">Gruplar</string>
-    <string name="maint_ringtone_stop">-- zil sesini durdur --</string>
     <string name="maint_show_pw_title">Parolaları göster</string>
     <string name="maint_show_pw_message">Bu işlem veritabanı ve Tox parolalarını gösterir</string>
     <string name="maint_show_pw_yes">Evet, parolaları gerçekten açık metin olarak görmek istiyorum</string>
