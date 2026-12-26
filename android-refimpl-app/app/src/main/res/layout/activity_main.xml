@@ -20,16 +20,6 @@
         app:contentInsetStartWithNavigation="0dp"
         app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="0dp"
-            android:paddingLeft="0dp"
-            android:text="@string/app_name"
-            android:textColor="@color/main_list_on_header"
-            android:textSize="19sp"
-            android:textStyle="bold" />
-
         <!-- your own status as a small pill with its dot, on the right before the menu icons -->
         <Spinner
             android:id="@+id/spinner_own_status"
@@ -42,6 +32,41 @@
             android:paddingLeft="0dp"
             android:paddingRight="0dp"
             android:popupBackground="@drawable/main_list_spinner_popup_bg" />
+
+        <!-- connection state, the same as in the notification. See MainConnectionPill.
+             It must come after the spinner: then a long word gets shorter, and not the spinner. -->
+        <LinearLayout
+            android:id="@+id/main_connection_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/main_connection_pill_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="6dp"
+            android:paddingEnd="13dp">
+
+            <ImageView
+                android:id="@+id/main_connection_icon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/circle_red_notification" />
+
+            <TextView
+                android:id="@+id/main_connection_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="@string/main_connection_offline"
+                android:textColor="@color/main_connection_pill_text"
+                android:textSize="14sp" />
+        </LinearLayout>
     </androidx.appcompat.widget.Toolbar>
 
     <!-- the layout which will contain (host) the drawerLayout -->

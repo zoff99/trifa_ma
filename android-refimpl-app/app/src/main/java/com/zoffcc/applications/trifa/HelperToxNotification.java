@@ -87,6 +87,15 @@ public class HelperToxNotification
         }
     }
 
+    // the state of the last notification, the header of the main screen shows it too
+    static volatile ConnectionState current_state = ConnectionState.OFFLINE;
+
+    private static void set_current_state(final ConnectionState state)
+    {
+        current_state = state;
+        MainConnectionPill.update();
+    }
+
     static Notification tox_notification_setup(Context c, NotificationManager nmn2)
     {
         Log.i(TAG, "tox_notification_setup:start");
@@ -105,7 +114,9 @@ public class HelperToxNotification
             title = service_text(c, R.string.tox_service_offline);
         }
 
-        Notification notification2 = build_notification(c, pendingIntent, connection_state(0, false), title);
+        final ConnectionState state = connection_state(0, false);
+        set_current_state(state);
+        Notification notification2 = build_notification(c, pendingIntent, state, title);
 
         Log.i(TAG, "tox_notification_setup:end");
         return notification2;
@@ -149,6 +160,7 @@ public class HelperToxNotification
 
         String title = connection_state_title(c, a_TOXCONNECTION, message, battery_saving_mode_active);
         final ConnectionState state = connection_state(a_TOXCONNECTION, battery_saving_mode_active);
+        set_current_state(state);
 
         // ------ post the notification, but only if something changed ------
         // The "signature" contains everything the user can see:

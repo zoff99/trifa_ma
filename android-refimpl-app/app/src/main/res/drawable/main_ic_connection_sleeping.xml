@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Header icon while TRIfA sleeps to save battery: Material icon "bedtime" (Apache-2.0) in a circle -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="22"
+    android:viewportHeight="22">
+    <path
+        android:fillColor="#3D5AA8"
+        android:pathData="M11,0a11,11 0,1 1,0 22a11,11 0,1 1,0 -22z" />
+    <group
+        android:scaleX="0.625"
+        android:scaleY="0.625"
+        android:translateX="3.5"
+        android:translateY="3.5">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M12.34,2.02C6.59,1.82 2,6.42 2,12c0,5.52 4.48,10 10,10 3.71,0 6.93,-2.02 8.66,-5.02 -7.51,-0.25 -12.09,-8.43 -8.32,-14.96z" />
+    </group>
+</vector>

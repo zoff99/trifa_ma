@@ -3907,6 +3907,8 @@ public class MainActivity extends AppCompatActivity
         // A bad value in one preference must not reset the other one.
         reload_incoming_video_preferences(PreferenceManager.getDefaultSharedPreferences(this));
 
+        MainConnectionPill.show(this);
+
         // Repopulate the views after rotation / returning to this screen.
         ConnectionManager.refreshConnectivityUI();
 
