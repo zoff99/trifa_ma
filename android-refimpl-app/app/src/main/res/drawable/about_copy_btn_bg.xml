@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Copy all" button of the technical details, with a touch ripple. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/info_ripple">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/info_accent_soft" />
+            <corners android:radius="23dp" />
+        </shape>
+    </item>
+</ripple>

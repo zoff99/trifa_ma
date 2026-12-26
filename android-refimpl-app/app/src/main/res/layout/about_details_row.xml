@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One line of the technical details: name, value, and a small icon when the value is a link. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="45dp"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/about_details_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="@color/info_meta"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/about_details_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:fontFamily="monospace"
+        android:textColor="@color/info_text"
+        android:textSize="14sp" />
+
+    <ImageView
+        android:id="@+id/about_details_link_icon"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="8dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/sheet_ic_open"
+        android:visibility="gone"
+        app:tint="@color/info_accent" />
+</LinearLayout>
